@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-shared-state-layout-20261011-01`. Run da
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/shared-state-layout/README.md](../../../experiments/proto/shared-state-layout/README.md):
+From [experiments/proto/archive/process-versions/shared-state-layout/README.md](../../../experiments/proto/archive/process-versions/shared-state-layout/README.md):
 
 > Analysis, summary, cases,
 > stages, bindings, layouts,
@@ -23,7 +23,7 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `proto-shared-state-layout-20261011-01/publication-commit.log.gz`: [main 12fed2203] Measure state-layout mismatch behind a scalar replacement interface
-- `proto-shared-state-layout-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/shared-state-layout/summary.csv
+- `proto-shared-state-layout-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/archive/process-versions/shared-state-layout/summary.csv
 - `proto-shared-state-layout-20261011-01/native-serial.log.gz`: PROTO_RESULTS_BEGIN
 - `proto-shared-state-layout-20261011-01/native/kernel.log.gz`: [    0.613102] x86/mm: Checked W+X mappings: passed, no W+X pages found.
 - `proto-shared-state-layout-20261011-01/native/kernel.log.gz`: [    0.622612] busybox (70) used greatest stack depth: 13848 bytes left
@@ -49,8 +49,8 @@ Extraction limitations (current raw availability is recorded in the inventory):
 
 - proto-shared-state-layout-20261011-01/publication-base.json.gz: scalar docs/implementation.md too large for a key-data record
 - proto-shared-state-layout-20261011-01/publication-base.json.gz: scalar docs/lessons.md too large for a key-data record
-- proto-shared-state-layout-20261011-01/publication-expected.json.gz: scalar experiments/proto/shared-state-layout/cases.csv too large for a key-data record
-- proto-shared-state-layout-20261011-01/publication-expected.json.gz: scalar experiments/proto/shared-state-layout/stages.csv too large for a key-data record
+- proto-shared-state-layout-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/process-versions/shared-state-layout/cases.csv too large for a key-data record
+- proto-shared-state-layout-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/process-versions/shared-state-layout/stages.csv too large for a key-data record
 - proto-shared-state-layout-20261011-01/publication-expected.json.gz: scalar docs/implementation.md too large for a key-data record
 - proto-shared-state-layout-20261011-01/publication-expected.json.gz: scalar docs/lessons.md too large for a key-data record
 - proto-shared-state-layout-20261011-01/compiled/2-11-program.csv.gz: no unambiguous named header; cells retained by position, column meanings need review

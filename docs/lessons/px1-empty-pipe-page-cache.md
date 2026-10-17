@@ -6,10 +6,10 @@ buffer can transfer its page reference into a cache used by a later write.
 ## What happened
 
 On 2026-10-10 [73cfba231](https://github.com/eunomia-bpf/ebpfos/commit/73cfba23143cb4f5579ab5297e5caa4342e1c33f)
-published the four consumption-order controls. The [analysis](../../experiments/proto/pipe-empty-page-cache/analysis.md)
+published the four consumption-order controls. The [analysis](../../experiments/proto/archive/process-versions/pipe-empty-page-cache/analysis.md)
 retains Linux build #63, GCC 13.3.0/GNU ld 2.42 and QEMU 8.2.2.
 
-The [72-case native KVM prototype](../../experiments/proto/pipe-empty-page-cache/README.md)
+The [72-case native KVM prototype](../../experiments/proto/archive/process-versions/pipe-empty-page-cache/README.md)
 consumed anonymous pipe buffers in four orders, with and without a real tee
 alias. A pipe releasing its shared buffer while another queue held the page
 did not cache it. The final consumer, with a free cache slot and one reference,
@@ -32,7 +32,7 @@ separate questions. This complements the
 [shared append lesson](px1-moved-pipe-page-append.md): append and released-page
 reuse have different native preconditions.
 
-[Analysis and adjacent CSV](../../experiments/proto/pipe-empty-page-cache/analysis.md)
+[Analysis and adjacent CSV](../../experiments/proto/archive/process-versions/pipe-empty-page-cache/analysis.md)
 cover the only directory, `results/px1-pipe-empty-page-cache-20261010a/`,
 with compressed raw retained. The observer holds no extra page reference and
 changes no cache or buffer fields. The original stays live through each
@@ -47,7 +47,7 @@ Linux's anonymous release path caches the final page when its reference count
 is one and a cache slot is available. Earlier shared releases drop their
 reference instead. Later allocation consumes the owning pipe's cache and
 creates new buffer metadata. Queue fields and cache fields therefore describe
-different reachable storage. [Source-backed ownership/history analysis](../../experiments/proto/pipe-empty-page-cache/analysis.md).
+different reachable storage. [Source-backed ownership/history analysis](../../experiments/proto/archive/process-versions/pipe-empty-page-cache/analysis.md).
 
 ## Options and trade-offs
 
@@ -66,7 +66,7 @@ or establish a performance bound.
 ## Decision and rule location
 
 The existing [data-versioning/lifetime design](../design.md) owns reachable
-fields even when queue counts vanish. The [probe](../../experiments/proto/pipe-empty-page-cache/probe.c)
+fields even when queue counts vanish. The [probe](../../experiments/proto/archive/process-versions/pipe-empty-page-cache/probe.c)
 observes both cache slots without taking page references. It establishes
 one-page, available-slot behavior, with no full-cache eviction or concurrent
 migration implementation. Page caches contain no buffer operations pointer;
@@ -77,7 +77,7 @@ storage reachability does not close future call targets.
 Observe queue and cache fields after every consumer, grace and rewrite, in
 opposite alias consumption orders. Keep pages live during equality comparisons
 so freed-address reuse cannot look like object identity. Compare fresh flags,
-ranges and complete histories through EOF. [All 75 key records](../../experiments/proto/pipe-empty-page-cache/measurements.csv).
+ranges and complete histories through EOF. [All 75 key records](../../experiments/proto/archive/process-versions/pipe-empty-page-cache/measurements.csv).
 
 ## Related lessons
 

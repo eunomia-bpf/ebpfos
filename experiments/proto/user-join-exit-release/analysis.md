@@ -2,7 +2,7 @@
 
 ## Question and setup
 
-The [preceding poll prototype](../pipe-poll-merge-wait/README.md) sampled
+The [preceding poll prototype](../archive/process-versions/pipe-poll-merge-wait/README.md) sampled
 ongoing native task exit after user join. This control directly keeps one
 real file-release callback asleep during that exit, then compares user join,
 an ordinary RCU grace period and the worker's final switch-out.

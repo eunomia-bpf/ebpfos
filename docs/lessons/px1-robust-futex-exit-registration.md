@@ -6,7 +6,7 @@ cleanup at the original address.
 
 ## What happened
 
-The native KVM [robust-futex relocation prototype](../../experiments/proto/robust-futex-relocation/README.md)
+The native KVM [robust-futex relocation prototype](../../experiments/proto/archive/process-versions/robust-futex-relocation/README.md)
 on 2026-10-10 ran 32 cases on Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63.
 Raw evidence: `results/px1-robust-futex-relocation-20261010a/console.log.gz`;
 the adjacent `analysis.json` checks every full record and measured time.
@@ -62,7 +62,7 @@ Retaining storage costs deferred reclamation; rebinding every reference costs
 coordination with the owner and suspended callers. Copying fields alone is
 cheaper but failed to preserve these Linux effects. No stock-verifier memory
 contract follows from this native control, and the measured setup times do
-not establish replacement performance. These limits follow the [prototype](../../experiments/proto/robust-futex-relocation/README.md).
+not establish replacement performance. These limits follow the [prototype](../../experiments/proto/archive/process-versions/robust-futex-relocation/README.md).
 
 ## Decision and rule location
 

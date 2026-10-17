@@ -84,7 +84,7 @@ place, temporary executable/initramfs removed. No whole-image batch ran.
 
 ```sh
 python3 experiments/proto/rcu-function-switch/run.py --native \
-  --probe experiments/proto/robust-futex-pending \
+  --probe experiments/proto/archive/process-versions/robust-futex-pending \
   --out results/px1-robust-futex-pending-REPEAT
 ```
 

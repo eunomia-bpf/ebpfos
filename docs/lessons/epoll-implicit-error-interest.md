@@ -4,7 +4,7 @@ An internal registration mask is not necessarily round-trippable through its pub
 
 ## What happened
 
-The 2026-10-10 [653d73b8 control](https://github.com/eunomia-bpf/ebpfos/commit/653d73b8) compared native timerfd and pipe watches after a delivered one-shot event. Their observed masks contained only `EPOLLONESHOT`. Recreating or modifying with that mask avoided immediate unread `EPOLLIN` replay, but all sixteen pipe cases delivered `EPOLLHUP` after the writer closed. Untouched reference watches stayed quiet. Timer-only controls would have missed this distinction. Evidence: [prototype report](../../experiments/proto/epoll-oneshot-state/README.md), `results/px1-epoll-oneshot-state-20261010a/console.log.gz`, and the report's Linux `fs/eventpoll.c` analysis. All eighty cases checked their stated outcomes; no eBPF function was admitted by this native process diagnostic.
+The 2026-10-10 [653d73b8 control](https://github.com/eunomia-bpf/ebpfos/commit/653d73b8) compared native timerfd and pipe watches after a delivered one-shot event. Their observed masks contained only `EPOLLONESHOT`. Recreating or modifying with that mask avoided immediate unread `EPOLLIN` replay, but all sixteen pipe cases delivered `EPOLLHUP` after the writer closed. Untouched reference watches stayed quiet. Timer-only controls would have missed this distinction. Evidence: [prototype report](../../experiments/proto/archive/process-versions/epoll-oneshot-state/README.md), `results/px1-epoll-oneshot-state-20261010a/console.log.gz`, and the report's Linux `fs/eventpoll.c` analysis. All eighty cases checked their stated outcomes; no eBPF function was admitted by this native process diagnostic.
 
 ## Root cause
 

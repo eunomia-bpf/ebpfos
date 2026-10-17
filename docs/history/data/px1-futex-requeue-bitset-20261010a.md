@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-futex-requeue-bitset-20261010a`. Run date 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/futex-requeue-bitset/README.md](../../../experiments/proto/futex-requeue-bitset/README.md):
+From [experiments/proto/archive/process-versions/futex-requeue-bitset/README.md](../../../experiments/proto/archive/process-versions/futex-requeue-bitset/README.md):
 
 > Compressed raw logs, commands and checked analysis.
 > Two input-device notices split record 4; watchdog splits record 27.

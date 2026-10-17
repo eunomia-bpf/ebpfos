@@ -70,7 +70,7 @@ and initramfs removed. No whole-image batch ran.
 
 ```sh
 python3 experiments/proto/rcu-function-switch/run.py --native \
-  --probe experiments/proto/epoll-oneshot-state \
+  --probe experiments/proto/archive/process-versions/epoll-oneshot-state \
   --out results/px1-epoll-oneshot-state-REPEAT
 ```
 

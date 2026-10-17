@@ -4,7 +4,7 @@ Equal futex word values at different addresses do not identify the same private 
 
 ## What happened
 
-On 2026-10-10 [0d9d33fd](https://github.com/eunomia-bpf/ebpfos/commit/0d9d33fd) observed a native KVM task sleeping in `FUTEX_WAIT_PRIVATE` on a word containing 7. Copying to a distinct address, then publishing 8 and waking there, woke zero tasks in all eight copy-only controls. The original wait remained asleep after a deliberate 10 ms hold; a wake at the old address repaired it. Storage remained live. Evidence: [futex report](../../experiments/proto/futex-word-migration/README.md), [retained rounds](../history/2026-10-10-proto-futex-word-migration-rounds.md), `results/px1-futex-word-migration-20261010a/console.log.gz`. This was a native process diagnostic, with no code replacement, generated migration or eBPF admission.
+On 2026-10-10 [0d9d33fd](https://github.com/eunomia-bpf/ebpfos/commit/0d9d33fd) observed a native KVM task sleeping in `FUTEX_WAIT_PRIVATE` on a word containing 7. Copying to a distinct address, then publishing 8 and waking there, woke zero tasks in all eight copy-only controls. The original wait remained asleep after a deliberate 10 ms hold; a wake at the old address repaired it. Storage remained live. Evidence: [futex report](../../experiments/proto/archive/process-versions/futex-word-migration/README.md), [retained rounds](../history/2026-10-10-proto-futex-word-migration-rounds.md), `results/px1-futex-word-migration-20261010a/console.log.gz`. This was a native process diagnostic, with no code replacement, generated migration or eBPF admission.
 
 ## Root cause
 

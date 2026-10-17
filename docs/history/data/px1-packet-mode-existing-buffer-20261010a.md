@@ -1,6 +1,6 @@
 # Existing pipe buffers retain their mode after writer flag changes
 
-Recorded from `results/px1-packet-mode-existing-buffer-20261010a/`. A native C module and C++ client built with GCC/G++ 13.3.0 run in four-vCPU KVM on Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC; GNU ld 2.42 and QEMU 8.2.2 are retained. This is native pipe execution, with no eBPF compilation or verifier load. The [producer analysis](../../../experiments/proto/packet-mode-existing-buffer/analysis.md) describes the executed fixture.
+Recorded from `results/px1-packet-mode-existing-buffer-20261010a/`. A native C module and C++ client built with GCC/G++ 13.3.0 run in four-vCPU KVM on Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC; GNU ld 2.42 and QEMU 8.2.2 are retained. This is native pipe execution, with no eBPF compilation or verifier load. The [producer analysis](../../../experiments/proto/archive/process-versions/packet-mode-existing-buffer/analysis.md) describes the executed fixture.
 
 Fresh blocking pipes are seeded in ordinary or packet mode. After a buffer snapshot under the pipe mutex, the writer changes its own `O_DIRECT` flag with `F_SETFL` and writes another payload that fits without sleeping. The reader's flags remain fixed. The writer closes before a short or large first read, another snapshot and draining to EOF.
 

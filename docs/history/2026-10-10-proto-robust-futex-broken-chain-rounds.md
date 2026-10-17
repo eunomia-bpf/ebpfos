@@ -64,7 +64,7 @@ No BTF migration, PI locking, code replacement or actual storage reclamation.
 
 ```sh
 python3 experiments/proto/rcu-function-switch/run.py --native \
-  --probe experiments/proto/robust-futex-broken-chain \
+  --probe experiments/proto/archive/process-versions/robust-futex-broken-chain \
   --out results/px1-robust-futex-broken-chain-REPEAT
 ```
 

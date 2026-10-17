@@ -69,7 +69,7 @@ owner mutation or memory reclamation.
 
 ```sh
 python3 experiments/proto/rcu-function-switch/run.py --native \
-  --probe experiments/proto/robust-futex-list-order \
+  --probe experiments/proto/archive/process-versions/robust-futex-list-order \
   --out results/px1-robust-futex-list-order-REPEAT
 ```
 

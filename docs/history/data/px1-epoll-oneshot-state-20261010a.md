@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-epoll-oneshot-state-20261010a`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/epoll-oneshot-state/README.md](../../../experiments/proto/epoll-oneshot-state/README.md):
+From [experiments/proto/archive/process-versions/epoll-oneshot-state/README.md](../../../experiments/proto/archive/process-versions/epoll-oneshot-state/README.md):
 
 > Compressed logs/commands/analysis; image read in place, temporary executable/initramfs removed. No whole-image batch. Full report, reproduction and next question. Preservation audit.
 

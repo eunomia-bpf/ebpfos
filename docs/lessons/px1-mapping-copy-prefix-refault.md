@@ -9,7 +9,7 @@ before verification reads added their own faults.
 
 On 2026-10-10, [commit `b5d95634`](https://github.com/eunomia-bpf/ebpfos/commit/b5d956349c20ab8d36ab34cb256c6118275108dc)
 published the following native copy-recovery control and retained its data.
-The [prefix-refault prototype](../../experiments/proto/mapping-copy-prefix-refault/README.md)
+The [prefix-refault prototype](../../experiments/proto/archive/process-versions/mapping-copy-prefix-refault/README.md)
 ran 64 real KVM cases comparing MADV_NORMAL with MADV_DONTNEED on the
 surviving source prefix. The page-one callback pinned its file, dropped
 mmap's read lock and slept. Main removed page one, advised readable page
@@ -78,7 +78,7 @@ All 64 objects, 192 pages, 192 VMA opens/closes and 64 explicit pins balanced.
 The 160 callbacks comprise 64 prefaults, 64 gated faults, 28 recovery faults
 and four verification faults. Native writers independently retained code/data;
 no component replacement or code retirement was tested. The
-[analysis and adjacent CSV](../../experiments/proto/mapping-copy-prefix-refault/analysis.md)
+[analysis and adjacent CSV](../../experiments/proto/archive/process-versions/mapping-copy-prefix-refault/analysis.md)
 cite `results/px1-mapping-copy-prefix-refault-20261010a/`; compressed raw is
 retained, including the exact row-5 serial split joined only in the extractor's
 parsing view. LS maintains the lesson index.

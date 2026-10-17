@@ -8,7 +8,7 @@ The [cases, snapshots, timings and verdicts](px1-splice-operations-transfer-2026
 
 The extract retains the exact console insertion used by the producer's parsing view; raw stays unchanged. The [serial lesson](../../lessons/interleaved-serial-records.md) applies. The [failed first build](px1-splice-operations-transfer-20261010a.md) remains separate.
 
-Current assessment: reference acquisition/release callbacks alone miss a whole transfer of a future call target. The [producer analysis](../../../experiments/proto/splice-operations-transfer/analysis.md) and [transfer lesson](../../lessons/px1-splice-operations-transfer.md) retain this native ownership obligation. Resident code and quiescent edits establish no concurrent creation/publication/reclamation protocol or compiled replacement. Timings include clocks, instrumentation, syscalls, scheduling and untraced watchdog/outliers; no isolated store cost, retirement bound or WK gain follows.
+Current assessment: reference acquisition/release callbacks alone miss a whole transfer of a future call target. The [producer analysis](../../../experiments/proto/archive/process-versions/splice-operations-transfer/analysis.md) and [transfer lesson](../../lessons/px1-splice-operations-transfer.md) retain this native ownership obligation. Resident code and quiescent edits establish no concurrent creation/publication/reclamation protocol or compiled replacement. Timings include clocks, instrumentation, syscalls, scheduling and untraced watchdog/outliers; no isolated store cost, retirement bound or WK gain follows.
 
 Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 

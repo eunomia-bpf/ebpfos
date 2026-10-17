@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-mapping-sleeping-fault-20261010a`. Run dat
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/mapping-sleeping-fault/README.md](../../../experiments/proto/mapping-sleeping-fault/README.md):
+From [experiments/proto/archive/process-versions/mapping-sleeping-fault/README.md](../../../experiments/proto/archive/process-versions/mapping-sleeping-fault/README.md):
 
 > Analysis, 32-row CSV,
 > lesson.

@@ -77,7 +77,7 @@ temporary executable/initramfs removed. No whole-image batch ran.
 
 ```sh
 python3 experiments/proto/rcu-function-switch/run.py --native \
-  --probe experiments/proto/futex-partial-requeue-rollback \
+  --probe experiments/proto/archive/process-versions/futex-partial-requeue-rollback \
   --out results/px1-futex-partial-requeue-rollback-REPEAT
 ```
 

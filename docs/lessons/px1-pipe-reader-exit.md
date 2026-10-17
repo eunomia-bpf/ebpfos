@@ -6,7 +6,7 @@ A dying task can leave its wait and entered call while an inherited file alias i
 
 On 2026-10-10 [40ce4b2e](https://github.com/eunomia-bpf/ebpfos/commit/40ce4b2e) published this native control: four-vCPU/512-MB KVM Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63, GCC/G++ 13.3.0 and QEMU 8.2.2. This lesson reviews the retained run rather than rerunning it.
 
-The [blocked-reader exit prototype](../../experiments/proto/pipe-reader-exit/README.md)
+The [blocked-reader exit prototype](../../experiments/proto/archive/process-versions/pipe-reader-exit/README.md)
 ran 24 native KVM cases with ring and linear objects: a sibling's `exit_group`
 or parent `SIGKILL`, with and without a parent reader alias. All waits unwound
 with internal `-ERESTARTSYS`, leaving zero read bodies, waiters and registered
@@ -14,7 +14,7 @@ wait entries at reap. No read result reached user space. Reader-file release
 had occurred in the twelve cases without an alias; in the other twelve it
 waited for parent close. Every reader release observed clean wait state.
 
-The [analysis and 24-row CSV](../../experiments/proto/pipe-reader-exit/analysis.md) cite `results/px1-pipe-reader-exit-20261010a/`. All 24 interrupted attempts have no successful read/write result; zero successful-read counters do not mean no read slept. Eleven repeated module-wide `run_*` columns are not summed. Twelve exits return status `17 << 8`; twelve deaths report SIGKILL. Timing includes scheduling, both threads' cleanup and reap, with retained outliers and no isolated retirement bound. A pre-module clock diagnostic has no established causal link to those timings.
+The [analysis and 24-row CSV](../../experiments/proto/archive/process-versions/pipe-reader-exit/analysis.md) cite `results/px1-pipe-reader-exit-20261010a/`. All 24 interrupted attempts have no successful read/write result; zero successful-read counters do not mean no read slept. Eleven repeated module-wide `run_*` columns are not summed. Twelve exits return status `17 << 8`; twelve deaths report SIGKILL. Timing includes scheduling, both threads' cleanup and reap, with retained outliers and no isolated retirement bound. A pre-module clock diagnostic has no established causal link to those timings.
 
 ## Root cause
 
@@ -46,7 +46,7 @@ their release callbacks until those owners have finished. Exit cannot serve
 as a universal substitute for those lifetimes. The bounded run studies
 interruptible native waits and native module ownership; it executes no eBPF
 and does not establish global compiled-code retirement. See the
-[analysis and CSV](../../experiments/proto/pipe-reader-exit/analysis.md) for
+[analysis and CSV](../../experiments/proto/archive/process-versions/pipe-reader-exit/analysis.md) for
 raw evidence, timings, the clock diagnostic and limitations.
 
 [Design Safety](../design.md) owns calls, effect owners and retirement; [AGENTS.md](../../AGENTS.md) owns bounded execution evidence. The native prototype owns endpoint-release and wait-state observations; no product coexistence mechanism or gate is added.

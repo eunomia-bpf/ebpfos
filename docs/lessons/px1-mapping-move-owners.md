@@ -1,12 +1,12 @@
 # Unmapping a remembered source address can leave moved methods alive
 
-An inverse that remembers only the address returned by mmap can successfully unmap a hole after mremap while the moved mapping still owns its file and callbacks. Syscall success at the stale address is therefore no evidence that the original effect or methods have retired. [Measured source/destination ownership](../../experiments/proto/mapping-move-owners/analysis.md).
+An inverse that remembers only the address returned by mmap can successfully unmap a hole after mremap while the moved mapping still owns its file and callbacks. Syscall success at the stale address is therefore no evidence that the original effect or methods have retired. [Measured source/destination ownership](../../experiments/proto/archive/process-versions/mapping-move-owners/analysis.md).
 
 ## What happened
 
-On 2026-10-10 [937b937b](https://github.com/eunomia-bpf/ebpfos/commit/937b937bfd955a26c47e477fe38da7cdc49b3871) publishes the 32-case native C-module/static C++17-client control. Four-vCPU/512-MiB KVM runs dirty native Linux `7.1.8 #63`; GCC/G++ 13.3.0, GNU ld 2.42 and QEMU 8.2.2 are recorded. [Full identities and matrix](../../experiments/proto/mapping-move-owners/analysis.md).
+On 2026-10-10 [937b937b](https://github.com/eunomia-bpf/ebpfos/commit/937b937bfd955a26c47e477fe38da7cdc49b3871) publishes the 32-case native C-module/static C++17-client control. Four-vCPU/512-MiB KVM runs dirty native Linux `7.1.8 #63`; GCC/G++ 13.3.0, GNU ld 2.42 and QEMU 8.2.2 are recorded. [Full identities and matrix](../../experiments/proto/archive/process-versions/mapping-move-owners/analysis.md).
 
-The [native KVM prototype](../../experiments/proto/mapping-move-owners/README.md)
+The [native KVM prototype](../../experiments/proto/archive/process-versions/mapping-move-owners/README.md)
 closes a reader descriptor, then moves its three-page file mapping or one
 selected page. All 32 cases preserve the original reader, methods and page
 offsets. Whole, edge-page and middle-page moves leave one, two and three VMA
@@ -34,7 +34,7 @@ no new fault, but still retain the original close callback.
 
 ## Options and trade-offs
 
-Remembering the initial address is cheap but misses relocation and split remnants. Tracking the actual VMA/file/method ownership through source operations costs compiler/runtime effect analysis and preserves Linux offsets, page identity and callbacks. Forbidding mremap would simplify bookkeeping by changing the Linux interface. Draining all mappings before replacement avoids migration complexity at disruption cost; compatible in-place migration instead needs type epochs, all live users and callback/frame quiescence. None is demonstrated by this fixture. No stock admission or replacement cost follows from native syscall timings. [Design Safety and object-selected views](../design.md), [control limits](../../experiments/proto/mapping-move-owners/analysis.md).
+Remembering the initial address is cheap but misses relocation and split remnants. Tracking the actual VMA/file/method ownership through source operations costs compiler/runtime effect analysis and preserves Linux offsets, page identity and callbacks. Forbidding mremap would simplify bookkeeping by changing the Linux interface. Draining all mappings before replacement avoids migration complexity at disruption cost; compatible in-place migration instead needs type epochs, all live users and callback/frame quiescence. None is demonstrated by this fixture. No stock admission or replacement cost follows from native syscall timings. [Design Safety and object-selected views](../design.md), [control limits](../../experiments/proto/archive/process-versions/mapping-move-owners/analysis.md).
 
 ## Decision and rule location
 
@@ -42,10 +42,10 @@ Effect removal must follow the relocated owner, not only an original numeric add
 
 ## Notice it early
 
-Test whole, edge and middle moves with untouched and prefaulted pages. Confirm the vacated range is a hole, then inspect owner/callback counts after stale-source unmap, source-remnant cleanup and destination unmap. Keep a successful empty-range syscall distinct from a removed owner. [32-case extract](../../experiments/proto/mapping-move-owners/measurements.csv).
+Test whole, edge and middle moves with untouched and prefaulted pages. Confirm the vacated range is a hole, then inspect owner/callback counts after stale-source unmap, source-remnant cleanup and destination unmap. Keep a successful empty-range syscall distinct from a removed owner. [32-case extract](../../experiments/proto/archive/process-versions/mapping-move-owners/measurements.csv).
 
-The [analysis](../../experiments/proto/mapping-move-owners/analysis.md) and
-[32-row CSV](../../experiments/proto/mapping-move-owners/measurements.csv)
+The [analysis](../../experiments/proto/archive/process-versions/mapping-move-owners/analysis.md) and
+[32-row CSV](../../experiments/proto/archive/process-versions/mapping-move-owners/measurements.csv)
 cite retained compressed raw at `results/px1-mapping-move-owners-20261010a/`.
 Moves take 6.650–158.320 µs, ineffective stale-source unmaps 0.410–1.860 µs
 and final destination unmaps 8.640–82.480 µs. All 3,072 updated bytes and

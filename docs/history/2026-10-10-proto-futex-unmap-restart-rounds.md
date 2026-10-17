@@ -63,7 +63,7 @@ read in place; temporary executable/initramfs removed. No whole-image batch ran.
 
 ```sh
 python3 experiments/proto/rcu-function-switch/run.py --native \
-  --probe experiments/proto/futex-unmap-restart \
+  --probe experiments/proto/archive/process-versions/futex-unmap-restart \
   --out results/px1-futex-unmap-restart-REPEAT
 ```
 

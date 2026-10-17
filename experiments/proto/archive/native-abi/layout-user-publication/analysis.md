@@ -1,6 +1,6 @@
 # Migrated fields, partially published accessors
 
-The [preceding layout control](../../../shared-state-layout/README.md) bound one
+The [preceding layout control](../../process-versions/shared-state-layout/README.md) bound one
 reordered helper to unmigrated shared storage. This control first executes
 the field migration, then measures separate reader/writer publication.
 The [two-helper failure control](../../../two-helper-publication/README.md) already

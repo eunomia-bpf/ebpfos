@@ -3,14 +3,14 @@
 A sleeping fault callback's file pin can preserve its original owner while
 later address retry reads bytes from a replacement mapping. Treating either
 the pin or returned copy progress as a snapshot of one owner loses Linux's
-observable stores and lookup behavior. [Native control](../../experiments/proto/mapping-copy-second-rebind/README.md).
+observable stores and lookup behavior. [Native control](../../experiments/proto/archive/process-versions/mapping-copy-second-rebind/README.md).
 
 ## What happened
 
 On 2026-10-10, [485fe36f](https://github.com/eunomia-bpf/ebpfos/commit/485fe36febac1e156be4ca267d5efc29ac9bb7f7)
 published the two-sleep rebinding control below.
 
-The [second-rebind prototype](../../experiments/proto/mapping-copy-second-rebind/README.md)
+The [second-rebind prototype](../../experiments/proto/archive/process-versions/mapping-copy-second-rebind/README.md)
 ran 56 real KVM cases. Original page-one and later page-zero recovery
 callbacks each pinned their file, dropped mmap's read lock and slept. During
 the second sleep the client removed both remaining original mappings and
@@ -45,7 +45,7 @@ absent; other CPU copy paths and signals were untested.
 Native writers and module references retained code/data. The callback end
 markers precede fput/return and are not code-quiescence proofs. No component
 switch, per-process kernel or BTF migration ran. The
-[analysis and adjacent CSV](../../experiments/proto/mapping-copy-second-rebind/analysis.md)
+[analysis and adjacent CSV](../../experiments/proto/archive/process-versions/mapping-copy-second-rebind/analysis.md)
 cite `results/px1-mapping-copy-second-rebind-20261010a/`; compressed raw is
 retained, including six exact serial insertions joined only in the extractor's
 parsing view. LS maintains the lesson index.
@@ -57,7 +57,7 @@ user buffer's virtual address binding. The new mapping neither retained nor
 migrated the old owner. The measured owners, flags and complete buffers
 establish the mixed prefix; attributing the byte-tail path to particular
 instructions is inferred from Linux source and host disassembly, without
-a guest instruction trace. [Source explanation and limits](../../experiments/proto/mapping-copy-second-rebind/analysis.md).
+a guest instruction trace. [Source explanation and limits](../../experiments/proto/archive/process-versions/mapping-copy-second-rebind/analysis.md).
 
 ## Options and trade-offs
 
@@ -67,7 +67,7 @@ does not determine subsequent bytes. Pinning or copying the entire user
 buffer would simplify one-owner reasoning but change this observed unstable
 buffer behavior and add work. Selecting methods from a task view after the
 wait would also lose the entered file's actual owner. Replaying the whole
-copy from the start could repeat already visible stores. [Measured snapshots](../../experiments/proto/mapping-copy-second-rebind/analysis.md),
+copy from the start could repeat already visible stores. [Measured snapshots](../../experiments/proto/archive/process-versions/mapping-copy-second-rebind/analysis.md),
 [design P4/P5/P7](../design.md).
 
 An entry-level compiled restart must preserve prior stores, partial progress,
@@ -77,14 +77,14 @@ source effects and context rules still need static admission. It remains
 an obligation: native module references kept code resident here, no BPF
 was loaded, and the two intentional 10-ms waits are not switching overhead.
 Cold/prefaulted replacement paths show why equal output bytes do not imply
-equal callback histories. [Analysis and 56-row CSV](../../experiments/proto/mapping-copy-second-rebind/analysis.md).
+equal callback histories. [Analysis and 56-row CSV](../../experiments/proto/archive/process-versions/mapping-copy-second-rebind/analysis.md).
 
 ## Decision and rule location
 
 No compiled switching rule was implemented. [Design Safety and per-process
 object operations](../design.md) owns original-call epochs, waits and owner
 binding; [user-copy idiom](../idioms/user-copies.md) owns source progress and
-stores. The [prototype](../../experiments/proto/mapping-copy-second-rebind/README.md)
+stores. The [prototype](../../experiments/proto/archive/process-versions/mapping-copy-second-rebind/README.md)
 retains the measured native obligation without claiming migration, retirement
 or stock admission. [Implementation order](../implementation.md) keeps
 switching work deferred behind the core.
@@ -97,7 +97,7 @@ not only final counts. Compare cold and prefaulted replacements, pin balance,
 TRIED/USER context and actual callback-return boundaries. Preserve exact
 serial repairs in a parsing view beside original raw and retain timing
 outliers; neither end counters nor elapsed sleep prove code quiescence.
-[Observed extraction and checks](../../experiments/proto/mapping-copy-second-rebind/analysis.md).
+[Observed extraction and checks](../../experiments/proto/archive/process-versions/mapping-copy-second-rebind/analysis.md).
 
 ## Related lessons
 

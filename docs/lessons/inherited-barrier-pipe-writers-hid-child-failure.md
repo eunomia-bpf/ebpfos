@@ -24,7 +24,7 @@ Make one child fail before signaling ready. Verify the parent sees EOF or the sp
 
 ## A native observer also kept a writer alive
 
-The later [pipe growth/restore prototype](../../experiments/proto/pipe-growth-restore/analysis.md)
+The later [pipe growth/restore prototype](../../experiments/proto/archive/process-versions/pipe-growth-restore/analysis.md)
 records an actual timeout with the same hidden-writer lifetime problem.
 `results/px1-pipe-growth-restore-20261010b/` built successfully, then reached
 the 120-second KVM deadline without a case record or guest exit. The observer

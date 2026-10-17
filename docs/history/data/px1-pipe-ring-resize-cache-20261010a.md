@@ -8,7 +8,7 @@ The [cases, snapshots, histories and timing](px1-pipe-ring-resize-cache-20261010
 
 Exact serial reassembly records retain mouse/keyboard/watchdog and TSC-instability insertions; raw remains unchanged. See the [serial lesson](../../lessons/interleaved-serial-records.md). Measurements use kernel/user monotonic clocks, but ordered timestamps and retained clock notices establish no timing accuracy or general latency bound.
 
-Current assessment: the [producer analysis](../../../experiments/proto/pipe-ring-resize-cache/analysis.md) and [ring/cache lesson](../../lessons/px1-pipe-ring-resize-preserves-cache.md) distinguish child-array replacement from all state reachable through the parent object. This sequential native control tests no occupied/failed resize, resource pressure, concurrent users, BTF layout migration, compiled switch or code retirement. There is no isolated resize cost or WK gain.
+Current assessment: the [producer analysis](../../../experiments/proto/archive/process-versions/pipe-ring-resize-cache/analysis.md) and [ring/cache lesson](../../lessons/px1-pipe-ring-resize-preserves-cache.md) distinguish child-array replacement from all state reachable through the parent object. This sequential native control tests no occupied/failed resize, resource pressure, concurrent users, BTF layout migration, compiled switch or code retirement. There is no isolated resize cost or WK gain.
 
 Storage, date and raw status are in the [index](INDEX.md). Young raw remains retained. No compiler or guest ran for this data review.
 

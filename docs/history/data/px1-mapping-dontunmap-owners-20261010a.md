@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-mapping-dontunmap-owners-20261010a`. Run d
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/mapping-dontunmap-owners/README.md](../../../experiments/proto/mapping-dontunmap-owners/README.md):
+From [experiments/proto/archive/process-versions/mapping-dontunmap-owners/README.md](../../../experiments/proto/archive/process-versions/mapping-dontunmap-owners/README.md):
 
 > Analysis, 32-row CSV,
 > lesson.

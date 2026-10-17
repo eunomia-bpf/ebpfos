@@ -7,8 +7,8 @@ that still reach the original file's methods and layout.
 ## What happened
 
 On 2026-10-10 [fafa83e9](https://github.com/eunomia-bpf/ebpfos/commit/fafa83e9),
-The [partial-install prototype](../../experiments/proto/scm-rights-partial-install/README.md)
-and [36-case CSV](../../experiments/proto/scm-rights-partial-install/measurements.csv)
+The [partial-install prototype](../../experiments/proto/archive/process-versions/scm-rights-partial-install/README.md)
+and [36-case CSV](../../experiments/proto/archive/process-versions/scm-rights-partial-install/measurements.csv)
 ran in real KVM Linux. Two separate reader files were queued, their source
 descriptors and sender closed, and the receiver given zero, one or two free
 descriptor slots with enough ancillary space for both files.
@@ -21,7 +21,7 @@ across 36 cases were eventually freed; no reader released with active calls
 or registered waits.
 
 Raw is `results/px1-scm-rights-partial-install-20261010a/`; the
-[analysis](../../experiments/proto/scm-rights-partial-install/analysis.md)
+[analysis](../../experiments/proto/archive/process-versions/scm-rights-partial-install/analysis.md)
 records four-vCPU/512-MiB KVM, Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63,
 GCC/G++ 13.3.0, GNU ld 2.42 and QEMU 8.2.2. Thirty-six installed readers
 each returned their object's checked 32-byte payload (1,152 compared bytes).
@@ -37,7 +37,7 @@ reports truncation and destroys the temporary file list. `receive_fd` in
 `kernel/fs/file.c` has already acquired a separate reference for each
 published descriptor. Inference: interpreting receive status as rollback
 confuses temporary message ownership with independently published descriptor
-ownership. [Source and measured close order](../../experiments/proto/scm-rights-partial-install/analysis.md).
+ownership. [Source and measured close order](../../experiments/proto/archive/process-versions/scm-rights-partial-install/analysis.md).
 
 ## Options and trade-offs
 
@@ -50,7 +50,7 @@ early. Stock memory admission does not establish these ownership/drain facts.
 [Design component ownership and switching](../design.md) needs actual owners,
 typed exports and the real release boundary. Receive/close intervals include
 syscall and coordination work, with no eBPF or replacement cost; they cannot
-select a retirement policy. [Timing scope and outlier](../../experiments/proto/scm-rights-partial-install/analysis.md).
+select a retirement policy. [Timing scope and outlier](../../experiments/proto/archive/process-versions/scm-rights-partial-install/analysis.md).
 
 ## Decision and rule location
 
@@ -67,12 +67,12 @@ Vary descriptor capacity independently of ancillary capacity. Test zero,
 one and two free slots with both send orders, inspect each installed file's
 payload/method, consume the queue and close owners separately. Keep absent
 calls separate from zero-time calls and retain unexplained timing outliers.
-[Case matrix](../../experiments/proto/scm-rights-partial-install/measurements.csv).
+[Case matrix](../../experiments/proto/archive/process-versions/scm-rights-partial-install/measurements.csv).
 
 This native diagnostic tests ownership and original-layout dispatch. It
 executes no eBPF or replacement and does not establish behavior for every
 receive failure. Companion writers and control also retain native module
-code. [Analysis and raw path](../../experiments/proto/scm-rights-partial-install/analysis.md).
+code. [Analysis and raw path](../../experiments/proto/archive/process-versions/scm-rights-partial-install/analysis.md).
 
 ## Related lessons
 

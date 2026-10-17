@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-pipe-reader-exec-20261010a`. Run date 2026
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/pipe-reader-exec/README.md](../../../experiments/proto/pipe-reader-exec/README.md):
+From [experiments/proto/archive/process-versions/pipe-reader-exec/README.md](../../../experiments/proto/archive/process-versions/pipe-reader-exec/README.md):
 
 > Analysis, 24-row CSV,
 > lesson.

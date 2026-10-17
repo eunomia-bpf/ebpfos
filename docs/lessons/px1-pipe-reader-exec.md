@@ -6,7 +6,7 @@ Successful replacement of a user program image can remove sibling execution whil
 
 On 2026-10-10 [d61eee6a](https://github.com/eunomia-bpf/ebpfos/commit/d61eee6a) published this native control with four-vCPU/512-MB KVM Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63, GCC/G++ 13.3.0 and QEMU 8.2.2. This lesson reads its evidence; it executes no new guest.
 
-The [sibling-exec prototype](../../experiments/proto/pipe-reader-exec/README.md)
+The [sibling-exec prototype](../../experiments/proto/archive/process-versions/pipe-reader-exec/README.md)
 ran 24 native KVM cases with ring/linear objects and the reader descriptor's
 close-on-exec flag set or cleared. Every original interruptible read unwound
 with internal `-ERESTARTSYS`; its thread disappeared and no completion was
@@ -14,7 +14,7 @@ reported. All twelve surviving descriptors retained their original object
 layout and read method, and the new program image read 32 checked bytes through
 each. The twelve flagged descriptors were closed and returned `EBADF`.
 
-The [analysis and 24-row CSV](../../experiments/proto/pipe-reader-exec/analysis.md) cite `results/px1-pipe-reader-exec-20261010a/`. Twelve surviving-file payloads match all 384 bytes. Flagged cases call no second read: their zero data/timing fields mean absent operations, not EOF or zero-cost reads. Module totals retain 36 entries, 24 interruptions, 12 successful reads/writes and 24 clean endpoint releases; repeated `run_*` columns are not summed. Trigger-to-image timing includes command delivery, cleanup/loading and client checks; tracing-clock diagnostics and outliers have no established causal relation.
+The [analysis and 24-row CSV](../../experiments/proto/archive/process-versions/pipe-reader-exec/analysis.md) cite `results/px1-pipe-reader-exec-20261010a/`. Twelve surviving-file payloads match all 384 bytes. Flagged cases call no second read: their zero data/timing fields mean absent operations, not EOF or zero-cost reads. Module totals retain 36 entries, 24 interruptions, 12 successful reads/writes and 24 clean endpoint releases; repeated `run_*` columns are not summed. Trigger-to-image timing includes command delivery, cleanup/loading and client checks; tracing-clock diagnostics and outliers have no established causal relation.
 
 ## Root cause
 
@@ -40,7 +40,7 @@ Parent dropped every reader alias before exec, held a writer for inspection,
 and observed clean wait state at each final reader release. All 24 allocations
 were eventually freed and the native module unloaded. An active-body counter
 set just before C return is a diagnostic, not a proof of stack quiescence.
-The [analysis and CSV](../../experiments/proto/pipe-reader-exec/analysis.md)
+The [analysis and CSV](../../experiments/proto/archive/process-versions/pipe-reader-exec/analysis.md)
 record timings, retained raw, the tracing-clock diagnostic and limitations.
 No eBPF or actual component replacement ran, and the bounded experiment does
 not establish global compiled-code retirement or failed-exec behavior.

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-mapping-move-rollback-20261010a`. Run date
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/mapping-move-rollback/README.md](../../../experiments/proto/mapping-move-rollback/README.md):
+From [experiments/proto/archive/process-versions/mapping-move-rollback/README.md](../../../experiments/proto/archive/process-versions/mapping-move-rollback/README.md):
 
 > Analysis, 32-row CSV,
 > lesson.

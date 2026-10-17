@@ -4,7 +4,7 @@ A one-shot registration's current delivered state is part of the effect being re
 
 ## What happened
 
-On 2026-10-10 [653d73b8](https://github.com/eunomia-bpf/ebpfos/commit/653d73b8), the native KVM [epoll-oneshot-state prototype](../../experiments/proto/epoll-oneshot-state/README.md)
+On 2026-10-10 [653d73b8](https://github.com/eunomia-bpf/ebpfos/commit/653d73b8), the native KVM [epoll-oneshot-state prototype](../../experiments/proto/archive/process-versions/epoll-oneshot-state/README.md)
 delivered one `EPOLLIN | EPOLLONESHOT` event while leaving its source unread.
 Both a timerfd and a pipe remained readable, but their untouched native
 reference watches stayed disabled. The 80 cases compared retention, DEL/ADD

@@ -64,7 +64,7 @@ No whole-image batch ran.
 
 ```sh
 python3 experiments/proto/rcu-function-switch/run.py --native \
-  --probe experiments/proto/futex-unmapped-waiter \
+  --probe experiments/proto/archive/process-versions/futex-unmapped-waiter \
   --out results/px1-futex-unmapped-waiter-REPEAT
 ```
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-robust-futex-list-order-20261010.
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/robust-futex-list-order/README.md](../../../experiments/proto/robust-futex-list-order/README.md):
+From [experiments/proto/archive/process-versions/robust-futex-list-order/README.md](../../../experiments/proto/archive/process-versions/robust-futex-list-order/README.md):
 
 > **Raw:** compressed console/build/version logs, commands and checked analysis.
 > All records parsed without repair; `omitted_index == count` means none.

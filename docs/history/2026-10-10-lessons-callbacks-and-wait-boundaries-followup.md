@@ -53,13 +53,13 @@ and measurement records:
   polling and sleeping-consumer histories in one file. Slot readiness, append
   progress and writer notification remain distinct; changing one predicate
   would change Linux's measured masks or continuations.
-  [Immediate assessment/CSV](../../experiments/proto/pipe-merge-poll-readiness/analysis.md),
-  [sleeping assessment/CSV](../../experiments/proto/pipe-poll-merge-wait/analysis.md).
+  [Immediate assessment/CSV](../../experiments/proto/archive/process-versions/pipe-merge-poll-readiness/analysis.md),
+  [sleeping assessment/CSV](../../experiments/proto/archive/process-versions/pipe-poll-merge-wait/analysis.md).
 - [User join and kernel exit](../lessons/px1-user-thread-join-kernel-exit.md)
   retains the separate completion and exit boundaries, with source ordering,
   sampled-field limitations and retirement trade-offs. Four post-join `on_cpu`
   samples are not instruction traces or proof that the returned poll runs.
-  [Assessment/CSV](../../experiments/proto/pipe-poll-merge-wait/analysis.md).
+  [Assessment/CSV](../../experiments/proto/archive/process-versions/pipe-poll-merge-wait/analysis.md).
 
 Producer additions to the existing [optimized-save history lesson](../lessons/xsaveopt-destination-depends-on-restore-history.md)
 already preserve header edits and partial-mask restores. Their whole primary

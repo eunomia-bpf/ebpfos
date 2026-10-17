@@ -9,7 +9,7 @@ mapping nor erases destination stores already made by the copy.
 
 On 2026-10-10, [commit `5ea07b22`](https://github.com/eunomia-bpf/ebpfos/commit/5ea07b229527656cd429c3a9b19430a0f4ab06a8)
 published the following later-fault control and retained its execution data.
-The [double-fault prototype](../../experiments/proto/mapping-copy-double-fault/README.md)
+The [double-fault prototype](../../experiments/proto/archive/process-versions/mapping-copy-double-fault/README.md)
 ran 56 real KVM cases. Page one's fault pinned the original file, dropped
 mmap's read lock and slept. Main removed that page and discarded page zero's
 translation. After the first callback returned VM_FAULT_RETRY, native copy
@@ -77,7 +77,7 @@ No compiler, runtime, verifier or retirement mechanism was added here.
 Native writer/module owners kept code and allocation resident. Recorded
 callback completion precedes fput/return and is not proof of machine-code
 quiescence. No component switch or retirement was performed. The
-[analysis and adjacent CSV](../../experiments/proto/mapping-copy-double-fault/analysis.md)
+[analysis and adjacent CSV](../../experiments/proto/archive/process-versions/mapping-copy-double-fault/analysis.md)
 cite `results/px1-mapping-copy-double-fault-20261010a/`; compressed raw is
 retained, including both exact serial insertions joined only in the
 extractor's parsing view. LS maintains the lesson index.

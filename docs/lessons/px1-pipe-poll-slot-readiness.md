@@ -13,7 +13,7 @@ analyses/CSVs identify native image #63 and complete histories, with no new
 execution by this lesson review.
 
 
-The [24-case native KVM prototype](../../experiments/proto/pipe-merge-poll-readiness/analysis.md)
+The [24-case native KVM prototype](../../experiments/proto/archive/process-versions/pipe-merge-poll-readiness/analysis.md)
 filled four slots after waking two older writers through a ring growth.
 A third writer remained asleep with its original exclusive entry/function.
 All 72 immediate polls of full rings returned zero ready descriptors, but
@@ -60,7 +60,7 @@ still has to check that compiled handling independently. The sleeping control
 now supplies the measured negative notification case that the immediate poll
 could not. Compare both with the free-slot positive and complete history before
 assigning a runtime optimization or latency benefit.
-[Sleeping-poll assessment](../../experiments/proto/pipe-poll-merge-wait/analysis.md).
+[Sleeping-poll assessment](../../experiments/proto/archive/process-versions/pipe-poll-merge-wait/analysis.md).
 
 ## Decision and rule location
 
@@ -73,7 +73,7 @@ this prototype selects no compiler rewrite or new admission gate.
 Compare actual poll masks with an attempted write on the same retained
 object. Observe a full-ring negative and a free-slot positive, original wait
 identity and every returned byte. Keep immediate readiness separate from
-registration lifetime and wake delivery. [Complete measurements](../../experiments/proto/pipe-merge-poll-readiness/measurements.csv).
+registration lifetime and wake delivery. [Complete measurements](../../experiments/proto/archive/process-versions/pipe-merge-poll-readiness/measurements.csv).
 
 ## Related lessons
 
@@ -83,7 +83,7 @@ registration lifetime and wake delivery. [Complete measurements](../../experimen
 
 ## A real poll wait persists across a fresh merge
 
-The [sleeping-poll follow-up](../../experiments/proto/pipe-poll-merge-wait/analysis.md)
+The [sleeping-poll follow-up](../../experiments/proto/archive/process-versions/pipe-poll-merge-wait/analysis.md)
 isolates one consumer without competing writers in 24 native KVM cases.
 Sixteen fresh 1/7-byte appends succeed while poll retains the original
 nonexclusive entry, callback and private `poll_wqueues` state, interruptible

@@ -65,8 +65,8 @@ Page retention, entered-call grace and future method holders are distinct.
 All code stays resident and edits have no concurrent pipe user; no compiled
 replacement, concurrent publication, unload, rollback or reclamation proof
 follows. Timing windows and watchdog/outliers establish no general pause
-bound. [Two-queue analysis/CSV](../../experiments/proto/tee-operations-rebind/analysis.md),
-[three-queue analysis/CSV](../../experiments/proto/tee-descendant-retirement/analysis.md).
+bound. [Two-queue analysis/CSV](../../experiments/proto/archive/process-versions/tee-operations-rebind/analysis.md),
+[three-queue analysis/CSV](../../experiments/proto/archive/process-versions/tee-descendant-retirement/analysis.md).
 
 The updated [used-function-value dependency lesson](../lessons/used-initializer-code-dependencies.md)
 retains the binding-metadata follow-up: actual eight-body inventories add

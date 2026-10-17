@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-mapping-running-work-20261010a`. Run date 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/mapping-running-work/README.md](../../../experiments/proto/mapping-running-work/README.md):
+From [experiments/proto/archive/process-versions/mapping-running-work/README.md](../../../experiments/proto/archive/process-versions/mapping-running-work/README.md):
 
 > Analysis, 32-row CSV,
 > lesson.

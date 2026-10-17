@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-mapping-copy-third-fault-20261010a.tar.gz`
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/mapping-copy-third-fault/README.md](../../../experiments/proto/mapping-copy-third-fault/README.md):
+From [experiments/proto/archive/process-versions/mapping-copy-third-fault/README.md](../../../experiments/proto/archive/process-versions/mapping-copy-third-fault/README.md):
 
 > Analysis, 56-row CSV,
 > lesson.

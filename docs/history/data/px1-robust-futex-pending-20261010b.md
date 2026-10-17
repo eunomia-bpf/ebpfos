@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-robust-futex-pending-20261010b`. Run date 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/robust-futex-pending/README.md](../../../experiments/proto/robust-futex-pending/README.md):
+From [experiments/proto/archive/process-versions/robust-futex-pending/README.md](../../../experiments/proto/archive/process-versions/robust-futex-pending/README.md):
 
 > **Evidence:** completed analysis/logs; failed analysis/logs/pre-fix source. Failed record 26 stack notice removed only from parsing view; completed run needs none. Raw/runner summaries unchanged, logs compressed. Image read in place; executable/initramfs removed; no batch.
 

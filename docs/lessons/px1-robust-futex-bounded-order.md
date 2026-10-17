@@ -6,7 +6,7 @@ A bounded Linux cleanup walk makes ordered membership part of observable state. 
 
 On 2026-10-10 [379ec0c4](https://github.com/eunomia-bpf/ebpfos/commit/379ec0c4) recorded the following original-Linux control, using GCC 13.3.0 C++17 and QEMU 8.2.2. The [full history report](../history/2026-10-10-proto-robust-futex-list-order-rounds.md) and prototype's linked data records preserve the results; this lane did not rerun it.
 
-The [native KVM prototype](../../experiments/proto/robust-futex-list-order/README.md)
+The [native KVM prototype](../../experiments/proto/archive/process-versions/robust-futex-list-order/README.md)
 completed 36 cases on Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63;
 [compressed raw output and checked analysis](../../results/px1-robust-futex-list-order-20261010a/)
 retain every case. A child registered 2,048 or 2,049 held robust nodes, then

@@ -4,7 +4,7 @@ A scalar read's retry can lead to one replacement fault, but a bulk copy can
 fault on several pages after it resumes. A fixture inherited a check that
 the replacement object's last fault carried TRIED. That field did not
 identify the callback the check meant to inspect, so a successful native
-copy was stopped by a fixture assertion. [Original and corrected attempts](../../experiments/proto/mapping-retry-copy/analysis.md).
+copy was stopped by a fixture assertion. [Original and corrected attempts](../../experiments/proto/archive/process-versions/mapping-retry-copy/analysis.md).
 
 ## What happened
 
@@ -25,7 +25,7 @@ The extract does not record every callback's flags/order or the first
 replacement's TRIED flag. This establishes the last-field assumption's
 failure without inventing attempt a's state.
 
-The [analysis](../../experiments/proto/mapping-retry-copy/analysis.md) cites
+The [analysis](../../experiments/proto/archive/process-versions/mapping-retry-copy/analysis.md) cites
 `results/px1-mapping-retry-copy-20261010a/` and
 `results/px1-mapping-retry-copy-20261010b/`, a one-row failed-attempt CSV and
 32-row measurements CSV. Native Linux #63, GCC 13.3.0/ld 2.42 and QEMU 8.2.2
@@ -38,7 +38,7 @@ earlier event. The new operation can perform more faults than the old scalar
 fixture, so the field's observation scope changed. The original failed
 attempt does not prove a native semantic failure or an exact flag value;
 the completed control independently demonstrates why last is not first.
-[Fixture correction and retained limits](../../experiments/proto/mapping-retry-copy/analysis.md).
+[Fixture correction and retained limits](../../experiments/proto/archive/process-versions/mapping-retry-copy/analysis.md).
 
 ## Options and trade-offs
 
@@ -55,7 +55,7 @@ fixture waits and instrumentation supply no runtime-speed comparison.
 ## Decision and rule location
 
 The corrected client drops only the invalid last-fault condition. The
-published [analysis and extracts](../../experiments/proto/mapping-retry-copy/analysis.md)
+published [analysis and extracts](../../experiments/proto/archive/process-versions/mapping-retry-copy/analysis.md)
 retain both attempts; [AGENTS.md Execution evidence](../../AGENTS.md) owns
 honest unknowns and native-versus-BPF scope. No product rule follows.
 

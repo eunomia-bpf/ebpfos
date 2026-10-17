@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-pipe-signal-restart-20261010a`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/pipe-signal-restart/README.md](../../../experiments/proto/pipe-signal-restart/README.md):
+From [experiments/proto/archive/process-versions/pipe-signal-restart/README.md](../../../experiments/proto/archive/process-versions/pipe-signal-restart/README.md):
 
 > Analysis, 24-row CSV,
 > lesson.

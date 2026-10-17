@@ -6,7 +6,7 @@ Replacing a descriptor-table slot is not cancellation or a lifetime join for a c
 
 On 2026-10-10 [fea1381a](https://github.com/eunomia-bpf/ebpfos/commit/fea1381a) published this native control with GCC/G++ 13.3.0, QEMU 8.2.2 and four-vCPU/512-MB KVM Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63. This lesson reviews its retained evidence, with no new guest execution or compiled eBPF admission.
 
-[This native KVM prototype](../../experiments/proto/pipe-inflight-fd-rebind/README.md)
+[This native KVM prototype](../../experiments/proto/archive/process-versions/pipe-inflight-fd-rebind/README.md)
 used reader/controller threads sharing one fd table. With a read asleep on a
 ring or linear object, the controller replaced its numeric fd using dup2 from
 the opposite object's reader, without a signal. All 24 cases passed. Every first
@@ -41,8 +41,8 @@ actual code replacement, BTF migration or full pipe/exit contract was tested.
 A TSC diagnostic split one row; extraction joins its recorded fragments while
 preserving unchanged compressed raw and all timing outliers.
 
-[Analysis and retained raw path](../../experiments/proto/pipe-inflight-fd-rebind/analysis.md)
-and [24-row CSV](../../experiments/proto/pipe-inflight-fd-rebind/measurements.csv)
+[Analysis and retained raw path](../../experiments/proto/archive/process-versions/pipe-inflight-fd-rebind/analysis.md)
+and [24-row CSV](../../experiments/proto/archive/process-versions/pipe-inflight-fd-rebind/measurements.csv)
 provide the evidence, with raw `results/px1-pipe-inflight-fd-rebind-20261010a/`. The old writer retains allocation lifetime after reader-file release, and no old pointer is used after its close. Measured intervals include clock/syscall/scheduling effects, not a component-switch latency bound.
 
 ## Options and trade-offs

@@ -26,7 +26,7 @@ published the two runs below. The data correction was published in
 then [b215bde3](https://github.com/eunomia-bpf/ebpfos/commit/b215bde3d912deefd2dbde7dc4c494b4244b58ee)
 consolidated the duplicate lesson into this file.
 
-The first [occupied-pipe shrink run](../../experiments/proto/pipe-ring-shrink-rejection/analysis.md)
+The first [occupied-pipe shrink run](../../experiments/proto/archive/process-versions/pipe-ring-shrink-rejection/analysis.md)
 completed all 48 native KVM behavior checks, but each case emitted two
 `seed_bytes` fields. The first described one queued file buffer's input
 length (1, 7 or 4,096); the second described the warm seed snapshot's total
@@ -65,14 +65,14 @@ change neither Linux behavior nor verifier semantics. The executed native
 controls establish no compiled migration or switching result.
 
 [AGENTS.md](../../AGENTS.md) owns honest failures and execution evidence;
-the [prototype analysis and CSV](../../experiments/proto/pipe-ring-shrink-rejection/analysis.md)
+the [prototype analysis and CSV](../../experiments/proto/archive/process-versions/pipe-ring-shrink-rejection/analysis.md)
 retain the 96 cases, exact label normalization and original failure separately.
 
 The data-lane reader encountered the overwrite in its first published named extract of the original run: its dictionary retained warmed snapshot bytes but omitted a separate input-length column. Generic log extracts and compressed raw retained both original occurrences. The [corrected cases](../history/data/px1-pipe-ring-shrink-rejection-20261010a.cases.csv) name the first value `input_bytes_per_buffer` and retain `seed_bytes` for the warmed snapshot, while the producer's extractor uses `queued_chunk_bytes`. The [field schema](../history/data/px1-pipe-ring-shrink-rejection-20261010a.field-schema.csv) preserves both occurrences and meanings from the original writer. Independent queued-byte/warmed-page relationships confirm the recovered labels; no guest or numeric observation was changed. A unique final CSV header alone cannot detect input values already overwritten. [Original-run analysis](../history/data/px1-pipe-ring-shrink-rejection-20261010a.md), [related duplicated inferred headers](headerless-result-tables.md).
 
 ## Options and trade-offs
 
-These reporting choices are inferred from the [repair](../../experiments/proto/pipe-ring-shrink-rejection/analysis.md).
+These reporting choices are inferred from the [repair](../../experiments/proto/archive/process-versions/pipe-ring-shrink-rejection/analysis.md).
 Last-value dictionary parsing is cheap and loses an input dimension. Refusing
 duplicates detects the observed bug but leaves extraction incomplete. Keeping
 ordered occurrences until the actual source schema assigns names costs small
@@ -86,7 +86,7 @@ retaining the stated test inputs and real failure rather than inventing data.
 
 ## Decision and rule location
 
-The [producer extractor](../../experiments/proto/pipe-ring-shrink-rejection/extract.py)
+The [producer extractor](../../experiments/proto/archive/process-versions/pipe-ring-shrink-rejection/extract.py)
 and adjacent CSV retain literal first-label normalization and the failed
 diagnostic; the data assessment and field-schema CSV retain its own names.
 [AGENTS.md Execution evidence](../../AGENTS.md) owns honest evidence and
@@ -123,7 +123,7 @@ retained `a_third_faults` twice per third-fault row: first the page-two count
 before writing CSV. The repair preserves both by source-schema position,
 renames the first `a_page_two_faults` and checks unique CSV names. The client
 label was corrected after the run; executed behavior and values were unchanged.
-[Analysis and 56-row CSV](../../experiments/proto/mapping-copy-third-fault/analysis.md)
+[Analysis and 56-row CSV](../../experiments/proto/archive/process-versions/mapping-copy-third-fault/analysis.md)
 cite compressed `results/px1-mapping-copy-third-fault-20261010a/`; there was
 no guest rerun or replacement value.
 
@@ -131,7 +131,7 @@ no guest rerun or replacement value.
 
 Two source counters shared one textual label. An ordinary key/value dictionary
 would lose the earlier counter; the actual producer/schema identifies both
-positions. [Reporting repair](../../experiments/proto/mapping-copy-third-fault/extract.py).
+positions. [Reporting repair](../../experiments/proto/archive/process-versions/mapping-copy-third-fault/extract.py).
 
 #### Options and trade-offs
 
@@ -163,7 +163,7 @@ raw labels and distinguish post-run reporting fixes from executed code.
 
 ## Fresh-write request versus fresh snapshot recurrence
 
-The [fresh pipe writer prototype](../../experiments/proto/pipe-fresh-writer-merge/analysis.md)
+The [fresh pipe writer prototype](../../experiments/proto/archive/process-versions/pipe-fresh-writer-merge/analysis.md)
 repeated the flat-name collision: the first `fresh_bytes` described the
 1/7-byte request, while the later `fresh_bytes` described queued bytes in
 the fresh snapshot. Guest a passed all 24 native cases, but its first host

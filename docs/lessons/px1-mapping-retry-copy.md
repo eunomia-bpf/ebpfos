@@ -10,8 +10,8 @@ source behavior rather than assume a single snapshot or untouched prefix.
 
 On 2026-10-10, [12a66eef](https://github.com/eunomia-bpf/ebpfos/commit/12a66eef)
 published the following native control.
-Learned in PX1's [mapping-retry-copy prototype](../../experiments/proto/mapping-retry-copy/README.md).
-Its [analysis](../../experiments/proto/mapping-retry-copy/analysis.md) cites
+Learned in PX1's [mapping-retry-copy prototype](../../experiments/proto/archive/process-versions/mapping-retry-copy/README.md).
+Its [analysis](../../experiments/proto/archive/process-versions/mapping-retry-copy/analysis.md) cites
 both KVM raw paths and accompanies a 32-row byte/count/timing CSV and a
 one-row failed-attempt CSV. This is native Linux behavior, not a product fix.
 
@@ -44,7 +44,7 @@ bytes. Module totals appear on every CSV row and must not be summed.
 The long 106.614360-ms UNMAP ioctl includes waiting for callback entry;
 its actual unmap body is 4.73–41.84 microseconds. Intentional 10/40-ms holds,
 instrumentation and scheduling make these observations unsuitable as copy
-costs or migration-pause bounds. [Identities, timings and scope](../../experiments/proto/mapping-retry-copy/analysis.md).
+costs or migration-pause bounds. [Identities, timings and scope](../../experiments/proto/archive/process-versions/mapping-retry-copy/analysis.md).
 
 ## Root cause
 

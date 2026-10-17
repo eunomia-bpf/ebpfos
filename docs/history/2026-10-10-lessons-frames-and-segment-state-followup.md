@@ -47,7 +47,7 @@ separates full-buffer moves without reference callbacks from splits that leave
 two stored bindings. Source-only handling and grace leave future destination
 calls to old methods. All code remains resident and edits are sequential;
 these 72 native cases do not implement concurrent compiled retirement.
-The [analysis and 77-row CSV](../../experiments/proto/splice-operations-transfer/analysis.md)
+The [analysis and 77-row CSV](../../experiments/proto/archive/process-versions/splice-operations-transfer/analysis.md)
 also retain the initial client build failure with no guest and one exact
 console insertion. The existing [build-warning lesson](../lessons/kbuild-misleading-switch-break.md)
 already owns that recurrence; it gets no duplicate file.

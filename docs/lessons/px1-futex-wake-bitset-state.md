@@ -6,7 +6,7 @@ while dropping the captured futex bitset changed selective wake behavior.
 
 ## What happened
 
-The native KVM [selective-wake prototype](../../experiments/proto/futex-requeue-bitset/README.md)
+The native KVM [selective-wake prototype](../../experiments/proto/archive/process-versions/futex-requeue-bitset/README.md)
 on 2026-10-10 ran 32 cases on Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63.
 [ea2e11bf](https://github.com/eunomia-bpf/ebpfos/commit/ea2e11bf)
 records native C++17/GCC 13.3.0, four-vCPU KVM and QEMU 8.2.2.

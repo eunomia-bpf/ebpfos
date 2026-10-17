@@ -7,7 +7,7 @@ from bytes and current file flags can therefore change later writes and reads.
 ## What happened
 
 On 2026-10-10 [79b470da1](https://github.com/eunomia-bpf/ebpfos/commit/79b470da1840baccc997412ba9b0495bf22a6102)
-published the [native KVM prototype](../../experiments/proto/packet-mode-existing-buffer/README.md), which
+published the [native KVM prototype](../../experiments/proto/archive/process-versions/packet-mode-existing-buffer/README.md), which
 changed the writer's `O_DIRECT` flag between two actual pipe writes. In all
 16 ordinary-to-packet cases whose old buffer had room, the target write
 merged into that ordinary buffer. Eight full-page controls forced allocation
@@ -36,7 +36,7 @@ their lifetime across replacement. Those migration choices are inferred, not
 tested replacements. No BPF program loaded here, so stock memory and lifetime
 checks remain separate obligations. Native flag updates measured 290–740 ns;
 target writes include copying, allocation and scheduling, including a 29,420 ns
-outlier. Neither establishes migration cost. [Native analysis and CSV](../../experiments/proto/packet-mode-existing-buffer/analysis.md).
+outlier. Neither establishes migration cost. [Native analysis and CSV](../../experiments/proto/archive/process-versions/packet-mode-existing-buffer/analysis.md).
 
 ## Decision and rule location
 
@@ -45,7 +45,7 @@ and reads. A migration or wait restart that preserves only current file flags
 and bytes can change Linux behavior. Those old decisions must survive along
 with retained data; the current mode is insufficient to classify the queue.
 
-The [analysis and adjacent CSV](../../experiments/proto/packet-mode-existing-buffer/analysis.md)
+The [analysis and adjacent CSV](../../experiments/proto/archive/process-versions/packet-mode-existing-buffer/analysis.md)
 cover `results/px1-packet-mode-existing-buffer-20261010a/`, with 28,995 bytes of
 key data and retained compressed raw. Every target byte was retained, while
 short reads discarded 32,808 bytes from old packet seeds. This bounded native
@@ -56,14 +56,14 @@ switch timings.
 [Design Components and Execution](../design.md) own data fields, live state and
 continuations; the compiled implementation must preserve the actual Linux
 queue decisions. This prototype adds no product migration rule or verifier
-exception. [Source and observed histories](../../experiments/proto/packet-mode-existing-buffer/analysis.md).
+exception. [Source and observed histories](../../experiments/proto/archive/process-versions/packet-mode-existing-buffer/analysis.md).
 
 ## Notice it early
 
 Test mode changes with both spare-capacity and full-page ordinary buffers and
 with old packet buffers. Compare returned bytes, removed bytes, remaining
 flags and EOF separately; short packet reads discard bytes they do not return.
-[All 96 cases](../../experiments/proto/packet-mode-existing-buffer/measurements.csv).
+[All 96 cases](../../experiments/proto/archive/process-versions/packet-mode-existing-buffer/measurements.csv).
 
 ## Related lessons
 

@@ -4,13 +4,13 @@ Removing the last external descriptor does not necessarily schedule collection
 of socket files retained by their own queued ownership cycle. A retirement
 protocol that waits for reference counts alone can keep unreachable effects
 alive; declaring them released at last close can retire code too early.
-[Native collection analysis](../../experiments/proto/scm-rights-cycle-collection/analysis.md).
+[Native collection analysis](../../experiments/proto/archive/process-versions/scm-rights-cycle-collection/analysis.md).
 
 ## What happened
 
 On 2026-10-10 [d5b5908c](https://github.com/eunomia-bpf/ebpfos/commit/d5b5908c4ac0d95d4b61ed3ddfb29468f91f25e2)
-published the [cycle-collection prototype](../../experiments/proto/scm-rights-cycle-collection/README.md)
-and [32-case CSV](../../experiments/proto/scm-rights-cycle-collection/measurements.csv)
+published the [cycle-collection prototype](../../experiments/proto/archive/process-versions/scm-rights-cycle-collection/README.md)
+and [32-case CSV](../../experiments/proto/archive/process-versions/scm-rights-cycle-collection/measurements.csv)
 ran in real KVM Linux. Two Unix datagram receivers each queued the other
 receiver and one reader file. A native return probe observed the collector.
 
@@ -29,8 +29,8 @@ from the body sum. Instrumented elapsed time includes preemption/scheduling,
 and request-to-release observation includes the trigger and polling. Raw
 `results/px1-scm-rights-cycle-collection-20261010b/` retains compressed bytes.
 The preceding run a is only a failed host build (`-Werror=unused-function`),
-with its own [diagnostic CSV](../../experiments/proto/scm-rights-cycle-collection/build-diagnostic.csv).
-No execution is attributed to that attempt. [Full analysis](../../experiments/proto/scm-rights-cycle-collection/analysis.md).
+with its own [diagnostic CSV](../../experiments/proto/archive/process-versions/scm-rights-cycle-collection/build-diagnostic.csv).
+No execution is attributed to that attempt. [Full analysis](../../experiments/proto/archive/process-versions/scm-rights-cycle-collection/analysis.md).
 
 ## Root cause
 
@@ -50,14 +50,14 @@ not instrument the delayed-release worker or assign each timing gap a cause.
 This instrumented native diagnostic executes no eBPF or replacement. Writers
 and control also retain native code. The quiet observation establishes a
 bounded delay, not a permanent leak or an uninstrumented timing guarantee.
-[Analysis, failed-build diagnostic and retained raw paths](../../experiments/proto/scm-rights-cycle-collection/analysis.md).
+[Analysis, failed-build diagnostic and retained raw paths](../../experiments/proto/archive/process-versions/scm-rights-cycle-collection/analysis.md).
 
 Inference: external reachability, collector scheduling, cycle breaking and
 final file release were collapsed into one retirement event. The source
 paths and measured quiet controls distinguish them; the experiment does not
 identify every scheduling trigger or attribute individual delays to deferred
 `fput`. Reader presence observes endpoint release while companion writers
-still retain the allocation. [Source/measurement boundaries](../../experiments/proto/scm-rights-cycle-collection/analysis.md).
+still retain the allocation. [Source/measurement boundaries](../../experiments/proto/archive/process-versions/scm-rights-cycle-collection/analysis.md).
 
 ## Options and trade-offs
 
@@ -71,7 +71,7 @@ concurrency and stock-verifier argument; this bounded control does not justify
 it. Waiting forever avoids early retirement but leaks retained code/state.
 The native probe adds timing cost and is diagnostic instrumentation, not a
 runtime native dependency. No stock admission, ledger overhead or general
-collection latency was measured. [Native scope](../../experiments/proto/scm-rights-cycle-collection/README.md).
+collection latency was measured. [Native scope](../../experiments/proto/archive/process-versions/scm-rights-cycle-collection/README.md).
 
 ## Decision and rule location
 
@@ -81,7 +81,7 @@ completion; [the effect-ledger catalog](../idioms/effect-ledger-catalog.md) and
 obligations. This prototype adds a scheduling witness, not a new collector
 policy or admission rule. A collector return counter alone is not proof that
 all native frames have left; unload tears down the probe instances separately.
-[Analysis](../../experiments/proto/scm-rights-cycle-collection/analysis.md).
+[Analysis](../../experiments/proto/archive/process-versions/scm-rights-cycle-collection/analysis.md).
 
 ## Notice it early
 
@@ -89,7 +89,7 @@ Construct a rooted socket cycle, collect while one external root survives,
 then distinguish quiet last-close observation from an explicit ordinary
 collection trigger. Observe reader release separately from collector returns
 and body timing. Keep bounded holds, instrumentation and omitted operations
-explicit. [Thirty-two observed cases](../../experiments/proto/scm-rights-cycle-collection/measurements.csv).
+explicit. [Thirty-two observed cases](../../experiments/proto/archive/process-versions/scm-rights-cycle-collection/measurements.csv).
 
 ## Related lessons
 

@@ -69,7 +69,7 @@ removed. No whole-image batch ran.
 
 ```sh
 python3 experiments/proto/rcu-function-switch/run.py --native \
-  --probe experiments/proto/futex-requeue-bitset \
+  --probe experiments/proto/archive/process-versions/futex-requeue-bitset \
   --out results/px1-futex-requeue-bitset-REPEAT
 ```
 

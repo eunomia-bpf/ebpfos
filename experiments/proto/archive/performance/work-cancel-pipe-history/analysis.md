@@ -128,7 +128,7 @@ analysis and its adjacent extract are published before any raw deletion.
 The [native workqueue implementation](../../../../../kernel/kernel/workqueue.c)
 separates grabbing/removing pending work from joining an execution. Its
 documented Boolean describes pending work, not all past invocations or pipe
-history. This extends [pending/running cancellation](../../../mapping-running-work/README.md)
+history. This extends [pending/running cancellation](../../process-versions/mapping-running-work/README.md)
 and [completion-triggered duplicate output](../../../completion-retry-pipe-effect/README.md)
 by exercising actual cancellation after an OS effect and after a prior fully
 joined invocation. The fixture's intentionally chosen retry rule is not Linux

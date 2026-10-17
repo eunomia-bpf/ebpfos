@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-futex-unmap-restart-20261010.tar.
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/futex-unmap-restart/README.md](../../../experiments/proto/futex-unmap-restart/README.md):
+From [experiments/proto/archive/process-versions/futex-unmap-restart/README.md](../../../experiments/proto/archive/process-versions/futex-unmap-restart/README.md):
 
 > **Next question:** does requeue preserve a waiter's bitset for selective wakes,
 > including when its queue migration is rolled back?

@@ -7,7 +7,7 @@ loses both future source mutations and the references relevant to retirement.
 ## What happened
 
 On 2026-10-10 [9f1b1717c](https://github.com/eunomia-bpf/ebpfos/commit/9f1b1717c70fb03f3b72693a472b543a92b9b8c7)
-published the [native KVM prototype](../../experiments/proto/spliced-pipe-page-ownership/README.md), which
+published the [native KVM prototype](../../experiments/proto/archive/process-versions/spliced-pipe-page-ownership/README.md), which
 compared ordinary writes with file-to-pipe `splice`. All 48 spliced seeds
 retained the actual source page and never merged with a later ordinary write,
 even for a one-byte seed. Copy controls used independent pages and merged in
@@ -28,7 +28,7 @@ close; they did not extend the measured lifetime.
 
 GCC/G++ 13.3.0 native code ran in four-vCPU/512-MiB KVM on Linux
 7.1.8-b809cfaaf37b-dirty #63 with QEMU 8.2.2 and GNU ld 2.42.
-No BPF compiler, verifier or JIT ran. [Actual setup and scope](../../experiments/proto/spliced-pipe-page-ownership/analysis.md).
+No BPF compiler, verifier or JIT ran. [Actual setup and scope](../../experiments/proto/archive/process-versions/spliced-pipe-page-ownership/analysis.md).
 
 ## Root cause
 
@@ -38,7 +38,7 @@ The held queue reference survives removal of the source cache mapping.
 Copy controls instead retain independent anonymous pages. These are observed
 state differences supported by the source walkthrough, not a general
 reference-count or eventual-reclamation proof.
-[Source paths and measurements](../../experiments/proto/spliced-pipe-page-ownership/analysis.md).
+[Source paths and measurements](../../experiments/proto/archive/process-versions/spliced-pipe-page-ownership/analysis.md).
 
 ## Options and trade-offs
 
@@ -52,7 +52,7 @@ The design's typed fields and effect ledger must describe live references;
 stock pointer checks and Linux reference discipline still apply to compiled
 code. Syscall timings include guest scheduling, and copy timings omit the
 source read: no fair full copy/splice comparison or replacement latency is
-measured. [Native timing and limits](../../experiments/proto/spliced-pipe-page-ownership/analysis.md).
+measured. [Native timing and limits](../../experiments/proto/archive/process-versions/spliced-pipe-page-ownership/analysis.md).
 
 ## Decision and rule location
 
@@ -64,7 +64,7 @@ closing the original file does not remove all objects that can still use
 those methods. This experiment retained native code and did not execute a
 migration or unload an old implementation.
 
-[Analysis and the adjacent 41,952-byte CSV](../../experiments/proto/spliced-pipe-page-ownership/analysis.md)
+[Analysis and the adjacent 41,952-byte CSV](../../experiments/proto/archive/process-versions/spliced-pipe-page-ownership/analysis.md)
 cover `results/px1-spliced-pipe-page-ownership-20261010a/`, with retained
 compressed raw. There are 96 cases, 480 actual buffer snapshots, 131,712
 returned bytes and zero byte loss. These bounded native observations do not
@@ -80,7 +80,7 @@ Compare the actual queued page with the source page before dropping diagnostic
 references. Mutate the source, close its last descriptor, then inspect queued
 methods and read every byte. Include copied and full-page controls; a valid
 final byte count cannot establish page independence or code quiescence.
-[All cases and snapshots](../../experiments/proto/spliced-pipe-page-ownership/measurements.csv).
+[All cases and snapshots](../../experiments/proto/archive/process-versions/spliced-pipe-page-ownership/measurements.csv).
 
 ## Related lessons
 

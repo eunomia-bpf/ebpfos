@@ -4,7 +4,7 @@ A generic restart flag does not determine every Linux syscall's handled-signal b
 
 ## What happened
 
-In the 2026-10-10 [bf6c82f2 control](https://github.com/eunomia-bpf/ebpfos/commit/bf6c82f2), handled `SIGUSR1` with `SA_RESTART` returned `EINTR` in all 24 handled shared-futex cases. The eight without explicit retry finished at 80.30–80.46 ms and left no waiter. Explicit new-address/original-deadline retries continued to timeout near 200 ms, preserving those two fields but changing the handled-only API outcome. Evidence: [report](../../experiments/proto/futex-signal-restart/README.md), `results/px1-futex-signal-restart-20261010a/console.log.gz`, and its x86 signal-source analysis. All 64 reference/candidate children were reaped; this native process test admitted no eBPF function.
+In the 2026-10-10 [bf6c82f2 control](https://github.com/eunomia-bpf/ebpfos/commit/bf6c82f2), handled `SIGUSR1` with `SA_RESTART` returned `EINTR` in all 24 handled shared-futex cases. The eight without explicit retry finished at 80.30–80.46 ms and left no waiter. Explicit new-address/original-deadline retries continued to timeout near 200 ms, preserving those two fields but changing the handled-only API outcome. Evidence: [report](../../experiments/proto/archive/process-versions/futex-signal-restart/README.md), `results/px1-futex-signal-restart-20261010a/console.log.gz`, and its x86 signal-source analysis. All 64 reference/candidate children were reaped; this native process test admitted no eBPF function.
 
 ## Root cause
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-robust-futex-relocation-20261010a`. Run da
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/robust-futex-relocation/README.md](../../../experiments/proto/robust-futex-relocation/README.md):
+From [experiments/proto/archive/process-versions/robust-futex-relocation/README.md](../../../experiments/proto/archive/process-versions/robust-futex-relocation/README.md):
 
 > **Evidence:** logs, identity, commands, analysis. Stack-depth notice split record 25; analysis removes that exact notice only in parsing view, checks complete records; raw/partial summary unchanged. Existing image read in place; executable/initramfs removed. No whole-image batch.
 

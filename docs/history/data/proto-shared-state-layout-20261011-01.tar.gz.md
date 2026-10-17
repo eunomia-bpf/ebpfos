@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-shared-state-layout-20261011-01.tar.gz`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/shared-state-layout/README.md](../../../experiments/proto/shared-state-layout/README.md):
+From [experiments/proto/archive/process-versions/shared-state-layout/README.md](../../../experiments/proto/archive/process-versions/shared-state-layout/README.md):
 
 > Analysis, summary, cases,
 > stages, bindings, layouts,
@@ -23,7 +23,7 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `proto-shared-state-layout-20261011-01/publication-commit.log.gz`: [main 12fed2203] Measure state-layout mismatch behind a scalar replacement interface
-- `proto-shared-state-layout-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/shared-state-layout/summary.csv
+- `proto-shared-state-layout-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/archive/process-versions/shared-state-layout/summary.csv
 - `proto-shared-state-layout-20261011-01/compiled/3-5-verifier.log.gz`: processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
 - `proto-shared-state-layout-20261011-01/native/kernel.log.gz`: [    0.613102] x86/mm: Checked W+X mappings: passed, no W+X pages found.
 - `proto-shared-state-layout-20261011-01/native/kernel.log.gz`: [    0.622612] busybox (70) used greatest stack depth: 13848 bytes left

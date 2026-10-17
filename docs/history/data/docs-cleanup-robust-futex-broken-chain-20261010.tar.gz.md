@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-robust-futex-broken-chain-2026101
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/robust-futex-broken-chain/README.md](../../../experiments/proto/robust-futex-broken-chain/README.md):
+From [experiments/proto/archive/process-versions/robust-futex-broken-chain/README.md](../../../experiments/proto/archive/process-versions/robust-futex-broken-chain/README.md):
 
 > **Raw:** compressed console/build/version logs, commands and checked analysis.
 > Records parsed without repair; image read in place;

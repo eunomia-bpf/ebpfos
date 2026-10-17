@@ -7,8 +7,8 @@ insufficient to retire code that independently owned buffers can invoke later.
 ## What happened
 
 On 2026-10-10 [e54b658ef](https://github.com/eunomia-bpf/ebpfos/commit/e54b658ef)
-published this native control, its [analysis and CSV](../../experiments/proto/tee-pipe-buffer-lifetime/analysis.md).
-The [native KVM prototype](../../experiments/proto/tee-pipe-buffer-lifetime/README.md)
+published this native control, its [analysis and CSV](../../experiments/proto/archive/process-versions/tee-pipe-buffer-lifetime/analysis.md).
+The [native KVM prototype](../../experiments/proto/archive/process-versions/tee-pipe-buffer-lifetime/README.md)
 used actual `tee` to duplicate anonymous or file-backed pipe buffers, with
 independent writes as controls. All 48 duplicates shared the original page
 and operations table, and every `tee` added one page reference. Closing the
@@ -36,9 +36,9 @@ Linux's `link_pipe` takes another page reference through the source `get`
 method and copies the buffer, including its operations, to another queue.
 Closing the original owners does not consume that second buffer. RCU joins
 the covered earlier readers rather than reversing the independent ownership.
-[Source explanation and measured snapshots](../../experiments/proto/tee-pipe-buffer-lifetime/analysis.md).
+[Source explanation and measured snapshots](../../experiments/proto/archive/process-versions/tee-pipe-buffer-lifetime/analysis.md).
 
-[Analysis and its adjacent 59,278-byte CSV](../../experiments/proto/tee-pipe-buffer-lifetime/analysis.md)
+[Analysis and its adjacent 59,278-byte CSV](../../experiments/proto/archive/process-versions/tee-pipe-buffer-lifetime/analysis.md)
 cover `results/px1-tee-pipe-buffer-lifetime-20261010a/`, with compressed raw
 retained. There are 96 cases, 864 snapshots and 131,328 returned bytes. This
 bounded experiment kept all native code resident and did not retire code,
@@ -48,7 +48,7 @@ The carrier uses four-vCPU/512-MiB KVM with QEMU 8.2.2 and native Linux
 `b809cfaaf37b-dirty #63`, GCC/G++ 13.3.0 and GNU ld 2.42. The retained
 clocksource-watchdog/TSC messages and four exact serial insertions qualify
 its timing observations; all bytes are rejoined from retained fragments.
-No BPF compiler, verifier or JIT ran. [Execution and extraction scope](../../experiments/proto/tee-pipe-buffer-lifetime/analysis.md).
+No BPF compiler, verifier or JIT ran. [Execution and extraction scope](../../experiments/proto/archive/process-versions/tee-pipe-buffer-lifetime/analysis.md).
 
 ## Options and trade-offs
 
@@ -72,7 +72,7 @@ and locking discipline with a guessed count.
 
 ## Decision and rule location
 
-The [prototype](../../experiments/proto/tee-pipe-buffer-lifetime/README.md)
+The [prototype](../../experiments/proto/archive/process-versions/tee-pipe-buffer-lifetime/README.md)
 retains this concrete retirement obligation. No product switch, migration or
 code unloading was implemented. The [reference-baseline lesson](pipe-page-reference-count-includes-non-pipe-holders.md)
 owns the separate host oracle failure. Design Safety owns quiescence,
@@ -86,7 +86,7 @@ survivor after an actual grace period. Check page and stored methods
 separately, mutate shared file bytes, and consume to EOF; descriptors alone
 do not describe all queued ownership. Retain timing/context disturbances
 instead of using a grace-period sample as a general retirement bound.
-[Snapshots and returned bytes](../../experiments/proto/tee-pipe-buffer-lifetime/analysis.md).
+[Snapshots and returned bytes](../../experiments/proto/archive/process-versions/tee-pipe-buffer-lifetime/analysis.md).
 
 ## Related lessons
 

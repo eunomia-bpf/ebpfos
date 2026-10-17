@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-futex-address-reuse-20261010.tar.
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/futex-address-reuse/README.md](../../../experiments/proto/futex-address-reuse/README.md):
+From [experiments/proto/archive/process-versions/futex-address-reuse/README.md](../../../experiments/proto/archive/process-versions/futex-address-reuse/README.md):
 
 > Compressed raw: console/build/identity/commands/analysis. Records 15/16 parsing removes four exact printk notices, including TSC notices; raw unchanged. Initial field-count error corrected to explicit schema. Image read in place; temporary executable/initramfs removed; no full batch. Full report/reproduction/next question. Preservation audit.
 

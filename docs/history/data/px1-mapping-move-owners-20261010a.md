@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-mapping-move-owners-20261010a`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/mapping-move-owners/README.md](../../../experiments/proto/mapping-move-owners/README.md):
+From [experiments/proto/archive/process-versions/mapping-move-owners/README.md](../../../experiments/proto/archive/process-versions/mapping-move-owners/README.md):
 
 > Analysis, 32-row CSV,
 > lesson.

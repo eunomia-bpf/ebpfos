@@ -8,11 +8,11 @@ future old-code calls from a surviving second-generation duplicate.
 
 On 2026-10-10 [9c61e8a08](https://github.com/eunomia-bpf/ebpfos/commit/9c61e8a089aad039f6ba8a6842985a07a62c052f)
 published the three-queue native control. Its
-[analysis and CSV](../../experiments/proto/tee-descendant-retirement/analysis.md)
+[analysis and CSV](../../experiments/proto/archive/process-versions/tee-descendant-retirement/analysis.md)
 record native Linux build #63, GCC/G++ 13.3.0, GNU ld 2.42 and QEMU 8.2.2,
 four vCPUs/512 MiB, with no BPF admission or product change.
 
-The [native KVM prototype](../../experiments/proto/tee-descendant-retirement/README.md)
+The [native KVM prototype](../../experiments/proto/archive/process-versions/tee-descendant-retirement/README.md)
 used real `tee` calls from an original queue to a child, then from that child
 to a grandchild. Rebinding the original and child, draining their full
 contents and closing every predecessor descriptor still left the grandchild
@@ -38,7 +38,7 @@ present at creation, and later predecessor rebinding or removal does not
 change the stored target in that descendant. A grace period cannot discover
 and remove those future calls by itself.
 
-[Analysis and adjacent CSV](../../experiments/proto/tee-descendant-retirement/analysis.md)
+[Analysis and adjacent CSV](../../experiments/proto/archive/process-versions/tee-descendant-retirement/analysis.md)
 cover `results/px1-tee-descendant-retirement-20261010a/`, with 72 cases,
 888 control calls and retained compressed raw. This sequential fixture did
 not edit tables concurrently with pipe operations, and all code remained
@@ -66,7 +66,7 @@ untraced outliers establish no complete switching pause or optimal strategy.
 
 The obligation remains in [the design's effect ledger and safe retirement](../design.md):
 copies of copies must be accounted for before old code is retired. The
-[prototype](../../experiments/proto/tee-descendant-retirement/probe.c) observes
+[prototype](../../experiments/proto/archive/process-versions/tee-descendant-retirement/probe.c) observes
 resident wrappers under sequential queue edits; compiled replacement,
 concurrent publication, rollback and reclamation remain open.
 
@@ -76,7 +76,7 @@ Duplicate an already duplicated object, then close both predecessors before
 grace. Observe descendant descriptor presence, its page reference, stored
 version and actual confirm/release entries afterward. Separate completed
 predecessor calls from future descendant calls; retain both drain orders and
-before-copy/all-holder controls. [Complete source histories and counts](../../experiments/proto/tee-descendant-retirement/analysis.md).
+before-copy/all-holder controls. [Complete source histories and counts](../../experiments/proto/archive/process-versions/tee-descendant-retirement/analysis.md).
 
 ## Related lessons
 

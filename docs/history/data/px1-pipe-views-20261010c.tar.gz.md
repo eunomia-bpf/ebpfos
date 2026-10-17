@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-pipe-views-20261010c.tar.gz`. Run date 202
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/object-pipe-views/README.md](../../../experiments/proto/object-pipe-views/README.md):
+From [experiments/proto/archive/process-versions/object-pipe-views/README.md](../../../experiments/proto/archive/process-versions/object-pipe-views/README.md):
 
 > **Raw.** `results/px1-pipe-views-20261010c/`: compressed console/build logs,
 > commands and summary. `20261010b` preserves the initial module-reference

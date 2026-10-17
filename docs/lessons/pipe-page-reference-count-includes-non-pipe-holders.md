@@ -9,7 +9,7 @@ complete list of holders.
 
 On 2026-10-10 [e54b658ef](https://github.com/eunomia-bpf/ebpfos/commit/e54b658ef)
 published the native tee control and retained failed extraction. Its
-[analysis and CSV](../../experiments/proto/tee-pipe-buffer-lifetime/analysis.md)
+[analysis and CSV](../../experiments/proto/archive/process-versions/tee-pipe-buffer-lifetime/analysis.md)
 record all 96 guest cases passing before the host parser rejected row 48.
 All 48 file-backed seeds begin with three references, not the assumed two;
 tee raises the shared count to four. Original-pipe closure removes one
@@ -26,7 +26,7 @@ A completed `synchronize_rcu()` also leaves the queued pipe buffer's page and st
 ## Root cause
 
 The extractor assumed cache plus original pipe exhausted the reference
-population. The [native analysis](../../experiments/proto/tee-pipe-buffer-lifetime/analysis.md)
+population. The [native analysis](../../experiments/proto/archive/process-versions/tee-pipe-buffer-lifetime/analysis.md)
 identifies shmem cache insertion and deferred LRU batching as possible
 holders; the latter takes a folio reference until its batch is processed.
 This is a plausible explanation of the extra reference, not an observed
@@ -50,11 +50,11 @@ switching must account for independently owned operation-bearing objects,
 as required by [Design Object lifetime and Safety](../design.md). This
 parser repair changes no verifier semantics, Linux behavior or runtime
 performance. Native timing windows include scheduling and instrumentation
-and give no general lifetime bound. [Execution limits](../../experiments/proto/tee-pipe-buffer-lifetime/analysis.md).
+and give no general lifetime bound. [Execution limits](../../experiments/proto/archive/process-versions/tee-pipe-buffer-lifetime/analysis.md).
 
 ## Decision and rule location
 
-The [extractor](../../experiments/proto/tee-pipe-buffer-lifetime/extract.py)
+The [extractor](../../experiments/proto/archive/process-versions/tee-pipe-buffer-lifetime/extract.py)
 checks baseline changes and retains the initial failed source/traceback
 compressed under `results/px1-tee-pipe-buffer-lifetime-20261010a/`.
 The guest was not rerun. AGENTS.md owns honest execution reporting and
@@ -69,7 +69,7 @@ Record totals before and after each operation and retain unexpected totals
 before changing the oracle. Separate the passing guest from a failing host
 extractor. Label a candidate extra holder as inferred until directly traced;
 do not turn a final reference count into a complete ownership proof.
-[Failed check and observed transitions](../../experiments/proto/tee-pipe-buffer-lifetime/analysis.md).
+[Failed check and observed transitions](../../experiments/proto/archive/process-versions/tee-pipe-buffer-lifetime/analysis.md).
 
 ## Related lessons
 

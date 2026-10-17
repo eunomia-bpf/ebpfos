@@ -3,7 +3,7 @@
 Dropping the last explicit file reference does not establish that all future
 teardown methods have run. Ordinary user-task `fput` can defer final release
 until return processing, even after an entered fault callback ends.
-[Measured pending release](../../experiments/proto/mapping-copy-third-fault/analysis.md).
+[Measured pending release](../../experiments/proto/archive/process-versions/mapping-copy-third-fault/analysis.md).
 
 ## What happened
 
@@ -13,7 +13,7 @@ zero explicit pins and three completed fault callbacks, but its reader release
 still pending. The copy thread put its final pin before sleeping in a
 replacement fault. Original release ran 10.12–11.94 ms after the second
 callback endpoint, including the next deliberate wait, and before the ioctl
-returned. [Analysis and CSV](../../experiments/proto/mapping-copy-third-fault/analysis.md)
+returned. [Analysis and CSV](../../experiments/proto/archive/process-versions/mapping-copy-third-fault/analysis.md)
 cite compressed `results/px1-mapping-copy-third-fault-20261010a/`.
 
 ## Root cause

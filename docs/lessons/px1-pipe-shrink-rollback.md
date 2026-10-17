@@ -10,7 +10,7 @@ On 2026-10-10 [81edbafc](https://github.com/eunomia-bpf/ebpfos/commit/81edbafce6
 published the following native control on Linux 7.1.8-b809cfaaf37b-dirty #63,
 GCC/G++ 13.3.0/GNU ld 2.42 and four-vCPU/512-MiB QEMU 8.2.2 KVM.
 
-The [96-case native KVM prototype](../../experiments/proto/pipe-ring-shrink-rejection/README.md)
+The [96-case native KVM prototype](../../experiments/proto/archive/process-versions/pipe-ring-shrink-rejection/README.md)
 compared rejected one-slot shrinks with successful two-slot shrinks of an
 occupied four-slot pipe ring, including wrapped buffers and one/two separate
 cached anonymous pages. All 48 rejected calls returned `EBUSY` and retained
@@ -43,7 +43,7 @@ destructive copying would need a separately established inverse. This
 extends [separate pipe-cache ownership](px1-pipe-ring-resize-preserves-cache.md)
 and the existing [design rollback requirement](../design.md#safety).
 
-These migration choices are inferred from the [native result](../../experiments/proto/pipe-ring-shrink-rejection/analysis.md).
+These migration choices are inferred from the [native result](../../experiments/proto/archive/process-versions/pipe-ring-shrink-rejection/analysis.md).
 Counting only bytes is simpler and fails to describe two occupied one-byte
 buffers. Migrating the array alone omits parent caches and per-user charges.
 Retaining old state until publication plus undoing provisional accounting
@@ -56,7 +56,7 @@ causal failed/successful speed comparison.
 
 ## Decision and rule location
 
-[Analysis and adjacent CSV](../../experiments/proto/pipe-ring-shrink-rejection/analysis.md)
+[Analysis and adjacent CSV](../../experiments/proto/archive/process-versions/pipe-ring-shrink-rejection/analysis.md)
 cover both raw directories and the first output-field collision, which was
 repaired and rerun. Corrected native rejected shrinks took 970–2,540 ns and
 successful shrinks 1,640–2,770 ns; guest clock notices and scheduling preclude
@@ -64,7 +64,7 @@ a latency guarantee. This is sequential native Linux with resident methods,
 not BTF migration, partial-copy failure, eBPF replacement or code retirement.
 
 The native [pipe source](../../kernel/fs/pipe.c) owns its slot check and
-accounting reversal; the [observer](../../experiments/proto/pipe-ring-shrink-rejection/probe.c)
+accounting reversal; the [observer](../../experiments/proto/archive/process-versions/pipe-ring-shrink-rejection/probe.c)
 records before/after state without adding page references or changing fields.
 [Design P4/P5 and switching](../design.md) owns eventual compiled migration
 and rollback. The fixture's resident methods are no retirement proof.

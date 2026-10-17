@@ -60,10 +60,10 @@ exception scope and unmeasured ordering remain explicit in their files.
 Completed [moved-page append](../lessons/px1-moved-pipe-page-append.md)
 and [empty-pipe page cache](../lessons/px1-empty-pipe-page-cache.md) files
 distinguish page references, buffer byte ranges, merge permission and cached
-ownership. The [append analysis](../../experiments/proto/splice-moved-page-append/analysis.md)
+ownership. The [append analysis](../../experiments/proto/archive/process-versions/splice-moved-page-append/analysis.md)
 retains 48 native cases, 98,688 compared bytes and 96 EOF checks. Shared pages
 can remain appendable after whole-buffer moves while aliases keep separate
-lengths. The [cache analysis](../../experiments/proto/pipe-empty-page-cache/analysis.md)
+lengths. The [cache analysis](../../experiments/proto/archive/process-versions/pipe-empty-page-cache/analysis.md)
 retains 72 native cases, 369,360 compared bytes and 144 EOF checks. Final
 consumers cache pages across grace, and rewrites reuse them with new metadata.
 Neither sequential resident-code experiment implements concurrent compiled

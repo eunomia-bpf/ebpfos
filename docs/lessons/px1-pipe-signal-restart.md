@@ -4,7 +4,7 @@ Signal interruption can end an entered wait and either expose EINTR or cause a f
 
 ## What happened
 
-On 2026-10-10 [32a674d6](https://github.com/eunomia-bpf/ebpfos/commit/32a674d6), [the native KVM prototype](../../experiments/proto/pipe-signal-restart/README.md)
+On 2026-10-10 [32a674d6](https://github.com/eunomia-bpf/ebpfos/commit/32a674d6), [the native KVM prototype](../../experiments/proto/archive/process-versions/pipe-signal-restart/README.md)
 interrupted inherited ring/linear readers after their creator changed its
 creation selector. In all 24 cases the old wait returned kernel `-ERESTARTSYS`.
 Without `SA_RESTART`, all 12 reads exposed EINTR and left no registered waiter
@@ -14,7 +14,7 @@ Both outcomes retained the inherited object's original file operations, layout
 and wait queue, delivered matching payloads and then EOF. All 48 objects were
 freed and native module unload succeeded.
 
-The [analysis](../../experiments/proto/pipe-signal-restart/analysis.md) and [24-row CSV](../../experiments/proto/pipe-signal-restart/measurements.csv) identify four-vCPU/512-MB KVM Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63, GCC/G++ 13.3.0 and QEMU 8.2.2. Raw: `results/px1-pipe-signal-restart-20261010a/`. Repeated module totals are not per-case counts; a zero userspace-EINTR time in restarted cases means no such observation, not zero-time interruption.
+The [analysis](../../experiments/proto/archive/process-versions/pipe-signal-restart/analysis.md) and [24-row CSV](../../experiments/proto/archive/process-versions/pipe-signal-restart/measurements.csv) identify four-vCPU/512-MB KVM Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63, GCC/G++ 13.3.0 and QEMU 8.2.2. Raw: `results/px1-pipe-signal-restart-20261010a/`. Repeated module totals are not per-case counts; a zero userspace-EINTR time in restarted cases means no such observation, not zero-time interruption.
 
 ## Root cause
 
@@ -49,8 +49,8 @@ and no actual code replacement, compiled eBPF or migration was tested. The
 bounded device does not establish the entire Linux restart contract. Timing
 outliers and unchanged compressed output remain available.
 
-[Analysis and retained raw path](../../experiments/proto/pipe-signal-restart/analysis.md)
-and [24-row CSV](../../experiments/proto/pipe-signal-restart/measurements.csv)
+[Analysis and retained raw path](../../experiments/proto/archive/process-versions/pipe-signal-restart/analysis.md)
+and [24-row CSV](../../experiments/proto/archive/process-versions/pipe-signal-restart/measurements.csv)
 provide the evidence. Lane LS maintains the lesson index.
 
 ## Related lessons

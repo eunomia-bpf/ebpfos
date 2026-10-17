@@ -6,7 +6,7 @@ deadline alone does not preserve the call's observable outcome.
 
 ## What happened
 
-The native KVM [unmap/restart prototype](../../experiments/proto/futex-unmap-restart/README.md)
+The native KVM [unmap/restart prototype](../../experiments/proto/archive/process-versions/futex-unmap-restart/README.md)
 on 2026-10-10 ran 30 candidate/reference cases.
 [8ac0566a](https://github.com/eunomia-bpf/ebpfos/commit/8ac0566a)
 records native C++17/GCC 13.3.0 and four-vCPU KVM with Linux

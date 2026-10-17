@@ -9,7 +9,7 @@ describe the continuation's mixture of earlier stores and later observations.
 On 2026-10-10, [93e53da8](https://github.com/eunomia-bpf/ebpfos/commit/93e53da8)
 published this native experiment and its retained snapshots and CSV.
 
-The [prefix-mutation prototype](../../experiments/proto/mapping-copy-prefix-mutation/README.md)
+The [prefix-mutation prototype](../../experiments/proto/archive/process-versions/mapping-copy-prefix-mutation/README.md)
 ran 64 real KVM cases after the retained-prefix control. The page-one fault
 pinned its original file, dropped mmap's read lock and slept. Main removed
 that page, recorded the blocked destination, then changed every earlier
@@ -50,7 +50,7 @@ final cleanup released them. All 64 objects, 192 pages, 192 VMA opens/closes
 and 64 explicit pins balanced. Native writers independently kept code/data
 available; no component version or code retirement was tested.
 
-[Analysis and adjacent 64-row CSV](../../experiments/proto/mapping-copy-prefix-mutation/analysis.md)
+[Analysis and adjacent 64-row CSV](../../experiments/proto/archive/process-versions/mapping-copy-prefix-mutation/analysis.md)
 cite `results/px1-mapping-copy-prefix-mutation-20261010a/`. Compressed raw is
 retained, including the two exact serial interruptions repaired only in the
 extractor's parsing view. LS maintains the lesson index.
@@ -70,7 +70,7 @@ extractor's parsing view. LS maintains the lesson index.
   behavior. It fits [P4/P5/P6](../design.md) only where Linux's source contract
   already permits that observation, not as a generic fault workaround.
 
-The [analysis](../../experiments/proto/mapping-copy-prefix-mutation/analysis.md)
+The [analysis](../../experiments/proto/archive/process-versions/mapping-copy-prefix-mutation/analysis.md)
 records native Linux #63, GCC 13.3.0 and QEMU 8.2.2 with ERMS/FSRM absent.
 Its 80–300 ns source-update intervals include instrumentation; full unmap and
 copy calls include waits. They establish no performance advantage for a
@@ -80,7 +80,7 @@ by source and host disassembly, without a guest instruction trace.
 ## Decision and rule location
 
 Preserve earlier stores, later reads, copy padding and actual owners separately.
-[The prototype analysis](../../experiments/proto/mapping-copy-prefix-mutation/analysis.md)
+[The prototype analysis](../../experiments/proto/archive/process-versions/mapping-copy-prefix-mutation/analysis.md)
 owns this bounded native result; [design P4/P5/P6](../design.md) owns faithful
 effects and switching. No component replacement, compiler lowering or stock
 admission was implemented by this experiment.

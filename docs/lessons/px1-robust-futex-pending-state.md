@@ -6,7 +6,7 @@ a second address while the linked registration has moved.
 
 ## What happened
 
-The native KVM [pending-operation prototype](../../experiments/proto/robust-futex-pending/README.md)
+The native KVM [pending-operation prototype](../../experiments/proto/archive/process-versions/robust-futex-pending/README.md)
 on 2026-10-10 completed 36 cases on Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63
 after correcting a probe assertion. Completed raw evidence:
 `results/px1-robust-futex-pending-20261010b/console.log.gz`; adjacent
@@ -59,7 +59,7 @@ root costs coordination with the owner; clearing an unlinked pending pointer
 is cheap but loses Linux's cleanup behavior. Neither choice establishes a
 stock-verifier pointer contract. Measured native times do not establish
 compiled replacement performance. These are the design's faithful-state
-obligations, with the bounded outcomes in the [prototype](../../experiments/proto/robust-futex-pending/README.md).
+obligations, with the bounded outcomes in the [prototype](../../experiments/proto/archive/process-versions/robust-futex-pending/README.md).
 
 ## Decision and rule location
 

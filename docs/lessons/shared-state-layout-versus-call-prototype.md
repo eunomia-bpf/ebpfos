@@ -5,7 +5,7 @@ accesses does not establish compatibility of the state those accesses use.
 
 ## What happened
 
-The [shared-state layout prototype](../../experiments/proto/shared-state-layout/README.md)
+The [shared-state layout prototype](../../experiments/proto/archive/process-versions/shared-state-layout/README.md)
 compiled two equal-size, same-name BTF records with counter and marker fields
 at opposite offsets. Both helpers have the same scalar prototype. All 16
 reordered candidates sharing the original state map loaded and attached per
@@ -15,8 +15,8 @@ all observations. The 16 compatible shared-map controls and 16 separate-map
 controls with explicit scalar transfer preserved the unchanged history.
 All 49 loads admitted; 192 calls per guest and 768 combined stages matched.
 Unexpected errors were zero.
-[Analysis and raw path](../../experiments/proto/shared-state-layout/analysis.md)
-and [summary](../../experiments/proto/shared-state-layout/summary.csv) retain
+[Analysis and raw path](../../experiments/proto/archive/process-versions/shared-state-layout/analysis.md)
+and [summary](../../experiments/proto/archive/process-versions/shared-state-layout/summary.csv) retain
 the measured scope.
 
 ## Root cause

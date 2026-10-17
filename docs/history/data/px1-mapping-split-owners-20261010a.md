@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-mapping-split-owners-20261010a`. Run date 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/mapping-split-owners/README.md](../../../experiments/proto/mapping-split-owners/README.md):
+From [experiments/proto/archive/process-versions/mapping-split-owners/README.md](../../../experiments/proto/archive/process-versions/mapping-split-owners/README.md):
 
 > Analysis, 48-row CSV,
 > lesson.

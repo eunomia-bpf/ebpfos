@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-scm-rights-queued-file-20261010a`. Run dat
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/scm-rights-queued-file/README.md](../../../experiments/proto/scm-rights-queued-file/README.md):
+From [experiments/proto/archive/process-versions/scm-rights-queued-file/README.md](../../../experiments/proto/archive/process-versions/scm-rights-queued-file/README.md):
 
 > Analysis, 36-row CSV,
 > lesson.

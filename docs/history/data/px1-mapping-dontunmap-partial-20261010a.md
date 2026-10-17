@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-mapping-dontunmap-partial-20261010a`. Run 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/mapping-dontunmap-partial/README.md](../../../experiments/proto/mapping-dontunmap-partial/README.md):
+From [experiments/proto/archive/process-versions/mapping-dontunmap-partial/README.md](../../../experiments/proto/archive/process-versions/mapping-dontunmap-partial/README.md):
 
 > Analysis, 48-row CSV,
 > lesson.

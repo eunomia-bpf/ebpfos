@@ -77,7 +77,7 @@ temporary executable/initramfs removed. No whole-image batch ran.
 
 ```sh
 python3 experiments/proto/rcu-function-switch/run.py --native \
-  --probe experiments/proto/robust-futex-relocation \
+  --probe experiments/proto/archive/process-versions/robust-futex-relocation \
   --out results/px1-robust-futex-relocation-REPEAT
 ```
 

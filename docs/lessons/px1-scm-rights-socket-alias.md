@@ -7,8 +7,8 @@ file reachable from the socket's queued messages alive.
 ## What happened
 
 On 2026-10-10 [4e9eb239](https://github.com/eunomia-bpf/ebpfos/commit/4e9eb239),
-the [socket-alias prototype](../../experiments/proto/scm-rights-socket-alias/README.md)
-and [36-case CSV](../../experiments/proto/scm-rights-socket-alias/measurements.csv)
+the [socket-alias prototype](../../experiments/proto/archive/process-versions/scm-rights-socket-alias/README.md)
+and [36-case CSV](../../experiments/proto/archive/process-versions/scm-rights-socket-alias/measurements.csv)
 ran in real KVM Linux. Each Unix datagram receiver had two descriptors and
 one queued message containing two distinct reader files. Source reader
 descriptors and sender closed before either receiver descriptor closed.
@@ -20,7 +20,7 @@ the last receiver descriptor instead released both. All 72 objects were
 eventually freed with clean release snapshots.
 
 Raw is `results/px1-scm-rights-socket-alias-20261010a/`; the
-[analysis](../../experiments/proto/scm-rights-socket-alias/analysis.md) records
+[analysis](../../experiments/proto/archive/process-versions/scm-rights-socket-alias/analysis.md) records
 four-vCPU/512-MiB KVM Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63,
 GCC/G++ 13.3.0/GNU ld 2.42 and QEMU 8.2.2. Twelve full receives install
 24 readers and compare 768 payload bytes. EBADF for the closed socket
@@ -37,7 +37,7 @@ lifetime ends, not on every descriptor close. Keep the socket's queued file
 owners in the component ledger while any socket-file owner survives.
 Inference: attaching all queued effects to the descriptor that first reached
 the socket would replace file lifetime with one handle's lifetime. [Actual
-release paths and close-order matrix](../../experiments/proto/scm-rights-socket-alias/analysis.md).
+release paths and close-order matrix](../../experiments/proto/archive/process-versions/scm-rights-socket-alias/analysis.md).
 
 ## Options and trade-offs
 
@@ -49,7 +49,7 @@ but prevents retirement; any-one-close reclamation is too early. Stock
 verification does not establish those source lifetime facts. This fits
 [design component ownership, views and switching](../design.md), with no
 measured eBPF or replacement performance. The 30 ms hold and native syscall
-intervals are diagnostic coordination costs. [Timing/scope](../../experiments/proto/scm-rights-socket-alias/analysis.md).
+intervals are diagnostic coordination costs. [Timing/scope](../../experiments/proto/archive/process-versions/scm-rights-socket-alias/analysis.md).
 
 ## Decision and rule location
 
@@ -66,12 +66,12 @@ is invalid before reuse, then test full receive, truncation or final close
 through the survivor. Inspect returned methods/payloads and final release
 separately from allocation freeing. Mark omitted receive/poll cells as absent
 operations rather than observed zero-time or empty-queue results.
-[Complete case cells](../../experiments/proto/scm-rights-socket-alias/measurements.csv).
+[Complete case cells](../../experiments/proto/archive/process-versions/scm-rights-socket-alias/measurements.csv).
 
 This bounded native diagnostic executes no eBPF or replacement; writers and
 control also retain native module code. It does not cover concurrent aliases
 or socket ownership cycles.
-[Analysis and retained raw path](../../experiments/proto/scm-rights-socket-alias/analysis.md).
+[Analysis and retained raw path](../../experiments/proto/archive/process-versions/scm-rights-socket-alias/analysis.md).
 
 ## Related lessons
 

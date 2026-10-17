@@ -1,12 +1,12 @@
 # A bad earlier robust node suppressed later cleanup
 
-Retaining a later held lock and its pending pointer does not ensure exit cleanup reaches it. An earlier inaccessible registration can stop the entire Linux traversal; a parent mapping does not supply access in the exiting owner's address space. Retirement must preserve the preceding cleanup path, not just the target object. [Control](../../experiments/proto/robust-futex-broken-chain/README.md).
+Retaining a later held lock and its pending pointer does not ensure exit cleanup reaches it. An earlier inaccessible registration can stop the entire Linux traversal; a parent mapping does not supply access in the exiting owner's address space. Retirement must preserve the preceding cleanup path, not just the target object. [Control](../../experiments/proto/archive/process-versions/robust-futex-broken-chain/README.md).
 
 ## What happened
 
 On 2026-10-10 commit `94b18572` records the page-protection and bypass controls, compiled with GCC 13.3.0/C++17 and run with QEMU 8.2.2 in four-vCPU KVM.
 
-The [native KVM prototype](../../experiments/proto/robust-futex-broken-chain/README.md)
+The [native KVM prototype](../../experiments/proto/archive/process-versions/robust-futex-broken-chain/README.md)
 completed 36 cases on Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63;
 [compressed raw output and checked analysis](../../results/px1-robust-futex-broken-chain-20261010a/)
 retain all records. A child registered an explicit two-node robust list in
@@ -61,7 +61,7 @@ chain costs migration and ownership coordination. Bypassing a held lock is
 cheap but loses its Linux cleanup obligation. None of these native controls
 supplies a stock-verifier pointer contract or compiled retirement speed.
 The design's retirement and effect rules require both accessible storage and
-preserved source effects. [Design](../design.md), [prototype](../../experiments/proto/robust-futex-broken-chain/README.md).
+preserved source effects. [Design](../design.md), [prototype](../../experiments/proto/archive/process-versions/robust-futex-broken-chain/README.md).
 
 ## Decision and rule location
 

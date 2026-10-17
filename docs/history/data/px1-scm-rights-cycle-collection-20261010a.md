@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-scm-rights-cycle-collection-20261010a`. Ru
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/scm-rights-cycle-collection/README.md](../../../experiments/proto/scm-rights-cycle-collection/README.md):
+From [experiments/proto/archive/process-versions/scm-rights-cycle-collection/README.md](../../../experiments/proto/archive/process-versions/scm-rights-cycle-collection/README.md):
 
 > Analysis, 32-row CSV,
 > failed-build CSV,
@@ -18,7 +18,7 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `px1-scm-rights-cycle-collection-20261010a/build.log.gz`: /workspaces/repository/experiments/proto/scm-rights-cycle-collection/client.cpp:32:17: error: ‘unsigned int poll_events(int)’ defined but not used [-Werror=unused-function]
+- `px1-scm-rights-cycle-collection-20261010a/build.log.gz`: /workspaces/repository/experiments/proto/archive/process-versions/scm-rights-cycle-collection/client.cpp:32:17: error: ‘unsigned int poll_events(int)’ defined but not used [-Werror=unused-function]
 - `px1-scm-rights-cycle-collection-20261010a:artifact-counts`: regular_files=1
 - `px1-scm-rights-cycle-collection-20261010a:artifact-counts`: member_bytes=268
 

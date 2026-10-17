@@ -1,12 +1,12 @@
 # Moving translations can leave two owners of original file methods
 
-Moving page tables does not necessarily remove the source VMA or its future callbacks. With MREMAP_DONTUNMAP, an address that lost its translations can fault through the original methods again; retirement must account for both surviving owners. [Observed source refaults and lifetime](../../experiments/proto/mapping-dontunmap-owners/analysis.md).
+Moving page tables does not necessarily remove the source VMA or its future callbacks. With MREMAP_DONTUNMAP, an address that lost its translations can fault through the original methods again; retirement must account for both surviving owners. [Observed source refaults and lifetime](../../experiments/proto/archive/process-versions/mapping-dontunmap-owners/analysis.md).
 
 ## What happened
 
-On 2026-10-10 [ac7a8c2a](https://github.com/eunomia-bpf/ebpfos/commit/ac7a8c2ad5c88c00cdd84c38d5512338f60bfe9f) publishes 32 native C-module/static C++17-client cases. Dirty native Linux `7.1.8 #63`, four-vCPU/512-MiB KVM, GCC/G++ 13.3.0, GNU ld 2.42 and QEMU 8.2.2 are identified in the [analysis](../../experiments/proto/mapping-dontunmap-owners/analysis.md). No BPF or component switch runs.
+On 2026-10-10 [ac7a8c2a](https://github.com/eunomia-bpf/ebpfos/commit/ac7a8c2ad5c88c00cdd84c38d5512338f60bfe9f) publishes 32 native C-module/static C++17-client cases. Dirty native Linux `7.1.8 #63`, four-vCPU/512-MiB KVM, GCC/G++ 13.3.0, GNU ld 2.42 and QEMU 8.2.2 are identified in the [analysis](../../experiments/proto/archive/process-versions/mapping-dontunmap-owners/analysis.md). No BPF or component switch runs.
 
-The [native KVM prototype](../../experiments/proto/mapping-dontunmap-owners/README.md)
+The [native KVM prototype](../../experiments/proto/archive/process-versions/mapping-dontunmap-owners/README.md)
 closes a reader descriptor and moves its whole three-page file mapping with
 MREMAP_DONTUNMAP. All 32 cases retain the original source VMA and add a
 destination VMA: two opens, no close, one reader file still alive. Warm
@@ -37,7 +37,7 @@ new open hook. VMA close precedes its file release.
 
 ## Options and trade-offs
 
-Treating moved translations as transferred ownership is inexpensive and misses the source's later fault/close code. Recording both actual VMA/file owners preserves Linux behavior at effect-analysis and lifetime-bookkeeping effort. Restricting supported mapping modes would change the Linux interface. Rebinding both mappings to a new implementation needs compatible pages, source/destination fault behavior, type epochs and quiescence; the same-page native fixture establishes none of those replacement conditions. Warm-page reuse may avoid a fault but still needs original close methods. Stock checks and runtime performance of compiled mapping code remain unmeasured. [Design Safety/P4/P5](../design.md), [bounded fixture](../../experiments/proto/mapping-dontunmap-owners/analysis.md).
+Treating moved translations as transferred ownership is inexpensive and misses the source's later fault/close code. Recording both actual VMA/file owners preserves Linux behavior at effect-analysis and lifetime-bookkeeping effort. Restricting supported mapping modes would change the Linux interface. Rebinding both mappings to a new implementation needs compatible pages, source/destination fault behavior, type epochs and quiescence; the same-page native fixture establishes none of those replacement conditions. Warm-page reuse may avoid a fault but still needs original close methods. Stock checks and runtime performance of compiled mapping code remain unmeasured. [Design Safety/P4/P5](../design.md), [bounded fixture](../../experiments/proto/archive/process-versions/mapping-dontunmap-owners/analysis.md).
 
 ## Decision and rule location
 
@@ -45,10 +45,10 @@ Treating moved translations as transferred ownership is inexpensive and misses t
 
 ## Notice it early
 
-Inspect source and destination owners independently after moving translations; touch both cold and warm cases, then try both unmap orders. Preserve original page offsets/layout and check the final release only after the last owner disappears. The [32-row CSV](../../experiments/proto/mapping-dontunmap-owners/measurements.csv) distinguishes 3,072 updated bytes from 6,144 observations through two addresses and keeps repeated unload-summary fields separate from case totals.
+Inspect source and destination owners independently after moving translations; touch both cold and warm cases, then try both unmap orders. Preserve original page offsets/layout and check the final release only after the last owner disappears. The [32-row CSV](../../experiments/proto/archive/process-versions/mapping-dontunmap-owners/measurements.csv) distinguishes 3,072 updated bytes from 6,144 observations through two addresses and keeps repeated unload-summary fields separate from case totals.
 
-The [analysis](../../experiments/proto/mapping-dontunmap-owners/analysis.md)
-and [32-row CSV](../../experiments/proto/mapping-dontunmap-owners/measurements.csv)
+The [analysis](../../experiments/proto/archive/process-versions/mapping-dontunmap-owners/analysis.md)
+and [32-row CSV](../../experiments/proto/archive/process-versions/mapping-dontunmap-owners/measurements.csv)
 cite retained compressed raw at
 `results/px1-mapping-dontunmap-owners-20261010a/`. Moves take 3.560–9.770 µs;
 source refault checks 2.080–3.300 µs; last unmaps 7.930–65.590 µs. All 32

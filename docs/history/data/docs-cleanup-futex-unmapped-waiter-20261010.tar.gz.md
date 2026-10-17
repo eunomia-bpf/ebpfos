@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-futex-unmapped-waiter-20261010.ta
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/futex-unmapped-waiter/README.md](../../../experiments/proto/futex-unmapped-waiter/README.md):
+From [experiments/proto/archive/process-versions/futex-unmapped-waiter/README.md](../../../experiments/proto/archive/process-versions/futex-unmapped-waiter/README.md):
 
 > Compressed raw logs, commands and analysis.
 > Four exact printk notices split records 19, 23, 24; analysis records their

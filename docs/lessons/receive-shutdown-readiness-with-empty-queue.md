@@ -8,11 +8,11 @@ test would change Linux's observable behavior.
 ## What happened
 
 On 2026-10-10 [5047b2a6](https://github.com/eunomia-bpf/ebpfos/commit/5047b2a6)'s
-[read-shutdown prototype](../../experiments/proto/scm-rights-read-shutdown/analysis.md)
+[read-shutdown prototype](../../experiments/proto/archive/process-versions/scm-rights-read-shutdown/analysis.md)
 ran 36 native KVM cases: two send orders, shutdown/control, three disposal
 actions and three repeats. Raw is
 `results/px1-scm-rights-read-shutdown-20261010a/`; the
-[36-row extract](../../experiments/proto/scm-rights-read-shutdown/measurements.csv)
+[36-row extract](../../experiments/proto/archive/process-versions/scm-rights-read-shutdown/measurements.csv)
 retains poll flags and actual receive outcomes.
 
 All 24 receiving cases consumed the tagged datagram, whether they returned
@@ -20,14 +20,14 @@ both files or truncated ancillary delivery. Their next nonblocking receive
 returned EAGAIN. The twelve shutdown receiving cases still reported POLLIN;
 the twelve unchanged cases reported no events. The twelve socket-close cases
 did not perform these later operations: their placeholder cells are not
-empty-queue readiness observations. [Case matrix and omitted-field semantics](../../experiments/proto/scm-rights-read-shutdown/analysis.md).
+empty-queue readiness observations. [Case matrix and omitted-field semantics](../../experiments/proto/archive/process-versions/scm-rights-read-shutdown/analysis.md).
 
 The existing guest was four-vCPU/512-MiB KVM Linux
 `7.1.8-00269-gb809cfaaf37b-dirty` #63, GCC/G++ 13.3.0/GNU ld 2.42,
 QEMU 8.2.2. No eBPF, stock load or replacement ran. One input-device console
 message split a row; the extractor joins only its original fragments in a
 parsing view, retaining complete compressed console bytes. [Identity and
-extraction evidence](../../experiments/proto/scm-rights-read-shutdown/analysis.md).
+extraction evidence](../../experiments/proto/archive/process-versions/scm-rights-read-shutdown/analysis.md).
 
 ## Root cause
 
@@ -37,7 +37,7 @@ path's explicit nonblocking EOF conversion applies to sequence-packet sockets,
 not this datagram setup. `unix_shutdown` changes state and wakes waiters
 without purging the queue. Inference: collapsing readiness, queue contents
 and receive result into one predicate loses these separate source states.
-[Source explanation](../../experiments/proto/scm-rights-read-shutdown/analysis.md),
+[Source explanation](../../experiments/proto/archive/process-versions/scm-rights-read-shutdown/analysis.md),
 [Unix socket source](../../kernel/net/unix/af_unix.c),
 [datagram receive source](../../kernel/net/core/datagram.c).
 
@@ -52,7 +52,7 @@ Stock memory admission cannot establish receive-result equivalence. Compiling
 the real poll/receive paths fits [design P3/P4/P5/P7](../design.md), at greater
 compiler/effect-analysis effort than a queue-only shortcut. No performance,
 compiled-socket admission or switching result follows from native syscall
-intervals. [Measured scope](../../experiments/proto/scm-rights-read-shutdown/analysis.md).
+intervals. [Measured scope](../../experiments/proto/archive/process-versions/scm-rights-read-shutdown/analysis.md).
 
 ## Decision and rule location
 
@@ -69,7 +69,7 @@ Include shutdown and unchanged controls, full/truncated ancillary delivery
 and omitted-operation rows. Do not infer EOF, a remaining message or a
 reference count from a readiness flag. Blocking receive, incoming concurrent
 sends and other socket types need their own evidence. [Saved poll/receive
-cells](../../experiments/proto/scm-rights-read-shutdown/measurements.csv).
+cells](../../experiments/proto/archive/process-versions/scm-rights-read-shutdown/measurements.csv).
 
 ## Related lessons
 

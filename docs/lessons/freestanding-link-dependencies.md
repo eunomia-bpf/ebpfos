@@ -42,7 +42,7 @@ When a new API call extends a previously passing C diagnostic, include that API'
 
 ## Native pipe observer recurrence, October 10
 
-The [moved-page append prototype](../../experiments/proto/splice-moved-page-append/analysis.md)
+The [moved-page append prototype](../../experiments/proto/archive/process-versions/splice-moved-page-append/analysis.md)
 first failed its real Kbuild compile at `probe.c:54:13`: implicit declaration
 of `page_ref_count`, under `-Werror=implicit-function-declaration`. Including
 `pipe_fs_i.h` did not declare that API; adding its own `linux/page_ref.h`

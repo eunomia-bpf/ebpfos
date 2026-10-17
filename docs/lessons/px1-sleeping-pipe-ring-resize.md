@@ -1,12 +1,12 @@
 # A successful ring resize can resume an entered sleeping write
 
-A suspended Linux call can retain completed work while rereading an object whose child storage has changed. Freezing that storage at entry or restarting the call can change its behavior. The [native analysis](../../experiments/proto/sleeping-pipe-ring-resize/analysis.md) distinguishes this data-lifetime boundary from code replacement.
+A suspended Linux call can retain completed work while rereading an object whose child storage has changed. Freezing that storage at entry or restarting the call can change its behavior. The [native analysis](../../experiments/proto/archive/process-versions/sleeping-pipe-ring-resize/analysis.md) distinguishes this data-lifetime boundary from code replacement.
 
 ## What happened
 
-On 2026-10-10, the corrected guest used native Linux 7.1.8-b809cfaaf37b-dirty #63, GCC/G++ 13.3 and four-vCPU QEMU 8.2.2 KVM. The [analysis and CSV](../../experiments/proto/sleeping-pipe-ring-resize/analysis.md) retain both the initial private-completion failure and the corrected run; the first failure has no measured case rows.
+On 2026-10-10, the corrected guest used native Linux 7.1.8-b809cfaaf37b-dirty #63, GCC/G++ 13.3 and four-vCPU QEMU 8.2.2 KVM. The [analysis and CSV](../../experiments/proto/archive/process-versions/sleeping-pipe-ring-resize/analysis.md) retain both the initial private-completion failure and the corrected run; the first failure has no measured case rows.
 
-The [48-case native KVM prototype](../../experiments/proto/sleeping-pipe-ring-resize/README.md)
+The [48-case native KVM prototype](../../experiments/proto/archive/process-versions/sleeping-pipe-ring-resize/README.md)
 changed a full two-slot pipe while one real `kernel_write` slept. Half the
 writes had already produced two full pages; the others had made no progress.
 Growth to four slots let all 16 corresponding calls finish without any reader
@@ -41,9 +41,9 @@ Deferring every resize until the write exits would avoid that boundary but
 would also prevent the growth that released this blocked call. These are
 requirements under [design P4/P5](../design.md#safety), not a new product route.
 
-Restarting from entry would duplicate the completed prefix. Retaining the source continuation and rereading child storage preserves the observed Linux behavior, but a compiled runtime must establish object lifetime and wake ordering across that wait. Stock admission, implementation effort and compiled-call costs remain unmeasured by this native fixture. These are design implications, not a tested replacement protocol. [Producer limits](../../experiments/proto/sleeping-pipe-ring-resize/analysis.md#what-it-teaches-and-limits).
+Restarting from entry would duplicate the completed prefix. Retaining the source continuation and rereading child storage preserves the observed Linux behavior, but a compiled runtime must establish object lifetime and wake ordering across that wait. Stock admission, implementation effort and compiled-call costs remain unmeasured by this native fixture. These are design implications, not a tested replacement protocol. [Producer limits](../../experiments/proto/archive/process-versions/sleeping-pipe-ring-resize/analysis.md#what-it-teaches-and-limits).
 
-[Analysis and adjacent CSV](../../experiments/proto/sleeping-pipe-ring-resize/analysis.md)
+[Analysis and adjacent CSV](../../experiments/proto/archive/process-versions/sleeping-pipe-ring-resize/analysis.md)
 cover both raw directories, including the first failed private-completion
 observation and corrected run. The observer changes no pipe or wait metadata,
 pins no pages and compares saved addresses only while their owners remain
@@ -57,7 +57,7 @@ The fixture selects no compiler rule. [Design Safety](../design.md#safety) owns 
 
 ## Notice it early
 
-Inspect source loads on both sides of a wait. Observe one entry/return, its completed prefix, live wait entry and full byte history; capacity and final byte count alone miss a restart. The [48-case CSV](../../experiments/proto/sleeping-pipe-ring-resize/measurements.csv) retains those separate observations.
+Inspect source loads on both sides of a wait. Observe one entry/return, its completed prefix, live wait entry and full byte history; capacity and final byte count alone miss a restart. The [48-case CSV](../../experiments/proto/archive/process-versions/sleeping-pipe-ring-resize/measurements.csv) retains those separate observations.
 
 ## Related lessons
 
@@ -65,7 +65,7 @@ Inspect source loads on both sides of a wait. Observe one entry/return, its comp
 
 ## Several sleeping writers consume separate added slots
 
-The [24-case writer-chain follow-up](../../experiments/proto/pipe-growth-writer-chain/analysis.md)
+The [24-case writer-chain follow-up](../../experiments/proto/archive/process-versions/pipe-growth-writer-chain/analysis.md)
 extends this wake/recheck fact to two and three already entered native calls.
 Growth from two full slots to four completed two writers without a read in
 every case. A third writer retained its original exclusive entry/function,
@@ -95,7 +95,7 @@ is still waiting is the next concrete test of the earlier merge path.
 
 ## A fresh call can append ahead of the retained wait
 
-The [fresh-writer control](../../experiments/proto/pipe-fresh-writer-merge/analysis.md)
+The [fresh-writer control](../../experiments/proto/archive/process-versions/pipe-fresh-writer-merge/analysis.md)
 answers that question with two native KVM guests, each passing 24 cases.
 After growth released A/B into two added slots, a fresh nonblocking call D
 appended to B in all sixteen short-buffer cases while C retained the original

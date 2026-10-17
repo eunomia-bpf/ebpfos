@@ -8,11 +8,11 @@ even when both objects share one page.
 
 On 2026-10-10 [42f1a8771](https://github.com/eunomia-bpf/ebpfos/commit/42f1a8771efba427a51daf46c867e253799853b1)
 published the actual two-queue comparison. Its
-[analysis and CSV](../../experiments/proto/tee-operations-rebind/analysis.md)
+[analysis and CSV](../../experiments/proto/archive/process-versions/tee-operations-rebind/analysis.md)
 record native Linux build #63, GCC/G++ 13.3.0, GNU ld 2.42 and QEMU 8.2.2,
 four vCPUs/512 MiB, with no product compiler or verifier run.
 
-The [native KVM prototype](../../experiments/proto/tee-operations-rebind/README.md)
+The [native KVM prototype](../../experiments/proto/archive/process-versions/tee-operations-rebind/README.md)
 installed two resident operations tables that count method entries and
 delegate to the original Linux methods. It used actual `tee` and actual
 pipe reads. Rebinding only the original after duplication left the copy's
@@ -38,7 +38,7 @@ it does not overwrite the stored target or prevent a later read from using
 it. Effect ownership and rebinding must follow duplication of objects that
 carry methods, alongside the original registration.
 
-[Analysis and adjacent CSV](../../experiments/proto/tee-operations-rebind/analysis.md)
+[Analysis and adjacent CSV](../../experiments/proto/archive/process-versions/tee-operations-rebind/analysis.md)
 cover `results/px1-tee-operations-rebind-20261010a/`, 72 cases and 672 control
 calls, with compressed raw retained. Tables were edited without concurrent
 pipe users and all code remained resident. The control does not establish
@@ -68,7 +68,7 @@ being proved by these resident-table controls.
 
 The existing [design switching/effect obligations](../design.md) cover copied
 method holders as well as entered calls. The
-[probe](../../experiments/proto/tee-operations-rebind/probe.c) edits only fresh
+[probe](../../experiments/proto/archive/process-versions/tee-operations-rebind/probe.c) edits only fresh
 queues under their mutexes; this is evidence for a runtime obligation, not
 implemented concurrent eBPF publication or safe unloading.
 
@@ -78,7 +78,7 @@ After duplication, record each object's stored table independently of the
 shared page count. Log real method entries after grace and drain both orders;
 no pre-grace active call is needed for this failure. Preserve old/new get,
 confirm and release counts and exact serial insertions. The
-[analysis](../../experiments/proto/tee-operations-rebind/analysis.md) separates
+[analysis](../../experiments/proto/archive/process-versions/tee-operations-rebind/analysis.md) separates
 two repaired parsing views from unchanged raw and measures no steal call.
 
 ## Related lessons

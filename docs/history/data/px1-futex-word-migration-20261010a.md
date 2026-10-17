@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-futex-word-migration-20261010a`. Run date 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/futex-word-migration/README.md](../../../experiments/proto/futex-word-migration/README.md):
+From [experiments/proto/archive/process-versions/futex-word-migration/README.md](../../../experiments/proto/archive/process-versions/futex-word-migration/README.md):
 
 > Compressed raw logs/commands/analysis. Record 12 parsing removes only the exact intervening input-device notice; raw console unchanged. Image read in place; temporary executable/initramfs removed; no whole-image batch. Full report/reproduction/next question. Preservation audit.
 

@@ -1,12 +1,12 @@
 # Removing a middle range can increase surviving mapping owners
 
-Removing mapped pages does not imply fewer surviving file/method owners. A partial retained-source move and later source unmap can create more live VMAs while preserving original fault offsets and code bindings. [Bounded native evidence](../../experiments/proto/mapping-dontunmap-partial/analysis.md).
+Removing mapped pages does not imply fewer surviving file/method owners. A partial retained-source move and later source unmap can create more live VMAs while preserving original fault offsets and code bindings. [Bounded native evidence](../../experiments/proto/archive/process-versions/mapping-dontunmap-partial/analysis.md).
 
 ## What happened
 
-On 2026-10-10 [37754707](https://github.com/eunomia-bpf/ebpfos/commit/377547072b687af261417031430a38e51881a2b8) publishes this four-vCPU/512-MiB KVM control: dirty native Linux 7.1.8 #63, GCC/G++ 13.3.0, GNU ld 2.42, QEMU 8.2.2. Its static C++17 client and native module run no verifier or BPF. [Identities and case matrix](../../experiments/proto/mapping-dontunmap-partial/analysis.md).
+On 2026-10-10 [37754707](https://github.com/eunomia-bpf/ebpfos/commit/377547072b687af261417031430a38e51881a2b8) publishes this four-vCPU/512-MiB KVM control: dirty native Linux 7.1.8 #63, GCC/G++ 13.3.0, GNU ld 2.42, QEMU 8.2.2. Its static C++17 client and native module run no verifier or BPF. [Identities and case matrix](../../experiments/proto/archive/process-versions/mapping-dontunmap-partial/analysis.md).
 
-The [native KVM prototype](../../experiments/proto/mapping-dontunmap-partial/README.md)
+The [native KVM prototype](../../experiments/proto/archive/process-versions/mapping-dontunmap-partial/README.md)
 moves just the middle page of a shared three-page file mapping with
 MREMAP_DONTUNMAP, after closing its reader descriptor. All 48 cases retain
 the original three-page source VMA and add one destination VMA: two opens,
@@ -40,10 +40,10 @@ and tests equal-size moves with no VM_PFNMAP or driver mremap hook.
 
 ## Options and trade-offs
 
-Counting removed pages or mmap calls is cheap and misses retained/copied/split owners. Following actual VMA/file references, original offsets and methods preserves the tested Linux behavior at effect-analysis/runtime effort. Forbidding partial moves simplifies tracking but changes supported Linux behavior; globally draining surviving mappings disrupts their users. Migration needs compatible live pages, type epochs and quiescence beyond these counts. No BPF acceptance or replacement performance was measured; source callbacks remain the required effects under [Design P4/P5/P6/Types](../design.md). [Native source explanation and limits](../../experiments/proto/mapping-dontunmap-partial/analysis.md).
+Counting removed pages or mmap calls is cheap and misses retained/copied/split owners. Following actual VMA/file references, original offsets and methods preserves the tested Linux behavior at effect-analysis/runtime effort. Forbidding partial moves simplifies tracking but changes supported Linux behavior; globally draining surviving mappings disrupts their users. Migration needs compatible live pages, type epochs and quiescence beyond these counts. No BPF acceptance or replacement performance was measured; source callbacks remain the required effects under [Design P4/P5/P6/Types](../design.md). [Native source explanation and limits](../../experiments/proto/archive/process-versions/mapping-dontunmap-partial/analysis.md).
 
-The [analysis](../../experiments/proto/mapping-dontunmap-partial/analysis.md)
-and [48-row CSV](../../experiments/proto/mapping-dontunmap-partial/measurements.csv)
+The [analysis](../../experiments/proto/archive/process-versions/mapping-dontunmap-partial/analysis.md)
+and [48-row CSV](../../experiments/proto/archive/process-versions/mapping-dontunmap-partial/measurements.csv)
 cite retained compressed raw at
 `results/px1-mapping-dontunmap-partial-20261010a/`. Moves take 4.080–78.490 µs,
 source-middle unmaps 3.340–10.150 µs and final unmaps 8.630–79.700 µs. All
@@ -56,11 +56,11 @@ concurrent mapping changes or frame quiescence was tested. LS owns the index.
 
 ## Decision and rule location
 
-[Design Safety and object-selected views](../design.md) owns preservation of original holders/methods until actual release; [AGENTS.md](../../AGENTS.md) owns honest native-only evidence. The prototype establishes this owner-count counterexample, not an implemented ledger or source-independent retirement test. Twelve repeated unload-summary CSV fields represent one run and must not be summed. [Analysis/CSV](../../experiments/proto/mapping-dontunmap-partial/analysis.md).
+[Design Safety and object-selected views](../design.md) owns preservation of original holders/methods until actual release; [AGENTS.md](../../AGENTS.md) owns honest native-only evidence. The prototype establishes this owner-count counterexample, not an implemented ledger or source-independent retirement test. Twelve repeated unload-summary CSV fields represent one run and must not be summed. [Analysis/CSV](../../experiments/proto/archive/process-versions/mapping-dontunmap-partial/analysis.md).
 
 ## Notice it early
 
-Inspect the owner graph after copy, page-table transfer, each split and each close; check surviving offsets/methods and the last release in every removal order. Separate callback counters from full return quiescence. These are the recorded matrix's observations, not a compiled switching test. [Six removal orders and original fault controls](../../experiments/proto/mapping-dontunmap-partial/analysis.md).
+Inspect the owner graph after copy, page-table transfer, each split and each close; check surviving offsets/methods and the last release in every removal order. Separate callback counters from full return quiescence. These are the recorded matrix's observations, not a compiled switching test. [Six removal orders and original fault controls](../../experiments/proto/archive/process-versions/mapping-dontunmap-partial/analysis.md).
 
 ## Related lessons
 

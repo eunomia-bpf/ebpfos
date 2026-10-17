@@ -6,7 +6,7 @@ then consume a new object's wake after that address is reused.
 
 ## What happened
 
-In [48b5b01e](https://github.com/eunomia-bpf/ebpfos/commit/48b5b01e), the native KVM [unmapped-waiter prototype](../../experiments/proto/futex-unmapped-waiter/README.md)
+In [48b5b01e](https://github.com/eunomia-bpf/ebpfos/commit/48b5b01e), the native KVM [unmapped-waiter prototype](../../experiments/proto/archive/process-versions/futex-unmapped-waiter/README.md)
 on 2026-10-10 ran 32 cases with 96 old/new/reference threads. Raw evidence:
 `results/px1-futex-unmapped-waiter-20261010a/console.log.gz`; all case fields and
 timings are checked in that directory's `analysis.json`.

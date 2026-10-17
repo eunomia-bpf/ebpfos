@@ -3,13 +3,13 @@
 Collecting queued owners does not cancel or join a sleeping call that already
 holds the same file. Retirement based on queue destruction or descriptor
 absence would miss that call's original method, data and registered wait.
-[Native lifetime analysis](../../experiments/proto/scm-rights-cycle-sleeping-reader/analysis.md).
+[Native lifetime analysis](../../experiments/proto/archive/process-versions/scm-rights-cycle-sleeping-reader/analysis.md).
 
 ## What happened
 
 On 2026-10-10 [30ba676b](https://github.com/eunomia-bpf/ebpfos/commit/30ba676bec1fb3a92a3877cd5ffdc634e2572ab2)
-published the [sleeping-reader prototype](../../experiments/proto/scm-rights-cycle-sleeping-reader/README.md)
-and [32-case CSV](../../experiments/proto/scm-rights-cycle-sleeping-reader/measurements.csv)
+published the [sleeping-reader prototype](../../experiments/proto/archive/process-versions/scm-rights-cycle-sleeping-reader/README.md)
+and [32-case CSV](../../experiments/proto/archive/process-versions/scm-rights-cycle-sleeping-reader/measurements.csv)
 ran in real KVM Linux. Two Unix datagram receivers queued each other and
 two native readers. One thread entered a read before all reader descriptors
 and external socket roots closed.
@@ -28,7 +28,7 @@ GCC/G++ 13.3.0, GNU ld 2.42 and QEMU 8.2.2 KVM. Raw
 logs and 74 instrumented collector returns. One exact watchdog message is
 removed only from a parsing view to rejoin a split row. Request/hold/wakeup
 intervals include scheduling and inspection, not isolated release or switch
-cost. [Analysis and adjacent CSV](../../experiments/proto/scm-rights-cycle-sleeping-reader/analysis.md).
+cost. [Analysis and adjacent CSV](../../experiments/proto/archive/process-versions/scm-rights-cycle-sleeping-reader/analysis.md).
 
 ## Root cause
 
@@ -51,14 +51,14 @@ This native diagnostic executes no eBPF or component replacement. Control
 and writers also pin native code; active counters decrement before C return.
 The measured holds and clean releases are bounded observations, not proof
 of arbitrary call completion or an uninstrumented timing guarantee.
-[Analysis and retained raw path](../../experiments/proto/scm-rights-cycle-sleeping-reader/analysis.md)
+[Analysis and retained raw path](../../experiments/proto/archive/process-versions/scm-rights-cycle-sleeping-reader/analysis.md)
 record the single exact console-row repair and all timing outliers.
 
 Inference: removing queued references was confused with completing every
 entered use. `ksys_read` selects the file for an attempt and `__fget_light`
 retains a reference for this shared descriptor table; the collector's socket
 graph does not revoke it. Its wait persists until data or a non-restarting
-signal completes that attempt. [Source/observations](../../experiments/proto/scm-rights-cycle-sleeping-reader/analysis.md).
+signal completes that attempt. [Source/observations](../../experiments/proto/archive/process-versions/scm-rights-cycle-sleeping-reader/analysis.md).
 
 ## Options and trade-offs
 
@@ -71,14 +71,14 @@ Quiescent-state retirement must cover entered users separately from effect
 reversal, without prescribing diagnostic per-call counters on the product
 path. [Design P4/P5/P7 and Performance](../design.md) require that property.
 Stock admission of the compiled wait/collector closure remains open; timings
-establish neither fairness nor switching overhead. [Scope](../../experiments/proto/scm-rights-cycle-sleeping-reader/README.md).
+establish neither fairness nor switching overhead. [Scope](../../experiments/proto/archive/process-versions/scm-rights-cycle-sleeping-reader/README.md).
 
 ## Decision and rule location
 
 [Design Safety](../design.md) owns whole-call versions, defined wait restart
 points and retirement after quiescence; [wait handover](../idioms/wait-handover.md)
 records the continuation obligations. The native witness adds no product
-cancel/restart mechanism or verifier exception. [Analysis](../../experiments/proto/scm-rights-cycle-sleeping-reader/analysis.md).
+cancel/restart mechanism or verifier exception. [Analysis](../../experiments/proto/archive/process-versions/scm-rights-cycle-sleeping-reader/analysis.md).
 
 ## Notice it early
 
@@ -86,7 +86,7 @@ Observe method entry, a registered wait and sleeping task before closing all
 descriptors. After collecting queued owners, inspect that entered call and
 inactive peer separately. Finish with data and non-restarting signal, record
 entry multiplicity and cleanup, and distinguish user return/thread join from
-a counter decremented before C return. [32-case CSV](../../experiments/proto/scm-rights-cycle-sleeping-reader/measurements.csv).
+a counter decremented before C return. [32-case CSV](../../experiments/proto/archive/process-versions/scm-rights-cycle-sleeping-reader/measurements.csv).
 
 ## Related lessons
 

@@ -65,7 +65,7 @@ and initramfs removed. No whole-image batch ran.
 
 ```sh
 python3 experiments/proto/rcu-function-switch/run.py --native \
-  --probe experiments/proto/epoll-timer-alias \
+  --probe experiments/proto/archive/process-versions/epoll-timer-alias \
   --out results/px1-epoll-timer-alias-REPEAT
 ```
 

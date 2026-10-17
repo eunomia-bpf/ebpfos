@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-epoll-timer-replacement-20261010a`. Run da
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/epoll-timer-replacement/README.md](../../../experiments/proto/epoll-timer-replacement/README.md):
+From [experiments/proto/archive/process-versions/epoll-timer-replacement/README.md](../../../experiments/proto/archive/process-versions/epoll-timer-replacement/README.md):
 
 > **Raw:** console/build/identity logs, commands and analysis.
 > Console, build and compiler/QEMU identity outputs are compressed and untracked.

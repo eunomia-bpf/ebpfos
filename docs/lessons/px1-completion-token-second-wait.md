@@ -69,7 +69,7 @@ retains the final-joins diagnostic and the separate passing 32-case matrix.
 
 ## A persistent private observation event
 
-The later [sleeping pipe ring-resize prototype](../../experiments/proto/sleeping-pipe-ring-resize/analysis.md)
+The later [sleeping pipe ring-resize prototype](../../experiments/proto/archive/process-versions/sleeping-pipe-ring-resize/analysis.md)
 exposed the same consumption mistake without a second timeout. Its first
 guest, `results/px1-sleeping-pipe-ring-resize-20261010a/`, failed the final
 `one-native-write` check and exited 1. `JOIN` successfully consumed a private

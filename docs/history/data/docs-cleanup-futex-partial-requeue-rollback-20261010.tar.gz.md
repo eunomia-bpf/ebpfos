@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-futex-partial-requeue-rollback-20
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/futex-partial-requeue-rollback/README.md](../../../experiments/proto/futex-partial-requeue-rollback/README.md):
+From [experiments/proto/archive/process-versions/futex-partial-requeue-rollback/README.md](../../../experiments/proto/archive/process-versions/futex-partial-requeue-rollback/README.md):
 
 > Compressed raw logs, commands and checked analysis.
 > One input-device notice split record 7; `analysis.json` records exact removal

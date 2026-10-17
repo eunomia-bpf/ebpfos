@@ -3,13 +3,13 @@
 One open file description can retain several entered calls and their separate
 waits. Finishing one call after collecting queued owners does not join its
 sibling; object presence or a nonempty queue alone cannot count these users.
-[Native multiplicity analysis](../../experiments/proto/scm-rights-cycle-two-readers/analysis.md).
+[Native multiplicity analysis](../../experiments/proto/archive/process-versions/scm-rights-cycle-two-readers/analysis.md).
 
 ## What happened
 
 On 2026-10-10 [78267a92](https://github.com/eunomia-bpf/ebpfos/commit/78267a92c0d5c796bb0c8605c9e3b45b4ed121d1)
-published the [two-reader prototype](../../experiments/proto/scm-rights-cycle-two-readers/README.md)
-and [32-case CSV](../../experiments/proto/scm-rights-cycle-two-readers/measurements.csv)
+published the [two-reader prototype](../../experiments/proto/archive/process-versions/scm-rights-cycle-two-readers/README.md)
+and [32-case CSV](../../experiments/proto/archive/process-versions/scm-rights-cycle-two-readers/measurements.csv)
 ran in real KVM Linux. Two threads entered reads through the same reader
 file before every reader descriptor and external socket root closed.
 
@@ -27,7 +27,7 @@ Data-first workers win eight cases each; this establishes no fairness or entry
 order. Native #63 Linux `7.1.8-00269-gb809cfaaf37b-dirty`, four vCPUs/512 MiB,
 GCC/G++ 13.3.0, GNU ld 2.42 and QEMU 8.2.2 KVM are recorded. Raw
 `results/px1-scm-rights-cycle-two-readers-20261010a/` retains all outliers,
-79 instrumented collector returns and intact console rows. [Analysis/CSV](../../experiments/proto/scm-rights-cycle-two-readers/analysis.md).
+79 instrumented collector returns and intact console rows. [Analysis/CSV](../../experiments/proto/archive/process-versions/scm-rights-cycle-two-readers/analysis.md).
 
 ## Root cause
 
@@ -50,14 +50,14 @@ and writers also pin native module code. Active counters decrement before
 C return and do not prove frame quiescence; registered-queue presence is
 Boolean rather than a queue-entry count. Measured holds are bounded
 observations, not a fairness, completion or timing guarantee.
-[Analysis and retained raw path](../../experiments/proto/scm-rights-cycle-two-readers/analysis.md)
+[Analysis and retained raw path](../../experiments/proto/archive/process-versions/scm-rights-cycle-two-readers/analysis.md)
 record all timing outliers; no console repair was needed.
 
 Inference: file identity or registered queue presence was used as a proxy
 for invocation multiplicity. In this shared descriptor table, each
 `__fget_light` attempt owns its own reference; the collector drops only queued
 references. The queue's `registered` field is Boolean, and reader presence
-stays one for either one or two entered users. [Source/observations](../../experiments/proto/scm-rights-cycle-two-readers/analysis.md).
+stays one for either one or two entered users. [Source/observations](../../experiments/proto/archive/process-versions/scm-rights-cycle-two-readers/analysis.md).
 
 ## Options and trade-offs
 
@@ -71,7 +71,7 @@ Explicit wait restart/migration needs a source-effect argument and is untested
 here. [Design P4–P7 and Safety](../design.md) require these properties; compiled
 reference/wait operations still need stock verification. Measured holds and
 wakeup intervals include scheduling and establish no switching cost or
-eventual-completion guarantee. [Scope](../../experiments/proto/scm-rights-cycle-two-readers/README.md).
+eventual-completion guarantee. [Scope](../../experiments/proto/archive/process-versions/scm-rights-cycle-two-readers/README.md).
 
 ## Decision and rule location
 
@@ -80,7 +80,7 @@ ordinary per-call switch cost; [wait handover](../idioms/wait-handover.md) and
 [effect ledger](../idioms/effect-ledger-catalog.md) own continuation/effect
 obligations. This native pipe-like fixture ignores file position and is not
 the full Linux pipe closure or an eBPF replacement implementation.
-[Analysis](../../experiments/proto/scm-rights-cycle-two-readers/analysis.md).
+[Analysis](../../experiments/proto/archive/process-versions/scm-rights-cycle-two-readers/analysis.md).
 
 ## Notice it early
 
@@ -88,7 +88,7 @@ Enter two reads through the same file, observe two sleeping tasks, then close
 descriptors and collect queued owners. Complete one with one payload or a
 targeted signal, join it, and inspect the remaining call/wait before the second
 completion. Distinguish the queue's Boolean presence from entry count, and
-worker join from a pre-return counter. [32-case CSV](../../experiments/proto/scm-rights-cycle-two-readers/measurements.csv).
+worker join from a pre-return counter. [32-case CSV](../../experiments/proto/archive/process-versions/scm-rights-cycle-two-readers/measurements.csv).
 
 ## Related lessons
 

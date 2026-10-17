@@ -6,7 +6,7 @@ A runtime cannot pin a syscall's original object across a user signal handler an
 
 On 2026-10-10 [dfc905e2](https://github.com/eunomia-bpf/ebpfos/commit/dfc905e2) published this bounded native experiment. GCC/G++ 13.3.0 and QEMU 8.2.2 ran four-vCPU/512-MB KVM Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63. No compiled eBPF or stock admission was tested; this lesson reviews the published evidence.
 
-[This native KVM prototype](../../experiments/proto/pipe-restart-fd-rebind/README.md)
+[This native KVM prototype](../../experiments/proto/archive/process-versions/pipe-restart-fd-rebind/README.md)
 held a read on an inherited ring or linear pipe-like object. The signal handler
 used `SA_RESTART` and either left its reader fd alone or replaced it with the
 opposite-layout reader using `dup2`. All 24 cases passed. In all 12 replacements,
@@ -37,8 +37,8 @@ kernel-view runtime, actual code replacement, a full restart/pipe contract or
 compiled eBPF test. The TSC diagnostic and summary split two console rows;
 extraction joins only their recorded fragments and preserves compressed raw.
 
-[Analysis, timing limitations and raw path](../../experiments/proto/pipe-restart-fd-rebind/analysis.md)
-and [24-row CSV](../../experiments/proto/pipe-restart-fd-rebind/measurements.csv)
+[Analysis, timing limitations and raw path](../../experiments/proto/archive/process-versions/pipe-restart-fd-rebind/analysis.md)
+and [24-row CSV](../../experiments/proto/archive/process-versions/pipe-restart-fd-rebind/measurements.csv)
 provide the evidence, with raw `results/px1-pipe-restart-fd-rebind-20261010a/`. Original raw and outliers remain; split console rows are joined only from their recorded fragments.
 
 ## Options and trade-offs

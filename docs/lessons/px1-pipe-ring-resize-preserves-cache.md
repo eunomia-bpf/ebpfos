@@ -9,7 +9,7 @@ pages, so treating either as a complete migration inventory loses live state.
 On 2026-10-10 [ccbddcec](https://github.com/eunomia-bpf/ebpfos/commit/ccbddcec67a60132312b54c2a977706dfbeb4dd0)
 published the following experiment.
 
-The [48-case native KVM prototype](../../experiments/proto/pipe-ring-resize-cache/README.md)
+The [48-case native KVM prototype](../../experiments/proto/archive/process-versions/pipe-ring-resize-cache/README.md)
 consumed one or two anonymous pages, then resized the empty buffer ring.
 All 60 calls, including same-size requests, replaced that array while
 preserving the separately cached page identities, order and one-reference
@@ -22,7 +22,7 @@ All 360,576 returned bytes matched, with 48 EOFs and zero history errors.
 Current empty ring slots had NULL operations while the cache still owned
 pages. This does not establish absence of callback targets elsewhere.
 
-The [producer analysis and key CSV](../../experiments/proto/pipe-ring-resize-cache/analysis.md)
+The [producer analysis and key CSV](../../experiments/proto/archive/process-versions/pipe-ring-resize-cache/analysis.md)
 retain Linux 7.1.8-b809cfaaf37b-dirty #63, GCC/G++ 13.3.0/GNU ld 2.42,
 four-vCPU/512-MiB QEMU 8.2.2 KVM and eight gzip files. Its five exact serial
 reassemblies and initial embedded-CRLF publication failure change no numeric
@@ -38,7 +38,7 @@ enumerate the cached storage observed here. This extends
 [the empty-pipe cache observation](px1-empty-pipe-page-cache.md), without
 changing the migration obligations in [the design](../design.md).
 
-[Analysis and adjacent CSV](../../experiments/proto/pipe-ring-resize-cache/analysis.md)
+[Analysis and adjacent CSV](../../experiments/proto/archive/process-versions/pipe-ring-resize-cache/analysis.md)
 cover the only directory, `results/px1-pipe-ring-resize-cache-20261010a/`,
 with compressed raw retained. Five exact console interruptions, including
 TSC instability notices, are preserved in the extract. Native resize costs
@@ -49,7 +49,7 @@ migration, occupied/failed resize, eBPF switch or code retirement.
 
 The [occupied-ring shrink control](../history/data/px1-pipe-ring-shrink-rejection-20261010a.md) and [cases](../history/data/px1-pipe-ring-shrink-rejection-20261010a.cases.csv) extend this boundary: two queued file-backed buffers prevent a one-slot shrink even when each carries one byte. The failed shrink retains ring/capacity/accounting, queued page/method/range state and separately cached anonymous pages; a two-slot shrink succeeds and preserves queued history/cache ownership. Wrapped indices and actual RCU grace are included. Tiny queued-byte counts cannot replace slot occupancy, and queue traversal still cannot enumerate the separate cache. No compiled switch, BTF migration or concurrent retirement was tested.
 
-The [later producer analysis](../../experiments/proto/pipe-ring-shrink-rejection/analysis.md)
+The [later producer analysis](../../experiments/proto/archive/process-versions/pipe-ring-shrink-rejection/analysis.md)
 now separately covers both 48-case runs, their writer-label repair and original
 failure. That supplemental reading extends the saved first-run assessment;
 two queued slots constrain shrink regardless of their tiny byte ranges.
@@ -57,7 +57,7 @@ The separate [rollback lesson](px1-pipe-shrink-rollback.md) owns that transition
 
 ## Options and trade-offs
 
-These migration choices are inferred from the [native observations](../../experiments/proto/pipe-ring-resize-cache/analysis.md).
+These migration choices are inferred from the [native observations](../../experiments/proto/archive/process-versions/pipe-ring-resize-cache/analysis.md).
 Traversing only `bufs` is simple and misses `tmp_page`. Treating ring capacity
 as a live-page bound also misses the two-cache/one-slot cases. Dropping cached
 references changes later reuse and requires real releases; grace alone does
@@ -74,7 +74,7 @@ include clock/observer context and establish no migration cost or guarantee.
 [Design type-version migration](../design.md) owns preservation of live owned
 state. Linux's [pipe resize](../../kernel/fs/pipe.c) updates the ring while
 the [pipe type](../../kernel/include/linux/pipe_fs_i.h) keeps cache fields
-separately. The [native observer](../../experiments/proto/pipe-ring-resize-cache/probe.c)
+separately. The [native observer](../../experiments/proto/archive/process-versions/pipe-ring-resize-cache/probe.c)
 records this distinction without changing source fields. A BTF-generated
 migration and concurrent compiled retirement remain open; no new rule is added
 to the verifier or registration ledger.

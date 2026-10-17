@@ -49,8 +49,8 @@ admission, NMI/FPU ownership protocol or boot handoff.
 
 The completed [pipe ring/cache lesson](../lessons/px1-pipe-ring-resize-preserves-cache.md)
 keeps 48 native empty-ring cases, 60 replacements and two cached pages with
-one-slot capacity. The [producer README](../../experiments/proto/pipe-ring-resize-cache/README.md)
-and [analysis/CSV](../../experiments/proto/pipe-ring-resize-cache/analysis.md)
+one-slot capacity. The [producer README](../../experiments/proto/archive/process-versions/pipe-ring-resize-cache/README.md)
+and [analysis/CSV](../../experiments/proto/archive/process-versions/pipe-ring-resize-cache/analysis.md)
 retain complete histories, live identities without added page references,
 serial repair and the original embedded-CRLF publication failure. Parent
 cache fields and the child array require separate ownership treatment.
@@ -59,8 +59,8 @@ Two additional completed files cover [occupied-pipe rollback](../lessons/px1-pip
 and [case input/snapshot naming](../lessons/case-input-snapshot-name-collision.md).
 These are supplemental readings of the later
 [81edbafc producer](https://github.com/eunomia-bpf/ebpfos/commit/81edbafce69de7bb09b1d7f15fd296c1cc198a4c),
-its complete [README](../../experiments/proto/pipe-ring-shrink-rejection/README.md)
-and [analysis/CSV](../../experiments/proto/pipe-ring-shrink-rejection/analysis.md).
+its complete [README](../../experiments/proto/archive/process-versions/pipe-ring-shrink-rejection/README.md)
+and [analysis/CSV](../../experiments/proto/archive/process-versions/pipe-ring-shrink-rejection/analysis.md).
 Two native runs total 96 cases: rejected shrink preserves observed queue/cache
 and accounting state; successful copying retains pages and stored methods.
 The first run's duplicate input/snapshot label produced a strict host-reader

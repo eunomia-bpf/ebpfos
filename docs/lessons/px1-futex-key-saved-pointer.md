@@ -4,7 +4,7 @@ A sleeping caller can retain the original predicate pointer after its kernel wai
 
 ## What happened
 
-On 2026-10-10 [0d9d33fd](https://github.com/eunomia-bpf/ebpfos/commit/0d9d33fd), the native KVM [futex-word-migration prototype](../../experiments/proto/futex-word-migration/README.md) compared forty candidate/reference cases. The copy-only queue failure is recorded separately in [futex word copying](futex-word-copy-registration.md). Raw: `results/px1-futex-word-migration-20261010a/console.log.gz`.
+On 2026-10-10 [0d9d33fd](https://github.com/eunomia-bpf/ebpfos/commit/0d9d33fd), the native KVM [futex-word-migration prototype](../../experiments/proto/archive/process-versions/futex-word-migration/README.md) compared forty candidate/reference cases. The copy-only queue failure is recorded separately in [futex word copying](futex-word-copy-registration.md). Raw: `results/px1-futex-word-migration-20261010a/console.log.gz`.
 
 ## Root cause
 

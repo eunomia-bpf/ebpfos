@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-pipe-inflight-fd-rebind-20261010a`. Run da
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/pipe-inflight-fd-rebind/README.md](../../../experiments/proto/pipe-inflight-fd-rebind/README.md):
+From [experiments/proto/archive/process-versions/pipe-inflight-fd-rebind/README.md](../../../experiments/proto/archive/process-versions/pipe-inflight-fd-rebind/README.md):
 
 > Analysis, 24-row CSV,
 > lesson.

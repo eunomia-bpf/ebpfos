@@ -4,7 +4,7 @@ A descriptor number and event cookie do not preserve a watch when the underlying
 
 ## What happened
 
-On 2026-10-10 [e9bd3a3d](https://github.com/eunomia-bpf/ebpfos/commit/e9bd3a3d), the native KVM [epoll-timer-replacement prototype](../../experiments/proto/epoll-timer-replacement/README.md)
+On 2026-10-10 [e9bd3a3d](https://github.com/eunomia-bpf/ebpfos/commit/e9bd3a3d), the native KVM [epoll-timer-replacement prototype](../../experiments/proto/archive/process-versions/epoll-timer-replacement/README.md)
 observed a task asleep in `epoll_wait`, closed the last reference to its watched
 timerfd, and created a new timerfd at the same descriptor number. All 24
 replacement cases returned `ENOENT` when attempting `EPOLL_CTL_MOD` on the new

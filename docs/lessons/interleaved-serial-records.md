@@ -256,7 +256,7 @@ The 2026-06-13 [artifact-gate report](https://github.com/eunomia-bpf/ebpfos/blob
 
 [report field quoting](report-field-quoting.md), [late futex waker](px1-futex-address-reuse.md), [unmapped futex waiter](px1-futex-unmap-registration.md), [early clock resolution](early-boot-timing-resolution.md).
 
-The [two sleeping copy-fault control](../history/data/px1-mapping-copy-double-fault-20261010a.md) has exact serial insertions inside a destination-word name and a fault-entry timestamp. Generic line extraction retains the interrupted observations but does not reconstruct complete cases. The published [experiment CSV](../../experiments/proto/mapping-copy-double-fault/measurements.csv) supplies the complete cases using its [explicit parsing-view joins](../../experiments/proto/mapping-copy-double-fault/extract.py); the data index now links it alongside the original observations. The unchanged compressed console retains both notices, including the clock-watchdog message. This repairs reporting completeness without another guest run or a broad message filter.
+The [two sleeping copy-fault control](../history/data/px1-mapping-copy-double-fault-20261010a.md) has exact serial insertions inside a destination-word name and a fault-entry timestamp. Generic line extraction retains the interrupted observations but does not reconstruct complete cases. The published [experiment CSV](../../experiments/proto/archive/process-versions/mapping-copy-double-fault/measurements.csv) supplies the complete cases using its [explicit parsing-view joins](../../experiments/proto/archive/process-versions/mapping-copy-double-fault/extract.py); the data index now links it alongside the original observations. The unchanged compressed console retains both notices, including the clock-watchdog message. This repairs reporting completeness without another guest run or a broad message filter.
 
 The [third sleeping copy-fault record](../history/data/px1-mapping-copy-third-fault-20261010a.md) repeats the same transport defect: kernel stack/shutdown output interrupts some destination-word fields in the serial summary. Its generic extracts retain original fragments and the reported native client/guest verdicts, but this data review reconstructs no missing field. Raw stays held for a published exact parsing view before retirement; the pass marker alone cannot supply complete machine-readable cases. No guest was rerun and no broad notice filter was introduced.
 
@@ -273,7 +273,7 @@ The [indirect-member archive](../history/data/lk-indirect-members-20261005.tar.g
 
 The [fresh-writer merge records](../history/data/px1-pipe-fresh-writer-merge-20261010a.md) preserve exact serial insertions from input-device and watchdog notices and a module-result message inside a case record. The source-defined reader removes each observed fragment once at its checked case position, then validates all distinct fields against pipe state and final history. The cases CSV keeps the inserted fragment separately. This repair uses the complete console, changes no measured Linux value and supplies no explanation of watchdog scheduling.
 
-The [pipe readiness follow-up](../../experiments/proto/pipe-merge-poll-readiness/analysis.md)
+The [pipe readiness follow-up](../../experiments/proto/archive/process-versions/pipe-merge-poll-readiness/analysis.md)
 passed 24 native KVM cases before its first host extractor rejected row 0
 with 302 of 484 fields. An input-device notice split `held_buffer1_len`;
 a watchdog notice split row 1's `hold_end_ns`. Raw
@@ -286,7 +286,7 @@ keeps both fragments with CRLF encoded as JSON and both failed host
 attempts, then validates all source fields, masks, waits and byte histories.
 No guest or measured code is rerun; this recurrence adds no broader filter.
 
-The [sleeping pipe-poll control](../../experiments/proto/pipe-poll-merge-wait/analysis.md)
+The [sleeping pipe-poll control](../../experiments/proto/archive/process-versions/pipe-poll-merge-wait/analysis.md)
 retains three exact clock messages splitting case 6's `fresh_buffer1_tag`,
 `held_ring_size` and `held_max_usage`. Inspection of the complete console
 identified each fragment before extraction. Removing each once at checked

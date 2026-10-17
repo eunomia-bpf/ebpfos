@@ -9,7 +9,7 @@ it does not establish that those owners or their code have been retired.
 On 2026-10-10, [d45e3e26](https://github.com/eunomia-bpf/ebpfos/commit/d45e3e26)
 published this native control, complete destinations and ownership extract.
 
-The [prefix-protection prototype](../../experiments/proto/mapping-copy-prefix-protection/README.md)
+The [prefix-protection prototype](../../experiments/proto/archive/process-versions/mapping-copy-prefix-protection/README.md)
 ran 64 real KVM cases comparing PROT_READ with PROT_NONE after the faulting
 middle source page was removed. The earlier page was prefaulted; its
 successor's callback pinned the original file, dropped mmap's read lock and
@@ -50,7 +50,7 @@ can establish code-retirement eligibility.
 All 64 objects, 192 pages, 192 VMA opens/closes and 64 explicit pins balanced.
 Native writers independently retained code/data; no component replacement,
 compiler lowering or code retirement was tested. The
-[analysis and adjacent CSV](../../experiments/proto/mapping-copy-prefix-protection/analysis.md)
+[analysis and adjacent CSV](../../experiments/proto/archive/process-versions/mapping-copy-prefix-protection/analysis.md)
 cite `results/px1-mapping-copy-prefix-protection-20261010a/`; compressed raw
 is retained, including five exact serial insertions repaired only in the
 extractor's parsing view. LS maintains the lesson index.
@@ -73,7 +73,7 @@ extractor's parsing view. LS maintains the lesson index.
   perform different reads or padding; the experiment supplies no equivalent
   restart protocol or performance comparison.
 
-The [analysis](../../experiments/proto/mapping-copy-prefix-protection/analysis.md)
+The [analysis](../../experiments/proto/archive/process-versions/mapping-copy-prefix-protection/analysis.md)
 records native Linux #63, GCC 13.3.0 and QEMU 8.2.2 with ERMS/FSRM absent.
 PROT_NONE changes access and translations, while the PROT_READ control retains
 existing permissions; their instrumented syscall durations measure different
@@ -82,7 +82,7 @@ or general overhead ratio follows.
 
 ## Decision and rule location
 
-[The prototype analysis](../../experiments/proto/mapping-copy-prefix-protection/analysis.md)
+[The prototype analysis](../../experiments/proto/archive/process-versions/mapping-copy-prefix-protection/analysis.md)
 owns the bounded native result; [design P4/P5/P6](../design.md) owns faithful
 waits, ownership and switching. Preserve permission, residency, partial-copy
 state and file owners separately. No compiler rule, BPF admission, component

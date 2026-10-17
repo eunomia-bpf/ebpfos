@@ -9,7 +9,7 @@ or force the next lookup to use the same mapping.
 On 2026-10-10, [9d942b06](https://github.com/eunomia-bpf/ebpfos/commit/9d942b06df8a223461e0ae63165de6c8d7c44bed)
 published the bounded native control and its adjacent CSV.
 
-The [third-fault prototype](../../experiments/proto/mapping-copy-third-fault/README.md)
+The [third-fault prototype](../../experiments/proto/archive/process-versions/mapping-copy-third-fault/README.md)
 ran 56 real KVM cases. After original page-one and page-zero callbacks slept
 and returned RETRY, the replacement page-zero fault entered with TRIED set.
 It took its own file pin, dropped mmap's read lock and slept too. Main removed
@@ -29,7 +29,7 @@ not tested. No kernel or verifier rule changed.
 The entered owner and current address mapping are separate. Keeping the
 former alive does not freeze the latter or the user buffer. The source
 lookup/flag explanation matches the observed owner and destination snapshots;
-there was no guest instruction trace. [Analysis](../../experiments/proto/mapping-copy-third-fault/analysis.md).
+there was no guest instruction trace. [Analysis](../../experiments/proto/archive/process-versions/mapping-copy-third-fault/analysis.md).
 
 Hole copies returned `64 + offset` uncopied bytes. Rebound copies returned
 64 and finished the prefix with 112 bytes from the third owner: 56 overwrote
@@ -55,10 +55,10 @@ native waits establish neither stock admission nor eBPF runtime performance.
 The Linux flag/lookup rules remain in native source. The runtime's ownership
 and quiescence obligations live in [design Components](../design.md), tracked
 by [implementation.md](../implementation.md). The
-[native fixture](../../experiments/proto/mapping-copy-third-fault/probe.c)
+[native fixture](../../experiments/proto/archive/process-versions/mapping-copy-third-fault/probe.c)
 is diagnostic, not product dispatch.
 
-The [analysis and adjacent CSV](../../experiments/proto/mapping-copy-third-fault/analysis.md)
+The [analysis and adjacent CSV](../../experiments/proto/archive/process-versions/mapping-copy-third-fault/analysis.md)
 cite `results/px1-mapping-copy-third-fault-20261010a/`. Compressed raw is
 retained. No BPF admission, layout migration or per-process kernel was tested.
 LS maintains the lesson index.

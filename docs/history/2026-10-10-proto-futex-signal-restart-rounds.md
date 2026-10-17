@@ -69,7 +69,7 @@ initramfs removed. No whole-image batch ran.
 
 ```sh
 python3 experiments/proto/rcu-function-switch/run.py --native \
-  --probe experiments/proto/futex-signal-restart \
+  --probe experiments/proto/archive/process-versions/futex-signal-restart \
   --out results/px1-futex-signal-restart-REPEAT
 ```
 

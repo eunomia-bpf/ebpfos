@@ -4,7 +4,7 @@ Moving a sleeping wait registration does not update the arguments saved for a la
 
 ## What happened
 
-On 2026-10-10 [bf6c82f2](https://github.com/eunomia-bpf/ebpfos/commit/bf6c82f2), the native KVM [futex-signal-restart prototype](../../experiments/proto/futex-signal-restart/README.md)
+On 2026-10-10 [bf6c82f2](https://github.com/eunomia-bpf/ebpfos/commit/bf6c82f2), the native KVM [futex-signal-restart prototype](../../experiments/proto/archive/process-versions/futex-signal-restart/README.md)
 moved a sleeping shared-futex waiter from an original word to a replacement,
 then interrupted it about 80 ms into a 200 ms timed wait. Eight cases of
 stop/continue resumed through `restart_syscall` at the original key, despite

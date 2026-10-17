@@ -4,7 +4,7 @@ Closing a watched descriptor does not retire its Linux file object while another
 
 ## What happened
 
-On 2026-10-10 [0bed4e4f](https://github.com/eunomia-bpf/ebpfos/commit/0bed4e4f), the native KVM [epoll-timer-alias prototype](../../experiments/proto/epoll-timer-alias/README.md)
+On 2026-10-10 [0bed4e4f](https://github.com/eunomia-bpf/ebpfos/commit/0bed4e4f), the native KVM [epoll-timer-alias prototype](../../experiments/proto/archive/process-versions/epoll-timer-alias/README.md)
 kept a duplicate of a watched timerfd while closing its registered descriptor
 and creating a new timer at that same number. The duplicate retained the old
 file and registration. After adding the replacement, both watches existed and

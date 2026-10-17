@@ -6,7 +6,7 @@ an old actor still holds that address.
 
 ## What happened
 
-In [bd4006ce](https://github.com/eunomia-bpf/ebpfos/commit/bd4006ce), the native KVM [address reuse prototype](../../experiments/proto/futex-address-reuse/README.md)
+In [bd4006ce](https://github.com/eunomia-bpf/ebpfos/commit/bd4006ce), the native KVM [address reuse prototype](../../experiments/proto/archive/process-versions/futex-address-reuse/README.md)
 on 2026-10-10 ran 36 cases. Raw:
 `results/px1-futex-address-reuse-20261010a/console.log.gz`; field-level checks
 and timing ranges are in that directory's `analysis.json`.

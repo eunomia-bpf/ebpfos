@@ -4,7 +4,7 @@ Replaying a timed wait with its original relative duration starts a new deadline
 
 ## What happened
 
-On 2026-10-10 [bf6c82f2](https://github.com/eunomia-bpf/ebpfos/commit/bf6c82f2) interrupted native shared-futex waits about 80 ms into an original 200 ms timeout. Eight explicit old-address/full-duration retries finished at 280.40–280.71 ms, 80.20–80.49 ms later than their independent reference duration. Eight replacement-address retries using the original monotonic deadline finished at 200.13–200.40 ms. Kernel stop/continue also retained the original duration while restoring the old address. Evidence: [signal-restart report](../../experiments/proto/futex-signal-restart/README.md), `results/px1-futex-signal-restart-20261010a/console.log.gz`. Storage remained live; no code was replaced or eBPF admitted.
+On 2026-10-10 [bf6c82f2](https://github.com/eunomia-bpf/ebpfos/commit/bf6c82f2) interrupted native shared-futex waits about 80 ms into an original 200 ms timeout. Eight explicit old-address/full-duration retries finished at 280.40–280.71 ms, 80.20–80.49 ms later than their independent reference duration. Eight replacement-address retries using the original monotonic deadline finished at 200.13–200.40 ms. Kernel stop/continue also retained the original duration while restoring the old address. Evidence: [signal-restart report](../../experiments/proto/archive/process-versions/futex-signal-restart/README.md), `results/px1-futex-signal-restart-20261010a/console.log.gz`. Storage remained live; no code was replaced or eBPF admitted.
 
 ## Root cause
 

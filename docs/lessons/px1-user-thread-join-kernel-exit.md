@@ -8,11 +8,11 @@ path has no remaining execution.
 
 On 2026-10-10 [e311d4ee](https://github.com/eunomia-bpf/ebpfos/commit/e311d4ee8)
 published the actual sleeping-poll control and separate post-join samples.
-The [producer assessment](../../experiments/proto/pipe-poll-merge-wait/analysis.md)
+The [producer assessment](../../experiments/proto/archive/process-versions/pipe-poll-merge-wait/analysis.md)
 retains the successful poll oracle independently of the exit-boundary question.
 
 
-The [native poll-wait prototype](../../experiments/proto/pipe-poll-merge-wait/analysis.md)
+The [native poll-wait prototype](../../experiments/proto/archive/process-versions/pipe-poll-merge-wait/analysis.md)
 joined a C++ thread after its one poll call returned writable. The wait
 registration was absent in all 24 post-join snapshots, but four sampled the
 retained task's `on_cpu` field as 1: three with `__state=128`, one with
@@ -65,13 +65,13 @@ ordering: a replacement that also covers exit cleanup needs a stronger source
 synchronization argument than this user join. The sampled task fields guide
 the next control but do not supply that argument; the producer leaves final
 exit versus a grace period as a future comparison.
-[Measured source ordering and limits](../../experiments/proto/pipe-poll-merge-wait/analysis.md).
+[Measured source ordering and limits](../../experiments/proto/archive/process-versions/pipe-poll-merge-wait/analysis.md).
 
 
 After joining a user caller, retain the native task structure long enough
 to inspect the intended kernel boundary. Record what the join actually
 completed and which callbacks are absent; do not promote a status field
-to a proof of stack quiescence. [Complete measured cases](../../experiments/proto/pipe-poll-merge-wait/measurements.csv).
+to a proof of stack quiescence. [Complete measured cases](../../experiments/proto/archive/process-versions/pipe-poll-merge-wait/measurements.csv).
 
 ## Related lessons
 

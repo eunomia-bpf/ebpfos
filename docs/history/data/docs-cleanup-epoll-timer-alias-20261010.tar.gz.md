@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-epoll-timer-alias-20261010.tar.gz
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/epoll-timer-alias/README.md](../../../experiments/proto/epoll-timer-alias/README.md):
+From [experiments/proto/archive/process-versions/epoll-timer-alias/README.md](../../../experiments/proto/archive/process-versions/epoll-timer-alias/README.md):
 
 > Raw compressed console/build/identity logs, commands and analysis.
 > Image read in place; temporary executable/initramfs removed; no whole-image batch.

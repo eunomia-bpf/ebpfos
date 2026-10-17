@@ -6,7 +6,7 @@ registrations belong to different objects.
 
 ## What happened
 
-The native KVM [partial-requeue prototype](../../experiments/proto/futex-partial-requeue-rollback/README.md)
+The native KVM [partial-requeue prototype](../../experiments/proto/archive/process-versions/futex-partial-requeue-rollback/README.md)
 on 2026-10-10 ran 32 cases on Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63.
 [9da3fecf](https://github.com/eunomia-bpf/ebpfos/commit/9da3fecf)
 records native C++17/GCC 13.3.0, four-vCPU KVM and QEMU 8.2.2.

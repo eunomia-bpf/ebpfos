@@ -4,7 +4,7 @@ Changing the implementation used to create future objects does not change an inh
 
 ## What happened
 
-On 2026-10-10 [ead11652](https://github.com/eunomia-bpf/ebpfos/commit/ead11652), [the native KVM prototype](../../experiments/proto/sleeping-pipe-views/README.md)
+On 2026-10-10 [ead11652](https://github.com/eunomia-bpf/ebpfos/commit/ead11652), [the native KVM prototype](../../experiments/proto/archive/process-versions/sleeping-pipe-views/README.md)
 created ring and linear pipe-like objects with distinct private layouts and
 object-bound file operations. A child in the opposite creation view inherited
 the reader and slept on its wait queue. The parent changed its creation view
@@ -18,7 +18,7 @@ invoked final writer release, woke the original object's wait queue and returned
 EOF, 67.390–252.310 us after close started. All 24 objects were freed and native
 module unload succeeded with no wrong-layout access or live object.
 
-The [analysis](../../experiments/proto/sleeping-pipe-views/analysis.md) and [12-row CSV](../../experiments/proto/sleeping-pipe-views/measurements.csv) identify four-vCPU/512-MB KVM Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63, GCC/G++ 13.3.0 and QEMU 8.2.2. Raw: `results/px1-sleeping-pipe-views-20261010a/`. Repeated `run_*` columns are module totals, not per-case counts to sum. No eBPF was compiled, admitted or executed.
+The [analysis](../../experiments/proto/archive/process-versions/sleeping-pipe-views/analysis.md) and [12-row CSV](../../experiments/proto/archive/process-versions/sleeping-pipe-views/measurements.csv) identify four-vCPU/512-MB KVM Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63, GCC/G++ 13.3.0 and QEMU 8.2.2. Raw: `results/px1-sleeping-pipe-views-20261010a/`. Repeated `run_*` columns are module totals, not per-case counts to sum. No eBPF was compiled, admitted or executed.
 
 ## Root cause
 
@@ -36,13 +36,13 @@ Selecting operations from the current task's creation label would be cheap but a
 
 ## Decision and rule location
 
-[Design Per-process kernels and Safety](../design.md) separates future-object selection from live shared type/object invariants. The prototype's [object-bound implementation](../../experiments/proto/sleeping-pipe-views/probe.c) retains native references and operations; it creates no compiled migration or retirement rule. [AGENTS.md](../../AGENTS.md) owns evidence scope.
+[Design Per-process kernels and Safety](../design.md) separates future-object selection from live shared type/object invariants. The prototype's [object-bound implementation](../../experiments/proto/archive/process-versions/sleeping-pipe-views/probe.c) retains native references and operations; it creates no compiled migration or retirement rule. [AGENTS.md](../../AGENTS.md) owns evidence scope.
 
 ## Observer-reference recurrence, 2026-10-10
 
-The [pipe-growth restoration report](../../experiments/proto/pipe-growth-restore/analysis.md) retains a timed-out guest with no case rows under `results/px1-pipe-growth-restore-20261010b/`. Source inspection found that BEGIN retained a writer `fget`, while userspace drained until EOF before FINISH could release it. Closing the userspace writer could not end that file lifetime. The corrected `c` attempt joins the worker and releases the observer's writer reference in GROWN, before draining; all 36 cases then finish. The failed console does not trace the blocked instruction, so the ownership-cycle diagnosis remains source-derived.
+The [pipe-growth restoration report](../../experiments/proto/archive/process-versions/pipe-growth-restore/analysis.md) retains a timed-out guest with no case rows under `results/px1-pipe-growth-restore-20261010b/`. Source inspection found that BEGIN retained a writer `fget`, while userspace drained until EOF before FINISH could release it. Closing the userspace writer could not end that file lifetime. The corrected `c` attempt joins the worker and releases the observer's writer reference in GROWN, before draining; all 36 cases then finish. The failed console does not trace the blocked instruction, so the ownership-cycle diagnosis remains source-derived.
 
-Keeping the reference protects snapshot access but changes the EOF condition being observed. Releasing it before the worker joins risks invalid access; retaining only the reader after joining keeps snapshot storage live without retaining a write endpoint. This is an observer repair at no measured compiled-call cost, preserving native Linux's ordinary file-release protocol. Audit the observer's own references alongside application aliases, rather than treating instrumentation as lifetime-neutral. [Exact attempts and key data](../../experiments/proto/pipe-growth-restore/analysis.md#two-diagnostic-failures-and-repairs).
+Keeping the reference protects snapshot access but changes the EOF condition being observed. Releasing it before the worker joins risks invalid access; retaining only the reader after joining keeps snapshot storage live without retaining a write endpoint. This is an observer repair at no measured compiled-call cost, preserving native Linux's ordinary file-release protocol. Audit the observer's own references alongside application aliases, rather than treating instrumentation as lifetime-neutral. [Exact attempts and key data](../../experiments/proto/archive/process-versions/pipe-growth-restore/analysis.md#two-diagnostic-failures-and-repairs).
 
 ## Notice it early
 
@@ -54,8 +54,8 @@ restart test, layout migration or compiled eBPF code replacement. The summary
 printk split one console row; extraction joins the observed fragments while
 retaining the unchanged compressed console and all timing outliers.
 
-[Analysis and retained raw path](../../experiments/proto/sleeping-pipe-views/analysis.md)
-and [12-row CSV](../../experiments/proto/sleeping-pipe-views/measurements.csv)
+[Analysis and retained raw path](../../experiments/proto/archive/process-versions/sleeping-pipe-views/analysis.md)
+and [12-row CSV](../../experiments/proto/archive/process-versions/sleeping-pipe-views/measurements.csv)
 provide the evidence. Lane LS maintains the lesson index.
 
 ## Related lessons

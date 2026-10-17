@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-pipe-restart-fd-rebind-20261010a`. Run dat
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/pipe-restart-fd-rebind/README.md](../../../experiments/proto/pipe-restart-fd-rebind/README.md):
+From [experiments/proto/archive/process-versions/pipe-restart-fd-rebind/README.md](../../../experiments/proto/archive/process-versions/pipe-restart-fd-rebind/README.md):
 
 > Analysis, 24-row CSV,
 > lesson.

@@ -1,12 +1,12 @@
 # Reversing a permission change need not undo a mapping split
 
-Counting only original mmap calls misses owners created by VMA splitting. Restoring the old permissions can leave those additional file references and original callbacks alive, so neither permission equality nor one partial unmap authorizes retiring the mapping's methods. [Source explanation and cases](../../experiments/proto/mapping-split-owners/analysis.md).
+Counting only original mmap calls misses owners created by VMA splitting. Restoring the old permissions can leave those additional file references and original callbacks alive, so neither permission equality nor one partial unmap authorizes retiring the mapping's methods. [Source explanation and cases](../../experiments/proto/archive/process-versions/mapping-split-owners/analysis.md).
 
 ## What happened
 
-On 2026-10-10 [ec559d54](https://github.com/eunomia-bpf/ebpfos/commit/ec559d5488e59497c3489753c831ae9bd49a8d98) published 48 native C-module/static C++17-client cases, using four-vCPU/512-MiB KVM, QEMU 8.2.2, GCC/G++ 13.3.0, GNU ld 2.42 and dirty native Linux `7.1.8 #63`. No compiler transformation, BPF load or component switch is tested. [Full identities](../../experiments/proto/mapping-split-owners/analysis.md).
+On 2026-10-10 [ec559d54](https://github.com/eunomia-bpf/ebpfos/commit/ec559d5488e59497c3489753c831ae9bd49a8d98) published 48 native C-module/static C++17-client cases, using four-vCPU/512-MiB KVM, QEMU 8.2.2, GCC/G++ 13.3.0, GNU ld 2.42 and dirty native Linux `7.1.8 #63`. No compiler transformation, BPF load or component switch is tested. [Full identities](../../experiments/proto/archive/process-versions/mapping-split-owners/analysis.md).
 
-The [native KVM prototype](../../experiments/proto/mapping-split-owners/README.md)
+The [native KVM prototype](../../experiments/proto/archive/process-versions/mapping-split-owners/README.md)
 maps one reader's three pages and closes its descriptor. Changing the middle
 page to `PROT_NONE` adds two VMA holders; restoring `PROT_READ` leaves all
 three. Every tested unmap order reduces holders through two, one and zero.
@@ -44,10 +44,10 @@ The obligation lives in [Design Safety](../design.md): effect removal and code/d
 
 ## Notice it early
 
-Compare VMA counts and original open/close/fault callbacks after splitting, restoration and every partial unmap, testing all removal orders. Keep untouched and prefaulted pages distinct and check each surviving page's ordinal and original view. The [48-case extract](../../experiments/proto/mapping-split-owners/measurements.csv) catches persistent splits without mistaking callback counters for returned frames.
+Compare VMA counts and original open/close/fault callbacks after splitting, restoration and every partial unmap, testing all removal orders. Keep untouched and prefaulted pages distinct and check each surviving page's ordinal and original view. The [48-case extract](../../experiments/proto/archive/process-versions/mapping-split-owners/measurements.csv) catches persistent splits without mistaking callback counters for returned frames.
 
-The [analysis](../../experiments/proto/mapping-split-owners/analysis.md) and
-[48-row CSV](../../experiments/proto/mapping-split-owners/measurements.csv)
+The [analysis](../../experiments/proto/archive/process-versions/mapping-split-owners/analysis.md) and
+[48-row CSV](../../experiments/proto/archive/process-versions/mapping-split-owners/measurements.csv)
 cite retained compressed raw at `results/px1-mapping-split-owners-20261010a/`.
 Split takes 3.550–16.140 µs, permission restoration 0.680–1.140 µs and final
 unmap 11.710–113.160 µs. All surviving fields and 3,072 distinct updated payload

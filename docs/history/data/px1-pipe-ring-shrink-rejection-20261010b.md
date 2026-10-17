@@ -6,7 +6,7 @@ The [cases](px1-pipe-ring-shrink-rejection-20261010b.cases.csv) preserve contigu
 
 Drains retain exact byte histories and EOF. Rewrites reuse the first cached page with fresh anonymous-buffer flags and leave the other cache unchanged. The mutex-held observer neither edits fields nor adds page references; recorded integer identities are meaningful only while their objects remain owned. The console's watchdog timeout occurs before module load; this corrected capture needs no interruption repair. Clock observations establish ordering of instrumented windows without isolated cost or clock-accuracy guarantees.
 
-Current assessment: the [producer analysis](../../../experiments/proto/pipe-ring-shrink-rejection/analysis.md) and [shrink lesson](../../lessons/px1-pipe-shrink-rollback.md) retain the slot-occupancy and rollback conclusion. This native control supplies no BTF migration, eBPF component replacement, concurrent-writer coverage, allocation/post-copy failure result, wakeup protocol or code-unload evidence.
+Current assessment: the [producer analysis](../../../experiments/proto/archive/process-versions/pipe-ring-shrink-rejection/analysis.md) and [shrink lesson](../../lessons/px1-pipe-shrink-rollback.md) retain the slot-occupancy and rollback conclusion. This native control supplies no BTF migration, eBPF component replacement, concurrent-writer coverage, allocation/post-copy failure result, wakeup protocol or code-unload evidence.
 
 Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 

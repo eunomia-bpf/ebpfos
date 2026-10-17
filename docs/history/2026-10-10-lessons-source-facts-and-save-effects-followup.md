@@ -93,8 +93,8 @@ cost follows. The same-history duplicate was already moved in
 [`81db7050`](https://github.com/eunomia-bpf/ebpfos/commit/81db7050c5155dec965e94529866b16bb365cc69);
 every nonheading donor line is checked in its survivor. LS preserves that merge.
 
-[Entered writer-chain](../../experiments/proto/pipe-growth-writer-chain/analysis.md)
-and [fresh merging writer](../../experiments/proto/pipe-fresh-writer-merge/analysis.md)
+[Entered writer-chain](../../experiments/proto/archive/process-versions/pipe-growth-writer-chain/analysis.md)
+and [fresh merging writer](../../experiments/proto/archive/process-versions/pipe-fresh-writer-merge/analysis.md)
 are read in full. Their existing resize/wait and reporting lessons already
 retain the continuation, slots, byte history, duplicate labels and serial
 insertions. Fresh-call success with an older waiter proves no entry restart or

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-futex-signal-restart-20261010a`. Run date 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/futex-signal-restart/README.md](../../../experiments/proto/futex-signal-restart/README.md):
+From [experiments/proto/archive/process-versions/futex-signal-restart/README.md](../../../experiments/proto/archive/process-versions/futex-signal-restart/README.md):
 
 > Compressed raw includes logs/identity/commands/analysis. Image read in place; temporary executable/initramfs removed; no full batch. Full report/reproduction/next question. Preservation audit.
 

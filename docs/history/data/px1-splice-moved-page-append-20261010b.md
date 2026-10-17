@@ -8,7 +8,7 @@ The [cases, snapshots, histories and timings](px1-splice-moved-page-append-20261
 
 The extract retains the producer's exact serial reassembly fragments and input/watchdog notices; raw stays unchanged. The [serial lesson](../../lessons/interleaved-serial-records.md) applies. The [failed module preparation](px1-splice-moved-page-append-20261010a.md) remains separate.
 
-Current assessment: the [producer analysis](../../../experiments/proto/splice-moved-page-append/analysis.md) and [merge-permission lesson](../../lessons/px1-moved-pipe-page-append.md) identify a concrete stored-flag and range obligation for migration. This sequential anonymous-pipe fixture proves no general page-write permission, file-backed behavior, concurrent replacement or RCU code reclamation. Timings include allocation, syscalls, instrumentation, clocks and scheduling; they supply no isolated flag cost, retirement bound or WK gain.
+Current assessment: the [producer analysis](../../../experiments/proto/archive/process-versions/splice-moved-page-append/analysis.md) and [merge-permission lesson](../../lessons/px1-moved-pipe-page-append.md) identify a concrete stored-flag and range obligation for migration. This sequential anonymous-pipe fixture proves no general page-write permission, file-backed behavior, concurrent replacement or RCU code reclamation. Timings include allocation, syscalls, instrumentation, clocks and scheduling; they supply no isolated flag cost, retirement bound or WK gain.
 
 Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 

@@ -1,6 +1,6 @@
 # A native probe's snapshot record exceeded the configured frame limit
 
-The first [pipe growth/restore attempt](../../experiments/proto/pipe-growth-restore/analysis.md)
+The first [pipe growth/restore attempt](../../experiments/proto/archive/process-versions/pipe-growth-restore/analysis.md)
 failed its native module build before any guest ran. Kbuild reported a
 2,280-byte `control_ioctl` frame, larger than 2,048 bytes, under
 `-Werror=frame-larger-than=`. The local input record held seven pipe snapshots.

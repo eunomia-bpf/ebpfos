@@ -1,12 +1,12 @@
 # A list-wide robust offset could not describe two lock layouts
 
-A layout migration can keep every robust-list pointer valid while making owner-exit cleanup select the wrong word. Linux's registered head supplies one link-to-word offset for the whole list, so mixed old/new node layouts cannot be described independently by that ABI. [Control](../../experiments/proto/robust-futex-mixed-layouts/README.md).
+A layout migration can keep every robust-list pointer valid while making owner-exit cleanup select the wrong word. Linux's registered head supplies one link-to-word offset for the whole list, so mixed old/new node layouts cannot be described independently by that ABI. [Control](../../experiments/proto/archive/process-versions/robust-futex-mixed-layouts/README.md).
 
 ## What happened
 
 On 2026-10-10 commit `67965a1f` records the mixed-layout diagnostic; [the history](../history/2026-10-10-proto-robust-futex-mixed-layouts-rounds.md) preserves its full report.
 
-The [native KVM prototype](../../experiments/proto/robust-futex-mixed-layouts/README.md)
+The [native KVM prototype](../../experiments/proto/archive/process-versions/robust-futex-mixed-layouts/README.md)
 completed 30 cases, six per policy, with
 [compressed raw output and checked analysis](../../results/px1-robust-futex-mixed-layouts-20261010a/).
 Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63 ran four vCPUs; GCC 13.3.0
@@ -56,7 +56,7 @@ owner quiescence and more migration effort. Per-object tags are insufficient
 for the existing Linux traversal. Neither native option establishes a stock
 pointer contract or compiled switching performance; the design's shared-type
 epochs must preserve the real registration ABI. [Design](../design.md),
-[measured control](../../experiments/proto/robust-futex-mixed-layouts/README.md).
+[measured control](../../experiments/proto/archive/process-versions/robust-futex-mixed-layouts/README.md).
 
 ## Decision and rule location
 

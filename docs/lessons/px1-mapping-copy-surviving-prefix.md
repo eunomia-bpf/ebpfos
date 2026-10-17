@@ -12,7 +12,7 @@ file alive through retained mappings.
 On 2026-10-10, [fdb39de2](https://github.com/eunomia-bpf/ebpfos/commit/fdb39de2)
 published the source, analysis and 64-row extract for this experiment.
 
-The [surviving-prefix prototype](../../experiments/proto/mapping-copy-surviving-prefix/README.md)
+The [surviving-prefix prototype](../../experiments/proto/archive/process-versions/mapping-copy-surviving-prefix/README.md)
 ran 64 real KVM cases: whole/middle unmap, eight destination offsets, two
 prefix lengths and both copy_from_user and __copy_from_user. The page-one
 fault pinned its original file, dropped mmap's read lock and slept; main
@@ -27,7 +27,7 @@ Ordinary padding zeroed only the following 64 bytes; the underscored API
 left them sentinel. In 8-byte-prefix cases all eight bytes already existed
 before wake, so identical final bytes do not establish their store history.
 
-The [analysis](../../experiments/proto/mapping-copy-surviving-prefix/analysis.md)
+The [analysis](../../experiments/proto/archive/process-versions/mapping-copy-surviving-prefix/analysis.md)
 identifies the native guest as Linux 7.1.8 build #63, GCC 13.3.0 and QEMU
 8.2.2, with ERMS and FSRM absent. All 64 objects, 192 pages, 128 VMA opens/closes
 and 64 explicit pins balanced. Native middle-page unmap bodies took
@@ -56,7 +56,7 @@ missing faulting page does not mean native recovery has stopped reading the
 earlier prefix. This is bounded native behavior with immutable pages, not
 a component replacement, code-reclamation proof or product fix.
 
-[Analysis and adjacent 64-row CSV](../../experiments/proto/mapping-copy-surviving-prefix/analysis.md)
+[Analysis and adjacent 64-row CSV](../../experiments/proto/archive/process-versions/mapping-copy-surviving-prefix/analysis.md)
 cite `results/px1-mapping-copy-surviving-prefix-20261010a/`; its compressed raw
 remains untracked and retained. LS maintains the lesson index.
 
@@ -81,7 +81,7 @@ remains untracked and retained. LS maintains the lesson index.
 ## Decision and rule location
 
 Preserve bytes, returned progress, padding policy and mapping owners as separate
-observations. [The prototype analysis](../../experiments/proto/mapping-copy-surviving-prefix/analysis.md)
+observations. [The prototype analysis](../../experiments/proto/archive/process-versions/mapping-copy-surviving-prefix/analysis.md)
 owns the bounded native result; [design P4/P5/P6](../design.md) owns lifetime and
 replacement requirements. No component switch, code-reclamation proof or
 product compiler rule follows from these immutable-page fixtures.

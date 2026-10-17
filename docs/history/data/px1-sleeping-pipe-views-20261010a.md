@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-sleeping-pipe-views-20261010a`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/sleeping-pipe-views/README.md](../../../experiments/proto/sleeping-pipe-views/README.md):
+From [experiments/proto/archive/process-versions/sleeping-pipe-views/README.md](../../../experiments/proto/archive/process-versions/sleeping-pipe-views/README.md):
 
 > Analysis, 12-row CSV,
 > lesson.

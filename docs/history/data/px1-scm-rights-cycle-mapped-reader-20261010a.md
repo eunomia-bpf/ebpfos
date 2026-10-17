@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-scm-rights-cycle-mapped-reader-20261010a`.
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/scm-rights-cycle-mapped-reader/README.md](../../../experiments/proto/scm-rights-cycle-mapped-reader/README.md):
+From [experiments/proto/archive/process-versions/scm-rights-cycle-mapped-reader/README.md](../../../experiments/proto/archive/process-versions/scm-rights-cycle-mapped-reader/README.md):
 
 > Analysis, 32-row CSV,
 > lesson.

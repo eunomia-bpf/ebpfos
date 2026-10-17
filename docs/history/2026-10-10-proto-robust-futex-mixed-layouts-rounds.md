@@ -67,7 +67,7 @@ read in place, temporary executable/initramfs removed. No whole-image batch.
 
 ```sh
 python3 experiments/proto/rcu-function-switch/run.py --native \
-  --probe experiments/proto/robust-futex-mixed-layouts \
+  --probe experiments/proto/archive/process-versions/robust-futex-mixed-layouts \
   --out results/px1-robust-futex-mixed-layouts-REPEAT
 ```
 

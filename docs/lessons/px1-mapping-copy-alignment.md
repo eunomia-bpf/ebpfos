@@ -1,13 +1,13 @@
 # Destination alignment changes bytes retained after native copy retry
 
-Bytes already visible in a stopped native copy are not necessarily a prefix that continuation will retain. Destination alignment changed both the original bytes overwritten on retry and which replacement source pages faulted, so a fixed page-boundary model would misdescribe Linux. The [alignment control](../../experiments/proto/mapping-copy-alignment/analysis.md) establishes this finite case without claiming compiler equivalence.
+Bytes already visible in a stopped native copy are not necessarily a prefix that continuation will retain. Destination alignment changed both the original bytes overwritten on retry and which replacement source pages faulted, so a fixed page-boundary model would misdescribe Linux. The [alignment control](../../experiments/proto/archive/process-versions/mapping-copy-alignment/analysis.md) establishes this finite case without claiming compiler equivalence.
 
 ## What happened
 
 On 2026-10-10, [2f9f057d](https://github.com/eunomia-bpf/ebpfos/commit/2f9f057d3694123c8cbdc809c11ec27cfcee1cf6) published the following native KVM control.
 
-Learned in PX1's [mapping-copy-alignment prototype](../../experiments/proto/mapping-copy-alignment/README.md).
-The [analysis](../../experiments/proto/mapping-copy-alignment/analysis.md)
+Learned in PX1's [mapping-copy-alignment prototype](../../experiments/proto/archive/process-versions/mapping-copy-alignment/README.md).
+The [analysis](../../experiments/proto/archive/process-versions/mapping-copy-alignment/analysis.md)
 cites `results/px1-mapping-copy-alignment-20261010a/` and its adjacent
 32-row, 38,555-byte CSV, including every blocked/final destination byte.
 This is native Linux behavior, not a compiler fix or BPF admission result.
@@ -30,7 +30,7 @@ retained data and later source-page accesses. The 103-byte allocation's
 outside-range sentinels stayed intact, and all 64 objects, 192 pages and
 32 explicit file pins were released.
 
-The [analysis](../../experiments/proto/mapping-copy-alignment/analysis.md) identifies native Linux 7.1.8 #63, GCC/g++ 13.3.0, GNU ld 2.42 and QEMU 8.2.2, four requested vCPUs and 512 MiB. It retains three exact serial-notice repairs in the parsing view and unchanged compressed raw. Its longest full UNMAP ioctl, 105.130730 ms, includes entry waiting; the separately measured native unmap body spans 6.11–50.85 µs. Repeated module-total columns are one run summary, not quantities to sum across 32 rows. These observations do not measure replacement or compiler cost.
+The [analysis](../../experiments/proto/archive/process-versions/mapping-copy-alignment/analysis.md) identifies native Linux 7.1.8 #63, GCC/g++ 13.3.0, GNU ld 2.42 and QEMU 8.2.2, four requested vCPUs and 512 MiB. It retains three exact serial-notice repairs in the parsing view and unchanged compressed raw. Its longest full UNMAP ioctl, 105.130730 ms, includes entry waiting; the separately measured native unmap body spans 6.11–50.85 µs. Repeated module-total columns are one run summary, not quantities to sum across 32 rows. These observations do not measure replacement or compiler cost.
 
 ## Root cause
 
@@ -43,7 +43,7 @@ CPUs, lengths or copy implementations.
 
 ## Options and trade-offs
 
-- **Treat the blocked bytes as an immutable original prefix:** simple restart bookkeeping, but contradicts the measured overwritten tail for unaligned eight-byte prefixes. It fails Linux fidelity in this control; [full byte observations](../../experiments/proto/mapping-copy-alignment/measurements.csv) are the evidence.
+- **Treat the blocked bytes as an immutable original prefix:** simple restart bookkeeping, but contradicts the measured overwritten tail for unaligned eight-byte prefixes. It fails Linux fidelity in this control; [full byte observations](../../experiments/proto/archive/process-versions/mapping-copy-alignment/measurements.csv) are the evidence.
 - **Align the destination or stage the whole copy privately:** can change the observed pattern and adds effort/copy cost. Neither is an established faithful lowering of an unchanged concurrent Linux operation; [design.md](../design.md#not-part-of-the-design) excludes per-call staged writeback as a coexistence route.
 - **Preserve the actual copy and its retry state:** respects the source's address lookup and visible stores, but requires a semantics argument for any compiler transformation and separate lifetime handling. Stock admission was not tested; no representation or runtime performance winner follows from this native experiment. This fits [design P4 and safe switching](../design.md#safety).
 
@@ -59,11 +59,11 @@ separate semantics argument, not a universal byte-boundary assumption.
 Native writers independently retained code/data here; code retirement and
 entry-level replay were not tested.
 
-[Design.md](../design.md#what-is-proven-and-how) owns faithful lowering and the distinction between preserved Linux lifetime discipline and proven memory properties. [AGENTS.md](../../AGENTS.md) owns execution-evidence scope. The [prototype analysis](../../experiments/proto/mapping-copy-alignment/analysis.md) is the observation record; no product compiler rule changed.
+[Design.md](../design.md#what-is-proven-and-how) owns faithful lowering and the distinction between preserved Linux lifetime discipline and proven memory properties. [AGENTS.md](../../AGENTS.md) owns execution-evidence scope. The [prototype analysis](../../experiments/proto/archive/process-versions/mapping-copy-alignment/analysis.md) is the observation record; no product compiler rule changed.
 
 ## Notice it early
 
-Record the measured destination alignment, complete buffer before and after retry, original/replacement page callbacks and returned count independently. Vary alignment before treating one prior byte boundary as universal, and separate native-body timestamps from calls that wait for entry. This proposed review method follows the [32-case evidence](../../experiments/proto/mapping-copy-alignment/analysis.md).
+Record the measured destination alignment, complete buffer before and after retry, original/replacement page callbacks and returned count independently. Vary alignment before treating one prior byte boundary as universal, and separate native-body timestamps from calls that wait for entry. This proposed review method follows the [32-case evidence](../../experiments/proto/archive/process-versions/mapping-copy-alignment/analysis.md).
 
 ## Related lessons
 

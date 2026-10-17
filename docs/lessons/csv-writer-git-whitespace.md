@@ -106,7 +106,7 @@ The [MC shuffle extract](../../experiments/p-asm-files/shuffle-pressure-20261010
 
 ## CRLF inside a quoted notice field
 
-The [pipe ring/cache prototype](../../experiments/proto/pipe-ring-resize-cache/analysis.md)
+The [pipe ring/cache prototype](../../experiments/proto/archive/process-versions/pipe-ring-resize-cache/analysis.md)
 already used LF CSV record endings, but its first staged whitespace check
 returned 2 for an original CRLF inside a quoted, two-line console notice.
 Valid CSV quoting did not prevent Git from treating that physical carriage

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-robust-futex-mixed-layouts-20261010a`. Run
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/robust-futex-mixed-layouts/README.md](../../../experiments/proto/robust-futex-mixed-layouts/README.md):
+From [experiments/proto/archive/process-versions/robust-futex-mixed-layouts/README.md](../../../experiments/proto/archive/process-versions/robust-futex-mixed-layouts/README.md):
 
 > **Raw:** compressed console/build/version logs, commands and checked analysis.
 > 30 records parsed without repair; existing image read in place; executable/initramfs removed; no whole-image batch.
