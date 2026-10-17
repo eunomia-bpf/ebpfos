@@ -1015,3 +1015,5 @@ after the effect step pushed;38 CSVs reproduce and7,005 prior canonical referenc
 records stay hash-identical. Batch20 scratch retires after this evidence pushes;
 two reusable RT roots remain below3GiB each.
 Raw:`results/rt-image-intake-20261017-01/batch-20/{native,compiled,failure}/`.
+
+After `1e2f0baaf` was pushed, [retirement](image-intake-data/batch-20/retirement.csv) removed 38,123 completed files/222,937,088 allocated bytes across 10 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,011 canonical cohort-plus-one-repair object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,both execution-image pairs,source/executable/refusal/rollback archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-20/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
