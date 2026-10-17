@@ -2,6 +2,7 @@
 """Reparse only published open-image batches; do not run a compiler or guest."""
 import argparse
 from collections import Counter,defaultdict
+import csv
 import gzip
 import json
 from pathlib import Path
@@ -13,6 +14,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from report import cause,enrich_compiler_failures
 from whole_open import class_rows,csv_bytes,verdict_record
 from module_readiness import table_parts
+from scheduler_kinds import KINDS,kind
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -83,11 +85,25 @@ def render(raw):
         ['function','id','previous_cause','current_cause','recorded_boundary_targets'],changed)
     table=out/'frontier-counts.csv'
     table.write_bytes(csv_bytes(['metric','value'],[dict(metric=k,value=v)for k,v in counts.items()]));paths.append(table)
+    with (ROOT/'experiments/wk-module-cut/large-members.csv').open() as stream:
+        scheduler={r['function'] for r in csv.DictReader(stream) if r['module']=='kernel/sched'}
+    kinds=[]
+    for label in [*KINDS,'other image originals']:
+        selected=[r for r in rows if (kind(r['function']) if r['function'] in scheduler
+                                     else 'other image originals')==label]
+        kinds.append(dict(kind=label,measured=len(selected),
+            compiled=sum(bool(r['compiled']) for r in selected),
+            own_body_admitted=sum(r.get('own_body_verdict')=='admitted' for r in selected),
+            complete_load_admitted=sum(r.get('rc')==0 and r.get('admitted',False) for r in selected)))
+    table=out/'frontier-kinds.csv'
+    table.write_bytes(csv_bytes(list(kinds[0]),kinds));paths.append(table)
     analysis=out/'frontier-analysis.md'
     analysis.write_text(f'''# Published own-body first stops
 
 **{counts['completed']:,} measured /{counts['compiled']:,} compiled /{counts['own_body_admitted']:,} own-body admitted /{counts['complete_load_admitted']:,} complete loads admitted;{counts['pending']:,} pending of20,965.**
 [Counts](frontier-counts.csv), [cause-only ranking and owners](frontier-classes.csv).
+[Scheduler logic, trace-forwarding, generated tracing and initstub counts](frontier-kinds.csv)
+are measured membership counts, not gains attributable to a compiler rule; originals outside the scheduler stay separate.
 Closure of a compiled image, entry execution and per-call cost are not measured by this open-boundary census.
 The real-callee closed cuts remain separate. No placeholder body or verifier-budget change is introduced.
 
