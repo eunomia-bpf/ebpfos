@@ -13,7 +13,7 @@ and [later diagnostics displacing the first blocker](first-emitted-failure-attri
 Their raw evidence remains in `results/p-core-rmw-20261010.tar.gz`;
 neither diagnostic correction added admission credit.
 
-The [deadline candidate prototype/CSV](../../experiments/proto/deadline-next-verified-steps/analysis.md)
+The [deadline candidate prototype/CSV](../../experiments/proto/archive/loops/deadline-next-verified-steps/analysis.md)
 repeats the backend refusal with unused module assembly rather than an operation
 inside the selected function. Its canonical leaf contains no assembly or
 external callee, but extraction retains native return thunks from other

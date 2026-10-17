@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Adapt only the prototype's diagnostic transport to the product loop cut.
 #define main unused_parser_fixture_main
-#include "../../experiments/proto/integer-parser-verified-steps/shape.cpp"
+#include "../../experiments/proto/archive/loops/integer-parser-verified-steps/shape.cpp"
 #undef main
 
 int main(int argc, char **argv) {

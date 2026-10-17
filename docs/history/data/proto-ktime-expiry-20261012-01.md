@@ -30,8 +30,8 @@ Observed results (source statements, including failed attempts):
 - `proto-ktime-expiry-20261012-01/source-ir.log.gz`: !3453 = !DIDerivedType(tag: DW_TAG_member, name: "memory_failure", scope: !3446, file: !354, line: 100, baseType: !3454, size: 64, offset: 128)
 - `proto-ktime-expiry-20261012-01/assembly.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/proto-ktime-expiry-20261012-01/work/assembly.so", "-passes=p-x86-lower,verify", "/workspaces/repository/results/proto-ktime-expiry-20261012-01/work/source.bc", "-o", "/workspaces/repository/results/proto-ktime-expiry-20261012-01/work/lowered.bc"], "rc": 0}
 - `proto-ktime-expiry-20261012-01/reader-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-fshort-wchar", "-O2", "-g", "-emit-llvm", "-c", "/workspaces/repository/results/proto-ktime-expiry-20261012-01/work/sources/ktime-expiry-verified-steps/reader.bpf.c", "-o", "/workspaces/repository/results/proto-ktime-expiry-20261012-01/work/reader.bc"], "rc": 0}
-- `proto-ktime-expiry-20261012-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/ktime-expiry-verified-steps/run.py", line 32, in main
-- `proto-ktime-expiry-20261012-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/ktime-expiry-verified-steps/run.py", line 10, in command
+- `proto-ktime-expiry-20261012-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/ktime-expiry-verified-steps/run.py", line 32, in main
+- `proto-ktime-expiry-20261012-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/ktime-expiry-verified-steps/run.py", line 10, in command
 - `proto-ktime-expiry-20261012-01/failure.log.gz`: RuntimeError: shape-0: LLVM ERROR: Unknown source global read
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

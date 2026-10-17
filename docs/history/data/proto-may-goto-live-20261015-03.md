@@ -18,7 +18,7 @@ Observed results (source statements, including failed attempts):
 
 - `proto-may-goto-live-20261015-03/failure.log.gz`: AssertionError: native
 - `proto-may-goto-live-20261015-03/native/control.log.gz`: libbpf: prog 'exit_strcmp': failed to attach: -EBUSY
-- `proto-may-goto-live-20261015-03/shape-build.log.gz`: /workspaces/repository/experiments/proto/may-goto-live-loops/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+- `proto-may-goto-live-20261015-03/shape-build.log.gz`: /workspaces/repository/experiments/proto/archive/loops/may-goto-live-loops/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
 - `proto-may-goto-live-20261015-03/native-serial.log.gz`: PROTO_RESULTS_BEGIN
 - `proto-may-goto-live-20261015-03/native-serial.log.gz`: PROTO_RESULTS_END
 - `proto-may-goto-live-20261015-03/native/control.log.gz`: libbpf: prog 'exit_sysfs_streq': failed to attach: -EBUSY

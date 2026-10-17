@@ -16,7 +16,7 @@ The [2026-10-05 unified loop record](../history/toolchain-before-end-state/p-loo
 
 ## Root cause
 
-The [RTC formatting prototype/CSVs](../../experiments/proto/rtc-format-verified-steps/analysis.md)
+The [RTC formatting prototype/CSVs](../../experiments/proto/archive/loops/rtc-format-verified-steps/analysis.md)
 retains a related PHI-edge repair in `results/proto-rtc-format-20261014-01/`.
 Relocating private arrays creates constant-expression incoming pointers.
 Materializing their computations immediately before each PHI produces
@@ -47,7 +47,7 @@ Force LCSSA in controls and observe live values after the loop. Run LLVM verific
 
 ## Unfolded bitmap exits, 2026-10-11
 
-The [bitmap word-loop prototype](../../experiments/proto/bitmap-word-loop/analysis.md)
+The [bitmap word-loop prototype](../../experiments/proto/archive/loops/bitmap-word-loop/analysis.md)
 reencountered exit-value maintenance when unfolding a bounded real
 `_find_next_bit` diagnostic. Its exit PHI can return the `nbits` parameter,
 which is defined outside the cloned loop. The initial clone map described
@@ -63,12 +63,12 @@ not an independent-global fix, and no source entry executes. Exit values
 need mappings for both copied definitions and original external definitions;
 validating only the loop body misses this case. Preserve the actual SSA
 definition rather than inventing an exit value.
-[Attempt extract](../../experiments/proto/bitmap-word-loop/attempts.csv), raw
+[Attempt extract](../../experiments/proto/archive/loops/bitmap-word-loop/attempts.csv), raw
 `results/proto-bitmap-word-loop-20261011/5-unfold.log.gz` and `retry/`.
 
 ## LLVM-valid unfolding returned the first visit's value, 2026-10-11
 
-The [binary-GCD control](../../experiments/proto/gcd-source-bound/analysis.md)
+The [binary-GCD control](../../experiments/proto/archive/loops/gcd-source-bound/analysis.md)
 reencountered exit-value preservation in a different observable form. The first
 cloner remapped existing exit PHIs but the equality exit directly used a loop
 header value. That original definition dominated every unfolded path, so LLVM
@@ -89,7 +89,7 @@ CSVs preserve the first wrong result. An SSA validity check alone cannot catch
 selection of the wrong still-dominating source value. Observe results after
 multiple visits and preserve every escaping definition, not just existing PHIs.
 
-The [SHA inner-bound comparison/CSVs](../../experiments/proto/sha256-inner-source-bounds/analysis.md)
+The [SHA inner-bound comparison/CSVs](../../experiments/proto/archive/loops/sha256-inner-source-bounds/analysis.md)
 repeats this escaping-value error through LLVM's own `UnrollLoop` utility.
 Without first forming loop-closed SSA, expanding eight eight-round visits
 leaves the final chaining stores using the first group's values. The module
@@ -112,11 +112,11 @@ final separate guests. This repairs a compiler construction, not the checker
 or backend. SSA validity and admission still require an independent source
 comparison; canonicalize selected loops without disturbing unrelated ones.
 
-The October14 [UTF character bounds prototype/CSV](../../experiments/proto/utf16-character-source-bounds/analysis.md) also exposes predecessor placement in its saved-state report. Its first model assigns ASCII exit-PHI cells only on the ASCII edge; case81 instead observes their stores before the predecessor branches to multibyte conversion (words39–41, after three retained events). The compiler and both separate KVM pairs already match native. Modeling all predecessor PHI stores, including conservative cells for an exit not taken, repairs the report without a compiler or guest change. All128 captured words at32,012 pending returns then match. Raw `results/proto-utf16-character-20261014-02/report-note.json.gz` records this report-only mismatch. Exact continuation audits must distinguish source effects from the private spill stores introduced by demotion.
+The October14 [UTF character bounds prototype/CSV](../../experiments/proto/archive/loops/utf16-character-source-bounds/analysis.md) also exposes predecessor placement in its saved-state report. Its first model assigns ASCII exit-PHI cells only on the ASCII edge; case81 instead observes their stores before the predecessor branches to multibyte conversion (words39–41, after three retained events). The compiler and both separate KVM pairs already match native. Modeling all predecessor PHI stores, including conservative cells for an exit not taken, repairs the report without a compiler or guest change. All128 captured words at32,012 pending returns then match. Raw `results/proto-utf16-character-20261014-02/report-note.json.gz` records this report-only mismatch. Exact continuation audits must distinguish source effects from the private spill stores introduced by demotion.
 
 ## Nested-header resumption needs the outer PHI's loaded value, 2026-10-11
 
-The [compiled strcspn step](../../experiments/proto/strcspn-compiled-steps/analysis.md)
+The [compiled strcspn step](../../experiments/proto/archive/loops/strcspn-compiled-steps/analysis.md)
 cuts both nested scan backedges in the saved LLVM body. Demoting cross-block
 instructions and PHIs initially produced a 160-byte frame. LLVM rejected the
 new inner-header resume edge: loads inserted when demoting outer PHIs no
@@ -138,7 +138,7 @@ introduced by earlier SSA repairs. Demoting the original PHIs alone is not
 a complete boundary-state calculation. This is the same escaping-definition
 obligation as exit cloning, now exposed by entry at a nested header.
 
-The [continuation storage-sharing prototype/CSVs](../../experiments/proto/continuation-slot-sharing/analysis.md)
+The [continuation storage-sharing prototype/CSVs](../../experiments/proto/archive/loops/continuation-slot-sharing/analysis.md)
 repeats value preservation at the storage level. Its phase-only negative
 control passes LLVM verification and stock admission with an 80-byte record,
 yet three of four separate-native KVM comparisons return wrong pointers and

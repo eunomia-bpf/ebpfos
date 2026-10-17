@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-core-mask-unfold-20261011`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/core-mask-unfold/README.md](../../../experiments/proto/core-mask-unfold/README.md):
+From [experiments/proto/archive/loops/core-mask-unfold/README.md](../../../experiments/proto/archive/loops/core-mask-unfold/README.md):
 
 > Analysis, comparison data,
 > guest identities, layout, transformation.
@@ -21,8 +21,8 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `proto-core-mask-unfold-20261011/unfold-build.log.gz`: experiments/proto/core-mask-unfold/unfold.cpp:23:10: error: no member named 'size' in 'llvm::LoopInfo'
-- `proto-core-mask-unfold-20261011/unfold-build.log.gz`: experiments/proto/core-mask-unfold/unfold.cpp:74:106: error: no member named 'size' in 'llvm::LoopInfo'
+- `proto-core-mask-unfold-20261011/unfold-build.log.gz`: experiments/proto/archive/loops/core-mask-unfold/unfold.cpp:23:10: error: no member named 'size' in 'llvm::LoopInfo'
+- `proto-core-mask-unfold-20261011/unfold-build.log.gz`: experiments/proto/archive/loops/core-mask-unfold/unfold.cpp:74:106: error: no member named 'size' in 'llvm::LoopInfo'
 - `proto-core-mask-unfold-20261011/differential-corrected-serial.log.gz`: PROTO_RESULTS_BEGIN
 - `proto-core-mask-unfold-20261011/differential-corrected-serial.log.gz`: PROTO_RESULTS_END
 - `proto-core-mask-unfold-20261011/serial.log.gz`: PROTO_RESULTS_BEGIN

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-global-loop-bounds-20261010.tar.g
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/global-loop-bounds/README.md](../../../experiments/proto/global-loop-bounds/README.md):
+From [experiments/proto/archive/loops/global-loop-bounds/README.md](../../../experiments/proto/archive/loops/global-loop-bounds/README.md):
 
 > Compressed raw (~8.3 MiB):
 > exact sources, optimized IR, objects/symbols/disassembly, loader builds, both

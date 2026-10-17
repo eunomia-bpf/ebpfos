@@ -8,7 +8,7 @@ The admission CSV shows the paired controls passing at 34/35 and failing at 36, 
 
 This is a bounded loop-representation measurement, with no verifier budget change, timing claim, generic Linux admission gain or whole-kernel result. Finite native correctness checks and bounded pointer arithmetic alone do not guarantee affordable verification. Current compiler behavior requires a separate containing run.
 
-CSV extracts: [proto-bpf-loop-four-visit-groups-20261010.001.csv](proto-bpf-loop-four-visit-groups-20261010.001.csv), [proto-bpf-loop-four-visit-groups-20261010.admission.csv](proto-bpf-loop-four-visit-groups-20261010.admission.csv), [admission.csv](../../../experiments/proto/bpf-loop-four-visit-groups/admission.csv).
+CSV extracts: [proto-bpf-loop-four-visit-groups-20261010.001.csv](proto-bpf-loop-four-visit-groups-20261010.001.csv), [proto-bpf-loop-four-visit-groups-20261010.admission.csv](proto-bpf-loop-four-visit-groups-20261010.admission.csv), [admission.csv](../../../experiments/proto/archive/loops/bpf-loop-four-visit-groups/admission.csv).
 
 Reader inspection version: 9.
 Table format revision: 2.

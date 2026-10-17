@@ -1,6 +1,6 @@
 # Concurrent Git operations needed explicit-path commits and retries
 
-The [clocksource-flag prototype publication](../../experiments/proto/timekeeping-hres-verified-steps/analysis.md)
+The [clocksource-flag prototype publication](../../experiments/proto/archive/loops/timekeeping-hres-verified-steps/analysis.md)
 creates its temporary index with `read-tree HEAD`. The owned commit refreshes
 unrelated archived reports before completing; no stop signal or retry occurs.
 A later host metadata check confirms the temporary HEAD index has zero file
@@ -8,7 +8,7 @@ stat information for a retained report, while the shared index has its cached
 949,976-byte size and timestamps. This explains the avoidable refresh, rather
 than a compiler or guest delay. Preserve cached information when preparing an
 isolated commit index, together with the existing requirement to preserve
-foreign staged entries. The small [extract](../../experiments/proto/timekeeping-hres-verified-steps/git-index.csv)
+foreign staged entries. The small [extract](../../experiments/proto/archive/loops/timekeeping-hres-verified-steps/git-index.csv)
 and compressed `publication-stat-cache.json.gz` retain the diagnostic, including
 the initial incorrect literal-size assertion. No timed before/after comparison
 or additional execution is claimed.
@@ -338,7 +338,7 @@ fails `py_compile`, but the enclosing shell continues into publication
 and executes the exact warning assertion on both saved logs. Raw failure and
 correction checks remain under `results/p-rdmsr-unchecked-20261011/`.
 
-On October 12, the [strncasecmp prototype](../../experiments/proto/strncasecmp-verified-steps/analysis.md)
+On October 12, the [strncasecmp prototype](../../experiments/proto/archive/loops/strncasecmp-verified-steps/analysis.md)
 ownership check stopped before staging when U added a second implementation-plan
 hunk. The prototype staged its own hunk, then declined U's remaining hunk in
 an explicit-path patch commit. The audited `cd38a80cc` contains only the

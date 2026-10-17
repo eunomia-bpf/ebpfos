@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-hrtimer-compiled-steps-20261011.tar.gz`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/hrtimer-compiled-steps/README.md](../../../experiments/proto/hrtimer-compiled-steps/README.md):
+From [experiments/proto/archive/loops/hrtimer-compiled-steps/README.md](../../../experiments/proto/archive/loops/hrtimer-compiled-steps/README.md):
 
 > **Analysis, data and raw:** analysis.md cites
 > `results/proto-hrtimer-compiled-steps-20261011/`, including the failed host
@@ -20,10 +20,10 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `proto-hrtimer-compiled-steps-20261011/attempt-1/shape-build.log.gz`: /workspaces/repository/experiments/proto/hrtimer-compiled-steps/shape.cpp:138:62: error: no member named 'NoModuleLevelChanges' in 'llvm::CloneFunctionChangeType'
-- `proto-hrtimer-compiled-steps-20261011/attempt-1/run.log.gz`: RuntimeError: shape-build: /workspaces/repository/experiments/proto/hrtimer-compiled-steps/shape.cpp:138:62: error: no member named 'NoModuleLevelChanges' in 'llvm::CloneFunctionChangeType'
+- `proto-hrtimer-compiled-steps-20261011/attempt-1/shape-build.log.gz`: /workspaces/repository/experiments/proto/archive/loops/hrtimer-compiled-steps/shape.cpp:138:62: error: no member named 'NoModuleLevelChanges' in 'llvm::CloneFunctionChangeType'
+- `proto-hrtimer-compiled-steps-20261011/attempt-1/run.log.gz`: RuntimeError: shape-build: /workspaces/repository/experiments/proto/archive/loops/hrtimer-compiled-steps/shape.cpp:138:62: error: no member named 'NoModuleLevelChanges' in 'llvm::CloneFunctionChangeType'
 - `proto-hrtimer-compiled-steps-20261011/commit.log.gz`: [main 340502e6c] proto: cut actual hrtimer retry loops into verified steps
-- `proto-hrtimer-compiled-steps-20261011/commit.log.gz`: create mode 100644 experiments/proto/hrtimer-compiled-steps/summary.csv
+- `proto-hrtimer-compiled-steps-20261011/commit.log.gz`: create mode 100644 experiments/proto/archive/loops/hrtimer-compiled-steps/summary.csv
 - `proto-hrtimer-compiled-steps-20261011/attempt-3/3-ir.log.gz`: switch i64 %1, label %invalid.phase [
 - `proto-hrtimer-compiled-steps-20261011/attempt-1/shape-build.log.gz`: 1 error generated.
 - `proto-hrtimer-compiled-steps-20261011/attempt-1/run.log.gz`: 1 error generated.

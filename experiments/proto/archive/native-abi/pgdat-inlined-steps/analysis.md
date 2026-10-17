@@ -5,7 +5,7 @@ by the stock jump-sequence limit. LLVM-inlining its actual allocation callee,
 then cutting all four source backedges, admits the combined step and two
 ordinary call groups. Native LLVM builds preserve the caller's final answer
 and observed reads on 6,720 comparisons. This extends the
-[allocation-callee experiment](../../../zone-compiled-steps/analysis.md) to an actual
+[allocation-callee experiment](../../loops/zone-compiled-steps/analysis.md) to an actual
 caller; it does not implement separately resumable callee frames.
 
 ## Inputs, compiler and KVM runs

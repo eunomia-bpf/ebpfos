@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-bpf-loop-countdown-progress-20261010.tar
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/bpf-loop-countdown-progress/README.md](../../../experiments/proto/bpf-loop-countdown-progress/README.md):
+From [experiments/proto/archive/loops/bpf-loop-countdown-progress/README.md](../../../experiments/proto/archive/loops/bpf-loop-countdown-progress/README.md):
 
 > **Data/raw:** `results/proto-bpf-loop-countdown-progress-20261010/`.
 > Compiler output, sources, KVM output, complete stock logs, public code

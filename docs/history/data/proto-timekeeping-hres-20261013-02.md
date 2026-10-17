@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-timekeeping-hres-20261013-02`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/timekeeping-hres-verified-steps/analysis.md](../../../experiments/proto/timekeeping-hres-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/timekeeping-hres-verified-steps/analysis.md](../../../experiments/proto/archive/loops/timekeeping-hres-verified-steps/analysis.md):
 
 > The new timekeeping experiment's compressed raw is
 > `results/proto-timekeeping-hres-20261013-02/`. It contains selected source,

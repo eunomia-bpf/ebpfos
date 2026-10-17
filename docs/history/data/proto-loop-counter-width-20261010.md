@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-loop-counter-width-20261010`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/loop-counter-width/README.md](../../../experiments/proto/loop-counter-width/README.md):
+From [experiments/proto/archive/loops/loop-counter-width/README.md](../../../experiments/proto/archive/loops/loop-counter-width/README.md):
 
 > **Evidence:** compressed sources, IR, objects/disassembly, commands, KVM/verifier logs, translated BPF, native outputs and audited summary (~2.7 MiB). Initial host report inspected first IR definition instead of named static callee; audit.py corrects metadata from saved IR and retains original runner/summary plus final sources. Guest program/measurements unchanged. Canonical image/library read in place; no whole-image compile/load.
 

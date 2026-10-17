@@ -14,7 +14,7 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--source',type=Path,default=ROOT/'results/proto-chacha-rounds-20261013/source.bc.gz');a=p.parse_args();out=a.out.resolve();out.mkdir(exist_ok=True);w=out/'work';w.mkdir(exist_ok=True)
  frozen=w/'sources';source=frozen / HERE.relative_to(ROOT);source.mkdir(parents=True)
  for name in ('run.py','shape.cpp','control.cpp','reader.bpf.c','fixture.h'):shutil.copyfile(HERE/name,source/name);packed(out/(name+'.gz'),(source/name).read_bytes())
- generic=frozen / 'experiments/proto/integer-parser-verified-steps';generic.mkdir();shutil.copyfile(HERE / '../../loops/integer-parser-verified-steps/shape.cpp',generic/'shape.cpp');packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes())
+ generic=frozen / 'experiments/proto/archive/loops/integer-parser-verified-steps';generic.mkdir(parents=True);shutil.copyfile(HERE / '../../loops/integer-parser-verified-steps/shape.cpp',generic/'shape.cpp');packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes())
  try:
   (w/'source.bc').write_bytes(gzip.decompress(a.source.read_bytes()))
   packed(out/'source-extraction.log.gz',json.dumps(dict(source=str(a.source),scope='selected preflight leaf; no whole-image batch')).encode())

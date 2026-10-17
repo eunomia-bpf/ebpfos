@@ -8,7 +8,7 @@ unchanged verifier work budget.
 
 On 2026-10-10, [3f4a4393](https://github.com/eunomia-bpf/ebpfos/commit/3f4a4393c6bfa0b49d8d5fa7db00909685e327e1)
 published this measured boundary and its adjacent CSVs.
-The [next-bounds prototype](../../experiments/proto/bpf-loop-paired-kernel-next-bounds/README.md)
+The [next-bounds prototype](../../experiments/proto/archive/loops/bpf-loop-paired-kernel-next-bounds/README.md)
 changes only guards to 34/35/36 for signed long command ordinals and explicit
 volatile byte pointers. Odd-first paired countdown loops keep shared recurrence
 bodies and `-fno-strict-overflow` on BPF and separate native entries. Clang
@@ -22,7 +22,7 @@ with total 29,205, peak 738, maximum per instruction 48 and mark_read 0.
 The final error says BPF program is too large and explicitly names processed
 instructions; static entries remain only 155/153 BPF slots.
 
-[Saved traces](../../experiments/proto/bpf-loop-paired-kernel-next-bounds/loop-code.csv)
+[Saved traces](../../experiments/proto/archive/loops/bpf-loop-paired-kernel-next-bounds/loop-code.csv)
 retain captured count 1–36 at the first logged guard and group count 1–17 at
 the first logged continuation after a decrement. These are particular states,
 not a claim about every explored path or a proof of full loop reasoning.

@@ -41,7 +41,7 @@ outer restart remain open. The rule and exact limitations live in
 general numeric guarantee from `mustprogress` alone.
 
 
-The October 13 [counted-byte-search prototype](../../experiments/proto/memchr-verified-steps/analysis.md)
+The October 13 [counted-byte-search prototype](../../experiments/proto/archive/loops/memchr-verified-steps/analysis.md)
 repeats the distinction in a diagnostic controller rather than a source
 lowering. Its first single-call driver stops 24 long requests after 4,096
 pending entries, then reports 88 error fields when it checks their records
@@ -150,7 +150,7 @@ the word “binary search” or from signed division alone; require a proved
 non-overflowing span. No rule relaxation or native execution follows from
 this diagnostic. Raw: `results/u-halving-core-followup-20261011/`.
 
-The [first-match pointer prototype/CSV](../../experiments/proto/strpbrk-verified-steps/analysis.md)
+The [first-match pointer prototype/CSV](../../experiments/proto/archive/loops/strpbrk-verified-steps/analysis.md)
 records a diagnostic timeout rather than a source cap. Both cut forms admit
 in `results/proto-strpbrk-verified-steps-20261012-02/`, but one valid nested
 no-match scan exceeds the controller's 100,000-entry limit. Its result
@@ -168,7 +168,7 @@ completed source result or a reason to shorten the source traversal.
 
 ## A bounded timer-reader phase still had no Boolean answer
 
-The [2026-10-11 hrtimer retry-step prototype](../../experiments/proto/hrtimer-retry-steps/analysis.md),
+The [2026-10-11 hrtimer retry-step prototype](../../experiments/proto/archive/loops/hrtimer-retry-steps/analysis.md),
 raw `results/proto-hrtimer-retry-steps-20261011/`, measured 120 final native
 KVM cases with separate reader functions. An initial 120-case run passed
 but GCC inlined its readers; the follow-up retained both functions with
@@ -203,7 +203,7 @@ remain the rule; a quantum is a work partition, never a source return value.
 
 ### The saved timer LLVM body now supplies the compiled control
 
-The [compiled timer-step prototype](../../experiments/proto/hrtimer-compiled-steps/analysis.md),
+The [compiled timer-step prototype](../../experiments/proto/archive/loops/hrtimer-compiled-steps/analysis.md),
 raw `results/proto-hrtimer-compiled-steps-20261011/`, closes the earlier
 hand-written model's compiler gap for one saved body. C++ LLVM lowering
 cuts both actual backedges and carries eleven conservative spills in a
@@ -267,7 +267,7 @@ pending; the original core-count body is load-only.
 
 ## A hash count did not bound its bucket walk, 2026-10-11
 
-The [ftrace lookup cut](../../experiments/proto/ftrace-lookup-verified-steps/analysis.md)
+The [ftrace lookup cut](../../experiments/proto/archive/loops/ftrace-lookup-verified-steps/analysis.md)
 retains the actual `ftrace_lookup_ip` body: `count` and the modified flag
 decide emptiness, then traversal follows volatile next pointers until a match
 or NULL. Four private count-one cases still need 17-/2,048-entry miss/tail
@@ -374,6 +374,6 @@ This loop result grants no metadata validity or non-null field-read contract.
 
 ## Stock may_goto has a real valid-input timeout, 2026-10-15
 
-The operator-requested [may_goto prototype](../../experiments/proto/may-goto-live-loops/analysis.md) tests an explicit error policy rather than claiming an equivalent product lowering. Three actual Linux loops match10,568 BusyBox-workload returns with zero exhaustion. Separate valid8-MiB inputs make all three transformed bodies return-ETIMEDOUT at65,536 back edges, while original Linux finishes with8,388,608/0/8,388,608. Stock x86 refreshes its counter subject to a time interval, so the instruction is not a fixed source trip bound. These read-only bodies avoid source-write rollback, but a caller still needs an error channel. Raw `results/proto-may-goto-live-20261015-08/` and adjacent workload/stress CSVs retain both observations; no verifier limit changed and no universal completion claim follows.
+The operator-requested [may_goto prototype](../../experiments/proto/archive/loops/may-goto-live-loops/analysis.md) tests an explicit error policy rather than claiming an equivalent product lowering. Three actual Linux loops match10,568 BusyBox-workload returns with zero exhaustion. Separate valid8-MiB inputs make all three transformed bodies return-ETIMEDOUT at65,536 back edges, while original Linux finishes with8,388,608/0/8,388,608. Stock x86 refreshes its counter subject to a time interval, so the instruction is not a fixed source trip bound. These read-only bodies avoid source-write rollback, but a caller still needs an error channel. Raw `results/proto-may-goto-live-20261015-08/` and adjacent workload/stress CSVs retain both observations; no verifier limit changed and no universal completion claim follows.
 
 The October15 [checked-loop iterator regression/CSV](../../experiments/u-imports/loop-iterator-exits-20261015/analysis.md) shows that an explicit failure exit still has resource obligations: the new timed escape in `__pick_last_entity` bypassed three numeric-iterator destroys and stock verification rejected the terminal effect. Exact local may/must liveness now supplies cleanup only when every incoming path agrees; escaped or conditional state refuses instrumentation. The single lost scheduler admission recovers with four retained controls in ten KVM loads. This proves admission of the cleanup, not scheduler execution, workload non-exhaustion or per-call cost.

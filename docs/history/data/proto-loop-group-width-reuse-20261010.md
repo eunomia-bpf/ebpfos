@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-loop-group-width-reuse-20261010`. Run da
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/loop-group-width-reuse/README.md](../../../experiments/proto/loop-group-width-reuse/README.md):
+From [experiments/proto/archive/loops/loop-group-width-reuse/README.md](../../../experiments/proto/archive/loops/loop-group-width-reuse/README.md):
 
 > **Data/raw:** results.csv (12 rows),
 > comparisons.csv (12), checks.csv (96),

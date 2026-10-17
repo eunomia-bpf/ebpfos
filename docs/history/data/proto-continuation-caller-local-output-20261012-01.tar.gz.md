@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-continuation-caller-local-output-2026101
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/continuation-caller-local-output/analysis.md](../../../experiments/proto/continuation-caller-local-output/analysis.md):
+From [experiments/proto/archive/loops/continuation-caller-local-output/analysis.md](../../../experiments/proto/archive/loops/continuation-caller-local-output/analysis.md):
 
 > Raw `results/proto-continuation-caller-local-output-20261012-01/` retains an
 > incomplete runner setup: controller source was absent; no build or KVM.

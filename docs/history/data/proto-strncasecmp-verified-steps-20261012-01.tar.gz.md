@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-strncasecmp-verified-steps-20261012-01.t
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/strncasecmp-verified-steps/README.md](../../../experiments/proto/strncasecmp-verified-steps/README.md):
+From [experiments/proto/archive/loops/strncasecmp-verified-steps/README.md](../../../experiments/proto/archive/loops/strncasecmp-verified-steps/README.md):
 
 > **What it teaches.** A source length bound alone does not prevent this
 > branching comparison from exceeding the verifier's jump-history limit.
@@ -18,8 +18,8 @@ From [experiments/proto/strncasecmp-verified-steps/README.md](../../../experimen
 > Compressed raw: `results/proto-strncasecmp-verified-steps-20261012-01/`.
 >
 > ```sh
-> python3 experiments/proto/strncasecmp-verified-steps/run.py --out results/<fresh-run>
-> python3 experiments/proto/strncasecmp-verified-steps/extract.py --raw results/<fresh-run>
+> python3 experiments/proto/archive/loops/strncasecmp-verified-steps/run.py --out results/<fresh-run>
+> python3 experiments/proto/archive/loops/strncasecmp-verified-steps/extract.py --raw results/<fresh-run>
 > ```
 
 Recorded command/input/tool observations:

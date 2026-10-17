@@ -131,7 +131,7 @@ The October 12 [register output ABI/CSV](../../experiments/v-verifier/REGISTER-O
 
 ## Complete definitions in layout diagnostics, 2026-10-13
 
-The [deadline-task prototype/CSVs](../../experiments/proto/deadline-pushable-verified-steps/analysis.md)
+The [deadline-task prototype/CSVs](../../experiments/proto/archive/loops/deadline-pushable-verified-steps/analysis.md)
 first selects the earliest `rq` debug description, a forward declaration
 without members; its host layout reader raises `TypeError`. Corrected inspection
 selects complete definitions, and C++ checks sizes and exact field offsets.

@@ -8,8 +8,8 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `proto-trace-event-next-20261013-01.log`: File "/workspaces/repository/experiments/proto/trace-event-next-verified-steps/run.py", line 68, in <module>
-- `proto-trace-event-next-20261013-01.log`: File "/workspaces/repository/experiments/proto/trace-event-next-verified-steps/run.py", line 65, in main
+- `proto-trace-event-next-20261013-01.log`: File "/workspaces/repository/experiments/proto/archive/loops/trace-event-next-verified-steps/run.py", line 68, in <module>
+- `proto-trace-event-next-20261013-01.log`: File "/workspaces/repository/experiments/proto/archive/loops/trace-event-next-verified-steps/run.py", line 65, in main
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-loop-shared-group-width-20261010`. Run d
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/loop-shared-group-width/README.md](../../../experiments/proto/loop-shared-group-width/README.md):
+From [experiments/proto/archive/loops/loop-shared-group-width/README.md](../../../experiments/proto/archive/loops/loop-shared-group-width/README.md):
 
 > **Data/raw:** results.csv (24 rows), paired.csv
 > (36), samples.csv (2,424), admission.csv

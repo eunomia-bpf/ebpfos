@@ -9,7 +9,7 @@ No explicit invocation was recovered from the selected text; the existing analys
 Observed results (source statements, including failed attempts):
 
 - `proto-proc-subdir-20261013-03/failure.log.gz`: FileNotFoundError: [Errno 2] No such file or directory: '/workspaces/repository/results/wk-history/wk-20261012T212637Z.tar.gz'
-- `proto-proc-subdir-20261013-03/failure.log.gz`: File "/workspaces/repository/experiments/proto/proc-subdir-verified-steps/run.py", line 20, in main
+- `proto-proc-subdir-20261013-03/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/proc-subdir-verified-steps/run.py", line 20, in main
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

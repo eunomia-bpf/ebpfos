@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-bitmap-popcount-boundary-20261011.tar.gz
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/bitmap-popcount-boundary/README.md](../../../experiments/proto/bitmap-popcount-boundary/README.md):
+From [experiments/proto/archive/loops/bitmap-popcount-boundary/README.md](../../../experiments/proto/archive/loops/bitmap-popcount-boundary/README.md):
 
 > Analysis, admission,
 > native comparisons, native summary,
@@ -25,8 +25,8 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `proto-bitmap-popcount-boundary-20261011/btf-host-failed-btf-check-build.log.gz`: /workspaces/repository/experiments/proto/bitmap-popcount-boundary/check-btf.cpp:21:80: error: non-constant-expression cannot be narrowed from type 'size_type' (aka 'unsigned long') to '__u32' (aka 'unsigned int') in initializer list [-Wc++11-narrowing]
-- `proto-bitmap-popcount-boundary-20261011/btf-host-failed-runner.log.gz`: RuntimeError: btf-check-build: /workspaces/repository/experiments/proto/bitmap-popcount-boundary/check-btf.cpp:21:80: error: non-constant-expression cannot be narrowed from type 'size_type' (aka 'unsigned long') to '__u32' (aka 'unsigned int') in initializer list [-Wc++11-narrowing]
+- `proto-bitmap-popcount-boundary-20261011/btf-host-failed-btf-check-build.log.gz`: /workspaces/repository/experiments/proto/archive/loops/bitmap-popcount-boundary/check-btf.cpp:21:80: error: non-constant-expression cannot be narrowed from type 'size_type' (aka 'unsigned long') to '__u32' (aka 'unsigned int') in initializer list [-Wc++11-narrowing]
+- `proto-bitmap-popcount-boundary-20261011/btf-host-failed-runner.log.gz`: RuntimeError: btf-check-build: /workspaces/repository/experiments/proto/archive/loops/bitmap-popcount-boundary/check-btf.cpp:21:80: error: non-constant-expression cannot be narrowed from type 'size_type' (aka 'unsigned long') to '__u32' (aka 'unsigned int') in initializer list [-Wc++11-narrowing]
 - `proto-bitmap-popcount-boundary-20261011/1-shape.log.gz`: {"argv": ["/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/shape", "/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/driver.bc", "global_helper", "global", "unbounded", "/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/1.bc"], "rc": 0}
 - `proto-bitmap-popcount-boundary-20261011/1-shape.log.gz`: global_helper,global,unbounded,2,1
 - `proto-bitmap-popcount-boundary-20261011/corrected-serial.log.gz`: PROTO_RESULTS_BEGIN

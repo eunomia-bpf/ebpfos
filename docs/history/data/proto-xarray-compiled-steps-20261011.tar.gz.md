@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-xarray-compiled-steps-20261011.tar.gz`. 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/xarray-compiled-steps/README.md](../../../experiments/proto/xarray-compiled-steps/README.md):
+From [experiments/proto/archive/loops/xarray-compiled-steps/README.md](../../../experiments/proto/archive/loops/xarray-compiled-steps/README.md):
 
 > Analysis, admission, cases,
 > summary, function costs, state,
@@ -23,7 +23,7 @@ Observed results (source statements, including failed attempts):
 
 - `proto-xarray-compiled-steps-20261011/analysis.md.gz`: verification path. In the failed naive load, the record has 472 bytes:
 - `proto-xarray-compiled-steps-20261011/analysis.md.gz`: a reload from `state + 120` produces `scalar()`, followed by a rejected byte
-- `proto-xarray-compiled-steps-20261011/commit.log.gz`: create mode 100644 experiments/proto/xarray-compiled-steps/summary.csv
+- `proto-xarray-compiled-steps-20261011/commit.log.gz`: create mode 100644 experiments/proto/archive/loops/xarray-compiled-steps/summary.csv
 - `proto-xarray-compiled-steps-20261011/attempt-3/3-ir.log.gz`: switch i64 %7, label %invalid.phase [
 - `proto-xarray-compiled-steps-20261011/attempt-3/3-ir.log.gz`: invalid.phase:                                    ; preds = %resume.dispatch
 - `proto-xarray-compiled-steps-20261011/analysis.md.gz`: processed instructions and 42 states. No unexecuted metadata equality or
@@ -54,7 +54,7 @@ Extraction limitations (current raw availability is recorded in the inventory):
 - proto-xarray-compiled-steps-20261011/attempt-3/1-btf.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
 - proto-xarray-compiled-steps-20261011/attempt-3/4-btf.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
 - proto-xarray-compiled-steps-20261011/attempt-3/native/0.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
-- proto-xarray-compiled-steps-20261011/publication.json.gz: scalar experiments/proto/xarray-compiled-steps/cases.csv too large for a key-data record
+- proto-xarray-compiled-steps-20261011/publication.json.gz: scalar experiments/proto/archive/loops/xarray-compiled-steps/cases.csv too large for a key-data record
 - proto-xarray-compiled-steps-20261011/publication.json.gz: scalar docs/lessons/loaded-pointer-is-scalar.md too large for a key-data record
 
 20 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.

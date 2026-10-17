@@ -1,16 +1,16 @@
 # Narrow loop counters can reduce JIT size without reducing proof work
 
-An integer-width change can shrink native JIT code while leaving both BPF size and verifier work unchanged. A compiler may narrow a local counter only after preserving the source range and wrap behavior; a bounded toy loop cannot justify truncating a general Linux counter. [Prototype](../../experiments/proto/loop-counter-width/README.md).
+An integer-width change can shrink native JIT code while leaving both BPF size and verifier work unchanged. A compiler may narrow a local counter only after preserving the source range and wrap behavior; a bounded toy loop cannot justify truncating a general Linux counter. [Prototype](../../experiments/proto/archive/loops/loop-counter-width/README.md).
 
 ## What happened
 
-On 2026-10-10 commit `b83df6939e55d369513aee29b9976b6ad6e5fc7d` compared eight programs: ascending/reversed eight-branch masks, local unsigned 32/64-bit bound and counter, and static/global linkage. Every callee masked its count to 0–63; both arguments, recurrence and result stayed 64-bit. LLVM 18.1.3/O2/BPF v3 retained the i32 counter and 32-bit mask, tests, initialization, increment and comparison. Caller bytes matched across widths before relocations. Both widths used nine callee slots and 71 whole-program slots. [Sources and measurements](../../experiments/proto/loop-counter-width/README.md).
+On 2026-10-10 commit `b83df6939e55d369513aee29b9976b6ad6e5fc7d` compared eight programs: ascending/reversed eight-branch masks, local unsigned 32/64-bit bound and counter, and static/global linkage. Every callee masked its count to 0–63; both arguments, recurrence and result stayed 64-bit. LLVM 18.1.3/O2/BPF v3 retained the i32 counter and 32-bit mask, tests, initialization, increment and comparison. Caller bytes matched across widths before relocations. Both widths used nine callee slots and 71 whole-program slots. [Sources and measurements](../../experiments/proto/archive/loops/loop-counter-width/README.md).
 
 Stock Linux 7.1.8 #10 in one-vCPU/4-GiB KVM admitted all eight; all 32,768 native comparisons matched. Every verifier statistic stayed unchanged: ascending static 679 processed instructions and 23/20 total/peak states; descending static 668 and 20/18; globals 381 and 11/11. Maximum states per instruction stayed four for statics and three for globals. All four globals reported independent recurrence success. JIT size fell from 372 to 368 bytes; cycles and load time were unmeasured. `results/proto-loop-counter-width-20261010/` retains compressed source, IR, objects, translated code, verifier logs and native outputs. The initial IR-width report was separately [corrected from saved IR](ir-function-order-reporting.md).
 
 ## Root cause
 
-The local range fits either width, so narrowing preserves this source loop. BPF slots and native instruction encodings are different measures; the JIT used four fewer bytes without changing the measured proof cost. The statistics do not establish why every verifier state remained equal, nor a general performance consequence. Those broader explanations would be inference. [Recorded comparison](../../experiments/proto/loop-counter-width/README.md).
+The local range fits either width, so narrowing preserves this source loop. BPF slots and native instruction encodings are different measures; the JIT used four fewer bytes without changing the measured proof cost. The statistics do not establish why every verifier state remained equal, nor a general performance consequence. Those broader explanations would be inference. [Recorded comparison](../../experiments/proto/archive/loops/loop-counter-width/README.md).
 
 ## Options and trade-offs
 
@@ -22,7 +22,7 @@ No product pass, verifier rule, budget or WK gain resulted. `b83df693` records a
 
 ## Notice it early
 
-For a width proposal, state the original range and wrap behavior, inspect optimized IR and translated code, and measure BPF slots, proof work, JIT bytes and runtime separately. Select the actual named function when inspecting IR. These checks distinguish the successful narrow fixture from an unsupported general narrowing rule. [Prototype](../../experiments/proto/loop-counter-width/README.md).
+For a width proposal, state the original range and wrap behavior, inspect optimized IR and translated code, and measure BPF slots, proof work, JIT bytes and runtime separately. Select the actual named function when inspecting IR. These checks distinguish the successful narrow fixture from an unsupported general narrowing rule. [Prototype](../../experiments/proto/archive/loops/loop-counter-width/README.md).
 
 ## Related lessons
 

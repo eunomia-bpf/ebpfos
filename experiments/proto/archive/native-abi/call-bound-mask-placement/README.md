@@ -17,7 +17,7 @@ AND movement adds seven/eight static processed instructions; globals stay 381, t
 
 Inputs: all branches, counts 0–63/large counts with matching low bits, four seeds (0, 1, all ones, mixing constant), large selectors; input fields unchanged. Complete 101/169-byte outputs retained in 8 MiB level-one logs. Bounded execution evidence, not general equivalence proof.
 
-**Open:** callee masking did not remove [branch-loop-bounds](../../../branch-loop-bounds/README.md) static work; globals already had explicit source bounds. Equivalent entries/equal code sizes still differ in transport, width and proof counts ([lesson](../../../../../docs/lessons/px2-loop-mask-call-placement.md)). Counter-width effect untested.
+**Open:** callee masking did not remove [branch-loop-bounds](../../loops/branch-loop-bounds/README.md) static work; globals already had explicit source bounds. Equivalent entries/equal code sizes still differ in transport, width and proof counts ([lesson](../../../../../docs/lessons/px2-loop-mask-call-placement.md)). Counter-width effect untested.
 
 **Evidence:** [compressed sources, IR/objects, byte comparisons, builds, KVM/verifier logs and native results](../../../../../results/proto-call-bound-mask-placement-20261010) (~2.7 MiB). Canonical image/library read in place; no canonical copies or whole-image batch.
 

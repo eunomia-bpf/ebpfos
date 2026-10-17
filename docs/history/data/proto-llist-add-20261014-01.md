@@ -16,8 +16,8 @@ Observed results (source statements, including failed attempts):
 - `proto-llist-add-20261014-01/selection.json.gz`: per_function.failure_cause=verifier_limit: The sequence of # jumps is too complex.
 - `proto-llist-add-20261014-01/existing-count-lowering.log.gz`: {"argv": ["opt-18", "-load-pass-plugin", "/workspaces/repository/results/proto-llist-add-20261014-01/work/cttz.so", "-passes=ebpfos-lower-cttz", "/workspaces/repository/results/proto-llist-add-20261014-01/work/machine.bc", "-o", "/workspaces/repository/results/proto-llist-add-20261014-01/work/integer.bc"], "rc": 0}
 - `proto-llist-add-20261014-01/reader-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-fshort-wchar", "-O2", "-g", "-emit-llvm", "-c", "/workspaces/repository/results/proto-llist-add-20261014-01/work/sources/llist-add-verified-steps/reader.bpf.c", "-o", "/workspaces/repository/results/proto-llist-add-20261014-01/work/reader.bc"], "rc": 0}
-- `proto-llist-add-20261014-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/llist-add-verified-steps/run.py", line 54, in main
-- `proto-llist-add-20261014-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/llist-add-verified-steps/run.py", line 10, in command
+- `proto-llist-add-20261014-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/llist-add-verified-steps/run.py", line 54, in main
+- `proto-llist-add-20261014-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/llist-add-verified-steps/run.py", line 10, in command
 - `proto-llist-add-20261014-01/failure.log.gz`: RuntimeError: shape-1: LLVM ERROR: Unsupported carried value
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

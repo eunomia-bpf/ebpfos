@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-rb-erase-cached-20261013-02`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/rb-erase-cached-verified-steps/analysis.md](../../../experiments/proto/rb-erase-cached-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/rb-erase-cached-verified-steps/analysis.md](../../../experiments/proto/archive/loops/rb-erase-cached-verified-steps/analysis.md):
 
 > - `results/proto-rb-erase-cached-20261013-preflight/`: failed old-linker lookup,
 >   current-linker extraction, canonical physical `void` definition and corrected

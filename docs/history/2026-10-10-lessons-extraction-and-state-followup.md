@@ -81,9 +81,9 @@ from the later two-run producer. LS deletes no lesson or raw artifact.
 Completed [shared-map timing](../lessons/px2-resident-jit-timing-spread.md#px2-shared-data-does-not-remove-load-variation)
 and [retained-load phase timing](../lessons/px2-resident-jit-timing-spread.md#px2-retained-load-ranking-across-phases)
 files preserve map IDs, stock work, JIT bytes, actual placement and descriptive
-quartiles. The [shared-map producer](../../experiments/proto/bpf-private-continuation-shared-map-loads/README.md)
+quartiles. The [shared-map producer](../../experiments/proto/archive/loops/bpf-private-continuation-shared-map-loads/README.md)
 keeps recurrence code identical while argument rankings vary between copies.
-The [two-phase producer](../../experiments/proto/bpf-private-continuation-timing-phases/README.md)
+The [two-phase producer](../../experiments/proto/archive/loops/bpf-private-continuation-timing-phases/README.md)
 keeps all forty loads/map alive and preserves sampled BPF signs in a second
 sweep, while fixed native timing slots still vary. Neither isolates one CPU
 mechanism or selects a general compiler argument order. Final snapshots do not

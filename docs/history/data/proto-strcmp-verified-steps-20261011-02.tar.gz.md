@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-strcmp-verified-steps-20261011-02.tar.gz
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/strcmp-verified-steps/README.md](../../../experiments/proto/strcmp-verified-steps/README.md):
+From [experiments/proto/archive/loops/strcmp-verified-steps/README.md](../../../experiments/proto/archive/loops/strcmp-verified-steps/README.md):
 
 > Analysis, measurements, cases,
 > native oracle. Raw:

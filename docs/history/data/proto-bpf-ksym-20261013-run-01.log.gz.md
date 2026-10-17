@@ -10,9 +10,9 @@ Observed results (source statements, including failed attempts):
 
 - `proto-bpf-ksym-20261013-run-01.log.gz`: RuntimeError: control-build: /usr/bin/ld: /workspaces/repository/results/proto-bpf-ksym-20261013-01/work/native.o:(.data..cacheline_aligned+0x0): multiple definition of `bpf_tree'; /tmp/control-ba9c66.o:(.bss+0x0): first defined here
 - `proto-bpf-ksym-20261013-run-01.log.gz`: clang++-18: error: linker command failed with exit code 1 (use -v to see invocation)
-- `proto-bpf-ksym-20261013-run-01.log.gz`: File "/workspaces/repository/experiments/proto/bpf-ksym-verified-steps/run.py", line 65, in <module>
-- `proto-bpf-ksym-20261013-run-01.log.gz`: File "/workspaces/repository/experiments/proto/bpf-ksym-verified-steps/run.py", line 52, in main
-- `proto-bpf-ksym-20261013-run-01.log.gz`: File "/workspaces/repository/experiments/proto/bpf-ksym-verified-steps/run.py", line 10, in command
+- `proto-bpf-ksym-20261013-run-01.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/bpf-ksym-verified-steps/run.py", line 65, in <module>
+- `proto-bpf-ksym-20261013-run-01.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/bpf-ksym-verified-steps/run.py", line 52, in main
+- `proto-bpf-ksym-20261013-run-01.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/bpf-ksym-verified-steps/run.py", line 10, in command
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

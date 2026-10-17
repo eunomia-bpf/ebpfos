@@ -83,9 +83,9 @@ object relocation disassembly, linked executable and actual per-function
 addresses/disassembly. No canonical inputs were copied.
 
 ```sh
-python3 experiments/proto/native-loop-placement/run.py --out results/proto-native-loop-placement-NEW
+python3 experiments/proto/archive/loops/native-loop-placement/run.py --out results/proto-native-loop-placement-NEW
 # Reproduce the initial exported-target branch form:
-python3 experiments/proto/native-loop-placement/run.py --global-targets --out results/proto-native-loop-placement-global-NEW
+python3 experiments/proto/archive/loops/native-loop-placement/run.py --global-targets --out results/proto-native-loop-placement-global-NEW
 ```
 
 Next question: with branch form fixed, does changing only the native scratch

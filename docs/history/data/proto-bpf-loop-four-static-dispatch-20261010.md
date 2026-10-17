@@ -16,4 +16,4 @@ Reader inspection version: 9. Table format revision: 2. Key-data format revision
 
 Published related evidence: [px2-static-record-dispatch-admits-with-more-work.md](../../lessons/px2-static-record-dispatch-admits-with-more-work.md).
 
-Published related evidence: [proof-delta.csv](../../../experiments/proto/bpf-loop-four-static-dispatch/proof-delta.csv).
+Published related evidence: [proof-delta.csv](../../../experiments/proto/archive/loops/bpf-loop-four-static-dispatch/proof-delta.csv).

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-continuation-interleaved-local-output-20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/continuation-interleaved-local-output/README.md](../../../experiments/proto/continuation-interleaved-local-output/README.md):
+From [experiments/proto/archive/loops/continuation-interleaved-local-output/README.md](../../../experiments/proto/archive/loops/continuation-interleaved-local-output/README.md):
 
 > Analysis, measurements, execution,
 > stores, selected entries,

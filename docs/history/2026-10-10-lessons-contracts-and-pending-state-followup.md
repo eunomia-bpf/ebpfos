@@ -85,7 +85,7 @@ processed instructions; no restored canonical Linux body executes. The
 [SC source-contract report/CSV](../../experiments/sc-static-calls/CORE-TYPE-FLOW-20261010.md)
 retains the actual firmware identities and unknown effects rather than guessing
 a producer set. The [one-visit](../../experiments/proto/archive/native-abi/bpf-record-pointer-nonnull/README.md)
-and [bound-40](../../experiments/proto/bpf-loop-record-nonnull-work/README.md)
+and [bound-40](../../experiments/proto/archive/loops/bpf-loop-record-nonnull-work/README.md)
 reports retain 64 and 656 admitted BPF checks respectively. Only targets zero
 and seven execute in the one-visit control; verified closure membership is
 different from runtime coverage. Rejected globals never execute. No pointer

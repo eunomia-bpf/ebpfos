@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-perf-period-20261014-01.tar.gz`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/perf-period-verified-steps/README.md](../../../experiments/proto/perf-period-verified-steps/README.md):
+From [experiments/proto/archive/loops/perf-period-verified-steps/README.md](../../../experiments/proto/archive/loops/perf-period-verified-steps/README.md):
 
 > Raw evidence: `results/proto-perf-period-20261014-preflight/`, `results/proto-perf-period-binding-20261014-preflight/`, and `results/proto-perf-period-20261014-01/` through `-04/`. The first three numbered attempts fail on the host before any guest; `-04` contains the successful separate KVM pair. Canonical IR, BTF and images are read in place; selected bodies, tools, logs, objects and output are compressed. No whole-image batch runs.
 
@@ -19,8 +19,8 @@ Observed results (source statements, including failed attempts):
 - `proto-perf-period-20261014-01/existing-bindings.log.gz`: {"argv": ["opt-18", "-load-pass-plugin", "/workspaces/repository/results/proto-perf-period-20261014-01/work/kop-bindings.so", "-passes=ebpfos-koperation-bindings", "/workspaces/repository/results/proto-perf-period-20261014-01/work/scope.bc", "-o", "/workspaces/repository/results/proto-perf-period-20261014-01/work/bound.bc"], "rc": 0}
 - `proto-perf-period-20261014-01/reader-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-fshort-wchar", "-O2", "-g", "-emit-llvm", "-c", "/workspaces/repository/results/proto-perf-period-20261014-01/work/sources/perf-period-verified-steps/reader.bpf.c", "-o", "/workspaces/repository/results/proto-perf-period-20261014-01/work/reader.bc"], "rc": 0}
 - `proto-perf-period-20261014-01/shape-build.log.gz`: {"argv": ["clang++-18", "-O2", "-I/usr/lib/llvm-18/include", "-std=c++17", "-fno-exceptions", "-funwind-tables", "-D_GNU_SOURCE", "-D__STDC_CONSTANT_MACROS", "-D__STDC_FORMAT_MACROS", "-D__STDC_LIMIT_MACROS", "-L/usr/lib/llvm-18/lib", "-lLLVM-18", "-std=c++17", "/workspaces/repository/results/proto-perf-period-20261014-01/work/sources/perf-period-verified-steps/shape.cpp", "-o", "/workspaces/repository/results/proto-perf-period-20261014-01/work/shape"], "rc": 0}
-- `proto-perf-period-20261014-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/perf-period-verified-steps/run.py", line 34, in main
-- `proto-perf-period-20261014-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/perf-period-verified-steps/run.py", line 10, in command
+- `proto-perf-period-20261014-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/perf-period-verified-steps/run.py", line 34, in main
+- `proto-perf-period-20261014-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/perf-period-verified-steps/run.py", line 10, in command
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

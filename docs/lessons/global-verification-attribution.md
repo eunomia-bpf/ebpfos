@@ -9,7 +9,7 @@ already contains three encoded named successes. Selecting the actual encoded
 observer completes 8,192 separate-native pairs with zero differences; both
 attempts remain in `results/v-record-byte-forward-20261012/raw.tar.gz`.
 
-The [printk retry prototype](../../experiments/proto/printk-sequence-verified-steps/analysis.md)
+The [printk retry prototype](../../experiments/proto/archive/loops/printk-sequence-verified-steps/analysis.md)
 retains an LLVM-cloning recurrence: attempt `-05` loads and executes both
 forms, but the cloned primitive inherits the kernel's hidden visibility and
 has no independent success marker. Its group does verify independently.

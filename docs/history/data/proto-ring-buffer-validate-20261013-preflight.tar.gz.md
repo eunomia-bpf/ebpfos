@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-ring-buffer-validate-20261013-preflight.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/ring-buffer-validate-verified-steps/README.md](../../../experiments/proto/ring-buffer-validate-verified-steps/README.md):
+From [experiments/proto/archive/loops/ring-buffer-validate-verified-steps/README.md](../../../experiments/proto/archive/loops/ring-buffer-validate-verified-steps/README.md):
 
 > The measured pair used `--source
 > results/proto-ring-buffer-validate-20261013-preflight/source.bc.gz` after the
@@ -16,9 +16,9 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `proto-ring-buffer-validate-20261013-preflight/shape-build.log.gz`: {"argv": ["clang++-18", "-O2", "-I/usr/lib/llvm-18/include", "-std=c++17", "-fno-exceptions", "-funwind-tables", "-D_GNU_SOURCE", "-D__STDC_CONSTANT_MACROS", "-D__STDC_FORMAT_MACROS", "-D__STDC_LIMIT_MACROS", "-L/usr/lib/llvm-18/lib", "-lLLVM-18", "-std=c++17", "experiments/proto/ring-buffer-validate-verified-steps/shape.cpp", "-o", "results/proto-ring-buffer-validate-20261013-preflight/shape"], "rc": 0}
-- `proto-ring-buffer-validate-20261013-preflight/shape-build.log.gz`: In file included from experiments/proto/ring-buffer-validate-verified-steps/shape.cpp:3:
-- `proto-ring-buffer-validate-20261013-preflight/shape-build.log.gz`: experiments/proto/ring-buffer-validate-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+- `proto-ring-buffer-validate-20261013-preflight/shape-build.log.gz`: {"argv": ["clang++-18", "-O2", "-I/usr/lib/llvm-18/include", "-std=c++17", "-fno-exceptions", "-funwind-tables", "-D_GNU_SOURCE", "-D__STDC_CONSTANT_MACROS", "-D__STDC_FORMAT_MACROS", "-D__STDC_LIMIT_MACROS", "-L/usr/lib/llvm-18/lib", "-lLLVM-18", "-std=c++17", "experiments/proto/archive/loops/ring-buffer-validate-verified-steps/shape.cpp", "-o", "results/proto-ring-buffer-validate-20261013-preflight/shape"], "rc": 0}
+- `proto-ring-buffer-validate-20261013-preflight/shape-build.log.gz`: In file included from experiments/proto/archive/loops/ring-buffer-validate-verified-steps/shape.cpp:3:
+- `proto-ring-buffer-validate-20261013-preflight/shape-build.log.gz`: experiments/proto/archive/loops/ring-buffer-validate-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

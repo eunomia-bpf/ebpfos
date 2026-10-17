@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-perf-exclusive-20261013-01`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/perf-exclusive-verified-steps/README.md](../../../experiments/proto/perf-exclusive-verified-steps/README.md):
+From [experiments/proto/archive/loops/perf-exclusive-verified-steps/README.md](../../../experiments/proto/archive/loops/perf-exclusive-verified-steps/README.md):
 
 > Analysis, measurements, coverage,
 > comparisons, attempts. Successful compressed raw:
@@ -23,7 +23,7 @@ Observed results (source statements, including failed attempts):
 
 - `proto-perf-exclusive-20261013-01/published-analysis.md.gz`: rejected at instruction 64 in its context. The private unsplit form rejects
 - `proto-perf-exclusive-20261013-01/published-analysis.md.gz`: capabilities. Unit mismatch occurs in 824 histories and gates both CPU reads.
-- `proto-perf-exclusive-20261013-01/status-addition.txt.gz`: [Exclusive performance-event lookup/CSV](../experiments/proto/perf-exclusive-verified-steps/README.md): exclusive_event_installable cuts after loading the next event and checking the list head; nonexclusive unit shortcut, pointer identity and CPU equality/-1 wildcard stay intact. Query CPU address survives while both CPU reads remain in matching-unit iterations. Step/group admit at 235/291; 4,166 separate-native KVM comparisons preserve 229,436 ordered reads, zero errors. Exact edge and ten saved cells recorded for U; WK 140427Z records 841 overlapping BusyBox paths, original gain zero. Limits/encoding unchanged, no new KOperation.
+- `proto-perf-exclusive-20261013-01/status-addition.txt.gz`: [Exclusive performance-event lookup/CSV](../experiments/proto/archive/loops/perf-exclusive-verified-steps/README.md): exclusive_event_installable cuts after loading the next event and checking the list head; nonexclusive unit shortcut, pointer identity and CPU equality/-1 wildcard stay intact. Query CPU address survives while both CPU reads remain in matching-unit iterations. Step/group admit at 235/291; 4,166 separate-native KVM comparisons preserve 229,436 ordered reads, zero errors. Exact edge and ten saved cells recorded for U; WK 140427Z records 841 overlapping BusyBox paths, original gain zero. Limits/encoding unchanged, no new KOperation.
 - `proto-perf-exclusive-20261013-01/published-README.md.gz`: the parser's [C++ cut](../integer-parser-verified-steps/shape.cpp) unchanged.
 - `proto-perf-exclusive-20261013-01/published-README.md.gz`: **Result.** Unsplit rejects its loop at instruction 59 after 122 processed
 - `proto-perf-exclusive-20261013-01/native/kernel.log.gz`: [    1.314455] x86/mm: Checked W+X mappings: passed, no W+X pages found.

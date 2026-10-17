@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-memchr-20261013-02`. Run date 2026-10-13
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/memchr-verified-steps/analysis.md](../../../experiments/proto/memchr-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/memchr-verified-steps/analysis.md](../../../experiments/proto/archive/loops/memchr-verified-steps/analysis.md):
 
 > `results/proto-memchr-20261013-02/` changes only the compiled driver's entry
 > ceiling to 32,768. The Linux native object, fixture and controller source

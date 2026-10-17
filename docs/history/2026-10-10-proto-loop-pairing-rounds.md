@@ -54,7 +54,7 @@ code; optimization and constant materialization matter. This is bounded
 execution evidence, not a product lowering or WK gain;
 [lesson](../lessons/px2-loop-pairing.md).
 
-**Data:** [results.csv](../../experiments/proto/loop-pairing/results.csv) contains the eight measured verdicts,
+**Data:** [results.csv](../../experiments/proto/archive/loops/loop-pairing/results.csv) contains the eight measured verdicts,
 counts, state statistics, JIT sizes, coverage and IR constants (under 1 MB).
 `rc=0` means loaded; `global_linkage=1` means independently checked global.
 **Raw path:** [results/proto-loop-pairing-20261010/](../../results/proto-loop-pairing-20261010)
@@ -65,8 +65,8 @@ Original work files are retained until this analysis and CSV are pushed;
 their compressed archive is retained afterward.
 
 ```sh
-python3 experiments/proto/loop-pairing/run.py --out results/proto-loop-pairing-rerun
-python3 experiments/proto/loop-pairing/extract.py --out results/proto-loop-pairing-rerun --csv experiments/proto/loop-pairing/results-rerun.csv
+python3 experiments/proto/archive/loops/loop-pairing/run.py --out results/proto-loop-pairing-rerun
+python3 experiments/proto/archive/loops/loop-pairing/extract.py --out results/proto-loop-pairing-rerun --csv experiments/proto/archive/loops/loop-pairing/results-rerun.csv
 ```
 
 **Next question:** Does moving the odd step before the paired loop change

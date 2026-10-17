@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-bpf-ksym-20261013-02`. Run date 2026-10-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/bpf-ksym-verified-steps/analysis.md](../../../experiments/proto/bpf-ksym-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/bpf-ksym-verified-steps/analysis.md](../../../experiments/proto/archive/loops/bpf-ksym-verified-steps/analysis.md):
 
 > - `results/proto-bpf-ksym-20261013-preflight/`: one canonical function,
 >   original source field offsets and 24-byte root layout; no KVM run.

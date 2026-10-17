@@ -28,7 +28,7 @@ Inspect range-bearing IR after the complete recipe and the actual emitted arithm
 
 ## A late acyclic representation admitted the same mask walk
 
-The [2026-10-11 unfolding prototype](../../experiments/proto/core-mask-unfold/README.md)
+The [2026-10-11 unfolding prototype](../../experiments/proto/archive/loops/core-mask-unfold/README.md)
 uses the earlier experiment's preserved baseline unit and manually establishes
 its maximum from 32-bit selected-bit removal. A generic C++ CFG cloner unfolds
 32 visits after the normal recipe, retaining early exits and all memory/call
@@ -45,6 +45,6 @@ must recognize and prove the complete source rank relation before applying it.
 It supplies no bound for external retry or tree-pointer loops. The same objects
 complete 4,096 native/BPF comparisons each with zero differences on the existing
 L1 test image, separately identified from stock admission. Canonical test-run
-returns `-524` and executes neither control. [Analysis and five CSVs](../../experiments/proto/core-mask-unfold/analysis.md)
+returns `-524` and executes neither control. [Analysis and five CSVs](../../experiments/proto/archive/loops/core-mask-unfold/analysis.md)
 retain those failed attempts and the successful bounded comparison; compressed
 raw is `results/proto-core-mask-unfold-20261011/`.

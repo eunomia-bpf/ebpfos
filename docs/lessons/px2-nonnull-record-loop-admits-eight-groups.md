@@ -6,7 +6,7 @@ admit the complete loop while costing much more work than scalar addressing.
 ## What happened
 
 On 2026-10-10, [eafe40c2](https://github.com/eunomia-bpf/ebpfos/commit/eafe40c20dc32ab3f46f415fad7b8706daca327d)
-published the [smaller-bound prototype](../../experiments/proto/bpf-loop-record-pointer-smaller-bounds/README.md), which
+published the [smaller-bound prototype](../../experiments/proto/archive/loops/bpf-loop-record-pointer-smaller-bounds/README.md), which
 paired global scalar-index and stock nonnull record-pointer interfaces at bounds
 32 and 36. Canonical stock Linux 7.1.8 #10 in one-vCPU KVM admitted pointer-32
 at 576,971 processed instructions, versus 6,283 for index-32. Pointer-36 exhausted

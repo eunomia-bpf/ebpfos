@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-constant-table-outline-20261014-prefligh
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/constant-table-outlined-comparisons/README.md](../../../experiments/proto/constant-table-outlined-comparisons/README.md):
+From [experiments/proto/archive/loops/constant-table-outlined-comparisons/README.md](../../../experiments/proto/archive/loops/constant-table-outlined-comparisons/README.md):
 
 > Analysis, measurements, deltas,
 > function sizes, cases, coverage.

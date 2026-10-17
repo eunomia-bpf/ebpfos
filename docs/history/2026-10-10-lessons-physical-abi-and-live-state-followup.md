@@ -74,9 +74,9 @@ bindings and page storage remain different kinds of state.
 Completed [window reversal](../lessons/px2-resident-jit-timing-spread.md#px2-window-reversal-does-not-select-argument-order)
 and [repeated loads](../lessons/px2-resident-jit-timing-spread.md#px2-repeated-loads-change-argument-cost)
 files keep code, stock work and cycle observations separate. The
-[window producer](../../experiments/proto/bpf-private-continuation-window-order/README.md)
+[window producer](../../experiments/proto/archive/loops/bpf-private-continuation-window-order/README.md)
 retains fixed-code forward/reverse controls whose signs oppose parts of the
-preceding guest. The [repeated-load producer](../../experiments/proto/bpf-private-continuation-repeated-loads/README.md)
+preceding guest. The [repeated-load producer](../../experiments/proto/archive/loops/bpf-private-continuation-repeated-loads/README.md)
 retains 40 resident stock-admitted programs from the same ELF, with matching
 work/stack/JIT sizes but different placed code and argument rankings. Native
 reference contrasts are smaller. Quartiles describe these samples; JIT and

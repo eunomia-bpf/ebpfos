@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-trace-event-next-20261013-03`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/trace-event-next-verified-steps/analysis.md](../../../experiments/proto/trace-event-next-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/trace-event-next-verified-steps/analysis.md](../../../experiments/proto/archive/loops/trace-event-next-verified-steps/analysis.md):
 
 > Raw **`results/proto-trace-event-next-20261013-02/`** then passes the native
 > pair and 12,576 compiled comparisons. Review finds that the rejected unsplit

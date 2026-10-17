@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-bitmap-last-20261013-04`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/bitmap-last-verified-steps/analysis.md](../../../experiments/proto/bitmap-last-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/bitmap-last-verified-steps/analysis.md](../../../experiments/proto/archive/loops/bitmap-last-verified-steps/analysis.md):
 
 > `results/proto-bitmap-last-20261013-04/` repairs only that private read adapter
 > by retaining its checked index through an empty compiler identity barrier.

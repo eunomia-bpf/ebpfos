@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-rb-erase-cached-20261013-01`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/rb-erase-cached-verified-steps/analysis.md](../../../experiments/proto/rb-erase-cached-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/rb-erase-cached-verified-steps/analysis.md](../../../experiments/proto/archive/loops/rb-erase-cached-verified-steps/analysis.md):
 
 > - `results/proto-rb-erase-cached-20261013-preflight/`: failed old-linker lookup,
 >   current-linker extraction, canonical physical `void` definition and corrected
@@ -30,7 +30,7 @@ Observed results (source statements, including failed attempts):
 - `proto-rb-erase-cached-20261013-01/shape-build.log.gz`: In file included from /workspaces/repository/results/proto-rb-erase-cached-20261013-01/work/sources/rb-erase-cached-verified-steps/shape.cpp:3:
 - `proto-rb-erase-cached-20261013-01/shape-build.log.gz`: /workspaces/repository/results/proto-rb-erase-cached-20261013-01/work/sources/rb-erase-cached-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
 - `proto-rb-erase-cached-20261013-01/selection.json.gz`: per_function.own_body_verdict=rejected
-- `proto-rb-erase-cached-20261013-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/rb-erase-cached-verified-steps/run.py", line 32, in main
+- `proto-rb-erase-cached-20261013-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/rb-erase-cached-verified-steps/run.py", line 32, in main
 - `proto-rb-erase-cached-20261013-01/failure.log.gz`: FileNotFoundError: [Errno 2] No such file or directory: 'results/proto-rb-erase-cached-20261013-preflight/leaf.bc.gz'
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

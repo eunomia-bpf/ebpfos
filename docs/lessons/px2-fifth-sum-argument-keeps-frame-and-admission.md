@@ -10,7 +10,7 @@ On 2026-10-10 [e1c9f63aa](https://github.com/eunomia-bpf/ebpfos/commit/e1c9f63aa
 published the paired five-argument control; its [saved-run assessment](../history/data/proto-bpf-private-continuation-caller-sum-20261010.md)
 preserves the admitted and rejected forms and their execution boundary.
 
-The [caller-sum prototype](../../experiments/proto/bpf-private-continuation-caller-sum/README.md)
+The [caller-sum prototype](../../experiments/proto/archive/loops/bpf-private-continuation-caller-sum/README.md)
 pairs step-read and caller-read sum at step sizes 1/4/16/40. Both pass private
 state, captured end, previous returned cursor and caller-read index, then
 return only the four-byte cursor. Both retain the same 24-byte continuation,
@@ -52,7 +52,7 @@ flow without removing the continuation's stores or the values live across
 calls. Actual individual frames stay unchanged; total/peak states stay equal
 while processed work changes. The counterexample is observed; explaining a
 particular register allocator or verifier mechanism remains an inference.
-[Code, frames and counters](../../experiments/proto/bpf-private-continuation-caller-sum/README.md).
+[Code, frames and counters](../../experiments/proto/archive/loops/bpf-private-continuation-caller-sum/README.md).
 
 ## Options and trade-offs
 
@@ -84,7 +84,7 @@ Inspect the emitted frame and argument registers before predicting spill
 relief. Preserve per-instruction maximum states as well as total/peak states
 and processed work. Compare all continuation fields and unchanged inputs in
 admitted executions; failed forty-visit prefixes give no completed-work
-delta. [Producer extracts](../../experiments/proto/bpf-private-continuation-caller-sum/README.md).
+delta. [Producer extracts](../../experiments/proto/archive/loops/bpf-private-continuation-caller-sum/README.md).
 
 ## Related lessons
 

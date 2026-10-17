@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-loop-counter-direction-20261010`. Run da
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/loop-counter-direction/README.md](../../../experiments/proto/loop-counter-direction/README.md):
+From [experiments/proto/archive/loops/loop-counter-direction/README.md](../../../experiments/proto/archive/loops/loop-counter-direction/README.md):
 
 > **Raw path:** results/proto-loop-counter-direction-20261010/
 > (~2.7 MiB, compressed): sources, IR/objects/disassembly, commands, KVM/verifier logs, translated BPF, native results/summary/audit. After guest completion, a Python

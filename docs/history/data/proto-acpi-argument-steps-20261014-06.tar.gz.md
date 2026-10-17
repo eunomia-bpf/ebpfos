@@ -4,10 +4,10 @@ Recorded 2026-10-10 from `results/proto-acpi-argument-steps-20261014-06.tar.gz`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/acpi-argument-verified-steps/README.md](../../../experiments/proto/acpi-argument-verified-steps/README.md):
+From [experiments/proto/archive/loops/acpi-argument-verified-steps/README.md](../../../experiments/proto/archive/loops/acpi-argument-verified-steps/README.md):
 
 > ```sh
-> python3 experiments/proto/acpi-argument-verified-steps/extract.py --raw results/proto-acpi-argument-steps-20261014-02 --compiled-raw results/proto-acpi-argument-steps-20261014-04 --fused-raw results/proto-acpi-argument-steps-20261014-06
+> python3 experiments/proto/archive/loops/acpi-argument-verified-steps/extract.py --raw results/proto-acpi-argument-steps-20261014-02 --compiled-raw results/proto-acpi-argument-steps-20261014-04 --fused-raw results/proto-acpi-argument-steps-20261014-06
 > ```
 
 Recorded command/input/tool observations:
@@ -20,8 +20,8 @@ Observed results (source statements, including failed attempts):
 
 - `proto-acpi-argument-steps-20261014-06/report-preflight-note.txt.gz`: A controls-only report invocation omitted --fused-raw while current sources already contained bounded loops. It stopped at the expected shape.cpp source mismatch before auditing or extracting CSVs. The final audit must specify both control and bounded raw roots; no KVM rerun is needed.
 - `proto-acpi-argument-steps-20261014-06/compiled/control.log.gz`: libbpf: object '17': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step...
-- `proto-acpi-argument-steps-20261014-06/control-build.log.gz`: {"argv": ["clang++-18", "-O2", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-static", "-I", "/workspaces/repository/kernel/tools/lib", "-I", "/workspaces/repository/kernel/tools/include", "/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/snapshot/experiments/proto/acpi-argument-verified-steps/control.cpp", "/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/native.o", "/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a", "-lelf", "-lz", "-lzstd", "-o", "/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/control"], "rc": 0}
-- `proto-acpi-argument-steps-20261014-06/reader-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-fshort-wchar", "-O2", "-g", "-emit-llvm", "-c", "/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/snapshot/experiments/proto/acpi-argument-verified-steps/reader.bpf.c", "-o", "/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/reader.bc"], "rc": 0}
+- `proto-acpi-argument-steps-20261014-06/control-build.log.gz`: {"argv": ["clang++-18", "-O2", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-static", "-I", "/workspaces/repository/kernel/tools/lib", "-I", "/workspaces/repository/kernel/tools/include", "/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/snapshot/experiments/proto/archive/loops/acpi-argument-verified-steps/control.cpp", "/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/native.o", "/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a", "-lelf", "-lz", "-lzstd", "-o", "/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/control"], "rc": 0}
+- `proto-acpi-argument-steps-20261014-06/reader-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-fshort-wchar", "-O2", "-g", "-emit-llvm", "-c", "/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/snapshot/experiments/proto/archive/loops/acpi-argument-verified-steps/reader.bpf.c", "-o", "/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/reader.bc"], "rc": 0}
 - `proto-acpi-argument-steps-20261014-06/compiled-serial.log.gz`: PROTO_RESULTS_BEGIN
 - `proto-acpi-argument-steps-20261014-06/compiled-serial.log.gz`: PROTO_RESULTS_END
 - `proto-acpi-argument-steps-20261014-06/compiled-serial.log.gz`: qemu-system-x86_64: terminating on signal 15 from pid 2230186 (timeout)

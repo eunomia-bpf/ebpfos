@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-loop-shuffled-callers-20261010`. Run dat
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/loop-shuffled-callers/README.md](../../../experiments/proto/loop-shuffled-callers/README.md):
+From [experiments/proto/archive/loops/loop-shuffled-callers/README.md](../../../experiments/proto/archive/loops/loop-shuffled-callers/README.md):
 
 > **Data/raw:** results.csv (48 rows), sharing.csv
 > (24), order.csv (108), inputs.csv (1,536),

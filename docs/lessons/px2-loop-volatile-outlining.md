@@ -8,8 +8,8 @@ Neither result measures execution latency.
 ## What happened
 
 On 2026-10-10 [df0a7bcb](https://github.com/eunomia-bpf/ebpfos/commit/df0a7bcb)'s
-[prototype and analysis](../../experiments/proto/loop-volatile-outlining/README.md)
-and [eight-row CSV](../../experiments/proto/loop-volatile-outlining/results.csv)
+[prototype and analysis](../../experiments/proto/archive/loops/loop-volatile-outlining/README.md)
+and [eight-row CSV](../../experiments/proto/archive/loops/loop-volatile-outlining/results.csv)
 recorded unchanged stock Linux 7.1.8 #10 in one-vCPU/4-GiB KVM, using
 LLVM 18.1.3/O2/BPF v3. Raw:
 `results/proto-loop-volatile-outlining-20261010/`.

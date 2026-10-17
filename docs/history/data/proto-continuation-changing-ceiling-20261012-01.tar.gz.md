@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-continuation-changing-ceiling-20261012-0
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/continuation-changing-ceiling/README.md](../../../experiments/proto/continuation-changing-ceiling/README.md):
+From [experiments/proto/archive/loops/continuation-changing-ceiling/README.md](../../../experiments/proto/archive/loops/continuation-changing-ceiling/README.md):
 
 > Analysis, measurements, execution,
 > fixed control, alternating one first,

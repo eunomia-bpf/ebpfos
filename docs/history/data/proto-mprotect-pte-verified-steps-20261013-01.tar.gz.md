@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-mprotect-pte-verified-steps-20261013-01.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/mprotect-pte-verified-steps/README.md](../../../experiments/proto/mprotect-pte-verified-steps/README.md):
+From [experiments/proto/archive/loops/mprotect-pte-verified-steps/README.md](../../../experiments/proto/archive/loops/mprotect-pte-verified-steps/README.md):
 
 > Short analysis, measurements,
 > native controls, comparisons,

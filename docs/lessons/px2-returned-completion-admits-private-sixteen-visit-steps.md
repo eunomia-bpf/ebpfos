@@ -7,7 +7,7 @@ with larger code, while another step size regresses.
 ## What happened
 
 On 2026-10-10 [ece9f0872](https://github.com/eunomia-bpf/ebpfos/commit/ece9f0872ed639811b3bfbe344ba19aaef6e449e)
-published the [returned-completion prototype](../../experiments/proto/bpf-private-continuation-return-flag/README.md), which
+published the [returned-completion prototype](../../experiments/proto/archive/loops/bpf-private-continuation-return-flag/README.md), which
 compared caller cursor/end reloads with an unsigned completion flag returned
 from the step's captured values. Both forms initialize the same 24-byte private
 stack state, stop after completion and retain identical finite outer ceilings.

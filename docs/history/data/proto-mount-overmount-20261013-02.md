@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-mount-overmount-20261013-02`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/mount-overmount-verified-steps/README.md](../../../experiments/proto/mount-overmount-verified-steps/README.md):
+From [experiments/proto/archive/loops/mount-overmount-verified-steps/README.md](../../../experiments/proto/archive/loops/mount-overmount-verified-steps/README.md):
 
 > Analysis, measurements, coverage,
 > comparisons, attempts. Compressed successful raw:

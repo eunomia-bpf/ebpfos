@@ -6,7 +6,7 @@ caller loop that must verify before that callee.
 ## What happened
 
 On 2026-10-10, [6472662c](https://github.com/eunomia-bpf/ebpfos/commit/6472662cca6342c539cab480cf9b8a6ae9054bdd)
-published the [bound-40 nonnull prototype](../../experiments/proto/bpf-loop-record-nonnull-work/README.md). It
+published the [bound-40 nonnull prototype](../../experiments/proto/archive/loops/bpf-loop-record-nonnull-work/README.md). It
 compared ordinary global, nonnull global and static record dispatch. Canonical
 stock Linux 7.1.8 #10 in one-vCPU KVM rejected both globals at caller slot 28
 with 1,000,001 processed instructions, 38,628 total/215 peak states and maximum

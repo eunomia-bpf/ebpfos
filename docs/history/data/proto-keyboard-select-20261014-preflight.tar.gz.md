@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-keyboard-select-20261014-preflight.tar.g
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/keyboard-selective-loop-cut/README.md](../../../experiments/proto/keyboard-selective-loop-cut/README.md):
+From [experiments/proto/archive/loops/keyboard-selective-loop-cut/README.md](../../../experiments/proto/archive/loops/keyboard-selective-loop-cut/README.md):
 
 > Short analysis, measurements,
 > boundaries, native edges,
@@ -13,8 +13,8 @@ From [experiments/proto/keyboard-selective-loop-cut/README.md](../../../experime
 > `results/proto-keyboard-select-20261014-01/` (incomplete transfer) and
 > `results/proto-keyboard-select-20261014-02/` (complete pair).
 > Both selected workspaces are removed by the runner; no lane `.build` tree is
-> created. Reproduce with `python3 experiments/proto/keyboard-selective-loop-cut/run.py --out results/<fresh-run>`,
-> then `python3 experiments/proto/keyboard-selective-loop-cut/extract.py --raw results/<fresh-run>`.
+> created. Reproduce with `python3 experiments/proto/archive/loops/keyboard-selective-loop-cut/run.py --out results/<fresh-run>`,
+> then `python3 experiments/proto/archive/loops/keyboard-selective-loop-cut/extract.py --raw results/<fresh-run>`.
 
 Recorded command/input/tool observations:
 

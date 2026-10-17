@@ -6,7 +6,7 @@ Explicit command-pointer progress can remove repeated masked address formation w
 
 On 2026-10-10, [9f3304a8](https://github.com/eunomia-bpf/ebpfos/commit/9f3304a805862e0e6caa4849cfcff2eb14748708) published the following stock KVM comparison and adjacent extracts.
 
-The [paired command-pointer prototype](../../experiments/proto/bpf-loop-paired-command-pointer/README.md)
+The [paired command-pointer prototype](../../experiments/proto/archive/loops/bpf-loop-paired-command-pointer/README.md)
 compares masked unsigned 32-bit command ordinals with advancing volatile byte
 pointers at bounds 31/32/33. Both make an odd first visit followed by two-visit
 countdown groups, preserving valid-domain command reads and recurrence writes.
@@ -14,7 +14,7 @@ No command wrapping occurs in this domain. Clang 18.1.3/LLVM 18 BPF v3 code
 runs in one real KVM guest reporting Linux 7.1.8 #10, with unchanged stock
 verifier, JIT and budgets; native variants execute separately, untimed.
 
-[All six loads admit](../../experiments/proto/bpf-loop-paired-command-pointer/admission.csv).
+[All six loads admit](../../experiments/proto/archive/loops/bpf-loop-paired-command-pointer/admission.csv).
 Pointer progress saves 34,319 processed instructions at bound 31 and 105,925
 at 32/33. Total states rise by 276 at 31 and fall by 367 at 32/33. Peak states
 increase by 62/32; maximum states per instruction fall by two at 31 and rise
@@ -26,7 +26,7 @@ Pointer entries shrink from 162 to 153 BPF slots and from 765 to 727 entry
 JIT bytes. Both retain 16-byte frames and two static stack loads/stores.
 Native entries grow from 641 to 657 bytes. Eight recurrence bodies remain
 shared with zero-byte BPF frames; each entry retains 24 direct call sites.
-[Saved code](../../experiments/proto/bpf-loop-paired-command-pointer/loop-code.csv)
+[Saved code](../../experiments/proto/archive/loops/bpf-loop-paired-command-pointer/loop-code.csv)
 shows a pointer PHI and direct group command loads at pointer offsets 0/1,
 with two-byte pointer progress. The control rebuilds masked ordinal addresses.
 Initialization, address arithmetic, instruction order and layout also change;
@@ -45,7 +45,7 @@ canonical input copy, kernel/product change or bytecode rewriting.
 
 ## Root cause
 
-The command pointer replaces repeated ordinal masking/address arithmetic, but the surviving sum/cursor/group values still need the measured frame and spills. The code extract shows different initialization, operation order and layout as well, so an isolated pruning explanation would be inference without detailed successful states. Equal source visits and static call counts do not imply equal proof work or actual call counts. [Code and scope](../../experiments/proto/bpf-loop-paired-command-pointer/README.md).
+The command pointer replaces repeated ordinal masking/address arithmetic, but the surviving sum/cursor/group values still need the measured frame and spills. The code extract shows different initialization, operation order and layout as well, so an isolated pruning explanation would be inference without detailed successful states. Equal source visits and static call counts do not imply equal proof work or actual call counts. [Code and scope](../../experiments/proto/archive/loops/bpf-loop-paired-command-pointer/README.md).
 
 ## Options and trade-offs
 
@@ -53,7 +53,7 @@ Masked ordinals preserve circular indexing over a wider domain; explicit pointer
 
 ## Decision and rule location
 
-The comparison remains under its [prototype README](../../experiments/proto/bpf-loop-paired-command-pointer/README.md). [Design](../design.md) owns source bounds and faithful compilation; [AGENTS.md](../../AGENTS.md) owns actual KVM/measurement scope. No verifier limit or product lowering changed.
+The comparison remains under its [prototype README](../../experiments/proto/archive/loops/bpf-loop-paired-command-pointer/README.md). [Design](../design.md) owns source bounds and faithful compilation; [AGENTS.md](../../AGENTS.md) owns actual KVM/measurement scope. No verifier limit or product lowering changed.
 
 ## Notice it early
 

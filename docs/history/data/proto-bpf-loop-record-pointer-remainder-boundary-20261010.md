@@ -6,7 +6,7 @@ The [admission extract](proto-bpf-loop-record-pointer-remainder-boundary-2026101
 
 The [execution extract](proto-bpf-loop-record-pointer-remainder-boundary-20261010.execution.csv) retains admitted BPF/native checks against a separate recurrence oracle over counts, command patterns and hot distributions. Final observables and unchanged inputs agree; there is no timing experiment. Original extracts in the [index](INDEX.md) preserve generated-code, BTF and source diagnostics.
 
-Current assessment: bounded fixture evidence that adding these remainder visits does not increase recorded verifier work. It does not isolate why the work is unchanged, establish intermediate-effect/concurrency equivalence, select an automatic Linux transformation or supply WK gain. The [owner report](../../../experiments/proto/bpf-loop-record-pointer-remainder-boundary/README.md) and [lesson](../../lessons/px2-record-pointer-remainders-keep-verifier-work.md) keep those limits explicit.
+Current assessment: bounded fixture evidence that adding these remainder visits does not increase recorded verifier work. It does not isolate why the work is unchanged, establish intermediate-effect/concurrency equivalence, select an automatic Linux transformation or supply WK gain. The [owner report](../../../experiments/proto/archive/loops/bpf-loop-record-pointer-remainder-boundary/README.md) and [lesson](../../lessons/px2-record-pointer-remainders-keep-verifier-work.md) keep those limits explicit.
 
 Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-serio-match-20261013-03`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/serio-match-verified-steps/analysis.md](../../../experiments/proto/serio-match-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/serio-match-verified-steps/analysis.md](../../../experiments/proto/archive/loops/serio-match-verified-steps/analysis.md):
 
 > Separate four-vCPU/1-GiB native/BPF KVM guests boot the existing Linux
 > `7.1.8-00269-gb809cfaaf37b-dirty` #63, GCC 13.3.0/binutils 2.42, image SHA256

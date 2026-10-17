@@ -10,9 +10,9 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `proto-utf16-conversion-inspect-20261013/shape-build.log.gz`: {"argv": ["clang++-18", "-O2", "-I/usr/lib/llvm-18/include", "-std=c++17", "-fno-exceptions", "-funwind-tables", "-D_GNU_SOURCE", "-D__STDC_CONSTANT_MACROS", "-D__STDC_FORMAT_MACROS", "-D__STDC_LIMIT_MACROS", "-L/usr/lib/llvm-18/lib", "-lLLVM-18", "-std=c++17", "experiments/proto/utf16-conversion-verified-steps/shape.cpp", "-o", ".build/proto-utf16-conversion/shape"], "rc": 0}
-- `proto-utf16-conversion-inspect-20261013/shape-build.log.gz`: In file included from experiments/proto/utf16-conversion-verified-steps/shape.cpp:3:
-- `proto-utf16-conversion-inspect-20261013/shape-build.log.gz`: experiments/proto/utf16-conversion-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+- `proto-utf16-conversion-inspect-20261013/shape-build.log.gz`: {"argv": ["clang++-18", "-O2", "-I/usr/lib/llvm-18/include", "-std=c++17", "-fno-exceptions", "-funwind-tables", "-D_GNU_SOURCE", "-D__STDC_CONSTANT_MACROS", "-D__STDC_FORMAT_MACROS", "-D__STDC_LIMIT_MACROS", "-L/usr/lib/llvm-18/lib", "-lLLVM-18", "-std=c++17", "experiments/proto/archive/loops/utf16-conversion-verified-steps/shape.cpp", "-o", ".build/proto-utf16-conversion/shape"], "rc": 0}
+- `proto-utf16-conversion-inspect-20261013/shape-build.log.gz`: In file included from experiments/proto/archive/loops/utf16-conversion-verified-steps/shape.cpp:3:
+- `proto-utf16-conversion-inspect-20261013/shape-build.log.gz`: experiments/proto/archive/loops/utf16-conversion-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

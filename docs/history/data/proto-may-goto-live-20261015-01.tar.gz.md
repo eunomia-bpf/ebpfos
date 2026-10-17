@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-may-goto-live-20261015-01.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/may-goto-live-loops/README.md](../../../experiments/proto/may-goto-live-loops/README.md):
+From [experiments/proto/archive/loops/may-goto-live-loops/README.md](../../../experiments/proto/archive/loops/may-goto-live-loops/README.md):
 
 > Short analysis, workload CSV,
 > stress controls, measurement,
@@ -17,12 +17,12 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `proto-may-goto-live-20261015-01/shape-build.log.gz`: /workspaces/repository/experiments/proto/may-goto-live-loops/shape.cpp:11:67: error: no viable conversion from 'Twine' to 'StringRef'
-- `proto-may-goto-live-20261015-01/failure.log.gz`: RuntimeError: shape-build: In file included from /workspaces/repository/experiments/proto/may-goto-live-loops/shape.cpp:3:
-- `proto-may-goto-live-20261015-01/shape-build.log.gz`: /workspaces/repository/experiments/proto/may-goto-live-loops/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+- `proto-may-goto-live-20261015-01/shape-build.log.gz`: /workspaces/repository/experiments/proto/archive/loops/may-goto-live-loops/shape.cpp:11:67: error: no viable conversion from 'Twine' to 'StringRef'
+- `proto-may-goto-live-20261015-01/failure.log.gz`: RuntimeError: shape-build: In file included from /workspaces/repository/experiments/proto/archive/loops/may-goto-live-loops/shape.cpp:3:
+- `proto-may-goto-live-20261015-01/shape-build.log.gz`: /workspaces/repository/experiments/proto/archive/loops/may-goto-live-loops/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
 - `proto-may-goto-live-20261015-01/shape-build.log.gz`: 1 warning and 1 error generated.
-- `proto-may-goto-live-20261015-01/failure.log.gz`: /workspaces/repository/experiments/proto/may-goto-live-loops/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
-- `proto-may-goto-live-20261015-01/failure.log.gz`: /workspaces/repository/experiments/proto/may-goto-live-loops/shape.cpp:11:67: error: no viable conversion from 'Twine' to 'StringRef'
+- `proto-may-goto-live-20261015-01/failure.log.gz`: /workspaces/repository/experiments/proto/archive/loops/may-goto-live-loops/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+- `proto-may-goto-live-20261015-01/failure.log.gz`: /workspaces/repository/experiments/proto/archive/loops/may-goto-live-loops/shape.cpp:11:67: error: no viable conversion from 'Twine' to 'StringRef'
 - `proto-may-goto-live-20261015-01/failure.log.gz`: 1 warning and 1 error generated.
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

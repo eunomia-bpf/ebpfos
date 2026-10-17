@@ -9,7 +9,7 @@ The count range is part of the proof obligation, not a free admission knob.
 On 2026-10-10, [1b3c0eec](https://github.com/eunomia-bpf/ebpfos/commit/1b3c0eec)
 published six stock verdicts and separate native/BPF checks for this fixture.
 
-The [PX2 branch count-range prototype](../../experiments/proto/bpf-loop-branch-count-range/README.md)
+The [PX2 branch count-range prototype](../../experiments/proto/archive/loops/bpf-loop-branch-count-range/README.md)
 uses a circular record walk starting at zero. Each visit dispatches to one
 of eight shared recurrence functions, then reads a command choosing a
 forward or backward step. A separate counter bounds visits. Six ordinary
@@ -72,11 +72,11 @@ The README is the analysis for raw
 (4,323,688 bytes), including the complete three rejection logs, executed
 source snapshots, KVM output and byte-exact generated work archive. Its
 18 adjacent CSVs total 561,795 bytes. In particular,
-[admission.csv](../../experiments/proto/bpf-loop-branch-count-range/admission.csv)
+[admission.csv](../../experiments/proto/archive/loops/bpf-loop-branch-count-range/admission.csv)
 preserves verdicts/counters and rejection tails,
-[mask-bytes.csv](../../experiments/proto/bpf-loop-branch-count-range/mask-bytes.csv)
+[mask-bytes.csv](../../experiments/proto/archive/loops/bpf-loop-branch-count-range/mask-bytes.csv)
 records the byte comparison, and
-[execution.csv](../../experiments/proto/bpf-loop-branch-count-range/execution.csv)
+[execution.csv](../../experiments/proto/archive/loops/bpf-loop-branch-count-range/execution.csv)
 records the executed scope. Seven executed sources and the separate
 post-run inspection script have matching raw snapshots.
 
@@ -102,7 +102,7 @@ post-run inspection script have matching raw snapshots.
 ## Decision and rule location
 
 Keep the masks as separate diagnostic source ranges, not caps on Linux work.
-The [prototype analysis](../../experiments/proto/bpf-loop-branch-count-range/README.md)
+The [prototype analysis](../../experiments/proto/archive/loops/bpf-loop-branch-count-range/README.md)
 owns the six observations; [AGENTS.md](../../AGENTS.md) and
 [design P3/P4/P6](../design.md) own unchanged verifier semantics and fidelity.
 No product lowering, WK gain, exact threshold or pruning mechanism follows.

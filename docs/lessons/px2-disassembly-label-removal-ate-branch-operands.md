@@ -6,11 +6,11 @@ compiler output and encoded instructions stayed intact.
 
 ## What happened
 
-On 2026-10-10 [e5c544d1](https://github.com/eunomia-bpf/ebpfos/commit/e5c544d1365b7ec1495024fbaa3033f54d057598), during the [overflow-flags prototype](../../experiments/proto/bpf-loop-paired-overflow-flags/README.md),
+On 2026-10-10 [e5c544d1](https://github.com/eunomia-bpf/ebpfos/commit/e5c544d1365b7ec1495024fbaa3033f54d057598), during the [overflow-flags prototype](../../experiments/proto/archive/loops/bpf-loop-paired-overflow-flags/README.md),
 the inherited read-only report parser used ` <[^>]+>$` to remove a trailing
 `<LBB...>` label. A line such as `if r2 < -0x1f goto +0x3b <LBB0_58>` matched
 from the comparison operator through the label's closing bracket. All six
-reported guards became `if r2`. [The adjacent CSV](../../experiments/proto/bpf-loop-paired-overflow-flags/parser-regression.csv)
+reported guards became `if r2`. [The adjacent CSV](../../experiments/proto/archive/loops/bpf-loop-paired-overflow-flags/parser-regression.csv)
 records malformed and corrected guard text per entry. The pattern now permits
 only a single nonwhitespace symbol with no nested angle bracket. Re-extraction
 preserves the full comparison and target displacement.
@@ -40,7 +40,7 @@ Using the actual instruction dump before normalization preserves the comparison 
 
 ## Decision and rule location
 
-The correction stays in this prototype's [extractor](../../experiments/proto/bpf-loop-paired-overflow-flags/inspect-loops.py).
+The correction stays in this prototype's [extractor](../../experiments/proto/archive/loops/bpf-loop-paired-overflow-flags/inspect-loops.py).
 [AGENTS.md](../../AGENTS.md) owns honest execution reporting; no verifier,
 compiler or product transformation was changed.
 

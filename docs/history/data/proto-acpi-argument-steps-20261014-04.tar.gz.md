@@ -4,10 +4,10 @@ Recorded 2026-10-10 from `results/proto-acpi-argument-steps-20261014-04.tar.gz`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/acpi-argument-verified-steps/README.md](../../../experiments/proto/acpi-argument-verified-steps/README.md):
+From [experiments/proto/archive/loops/acpi-argument-verified-steps/README.md](../../../experiments/proto/archive/loops/acpi-argument-verified-steps/README.md):
 
 > ```sh
-> python3 experiments/proto/acpi-argument-verified-steps/extract.py --raw results/proto-acpi-argument-steps-20261014-02 --compiled-raw results/proto-acpi-argument-steps-20261014-04 --fused-raw results/proto-acpi-argument-steps-20261014-06
+> python3 experiments/proto/archive/loops/acpi-argument-verified-steps/extract.py --raw results/proto-acpi-argument-steps-20261014-02 --compiled-raw results/proto-acpi-argument-steps-20261014-04 --fused-raw results/proto-acpi-argument-steps-20261014-06
 > ```
 
 Recorded command/input/tool observations:

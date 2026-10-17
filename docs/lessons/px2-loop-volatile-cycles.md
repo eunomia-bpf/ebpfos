@@ -7,11 +7,11 @@ whole groups, while remainder calls kept much of their overhead.
 ## What happened
 
 The 2026-10-10
-[prototype and analysis](../../experiments/proto/loop-volatile-cycles/README.md)
-and its [24-row summary](../../experiments/proto/loop-volatile-cycles/results.csv),
-[paired differences](../../experiments/proto/loop-volatile-cycles/paired.csv),
-[2,424 samples](../../experiments/proto/loop-volatile-cycles/samples.csv) and
-[admission extract](../../experiments/proto/loop-volatile-cycles/admission.csv)
+[prototype and analysis](../../experiments/proto/archive/loops/loop-volatile-cycles/README.md)
+and its [24-row summary](../../experiments/proto/archive/loops/loop-volatile-cycles/results.csv),
+[paired differences](../../experiments/proto/archive/loops/loop-volatile-cycles/paired.csv),
+[2,424 samples](../../experiments/proto/archive/loops/loop-volatile-cycles/samples.csv) and
+[admission extract](../../experiments/proto/archive/loops/loop-volatile-cycles/admission.csv)
 record the same C source compiled at O2 by Clang/LLVM 18.1.3 for native
 x86 and BPF v3. Unchanged stock Linux 7.1.8 #10 ran in one-vCPU/4-GiB KVM.
 Raw: `results/proto-loop-volatile-cycles-1024-20261010/` and

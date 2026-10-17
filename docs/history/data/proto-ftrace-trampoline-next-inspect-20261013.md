@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-ftrace-trampoline-next-inspect-20261013`
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/ftrace-trampoline-next-verified-steps/README.md](../../../experiments/proto/ftrace-trampoline-next-verified-steps/README.md):
+From [experiments/proto/archive/loops/ftrace-trampoline-next-verified-steps/README.md](../../../experiments/proto/archive/loops/ftrace-trampoline-next-verified-steps/README.md):
 
 > Analysis, measurements, coverage,
 > comparisons, attempts. Compressed raw:

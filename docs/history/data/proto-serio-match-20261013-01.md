@@ -17,8 +17,8 @@ Observed results (source statements, including failed attempts):
 - `proto-serio-match-20261013-01/ir-16.log.gz`: switch i64 %1, label %invalid.phase [
 - `proto-serio-match-20261013-01/ir-16.log.gz`: invalid.phase:                                    ; preds = %resume.dispatch
 - `proto-serio-match-20261013-01/ir-16.log.gz`: !3 = !DIFile(filename: "/workspaces/repository/results/proto-serio-match-20261013-01/work/sources/serio-match-verified-steps/reader.bpf.c", directory: "/workspaces/repository", checksumkind: CSK_MD5, checksum: "05a51286ffa391305db4fc08ebf8958f")
-- `proto-serio-match-20261013-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/serio-match-verified-steps/run.py", line 47, in main
-- `proto-serio-match-20261013-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/serio-match-verified-steps/run.py", line 10, in command
+- `proto-serio-match-20261013-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/serio-match-verified-steps/run.py", line 47, in main
+- `proto-serio-match-20261013-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/serio-match-verified-steps/run.py", line 10, in command
 - `proto-serio-match-20261013-01/failure.log.gz`: RuntimeError: traced-shape:
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

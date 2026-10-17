@@ -14,7 +14,7 @@ def main():
  try:
   for name in ('run.py','shape.cpp','reader.bpf.c','fixture.h','control.cpp','cases.h','discover.cpp'):
    if (HERE/name).exists():shutil.copyfile(HERE/name,source/name);packed(out/(name+'.gz'),(source/name).read_bytes())
-  generic=frozen / 'experiments/proto/integer-parser-verified-steps';generic.mkdir();shutil.copyfile(HERE / '../../loops/integer-parser-verified-steps/shape.cpp',generic/'shape.cpp');packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes())
+  generic=frozen / 'experiments/proto/archive/loops/integer-parser-verified-steps';generic.mkdir(parents=True);shutil.copyfile(HERE / '../../loops/integer-parser-verified-steps/shape.cpp',generic/'shape.cpp');packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes())
   row=next(r for r in csv.DictReader((ROOT/'docs/history/wk-runs/wk-20261013T184705Z-busybox-worklist/functions-01.csv').open()) if r['function']=='strcspn');assert row['cause'].startswith(('loop_bound:','verifier_limit:'));packed(out/'selection.json.gz',json.dumps(dict(row=row,wk_run='wk-20261013T184705Z',question='peel the actual constant reject scan;cut only the remaining input scan',previous='strcspn-compiled-steps;two cuts already measured',original_admission_gain=0,new_operations=0)).encode())
   command(out,['clang++-18','--version'],'compiler');command(out,['qemu-system-x86_64','--version'],'qemu')
   flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','bitwriter','transformutils','analysis'],text=True));command(out,['clang++-18','-O2',*flags,'-std=c++17',source/'shape.cpp','-o',w/'shape'],'shape-build')

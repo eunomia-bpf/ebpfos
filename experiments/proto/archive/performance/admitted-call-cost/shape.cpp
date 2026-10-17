@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #define main old_cut_main
-#include "../../../integer-parser-verified-steps/shape.cpp"
+#include "../../loops/integer-parser-verified-steps/shape.cpp"
 #undef main
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/Linker/Linker.h"

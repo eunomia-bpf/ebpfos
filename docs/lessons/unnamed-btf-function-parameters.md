@@ -105,7 +105,7 @@ passes independent global verification and 1,632 separate-native lookups.
 The missing-BTF attempt establishes neither result. Raw first attempts and
 the final wrapper source are retained in `results/u-halving-search-20261011/`.
 
-The October 12 [allocator-hint prototype](../../experiments/proto/percpu-hint-verified-steps/analysis.md)
+The October 12 [allocator-hint prototype](../../experiments/proto/archive/loops/percpu-hint-verified-steps/analysis.md)
 cleared debug subprograms from every linked definition, including its C
 diagnostic readers. Native comparisons passed, but libbpf reported
 `probe_read: missing .BTF.ext function info` and returned -ENOENT while
@@ -119,7 +119,7 @@ separate from the subsequent corrected recipe.
 
 ## Generated scalar popcount helper recurrence (2026-10-11)
 
-The [bitmap prototype](../../experiments/proto/bitmap-popcount-boundary/analysis.md)
+The [bitmap prototype](../../experiments/proto/archive/loops/bitmap-popcount-boundary/analysis.md)
 hit the same missing-parameter prerequisite. Its generated `word_popcount`
 helper initially had a correct LLVM scalar prototype but no retained named
 parameter. All five outlined stock program-load controls discarded optional
@@ -142,7 +142,7 @@ loop admissible.
 
 ## Outlined fixture-store recurrence, 2026-10-13
 
-The [UTF16 conversion prototype](../../experiments/proto/utf16-conversion-verified-steps/analysis.md)
+The [UTF16 conversion prototype](../../experiments/proto/archive/loops/utf16-conversion-verified-steps/analysis.md)
 adds an ordinary C outlined byte store to keep a checked relative index in its
 map address. Its debug cleanup preserved readers and writers but omitted the
 new `write_byte` function, stripping its existing C function description. In
@@ -151,7 +151,7 @@ new `write_byte` function, stripping its existing C function description. In
 Verifier logs are empty and no BPF entry executes. Preserving that C helper's
 original description in `-05/` completes both loads and all 3,952 comparisons
 against separate native KVM. No BTF is dropped or fabricated, and source loop
-cuts/encoding remain unchanged. The [attempts CSV](../../experiments/proto/utf16-conversion-verified-steps/attempts.csv)
+cuts/encoding remain unchanged. The [attempts CSV](../../experiments/proto/archive/loops/utf16-conversion-verified-steps/attempts.csv)
 keeps the relocation failure distinct from the preceding private-writer
 verifier refusals and the final named global checks.
 

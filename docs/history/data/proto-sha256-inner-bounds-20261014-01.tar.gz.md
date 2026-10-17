@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-sha256-inner-bounds-20261014-01.tar.gz`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/sha256-inner-source-bounds/README.md](../../../experiments/proto/sha256-inner-source-bounds/README.md):
+From [experiments/proto/archive/loops/sha256-inner-source-bounds/README.md](../../../experiments/proto/archive/loops/sha256-inner-source-bounds/README.md):
 
 > Analysis, measurements, cases,
 > native results, coverage, attempts.

@@ -50,7 +50,7 @@ are not compared numerically with the retired cohort. Raw
 
 ## What happened
 
-The October 13 [proc-directory prototype](../../experiments/proto/proc-subdir-verified-steps/analysis.md)
+The October 13 [proc-directory prototype](../../experiments/proto/archive/loops/proc-subdir-verified-steps/analysis.md)
 loses access to WK's published `212637Z` archive between attempts. The third
 attempt stops in host selection before compilation or KVM. Its earlier
 attempt had already retained the selected function's flags/cause, the six-event
@@ -61,13 +61,13 @@ whole module. Raw `results/proto-proc-subdir-20261013-03/` and `-04/` retain
 the setup failure and completed execution. Published-raw retirement can be
 compatible with scoped continuation when the exact derived inputs are retained;
 it must not silently substitute a new cohort for the missing selection.
-The subsequent [paired-bitmap prototype](../../experiments/proto/bitmap-and-verified-steps/analysis.md)
+The subsequent [paired-bitmap prototype](../../experiments/proto/archive/loops/bitmap-and-verified-steps/analysis.md)
 locates that same completed table inside `results/wk-history.tar.gz`, member
 `wk-history/wk-20261012T212637Z.tar.gz`, and reads it without unpacking.
 The previous path was retired; the numeric records were compacted rather
 than lost. Both guests pass with the same selected cohort and durable pins.
 
-The [bounded-length prototype](../../experiments/proto/strnlen-verified-steps/analysis.md)
+The [bounded-length prototype](../../experiments/proto/archive/loops/strnlen-verified-steps/analysis.md)
 also encounters a compacted table schema in WK `025513Z`: the archived
 per-function row retains `failure_cause` and `own_body_verdict`, rather than
 the live row's `verifier_class`. Its first report stops with a missing field;
@@ -140,7 +140,7 @@ Check that the exact shared pin survives through every dependent splitter, compi
 
 ## Prepared-input retirement during a scoped check, 2026-10-11
 
-The October 12 [NUL-terminated case-comparison prototype](../../experiments/proto/strcasecmp-verified-steps/analysis.md)
+The October 12 [NUL-terminated case-comparison prototype](../../experiments/proto/archive/loops/strcasecmp-verified-steps/analysis.md)
 also found WK `235356`'s prepared module absent before its first extraction.
 `llvm-extract` returns 1 with `No such file or directory`; no compilation or
 guest runs from that input. The subsequent scoped extraction reads the

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-continuation-compiled-copy-20261012-01`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/continuation-compiled-copy/README.md](../../../experiments/proto/continuation-compiled-copy/README.md):
+From [experiments/proto/archive/loops/continuation-compiled-copy/README.md](../../../experiments/proto/archive/loops/continuation-compiled-copy/README.md):
 
 > Analysis, compiler measurements,
 > execution counts, native-copy comparisons,

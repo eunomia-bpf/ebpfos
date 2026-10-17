@@ -12,7 +12,7 @@ The input is the 212,572-byte selected module
 `results/proto-core-verifier-loop-cuts-20261010/derived-work-last.tar.gz`.
 It is a historical WK-lowered diagnostic unit, not a fresh product build.
 Only this member is read. The canonical IR, BTF and image are not copied.
-The [earlier selected-core experiment](../../../core-verifier-loop-cuts/README.md)
+The [earlier selected-core experiment](../../loops/core-verifier-loop-cuts/README.md)
 found that unrolling the three-visit inner loop alone still hit jump complexity.
 
 The body retains the allocator's outer free-area scan and inner migration-list

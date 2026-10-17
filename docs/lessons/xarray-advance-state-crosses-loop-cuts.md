@@ -156,7 +156,7 @@ Design Execution/P3/P4/P7, with no source cap or verifier exception.
 
 ## The saved LLVM walk also needs its live state, 2026-10-11
 
-The [actual compiled XArray cuts](../../experiments/proto/xarray-compiled-steps/analysis.md),
+The [actual compiled XArray cuts](../../experiments/proto/archive/loops/xarray-compiled-steps/analysis.md),
 raw `results/proto-xarray-compiled-steps-20261011/`, transform the retained
 prepared `xas_find_marked` rather than the earlier handwritten walk. A C++
 LLVM pass spills cross-block SSA/PHIs, cuts the one latch edge, and dispatches
@@ -185,7 +185,7 @@ execution-context re-entry unproved. No BPF entry executes or WK gain is counted
 
 ## The ordinary load also writes its public cursor, 2026-10-12
 
-The [actual `xas_load` cut](../../experiments/proto/xas-load-verified-steps/analysis.md)
+The [actual `xas_load` cut](../../experiments/proto/archive/loops/xas-load-verified-steps/analysis.md)
 inlines its real start helper and cuts the emitted ordinary descent loop.
 It has no marked-search `advance` local; its entry PHI and other live values
 remain in 192 bytes of adapter/spill storage beside the 56-byte cursor.

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-keyboard-shift-20261013-01`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/keyboard-shift-verified-steps/analysis.md](../../../experiments/proto/keyboard-shift-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/keyboard-shift-verified-steps/analysis.md](../../../experiments/proto/archive/loops/keyboard-shift-verified-steps/analysis.md):
 
 > Raw **`results/proto-keyboard-shift-20261013-preflight/`** retains root
 > inspection, real-helper extraction and exact global sizes. Raw

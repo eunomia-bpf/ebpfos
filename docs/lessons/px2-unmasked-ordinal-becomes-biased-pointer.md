@@ -6,7 +6,7 @@ An indexed source expression can become advancing-pointer BPF without compiling 
 
 On 2026-10-10, [72ce9f1d](https://github.com/eunomia-bpf/ebpfos/commit/72ce9f1d563ab1c0d723bc7737d149b92e41e3f6) published this stock KVM control and its adjacent CSVs.
 
-The [unmasked-ordinal prototype](../../experiments/proto/bpf-loop-paired-unmasked-ordinal/README.md)
+The [unmasked-ordinal prototype](../../experiments/proto/archive/loops/bpf-loop-paired-unmasked-ordinal/README.md)
 compares explicit volatile command-pointer progress with unsigned long
 unmasked command indices around the same odd-first paired countdown loop.
 Bounds 31/32/33 keep every command access within the 256-byte array.
@@ -19,13 +19,13 @@ source form. Code generation emits an advancing map pointer instead, carrying
 it one byte ahead of the current command and loading offsets -1/0. Explicit
 pointer source carries the current command address and loads offsets 0/1.
 Both advance by two per group. Initialization differs too, as recorded in
-[the loop extract](../../experiments/proto/bpf-loop-paired-unmasked-ordinal/loop-code.csv).
+[the loop extract](../../experiments/proto/archive/loops/bpf-loop-paired-unmasked-ordinal/loop-code.csv).
 The ordinal form therefore acquires pointer progress without producing
 identical bytecode: entries grow from 153 to 155 slots and 727 to 732 JIT
 bytes. Both retain 16-byte frames and two static stack loads/stores. Native
 entry sizes agree at 657 bytes, without establishing byte identity or speed.
 
-[All six stock loads admit](../../experiments/proto/bpf-loop-paired-unmasked-ordinal/admission.csv).
+[All six stock loads admit](../../experiments/proto/archive/loops/bpf-loop-paired-unmasked-ordinal/admission.csv).
 Ordinal source adds eight processed instructions at bound 31, with identical
 reported state totals and peaks. At 32/33 it adds 2,259 processed instructions,
 reduces total states by 184 and maximum states per instruction by two, and
@@ -46,7 +46,7 @@ canonical input copy, kernel/product change or bytecode rewriting.
 
 ## Root cause
 
-The backend reformed indexed addresses into pointer progress while choosing a pointer one byte ahead of the current command. Its negative displacement and different initialization/layout remained visible to stock checking. The observed work/state changes cannot identify a pruning mechanism from final statistics alone; such a cause would be inference. [Actual code and differences](../../experiments/proto/bpf-loop-paired-unmasked-ordinal/README.md).
+The backend reformed indexed addresses into pointer progress while choosing a pointer one byte ahead of the current command. Its negative displacement and different initialization/layout remained visible to stock checking. The observed work/state changes cannot identify a pruning mechanism from final statistics alone; such a cause would be inference. [Actual code and differences](../../experiments/proto/archive/loops/bpf-loop-paired-unmasked-ordinal/README.md).
 
 ## Options and trade-offs
 
@@ -54,7 +54,7 @@ Explicit current-command pointers use offsets zero/one and smaller BPF/JIT text 
 
 ## Decision and rule location
 
-No generic mask removal or source preference was adopted. The [prototype README](../../experiments/proto/bpf-loop-paired-unmasked-ordinal/README.md) owns this bounded comparison; [Design](../design.md) owns source fidelity and stock admission, and [AGENTS.md](../../AGENTS.md) owns honest execution claims.
+No generic mask removal or source preference was adopted. The [prototype README](../../experiments/proto/archive/loops/bpf-loop-paired-unmasked-ordinal/README.md) owns this bounded comparison; [Design](../design.md) owns source fidelity and stock admission, and [AGENTS.md](../../AGENTS.md) owns honest execution claims.
 
 ## Notice it early
 

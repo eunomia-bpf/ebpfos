@@ -7,7 +7,7 @@ flow of a return value matter beyond its physical type.
 ## What happened
 
 On 2026-10-10 [85bc51034](https://github.com/eunomia-bpf/ebpfos/commit/85bc51034b49147671d18b51dc87dced880948f5)
-published the [cursor-return prototype](../../experiments/proto/bpf-private-continuation-return-cursor/README.md), which
+published the [cursor-return prototype](../../experiments/proto/archive/loops/bpf-private-continuation-return-cursor/README.md), which
 compared unsigned completion flags with unsigned cursor results over the same
 24-byte private stack continuation. The cursor caller keeps the end captured at
 entry and performs the completion comparison itself. Both forms stop after a

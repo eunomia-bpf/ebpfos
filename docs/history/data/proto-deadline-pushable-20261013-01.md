@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-deadline-pushable-20261013-01`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/deadline-pushable-verified-steps/analysis.md](../../../experiments/proto/deadline-pushable-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/deadline-pushable-verified-steps/analysis.md](../../../experiments/proto/archive/loops/deadline-pushable-verified-steps/analysis.md):
 
 > `results/proto-deadline-pushable-20261013-01/` retains frozen sources, unchanged
 > shared cut, the existing WK assembly plugin, derived IR/objects, commands,

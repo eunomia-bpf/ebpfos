@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-repeated-loop-calls-20261010`. Run date 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/repeated-loop-calls/README.md](../../../experiments/proto/repeated-loop-calls/README.md):
+From [experiments/proto/archive/loops/repeated-loop-calls/README.md](../../../experiments/proto/archive/loops/repeated-loop-calls/README.md):
 
 > Compressed raw (~2.9 MiB):
 > exact executed sources/runner, optimized IR, objects/symbols/disassembly, caller

@@ -7,7 +7,7 @@ possible number of full groups with the residual visits.
 ## What happened
 
 On 2026-10-10, [9800e8ff](https://github.com/eunomia-bpf/ebpfos/commit/9800e8ff82c9422119319085904ee21d613521df)
-published the [remainder-bound prototype](../../experiments/proto/bpf-loop-record-pointer-remainder-boundary/README.md), which
+published the [remainder-bound prototype](../../experiments/proto/archive/loops/bpf-loop-record-pointer-remainder-boundary/README.md), which
 filled the missing bounds 33–35 in the preceding nonnull global record-pointer
 loop experiment. Stock Linux 7.1.8 #10 in one-vCPU KVM admitted every pointer
 entry at 576,971 processed instructions and every scalar-index control at

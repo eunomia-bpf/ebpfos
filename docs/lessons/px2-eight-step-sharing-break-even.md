@@ -6,11 +6,11 @@ cost need separate comparisons before the compiler selects placement.
 
 ## What happened
 
-The 2026-10-10 [cb49626c](https://github.com/eunomia-bpf/ebpfos/commit/cb49626c)'s [prototype and analysis](../../experiments/proto/loop-eight-step-sharing/README.md),
-[program results](../../experiments/proto/loop-eight-step-sharing/results.csv),
-[savings](../../experiments/proto/loop-eight-step-sharing/savings.csv),
-[checked outputs](../../experiments/proto/loop-eight-step-sharing/checks.csv) and
-[function sizes](../../experiments/proto/loop-eight-step-sharing/functions.csv)
+The 2026-10-10 [cb49626c](https://github.com/eunomia-bpf/ebpfos/commit/cb49626c)'s [prototype and analysis](../../experiments/proto/archive/loops/loop-eight-step-sharing/README.md),
+[program results](../../experiments/proto/archive/loops/loop-eight-step-sharing/results.csv),
+[savings](../../experiments/proto/archive/loops/loop-eight-step-sharing/savings.csv),
+[checked outputs](../../experiments/proto/archive/loops/loop-eight-step-sharing/checks.csv) and
+[function sizes](../../experiments/proto/archive/loops/loop-eight-step-sharing/functions.csv)
 record one-vCPU/4-GiB KVM on unchanged stock Linux 7.1.8 #10. Clang/LLVM
 18.1.3 compiled matching C at O2 for native x86/BPF v3. Raw:
 `results/proto-loop-eight-step-sharing-20261010/`.
@@ -30,7 +30,7 @@ loaded metadata retains all distinct callers. Savings are `154*N - 195`
 JIT bytes and `23*N - 28` translated slots for these four measured cases.
 Eight-caller text falls 27.4%, excluding allocation padding and metadata.
 
-The [previous width/reuse control](../../experiments/proto/loop-group-width-reuse/README.md)
+The [previous width/reuse control](../../experiments/proto/archive/loops/loop-group-width-reuse/README.md)
 recorded 900 bytes for one-caller sixteen-step inline code versus 595 for
 eight-step sharing. The apparent saving against that wider baseline changed
 width and sharing together. The same-width comparison instead adds 41
@@ -46,7 +46,7 @@ for that helper at two tested callers, rather than one. These coefficients
 and thresholds belong to this body/compiler; they are not a product rule.
 Inference: the earlier one-caller saving cannot be assigned to sharing,
 because width changed too. The equal-width objects isolate that text effect
-for the four tested caller counts. [Matched comparisons](../../experiments/proto/loop-eight-step-sharing/savings.csv).
+for the four tested caller counts. [Matched comparisons](../../experiments/proto/archive/loops/loop-eight-step-sharing/savings.csv).
 
 Sharing reduces processed instructions by 303/645/1,317/2,661 across
 1/2/4/8 callers, with the 1,000,000 limit unchanged. Total states rise by
@@ -78,7 +78,7 @@ costs analysis and requires preserving Linux's dynamic stores, faults and
 ordering, not just these checked final values. Stock proof work is measured
 separately from text and runtime, with no verifier budget change. No cycles
 were measured here, so a text break-even does not choose the fastest form.
-[Program/function data and limits](../../experiments/proto/loop-eight-step-sharing/README.md).
+[Program/function data and limits](../../experiments/proto/archive/loops/loop-eight-step-sharing/README.md).
 
 ## Decision and rule location
 
@@ -94,7 +94,7 @@ Report the entry, all retained callers and the shared helper from loaded
 metadata. Compare matched-width pairs and keep JIT bytes, translated slots,
 processed instructions, total/peak states, machine frames and timing distinct.
 An apparent saving in one caller against a different width is a prompt for
-this matched control. [Eight loaded closures](../../experiments/proto/loop-eight-step-sharing/functions.csv).
+this matched control. [Eight loaded closures](../../experiments/proto/archive/loops/loop-eight-step-sharing/functions.csv).
 
 ## Related lessons
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-fdtable-size-20261012-01.tar.gz`. Run da
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/fdtable-size-verified-steps/README.md](../../../experiments/proto/fdtable-size-verified-steps/README.md):
+From [experiments/proto/archive/loops/fdtable-size-verified-steps/README.md](../../../experiments/proto/archive/loops/fdtable-size-verified-steps/README.md):
 
 > Analysis, measurements,
 > comparisons, native observations,

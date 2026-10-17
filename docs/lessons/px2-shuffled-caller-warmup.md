@@ -4,17 +4,17 @@ A randomly generated caller order can become a replay workload when the same
 trace is repeated during warmup. Comparing only call counts, final values or
 loaded code sizes then misses a measured cost difference caused by changing
 the immediate preceding orders. The control distinguishes that observation
-from an unproved CPU explanation. [Full analysis](../../experiments/proto/loop-shuffled-callers/README.md).
+from an unproved CPU explanation. [Full analysis](../../experiments/proto/archive/loops/loop-shuffled-callers/README.md).
 
 ## What happened
 
-The 2026-10-10 [prototype analysis](../../experiments/proto/loop-shuffled-callers/README.md),
-[timing summary](../../experiments/proto/loop-shuffled-callers/results.csv),
-[sharing pairs](../../experiments/proto/loop-shuffled-callers/sharing.csv),
-[order/history pairs](../../experiments/proto/loop-shuffled-callers/order.csv),
-[base records](../../experiments/proto/loop-shuffled-callers/inputs.csv),
-[admission](../../experiments/proto/loop-shuffled-callers/admission.csv) and
-[function sizes](../../experiments/proto/loop-shuffled-callers/functions.csv)
+The 2026-10-10 [prototype analysis](../../experiments/proto/archive/loops/loop-shuffled-callers/README.md),
+[timing summary](../../experiments/proto/archive/loops/loop-shuffled-callers/results.csv),
+[sharing pairs](../../experiments/proto/archive/loops/loop-shuffled-callers/sharing.csv),
+[order/history pairs](../../experiments/proto/archive/loops/loop-shuffled-callers/order.csv),
+[base records](../../experiments/proto/archive/loops/loop-shuffled-callers/inputs.csv),
+[admission](../../experiments/proto/archive/loops/loop-shuffled-callers/admission.csv) and
+[function sizes](../../experiments/proto/archive/loops/loop-shuffled-callers/functions.csv)
 record one-vCPU/4-GiB KVM on unchanged canonical Linux 7.1.8 #10, stock
 verifier/JIT. Clang/LLVM 18.1.3 O2 compiled matching native x86/BPF v3 C.
 Raw: `results/proto-loop-shuffled-callers-20261010/`.
@@ -65,7 +65,7 @@ layout/register choices and table-copy/counter glue remain relevant.
 Inference: a shuffled origin was used as a proxy for unpredictable execution
 without accounting for the immediately repeated trace. The paired measurement
 establishes a warmup-history effect in this run, not which hardware state
-caused it. [Identical-record paired control](../../experiments/proto/loop-shuffled-callers/README.md).
+caused it. [Identical-record paired control](../../experiments/proto/archive/loops/loop-shuffled-callers/README.md).
 
 “Fresh” does not mean predictor reset or globally unseen input. Earlier
 variants may have run the same timed permutation; four different warmups
@@ -102,7 +102,7 @@ separate dispatch shape from the observed native jump table, at additional
 build/measurement effort. None authorizes reordering Linux's volatile stores.
 Under [Design P4/P6](../design.md), semantic fidelity is a prerequisite to
 choosing placement from measured costs; text savings alone are insufficient.
-[Code shapes and observation limits](../../experiments/proto/loop-shuffled-callers/README.md).
+[Code shapes and observation limits](../../experiments/proto/archive/loops/loop-shuffled-callers/README.md).
 
 ## Decision and rule location
 
@@ -121,7 +121,7 @@ including zero work: a difference there cannot be the price of a group helper
 that never ran. Inspect paired distributions and native/JIT dispatch shape,
 keeping common-baseline cancellation distinct from separate noisy windows.
 These checks reflect the retained zero-count control, not a new CPU model.
-[Pairs and permutations](../../experiments/proto/loop-shuffled-callers/README.md).
+[Pairs and permutations](../../experiments/proto/archive/loops/loop-shuffled-callers/README.md).
 
 ## Related lessons
 

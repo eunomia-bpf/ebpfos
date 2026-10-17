@@ -4,13 +4,13 @@ When setup and case records share a CSV, the schema must represent both. A compl
 
 ## What happened
 
-The October 14 [mount propagation report](../../experiments/proto/mount-busy-verified-steps/analysis.md) fails after both KVM guests pass because it assumes identical generated latch labels. Existing bitmap-bound preparation changes one inlining suffix from native `.i3` to compiled `.i4`; the actual phase and header correspond, and every measured edge/read sequence matches. The repaired boundary table preserves native and compiled latch columns separately and rechecks the captured outputs. The failed extractor and assertion remain under `results/proto-mount-busy-20261014-01/`; no executable or guest changes. A generated-name representation mismatch is a host reporting failure, not a differential execution failure.
+The October 14 [mount propagation report](../../experiments/proto/archive/loops/mount-busy-verified-steps/analysis.md) fails after both KVM guests pass because it assumes identical generated latch labels. Existing bitmap-bound preparation changes one inlining suffix from native `.i3` to compiled `.i4`; the actual phase and header correspond, and every measured edge/read sequence matches. The repaired boundary table preserves native and compiled latch columns separately and rechecks the captured outputs. The failed extractor and assertion remain under `results/proto-mount-busy-20261014-01/`; no executable or guest changes. A generated-name representation mismatch is a host reporting failure, not a differential execution failure.
 
 The 2026-10-10 [negation producer commit](https://github.com/eunomia-bpf/ebpfos/commit/3e9f224af) and [completed-run analysis](../history/data/px3-negation-complement-carry-20261010-02.md) preserve this post-execution failure.
 
 The [completed negation run](../history/data/px3-negation-complement-carry-20261010-02.md) passed native KVM checks, then its host CSV writer raised `ValueError` because its field list omitted the setup record's `forms`, `widths`, `modes` and `trials`. The retained extraction notice and original runner identify the failure. Corrected schema re-extracted the same archive without another guest.
 
-The October 13 [latched-tree compiler prototype](../../experiments/proto/bpf-ksym-verified-steps/analysis.md)
+The October 13 [latched-tree compiler prototype](../../experiments/proto/archive/loops/bpf-ksym-verified-steps/analysis.md)
 repeats this record-boundary mismatch while reading an oracle stream. Each
 row contains an explicit event count, its three-cell events, then four writer
 control cells. The first report treated the suffix as more events and failed

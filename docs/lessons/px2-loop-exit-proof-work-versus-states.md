@@ -1,12 +1,12 @@
 # An extra loop bound reduced processed work while increasing state counts
 
-An extra constant bound can reduce processed verifier instructions while increasing retained states and emitted code. Treating any one of those counts as a general measure of a better loop lowering confuses separate costs. The [source comparison](../../experiments/proto/bpf-loop-bound-exit/README.md) measures them separately.
+An extra constant bound can reduce processed verifier instructions while increasing retained states and emitted code. Treating any one of those counts as a general measure of a better loop lowering confuses separate costs. The [source comparison](../../experiments/proto/archive/loops/bpf-loop-bound-exit/README.md) measures them separately.
 
 ## What happened
 
 On 2026-10-10, [1910951f](https://github.com/eunomia-bpf/ebpfos/commit/1910951f) published the control and its CSV extracts.
 
-The [PX2 loop-bound/early-exit prototype](../../experiments/proto/bpf-loop-bound-exit/README.md)
+The [PX2 loop-bound/early-exit prototype](../../experiments/proto/archive/loops/bpf-loop-bound-exit/README.md)
 compared `for (i=0; i<records; ++i)` with a constant-bounded 256-iteration
 loop that breaks before the body when `i >= records`. Both use the same
 source operation `records = (records_minus_one & 255) + 1`; body calls,
@@ -68,7 +68,7 @@ No KVM rerun, product lowering rule, runtime speed or WK gain follows.
 
 ## Options and trade-offs
 
-The runtime countdown emits smaller code and fewer states here, but processes 620 more instructions for unhinted dispatch. The explicit early exit adds one branch, 32 JIT bytes and a preserved register while reducing that processed work; hinted dispatch instead processes 58 more. Selecting either generically would extrapolate beyond this toy source. Preserving ordinary source optimization and comparing actual whole-program counters requires more analysis effort but fits faithful Linux lowering and stock budgets. Neither runtime performance nor verification time was measured, so no cost ranking follows. [Measured comparison](../../experiments/proto/bpf-loop-bound-exit/README.md).
+The runtime countdown emits smaller code and fewer states here, but processes 620 more instructions for unhinted dispatch. The explicit early exit adds one branch, 32 JIT bytes and a preserved register while reducing that processed work; hinted dispatch instead processes 58 more. Selecting either generically would extrapolate beyond this toy source. Preserving ordinary source optimization and comparing actual whole-program counters requires more analysis effort but fits faithful Linux lowering and stock budgets. Neither runtime performance nor verification time was measured, so no cost ranking follows. [Measured comparison](../../experiments/proto/archive/loops/bpf-loop-bound-exit/README.md).
 
 ## Decision and rule location
 
@@ -76,7 +76,7 @@ This remains a prototype, with no product loop rule selected. Current requiremen
 
 ## Notice it early
 
-Compare optimized IR, code size, all verifier counters and actual verdicts for the same captured length and body. Keep all lengths, unchanged input fields and the native oracle in view. A lower processed count alone does not establish lower state storage, cycles or closure gain. For a proposed Linux rule, test its termination and effects independently of this bounded fixture. [Control scope](../../experiments/proto/bpf-loop-bound-exit/README.md).
+Compare optimized IR, code size, all verifier counters and actual verdicts for the same captured length and body. Keep all lengths, unchanged input fields and the native oracle in view. A lower processed count alone does not establish lower state storage, cycles or closure gain. For a proposed Linux rule, test its termination and effects independently of this bounded fixture. [Control scope](../../experiments/proto/archive/loops/bpf-loop-bound-exit/README.md).
 
 ## Related lessons
 

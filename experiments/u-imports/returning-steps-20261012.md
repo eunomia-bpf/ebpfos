@@ -17,8 +17,8 @@ length, signed allocator starting index or Linux-wide capacity is capped.
 ## Compiler change
 
 [`returning_loop_steps.h`](../../tools/componentizer/idioms/returning_loop_steps.h)
-generalizes PX2's [bitmap search](../proto/bitmap-search-verified-steps/README.md)
-and [allocator hint](../proto/percpu-hint-verified-steps/README.md) cuts.
+generalizes PX2's [bitmap search](../proto/archive/loops/bitmap-search-verified-steps/README.md)
+and [allocator hint](../proto/archive/loops/percpu-hint-verified-steps/README.md) cuts.
 [`returning_steps.cpp`](../../tools/componentizer/whole_kernel/returning_steps.cpp)
 selects any function by its compilation-unit name, clones its body, spills
 cross-block values and locals, cuts natural-loop backedges, and emits a

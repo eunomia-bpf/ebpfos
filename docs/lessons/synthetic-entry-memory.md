@@ -106,7 +106,7 @@ this is no new compiler-rule gain and proves nothing about its real callers'
 its dependency is not linked; it has no verifier verdict. Raw:
 `results/v-remaining-regressions-20261013/`.
 
-The [string-step prototype](../../experiments/proto/strcmp-verified-steps/analysis.md)
+The [string-step prototype](../../experiments/proto/archive/loops/strcmp-verified-steps/analysis.md)
 retains `results/proto-strcmp-verified-steps-20261011-01/`: all compared scalar
 results match, but two input-byte checks fail because an 8,192-byte string
 plus NUL overlaps the next 8,192-byte fixture slot. The controller returns 6.
@@ -117,7 +117,7 @@ terminators. These diagnostic nofault reads still do not establish the actual
 Linux string pointer/lifetime contract; matching results alone did not detect
 the overwrite.
 
-The [October 12 list/string lookup](../../experiments/proto/trace-array-find-verified-steps/analysis.md)
+The [October 12 list/string lookup](../../experiments/proto/archive/loops/trace-array-find-verified-steps/analysis.md)
 retains another fixture-extent failure in
 `results/proto-trace-array-find-verified-steps-20261012-01/`: all 888 original,
 observation-clone and model answers match, but nine traces exceed the
@@ -149,7 +149,7 @@ access. Keeping the validated slot in a local value retains its bound across
 those calls. This repairs the compiled private manager's input handling;
 it changes neither the Linux source nor verifier rules or budgets.
 
-The [October 12 descriptor-table search prototype](../../experiments/proto/fdtable-size-verified-steps/analysis.md)
+The [October 12 descriptor-table search prototype](../../experiments/proto/archive/loops/fdtable-size-verified-steps/analysis.md)
 retains another extent failure in `results/proto-fdtable-size-20261012-01/`.
 Its 8,192-byte logical bitmap at offset 128 fits an 8,320-byte allocation,
 but deliberately storing an out-of-range tail bit at position 65,536 reaches
@@ -233,7 +233,7 @@ entry integration remain unmeasured.
 
 ## XArray point and range state, 2026-10-13
 
-The [next-present XArray prototype](../../experiments/proto/xas-find-verified-steps/README.md)
+The [next-present XArray prototype](../../experiments/proto/archive/loops/xas-find-verified-steps/README.md)
 copies a conflict-iterator fixture with `xa_shift` set to root height. Its
 first native run returns internal nodes in 128 restart cases rather than the
 point model's leaf results. Original and observed source agree in all 486
@@ -241,8 +241,8 @@ cases; native exits 3 and compiled execution is unlaunched. The input's
 requested granularity explains the mismatch. Initializing the new point
 fixture with shift zero yields 972 separate-native/JIT comparisons, zero
 errors, without changing source executable sections or the generic split.
-[Attempts](../../experiments/proto/xas-find-verified-steps/attempts.csv) and
-[initial records](../../experiments/proto/xas-find-verified-steps/initial-native.csv)
+[Attempts](../../experiments/proto/archive/loops/xas-find-verified-steps/attempts.csv) and
+[initial records](../../experiments/proto/archive/loops/xas-find-verified-steps/initial-native.csv)
 keep the failure; raw is compressed in `results/proto-xas-find-20261013-01/`
 and `-02/`. A memory extent is not the complete input contract: retain the
 operation's existing mode fields and state the fixture's initial mode.
@@ -251,7 +251,7 @@ refined, and no new all-caller product assumption follows from these fixtures.
 
 ## Scalar input facts retained inside the body, 2026-10-13
 
-The [physical-range lookup prototype](../../experiments/proto/acpi-map-verified-steps/analysis.md)
+The [physical-range lookup prototype](../../experiments/proto/archive/loops/acpi-map-verified-steps/analysis.md)
 initially supplies UINT_MAX as an unsigned i32 size. All 468 native calls and
 936 compiled comparisons match, but canonical `acpi_map_vaddr_lookup` uses
 `zext nneg i32`: a negative signed i32 bit pattern violates this retained LLVM
@@ -371,7 +371,7 @@ to a supplied finite inventory; real Linux entry discovery remains open.
 
 ## An extracted global still owned the native fixture symbol, October 13
 
-The [latched-tree compiler prototype](../../experiments/proto/bpf-ksym-verified-steps/analysis.md)
+The [latched-tree compiler prototype](../../experiments/proto/archive/loops/bpf-ksym-verified-steps/analysis.md)
 first links both the original initialized `bpf_tree` global and a private
 fixture definition of that symbol. The host linker correctly rejects the
 multiple definition before KVM. For this diagnostic only, the extracted

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-tracer-next-20261013-01`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/tracer-next-verified-steps/README.md](../../../experiments/proto/tracer-next-verified-steps/README.md):
+From [experiments/proto/archive/loops/tracer-next-verified-steps/README.md](../../../experiments/proto/archive/loops/tracer-next-verified-steps/README.md):
 
 > The final pair is retained in `results/proto-tracer-next-20261013-01/`.
 > It uses `--source

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-power-property-20261014-01`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/power-property-verified-steps/README.md](../../../experiments/proto/power-property-verified-steps/README.md):
+From [experiments/proto/archive/loops/power-property-verified-steps/README.md](../../../experiments/proto/archive/loops/power-property-verified-steps/README.md):
 
 > Compressed raw and short analysis: `results/proto-power-property-20261014-preflight/` (focused extraction/layout diagnostics, no KVM) and `results/proto-power-property-20261014-01/` (first separate pair/report, all pass). LLVM 18.1.3 and the existing diagnostic Linux 7.1.8 KVM image are recorded separately from WK's image. Canonical IR/BTF/images are reused in place; no whole-image batch runs.
 

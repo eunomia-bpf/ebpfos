@@ -11,7 +11,7 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `proto-hrtimer-compiled-steps-20261011/attempt-1/shape-build.log.gz`: /workspaces/repository/experiments/proto/hrtimer-compiled-steps/shape.cpp:138:62: error: no member named 'NoModuleLevelChanges' in 'llvm::CloneFunctionChangeType'
+- `proto-hrtimer-compiled-steps-20261011/attempt-1/shape-build.log.gz`: /workspaces/repository/experiments/proto/archive/loops/hrtimer-compiled-steps/shape.cpp:138:62: error: no member named 'NoModuleLevelChanges' in 'llvm::CloneFunctionChangeType'
 - `proto-hrtimer-compiled-steps-20261011/attempt-1/shape-build.log.gz`: 1 error generated.
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

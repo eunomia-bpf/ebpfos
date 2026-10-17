@@ -5,8 +5,8 @@ Proof-work and code-size benefits from a foldable scalar recurrence cannot be ex
 ## What happened
 
 On 2026-10-10 [6745f674](https://github.com/eunomia-bpf/ebpfos/commit/6745f674) published the
-[Prototype and analysis](../../experiments/proto/loop-volatile-grouping/README.md),
-[eight-row CSV](../../experiments/proto/loop-volatile-grouping/results.csv), raw
+[Prototype and analysis](../../experiments/proto/archive/loops/loop-volatile-grouping/README.md),
+[eight-row CSV](../../experiments/proto/archive/loops/loop-volatile-grouping/results.csv), raw
 `results/proto-loop-volatile-grouping-20261010/`. LLVM 18.1.3/O2/BPF v3,
 unchanged stock Linux 7.1.8 #10 in one-vCPU/4-GiB KVM.
 

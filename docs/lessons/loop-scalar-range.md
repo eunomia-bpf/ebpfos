@@ -55,7 +55,7 @@ Compare bounds at every memory access before and after a loop rewrite. Test back
 
 ## A diagnostic record selector was reloaded after its check, 2026-10-12
 
-Attempt 02 of the [local-output relocation prototype](../../experiments/proto/continuation-local-output-relocation/analysis.md)
+Attempt 02 of the [local-output relocation prototype](../../experiments/proto/archive/loops/continuation-local-output-relocation/analysis.md)
 checks a two-slot selector, then LLVM reloads it after stores to diagnostic
 memory. The second load has no inherited scalar range; the first BPF object
 rejects the observer's address arithmetic at 302 processed instructions under
@@ -104,7 +104,7 @@ check alone cannot justify a different load after a call.
 
 ## Spilling a completed prefix lost its source bound, 2026-10-14
 
-The [trackpoint ID prototype](../../experiments/proto/trackpoint-id-verified-steps/analysis.md)
+The [trackpoint ID prototype](../../experiments/proto/archive/loops/trackpoint-id-verified-steps/analysis.md)
 retains three loops whose source maxima ScalarEvolution proves as 10/7/7,
 and cuts only an unbounded string-length scan. Its first KVM pair in
 `results/proto-trackpoint-id-20261014-01/` matches all 162 native originals,

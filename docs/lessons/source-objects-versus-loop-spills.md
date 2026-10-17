@@ -44,7 +44,7 @@ The first reader attempt in that repair rejects an unbounded map offset at
 with truncation rejection for its smaller-than 32-bit array, then passes; this
 is a diagnostic reader calculation, with no pointer or field permission.
 
-The [October 14 ACPI name parser/CSVs](../../experiments/proto/acpi-name-length-verified-steps/README.md)
+The [October 14 ACPI name parser/CSVs](../../experiments/proto/archive/loops/acpi-name-length-verified-steps/README.md)
 uses that unchanged landed `prefixLocal` predicate for a second source body.
 Its original eight-byte stack object and bookkeeping remain on the initial
 path, separately from30 demoted values across three root/parent/segment cuts.

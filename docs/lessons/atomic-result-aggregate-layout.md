@@ -4,7 +4,7 @@ An atomic lowering must preserve the actual aggregate carrying its flags and old
 
 ## What happened
 
-The [October 12 dumpable-flags prototype/CSVs](../../experiments/proto/dumpable-flags-verified-steps/analysis.md)
+The [October 12 dumpable-flags prototype/CSVs](../../experiments/proto/archive/loops/dumpable-flags-verified-steps/analysis.md)
 records an unsupported carried result rather than a layout repair. Landed
 atomic lowering leaves the retry PHI as `{i8,i64}`; ordinary `instcombine`
 changes it to `{i64,i1}`. The unchanged scalar/pointer cut refuses both with
@@ -41,7 +41,7 @@ The [October 1 successor removal](https://github.com/eunomia-bpf/ebpfos/commit/6
 
 Check returned flags and old values independently of final memory, with successful/failed comparison and packed/sret result cases. Derive offsets and access alignment from the actual source type.
 
-The [October 14 period-counter prototype/CSV](../../experiments/proto/perf-period-verified-steps/analysis.md)
+The [October 14 period-counter prototype/CSV](../../experiments/proto/archive/loops/perf-period-verified-steps/analysis.md)
 repeats the unsupported-carried-aggregate boundary in
 `results/proto-perf-period-20261014-02/`, before KVM. Here the aggregate is
 constructed from known scalar insertions, so LLVM's existing inserted-value
@@ -53,7 +53,7 @@ matches1332 originals/2664 compiled calls, including270 failed exchanges that
 return a negative counter and must return zero rather than the failed
 quotient. Every saved record is reconstructed; no source cap or budget changes.
 
-The [October 14 scalar dumpable retry/CSVs](../../experiments/proto/dumpable-scalar-retry-steps/README.md)
+The [October 14 scalar dumpable retry/CSVs](../../experiments/proto/archive/loops/dumpable-scalar-retry-steps/README.md)
 closes the earlier prototype's flat aggregate-PHI construction boundary.
 Project each incoming field on its exact predecessor; the only live prior
 field is the returned i64 old word, so ordinary simplification removes the

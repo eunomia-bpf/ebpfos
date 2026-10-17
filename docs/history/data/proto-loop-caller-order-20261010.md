@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-loop-caller-order-20261010`. Run date 20
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/loop-caller-order/README.md](../../../experiments/proto/loop-caller-order/README.md):
+From [experiments/proto/archive/loops/loop-caller-order/README.md](../../../experiments/proto/archive/loops/loop-caller-order/README.md):
 
 > **Data/raw:** results.csv (32 rows), sharing.csv
 > (16), order.csv (24), samples.csv (3,232),

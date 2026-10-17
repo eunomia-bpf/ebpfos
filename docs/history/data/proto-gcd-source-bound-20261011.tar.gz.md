@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-gcd-source-bound-20261011.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/gcd-source-bound/README.md](../../../experiments/proto/gcd-source-bound/README.md):
+From [experiments/proto/archive/loops/gcd-source-bound/README.md](../../../experiments/proto/archive/loops/gcd-source-bound/README.md):
 
 > Raw: `results/proto-gcd-source-bound-20261011/`, compressed and retained.
 > Fourteen adjacent CSVs (37,184 bytes) retain counts, verdicts, selected inputs,
@@ -19,8 +19,8 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `proto-gcd-source-bound-20261011/publication.json.gz`: experiments/proto/gcd-source-bound/failed-examples.csv=attempt,id,kind,a,b,oracle,full_fast,full_slow,fast,unfold,outline,outlined_unfold,bad,short_unfold_bad,reference_visits,potential_violations attempt-2,2307,u8-grid,9,3,3,3,3,3,9,3,9,1,1,2,0 attempt-2,2310,u8-grid,9,6,3,3,3,3,9,3,9,1,1,2,0 attempt-2,2316,u8-grid,9,12,3,3,3,3,9,3,9,1,1,2,0 attempt-2,2319,u8-grid,9,15,3,3,3,3,9,3,9,1,1,3,0 attempt-2,2325,u8-grid,9,21,3,3,3,3,9,3,9,1,1,3,0 attempt-2,2328,u8-grid,9,24,3,3,3,3,9,3,9,1,1,2,0 attempt-2,2334,u8-grid,9,30,3,3,3,3,9,3,9,1,1,3,0 attempt-2,2337,u8-grid,9,33,3,3,3,3,9,3,9,1,1,3,0 attempt-2,2343,u8-grid,9,39,3,3,3,3,9,3,9,1,1
-- `proto-gcd-source-bound-20261011/publication.json.gz`: experiments/proto/gcd-source-bound/failed-native.csv=attempt,variant,cases,mismatches,raw attempt-2,full_fast,112257,0,/workspaces/repository/results/proto-gcd-source-bound-20261011/attempt-2/native/0.csv.gz attempt-2,full_slow,112257,0,/workspaces/repository/results/proto-gcd-source-bound-20261011/attempt-2/native/0.csv.gz attempt-2,fast,112257,0,/workspaces/repository/results/proto-gcd-source-bound-20261011/attempt-2/native/0.csv.gz attempt-2,unfold,112257,18581,/workspaces/repository/results/proto-gcd-source-bound-20261011/attempt-2/native/0.csv.gz attempt-2,outline,112257,0,/workspaces/repository/results/proto-gcd-source-bound-2
+- `proto-gcd-source-bound-20261011/publication.json.gz`: experiments/proto/archive/loops/gcd-source-bound/failed-examples.csv=attempt,id,kind,a,b,oracle,full_fast,full_slow,fast,unfold,outline,outlined_unfold,bad,short_unfold_bad,reference_visits,potential_violations attempt-2,2307,u8-grid,9,3,3,3,3,3,9,3,9,1,1,2,0 attempt-2,2310,u8-grid,9,6,3,3,3,3,9,3,9,1,1,2,0 attempt-2,2316,u8-grid,9,12,3,3,3,3,9,3,9,1,1,2,0 attempt-2,2319,u8-grid,9,15,3,3,3,3,9,3,9,1,1,3,0 attempt-2,2325,u8-grid,9,21,3,3,3,3,9,3,9,1,1,3,0 attempt-2,2328,u8-grid,9,24,3,3,3,3,9,3,9,1,1,2,0 attempt-2,2334,u8-grid,9,30,3,3,3,3,9,3,9,1,1,3,0 attempt-2,2337,u8-grid,9,33,3,3,3,3,9,3,9,1,1,3,0 attempt-2,2343,u8-grid,9,39,3,3,3,3,9,3,9,1,1
+- `proto-gcd-source-bound-20261011/publication.json.gz`: experiments/proto/archive/loops/gcd-source-bound/failed-native.csv=attempt,variant,cases,mismatches,raw attempt-2,full_fast,112257,0,/workspaces/repository/results/proto-gcd-source-bound-20261011/attempt-2/native/0.csv.gz attempt-2,full_slow,112257,0,/workspaces/repository/results/proto-gcd-source-bound-20261011/attempt-2/native/0.csv.gz attempt-2,fast,112257,0,/workspaces/repository/results/proto-gcd-source-bound-20261011/attempt-2/native/0.csv.gz attempt-2,unfold,112257,18581,/workspaces/repository/results/proto-gcd-source-bound-20261011/attempt-2/native/0.csv.gz attempt-2,outline,112257,0,/workspaces/repository/results/proto-gcd-source-bound-2
 - `proto-gcd-source-bound-20261011/stock-interrupted-serial.log.gz`: PROTO_RESULTS_BEGIN
 - `proto-gcd-source-bound-20261011/stock-retry-serial.log.gz`: PROTO_RESULTS_BEGIN
 - `proto-gcd-source-bound-20261011/stock-retry-serial.log.gz`: PROTO_RESULTS_END
@@ -49,7 +49,7 @@ Extraction limitations (current raw availability is recorded in the inventory):
 - proto-gcd-source-bound-20261011/2-btf.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
 - proto-gcd-source-bound-20261011/0-btf.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
 - proto-gcd-source-bound-20261011/3-btf.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
-- proto-gcd-source-bound-20261011/publication.json.gz: scalar experiments/proto/gcd-source-bound/selected-cases.csv too large for a key-data record
+- proto-gcd-source-bound-20261011/publication.json.gz: scalar experiments/proto/archive/loops/gcd-source-bound/selected-cases.csv too large for a key-data record
 - proto-gcd-source-bound-20261011/attempt-2/2-btf.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
 - proto-gcd-source-bound-20261011/attempt-2/0-btf.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
 - proto-gcd-source-bound-20261011/attempt-2/3-btf.csv.gz: no unambiguous named header; cells retained by position, column meanings need review

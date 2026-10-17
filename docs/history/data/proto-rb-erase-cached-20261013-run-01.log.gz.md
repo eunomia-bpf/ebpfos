@@ -9,8 +9,8 @@ No explicit invocation was recovered from the selected text; the existing analys
 Observed results (source statements, including failed attempts):
 
 - `proto-rb-erase-cached-20261013-run-01.log.gz`: FileNotFoundError: [Errno 2] No such file or directory: 'results/proto-rb-erase-cached-20261013-preflight/leaf.bc.gz'
-- `proto-rb-erase-cached-20261013-run-01.log.gz`: File "/workspaces/repository/experiments/proto/rb-erase-cached-verified-steps/run.py", line 65, in <module>
-- `proto-rb-erase-cached-20261013-run-01.log.gz`: File "/workspaces/repository/experiments/proto/rb-erase-cached-verified-steps/run.py", line 32, in main
+- `proto-rb-erase-cached-20261013-run-01.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/rb-erase-cached-verified-steps/run.py", line 65, in <module>
+- `proto-rb-erase-cached-20261013-run-01.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/rb-erase-cached-verified-steps/run.py", line 32, in main
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

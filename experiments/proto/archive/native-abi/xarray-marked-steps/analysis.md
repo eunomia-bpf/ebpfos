@@ -12,7 +12,7 @@ a stock admission test or a compiled-kernel execution.
 
 ## Why this question
 
-The [earlier actual-core loop cuts](../../../core-verifier-loop-cuts/analysis.md)
+The [earlier actual-core loop cuts](../../loops/core-verifier-loop-cuts/analysis.md)
 identify `xas_find_marked` as the largest confirmed CORE body in the sampled
 jump/infinite-loop clusters: 328 BPF slots. Moving its scalar arithmetic
 into independently verified functions shrank its body to 273 slots but

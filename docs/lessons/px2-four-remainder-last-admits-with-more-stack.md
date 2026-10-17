@@ -8,7 +8,7 @@ compiler frames, static stack accesses and peak verifier states grew.
 On 2026-10-10, [28971933](https://github.com/eunomia-bpf/ebpfos/commit/28971933e2bf9c5006bf768f0f9c2b8c0021e3e4)
 published this measured source-shape comparison.
 
-The [remainder-placement prototype](../../experiments/proto/bpf-loop-four-remainder-placement/README.md)
+The [remainder-placement prototype](../../experiments/proto/archive/loops/bpf-loop-four-remainder-placement/README.md)
 compares four-visit pointer countdown loops at bounds 34/35/36. Only remainder
 placement differs between same-bound builds: up to three visits before or after
 full groups. Both retain visits and volatile effects in order, captured 64-bit
@@ -34,7 +34,7 @@ adjacent CSV retain key data, with compressed complete compiler/guest output.
 ## Root cause
 
 The source control-flow change is sufficient for different admission in this
-compiler/verifier pair. [Read-only code comparisons](../../experiments/proto/bpf-loop-four-remainder-placement/loop-code.csv)
+compiler/verifier pair. [Read-only code comparisons](../../experiments/proto/archive/loops/bpf-loop-four-remainder-placement/loop-code.csv)
 confirm identical first-form text/relocations and counters versus the preceding
 run. The last form starts full groups at the initial cursor and carries the
 remainder across the loop into final branches. It retains seven dispatch sites
@@ -57,7 +57,7 @@ unchanged stock verification, fitting [Design Compilation](../design.md).
 A generic Linux transformation would additionally need a source argument
 for every intermediate effect and exit; final fixture snapshots alone do
 not provide it. Raising budgets or capping Linux work would violate that
-design. [Measured comparison](../../experiments/proto/bpf-loop-four-remainder-placement/README.md).
+design. [Measured comparison](../../experiments/proto/archive/loops/bpf-loop-four-remainder-placement/README.md).
 
 Native entry bytes fall 1,407 to 1,323. Admitted last entries load 922 BPF slots,
 JIT 5,036 total/1,492 entry bytes; first entries have no loaded/JIT sizes because

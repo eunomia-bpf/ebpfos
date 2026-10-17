@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-frequency-retry-20261014-02.tar.gz`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/frequency-retry-source-bound/analysis.md](../../../experiments/proto/frequency-retry-source-bound/analysis.md):
+From [experiments/proto/archive/loops/frequency-retry-source-bound/analysis.md](../../../experiments/proto/archive/loops/frequency-retry-source-bound/analysis.md):
 
 > The completed separate KVM pair is
 > `results/proto-frequency-retry-20261014-02/`. It retains all construction sources,

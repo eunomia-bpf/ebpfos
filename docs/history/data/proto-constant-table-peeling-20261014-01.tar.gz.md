@@ -4,13 +4,13 @@ Recorded 2026-10-10 from `results/proto-constant-table-peeling-20261014-01.tar.g
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/constant-table-source-peeling/README.md](../../../experiments/proto/constant-table-source-peeling/README.md):
+From [experiments/proto/archive/loops/constant-table-source-peeling/README.md](../../../experiments/proto/archive/loops/constant-table-source-peeling/README.md):
 
 > ```sh
-> python3 experiments/proto/constant-table-source-peeling/run.py --out results/<fresh>
-> python3 experiments/proto/constant-table-source-peeling/extract.py --raw results/<fresh>
+> python3 experiments/proto/archive/loops/constant-table-source-peeling/run.py --out results/<fresh>
+> python3 experiments/proto/archive/loops/constant-table-source-peeling/extract.py --raw results/<fresh>
 > # Re-audit this publication and its visibility comparison:
-> python3 experiments/proto/constant-table-source-peeling/extract.py --raw results/proto-constant-table-peeling-20261014-02 --before results/proto-constant-table-peeling-20261014-01
+> python3 experiments/proto/archive/loops/constant-table-source-peeling/extract.py --raw results/proto-constant-table-peeling-20261014-02 --before results/proto-constant-table-peeling-20261014-01
 > ```
 
 Recorded command/input/tool observations:

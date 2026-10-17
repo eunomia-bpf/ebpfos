@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-bitmap-zero-verified-steps-20261012-01.t
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/bitmap-zero-verified-steps/README.md](../../../experiments/proto/bitmap-zero-verified-steps/README.md):
+From [experiments/proto/archive/loops/bitmap-zero-verified-steps/README.md](../../../experiments/proto/archive/loops/bitmap-zero-verified-steps/README.md):
 
 > **What it teaches.** The same loop cut works on the zero-bit search without
 > a new bound or function-specific transformation. It retains partial-word
@@ -17,8 +17,8 @@ From [experiments/proto/bitmap-zero-verified-steps/README.md](../../../experimen
 > Compressed raw: `results/proto-bitmap-zero-verified-steps-20261012-01/`.
 >
 > ```sh
-> python3 experiments/proto/bitmap-zero-verified-steps/run.py --out results/<fresh-run>
-> python3 experiments/proto/bitmap-zero-verified-steps/extract.py --raw results/<fresh-run>
+> python3 experiments/proto/archive/loops/bitmap-zero-verified-steps/run.py --out results/<fresh-run>
+> python3 experiments/proto/archive/loops/bitmap-zero-verified-steps/extract.py --raw results/<fresh-run>
 > ```
 
 Recorded command/input/tool observations:

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-loop-eight-step-sharing-20261010`. Run d
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/loop-eight-step-sharing/README.md](../../../experiments/proto/loop-eight-step-sharing/README.md):
+From [experiments/proto/archive/loops/loop-eight-step-sharing/README.md](../../../experiments/proto/archive/loops/loop-eight-step-sharing/README.md):
 
 > **Data/raw:** results.csv (eight rows),
 > savings.csv (four), checks.csv (64),

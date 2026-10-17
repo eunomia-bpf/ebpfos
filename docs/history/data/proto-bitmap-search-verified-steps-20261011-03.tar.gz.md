@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-bitmap-search-verified-steps-20261011-03
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/bitmap-search-verified-steps/analysis.md](../../../experiments/proto/bitmap-search-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/bitmap-search-verified-steps/analysis.md](../../../experiments/proto/archive/loops/bitmap-search-verified-steps/analysis.md):
 
 > - `results/proto-bitmap-search-verified-steps-20261011-01/` stops during host
 >   construction (-6): the old source still references its reader after the

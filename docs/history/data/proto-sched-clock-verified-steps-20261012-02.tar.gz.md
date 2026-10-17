@@ -4,11 +4,11 @@ Recorded 2026-10-10 from `results/proto-sched-clock-verified-steps-20261012-02.t
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/sched-clock-verified-steps/README.md](../../../experiments/proto/sched-clock-verified-steps/README.md):
+From [experiments/proto/archive/loops/sched-clock-verified-steps/README.md](../../../experiments/proto/archive/loops/sched-clock-verified-steps/README.md):
 
 > ```sh
-> python3 experiments/proto/sched-clock-verified-steps/run.py --out results/<fresh-run>
-> python3 experiments/proto/sched-clock-verified-steps/extract.py \
+> python3 experiments/proto/archive/loops/sched-clock-verified-steps/run.py --out results/<fresh-run>
+> python3 experiments/proto/archive/loops/sched-clock-verified-steps/extract.py \
 >   --raw results/proto-sched-clock-verified-steps-20261012-04 \
 >   --attempt results/proto-sched-clock-verified-steps-20261012-01 \
 >   --attempt results/proto-sched-clock-verified-steps-20261012-02 \

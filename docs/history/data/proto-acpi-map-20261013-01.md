@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-acpi-map-20261013-01`. Run date 2026-10-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/acpi-map-verified-steps/analysis.md](../../../experiments/proto/acpi-map-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/acpi-map-verified-steps/analysis.md](../../../experiments/proto/archive/loops/acpi-map-verified-steps/analysis.md):
 
 > `results/proto-acpi-map-20261013-01/` retains the initial matching run.
 > Review finds that 117 UINT_MAX fixtures violate the source's retained

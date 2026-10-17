@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-acpi-pm-verified-steps-20261012-01.tar.g
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/acpi-pm-verified-steps/README.md](../../../experiments/proto/acpi-pm-verified-steps/README.md):
+From [experiments/proto/archive/loops/acpi-pm-verified-steps/README.md](../../../experiments/proto/archive/loops/acpi-pm-verified-steps/README.md):
 
 > See analysis, measurements,
 > comparisons, native results,

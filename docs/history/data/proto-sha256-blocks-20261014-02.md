@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-sha256-blocks-20261014-02`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/sha256-blocks-verified-steps/analysis.md](../../../experiments/proto/sha256-blocks-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/sha256-blocks-verified-steps/analysis.md](../../../experiments/proto/archive/loops/sha256-blocks-verified-steps/analysis.md):
 
 > `results/proto-sha256-blocks-20261014-02/` contains the complete separate native/BPF KVM pair. Both `control.rc` values are zero. `compiled/verdict.csv.gz` records 80 comparisons, two admitted objects, zero errors. Forty originals cover 240 blocks, including twenty unaligned-input and ten input/state-alias cases. Original native code has its actual local schedule; the observed clone's private schedule is exposed for comparison. All external final bytes agree. Both compiled forms exactly match every native read/write/edge event and every pending/final input-byte prefix, including persistent scratch and untouched input. Done/invalid re-entry and the pending sentinel pass too.
 

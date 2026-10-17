@@ -11,7 +11,7 @@ On 2026-10-10 [3c3b569c](https://github.com/eunomia-bpf/ebpfos/commit/3c3b569c) 
 
 The combined retained-comparison/seven-argument discarded-result control admits at 516 instructions and matches 4,096 native/eBPF KVM pairs across six output words. These comparisons cover both repairs, not an isolated void-only execution gain. Binary BTF, idempotence and unchanged native ABI checks accompany the report. LLVM 18.1.3 uses separate native canonical and BPF #108 guests; raw is `results/v-wk-regressions-20261010.tar.gz`. WK's next full-run delta was still pending. This lane did not rerun those controls.
 
-The October 13 [cached-tree removal prototype](../../experiments/proto/rb-erase-cached-verified-steps/analysis.md)
+The October 13 [cached-tree removal prototype](../../experiments/proto/archive/loops/rb-erase-cached-verified-steps/analysis.md)
 first expects the current header's pointer result. Canonical
 `rb_erase_cached` instead defines `fastcc void`, and source preparation
 refuses the mismatched expectation before emitting a leaf. The exact physical

@@ -8,14 +8,14 @@ On 2026-10-10,
 [commit abe20a99](https://github.com/eunomia-bpf/ebpfos/commit/abe20a990e7f99683548161e9a14c9bccdf6d76f)
 retained the failed metadata reader and its correction.
 
-After the [outlining prototype's KVM run](../../experiments/proto/bpf-loop-four-outline-dispatch/README.md),
+After the [outlining prototype's KVM run](../../experiments/proto/archive/loops/bpf-loop-four-outline-dispatch/README.md),
 a host C++ reader tried `btf_func_linkage(fn)` to inspect the fixture BTF.
 Clang 18 rejected the expression: in the public headers this name denotes
 `enum btf_func_linkage`, so the expression was parsed as an invalid cast from
 `const btf_type *`. The initial source and complete diagnostic remain compressed
 under `results/proto-bpf-loop-four-outline-dispatch-20261010/` as
 `btf-functions-initial.cpp.gz` and `btf-functions-initial-build.gz`.
-[Build verdicts](../../experiments/proto/bpf-loop-four-outline-dispatch/toolchain.csv)
+[Build verdicts](../../experiments/proto/archive/loops/bpf-loop-four-outline-dispatch/toolchain.csv)
 retain the failed and corrected return codes beside the analysis.
 
 ## Root cause
@@ -25,7 +25,7 @@ retain the failed and corrected return codes beside the analysis.
 arguments. The reader first checks each kind, then uses the appropriate meaning.
 The corrected host build succeeds and extracts global linkage 1 for the outlined
 record function, with one 4-byte integer argument and an 8-byte integer return.
-[The extract](../../experiments/proto/bpf-loop-four-outline-dispatch/btf-functions.csv)
+[The extract](../../experiments/proto/archive/loops/bpf-loop-four-outline-dispatch/btf-functions.csv)
 covers the fixture's eleven function definitions. This is a host metadata
 inspection, not an additional guest execution or verifier result; the earlier
 656 BPF and 1,312 native checks are unaffected.

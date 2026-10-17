@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-loop-volatile-inline-remainders-20261010
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/loop-volatile-inline-remainders/README.md](../../../experiments/proto/loop-volatile-inline-remainders/README.md):
+From [experiments/proto/archive/loops/loop-volatile-inline-remainders/README.md](../../../experiments/proto/archive/loops/loop-volatile-inline-remainders/README.md):
 
 > **Data/raw:** results.csv (24 rows), paired.csv
 > (36), samples.csv (2,424), admission.csv

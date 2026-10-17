@@ -6,7 +6,7 @@ A continuation introduces calls, state saves and changed loop structure. Choosin
 
 On 2026-10-10 [620f1ed99](https://github.com/eunomia-bpf/ebpfos/commit/620f1ed99c90dfc2d561876ef8dac2a5e0974f10) published this Clang 18.1.3, no-LTO measurement on canonical Linux 7.1.8 #10, AMD EPYC 7R12, one-vCPU/2-GiB KVM.
 
-The [native record-loop prototype](../../experiments/proto/native-record-loop-reentry/README.md)
+The [native record-loop prototype](../../experiments/proto/archive/loops/native-record-loop-reentry/README.md)
 measured direct-call steps of 1/4/16/40 visits against an uninterrupted loop in
 stock Linux KVM. It saved sum, cursor, index and end count in a 24-byte stack
 object and used the same static pointer dispatcher and eight recurrences.
@@ -58,7 +58,7 @@ Its panic, runner and exact failed initramfs remain in the report's raw path.
 
 [Design Execution and Performance](../design.md) own faithful resumable steps
 and measured runtime cost; [AGENTS.md](../../AGENTS.md) owns execution evidence.
-The [native prototype](../../experiments/proto/native-record-loop-reentry/README.md) supplies this bounded comparison; it implements no product continuation strategy. Keep paired medians, negative differences, complete workloads and code organization rather than promoting one step size to a rule.
+The [native prototype](../../experiments/proto/archive/loops/native-record-loop-reentry/README.md) supplies this bounded comparison; it implements no product continuation strategy. Keep paired medians, negative differences, complete workloads and code organization rather than promoting one step size to a rule.
 
 ## Related lessons
 

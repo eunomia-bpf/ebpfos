@@ -32,7 +32,7 @@ Initial level-one logs filled their 32 MiB buffers for both rejects: `load_rc=-2
 **Raw:** [results/proto-global-loop-bounds-20261010/](../../results/proto-global-loop-bounds-20261010) (~8.3 MiB, compressed): exact sources, optimized IR, objects/symbols/disassembly, loader builds, both KVM serial/archive sets, original and statistics-only verifier logs, every native comparison and summaries. Canonical image/library read in place; no canonical IR/BTF/image copy or whole-image batch.
 
 ```sh
-python3 experiments/proto/global-loop-bounds/run.py --out results/proto-global-loop-bounds-rerun
+python3 experiments/proto/archive/loops/global-loop-bounds/run.py --out results/proto-global-loop-bounds-rerun
 ```
 
 Next: for repeated calls to the same static bounded loop, how does stock proof work grow compared with one independently bounded global callee?

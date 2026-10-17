@@ -16,8 +16,8 @@ Observed results (source statements, including failed attempts):
 - `proto-bitmap-search-verified-steps-20261011-01/source-ir.log.gz`: !317 = !{i32 0, i32 14634, !"__SCK__tp_func_x86_fpu_xstate_check_failed", !318}
 - `proto-bitmap-search-verified-steps-20261011-01/shape-0.log.gz`: {"argv": ["/workspaces/repository/results/proto-bitmap-search-verified-steps-20261011-01/work/shape", "/workspaces/repository/results/proto-bitmap-search-verified-steps-20261011-01/work/lowered.bc", "bpf", "0", "/workspaces/repository/results/proto-bitmap-search-verified-steps-20261011-01/work/0.bc"], "rc": -6}
 - `proto-bitmap-search-verified-steps-20261011-01/source-extraction.log.gz`: {"argv": ["llvm-extract-18", "--func=_find_next_bit", "/workspaces/repository/.build/wk-whole-kernel/20261011T210138Z/prepared/linked.bc", "-o", "/workspaces/repository/results/proto-bitmap-search-verified-steps-20261011-01/work/source.bc"], "rc": 0}
-- `proto-bitmap-search-verified-steps-20261011-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/bitmap-search-verified-steps/run.py", line 27, in main
-- `proto-bitmap-search-verified-steps-20261011-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/bitmap-search-verified-steps/run.py", line 11, in command
+- `proto-bitmap-search-verified-steps-20261011-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/bitmap-search-verified-steps/run.py", line 27, in main
+- `proto-bitmap-search-verified-steps-20261011-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/bitmap-search-verified-steps/run.py", line 11, in command
 - `proto-bitmap-search-verified-steps-20261011-01/failure.log.gz`: RuntimeError: shape-0: LLVM ERROR: Unexpected remaining word reader use
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

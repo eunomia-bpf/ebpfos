@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-percpu-region-source-bound-20261012-01.t
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/percpu-region-source-bound/README.md](../../../experiments/proto/percpu-region-source-bound/README.md):
+From [experiments/proto/archive/loops/percpu-region-source-bound/README.md](../../../experiments/proto/archive/loops/percpu-region-source-bound/README.md):
 
 > Analysis, measurements, coverage,
 > comparisons, native controls, attempts.

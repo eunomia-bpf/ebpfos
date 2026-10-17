@@ -6,7 +6,7 @@ have no inbounds annotations. Width and actual generated addresses matter.
 
 ## What happened
 
-On 2026-10-10 [9dfa7f6b](https://github.com/eunomia-bpf/ebpfos/commit/9dfa7f6b141fe8d4286e1b79eb463db6148fa3fe), the [kernel-ordinal-width prototype](../../experiments/proto/bpf-loop-paired-kernel-ordinal-width/README.md)
+On 2026-10-10 [9dfa7f6b](https://github.com/eunomia-bpf/ebpfos/commit/9dfa7f6b141fe8d4286e1b79eb463db6148fa3fe), the [kernel-ordinal-width prototype](../../experiments/proto/archive/loops/bpf-loop-paired-kernel-ordinal-width/README.md)
 changes only a signed command ordinal and its inlined helper parameter from
 int 32-bit to long 64-bit, keeping `-fno-strict-overflow` for all BPF and
 separate native entries. Odd-first paired countdown loops use bounds 31/32/33;
@@ -14,7 +14,7 @@ indices never go negative or overflow. Shared recurrence bodies stay fixed.
 Clang 18.1.3/LLVM 18 BPF v3 runs in one actual KVM guest reporting Linux 7.1.8
 #10, with stock verifier, JIT and budgets unchanged.
 
-[Saved code](../../experiments/proto/bpf-loop-paired-kernel-ordinal-width/loop-code.csv)
+[Saved code](../../experiments/proto/archive/loops/bpf-loop-paired-kernel-ordinal-width/loop-code.csv)
 keeps i32 versus i64 ordinal PHIs. Narrow BPF sign-extends both group indices
 before forming command addresses. Wide BPF advances a biased map pointer by
 two, with loads at offsets -1/0. Neither form has frontend signed-add nsw flags

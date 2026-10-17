@@ -7,7 +7,7 @@ Factoring dispatch and independently verifying it answer different questions.
 On 2026-10-10, [f301a95e](https://github.com/eunomia-bpf/ebpfos/commit/f301a95ea6e883e626e43b8d44eb049233621b7e)
 published this linkage comparison.
 
-The [static-dispatch prototype](../../experiments/proto/bpf-loop-four-static-dispatch/README.md)
+The [static-dispatch prototype](../../experiments/proto/archive/loops/bpf-loop-four-static-dispatch/README.md)
 compares static/global noinline eight-target dispatch in the same bound-40
 remainder-last four-visit walk. One real KVM guest runs stock Linux 7.1.8 #10
 verifier/JIT/budgets unchanged; Clang 18.1.3/LLVM 18 emits BPF v3 with the same
@@ -15,7 +15,7 @@ kernel overflow flag. Both forms admit: global uses 7,018 processed instructions
 total states 177, peak 142, maximum per instruction seven; static uses 919,704,
 total 41,760, peak 1,732, maximum 68. Both mark_read counters are zero.
 
-[Static minus global](../../experiments/proto/bpf-loop-four-static-dispatch/proof-delta.csv)
+[Static minus global](../../experiments/proto/archive/loops/bpf-loop-four-static-dispatch/proof-delta.csv)
 is +912,686 work, +41,583 total states, +1,590 peak and +61 maximum. Both
 verifications complete; neither count is capped by a failure. Static has 80,296
 work instructions of headroom, global 992,982. All 1,312 admitted BPF and 1,312
@@ -30,11 +30,11 @@ logs and public dumps remain.
 
 ## Root cause
 
-[Compiler text](../../experiments/proto/bpf-loop-four-static-dispatch/linkage-code.csv)
+[Compiler text](../../experiments/proto/archive/loops/bpf-loop-four-static-dispatch/linkage-code.csv)
 is byte-identical for the two entries and the two dispatchers. Dispatcher
 relocations match; entry call relocation symbols differ (`.text` versus
 `inline_record`). Only normalizing those names for comparison makes the entry
-relocation tuples equal. No bytecode is rewritten. [BTF](../../experiments/proto/bpf-loop-four-static-dispatch/btf-functions.csv)
+relocation tuples equal. No bytecode is rewritten. [BTF](../../experiments/proto/archive/loops/bpf-loop-four-static-dispatch/btf-functions.csv)
 confirms static linkage zero versus global one, each with a 32-bit integer
 argument and a 64-bit integer return. Both internally mask the fixture index;
 the eight recurrence bodies stay global.
@@ -57,7 +57,7 @@ control than the preceding inline/global comparison; neither option has
 measured runtime timing. A generic transformation needs source/use analysis
 and a callee argument contract rather than merely changing a BTF flag.
 These ordinary compiler boundaries fit [Design Components/Verification](../design.md)
-and change no verifier budgets. [Actual comparison](../../experiments/proto/bpf-loop-four-static-dispatch/README.md).
+and change no verifier budgets. [Actual comparison](../../experiments/proto/archive/loops/bpf-loop-four-static-dispatch/README.md).
 
 Both entries have 123 slots, 13 branches, seven call sites and a 48-byte frame;
 both dispatchers have 32 slots, seven branches, eight call sites and zero-byte

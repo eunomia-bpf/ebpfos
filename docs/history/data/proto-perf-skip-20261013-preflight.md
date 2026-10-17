@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-perf-skip-20261013-preflight`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/perf-skip-verified-steps/README.md](../../../experiments/proto/perf-skip-verified-steps/README.md):
+From [experiments/proto/archive/loops/perf-skip-verified-steps/README.md](../../../experiments/proto/archive/loops/perf-skip-verified-steps/README.md):
 
 > Setup `results/proto-perf-skip-20261013-preflight/` retains a missing fixture-header build failure fixed before extraction. First pair `results/proto-perf-skip-20261014-01/` matches all comparisons but its verbose negative log saturates 64 MiB and returns ENOSPC. Final `-02/` uses statistics-only negative logging and confirms E2BIG; actual code and relocation sections and both guest case streams match. Debug paths differ with rebuild directories; complete ELF/bitcode identity is not claimed. Accepted-body logs remain verbose. Attempts separates the pairs and the corrected host reporting assertion.
 
@@ -14,11 +14,11 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `proto-perf-skip-20261013-preflight/shape-build.log.gz`: experiments/proto/perf-skip-verified-steps/shape.cpp:7:10: fatal error: 'fixture.h' file not found
-- `proto-perf-skip-20261013-preflight/shape-build-complete.log.gz`: {"argv": ["clang++-18", "-O2", "-I/usr/lib/llvm-18/include", "-std=c++17", "-fno-exceptions", "-funwind-tables", "-D_GNU_SOURCE", "-D__STDC_CONSTANT_MACROS", "-D__STDC_FORMAT_MACROS", "-D__STDC_LIMIT_MACROS", "-L/usr/lib/llvm-18/lib", "-lLLVM-18", "-std=c++17", "experiments/proto/perf-skip-verified-steps/shape.cpp", "-o", "results/proto-perf-skip-20261013-preflight/shape"], "rc": 0}
-- `proto-perf-skip-20261013-preflight/shape-build-complete.log.gz`: In file included from experiments/proto/perf-skip-verified-steps/shape.cpp:3:
-- `proto-perf-skip-20261013-preflight/shape-build-complete.log.gz`: experiments/proto/perf-skip-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
-- `proto-perf-skip-20261013-preflight/shape-build.log.gz`: experiments/proto/perf-skip-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+- `proto-perf-skip-20261013-preflight/shape-build.log.gz`: experiments/proto/archive/loops/perf-skip-verified-steps/shape.cpp:7:10: fatal error: 'fixture.h' file not found
+- `proto-perf-skip-20261013-preflight/shape-build-complete.log.gz`: {"argv": ["clang++-18", "-O2", "-I/usr/lib/llvm-18/include", "-std=c++17", "-fno-exceptions", "-funwind-tables", "-D_GNU_SOURCE", "-D__STDC_CONSTANT_MACROS", "-D__STDC_FORMAT_MACROS", "-D__STDC_LIMIT_MACROS", "-L/usr/lib/llvm-18/lib", "-lLLVM-18", "-std=c++17", "experiments/proto/archive/loops/perf-skip-verified-steps/shape.cpp", "-o", "results/proto-perf-skip-20261013-preflight/shape"], "rc": 0}
+- `proto-perf-skip-20261013-preflight/shape-build-complete.log.gz`: In file included from experiments/proto/archive/loops/perf-skip-verified-steps/shape.cpp:3:
+- `proto-perf-skip-20261013-preflight/shape-build-complete.log.gz`: experiments/proto/archive/loops/perf-skip-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+- `proto-perf-skip-20261013-preflight/shape-build.log.gz`: experiments/proto/archive/loops/perf-skip-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
 - `proto-perf-skip-20261013-preflight/shape-build.log.gz`: 1 warning and 1 error generated.
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

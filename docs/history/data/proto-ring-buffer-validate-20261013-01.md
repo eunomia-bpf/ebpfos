@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-ring-buffer-validate-20261013-01`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/ring-buffer-validate-verified-steps/analysis.md](../../../experiments/proto/ring-buffer-validate-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/ring-buffer-validate-verified-steps/analysis.md](../../../experiments/proto/archive/loops/ring-buffer-validate-verified-steps/analysis.md):
 
 > Raw **`results/proto-ring-buffer-validate-20261013-preflight/`** records the
 > initial extraction refusal for an already-inlined `rb_read_data_buffer`,

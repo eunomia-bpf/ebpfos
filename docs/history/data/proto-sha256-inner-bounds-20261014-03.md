@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-sha256-inner-bounds-20261014-03`. Run da
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/sha256-inner-source-bounds/analysis.md](../../../experiments/proto/sha256-inner-source-bounds/analysis.md):
+From [experiments/proto/archive/loops/sha256-inner-source-bounds/analysis.md](../../../experiments/proto/archive/loops/sha256-inner-source-bounds/analysis.md):
 
 > `results/proto-sha256-inner-bounds-20261014-03/` forms loop-closed SSA only
 > for each selected inner loop and asks LLVM to preserve it during expansion.

@@ -8,7 +8,7 @@ instructions need not move together.
 
 On 2026-10-10 [370e2e1b0](https://github.com/eunomia-bpf/ebpfos/commit/370e2e1b0)
 published the paired controls and their complete stock/native evidence.
-The [carried-cursor prototype](../../experiments/proto/bpf-private-continuation-carried-cursor/README.md)
+The [carried-cursor prototype](../../experiments/proto/archive/loops/bpf-private-continuation-carried-cursor/README.md)
 pairs private steps at sizes 1/4/16/40. Both callers pass captured end, initialize
 a 24-byte continuation and compare unsigned cursor returns against end. The
 carried form also passes cursor, initially zero and then the previous returned
@@ -48,7 +48,7 @@ The physical scalar argument and register/value flow change along with the
 private load. Observed state and work counters disagree in direction;
 inference: they summarize different parts of contextual exploration, not
 one isolated load's cost. The logs do not identify a pruning mechanism.
-[Paired code and counters](../../experiments/proto/bpf-private-continuation-carried-cursor/README.md).
+[Paired code and counters](../../experiments/proto/archive/loops/bpf-private-continuation-carried-cursor/README.md).
 
 ## Options and trade-offs
 
@@ -66,11 +66,11 @@ lowering, consistent with [Design P2/P3/P4 and Execution](../design.md).
 No timing was collected, so none of these choices has a demonstrated runtime
 advantage. Stock call/loop limits remain unchanged; a private static call
 supplies no independent verification budget or public pointer authority.
-[Measured scope](../../experiments/proto/bpf-private-continuation-carried-cursor/README.md).
+[Measured scope](../../experiments/proto/archive/loops/bpf-private-continuation-carried-cursor/README.md).
 
 ## Decision and rule location
 
-The [prototype](../../experiments/proto/bpf-private-continuation-carried-cursor/README.md)
+The [prototype](../../experiments/proto/archive/loops/bpf-private-continuation-carried-cursor/README.md)
 retains both interfaces, verdicts, code and final comparisons. No product
 rule is selected. The design owns faithful bounded-step effects and stock
 admission; forty-visit checking and a Linux lowering remain open.

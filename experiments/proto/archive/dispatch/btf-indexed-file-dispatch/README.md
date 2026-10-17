@@ -115,7 +115,7 @@ new compiled ABI entries, BTF/type-version changes, index replacement and
 concurrent publication need their own lifetime/update protocol. Arbitrary
 BPF JIT pointers remain unaccepted. This is metadata lookup, not a code cache,
 verifier extension, whole-image admission gain or kernel replacement result.
-U's [may_goto handoff](../../../may-goto-live-loops/README.md) is unchanged and was
+U's [may_goto handoff](../../loops/may-goto-live-loops/README.md) is unchanged and was
 not rerun: its executed workload has zero exhaustion, while valid long inputs
 exercise the explicit timeout error policy.
 

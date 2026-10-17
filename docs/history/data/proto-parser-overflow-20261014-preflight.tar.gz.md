@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-parser-overflow-20261014-preflight.tar.g
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/parser-outlined-overflow/analysis.md](../../../experiments/proto/parser-outlined-overflow/analysis.md):
+From [experiments/proto/archive/loops/parser-outlined-overflow/analysis.md](../../../experiments/proto/archive/loops/parser-outlined-overflow/analysis.md):
 
 > Compressed raw roots are
 > `results/proto-parser-overflow-20261014-preflight/`, `-preflight-02/` and

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-gcd-compiled-steps-20261011.tar.gz`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/gcd-compiled-steps/README.md](../../../experiments/proto/gcd-compiled-steps/README.md):
+From [experiments/proto/archive/loops/gcd-compiled-steps/README.md](../../../experiments/proto/archive/loops/gcd-compiled-steps/README.md):
 
 > Short analysis, admissions, completion counts,
 > input matrix, native results, samples,

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-continuation-global-handoff-20261012-01.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/continuation-global-handoff/README.md](../../../experiments/proto/continuation-global-handoff/README.md):
+From [experiments/proto/archive/loops/continuation-global-handoff/README.md](../../../experiments/proto/archive/loops/continuation-global-handoff/README.md):
 
 > Analysis, measurements, execution,
 > private one, private eight,

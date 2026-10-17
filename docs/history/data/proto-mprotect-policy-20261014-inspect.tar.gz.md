@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-mprotect-policy-20261014-inspect.tar.gz`
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/mprotect-policy-loop-selection/README.md](../../../experiments/proto/mprotect-policy-loop-selection/README.md):
+From [experiments/proto/archive/loops/mprotect-policy-loop-selection/README.md](../../../experiments/proto/archive/loops/mprotect-policy-loop-selection/README.md):
 
 > Analysis, measurements, policies,
 > audit, coverage, cases.

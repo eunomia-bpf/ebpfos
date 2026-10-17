@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-dumpable-flags-20261012-preflight`. Run 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/dumpable-flags-verified-steps/README.md](../../../experiments/proto/dumpable-flags-verified-steps/README.md):
+From [experiments/proto/archive/loops/dumpable-flags-verified-steps/README.md](../../../experiments/proto/archive/loops/dumpable-flags-verified-steps/README.md):
 
 > Analysis, measurements,
 > native controls, summary, attempts.

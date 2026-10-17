@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-busybox-next-layer-shapes-20261013`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/core-verifier-loop-cuts/busybox-next-layer.md](../../../experiments/proto/core-verifier-loop-cuts/busybox-next-layer.md):
+From [experiments/proto/archive/loops/core-verifier-loop-cuts/busybox-next-layer.md](../../../experiments/proto/archive/loops/core-verifier-loop-cuts/busybox-next-layer.md):
 
 > Raw `results/proto-busybox-next-layer-shapes-20261013/` contains one scoped
 > extraction of five canonical source descriptions and their two real helpers,

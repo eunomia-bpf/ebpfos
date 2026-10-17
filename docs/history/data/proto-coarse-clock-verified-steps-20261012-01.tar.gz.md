@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-coarse-clock-verified-steps-20261012-01.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/coarse-clock-verified-steps/README.md](../../../experiments/proto/coarse-clock-verified-steps/README.md):
+From [experiments/proto/archive/loops/coarse-clock-verified-steps/README.md](../../../experiments/proto/archive/loops/coarse-clock-verified-steps/README.md):
 
 > Analysis, measurements, comparisons,
 > native observations and snapshot controls, layout,

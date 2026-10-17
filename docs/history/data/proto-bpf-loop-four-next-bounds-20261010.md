@@ -2,7 +2,7 @@
 
 Raw: `results/proto-bpf-loop-four-next-bounds-20261010/`. Date, storage and raw availability: [inventory](INDEX.md).
 
-The [committed fixture report](../../../experiments/proto/bpf-loop-four-next-bounds/README.md) analyzes remainder-first and remainder-last walks at bounds 37, 38 and 39. Clang/LLVM 18.1.3 emits BPF v3 with the saved overflow flag; one-vCPU KVM loads against the in-place October 6 canonical image using unchanged stock rules and budgets.
+The [committed fixture report](../../../experiments/proto/archive/loops/bpf-loop-four-next-bounds/README.md) analyzes remainder-first and remainder-last walks at bounds 37, 38 and 39. Clang/LLVM 18.1.3 emits BPF v3 with the saved overflow flag; one-vCPU KVM loads against the in-place October 6 canonical image using unchanged stock rules and budgets.
 
 The [admission CSV](proto-bpf-loop-four-next-bounds-20261010.admission.csv) preserves each entry's load return, verifier work/state statistics and rejection tail. Remainder-first entries exhaust processed work at every tested bound; remainder-last entries admit and their saved BPF checks match separate native checks and the single-step oracle. Work counters stay equal within each form despite additional remainder cases. That observation establishes neither a pruning mechanism nor the next failure boundary. Rejected entries have no BPF execution or JIT result.
 

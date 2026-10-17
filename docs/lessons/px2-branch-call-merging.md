@@ -6,7 +6,7 @@ verifier call sites when LLVM has already merged them into one emitted call.
 
 ## What happened
 
-The [branch-call prototype](../../experiments/proto/branch-loop-call-sites/README.md)
+The [branch-call prototype](../../experiments/proto/archive/loops/branch-loop-call-sites/README.md)
 attempted to compare one call inside each of 2/8/32 mutually exclusive
 branches with a shared call after those branches. Each input executes one
 pure unsigned recurrence operation; only its seed and post-call addition

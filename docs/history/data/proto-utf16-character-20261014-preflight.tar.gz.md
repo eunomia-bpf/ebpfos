@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-utf16-character-20261014-preflight.tar.g
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/utf16-character-source-bounds/README.md](../../../experiments/proto/utf16-character-source-bounds/README.md):
+From [experiments/proto/archive/loops/utf16-character-source-bounds/README.md](../../../experiments/proto/archive/loops/utf16-character-source-bounds/README.md):
 
 > Analysis, measurements, bounds,
 > audit, coverage, cases.

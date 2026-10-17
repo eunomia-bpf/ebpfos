@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-sha256-blocks-20261014-preflight.tar.gz`
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/sha256-blocks-verified-steps/README.md](../../../experiments/proto/sha256-blocks-verified-steps/README.md):
+From [experiments/proto/archive/loops/sha256-blocks-verified-steps/README.md](../../../experiments/proto/archive/loops/sha256-blocks-verified-steps/README.md):
 
 > Compressed raw: `results/proto-sha256-blocks-20261014-preflight/`, `results/proto-sha256-blocks-20261014-01/` and `-02/`. LLVM 18.1.3 and the existing diagnostic Linux 7.1.8 image are identified separately from WK's image. Canonical IR/BTF/images are reused in place; no whole-image batch, native-set addition or new KOperation.
 
@@ -12,8 +12,8 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `proto-sha256-blocks-20261014-preflight/build.log.gz`: In file included from experiments/proto/sha256-blocks-verified-steps/shape.cpp:3:
-- `proto-sha256-blocks-20261014-preflight/build.log.gz`: experiments/proto/sha256-blocks-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+- `proto-sha256-blocks-20261014-preflight/build.log.gz`: In file included from experiments/proto/archive/loops/sha256-blocks-verified-steps/shape.cpp:3:
+- `proto-sha256-blocks-20261014-preflight/build.log.gz`: experiments/proto/archive/loops/sha256-blocks-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-strnchrnul-20261013-01.tar.gz`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/strnchrnul-verified-steps/README.md](../../../experiments/proto/strnchrnul-verified-steps/README.md):
+From [experiments/proto/archive/loops/strnchrnul-verified-steps/README.md](../../../experiments/proto/archive/loops/strnchrnul-verified-steps/README.md):
 
 > Compressed raw: `results/proto-strnchrnul-20261013-preflight/` and `results/proto-strnchrnul-20261013-01/`. The publication audit reproduces every existing CSV byte-for-byte in temporary report storage, checks all measured C++/C/orchestration sources against the frozen run, reconstructs every expected input/read value independently, and checks the exact cut-edge stores. It adds audit.csv; analysis, measurements, exits and context retain scope and identities. No guest rerun is represented as new evidence. Canonical IR/BTF/images remain in place; no whole-image batch runs.
 

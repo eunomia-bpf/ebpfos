@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-strnchr-local-values-20261014-preflight`
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/strnchr-local-spill-values/README.md](../../../experiments/proto/strnchr-local-spill-values/README.md):
+From [experiments/proto/archive/loops/strnchr-local-spill-values/README.md](../../../experiments/proto/archive/loops/strnchr-local-spill-values/README.md):
 
 > Compressed raw: `results/proto-strnchr-local-values-20261014-preflight/` and
 > `-01/`. Both preparations and the first KVM pair pass. `--source` can reuse

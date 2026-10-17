@@ -20,9 +20,9 @@ if a.stage=='build':
  sdk=ROOT/'.build/rt-scheduler-frontier-20261015-07'
  includes=['-I'+str(frozen),'-I'+str(sdk/'libbpf-include'),'-I'+str(ROOT/'kernel/tools/lib'),'-I'+str(ROOT/'kernel/tools/include'),'-I'+str(ROOT/'kernel/tools/include/uapi')]
  flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','core','passes','analysis','transformutils','irreader','bitwriter','linker','object'],text=True))
- command('check-build',['clang++-18','-O2','-shared','-fPIC',*flags,'-std=c++17',*includes,HERE / '../../typed-memory/sched-record-word-checks/check.cpp','-l:libbpf.so.1','-lelf','-lz','-lzstd','-o',work/'checks.so'])
+ command('check-build',['clang++-18','-O2','-shared','-fPIC',*flags,'-std=c++17',*includes,HERE / '../archive/typed-memory/sched-record-word-checks/check.cpp','-l:libbpf.so.1','-lelf','-lz','-lzstd','-o',work/'checks.so'])
  command('fixture-build',['clang++-18','-O2',*flags,'-std=c++17',*includes,HERE/'fixture.cpp','-o',work/'fixture'])
- command('join-build',['clang++-18','-O2',*flags,'-std=c++17',HERE / '../../typed-memory/sched-explicit-checks/cost-shape.cpp','-o',work/'join'])
+ command('join-build',['clang++-18','-O2',*flags,'-std=c++17',HERE / '../archive/typed-memory/sched-explicit-checks/cost-shape.cpp','-o',work/'join'])
  with zipfile.ZipFile(BASE/'module-sources.zip') as z:source=gzip.decompress(z.read('units/4014.bc.gz'))
  (work/'source.bc').write_bytes(source);pack(raw/'source.bc.gz',source)
  for name in ['workers','roots']:command(name,['clang-18','-target','bpf','-mcpu=v4','-O2','-g','-ffreestanding','-emit-llvm','-c',HERE/(name+'.c'),'-o',work/(name+'.bc')])

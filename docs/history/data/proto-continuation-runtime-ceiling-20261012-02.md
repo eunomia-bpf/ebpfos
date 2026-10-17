@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-continuation-runtime-ceiling-20261012-02
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/continuation-runtime-ceiling/README.md](../../../experiments/proto/continuation-runtime-ceiling/README.md):
+From [experiments/proto/archive/loops/continuation-runtime-ceiling/README.md](../../../experiments/proto/archive/loops/continuation-runtime-ceiling/README.md):
 
 > Analysis, measurements, execution,
 > constant control, dynamic one,
@@ -19,8 +19,8 @@ From [experiments/proto/continuation-runtime-ceiling/README.md](../../../experim
 > (completed guests).
 >
 > ```sh
-> python3 experiments/proto/continuation-runtime-ceiling/run.py --out results/<fresh-run>
-> python3 experiments/proto/continuation-runtime-ceiling/extract.py \
+> python3 experiments/proto/archive/loops/continuation-runtime-ceiling/run.py --out results/<fresh-run>
+> python3 experiments/proto/archive/loops/continuation-runtime-ceiling/extract.py \
 >   --raw results/proto-continuation-runtime-ceiling-20261012-02 \
 >   --failed results/proto-continuation-runtime-ceiling-20261012-01
 > ```

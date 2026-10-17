@@ -9,7 +9,7 @@ affordable verification are separate obligations.
 
 On 2026-10-10, [commit `2552677c`](https://github.com/eunomia-bpf/ebpfos/commit/2552677cb5dfe4ed8596ba24bc77cd336f9492da)
 published the following paired controls and retained their execution data.
-The [PX2 captured count-width prototype](../../experiments/proto/bpf-loop-count-width/README.md)
+The [PX2 captured count-width prototype](../../experiments/proto/archive/loops/bpf-loop-count-width/README.md)
 compares `unsigned` and `unsigned long` captures at bounds 31/32/33.
 Both capture `data.records & 255` once and return zero for zero or
 above-bound counts. Otherwise they perform exactly the requested visits.
@@ -48,7 +48,7 @@ from unaffordable work after that fact is retained. Narrow entries guard
 a separately masked 32-bit copy, then independently mask the original
 `r7` for the loop. Logs retain `r7` maximum 255 and explore counters
 beyond the source bound, as in the
-[preceding control](../../experiments/proto/bpf-loop-contiguous-count-bound/README.md).
+[preceding control](../../experiments/proto/archive/loops/bpf-loop-contiguous-count-bound/README.md).
 Wide entries mask `r7` first and copy that scalar to `r1` for a 64-bit
 subtract/unsigned-compare range test. The wide-33 trace shows both copies
 with `id=1`, the subtraction with `id=1-34`, and the guard propagating
@@ -111,11 +111,11 @@ The README analyzes raw `results/proto-bpf-loop-count-width-20261010/`,
 retaining 98 gzip files (4,337,385 bytes), including seven executed source
 snapshots, KVM output, full stock logs, public code and generated work.
 Its 19 adjacent CSVs total 421,149 bytes.
-[admission.csv](../../experiments/proto/bpf-loop-count-width/admission.csv)
+[admission.csv](../../experiments/proto/archive/loops/bpf-loop-count-width/admission.csv)
 preserves all six verdicts and counters;
-[count-ranges.csv](../../experiments/proto/bpf-loop-count-width/count-ranges.csv)
+[count-ranges.csv](../../experiments/proto/archive/loops/bpf-loop-count-width/count-ranges.csv)
 preserves actual state lines with explicit detailed-trace availability;
-[wide-bytes.csv](../../experiments/proto/bpf-loop-count-width/wide-bytes.csv)
+[wide-bytes.csv](../../experiments/proto/archive/loops/bpf-loop-count-width/wide-bytes.csv)
 records the two-byte changes. The separate post-run inspection script
 has a matching raw snapshot and supplies no execution claim.
 

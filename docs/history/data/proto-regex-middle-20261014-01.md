@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-regex-middle-20261014-01`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/regex-middle-verified-steps/README.md](../../../experiments/proto/regex-middle-verified-steps/README.md):
+From [experiments/proto/archive/loops/regex-middle-verified-steps/README.md](../../../experiments/proto/archive/loops/regex-middle-verified-steps/README.md):
 
 > Compressed raw: `results/proto-regex-middle-20261014-preflight/` and `results/proto-regex-middle-20261014-01/`, described in analysis and attempts.csv. Canonical IR/BTF/images are reused in place. LLVM 18.1.3 and the existing diagnostic Linux 7.1.8 image are recorded separately from WK's image; no whole-image batch runs.
 

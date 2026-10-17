@@ -18,7 +18,7 @@ An earlier source-description consumer had the same need to preserve exact addre
 
 ## Root cause
 
-The [October 12 PTE prototype](../../experiments/proto/folio-pte-source-bound/analysis.md)
+The [October 12 PTE prototype](../../experiments/proto/archive/loops/folio-pte-source-bound/analysis.md)
 retains `results/proto-folio-pte-source-bound-20261012-01/`: its diagnostic
 observer receives the global map address after LLVM ptrtoint, but its BTF
 formal is scalar. Unsplit/page-bound/step loads reject with `R1 is not a scalar`

@@ -2,7 +2,7 @@
 
 **Question:** Does compiling native dispatch as a branch tree rather than a
 jump table change warmup sensitivity on identical shuffled records? This
-follows [the shuffled-caller control](../../../loop-shuffled-callers/README.md).
+follows [the shuffled-caller control](../../loops/loop-shuffled-callers/README.md).
 
 **Setup:** Four native entries: inline/shared loop bodies, each dispatched by
 Clang's default switch or `-fno-jump-tables`. Each style's eight noinline

@@ -5,8 +5,8 @@ An explicit source loop and a pragma disabling unrolling do not establish that t
 ## What happened
 
 On 2026-10-10 [2ef7aaa0](https://github.com/eunomia-bpf/ebpfos/commit/2ef7aaa0) published the
-[Prototype and analysis](../../experiments/proto/loop-thirtytwo/README.md),
-[eight-row CSV](../../experiments/proto/loop-thirtytwo/results.csv), raw
+[Prototype and analysis](../../experiments/proto/archive/loops/loop-thirtytwo/README.md),
+[eight-row CSV](../../experiments/proto/archive/loops/loop-thirtytwo/results.csv), raw
 `results/proto-loop-thirtytwo-20261010/`. LLVM 18.1.3/O2/BPF v3,
 unchanged stock Linux 7.1.8 #10 in one-vCPU/4-GiB KVM.
 

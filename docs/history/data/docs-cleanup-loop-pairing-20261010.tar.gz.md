@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-loop-pairing-20261010.tar.gz`. Ru
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/loop-pairing/README.md](../../../experiments/proto/loop-pairing/README.md):
+From [experiments/proto/archive/loops/loop-pairing/README.md](../../../experiments/proto/archive/loops/loop-pairing/README.md):
 
 > Full report/reproduction. Cleanup audit; CSV.
 

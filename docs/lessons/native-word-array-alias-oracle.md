@@ -61,7 +61,7 @@ This follows the [recovery analysis](../history/data/p-byte-regions-20261009.tar
 
 ## Measured source-valid alias case (2026-10-12)
 
-The [suspended parser experiment](../../experiments/proto/continuation-input-output-alias/analysis.md)
+The [suspended parser experiment](../../experiments/proto/archive/loops/continuation-input-output-alias/analysis.md)
 uses an array of live eight-byte word objects, initializes their word members,
 and places text through the character representation of the entire array.
 The native parser writes through the address of a real word member while

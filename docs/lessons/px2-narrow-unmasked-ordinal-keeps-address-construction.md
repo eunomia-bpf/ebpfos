@@ -6,7 +6,7 @@ A smaller unsigned source index can retain repeated integer address formation wh
 
 On 2026-10-10, [2cd9e3d6](https://github.com/eunomia-bpf/ebpfos/commit/2cd9e3d625642b25c8d77103cf59e2aadd87994c) published the following bounded stock KVM comparison and adjacent CSVs.
 
-The [unmasked-width prototype](../../experiments/proto/bpf-loop-paired-unmasked-width/README.md)
+The [unmasked-width prototype](../../experiments/proto/archive/loops/bpf-loop-paired-unmasked-width/README.md)
 changes only an unmasked command ordinal and its inlined helper parameter
 from unsigned long 64-bit to unsigned 32-bit. Both make an odd first visit
 and count down two-visit groups at bounds 31/32/33. Valid command indices
@@ -14,7 +14,7 @@ and count down two-visit groups at bounds 31/32/33. Valid command indices
 real KVM guest reporting Linux 7.1.8 #10, with unchanged stock verifier,
 JIT and budgets. Native variants execute separately, untimed.
 
-[Saved code](../../experiments/proto/bpf-loop-paired-unmasked-width/loop-code.csv)
+[Saved code](../../experiments/proto/archive/loops/bpf-loop-paired-unmasked-width/loop-code.csv)
 retains i32 ordinal PHIs and zero extensions before command addresses in
 narrow optimized IR. Wide code generation emits an advancing map pointer
 with group loads at offsets -1/0; narrow BPF retains scalar `w9`, constructs
@@ -23,7 +23,7 @@ with 32-bit arithmetic. Mask removal alone did not obtain pointer progress.
 Unsigned wrap semantics differ outside this bounded source domain, but the
 measurements do not identify a particular LLVM pass decision.
 
-[All six stock loads admit](../../experiments/proto/bpf-loop-paired-unmasked-width/admission.csv).
+[All six stock loads admit](../../experiments/proto/archive/loops/bpf-loop-paired-unmasked-width/admission.csv).
 Narrowing adds 32,406 processed instructions at bound 31 and 55,775 at 32/33.
 Total states fall by 167/19 and peak states by 81/34 respectively. Maximum
 states per instruction rise by two at 31 and fall by one at 32/33. Successful
@@ -46,7 +46,7 @@ canonical input copy, kernel/product change or bytecode rewriting.
 
 ## Root cause
 
-The narrow optimized IR keeps zero extensions and the emitted BPF rebuilds command addresses from scalar progress; wide output carries a biased pointer. General unsigned wrap semantics differ, while the measured domain never wraps. Attributing this difference to a particular LLVM pass or verifier pruning decision would be inference: the report provides output inspection and final statistics only. [Code and scope](../../experiments/proto/bpf-loop-paired-unmasked-width/README.md).
+The narrow optimized IR keeps zero extensions and the emitted BPF rebuilds command addresses from scalar progress; wide output carries a biased pointer. General unsigned wrap semantics differ, while the measured domain never wraps. Attributing this difference to a particular LLVM pass or verifier pruning decision would be inference: the report provides output inspection and final statistics only. [Code and scope](../../experiments/proto/archive/loops/bpf-loop-paired-unmasked-width/README.md).
 
 ## Options and trade-offs
 
@@ -54,7 +54,7 @@ The narrow form saves 32 native text bytes but adds four BPF slots, eighteen JIT
 
 ## Decision and rule location
 
-This remains a control under its [prototype README](../../experiments/proto/bpf-loop-paired-unmasked-width/README.md). [Design](../design.md) owns faithful source arithmetic and stock admission; [AGENTS.md](../../AGENTS.md) owns real execution scope. Removing masks does not by itself establish pointer progress or permission to change width.
+This remains a control under its [prototype README](../../experiments/proto/archive/loops/bpf-loop-paired-unmasked-width/README.md). [Design](../design.md) owns faithful source arithmetic and stock admission; [AGENTS.md](../../AGENTS.md) owns real execution scope. Removing masks does not by itself establish pointer progress or permission to change width.
 
 ## Notice it early
 

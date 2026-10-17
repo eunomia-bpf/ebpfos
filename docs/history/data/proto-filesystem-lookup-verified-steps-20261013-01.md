@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-filesystem-lookup-verified-steps-2026101
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/filesystem-lookup-verified-steps/README.md](../../../experiments/proto/filesystem-lookup-verified-steps/README.md):
+From [experiments/proto/archive/loops/filesystem-lookup-verified-steps/README.md](../../../experiments/proto/archive/loops/filesystem-lookup-verified-steps/README.md):
 
 > Short analysis, measurements,
 > comparisons, native controls,

@@ -4,11 +4,11 @@ Recorded 2026-10-10 from `results/proto-strpbrk-verified-steps-20261012-03.tar.g
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/strpbrk-verified-steps/README.md](../../../experiments/proto/strpbrk-verified-steps/README.md):
+From [experiments/proto/archive/loops/strpbrk-verified-steps/README.md](../../../experiments/proto/archive/loops/strpbrk-verified-steps/README.md):
 
 > ```sh
-> python3 experiments/proto/strpbrk-verified-steps/run.py --out results/<fresh-run>
-> python3 experiments/proto/strpbrk-verified-steps/extract.py \
+> python3 experiments/proto/archive/loops/strpbrk-verified-steps/run.py --out results/<fresh-run>
+> python3 experiments/proto/archive/loops/strpbrk-verified-steps/extract.py \
 >   --raw results/proto-strpbrk-verified-steps-20261012-03 \
 >   --attempt results/proto-strpbrk-verified-steps-20261012-01 \
 >   --attempt results/proto-strpbrk-verified-steps-20261012-02

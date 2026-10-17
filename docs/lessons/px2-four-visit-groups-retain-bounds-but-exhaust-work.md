@@ -7,7 +7,7 @@ saved trace, but fewer source loop iterations did not improve stock admission.
 
 On 2026-10-10, [ad12f11b](https://github.com/eunomia-bpf/ebpfos/commit/ad12f11badf2eb21cec49d3de222a9aeb62f6f23)
 published the six-entry comparison and its adjacent CSVs.
-The [four-visit prototype](../../experiments/proto/bpf-loop-four-visit-groups/README.md)
+The [four-visit prototype](../../experiments/proto/archive/loops/bpf-loop-four-visit-groups/README.md)
 compares paired versus four-visit explicit-pointer walks at bounds 34/35/36.
 Four-visit entries run up to three remainder visits first, then divide the captured
 count by four for countdown groups. BPF and separate native builds retain
@@ -29,7 +29,7 @@ CSV retain key data, with compressed full compiler/guest output and stock logs.
 
 ## Root cause
 
-The first observed rejection is the processed-work budget. [Saved code and states](../../experiments/proto/bpf-loop-four-visit-groups/loop-code.csv)
+The first observed rejection is the processed-work budget. [Saved code and states](../../experiments/proto/archive/loops/bpf-loop-four-visit-groups/loop-code.csv)
 show the four-visit guard retaining count 1–34/35/36. A loop-entry comparison on
 that same 64-bit value refines it to 4–34/35/36 before shifting right by two.
 The first logged quotient is 1–8/8/9, first decrement 0–7/7/8, continuation

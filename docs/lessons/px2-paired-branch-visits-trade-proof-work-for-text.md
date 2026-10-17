@@ -3,14 +3,14 @@
 Grouping loop visits can buy stock admission while increasing code, stack
 and some verification costs. Counting fewer source iterations as an
 unqualified improvement hides these separate objectives and changes in
-generated addressing. [Paired fixture](../../experiments/proto/bpf-loop-paired-command-visits/README.md).
+generated addressing. [Paired fixture](../../experiments/proto/archive/loops/bpf-loop-paired-command-visits/README.md).
 
 ## What happened
 
 On 2026-10-10, [556ebcd4](https://github.com/eunomia-bpf/ebpfos/commit/556ebcd41a028a78e11f2925a925981f1f4deca9)
 published the one/two-visit comparison below.
 
-The [paired-visit prototype](../../experiments/proto/bpf-loop-paired-command-visits/README.md)
+The [paired-visit prototype](../../experiments/proto/archive/loops/bpf-loop-paired-command-visits/README.md)
 compares one-visit countdowns with two-visit groups and an odd final visit at
 guarded bounds 31, 32 and 33. Both source forms preserve ordered circular
 record visits, command reads and volatile recurrence writes. A single real
@@ -18,7 +18,7 @@ KVM guest uses stock verifier/JIT/budgets unchanged, Clang 18.1.3/LLVM 18
 BPF v3 output and Linux 7.1.8 #10, built October 6, 2026. Native variants
 execute separately; the experiment changes no product or kernel code.
 
-[Admission data](../../experiments/proto/bpf-loop-paired-command-visits/admission.csv)
+[Admission data](../../experiments/proto/archive/loops/bpf-loop-paired-command-visits/admission.csv)
 show all three grouped forms admit: 465,226 processed instructions at bound
 31 and 484,609 at both 32 and 33. One-visit controls admit at 31/32 with
 359,921/658,361, but bound 33 stops at 1,000,001 against the 1,000,000
@@ -36,7 +36,7 @@ eight frames remain zero bytes. Executed recurrence calls per input stay
 the same despite tripling static dispatch sites. Native entries grow from
 289 to 697 bytes; no cycles or re-entry costs were measured.
 
-The [loop extract](../../experiments/proto/bpf-loop-paired-command-visits/loop-code.csv)
+The [loop extract](../../experiments/proto/archive/loops/bpf-loop-paired-command-visits/loop-code.csv)
 shows an advancing command pointer in the control and a 32-bit ordinal
 advanced by two with rebuilt command addresses in grouped code. A 64-bit
 group countdown survives, together with two loop dispatches and the odd
@@ -71,8 +71,8 @@ The compiler changes more than the iteration count: group guards, command
 addressing, ordinal width, three dispatches and live-value spills all differ.
 The completed data establish admission and work differences; assigning
 them to one pruning decision would be an inference unsupported by the
-statistics-only successful logs. [Loop/code inspection](../../experiments/proto/bpf-loop-paired-command-visits/loop-code.csv),
-[analysis](../../experiments/proto/bpf-loop-paired-command-visits/README.md).
+statistics-only successful logs. [Loop/code inspection](../../experiments/proto/archive/loops/bpf-loop-paired-command-visits/loop-code.csv),
+[analysis](../../experiments/proto/archive/loops/bpf-loop-paired-command-visits/README.md).
 
 ## Options and trade-offs
 
@@ -82,7 +82,7 @@ preserve the fixture's source order and odd tail and admit 33, at 800 extra
 ELF bytes, 458 extra JIT bytes and a 32-byte frame. At 32 the paired form
 reduces processed work, but both completed comparisons increase peak states.
 The source guard is the workload definition, not a proposed Linux cap.
-[Admission, code and state costs](../../experiments/proto/bpf-loop-paired-command-visits/README.md).
+[Admission, code and state costs](../../experiments/proto/archive/loops/bpf-loop-paired-command-visits/README.md).
 
 General grouping would require preserving every Linux effect, context and
 odd-path condition, at compiler effort and code-growth costs. Arbitrary
@@ -93,7 +93,7 @@ measured; lower verifier work is not CPU speed. These distinctions fit
 
 ## Decision and rule location
 
-No generic product lowering or WK gain is claimed. The [prototype and CSVs](../../experiments/proto/bpf-loop-paired-command-visits/README.md)
+No generic product lowering or WK gain is claimed. The [prototype and CSVs](../../experiments/proto/archive/loops/bpf-loop-paired-command-visits/README.md)
 retain the bounded result. [Design Verification and Performance](../design.md)
 and [implementation.md](../implementation.md) require source fidelity,
 unchanged stock limits and real containing-run evidence before adoption.
@@ -104,8 +104,8 @@ Measure completed verifier work, peak states, code and frames separately.
 Exercise zero, one and odd visits; inspect retained volatile tail reads,
 static call sites versus executed calls and address induction. Report
 stopped controls without subtracting their counters as completed costs.
-The [code extract](../../experiments/proto/bpf-loop-paired-command-visits/code.csv)
-and [proof delta](../../experiments/proto/bpf-loop-paired-command-visits/proof-delta.csv)
+The [code extract](../../experiments/proto/archive/loops/bpf-loop-paired-command-visits/code.csv)
+and [proof delta](../../experiments/proto/archive/loops/bpf-loop-paired-command-visits/proof-delta.csv)
 make those trade-offs visible here.
 
 ## Related lessons

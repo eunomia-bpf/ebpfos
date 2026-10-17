@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-devkmsg-latch-20261014-01.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/devkmsg-latch-verified-steps/README.md](../../../experiments/proto/devkmsg-latch-verified-steps/README.md):
+From [experiments/proto/archive/loops/devkmsg-latch-verified-steps/README.md](../../../experiments/proto/archive/loops/devkmsg-latch-verified-steps/README.md):
 
 > Compressed raw: `results/proto-devkmsg-latch-20261014-preflight/` and `results/proto-devkmsg-latch-20261014-01/` through `-03/`, described in analysis and attempts.csv. Host C-header syntax failure, unused-global map discovery failure and an unavailable host session remain recorded. The latter resumed from frozen objects without assigning a cause. LLVM 18.1.3 and the diagnostic Linux image are recorded separately from WK's image. Canonical IR/BTF/images are reused in place; no whole-image batch runs.
 

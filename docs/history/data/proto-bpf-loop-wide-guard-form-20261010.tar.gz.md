@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-bpf-loop-wide-guard-form-20261010.tar.gz
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/bpf-loop-wide-guard-form/README.md](../../../experiments/proto/bpf-loop-wide-guard-form/README.md):
+From [experiments/proto/archive/loops/bpf-loop-wide-guard-form/README.md](../../../experiments/proto/archive/loops/bpf-loop-wide-guard-form/README.md):
 
 > **Data/raw:**
 > results/proto-bpf-loop-wide-guard-form-20261010/

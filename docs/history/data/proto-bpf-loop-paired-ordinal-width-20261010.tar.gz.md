@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-bpf-loop-paired-ordinal-width-20261010.t
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/bpf-loop-paired-ordinal-width/README.md](../../../experiments/proto/bpf-loop-paired-ordinal-width/README.md):
+From [experiments/proto/archive/loops/bpf-loop-paired-ordinal-width/README.md](../../../experiments/proto/archive/loops/bpf-loop-paired-ordinal-width/README.md):
 
 > A preceding host-only build attempt failed before KVM: an entry-name substring
 > replacement accidentally changed `uint32_t` to `uinn32_t` in the harness.

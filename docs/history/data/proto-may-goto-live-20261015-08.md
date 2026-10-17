@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-may-goto-live-20261015-08`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/may-goto-live-loops/analysis.md](../../../experiments/proto/may-goto-live-loops/analysis.md):
+From [experiments/proto/archive/loops/may-goto-live-loops/analysis.md](../../../experiments/proto/archive/loops/may-goto-live-loops/analysis.md):
 
 > `results/proto-may-goto-live-20261015-08/` retains both actual KVM guests,
 > all selected source/compiled inputs, commands, raw verifier output, workload
@@ -23,7 +23,7 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `proto-may-goto-live-20261015-08/shape-build.log.gz`: /workspaces/repository/experiments/proto/may-goto-live-loops/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+- `proto-may-goto-live-20261015-08/shape-build.log.gz`: /workspaces/repository/experiments/proto/archive/loops/may-goto-live-loops/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
 - `proto-may-goto-live-20261015-08/native-serial.log.gz`: PROTO_RESULTS_BEGIN
 - `proto-may-goto-live-20261015-08/native-serial.log.gz`: PROTO_RESULTS_END
 - `proto-may-goto-live-20261015-08/native/control.txt.gz`: VERDICT,3,0,0

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-constant-lookup-20261012-preflight`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/constant-lookup-verified-steps/README.md](../../../experiments/proto/constant-lookup-verified-steps/README.md):
+From [experiments/proto/archive/loops/constant-lookup-verified-steps/README.md](../../../experiments/proto/archive/loops/constant-lookup-verified-steps/README.md):
 
 > Analysis, attempts. Compressed raw:
 > `results/proto-constant-lookup-20261012-preflight/`, `-01/` through `-03/`.

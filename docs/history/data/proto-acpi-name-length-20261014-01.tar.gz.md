@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-acpi-name-length-20261014-01.tar.gz`. Ru
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/acpi-name-length-verified-steps/README.md](../../../experiments/proto/acpi-name-length-verified-steps/README.md):
+From [experiments/proto/archive/loops/acpi-name-length-verified-steps/README.md](../../../experiments/proto/archive/loops/acpi-name-length-verified-steps/README.md):
 
 > Compressed raw: historical source inspection `results/proto-acpi-name-length-20261013-preflight/`, then `results/proto-acpi-name-length-20261014-01/` through `-05/`. First KVM pair `-03` already matches, but its uncut form stops at a NULL-record refusal. `-04` exposes a fixed-allocation placement error on the host. Final pair `-05` retains the corrected control and explicit native stack-branch checks; measured native and step/group executable/relocation sections are unchanged from `-03`. Canonical IR/BTF/images are reused in place, raw is compressed and temporary work removed. No whole-image batch runs.
 

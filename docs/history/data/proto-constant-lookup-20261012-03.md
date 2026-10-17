@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-constant-lookup-20261012-03`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/constant-lookup-verified-steps/analysis.md](../../../experiments/proto/constant-lookup-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/constant-lookup-verified-steps/analysis.md](../../../experiments/proto/archive/loops/constant-lookup-verified-steps/analysis.md):
 
 > `results/proto-constant-lookup-20261012-03/` loads the exact byte-identical
 > accepted objects on the same image with complete 64-MiB named verifier logs.

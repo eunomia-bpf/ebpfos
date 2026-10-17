@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-thermal-thresholds-20261014-01`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/thermal-thresholds-verified-steps/README.md](../../../experiments/proto/thermal-thresholds-verified-steps/README.md):
+From [experiments/proto/archive/loops/thermal-thresholds-verified-steps/README.md](../../../experiments/proto/archive/loops/thermal-thresholds-verified-steps/README.md):
 
 > Compressed raw: `results/proto-thermal-thresholds-20261014-preflight/` and `results/proto-thermal-thresholds-20261014-01/`; analysis, attempts, measurements, coverage. First builds, KVM pair and report pass. LLVM 18.1.3 and the existing diagnostic Linux 7.1.8 image are identified separately from WK's image. Canonical IR/BTF/images are reused in place. No whole-image run, product change, native-set addition or new KOperation.
 

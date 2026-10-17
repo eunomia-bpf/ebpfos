@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-hpet-wait-20261014-02`. Run date 2026-10
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/hpet-wait-verified-steps/README.md](../../../experiments/proto/hpet-wait-verified-steps/README.md):
+From [experiments/proto/archive/loops/hpet-wait-verified-steps/README.md](../../../experiments/proto/archive/loops/hpet-wait-verified-steps/README.md):
 
 > Compressed raw: `results/proto-hpet-wait-20261014-preflight/`, `results/proto-hpet-wait-20261014-01/`, `results/proto-hpet-wait-20261014-02/`. The first KVM pair passes with before-read writers; the second adds the targeted after-read interference. The outlined source bitcode is **byte-identical** in both. Analysis, attempts, first-run, measurements, coverage and context retain both scopes and actual identities. The report independently reconstructs every sample, live-word replacement, local access and back edge. No whole-image batch runs; canonical IR/BTF/images remain in place and raw stays compressed.
 

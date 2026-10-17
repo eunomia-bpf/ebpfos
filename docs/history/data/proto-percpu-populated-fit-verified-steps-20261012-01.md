@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-percpu-populated-fit-verified-steps-2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/percpu-populated-fit-verified-steps/README.md](../../../experiments/proto/percpu-populated-fit-verified-steps/README.md):
+From [experiments/proto/archive/loops/percpu-populated-fit-verified-steps/README.md](../../../experiments/proto/archive/loops/percpu-populated-fit-verified-steps/README.md):
 
 > Analysis, measurements, boundaries,
 > coverage, comparisons, native controls,

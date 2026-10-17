@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-perf-skip-20261014-01`. Run date 2026-10
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/perf-skip-verified-steps/README.md](../../../experiments/proto/perf-skip-verified-steps/README.md):
+From [experiments/proto/archive/loops/perf-skip-verified-steps/README.md](../../../experiments/proto/archive/loops/perf-skip-verified-steps/README.md):
 
 > Setup `results/proto-perf-skip-20261013-preflight/` retains a missing fixture-header build failure fixed before extraction. First pair `results/proto-perf-skip-20261014-01/` matches all comparisons but its verbose negative log saturates 64 MiB and returns ENOSPC. Final `-02/` uses statistics-only negative logging and confirms E2BIG; actual code and relocation sections and both guest case streams match. Debug paths differ with rebuild directories; complete ELF/bitcode identity is not claimed. Accepted-body logs remain verbose. Attempts separates the pairs and the corrected host reporting assertion.
 

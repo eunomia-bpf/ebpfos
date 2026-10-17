@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-loop-volatile-group-outlining-20261010`.
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/loop-volatile-group-outlining/README.md](../../../experiments/proto/loop-volatile-group-outlining/README.md):
+From [experiments/proto/archive/loops/loop-volatile-group-outlining/README.md](../../../experiments/proto/archive/loops/loop-volatile-group-outlining/README.md):
 
 > **Data/raw:** results.csv, eight rows/7,735 bytes, records
 > verdicts, proof counts, sizes, calls/stores, named loaded layouts and count

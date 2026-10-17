@@ -64,7 +64,7 @@ Canonical image/library used in place; no whole-image compilation or load.
 Reproduce with a new output directory:
 
 ```sh
-python3 experiments/proto/loop-counter-width/run.py --out results/proto-loop-counter-width-rerun
+python3 experiments/proto/archive/loops/loop-counter-width/run.py --out results/proto-loop-counter-width-rerun
 ```
 
 **Next question:** For this same operation, does a countdown loop change

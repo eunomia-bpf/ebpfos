@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-percpu-zero-area-20261012-preflight.tar.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/percpu-zero-area-verified-steps/README.md](../../../experiments/proto/percpu-zero-area-verified-steps/README.md):
+From [experiments/proto/archive/loops/percpu-zero-area-verified-steps/README.md](../../../experiments/proto/archive/loops/percpu-zero-area-verified-steps/README.md):
 
 > analysis.md, measurements.csv,
 > boundaries.csv, coverage.csv,
@@ -20,10 +20,10 @@ Observed results (source statements, including failed attempts):
 - `proto-percpu-zero-area-20261012-preflight/without-ms.log.gz`: kernel/include/linux/fs.h:2435:15: error: static assertion failed due to requirement 'sizeof(struct filename) % 64 == 0': sizeof(struct filename) % 64 == 0
 - `proto-percpu-zero-area-20261012-preflight/without-ms.log.gz`: kernel/include/linux/ns_common.h:25:23: error: no member named 'ns_id' in 'struct ns_common'
 - `proto-percpu-zero-area-20261012-preflight/without-ms.log.gz`: {"argv": ["clang-18", "-nostdinc", "-I", "kernel", "-I", "kernel/arch/x86/include", "-I", ".build/kvm-test-kernel-x86_64/arch/x86/include/generated", "-I", "kernel/include", "-I", ".build/kvm-test-kernel-x86_64/include", "-I", "kernel/arch/x86/include/uapi", "-I", ".build/kvm-test-kernel-x86_64/arch/x86/include/generated/uapi", "-I", "kernel/include/uapi", "-I", ".build/kvm-test-kernel-x86_64/include/generated/uapi", "-include", "kernel/include/linux/compiler-version.h", "-include", "kernel/include/linux/kconfig.h", "-include", "kernel/include/linux/compiler_types.h", "-D__KERNEL__", "-DKBUILD_MODNAME=\"percpu\"", "-DKBUILD_BASENAME
-- `proto-percpu-zero-area-20261012-preflight/without-ms.log.gz`: In file included from experiments/proto/percpu-zero-area-verified-steps/source.c:3:
+- `proto-percpu-zero-area-20261012-preflight/without-ms.log.gz`: In file included from experiments/proto/archive/loops/percpu-zero-area-verified-steps/source.c:3:
 - `proto-percpu-zero-area-20261012-preflight/without-ms.log.gz`: kernel/arch/x86/include/asm/processor.h:541:17: warning: taking address of packed member 'sp0' of class or structure 'x86_hw_tss' may result in an unaligned pointer value [-Waddress-of-packed-member]
 - `proto-percpu-zero-area-20261012-preflight/ms.log.gz`: {"argv": ["clang-18", "-fms-extensions", "-fcf-protection=branch", "-nostdinc", "-I", "kernel", "-I", "kernel/arch/x86/include", "-I", ".build/kvm-test-kernel-x86_64/arch/x86/include/generated", "-I", "kernel/include", "-I", ".build/kvm-test-kernel-x86_64/include", "-I", "kernel/arch/x86/include/uapi", "-I", ".build/kvm-test-kernel-x86_64/arch/x86/include/generated/uapi", "-I", "kernel/include/uapi", "-I", ".build/kvm-test-kernel-x86_64/include/generated/uapi", "-include", "kernel/include/linux/compiler-version.h", "-include", "kernel/include/linux/kconfig.h", "-include", "kernel/include/linux/compiler_types.h", "-D__KERNEL__", "-DK
-- `proto-percpu-zero-area-20261012-preflight/ms.log.gz`: In file included from experiments/proto/percpu-zero-area-verified-steps/source.c:3:
+- `proto-percpu-zero-area-20261012-preflight/ms.log.gz`: In file included from experiments/proto/archive/loops/percpu-zero-area-verified-steps/source.c:3:
 - `proto-percpu-zero-area-20261012-preflight/ms.log.gz`: kernel/arch/x86/include/asm/processor.h:541:17: warning: taking address of packed member 'sp0' of class or structure 'x86_hw_tss' may result in an unaligned pointer value [-Waddress-of-packed-member]
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-xstate-size-20261014-02`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/xstate-size-verified-steps/README.md](../../../experiments/proto/xstate-size-verified-steps/README.md):
+From [experiments/proto/archive/loops/xstate-size-verified-steps/README.md](../../../experiments/proto/archive/loops/xstate-size-verified-steps/README.md):
 
 > Compressed raw: `results/proto-xstate-size-20261014-preflight/`, `results/proto-xstate-size-20261014-01/` and `results/proto-xstate-size-20261014-02/`; analysis, attempts, measurements, coverage. The first KVM pair passes all 2,280 originals/4,560 comparisons, but its initial report correctly finds no rounding-overflow case. The failed report remains. Only one fixture size changes for the second pair; compiler transformation and reader sources are identical. Final CSVs refer to the second pair. Canonical IR/BTF/images are reused in place; no whole-image batch.
 

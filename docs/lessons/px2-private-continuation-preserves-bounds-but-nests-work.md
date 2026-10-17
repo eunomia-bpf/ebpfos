@@ -7,7 +7,7 @@ an independent stock-verifier budget.
 ## What happened
 
 On 2026-10-10 [e858b05f6](https://github.com/eunomia-bpf/ebpfos/commit/e858b05f6) published
-the [private record-loop prototype](../../experiments/proto/bpf-private-record-continuation/README.md), which
+the [private record-loop prototype](../../experiments/proto/archive/loops/bpf-private-record-continuation/README.md), which
 loaded six entries in one stock Linux 7.1.8 #10 KVM guest, using LLVM 18.1.3/BPF
 v3 and unchanged budgets. A caller initialized a 24-byte stack continuation
 with cursor/index/sum zero and `end=records & 255`. Static steps updated that
@@ -39,7 +39,7 @@ in the map fixture. Caller frames are 24 bytes; steps use 8 or 24 bytes. This is
 contextual verification of scalar fields in caller-owned stack storage, not an
 independently verified pointer/field-authority contract.
 
-The admitted full-one/full-four forms have 690/709 instruction slots and 4,046/4,111 JIT bytes; each has 11 functions. These are loaded code sizes, not processed verifier work. All 4/16/40 variants retain the same object structure except the step/caller bound immediates. **Inference:** shrinking the number of direct calls alone does not bound the nested exploration of each larger loop. The two failures are work-limited explored prefixes; their exact eventual totals remain unknown. [Code, counters and failure traces](../../experiments/proto/bpf-private-record-continuation/README.md).
+The admitted full-one/full-four forms have 690/709 instruction slots and 4,046/4,111 JIT bytes; each has 11 functions. These are loaded code sizes, not processed verifier work. All 4/16/40 variants retain the same object structure except the step/caller bound immediates. **Inference:** shrinking the number of direct calls alone does not bound the nested exploration of each larger loop. The two failures are work-limited explored prefixes; their exact eventual totals remain unknown. [Code, counters and failure traces](../../experiments/proto/archive/loops/bpf-private-record-continuation/README.md).
 
 ## Options and trade-offs
 
@@ -65,7 +65,7 @@ The producer retains admitted small-step forms and both rejected larger forms wi
 
 ## Notice it early
 
-Check initialized-state bounds, physical pointer signatures, BTF linkage, active frame costs and caller exploration separately. Vary both step quantum and call count, retain full failing logs, and identify whether the actual stop is a memory rejection, nested work limit or independent-global phase. Compare every final continuation field; do not infer intermediate effects or CPU cost from a matching final sum. [Admission and execution extracts](../../experiments/proto/bpf-private-record-continuation/README.md).
+Check initialized-state bounds, physical pointer signatures, BTF linkage, active frame costs and caller exploration separately. Vary both step quantum and call count, retain full failing logs, and identify whether the actual stop is a memory rejection, nested work limit or independent-global phase. Compare every final continuation field; do not infer intermediate effects or CPU cost from a matching final sum. [Admission and execution extracts](../../experiments/proto/archive/loops/bpf-private-record-continuation/README.md).
 
 ## Related lessons
 

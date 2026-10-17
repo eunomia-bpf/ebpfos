@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-delay-tsc-20261014-preflight.tar.gz`. Ru
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/delay-tsc-verified-steps/README.md](../../../experiments/proto/delay-tsc-verified-steps/README.md):
+From [experiments/proto/archive/loops/delay-tsc-verified-steps/README.md](../../../experiments/proto/archive/loops/delay-tsc-verified-steps/README.md):
 
 > Compressed raw: `results/proto-delay-tsc-20261014-preflight/`, `results/proto-delay-tsc-20261014-01/` and `results/proto-delay-tsc-20261014-02/`; analysis, attempts.csv, context.csv. The first controller link failed on five observation-label definitions instead of extern declarations, before any KVM run. Its executable sections match the repaired attempt; BPF debug build paths differ. The second attempt's guests pass. Two report-only assertions were corrected: anonymous SSA numbering changed after debug removal, and full-object comparison included those debug paths. No compiler or guest rerun followed. Canonical IR/BTF/images stay in place; no whole-image batch runs.
 

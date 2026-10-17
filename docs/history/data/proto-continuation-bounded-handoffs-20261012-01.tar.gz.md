@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-continuation-bounded-handoffs-20261012-0
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/continuation-bounded-handoffs/README.md](../../../experiments/proto/continuation-bounded-handoffs/README.md):
+From [experiments/proto/archive/loops/continuation-bounded-handoffs/README.md](../../../experiments/proto/archive/loops/continuation-bounded-handoffs/README.md):
 
 > Analysis, compiler measurements,
 > execution, one, two,

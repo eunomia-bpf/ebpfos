@@ -7,14 +7,14 @@ representation removes the spills in this bounded control.
 ## What happened
 
 On 2026-10-10, [588ae06e](https://github.com/eunomia-bpf/ebpfos/commit/588ae06eda7b5864c53bd66114f569aa0ab79b94)
-published the [kernel-command-pointer prototype](../../experiments/proto/bpf-loop-paired-kernel-command-pointer/README.md). It
+published the [kernel-command-pointer prototype](../../experiments/proto/archive/loops/bpf-loop-paired-kernel-command-pointer/README.md). It
 compares a signed long unmasked ordinal with a volatile byte pointer at bounds
 31/32/33, keeping odd-first paired countdown visits and the kernel overflow
 option for all BPF and separate native entries. Shared recurrence bodies stay
 fixed. Clang 18.1.3/LLVM 18 BPF v3 runs in one actual KVM guest reporting Linux
 7.1.8 #10, with stock verifier, JIT and budgets unchanged.
 
-All six [loads](../../experiments/proto/bpf-loop-paired-kernel-command-pointer/admission.csv) admit. The pointer saves two BPF slots, five JIT bytes and eight
+All six [loads](../../experiments/proto/archive/loops/bpf-loop-paired-kernel-command-pointer/admission.csv) admit. The pointer saves two BPF slots, five JIT bytes and eight
 processed instructions at bound 31, with identical state counters there. At
 32/33 it saves 2,259 processed instructions while total states rise by 184,
 peaks fall by 17 and maximum states per instruction rise by two. Successful
@@ -22,7 +22,7 @@ logs have 178-byte statistics only, no pruning explanation. Both retain sixteen-
 frames, two static stack loads/stores and 657-byte native entries. All 3,168 BPF
 and 3,168 native checks match an independent oracle, untimed.
 
-[Code](../../experiments/proto/bpf-loop-paired-kernel-command-pointer/loop-code.csv)
+[Code](../../experiments/proto/archive/loops/bpf-loop-paired-kernel-command-pointer/loop-code.csv)
 keeps a pointer PHI for explicit progress and an integer PHI for the ordinal.
 Both emitted loops advance map pointers by two. Explicit loads use offsets
 0/1; ordinal loads use -1/0 from a pointer one byte ahead. Pointer unlinked

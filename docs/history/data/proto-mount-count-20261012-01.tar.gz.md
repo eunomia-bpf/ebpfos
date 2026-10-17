@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-mount-count-20261012-01.tar.gz`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/mount-count-verified-steps/README.md](../../../experiments/proto/mount-count-verified-steps/README.md):
+From [experiments/proto/archive/loops/mount-count-verified-steps/README.md](../../../experiments/proto/archive/loops/mount-count-verified-steps/README.md):
 
 > Analysis, measurements,
 > boundaries, coverage, native,

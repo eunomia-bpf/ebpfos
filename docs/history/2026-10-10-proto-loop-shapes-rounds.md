@@ -1,6 +1,6 @@
 # Loop-shape prototype — retained report
 
-Archived on 2026-10-10. The [current report](../../experiments/proto/loop-shapes/README.md) remains one page. Original technical content below is preserved verbatim; commands retain repository working-directory context.
+Archived on 2026-10-10. The [current report](../../experiments/proto/archive/loops/loop-shapes/README.md) remains one page. Original technical content below is preserved verbatim; commands retain repository working-directory context.
 
 ## Original README
 
@@ -64,7 +64,7 @@ shape logs, and per-chunk timing archives with all samples and verifier output.
 All five timing fixtures were admitted and actually executed.
 
 ```sh
-python3 experiments/proto/loop-shapes/run.py \
+python3 experiments/proto/archive/loops/loop-shapes/run.py \
   --loader .build/wk-whole-kernel/20261010T001808Z/loader \
   --out results/proto-loop-shapes-repeat
 ```

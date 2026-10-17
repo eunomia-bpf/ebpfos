@@ -4,13 +4,13 @@ Recorded 2026-10-10 from `results/proto-utf16-character-20261014-02.tar.gz`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/utf16-character-source-bounds/README.md](../../../experiments/proto/utf16-character-source-bounds/README.md):
+From [experiments/proto/archive/loops/utf16-character-source-bounds/README.md](../../../experiments/proto/archive/loops/utf16-character-source-bounds/README.md):
 
 > ```sh
-> python3 experiments/proto/utf16-character-source-bounds/run.py --out results/<fresh>
-> python3 experiments/proto/utf16-character-source-bounds/extract.py --raw results/<fresh>
+> python3 experiments/proto/archive/loops/utf16-character-source-bounds/run.py --out results/<fresh>
+> python3 experiments/proto/archive/loops/utf16-character-source-bounds/extract.py --raw results/<fresh>
 > # Include the publication's SSA-name-only comparison:
-> python3 experiments/proto/utf16-character-source-bounds/extract.py --raw results/proto-utf16-character-20261014-02 --before results/proto-utf16-character-20261014-01
+> python3 experiments/proto/archive/loops/utf16-character-source-bounds/extract.py --raw results/proto-utf16-character-20261014-02 --before results/proto-utf16-character-20261014-01
 > ```
 
 Recorded command/input/tool observations:

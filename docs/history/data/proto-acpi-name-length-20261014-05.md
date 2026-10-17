@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-acpi-name-length-20261014-05`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/acpi-name-length-verified-steps/analysis.md](../../../experiments/proto/acpi-name-length-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/acpi-name-length-verified-steps/analysis.md](../../../experiments/proto/archive/loops/acpi-name-length-verified-steps/analysis.md):
 
 > Final `results/proto-acpi-name-length-20261014-05/` contains separate native and compiled real four-vCPU KVM guests, both return zero. The native original retains real source loads/stores and stack comparisons; the observed clone must agree on the normalized full 4,096-byte input, outputs and update branches. Independent model reconstruction checks that oracle and all compiled binary events/final input. The controller compares every pending/complete input prefix against the native effect sequence. All 55,360 raw pending frames are independently reconstructed word-for-word, including unused slots. Done/invalid re-entry and pending sentinel checks pass. There are 864 compiled comparisons and 264,112 compiled events, zero errors. Executable and relocation sections of the native object and admitted step/group objects are byte-identical from `-03` to `-05`; the guard changes only the negative object, while controller observations become stronger.
 
@@ -18,7 +18,7 @@ Observed results (source statements, including failed attempts):
 
 - `proto-acpi-name-length-20261014-05/compiled/control.log.gz`: libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step...
 - `proto-acpi-name-length-20261014-05/compiled/control.log.gz`: libbpf: prog 'name_entry': BPF program load failed: -E2BIG
-- `proto-acpi-name-length-20261014-05/control-build.log.gz`: {"argv": ["clang++-18", "-O2", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-static", "-I", "/workspaces/repository/kernel/tools/lib", "-I", "/workspaces/repository/kernel/tools/include", "/workspaces/repository/results/proto-acpi-name-length-20261014-05/work/snapshot/experiments/proto/acpi-name-length-verified-steps/control.cpp", "/workspaces/repository/results/proto-acpi-name-length-20261014-05/work/native.o", "/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a", "-lelf", "-lz", "-lzstd", "-o", "/workspaces/repository/results/proto-acpi-name-length-20261014-05/work/control"], "rc": 0}
+- `proto-acpi-name-length-20261014-05/control-build.log.gz`: {"argv": ["clang++-18", "-O2", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-static", "-I", "/workspaces/repository/kernel/tools/lib", "-I", "/workspaces/repository/kernel/tools/include", "/workspaces/repository/results/proto-acpi-name-length-20261014-05/work/snapshot/experiments/proto/archive/loops/acpi-name-length-verified-steps/control.cpp", "/workspaces/repository/results/proto-acpi-name-length-20261014-05/work/native.o", "/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a", "-lelf", "-lz", "-lzstd", "-o", "/workspaces/repository/results/proto-acpi-name-length-20261014-05/work/control"], "rc": 0}
 - `proto-acpi-name-length-20261014-05/ir-16.log.gz`: switch i64 %1, label %invalid.phase [
 - `proto-acpi-name-length-20261014-05/ir-16.log.gz`: invalid.phase:                                    ; preds = %resume.dispatch
 - `proto-acpi-name-length-20261014-05/compiled/16-verifier.log.gz`: processed 753 insns (limit 1000000) max_states_per_insn 0 total_states 49 peak_states 49 mark_read 0

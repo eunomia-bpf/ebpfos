@@ -67,7 +67,7 @@ width prototype's same import was repaired too;
 Canonical image/library used in place; no whole-image compilation or load.
 
 ```sh
-python3 experiments/proto/loop-counter-direction/run.py --out results/proto-loop-counter-direction-rerun
+python3 experiments/proto/archive/loops/loop-counter-direction/run.py --out results/proto-loop-counter-direction-rerun
 ```
 
 **Next question:** Can an ordinary branch-likelihood hint change the

@@ -4,7 +4,7 @@ A userspace-triggered bounded-step fixture can show saved arithmetic progress an
 
 ## What happened
 
-On 2026-10-10 [8fb4b341](https://github.com/eunomia-bpf/ebpfos/commit/8fb4b341) executed five admitted recurrence fixtures for exactly 4,096 iterations, with native results matching across 31 timing samples. Steps saved recurrence value, sum and progress in a map; userspace `getpid` triggered syscall tracepoint re-entry. Steps from 1 to 4,096 iterations amortized the measured entry cost. [The report](../../experiments/proto/loop-shapes/README.md) and `results/proto-loop-shapes-20261010/` retain samples, bracket costs and the unattached-syscall subtraction.
+On 2026-10-10 [8fb4b341](https://github.com/eunomia-bpf/ebpfos/commit/8fb4b341) executed five admitted recurrence fixtures for exactly 4,096 iterations, with native results matching across 31 timing samples. Steps saved recurrence value, sum and progress in a map; userspace `getpid` triggered syscall tracepoint re-entry. Steps from 1 to 4,096 iterations amortized the measured entry cost. [The report](../../experiments/proto/archive/loops/loop-shapes/README.md) and `results/proto-loop-shapes-20261010/` retain samples, bracket costs and the unattached-syscall subtraction.
 
 Subtracting that syscall batch still leaves tracepoint and state-save work. One guest CPU had uncontrolled host scheduling/frequency. Locks, IRQ state and arbitrary kernel effects were not tested; the result earns zero source-function admission credit. This lane did not rerun it.
 

@@ -8,8 +8,8 @@ Neither code counts nor verifier counters establish a runtime speedup.
 ## What happened
 
 The 2026-10-10 [947fd297](https://github.com/eunomia-bpf/ebpfos/commit/947fd297)
-[prototype and analysis](../../experiments/proto/loop-volatile-group-outlining/README.md)
-and [eight-row CSV](../../experiments/proto/loop-volatile-group-outlining/results.csv)
+[prototype and analysis](../../experiments/proto/archive/loops/loop-volatile-group-outlining/README.md)
+and [eight-row CSV](../../experiments/proto/archive/loops/loop-volatile-group-outlining/results.csv)
 record unchanged stock Linux 7.1.8 #10 in one-vCPU/4-GiB KVM with
 LLVM 18.1.3/O2/BPF v3. Raw:
 `results/proto-loop-volatile-group-outlining-20261010/`.
@@ -80,4 +80,4 @@ handling and input coverage constant when studying the main loop.
 [performance attribution](performance-attribution.md),
 [store events versus final values](store-event-versus-final-value.md).
 
-The all-inline comparison is across the preceding published run; the current experiment executed only shared-step/shared-group pairs. The [analysis](../../experiments/proto/loop-volatile-group-outlining/README.md) retains that distinction, actual loaded layouts and all per-case comparison counts. Global level-one logs name only the last checked function; their whole-load success does not supply a per-function independent-admission inventory.
+The all-inline comparison is across the preceding published run; the current experiment executed only shared-step/shared-group pairs. The [analysis](../../experiments/proto/archive/loops/loop-volatile-group-outlining/README.md) retains that distinction, actual loaded layouts and all per-case comparison counts. Global level-one logs name only the last checked function; their whole-load success does not supply a per-function independent-admission inventory.

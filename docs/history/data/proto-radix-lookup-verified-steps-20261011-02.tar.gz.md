@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-radix-lookup-verified-steps-20261011-02.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/radix-lookup-verified-steps/analysis.md](../../../experiments/proto/radix-lookup-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/radix-lookup-verified-steps/analysis.md](../../../experiments/proto/archive/loops/radix-lookup-verified-steps/analysis.md):
 
 > An initial extraction on October 11 could not open WK `210138`'s prepared
 > module: it had been pruned. Raw `results/proto-radix-lookup-verified-steps-20261011-01/`

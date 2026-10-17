@@ -4,7 +4,7 @@
 
 Do the returning forms of Linux `hrtimer_active` actually execute through the
 stock BPF JIT and preserve the source's two different retry paths? Earlier
-[compiled steps](../../../hrtimer-compiled-steps/README.md) measured admission and
+[compiled steps](../../loops/hrtimer-compiled-steps/README.md) measured admission and
 native steps, but no BPF entry execution. This closes that execution gap;
 it does not repeat the admission question or refine the saved-state encoding.
 Completed WK `212637Z` records a loop-bound failure on an overlapping BusyBox
@@ -59,7 +59,7 @@ unchanged. No full BusyBox closure admission follows from these private entries.
 
 ## Exact compiler shape for U
 
-The unchanged [timer cut](../../../hrtimer-compiled-steps/shape.cpp) demotes PHIs
+The unchanged [timer cut](../../loops/hrtimer-compiled-steps/shape.cpp) demotes PHIs
 and cross-block values, then demotes the cross-block uses introduced by PHI
 loads. It stores full-width cells and redirects only taken loop backedges
 after predecessor stores and source effects. Source block names below are

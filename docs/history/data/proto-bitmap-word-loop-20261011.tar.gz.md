@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-bitmap-word-loop-20261011.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/bitmap-word-loop/README.md](../../../experiments/proto/bitmap-word-loop/README.md):
+From [experiments/proto/archive/loops/bitmap-word-loop/README.md](../../../experiments/proto/archive/loops/bitmap-word-loop/README.md):
 
 > Analysis, admission, loop shapes,
 > BTF linkage, attempts, guest,

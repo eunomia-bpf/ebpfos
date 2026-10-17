@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-inode-version-retry-steps-20261011`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/inode-version-retry-steps/README.md](../../../experiments/proto/inode-version-retry-steps/README.md):
+From [experiments/proto/archive/loops/inode-version-retry-steps/README.md](../../../experiments/proto/archive/loops/inode-version-retry-steps/README.md):
 
 > Analysis, cases, summary,
 > admission, state sizes, guests,

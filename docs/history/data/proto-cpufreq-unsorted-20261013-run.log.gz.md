@@ -10,9 +10,9 @@ Observed results (source statements, including failed attempts):
 
 - `proto-cpufreq-unsorted-20261013-run.log.gz`: RuntimeError: control-build: /usr/bin/ld: /workspaces/repository/results/proto-cpufreq-unsorted-20261013-01/work/control: hidden symbol `__tracepoint_amd_pstate_cppc_req2' isn't defined
 - `proto-cpufreq-unsorted-20261013-run.log.gz`: /usr/bin/ld: final link failed: bad value
-- `proto-cpufreq-unsorted-20261013-run.log.gz`: File "/workspaces/repository/experiments/proto/cpufreq-unsorted-verified-steps/run.py", line 62, in <module>
-- `proto-cpufreq-unsorted-20261013-run.log.gz`: File "/workspaces/repository/experiments/proto/cpufreq-unsorted-verified-steps/run.py", line 49, in main
-- `proto-cpufreq-unsorted-20261013-run.log.gz`: File "/workspaces/repository/experiments/proto/cpufreq-unsorted-verified-steps/run.py", line 10, in command
+- `proto-cpufreq-unsorted-20261013-run.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/cpufreq-unsorted-verified-steps/run.py", line 62, in <module>
+- `proto-cpufreq-unsorted-20261013-run.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/cpufreq-unsorted-verified-steps/run.py", line 49, in main
+- `proto-cpufreq-unsorted-20261013-run.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/cpufreq-unsorted-verified-steps/run.py", line 10, in command
 - `proto-cpufreq-unsorted-20261013-run.log.gz`: clang++-18: error: linker command failed with exit code 1 (use -v to see invocation)
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

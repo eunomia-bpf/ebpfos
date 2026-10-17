@@ -8,8 +8,8 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `proto-auxiliary-match-20261014-preflight/shape-build.log.gz`: In file included from experiments/proto/auxiliary-match-verified-steps/shape.cpp:3:
-- `proto-auxiliary-match-20261014-preflight/shape-build.log.gz`: experiments/proto/auxiliary-match-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+- `proto-auxiliary-match-20261014-preflight/shape-build.log.gz`: In file included from experiments/proto/archive/loops/auxiliary-match-verified-steps/shape.cpp:3:
+- `proto-auxiliary-match-20261014-preflight/shape-build.log.gz`: experiments/proto/archive/loops/auxiliary-match-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

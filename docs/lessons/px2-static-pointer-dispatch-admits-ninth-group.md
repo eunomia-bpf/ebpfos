@@ -7,7 +7,7 @@ A global caller's exhausted work does not diagnose its callee's pointer safety.
 ## What happened
 
 On 2026-10-10, [c51f3cbe](https://github.com/eunomia-bpf/ebpfos/commit/c51f3cbe4287d6688d29e8c832d52230ea49b720)
-published the [bound-36 prototype](../../experiments/proto/bpf-loop-record-static-at-36/README.md), which
+published the [bound-36 prototype](../../experiments/proto/archive/loops/bpf-loop-record-static-at-36/README.md), which
 compared static pointer dispatch with global stock nonnull pointer dispatch
 on Linux 7.1.8 #10 in one-vCPU KVM. Static admitted at 654,630 processed
 instructions, 32,275 total states and 1,533 peak states. Global exhausted work

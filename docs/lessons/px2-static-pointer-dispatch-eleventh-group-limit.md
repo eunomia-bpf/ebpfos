@@ -8,7 +8,7 @@ admission from instruction size or peak states.
 
 ## What happened
 
-The [bounds 41–44 prototype](../../experiments/proto/bpf-loop-record-static-eleventh-group/README.md)
+The [bounds 41–44 prototype](../../experiments/proto/archive/loops/bpf-loop-record-static-eleventh-group/README.md)
 ran four static pointer-dispatch entries on stock Linux 7.1.8 #10 in one-vCPU
 KVM. Bounds 41, 42 and 43 admitted with identical aggregate counters:
 889,951 processed instructions, 42,774 total states, 1,741 peak states and
@@ -69,7 +69,7 @@ proof, Linux lowering, lane-U decision or WK admission gain follows.
 
 Faithful compilation, termination and unchanged stock budgets remain in
 [design](../design.md) and [AGENTS.md](../../AGENTS.md).
-The [prototype and CSVs](../../experiments/proto/bpf-loop-record-static-eleventh-group/README.md)
+The [prototype and CSVs](../../experiments/proto/archive/loops/bpf-loop-record-static-eleventh-group/README.md)
 own this adjacent-bound evidence; no Linux compiler rule was chosen by it.
 
 ## Related lessons

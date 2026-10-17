@@ -58,8 +58,8 @@ files retain physical signatures, code, frames, matching stock counters and
 workload-dependent cycle signs. Equal counters predict neither equal paths
 nor execution cost. Forty-visit failed prefixes are not eventual-work
 measurements; timed final snapshots do not observe every replay. The
-[argument producer](../../experiments/proto/bpf-private-continuation-argument-order/README.md)
-and [cycle producer](../../experiments/proto/bpf-private-continuation-argument-cycles/README.md)
+[argument producer](../../experiments/proto/archive/loops/bpf-private-continuation-argument-order/README.md)
+and [cycle producer](../../experiments/proto/archive/loops/bpf-private-continuation-argument-cycles/README.md)
 retain actual identities, budgets, controls and every sample.
 
 The related [stock-load/count lesson](../lessons/new-stock-loads-versus-changed-objects.md)

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-strnchr-rotation-20261014-preflight-03`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/strnchr-exhaustion-before-cut/README.md](../../../experiments/proto/strnchr-exhaustion-before-cut/README.md):
+From [experiments/proto/archive/loops/strnchr-exhaustion-before-cut/README.md](../../../experiments/proto/archive/loops/strnchr-exhaustion-before-cut/README.md):
 
 > Raw roots: `results/proto-strnchr-rotation-20261014-preflight/`,
 > `-preflight-02/`, `-preflight-03/`, and `-01/`, all compressed.

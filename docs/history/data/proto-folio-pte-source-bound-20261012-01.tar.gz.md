@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-folio-pte-source-bound-20261012-01.tar.g
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/folio-pte-source-bound/README.md](../../../experiments/proto/folio-pte-source-bound/README.md):
+From [experiments/proto/archive/loops/folio-pte-source-bound/README.md](../../../experiments/proto/archive/loops/folio-pte-source-bound/README.md):
 
 > Analysis, measurements, coverage,
 > comparisons, native controls, attempts.

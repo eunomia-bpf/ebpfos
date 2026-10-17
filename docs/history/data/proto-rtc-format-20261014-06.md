@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-rtc-format-20261014-06`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/rtc-format-verified-steps/README.md](../../../experiments/proto/rtc-format-verified-steps/README.md):
+From [experiments/proto/archive/loops/rtc-format-verified-steps/README.md](../../../experiments/proto/archive/loops/rtc-format-verified-steps/README.md):
 
 > Final result: unsplit reaches 8,193 jumps and rejects after 196,784 processed instructions. The step/group-16 objects independently admit at 4,963/5,054 processed instructions, including their fixture accessors. All 972 native original calls and 1,944 compiled comparisons match, with zero measured errors. Compiled streams contain 138,056 reads, 62,398 memory writes and 127,380 source-edge markers. The 63,690 single-step pending returns equal every observed native source edge, by phase and case; groups produce 3,606 pending returns, maximum 23. Maximum single-step pending is 369. Measurements, cases, analysis. Final raw: `results/proto-rtc-format-20261014-06/`.
 

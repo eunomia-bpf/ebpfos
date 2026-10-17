@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-rto-next-20261014-01`. Run date 2026-10-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/rto-next-verified-steps/README.md](../../../experiments/proto/rto-next-verified-steps/README.md):
+From [experiments/proto/archive/loops/rto-next-verified-steps/README.md](../../../experiments/proto/archive/loops/rto-next-verified-steps/README.md):
 
 > Compressed raw: `results/proto-rto-next-20261014-preflight/`, `results/proto-rto-next-20261014-01/` and `results/proto-rto-next-20261014-02/`, described in analysis and attempts.csv. LLVM 18.1.3 and the existing diagnostic Linux 7.1.8 image are recorded separately from WK's compiler/image. Canonical IR/BTF/images are reused in place; no whole-image batch runs.
 
@@ -19,8 +19,8 @@ Observed results (source statements, including failed attempts):
 - `proto-rto-next-20261014-01/selection.json.gz`: per_function.failure_cause=loop_bound: infinite loop detected at insn #
 - `proto-rto-next-20261014-01/existing-count-lowering.log.gz`: {"argv": ["opt-18", "-load-pass-plugin", "/workspaces/repository/results/proto-rto-next-20261014-01/work/cttz.so", "-passes=ebpfos-lower-cttz", "/workspaces/repository/results/proto-rto-next-20261014-01/work/machine.bc", "-o", "/workspaces/repository/results/proto-rto-next-20261014-01/work/integer.bc"], "rc": 0}
 - `proto-rto-next-20261014-01/reader-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-fshort-wchar", "-O2", "-g", "-emit-llvm", "-c", "/workspaces/repository/results/proto-rto-next-20261014-01/work/sources/rto-next-verified-steps/reader.bpf.c", "-o", "/workspaces/repository/results/proto-rto-next-20261014-01/work/reader.bc"], "rc": 0}
-- `proto-rto-next-20261014-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/rto-next-verified-steps/run.py", line 52, in main
-- `proto-rto-next-20261014-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/rto-next-verified-steps/run.py", line 10, in command
+- `proto-rto-next-20261014-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/rto-next-verified-steps/run.py", line 52, in main
+- `proto-rto-next-20261014-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/rto-next-verified-steps/run.py", line 10, in command
 - `proto-rto-next-20261014-01/failure.log.gz`: RuntimeError: fixture-gs-binding: LLVM ERROR: Expected existing current CPU pointer selection
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

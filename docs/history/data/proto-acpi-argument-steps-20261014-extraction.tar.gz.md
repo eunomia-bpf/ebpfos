@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-acpi-argument-steps-20261014-extraction.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/acpi-argument-verified-steps/analysis.md](../../../experiments/proto/acpi-argument-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/acpi-argument-verified-steps/analysis.md](../../../experiments/proto/archive/loops/acpi-argument-verified-steps/analysis.md):
 
 > - `results/proto-acpi-argument-steps-20261014-01/`: direct canonical reduction
 >   stops with a host heap-corruption diagnostic; no selected output is retained

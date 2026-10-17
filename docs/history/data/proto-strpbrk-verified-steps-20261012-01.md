@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-strpbrk-verified-steps-20261012-01`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/strpbrk-verified-steps/README.md](../../../experiments/proto/strpbrk-verified-steps/README.md):
+From [experiments/proto/archive/loops/strpbrk-verified-steps/README.md](../../../experiments/proto/archive/loops/strpbrk-verified-steps/README.md):
 
 > See analysis, measurements,
 > comparisons, native controls,
@@ -24,8 +24,8 @@ Observed results (source statements, including failed attempts):
 - `proto-strpbrk-verified-steps-20261012-01/source-ir.log.gz`: !3209 = !DIDerivedType(tag: DW_TAG_member, name: "memory_failure", scope: !3202, file: !17, line: 100, baseType: !3210, size: 64, offset: 128)
 - `proto-strpbrk-verified-steps-20261012-01/shape-0.log.gz`: {"argv": ["/workspaces/repository/results/proto-strpbrk-verified-steps-20261012-01/work/shape", "/workspaces/repository/results/proto-strpbrk-verified-steps-20261012-01/work/combined.bc", "bpf", "0", "/workspaces/repository/results/proto-strpbrk-verified-steps-20261012-01/work/0.bc"], "rc": -6}
 - `proto-strpbrk-verified-steps-20261012-01/reader-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-fshort-wchar", "-O2", "-g", "-emit-llvm", "-c", "/workspaces/repository/results/proto-strpbrk-verified-steps-20261012-01/work/sources/strpbrk-verified-steps/reader.bpf.c", "-o", "/workspaces/repository/results/proto-strpbrk-verified-steps-20261012-01/work/reader.bc"], "rc": 0}
-- `proto-strpbrk-verified-steps-20261012-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/strpbrk-verified-steps/run.py", line 27, in main
-- `proto-strpbrk-verified-steps-20261012-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/strpbrk-verified-steps/run.py", line 10, in command
+- `proto-strpbrk-verified-steps-20261012-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/strpbrk-verified-steps/run.py", line 27, in main
+- `proto-strpbrk-verified-steps-20261012-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/strpbrk-verified-steps/run.py", line 10, in command
 - `proto-strpbrk-verified-steps-20261012-01/failure.log.gz`: RuntimeError: shape-0: LLVM ERROR: Unexpected source closure
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

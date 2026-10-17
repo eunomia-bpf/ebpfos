@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-pointer-loop-jit-20261011.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/pointer-loop-jit/README.md](../../../experiments/proto/pointer-loop-jit/README.md):
+From [experiments/proto/archive/loops/pointer-loop-jit/README.md](../../../experiments/proto/archive/loops/pointer-loop-jit/README.md):
 
 > Analysis, admission counts, completion counts,
 > unchanged bodies, samples, native records,

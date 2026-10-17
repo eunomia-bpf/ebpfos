@@ -4,7 +4,7 @@ The recorded failure or scope limit shows why verbose verifier logs can fail a v
 
 ## What happened
 
-The [perf page-cursor prototype/CSVs](../../experiments/proto/perf-skip-verified-steps/analysis.md)
+The [perf page-cursor prototype/CSVs](../../experiments/proto/archive/loops/perf-skip-verified-steps/analysis.md)
 repeats negative-log saturation: `results/proto-perf-skip-20261014-01/`
 returns ENOSPC with 67,108,863 bytes even though its tail reports
 1,000,001 processed instructions. Both accepted forms independently admit
@@ -15,7 +15,7 @@ and guest case streams match; rebuild debug paths differ, so entire-object
 identity is not claimed. The corrected controller begins negative controls
 with compact logging. No bytecode instruction or verifier budget changes.
 
-The [protection-batch scan prototype/CSVs](../../experiments/proto/mprotect-pte-verified-steps/analysis.md)
+The [protection-batch scan prototype/CSVs](../../experiments/proto/archive/loops/mprotect-pte-verified-steps/analysis.md)
 repeats the negative-log saturation: its first uncut load returns ENOSPC
 with 67,108,863 bytes, while the tail records the 8,193-jump stop. The
 `results/proto-mprotect-pte-verified-steps-20261013-02/` KVM guest reloads
@@ -26,7 +26,7 @@ states, matching the saturated attempt. It executes no source entry;
 in `-01/`. Future negative controls use compact logging. No program or
 verifier budget changes to repair the diagnostic.
 
-The [skipped allocator interval prototype/CSVs](../../experiments/proto/percpu-zero-area-verified-steps/analysis.md)
+The [skipped allocator interval prototype/CSVs](../../experiments/proto/archive/loops/percpu-zero-area-verified-steps/analysis.md)
 repeats this with a 16-MiB level-six buffer: the exact admitted step returns
 ENOSPC with 16,777,215 logged bytes in
 `results/proto-percpu-zero-area-20261012-03/`. Its success messages and final
@@ -36,7 +36,7 @@ execution objects on the same image with 64-MiB diagnostic storage. Complete
 their 99,692/99,755 work counts. This load-only retry changes no bytecode or
 verifier budget; 6,070 separate native/JIT comparisons remain in `-04/`.
 
-The [allocator region source-bound prototype/CSVs](../../experiments/proto/percpu-region-source-bound/analysis.md)
+The [allocator region source-bound prototype/CSVs](../../experiments/proto/archive/loops/percpu-region-source-bound/analysis.md)
 retains the same named-log limitation in
 `results/proto-percpu-region-source-bound-20261012-03/`: level five (basic
 logging plus statistics) admits all four objects, but retains only the last
@@ -47,7 +47,7 @@ the largest log is 26,646,447 bytes. Neither retry executes a source entry.
 The 1,488 separate native/JIT comparisons remain in `-02/`. Statistics-only
 negative logs there retain complete jump-budget failures; no limit is changed.
 
-The [October 12 PTE source-bound prototype/CSVs](../../experiments/proto/folio-pte-source-bound/analysis.md)
+The [October 12 PTE source-bound prototype/CSVs](../../experiments/proto/archive/loops/folio-pte-source-bound/analysis.md)
 retains two 64-MiB level-two ENOSPC logs in
 `results/proto-folio-pte-source-bound-20261012-02/`, each exactly 67,108,863
 bytes. Their tails show different budget stops but do not make the saturated
@@ -125,7 +125,7 @@ failure. An 8-MiB diagnostic buffer admitted unchanged bytecode and retained
 capacity changed; no instruction/state budget was raised. The earlier failure
 is not classified as a deterministic program rejection.
 
-The [global-loop-bounds prototype](../../experiments/proto/global-loop-bounds/README.md)
+The [global-loop-bounds prototype](../../experiments/proto/archive/loops/global-loop-bounds/README.md)
 showed that level 1 can also saturate a 32-MiB buffer while tracing a rejection.
 Two eight-slot global loops reached 1,000,001 processed instructions but
 returned ENOSPC. Re-loading only these objects with stock `BPF_LOG_STATS`
@@ -327,7 +327,7 @@ load also reports errno0 rather than an unrelated stale libbpf errno.
 
 ## Retained accounting operations exceed the small trace buffer, October 12
 
-The [October 14 trace-type parser](../../experiments/proto/filter-type-verified-steps/analysis.md) repeats capacity loss in an observation array rather than the verifier log. Native `results/proto-filter-type-20261014-02/` returns correct classifications for all 212 originals, but one observed clone emits 17,155 events into 16,384 slots and loses 771. The controller returns rc3; no compiled guest runs. Its overflow counter is reported in the inherited access-errors column and is not evidence of 771 invalid source reads. Final `-03/` reserves 20,000 diagnostic events and retains all ordered reads/edges for 424 separate-native compiled comparisons. The larger storage changes prepared objects/map size, so this is not an identical-object comparison. It changes neither source completion nor checker budgets; the incomplete earlier trace receives no complete-trace credit.
+The [October 14 trace-type parser](../../experiments/proto/archive/loops/filter-type-verified-steps/analysis.md) repeats capacity loss in an observation array rather than the verifier log. Native `results/proto-filter-type-20261014-02/` returns correct classifications for all 212 originals, but one observed clone emits 17,155 events into 16,384 slots and loses 771. The controller returns rc3; no compiled guest runs. Its overflow counter is reported in the inherited access-errors column and is not evidence of 771 invalid source reads. Final `-03/` reserves 20,000 diagnostic events and retains all ordered reads/edges for 424 separate-native compiled comparisons. The larger storage changes prepared objects/map size, so this is not an identical-object comparison. It changes neither source completion nor checker budgets; the incomplete earlier trace receives no complete-trace credit.
 
 [RT's accounting arrivals/CSVs](../../experiments/rt-component-runtime/vm-arrivals-analysis.md)
 retain `rt-busybox-arrivals-20261012-01`: native completes 336 source calls,

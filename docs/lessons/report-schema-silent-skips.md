@@ -8,7 +8,7 @@ On 2026-10-03 [7e5b265e](https://github.com/eunomia-bpf/ebpfos/commit/7e5b265e) 
 
 ## Signed constants in saved-state reports
 
-The [attribute-handler prototype](../../experiments/proto/xattr-resolve-verified-steps/analysis.md)
+The [attribute-handler prototype](../../experiments/proto/archive/loops/xattr-resolve-verified-steps/analysis.md)
 finds a related omission during state-table review: a store-value pattern
 accepts unsigned tokens but silently skips `store i64 -22` and `-95`.
 All 302 native originals and 604 compiled comparisons already pass. The

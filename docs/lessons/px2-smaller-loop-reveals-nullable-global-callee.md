@@ -7,7 +7,7 @@ nullable input safe to dereference.
 ## What happened
 
 On 2026-10-10, [279282e3](https://github.com/eunomia-bpf/ebpfos/commit/279282e32d249e776b771e7a20b858f298f80f04)
-published the [bound-35 prototype](../../experiments/proto/bpf-loop-record-nullable-callee/README.md), which
+published the [bound-35 prototype](../../experiments/proto/archive/loops/bpf-loop-record-nullable-callee/README.md), which
 compared an ordinary global record pointer, the same interface with stock
 `arg:nonnull`, and scalar-index dispatch. Canonical stock Linux 7.1.8 #10 in
 one-vCPU KVM rejected the ordinary first callee read at 573,082 aggregate

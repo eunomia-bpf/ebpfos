@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-xattr-resolve-20261014-01`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/xattr-resolve-verified-steps/README.md](../../../experiments/proto/xattr-resolve-verified-steps/README.md):
+From [experiments/proto/archive/loops/xattr-resolve-verified-steps/README.md](../../../experiments/proto/archive/loops/xattr-resolve-verified-steps/README.md):
 
 > Compressed raw: `results/proto-xattr-resolve-20261014-preflight/` and `results/proto-xattr-resolve-20261014-01/`, described in analysis and attempts.csv. Canonical IR/BTF/images are reused in place; no whole-image batch runs. LLVM 18.1.3 and the existing diagnostic Linux 7.1.8 image are recorded separately from WK's scoped image.
 

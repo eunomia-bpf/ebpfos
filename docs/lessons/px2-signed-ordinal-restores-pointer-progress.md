@@ -6,7 +6,7 @@ compilation flags limit the result's applicability to Linux.
 
 ## What happened
 
-On 2026-10-10 [9cdfbacb](https://github.com/eunomia-bpf/ebpfos/commit/9cdfbacb6d40078b136161f3286ec71f19fb9eb4), the [signedness prototype](../../experiments/proto/bpf-loop-paired-ordinal-signedness/README.md)
+On 2026-10-10 [9cdfbacb](https://github.com/eunomia-bpf/ebpfos/commit/9cdfbacb6d40078b136161f3286ec71f19fb9eb4), the [signedness prototype](../../experiments/proto/archive/loops/bpf-loop-paired-ordinal-signedness/README.md)
 changes only an unmasked command ordinal and its inlined helper parameter from
 unsigned 32-bit to signed int. Odd-first paired countdown loops use bounds
 31/32/33, with nonnegative indices and no overflow. Clang 18.1.3/LLVM 18 BPF v3
@@ -14,7 +14,7 @@ uses default overflow rules. One actual KVM run on Linux 7.1.8 #10 keeps the
 stock verifier, JIT and budgets unchanged; all six entries admit, and all
 3,168 BPF and 3,168 separate untimed native checks match an independent oracle.
 
-[Saved code](../../experiments/proto/bpf-loop-paired-ordinal-signedness/loop-code.csv)
+[Saved code](../../experiments/proto/archive/loops/bpf-loop-paired-ordinal-signedness/loop-code.csv)
 shows signed frontend additions carrying `nsw`, promoted i64 ordinal PHIs,
 and a generated advancing pointer with group command loads at offsets -1/0.
 Unsigned output keeps i32 PHIs, zero extensions and repeated address formation.
@@ -22,7 +22,7 @@ Signed unlinked entry text and relocation records exactly match the preceding
 unsigned 64-bit entries. This comparison does not claim loaded/JIT byte identity.
 Signed entries save four BPF slots and eighteen JIT bytes but keep sixteen-byte
 frames and two static stack loads/stores; native text grows thirty-two bytes.
-[Processed work](../../experiments/proto/bpf-loop-paired-ordinal-signedness/proof-delta.csv)
+[Processed work](../../experiments/proto/archive/loops/bpf-loop-paired-ordinal-signedness/proof-delta.csv)
 falls by 32,406 at 31 and 55,775 at 32/33, while total/peak states rise.
 Successful logs have final statistics only, without a pruning explanation.
 

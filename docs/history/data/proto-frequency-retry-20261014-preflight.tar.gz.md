@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-frequency-retry-20261014-preflight.tar.g
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/frequency-retry-source-bound/analysis.md](../../../experiments/proto/frequency-retry-source-bound/analysis.md):
+From [experiments/proto/archive/loops/frequency-retry-source-bound/analysis.md](../../../experiments/proto/archive/loops/frequency-retry-source-bound/analysis.md):
 
 > - `results/proto-frequency-retry-20261014-preflight/`: the implication query
 >   finds no proven Boolean candidate; preparation stops before KVM.

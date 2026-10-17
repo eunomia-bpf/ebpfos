@@ -4,7 +4,7 @@ Predicted execution frequency is weaker than source reachability. An optimized b
 
 ## What happened
 
-On 2026-10-10 [34bd2b54](https://github.com/eunomia-bpf/ebpfos/commit/34bd2b54) retained likely/unlikely metadata in the [loop likelihood control](../../experiments/proto/loop-branch-likelihood/README.md). The unlikely countdown's optimized loop weights were `(1,0)`: the true zero-count successor exited, and the false successor continued. Each unlikely fixture nevertheless matched 2,992 native KVM cases with count greater than one. The continuation remained emitted and executed. All twelve fixtures loaded on stock Linux 7.1.8 #10 with LLVM 18.1.3/O2/BPF v3, and 49,152 native comparisons matched. Raw IR, code and comparisons are in `results/proto-loop-branch-likelihood-20261010/`; the prototype's adjacent CSV records the small results.
+On 2026-10-10 [34bd2b54](https://github.com/eunomia-bpf/ebpfos/commit/34bd2b54) retained likely/unlikely metadata in the [loop likelihood control](../../experiments/proto/archive/loops/loop-branch-likelihood/README.md). The unlikely countdown's optimized loop weights were `(1,0)`: the true zero-count successor exited, and the false successor continued. Each unlikely fixture nevertheless matched 2,992 native KVM cases with count greater than one. The continuation remained emitted and executed. All twelve fixtures loaded on stock Linux 7.1.8 #10 with LLVM 18.1.3/O2/BPF v3, and 49,152 native comparisons matched. Raw IR, code and comparisons are in `results/proto-loop-branch-likelihood-20261010/`; the prototype's adjacent CSV records the small results.
 
 ## Root cause
 

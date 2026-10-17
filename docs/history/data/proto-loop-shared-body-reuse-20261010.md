@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-loop-shared-body-reuse-20261010`. Run da
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/loop-shared-body-reuse/README.md](../../../experiments/proto/loop-shared-body-reuse/README.md):
+From [experiments/proto/archive/loops/loop-shared-body-reuse/README.md](../../../experiments/proto/archive/loops/loop-shared-body-reuse/README.md):
 
 > **Data/raw:** results.csv (eight rows),
 > savings.csv (four), checks.csv (64),

@@ -10,7 +10,7 @@ WK STATUS's BusyBox blockers and the existing prototype READMEs were checked
 first. Completed BusyBox worklist `184705Z` records this complete function as
 `verifier_limit`, on **841 overlapping paths**. It has no measured prototype;
 the retained earlier extraction was source inspection only. The earlier
-[reference-count experiment](../../../refcount-outlined-tail/README.md) measures
+[reference-count experiment](../../loops/refcount-outlined-tail/README.md) measures
 outlining the **exit tail**, and the earlier kobject experiment measures the
 acquisition-loop cut. Those are controls, not repeated new questions here.
 `try_get_uprobe` has no row in the latest completed scoped `003254Z` table;

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-loop-counter-width-20261010.tar.g
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/loop-counter-width/README.md](../../../experiments/proto/loop-counter-width/README.md):
+From [experiments/proto/archive/loops/loop-counter-width/README.md](../../../experiments/proto/archive/loops/loop-counter-width/README.md):
 
 > The runner's shared-helper import was subsequently repaired with the
 > direction prototype; it could select

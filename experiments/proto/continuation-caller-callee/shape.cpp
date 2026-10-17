@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #define main unused_parser_main
-#include "../integer-parser-verified-steps/shape.cpp"
+#include "../archive/loops/integer-parser-verified-steps/shape.cpp"
 #undef main
 #include "llvm/Analysis/ValueTracking.h"
 #include "call_steps.h"

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-frequency-resolution-20261013-01`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/frequency-resolution-verified-steps/README.md](../../../experiments/proto/frequency-resolution-verified-steps/README.md):
+From [experiments/proto/archive/loops/frequency-resolution-verified-steps/README.md](../../../experiments/proto/archive/loops/frequency-resolution-verified-steps/README.md):
 
 > Short analysis, attempts, native results.
 > Compressed raw: `results/proto-frequency-resolution-20261013-preflight/`

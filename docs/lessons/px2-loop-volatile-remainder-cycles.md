@@ -5,12 +5,12 @@ source call counts alone do not predict the resulting machine performance.
 
 ## What happened
 
-The 2026-10-10 [prototype and analysis](../../experiments/proto/loop-volatile-remainder-cycles/README.md),
-[summary](../../experiments/proto/loop-volatile-remainder-cycles/results.csv),
-[paired differences](../../experiments/proto/loop-volatile-remainder-cycles/paired.csv),
-[all samples](../../experiments/proto/loop-volatile-remainder-cycles/samples.csv),
-[admission](../../experiments/proto/loop-volatile-remainder-cycles/admission.csv)
-and [function sizes](../../experiments/proto/loop-volatile-remainder-cycles/functions.csv)
+The 2026-10-10 [prototype and analysis](../../experiments/proto/archive/loops/loop-volatile-remainder-cycles/README.md),
+[summary](../../experiments/proto/archive/loops/loop-volatile-remainder-cycles/results.csv),
+[paired differences](../../experiments/proto/archive/loops/loop-volatile-remainder-cycles/paired.csv),
+[all samples](../../experiments/proto/archive/loops/loop-volatile-remainder-cycles/samples.csv),
+[admission](../../experiments/proto/archive/loops/loop-volatile-remainder-cycles/admission.csv)
+and [function sizes](../../experiments/proto/archive/loops/loop-volatile-remainder-cycles/functions.csv)
 record unchanged stock Linux 7.1.8 #10 in one-vCPU/4-GiB KVM, with the same
 C source built native/BPF v3 at O2 by Clang/LLVM 18.1.3. Raw:
 `results/proto-loop-volatile-remainder-cycles-20261010/`.

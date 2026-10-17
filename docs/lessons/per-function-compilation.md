@@ -171,7 +171,7 @@ The initial recipe/reproducer and complete helper sets stay compressed under
 `results/wk-20261011T210138Z/changed-ready-regressions/`. Source-leaf reach
 and the complete emitted function set are different compilation boundaries.
 
-The [first-match pointer prototype/CSV](../../experiments/proto/strpbrk-verified-steps/analysis.md)
+The [first-match pointer prototype/CSV](../../experiments/proto/archive/loops/strpbrk-verified-steps/analysis.md)
 repeats that boundary distinction. Its first constructor counted the diagnostic
 byte-reader definition as an extra original and aborted before object emission
 or KVM. Removing that unnecessary module-wide count leaves the selected source
@@ -255,7 +255,7 @@ The [October 11 single-call ABI repair/CSVs](../../experiments/v-verifier/SINGLE
 
 ## Root cause
 
-The [ring-buffer validator prototype](../../experiments/proto/ring-buffer-validate-verified-steps/analysis.md)
+The [ring-buffer validator prototype](../../experiments/proto/archive/loops/ring-buffer-validate-verified-steps/analysis.md)
 finds a scoped-extraction counterpart on October 13: the C source names
 `rb_read_data_buffer`, but canonical optimization already inlined that
 definition. Listing it as a required member fails before output or KVM.

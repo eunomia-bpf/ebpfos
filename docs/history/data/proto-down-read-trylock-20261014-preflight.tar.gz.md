@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-down-read-trylock-20261014-preflight.tar
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/inode-query-verified-steps/README.md](../../../experiments/proto/inode-query-verified-steps/README.md):
+From [experiments/proto/archive/loops/inode-query-verified-steps/README.md](../../../experiments/proto/archive/loops/inode-query-verified-steps/README.md):
 
 > Compressed raw: `results/proto-down-read-trylock-20261014-preflight/`, `results/proto-inode-query-20261014-preflight/` and `results/proto-inode-query-20261014-01/` through `-03/`; analysis, attempts, measurements, coverage. The first priority preflight retains `down_read_trylock`'s four missing existing preemption/current-task bindings; no low-level operation was built. Two host preparation failures are retained. The first KVM pair passes. LLVM 18.1.3 and the existing diagnostic Linux 7.1.8 image are recorded separately from WK's image. Canonical IR/BTF/images are reused in place.
 

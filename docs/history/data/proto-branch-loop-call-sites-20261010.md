@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-branch-loop-call-sites-20261010`. Run da
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/branch-loop-call-sites/README.md](../../../experiments/proto/branch-loop-call-sites/README.md):
+From [experiments/proto/archive/loops/branch-loop-call-sites/README.md](../../../experiments/proto/archive/loops/branch-loop-call-sites/README.md):
 
 > **Raw:** results/proto-branch-loop-call-sites-20261010/ (~6.7 MiB, compressed); full sources/IR/objects/logs/comparisons/summary. Canonical image/library read in place; no canonical IR/BTF/image copy or whole-image batch.
 

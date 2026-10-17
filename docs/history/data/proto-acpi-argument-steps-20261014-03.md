@@ -9,8 +9,8 @@ No explicit invocation was recovered from the selected text; the existing analys
 Observed results (source statements, including failed attempts):
 
 - `proto-acpi-argument-steps-20261014-03/failure.log.gz`: NameError: name 'hashlib' is not defined. Did you forget to import 'hashlib'
-- `proto-acpi-argument-steps-20261014-03/failure.log.gz`: File "/workspaces/repository/experiments/proto/acpi-argument-verified-steps/retry.py", line 19, in main
-- `proto-acpi-argument-steps-20261014-03/failure.log.gz`: File "/workspaces/repository/experiments/proto/acpi-argument-verified-steps/guest.py", line 35, in guest
+- `proto-acpi-argument-steps-20261014-03/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/acpi-argument-verified-steps/retry.py", line 19, in main
+- `proto-acpi-argument-steps-20261014-03/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/acpi-argument-verified-steps/guest.py", line 35, in guest
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

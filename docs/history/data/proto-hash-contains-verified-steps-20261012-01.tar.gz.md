@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-hash-contains-verified-steps-20261012-01
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/hash-contains-verified-steps/README.md](../../../experiments/proto/hash-contains-verified-steps/README.md):
+From [experiments/proto/archive/loops/hash-contains-verified-steps/README.md](../../../experiments/proto/archive/loops/hash-contains-verified-steps/README.md):
 
 > **What it teaches.** Returning at both source backedges retains the combined
 > predicate: a filter miss skips the exclusion walk; an empty filter permits it;
@@ -18,8 +18,8 @@ From [experiments/proto/hash-contains-verified-steps/README.md](../../../experim
 > Compressed raw: `results/proto-hash-contains-verified-steps-20261012-01/`.
 >
 > ```sh
-> python3 experiments/proto/hash-contains-verified-steps/run.py --out results/<fresh-run>
-> python3 experiments/proto/hash-contains-verified-steps/extract.py --raw results/<fresh-run>
+> python3 experiments/proto/archive/loops/hash-contains-verified-steps/run.py --out results/<fresh-run>
+> python3 experiments/proto/archive/loops/hash-contains-verified-steps/extract.py --raw results/<fresh-run>
 > ```
 
 Recorded command/input/tool observations:

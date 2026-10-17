@@ -6,7 +6,7 @@ verification even when an independently bounded global has the same code.
 
 ## What happened
 
-The [shared-call bound prototype](../../experiments/proto/branch-loop-bounds/README.md)
+The [shared-call bound prototype](../../experiments/proto/archive/loops/branch-loop-bounds/README.md)
 tested eight branches and one emitted call per input, with uniform mask 63,
 ascending masks `[1,3,7,15,23,31,47,63]`, or the reversed assignment. Each
 branch also chose the recurrence seed and post-call addition. Masks define

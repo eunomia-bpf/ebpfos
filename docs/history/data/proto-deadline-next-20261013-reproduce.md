@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-deadline-next-20261013-reproduce`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/deadline-next-verified-steps/analysis.md](../../../experiments/proto/deadline-next-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/deadline-next-verified-steps/analysis.md](../../../experiments/proto/archive/loops/deadline-next-verified-steps/analysis.md):
 
 > The published runner repeats only that selected extraction, or consumes its
 > retained compressed leaf. A fresh host extraction/reduction check under
@@ -19,10 +19,10 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `proto-deadline-next-20261013-reproduce/reader.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-fshort-wchar", "-O2", "-g", "-emit-llvm", "-c", "/workspaces/repository/experiments/proto/deadline-next-verified-steps/reader.bpf.c", "-o", "/workspaces/repository/results/proto-deadline-next-20261013-reproduce/work/reader.bc"], "rc": 0}
-- `proto-deadline-next-20261013-reproduce/shape-build.log.gz`: {"argv": ["clang++-18", "-O2", "-I/usr/lib/llvm-18/include", "-std=c++17", "-fno-exceptions", "-funwind-tables", "-D_GNU_SOURCE", "-D__STDC_CONSTANT_MACROS", "-D__STDC_FORMAT_MACROS", "-D__STDC_LIMIT_MACROS", "-L/usr/lib/llvm-18/lib", "-lLLVM-18", "-std=c++17", "/workspaces/repository/experiments/proto/deadline-next-verified-steps/shape.cpp", "-o", "/workspaces/repository/results/proto-deadline-next-20261013-reproduce/work/shape"], "rc": 0}
-- `proto-deadline-next-20261013-reproduce/shape-build.log.gz`: In file included from /workspaces/repository/experiments/proto/deadline-next-verified-steps/shape.cpp:3:
-- `proto-deadline-next-20261013-reproduce/shape-build.log.gz`: /workspaces/repository/experiments/proto/deadline-next-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+- `proto-deadline-next-20261013-reproduce/reader.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-fshort-wchar", "-O2", "-g", "-emit-llvm", "-c", "/workspaces/repository/experiments/proto/archive/loops/deadline-next-verified-steps/reader.bpf.c", "-o", "/workspaces/repository/results/proto-deadline-next-20261013-reproduce/work/reader.bc"], "rc": 0}
+- `proto-deadline-next-20261013-reproduce/shape-build.log.gz`: {"argv": ["clang++-18", "-O2", "-I/usr/lib/llvm-18/include", "-std=c++17", "-fno-exceptions", "-funwind-tables", "-D_GNU_SOURCE", "-D__STDC_CONSTANT_MACROS", "-D__STDC_FORMAT_MACROS", "-D__STDC_LIMIT_MACROS", "-L/usr/lib/llvm-18/lib", "-lLLVM-18", "-std=c++17", "/workspaces/repository/experiments/proto/archive/loops/deadline-next-verified-steps/shape.cpp", "-o", "/workspaces/repository/results/proto-deadline-next-20261013-reproduce/work/shape"], "rc": 0}
+- `proto-deadline-next-20261013-reproduce/shape-build.log.gz`: In file included from /workspaces/repository/experiments/proto/archive/loops/deadline-next-verified-steps/shape.cpp:3:
+- `proto-deadline-next-20261013-reproduce/shape-build.log.gz`: /workspaces/repository/experiments/proto/archive/loops/deadline-next-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

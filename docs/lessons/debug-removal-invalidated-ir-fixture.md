@@ -9,7 +9,7 @@ The [integer structure-return run](../history/data/v-sret-results-20261010.tar.g
 
 ## Cloned wrapper return type, 2026-10-14
 
-The [count-exit prototype/CSVs](../../experiments/proto/strnchr-exhaustion-before-cut/README.md)
+The [count-exit prototype/CSVs](../../experiments/proto/archive/loops/strnchr-exhaustion-before-cut/README.md)
 first runs LLVM loop rotation while its integer-return wrapper still contains
 the cloned source's pointer return. Function verification reports
 `Function return type does not match operand type of return inst!` before

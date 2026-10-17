@@ -136,7 +136,7 @@ then build. Failed and repaired build logs remain under
 
 ## What happened
 
-The October 12 [mount-lookup prototype](../../experiments/proto/mount-lookup-verified-steps/analysis.md)
+The October 12 [mount-lookup prototype](../../experiments/proto/archive/loops/mount-lookup-verified-steps/analysis.md)
 copied its controller and fixture header into the frozen tree but omitted
 the controller's new `cases.h` include. LLVM emitted all three selected
 objects; the static controller build then stopped with `cases.h file not found`,

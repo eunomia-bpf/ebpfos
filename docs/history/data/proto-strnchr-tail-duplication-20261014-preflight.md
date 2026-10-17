@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-strnchr-tail-duplication-20261014-prefli
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/strnchr-resume-tail-duplication/README.md](../../../experiments/proto/strnchr-resume-tail-duplication/README.md):
+From [experiments/proto/archive/loops/strnchr-resume-tail-duplication/README.md](../../../experiments/proto/archive/loops/strnchr-resume-tail-duplication/README.md):
 
 > Raw outputs are compressed under
 > `results/proto-strnchr-tail-duplication-20261014-preflight/` and `-01/`.

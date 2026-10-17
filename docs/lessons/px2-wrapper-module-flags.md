@@ -62,7 +62,7 @@ linking diagnostic; the separate KVM differential remains separately recorded.
 
 ## Scheduler tree-removal preflight recurrence, 2026-10-13
 
-The [scheduler removal prototype](../../experiments/proto/fair-dequeue-verified-steps/analysis.md)
+The [scheduler removal prototype](../../experiments/proto/archive/loops/fair-dequeue-verified-steps/analysis.md)
 first links its diagnostic reader without `-fshort-wchar` and gets the same
 `wchar_size` conflict. Raw failure:
 `results/proto-fair-dequeue-20261013-preflight/reader-preflight-link.log.gz`.

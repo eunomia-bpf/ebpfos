@@ -16,7 +16,7 @@ Observed results (source statements, including failed attempts):
 - `proto-filter-type-20261014-01/selection.json.gz`: per_function.failure_cause=verifier_limit: BPF program is too large. Processed # insn
 - `proto-filter-type-20261014-01/control-build.log.gz`: {"argv": ["clang++-18", "-O2", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-static", "-I", "/workspaces/repository/kernel/tools/lib", "-I", "/workspaces/repository/kernel/tools/include", "/workspaces/repository/results/proto-filter-type-20261014-01/work/sources/filter-type-verified-steps/control.cpp", "/workspaces/repository/results/proto-filter-type-20261014-01/work/native.o", "/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a", "-lelf", "-lz", "-lzstd", "-o", "/workspaces/repository/results/proto-filter-type-20261014-01/work/control"], "rc": 1}
 - `proto-filter-type-20261014-01/control-build.log.gz`: 1 error generated.
-- `proto-filter-type-20261014-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/filter-type-verified-steps/run.py", line 10, in command
+- `proto-filter-type-20261014-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/filter-type-verified-steps/run.py", line 10, in command
 - `proto-filter-type-20261014-01/failure.log.gz`: RuntimeError: control-build: /workspaces/repository/results/proto-filter-type-20261014-01/work/sources/filter-type-verified-steps/control.cpp:40:12: error: unused function 'get' [-Werror,-Wunused-function]
 - `proto-filter-type-20261014-01/failure.log.gz`: 1 error generated.
 

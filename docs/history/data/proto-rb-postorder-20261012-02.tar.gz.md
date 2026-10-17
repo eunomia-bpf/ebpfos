@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-rb-postorder-20261012-02.tar.gz`. Run da
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/rb-postorder-verified-steps/analysis.md](../../../experiments/proto/rb-postorder-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/rb-postorder-verified-steps/analysis.md](../../../experiments/proto/archive/loops/rb-postorder-verified-steps/analysis.md):
 
 > `results/proto-rb-postorder-20261012-02/` loads the same byte-identical accepted
 > objects on the same image with complete named 64-MiB verifier logs.

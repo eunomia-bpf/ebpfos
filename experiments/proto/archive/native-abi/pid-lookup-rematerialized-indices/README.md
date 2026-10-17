@@ -8,7 +8,7 @@ The selected function is `trace_pid_list_is_set`, a sparse PID lookup.
 WK STATUS's BusyBox blockers and next layer were checked first, then the
 remaining worklist and existing prototype READMEs. Worklist `184705Z`
 records **loop_bound on 841 overlapping paths**. Its two basic retry cuts
-are [already measured](../../../trace-pid-verified-steps/README.md); this experiment
+are [already measured](../../loops/trace-pid-verified-steps/README.md); this experiment
 answers the new expression-placement question. [Selection](priority.csv).
 
 Use the actual complete canonical Linux body. C++ LLVM code transforms it;

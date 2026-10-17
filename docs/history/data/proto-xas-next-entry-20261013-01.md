@@ -14,7 +14,7 @@ Observed results (source statements, including failed attempts):
 - `proto-xas-next-entry-20261013-01/selection.json.gz`: verdict.compiled=true
 - `proto-xas-next-entry-20261013-01/selection.json.gz`: verdict.admitted=false
 - `proto-xas-next-entry-20261013-01/selection.json.gz`: verdict.own_body_verdict=rejected
-- `proto-xas-next-entry-20261013-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/xas-next-entry-verified-steps/run.py", line 24, in main
+- `proto-xas-next-entry-20261013-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/xas-next-entry-verified-steps/run.py", line 24, in main
 - `proto-xas-next-entry-20261013-01/failure.log.gz`: FileNotFoundError: [Errno 2] No such file or directory: '/workspaces/repository/results/proto-xas-next-entry-20261013-preflight/leaf.bc.gz'
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

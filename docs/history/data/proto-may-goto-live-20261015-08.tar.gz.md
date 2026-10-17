@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-may-goto-live-20261015-08.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/may-goto-live-loops/analysis.md](../../../experiments/proto/may-goto-live-loops/analysis.md):
+From [experiments/proto/archive/loops/may-goto-live-loops/analysis.md](../../../experiments/proto/archive/loops/may-goto-live-loops/analysis.md):
 
 > `results/proto-may-goto-live-20261015-08/` retains both actual KVM guests,
 > all selected source/compiled inputs, commands, raw verifier output, workload

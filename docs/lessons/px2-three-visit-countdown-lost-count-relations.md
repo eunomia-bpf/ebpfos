@@ -7,7 +7,7 @@ quotient/remainder form encountered a map-bound rejection first.
 
 On 2026-10-10, [50d63f24](https://github.com/eunomia-bpf/ebpfos/commit/50d63f24db223f47df76aa74d5d25fe5fc5737f0)
 published the six-entry comparison and its adjacent CSVs.
-The [three-visit prototype](../../experiments/proto/bpf-loop-three-visit-groups/README.md)
+The [three-visit prototype](../../experiments/proto/archive/loops/bpf-loop-three-visit-groups/README.md)
 compares paired versus three-visit explicit-pointer command walks at bounds
 34/35/36 under `-fno-strict-overflow`. Three-visit entries run a one/two-visit
 remainder first, then `records / 3` countdown groups; all source visits and
@@ -32,7 +32,7 @@ compiler output and complete stock logs remain. No whole-image batch or WK gain.
 
 ## Root cause
 
-[Saved code and traces](../../experiments/proto/bpf-loop-three-visit-groups/loop-code.csv)
+[Saved code and traces](../../experiments/proto/archive/loops/bpf-loop-three-visit-groups/loop-code.csv)
 show an optimized `udiv i8` and ordinary emitted `w8 /= 3`. The source's combined
 nonzero/maximum guard refines a separate masked/biased 64-bit count. A fresh
 32-bit masked count still has range 0–255 and the quotient 0–85 in the first

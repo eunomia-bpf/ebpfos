@@ -10,7 +10,7 @@ On 2026-10-10 [5a16f1c73](https://github.com/eunomia-bpf/ebpfos/commit/5a16f1c73
 published the paired source and KVM verdicts; the [saved-run assessment](../history/data/proto-bpf-private-continuation-caller-index-20261010.md)
 retains both failed forty-visit forms separately from executed smaller forms.
 
-The [caller-index prototype](../../experiments/proto/bpf-private-continuation-caller-index/README.md)
+The [caller-index prototype](../../experiments/proto/archive/loops/bpf-private-continuation-caller-index/README.md)
 pairs step-read and caller-read index at step sizes 1/4/16/40. Both carry
 private pointer, captured end and previous cursor into a static step and return
 only the four-byte cursor. Both retain the same 24-byte state, early completion,
@@ -50,7 +50,7 @@ earlier packed-return failures. Caller-read index supplies the same private
 value through different registers/value flow, while cursor-only return keeps
 successful small forms. A causal explanation of the verifier's internal
 exploration is not isolated. Fewer states can accompany substantially more
-processed work. [Paired counters and physical interfaces](../../experiments/proto/bpf-private-continuation-caller-index/README.md).
+processed work. [Paired counters and physical interfaces](../../experiments/proto/archive/loops/bpf-private-continuation-caller-index/README.md).
 
 ## Options and trade-offs
 
@@ -81,7 +81,7 @@ step read and register pressure.
 Compare processed work as well as total/peak states, physical argument counts,
 frame sizes and source read order. Use the loader's return value for successful
 loads instead of incidental saved errno. Keep failed prefixes and rejected
-executions separate in the [producer counters and execution extracts](../../experiments/proto/bpf-private-continuation-caller-index/README.md).
+executions separate in the [producer counters and execution extracts](../../experiments/proto/archive/loops/bpf-private-continuation-caller-index/README.md).
 
 ## Related lessons
 

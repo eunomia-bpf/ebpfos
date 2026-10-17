@@ -4,11 +4,11 @@ Recorded 2026-10-10 from `results/proto-fair-rotation-20261014-preflight`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/fair-dequeue-outlined-rotation/README.md](../../../experiments/proto/fair-dequeue-outlined-rotation/README.md):
+From [experiments/proto/archive/loops/fair-dequeue-outlined-rotation/README.md](../../../experiments/proto/archive/loops/fair-dequeue-outlined-rotation/README.md):
 
 > ```sh
-> python3 experiments/proto/fair-dequeue-outlined-rotation/run.py --source results/proto-fair-rotation-20261014-preflight/source.bc.gz --out results/<fresh-run>
-> python3 experiments/proto/fair-dequeue-outlined-rotation/extract.py --raw results/<fresh-run>
+> python3 experiments/proto/archive/loops/fair-dequeue-outlined-rotation/run.py --source results/proto-fair-rotation-20261014-preflight/source.bc.gz --out results/<fresh-run>
+> python3 experiments/proto/archive/loops/fair-dequeue-outlined-rotation/extract.py --raw results/<fresh-run>
 > ```
 
 Recorded command/input/tool observations:

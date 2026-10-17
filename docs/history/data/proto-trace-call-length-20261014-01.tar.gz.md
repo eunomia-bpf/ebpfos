@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-trace-call-length-20261014-01.tar.gz`. R
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/trace-call-length-verified-steps/README.md](../../../experiments/proto/trace-call-length-verified-steps/README.md):
+From [experiments/proto/archive/loops/trace-call-length-verified-steps/README.md](../../../experiments/proto/archive/loops/trace-call-length-verified-steps/README.md):
 
 > Compressed raw: `results/proto-trace-call-length-20261014-preflight/` and `results/proto-trace-call-length-20261014-01/`, described in analysis and attempts.csv. First host preparations and KVM pair pass. LLVM 18.1.3 and the reused diagnostic image are identified separately from WK's image. Canonical IR/BTF/images are reused in place; no whole-image batch runs.
 

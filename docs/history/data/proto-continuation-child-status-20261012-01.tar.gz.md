@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-continuation-child-status-20261012-01.ta
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/continuation-child-status/README.md](../../../experiments/proto/continuation-child-status/README.md):
+From [experiments/proto/archive/loops/continuation-child-status/README.md](../../../experiments/proto/archive/loops/continuation-child-status/README.md):
 
 > Analysis, measurements, execution,
 > trials, failed entries, native controls,

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-strnchr-tail-duplication-20261014-01`. R
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/strnchr-resume-tail-duplication/analysis.md](../../../experiments/proto/strnchr-resume-tail-duplication/analysis.md):
+From [experiments/proto/archive/loops/strnchr-resume-tail-duplication/analysis.md](../../../experiments/proto/archive/loops/strnchr-resume-tail-duplication/analysis.md):
 
 > `results/proto-strnchr-tail-duplication-20261014-preflight/` contains the first
 > successful source reduction, all transformations and native/BPF emission,

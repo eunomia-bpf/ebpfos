@@ -171,7 +171,7 @@ promises are removed from encoded-position GEPs; the refined recipe emits
 all 32 affected objects byte-for-byte identically to the timed ones. These
 adapters prove no arbitrary kernel-object pointer/lifetime contract.
 
-The four loop cuts reuse [the existing C++ cut](../../../integer-parser-verified-steps/README.md):
+The four loop cuts reuse [the existing C++ cut](../../loops/integer-parser-verified-steps/README.md):
 spill cross-block values/PHIs into eight-byte cells, phase in cell 4, completed
 result in cell 5, and returning steps at taken back edges. A compiled driver
 re-enters steps in the same invocation, with the stock budget error exit.

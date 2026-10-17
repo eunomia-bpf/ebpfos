@@ -8,7 +8,7 @@ On 2026-10-01, 3b4468e4 recorded the first clean tmpfs provider load failing a m
 
 ## Checked address differences can be lost too
 
-The [SHA-256 step prototype](../../experiments/proto/sha256-blocks-verified-steps/README.md)
+The [SHA-256 step prototype](../../experiments/proto/archive/loops/sha256-blocks-verified-steps/README.md)
 retains a recurrence in `results/proto-sha256-blocks-20261014-01/`.
 All 40 original/observed native calls pass, and the step receives independent
 success, but its diagnostic schedule-zero helper rejects at

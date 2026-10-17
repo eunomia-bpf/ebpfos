@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-uprobe-find-20261012-preflight.tar.gz`. 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/uprobe-find-verified-steps/README.md](../../../experiments/proto/uprobe-find-verified-steps/README.md):
+From [experiments/proto/archive/loops/uprobe-find-verified-steps/README.md](../../../experiments/proto/archive/loops/uprobe-find-verified-steps/README.md):
 
 > Analysis, measurements,
 > comparisons, native controls,

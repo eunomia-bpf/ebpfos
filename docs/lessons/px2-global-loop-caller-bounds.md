@@ -6,7 +6,7 @@ need not have equal admission results across static and global linkage.
 
 ## What happened
 
-The [global loop-bounds prototype](../../experiments/proto/global-loop-bounds/README.md)
+The [global loop-bounds prototype](../../experiments/proto/archive/loops/global-loop-bounds/README.md)
 passed either a masked count (0–63) or constant 63 to an eight-slot unsigned
 recurrence loop. In canonical stock KVM on 2026-10-10, both global versions
 reached 1,000,001 processed instructions and 10,003 total/peak states.
@@ -103,7 +103,7 @@ raw `results/proto-zone-order-call-boundary-20261011/final-corrected/loads/`.
 
 ## Core bitmap extent, 2026-10-11
 
-The [bitmap word-loop prototype](../../experiments/proto/bitmap-word-loop/analysis.md)
+The [bitmap word-loop prototype](../../experiments/proto/archive/loops/bitmap-word-loop/analysis.md)
 measures the real saved `_find_next_bit` body in six stock canonical KVM loads.
 Only the diagnostic caller's `nbits` is bounded to 0–512; `start` remains
 unrestricted and the source's `start < nbits` condition narrows the read path.
@@ -182,7 +182,7 @@ stock pointer authority nor a generic lowering or WK gain. Retain typed
 facts under the actual entry and subprogram contract; changing linkage alone
 is not a general way to admit source pointer walks under Design P3/P4.
 
-The [actual radix returning cut](../../experiments/proto/radix-lookup-verified-steps/analysis.md)
+The [actual radix returning cut](../../experiments/proto/archive/loops/radix-lookup-verified-steps/analysis.md)
 on October 12 reuses that exact saved unit and cuts both real backedges.
 Its diagnostic nofault memory contract differs from the earlier typed-root
 controls; the matched unsplit still rejects for an infinite loop after 137

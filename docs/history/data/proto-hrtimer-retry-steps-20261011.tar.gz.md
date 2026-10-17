@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-hrtimer-retry-steps-20261011.tar.gz`. Ru
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/hrtimer-retry-steps/README.md](../../../experiments/proto/hrtimer-retry-steps/README.md):
+From [experiments/proto/archive/loops/hrtimer-retry-steps/README.md](../../../experiments/proto/archive/loops/hrtimer-retry-steps/README.md):
 
 > Analysis, cases, shapes,
 > summary, guest.

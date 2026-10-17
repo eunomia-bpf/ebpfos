@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-sha256-blocks-20261014-01`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/sha256-blocks-verified-steps/README.md](../../../experiments/proto/sha256-blocks-verified-steps/README.md):
+From [experiments/proto/archive/loops/sha256-blocks-verified-steps/README.md](../../../experiments/proto/archive/loops/sha256-blocks-verified-steps/README.md):
 
 > Compressed raw: `results/proto-sha256-blocks-20261014-preflight/`, `results/proto-sha256-blocks-20261014-01/` and `-02/`. LLVM 18.1.3 and the existing diagnostic Linux 7.1.8 image are identified separately from WK's image. Canonical IR/BTF/images are reused in place; no whole-image batch, native-set addition or new KOperation.
 

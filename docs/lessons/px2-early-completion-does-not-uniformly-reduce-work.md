@@ -7,7 +7,7 @@ that omitting repeated volatile effects is a faithful source transformation.
 ## What happened
 
 On 2026-10-10 [68b239054](https://github.com/eunomia-bpf/ebpfos/commit/68b239054953e0718a9d37a4deb2394932fbcb3c)
-published the [early-completion prototype](../../experiments/proto/bpf-private-continuation-early-stop/README.md), which
+published the [early-completion prototype](../../experiments/proto/archive/loops/bpf-private-continuation-early-stop/README.md), which
 compared fixed and stop-on-completion outer loops at step sizes 1/4/16/40 in
 one stock Linux 7.1.8 #10 KVM guest. LLVM 18.1.3/BPF v3 emitted direct static
 calls over initialized 24-byte private stack continuations. Each stopped form

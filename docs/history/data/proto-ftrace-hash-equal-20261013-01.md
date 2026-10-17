@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-ftrace-hash-equal-20261013-01`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/ftrace-hash-equal-verified-steps/README.md](../../../experiments/proto/ftrace-hash-equal-verified-steps/README.md):
+From [experiments/proto/archive/loops/ftrace-hash-equal-verified-steps/README.md](../../../experiments/proto/archive/loops/ftrace-hash-equal-verified-steps/README.md):
 
 > Analysis, measurements, coverage,
 > comparisons, native histories. Compressed raw:

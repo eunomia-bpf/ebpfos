@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-kobject-get-20261014-01.tar.gz`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/kobject-get-verified-steps/README.md](../../../experiments/proto/kobject-get-verified-steps/README.md):
+From [experiments/proto/archive/loops/kobject-get-verified-steps/README.md](../../../experiments/proto/archive/loops/kobject-get-verified-steps/README.md):
 
 > Compressed raw: `results/proto-perf-period-20261014-preflight/`, `results/proto-kobject-get-20261014-preflight/` and `results/proto-kobject-get-20261014-01/`; analysis, attempts, measurements, coverage. The period preflight stops at an absent existing local-exchange binding; no low-level replacement was built. The first KVM pair passes. The report initially failed because default LLVM 18 disassembly printed `<unknown>` for the v3 32-bit atomic; `--mcpu=v3` names the same unchanged bytes correctly. Both dumps and the initial report are retained; no execution rerun was needed. Canonical IR/BTF/images are reused in place; no whole-image batch.
 

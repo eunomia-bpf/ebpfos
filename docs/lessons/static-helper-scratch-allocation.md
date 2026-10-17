@@ -14,7 +14,7 @@ On 2026-10-05, 40e7c774 repaired the defined-call ABI clone by moving only origi
 
 ## Root cause
 
-The [RTC formatting prototype/CSVs](../../experiments/proto/rtc-format-verified-steps/analysis.md)
+The [RTC formatting prototype/CSVs](../../experiments/proto/archive/loops/rtc-format-verified-steps/analysis.md)
 retains six real 24-byte digit arrays across 26 source-loop cuts. Its `-02/`
 observer relocates arrays but handles only loads/stores; the canonical
 compiler-inserted zero `memset` remains and becomes stores through scalar
@@ -83,7 +83,7 @@ allocation alone admits the linked closure. No BPF entry executes.
 
 ## A cloned caller-local object outlived a step, 2026-10-12
 
-The [caller-local parser prototype](../../experiments/proto/continuation-caller-local-output/analysis.md)
+The [caller-local parser prototype](../../experiments/proto/archive/loops/continuation-caller-local-output/analysis.md)
 again places a new capture block before fixed original entry allocations.
 Attempt 03 rejects them using LLVM's `isStaticAlloca()` classification, even
 though their sizes remain four/eight bytes. Checking fixed scalar size and
@@ -105,7 +105,7 @@ proof.
 
 ## Two suspended calls shared one local destination, 2026-10-12
 
-The [interleaved parser prototype](../../experiments/proto/continuation-interleaved-local-output/analysis.md)
+The [interleaved parser prototype](../../experiments/proto/archive/loops/continuation-interleaved-local-output/analysis.md)
 keeps each source call's scalar locals and loop state in a separate 400-byte
 record. All 128 correct call comparisons match separate native Linux. A child
 destination fixed to the first caller's local word still admits, but produces
@@ -123,7 +123,7 @@ First builds and both KVM guests pass; raw and CSVs retain the measured scope.
 
 ## Nested locals retain their source width, 2026-10-12
 
-The [nested parser prototype](../../experiments/proto/continuation-nested-local-output/analysis.md)
+The [nested parser prototype](../../experiments/proto/archive/loops/continuation-nested-local-output/analysis.md)
 retains two real 64-bit caller-local outputs in separate saved records, then
 executes `kstrtouint`'s original unsigned range check and four-byte output store.
 All 88 correct comparisons preserve native source effects. Truncating the
@@ -141,7 +141,7 @@ execution context remain outside the measured scope.
 
 ## Mutually exclusive real calls share saved storage, 2026-10-12
 
-The [exclusive child-record prototype](../../experiments/proto/continuation-exclusive-child-record/analysis.md)
+The [exclusive child-record prototype](../../experiments/proto/archive/loops/continuation-exclusive-child-record/analysis.md)
 uses conservative LLVM reachability before inserting polling loops. Neither
 of `kstrtoll`'s two calls can reach the other, so they share one 400-byte inner/
 loop record. The caller still retains both source continuations, sign and
@@ -158,7 +158,7 @@ Fresh caller records and full child initialization remain the measured setup.
 
 ## Definite assignment across saved calls avoids whole-record clearing, 2026-10-12
 
-The [child-initialization prototype](../../experiments/proto/continuation-child-initialization/analysis.md)
+The [child-initialization prototype](../../experiments/proto/archive/loops/continuation-child-initialization/analysis.md)
 connects pending returns to recorded resume blocks and applies a child's
 completion-write summary only on its successful status edge. Byte-level
 intersection at branch joins identifies incoming argument/phase fields.
@@ -187,7 +187,7 @@ This is private transport layout, not permission to narrow source temporaries.
 The repeated successful guest run adds no corpus coverage; the storage series
 ends here in favor of the real nofault-copy compiler barrier.
 
-The [October 14 ACPI name parser/CSVs](../../experiments/proto/acpi-name-length-verified-steps/analysis.md)
+The [October 14 ACPI name parser/CSVs](../../experiments/proto/archive/loops/acpi-name-length-verified-steps/analysis.md)
 repeats the placement trap while repairing its negative control. Adding the
 cut form's NULL guard to the uncut fixture displaces its original eight-byte
 alloca from the physical entry; LLVM BPF codegen refuses

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #define main unused_timer_main
-#include "../../../hrtimer-compiled-steps/shape.cpp"
+#include "../../loops/hrtimer-compiled-steps/shape.cpp"
 #undef main
 #include "fixture.h"
 static void observe(Module &m,Function &f,bool native) {

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-bpf-loop-contiguous-count-bound-20261010
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/bpf-loop-contiguous-count-bound/README.md](../../../experiments/proto/bpf-loop-contiguous-count-bound/README.md):
+From [experiments/proto/archive/loops/bpf-loop-contiguous-count-bound/README.md](../../../experiments/proto/archive/loops/bpf-loop-contiguous-count-bound/README.md):
 
 > **Data/raw:**
 > results/proto-bpf-loop-contiguous-count-bound-20261010/

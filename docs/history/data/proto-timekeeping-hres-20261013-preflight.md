@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-timekeeping-hres-20261013-preflight`. Ru
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/timekeeping-hres-verified-steps/README.md](../../../experiments/proto/timekeeping-hres-verified-steps/README.md):
+From [experiments/proto/archive/loops/timekeeping-hres-verified-steps/README.md](../../../experiments/proto/archive/loops/timekeeping-hres-verified-steps/README.md):
 
 > **Evidence and scope.** Analysis cites compressed
 > `results/proto-timekeeping-hres-20261013-preflight/`, `-01/`, and `-02/`.

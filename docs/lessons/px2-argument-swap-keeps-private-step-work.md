@@ -10,7 +10,7 @@ On 2026-10-10 [89fa8d7d0](https://github.com/eunomia-bpf/ebpfos/commit/89fa8d7d0
 published the paired controls below. The producer's thirteen CSVs retain
 admission, signatures, code, frames and final-result checks.
 
-The [argument-order prototype](../../experiments/proto/bpf-private-continuation-argument-order/README.md)
+The [argument-order prototype](../../experiments/proto/archive/loops/bpf-private-continuation-argument-order/README.md)
 pairs `(state,end,cursor,index,sum)` and `(sum,end,cursor,index,state)` at step
 sizes 1/4/16/40. Both read private volatile index followed by sum in the caller,
 including zero count, retain the same 24-byte continuation, return cursor,
@@ -58,7 +58,7 @@ counters establish no measured work saving; assigning their equality to one
 particular verifier path would be inference. Both rejected prefixes end at
 the budget before independent recurrence checking. A successful loader's
 retained errno 22 is incidental when its return is zero.
-[Actual counters and code](../../experiments/proto/bpf-private-continuation-argument-order/README.md).
+[Actual counters and code](../../experiments/proto/archive/loops/bpf-private-continuation-argument-order/README.md).
 
 ## Options and trade-offs
 
@@ -76,7 +76,7 @@ repairs the forty-visit rejection.
 
 ## Decision and rule location
 
-The [prototype](../../experiments/proto/bpf-private-continuation-argument-order/README.md)
+The [prototype](../../experiments/proto/archive/loops/bpf-private-continuation-argument-order/README.md)
 retains both physical interfaces. No product ABI preference follows; the
 existing [compilation/verification design](../design.md) owns the obligations.
 The later cycle comparison is a separate experiment.
@@ -86,7 +86,7 @@ The later cycle comparison is a separate experiment.
 Inspect LLVM/BTF signatures, entry/step frames and actual loaded code. Compare
 all stock counters and retain the rejection prefix rather than extrapolating
 eventual work. Keep final snapshots separate from volatile-event histories
-and loader return separate from stale errno. [Thirteen key tables](../../experiments/proto/bpf-private-continuation-argument-order/README.md).
+and loader return separate from stale errno. [Thirteen key tables](../../experiments/proto/archive/loops/bpf-private-continuation-argument-order/README.md).
 
 ## Related lessons
 

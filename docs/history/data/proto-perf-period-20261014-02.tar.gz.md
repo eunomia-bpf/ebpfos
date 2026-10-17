@@ -30,8 +30,8 @@ Observed results (source statements, including failed attempts):
 - `proto-perf-period-20261014-02/failure.log.gz`: RuntimeError: shape-1: LLVM ERROR: Unsupported carried value
 - `proto-perf-period-20261014-02/existing-bindings.log.gz`: {"argv": ["opt-18", "-load-pass-plugin", "/workspaces/repository/results/proto-perf-period-20261014-02/work/kop-bindings.so", "-passes=ebpfos-koperation-bindings", "/workspaces/repository/results/proto-perf-period-20261014-02/work/scope.bc", "-o", "/workspaces/repository/results/proto-perf-period-20261014-02/work/bound.bc"], "rc": 0}
 - `proto-perf-period-20261014-02/reader-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-fshort-wchar", "-O2", "-g", "-emit-llvm", "-c", "/workspaces/repository/results/proto-perf-period-20261014-02/work/sources/perf-period-verified-steps/reader.bpf.c", "-o", "/workspaces/repository/results/proto-perf-period-20261014-02/work/reader.bc"], "rc": 0}
-- `proto-perf-period-20261014-02/failure.log.gz`: File "/workspaces/repository/experiments/proto/perf-period-verified-steps/run.py", line 34, in main
-- `proto-perf-period-20261014-02/failure.log.gz`: File "/workspaces/repository/experiments/proto/perf-period-verified-steps/run.py", line 10, in command
+- `proto-perf-period-20261014-02/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/perf-period-verified-steps/run.py", line 34, in main
+- `proto-perf-period-20261014-02/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/perf-period-verified-steps/run.py", line 10, in command
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

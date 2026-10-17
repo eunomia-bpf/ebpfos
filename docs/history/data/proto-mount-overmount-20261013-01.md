@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-mount-overmount-20261013-01`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/mount-overmount-verified-steps/analysis.md](../../../experiments/proto/mount-overmount-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/mount-overmount-verified-steps/analysis.md](../../../experiments/proto/archive/loops/mount-overmount-verified-steps/analysis.md):
 
 > The first controller build under `results/proto-mount-overmount-20261013-01/`
 > failed on an extra brace before either guest ran. The successful runner checks

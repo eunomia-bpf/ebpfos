@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-xattr-resolve-20261014-preflight`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/xattr-resolve-verified-steps/README.md](../../../experiments/proto/xattr-resolve-verified-steps/README.md):
+From [experiments/proto/archive/loops/xattr-resolve-verified-steps/README.md](../../../experiments/proto/archive/loops/xattr-resolve-verified-steps/README.md):
 
 > Compressed raw: `results/proto-xattr-resolve-20261014-preflight/` and `results/proto-xattr-resolve-20261014-01/`, described in analysis and attempts.csv. Canonical IR/BTF/images are reused in place; no whole-image batch runs. LLVM 18.1.3 and the existing diagnostic Linux 7.1.8 image are recorded separately from WK's scoped image.
 
@@ -12,8 +12,8 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `proto-xattr-resolve-20261014-preflight/shape-build.log.gz`: In file included from experiments/proto/xattr-resolve-verified-steps/shape.cpp:3:
-- `proto-xattr-resolve-20261014-preflight/shape-build.log.gz`: experiments/proto/xattr-resolve-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+- `proto-xattr-resolve-20261014-preflight/shape-build.log.gz`: In file included from experiments/proto/archive/loops/xattr-resolve-verified-steps/shape.cpp:3:
+- `proto-xattr-resolve-20261014-preflight/shape-build.log.gz`: experiments/proto/archive/loops/xattr-resolve-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

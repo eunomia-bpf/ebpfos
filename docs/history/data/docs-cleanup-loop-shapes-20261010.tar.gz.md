@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-loop-shapes-20261010.tar.gz`. Run
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/loop-shapes/README.md](../../../experiments/proto/loop-shapes/README.md):
+From [experiments/proto/archive/loops/loop-shapes/README.md](../../../experiments/proto/archive/loops/loop-shapes/README.md):
 
 > Raw shapes, compressed KVM logs and timing samples.
 > Full record and command.

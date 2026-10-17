@@ -8,7 +8,7 @@ The [September 9 slab-generation record](https://github.com/eunomia-bpf/ebpfos/b
 
 ## Root cause
 
-The [keyboard bitmap prototype](../../experiments/proto/keyboard-shift-verified-steps/analysis.md)
+The [keyboard bitmap prototype](../../experiments/proto/archive/loops/keyboard-shift-verified-steps/analysis.md)
 repeats this local-name failure in an October 13 report. Both guests have
 completed with zero errors, but decoding a key symbol assigns an integer to
 `raw`, which previously held the result-directory Path. The later verdict

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-continuation-byte-observations-20261012-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/continuation-byte-observations/README.md](../../../experiments/proto/continuation-byte-observations/README.md):
+From [experiments/proto/archive/loops/continuation-byte-observations/README.md](../../../experiments/proto/archive/loops/continuation-byte-observations/README.md):
 
 > Analysis, measurements, execution,
 > cell widths, store decisions,

@@ -5,8 +5,8 @@ A loaded BPF program's public instruction dump is not its unrelocated ELF instru
 ## What happened
 
 On 2026-10-10 [6745f674](https://github.com/eunomia-bpf/ebpfos/commit/6745f674) published the
-[Prototype and analysis](../../experiments/proto/loop-volatile-grouping/README.md),
-[eight-row CSV](../../experiments/proto/loop-volatile-grouping/results.csv), raw
+[Prototype and analysis](../../experiments/proto/archive/loops/loop-volatile-grouping/README.md),
+[eight-row CSV](../../experiments/proto/archive/loops/loop-volatile-grouping/results.csv), raw
 `results/proto-loop-volatile-grouping-20261010/`. LLVM 18.1.3/O2/BPF v3,
 unchanged stock Linux 7.1.8 #10 in one-vCPU/4-GiB KVM.
 
@@ -45,7 +45,7 @@ It changes no object or verifier input. That qualified comparison can
 identify unexpected changes outside relocations; it does not by itself
 validate map identity or all runtime accesses. [AGENTS.md](../../AGENTS.md)
 owns honest evidence scope and unchanged stock verification. No product
-check or code rewriting was added. [The prototype audit](../../experiments/proto/loop-volatile-grouping/audit.py) records emitted/dumped bytes and relocation coordinates; the stock kernel owns the public representation.
+check or code rewriting was added. [The prototype audit](../../experiments/proto/archive/loops/loop-volatile-grouping/audit.py) records emitted/dumped bytes and relocation coordinates; the stock kernel owns the public representation.
 
 ## Notice it early
 

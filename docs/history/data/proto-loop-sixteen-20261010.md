@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-loop-sixteen-20261010`. Run date 2026-10
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/loop-sixteen/README.md](../../../experiments/proto/loop-sixteen/README.md):
+From [experiments/proto/archive/loops/loop-sixteen/README.md](../../../experiments/proto/archive/loops/loop-sixteen/README.md):
 
 > **Data/raw:** results.csv, eight rows/5,354 bytes, records
 > verdicts, proof counts, sizes, IR widths/constants, generated progress/tests,

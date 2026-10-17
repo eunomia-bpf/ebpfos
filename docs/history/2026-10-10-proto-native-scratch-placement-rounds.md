@@ -9,7 +9,7 @@ Commands retain their original repository working-directory context.
 **Question.** Does changing only the scratch-array address change a native
 loop's cycle cost, with branch form and code placement fixed?
 
-**Setup.** A follow-up to [native loop placement](../../experiments/proto/native-loop-placement/README.md).
+**Setup.** A follow-up to [native loop placement](../../experiments/proto/archive/loops/native-loop-placement/README.md).
 Two fixed assembly functions fill and fold sixteen eight-byte words through
 `sum = sum * 33 ^ word`. The caller supplies the array-end pointer. The fold
 backedge is either one backward `jne`, or an exit `je` plus backward `jmp`.

@@ -4,11 +4,11 @@ Recorded 2026-10-10 from `results/proto-trace-pid-20261013-preflight`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/trace-pid-verified-steps/README.md](../../../experiments/proto/trace-pid-verified-steps/README.md):
+From [experiments/proto/archive/loops/trace-pid-verified-steps/README.md](../../../experiments/proto/archive/loops/trace-pid-verified-steps/README.md):
 
 > ```sh
-> python3 experiments/proto/trace-pid-verified-steps/run.py --out results/<fresh-run> --source results/proto-trace-pid-20261013-preflight/leaf.bc.gz
-> python3 experiments/proto/trace-pid-verified-steps/extract.py --raw results/<fresh-run>
+> python3 experiments/proto/archive/loops/trace-pid-verified-steps/run.py --out results/<fresh-run> --source results/proto-trace-pid-20261013-preflight/leaf.bc.gz
+> python3 experiments/proto/archive/loops/trace-pid-verified-steps/extract.py --raw results/<fresh-run>
 > ```
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.

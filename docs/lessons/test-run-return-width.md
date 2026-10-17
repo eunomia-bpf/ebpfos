@@ -40,7 +40,7 @@ Write down each output channel’s width before choosing sentinels, and test val
 
 ## Low words agreed after a wrong signed widening, 2026-10-12
 
-The [signed-callee prototype](../../experiments/proto/continuation-signed-result/README.md)
+The [signed-callee prototype](../../experiments/proto/archive/loops/continuation-signed-result/README.md)
 provides a concrete compiler control with equal low words and unequal full
 results. Real Linux `bpf_strncmp` sign-extends its real `strncmp` callee's i32
 return. Suspending the callee saves its low bits in a u64 record. Correct

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-loop-octets-20261010`. Run date 2026-10-
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/loop-octets/README.md](../../../experiments/proto/loop-octets/README.md):
+From [experiments/proto/archive/loops/loop-octets/README.md](../../../experiments/proto/archive/loops/loop-octets/README.md):
 
 > **Data/raw:** results.csv, eight rows/4,400 bytes, records
 > verdicts, proof counts, sizes, IR widths/constants, generated progress/tests,

@@ -61,7 +61,7 @@ regrouped or arbitrary map offset inferred from declaration order.
 
 ## Unused seek branches retained unrelated map data, 2026-10-14
 
-The [SEEK_DATA latch prototype](../../experiments/proto/devkmsg-latch-verified-steps/analysis.md)
+The [SEEK_DATA latch prototype](../../experiments/proto/archive/loops/devkmsg-latch-verified-steps/analysis.md)
 folds a known whence=3 call site in both native and BPF, leaving the offset
 variable. In `results/proto-devkmsg-latch-20261014-02/`, all 330 native calls
 pass and the step independently verifies, but the controller cannot find its

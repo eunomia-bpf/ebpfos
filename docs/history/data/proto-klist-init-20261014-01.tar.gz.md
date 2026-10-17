@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-klist-init-20261014-01.tar.gz`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/klist-init-verified-steps/README.md](../../../experiments/proto/klist-init-verified-steps/README.md):
+From [experiments/proto/archive/loops/klist-init-verified-steps/README.md](../../../experiments/proto/archive/loops/klist-init-verified-steps/README.md):
 
 > Compressed raw: `results/proto-klist-init-20261014-preflight/` and `results/proto-klist-init-20261014-01/`; analysis, attempts, measurements, coverage. Both guests pass on the first run. A report-only access-width assertion initially expected a space where LLVM prints a comma; the original report/failure and repaired report remain compressed, with no guest or compiler rerun. Canonical IR/BTF/images are reused in place; no whole-image batch runs.
 

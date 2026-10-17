@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-continuation-nested-local-output-2026101
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/continuation-nested-local-output/README.md](../../../experiments/proto/continuation-nested-local-output/README.md):
+From [experiments/proto/archive/loops/continuation-nested-local-output/README.md](../../../experiments/proto/archive/loops/continuation-nested-local-output/README.md):
 
 > Analysis, measurements, execution,
 > cases, stores, local loads,

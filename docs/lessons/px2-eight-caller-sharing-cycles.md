@@ -6,13 +6,13 @@ faster execution, especially when paired cycle samples remain noisy.
 
 ## What happened
 
-The 2026-10-10 [acb59780](https://github.com/eunomia-bpf/ebpfos/commit/acb59780)'s [prototype and analysis](../../experiments/proto/loop-eight-step-sharing-cycles/README.md),
-[summary](../../experiments/proto/loop-eight-step-sharing-cycles/results.csv),
-[paired differences](../../experiments/proto/loop-eight-step-sharing-cycles/paired.csv),
-[all samples](../../experiments/proto/loop-eight-step-sharing-cycles/samples.csv),
-[admission](../../experiments/proto/loop-eight-step-sharing-cycles/admission.csv),
-[function sizes](../../experiments/proto/loop-eight-step-sharing-cycles/functions.csv)
-and [post-run host context](../../experiments/proto/loop-eight-step-sharing-cycles/host-context.csv)
+The 2026-10-10 [acb59780](https://github.com/eunomia-bpf/ebpfos/commit/acb59780)'s [prototype and analysis](../../experiments/proto/archive/loops/loop-eight-step-sharing-cycles/README.md),
+[summary](../../experiments/proto/archive/loops/loop-eight-step-sharing-cycles/results.csv),
+[paired differences](../../experiments/proto/archive/loops/loop-eight-step-sharing-cycles/paired.csv),
+[all samples](../../experiments/proto/archive/loops/loop-eight-step-sharing-cycles/samples.csv),
+[admission](../../experiments/proto/archive/loops/loop-eight-step-sharing-cycles/admission.csv),
+[function sizes](../../experiments/proto/archive/loops/loop-eight-step-sharing-cycles/functions.csv)
+and [post-run host context](../../experiments/proto/archive/loops/loop-eight-step-sharing-cycles/host-context.csv)
 record one-vCPU/4-GiB KVM on unchanged stock Linux 7.1.8 #10. Clang/LLVM
 18.1.3 compiled matching C at O2 for native x86/BPF v3. Raw:
 `results/proto-loop-eight-step-sharing-cycles-20261010/`.
@@ -48,7 +48,7 @@ scheduling and frequency remain confounders.
 Inference: assigning a universal speed gain to the 27.4% text reduction
 would conflate static representation with the separately observed execution
 windows. The experiment does not isolate a cause for individual timing
-differences. [Measured pairs](../../experiments/proto/loop-eight-step-sharing-cycles/paired.csv).
+differences. [Measured pairs](../../experiments/proto/archive/loops/loop-eight-step-sharing-cycles/paired.csv).
 
 All 20 negative adjusted-cycle values and four negative adjusted TSC values
 remain. Small/native/shared trial 88 measured 24,676 cycles against a
@@ -88,7 +88,7 @@ and may improve instruction locality. Choosing between them requires compiler
 placement and representative timing effort. All loads use stock proof rules
 and limits; cheaper proof work is not permission to weaken them. No isolated
 call price or general placement threshold was measured. [Actual native/JIT
-shapes and scope](../../experiments/proto/loop-eight-step-sharing-cycles/README.md).
+shapes and scope](../../experiments/proto/archive/loops/loop-eight-step-sharing-cycles/README.md).
 
 ## Decision and rule location
 
@@ -104,7 +104,7 @@ medians/quartiles. Retain negative adjusted samples and distinguish noisy
 subtraction from negative work; inspect whether baselines cancel in the
 actual paired comparison. A post-run count of other guests does not measure
 contention in timed windows. Vary complete input order separately before
-attributing a difference to sharing. [Samples and post-run host scope](../../experiments/proto/loop-eight-step-sharing-cycles/README.md).
+attributing a difference to sharing. [Samples and post-run host scope](../../experiments/proto/archive/loops/loop-eight-step-sharing-cycles/README.md).
 
 ## Related lessons
 

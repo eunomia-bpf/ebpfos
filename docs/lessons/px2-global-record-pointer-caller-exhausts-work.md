@@ -10,7 +10,7 @@ On 2026-10-10,
 [commit a27ea71f](https://github.com/eunomia-bpf/ebpfos/commit/a27ea71ff)
 published the pointer-interface control.
 
-The [record-pointer prototype](../../experiments/proto/bpf-loop-record-pointer-argument/README.md)
+The [record-pointer prototype](../../experiments/proto/archive/loops/bpf-loop-record-pointer-argument/README.md)
 compared static and global noinline dispatch for the same bound-40 four-visit
 loop. Both read a three-word record and call the same eight global recurrences.
 Stock Linux 7.1.8 #10 in one-vCPU KVM rejected the global version at 1,000,001
@@ -54,7 +54,7 @@ These trade-offs fit [design compilation and verification](../design.md).
 
 ## Decision and rule location
 
-The [primary analysis and CSVs](../../experiments/proto/bpf-loop-record-pointer-argument/README.md)
+The [primary analysis and CSVs](../../experiments/proto/archive/loops/bpf-loop-record-pointer-argument/README.md)
 retain a caller work-limit rejection, with no nullable-callee verdict. No
 generic lowering was selected. Stock semantics and honest execution scope live
 in [AGENTS.md](../../AGENTS.md); compiled memory contracts live in

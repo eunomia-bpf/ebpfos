@@ -24,12 +24,12 @@ Variable bounds leave the global/static gap at **298 or 287 processed instructio
 
 Inputs cross every selected branch with counts 0–63 and large raw counts covering the same low bits, and four seeds (0, 1, all ones and the mixing constant). Large raw selectors exercise selector masking. Level-one logs use an 8 MiB buffer, retain complete 101/169-byte outputs, and show no budget failure. Proof-work counts and JIT sizes are measured; execution cycles and load time are not.
 
-**What it teaches:** A shared call site alone does not guarantee equal proof work across caller contexts. Unlike the [seed-selected branch control](../../experiments/proto/branch-loop-call-sites/README.md), different count bounds make static verification more expensive than independent verification of identical instructions. Inference: caller contexts carrying different loop ranges reduce reuse in this fixture. A global can avoid that context-dependent cost because its own source supplies a bound; [caller bounds alone do not supply one](../../experiments/proto/global-loop-bounds/README.md). Narrower runtime counts did not automatically make verification cheaper. No arbitrary Linux cap, product lowering or WK admission gain is proposed. [Lesson](../lessons/px2-shared-call-loop-bounds.md).
+**What it teaches:** A shared call site alone does not guarantee equal proof work across caller contexts. Unlike the [seed-selected branch control](../../experiments/proto/archive/loops/branch-loop-call-sites/README.md), different count bounds make static verification more expensive than independent verification of identical instructions. Inference: caller contexts carrying different loop ranges reduce reuse in this fixture. A global can avoid that context-dependent cost because its own source supplies a bound; [caller bounds alone do not supply one](../../experiments/proto/archive/loops/global-loop-bounds/README.md). Narrower runtime counts did not automatically make verification cheaper. No arbitrary Linux cap, product lowering or WK admission gain is proposed. [Lesson](../lessons/px2-shared-call-loop-bounds.md).
 
 **Raw:** [results/proto-branch-loop-bounds-20261010/](../../results/proto-branch-loop-bounds-20261010) (~2.7 MiB, compressed): executed sources/runner, optimized IR, exact objects/symbols/disassembly, pair byte comparisons in the summary, loader builds, KVM serial/archive, full verifier logs, all native comparisons and results. Canonical image/library read in place; no canonical IR/BTF/image copy or whole-image batch.
 
 ```sh
-python3 experiments/proto/branch-loop-bounds/run.py --out results/proto-branch-loop-bounds-rerun
+python3 experiments/proto/archive/loops/branch-loop-bounds/run.py --out results/proto-branch-loop-bounds-rerun
 ```
 
 Next: move the equivalent selected-mask operation into the shared callee and measure whether its placement across the call boundary changes proof work.

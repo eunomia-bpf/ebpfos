@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-mount-unbindable-20261013-01.tar.gz`. Ru
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/mount-unbindable-verified-steps/analysis.md](../../../experiments/proto/mount-unbindable-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/mount-unbindable-verified-steps/analysis.md](../../../experiments/proto/archive/loops/mount-unbindable-verified-steps/analysis.md):
 
 > `results/proto-mount-unbindable-20261013-01/` retains frozen sources, unchanged
 > cut, LLVM 18.1.3 builds, derived IR/objects, commands and compressed KVM output.

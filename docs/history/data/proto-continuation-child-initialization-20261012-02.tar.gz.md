@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-continuation-child-initialization-202610
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/continuation-child-initialization/analysis.md](../../../experiments/proto/continuation-child-initialization/analysis.md):
+From [experiments/proto/archive/loops/continuation-child-initialization/analysis.md](../../../experiments/proto/archive/loops/continuation-child-initialization/analysis.md):
 
 > Attempt 01 emitted all four forms but stopped at the controller's misleading
 > nested-loop indentation before any guest ran. It also retains the inherited

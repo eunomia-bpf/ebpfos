@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-strcspn-compiled-steps-20261011.tar.gz`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/strcspn-compiled-steps/README.md](../../../experiments/proto/strcspn-compiled-steps/README.md):
+From [experiments/proto/archive/loops/strcspn-compiled-steps/README.md](../../../experiments/proto/archive/loops/strcspn-compiled-steps/README.md):
 
 > **What it teaches.** Nested source loops can become independently verified
 > compiled steps without a finite string-length bound. Carrying cursor PHIs
@@ -55,7 +55,7 @@ Table format revision: 2.
 
 Extraction limitations (current raw availability is recorded in the inventory):
 
-- proto-strcspn-compiled-steps-20261011/publication-files.json.gz: scalar experiments/proto/strcspn-compiled-steps/cases.csv too large for a key-data record
+- proto-strcspn-compiled-steps-20261011/publication-files.json.gz: scalar experiments/proto/archive/loops/strcspn-compiled-steps/cases.csv too large for a key-data record
 - proto-strcspn-compiled-steps-20261011/attempt-3/2-btf.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
 - proto-strcspn-compiled-steps-20261011/attempt-3/0-btf.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
 - proto-strcspn-compiled-steps-20261011/attempt-3/3-btf.csv.gz: no unambiguous named header; cells retained by position, column meanings need review

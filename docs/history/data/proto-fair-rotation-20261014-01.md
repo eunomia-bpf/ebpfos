@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-fair-rotation-20261014-01`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/fair-dequeue-outlined-rotation/analysis.md](../../../experiments/proto/fair-dequeue-outlined-rotation/analysis.md):
+From [experiments/proto/archive/loops/fair-dequeue-outlined-rotation/analysis.md](../../../experiments/proto/archive/loops/fair-dequeue-outlined-rotation/analysis.md):
 
 > - `results/proto-fair-rotation-20261014-preflight/`: fresh extraction of only
 >   the three actual definitions, complete source-layout checks, and successful

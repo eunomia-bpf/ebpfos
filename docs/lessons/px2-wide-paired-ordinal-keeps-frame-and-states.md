@@ -6,14 +6,14 @@ A wider source ordinal can survive optimization without reducing spills or the v
 
 On 2026-10-10, [afffaf21](https://github.com/eunomia-bpf/ebpfos/commit/afffaf2118fcf533eaf1601e352286ed8de87dbe) published the following bounded KVM comparison, after a separate failed harness build.
 
-The [ordinal-width prototype](../../experiments/proto/bpf-loop-paired-ordinal-width/README.md)
+The [ordinal-width prototype](../../experiments/proto/archive/loops/bpf-loop-paired-ordinal-width/README.md)
 changes only a command ordinal and its inlined helper parameter from unsigned
 32-bit to unsigned long 64-bit. An odd first visit precedes two-visit countdown
 groups; captured count and groups remain 64-bit, cursor 32-bit. Clang 18.1.3/
 LLVM 18 BPF v3 code runs in one real KVM guest reporting Linux 7.1.8 #10.
 Stock verifier, JIT and budgets remain unchanged.
 
-[Admission data](../../experiments/proto/bpf-loop-paired-ordinal-width/admission.csv)
+[Admission data](../../experiments/proto/archive/loops/bpf-loop-paired-ordinal-width/admission.csv)
 show all six forms admit at bounds 31/32/33. Wide forms use 657,775 processed
 instructions at 31 and 805,233 at 32/33: exactly six fewer than controls.
 Total states, peak states and maximum states per instruction are identical
@@ -25,13 +25,13 @@ two static stack loads/stores. Wide entry JIT text grows from 765 to 768
 bytes; native text grows from 641 to 673 bytes. Optimized IR and BPF retain
 the chosen ordinal width, and odd-visit ordinal initialization moves around
 cursor selection. Command addresses still use masks; group countdown and
-spills remain unchanged. [Saved code](../../experiments/proto/bpf-loop-paired-ordinal-width/loop-code.csv)
+spills remain unchanged. [Saved code](../../experiments/proto/archive/loops/bpf-loop-paired-ordinal-width/loop-code.csv)
 records 19 differing unlinked bytes and equal relocation records in each
 pair. Width and initialization order change together, despite equal sizes.
 
 ## Root cause
 
-The source type change altered generated arithmetic width and ordinal initialization order while retaining the countdown, masked addresses and spills. Equal state totals and six fewer processed instructions do not isolate a pruning mechanism; assigning one would be inference without detailed successful verifier states. [Code and proof differences](../../experiments/proto/bpf-loop-paired-ordinal-width/README.md).
+The source type change altered generated arithmetic width and ordinal initialization order while retaining the countdown, masked addresses and spills. Equal state totals and six fewer processed instructions do not isolate a pruning mechanism; assigning one would be inference without detailed successful verifier states. [Code and proof differences](../../experiments/proto/archive/loops/bpf-loop-paired-ordinal-width/README.md).
 
 All 3,168 BPF and 3,168 separately executed native cases match an independent
 4,096-case oracle. These valid guarded cases establish no Linux equivalence,
@@ -50,7 +50,7 @@ The 32-bit form keeps smaller JIT/native entries here; the 64-bit form saves six
 
 ## Decision and rule location
 
-Neither width became a product preference. The [prototype README](../../experiments/proto/bpf-loop-paired-ordinal-width/README.md) owns its bounded comparison; [Design](../design.md) owns faithful compilation and stock admission, and [AGENTS.md](../../AGENTS.md) owns honest execution scope. The million-instruction verifier limit remains unchanged.
+Neither width became a product preference. The [prototype README](../../experiments/proto/archive/loops/bpf-loop-paired-ordinal-width/README.md) owns its bounded comparison; [Design](../design.md) owns faithful compilation and stock admission, and [AGENTS.md](../../AGENTS.md) owns honest execution scope. The million-instruction verifier limit remains unchanged.
 
 ## Notice it early
 

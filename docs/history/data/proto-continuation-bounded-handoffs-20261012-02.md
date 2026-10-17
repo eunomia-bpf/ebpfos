@@ -4,11 +4,11 @@ Recorded 2026-10-10 from `results/proto-continuation-bounded-handoffs-20261012-0
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/continuation-bounded-handoffs/README.md](../../../experiments/proto/continuation-bounded-handoffs/README.md):
+From [experiments/proto/archive/loops/continuation-bounded-handoffs/README.md](../../../experiments/proto/archive/loops/continuation-bounded-handoffs/README.md):
 
 > ```sh
-> python3 experiments/proto/continuation-bounded-handoffs/run.py --out results/<fresh-run>
-> python3 experiments/proto/continuation-bounded-handoffs/extract.py \
+> python3 experiments/proto/archive/loops/continuation-bounded-handoffs/run.py --out results/<fresh-run>
+> python3 experiments/proto/archive/loops/continuation-bounded-handoffs/extract.py \
 >   --raw results/proto-continuation-bounded-handoffs-20261012-03 \
 >   --failed-raw results/proto-continuation-bounded-handoffs-20261012-01 \
 >   --build-failure results/proto-continuation-bounded-handoffs-20261012-02

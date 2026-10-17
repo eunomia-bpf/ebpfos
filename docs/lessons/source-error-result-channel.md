@@ -24,7 +24,7 @@ For each source API, compare successful and failing results together with the st
 
 ## Compiler resume status became a source result
 
-The October 12 [child-status prototype](../../experiments/proto/continuation-child-status/README.md)
+The October 12 [child-status prototype](../../experiments/proto/archive/loops/continuation-child-status/README.md)
 measures the opposite translation error in suspended `parse_option_str` calls.
 Its generic LLVM loop cut turns ordinary returns into source-result and
 completion-phase stores. Applying that translation to a generated child error

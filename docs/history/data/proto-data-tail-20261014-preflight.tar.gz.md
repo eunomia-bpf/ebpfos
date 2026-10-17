@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-data-tail-20261014-preflight.tar.gz`. Ru
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/data-tail-verified-steps/README.md](../../../experiments/proto/data-tail-verified-steps/README.md):
+From [experiments/proto/archive/loops/data-tail-verified-steps/README.md](../../../experiments/proto/archive/loops/data-tail-verified-steps/README.md):
 
 > Compressed raw: `results/proto-data-tail-20261014-preflight/` (root/closure extraction and unresolved assembly preflight), `results/proto-data-tail-20261014-01/` (private aligned-array preparation and first successful KVM pair/report). Analysis, attempts, measurements, coverage. Canonical IR/BTF/images are reused in place; no whole-image batch.
 
@@ -16,10 +16,10 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `proto-data-tail-20261014-preflight/step-shape.log.gz`: LLVM ERROR: Existing MC lowering must supply two cmpxchg sites
-- `proto-data-tail-20261014-preflight/step-shape-build.log.gz`: {"argv": ["clang++-18", "-O2", "-I/usr/lib/llvm-18/include", "-std=c++17", "-fno-exceptions", "-funwind-tables", "-D_GNU_SOURCE", "-D__STDC_CONSTANT_MACROS", "-D__STDC_FORMAT_MACROS", "-D__STDC_LIMIT_MACROS", "-L/usr/lib/llvm-18/lib", "-lLLVM-18", "-std=c++17", "experiments/proto/data-tail-verified-steps/shape.cpp", "-o", "results/proto-data-tail-20261014-preflight/shape-work/shape"], "rc": 0}
-- `proto-data-tail-20261014-preflight/step-shape-build.log.gz`: In file included from experiments/proto/data-tail-verified-steps/shape.cpp:3:
-- `proto-data-tail-20261014-preflight/closure-shape-build.log.gz`: In file included from experiments/proto/data-tail-verified-steps/shape.cpp:3:
-- `proto-data-tail-20261014-preflight/closure-shape-build.log.gz`: experiments/proto/data-tail-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+- `proto-data-tail-20261014-preflight/step-shape-build.log.gz`: {"argv": ["clang++-18", "-O2", "-I/usr/lib/llvm-18/include", "-std=c++17", "-fno-exceptions", "-funwind-tables", "-D_GNU_SOURCE", "-D__STDC_CONSTANT_MACROS", "-D__STDC_FORMAT_MACROS", "-D__STDC_LIMIT_MACROS", "-L/usr/lib/llvm-18/lib", "-lLLVM-18", "-std=c++17", "experiments/proto/archive/loops/data-tail-verified-steps/shape.cpp", "-o", "results/proto-data-tail-20261014-preflight/shape-work/shape"], "rc": 0}
+- `proto-data-tail-20261014-preflight/step-shape-build.log.gz`: In file included from experiments/proto/archive/loops/data-tail-verified-steps/shape.cpp:3:
+- `proto-data-tail-20261014-preflight/closure-shape-build.log.gz`: In file included from experiments/proto/archive/loops/data-tail-verified-steps/shape.cpp:3:
+- `proto-data-tail-20261014-preflight/closure-shape-build.log.gz`: experiments/proto/archive/loops/data-tail-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
 - `proto-data-tail-20261014-preflight/existing-machine-lowering.log.gz`: {"argv": ["opt-18", "-load-pass-plugin", ".build/wk-whole-kernel/20261013T221458Z/assembly.so", "-passes=p-x86-lower", "results/proto-data-tail-20261014-preflight/shape-work/source.bc", "-o", "results/proto-data-tail-20261014-preflight/shape-work/machine.bc"], "rc": 0}
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

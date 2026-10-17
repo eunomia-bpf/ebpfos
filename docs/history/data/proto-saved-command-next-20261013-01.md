@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-saved-command-next-20261013-01`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/saved-command-next-verified-steps/README.md](../../../experiments/proto/saved-command-next-verified-steps/README.md):
+From [experiments/proto/archive/loops/saved-command-next-verified-steps/README.md](../../../experiments/proto/archive/loops/saved-command-next-verified-steps/README.md):
 
 > Analysis, measurements, coverage,
 > comparisons, attempts. Compressed raw:
@@ -21,7 +21,7 @@ Observed results (source statements, including failed attempts):
 
 - `proto-saved-command-next-20261013-01/published-analysis.md.gz`: rejected at instruction 48 in its context. The private unsplit form rejects
 - `proto-saved-command-next-20261013-01/selection.json.gz`: per_function.own_body_verdict=rejected
-- `proto-saved-command-next-20261013-01/status-addition.txt.gz`: [Saved-command table iterator/CSV](../experiments/proto/saved-command-next-verified-steps/README.md): saved_cmdlines_next cuts after the empty-slot advance and sampled-end check; initial skip, single position increment and global/header sampling stay before re-entry. Step/group admit at 367/430; 4,894 separate-native KVM comparisons preserve 398,374 ordered reads and exactly 4,894 position writes, zero errors. Wrap-to-zero retains the original skip; exact edge and eleven saved cells recorded for U. WK 140427Z records 841 overlapping BusyBox paths, original gain zero. Limits/encoding unchanged, no new KOperation.
+- `proto-saved-command-next-20261013-01/status-addition.txt.gz`: [Saved-command table iterator/CSV](../experiments/proto/archive/loops/saved-command-next-verified-steps/README.md): saved_cmdlines_next cuts after the empty-slot advance and sampled-end check; initial skip, single position increment and global/header sampling stay before re-entry. Step/group admit at 367/430; 4,894 separate-native KVM comparisons preserve 398,374 ordered reads and exactly 4,894 position writes, zero errors. Wrap-to-zero retains the original skip; exact edge and eleven saved cells recorded for U. WK 140427Z records 841 overlapping BusyBox paths, original gain zero. Limits/encoding unchanged, no new KOperation.
 - `proto-saved-command-next-20261013-01/published-README.md.gz`: parser's [C++ cut](../integer-parser-verified-steps/shape.cpp) unchanged.
 - `proto-saved-command-next-20261013-01/published-README.md.gz`: **Result.** Unsplit rejects its loop at instruction 59 after 358 processed
 - `proto-saved-command-next-20261013-01/native/kernel.log.gz`: [    0.626416] busybox (72) used greatest stack depth: 13848 bytes left

@@ -4,7 +4,7 @@ A reporting symbol's linkage can change the assembler's branch encoding even whe
 
 ## What happened
 
-On 2026-10-10 [b5d4298e](https://github.com/eunomia-bpf/ebpfos/commit/b5d4298e), the [native loop-placement prototype](../../experiments/proto/native-loop-placement/README.md)
+On 2026-10-10 [b5d4298e](https://github.com/eunomia-bpf/ebpfos/commit/b5d4298e), the [native loop-placement prototype](../../experiments/proto/archive/loops/native-loop-placement/README.md)
 initially branched to exported labels so the harness could report actual loop
 addresses. Clang/LLVM 18.1.3's x86 assembler emitted `R_X86_64_PLT32`
 relocations for those references. The static linked executable retained

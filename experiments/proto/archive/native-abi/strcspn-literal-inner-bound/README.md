@@ -2,7 +2,7 @@
 
 Question: when an actual Linux call passes an immutable reject string, can
 source-bound recovery remove `strcspn`'s inner scan while its input scan still
-uses a saved step? The earlier [two-cut prototype](../../../strcspn-compiled-steps/README.md)
+uses a saved step? The earlier [two-cut prototype](../../loops/strcspn-compiled-steps/README.md)
 is the control. It did not measure literal specialization or this one-cut
 form. WK's named blockers and next layer already have measured prototypes;
 its `184705Z` worklist records `strcspn` as a loop failure on **841 overlapping

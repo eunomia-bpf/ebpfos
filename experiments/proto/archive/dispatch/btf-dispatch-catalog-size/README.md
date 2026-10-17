@@ -115,7 +115,7 @@ latency estimate nor an equivalence proof for all exported prototypes.
 
 The index stores metadata, not code or verifier results. General compiled
 callee ABI entries, target-set closure, dynamic updates and type/lifetime
-changes remain open. U's [may_goto handoff](../../../may-goto-live-loops/README.md)
+changes remain open. U's [may_goto handoff](../../loops/may-goto-live-loops/README.md)
 is unchanged: zero exhaustion on its real workload, explicit timeout on valid
 long inputs. It was not rerun here.
 

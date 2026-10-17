@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-continuation-exclusive-child-record-2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/continuation-exclusive-child-record/README.md](../../../experiments/proto/continuation-exclusive-child-record/README.md):
+From [experiments/proto/archive/loops/continuation-exclusive-child-record/README.md](../../../experiments/proto/archive/loops/continuation-exclusive-child-record/README.md):
 
 > Analysis, measurements, execution,
 > cases, call sites, exclusive pairs,

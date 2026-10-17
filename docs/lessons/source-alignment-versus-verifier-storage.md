@@ -8,7 +8,7 @@ On 2026-10-08 [52cfe45b](https://github.com/eunomia-bpf/ebpfos/commit/52cfe45b) 
 
 ## Checked byte offsets can lose atomic alignment
 
-The [list-insertion prototype](../../experiments/proto/llist-add-verified-steps/README.md)
+The [list-insertion prototype](../../experiments/proto/archive/loops/llist-add-verified-steps/README.md)
 retains a related storage rejection in `results/proto-llist-add-20261014-03/`:
 a checked offset stays bounded by 504 but reaches BPF atomic compare-exchange
 with variable low bits, producing `misaligned value access off (0x0; 0x1ff)+1024 size 8`.
@@ -41,7 +41,7 @@ Test the same byte-aligned word in global and stack storage. Inspect the source 
 
 ## Private array alignment is not production alignment recovery
 
-The [printk data-tail prototype](../../experiments/proto/data-tail-verified-steps/README.md)
+The [printk data-tail prototype](../../experiments/proto/archive/loops/data-tail-verified-steps/README.md)
 retains another distinction in `results/proto-data-tail-20261014-preflight/`.
 Existing MC lowering reports changed4/unmapped1: the reloaded descriptor-array
 pointer lacks a value-alignment fact for its scalar LOCK exchange. The private

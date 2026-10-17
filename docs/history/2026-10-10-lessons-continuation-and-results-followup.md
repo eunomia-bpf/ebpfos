@@ -112,7 +112,7 @@ The typed-store rollout stays held after the admitted nullable-destination
 counterexample; the rejected unchecked continuation is never executed.
 This review adds no memory exception, kernel gitlink, stock-budget change,
 boot or BusyBox claim. [Memory hold](../lessons/nullable-reload-is-not-a-valid-write-destination.md),
-[saved-state report](../../experiments/proto/bpf-record-loop-continuation/README.md).
+[saved-state report](../../experiments/proto/archive/loops/bpf-record-loop-continuation/README.md).
 
 ## Separate publication scope and documentation checks
 

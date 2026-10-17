@@ -37,7 +37,7 @@ After migration, update through every registered alias and observe which allocat
 
 ## Compiler-derived caller-local destinations, 2026-10-12
 
-The [real parser relocation prototype](../../experiments/proto/continuation-local-output-relocation/analysis.md)
+The [real parser relocation prototype](../../experiments/proto/archive/loops/continuation-local-output-relocation/analysis.md)
 keeps a child destination as a constant address relative to its current checked
 caller record. All 750 correct comparisons match separate native Linux while
 277 records move between live slots. A bounded negative destination stays in
@@ -57,7 +57,7 @@ a still-live destination remain separate obligations under the existing design.
 
 ## Object instance identity without relocation, 2026-10-12
 
-The [two-call parser experiment](../../experiments/proto/continuation-interleaved-local-output/analysis.md)
+The [two-call parser experiment](../../experiments/proto/archive/loops/continuation-interleaved-local-output/analysis.md)
 uses fixed record addresses and still exposes wrong object identity. A shared
 child destination causes 64 wrong outputs and 64 writes to the other caller's
 local object. Six write an already-present value, so unchanged bytes cannot

@@ -7,11 +7,11 @@ baseline do not isolate the benefit of sharing.
 
 ## What happened
 
-The 2026-10-10 [7ffdb3a0](https://github.com/eunomia-bpf/ebpfos/commit/7ffdb3a0)'s [prototype and analysis](../../experiments/proto/loop-group-width-reuse/README.md),
-[program results](../../experiments/proto/loop-group-width-reuse/results.csv),
-[comparisons](../../experiments/proto/loop-group-width-reuse/comparisons.csv),
-[checked outputs](../../experiments/proto/loop-group-width-reuse/checks.csv) and
-[function sizes](../../experiments/proto/loop-group-width-reuse/functions.csv)
+The 2026-10-10 [7ffdb3a0](https://github.com/eunomia-bpf/ebpfos/commit/7ffdb3a0)'s [prototype and analysis](../../experiments/proto/archive/loops/loop-group-width-reuse/README.md),
+[program results](../../experiments/proto/archive/loops/loop-group-width-reuse/results.csv),
+[comparisons](../../experiments/proto/archive/loops/loop-group-width-reuse/comparisons.csv),
+[checked outputs](../../experiments/proto/archive/loops/loop-group-width-reuse/checks.csv) and
+[function sizes](../../experiments/proto/archive/loops/loop-group-width-reuse/functions.csv)
 record one-vCPU/4-GiB KVM on unchanged stock Linux 7.1.8 #10. Clang/LLVM
 18.1.3 O2 compiled matching C for native x86/BPF v3. Raw:
 `results/proto-loop-group-width-reuse-20261010/`.
@@ -49,7 +49,7 @@ caller count. Text length does not determine the verifier's explored states;
 no isolated explanation of individual state differences was measured.
 Inference: considering only the helper's 160-byte reduction would miss the
 186-byte reduction repeated in each caller; treating smaller text as fewer
-states would also misstate these actual stock results. [Measured pairs](../../experiments/proto/loop-group-width-reuse/comparisons.csv).
+states would also misstate these actual stock results. [Measured pairs](../../experiments/proto/archive/loops/loop-group-width-reuse/comparisons.csv).
 
 Against sixteen-step inline code, eight-step sharing saves `500*N - 195`
 bytes and is smaller at the first tested caller. That comparison changes
@@ -83,7 +83,7 @@ not only the aggregate oracle used here. A compiler can select inline or
 shared groups after matching those effects, at additional placement-analysis
 effort. All tested choices use unchanged stock admission; altering proof
 budgets to favor a width is excluded. Runtime call/loop costs remain unpriced
-in this experiment. [Prototype scope](../../experiments/proto/loop-group-width-reuse/README.md).
+in this experiment. [Prototype scope](../../experiments/proto/archive/loops/loop-group-width-reuse/README.md).
 
 ## Decision and rule location
 
@@ -97,8 +97,8 @@ evidence before a performance or admission claim.
 Count repeated remainder text as well as helper text. Include matched-width
 inline/shared controls, and preserve each pair's processed work and explored
 states when smaller objects have more states. Distinguish zero ELF stack
-sizes from actual machine frames. [Function sizes](../../experiments/proto/loop-group-width-reuse/functions.csv),
-[stock results](../../experiments/proto/loop-group-width-reuse/results.csv).
+sizes from actual machine frames. [Function sizes](../../experiments/proto/archive/loops/loop-group-width-reuse/functions.csv),
+[stock results](../../experiments/proto/archive/loops/loop-group-width-reuse/results.csv).
 
 ## Related lessons
 

@@ -4,11 +4,11 @@ Recorded 2026-10-10 from `results/proto-percpu-hint-verified-steps-20261012-04`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/percpu-hint-verified-steps/README.md](../../../experiments/proto/percpu-hint-verified-steps/README.md):
+From [experiments/proto/archive/loops/percpu-hint-verified-steps/README.md](../../../experiments/proto/archive/loops/percpu-hint-verified-steps/README.md):
 
 > ```sh
-> python3 experiments/proto/percpu-hint-verified-steps/run.py --out results/<fresh-run>
-> python3 experiments/proto/percpu-hint-verified-steps/extract.py \
+> python3 experiments/proto/archive/loops/percpu-hint-verified-steps/run.py --out results/<fresh-run>
+> python3 experiments/proto/archive/loops/percpu-hint-verified-steps/extract.py \
 >   --raw results/proto-percpu-hint-verified-steps-20261012-04 \
 >   --failed-build results/proto-percpu-hint-verified-steps-20261012-01 \
 >   --failed-load results/proto-percpu-hint-verified-steps-20261012-02 \

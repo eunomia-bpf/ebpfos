@@ -8,7 +8,7 @@ while adding calls and increasing the caller's compiler frame.
 On 2026-10-10, [abe20a99](https://github.com/eunomia-bpf/ebpfos/commit/abe20a990e7f99683548161e9a14c9bccdf6d76f)
 published this source-factoring control.
 
-The [outlining prototype](../../experiments/proto/bpf-loop-four-outline-dispatch/README.md)
+The [outlining prototype](../../experiments/proto/archive/loops/bpf-loop-four-outline-dispatch/README.md)
 compares inline and global-noinline eight-target record selection in the same
 bound-40 remainder-last four-visit walk. Shared recurrence bodies, source visit
 order and overflow flags remain. One real KVM guest runs stock Linux 7.1.8 #10
@@ -17,7 +17,7 @@ verifier/JIT/budgets unchanged; Clang 18.1.3/LLVM 18 emits BPF v3.
 Inline repeats the preceding work-limit rejection: 1,000,001 processed
 instructions, total states 36,846, peak 1,425, maximum per instruction 52.
 Global dispatch admits at 7,018, total 177, peak 142, maximum 7. All mark_read
-counters are zero. [The control](../../experiments/proto/bpf-loop-four-outline-dispatch/control.csv)
+counters are zero. [The control](../../experiments/proto/archive/loops/bpf-loop-four-outline-dispatch/control.csv)
 reproduces prior inline text, relocations and counters. Rejected work covers a
 stopped prefix, so its difference is not a completed-proof cost comparison.
 All 656 admitted BPF and 1,312 separate native cases match the independent
@@ -32,7 +32,7 @@ No timing, re-entry cost or WK gain.
 ## Root cause
 
 The outlined callee receives a 32-bit scalar, masks its index internally, reads
-the record and calls one of eight global recurrence bodies. [Fixture BTF](../../experiments/proto/bpf-loop-four-outline-dispatch/btf-functions.csv)
+the record and calls one of eight global recurrence bodies. [Fixture BTF](../../experiments/proto/archive/loops/bpf-loop-four-outline-dispatch/btf-functions.csv)
 confirms global linkage, integer argument and return. Stock global-call analysis
 checks argument types and separately verifies each reachable global function;
 its caller sees an unknown scalar return. The preserved stock source explains
@@ -56,7 +56,7 @@ edge and caller frame space, while reducing repeated text and measured work.
 The compiler effort for a Linux rule includes preserving every visit, exit
 and effect and establishing the callee contract; the fixture supplies no
 automatic rule. Raising budgets or adding arbitrary source bounds would
-conflict with [Design P2/P3/P4](../design.md). [Measured choices](../../experiments/proto/bpf-loop-four-outline-dispatch/README.md).
+conflict with [Design P2/P3/P4](../design.md). [Measured choices](../../experiments/proto/archive/loops/bpf-loop-four-outline-dispatch/README.md).
 
 The admitted program loads 747 slots and JIT 4,296 bytes. Entry and dispatch
 JIT sizes are 596/156 bytes; the eight recurrence bodies remain 443 each.

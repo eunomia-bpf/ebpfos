@@ -48,7 +48,7 @@ arithmetic admission and smaller verifier work justify neither root admission
 nor executed speed. These choices preserve [design P3/P4](../design.md#required-properties)
 when original exits and effects remain; source-valid bounds and continuation
 compilation are still obligations, not supplied by this prototype.
-[Actual-core analysis/CSVs](../../experiments/proto/core-verifier-loop-cuts/analysis.md).
+[Actual-core analysis/CSVs](../../experiments/proto/archive/loops/core-verifier-loop-cuts/analysis.md).
 
 ## Decision and rule location
 
@@ -66,7 +66,7 @@ For a proposed cut, identify the actual first stock limit and inspect the
 complete load as well as each generated global. A reduced instruction count
 can coexist with unchanged states or an outer-loop jump stop. Record live
 pointer facts across candidate boundaries and distinguish static edge counts
-from executed transfers. The [nineteen actual loads and boundary tables](../../experiments/proto/core-verifier-loop-cuts/analysis.md)
+from executed transfers. The [nineteen actual loads and boundary tables](../../experiments/proto/archive/loops/core-verifier-loop-cuts/analysis.md)
 retain those controls with no executed entries or WK gain.
 
 ## Related lessons
@@ -75,7 +75,7 @@ retain those controls with no executed entries or WK gain.
 
 ## Recurrence: actual CORE basic-block cuts
 
-The [core loop-cut prototype and CSVs](../../experiments/proto/core-verifier-loop-cuts/README.md)
+The [core loop-cut prototype and CSVs](../../experiments/proto/archive/loops/core-verifier-loop-cuts/README.md)
 extend this distinction to real source bodies in stock KVM. Three scalar
 basic-block globals admit independently, but no kernel body gains admission.
 `xas_find_marked` shrinks 328→273 instruction slots while its complete load
@@ -96,7 +96,7 @@ also needs pointer facts: the largest XArray edge has fourteen live values,
 six pointers and 87 packed bytes, with no measured dynamic transfer cost.
 
 Raw: `results/proto-core-verifier-loop-cuts-20261010/`, analyzed by its README
-and [analysis](../../experiments/proto/core-verifier-loop-cuts/analysis.md).
+and [analysis](../../experiments/proto/archive/loops/core-verifier-loop-cuts/analysis.md).
 Nineteen load attempts, no executed entries and unchanged verifier limits.
 Two initial missing-real-callee failures remain beside the repaired actual
 callee links. Larger diagnostic buffers recover the named allocation

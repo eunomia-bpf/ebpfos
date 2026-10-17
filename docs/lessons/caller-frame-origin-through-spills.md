@@ -62,7 +62,7 @@ For a missing call-argument fact, include both an all-pointer spill/reload and a
 
 ## A returning-step record pointer became a scalar, 2026-10-11
 
-The [bitmap search cut](../../experiments/proto/bitmap-search-verified-steps/analysis.md)
+The [bitmap search cut](../../experiments/proto/archive/loops/bitmap-search-verified-steps/analysis.md)
 retains a current LLVM-level instance in
 `results/proto-bitmap-search-verified-steps-20261011-03/`: its adapter derives
 an interior pointer from the verified record argument, then the generic cut
@@ -76,7 +76,7 @@ rule. Pure record-relative addresses can be reconstructed from a retained
 typed argument; genuine source pointers still need their actual type, bounds
 and lifetime. No compensating cast or verifier analysis change is used.
 
-The [printk retry prototype](../../experiments/proto/printk-sequence-verified-steps/analysis.md)
+The [printk retry prototype](../../experiments/proto/archive/loops/printk-sequence-verified-steps/analysis.md)
 adds the same distinction for real local descriptor storage. Its `-04` source
 observer mistakenly instruments the adapter's input-address slot through the
 record pointer, then passes that typed pointer to a scalar helper. Both offered
@@ -87,7 +87,7 @@ The reported 112-byte record includes those local objects and spill slots;
 the actual BTF extent excludes the larger diagnostic reserve. This is fixture
 record access, not a proof for source pointer fields or arbitrary local layouts.
 
-The [radix returning cut](../../experiments/proto/radix-lookup-verified-steps/analysis.md)
+The [radix returning cut](../../experiments/proto/archive/loops/radix-lookup-verified-steps/analysis.md)
 places the two caller output cells after the generic spill extent and derives
 their addresses at each use from the typed record argument. All 640 native/JIT
 comparisons preserve parent/slot outputs and their source store order; all
@@ -95,7 +95,7 @@ comparisons preserve parent/slot outputs and their source store order; all
 those cells. This reuses the record-relative address choice without granting
 type or lifetime to the source tree pointers stored as values in those cells.
 
-The [ordinary XArray load](../../experiments/proto/xas-load-verified-steps/analysis.md)
+The [ordinary XArray load](../../experiments/proto/archive/loops/xas-load-verified-steps/analysis.md)
 uses the same choice for all constant cursor-field addresses. Its actual
 56-byte cursor follows 192 bytes of adapter/spill fields; every access is
 reconstructed from the checked 248-byte record rather than an integer spill.

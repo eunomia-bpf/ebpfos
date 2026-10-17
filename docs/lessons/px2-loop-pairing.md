@@ -6,8 +6,8 @@ Reducing the number of loop iterations can increase the number of machine instru
 
 On 2026-10-10 [e25b45d0](https://github.com/eunomia-bpf/ebpfos/commit/e25b45d0) recorded this control.
 
-[Prototype and analysis](../../experiments/proto/loop-pairing/README.md),
-[eight-row CSV](../../experiments/proto/loop-pairing/results.csv), raw
+[Prototype and analysis](../../experiments/proto/archive/loops/loop-pairing/README.md),
+[eight-row CSV](../../experiments/proto/archive/loops/loop-pairing/results.csv), raw
 `results/proto-loop-pairing-20261010/`. LLVM 18.1.3/O2/BPF v3, stock Linux
 7.1.8 #10 in one-vCPU KVM; no product compiler change or WK gain.
 
@@ -46,7 +46,7 @@ The single-step loop directly expresses the source recurrence and has smaller co
 
 ## Decision and rule location
 
-The [prototype](../../experiments/proto/loop-pairing/README.md) remains a control, with no product pass or new repository rule. [Design Measurement](../design.md) owns stock verdict and runtime-cost reporting. The cited CSV separates code size, processed instructions and state counts; no cycles or verification time were measured.
+The [prototype](../../experiments/proto/archive/loops/loop-pairing/README.md) remains a control, with no product pass or new repository rule. [Design Measurement](../design.md) owns stock verdict and runtime-cost reporting. The cited CSV separates code size, processed instructions and state counts; no cycles or verification time were measured.
 
 ## Notice it early
 

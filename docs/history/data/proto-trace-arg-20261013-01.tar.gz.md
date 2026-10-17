@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-trace-arg-20261013-01.tar.gz`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/trace-argument-verified-steps/analysis.md](../../../experiments/proto/trace-argument-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/trace-argument-verified-steps/analysis.md](../../../experiments/proto/archive/loops/trace-argument-verified-steps/analysis.md):
 
 > `results/proto-trace-arg-20261013-preflight/` retains recursive extraction of
 > one comparison and the actual Linux `strcmp` from canonical IR read in place.

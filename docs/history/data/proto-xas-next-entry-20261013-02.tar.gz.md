@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-xas-next-entry-20261013-02.tar.gz`. Run 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/xas-next-entry-verified-steps/README.md](../../../experiments/proto/xas-next-entry-verified-steps/README.md):
+From [experiments/proto/archive/loops/xas-next-entry-verified-steps/README.md](../../../experiments/proto/archive/loops/xas-next-entry-verified-steps/README.md):
 
 > Compressed raw: `results/proto-xas-next-entry-20261013-preflight/`, `results/proto-xas-next-entry-20261013-01/`, `results/proto-xas-next-entry-20261013-02/`. Preflight first expected an unspecialized two-argument definition and refused the actual one-argument body; its corrected preparation preserves that body. Attempt 01 read the leaf before it existed and ran no guest. Attempt 02's separate KVM pair passes. The publication audit regenerates all nine prior CSVs exactly, reconstructs the initial graphs and every read value, replays every write against full final images, and checks all four cut-store sets without a guest rerun. Analysis, audit, attempts retain these scopes. No new native entry/KOperation, product change, verifier/budget change or whole-image batch occurs. Canonical inputs are reused in place; raw remains compressed.
 

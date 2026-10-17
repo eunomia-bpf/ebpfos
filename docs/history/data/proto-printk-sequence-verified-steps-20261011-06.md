@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-printk-sequence-verified-steps-20261011-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/printk-sequence-verified-steps/README.md](../../../experiments/proto/printk-sequence-verified-steps/README.md):
+From [experiments/proto/archive/loops/printk-sequence-verified-steps/README.md](../../../experiments/proto/archive/loops/printk-sequence-verified-steps/README.md):
 
 > Analysis, measurements, comparisons,
 > native observations, all attempts.

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-perf-period-binding-20261014-preflight`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/perf-period-verified-steps/README.md](../../../experiments/proto/perf-period-verified-steps/README.md):
+From [experiments/proto/archive/loops/perf-period-verified-steps/README.md](../../../experiments/proto/archive/loops/perf-period-verified-steps/README.md):
 
 > Raw evidence: `results/proto-perf-period-20261014-preflight/`, `results/proto-perf-period-binding-20261014-preflight/`, and `results/proto-perf-period-20261014-01/` through `-04/`. The first three numbered attempts fail on the host before any guest; `-04` contains the successful separate KVM pair. Canonical IR, BTF and images are read in place; selected bodies, tools, logs, objects and output are compressed. No whole-image batch runs.
 

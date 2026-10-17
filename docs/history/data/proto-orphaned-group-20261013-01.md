@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-orphaned-group-20261013-01`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/orphaned-group-verified-steps/analysis.md](../../../experiments/proto/orphaned-group-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/orphaned-group-verified-steps/analysis.md](../../../experiments/proto/archive/loops/orphaned-group-verified-steps/analysis.md):
 
 > `results/proto-orphaned-group-inspect-20261013/` retains host-only extraction,
 > layout discovery and selected original IR. Its first diagnostic lookup expected

@@ -30,7 +30,7 @@ Inspect the actual operand recurrence rather than counting dependency edges. Com
 
 ## Finite alignment wraps measured, 2026-10-13
 
-The [aligned bitmap-area prototype/CSVs](../../experiments/proto/bitmap-area-verified-steps/analysis.md)
+The [aligned bitmap-area prototype/CSVs](../../experiments/proto/archive/loops/bitmap-area-verified-steps/analysis.md)
 executes the original `bitmap_find_next_zero_area_off` in a separate KVM guest
 and both returning forms against it. With 129 clear bits, start 64, request 1,
 all-one alignment mask and offset 0, case 1138 returns aligned index 0. Offset 1

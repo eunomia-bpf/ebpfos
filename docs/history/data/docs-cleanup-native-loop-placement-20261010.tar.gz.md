@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-native-loop-placement-20261010.ta
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/native-loop-placement/README.md](../../../experiments/proto/native-loop-placement/README.md):
+From [experiments/proto/archive/loops/native-loop-placement/README.md](../../../experiments/proto/archive/loops/native-loop-placement/README.md):
 
 > Corrected raw and initial raw: compressed ~3.6 MiB, identity/serial, 6,464 samples, summaries, source, relocations, executable, addresses/disassembly; no canonical copies. Full report/reproduction. Preservation audit.
 

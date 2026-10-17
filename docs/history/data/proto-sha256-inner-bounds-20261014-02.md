@@ -4,13 +4,13 @@ Recorded 2026-10-10 from `results/proto-sha256-inner-bounds-20261014-02`. Run da
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/sha256-inner-source-bounds/README.md](../../../experiments/proto/sha256-inner-source-bounds/README.md):
+From [experiments/proto/archive/loops/sha256-inner-source-bounds/README.md](../../../experiments/proto/archive/loops/sha256-inner-source-bounds/README.md):
 
 > ```sh
-> python3 experiments/proto/sha256-inner-source-bounds/run.py --out results/<fresh>
-> python3 experiments/proto/sha256-inner-source-bounds/extract.py --raw results/<fresh>
+> python3 experiments/proto/archive/loops/sha256-inner-source-bounds/run.py --out results/<fresh>
+> python3 experiments/proto/archive/loops/sha256-inner-source-bounds/extract.py --raw results/<fresh>
 > # Include the historical negative-control audit for this publication:
-> python3 experiments/proto/sha256-inner-source-bounds/extract.py --raw results/proto-sha256-inner-bounds-20261014-04 --negative-raw results/proto-sha256-inner-bounds-20261014-02
+> python3 experiments/proto/archive/loops/sha256-inner-source-bounds/extract.py --raw results/proto-sha256-inner-bounds-20261014-04 --negative-raw results/proto-sha256-inner-bounds-20261014-02
 > ```
 
 Recorded command/input/tool observations:

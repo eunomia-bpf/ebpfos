@@ -20,7 +20,7 @@ Raw `results/p-immediate-stores-20261012.tar.gz` retains the failed load.
 On 2026-10-10, [6c5bf834](https://github.com/eunomia-bpf/ebpfos/commit/6c5bf834)
 published the real KVM experiment, executed sources and extracts below.
 
-The [PX2 changing-direction prototype](../../experiments/proto/bpf-loop-changing-direction/README.md)
+The [PX2 changing-direction prototype](../../experiments/proto/archive/loops/bpf-loop-changing-direction/README.md)
 captures a visit count masked to 0–255 and starts at ring index zero.
 After each record call, it reads a command byte whose low bit chooses a
 forward or backward circular step. Two ordinary C forms use a branch with
@@ -105,9 +105,9 @@ All seven executed sources match the published snapshots.
 Retain both verdicts as a bounded prototype fact, without a product lowering or
 WK gain. [AGENTS.md](../../AGENTS.md) owns unchanged verifier semantics;
 [design P3/P4/P6](../design.md) owns static proof and source preservation.
-The [prototype analysis](../../experiments/proto/bpf-loop-changing-direction/README.md),
-[admission CSV](../../experiments/proto/bpf-loop-changing-direction/admission.csv)
-and [execution CSV](../../experiments/proto/bpf-loop-changing-direction/execution.csv)
+The [prototype analysis](../../experiments/proto/archive/loops/bpf-loop-changing-direction/README.md),
+[admission CSV](../../experiments/proto/archive/loops/bpf-loop-changing-direction/admission.csv)
+and [execution CSV](../../experiments/proto/archive/loops/bpf-loop-changing-direction/execution.csv)
 own this measurement. The cause of the verifier's different pruning remains
 unresolved; assigning it to one emitted difference would be an inference.
 

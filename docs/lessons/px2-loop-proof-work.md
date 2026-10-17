@@ -4,7 +4,7 @@ Static BPF instruction count is a poor estimate of verifier proof cost. Input-co
 
 ## What happened
 
-On 2026-10-10 [8fb4b341](https://github.com/eunomia-bpf/ebpfos/commit/8fb4b341) tested eight fixtures with LLVM 18.1.3/BPF v3 against canonical stock `2d3e88d9f` in KVM. Unconstrained-count, recurrence and sentinel walks (12, 10 and 15 instructions) rejected at 1,000,001 processed instructions. Fixed/clamped counts, right-shifts and bounded retries loaded. Shape fixtures were load-only; accepted cases had named global success, and rejected log tails omitted the named start messages. [The report](../../experiments/proto/loop-shapes/README.md) and `results/proto-loop-shapes-20261010/` retain the logs and state statistics.
+On 2026-10-10 [8fb4b341](https://github.com/eunomia-bpf/ebpfos/commit/8fb4b341) tested eight fixtures with LLVM 18.1.3/BPF v3 against canonical stock `2d3e88d9f` in KVM. Unconstrained-count, recurrence and sentinel walks (12, 10 and 15 instructions) rejected at 1,000,001 processed instructions. Fixed/clamped counts, right-shifts and bounded retries loaded. Shape fixtures were load-only; accepted cases had named global success, and rejected log tails omitted the named start messages. [The report](../../experiments/proto/archive/loops/loop-shapes/README.md) and `results/proto-loop-shapes-20261010/` retain the logs and state statistics.
 
 A separate executed recurrence used resumable steps; its context and timing limits belong to [the execution-context lesson](execution-context.md). This lane reran neither control and gives no source-function admission credit.
 
@@ -30,7 +30,7 @@ Inspect processed instructions, total states and actual terminal diagnostics, ra
 
 ## Source arithmetic bound and repeated scalar slices, 2026-10-11
 
-The [GCD prototype](../../experiments/proto/gcd-source-bound/analysis.md) selects
+The [GCD prototype](../../experiments/proto/archive/loops/gcd-source-bound/analysis.md) selects
 one saved WK scalar infinite-loop failure. In its efficient branch, both header
 operands are positive odd values; subtracting the smaller and removing powers
 of two makes the next mathematical sum at most half the old one. A conservative
@@ -61,7 +61,7 @@ help this source shape, while smaller functions alone leave its loop unresolved.
 
 ## Actual allocation loops become acyclic steps, 2026-10-11
 
-The [compiled zone-watermark prototype](../../experiments/proto/zone-compiled-steps/analysis.md),
+The [compiled zone-watermark prototype](../../experiments/proto/archive/loops/zone-compiled-steps/analysis.md),
 raw `results/proto-zone-compiled-steps-20261011/`, cuts both actual source
 backedges rather than imposing the earlier caller's 0–10 order premise.
 Stock Linux 7.1.8 #10 rejects the saved original at 8,193 jumps after 323,447
@@ -135,7 +135,7 @@ attempts and the initial mixed timing extract remain in the linked report.
 
 ## Bounded local iteration of a saved Linux walk, October 14
 
-The [ACPI argument comparison/CSVs](../../experiments/proto/acpi-argument-verified-steps/README.md)
+The [ACPI argument comparison/CSVs](../../experiments/proto/archive/loops/acpi-argument-verified-steps/README.md)
 retains the source's next-link/index cut and its 176-byte record, then tests
 an i32 SSA counter around the generated dispatch. Sixteen ordinary calls use
 471 BPF slots/2,389 JIT bytes and671 verifier instructions; one bounded-16

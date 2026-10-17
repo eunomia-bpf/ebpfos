@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-constant-table-peeling-20261014-prefligh
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/constant-table-source-peeling/README.md](../../../experiments/proto/constant-table-source-peeling/README.md):
+From [experiments/proto/archive/loops/constant-table-source-peeling/README.md](../../../experiments/proto/archive/loops/constant-table-source-peeling/README.md):
 
 > Analysis, measurements, coverage,
 > native cases, compiled cases, attempts.

@@ -49,7 +49,7 @@ Restore a real cached driver into a fresh path, compare both bytes and mode, the
 
 ## Guest packaging recurrence
 
-The [native continuation prototype](../../experiments/proto/native-record-loop-reentry/README.md)
+The [native continuation prototype](../../experiments/proto/archive/loops/native-record-loop-reentry/README.md)
 reproduced the same bytes-versus-mode distinction in a generated guest root.
 `shutil.copyfile` created BusyBox and the benchmark with mode 0644; the kernel
 panicked before userspace with `/init` error -13. Explicit executable modes

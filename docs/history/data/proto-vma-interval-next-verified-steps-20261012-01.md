@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-vma-interval-next-verified-steps-2026101
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/vma-interval-next-verified-steps/README.md](../../../experiments/proto/vma-interval-next-verified-steps/README.md):
+From [experiments/proto/archive/loops/vma-interval-next-verified-steps/README.md](../../../experiments/proto/archive/loops/vma-interval-next-verified-steps/README.md):
 
 > Analysis, measurements, comparisons,
 > native controls, attempts. Compressed raw:

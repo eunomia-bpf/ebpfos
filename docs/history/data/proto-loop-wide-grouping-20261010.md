@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-loop-wide-grouping-20261010`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/loop-wide-grouping/README.md](../../../experiments/proto/loop-wide-grouping/README.md):
+From [experiments/proto/archive/loops/loop-wide-grouping/README.md](../../../experiments/proto/archive/loops/loop-wide-grouping/README.md):
 
 > **Data/raw:** results.csv, eight rows/7,386 bytes, records
 > verdicts, proof counts, sizes, source bounds, IR/BPF loop form, byte

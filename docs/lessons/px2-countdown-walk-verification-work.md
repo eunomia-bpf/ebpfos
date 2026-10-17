@@ -10,14 +10,14 @@ instruction cannot receive all the credit.
 
 On 2026-10-10, [commit `3f68377c`](https://github.com/eunomia-bpf/ebpfos/commit/3f68377c5afedfc2228b5b8b81fc91a10159144c)
 published the following paired progress control and retained its data.
-The [countdown prototype](../../experiments/proto/bpf-loop-countdown-progress/README.md)
+The [countdown prototype](../../experiments/proto/archive/loops/bpf-loop-countdown-progress/README.md)
 paired count-up and countdown progress at guarded bounds 31, 32 and 33 in
 one KVM guest. Both capture a 64-bit count, perform the same circular record
 visits and consume the same forward/backward command sequence. Stock
 verifier, JIT and budgets remain unchanged. Clang 18.1.3/LLVM 18 generate
 BPF v3 code; the guest reports Linux 7.1.8 #10, built October 6, 2026.
 
-The [admission extract](../../experiments/proto/bpf-loop-countdown-progress/admission.csv)
+The [admission extract](../../experiments/proto/archive/loops/bpf-loop-countdown-progress/admission.csv)
 records count-up/countdown processed instructions of 976,420/359,921 at
 bound 31 and 924,191/658,361 at bound 32. All four admit. Both bound-33 forms
 stop at 1,000,001 against the 1,000,000 work limit, reporting `BPF program
@@ -35,7 +35,7 @@ Equal code sizes do not predict verification work or peak states.
 
 ## Root cause
 
-The [loop extract](../../experiments/proto/bpf-loop-countdown-progress/loop-code.csv)
+The [loop extract](../../experiments/proto/archive/loops/bpf-loop-countdown-progress/loop-code.csv)
 also shows that this is a comparison of complete compiled source forms.
 Count-up increments a scalar and compares `w8 < w7`; its command ordinal is
 i32 in optimized IR, and command addresses are rebuilt each visit. Countdown

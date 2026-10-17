@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-core-rt-handoff-20261013.tar.gz`. Run da
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/core-verifier-loop-cuts/handoff.md](../../../experiments/proto/core-verifier-loop-cuts/handoff.md):
+From [experiments/proto/archive/loops/core-verifier-loop-cuts/handoff.md](../../../experiments/proto/archive/loops/core-verifier-loop-cuts/handoff.md):
 
 > This host readback's compressed script and result are in
 > `results/proto-core-rt-handoff-20261013/`; handoff.csv extracts

@@ -4,7 +4,7 @@ An ELF containing source instructions is not necessarily a program the loader ca
 
 ## What happened
 
-The October 12 [scheduler-clock prototype](../../experiments/proto/sched-clock-verified-steps/analysis.md)
+The October 12 [scheduler-clock prototype](../../experiments/proto/archive/loops/sched-clock-verified-steps/analysis.md)
 emits a generated record adapter cloned from `native_sched_clock`.
 Its inherited `.noinstr.text` is still a native function section, not a
 libbpf BPF subprogram section: the guest reports `bad call relo against
@@ -14,7 +14,7 @@ reach the actual body. The original native section stays intact. A later
 diagnostic-reader rejection remains separate; the final fixture admits both
 returning forms and matches 3,304 native-recorded comparisons. This does not
 establish the original kernel no-instrumentation context or a typed GS import.
-[Attempts CSV](../../experiments/proto/sched-clock-verified-steps/attempts.csv)
+[Attempts CSV](../../experiments/proto/archive/loops/sched-clock-verified-steps/attempts.csv)
 retains raw `results/proto-sched-clock-verified-steps-20261012-02/` through
 `-04/`, including the loader's empty verifier logs.
 

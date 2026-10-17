@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-loop-volatile-cycles-1024-20261010`. Run
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/loop-volatile-cycles/README.md](../../../experiments/proto/loop-volatile-cycles/README.md):
+From [experiments/proto/archive/loops/loop-volatile-cycles/README.md](../../../experiments/proto/archive/loops/loop-volatile-cycles/README.md):
 
 > **Data/raw:** results.csv (24 rows), paired.csv
 > (36), samples.csv (2,424; 446,622 bytes),

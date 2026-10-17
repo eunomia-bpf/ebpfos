@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-data-tail-20261014-01`. Run date 2026-10
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/data-tail-verified-steps/README.md](../../../experiments/proto/data-tail-verified-steps/README.md):
+From [experiments/proto/archive/loops/data-tail-verified-steps/README.md](../../../experiments/proto/archive/loops/data-tail-verified-steps/README.md):
 
 > Compressed raw: `results/proto-data-tail-20261014-preflight/` (root/closure extraction and unresolved assembly preflight), `results/proto-data-tail-20261014-01/` (private aligned-array preparation and first successful KVM pair/report). Analysis, attempts, measurements, coverage. Canonical IR/BTF/images are reused in place; no whole-image batch.
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-xas-load-verified-steps-20261012-02.tar.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/xas-load-verified-steps/README.md](../../../experiments/proto/xas-load-verified-steps/README.md):
+From [experiments/proto/archive/loops/xas-load-verified-steps/README.md](../../../experiments/proto/archive/loops/xas-load-verified-steps/README.md):
 
 > Analysis, measurements, comparisons,
 > native controls, all attempts.

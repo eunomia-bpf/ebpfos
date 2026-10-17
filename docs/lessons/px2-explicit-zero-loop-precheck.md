@@ -9,7 +9,7 @@ equal verifier state counts mean equal work, would misread this result.
 
 On 2026-10-10, [a6273a78](https://github.com/eunomia-bpf/ebpfos/commit/a6273a78)
 published the control and extracts.
-The [PX2 zero-precheck prototype](../../experiments/proto/bpf-loop-zero-precheck/README.md)
+The [PX2 zero-precheck prototype](../../experiments/proto/archive/loops/bpf-loop-zero-precheck/README.md)
 asks whether handling an empty length before the loop makes equality and
 inequality exits compile alike. Both entries capture `records = data.records
 & 255`, then execute `if (!records) { data.result = 0; return 0; }` before

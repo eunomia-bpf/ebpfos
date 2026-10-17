@@ -2,7 +2,7 @@
 
 **Question:** After removing caller loop complexity, does an unannotated global
 record pointer admit, and can stock BTF express the caller's nonnull argument?
-The [bound-40 predecessor](../../../bpf-loop-record-pointer-argument/README.md) exhausted
+The [bound-40 predecessor](../../loops/bpf-loop-record-pointer-argument/README.md) exhausted
 caller work before independent callee verification.
 
 **Setup:** Three bound-one entries use the same count/seed/selector reads and

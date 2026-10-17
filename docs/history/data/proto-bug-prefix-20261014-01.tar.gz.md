@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-bug-prefix-20261014-01.tar.gz`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/bug-prefix-verified-steps/README.md](../../../experiments/proto/bug-prefix-verified-steps/README.md):
+From [experiments/proto/archive/loops/bug-prefix-verified-steps/README.md](../../../experiments/proto/archive/loops/bug-prefix-verified-steps/README.md):
 
 > Compressed raw: `results/proto-bug-prefix-20261014-preflight/`, `results/proto-bug-prefix-20261014-01/` and `results/proto-bug-prefix-20261014-02/`; analysis, attempts.csv, context.csv. Attempt 01 fails only host outlining on the conditional entry; attempt 02's separate guests and first extraction pass. The inherited unused-parser-main return warning remains raw. Canonical IR/BTF/images are reused in place; no whole-image batch runs.
 
@@ -18,8 +18,8 @@ Observed results (source statements, including failed attempts):
 - `proto-bug-prefix-20261014-01/failure.log.gz`: RuntimeError: outline-region: LLVM ERROR: Expected source entry edge
 - `proto-bug-prefix-20261014-01/shape-build.log.gz`: {"argv": ["clang++-18", "-O2", "-I/usr/lib/llvm-18/include", "-std=c++17", "-fno-exceptions", "-funwind-tables", "-D_GNU_SOURCE", "-D__STDC_CONSTANT_MACROS", "-D__STDC_FORMAT_MACROS", "-D__STDC_LIMIT_MACROS", "-L/usr/lib/llvm-18/lib", "-lLLVM-18", "-std=c++17", "/workspaces/repository/results/proto-bug-prefix-20261014-01/work/sources/bug-prefix-verified-steps/shape.cpp", "-o", "/workspaces/repository/results/proto-bug-prefix-20261014-01/work/shape"], "rc": 0}
 - `proto-bug-prefix-20261014-01/shape-build.log.gz`: In file included from /workspaces/repository/results/proto-bug-prefix-20261014-01/work/sources/bug-prefix-verified-steps/shape.cpp:3:
-- `proto-bug-prefix-20261014-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/bug-prefix-verified-steps/run.py", line 23, in main
-- `proto-bug-prefix-20261014-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/bug-prefix-verified-steps/run.py", line 10, in command
+- `proto-bug-prefix-20261014-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/bug-prefix-verified-steps/run.py", line 23, in main
+- `proto-bug-prefix-20261014-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/bug-prefix-verified-steps/run.py", line 10, in command
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-perf-period-20261014-04.tar.gz`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/perf-period-verified-steps/analysis.md](../../../experiments/proto/perf-period-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/perf-period-verified-steps/analysis.md](../../../experiments/proto/archive/loops/perf-period-verified-steps/analysis.md):
 
 > `results/proto-perf-period-20261014-04/` contains the first executed pair. Both real four-vCPU KVM guests return zero. Native runs 1,332 original configured bodies with their actual unlocked x86 instruction. Ptrace stages whole-word counter and period-field changes before the instruction and reads all 512 final input words; 10,098 exchange-site checks establish that the entry store has already happened and is not repeated. The observed native clone agrees with that original on result/full input and with the independent arithmetic/event model. It executes the actual source instruction rather than emulating it. Finite staged interleavings are tested; simultaneous writers and live perf locking are not.
 

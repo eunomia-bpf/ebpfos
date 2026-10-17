@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-dumpable-scalar-20261014-preflight.tar.g
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/dumpable-scalar-retry-steps/README.md](../../../experiments/proto/dumpable-scalar-retry-steps/README.md):
+From [experiments/proto/archive/loops/dumpable-scalar-retry-steps/README.md](../../../experiments/proto/archive/loops/dumpable-scalar-retry-steps/README.md):
 
 > Compressed raw: `results/proto-dumpable-scalar-20261014-preflight/` and `results/proto-dumpable-scalar-20261014-01/`. The first build/KVM pair passes. The initial report selected a literal `define void` prefix and missed LLVM's `dso_local`; its source/failure note are retained. Correcting only that selector completes the report without compiler or guest changes. Canonical IR/BTF/images are reused in place; raw is compressed and temporary work removed. No whole-image batch runs.
 

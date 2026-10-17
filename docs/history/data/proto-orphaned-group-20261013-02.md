@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-orphaned-group-20261013-02`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/orphaned-group-verified-steps/README.md](../../../experiments/proto/orphaned-group-verified-steps/README.md):
+From [experiments/proto/archive/loops/orphaned-group-verified-steps/README.md](../../../experiments/proto/archive/loops/orphaned-group-verified-steps/README.md):
 
 > Analysis, measurements, coverage,
 > comparisons, attempts. Successful compressed raw:
@@ -22,7 +22,7 @@ Observed results (source statements, including failed attempts):
 
 - `proto-orphaned-group-20261013-02/published-analysis.md.gz`: rejected at instruction 104 in its context. The private unsplit form rejects
 - `proto-orphaned-group-20261013-02/published-analysis.md.gz`: compiled the actual source and finite forms but failed the controller build on
-- `proto-orphaned-group-20261013-02/status-addition.txt.gz`: [Process-group walk/CSV](../experiments/proto/orphaned-group-verified-steps/README.md): will_become_orphaned_pgrp cuts after loading the next PID link and recovering its containing task; ignored-task, signed leader, empty-thread-group and parent group/session short circuits stay ordered. Step/group admit at 307/361; 4,614 separate-native KVM comparisons preserve 242,502 ordered reads, zero errors. Exact edge and nine saved cells recorded for U; 841 overlapping BusyBox paths in WK 140427Z, original gain zero. Limits/encoding unchanged, no new KOperation.
+- `proto-orphaned-group-20261013-02/status-addition.txt.gz`: [Process-group walk/CSV](../experiments/proto/archive/loops/orphaned-group-verified-steps/README.md): will_become_orphaned_pgrp cuts after loading the next PID link and recovering its containing task; ignored-task, signed leader, empty-thread-group and parent group/session short circuits stay ordered. Step/group admit at 307/361; 4,614 separate-native KVM comparisons preserve 242,502 ordered reads, zero errors. Exact edge and nine saved cells recorded for U; 841 overlapping BusyBox paths in WK 140427Z, original gain zero. Limits/encoding unchanged, no new KOperation.
 - `proto-orphaned-group-20261013-02/published-README.md.gz`: Reuse the parser's [C++ cut](../integer-parser-verified-steps/shape.cpp) unchanged.
 - `proto-orphaned-group-20261013-02/published-README.md.gz`: **Result.** Unsplit rejects its loop at instruction 28 after 200 processed
 - `proto-orphaned-group-20261013-02/native/kernel.log.gz`: [    1.528323] x86/mm: Checked W+X mappings: passed, no W+X pages found.

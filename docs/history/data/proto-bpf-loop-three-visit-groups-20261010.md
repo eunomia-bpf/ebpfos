@@ -8,7 +8,7 @@ The admission CSV shows paired controls admitting at 34/35 and exhausting stock 
 
 The source/natively checked three-visit behavior does not prove that the verifier can maintain its address relation. These bounded results establish no generic Linux rewrite, WK admission gain, timing measurement or whole-kernel result. The preparation extract remains linked alongside the completed output; no experiment was repeated by this lane.
 
-CSV extracts: [proto-bpf-loop-three-visit-groups-20261010.001.csv](proto-bpf-loop-three-visit-groups-20261010.001.csv), [proto-bpf-loop-three-visit-groups-20261010.admission.csv](proto-bpf-loop-three-visit-groups-20261010.admission.csv), [proto-bpf-loop-three-visit-groups-20261010.diagnostics.csv](proto-bpf-loop-three-visit-groups-20261010.diagnostics.csv), [admission.csv](../../../experiments/proto/bpf-loop-three-visit-groups/admission.csv).
+CSV extracts: [proto-bpf-loop-three-visit-groups-20261010.001.csv](proto-bpf-loop-three-visit-groups-20261010.001.csv), [proto-bpf-loop-three-visit-groups-20261010.admission.csv](proto-bpf-loop-three-visit-groups-20261010.admission.csv), [proto-bpf-loop-three-visit-groups-20261010.diagnostics.csv](proto-bpf-loop-three-visit-groups-20261010.diagnostics.csv), [admission.csv](../../../experiments/proto/archive/loops/bpf-loop-three-visit-groups/admission.csv).
 
 Reader inspection version: 9.
 Table format revision: 2.

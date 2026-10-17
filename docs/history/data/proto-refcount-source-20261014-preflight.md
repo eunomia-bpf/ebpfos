@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-refcount-source-20261014-preflight`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/refcount-outlined-tail/analysis.md](../../../experiments/proto/refcount-outlined-tail/analysis.md):
+From [experiments/proto/archive/loops/refcount-outlined-tail/analysis.md](../../../experiments/proto/archive/loops/refcount-outlined-tail/analysis.md):
 
 > `results/proto-refcount-source-20261014-preflight/` contains source-only,
 > single-body extractions of `refcount_inc_not_zero` and `try_get_uprobe`. Their

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-kobject-get-20261014-preflight.tar.gz`. 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/kobject-get-verified-steps/README.md](../../../experiments/proto/kobject-get-verified-steps/README.md):
+From [experiments/proto/archive/loops/kobject-get-verified-steps/README.md](../../../experiments/proto/archive/loops/kobject-get-verified-steps/README.md):
 
 > Compressed raw: `results/proto-perf-period-20261014-preflight/`, `results/proto-kobject-get-20261014-preflight/` and `results/proto-kobject-get-20261014-01/`; analysis, attempts, measurements, coverage. The period preflight stops at an absent existing local-exchange binding; no low-level replacement was built. The first KVM pair passes. The report initially failed because default LLVM 18 disassembly printed `<unknown>` for the v3 32-bit atomic; `--mcpu=v3` names the same unchanged bytes correctly. Both dumps and the initial report are retained; no execution rerun was needed. Canonical IR/BTF/images are reused in place; no whole-image batch.
 
@@ -12,8 +12,8 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `proto-kobject-get-20261014-preflight/build.log.gz`: In file included from experiments/proto/kobject-get-verified-steps/shape.cpp:3:
-- `proto-kobject-get-20261014-preflight/build.log.gz`: experiments/proto/kobject-get-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+- `proto-kobject-get-20261014-preflight/build.log.gz`: In file included from experiments/proto/archive/loops/kobject-get-verified-steps/shape.cpp:3:
+- `proto-kobject-get-20261014-preflight/build.log.gz`: experiments/proto/archive/loops/kobject-get-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

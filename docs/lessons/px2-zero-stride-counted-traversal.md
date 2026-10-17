@@ -1,12 +1,12 @@
 # A visit counter admitted zero-stride traversal; index forms changed proof work
 
-Data-cursor progress and loop termination are separate facts when the source already bounds visits. A zero stride can be valid, while replacing a cursor with ordinal indexing can save a spill yet increase stock proof work. The [paired control](../../experiments/proto/bpf-loop-zero-stride/README.md) prevents either property from being inferred from cursor movement or code size alone.
+Data-cursor progress and loop termination are separate facts when the source already bounds visits. A zero stride can be valid, while replacing a cursor with ordinal indexing can save a spill yet increase stock proof work. The [paired control](../../experiments/proto/archive/loops/bpf-loop-zero-stride/README.md) prevents either property from being inferred from cursor movement or code size alone.
 
 ## What happened
 
 On 2026-10-10, [61079cb3](https://github.com/eunomia-bpf/ebpfos/commit/61079cb3054145d2634bc7aad70f2a75956fc6be) published the following counted traversal.
 
-The [PX2 zero-stride prototype](../../experiments/proto/bpf-loop-zero-stride/README.md)
+The [PX2 zero-stride prototype](../../experiments/proto/archive/loops/bpf-loop-zero-stride/README.md)
 captures `records = data.records & 255` as a visit count and
 `stride = data.stride & 1`. One counted loop increments a separate array
 cursor; another computes `step * stride`. A zero stride repeats record zero
@@ -64,17 +64,17 @@ match/input/order. All seven executed sources match the published snapshots.
 
 ## Options and trade-offs
 
-- **Retain the incremented cursor and independent source visit counter:** this stock-admitted form preserves repeated record-zero visits. It uses an eight-byte spill and six more JIT bytes, but processes 19,440 fewer instructions and retains 2,204 fewer total states in this pair. [Proof delta](../../experiments/proto/bpf-loop-zero-stride/proof-delta.csv).
-- **Compute the index from the ordinal:** preserves the bounded source order and removes the spill; the extra select changes proof exploration. Equal slot counts and a smaller JIT do not establish lower verifier time or faster execution. Generic selection would need compiler effort plus the missing measurements; [the README](../../experiments/proto/bpf-loop-zero-stride/README.md) records no timing.
+- **Retain the incremented cursor and independent source visit counter:** this stock-admitted form preserves repeated record-zero visits. It uses an eight-byte spill and six more JIT bytes, but processes 19,440 fewer instructions and retains 2,204 fewer total states in this pair. [Proof delta](../../experiments/proto/archive/loops/bpf-loop-zero-stride/proof-delta.csv).
+- **Compute the index from the ordinal:** preserves the bounded source order and removes the spill; the extra select changes proof exploration. Equal slot counts and a smaller JIT do not establish lower verifier time or faster execution. Generic selection would need compiler effort plus the missing measurements; [the README](../../experiments/proto/archive/loops/bpf-loop-zero-stride/README.md) records no timing.
 - **Reject zero stride or stop when the cursor does not advance:** would lose valid repeated visits and their volatile effects. Adding an unrelated count cap likewise changes the source contract; [design P3/P4](../design.md#required-properties) requires using the source's existing bound rather than truncating work.
 
 ## Decision and rule location
 
-No generic Linux lowering was selected. The [prototype](../../experiments/proto/bpf-loop-zero-stride/README.md) establishes the finite count/stride case; [design.md](../design.md#measurement-and-testing), [implementation.md](../implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster) and [AGENTS.md](../../AGENTS.md) own fidelity, whole-image attribution and unchanged verifier limits.
+No generic Linux lowering was selected. The [prototype](../../experiments/proto/archive/loops/bpf-loop-zero-stride/README.md) establishes the finite count/stride case; [design.md](../design.md#measurement-and-testing), [implementation.md](../implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster) and [AGENTS.md](../../AGENTS.md) own fidelity, whole-image attribution and unchanged verifier limits.
 
 ## Notice it early
 
-Identify the actual source termination variable before normalizing the data address. Check zero stride with positive counts and preserve both recurrence sum and final observation; retain spills, code and state counters before deciding which form is cheaper. These proposed checks follow the [executed matrix](../../experiments/proto/bpf-loop-zero-stride/README.md), whose snapshots do not prove every intermediate store.
+Identify the actual source termination variable before normalizing the data address. Check zero stride with positive counts and preserve both recurrence sum and final observation; retain spills, code and state counters before deciding which form is cheaper. These proposed checks follow the [executed matrix](../../experiments/proto/archive/loops/bpf-loop-zero-stride/README.md), whose snapshots do not prove every intermediate store.
 
 ## Related lessons
 

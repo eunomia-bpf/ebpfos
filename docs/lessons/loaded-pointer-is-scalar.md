@@ -80,7 +80,7 @@ For a chain transformation, inspect the initial null edge and the terminal next-
 
 ## Scalar spills lost a continuation record's interior address, 2026-10-11
 
-The [compiled allocation-step prototype](../../experiments/proto/zone-compiled-steps/analysis.md),
+The [compiled allocation-step prototype](../../experiments/proto/archive/loops/zone-compiled-steps/analysis.md),
 raw `results/proto-zone-compiled-steps-20261011/`, reencounters this distinction
 inside compiler-generated transport. Its first LLVM pass stores the original
 argument-cell address, `record + 32`, in a u64 record field. Stock KVM logs
@@ -110,7 +110,7 @@ requirements](../design.md) own the general transport obligation.
 
 ## Cursor field addresses across actual XArray cuts, 2026-10-11
 
-The [compiled XArray-step prototype](../../experiments/proto/xarray-compiled-steps/analysis.md),
+The [compiled XArray-step prototype](../../experiments/proto/archive/loops/xarray-compiled-steps/analysis.md),
 raw `results/proto-xarray-compiled-steps-20261011/`, extends the same trap to
 source cursor writes. A naive 472-byte continuation spills constant field
 addresses from a separate bounded `xa_state` argument into integer cells.

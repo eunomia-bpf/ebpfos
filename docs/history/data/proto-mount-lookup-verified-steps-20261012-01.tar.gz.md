@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-mount-lookup-verified-steps-20261012-01.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/mount-lookup-verified-steps/README.md](../../../experiments/proto/mount-lookup-verified-steps/README.md):
+From [experiments/proto/archive/loops/mount-lookup-verified-steps/README.md](../../../experiments/proto/archive/loops/mount-lookup-verified-steps/README.md):
 
 > See analysis, measurements,
 > case comparisons, native results,

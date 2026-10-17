@@ -6,7 +6,7 @@ Moving the odd visit before a paired loop made its compiled entry smaller and ha
 
 On 2026-10-10, [60b3619e](https://github.com/eunomia-bpf/ebpfos/commit/60b3619e108f4a086554dce9c80a4c6cca6e9d3e) published the following bounded KVM comparison and its adjacent CSVs.
 
-The [odd-placement prototype](../../experiments/proto/bpf-loop-paired-odd-placement/README.md)
+The [odd-placement prototype](../../experiments/proto/archive/loops/bpf-loop-paired-odd-placement/README.md)
 compares an odd first visit with an odd final visit around a two-visit
 countdown loop at guarded bounds 31, 32 and 33. Both source forms preserve
 visit order, volatile command reads and recurrence writes. Clang 18.1.3/
@@ -14,7 +14,7 @@ LLVM 18 BPF v3 output runs in one real KVM guest reporting Linux 7.1.8 #10,
 built October 6, 2026. Stock verifier, JIT and budgets remain unchanged;
 native variants execute separately in the same guest, untimed.
 
-[Admission data](../../experiments/proto/bpf-loop-paired-odd-placement/admission.csv)
+[Admission data](../../experiments/proto/archive/loops/bpf-loop-paired-odd-placement/admission.csv)
 show all six forms admit. Odd first uses 657,781 processed instructions at
 bound 31 and 805,239 at both 32/33; odd final uses 465,226 and 484,609.
 First placement therefore adds 192,555 and 320,630 processed instructions,
@@ -34,7 +34,7 @@ calls per input remain unchanged; no cycles were measured.
 
 Equal source visits do not imply equal proof shape. Several compiled inputs changed together in the observed comparison; attributing extra work to a particular pruning mechanism would be inference.
 
-The [loop extract](../../experiments/proto/bpf-loop-paired-odd-placement/loop-code.csv)
+The [loop extract](../../experiments/proto/archive/loops/bpf-loop-paired-odd-placement/loop-code.csv)
 shows a 64-bit group countdown and a 32-bit command ordinal in both forms.
 Odd final keeps the loop ordinal even, using mask 254 and OR 1 for the
 second command. Odd first begins the loop ordinal at zero or one, uses
@@ -65,7 +65,7 @@ Odd-first saves code and stack here but spends more stock-verifier work; odd-fin
 
 ## Decision and rule location
 
-This remains a bounded prototype under its [README](../../experiments/proto/bpf-loop-paired-odd-placement/README.md), rather than a product preference for either placement. [Design](../design.md) owns faithful compilation and stock admission; [AGENTS.md](../../AGENTS.md) owns honest measurement. Whole-image WK attribution remains separate.
+This remains a bounded prototype under its [README](../../experiments/proto/archive/loops/bpf-loop-paired-odd-placement/README.md), rather than a product preference for either placement. [Design](../design.md) owns faithful compilation and stock admission; [AGENTS.md](../../AGENTS.md) owns honest measurement. Whole-image WK attribution remains separate.
 
 ## Notice it early
 

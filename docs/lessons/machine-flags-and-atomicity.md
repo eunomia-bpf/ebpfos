@@ -180,7 +180,7 @@ are separate. The compiler and U own integration under Design P1/P3/P4.
 
 ## Conditional inode retries are not atomic add, 2026-10-11
 
-The [inode-version retry prototype](../../experiments/proto/inode-version-retry-steps/analysis.md)
+The [inode-version retry prototype](../../experiments/proto/archive/loops/inode-version-retry-steps/analysis.md)
 tests the contrasting `inode_maybe_inc_iversion` shape. A failed CAS updates
 its expected word; the next source decision can return false when that word
 has lost the queried bit. The initial no-query path has one full barrier and

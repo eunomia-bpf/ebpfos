@@ -99,7 +99,7 @@ On 2026-10-10 [60f9f7ce9](https://github.com/eunomia-bpf/ebpfos/commit/60f9f7ce9
 published the six-form cycle comparison. Its nineteen CSVs retain every
 sample, control, admission, code comparison and final-state check.
 
-The [argument-cycles prototype](../../experiments/proto/bpf-private-continuation-argument-cycles/README.md)
+The [argument-cycles prototype](../../experiments/proto/archive/loops/bpf-private-continuation-argument-cycles/README.md)
 times six admitted private steps at sizes 1/4/16, pairing pointer-first and
 pointer-last five-argument interfaces. Source reads, stores, state and call
 ceilings remain unchanged. LLVM 18.1.3/BPF v3 runs in one stock Linux 7.1.8 #10
@@ -150,7 +150,7 @@ or JIT code and the full entry/state/dispatch path. Code differs despite equal
 frames and counters. The observed sign changes establish that these counters
 cannot choose an order. They do not identify which move, spill or placement
 caused a difference. Uncontrolled host load/code addresses and separate windows
-remain limits, not assigned causes. [Paired data and scope](../../experiments/proto/bpf-private-continuation-argument-cycles/README.md).
+remain limits, not assigned causes. [Paired data and scope](../../experiments/proto/archive/loops/bpf-private-continuation-argument-cycles/README.md).
 
 #### Options and trade-offs
 
@@ -169,7 +169,7 @@ retaining Linux effects and stock semantics.
 
 #### Decision and rule location
 
-The [timing prototype](../../experiments/proto/bpf-private-continuation-argument-cycles/README.md)
+The [timing prototype](../../experiments/proto/archive/loops/bpf-private-continuation-argument-cycles/README.md)
 keeps both orders, every sample and separate hardware cycles/TSC ticks. The
 existing [performance design](../design.md) owns the measurement obligation;
 no product ABI rule follows. Middle halves are descriptive distributions,
@@ -181,7 +181,7 @@ Compare paired trials across cheap/heavy workloads and multiple step sizes.
 Keep actual perf enabled/running durations, missing clocksource identity,
 controls, code shape and final-check scope. A matching snapshot after 64
 invocations does not observe every intermediate repetition.
-[Samples and execution extracts](../../experiments/proto/bpf-private-continuation-argument-cycles/README.md).
+[Samples and execution extracts](../../experiments/proto/archive/loops/bpf-private-continuation-argument-cycles/README.md).
 
 #### Related lessons
 
@@ -203,7 +203,7 @@ On 2026-10-10 [3db723cc0](https://github.com/eunomia-bpf/ebpfos/commit/3db723cc0
 published the unchanged-code schedule comparison below, with LLVM 18.1.3/BPF v3
 and the actual canonical #10 guest identity in its producer report.
 
-The [window-order prototype](../../experiments/proto/bpf-private-continuation-window-order/README.md)
+The [window-order prototype](../../experiments/proto/archive/loops/bpf-private-continuation-window-order/README.md)
 keeps six admitted pointer-first/last steps loaded in one stock Linux 7.1.8 #10
 KVM guest. Step sizes are 1/4/16, with identical private-state work within each
 pair. Each trial measures both rotating forward and exactly reversed sequences
@@ -252,7 +252,7 @@ the same object would separately test sensitivity to code placement.
 The experiment fixes each form's loaded code/address between schedules, but
 not host scheduling, warmup or predecessor history. Reversal surviving within
 one guest therefore cannot explain signs that fail to reproduce across guests.
-The [twelve matching code/check tables and paired windows](../../experiments/proto/bpf-private-continuation-window-order/README.md)
+The [twelve matching code/check tables and paired windows](../../experiments/proto/archive/loops/bpf-private-continuation-window-order/README.md)
 establish the measured distinction, without isolating a cause. Quartile overlap
 does not prove that ordering has no effect.
 
@@ -271,7 +271,7 @@ costs include distinct native/BPF entry paths, not isolated call prices.
 
 #### Decision and rule location
 
-The [timing harness/report](../../experiments/proto/bpf-private-continuation-window-order/README.md)
+The [timing harness/report](../../experiments/proto/archive/loops/bpf-private-continuation-window-order/README.md)
 retains both schedules, actual loaded addresses, every sample and per-trial
 contrasts. The existing [performance design](../design.md) owns the obligation;
 no product argument-order preference follows. Cross-guest non-reproduction
@@ -283,7 +283,7 @@ Hold code fixed while reversing windows, alternate which schedule runs first,
 and compare contrasts within each trial. Check actual addresses when comparing
 guests; retain code/check equality and differences in the harness/history.
 Keep unknown clocksource and snapshot scope explicit. [Samples and paired
-contrasts](../../experiments/proto/bpf-private-continuation-window-order/README.md).
+contrasts](../../experiments/proto/archive/loops/bpf-private-continuation-window-order/README.md).
 
 #### Related lessons
 
@@ -302,10 +302,10 @@ reversing windows within a load preserved its sign.
 #### What happened
 
 On 2026-10-10 [7f9a83e12](https://github.com/eunomia-bpf/ebpfos/commit/7f9a83e1221d8e8cea3cd54119f5e17c5eb7fe36)
-published this eight-group comparison. The [producer](../../experiments/proto/bpf-private-continuation-repeated-loads/README.md)
+published this eight-group comparison. The [producer](../../experiments/proto/archive/loops/bpf-private-continuation-repeated-loads/README.md)
 retains LLVM 18.1.3/BPF v3, canonical #10 guest and hardware/control identities.
 
-The [repeated-load prototype](../../experiments/proto/bpf-private-continuation-repeated-loads/README.md)
+The [repeated-load prototype](../../experiments/proto/archive/loops/bpf-private-continuation-repeated-loads/README.md)
 loads eight groups of pointer-first/last size-4/16 steps and an empty control
 from one small object, keeping all forty stock loads alive. Native code and
 its data stay fixed. Groups rotate over 31 trials; each uses both forward and
@@ -359,7 +359,7 @@ bytes, stock counters and JIT sizes fixed. Native group labels instead repeat
 the same code/data. These facts and observed sign changes establish that fixed
 object/counter equality cannot choose the fastest argument order. They do not
 assign the changes to placement alone. [Loaded bytes/addresses and complete
-timing contrasts](../../experiments/proto/bpf-private-continuation-repeated-loads/README.md).
+timing contrasts](../../experiments/proto/archive/loops/bpf-private-continuation-repeated-loads/README.md).
 
 #### Options and trade-offs
 
@@ -377,7 +377,7 @@ inside costs; this is neither an isolated call price nor a kernel-wide ratio.
 
 #### Decision and rule location
 
-The [repeated-load report and 23 CSVs](../../experiments/proto/bpf-private-continuation-repeated-loads/README.md)
+The [repeated-load report and 23 CSVs](../../experiments/proto/archive/loops/bpf-private-continuation-repeated-loads/README.md)
 retain all forty admissions, actual code addresses and each group/order sample.
 The existing [performance design](../design.md) owns measured cost; no compiler
 rule follows. The data-lane record's earlier pending assessment is superseded
@@ -389,7 +389,7 @@ Compare placed function bytes/addresses as well as ELF and JIT sizes. Keep
 each map identity, temporal native controls, paired group contrasts and
 both schedules. State the single-workload scope and distinguish final timed
 snapshots from intermediate replay histories. [Actual admission, code and
-timing extracts](../../experiments/proto/bpf-private-continuation-repeated-loads/README.md).
+timing extracts](../../experiments/proto/archive/loops/bpf-private-continuation-repeated-loads/README.md).
 
 #### Related lessons
 
@@ -412,7 +412,7 @@ On 2026-10-10 [e339a15c](https://github.com/eunomia-bpf/ebpfos/commit/e339a15c09
 published the following control using LLVM 18.1.3/BPF v3, unchanged native C
 flags and one-vCPU/4-GiB canonical Linux 7.1.8 #10 KVM on AMD EPYC 7R12.
 
-The [shared-map prototype](../../experiments/proto/bpf-private-continuation-shared-map-loads/README.md)
+The [shared-map prototype](../../experiments/proto/archive/loops/bpf-private-continuation-shared-map-loads/README.md)
 repeats eight groups of pointer-first/last size-4/16 steps and empty from one
 small ELF. The first object creates data; the next 39 use libbpf's normal
 `bpf_map__reuse_fd`. Actual kernel map IDs show all objects use ID 3 (array,
@@ -441,7 +441,7 @@ not the caller/dispatch placement or its physical execution context.
 #### Root cause
 
 The varying map addresses of separate loads were not necessary for varying
-argument costs. The [code/map observations](../../experiments/proto/bpf-private-continuation-shared-map-loads/README.md)
+argument costs. The [code/map observations](../../experiments/proto/archive/loops/bpf-private-continuation-shared-map-loads/README.md)
 remove that difference while retaining placed entry/dispatch differences.
 Assigning the remaining cost to one CPU mechanism would be an inference
 unsupported by these controls.
@@ -463,7 +463,7 @@ all windows/outliers and key map/code data; compressed raw remains at
 
 #### Options and trade-offs
 
-These measurement choices are inferred from the [producer](../../experiments/proto/bpf-private-continuation-shared-map-loads/README.md).
+These measurement choices are inferred from the [producer](../../experiments/proto/archive/loops/bpf-private-continuation-shared-map-loads/README.md).
 Separate maps reproduce the previous loading recipe but vary code and data
 placement together. Reusing one actual map adds libbpf/map-ID observations and
 controls that difference without editing recurrence code. Retaining multiple
@@ -484,7 +484,7 @@ faults, concurrency, lock/IRQ/RCU safety, independent pointer authority, compile
 rule or WK gain; [Design Performance and Verification](../design.md) retain
 those obligations.
 
-The [C++ harness](../../experiments/proto/bpf-private-continuation-shared-map-loads/bench.cpp)
+The [C++ harness](../../experiments/proto/archive/loops/bpf-private-continuation-shared-map-loads/bench.cpp)
 owns map reuse, actual resource observations and timing schedules; its report
 and adjacent CSVs own this experiment. [Design Measurement](../design.md) owns
 runtime comparisons. No product argument-order rule or admission gain is taken.
@@ -518,7 +518,7 @@ On 2026-10-10 [013e57ad](https://github.com/eunomia-bpf/ebpfos/commit/013e57ada4
 published the following LLVM 18.1.3/BPF v3 control on one-vCPU/4-GiB canonical
 Linux 7.1.8 #10 KVM, AMD EPYC 7R12, with unchanged stock limits and JIT.
 
-The [two-phase prototype](../../experiments/proto/bpf-private-continuation-timing-phases/README.md)
+The [two-phase prototype](../../experiments/proto/archive/loops/bpf-private-continuation-timing-phases/README.md)
 kept forty stock-loaded programs and one data map alive through two sweeps of
 31 trials, using pointer-first/last private continuation steps at sizes 4/16.
 Each sweep rotated eight groups and both window orders. Hardware task cycles
@@ -543,10 +543,10 @@ control can expose temporal effects without another BPF load, even when the
 BPF rankings mostly persist. Fixed phase precedence does not separate elapsed
 time, warming, predecessors or host scheduling.
 
-[Phase contrasts](../../experiments/proto/bpf-private-continuation-timing-phases/paired-phase-change.csv),
-[per-form phase changes](../../experiments/proto/bpf-private-continuation-timing-phases/phase-cycles.csv),
-[all argument contrasts](../../experiments/proto/bpf-private-continuation-timing-phases/paired-cycles.csv)
-and [all windows](../../experiments/proto/bpf-private-continuation-timing-phases/samples.csv)
+[Phase contrasts](../../experiments/proto/archive/loops/bpf-private-continuation-timing-phases/paired-phase-change.csv),
+[per-form phase changes](../../experiments/proto/archive/loops/bpf-private-continuation-timing-phases/phase-cycles.csv),
+[all argument contrasts](../../experiments/proto/archive/loops/bpf-private-continuation-timing-phases/paired-cycles.csv)
+and [all windows](../../experiments/proto/archive/loops/bpf-private-continuation-timing-phases/samples.csv)
 retain the measurements and outliers. Forty loads admitted, 8,192 native and
 8,192 BPF initial checks matched, and all 7,936 timed final snapshots matched.
 Stock verifier counters and code sizes stayed paired equal; different copies
@@ -565,7 +565,7 @@ remains an earlier snapshot, not a contrary executed result or another run.
 
 #### Options and trade-offs
 
-These choices are inferred from the [two-phase recipe](../../experiments/proto/bpf-private-continuation-timing-phases/README.md).
+These choices are inferred from the [two-phase recipe](../../experiments/proto/archive/loops/bpf-private-continuation-timing-phases/README.md).
 Reloading between phases changes code/map placement along with elapsed time.
 Keeping descriptors and one map alive costs resident memory and excludes that
 reload difference. Fixed phase precedence is simple and still mixes warming,
@@ -578,7 +578,7 @@ calls. More repetitions supply observations, not a general stability proof.
 
 #### Decision and rule location
 
-The [C++ harness](../../experiments/proto/bpf-private-continuation-timing-phases/bench.cpp)
+The [C++ harness](../../experiments/proto/archive/loops/bpf-private-continuation-timing-phases/bench.cpp)
 owns descriptor lifetime, shared data and schedules; the report/CSVs own these
 bounded cycle results. [Design Performance and Measurement](../design.md) owns
 actual Linux/native comparisons. No compiler-wide argument choice, independent
@@ -602,7 +602,7 @@ agreement without treating unobserved intermediate replays as tested histories.
 
 ### Reversing group order retained copy-dependent argument rankings
 
-The [group-order prototype](../../experiments/proto/bpf-private-continuation-group-order/README.md)
+The [group-order prototype](../../experiments/proto/archive/loops/bpf-private-continuation-group-order/README.md)
 kept forty stock-loaded programs and one shared map alive. Thirty-one forward
 trials visited each of eight groups in rotation; thirty-one later reversed
 trials moved each group to its opposite position. Within-group window orders,
@@ -632,9 +632,9 @@ window/control were 340,934/375,540 ticks but 530,344/88,367 perf cycles, yieldi
 −540.7 ticks and +6,905.9 cycles per invocation. The extract retains both,
 without conversion or clamping; these intervals do not diagnose the cause.
 
-[Group-order contrasts](../../experiments/proto/bpf-private-continuation-group-order/paired-group-order-change.csv),
-[per-form changes](../../experiments/proto/bpf-private-continuation-group-order/group-order-cycles.csv)
-and [all windows](../../experiments/proto/bpf-private-continuation-group-order/samples.csv)
+[Group-order contrasts](../../experiments/proto/archive/loops/bpf-private-continuation-group-order/paired-group-order-change.csv),
+[per-form changes](../../experiments/proto/archive/loops/bpf-private-continuation-group-order/group-order-cycles.csv)
+and [all windows](../../experiments/proto/archive/loops/bpf-private-continuation-group-order/samples.csv)
 retain the observations. Forty loads admitted, 8,192 native and 8,192 BPF
 initial final-state checks matched, as did all 7,936 timed final snapshots.
 This includes entry, map, private-state and timer costs and establishes no
@@ -649,7 +649,7 @@ run; no whole-image batch, product/kernel change or canonical artifact copy.
 
 ### Alternating group precedence kept copy variation and subset drift
 
-The [interleaved-group prototype](../../experiments/proto/bpf-private-continuation-interleaved-groups/README.md)
+The [interleaved-group prototype](../../experiments/proto/archive/loops/bpf-private-continuation-interleaved-groups/README.md)
 kept forty stock-loaded programs and one shared map alive. Each of 31 trials
 visited eight groups in both directions, alternating which direction ran first.
 The private pointer-first/last step fixtures, sizes 4/16, cheap 255-record input,
@@ -675,9 +675,9 @@ signs persisted within this guest; their difference from the prior guest cannot
 be attributed solely to interleaving, since placement and harness flow also
 changed. No general compiler argument order or WK improvement follows.
 
-[Combined contrasts](../../experiments/proto/bpf-private-continuation-interleaved-groups/paired-group-order-change.csv),
-[precedence subsets](../../experiments/proto/bpf-private-continuation-interleaved-groups/precedence-cycles.csv)
-and [all windows](../../experiments/proto/bpf-private-continuation-interleaved-groups/samples.csv)
+[Combined contrasts](../../experiments/proto/archive/loops/bpf-private-continuation-interleaved-groups/paired-group-order-change.csv),
+[precedence subsets](../../experiments/proto/archive/loops/bpf-private-continuation-interleaved-groups/precedence-cycles.csv)
+and [all windows](../../experiments/proto/archive/loops/bpf-private-continuation-interleaved-groups/samples.csv)
 retain the measurements. All forty loads admitted; 8,192 native and 8,192 BPF
 initial final-state checks matched, as did all 7,936 timed final snapshots.
 Entry, map, private-state and timer costs remain; these checks establish no
@@ -692,7 +692,7 @@ run; no whole-image batch, product/kernel change or canonical artifact copy.
 
 ### More recurrence work obscured private-step argument ranking
 
-The [work-count prototype](../../experiments/proto/bpf-private-continuation-work-count/README.md)
+The [work-count prototype](../../experiments/proto/archive/loops/bpf-private-continuation-work-count/README.md)
 retained twenty stock-loaded programs, four groups of pointer-first/last steps
 at sizes 4/16 plus empties, and one shared map. Identical target order, seeds
 and 255-record forward walks ran with zero or 112 recurrence iterations per
@@ -724,10 +724,10 @@ window rotations, warming, predecessors, placement and host scheduling remain.
 A point-sign flip should not be promoted to a compiler argument-order rule.
 The next useful control is longer warming on the same retained heavy-work code.
 
-[Paired contrasts](../../experiments/proto/bpf-private-continuation-work-count/paired-cycles.csv),
-[paired work changes](../../experiments/proto/bpf-private-continuation-work-count/paired-work-change.csv),
-[work costs](../../experiments/proto/bpf-private-continuation-work-count/work-cycles.csv)
-and [every timing window](../../experiments/proto/bpf-private-continuation-work-count/samples.csv)
+[Paired contrasts](../../experiments/proto/archive/loops/bpf-private-continuation-work-count/paired-cycles.csv),
+[paired work changes](../../experiments/proto/archive/loops/bpf-private-continuation-work-count/paired-work-change.csv),
+[work costs](../../experiments/proto/archive/loops/bpf-private-continuation-work-count/work-cycles.csv)
+and [every timing window](../../experiments/proto/archive/loops/bpf-private-continuation-work-count/samples.csv)
 retain the data. All twenty loads admitted, 8,192 native and 8,192 BPF initial
 final-state checks matched, and all 7,936 timed final snapshots matched. This
 establishes no Linux volatile history, fault, concurrency, field authority or
@@ -742,7 +742,7 @@ no whole-image batch, product/kernel change or canonical artifact copy.
 
 ### Longer warmup widened most heavy BPF argument contrasts
 
-The [heavy-work warmup prototype](../../experiments/proto/bpf-private-continuation-heavy-warmup/README.md)
+The [heavy-work warmup prototype](../../experiments/proto/archive/loops/bpf-private-continuation-heavy-warmup/README.md)
 kept twenty stock-loaded programs and one map alive. The same 255-record walk,
 112 recurrence iterations per record, seeds and closed eight-target set ran
 with four or 64 warmup invocations. Four groups of pointer-first/last private
@@ -756,7 +756,7 @@ comparison: 25/32 middle-half widths widened. Median width at size 4 went
 medians of sixteen matched distribution widths per size, not paired timing
 change medians or confidence intervals. Native narrowed in 27/32 comparisons,
 yet 26/32 median argument-order signs flipped, versus 13/32 BPF. Narrower
-spread alone did not retain a point ranking. The [paired quartiles](../../experiments/proto/bpf-private-continuation-heavy-warmup/paired-cycles.csv)
+spread alone did not retain a point ranking. The [paired quartiles](../../experiments/proto/archive/loops/bpf-private-continuation-heavy-warmup/paired-cycles.csv)
 retain every case, including zero-spanning middle halves.
 
 Four of 32 BPF paired warmup-induced contrast changes had middle halves
@@ -764,8 +764,8 @@ excluding zero, two positive/two negative; all change medians ranged −1,246.6
 to +1,102.1 cycles. Native had thirteen, seven positive/six negative, with
 medians −2,419.9 to +2,714.7. Separately, 43/64 absolute BPF warmup-cost
 changes had positive middle halves, but this cannot establish a relative
-argument-order benefit. [Actual paired changes](../../experiments/proto/bpf-private-continuation-heavy-warmup/paired-warmup-change.csv)
-and [absolute changes](../../experiments/proto/bpf-private-continuation-heavy-warmup/warmup-cycles.csv)
+argument-order benefit. [Actual paired changes](../../experiments/proto/archive/loops/bpf-private-continuation-heavy-warmup/paired-warmup-change.csv)
+and [absolute changes](../../experiments/proto/archive/loops/bpf-private-continuation-heavy-warmup/warmup-cycles.csv)
 keep those different questions separate.
 
 Two warmup counts establish neither convergence nor a universal threshold.
@@ -795,7 +795,7 @@ product/kernel change or canonical artifact copy.
 
 ### Longer timed batches did not select a stable argument order
 
-The [heavy-batch prototype](../../experiments/proto/bpf-private-continuation-heavy-batches/README.md)
+The [heavy-batch prototype](../../experiments/proto/archive/loops/bpf-private-continuation-heavy-batches/README.md)
 retained fifteen stock-loaded programs and one shared map: three groups of
 pointer-first/last private steps at sizes 4/16 plus empties. The same shuffled
 255-record forward walk with 112 recurrence iterations per record ran after
@@ -812,8 +812,8 @@ Median size-4 width changed 1,109.6 → 874.6 cycles per invocation, while size
 argument-order signs flipped in 12/24 cases, native in 5/24. Four BPF paired
 length-change middle halves excluded zero (two positive/two negative), all
 reversed-group cases; all 24 native change middle halves contained zero.
-[Paired quartiles](../../experiments/proto/bpf-private-continuation-heavy-batches/paired-cycles.csv)
-and [within-trial changes](../../experiments/proto/bpf-private-continuation-heavy-batches/paired-length-change.csv)
+[Paired quartiles](../../experiments/proto/archive/loops/bpf-private-continuation-heavy-batches/paired-cycles.csv)
+and [within-trial changes](../../experiments/proto/archive/loops/bpf-private-continuation-heavy-batches/paired-length-change.csv)
 retain the distinct distributions. Widths are medians of twelve distribution
 widths per size, not confidence intervals or paired timing-change medians.
 

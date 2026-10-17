@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-deadline-next-20261013-01`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/deadline-next-verified-steps/analysis.md](../../../experiments/proto/deadline-next-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/deadline-next-verified-steps/analysis.md](../../../experiments/proto/archive/loops/deadline-next-verified-steps/analysis.md):
 
 > The first object build, `results/proto-deadline-next-20261013-01/`, fails before
 > any guest: the selected module retains unrelated translation-unit assembly,
@@ -27,7 +27,7 @@ Observed results (source statements, including failed attempts):
 - `proto-deadline-next-20261013-01/codegen-0.log.gz`: <inline asm>:100:1: error: invalid register/token name
 - `proto-deadline-next-20261013-01/codegen-0.log.gz`: <inline asm>:100:6: error: invalid register/token name
 - `proto-deadline-next-20261013-01/reader-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-fshort-wchar", "-O2", "-g", "-emit-llvm", "-c", "/workspaces/repository/results/proto-deadline-next-20261013-01/work/sources/deadline-next-verified-steps/reader.bpf.c", "-o", "/workspaces/repository/results/proto-deadline-next-20261013-01/work/reader.bc"], "rc": 0}
-- `proto-deadline-next-20261013-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/deadline-next-verified-steps/run.py", line 10, in command
+- `proto-deadline-next-20261013-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/deadline-next-verified-steps/run.py", line 10, in command
 - `proto-deadline-next-20261013-01/failure.log.gz`: RuntimeError: codegen-0: 22: error: invalid register/token name
 - `proto-deadline-next-20261013-01/failure.log.gz`: LLVM ERROR: unable to write nop sequence of 1 bytes
 

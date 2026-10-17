@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-acpi-argument-steps-20261014-05.tar.gz`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/acpi-argument-verified-steps/analysis.md](../../../experiments/proto/acpi-argument-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/acpi-argument-verified-steps/analysis.md](../../../experiments/proto/archive/loops/acpi-argument-verified-steps/analysis.md):
 
 > - `results/proto-acpi-argument-steps-20261014-01/`: direct canonical reduction
 >   stops with a host heap-corruption diagnostic; no selected output is retained
@@ -37,11 +37,11 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `proto-acpi-argument-steps-20261014-05/failure.log.gz`: ModuleNotFoundError: No module named 'kvm_guest'
-- `proto-acpi-argument-steps-20261014-05/control-build.log.gz`: {"argv": ["clang++-18", "-O2", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-static", "-I", "/workspaces/repository/kernel/tools/lib", "-I", "/workspaces/repository/kernel/tools/include", "/workspaces/repository/results/proto-acpi-argument-steps-20261014-05/work/snapshot/experiments/proto/acpi-argument-verified-steps/control.cpp", "/workspaces/repository/results/proto-acpi-argument-steps-20261014-05/work/native.o", "/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a", "-lelf", "-lz", "-lzstd", "-o", "/workspaces/repository/results/proto-acpi-argument-steps-20261014-05/work/control"], "rc": 0}
-- `proto-acpi-argument-steps-20261014-05/reader-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-fshort-wchar", "-O2", "-g", "-emit-llvm", "-c", "/workspaces/repository/results/proto-acpi-argument-steps-20261014-05/work/snapshot/experiments/proto/acpi-argument-verified-steps/reader.bpf.c", "-o", "/workspaces/repository/results/proto-acpi-argument-steps-20261014-05/work/reader.bc"], "rc": 0}
+- `proto-acpi-argument-steps-20261014-05/control-build.log.gz`: {"argv": ["clang++-18", "-O2", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-static", "-I", "/workspaces/repository/kernel/tools/lib", "-I", "/workspaces/repository/kernel/tools/include", "/workspaces/repository/results/proto-acpi-argument-steps-20261014-05/work/snapshot/experiments/proto/archive/loops/acpi-argument-verified-steps/control.cpp", "/workspaces/repository/results/proto-acpi-argument-steps-20261014-05/work/native.o", "/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a", "-lelf", "-lz", "-lzstd", "-o", "/workspaces/repository/results/proto-acpi-argument-steps-20261014-05/work/control"], "rc": 0}
+- `proto-acpi-argument-steps-20261014-05/reader-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-fshort-wchar", "-O2", "-g", "-emit-llvm", "-c", "/workspaces/repository/results/proto-acpi-argument-steps-20261014-05/work/snapshot/experiments/proto/archive/loops/acpi-argument-verified-steps/reader.bpf.c", "-o", "/workspaces/repository/results/proto-acpi-argument-steps-20261014-05/work/reader.bc"], "rc": 0}
 - `proto-acpi-argument-steps-20261014-05/ir-17.log.gz`: switch i64 %1, label %invalid.phase [
-- `proto-acpi-argument-steps-20261014-05/failure.log.gz`: File "/workspaces/repository/experiments/proto/acpi-argument-verified-steps/fused.py", line 27, in main
-- `proto-acpi-argument-steps-20261014-05/failure.log.gz`: File "/workspaces/repository/results/proto-acpi-argument-steps-20261014-05/work/snapshot/experiments/proto/acpi-argument-verified-steps/guest.py", line 7, in <module>
+- `proto-acpi-argument-steps-20261014-05/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/acpi-argument-verified-steps/fused.py", line 27, in main
+- `proto-acpi-argument-steps-20261014-05/failure.log.gz`: File "/workspaces/repository/results/proto-acpi-argument-steps-20261014-05/work/snapshot/experiments/proto/archive/loops/acpi-argument-verified-steps/guest.py", line 7, in <module>
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

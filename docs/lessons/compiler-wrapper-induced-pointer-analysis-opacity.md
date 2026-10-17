@@ -56,7 +56,7 @@ whole-image admission remains for WK.
 [optimizer effect attributes](optimizer-attributes-effects.md),
 [IR function identity](ir-function-order-reporting.md).
 
-The [October 12 expiry conversion prototype](../../experiments/proto/ktime-expiry-verified-steps/analysis.md)
+The [October 12 expiry conversion prototype](../../experiments/proto/archive/loops/ktime-expiry-verified-steps/analysis.md)
 retains the same observation-order trap in
 `results/proto-ktime-expiry-20261012-01/`: source-clock observation runs after
 wrapping and includes the wrapper's argument loads, then aborts with

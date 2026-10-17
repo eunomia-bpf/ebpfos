@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-mountpoint-rcu-20261013-01`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/mountpoint-rcu-verified-steps/README.md](../../../experiments/proto/mountpoint-rcu-verified-steps/README.md):
+From [experiments/proto/archive/loops/mountpoint-rcu-verified-steps/README.md](../../../experiments/proto/archive/loops/mountpoint-rcu-verified-steps/README.md):
 
 > See analysis.md, measurements.csv,
 > native.csv, cases.csv,

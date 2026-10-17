@@ -6,7 +6,7 @@ verification work in this bounded control.
 
 ## What happened
 
-On 2026-10-10 [e5c544d1](https://github.com/eunomia-bpf/ebpfos/commit/e5c544d1365b7ec1495024fbaa3033f54d057598), the [overflow-flags prototype](../../experiments/proto/bpf-loop-paired-overflow-flags/README.md)
+On 2026-10-10 [e5c544d1](https://github.com/eunomia-bpf/ebpfos/commit/e5c544d1365b7ec1495024fbaa3033f54d057598), the [overflow-flags prototype](../../experiments/proto/archive/loops/bpf-loop-paired-overflow-flags/README.md)
 keeps signed int command ordinals, odd-first paired countdown visits and bounds
 31/32/33. Only entry compilation flags differ: default versus
 `-fno-strict-overflow`, the option in the pinned [kernel Makefile](../../kernel/Makefile)
@@ -14,7 +14,7 @@ at line 1140. Native entries use the same respective flags; shared recurrence
 bodies stay fixed. Clang 18.1.3/LLVM 18 BPF v3 runs in one actual KVM guest
 reporting Linux 7.1.8 #10, with stock verifier, JIT and budgets unchanged.
 
-[Saved output](../../experiments/proto/bpf-loop-paired-overflow-flags/loop-code.csv)
+[Saved output](../../experiments/proto/archive/loops/bpf-loop-paired-overflow-flags/loop-code.csv)
 shows all three frontend signed additions lose `nsw`; optimized ordinal PHIs
 stay i32, with two sign extensions before command addresses. Default output
 promotes them to i64 and emits advancing-pointer loads at offsets -1/0.
@@ -31,7 +31,7 @@ at 31 and 113,695 at 32/33, nine BPF slots and 37 JIT bytes. Total states
 fall by 759 at 31 and rise by 211 at 32/33; peak states fall by 97/28.
 Both forms retain sixteen-byte frames and two static stack loads/stores.
 Native entries shrink by sixteen bytes. All 3,168 BPF and 3,168 separate native
-checks match an independent oracle, untimed. [Deltas and scope](../../experiments/proto/bpf-loop-paired-overflow-flags/README.md).
+checks match an independent oracle, untimed. [Deltas and scope](../../experiments/proto/archive/loops/bpf-loop-paired-overflow-flags/README.md).
 
 Raw: `results/proto-bpf-loop-paired-overflow-flags-20261010/`; the linked
 analysis and adjacent CSVs retain key data and compressed evidence remains.

@@ -8,9 +8,9 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `proto-trace-format-20261013-preflight/shape-build.log.gz`: {"argv": ["clang++-18", "-O2", "-I/usr/lib/llvm-18/include", "-std=c++17", "-fno-exceptions", "-funwind-tables", "-D_GNU_SOURCE", "-D__STDC_CONSTANT_MACROS", "-D__STDC_FORMAT_MACROS", "-D__STDC_LIMIT_MACROS", "-L/usr/lib/llvm-18/lib", "-lLLVM-18", "-std=c++17", "experiments/proto/trace-event-next-verified-steps/shape.cpp", "-o", "results/proto-trace-format-20261013-preflight/shape"], "rc": 0}
-- `proto-trace-format-20261013-preflight/shape-build.log.gz`: In file included from experiments/proto/trace-event-next-verified-steps/shape.cpp:3:
-- `proto-trace-format-20261013-preflight/shape-build.log.gz`: experiments/proto/trace-event-next-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+- `proto-trace-format-20261013-preflight/shape-build.log.gz`: {"argv": ["clang++-18", "-O2", "-I/usr/lib/llvm-18/include", "-std=c++17", "-fno-exceptions", "-funwind-tables", "-D_GNU_SOURCE", "-D__STDC_CONSTANT_MACROS", "-D__STDC_FORMAT_MACROS", "-D__STDC_LIMIT_MACROS", "-L/usr/lib/llvm-18/lib", "-lLLVM-18", "-std=c++17", "experiments/proto/archive/loops/trace-event-next-verified-steps/shape.cpp", "-o", "results/proto-trace-format-20261013-preflight/shape"], "rc": 0}
+- `proto-trace-format-20261013-preflight/shape-build.log.gz`: In file included from experiments/proto/archive/loops/trace-event-next-verified-steps/shape.cpp:3:
+- `proto-trace-format-20261013-preflight/shape-build.log.gz`: experiments/proto/archive/loops/trace-event-next-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

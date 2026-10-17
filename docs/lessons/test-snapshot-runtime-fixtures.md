@@ -27,7 +27,7 @@ successful controls in `results/v-code-forwarding-20261010.tar.gz`.
 [Relay/CSV](../../experiments/v-verifier/CODE-FORWARDING-20261010.md),
 [stack-array/CSV](../../experiments/v-verifier/STACK-ARRAY-REGRESSION-20261010.md).
 
-The October 13 [cached-tree removal prototype](../../experiments/proto/rb-erase-cached-verified-steps/analysis.md)
+The October 13 [cached-tree removal prototype](../../experiments/proto/archive/loops/rb-erase-cached-verified-steps/analysis.md)
 finds that the completed WK `184705Z` directory, including its linker, has
 retired. The old-path extraction exits 127; the current `221458Z` linker
 extracts the same two original functions from canonical IR in place. A

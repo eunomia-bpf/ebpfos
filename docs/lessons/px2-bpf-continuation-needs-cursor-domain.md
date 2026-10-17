@@ -6,7 +6,7 @@ A small step bounds its iteration count without bounding a saved cursor reloaded
 
 On 2026-10-10 [7d782f0ef](https://github.com/eunomia-bpf/ebpfos/commit/7d782f0ef28f4141ed835ee7b50aab2d9574e09e) published this LLVM 18.1.3/BPF v3 prototype, using the unchanged stock verifier/JIT and one-vCPU/4-GiB canonical guest.
 
-The [saved record-loop prototype](../../experiments/proto/bpf-record-loop-continuation/README.md)
+The [saved record-loop prototype](../../experiments/proto/archive/loops/bpf-record-loop-continuation/README.md)
 loaded five entries in stock Linux 7.1.8 #10 KVM. An unchecked one-visit step
 rejected after 31 processed instructions at a command-array byte load with an
 unbounded cursor. Steps checking captured `cursor <= end <= 255` admitted:
@@ -55,7 +55,7 @@ proof, lock/IRQ/RCU safety, source-function admission credit or WK gain.
 
 [Design Execution and Verification](../design.md) own faithful bounded steps
 and unchanged stock semantics; [AGENTS.md](../../AGENTS.md) owns evidence.
-The [prototype entries](../../experiments/proto/bpf-record-loop-continuation/README.md) own their explicit saved-state contract. No generic product lowering is implemented, and no source-function or whole-image gain is claimed.
+The [prototype entries](../../experiments/proto/archive/loops/bpf-record-loop-continuation/README.md) own their explicit saved-state contract. No generic product lowering is implemented, and no source-function or whole-image gain is claimed.
 
 ## Related lessons
 

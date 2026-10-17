@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-loop-thirtytwo-wide-20261010`. Run date 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/loop-thirtytwo-wide/README.md](../../../experiments/proto/loop-thirtytwo-wide/README.md):
+From [experiments/proto/archive/loops/loop-thirtytwo-wide/README.md](../../../experiments/proto/archive/loops/loop-thirtytwo-wide/README.md):
 
 > **Data/raw:** results.csv, eight rows/7,246 bytes, records
 > verdicts, proof counts, sizes, source bounds, IR/BPF loop form, byte

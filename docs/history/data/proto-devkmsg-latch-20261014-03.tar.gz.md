@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-devkmsg-latch-20261014-03.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/devkmsg-latch-verified-steps/analysis.md](../../../experiments/proto/devkmsg-latch-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/devkmsg-latch-verified-steps/analysis.md](../../../experiments/proto/archive/loops/devkmsg-latch-verified-steps/analysis.md):
 
 > `results/proto-devkmsg-latch-20261014-03/` internalizes unreferenced globals after call-site folding and applies GlobalDCE to scoped and generated modules. It removes the unused ringbuffer data and old global latch after private binding. The selected reader logic is unchanged; native cases and complete normalized traces exactly equal `-02/`. The host exec session became unavailable after native-codegen success, with no matching process and no controller-build receipt or guest output. The compressed resumption record assigns no cause. Work resumed from the existing frozen sources/objects: controller build and both separate KVM guests completed, then only that run's temporary build directory was removed.
 

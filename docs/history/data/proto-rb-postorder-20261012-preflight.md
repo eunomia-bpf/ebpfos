@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-rb-postorder-20261012-preflight`. Run da
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/rb-postorder-verified-steps/README.md](../../../experiments/proto/rb-postorder-verified-steps/README.md):
+From [experiments/proto/archive/loops/rb-postorder-verified-steps/README.md](../../../experiments/proto/archive/loops/rb-postorder-verified-steps/README.md):
 
 > Analysis, measurements,
 > comparisons, native controls, sequences,

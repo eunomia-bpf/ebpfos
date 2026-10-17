@@ -36,7 +36,7 @@ Check the final exit record for each actual bootstrap/measurement process, rathe
 
 ## GCD stock-transfer interruption, 2026-10-11
 
-The [GCD prototype](../../experiments/proto/gcd-source-bound/analysis.md) completes
+The [GCD prototype](../../experiments/proto/archive/loops/gcd-source-bound/analysis.md) completes
 its corrected native comparison and begins transferring five stock loader
 outputs. Its runner and guest disappear before the completion marker; no exit
 record or starting OOM-counter baseline identifies the cause. The partial

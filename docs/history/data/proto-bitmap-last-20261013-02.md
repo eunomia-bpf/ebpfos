@@ -17,7 +17,7 @@ Observed results (source statements, including failed attempts):
 - `proto-bitmap-last-20261013-02/reader-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-fshort-wchar", "-O2", "-g", "-emit-llvm", "-c", "/workspaces/repository/results/proto-bitmap-last-20261013-02/work/sources/bitmap-last-verified-steps/reader.bpf.c", "-o", "/workspaces/repository/results/proto-bitmap-last-20261013-02/work/reader.bc"], "rc": 0}
 - `proto-bitmap-last-20261013-02/source-ir.log.gz`: !935 = !DIDerivedType(tag: DW_TAG_member, name: "timeout", scope: !932, file: !836, line: 625, baseType: !147, size: 64, offset: 128)
 - `proto-bitmap-last-20261013-02/shape-build.log.gz`: /workspaces/repository/results/proto-bitmap-last-20261013-02/work/sources/bitmap-last-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
-- `proto-bitmap-last-20261013-02/failure.log.gz`: File "/workspaces/repository/experiments/proto/bitmap-last-verified-steps/run.py", line 31, in main
+- `proto-bitmap-last-20261013-02/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/bitmap-last-verified-steps/run.py", line 31, in main
 - `proto-bitmap-last-20261013-02/failure.log.gz`: FileNotFoundError: [Errno 2] No such file or directory: '/workspaces/repository/results/wk-20261012T163930Z/compiler/assembly.so.gz'
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

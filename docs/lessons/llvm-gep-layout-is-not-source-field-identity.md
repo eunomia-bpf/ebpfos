@@ -8,7 +8,7 @@ population are retained in the [producer analysis](../../experiments/proto/archi
 
 ## What happened
 
-The [October 13 ID lookup prototype](../../experiments/proto/serio-match-verified-steps/analysis.md)
+The [October 13 ID lookup prototype](../../experiments/proto/archive/loops/serio-match-verified-steps/analysis.md)
 finds a preparation recurrence: canonical `serio_match_port` uses a four-byte
 `struct.anon.50` layout where source names `serio_device_id`. A literal LLVM
 name query aborts before BPF emission; following the original GEPs supplies

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-continuation-input-output-alias-20261012
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/continuation-input-output-alias/README.md](../../../experiments/proto/continuation-input-output-alias/README.md):
+From [experiments/proto/archive/loops/continuation-input-output-alias/README.md](../../../experiments/proto/archive/loops/continuation-input-output-alias/README.md):
 
 > See analysis, measurements,
 > execution, native layouts and

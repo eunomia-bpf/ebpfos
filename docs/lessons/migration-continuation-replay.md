@@ -72,7 +72,7 @@ the same repeated-effects trap above, without adding a product rule.
 
 ## A real Linux callee repeated an output store, 2026-10-12
 
-The [output-store compiler prototype](../../experiments/proto/continuation-output-store/README.md)
+The [output-store compiler prototype](../../experiments/proto/archive/loops/continuation-output-store/README.md)
 keeps the real `_parse_integer` caller and `_parse_integer_limit` callee, with
 a separate bounded eight-byte output pointer across returning steps. Correct
 forms preserve 1,248 complete histories through suspension and 7,488 completed

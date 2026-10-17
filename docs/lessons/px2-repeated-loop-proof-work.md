@@ -6,7 +6,7 @@ and independently verified global programs have equal code sizes.
 
 ## What happened
 
-The [repeated-loop prototype](../../experiments/proto/repeated-loop-calls/README.md)
+The [repeated-loop prototype](../../experiments/proto/archive/loops/repeated-loop-calls/README.md)
 compiled static/global pairs with 1, 2, 8, 32 and 128 call sites to the same
 nine-slot unsigned recurrence loop. Its count mask is part of the toy source
 operation. All ten callee bodies were byte-identical, with one emitted copy
@@ -81,7 +81,7 @@ counts separately from wall time, JIT bytes and execution cycles.
 
 ## Real Linux bitmap arithmetic boundary (2026-10-11)
 
-The [bitmap popcount prototype](../../experiments/proto/bitmap-popcount-boundary/analysis.md)
+The [bitmap popcount prototype](../../experiments/proto/archive/loops/bitmap-popcount-boundary/analysis.md)
 outlined the two `llvm.ctpop.i64` sites in the saved `__bitmap_weight` body
 into one noinline scalar helper. Stock Linux 7.1.8 #10, LLVM 18.1.3/BPF v3
 and real four-vCPU KVM admitted all three static-root controls with a diagnostic

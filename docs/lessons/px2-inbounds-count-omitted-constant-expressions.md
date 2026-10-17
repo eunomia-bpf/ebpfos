@@ -7,16 +7,16 @@ was wrong. The instruction count itself was correct.
 ## What happened
 
 On 2026-10-10, [588ae06e](https://github.com/eunomia-bpf/ebpfos/commit/588ae06eda7b5864c53bd66114f569aa0ab79b94)
-recorded this correction during the [kernel-command-pointer prototype](../../experiments/proto/bpf-loop-paired-kernel-command-pointer/README.md):
+recorded this correction during the [kernel-command-pointer prototype](../../experiments/proto/archive/loops/bpf-loop-paired-kernel-command-pointer/README.md):
 inspection found `getelementptr inbounds (...)` operands embedded in loads,
 stores, PHIs and debug calls, even though the count of `= getelementptr inbounds`
-instructions was zero. [The annotation CSV](../../experiments/proto/bpf-loop-paired-kernel-command-pointer/annotation-scope.csv)
+instructions was zero. [The annotation CSV](../../experiments/proto/archive/loops/bpf-loop-paired-kernel-command-pointer/annotation-scope.csv)
 separates instructions, runtime constant operands and debug constant operands:
 current wide ordinals have 0/5/0 occurrences; explicit pointers have 0/7/2.
 The six preceding signed-width entries have 0/5/0. These are textual uses,
 not unique expressions or claims that debug operands execute.
 
-The preceding [report](../../experiments/proto/bpf-loop-paired-kernel-ordinal-width/README.md)
+The preceding [report](../../experiments/proto/archive/loops/bpf-loop-paired-kernel-ordinal-width/README.md)
 and [lesson](px2-wide-ordinal-keeps-kernel-overflow-flags.md) now limit the claim
 to variable-address GEP instructions. Their executable sources, original
 instruction counts, stock verdicts and KVM checks are unchanged. This correction
@@ -51,7 +51,7 @@ result. Keeping the evidence scope faithful fits [Design P2/P4/P9](../design.md)
 
 ## Decision and rule location
 
-The correction stays in the prototype's [extractor](../../experiments/proto/bpf-loop-paired-kernel-command-pointer/inspect-loops.py)
+The correction stays in the prototype's [extractor](../../experiments/proto/archive/loops/bpf-loop-paired-kernel-command-pointer/inspect-loops.py)
 and reports. [AGENTS.md](../../AGENTS.md) owns honest evidence scope;
 [Design](../design.md) owns faithful arithmetic and pointer semantics.
 

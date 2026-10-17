@@ -8,12 +8,12 @@ and fewer source calls did not establish the same gain in native code.
 
 Evidence owner: the 2026-10-10 [d93ffed8](https://github.com/eunomia-bpf/ebpfos/commit/d93ffed8) control below. This lesson reads the published result, with no new guest execution.
 
-The 2026-10-10 [prototype and analysis](../../experiments/proto/loop-volatile-inline-remainders/README.md),
-[summary](../../experiments/proto/loop-volatile-inline-remainders/results.csv),
-[paired differences](../../experiments/proto/loop-volatile-inline-remainders/paired.csv),
-[all samples](../../experiments/proto/loop-volatile-inline-remainders/samples.csv),
-[admission](../../experiments/proto/loop-volatile-inline-remainders/admission.csv)
-and [function sizes](../../experiments/proto/loop-volatile-inline-remainders/functions.csv)
+The 2026-10-10 [prototype and analysis](../../experiments/proto/archive/loops/loop-volatile-inline-remainders/README.md),
+[summary](../../experiments/proto/archive/loops/loop-volatile-inline-remainders/results.csv),
+[paired differences](../../experiments/proto/archive/loops/loop-volatile-inline-remainders/paired.csv),
+[all samples](../../experiments/proto/archive/loops/loop-volatile-inline-remainders/samples.csv),
+[admission](../../experiments/proto/archive/loops/loop-volatile-inline-remainders/admission.csv)
+and [function sizes](../../experiments/proto/archive/loops/loop-volatile-inline-remainders/functions.csv)
 record one-vCPU/4-GiB KVM on unchanged stock Linux 7.1.8 #10. Clang/LLVM
 18.1.3 compiled the same effectful C recurrence at O2 for native x86/BPF v3.
 Raw: `results/proto-loop-volatile-inline-remainders-20261010/`.

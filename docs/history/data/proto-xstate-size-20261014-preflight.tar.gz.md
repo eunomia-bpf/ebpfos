@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-xstate-size-20261014-preflight.tar.gz`. 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/xstate-size-verified-steps/README.md](../../../experiments/proto/xstate-size-verified-steps/README.md):
+From [experiments/proto/archive/loops/xstate-size-verified-steps/README.md](../../../experiments/proto/archive/loops/xstate-size-verified-steps/README.md):
 
 > Compressed raw: `results/proto-xstate-size-20261014-preflight/`, `results/proto-xstate-size-20261014-01/` and `results/proto-xstate-size-20261014-02/`; analysis, attempts, measurements, coverage. The first KVM pair passes all 2,280 originals/4,560 comparisons, but its initial report correctly finds no rounding-overflow case. The failed report remains. Only one fixture size changes for the second pair; compiler transformation and reader sources are identical. Final CSVs refer to the second pair. Canonical IR/BTF/images are reused in place; no whole-image batch.
 
@@ -16,11 +16,11 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `proto-xstate-size-20261014-preflight/layout-shape-build.log.gz`: {"argv": ["clang++-18", "-O2", "-I/usr/lib/llvm-18/include", "-std=c++17", "-fno-exceptions", "-funwind-tables", "-D_GNU_SOURCE", "-D__STDC_CONSTANT_MACROS", "-D__STDC_FORMAT_MACROS", "-D__STDC_LIMIT_MACROS", "-L/usr/lib/llvm-18/lib", "-lLLVM-18", "-std=c++17", "experiments/proto/xstate-size-verified-steps/shape.cpp", "-o", "results/proto-xstate-size-20261014-preflight/layout-work/shape"], "rc": 0}
-- `proto-xstate-size-20261014-preflight/layout-shape-build.log.gz`: In file included from experiments/proto/xstate-size-verified-steps/shape.cpp:3:
-- `proto-xstate-size-20261014-preflight/layout-shape-build.log.gz`: experiments/proto/xstate-size-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
-- `proto-xstate-size-20261014-preflight/closure-shape-build.log.gz`: In file included from experiments/proto/xstate-size-verified-steps/shape.cpp:3:
-- `proto-xstate-size-20261014-preflight/closure-shape-build.log.gz`: experiments/proto/xstate-size-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+- `proto-xstate-size-20261014-preflight/layout-shape-build.log.gz`: {"argv": ["clang++-18", "-O2", "-I/usr/lib/llvm-18/include", "-std=c++17", "-fno-exceptions", "-funwind-tables", "-D_GNU_SOURCE", "-D__STDC_CONSTANT_MACROS", "-D__STDC_FORMAT_MACROS", "-D__STDC_LIMIT_MACROS", "-L/usr/lib/llvm-18/lib", "-lLLVM-18", "-std=c++17", "experiments/proto/archive/loops/xstate-size-verified-steps/shape.cpp", "-o", "results/proto-xstate-size-20261014-preflight/layout-work/shape"], "rc": 0}
+- `proto-xstate-size-20261014-preflight/layout-shape-build.log.gz`: In file included from experiments/proto/archive/loops/xstate-size-verified-steps/shape.cpp:3:
+- `proto-xstate-size-20261014-preflight/layout-shape-build.log.gz`: experiments/proto/archive/loops/xstate-size-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+- `proto-xstate-size-20261014-preflight/closure-shape-build.log.gz`: In file included from experiments/proto/archive/loops/xstate-size-verified-steps/shape.cpp:3:
+- `proto-xstate-size-20261014-preflight/closure-shape-build.log.gz`: experiments/proto/archive/loops/xstate-size-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
 - `proto-xstate-size-20261014-preflight/existing-machine-lowering.log.gz`: {"argv": ["opt-18", "-load-pass-plugin", ".build/wk-whole-kernel/20261013T221458Z/assembly.so", "-passes=p-x86-lower", "results/proto-xstate-size-20261014-preflight/layout-work/source.bc", "-o", "results/proto-xstate-size-20261014-preflight/layout-work/machine.bc"], "rc": 0}
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

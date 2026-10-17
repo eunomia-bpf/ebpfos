@@ -4,7 +4,7 @@ Converting a 32-bit value to an unsigned representation before widening to a sig
 
 ## What happened
 
-The [October 12 proc-name prototype/CSVs](../../experiments/proto/proc-name-int-verified-steps/analysis.md)
+The [October 12 proc-name prototype/CSVs](../../experiments/proto/archive/loops/proc-name-int-verified-steps/analysis.md)
 exercises both distinctions in real compiled Linux. Its saved cells are 64-bit,
 but the name length narrows back to i32 before signed tests and the wrapping
 decrement. Raw `0x80000000` bypasses the leading-zero check and decrements to

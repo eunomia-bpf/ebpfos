@@ -1,12 +1,12 @@
 # The exit predicate changed LLVM's loop simplification
 
-Source-equivalent loop predicates can optimize to different code and change stock proof work. Equality is justified here by the fixture's captured nonzero length and unit stride; that does not authorize replacing arbitrary Linux comparisons. [Source argument](../../experiments/proto/bpf-loop-exit-equality/README.md).
+Source-equivalent loop predicates can optimize to different code and change stock proof work. Equality is justified here by the fixture's captured nonzero length and unit stride; that does not authorize replacing arbitrary Linux comparisons. [Source argument](../../experiments/proto/archive/loops/bpf-loop-exit-equality/README.md).
 
 ## What happened
 
 On 2026-10-10, [4ac0b7bb](https://github.com/eunomia-bpf/ebpfos/commit/4ac0b7bb) published the equality comparison and adjacent extracts.
 
-The [PX2 loop-exit equality prototype](../../experiments/proto/bpf-loop-exit-equality/README.md)
+The [PX2 loop-exit equality prototype](../../experiments/proto/archive/loops/bpf-loop-exit-equality/README.md)
 compared two ordinary C loops, both with a constant 256-iteration bound:
 `if (i >= records) break` and `if (i == records) break`. The captured length
 is `(records_minus_one & 255) + 1`; the index starts at zero, advances by one
@@ -73,7 +73,7 @@ CSVs total 510,305 bytes and retain all verdicts, six differences, every
 bounded match and input order. Sources match the executed snapshots.
 ## Options and trade-offs
 
-Keeping `>=` retains an explicit constant-bound test and larger code, but processes less work for unhinted dispatch here. Equality saves a branch and register while increasing unhinted processed work; the fixture proves equivalence only because the index cannot skip the captured positive length. A generic predicate rewrite would need stronger range, stride, overflow and mutation analysis, with more compiler effort and a separate source argument. Ordinary optimization respects those obligations without bytecode rewriting. No timings or WK gain were measured, so smaller code is no demonstrated performance win. [IR, counter and semantic comparison](../../experiments/proto/bpf-loop-exit-equality/README.md).
+Keeping `>=` retains an explicit constant-bound test and larger code, but processes less work for unhinted dispatch here. Equality saves a branch and register while increasing unhinted processed work; the fixture proves equivalence only because the index cannot skip the captured positive length. A generic predicate rewrite would need stronger range, stride, overflow and mutation analysis, with more compiler effort and a separate source argument. Ordinary optimization respects those obligations without bytecode rewriting. No timings or WK gain were measured, so smaller code is no demonstrated performance win. [IR, counter and semantic comparison](../../experiments/proto/archive/loops/bpf-loop-exit-equality/README.md).
 
 ## Decision and rule location
 
@@ -81,7 +81,7 @@ No product predicate rewrite was selected. Requirements remain in [AGENTS.md](..
 
 ## Notice it early
 
-Inspect whether ordinary optimization keeps the extra comparison before attributing verifier changes to a source bound. Establish start, stride, captured length and possible overflow; include a zero-length control before considering a wider rewrite. That zero-length case remains a proposed follow-up, not an executed result. [Measured scope and follow-up](../../experiments/proto/bpf-loop-exit-equality/README.md).
+Inspect whether ordinary optimization keeps the extra comparison before attributing verifier changes to a source bound. Establish start, stride, captured length and possible overflow; include a zero-length control before considering a wider rewrite. That zero-length case remains a proposed follow-up, not an executed result. [Measured scope and follow-up](../../experiments/proto/archive/loops/bpf-loop-exit-equality/README.md).
 
 ## Related lessons
 

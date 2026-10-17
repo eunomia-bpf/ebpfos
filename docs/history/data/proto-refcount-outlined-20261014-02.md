@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-refcount-outlined-20261014-02`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/refcount-outlined-tail/analysis.md](../../../experiments/proto/refcount-outlined-tail/analysis.md):
+From [experiments/proto/archive/loops/refcount-outlined-tail/analysis.md](../../../experiments/proto/archive/loops/refcount-outlined-tail/analysis.md):
 
 > `results/proto-refcount-outlined-20261014-02/` contains the first complete pair
 > of separate KVM boots. Existing MC lowering reports `changed=1 unmapped=0`.

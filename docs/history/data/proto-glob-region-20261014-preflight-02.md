@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-glob-region-20261014-preflight-02`. Run 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/glob-class-outlined-region/analysis.md](../../../experiments/proto/glob-class-outlined-region/analysis.md):
+From [experiments/proto/archive/loops/glob-class-outlined-region/analysis.md](../../../experiments/proto/archive/loops/glob-class-outlined-region/analysis.md):
 
 > `results/proto-glob-region-20261014-preflight/` contains the first source
 > extraction and successful control builds for graph inspection; variants 1

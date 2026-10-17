@@ -169,7 +169,7 @@ penalty is −20.297 cycles/record (middle half −24.664 to −12.699), with th
 same loaded text. All 4,848 aggregate batches match. The distinct
 [warmup-history lesson](px2-shuffled-caller-warmup.md) keeps the earlier-variant,
 unobserved clocksource and uncontrolled host limits; no predictor/cache cause,
-universal call price or Linux-function speed follows. [Analysis and paired CSVs](../../experiments/proto/loop-shuffled-callers/README.md).
+universal call price or Linux-function speed follows. [Analysis and paired CSVs](../../experiments/proto/archive/loops/loop-shuffled-callers/README.md).
 
 The 2026-10-10 [acb59780](https://github.com/eunomia-bpf/ebpfos/commit/acb59780)
 [eight-caller sharing control](px2-eight-caller-sharing-cycles.md) reduces JIT

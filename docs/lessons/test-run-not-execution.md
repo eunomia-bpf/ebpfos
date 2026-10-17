@@ -76,7 +76,7 @@ controller also records API error, errno and retval on future failures.
 
 ## Core mask unfolding reproduced the configured-API boundary
 
-The [2026-10-11 finite-mask prototype](../../experiments/proto/core-mask-unfold/analysis.md)
+The [2026-10-11 finite-mask prototype](../../experiments/proto/archive/loops/core-mask-unfold/analysis.md)
 admits two actual `hrtimer_bases_first` bodies in canonical stock KVM. Its first
 comparison controller passed a `repeat` option unsupported by the syscall API
 and recorded no individual API errno. Removing that option still returns actual
@@ -84,8 +84,8 @@ and recorded no individual API errno. Removing that option still returns actual
 `repeat` alone is withdrawn; no comparison completed in either canonical guest.
 The preserved native body is then compared with the same BPF objects on the
 existing L1 test-run-enabled image: 4,096 cases per variant, zero differences.
-[Guest identities](../../experiments/proto/core-mask-unfold/guests.csv) and
-[all comparison attempts](../../experiments/proto/core-mask-unfold/differential.csv)
+[Guest identities](../../experiments/proto/archive/loops/core-mask-unfold/guests.csv) and
+[all comparison attempts](../../experiments/proto/archive/loops/core-mask-unfold/differential.csv)
 keep stock admission, unsupported canonical invocation and separate L1 execution
 distinct. Raw `results/proto-core-mask-unfold-20261011/` retains every attempt.
 This is another recurrence of the configured test-run limitation, with no new

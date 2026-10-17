@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-trackpoint-id-20261014-02`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/trackpoint-id-verified-steps/README.md](../../../experiments/proto/trackpoint-id-verified-steps/README.md):
+From [experiments/proto/archive/loops/trackpoint-id-verified-steps/README.md](../../../experiments/proto/archive/loops/trackpoint-id-verified-steps/README.md):
 
 > Compressed raw: `results/proto-trackpoint-id-20261014-preflight/`, `results/proto-trackpoint-id-20261014-01/` and `results/proto-trackpoint-id-20261014-02/`. LLVM 18.1.3 and the reused diagnostic image are identified separately from WK's image in the analysis. Canonical IR/BTF/images are reused in place; no whole-image batch runs.
 

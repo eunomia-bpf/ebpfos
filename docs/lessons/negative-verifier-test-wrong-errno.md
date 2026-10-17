@@ -1,12 +1,12 @@
 # The negative load oracle expected the wrong verifier errno
 
-The [parameter-name prototype](../../experiments/proto/parameter-name-verified-steps/README.md)
+The [parameter-name prototype](../../experiments/proto/archive/loops/parameter-name-verified-steps/README.md)
 repeats this on October 13: the uncut stock load returns `-E2BIG` (-7),
 with `BPF program is too large. Processed 1000001 insn`. Both native/JIT
 KVM guests pass, but the first extract expects `-EINVAL` (-22) for that
 baseline and stops. The corrected report retains the actual return and raw
 processing-limit cause; it changes no source/object and runs no new guest.
-[Measurements](../../experiments/proto/parameter-name-verified-steps/measurements.csv)
+[Measurements](../../experiments/proto/archive/loops/parameter-name-verified-steps/measurements.csv)
 retain the rejected baseline and both admitted forms. Compressed
 `results/proto-parameq-20261013-01/initial-extraction{.py,.json}.gz` keeps the
 failed expectation. Loop and processing-limit rejection codes need not agree;

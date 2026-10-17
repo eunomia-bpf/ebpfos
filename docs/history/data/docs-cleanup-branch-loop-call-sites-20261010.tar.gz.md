@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-branch-loop-call-sites-20261010.t
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/branch-loop-call-sites/README.md](../../../experiments/proto/branch-loop-call-sites/README.md):
+From [experiments/proto/archive/loops/branch-loop-call-sites/README.md](../../../experiments/proto/archive/loops/branch-loop-call-sites/README.md):
 
 > Next: with branch-selected loop bounds instead of branch-selected seeds, does one shared static call still avoid repeated loop analysis?
 >

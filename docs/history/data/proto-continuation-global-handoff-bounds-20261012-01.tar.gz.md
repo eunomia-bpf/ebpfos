@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-continuation-global-handoff-bounds-20261
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/continuation-global-handoff-bounds/README.md](../../../experiments/proto/continuation-global-handoff-bounds/README.md):
+From [experiments/proto/archive/loops/continuation-global-handoff-bounds/README.md](../../../experiments/proto/archive/loops/continuation-global-handoff-bounds/README.md):
 
 > Analysis, measurements, execution,
 > eight, 32,

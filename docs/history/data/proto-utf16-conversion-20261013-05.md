@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-utf16-conversion-20261013-05`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/utf16-conversion-verified-steps/README.md](../../../experiments/proto/utf16-conversion-verified-steps/README.md):
+From [experiments/proto/archive/loops/utf16-conversion-verified-steps/README.md](../../../experiments/proto/archive/loops/utf16-conversion-verified-steps/README.md):
 
 > Analysis, measurements, coverage,
 > comparisons, attempts. Successful compressed raw:
@@ -27,7 +27,7 @@ Observed results (source statements, including failed attempts):
 
 - `proto-utf16-conversion-20261013-05/selection.json.gz`: per_function.own_body_verdict=rejected
 - `proto-utf16-conversion-20261013-05/compiled/control.log.gz`: libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step...
-- `proto-utf16-conversion-20261013-05/status-addition.txt.gz`: [UTF16 conversion with partial output/CSV](../experiments/proto/utf16-conversion-verified-steps/README.md): utf16s_to_utf8s and actual utf32_to_utf8 callee cut completed/ignored input, width search and continuation stores. Exact four edges and required saved source values recorded for U; malformed high-surrogate peeks remain unconsumed and partial UTF8 bytes are preserved. Step/group admit at 804/867; 3,952 separate-native KVM comparisons preserve 255,416 reads, 122,008 writes and every pending output prefix, zero errors. WK 140427Z records 841 overlapping BusyBox paths; original gain zero. Limits/encoding unchanged, no new KOperati
+- `proto-utf16-conversion-20261013-05/status-addition.txt.gz`: [UTF16 conversion with partial output/CSV](../experiments/proto/archive/loops/utf16-conversion-verified-steps/README.md): utf16s_to_utf8s and actual utf32_to_utf8 callee cut completed/ignored input, width search and continuation stores. Exact four edges and required saved source values recorded for U; malformed high-surrogate peeks remain unconsumed and partial UTF8 bytes are preserved. Step/group admit at 804/867; 3,952 separate-native KVM comparisons preserve 255,416 reads, 122,008 writes and every pending output prefix, zero errors. WK 140427Z records 841 overlapping BusyBox paths; original gain zero. Limits/encoding unchanged, no new KOperati
 - `proto-utf16-conversion-20261013-05/published-README.md.gz`: actual callee. Reuse the parser's [C++ cut](../integer-parser-verified-steps/shape.cpp)
 - `proto-utf16-conversion-20261013-05/published-README.md.gz`: **Result.** Unsplit rejects its 8,193-jump sequence after 49,197 processed
 - `proto-utf16-conversion-20261013-05/compiled/16-verifier.log.gz`: processed 867 insns (limit 1000000) max_states_per_insn 3 total_states 54 peak_states 54 mark_read 0

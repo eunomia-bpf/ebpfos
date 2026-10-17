@@ -24,12 +24,12 @@ Disassembly confirms the requested number of calls, a **single identical nine-sl
 
 Maximum states per instruction were 3 for every global, 3 for the two smallest statics, and 4 for the remaining statics. Across measured counts 2, 8, 32 and 128, each additional call site adds exactly 334 processed instructions for static linkage, versus six for global linkage. At 128 sites the static proof uses about 39 times the instruction work. Neither reaches the stock 1,000,000 processed-instruction limit. These are verifier work counts, not execution cycles or wall-clock load timings; no universal growth law or limit-crossing extrapolation is claimed.
 
-**What it teaches:** Sharing emitted callee code does not by itself share caller-context proof work. An independently bounded global makes repeated verification much cheaper in this fixture, while both versions still execute all calls and have equal emitted/JIT sizes. This complements the [caller-bound prototype](../../experiments/proto/global-loop-bounds/README.md): independent verification helps only when the callee itself has enough information to prove its operations. The count mask defines this toy operation; imposing it on arbitrary Linux loops would change semantics. No Linux function admission or product compiler fix is claimed. [Lesson](../lessons/px2-repeated-loop-proof-work.md).
+**What it teaches:** Sharing emitted callee code does not by itself share caller-context proof work. An independently bounded global makes repeated verification much cheaper in this fixture, while both versions still execute all calls and have equal emitted/JIT sizes. This complements the [caller-bound prototype](../../experiments/proto/archive/loops/global-loop-bounds/README.md): independent verification helps only when the callee itself has enough information to prove its operations. The count mask defines this toy operation; imposing it on arbitrary Linux loops would change semantics. No Linux function admission or product compiler fix is claimed. [Lesson](../lessons/px2-repeated-loop-proof-work.md).
 
 **Raw:** [results/proto-repeated-loop-calls-20261010/](../../results/proto-repeated-loop-calls-20261010) (~2.9 MiB, compressed): exact executed sources/runner, optimized IR, objects, symbols/disassembly, caller byte comparisons, loader builds, KVM serial/archive, complete verifier logs, all native comparisons and summary. The canonical image/library were read in place; no canonical IR/BTF/image copy or whole-image batch.
 
 ```sh
-python3 experiments/proto/repeated-loop-calls/run.py --out results/proto-repeated-loop-calls-rerun
+python3 experiments/proto/archive/loops/repeated-loop-calls/run.py --out results/proto-repeated-loop-calls-rerun
 ```
 
 Next: if a loop and its caller are static, do several execution paths that reach one common call site share more verifier work than distinct call sites with the same input ranges?

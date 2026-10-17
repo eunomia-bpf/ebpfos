@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-rto-next-20261014-02`. Run date 2026-10-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/rto-next-verified-steps/README.md](../../../experiments/proto/rto-next-verified-steps/README.md):
+From [experiments/proto/archive/loops/rto-next-verified-steps/README.md](../../../experiments/proto/archive/loops/rto-next-verified-steps/README.md):
 
 > Compressed raw: `results/proto-rto-next-20261014-preflight/`, `results/proto-rto-next-20261014-01/` and `results/proto-rto-next-20261014-02/`, described in analysis and attempts.csv. LLVM 18.1.3 and the existing diagnostic Linux 7.1.8 image are recorded separately from WK's compiler/image. Canonical IR/BTF/images are reused in place; no whole-image batch runs.
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-loop-branch-likelihood-20261010`. Run da
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/loop-branch-likelihood/README.md](../../../experiments/proto/loop-branch-likelihood/README.md):
+From [experiments/proto/archive/loops/loop-branch-likelihood/README.md](../../../experiments/proto/archive/loops/loop-branch-likelihood/README.md):
 
 > **Raw path:** results/proto-loop-branch-likelihood-20261010/
 > (~3.2 MiB, compressed): sources, IR/profile metadata, objects/disassembly,

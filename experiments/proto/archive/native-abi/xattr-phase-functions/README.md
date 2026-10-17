@@ -4,7 +4,7 @@
 
 Does giving each resume phase of `xattr_resolve_name` its own independently
 verified function reduce proof work compared with one shared step function?
-The [earlier prototype](../../../xattr-resolve-verified-steps/README.md) already
+The [earlier prototype](../../loops/xattr-resolve-verified-steps/README.md) already
 measured the two generic loop cuts. Those cuts are controls here; the new
 variable is the verification boundary after cutting.
 

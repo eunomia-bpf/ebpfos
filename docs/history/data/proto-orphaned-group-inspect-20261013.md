@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-orphaned-group-inspect-20261013`. Run da
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/orphaned-group-verified-steps/analysis.md](../../../experiments/proto/orphaned-group-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/orphaned-group-verified-steps/analysis.md](../../../experiments/proto/archive/loops/orphaned-group-verified-steps/analysis.md):
 
 > `results/proto-orphaned-group-inspect-20261013/` retains host-only extraction,
 > layout discovery and selected original IR. Its first diagnostic lookup expected
@@ -23,9 +23,9 @@ Observed results (source statements, including failed attempts):
 
 - `proto-orphaned-group-inspect-20261013/controller-edit-failure.log.gz`: Host edit script SyntaxError: unterminated string literal prevented adaptation of control.cpp; attempt01 froze the old controller and failed its build before any KVM guest. Corrected before attempt02.
 - `proto-orphaned-group-inspect-20261013/inspection-format-failure.log.gz`: Extraction rc0; host diagnostic search expected literal define fastcc i32 and raised ValueError: subsection not found. No KVM run.
-- `proto-orphaned-group-inspect-20261013/shape-build.log.gz`: {"argv": ["clang++-18", "-O2", "-I/usr/lib/llvm-18/include", "-std=c++17", "-fno-exceptions", "-funwind-tables", "-D_GNU_SOURCE", "-D__STDC_CONSTANT_MACROS", "-D__STDC_FORMAT_MACROS", "-D__STDC_LIMIT_MACROS", "-L/usr/lib/llvm-18/lib", "-lLLVM-18", "-std=c++17", "experiments/proto/orphaned-group-verified-steps/shape.cpp", "-o", ".build/proto-orphaned-group/shape"], "rc": 0}
-- `proto-orphaned-group-inspect-20261013/shape-build.log.gz`: In file included from experiments/proto/orphaned-group-verified-steps/shape.cpp:3:
-- `proto-orphaned-group-inspect-20261013/shape-build.log.gz`: experiments/proto/orphaned-group-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+- `proto-orphaned-group-inspect-20261013/shape-build.log.gz`: {"argv": ["clang++-18", "-O2", "-I/usr/lib/llvm-18/include", "-std=c++17", "-fno-exceptions", "-funwind-tables", "-D_GNU_SOURCE", "-D__STDC_CONSTANT_MACROS", "-D__STDC_FORMAT_MACROS", "-D__STDC_LIMIT_MACROS", "-L/usr/lib/llvm-18/lib", "-lLLVM-18", "-std=c++17", "experiments/proto/archive/loops/orphaned-group-verified-steps/shape.cpp", "-o", ".build/proto-orphaned-group/shape"], "rc": 0}
+- `proto-orphaned-group-inspect-20261013/shape-build.log.gz`: In file included from experiments/proto/archive/loops/orphaned-group-verified-steps/shape.cpp:3:
+- `proto-orphaned-group-inspect-20261013/shape-build.log.gz`: experiments/proto/archive/loops/orphaned-group-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

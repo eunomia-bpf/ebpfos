@@ -30,7 +30,7 @@ Check an optional output glob when the guest intentionally runs no program and e
 
 ## Buffered-record recurrence
 
-The [saved continuation KVM prototype](../../experiments/proto/bpf-record-loop-continuation/README.md)
+The [saved continuation KVM prototype](../../experiments/proto/archive/loops/bpf-record-loop-continuation/README.md)
 completed its comparisons, but libbpf stderr warnings split two buffered stdout
 check records within field names/values. Its initial collector raised a parse
 error. Removing only complete `libbpf:` diagnostic spans joined the existing

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-ftrace-trampoline-next-20261013-01`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/ftrace-trampoline-next-verified-steps/README.md](../../../experiments/proto/ftrace-trampoline-next-verified-steps/README.md):
+From [experiments/proto/archive/loops/ftrace-trampoline-next-verified-steps/README.md](../../../experiments/proto/archive/loops/ftrace-trampoline-next-verified-steps/README.md):
 
 > Analysis, measurements, coverage,
 > comparisons, attempts. Compressed raw:
@@ -19,7 +19,7 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `proto-ftrace-trampoline-next-20261013-01/status-addition.txt.gz`: [Entry iterator with serial hashes/CSV](../experiments/proto/ftrace-trampoline-next-verified-steps/README.md): ftrace_find_tramp_ops_next preserves advancement past current op, trampoline gating and positive/exclusion searches. Three cuts distinguish already advanced outer ops from mismatching inner entries; all nineteen saved cells and resume edges recorded for U. Step/group admit at 411/474; 3,678 separate-native KVM comparisons preserve 579,226 ordered reads and exact returned entries, zero errors. WK 140427Z records 841 overlapping BusyBox paths; original gain zero. Limits/encoding unchanged, no new KOperation.
+- `proto-ftrace-trampoline-next-20261013-01/status-addition.txt.gz`: [Entry iterator with serial hashes/CSV](../experiments/proto/archive/loops/ftrace-trampoline-next-verified-steps/README.md): ftrace_find_tramp_ops_next preserves advancement past current op, trampoline gating and positive/exclusion searches. Three cuts distinguish already advanced outer ops from mismatching inner entries; all nineteen saved cells and resume edges recorded for U. Step/group admit at 411/474; 3,678 separate-native KVM comparisons preserve 579,226 ordered reads and exact returned entries, zero errors. WK 140427Z records 841 overlapping BusyBox paths; original gain zero. Limits/encoding unchanged, no new KOperation.
 - `proto-ftrace-trampoline-next-20261013-01/published-README.md.gz`: | 1 | `ftrace_find_tramp_ops_next.bb.2` → `ftrace_find_tramp_ops_next.bb.1` | Next entry `%24`, already loaded from the rejected/skipped entry's `next` and checked against NULL/end marker; assign PHI `%16`. Preserve sampled query `%8`. | Read the saved next entry's trampoline. Do not re-read the preceding entry's link or sample the query again. |
 - `proto-ftrace-trampoline-next-20261013-01/published-README.md.gz`: inlines its original body. Reuse the parser's [C++ cut](../integer-parser-verified-steps/shape.cpp)
 - `proto-ftrace-trampoline-next-20261013-01/published-README.md.gz`: **Result.** Unsplit rejects its loop at instruction 48 after 62 processed

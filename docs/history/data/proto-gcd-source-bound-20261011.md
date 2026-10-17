@@ -14,9 +14,9 @@ Observed results (source statements, including failed attempts):
 - `proto-gcd-source-bound-20261011/wk-row.json.gz`: own_body_evidence.verdict=rejected
 - `proto-gcd-source-bound-20261011/cache-record.json.gz`: row.admitted=false
 - `proto-gcd-source-bound-20261011/wk-row.json.gz`: admitted=false
-- `proto-gcd-source-bound-20261011/shape-build.log.gz`: /workspaces/repository/experiments/proto/gcd-source-bound/shape.cpp:40:54: error: 'getInstList' is a private member of 'llvm::BasicBlock'
-- `proto-gcd-source-bound-20261011/shape-build.log.gz`: /workspaces/repository/experiments/proto/gcd-source-bound/shape.cpp:84:19: error: use of undeclared identifier 'ConstantFoldTerminator'
-- `proto-gcd-source-bound-20261011/shape-build.log.gz`: /workspaces/repository/experiments/proto/gcd-source-bound/shape.cpp:84:52: error: use of undeclared identifier 'removeUnreachableBlocks'; did you mean 'EliminateUnreachableBlocks'?
+- `proto-gcd-source-bound-20261011/shape-build.log.gz`: /workspaces/repository/experiments/proto/archive/loops/gcd-source-bound/shape.cpp:40:54: error: 'getInstList' is a private member of 'llvm::BasicBlock'
+- `proto-gcd-source-bound-20261011/shape-build.log.gz`: /workspaces/repository/experiments/proto/archive/loops/gcd-source-bound/shape.cpp:84:19: error: use of undeclared identifier 'ConstantFoldTerminator'
+- `proto-gcd-source-bound-20261011/shape-build.log.gz`: /workspaces/repository/experiments/proto/archive/loops/gcd-source-bound/shape.cpp:84:52: error: use of undeclared identifier 'removeUnreachableBlocks'; did you mean 'EliminateUnreachableBlocks'?
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

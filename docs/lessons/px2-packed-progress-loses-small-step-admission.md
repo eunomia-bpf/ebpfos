@@ -8,7 +8,7 @@ establish a cheap BPF verification interface.
 
 On 2026-10-10 [1a99dc772](https://github.com/eunomia-bpf/ebpfos/commit/1a99dc772)
 published the paired control, code comparison and complete load results.
-The [packed-progress prototype](../../experiments/proto/bpf-private-continuation-packed-progress/README.md)
+The [packed-progress prototype](../../experiments/proto/archive/loops/bpf-private-continuation-packed-progress/README.md)
 pairs cursor-only and packed returns at step sizes 1/4/16/40. Both callers pass
 captured end and previous cursor and keep a 24-byte private continuation.
 The packed form also passes index, initially zero, then receives it in the
@@ -48,7 +48,7 @@ Observed: adding index transport changes the scalar arguments, return width
 and caller/callee value flow together. Inference: this changes contextual
 exploration, but the retained counters and selected paths do not identify a
 pruning mechanism. Exact values on those paths cannot establish all explored
-states remain cheap. [Counter and path evidence](../../experiments/proto/bpf-private-continuation-packed-progress/README.md).
+states remain cheap. [Counter and path evidence](../../experiments/proto/archive/loops/bpf-private-continuation-packed-progress/README.md).
 
 ## Options and trade-offs
 
@@ -70,7 +70,7 @@ smaller native code supplies no BPF speed or admission estimate here.
 ## Decision and rule location
 
 Keep this as a rejected fixture representation, recorded in the
-[prototype](../../experiments/proto/bpf-private-continuation-packed-progress/README.md),
+[prototype](../../experiments/proto/archive/loops/bpf-private-continuation-packed-progress/README.md),
 not a compiler rule. The failed BPF forms never run. Source-effect preservation,
 termination and stock checking remain design obligations; no public pointer
 contract, new budget or WK gain follows.

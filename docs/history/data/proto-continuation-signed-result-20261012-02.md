@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-continuation-signed-result-20261012-02`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/continuation-signed-result/README.md](../../../experiments/proto/continuation-signed-result/README.md):
+From [experiments/proto/archive/loops/continuation-signed-result/README.md](../../../experiments/proto/archive/loops/continuation-signed-result/README.md):
 
 > Analysis, measurements, execution,
 > native controls, correct one,

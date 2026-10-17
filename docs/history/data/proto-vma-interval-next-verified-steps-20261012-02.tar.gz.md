@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-vma-interval-next-verified-steps-2026101
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/vma-interval-next-verified-steps/analysis.md](../../../experiments/proto/vma-interval-next-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/vma-interval-next-verified-steps/analysis.md](../../../experiments/proto/archive/loops/vma-interval-next-verified-steps/analysis.md):
 
 > The final completed native and eBPF KVM runs are under
 > `results/proto-vma-interval-next-verified-steps-20261012-02/`. The expected

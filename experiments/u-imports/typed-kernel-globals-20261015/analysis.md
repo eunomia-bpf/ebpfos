@@ -12,7 +12,7 @@ The complete current storage-class check follows this PoC. The completed WK
 failures and 40 native pointee failures: **181 functions**. The older roughly
 290 and 117 counts identify different measurements; they are not this pair's
 denominator. Loops have no new U implementation in this step. PX2's separate
-[may_goto workload PoC](../../proto/may-goto-live-loops/README.md) is the next
+[may_goto workload PoC](../../proto/archive/loops/may-goto-live-loops/README.md) is the next
 mechanism handoff.
 
 ## Rule and checks

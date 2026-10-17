@@ -13,7 +13,7 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `proto-strcspn-compiled-steps-20261011/initial-run.log.gz`: FileNotFoundError: [Errno 2] No such file or directory: '/workspaces/repository/results/wk-20261011T002309Z/per-function.jsonl.gz'
-- `proto-strcspn-compiled-steps-20261011/preflight-build.log.gz`: experiments/proto/strcspn-compiled-steps/shape.cpp:20:72: error: no viable conversion from 'Twine' to 'StringRef'
+- `proto-strcspn-compiled-steps-20261011/preflight-build.log.gz`: experiments/proto/archive/loops/strcspn-compiled-steps/shape.cpp:20:72: error: no viable conversion from 'Twine' to 'StringRef'
 - `proto-strcspn-compiled-steps-20261011/preflight-build.log.gz`: 1 error generated.
 - `proto-strcspn-compiled-steps-20261011/attempt-1/wk-row.json.gz`: verdict_cache_origin.run=/workspaces/repository/results/wk-20261010T201109Z
 - `proto-strcspn-compiled-steps-20261011/attempt-1/wk-row.json.gz`: verdict_cached=true

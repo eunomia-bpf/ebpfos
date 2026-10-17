@@ -5,12 +5,12 @@ concrete record before resolving its pointee type.
 
 ## What happened
 
-On 2026-10-10, after the [record-pointer KVM prototype](../../experiments/proto/bpf-loop-record-pointer-argument/README.md),
+On 2026-10-10, after the [record-pointer KVM prototype](../../experiments/proto/archive/loops/bpf-loop-record-pointer-argument/README.md),
 the initial C++ libbpf reader compiled but returned 6 while processing an entry's
 `void *` parameter. The pointer's pointee ID was zero. Calling concrete-type
 resolution for it failed the reader's positive-ID expectation. Checking this
 sentinel first produced all 12 function rows, including the two 24-byte `Input`
-pointer prototypes with retained const/volatile modifiers. [Reader diagnostics](../../experiments/proto/bpf-loop-record-pointer-argument/host-reader.csv)
+pointer prototypes with retained const/volatile modifiers. [Reader diagnostics](../../experiments/proto/archive/loops/bpf-loop-record-pointer-argument/host-reader.csv)
 record return codes 6 and 0; initial/corrected source and output remain in
 `results/proto-bpf-loop-record-pointer-argument-20261010/`, compressed.
 
@@ -51,7 +51,7 @@ Evidence rules remain in [AGENTS.md](../../AGENTS.md).
 
 ## Void-return recurrence
 
-The [saved continuation prototype](../../experiments/proto/bpf-record-loop-continuation/README.md)
+The [saved continuation prototype](../../experiments/proto/archive/loops/bpf-record-loop-continuation/README.md)
 exposed the same sentinel for a function result. The reader returned 5 twice:
 first it required a positive result type, then its repair still called
 `btf__resolve_type` on return ID zero. Recognizing `proto->type == 0` before

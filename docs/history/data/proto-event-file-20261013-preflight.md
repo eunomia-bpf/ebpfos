@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-event-file-20261013-preflight`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/event-file-verified-steps/README.md](../../../experiments/proto/event-file-verified-steps/README.md):
+From [experiments/proto/archive/loops/event-file-verified-steps/README.md](../../../experiments/proto/archive/loops/event-file-verified-steps/README.md):
 
 > Analysis, measurements, cases,
 > native controls, native edges,

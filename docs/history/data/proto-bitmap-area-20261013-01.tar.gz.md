@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-bitmap-area-20261013-01.tar.gz`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/bitmap-area-verified-steps/analysis.md](../../../experiments/proto/bitmap-area-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/bitmap-area-verified-steps/analysis.md](../../../experiments/proto/archive/loops/bitmap-area-verified-steps/analysis.md):
 
 > `results/proto-bitmap-area-20261013-01/` retains frozen sources, unchanged cut,
 > existing assembly plugin, committed integer-pass inputs, derived IR/objects,

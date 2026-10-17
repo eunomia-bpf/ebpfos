@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-region-intersects-20261012-preflight.tar
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/region-intersects-verified-steps/README.md](../../../experiments/proto/region-intersects-verified-steps/README.md):
+From [experiments/proto/archive/loops/region-intersects-verified-steps/README.md](../../../experiments/proto/archive/loops/region-intersects-verified-steps/README.md):
 
 > Analysis, measurements,
 > comparisons, native controls,

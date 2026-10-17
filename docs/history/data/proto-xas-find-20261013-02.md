@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-xas-find-20261013-02`. Run date 2026-10-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/xas-find-verified-steps/analysis.md](../../../experiments/proto/xas-find-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/xas-find-verified-steps/analysis.md](../../../experiments/proto/archive/loops/xas-find-verified-steps/analysis.md):
 
 > Compressed raw `results/proto-xas-find-20261013-02/` retains the selected
 > canonical closure, unchanged generic split, native/BPF objects, complete named

@@ -52,7 +52,7 @@ Current compiler/verifier work comes first:
   work 323,447 to 81,955 and states 3,854 to 907, while the outer 8,193-jump
   stop remains. Full boundary transport needs pointer/context facts in addition
   to static scalar bytes. No entry executes or runtime speed is measured.
-  [Actual-core analysis and CSVs](../../experiments/proto/core-verifier-loop-cuts/analysis.md).
+  [Actual-core analysis and CSVs](../../experiments/proto/archive/loops/core-verifier-loop-cuts/analysis.md).
 - [Interrupted build products](../lessons/interrupted-build-intermediates.md):
   preserving the exact unfinished attempt and resuming the same committed
   Kbuild output avoids discarding useful work. A detached live process proves

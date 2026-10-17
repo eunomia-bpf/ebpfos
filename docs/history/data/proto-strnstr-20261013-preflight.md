@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-strnstr-20261013-preflight`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/strnstr-verified-steps/README.md](../../../experiments/proto/strnstr-verified-steps/README.md):
+From [experiments/proto/archive/loops/strnstr-verified-steps/README.md](../../../experiments/proto/archive/loops/strnstr-verified-steps/README.md):
 
 > analysis.md and inputs.csv cite
 > `results/proto-strnstr-20261013-preflight/` and

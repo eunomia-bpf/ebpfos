@@ -1,12 +1,12 @@
 # Countdown proof cost depends on verification context
 
-Changing an equivalent loop from counting up to counting down can help caller-context verification while costing more independent-global work. Equal code size does not settle that choice. The bounded prototype measures both contexts rather than prescribing a Linux loop rewrite. [Evidence](../../experiments/proto/loop-counter-direction/README.md).
+Changing an equivalent loop from counting up to counting down can help caller-context verification while costing more independent-global work. Equal code size does not settle that choice. The bounded prototype measures both contexts rather than prescribing a Linux loop rewrite. [Evidence](../../experiments/proto/archive/loops/loop-counter-direction/README.md).
 
 ## What happened
 
 On 2026-10-10 commit `eed4da38` records the paired direction experiment and saved evidence.
 
-[Prototype](../../experiments/proto/loop-counter-direction/README.md), raw
+[Prototype](../../experiments/proto/archive/loops/loop-counter-direction/README.md), raw
 `results/proto-loop-counter-direction-20261010/`, LLVM 18.1.3/O2/BPF v3,
 stock Linux 7.1.8 #10 in one-vCPU KVM. No product compiler rule or WK gain.
 
@@ -36,7 +36,7 @@ or isolate the internal verifier mechanism.
 
 ## Options and trade-offs
 
-Keeping the upward form avoids a rewrite; counting down changes the emitted control flow and has opposite measured proof-work effects in the two contexts. Choosing from source syntax alone is cheap but unsupported. Comparing both forms costs compiler and KVM controls, preserves this fixture's arithmetic and keeps stock limits unchanged. The design requires source-equivalent lowering and actual measurements; these size/proof counts supply no runtime-performance comparison. [Design](../design.md), [prototype](../../experiments/proto/loop-counter-direction/README.md).
+Keeping the upward form avoids a rewrite; counting down changes the emitted control flow and has opposite measured proof-work effects in the two contexts. Choosing from source syntax alone is cheap but unsupported. Comparing both forms costs compiler and KVM controls, preserves this fixture's arithmetic and keeps stock limits unchanged. The design requires source-equivalent lowering and actual measurements; these size/proof counts supply no runtime-performance comparison. [Design](../design.md), [prototype](../../experiments/proto/archive/loops/loop-counter-direction/README.md).
 
 Source-equivalent loop forms and equal machine-code sizes need separate
 measurements in caller context and independent verification. Countdown is
@@ -45,7 +45,7 @@ equivalence proof or permission to truncate Linux iterations is established.
 
 ## Decision and rule location
 
-No product rule resulted. The [prototype](../../experiments/proto/loop-counter-direction/README.md) retains the controls; [AGENTS.md execution evidence](../../AGENTS.md#execution-evidence) and the [design](../design.md) own the semantic and measurement obligations. The precise internal verifier explanation remains unestablished by whole-program statistics.
+No product rule resulted. The [prototype](../../experiments/proto/archive/loops/loop-counter-direction/README.md) retains the controls; [AGENTS.md execution evidence](../../AGENTS.md#execution-evidence) and the [design](../design.md) own the semantic and measurement obligations. The precise internal verifier explanation remains unestablished by whole-program statistics.
 
 ## Notice it early
 

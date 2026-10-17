@@ -16,7 +16,7 @@ Observed results (source statements, including failed attempts):
 - `proto-llist-add-20261014-02/selection.json.gz`: per_function.failure_cause=verifier_limit: The sequence of # jumps is too complex.
 - `proto-llist-add-20261014-02/control-build.log.gz`: {"argv": ["clang++-18", "-O2", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-static", "-I", "/workspaces/repository/kernel/tools/lib", "-I", "/workspaces/repository/kernel/tools/include", "/workspaces/repository/results/proto-llist-add-20261014-02/work/sources/llist-add-verified-steps/control.cpp", "/workspaces/repository/results/proto-llist-add-20261014-02/work/native.o", "/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a", "-lelf", "-lz", "-lzstd", "-o", "/workspaces/repository/results/proto-llist-add-20261014-02/work/control"], "rc": 1}
 - `proto-llist-add-20261014-02/control-build.log.gz`: 1 error generated.
-- `proto-llist-add-20261014-02/failure.log.gz`: File "/workspaces/repository/experiments/proto/llist-add-verified-steps/run.py", line 10, in command
+- `proto-llist-add-20261014-02/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/llist-add-verified-steps/run.py", line 10, in command
 - `proto-llist-add-20261014-02/failure.log.gz`: RuntimeError: control-build: /workspaces/repository/results/proto-llist-add-20261014-02/work/sources/llist-add-verified-steps/control.cpp:56:105: error: deduced conflicting types ('int' vs 'unsigned int') for initializer list element type
 - `proto-llist-add-20261014-02/failure.log.gz`: 1 error generated.
 

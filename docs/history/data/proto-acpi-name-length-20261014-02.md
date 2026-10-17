@@ -8,7 +8,7 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `proto-acpi-name-length-20261014-02/failure.log.gz`: File "/workspaces/repository/experiments/proto/acpi-name-length-verified-steps/run.py", line 27, in main
+- `proto-acpi-name-length-20261014-02/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/acpi-name-length-verified-steps/run.py", line 27, in main
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

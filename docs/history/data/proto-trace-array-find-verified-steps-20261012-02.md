@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-trace-array-find-verified-steps-20261012
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/trace-array-find-verified-steps/README.md](../../../experiments/proto/trace-array-find-verified-steps/README.md):
+From [experiments/proto/archive/loops/trace-array-find-verified-steps/README.md](../../../experiments/proto/archive/loops/trace-array-find-verified-steps/README.md):
 
 > The publication extract uses `--raw results/proto-trace-array-find-verified-steps-20261012-02`
 > and `--prior results/proto-trace-array-find-verified-steps-20261012-01` to retain

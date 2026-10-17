@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-inode-query-20261014-03`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/inode-query-verified-steps/analysis.md](../../../experiments/proto/inode-query-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/inode-query-verified-steps/analysis.md](../../../experiments/proto/archive/loops/inode-query-verified-steps/analysis.md):
 
 > `results/proto-inode-query-20261014-03/` contains the first native/BPF KVM pair. Both `control.rc` values are zero; `compiled/verdict.csv.gz` records 720 comparisons, two admitted objects and zero errors. The native guest executes the original extracted Linux function with actual LOCK instructions. `ptrace` counts 1,870 original compare-exchanges and 180 explicit barriers and applies 1,740 planned writes at original instruction boundaries. No instructions are added to that original; assembler labels locate the two sites. Its return and all 1,024 input bytes agree with an observed clone that retains the original instructions. The independently reconstructed clone event stream supplies a separate BPF guest's oracle.
 

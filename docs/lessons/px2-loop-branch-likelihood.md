@@ -6,7 +6,7 @@ Source likelihood hints can survive optimization without changing the instructio
 
 On 2026-10-10 [34bd2b54](https://github.com/eunomia-bpf/ebpfos/commit/34bd2b54) recorded the following negative control.
 
-[Prototype](../../experiments/proto/loop-branch-likelihood/README.md), raw
+[Prototype](../../experiments/proto/archive/loops/loop-branch-likelihood/README.md), raw
 `results/proto-loop-branch-likelihood-20261010/`, LLVM 18.1.3/O2/BPF v3 and
 stock Linux 7.1.8 #10 in one-vCPU KVM. Twelve small programs, no product
 compiler change or WK admission credit.

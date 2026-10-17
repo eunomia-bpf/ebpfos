@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-strnchr-rotation-20261014-01`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/strnchr-exhaustion-before-cut/analysis.md](../../../experiments/proto/strnchr-exhaustion-before-cut/analysis.md):
+From [experiments/proto/archive/loops/strnchr-exhaustion-before-cut/analysis.md](../../../experiments/proto/archive/loops/strnchr-exhaustion-before-cut/analysis.md):
 
 > - `results/proto-strnchr-rotation-20261014-preflight/`: LLVM verification
 >   catches cloned pointer returns in an i64-return wrapper before KVM. Convert

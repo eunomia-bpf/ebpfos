@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-loop-counter-direction-20261010.t
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/loop-counter-direction/README.md](../../../experiments/proto/loop-counter-direction/README.md):
+From [experiments/proto/archive/loops/loop-counter-direction/README.md](../../../experiments/proto/archive/loops/loop-counter-direction/README.md):
 
 > **Raw path:** results/proto-loop-counter-direction-20261010/
 > (~2.7 MiB, compressed): sources, IR/objects/disassembly, commands, KVM/verifier logs, translated BPF, native results/summary/audit. After guest completion, a Python
@@ -21,7 +21,7 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `references.txt`: docs/lessons/px2-prototype-helper-import-shadowing.md:3:An orchestration import can select another lane's module without a syntax error. The resulting host-report failure must remain separate from already completed guest loads. Explicit helper loading protects the observed report-layout mismatch without changing compiler or verifier behavior. [Control](../../experiments/proto/loop-counter-direction/README.md).
+- `references.txt`: docs/lessons/px2-prototype-helper-import-shadowing.md:3:An orchestration import can select another lane's module without a syntax error. The resulting host-report failure must remain separate from already completed guest loads. Explicit helper loading protects the observed report-layout mismatch without changing compiler or verifier behavior. [Control](../../experiments/proto/archive/loops/loop-counter-direction/README.md).
 - `original-index.md`: | Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
 - `current-index.md`: | Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
 - `original-report.md`: Eight branches select mask, mixed seed and result addition, then make one

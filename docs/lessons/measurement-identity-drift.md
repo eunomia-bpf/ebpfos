@@ -35,7 +35,7 @@ entry-byte checks. This repairs membership bookkeeping without crediting
 individual execution hits, state differentials or new timing measurements.
 
 
-The [parser scalar-outlining prototype/CSVs](../../experiments/proto/parser-outlined-overflow/analysis.md)
+The [parser scalar-outlining prototype/CSVs](../../experiments/proto/archive/loops/parser-outlined-overflow/analysis.md)
 initially requires the historical parser blocker still to reject in worklist
 `184705Z`; the selection assertion stops before compiler/KVM because that
 worklist admits it. Keep the `175901Z` complexity rejection, historical

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-bug-prefix-20261014-preflight`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/bug-prefix-verified-steps/README.md](../../../experiments/proto/bug-prefix-verified-steps/README.md):
+From [experiments/proto/archive/loops/bug-prefix-verified-steps/README.md](../../../experiments/proto/archive/loops/bug-prefix-verified-steps/README.md):
 
 > Compressed raw: `results/proto-bug-prefix-20261014-preflight/`, `results/proto-bug-prefix-20261014-01/` and `results/proto-bug-prefix-20261014-02/`; analysis, attempts.csv, context.csv. Attempt 01 fails only host outlining on the conditional entry; attempt 02's separate guests and first extraction pass. The inherited unused-parser-main return warning remains raw. Canonical IR/BTF/images are reused in place; no whole-image batch runs.
 

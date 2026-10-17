@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-bpf-loop-bound-exit-20261010`. Run date 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/bpf-loop-bound-exit/README.md](../../../experiments/proto/bpf-loop-bound-exit/README.md):
+From [experiments/proto/archive/loops/bpf-loop-bound-exit/README.md](../../../experiments/proto/archive/loops/bpf-loop-bound-exit/README.md):
 
 > **Data/raw:** Compressed raw output:
 > results/proto-bpf-loop-bound-exit-20261010/.

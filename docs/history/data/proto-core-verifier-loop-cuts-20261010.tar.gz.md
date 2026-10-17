@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-core-verifier-loop-cuts-20261010.tar.gz`
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/core-verifier-loop-cuts/README.md](../../../experiments/proto/core-verifier-loop-cuts/README.md):
+From [experiments/proto/archive/loops/core-verifier-loop-cuts/README.md](../../../experiments/proto/archive/loops/core-verifier-loop-cuts/README.md):
 
 > **Analysis and raw:** This README and analysis.md analyze
 > `results/proto-core-verifier-loop-cuts-20261010/`. Nine adjacent CSVs retain

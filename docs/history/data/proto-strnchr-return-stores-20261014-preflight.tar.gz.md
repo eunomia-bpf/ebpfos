@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-strnchr-return-stores-20261014-preflight
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/strnchr-return-spill-stores/README.md](../../../experiments/proto/strnchr-return-spill-stores/README.md):
+From [experiments/proto/archive/loops/strnchr-return-spill-stores/README.md](../../../experiments/proto/archive/loops/strnchr-return-spill-stores/README.md):
 
 > Short analysis, measurements,
 > record audit, cases, native results,

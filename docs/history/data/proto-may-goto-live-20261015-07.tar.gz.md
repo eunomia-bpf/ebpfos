@@ -12,10 +12,10 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `proto-may-goto-live-20261015-07/control-build.log.gz`: /workspaces/repository/experiments/proto/may-goto-live-loops/control.cpp:27:2: error: return type 'std::pair<unsigned int, unsigned int>' must match previous return type 'int' when lambda expression has unspecified explicit return type
-- `proto-may-goto-live-20261015-07/failure.log.gz`: RuntimeError: control-build: /workspaces/repository/experiments/proto/may-goto-live-loops/control.cpp:27:2: error: return type 'std::pair<unsigned int, unsigned int>' must match previous return type 'int' when lambda expression has unspecified explicit return type
+- `proto-may-goto-live-20261015-07/control-build.log.gz`: /workspaces/repository/experiments/proto/archive/loops/may-goto-live-loops/control.cpp:27:2: error: return type 'std::pair<unsigned int, unsigned int>' must match previous return type 'int' when lambda expression has unspecified explicit return type
+- `proto-may-goto-live-20261015-07/failure.log.gz`: RuntimeError: control-build: /workspaces/repository/experiments/proto/archive/loops/may-goto-live-loops/control.cpp:27:2: error: return type 'std::pair<unsigned int, unsigned int>' must match previous return type 'int' when lambda expression has unspecified explicit return type
 - `proto-may-goto-live-20261015-07/control-build.log.gz`: 1 error generated.
-- `proto-may-goto-live-20261015-07/shape-build.log.gz`: /workspaces/repository/experiments/proto/may-goto-live-loops/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+- `proto-may-goto-live-20261015-07/shape-build.log.gz`: /workspaces/repository/experiments/proto/archive/loops/may-goto-live-loops/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
 - `proto-may-goto-live-20261015-07/failure.log.gz`: 1 error generated.
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

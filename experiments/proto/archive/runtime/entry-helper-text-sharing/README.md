@@ -2,7 +2,7 @@
 
 **Question:** Does a common ELF helper share executable text across
 separately loaded entry programs, or only within one loaded program?
-[Previous control](../../../loop-shared-body-reuse/README.md) measured reuse
+[Previous control](../../loops/loop-shared-body-reuse/README.md) measured reuse
 among several callers within one program.
 
 **Setup:** One ELF object defines one global noinline sixteen-step helper,

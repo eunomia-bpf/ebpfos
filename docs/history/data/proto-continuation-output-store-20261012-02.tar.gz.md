@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-continuation-output-store-20261012-02.ta
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/continuation-output-store/README.md](../../../experiments/proto/continuation-output-store/README.md):
+From [experiments/proto/archive/loops/continuation-output-store/README.md](../../../experiments/proto/archive/loops/continuation-output-store/README.md):
 
 > Analysis, measurements, execution,
 > native controls, store history, layout,

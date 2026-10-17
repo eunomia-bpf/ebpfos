@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-bpf-loop-four-remainder-placement-202610
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/bpf-loop-four-next-bounds/README.md](../../../experiments/proto/bpf-loop-four-next-bounds/README.md):
+From [experiments/proto/archive/loops/bpf-loop-four-next-bounds/README.md](../../../experiments/proto/archive/loops/bpf-loop-four-next-bounds/README.md):
 
 > **Data/raw:** `results/proto-bpf-loop-four-next-bounds-20261010/`; this analysis
 > and adjacent CSVs (together below 1 MB) cover one KVM run. Historical comparisons

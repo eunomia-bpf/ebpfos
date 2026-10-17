@@ -24,13 +24,13 @@ Maximum states per instruction are 4 for the two-branch static fixtures, 3 other
 
 Native inputs cross every selected branch with counts 0–63 and large raw counts covering the same low bits, and four seeds (0, 1, all ones and the mixing constant). Large raw selectors exercise masking as well. Each object matches `512 * branches` cases, with count/seed/selector fields preserved. This is bounded differential evidence, not a general equivalence proof.
 
-**What it teaches:** Source call locations do not determine stock verifier call sites. The compiler already made both source layouts converge, and the resulting static proof work stayed close to independently verified global work. This differs from [repeated-loop-calls](../../experiments/proto/repeated-loop-calls/README.md), where each input executes all calls and the emitted call sites remain distinct. This pure fixture does not show that effectful Linux calls can be merged or supply a product lowering/WK fix. The intended distinct-versus-shared comparison remains unmeasured. [Lesson](../lessons/px2-branch-call-merging.md).
+**What it teaches:** Source call locations do not determine stock verifier call sites. The compiler already made both source layouts converge, and the resulting static proof work stayed close to independently verified global work. This differs from [repeated-loop-calls](../../experiments/proto/archive/loops/repeated-loop-calls/README.md), where each input executes all calls and the emitted call sites remain distinct. This pure fixture does not show that effectful Linux calls can be merged or supply a product lowering/WK fix. The intended distinct-versus-shared comparison remains unmeasured. [Lesson](../lessons/px2-branch-call-merging.md).
 
 **Raw:** [results/proto-branch-loop-call-sites-20261010/](../../results/proto-branch-loop-call-sites-20261010) (~6.7 MiB, compressed): executed sources/runner, optimized IR, objects, symbols/disassembly, shape analysis, loader builds, KVM serial/archive, full verifier logs, native comparisons and summary. Canonical image/library read in place; no canonical IR/BTF/image copy or whole-image batch.
 
 ```sh
-python3 experiments/proto/branch-loop-call-sites/run.py --out results/proto-branch-loop-call-sites-rerun
-python3 experiments/proto/branch-loop-call-sites/analyze.py --out results/proto-branch-loop-call-sites-rerun
+python3 experiments/proto/archive/loops/branch-loop-call-sites/run.py --out results/proto-branch-loop-call-sites-rerun
+python3 experiments/proto/archive/loops/branch-loop-call-sites/analyze.py --out results/proto-branch-loop-call-sites-rerun
 ```
 
 Next: with branch-selected loop bounds instead of branch-selected seeds, does one shared static call still avoid repeated loop analysis?

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-strrchr-verified-steps-20261012-01.tar.g
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/strrchr-verified-steps/README.md](../../../experiments/proto/strrchr-verified-steps/README.md):
+From [experiments/proto/archive/loops/strrchr-verified-steps/README.md](../../../experiments/proto/archive/loops/strrchr-verified-steps/README.md):
 
 > **What it teaches.** A returning boundary must retain the cursor and earlier
 > candidate until the source finishes. The same generic cut carries both
@@ -18,8 +18,8 @@ From [experiments/proto/strrchr-verified-steps/README.md](../../../experiments/p
 > Compressed raw: `results/proto-strrchr-verified-steps-20261012-01/`.
 >
 > ```sh
-> python3 experiments/proto/strrchr-verified-steps/run.py --out results/<fresh-run>
-> python3 experiments/proto/strrchr-verified-steps/extract.py --raw results/<fresh-run>
+> python3 experiments/proto/archive/loops/strrchr-verified-steps/run.py --out results/<fresh-run>
+> python3 experiments/proto/archive/loops/strrchr-verified-steps/extract.py --raw results/<fresh-run>
 > ```
 
 Recorded command/input/tool observations:

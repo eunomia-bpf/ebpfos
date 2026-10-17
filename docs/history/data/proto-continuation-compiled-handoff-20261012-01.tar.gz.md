@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-continuation-compiled-handoff-20261012-0
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/continuation-compiled-handoff/README.md](../../../experiments/proto/continuation-compiled-handoff/README.md):
+From [experiments/proto/archive/loops/continuation-compiled-handoff/README.md](../../../experiments/proto/archive/loops/continuation-compiled-handoff/README.md):
 
 > Analysis, compiler measurements,
 > execution counts, separate-entry cases,

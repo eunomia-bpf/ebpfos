@@ -9,7 +9,7 @@ stock results to a distinction the compiler had removed.
 
 On 2026-10-10, [commit `ae309899`](https://github.com/eunomia-bpf/ebpfos/commit/ae3098994c16876eb4ed31072b24b816043e04a0)
 published the following paired controls and execution extracts.
-The [PX2 wide guard-form prototype](../../experiments/proto/bpf-loop-wide-guard-form/README.md)
+The [PX2 wide guard-form prototype](../../experiments/proto/archive/loops/bpf-loop-wide-guard-form/README.md)
 compares two ordinary C predicates at bounds 31/32/33. Both capture
 `unsigned long records = data.records & 255` once. The first returns
 zero separately for `records > bound` and `records == 0`; the second
@@ -99,11 +99,11 @@ The README analyzes raw `results/proto-bpf-loop-wide-guard-form-20261010/`,
 retaining 115 gzip files (4,157,402 bytes), including seven executed source
 snapshots, KVM output, complete stock logs, public code and generated work.
 Its 18 adjacent CSVs total 463,144 bytes.
-[code.csv](../../experiments/proto/bpf-loop-wide-guard-form/code.csv)
+[code.csv](../../experiments/proto/archive/loops/bpf-loop-wide-guard-form/code.csv)
 records complete paired entry/relocation equality;
-[admission.csv](../../experiments/proto/bpf-loop-wide-guard-form/admission.csv)
+[admission.csv](../../experiments/proto/archive/loops/bpf-loop-wide-guard-form/admission.csv)
 preserves all six verdicts and counters;
-[guard-code.csv](../../experiments/proto/bpf-loop-wide-guard-form/guard-code.csv)
+[guard-code.csv](../../experiments/proto/archive/loops/bpf-loop-wide-guard-form/guard-code.csv)
 preserves the emitted guards and available verifier state lines.
 The separate post-run inspection script has a matching raw snapshot.
 

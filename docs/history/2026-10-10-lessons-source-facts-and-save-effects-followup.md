@@ -68,7 +68,7 @@ reduces peak RSS 8,006,616→6,060,612 KiB with the complete named delta unchang
 Its one sequential host clock pair and 117 passing host tests supply no new
 KVM verdict, runtime speed or typical changed-rule rerun time.
 
-The [terminal heavy-batch analysis/28 CSVs](../../experiments/proto/bpf-private-continuation-heavy-batches/README.md)
+The [terminal heavy-batch analysis/28 CSVs](../../experiments/proto/archive/loops/bpf-private-continuation-heavy-batches/README.md)
 is already retained in the consolidated timing lesson: 13/24 BPF middle-half
 widths narrow, 11 widen and 12/24 median signs flip. It ends that timing series
 without selecting a universal argument order. The [core outlining record](data/proto-core-verifier-loop-cuts-20261010.md)

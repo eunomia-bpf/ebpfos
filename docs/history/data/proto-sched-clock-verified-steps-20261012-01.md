@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-sched-clock-verified-steps-20261012-01`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/sched-clock-verified-steps/README.md](../../../experiments/proto/sched-clock-verified-steps/README.md):
+From [experiments/proto/archive/loops/sched-clock-verified-steps/README.md](../../../experiments/proto/archive/loops/sched-clock-verified-steps/README.md):
 
 > See analysis, measurements,
 > comparisons, native controls,
@@ -24,8 +24,8 @@ Observed results (source statements, including failed attempts):
 - `proto-sched-clock-verified-steps-20261012-01/source-ir.log.gz`: !5530 = !DIDerivedType(tag: DW_TAG_member, name: "opt_failed", scope: !5517, file: !671, line: 1318, baseType: !232, size: 8, offset: 392)
 - `proto-sched-clock-verified-steps-20261012-01/shape-0.log.gz`: {"argv": ["/workspaces/repository/results/proto-sched-clock-verified-steps-20261012-01/work/shape", "/workspaces/repository/results/proto-sched-clock-verified-steps-20261012-01/work/combined.bc", "bpf", "0", "/workspaces/repository/results/proto-sched-clock-verified-steps-20261012-01/work/0.bc", "/workspaces/repository/results/proto-sched-clock-verified-steps-20261012-01/work/source-opcodes.o"], "rc": -6}
 - `proto-sched-clock-verified-steps-20261012-01/source-opcode-codegen.log.gz`: {"argv": ["llc-18", "-mtriple=x86_64-linux-gnu", "-filetype=obj", "/workspaces/repository/results/proto-sched-clock-verified-steps-20261012-01/work/source.bc", "-o", "/workspaces/repository/results/proto-sched-clock-verified-steps-20261012-01/work/source-opcodes.o"], "rc": 0}
-- `proto-sched-clock-verified-steps-20261012-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/sched-clock-verified-steps/run.py", line 29, in main
-- `proto-sched-clock-verified-steps-20261012-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/sched-clock-verified-steps/run.py", line 10, in command
+- `proto-sched-clock-verified-steps-20261012-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/sched-clock-verified-steps/run.py", line 29, in main
+- `proto-sched-clock-verified-steps-20261012-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/sched-clock-verified-steps/run.py", line 10, in command
 - `proto-sched-clock-verified-steps-20261012-01/failure.log.gz`: RuntimeError: shape-0: LLVM ERROR: Unresolved source global
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

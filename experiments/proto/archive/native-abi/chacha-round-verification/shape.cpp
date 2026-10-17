@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #define main unused_parser_main
-#include "../../../integer-parser-verified-steps/shape.cpp"
+#include "../../loops/integer-parser-verified-steps/shape.cpp"
 #undef main
 static void rotateDebug(Module &m,Function &f) {
  DIBuilder d(m);auto *file=d.createFile("chacha-round-verification", ".");d.createCompileUnit(dwarf::DW_LANG_C,file,"scalar rotate boundary",false,"",0);

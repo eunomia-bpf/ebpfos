@@ -22,7 +22,7 @@ units, objects and KVM logs; its adjacent CSV retains the exact failures.
 
 ## Root cause
 
-The October 12 [allocator-hint prototype](../../experiments/proto/percpu-hint-verified-steps/analysis.md)
+The October 12 [allocator-hint prototype](../../experiments/proto/archive/loops/percpu-hint-verified-steps/analysis.md)
 repeated the unsupported-operation trap before execution. Its first recipe
 ran the existing MC assembly pass but omitted the existing portable `cttz`
 pass. The selected root's two decoded TZCNT operations therefore reached

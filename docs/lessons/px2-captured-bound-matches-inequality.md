@@ -9,7 +9,7 @@ loop conditions determine what can be compared.
 
 On 2026-10-10, [3aa89aa4](https://github.com/eunomia-bpf/ebpfos/commit/3aa89aa4)
 published the same-run comparison and extracts.
-The [PX2 captured-bound prototype](../../experiments/proto/bpf-loop-captured-bound/README.md)
+The [PX2 captured-bound prototype](../../experiments/proto/archive/loops/bpf-loop-captured-bound/README.md)
 compared three ordinary C forms in one stock KVM run. Each captures
 `records = data.records & 255` and returns zero for an empty length before
 the loop. Two use a constant 256-iteration bound with `i >= records` or

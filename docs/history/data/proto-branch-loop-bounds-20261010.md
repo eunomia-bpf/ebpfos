@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-branch-loop-bounds-20261010`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/branch-loop-bounds/README.md](../../../experiments/proto/branch-loop-bounds/README.md):
+From [experiments/proto/archive/loops/branch-loop-bounds/README.md](../../../experiments/proto/archive/loops/branch-loop-bounds/README.md):
 
 > Compressed raw (~2.7 MiB):
 > executed sources/runner, optimized IR, exact objects/symbols/disassembly,

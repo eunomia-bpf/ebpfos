@@ -15,7 +15,7 @@ This analysis cites `results/proto-bitmap-loop-step-20261011/`.
 completed WK `wk-20261011T002309Z`. Its cache key is
 `22ceb5255ed2e714b4e65396baf6dcb948e167ce72dc3df088ba938a1f9964aa`.
 The saved lowered body has 92 BPF slots and reached the stock instruction-work
-limit in WK and the [popcount-boundary prototype](../bitmap-popcount-boundary/README.md).
+limit in WK and the [popcount-boundary prototype](../archive/loops/bitmap-popcount-boundary/README.md).
 The earlier prototype outlined arithmetic but retained the loop. This question
 instead cuts its backedge into a pending return. It is not another measurement
 of the earlier helper or a timing study.

@@ -16,7 +16,7 @@ Observed results (source statements, including failed attempts):
 - `proto-inode-query-20261014-02/selection.json.gz`: per_function.failure_cause=loop_bound: infinite loop detected at insn #
 - `proto-inode-query-20261014-02/control-build.log.gz`: {"argv": ["clang++-18", "-O2", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-static", "-I", "/workspaces/repository/kernel/tools/lib", "-I", "/workspaces/repository/kernel/tools/include", "/workspaces/repository/results/proto-inode-query-20261014-02/work/sources/inode-query-verified-steps/control.cpp", "/workspaces/repository/results/proto-inode-query-20261014-02/work/native.o", "/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a", "-lelf", "-lz", "-lzstd", "-o", "/workspaces/repository/results/proto-inode-query-20261014-02/work/control"], "rc": 1}
 - `proto-inode-query-20261014-02/ir-16.log.gz`: switch i64 %1, label %invalid.phase [
-- `proto-inode-query-20261014-02/failure.log.gz`: File "/workspaces/repository/experiments/proto/inode-query-verified-steps/run.py", line 10, in command
+- `proto-inode-query-20261014-02/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/inode-query-verified-steps/run.py", line 10, in command
 - `proto-inode-query-20261014-02/failure.log.gz`: RuntimeError: control-build: /usr/bin/ld: /tmp/control-b6bffa.o: in function `main':
 - `proto-inode-query-20261014-02/failure.log.gz`: clang++-18: error: linker command failed with exit code 1 (use -v to see invocation)
 

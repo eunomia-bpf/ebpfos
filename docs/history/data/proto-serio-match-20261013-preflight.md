@@ -4,11 +4,11 @@ Recorded 2026-10-10 from `results/proto-serio-match-20261013-preflight`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/serio-match-verified-steps/README.md](../../../experiments/proto/serio-match-verified-steps/README.md):
+From [experiments/proto/archive/loops/serio-match-verified-steps/README.md](../../../experiments/proto/archive/loops/serio-match-verified-steps/README.md):
 
 > ```sh
-> python3 experiments/proto/serio-match-verified-steps/run.py --out results/<fresh-run> --source results/proto-serio-match-20261013-preflight/leaf.bc.gz
-> python3 experiments/proto/serio-match-verified-steps/extract.py --raw results/<fresh-run>
+> python3 experiments/proto/archive/loops/serio-match-verified-steps/run.py --out results/<fresh-run> --source results/proto-serio-match-20261013-preflight/leaf.bc.gz
+> python3 experiments/proto/archive/loops/serio-match-verified-steps/extract.py --raw results/<fresh-run>
 > ```
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.

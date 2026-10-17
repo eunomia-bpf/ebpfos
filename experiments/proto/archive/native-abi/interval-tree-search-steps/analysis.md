@@ -5,8 +5,8 @@ One native KVM run compares 3,456 complete interval enumerations, with zero
 unexpected failures. The five adjacent CSVs total 228,131 bytes. There are
 zero BPF loads, zero BPF executions and no whole-image batch.
 
-The frozen [CORE failure table](../../../core-verifier-loop-cuts/wk-core-failures.csv)
-and [source shapes](../../../core-verifier-loop-cuts/source-shapes.csv) identify
+The frozen [CORE failure table](../../loops/core-verifier-loop-cuts/wk-core-failures.csv)
+and [source shapes](../../loops/core-verifier-loop-cuts/source-shapes.csv) identify
 `vma_interval_tree_iter_first/next` and `anon_vma_interval_tree_iter_first/next`
 as interval-tree walks; next has three natural IR loops and first has one,
 with no reported constant maximum. That prior WK evidence motivates this

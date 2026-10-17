@@ -8,11 +8,11 @@ smaller text does not by itself establish fewer states or faster execution.
 
 Evidence owner: the 2026-10-10 [d99e601f](https://github.com/eunomia-bpf/ebpfos/commit/d99e601f) control below. This lesson reviews the recorded result rather than executing it.
 
-The 2026-10-10 [prototype and analysis](../../experiments/proto/loop-shared-body-reuse/README.md),
-[eight-program results](../../experiments/proto/loop-shared-body-reuse/results.csv),
-[paired savings](../../experiments/proto/loop-shared-body-reuse/savings.csv),
-[64 checked batches](../../experiments/proto/loop-shared-body-reuse/checks.csv)
-and [42 loaded functions](../../experiments/proto/loop-shared-body-reuse/functions.csv)
+The 2026-10-10 [prototype and analysis](../../experiments/proto/archive/loops/loop-shared-body-reuse/README.md),
+[eight-program results](../../experiments/proto/archive/loops/loop-shared-body-reuse/results.csv),
+[paired savings](../../experiments/proto/archive/loops/loop-shared-body-reuse/savings.csv),
+[64 checked batches](../../experiments/proto/archive/loops/loop-shared-body-reuse/checks.csv)
+and [42 loaded functions](../../experiments/proto/archive/loops/loop-shared-body-reuse/functions.csv)
 record unchanged stock Linux 7.1.8 #10 in one-vCPU/4-GiB KVM, with
 Clang/LLVM 18.1.3 O2 native x86/BPF v3. Raw:
 `results/proto-loop-shared-body-reuse-20261010/`.
@@ -48,7 +48,7 @@ The measured coefficients belong to this compiler/target and body.
 
 The shared form also adds calls and machine frames when groups execute,
 even though all emitted BPF stack sizes are zero. Prior single-caller
-[timing controls](../../experiments/proto/loop-volatile-inline-remainders/README.md)
+[timing controls](../../experiments/proto/archive/loops/loop-volatile-inline-remainders/README.md)
 showed placement-dependent costs; they cannot price this untimed guest.
 Resource-carrying boundaries, source faults and concurrent effects need
 separate faithful treatment. Aggregate matching outputs do not establish

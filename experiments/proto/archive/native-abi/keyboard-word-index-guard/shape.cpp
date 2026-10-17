@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #define main unused_parser_main
-#include "../../../integer-parser-verified-steps/shape.cpp"
+#include "../../loops/integer-parser-verified-steps/shape.cpp"
 #undef main
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/Transforms/Utils/PromoteMemToReg.h"

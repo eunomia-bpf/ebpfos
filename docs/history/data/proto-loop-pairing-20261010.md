@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-loop-pairing-20261010`. Run date 2026-10
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/loop-pairing/README.md](../../../experiments/proto/loop-pairing/README.md):
+From [experiments/proto/archive/loops/loop-pairing/README.md](../../../experiments/proto/archive/loops/loop-pairing/README.md):
 
 > **Data:** results.csv contains the eight measured verdicts,
 > counts, state statistics, JIT sizes, coverage and IR constants (under 1 MB).

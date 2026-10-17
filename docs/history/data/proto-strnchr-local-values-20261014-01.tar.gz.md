@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-strnchr-local-values-20261014-01.tar.gz`
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/strnchr-local-spill-values/analysis.md](../../../experiments/proto/strnchr-local-spill-values/analysis.md):
+From [experiments/proto/archive/loops/strnchr-local-spill-values/analysis.md](../../../experiments/proto/archive/loops/strnchr-local-spill-values/analysis.md):
 
 > `results/proto-strnchr-local-values-20261014-01/` contains the completed
 > separate native/BPF four-vCPU KVM boots, actual verifier logs, byte histories

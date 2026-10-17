@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-zone-compiled-steps-20261011.tar.gz`. Ru
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/zone-compiled-steps/README.md](../../../experiments/proto/zone-compiled-steps/README.md):
+From [experiments/proto/archive/loops/zone-compiled-steps/README.md](../../../experiments/proto/archive/loops/zone-compiled-steps/README.md):
 
 > Analysis and 19 adjacent CSVs cite
 > `results/proto-zone-compiled-steps-20261011/`, including failed loads and both
@@ -22,7 +22,7 @@ Observed results (source statements, including failed attempts):
 - `proto-zone-compiled-steps-20261011/extract-initial.log.gz`: TypeError: dict() got multiple values for keyword argument 'stage'
 - `proto-zone-compiled-steps-20261011/attempt-2/input-ir.log.gz`: !1418 = !DIDerivedType(tag: DW_TAG_member, name: "memory_failure", scope: !1180, file: !1123, line: 100, baseType: !1419, size: 64, offset: 128)
 - `proto-zone-compiled-steps-20261011/commit.log.gz`: [main f818197ad] proto: compile zone watermark loops into verified steps
-- `proto-zone-compiled-steps-20261011/commit.log.gz`: create mode 100644 experiments/proto/zone-compiled-steps/summary.csv
+- `proto-zone-compiled-steps-20261011/commit.log.gz`: create mode 100644 experiments/proto/archive/loops/zone-compiled-steps/summary.csv
 - `proto-zone-compiled-steps-20261011/extract-initial.log.gz`: admissions.append(dict(stage=stage,object=i,quantum=[0,1,4,16][i],log_level=4 if i==0 else 2,**record,processed=processed,max_states_per_insn=maximum,total_states=total,peak_states=peak,mark_read=mark,verdict=verdict,message=message,raw=(p/f'loads/{i}.verifier.gz').as_posix()))
 - `proto-zone-compiled-steps-20261011/attempt-1/native/0.csv.gz`: numeric.calls.count=45864
 - `proto-zone-compiled-steps-20261011/attempt-1/original-serial.log.gz`: PROTO_RESULTS_BEGIN
@@ -46,10 +46,10 @@ Table format revision: 2.
 
 Extraction limitations (current raw availability is recorded in the inventory):
 
-- proto-zone-compiled-steps-20261011/publication-files.json.gz: scalar experiments/proto/zone-compiled-steps/samples-1.csv too large for a key-data record
-- proto-zone-compiled-steps-20261011/publication-files.json.gz: scalar experiments/proto/zone-compiled-steps/samples-4.csv too large for a key-data record
-- proto-zone-compiled-steps-20261011/publication-files.json.gz: scalar experiments/proto/zone-compiled-steps/matrix.csv too large for a key-data record
-- proto-zone-compiled-steps-20261011/publication-files.json.gz: scalar experiments/proto/zone-compiled-steps/samples-16.csv too large for a key-data record
+- proto-zone-compiled-steps-20261011/publication-files.json.gz: scalar experiments/proto/archive/loops/zone-compiled-steps/samples-1.csv too large for a key-data record
+- proto-zone-compiled-steps-20261011/publication-files.json.gz: scalar experiments/proto/archive/loops/zone-compiled-steps/samples-4.csv too large for a key-data record
+- proto-zone-compiled-steps-20261011/publication-files.json.gz: scalar experiments/proto/archive/loops/zone-compiled-steps/matrix.csv too large for a key-data record
+- proto-zone-compiled-steps-20261011/publication-files.json.gz: scalar experiments/proto/archive/loops/zone-compiled-steps/samples-16.csv too large for a key-data record
 - proto-zone-compiled-steps-20261011/publication-files.json.gz: scalar docs/lessons/loaded-pointer-is-scalar.md too large for a key-data record
 - proto-zone-compiled-steps-20261011/attempt-2/2-btf.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
 - proto-zone-compiled-steps-20261011/attempt-2/0-btf.csv.gz: no unambiguous named header; cells retained by position, column meanings need review

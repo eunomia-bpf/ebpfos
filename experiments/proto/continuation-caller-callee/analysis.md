@@ -10,8 +10,8 @@ launched before its `native_call` observer was connected: linking fails and
 no guest runs. The next two attempts build and run both guests successfully.
 The inherited unused-main warning and nonfatal libbpf token diagnostic remain raw.
 
-This follows the [changing-ceiling question](../continuation-changing-ceiling/README.md).
-The earlier [option matcher](../option-match-verified-steps/README.md) inlined
+This follows the [changing-ceiling question](../archive/loops/continuation-changing-ceiling/README.md).
+The earlier [option matcher](../archive/loops/option-match-verified-steps/README.md) inlined
 both real helpers. The active-helper replacement tests did not lower suspended
 Linux calls into separate steps. Historical selection remains
 `parse_option_str`, WK rank 19 with 12,263 recorded compiled callers in

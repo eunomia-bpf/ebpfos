@@ -8,9 +8,9 @@ The [admission CSV](proto-bpf-loop-four-eleventh-group-20261010.admission.csv) s
 
 All admitted BPF variants and separately compiled native variants agree with the independent oracle on the saved inputs, command patterns and final sum/observation fields; input, length and command preservation checks pass. The rejected static BPF variant never executes. Above-bound guards are present but their returns were not executed. No timing was requested. Current assessment: this brackets a boundary for the named bounded fixture and compiler/verifier combination, not a Linux source limit, generic lowering, WK gain or proof of every intermediate effect. The [published boundary lesson](../../lessons/px2-static-dispatch-hits-work-limit-at-eleventh-group.md) keeps this scope explicit.
 
-Published related evidence: [README.md](../../../experiments/proto/bpf-loop-four-eleventh-group/README.md).
+Published related evidence: [README.md](../../../experiments/proto/archive/loops/bpf-loop-four-eleventh-group/README.md).
 
-Published related evidence: [execution.csv](../../../experiments/proto/bpf-loop-four-eleventh-group/execution.csv).
+Published related evidence: [execution.csv](../../../experiments/proto/archive/loops/bpf-loop-four-eleventh-group/execution.csv).
 
 Earlier observation extracts: [proto-bpf-loop-four-eleventh-group-20261010.001.csv](proto-bpf-loop-four-eleventh-group-20261010.001.csv).
 

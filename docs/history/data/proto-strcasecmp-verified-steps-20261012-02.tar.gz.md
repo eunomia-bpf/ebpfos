@@ -4,11 +4,11 @@ Recorded 2026-10-10 from `results/proto-strcasecmp-verified-steps-20261012-02.ta
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/strcasecmp-verified-steps/README.md](../../../experiments/proto/strcasecmp-verified-steps/README.md):
+From [experiments/proto/archive/loops/strcasecmp-verified-steps/README.md](../../../experiments/proto/archive/loops/strcasecmp-verified-steps/README.md):
 
 > ```sh
-> python3 experiments/proto/strcasecmp-verified-steps/run.py --out results/<fresh-run>
-> python3 experiments/proto/strcasecmp-verified-steps/extract.py \
+> python3 experiments/proto/archive/loops/strcasecmp-verified-steps/run.py --out results/<fresh-run>
+> python3 experiments/proto/archive/loops/strcasecmp-verified-steps/extract.py \
 >   --raw results/proto-strcasecmp-verified-steps-20261012-02 \
 >   --missing-input results/proto-strcasecmp-verified-steps-20261012-01
 > ```

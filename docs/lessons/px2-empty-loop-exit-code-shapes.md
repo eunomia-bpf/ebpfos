@@ -11,7 +11,7 @@ not an unrestricted rewrite of Linux loops.
 
 On 2026-10-10, [761a4b9b](https://github.com/eunomia-bpf/ebpfos/commit/761a4b9b)
 published the experiment and its extracts.
-The [PX2 empty-loop prototype](../../experiments/proto/bpf-loop-empty-exit/README.md)
+The [PX2 empty-loop prototype](../../experiments/proto/archive/loops/bpf-loop-empty-exit/README.md)
 compared a constant-bounded 256-iteration loop with `if (i >= records) break`
 against the same loop with `if (i == records) break`. Each captures
 `records = data.records & 255`, so lengths range from zero through 255.

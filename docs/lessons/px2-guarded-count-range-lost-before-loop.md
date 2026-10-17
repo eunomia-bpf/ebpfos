@@ -7,7 +7,7 @@ than the intended count threshold.
 
 ## What happened
 
-The October 12 [scheduler-clock prototype](../../experiments/proto/sched-clock-verified-steps/analysis.md)
+The October 12 [scheduler-clock prototype](../../experiments/proto/archive/loops/sched-clock-verified-steps/analysis.md)
 repeats the checked-operand loss in its diagnostic field reader. Clang combines
 `offset < 64` and four-byte alignment into a test of `offset & ~60`.
 The stock state narrows that temporary to zero while leaving the register
@@ -17,7 +17,7 @@ with unbounded min value is not allowed`. Bounding the reader's local
 eight-word index explicitly repairs the private-array proof while retaining
 the invalid-offset checks; it changes no Linux loop count or field selection.
 The unchanged native object/controller are reused. Final 3,304 native-recorded
-comparisons preserve all reads and results. [Attempts CSV](../../experiments/proto/sched-clock-verified-steps/attempts.csv)
+comparisons preserve all reads and results. [Attempts CSV](../../experiments/proto/archive/loops/sched-clock-verified-steps/attempts.csv)
 and raw `results/proto-sched-clock-verified-steps-20261012-03/`, `-04/`
 retain the failure and repair. This supplies no typed kernel GS authority.
 
@@ -32,7 +32,7 @@ completed native evidence is reused after checking the unchanged native
 object, controller and image. Raw `results/proto-hrtimer-active-jit-20261013-01/`
 and `-02/` retain both attempts. This establishes no live timer memory contract.
 
-The same day's [standalone last-bit scan](../../experiments/proto/bitmap-last-verified-steps/analysis.md)
+The same day's [standalone last-bit scan](../../experiments/proto/archive/loops/bitmap-last-verified-steps/analysis.md)
 rejects its first returning load at 800 processed instructions in the private
 reader. Clang checks a byte displacement but constructs the map address from
 its separately shifted word index, whose range remains broad. An empty
@@ -46,7 +46,7 @@ and repair. This is fixture proof correspondence, not a bitmap authority rule.
 On 2026-10-10, [6b1baea1](https://github.com/eunomia-bpf/ebpfos/commit/6b1baea1)
 published the six KVM load verdicts, separate native checks and guard states.
 
-The [PX2 contiguous count-bound prototype](../../experiments/proto/bpf-loop-contiguous-count-bound/README.md)
+The [PX2 contiguous count-bound prototype](../../experiments/proto/archive/loops/bpf-loop-contiguous-count-bound/README.md)
 asks whether adjacent source bounds 31 through 36 admit for a branching
 circular walk. Each C entry captures an unsigned count with `& 255`,
 returns zero if it exceeds its bound, then performs exactly that many
@@ -79,7 +79,7 @@ variant admitted or executed as BPF; no public loaded/JIT sizes exist.
 
 ## Root cause
 
-The [RTC formatting prototype/CSVs](../../experiments/proto/rtc-format-verified-steps/analysis.md)
+The [RTC formatting prototype/CSVs](../../experiments/proto/archive/loops/rtc-format-verified-steps/analysis.md)
 repeats this in byte and zero-initialization accessors. `-03/` guards the
 relative displacement but adds an unbounded original address to the map;
 `-04/` moves byte accesses into private helpers, whose own checks disappear
@@ -105,7 +105,7 @@ visits. The evidence shows missing range correspondence between the
 checked temporary and the loop operand; it does not establish a complete
 account of state pruning or a verifier soundness defect.
 
-The [preceding mask experiment](../../experiments/proto/bpf-loop-branch-count-range/README.md)
+The [preceding mask experiment](../../experiments/proto/archive/loops/bpf-loop-branch-count-range/README.md)
 admitted its 0–31 variant at 976,418 processed instructions. Its count
 mask directly establishes the range of the loop operand. That result
 cannot be transferred to a guarded 31-visit source merely because the
@@ -128,17 +128,17 @@ The README analyzes raw `results/proto-bpf-loop-contiguous-count-bound-20261010/
 retaining 80 gzip files (4,488,941 bytes), including complete rejection logs,
 seven executed source snapshots, KVM output and generated work archive.
 The adjacent 19 CSVs total 383,935 bytes.
-[admission.csv](../../experiments/proto/bpf-loop-contiguous-count-bound/admission.csv)
+[admission.csv](../../experiments/proto/archive/loops/bpf-loop-contiguous-count-bound/admission.csv)
 preserves verdicts, stopped counters and rejection tails;
-[guard-ranges.csv](../../experiments/proto/bpf-loop-contiguous-count-bound/guard-ranges.csv)
+[guard-ranges.csv](../../experiments/proto/archive/loops/bpf-loop-contiguous-count-bound/guard-ranges.csv)
 preserves the actual guard, mask and loop state lines;
-[bound-bytes.csv](../../experiments/proto/bpf-loop-contiguous-count-bound/bound-bytes.csv)
+[bound-bytes.csv](../../experiments/proto/archive/loops/bpf-loop-contiguous-count-bound/bound-bytes.csv)
 records the byte comparison. The separate post-run inspection script has
 its own matching raw snapshot and supplies no execution claim.
 
 ## Options and trade-offs
 
-The October 12 [allocator-hint prototype](../../experiments/proto/percpu-hint-verified-steps/analysis.md)
+The October 12 [allocator-hint prototype](../../experiments/proto/archive/loops/percpu-hint-verified-steps/analysis.md)
 reproduces missing range correspondence at a diagnostic store rather than
 a loop. In the third attempt, the cut function and reader verify independently,
 but the writer checks `address - base - 20` in R4 and adds
@@ -159,7 +159,7 @@ This changes the private observation adapter, not a product memory contract.
 - Preserve correspondence between the checked count and the actual loop
   operand. This is a possible generic compiler direction, requiring width,
   value-flow, ordering and full-closure tests. A narrow/wide control is proposed
-  in [the analysis](../../experiments/proto/bpf-loop-contiguous-count-bound/README.md),
+  in [the analysis](../../experiments/proto/archive/loops/bpf-loop-contiguous-count-bound/README.md),
   not an implemented repair or measured performance improvement.
 - Replace the guard with a smaller mask. The earlier fixture admitted mask 31,
   but masking changes out-of-range behavior and valid work. It cannot be
@@ -170,8 +170,8 @@ This changes the private observation adapter, not a product memory contract.
 
 ## Decision and rule location
 
-The [prototype analysis](../../experiments/proto/bpf-loop-contiguous-count-bound/README.md)
-and its [guard-state CSV](../../experiments/proto/bpf-loop-contiguous-count-bound/guard-ranges.csv)
+The [prototype analysis](../../experiments/proto/archive/loops/bpf-loop-contiguous-count-bound/README.md)
+and its [guard-state CSV](../../experiments/proto/archive/loops/bpf-loop-contiguous-count-bound/guard-ranges.csv)
 own the observed loss of correspondence. [Design P3/P4/P6](../design.md) owns
 faithful compiler proof shapes with unchanged stock checking. No count threshold,
 product lowering, BPF execution, timing or WK gain follows from this run.
@@ -193,7 +193,7 @@ budget-stopped.
 
 ## UTF16 output-writer recurrence, 2026-10-13
 
-The [UTF16 conversion prototype](../../experiments/proto/utf16-conversion-verified-steps/analysis.md)
+The [UTF16 conversion prototype](../../experiments/proto/archive/loops/utf16-conversion-verified-steps/analysis.md)
 repeats the checked-operand loss in its private byte writer. Attempt `-02/`
 rejects after 751 processed instructions: the guard narrows the offset relative
 to the output start while the map addition uses an offset relative to the input
@@ -204,7 +204,7 @@ actual store index, with all original extent/width checks retained. After the
 separate function-info repair, `-05/` admits the unchanged four-cut source forms
 and matches 3,952 separate-native KVM comparisons, 255,416 reads and 122,008 byte
 writes. Raw `results/proto-utf16-conversion-20261013-02/` through `-05/` and the
-[attempts CSV](../../experiments/proto/utf16-conversion-verified-steps/attempts.csv)
+[attempts CSV](../../experiments/proto/archive/loops/utf16-conversion-verified-steps/attempts.csv)
 retain both writer refusals and the final result. This changes only private
 fixture proof correspondence, not Linux conversion, saved-state encoding or
 live buffer authority.

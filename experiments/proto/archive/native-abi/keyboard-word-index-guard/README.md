@@ -3,7 +3,7 @@
 ## Question
 
 Does replacing a scaled loop guard by an equivalent word-index guard reduce
-proof work in `do_compute_shiftstate`? The [preceding prototype](../../../keyboard-selective-loop-cut/README.md)
+proof work in `do_compute_shiftstate`? The [preceding prototype](../../loops/keyboard-selective-loop-cut/README.md)
 keeps the finite bitmap loop and cuts only the selected-key loop. Its word
 loop verifies, but costs more proof work than cutting both loops. This new
 question changes one comparison, not the cut choice or amount of source work.

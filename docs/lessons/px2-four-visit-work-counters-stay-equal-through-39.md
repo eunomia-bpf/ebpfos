@@ -8,7 +8,7 @@ measured verification work within the same maximum number of full groups.
 On 2026-10-10, [86b963de](https://github.com/eunomia-bpf/ebpfos/commit/86b963de2bf4614c487835fe6a65b948ae3ff752)
 published these next-bound controls.
 
-The [next-bounds prototype](../../experiments/proto/bpf-loop-four-next-bounds/README.md)
+The [next-bounds prototype](../../experiments/proto/archive/loops/bpf-loop-four-next-bounds/README.md)
 changes only guards to 37/38/39 for first/last remainder placement in four-visit
 pointer walks. The fixture body and compiler flags remain unchanged. Clang
 18.1.3/LLVM 18 compiles BPF v3 with `-fno-strict-overflow`; separate native builds
@@ -18,7 +18,7 @@ JIT and budgets unchanged.
 Last placement admits all three: 918,727 processed instructions, total states
 34,150, peak 1,481, maximum per instruction 50, mark_read 0. First placement
 rejects all three at 1,000,001 against limit 1,000,000, total 29,088, peak 1,208,
-maximum 53. [The 36–39 series](../../experiments/proto/bpf-loop-four-next-bounds/bound-series.csv)
+maximum 53. [The 36–39 series](../../experiments/proto/archive/loops/bpf-loop-four-next-bounds/bound-series.csv)
 retains current and preceding key data: each form's counters stay identical
 through those bounds. Failed counters cover stopped prefixes, not complete proofs.
 
@@ -34,7 +34,7 @@ data; compressed complete compiler/guest output and stock logs remain.
 ## Root cause
 
 Bounds 36–39 permit at most nine full groups; the remainder at each maximum count changes
-from zero through three. [Saved first-form states](../../experiments/proto/bpf-loop-four-next-bounds/loop-code.csv)
+from zero through three. [Saved first-form states](../../experiments/proto/archive/loops/bpf-loop-four-next-bounds/loop-code.csv)
 retain distinct guard bounds 37/38/39 but identical first quotient range 1–9,
 decrement 0–8 and continuation 1–8. That source arithmetic and those selected
 states are consistent with the measured equal-counter range. They do not isolate
@@ -54,7 +54,7 @@ Extrapolating from code size or bound 36 would save experiment effort while
 leaving the actual stock verdict unknown. Keeping unchanged limits and source
 effect order fits [Design Compilation/Verification](../design.md); the result
 does not justify imposing a smaller bound on Linux or a generic grouping rule.
-[Measured scope](../../experiments/proto/bpf-loop-four-next-bounds/README.md).
+[Measured scope](../../experiments/proto/archive/loops/bpf-loop-four-next-bounds/README.md).
 
 Admitted last entries retain 922 loaded slots and JIT 5,036 total/1,492 entry
 bytes. First entries have no loaded/JIT sizes because admission fails. Additional

@@ -16,7 +16,7 @@ Observed results (source statements, including failed attempts):
 - `proto-serio-match-20261013-02/selection.json.gz`: per_function.failure_cause=loop_bound: infinite loop detected at insn #
 - `proto-serio-match-20261013-02/control-build.log.gz`: {"argv": ["clang++-18", "-O2", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-static", "-I", "/workspaces/repository/kernel/tools/lib", "-I", "/workspaces/repository/kernel/tools/include", "/workspaces/repository/results/proto-serio-match-20261013-02/work/sources/serio-match-verified-steps/control.cpp", "/workspaces/repository/results/proto-serio-match-20261013-02/work/native.o", "/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a", "-lelf", "-lz", "-lzstd", "-o", "/workspaces/repository/results/proto-serio-match-20261013-02/work/control"], "rc": 1}
 - `proto-serio-match-20261013-02/control-build.log.gz`: 1 error generated.
-- `proto-serio-match-20261013-02/failure.log.gz`: File "/workspaces/repository/experiments/proto/serio-match-verified-steps/run.py", line 10, in command
+- `proto-serio-match-20261013-02/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/serio-match-verified-steps/run.py", line 10, in command
 - `proto-serio-match-20261013-02/failure.log.gz`: RuntimeError: control-build: /workspaces/repository/results/proto-serio-match-20261013-02/work/sources/serio-match-verified-steps/control.cpp:30:13: error: unused function 'put' [-Werror,-Wunused-function]
 - `proto-serio-match-20261013-02/failure.log.gz`: 1 error generated.
 

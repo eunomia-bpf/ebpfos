@@ -4,11 +4,11 @@ Recorded 2026-10-10 from `results/proto-continuation-local-output-relocation-202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/continuation-local-output-relocation/README.md](../../../experiments/proto/continuation-local-output-relocation/README.md):
+From [experiments/proto/archive/loops/continuation-local-output-relocation/README.md](../../../experiments/proto/archive/loops/continuation-local-output-relocation/README.md):
 
 > ```sh
-> python3 experiments/proto/continuation-local-output-relocation/run.py --out results/proto-local-move-repeat
-> python3 experiments/proto/continuation-local-output-relocation/extract.py --raw results/proto-local-move-repeat --failed results/proto-continuation-local-output-relocation-20261012-01
+> python3 experiments/proto/archive/loops/continuation-local-output-relocation/run.py --out results/proto-local-move-repeat
+> python3 experiments/proto/archive/loops/continuation-local-output-relocation/extract.py --raw results/proto-local-move-repeat --failed results/proto-continuation-local-output-relocation-20261012-01
 > ```
 
 Recorded command/input/tool observations:

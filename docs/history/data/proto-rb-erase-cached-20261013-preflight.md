@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-rb-erase-cached-20261013-preflight`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/rb-erase-cached-verified-steps/README.md](../../../experiments/proto/rb-erase-cached-verified-steps/README.md):
+From [experiments/proto/archive/loops/rb-erase-cached-verified-steps/README.md](../../../experiments/proto/archive/loops/rb-erase-cached-verified-steps/README.md):
 
 > Short analysis, attempts, native results.
 > Compressed raw: `results/proto-rb-erase-cached-20261013-preflight/`, `-01/`,

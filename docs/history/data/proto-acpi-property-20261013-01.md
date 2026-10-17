@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-acpi-property-20261013-01`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/acpi-property-verified-steps/analysis.md](../../../experiments/proto/acpi-property-verified-steps/analysis.md):
+From [experiments/proto/archive/loops/acpi-property-verified-steps/analysis.md](../../../experiments/proto/archive/loops/acpi-property-verified-steps/analysis.md):
 
 > `results/proto-acpi-property-20261013-01/` fails before KVM because the initial
 > C++ layout check incorrectly expects 56 bytes for `acpi_device_data`. The source
@@ -24,8 +24,8 @@ Observed results (source statements, including failed attempts):
 - `proto-acpi-property-20261013-01/selection.json.gz`: per_function.own_body_verdict=rejected
 - `proto-acpi-property-20261013-01/shape-build.log.gz`: {"argv": ["clang++-18", "-O2", "-I/usr/lib/llvm-18/include", "-std=c++17", "-fno-exceptions", "-funwind-tables", "-D_GNU_SOURCE", "-D__STDC_CONSTANT_MACROS", "-D__STDC_FORMAT_MACROS", "-D__STDC_LIMIT_MACROS", "-L/usr/lib/llvm-18/lib", "-lLLVM-18", "-std=c++17", "/workspaces/repository/results/proto-acpi-property-20261013-01/work/sources/acpi-property-verified-steps/shape.cpp", "-o", "/workspaces/repository/results/proto-acpi-property-20261013-01/work/shape"], "rc": 0}
 - `proto-acpi-property-20261013-01/shape-build.log.gz`: In file included from /workspaces/repository/results/proto-acpi-property-20261013-01/work/sources/acpi-property-verified-steps/shape.cpp:3:
-- `proto-acpi-property-20261013-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/acpi-property-verified-steps/run.py", line 35, in main
-- `proto-acpi-property-20261013-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/acpi-property-verified-steps/run.py", line 10, in command
+- `proto-acpi-property-20261013-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/acpi-property-verified-steps/run.py", line 35, in main
+- `proto-acpi-property-20261013-01/failure.log.gz`: File "/workspaces/repository/experiments/proto/archive/loops/acpi-property-verified-steps/run.py", line 10, in command
 - `proto-acpi-property-20261013-01/failure.log.gz`: RuntimeError: source-layout-reduction: LLVM ERROR: Missing complete fixture layout
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

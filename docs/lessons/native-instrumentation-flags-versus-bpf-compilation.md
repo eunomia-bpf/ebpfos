@@ -4,7 +4,7 @@ A saved native Kbuild command contains both the source's compilation environment
 
 ## What happened
 
-The [October 12 skipped-interval prototype/CSVs](../../experiments/proto/percpu-zero-area-verified-steps/analysis.md)
+The [October 12 skipped-interval prototype/CSVs](../../experiments/proto/archive/loops/percpu-zero-area-verified-steps/analysis.md)
 omitted the kernel's `-fms-extensions` from a focused Clang source compile.
 Four header errors report missing anonymous structure members and a failed
 layout assertion. Restoring the language flag compiles unchanged Linux source;

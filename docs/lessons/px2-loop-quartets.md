@@ -5,8 +5,8 @@ Grouping pure recurrence steps can reduce processed verifier work while increasi
 ## What happened
 
 On 2026-10-10 [137cc1bf](https://github.com/eunomia-bpf/ebpfos/commit/137cc1bf) published the
-[Prototype and analysis](../../experiments/proto/loop-quartets/README.md),
-[eight-row CSV](../../experiments/proto/loop-quartets/results.csv), raw
+[Prototype and analysis](../../experiments/proto/archive/loops/loop-quartets/README.md),
+[eight-row CSV](../../experiments/proto/archive/loops/loop-quartets/results.csv), raw
 `results/proto-loop-quartets-20261010/`. LLVM 18.1.3/O2/BPF v3,
 unchanged stock Linux 7.1.8 #10 in one-vCPU/4-GiB KVM.
 

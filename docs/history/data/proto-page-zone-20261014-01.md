@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-page-zone-20261014-01`. Run date 2026-10
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/page-zone-verified-steps/README.md](../../../experiments/proto/page-zone-verified-steps/README.md):
+From [experiments/proto/archive/loops/page-zone-verified-steps/README.md](../../../experiments/proto/archive/loops/page-zone-verified-steps/README.md):
 
 > Compressed raw: `results/proto-page-zone-20261014-preflight/` and `results/proto-page-zone-20261014-01/`, described in analysis and attempts.csv. The first incomplete host extraction is retained without assigning a cause or an execution result. LLVM 18.1.3 and the existing diagnostic kernel image are recorded separately from WK's image. Canonical IR/BTF/images are reused in place; no whole-image batch runs.
 

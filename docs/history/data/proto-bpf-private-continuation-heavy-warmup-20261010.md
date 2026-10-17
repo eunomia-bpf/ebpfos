@@ -8,7 +8,7 @@ Identical shuffled inputs walk 255 records with 112 recurrence iterations per re
 
 [Function comparisons](proto-bpf-private-continuation-heavy-warmup-20261010.functions.csv) distinguish identical recurrence functions from changed dispatch/placement across instances. [Group changes](proto-bpf-private-continuation-heavy-warmup-20261010.paired-group-order-change.csv) span zero without proving independence. [Native gaps](proto-bpf-private-continuation-heavy-warmup-20261010.native-gap.csv) include separate entry/filter/map/state/syscall/controller paths and establish no isolated call cost or whole-kernel ratio.
 
-Current assessment: the [completed producer](../../../experiments/proto/bpf-private-continuation-heavy-warmup/README.md) supports no generally stabilizing warmup count or universal step argument order. Tested final-state matches grant no effect-history, fault/concurrency/IRQ/RCU safety, independent field/pointer authority or WK gain. The terminal capture releases the preparation hold; raw remains subject to age and active-use limits.
+Current assessment: the [completed producer](../../../experiments/proto/archive/loops/bpf-private-continuation-heavy-warmup/README.md) supports no generally stabilizing warmup count or universal step argument order. Tested final-state matches grant no effect-history, fault/concurrency/IRQ/RCU safety, independent field/pointer authority or WK gain. The terminal capture releases the preparation hold; raw remains subject to age and active-use limits.
 
 Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 

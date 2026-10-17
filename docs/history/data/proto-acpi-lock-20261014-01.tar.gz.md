@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-acpi-lock-20261014-01.tar.gz`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/acpi-lock-verified-steps/README.md](../../../experiments/proto/acpi-lock-verified-steps/README.md):
+From [experiments/proto/archive/loops/acpi-lock-verified-steps/README.md](../../../experiments/proto/archive/loops/acpi-lock-verified-steps/README.md):
 
 > Compressed raw: `results/proto-acpi-lock-20261014-preflight/` and `results/proto-acpi-lock-20261014-01/`; analysis, attempts, measurements, coverage. The first build/KVM/report sequence passes. Canonical IR/BTF/images are reused in place; no whole-image batch or product change.
 

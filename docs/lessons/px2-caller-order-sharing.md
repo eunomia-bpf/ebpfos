@@ -6,14 +6,14 @@ placement without establishing a consistent change in sharing's penalty.
 
 ## What happened
 
-The 2026-10-10 [59ba9799](https://github.com/eunomia-bpf/ebpfos/commit/59ba9799)'s [prototype analysis](../../experiments/proto/loop-caller-order/README.md),
-[timing summary](../../experiments/proto/loop-caller-order/results.csv),
-[sharing pairs](../../experiments/proto/loop-caller-order/sharing.csv),
-[order pairs](../../experiments/proto/loop-caller-order/order.csv),
-[all samples](../../experiments/proto/loop-caller-order/samples.csv),
-[complete input records](../../experiments/proto/loop-caller-order/inputs.csv),
-[admission](../../experiments/proto/loop-caller-order/admission.csv) and
-[loaded function sizes](../../experiments/proto/loop-caller-order/functions.csv)
+The 2026-10-10 [59ba9799](https://github.com/eunomia-bpf/ebpfos/commit/59ba9799)'s [prototype analysis](../../experiments/proto/archive/loops/loop-caller-order/README.md),
+[timing summary](../../experiments/proto/archive/loops/loop-caller-order/results.csv),
+[sharing pairs](../../experiments/proto/archive/loops/loop-caller-order/sharing.csv),
+[order pairs](../../experiments/proto/archive/loops/loop-caller-order/order.csv),
+[all samples](../../experiments/proto/archive/loops/loop-caller-order/samples.csv),
+[complete input records](../../experiments/proto/archive/loops/loop-caller-order/inputs.csv),
+[admission](../../experiments/proto/archive/loops/loop-caller-order/admission.csv) and
+[loaded function sizes](../../experiments/proto/archive/loops/loop-caller-order/functions.csv)
 record one-vCPU/4-GiB KVM on unchanged canonical Linux 7.1.8 #10, with stock
 verifier/JIT. Clang/LLVM 18.1.3 compiled matching C at O2 for BPF v3/native
 x86. Raw: `results/proto-loop-caller-order-20261010/`.
@@ -51,8 +51,8 @@ leaves. Layout and register allocation also differ between placements.
 Inference: a placement estimate based only on static text or counts misses
 temporal input order and the generated path. The observed zero-count cost
 cannot be explained by dynamic group calls, which do not execute there;
-no individual CPU mechanism was isolated. [Order pairs and actual inputs](../../experiments/proto/loop-caller-order/order.csv),
-[complete-record permutations](../../experiments/proto/loop-caller-order/inputs.csv).
+no individual CPU mechanism was isolated. [Order pairs and actual inputs](../../experiments/proto/archive/loops/loop-caller-order/order.csv),
+[complete-record permutations](../../experiments/proto/archive/loops/loop-caller-order/inputs.csv).
 
 Both orders use the same loaded programs and code addresses in one guest,
 so order does not trigger a new verifier or JIT compilation. Processed
@@ -95,7 +95,7 @@ workload's dynamic store order changes: applying that permutation as a Linux
 compiler rewrite would need a separate semantic argument. Additional shuffled
 or representative workloads could refine placement decisions; these results
 do not price a call or prove branch/cache behavior. [Control construction and
-scope](../../experiments/proto/loop-caller-order/README.md).
+scope](../../experiments/proto/archive/loops/loop-caller-order/README.md).
 
 ## Decision and rule location
 
@@ -111,7 +111,7 @@ and unchanged code addresses. Compute the four-window order effect within
 each trial before summarizing; subtracting marginal medians answers another
 question. Retain all samples and distinguish descriptive middle halves from
 confidence intervals. Include zero-count controls when counts are used to
-explain timing. [Executed recipe and extracted distributions](../../experiments/proto/loop-caller-order/README.md).
+explain timing. [Executed recipe and extracted distributions](../../experiments/proto/archive/loops/loop-caller-order/README.md).
 
 ## Related lessons
 

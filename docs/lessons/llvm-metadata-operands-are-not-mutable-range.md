@@ -70,7 +70,7 @@ The [native list/tree extraction](../history/data/proto-list-tree-writer-phases-
 
 ## Instruction-list insertion recurrence, 2026-10-11
 
-The [GCD scalar-slice diagnostic](../../experiments/proto/gcd-source-bound/analysis.md)
+The [GCD scalar-slice diagnostic](../../experiments/proto/archive/loops/gcd-source-bound/analysis.md)
 initially appended cloned instructions through `BasicBlock::getInstList()`.
 LLVM 18.1.3 makes that list private. The same host attempt omitted `Local.h`,
 which declares `ConstantFoldTerminator` and `removeUnreachableBlocks`; compilation

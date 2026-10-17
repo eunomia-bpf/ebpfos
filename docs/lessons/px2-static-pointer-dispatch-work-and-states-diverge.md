@@ -6,7 +6,7 @@ states. Choosing it from one resource count alone hides another compiler cost.
 ## What happened
 
 On 2026-10-10, [aa0badb0](https://github.com/eunomia-bpf/ebpfos/commit/aa0badb0dcbc7cf9b89c9bf71ce57ba26d7814eb)
-published the [bound-35 static/global prototype](../../experiments/proto/bpf-loop-record-static-at-35/README.md), which
+published the [bound-35 static/global prototype](../../experiments/proto/archive/loops/bpf-loop-record-static-at-35/README.md), which
 measured two admitted pointer interfaces in stock Linux 7.1.8 #10 on one-vCPU
 KVM. Static dispatch used 497,877 processed instructions, versus 576,971 for
 global nonnull dispatch. Static total/peak/max states were 25,925/1,494/52,

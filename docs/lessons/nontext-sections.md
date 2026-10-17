@@ -44,7 +44,7 @@ Test push/pop section sequences, nested directives and metadata-only blocks. Che
 
 ## Existing section interpretation before a loop prototype
 
-The [xstate-size prototype](../../experiments/proto/xstate-size-verified-steps/README.md)
+The [xstate-size prototype](../../experiments/proto/archive/loops/xstate-size-verified-steps/README.md)
 retains an instruction-only preflight in
 `results/proto-xstate-size-20261014-preflight/`: changed2/unmapped1 leaves the
 actual auxiliary feature `callbr` unresolved. Running the existing section

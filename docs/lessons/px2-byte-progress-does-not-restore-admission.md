@@ -10,7 +10,7 @@ On 2026-10-10 [ef28c51da](https://github.com/eunomia-bpf/ebpfos/commit/ef28c51da
 published this paired control; the [saved-run assessment](../history/data/proto-bpf-private-continuation-byte-progress-20261010.md)
 separates its native comparisons from all eight rejected stock loads.
 
-The [byte-progress prototype](../../experiments/proto/bpf-private-continuation-byte-progress/README.md)
+The [byte-progress prototype](../../experiments/proto/archive/loops/bpf-private-continuation-byte-progress/README.md)
 pairs wide and byte encodings at step sizes 1/4/16/40. Both carry private pointer,
 end, cursor and index into a static step and retain the same 24-byte state,
 state/result stores, early completion and direct call ceilings 255/64/16/7.
@@ -49,7 +49,7 @@ byte-range fact or memory refusal. Narrower packing still changes return
 width, shifts, masks and caller value flow together. The retained selected
 paths establish exact values on those paths; attributing all exploration to
 one operation would be an inference unsupported by this control.
-[Counters and trace excerpts](../../experiments/proto/bpf-private-continuation-byte-progress/README.md).
+[Counters and trace excerpts](../../experiments/proto/archive/loops/bpf-private-continuation-byte-progress/README.md).
 
 ## Options and trade-offs
 
@@ -81,7 +81,7 @@ returns is a separate control for argument transport without result packing.
 Pair physical LLVM/BTF signatures, caller decoding, frame sizes, processed
 work and complete verdicts. Preserve rejected prefixes as censored work and
 count zero's initial call; do not assign a JIT size or execution result to
-failed loads. The [producer's adjacent extracts](../../experiments/proto/bpf-private-continuation-byte-progress/README.md)
+failed loads. The [producer's adjacent extracts](../../experiments/proto/archive/loops/bpf-private-continuation-byte-progress/README.md)
 retain those checks.
 
 ## Related lessons

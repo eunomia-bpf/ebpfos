@@ -4,7 +4,7 @@ A source helper accepted inside a specialized entry can reject when checked inde
 
 ## What happened
 
-The October 12 [PM-timer retry prototype](../../experiments/proto/acpi-pm-verified-steps/analysis.md)
+The October 12 [PM-timer retry prototype](../../experiments/proto/archive/loops/acpi-pm-verified-steps/analysis.md)
 passed 1,948 native/sample-replay JIT comparisons with its generated step
 checked inside callers. Its extractor then rejected the expected independent
 step assertion: LLVM cloning had inherited hidden source visibility. Restoring
@@ -12,14 +12,14 @@ default visibility on the new adapter, while retaining its actual record
 prototype, gives named independent step successes. The emitted BPF instruction
 bytes and loaded sizes stay unchanged; one-/sixteen-call work falls from
 202/2,060 to 196/271 processed instructions. Both separate native/JIT pairs
-pass. [Earlier caller-checked CSV](../../experiments/proto/acpi-pm-verified-steps/private-step.csv)
-and [final CSV](../../experiments/proto/acpi-pm-verified-steps/measurements.csv)
+pass. [Earlier caller-checked CSV](../../experiments/proto/archive/loops/acpi-pm-verified-steps/private-step.csv)
+and [final CSV](../../experiments/proto/archive/loops/acpi-pm-verified-steps/measurements.csv)
 retain the distinction; raw `results/proto-acpi-pm-verified-steps-20261012-02/`
 and `-03/` retain actual logs and byte comparisons. Source symbol visibility
 is not automatically the new adapter's verification contract. This establishes
 no live BPF port operation, device authority or whole-image gain.
 
-The [literal-table comparison/CSVs](../../experiments/proto/constant-table-source-peeling/analysis.md)
+The [literal-table comparison/CSVs](../../experiments/proto/archive/loops/constant-table-source-peeling/analysis.md)
 reencounters the hidden-visibility clone in `lookup_constant` adapters.
 The first native/BPF pair completes 2,184/4,368 comparisons correctly, but
 its steps have no named independent success. Restoring default visibility

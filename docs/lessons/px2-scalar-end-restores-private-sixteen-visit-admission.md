@@ -7,7 +7,7 @@ counts and stack frames do not establish equal admission.
 ## What happened
 
 On 2026-10-10 [f2e945d24](https://github.com/eunomia-bpf/ebpfos/commit/f2e945d243066d61f7863aac7965a6d56d38cd8f)
-published the [scalar-end prototype](../../experiments/proto/bpf-private-continuation-scalar-end/README.md), which
+published the [scalar-end prototype](../../experiments/proto/archive/loops/bpf-private-continuation-scalar-end/README.md), which
 compares cursor-return steps at sizes 1/4/16/40. Both callers capture
 `end=records & 255`, initialize a 24-byte private continuation and compare the
 returned cursor against the captured end. Direct static call ceilings remain
@@ -76,7 +76,7 @@ safety, independent pointer authority, a compiler rule or WK admission credit.
 Compare the optimized signature, BTF arguments, caller registers, step spills
 and complete load verdicts. Keep zero-count behavior and the failed forty-step
 controls; do not interpret a lower failed-state peak as a cheaper completed
-proof. [Counters and code controls](../../experiments/proto/bpf-private-continuation-scalar-end/README.md).
+proof. [Counters and code controls](../../experiments/proto/archive/loops/bpf-private-continuation-scalar-end/README.md).
 
 ## Related lessons
 

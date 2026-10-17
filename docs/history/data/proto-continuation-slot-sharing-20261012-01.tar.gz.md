@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-continuation-slot-sharing-20261012-01.ta
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/continuation-slot-sharing/README.md](../../../experiments/proto/continuation-slot-sharing/README.md):
+From [experiments/proto/archive/loops/continuation-slot-sharing/README.md](../../../experiments/proto/archive/loops/continuation-slot-sharing/README.md):
 
 > Analysis, measurements, cell layout,
 > interference pairs, correct comparisons,

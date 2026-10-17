@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-cache-leaves-20261014-02`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/cache-leaves-verified-steps/README.md](../../../experiments/proto/cache-leaves-verified-steps/README.md):
+From [experiments/proto/archive/loops/cache-leaves-verified-steps/README.md](../../../experiments/proto/archive/loops/cache-leaves-verified-steps/README.md):
 
 > Compressed raw: `results/proto-cache-leaves-20261014-preflight/`, `results/proto-cache-leaves-20261014-01/` and `results/proto-cache-leaves-20261014-02/`; analysis, attempts.csv, context.csv. First native/split guests and report pass; attempt 02 repairs only the uncut fixture's NULL guard and checks admission, without repeating functional runs. The inherited unused-parser-main build warning remains raw. Canonical IR/BTF/images are reused in place; no whole-image batch runs.
 
