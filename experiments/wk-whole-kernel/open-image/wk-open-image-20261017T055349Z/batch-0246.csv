@@ -1,0 +1,66 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+15760,lzma_len,1,rejected,-13,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",131,V
+15761,xz_dec_lzma2_create,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+15762,xz_dec_lzma2_reset,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,V
+15763,xz_dec_lzma2_end,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,V
+15764,xz_dec_bcj_run,0,not_compiled,,native-boundary,,V
+15765,bcj_apply,1,rejected,-22,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,19,V
+15766,xz_dec_bcj_create,1,rejected,-22,ownership: # must be referenced or trusted,13,U
+15767,xz_dec_bcj_reset,1,admitted,0,,,
+15768,percpu_counter_sync,1,rejected,-13,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",13,V
+15769,percpu_counter_set,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',77,V
+15770,percpu_counter_destroy_many,1,admitted,-13,,,
+15771,percpu_counter_add_batch,1,rejected,-13,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",17,V
+15772,__percpu_counter_sum,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',78,V
+15773,__percpu_counter_init_many,1,rejected,-22,ownership: # must be referenced or trusted,126,U
+15774,__percpu_counter_compare,1,admitted,0,,,
+15775,__initstub__kmod_percpu_counter__196_407_percpu_counter_startup6,0,not_compiled,,native-boundary,,V
+15776,percpu_counter_startup,0,not_compiled,,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",,V
+15777,compute_batch_value,1,admitted,0,,,
+15778,percpu_counter_cpu_dead,1,rejected,-22,ownership: # must be referenced or trusted,17,U
+15779,__percpu_counter_limited_add,1,rejected,-13,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",30,V
+15780,task_current_syscall,1,rejected,-22,ownership: # must be referenced or trusted,40,U
+15781,collect_syscall,1,admitted,0,,,
+15782,glob_match_len,1,rejected,-22,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,14,V
+15783,glob_match_str,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,52,U
+15784,glob_match,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",11,V
+15785,strncpy_from_user,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+15786,strnlen_user,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+15787,group_cpus_evenly,0,not_compiled,,"native-boundary: native inline variable__ffs in group_cpus_evenly: refused frame: non-scalar, computational",,V
+15788,__group_cpus_evenly,0,not_compiled,,"native-boundary: native inline __arch_hweight64 in __group_cpus_evenly: refused frame: non-scalar, computat",,V
+15789,alloc_groups_to_nodes,0,not_compiled,,codegen: unsupported argument ABI,,V
+15790,assign_cpus_to_groups,1,rejected,-22,loop_bound: infinite loop detected at insn #,243,U
+15791,ncpus_cmp_func,1,admitted,0,,,
+15792,acpi_parse_entries_array,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+15793,acpi_get_subtable_type,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",11,V
+15794,acpi_get_entry_length,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+15795,cdat_table_parse,0,not_compiled,,native-boundary,,V
+15796,wrmsrq_safe_on_cpu,0,not_compiled,,native-boundary,,V
+15797,__wrmsr_safe_on_cpu,1,admitted,0,,,
+15798,wrmsrq_on_cpu,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+15799,__wrmsr_on_cpu,1,admitted,0,,,
+15800,wrmsr_safe_regs_on_cpu,0,not_compiled,,native-boundary,,V
+15801,__wrmsr_safe_regs_on_cpu,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+15802,wrmsr_safe_on_cpu,0,not_compiled,,native-boundary,,V
+15803,wrmsr_on_cpus,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+15804,__rwmsr_on_cpus,0,not_compiled,,"native-boundary: native inline __preempt_count_add in __rwmsr_on_cpus: refused frame: non-scalar, computati",,V
+15805,__rdmsr_on_cpu,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15806,wrmsr_on_cpu,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+15807,rdmsrq_safe_on_cpu,0,not_compiled,,native-boundary,,V
+15808,rdmsr_safe_on_cpu,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+15809,__rdmsr_safe_on_cpu,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15810,rdmsrq_on_cpu,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+15811,rdmsr_safe_regs_on_cpu,0,not_compiled,,native-boundary,,V
+15812,__rdmsr_safe_regs_on_cpu,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+15813,rdmsr_on_cpus,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+15814,rdmsr_on_cpu,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+15815,wbinvd_on_all_cpus,0,not_compiled,,native-boundary,,V
+15816,__wbinvd,1,admitted,0,,,
+15817,wbinvd_on_cpu,0,not_compiled,,native-boundary,,V
+15818,wbinvd_on_cpus_mask,0,not_compiled,,native-boundary,,V
+15819,wbnoinvd_on_all_cpus,0,not_compiled,,native-boundary,,V
+15820,__wbnoinvd,1,admitted,0,,,
+15821,wbnoinvd_on_cpus_mask,0,not_compiled,,native-boundary,,V
+15822,trace_raw_output_msr_trace_class,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+15823,trace_event_raw_event_msr_trace_class,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
