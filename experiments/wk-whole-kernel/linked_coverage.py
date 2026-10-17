@@ -152,6 +152,29 @@ def checked_split_cohort(path,raw_root,normalized):
     records['source']=[dict(source_run=source_run)]
     return functions,dict(functions=len(names),entry_byte_checks=len(patches),decoded_nonzero_targets=sum(int(r['target'])>0 for r in patches),normal_restored=len(names),failure_restored=len(names),positive_compiled_calls=sum(hits.values())),records
 
+def historical_rt_witnesses(paths,linked_names,observed):
+    """Retain checked earlier hits without restoring withdrawn bindings."""
+    covered=set(observed);witnesses=[];checks=[];pending=[]
+    for path in sorted(paths,reverse=True):
+        try:
+            functions=rows(path/'functions.csv')
+            candidates={r['function']for r in functions
+                        if r.get('execution_hits','').isdigit()and int(r['execution_hits'])>0}
+            candidates&=set(linked_names)-covered
+            if not candidates:continue
+            functions,metrics=checked_cohort(path)
+        except (OSError,ValueError,KeyError,AssertionError)as e:
+            pending.append(dict(source=str(path.relative_to(ROOT)),status='incomplete/refused historical witness; no execution credit',detail=type(e).__name__));continue
+        source='RT-'+path.name
+        for r in functions:
+            if r['function']in candidates:
+                witnesses.append(dict(function=r['function'],execution_hits=int(r['execution_hits']),source_id=source,
+                    source_run='results/rt-image-intake-20261017-01/'+path.name,
+                    function_table=str((path/'functions.csv').relative_to(ROOT))))
+        covered.update(candidates)
+        checks.extend(dict(source_id=source,metric=k,value=v)for k,v in metrics.items())
+    return witnesses,checks,pending
+
 def collect():
     inventory={r['function']:r for r in rows(INVENTORY,'\t')};assert len(inventory)==20965
     cuts=rows(ROOT/'experiments/wk-module-cut/large-members.csv')
@@ -220,6 +243,11 @@ def collect():
         match=re.search(r'Raw:\s*`([^`]+)`',analysis.read_text());assert match,analysis
         run=match[1].rstrip('/')
         add('WK-'+component.name,'WK/EV',entry,analysis,run,ff,mm,[r['function']for r in ff])
+    # Sampling changes between RT rounds. Earlier checked hits remain witnesses
+    # for accepted names, but never resurrect withdrawn native-text variants.
+    history,history_checks,history_pending=historical_rt_witnesses(
+        (ROOT/'experiments/rt-live/image-intake-data').glob('batch-*'),set(evidence),observed)
+    observed.update(r['function']for r in history);checks.extend(history_checks);pending.extend(history_pending)
     # Audit all explicit source-entry flags in lane tables. Mere ELF linkage is excluded.
     audit=[];unaccounted=set()
     for lane in ['p-asm-files','u-imports','v-verifier','sch-file-link']:
@@ -247,7 +275,7 @@ def collect():
     old={r['function']for r in rows(ROOT/'experiments/rt-live/image-intake-data/batch-14/functions.csv')}
     headline_delta=[dict(change='addition'if n in evidence else'withdrawal',function=n,scheduler=n in sched,VFS_core=n in vfs,BusyBox=n in bb,source_ids=';'.join(sorted(evidence.get(n,()))),baseline='former RT2230 headline')for n in sorted(set(evidence)^old)]
     withheld=[dict(function='__x64_sys_sched_rr_get_interval',source='experiments/p-asm-files/native-context-contracts-20261017/analysis.md',reason='Earlier P11 binding withdrawn: put_timespec64 may sleep; no current checked native-entry admission'),dict(function='print_dl_rq',source='experiments/p-asm-files/native-entry-context-20261017/analysis.md',reason='Withheld from P9 by stronger RCU contract; existing RT frozen-image evidence remains separately scoped')]
-    return dict(ledger=ledger,sources=sources,checks=checks,scopes=scopes,delta=delta,headline_delta=headline_delta,audit=audit,withheld=withheld,pending=pending,RT=str(accepted.relative_to(ROOT)),snapshot=snapshot,normalizations=normalizations)
+    return dict(ledger=ledger,sources=sources,checks=checks,scopes=scopes,delta=delta,headline_delta=headline_delta,audit=audit,withheld=withheld,pending=pending,RT=str(accepted.relative_to(ROOT)),snapshot=snapshot,normalizations=normalizations,execution_history=history)
 
 SCHEDULER=ROOT/'experiments/wk-whole-kernel/open-image/wk-open-image-20261017T055349Z/scheduler'
 
@@ -325,7 +353,7 @@ def render(data):
         folder=OUT/'source-cohorts'/cohort;folder.mkdir(parents=True,exist_ok=True)
         for name,values in records.items():
             p=folder/(name+'.csv');write(p,values);paths.append(p)
-    for name,key in [('functions','ledger'),('sources','sources'),('readback','checks'),('scopes','scopes'),('additions-outside-RT','delta'),('delta-from-RT2230','headline_delta'),('lane-table-audit','audit'),('withheld-contexts','withheld')]:
+    for name,key in [('functions','ledger'),('sources','sources'),('readback','checks'),('scopes','scopes'),('additions-outside-RT','delta'),('delta-from-RT2230','headline_delta'),('lane-table-audit','audit'),('withheld-contexts','withheld'),('execution-history','execution_history')]:
         p=OUT/(name+'.csv');write(p,data[key]);paths.append(p)
     total,scheduler,vfs,busybox=data['scopes'];rt=data['sources'][0];added=total['other_lane_unique_additions'];kinds=Counter(r['kind']for r in data['delta']if r['scheduler'])
     logic=kinds['scheduler logic and initialization'];wrappers=kinds['trace-forwarding wrappers']
@@ -341,7 +369,9 @@ Compared with the former RT-only2,230 headline,[named changes](delta-from-RT2230
 
 The [readback](readback.csv) checks both normal/forced-failure activation and full restoration,successful native-equal workload blocks,and every matched runtime entry-byte record/decoded nonzero target for common-collector cohorts. The earlier U32 cohort contributes320 checked patches and32 native restorations per switched arm. Its [three actual serial exports](raw-serial-checks.csv) independently match the archived results and named bindings. The initial [raw-table assumptions](raw-table-scopes.csv) failed before publication:raw functions.csv has38 preparation candidates with zero linked flags;linked.csv has32 actual bindings. Independent boots also have different JIT targets;compare each arm's patches with its own targets. P's latest pushed scheduler-links/counts retain9 together and0 lost under BusyBox/hotplug/workers. SCH's scoped members all overlap RT. Original functions are deduplicated across versions,copies,images and lanes. [Scoped withdrawals](withheld-contexts.csv) retain the earlier may-sleep rejection and the stronger P RCU refusal;an old P11 table cannot resurrect a withheld entry. RT's older checked-image evidence is not promoted into P's stronger context.
 
-Running-at-entry is also a name union:{total['observed_compiled_entries']} accepted names have positive compiled observations across checked RT/U cohorts,earlier WK/EV364 windows and the checked two-export task-component runs. The components' selected-PID counters match all actual mmap/munmap jobs,with no native-control hits and every graph released;its separate instrumented run supplies witnesses,not call costs. Native counters are excluded. This is a historical lower bound across waves,not concurrent execution or a hit for every linked name. Positive compiled observations in the split-format U cohort are counted by original name;its zero-hit members retain linking-only evidence. Earlier U32/P9 individual hits stay unmeasured. The [scope table](scopes.csv) retains scheduler,VFS and BusyBox intersections. No isolated per-call binding price follows from these counts or instrumented spans;the separate matched whole-syscall studies remain in STATUS.
+Running-at-entry is also a name union:{total['observed_compiled_entries']} accepted names have positive compiled observations across checked RT/U cohorts,earlier WK/EV364 windows and the checked two-export task-component runs. [Earlier RT witnesses](execution-history.csv) retain source runs and positive counts when later rounds stop sampling an accepted name;their complete activation/restoration receipts are rechecked. Historical hits cannot restore a name withdrawn from the accepted linked union. The components' selected-PID counters match all actual mmap/munmap jobs,with no native-control hits and every graph released;its separate instrumented run supplies witnesses,not call costs. Native counters are excluded. This is a historical lower bound across waves,not concurrent execution or a hit for every linked name. Positive compiled observations in the split-format U cohort are counted by original name;its zero-hit members retain linking-only evidence. Earlier U32/P9 individual hits stay unmeasured. The [scope table](scopes.csv) retains scheduler,VFS and BusyBox intersections. No isolated per-call binding price follows from these counts or instrumented spans;the separate matched whole-syscall studies remain in STATUS.
+
+The [historical-witness controls](execution-history-controls.csv) retain the batch23 timer witness after batch24 stops sampling it,independent of input order;an already witnessed or withdrawn name gains no second credit,and incomplete rollback gains no execution credit. Seven current host test methods pass. Raw host readback:`results/wk-open-image-20261017T055349Z/linked-execution-history-tests.json.gz`;the adjacent `linked-execution-history-readback.json.gz` freezes the scoped count correction. Zero new compiler/KVM calls,build trees or raw run directories were created.
 
 The [normalized split-format cohorts](source-cohorts/) retain per-arm summaries,actual relative-jump decoding,restoration words,native-equal completed workload blocks and compiled-only call counts. Their own boot targets are checked separately;native counters cannot become compiled witnesses. A prior failed zero-link preparation cannot replace the matching successful bindings. These small committed tables retain the result after raw retirement. [Split-schema controls](split-schema-controls.csv) reject a changed jump and partial rollback,exclude native-only hits and replay from the normalized tables after simulated raw retirement. Raw initial refusal/tests:`results/wk-open-image-20261017T055349Z/linked-split-schema-initial-error.txt.gz` and `linked-split-schema-tests.json.gz`;five current host test methods pass,0 new KVM calls.
 

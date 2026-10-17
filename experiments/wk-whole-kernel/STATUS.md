@@ -4,10 +4,10 @@
 
 | Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,394/20,965** | ≥163 witnessed (any wave) | Unmeasured |
+| Whole image | **2,394/20,965** | ≥164 witnessed (any wave) | Unmeasured |
 | Target kernel/sched | **275/827** | ≥68 witnessed (any wave) | Unmeasured |
 | VFS core fs/*.c | **97/1,684** | ≥12 witnessed (any wave) | Unmeasured |
-| BusyBox paths | **146/1,012** | ≥125 witnessed (any wave) | Unmeasured |
+| BusyBox paths | **146/1,012** | ≥126 witnessed (any wave) | Unmeasured |
 
 [One named union](linked-coverage/analysis.md):RT2,391 +3 distinct scoped lane names;scheduler +3 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,391,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->

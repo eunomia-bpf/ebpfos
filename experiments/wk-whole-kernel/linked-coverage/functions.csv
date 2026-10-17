@@ -352,7 +352,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 6307,__timer_delete,kernel/time,kernel-src/kernel/time/timer.c,False,False,False,False,RT-batch-25
 4351,__trace_set_current_state,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-25;SCH-cpu-offset-joins;WK-EV364
 4350,__trace_set_need_resched,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-25;SCH-cpu-offset-joins;WK-EV364
-6302,__try_to_del_timer_sync,kernel/time,kernel-src/kernel/time/timer.c,False,False,True,False,RT-batch-25;WK-ready-scheduler
+6302,__try_to_del_timer_sync,kernel/time,kernel-src/kernel/time/timer.c,False,False,True,True,RT-batch-25;WK-ready-scheduler
 20907,__udelay,arch/x86/lib,kernel-src/arch/x86/lib/delay.c,False,False,False,False,RT-batch-25
 4520,__update_idle_core,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,False,False,RT-batch-25;SCH-cpu-offset-joins;WK-EV364
 4626,__update_load_avg_blocked_se,kernel/sched,kernel-src/kernel/sched/pelt.c,True,False,True,False,RT-batch-25

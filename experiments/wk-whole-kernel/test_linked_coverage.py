@@ -1,9 +1,35 @@
 """Regression controls for observed missing-lane and double-counting mistakes."""
 import csv,shutil,tempfile,unittest
+from unittest.mock import patch
 from pathlib import Path
 import linked_coverage as coverage
 
 class LaneUnion(unittest.TestCase):
+    def test_historical_hits_survive_a_later_unsampled_round(self):
+        root=coverage.ROOT/'experiments/rt-live/image-intake-data'
+        paths=[root/'batch-24',root/'batch-23']
+        name='__try_to_del_timer_sync'
+        latest={r['function']:r for r in coverage.rows(paths[0]/'functions.csv')}
+        self.assertIn(name,latest)
+        self.assertEqual(latest[name]['execution_hits'],'not measured')
+        history,checks,pending=coverage.historical_rt_witnesses(paths,{name},set())
+        self.assertEqual([(r['function'],r['source_id'])for r in history],[(name,'RT-batch-23')])
+        self.assertGreater(history[0]['execution_hits'],0)
+        self.assertTrue(checks)
+        self.assertEqual(pending,[])
+        self.assertEqual(coverage.historical_rt_witnesses(reversed(paths),{name},set()),(history,checks,pending))
+        # An old positive sample supplies neither a withdrawn binding nor a
+        # second witness for an already witnessed canonical function.
+        for accepted,observed in [(set(),set()),({name},{name})]:
+            with patch.object(coverage,'checked_cohort')as verify:
+                self.assertEqual(coverage.historical_rt_witnesses(paths,accepted,observed),([],[],[]))
+                verify.assert_not_called()
+        # A positive counter in a cohort with incomplete rollback gets no credit.
+        with patch.object(coverage,'checked_cohort',side_effect=AssertionError('partial rollback')):
+            rejected,checks,pending=coverage.historical_rt_witnesses(paths,{name},set())
+        self.assertEqual((rejected,checks),([],[]))
+        self.assertEqual(len(pending),1)
+
     def test_checked_WK_application_and_separate_runtime_refusals(self):
         source=coverage.ROOT/'experiments/wk-whole-kernel/ready-scheduler/live'
         functions,metrics=coverage.checked_cohort(source)

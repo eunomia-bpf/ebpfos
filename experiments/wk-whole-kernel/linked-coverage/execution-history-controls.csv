@@ -1,0 +1,15 @@
+case,before,after,delta,passed,source
+earlier positive compiled counter retained,,,,True,host readback; no new KVM
+input order stable,,,,True,host readback; no new KVM
+withdrawn name excluded,,,,True,host readback; no new KVM
+already witnessed name deduplicated,,,,True,host readback; no new KVM
+incomplete rollback earns no witness,,,,True,host readback; no new KVM
+Whole image historical execution witnesses,163,164,1,True,RT-batch-23
+Whole image linked membership,2394,2394,0,True,current accepted lane union; historical hits do not add links
+Target kernel/sched historical execution witnesses,68,68,0,True,
+Target kernel/sched linked membership,275,275,0,True,current accepted lane union; historical hits do not add links
+VFS core fs/*.c historical execution witnesses,12,12,0,True,
+VFS core fs/*.c linked membership,97,97,0,True,current accepted lane union; historical hits do not add links
+BusyBox paths historical execution witnesses,125,126,1,True,RT-batch-23
+BusyBox paths linked membership,146,146,0,True,current accepted lane union; historical hits do not add links
+host regression methods passed,,7,,True,linked-execution-history-tests.json.gz
