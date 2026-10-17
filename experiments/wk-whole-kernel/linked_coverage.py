@@ -30,6 +30,13 @@ def write(path,data):
     body=stream.getvalue().encode();assert len(body)<=1000000,path
     if not path.exists()or path.read_bytes()!=body:path.write_bytes(body)
 
+def leading_classes(data,limit=8):
+    """Keep every cause tied at the displayed rank; spelling is not evidence."""
+    nonzero=[r for r in data if int(r['functions'])]
+    if len(nonzero)<=limit:return nonzero
+    cutoff=int(nonzero[limit-1]['functions'])
+    return [r for r in nonzero if int(r['functions'])>=cutoff]
+
 def checked_cohort(path):
     """Common runtime collector schema: full activation, checked bytes and rollback."""
     functions=rows(path/'functions.csv');names={r['function']for r in functions if r['linked']in TRUE}
@@ -285,7 +292,7 @@ def render_scheduler_gap(data,raw):
     paragraph=f"**{counts['compiled_unlinked']} compiled functions lack a checked link in the current lane union:{counts['named_refusals_unlinked']} named refusals /{counts['unchecked_unlinked']} not checked /{counts['admitted_unlinked']} admitted.** Of{counts['union_scheduler_linked']} linked scheduler names in the [canonical union](../../../linked-coverage/analysis.md),{counts['union_linked_compiled_this_context']} compile in this stricter frozen source context;{counts['union_linked_not_compiled_this_context']} remain linked through previously verified artifacts. [Every join](link-join.csv) uses the same names as the STATUS headline. Different source/entry recipes do not establish a new verifier success or an invalid resident;admission alone adds no execution/cost credit."
     body=body[:begin]+paragraph+body[end:]
     start=body.index('| Normalized cause among compiled/unlinked');end=body.index('\n\n[All compiled/unlinked classes]',start)
-    visible=[r for r in classes if r['functions']][:8]+[r for r in classes if r['cause']in zero and not r['functions']]
+    visible=leading_classes(classes)+[r for r in classes if r['cause']in zero and not r['functions']]
     body=body[:start]+'| Normalized cause among compiled/unlinked | Functions | Owner |\n|---|---:|---|\n'+'\n'.join(f"| {r['cause']} | {r['functions']} | {r['owner']} |"for r in visible)+body[end:]
     body=re.sub(r'The\d+ admitted names have no current coherent link receipt',f"The{counts['admitted_unlinked']} admitted names have no current coherent link receipt",body)
     body=body.replace('Runtime membership refreshed against the completed RT2145 batch07 receipts:','Historical RT-only refresh against the completed RT2145 batch07 receipts:')
@@ -348,7 +355,7 @@ Source evidence:{', '.join('['+r['source_id']+'](../../../'+r['analysis']+')'for
         'other: # is ptr_<type> invalid negative access: off=-#':'Negative BTF-pointer offset',
         'dependency not compiled':'Dependency not compiled',
         'assembly: inline asm':'Inline assembly','codegen: unimplemented opcode':'Unimplemented opcode'}
-    classes=rows(SCHEDULER/'compiled-unlinked-classes.csv');visible=[r for r in classes if int(r['functions'])][:8]
+    classes=rows(SCHEDULER/'compiled-unlinked-classes.csv');visible=leading_classes(classes)
     visible.extend(r for r in classes if r['cause']in ['dependency not compiled','assembly: inline asm','codegen: unimplemented opcode']and r not in visible)
     cause_table='| Normalized compiled-gap cause | Functions | Owner |\n|---|---:|---|\n'+'\n'.join(f"| {labels.get(r['cause'],r['cause'])} | {r['functions']} | {r['owner']} |"for r in visible)
     revised=re.sub(r'\| Normalized compiled-gap cause \| Functions \| Owner \|\n.*?(?=\n\n)',lambda _:cause_table,revised,flags=re.S)

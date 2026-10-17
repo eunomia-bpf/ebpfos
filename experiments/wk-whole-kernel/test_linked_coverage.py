@@ -18,6 +18,10 @@ class LaneUnion(unittest.TestCase):
         self.assertEqual(len(actual),8)
         self.assertTrue(all(r['own_body_verdict']=='admitted'for r in actual))
         self.assertEqual(len({r['function']for r in rt+functions+functions})-len(rt),1)
+        classes=coverage.rows(source.parent/'tied-class-inputs.csv')
+        visible={r['cause']for r in coverage.leading_classes(classes)}
+        self.assertIn('runtime: replacement result not scalar or void',visible)
+        self.assertIn("btf_prototype: Caller passes invalid args into func## ('<symbol>')",visible)
 
     def test_frozen_cross_lane_union(self):
         root=coverage.ROOT

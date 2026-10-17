@@ -34,6 +34,8 @@ Target **kernel/sched**: frozen scope **646 compiled /323 own /323 complete obje
 | Destination not writable | 11 | V |
 | Negative BTF-pointer offset | 10 | V |
 | btf_prototype: Caller passes invalid args into func## ('<symbol>') | 8 | V |
+| return_abi: At subprogram exit the register # is not a scalar value (ptr_) | 8 | V |
+| Replacement result not scalar/void | 8 | RT |
 | Inline assembly | 0 | P |
 | Unimplemented opcode | 0 | U |
 | Dependency not compiled | 0 | P/U/V/SC |

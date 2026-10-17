@@ -18,6 +18,8 @@ Own admissions:235 scheduler logic/42 trace-forwarding wrappers/44 generated tra
 | other: pointer store: destination is not writable | 11 | V |
 | other: # is ptr_<type> invalid negative access: off=-# | 10 | V |
 | btf_prototype: Caller passes invalid args into func## ('<symbol>') | 8 | V |
+| return_abi: At subprogram exit the register # is not a scalar value (ptr_) | 8 | V |
+| runtime: replacement result not scalar or void | 8 | RT |
 | assembly: inline asm | 0 | P |
 | codegen: unimplemented opcode | 0 | U |
 | dependency not compiled | 0 | P/U/V/SC |
