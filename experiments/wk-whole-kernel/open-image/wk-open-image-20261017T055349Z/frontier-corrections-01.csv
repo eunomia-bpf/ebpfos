@@ -101,3 +101,12 @@ out_of_line_wait_on_bit_timeout,4800,"native-boundary: native inline get_current
 out_of_line_wait_on_bit_lock,4803,"native-boundary: native inline get_current in out_of_line_wait_on_bit_lock: refused frame: non-scalar, comp",native-boundary: outside original function lacks a checked native binding,__wait_on_bit_lock
 __wait_on_bit_lock,4804,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,prepare_to_wait_exclusive
 out_of_line_wait_on_bit,4805,"native-boundary: native inline get_current in out_of_line_wait_on_bit: refused frame: non-scalar, computati",native-boundary: outside original function lacks a checked native binding,__wait_on_bit
+__initstub__kmod_build_utility__844_641_sched_init_debug7,4841,native-boundary,native-boundary: outside original function lacks a checked native binding,sched_init_debug
+sugov_exit,4846,"native-boundary: native inline get_current in sugov_exit: refused frame: non-scalar, computational or multi",native-boundary: outside original function lacks a checked native binding,sugov_kthread_stop
+sugov_update_single_freq,4850,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,get_next_freq;sugov_get_util;sugov_iowait_apply;sugov_iowait_boost;sugov_should_update_freq
+sugov_update_shared,4851,"native-boundary: native inline variable__ffs in sugov_update_shared: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,get_next_freq;sugov_get_util;sugov_iowait_apply;sugov_iowait_boost;sugov_should_update_freq
+sugov_update_single_perf,4852,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,sugov_get_util;sugov_iowait_apply;sugov_iowait_boost;sugov_should_update_freq;sugov_update_single_freq
+sugov_get_util,4856,"native-boundary: {""native_constant_formals"":#}
+{""native_null_formals"":#}
+{""native_entries"":#,""native_bodies",native-boundary: outside original function lacks a checked native binding,effective_cpu_util
+__initstub__kmod_build_utility__808_247_sched_clock_init_late7,4864,native-boundary,native-boundary: outside original function lacks a checked native binding,sched_clock_init_late

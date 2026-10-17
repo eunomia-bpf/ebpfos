@@ -14,6 +14,10 @@ init_dl_rq_bw_ratio,3,P
 pull_dl_task,3,P
 pull_rt_task,3,P
 requeue_task_rt,3,P
+sugov_get_util,3,P
+sugov_iowait_apply,3,P
+sugov_iowait_boost,3,P
+sugov_should_update_freq,3,P
 __migrate_task,2,P
 __sched_setaffinity,2,P
 __wait_on_bit,2,P
@@ -30,6 +34,7 @@ fair_server_pick_task,2,P
 find_get_task,2,P
 find_later_rq,2,P
 find_lock_later_rq,2,P
+get_next_freq,2,P
 pick_next_pushable_dl_task,2,P
 pick_next_pushable_task,2,P
 place_entity,2,P
@@ -56,6 +61,7 @@ cpudl_find,1,P
 dl_clear_root_domain,1,P
 dl_cpuset_cpumask_can_shrink,1,P
 dl_task_check_affinity,1,P
+effective_cpu_util,1,P
 enqueue_pushable_dl_task,1,P
 find_lock_lowest_rq,1,P
 get_params,1,P
@@ -70,11 +76,15 @@ pick_next_task_fair,1,P
 preempt_schedule_common,1,P
 prepare_to_wait_exclusive,1,P
 rt_task_fits_capacity,1,P
+sched_clock_init_late,1,P
+sched_init_debug,1,P
 sched_init_domains,1,P
 sched_init_granularity,1,P
 sched_setaffinity,1,P
 set_preempt_buddy,1,P
 setup_new_dl_entity,1,P
+sugov_kthread_stop,1,P
+sugov_update_single_freq,1,P
 task_contending,1,P
 tell_cpu_to_push,1,P
 update_protect_slice,1,P
