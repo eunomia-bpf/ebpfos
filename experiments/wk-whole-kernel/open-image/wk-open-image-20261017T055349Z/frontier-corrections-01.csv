@@ -3119,3 +3119,6 @@ memblock_remove_range,12570,native-boundary,native-boundary: outside original fu
 memblock_isolate_range,12573,native-boundary,native-boundary: outside original function lacks a checked native binding,memblock_double_array;memblock_insert_region
 memblock_setclr_flag,12594,native-boundary,native-boundary: outside original function lacks a checked native binding,memblock_isolate_range;memblock_merge_regions
 memblock_phys_alloc_try_nid,12604,native-boundary,native-boundary: outside original function lacks a checked native binding,memblock_alloc_range_nid
+__free_pages_memory,12635,"native-boundary: native inline variable__ffs in __free_pages_memory: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,__free_pages_core
+kvrealloc_node_align_noprof,12640,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ksize;vrealloc_node_align_noprof
+free_slab,12650,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,rcu_free_slab

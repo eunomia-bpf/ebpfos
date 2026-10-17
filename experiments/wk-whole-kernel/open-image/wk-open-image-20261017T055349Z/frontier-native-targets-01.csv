@@ -370,6 +370,7 @@ init_dl_rq_bw_ratio,3,P
 intel_pmu_hw_config,3,P
 internal_add_timer,3,P
 invalidate_inode_pages2_range,3,P
+ksize,3,P
 kstrndup,3,P
 kvrealloc_node_align_noprof,3,P
 logfc,3,P
@@ -489,6 +490,7 @@ __e820__mapped_all,2,P
 __find_resource_space,2,P
 __fprop_add_percpu_max,2,P
 __free_ftrace_hash_rcu,2,P
+__free_pages_core,2,P
 __free_percpu_irq,2,P
 __ftrace_clear_event_pids,2,P
 __ftrace_hash_move_and_update_ops,2,P
@@ -823,7 +825,6 @@ kernel_restart,2,P
 kernelmode_fixup_or_oops,2,P
 kill_proc_info,2,P
 kmem_cache_destroy,2,P
-ksize,2,P
 ksym_prog_seq_show,2,P
 kthread_cancel_delayed_work_timer,2,P
 kthread_create_worker_on_node,2,P
@@ -1029,6 +1030,7 @@ visit_groups_merge,2,P
 vma_fs_can_writeback,2,P
 vma_set_page_prot,2,P
 vma_wants_writenotify,2,P
+vrealloc_node_align_noprof,2,P
 vrm_calc_charge,2,P
 vrm_set_new_addr,2,P
 vrm_stat_account,2,P
@@ -1192,7 +1194,6 @@ __folio_end_writeback,1,P
 __folio_mark_dirty,1,P
 __folio_start_writeback,1,P
 __free_by_rcu,1,P
-__free_pages_core,1,P
 __free_perf_ctx_data_rcu,1,P
 __free_rcu,1,P
 __generic_file_write_iter,1,P
@@ -2339,6 +2340,7 @@ rcu_barrier_handler,1,P
 rcu_barrier_tasks_generic_cb,1,P
 rcu_exp_handler,1,P
 rcu_free_pool,1,P
+rcu_free_slab,1,P
 rcu_free_wq,1,P
 rcu_gp_cleanup,1,P
 rcu_gp_fqs_loop,1,P
@@ -2670,7 +2672,6 @@ vmemmap_populate_address,1,P
 vmemmap_populate_hugepages,1,P
 vmf_insert_pfn_prot,1,P
 vmstat_update,1,P
-vrealloc_node_align_noprof,1,P
 wait_on_pipe,1,P
 wait_pipe_cond,1,P
 wait_rcu_exp_gp,1,P
