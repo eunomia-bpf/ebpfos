@@ -1508,18 +1508,8 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
     # Frozen older snapshots have no field-tool and retain their measured
     # interface; a new source build supplies both tool and loading adapter.
     if KERNEL_BUILD and (build/'field-tool').is_file() and not (run/'field-authority.tsv.gz').is_file():
-        scalar = build/'scalar-authority.tsv'
-        sites = build/'write-sites.tsv'
-        fields = build/'field-authority.tsv'
-        rc, text = cached_command('image/field-authority',
-            [build/'field-tool', '--input', prepared, '--btf', image_btf(),
-             '--table', scalar, '--report', sites, '--load-table', fields],
-            run/'field-authority.gz', {'unit':prepared,'btf':image_btf()},
-            {'scalar':scalar,'sites':sites,'fields':fields}, timeout=600)
-        if rc: raise RuntimeError('source write authority: '+text[-2000:])
-        for name, path in [('field-authority.tsv',fields),('scalar-authority.tsv',scalar),('write-sites.tsv',sites)]:
-            packed(run/(name+'.gz'),path.read_bytes())
-            path.unlink()
+        from field_metadata import generate as generate_field_metadata
+        generate_field_metadata(sys.modules[__name__],build,run,prepared,discard=True)
     if KERNEL_BUILD and (build/'field-tool').is_file():
         from terminal_authority import supplement as supplement_terminal_authority
         supplement_terminal_authority(sys.modules[__name__],build,run,rows.values(),jobs=args.jobs)

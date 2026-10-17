@@ -14,6 +14,7 @@
 #include "image_field_construction.h"
 #include "generated_field_hints.h"
 #include "source_integer_bounds.h"
+#include "written_object_fields.h"
 #include "image_nonnull_arguments.h"
 #include "image_nonnull_assembly.h"
 #include "image_global_pointer_cells.h"
@@ -54,6 +55,8 @@ static cl::opt<std::string> FieldHints("field-hints", cl::init(""),
     cl::desc("generated field obligations; never unchecked read capabilities"));
 static cl::opt<std::string> WriterBounds("writer-bounds", cl::init(""),
     cl::desc("per-write bound evidence; unresolved image and phase effects remain explicit"));
+static cl::opt<std::string> WriterEffects("writer-effects", cl::init(""),
+    cl::desc("bulk write and lifetime effects; never unchecked read capabilities"));
 static cl::opt<std::string> ConstructionCalls("construction-calls", cl::init(""));
 static cl::opt<bool> CompleteImage("complete-image", cl::init(false),
     cl::desc("close argument caller graphs only within this complete source image"));
@@ -1080,9 +1083,17 @@ static std::optional<PointerField> pointerField(const ebpfos::BTF &image,
     unsigned root,uint64_t offset,unsigned bytes,std::set<unsigned> &active) {
   return storedField(image,root,offset,bytes,active,true);
 }
-struct ScalarHintFact { uint64_t maximum=0,writes=0,guarded=0,initializers=0;bool unproved=false; };
+struct ScalarHintFact {
+  uint64_t maximum=0,writes=0,guarded=0,initializers=0,byteMaximum=0;
+  bool unproved=false,bytewise=false;
+};
+static void rememberScalarMaximum(ScalarHintFact &fact,uint64_t maximum,bool exact) {
+  fact.maximum=std::max(fact.maximum,maximum);
+  fact.byteMaximum=ebpfos::bytewiseMaximumJoin(fact.byteMaximum,
+      exact ? maximum : ebpfos::unsignedByteMaximum(maximum));
+}
 static int pointerFacts(Module &module,const ebpfos::BTF &image) {
-  if (PointerTable.empty() && Nullability.empty() && Postconditions.empty() && ConstructionCalls.empty() && FieldHints.empty() && WriterBounds.empty()) return 0;
+  if (PointerTable.empty() && Nullability.empty() && Postconditions.empty() && ConstructionCalls.empty() && FieldHints.empty() && WriterBounds.empty() && WriterEffects.empty()) return 0;
   if (PointerTable.empty() || Nullability.empty()) {
     errs()<<"--pointer-table and --nullability must be supplied together\n";return 1;
   }
@@ -1090,6 +1101,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
   // relocates the output; no hand-maintained catalogue is consulted.
   if (FieldHints.empty())FieldHints=Nullability+".hints.tsv";
   if (WriterBounds.empty())WriterBounds=FieldHints+".writers.tsv";
+  if (WriterEffects.empty())WriterEffects=WriterBounds+".effects.tsv";
   ebpfos::ImageNonnullOptions nonnullOptions;
   nonnullOptions.completeImage=CompleteImage;
   auto assembly=ebpfos::collectImageNonnullAssembly(module);
@@ -1126,6 +1138,9 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
   raw_fd_ostream openWriters(WriterBounds+".unknown.tsv",ec);
   if(ec){errs()<<ec.message()<<'\n';return 1;}
   openWriters<<"count_domain\tfunction\tinstruction\treason\tcallee\n";
+  raw_fd_ostream effects(WriterEffects,ec);
+  if(ec){errs()<<ec.message()<<'\n';return 1;}
+  effects<<"function\tinstruction\teffect\tbtf_id\toffset\tbytes\twhole_field\tphase_obligation\tread_promotion\n";
   table<<"function\tbtf_id\toffset\tsize\tfield\tvalue_obligation\tfield_btf_id\tfield_offset\tcanonical_field\n";
   std::map<std::pair<unsigned,uint64_t>,PointerFact> fields;
   // Module assembly can define callable writers or initialization code with
@@ -1173,6 +1188,80 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
       } else if (auto *rmw=dyn_cast<AtomicRMWInst>(&instruction)) {
         destination=rmw->getPointerOperand();value=rmw->getValOperand();
       } else if (auto *call=dyn_cast<CallBase>(&instruction)) {
+        if(call->getIntrinsicID()==Intrinsic::assume) {
+          // This intrinsic changes the optimizer's domain, not stored bytes.
+          // Its condition/bundles are deliberately NOT imported as a fact.
+          effects<<function.getName()<<'\t'<<site<<"\toptimizer_constraint\t\t\t\t0\t0\t0\n";
+          continue;
+        }
+        if(auto *memory=dyn_cast<MemIntrinsic>(call)) {
+          auto *length=dyn_cast<ConstantInt>(memory->getLength());
+          if(!length || length->getValue().getActiveBits()>64) {
+            openWriter(false,function.getName(),std::to_string(site),"bulk_unknown_extent");continue;
+          }
+          uint64_t extent=length->getZExtValue();
+          if(!extent) {
+            effects<<function.getName()<<'\t'<<site<<"\tzero_length_memory\t\t\t0\t0\t0\t0\n";continue;
+          }
+          auto bindings=loadingBindings(memory->getRawDest(),function,signature,image,true);
+          bool unresolved=bindings.empty();
+          std::set<std::pair<unsigned,uint64_t>> counted;
+          std::set<std::tuple<unsigned,uint64_t,bool>> valueKinds;
+          auto *fill=dyn_cast<MemSetInst>(memory);
+          auto *byte=fill ? dyn_cast<ConstantInt>(fill->getValue()) : nullptr;
+          for(auto binding:bindings) {
+            if(!binding.root || binding.offset<0){unresolved=true;continue;}
+            unresolved|=binding.unresolvedStorage;
+            bool described=ebpfos::writtenObjectFields(image,binding.root,binding.offset,extent,
+                [&](ebpfos::WrittenObjectField write) {
+              std::set<unsigned> active;
+              auto field=storedField(image,binding.root,write.offset,write.bytes,active,write.pointer);
+              if(!field){unresolved=true;return;}
+              bool whole=write.offset==write.writtenOffset && write.bytes==write.writtenBytes;
+              bool first=counted.emplace(field->root,field->offset).second;
+              effects<<function.getName()<<'\t'<<site<<'\t'
+                  <<(fill ? "bulk_fill" : "bulk_copy")<<'\t'<<field->root<<'\t'<<field->offset
+                  <<'\t'<<write.writtenBytes<<'\t'<<whole<<"\t1\t0\n";
+              // Repeated array instances share one field obligation. Keep
+              // both partial and whole outcomes, without counting the same
+              // outcome repeatedly as independent source writers.
+              if(!valueKinds.emplace(field->root,field->offset,whole).second)return;
+              if(write.pointer) {
+                auto &fact=fields[{field->root,field->offset}];fact.name=field->name;
+                if(first)++fact.writes;
+                bool zero=whole && byte && byte->isZero();
+                if(zero)++fact.nulls;else ++fact.maybe;
+                std::string obligation=!whole ? "partial_bulk_pointer" : zero ? "null" :
+                    byte ? "integer_address_not_pointee" : "bulk_value_requires_check";
+                if(whole && byte && !byte->isZero())++fact.integerAddresses;
+                if(whole)authority.emplace(binding.root,write.offset,write.bytes,obligation);
+              } else {
+                auto &fact=scalarHints[{field->root,field->offset}];if(first)++fact.writes;
+                std::optional<uint64_t> maximum;
+                if(whole && byte && write.bytes<=8) {
+                  uint64_t bits=0;
+                  for(unsigned i=0;i<write.bytes;++i)bits=(bits<<8)|byte->getZExtValue();
+                  maximum=bits;
+                }
+                if(!maximum)fact.unproved=true;
+                else {
+                  rememberScalarMaximum(fact,*maximum,true);
+                  fact.bytewise|=write.bytes>1 && !byte->isZero();
+                }
+                writerBounds<<function.getName()<<'\t'<<site<<'\t'<<field->root<<'\t'
+                    <<image.name(field->root)<<'\t'<<field->name<<'\t'<<field->offset<<'\t';
+                if(maximum)writerBounds<<*maximum;
+                writerBounds<<'\t'<<(maximum ? "bulk_fill_representation" : "unproved_bulk_value")<<"\t0\n";
+              }
+            });
+            unresolved|=!described;
+          }
+          if(unresolved)openWriter(false,function.getName(),std::to_string(site),"bulk_unresolved_destination_or_layout");
+          continue;
+        }
+        bool lifetime=call->getIntrinsicID()==Intrinsic::lifetime_start ||
+            call->getIntrinsicID()==Intrinsic::lifetime_end;
+        if(lifetime)effects<<function.getName()<<'\t'<<site<<"\tlifetime_transition\t\t\t\t0\t1\t0\n";
         // Defined callees are traversed separately. A declaration or asm
         // can mutate pointer cells even if its returned value is scalar.
         if (!call->onlyReadsMemory() &&
@@ -1181,7 +1270,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
           auto *callee=call->getCalledFunction();
           openWriter(false,function.getName(),std::to_string(site),
               isa<InlineAsm>(call->getCalledOperand()) ? "unmodeled_assembly" :
-              callee ? "declaration_memory_effect" : "indirect_memory_effect",
+              lifetime ? "lifetime_transition" : callee ? "declaration_memory_effect" : "indirect_memory_effect",
               callee ? callee->getName() : StringRef());
         }
         continue;
@@ -1219,7 +1308,10 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
                   ebpfos::sourceIntegerBound(value,instruction,dominance,visited):
                   std::optional<ebpfos::SourceIntegerBound>{};
               if (!maximum)hint.unproved=true;
-              else {hint.maximum=std::max(hint.maximum,maximum->maximum);hint.guarded+=maximum->guarded;}
+              else {
+                rememberScalarMaximum(hint,maximum->maximum,isa<ConstantInt>(value));
+                hint.guarded+=maximum->guarded;
+              }
               writerBounds<<function.getName()<<'\t'<<site<<'\t'<<field->root<<'\t'
                   <<image.name(field->root)<<'\t'<<field->name<<'\t'<<field->offset<<'\t';
               if(maximum)writerBounds<<maximum->maximum;
@@ -1388,7 +1480,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
         if(!field){openWriter(true,global.getName(),"initializer","partial_or_unbound_scalar_initializer");return;}
         auto &hint=scalarHints[{field->root,field->offset}];++hint.initializers;
         auto *integer=dyn_cast<ConstantInt>(value);
-        if(integer)hint.maximum=std::max(hint.maximum,integer->getZExtValue());
+        if(integer)rememberScalarMaximum(hint,integer->getZExtValue(),true);
         else hint.unproved=true;
         writerBounds<<'@'<<global.getName()<<"\tinitializer\t"<<field->root<<'\t'
             <<image.name(field->root)<<'\t'<<field->name<<'\t'<<field->offset<<'\t';
@@ -1420,16 +1512,17 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
          <<"\t1\tverify_all_writers_and_construction_publication\t"<<fact.integerAddresses<<'\n';
   }
   if (!FieldHints.empty()) {
+    for(auto &[key,fact]:scalarHints)if(fact.bytewise)fact.maximum=fact.byteMaximum;
     raw_fd_ostream bounds(WriterBounds+".fields.tsv",ec);
     if(ec){errs()<<ec.message()<<'\n';return 1;}
-    bounds<<"btf_id\ttype\toffset\twrites\tinitializers\tsource_guarded_writes\tmaximum\tunproved_value\tunknown_writers\tunknown_scalar_spans\twriter_graph_closed\tread_promotion\n";
+    bounds<<"btf_id\ttype\toffset\twrites\tinitializers\tsource_guarded_writes\tmaximum\tunproved_value\tunknown_writers\tunknown_scalar_spans\twriter_graph_closed\tread_promotion\tbytewise_bound\n";
     for(const auto &[key,fact]:scalarHints) {
       auto [root,offset]=key;
       bounds<<root<<'\t'<<image.name(root)<<'\t'<<offset<<'\t'<<fact.writes<<'\t'
           <<fact.initializers<<'\t'<<fact.guarded<<'\t';
       if(!fact.unproved)bounds<<fact.maximum;
       bounds<<'\t'<<fact.unproved<<'\t'<<unknown<<'\t'<<unknownScalar<<'\t'
-          <<(CompleteImage && !unknown && !unknownScalar)<<"\t0\n";
+          <<(CompleteImage && !unknown && !unknownScalar)<<"\t0\t"<<fact.bytewise<<'\n';
     }
     raw_fd_ostream output(FieldHints,ec);
     if (ec) {errs()<<ec.message()<<'\n';return 1;}
@@ -1464,7 +1557,8 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
         // Initializers and phase transitions remain explicit obligations:
         // this is a proposed bound on every observed post-init source write.
         hints.add(root,offset,"unsigned_max="+std::to_string(fact.maximum),1,
-            fact.writes,0,true,fact.guarded ?
+            fact.writes,0,true,fact.bytewise ?
+                "all_source_byte_writes_pending_initialization_and_store_checks" : fact.guarded ?
                 "all_source_integer_writers_with_branch_guards_pending_initialization_and_store_checks" :
                 "all_source_integer_writers_pending_initialization_and_store_checks");
       }

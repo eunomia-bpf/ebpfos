@@ -7,9 +7,26 @@
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/IntrinsicsBPF.h"
 #include "llvm/ADT/ScopeExit.h"
+#include <algorithm>
+#include <cstdint>
 #include <optional>
 
 namespace ebpfos {
+// Product of per-byte upper bounds. A bytewise writer can mix bytes from
+// different whole values; their largest integer alone need not bound that
+// intermediate state. Exact constants retain their individual byte bounds.
+inline uint64_t unsignedByteMaximum(uint64_t maximum) {
+  uint64_t result=0;
+  for(unsigned shift=0;shift<64;shift+=8)
+    result|=std::min(uint64_t(255),maximum>>shift)<<shift;
+  return result;
+}
+inline uint64_t bytewiseMaximumJoin(uint64_t first,uint64_t second) {
+  uint64_t result=0;
+  for(unsigned shift=0;shift<64;shift+=8)
+    result|=std::max((first>>shift)&255,(second>>shift)&255)<<shift;
+  return result;
+}
 // Evidence for an actual new stored value. No optimizer assumptions, range
 // metadata, incoming nonnull contracts or guessed allocation sizes participate.
 // A source branch constrains the exact SSA value on its dominating edge only.

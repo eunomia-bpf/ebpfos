@@ -1,0 +1,13 @@
+count_domain,reason,count
+all_fields,bulk_unknown_extent,1049
+all_fields,bulk_unresolved_destination_or_layout,4100
+all_fields,declaration_memory_effect,8499
+all_fields,indirect_memory_effect,573
+all_fields,lifetime_transition,13191
+all_fields,missing_initializer,208
+all_fields,unbound_destination_or_extent,25531
+all_fields,unbound_initializer_type,8222
+all_fields,unmodeled_assembly,24254
+all_fields,unresolved_destination_span,4578
+scalar_fields,partial_or_unbound_scalar_field,3468
+scalar_fields,partial_or_unbound_scalar_initializer,19124

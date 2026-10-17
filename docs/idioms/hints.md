@@ -52,6 +52,34 @@ assumption supplies no such evidence. The analysis keeps modular arithmetic
 and unknown cycles unresolved. Neither these bounds nor the Linux qualifiers
 authorize a read until every writer and the applicable phases are checked.
 
+Fixed-size copies, moves and byte fills now participate in this census.
+The compiler describes the exact typed destination and every overlapped field;
+it records partial fields and rejects ambiguous unions, bitfields, unknown
+lengths and spans beyond the described object. Array instances share their
+declaring field and overlap shapes, without enumerating every element. A copy
+keeps its stored value unproved. A full zero fill records NULL pointer slots;
+a nonzero pointer representation remains unproved. These observations add no
+store permission or pointee capability.
+
+Nonzero scalar fills account for intermediate byte writes. The field bound
+joins per-byte maxima of every writer and initializer instead of taking only
+the largest final integer. For example, filling bytes with1 after storing512
+can temporarily exceed both final values. Partial/unknown values still block
+the bound. `bytewise_bound=1` identifies this conservative field summary.
+
+`PATH.effects.tsv` (or `--writer-effects OUTPUT`) records these bulk effects
+and outstanding lifetime transitions. Lifetime begin/end remain unresolved
+phase obligations. `llvm.assume` writes no stored bytes; neither its condition
+nor its operand bundles supply an invariant. Native/assembly effects and all
+initialization/publication/deletion obligations still need checking.
+
+Normal WK builds retain the generated writer, hint and effect records through
+the same C++ source-authority invocation. The whole-image path declares its
+complete preserved source; scoped paths keep caller graphs open. Frozen tools
+without the effect-output interface retain their measured authority-only
+profile. Authority is published last, after its associated metadata, so an
+interrupted export cannot look complete. None of these records enables reads.
+
 The current annotation harvester retains exact `__percpu` and `__rcu` type tags
 on the field pointer’s immediate pointee. It excludes qualifiers beyond another
 pointer indirection instead of flattening their meaning onto the outer field.

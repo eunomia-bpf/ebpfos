@@ -113,13 +113,8 @@ def measure(runner,args,build,raw,prepared,inventory,rows,by_name,roots,identity
     from report import enrich_compiler_failures,refresh_preparation_failures
     # Keep source write permissions; linked_authority adds only the actual
     # retained-unit writes. Both tables enter the existing load/cache protocol.
-    fields,scalar,sites=(build/n for n in ['field-authority.tsv','scalar-authority.tsv','write-sites.tsv'])
-    rc,text=runner.cached_command('image/field-authority',[
-        build/'field-tool','--input',prepared,'--btf',runner.image_btf(),
-        '--table',scalar,'--report',sites,'--load-table',fields],raw/'field-authority.gz',
-        {'unit':prepared,'btf':runner.image_btf()},{'scalar':scalar,'sites':sites,'fields':fields},timeout=1800)
-    if rc:raise RuntimeError(text[-2000:])
-    for p in [fields,scalar,sites]:runner.packed(raw/(p.name+'.gz'),p.read_bytes())
+    from field_metadata import generate as generate_field_metadata
+    generate_field_metadata(runner,build,raw,prepared,complete_image=True,timeout=1800)
     rc,names=runner.cached_command('image/source-names',[
         build/'driver','--input',runner.CANONICAL/'linked-ir.bc','--out','/dev/null','--source-names'],
         raw/'source-names.gz',{'unit':runner.CANONICAL/'linked-ir.bc'}, {})

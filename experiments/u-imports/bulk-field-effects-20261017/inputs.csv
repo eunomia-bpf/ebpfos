@@ -1,0 +1,6 @@
+path,role,bytes,sha256,cached_blob
+/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/prepared/linked.bc,borrowed complete preserved source,145108612,0fb2aafa416ddc4ef682b708758fac2557074528caf640fa659d41400acaee02,results/wk-cache/blobs/0f/0fb2aafa416ddc4ef682b708758fac2557074528caf640fa659d41400acaee02.gz
+/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,borrowed execution-image BTF,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0,
+/workspaces/repository/.build/u-writer-effects-20261017/before-fields,baseline C++ tool,2759888,fd5980a682727db38bf749aefa345275a9a87a705c4722c02576ed874be7f22a,
+/workspaces/repository/.build/u-writer-effects-20261017/after-fields,candidate C++ tool,2774720,980a9e6f58817c981b807ac57868a6a022b717ae7432bd8d307ee1f14a6d5825,
+/workspaces/repository/.build/u-writer-effects-20261017/field-controls,object/byte controls,1990984,e37267db903b07a379732b0723696ec2d2f4d71513aa9c9a517a2f75c19e4c88,

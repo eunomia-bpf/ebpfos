@@ -278,12 +278,8 @@ def scoped(revision, parent, raw, build, kernel_build=None):
         runner.packed(raw/'function-debug-names.tsv.gz',names.encode())
         from subprograms import configure_names
         configure_names(line.split('\t') for line in names.splitlines())
-        fields, scalar, sites = (build/x for x in ('field-authority.tsv','scalar-authority.tsv','write-sites.tsv'))
-        rc,text = runner.cached_command('image/field-authority',
-            [build/'field-tool','--input',prepared,'--btf',runner.image_btf(),'--table',scalar,'--report',sites,'--load-table',fields],
-            raw/'field-authority.gz',{'unit':prepared,'btf':runner.image_btf()}, {'scalar':scalar,'sites':sites,'fields':fields},timeout=600)
-        if rc: raise RuntimeError('source field authority: '+text[-2000:])
-        for path in (fields,scalar,sites): runner.packed(raw/(path.name+'.gz'),path.read_bytes())
+        from field_metadata import generate as generate_field_metadata
+        generate_field_metadata(runner,build,raw,prepared)
         reach = Reachability(graph); by_name={x['function']:x for x in rows.values()}; load=[]
         for name,row in by_name.items():
             if not row['compiled']: continue

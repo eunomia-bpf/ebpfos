@@ -4,6 +4,18 @@ A field census can identify observed writes without proving that no other alias,
 
 ## What happened
 
+The [next image-wide memory-effect step](../../experiments/u-imports/bulk-field-effects-20261017/analysis.md)
+describes fixed copies/fills at their actual typed destination instead of
+dropping their fields behind one opaque-call count. It retains partial and
+unknown values, invalidates163 earlier bounded observations, and preserves all
+existing source authority. An intermediate candidate also exposes why final
+values alone are insufficient: storing512 then filling bytes with1 can produce
+a larger mixed-byte value during the fill. The corrected per-byte bound covers
+all256 subsets of that eight-byte update; no read promotion was enabled.
+Lifetime transitions remain obligations, while optimizer assumptions supply
+no stored-byte effect or source fact. The normal build now retains these
+generated records, with authority published only after their successful export.
+
 The [October 17 image-wide bound census](../../experiments/u-imports/field-bound-evidence-20261017/analysis.md)
 collects executable branch conditions and original integer initializers for
 field writers. It retains all 96,538 unresolved writer effects and 22,592
