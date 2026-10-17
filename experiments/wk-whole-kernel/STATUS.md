@@ -4,12 +4,12 @@
 
 | Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,366/20,965** | ≥161 witnessed (any wave) | Unmeasured |
+| Whole image | **2,369/20,965** | ≥161 witnessed (any wave) | Unmeasured |
 | Target kernel/sched | **271/827** | ≥66 witnessed (any wave) | Unmeasured |
 | VFS core fs/*.c | **97/1,684** | ≥12 witnessed (any wave) | Unmeasured |
 | BusyBox paths | **144/1,012** | ≥124 witnessed (any wave) | Unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,331 +35 distinct scoped lane names;scheduler +3 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,331,not the union. U/P individual hits unmeasured;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,334 +35 distinct scoped lane names;scheduler +3 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,334,not the union. U/P individual hits unmeasured;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
 Per-process plus agent evolution: **2 bounded no-hook loops; memory component 2 exports**. [Component episodes](../eval/agent-evolution/task-agent-component/analysis.md):3 KVM/2,982 checks/36 releases;960 mmap+960 munmap compiled hits;5 keeps later roll back,5/6 positive charged episodes,+2.185/+0.757s signed sums. First reversed refusal loses1.068s. [Prior single-export shared-mm](../eval/agent-evolution/task-agent-shared-mm/analysis.md):2/6 positive,reversed −0.651s retained. Cold/qualification/monitor/restore/retirement charged;composition/startup/common setup excluded. No causal or lifetime-profit claim. Predicate:a9fee TGID;mmap:4ef task entries.
