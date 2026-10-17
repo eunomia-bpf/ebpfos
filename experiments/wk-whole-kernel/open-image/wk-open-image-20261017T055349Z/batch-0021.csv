@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+517,pnc_latency_data,0,not_compiled,,native-boundary,,V
+518,parse_omr_data_source,1,admitted,0,,,
+519,nvl_latency_data,0,not_compiled,,native-boundary,,V
+520,init_debug_store_on_cpu,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+521,fini_debug_store_on_cpu,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+522,release_ds_buffers,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+523,release_pebs_buffer,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+524,release_bts_buffer,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+525,ds_clear_cea,1,admitted,0,,,
+526,reserve_ds_buffers,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+527,ds_update_cea,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+528,alloc_pebs_buffer,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+529,alloc_arch_pebs_buf_on_cpu,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+530,release_arch_pebs_buf_on_cpu,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+531,init_arch_pebs_on_cpu,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+532,fini_arch_pebs_on_cpu,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+533,intel_pmu_enable_bts,1,admitted,0,,,
+534,intel_pmu_disable_bts,1,admitted,0,,,
+535,intel_pmu_drain_bts_buffer,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+536,intel_pmu_drain_pebs_buffer,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,38,V
+537,intel_pebs_constraints,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+538,intel_pmu_pebs_sched_task,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,63,V
+539,intel_pmu_pebs_late_setup,1,admitted,-22,,,
+540,intel_get_arch_pebs_data_config,0,not_compiled,,native-boundary,,V
+541,pebs_update_adaptive_cfg,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+542,intel_pmu_pebs_add,0,not_compiled,,native-boundary,,V
+543,pebs_update_state,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+544,intel_pmu_pebs_enable,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+545,intel_pmu_pebs_del,0,not_compiled,,native-boundary,,V
+546,intel_pmu_pebs_disable,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+547,__intel_pmu_pebs_disable,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,57,V
+548,intel_pmu_pebs_enable_all,1,admitted,0,,,
+549,intel_pmu_pebs_disable_all,1,admitted,0,,,
+550,intel_pebs_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+551,intel_pmu_drain_arch_pebs,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+552,__intel_pmu_pebs_enable,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,12,U
+553,intel_ds_pebs_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+554,intel_pmu_drain_pebs_core,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+555,intel_pmu_drain_pebs_nhm,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+556,intel_pmu_drain_pebs_icl,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+557,intel_pmu_pebs_event_update_no_drain,0,not_compiled,,native-boundary: native inline variable__ffs in intel_pmu_pebs_event_update_no_drain: refused frame: non-sc,,V
+558,setup_pebs_adaptive_sample_data,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+559,setup_arch_pebs_sample_data,0,not_compiled,,"native-boundary: native inline __arch_hweight32 in setup_arch_pebs_sample_data: refused frame: non-scalar, ",,V
+560,setup_pebs_fixed_sample_data,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+561,intel_pmu_save_and_restart_reload,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+562,get_data_src,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+563,setup_pebs_time,0,not_compiled,,native-boundary,,V
+564,__setup_pebs_counter_group,0,not_compiled,,"native-boundary: native inline variable__ffs in __setup_pebs_counter_group: refused frame: non-scalar, comp",,V
+565,intel_perf_event_update_pmc,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+566,perf_restore_debug_store,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+567,knc_pmu_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+568,knc_pmu_handle_irq,0,not_compiled,,"native-boundary: native inline variable__ffs in knc_pmu_handle_irq: refused frame: non-scalar, computationa",,V
+569,knc_pmu_disable_all,1,admitted,0,,,
+570,knc_pmu_enable_all,1,admitted,0,,,
+571,knc_pmu_enable_event,1,admitted,0,,,
+572,knc_pmu_disable_event,1,admitted,0,,,
+573,knc_pmu_event_map,1,admitted,0,,,
+574,cmask_show.552,1,admitted,0,,,
+575,inv_show.555,1,admitted,0,,,
+576,edge_show.558,1,admitted,0,,,
+577,umask_show.561,1,admitted,0,,,
+578,event_show.564,1,admitted,0,,,
+579,intel_pmu_lbr_reset_32,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+580,intel_pmu_lbr_reset_64,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
