@@ -1,6 +1,6 @@
 cause,functions,owner,verdict_scope
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,81,V,"{""rejected"": 81}"
-runtime: admitted body; no current coherent link receipt,72,RT,"{""admitted"": 72}"
+runtime: admitted body; no current coherent link receipt,70,RT,"{""admitted"": 70}"
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,54,V,"{""not_checked"": 54}"
 ownership: # must be referenced or trusted,35,U,"{""rejected"": 35}"
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",16,V,"{""rejected"": 16}"
@@ -18,6 +18,7 @@ btf_prototype: arg## modeled lifetime cannot be erased at global call,3,U,"{""ad
 other: # type=scalar expected=fp,3,V,"{""not_checked"": 2, ""rejected"": 1}"
 other: arg1 expected pointer to func,3,V,"{""rejected"": 3}"
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V,"{""rejected"": 3}"
+attachment: native function refuses tracing replacement,2,RT/P,"{""admitted"": 2}"
 btf_prototype: arg## fixed memory cannot erase typed write authority,2,V,"{""not_checked"": 2}"
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,2,U,"{""rejected"": 2}"
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,2,U,"{""rejected"": 2}"

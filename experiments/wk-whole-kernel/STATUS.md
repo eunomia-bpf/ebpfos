@@ -27,7 +27,7 @@ Target **kernel/sched**: frozen scope **646 compiled /323 own /323 complete obje
 | Normalized compiled-gap cause | Functions | Owner |
 |---|---:|---|
 | Native argument pointee restriction | 81 | V |
-| Admitted; no checked link receipt | 72 | RT |
+| Admitted; no checked link receipt | 70 | RT |
 | Reference size unknown (not checked) | 54 | V |
 | Must be referenced/trusted | 35 | U |
 | Variable BTF-pointer offset | 16 | V |
