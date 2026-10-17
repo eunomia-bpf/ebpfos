@@ -1,0 +1,6 @@
+question,result,evidence,limit
+coverage,Original/proposal graph copies re-admit and release; no new names,admissions.csv;releases.csv,No whole-image gain
+overhead,Actual native worker cadence and synchronous selection times retained,worker-distributions.csv;intervals.csv,Observer workload is present; no isolated ordinary-call price
+switching,Count actual complete worker pairs inside each request and lifecycle interval,progress-summary.csv;intervals.csv,Zero-pair windows unresolved; no machine-wide pause bound
+safety,Native child starts before any compiled view; disjoint backing pages retain contents and VMAs,checks.csv;samples.csv,"Finite executions, separate mm; not arbitrary shared-state compatibility"
+usefulness,Fills progress scope missing from the current mmap agent episode,progress-summary.csv;worker-tails.csv,No new agent benefit measurement
