@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "percpu_instance_expression.h"
 #include <optional>
 #include "llvm/ADT/MapVector.h"
 #include "llvm/Analysis/ValueTracking.h"
@@ -96,9 +97,31 @@ inline std::optional<FiniteGlobalRead> finiteGlobalRead(llvm::LoadInst &read,
 inline unsigned lowerFiniteArrayLoads(llvm::Function &function, bool local) {
   using namespace llvm;
   const auto &layout = function.getParent()->getDataLayout();
+  // Keep the original CPU-selection expression until native storage binding
+  // can check its actual template and read-only offset array. Expanding this
+  // load into scalar table choices first loses that producer. This grants no
+  // index, lifetime or pointer fact; the existing consumer still checks them.
+  SmallPtrSet<LoadInst *,32> instanceOffsets;
+  if(!local)if(auto *offsets=function.getParent()->getGlobalVariable("__per_cpu_offset",true))
+    for(Instruction &instruction:instructions(function))
+      if(auto *address=dyn_cast<IntToPtrInst>(&instruction))
+        if(auto source=cpuInstanceExpression(*address,offsets)) {
+          SmallVector<Value *,8> pending{source->offset};
+          SmallPtrSet<Value *,32> seen;
+          while(!pending.empty()) {
+            Value *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
+            if(auto *load=dyn_cast<LoadInst>(value))instanceOffsets.insert(load);
+            else if(auto *phi=dyn_cast<PHINode>(value))
+              for(Value *incoming:phi->incoming_values())pending.push_back(incoming);
+            else if(auto *choice=dyn_cast<SelectInst>(value)) {
+              pending.push_back(choice->getTrueValue());pending.push_back(choice->getFalseValue());
+            }
+          }
+        }
   SmallVector<FiniteGlobalRead, 8> plans;
   for (Instruction &instruction : instructions(function)) {
     auto *load = dyn_cast<LoadInst>(&instruction);
+    if(instanceOffsets.contains(load))continue;
     auto plan = load ? finiteGlobalRead(*load, local) : std::nullopt;
     if (!plan || (!local && plan->global->isConstant())) continue;
     auto known = computeKnownBits(plan->index, layout, 0, nullptr, load);

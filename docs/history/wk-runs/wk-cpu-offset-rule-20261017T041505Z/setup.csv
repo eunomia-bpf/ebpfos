@@ -1,0 +1,26 @@
+metric,value
+name,wk-cpu-offset-rule-20261017T041505Z
+baseline,/workspaces/repository/results/wk-sched-compiler-refresh-20261017T022753Z/sched
+raw,/workspaces/repository/results/wk-cpu-offset-rule-20261017T041505Z
+work,/workspaces/repository/.build/wk-whole-kernel/cpu-offset-rule-022753
+out,/workspaces/repository/docs/history/wk-runs/wk-cpu-offset-rule-20261017T041505Z
+selected_roots,98
+compiled_but_unlinked_roots,67
+already_linked_roots,31
+prior_own_losses_included,32
+previous_own_admitted,0
+after_compiled,pending
+after_own_admitted,pending
+after_closure,pending
+new_links,0
+host_semantic_cases,56
+host_semantic_arms,3
+source_base,f976c2d8dccaac3adc54e618cbe1f067ce44f319
+changed_compiler,tables.so only
+new_tables_sha256,2b7b1268f26af0e4aa43eb8af59c680466e7be9dfdea520a24d06af6aae038fc
+header_sha256,ccc9f05246bfb98acf43e3f9070a2df4922e5733e0d87a3a267c95b73a215f3b
+canonical_copies,0
+guest_CPUs,4
+guest_MiB,4096
+host_workers,2
+limits,unchanged; historical2048 subprograms versus upstream256

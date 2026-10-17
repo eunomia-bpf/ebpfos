@@ -101,3 +101,6 @@ after that complete route. The remaining 54 object pairs retain identical
 code and executable relocations. KVM restores two named bodies; three first
 storage failures reveal another unavailable symbol. Raw commands and paired
 triplets stay under `results/sc-open-symbols-20261014/`; no entry is executed.
+
+
+The [98-root CPU-offset class measurement/CSV](../history/wk-runs/wk-cpu-offset-rule-20261017T041505Z/analysis.md) findsan earlier pass erasing another producer: finite-array expansion replaces the original offset load withscalar choices before native binding canselect the original CPU instance. Of98 named failures,67 areunlinked and32 lost prior own admission. Deferring that exactsource shape preserves the later binder's checks; it suppliesno index orpointer fact. Host56 valid cases match;KVM recovery remainspending. The first host stage control usedpre-retarget x86 input fora BPF-only pass,andits expecteddispatch assertion waswrong;usingthe actual cached BPF assembly stage reproduces the two before-rule dispatches. The initial83-size assertion also confusedthe whole class withthe smaller unlinked cohort; retain the actual98/67 domains.
