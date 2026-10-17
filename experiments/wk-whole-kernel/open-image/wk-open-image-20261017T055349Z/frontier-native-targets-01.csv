@@ -14,6 +14,7 @@ do_getname_kernel,18,P
 perf_event__output_id_sample,18,P
 perf_output_end,18,P
 __bpf_prog_get,17,P
+kernfs_put_active,17,P
 mas_prev,17,P
 __anon_inode_getfd,16,P
 __bpf_map_area_alloc,16,P
@@ -22,6 +23,7 @@ irqentry_exit,16,P
 on_each_cpu_cond_mask,16,P
 perf_output_begin,16,P
 __htab_map_lookup_elem,15,P
+kernfs_put,15,P
 btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
 simple_read_from_buffer,13,P
@@ -85,6 +87,7 @@ check_and_cancel_fields,7,P
 do_error_trap,7,P
 ebpfos_component_gate_exit,7,P
 env_type_is_resolve_sink,7,P
+generic_file_llseek_size,7,P
 get_option,7,P
 lookup_elem_raw,7,P
 lru_add,7,P
@@ -110,7 +113,6 @@ devres_remove,6,P
 die,6,P
 double_rq_lock,6,P
 ebpfos_component_gate_enter,6,P
-generic_file_llseek_size,6,P
 intel_get_event_constraints,6,P
 mnt_drop_write_file,6,P
 mnt_want_write_file,6,P
@@ -155,6 +157,7 @@ ftrace_call_replace,5,P
 ftrace_probe_print,5,P
 ftrace_set_regex,5,P
 generic_parse_monolithic,5,P
+kernfs_remove_by_name_ns,5,P
 kill_pid_info_type,5,P
 lookup_address_in_pgd_attr,5,P
 mas_next_range,5,P
@@ -245,6 +248,8 @@ ftrace_trace_probe_callback,4,P
 futex_private_hash_get,4,P
 intel_pmu_disable_bts,4,P
 is_swbp_insn,4,P
+kernfs_find_ns,4,P
+kernfs_get_inode,4,P
 mark_ptr_not_null_reg,4,P
 mark_reg_invalid,4,P
 memcmp,4,P
@@ -305,6 +310,7 @@ __fd_array_map_delete_elem,3,P
 __ftrace_hash_move,3,P
 __graph_entry,3,P
 __kernel_physical_mapping_init,3,P
+__kernfs_remove,3,P
 __nbcon_atomic_flush_pending_con,3,P
 __pcpu_freelist_push,3,P
 __purge_vmap_area_lazy,3,P
@@ -426,7 +432,6 @@ internal_add_timer,3,P
 invalidate_inode_pages2_range,3,P
 iterate_dir,3,P
 kernel_read_file,3,P
-kernfs_get_inode,3,P
 ksize,3,P
 kstrndup,3,P
 kvrealloc_node_align_noprof,3,P
@@ -893,6 +898,8 @@ hrtimer_nanosleep,2,P
 htab_elem_free,2,P
 htab_free_elems,2,P
 hw_protection_action_parse,2,P
+idr_destroy,2,P
+ilookup,2,P
 ilookup5,2,P
 in_egroup_p,2,P
 incomplete_read_marks,2,P
@@ -926,7 +933,12 @@ iter_type_str,2,P
 kallsyms_show_value,2,P
 kernel_restart,2,P
 kernelmode_fixup_or_oops,2,P
-kernfs_put,2,P
+kernfs_drain,2,P
+kernfs_get_parent,2,P
+kernfs_name_compare,2,P
+kernfs_name_hash,2,P
+kernfs_next_descendant_post,2,P
+kernfs_unlink_open_file,2,P
 kill_proc_info,2,P
 kmem_cache_destroy,2,P
 kpage_read,2,P
@@ -2168,7 +2180,6 @@ icl_get_event_constraints,1,P
 idle_cull_fn,1,P
 idle_worker_timeout,1,P
 idr_cmpxchg,1,P
-idr_destroy,1,P
 iget_locked,1,P
 ignore_task_cpu,1,P
 ignore_task_cpu.8189,1,P
@@ -2284,19 +2295,20 @@ kallsyms_callback,1,P
 kallsyms_on_each_symbol,1,P
 kernel_add_sysfs_param,1,P
 kernel_halt,1,P
+kernfs_dir_pos,1,P
 kernfs_find_and_get_node_by_id,1,P
-kernfs_find_ns,1,P
 kernfs_free_rcu,1,P
-kernfs_get_parent,1,P
 kernfs_lock_init,1,P
-kernfs_name_compare,1,P
-kernfs_name_hash,1,P
-kernfs_remove_by_name_ns,1,P
+kernfs_notify,1,P
+kernfs_remove_self,1,P
 kernfs_root,1,P
 kernfs_set_super,1,P
+kernfs_should_drain_open_files,1,P
 kernfs_test_super,1,P
+kernfs_unlink_sibling,1,P
 kernfs_xattr_get,1,P
 kernfs_xattr_set,1,P
+kfree_link,1,P
 kfunc_init,1,P
 kiocb_invalidate_post_direct_write,1,P
 kiocb_write_and_wait,1,P
