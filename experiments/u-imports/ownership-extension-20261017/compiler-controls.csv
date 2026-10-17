@@ -1,0 +1,7 @@
+test,cases,rc
+persistent-storage,65,0
+direct-CPU-storage,22,0
+write-tables,19,0
+fresh-forwarding,117,0
+fixed-buffers,11,0
+generated-hints,11,0

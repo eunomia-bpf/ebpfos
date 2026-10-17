@@ -1,0 +1,16 @@
+id,function,source,control,outlined_calls,before_own,after_own,before_rc,after_rc,before_cause,after_cause,before_message,after_message,before_instruction,after_instruction,newly_verified,lost,in_frozen_ledger
+3951,unregister_die_notifier,kernel-src/kernel/notifier.c,False,1,rejected,admitted,-22,0,ownership,,R1 must be referenced or trusted,,9,,True,False,False
+3963,register_die_notifier,kernel-src/kernel/notifier.c,False,1,rejected,admitted,-22,0,ownership,,R1 must be referenced or trusted,,9,,True,False,False
+4009,unregister_restart_handler,kernel-src/kernel/reboot.c,False,1,rejected,admitted,-22,0,ownership,,R1 must be referenced or trusted,,9,,True,False,False
+4010,unregister_reboot_notifier,kernel-src/kernel/reboot.c,False,1,rejected,admitted,-22,0,ownership,,R1 must be referenced or trusted,,9,,True,False,False
+4014,register_restart_handler,kernel-src/kernel/reboot.c,False,1,rejected,admitted,-22,0,ownership,,R1 must be referenced or trusted,,9,,True,False,False
+4015,register_reboot_notifier,kernel-src/kernel/reboot.c,False,1,rejected,admitted,-22,0,ownership,,R1 must be referenced or trusted,,10,,True,False,False
+7406,trace_init_global_iter,kernel-src/kernel/trace/trace.c,False,1,rejected,admitted,-22,0,ownership,,R2 must be referenced or trusted,,9,,True,False,False
+11034,unregister_oom_notifier,kernel-src/mm/oom_kill.c,False,1,rejected,admitted,-22,0,ownership,,R1 must be referenced or trusted,,9,,True,False,False
+11035,register_oom_notifier,kernel-src/mm/oom_kill.c,False,1,rejected,admitted,-22,0,ownership,,R1 must be referenced or trusted,,10,,True,False,False
+12349,unregister_vmap_purge_notifier,kernel-src/mm/vmalloc.c,False,1,rejected,admitted,-22,0,ownership,,R1 must be referenced or trusted,,9,,True,False,False
+12353,register_vmap_purge_notifier,kernel-src/mm/vmalloc.c,False,1,rejected,admitted,-22,0,ownership,,R1 must be referenced or trusted,,10,,True,False,False
+16140,acpi_reconfig_notifier_unregister,kernel-src/drivers/acpi/scan.c,False,1,rejected,admitted,-22,0,ownership,,R1 must be referenced or trusted,,9,,True,False,False
+16141,acpi_reconfig_notifier_register,kernel-src/drivers/acpi/scan.c,False,1,rejected,admitted,-22,0,ownership,,R1 must be referenced or trusted,,10,,True,False,False
+16357,unregister_acpi_notifier,kernel-src/drivers/acpi/event.c,False,1,rejected,admitted,-22,0,ownership,,R1 must be referenced or trusted,,9,,True,False,False
+16358,register_acpi_notifier,kernel-src/drivers/acpi/event.c,False,1,rejected,admitted,-22,0,ownership,,R1 must be referenced or trusted,,10,,True,False,False

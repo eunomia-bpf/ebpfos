@@ -1,0 +1,13 @@
+metric,value
+group,740
+changed_originals,19
+newly_verified,15
+lost,0
+existing_admissions_retained,17
+regression_controls,8
+actual_loads,1486
+new_hints_inference,0
+new_hints_Linux,0
+new_hints_proposals,0
+new_read_promotions,0
+new_runtime_checks,0

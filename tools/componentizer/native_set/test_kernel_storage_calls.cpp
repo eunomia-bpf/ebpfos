@@ -28,10 +28,15 @@ int main(int argc,char **argv) {
       {"different-record-field",false},{"different-record-tag",false},
       {"missing-source",false},{"wrong-extent",false},{"source-expression",false},
       {"external-initialization",false},
-      {"writable-literal",false},{"qualified-literal",false},{"literal-only",false}};
+      {"writable-literal",false},{"qualified-literal",false},{"literal-only",false},
+      {"checked-formal",true},{"nullable-formal",true},{"unmarked-formal",false},
+      {"untrusted-formal",false},{"readonly-formal",false},{"offset-formal",false},
+      {"wrong-type-formal",false},{"missing-source-formal",false},{"local-formal",false},
+      {"loaded-formal",false},{"interior-formal",false},{"null-formal",false},
+      {"inconsistent-formal",false},{"signature-formal",false},{"only-formal",false}};
   std::puts("case,expected,outlined");
   for(auto test:cases) {
-    StringRef mode=test.name;bool literal=mode.contains("literal");
+    StringRef mode=test.name;bool literal=mode.contains("literal"),formal=mode.contains("formal");
     bool firstLiteral=mode=="literal-first";
     bool paired=mode=="same-literal" || mode=="different-literals" || mode=="different-attributes-literal";
     btf *image=btf__new_empty();assert(image);
@@ -72,6 +77,7 @@ int main(int argc,char **argv) {
     if(firstLiteral)assert(!btf__add_func_param(image,"text",literalPointer));
     assert(!btf__add_func_param(image,"input",pointer));
     if(literal && !firstLiteral)assert(!btf__add_func_param(image,"text",literalPointer));
+    if(formal)assert(!btf__add_func_param(image,"companion",pointer));
     unsigned native=btf__add_func(image,"native_probe",BTF_FUNC_EXTERN,proto);
     unsigned cpuNative=btf__add_func(image,"mlock_folio_batch",BTF_FUNC_EXTERN,proto);
     if(mode=="special-native")assert(btf__add_decl_tag(image,"arg:nullable",native,0)>0);
@@ -106,11 +112,15 @@ int main(int argc,char **argv) {
     if(mode=="loaded")address="%address=load ptr,ptr @kernel_storage\n";
     if(mode=="null")address="%address=inttoptr i64 0 to ptr\n";
     if(mode=="scalar")address="%address=inttoptr i64 17 to ptr\n";
+    std::string companion="%companion";
+    if(mode=="loaded-formal") {address+="%loaded=load ptr,ptr %companion\n";companion="%loaded";}
+    if(mode=="interior-formal") {address+="%interior=getelementptr i8,ptr %companion,i64 1\n";companion="%interior";}
+    if(mode=="null-formal")companion="null";
     auto module=parseAssemblyString("target datalayout=\"e-p:64:64-i64:64-n8:16:32:64\"\n"+storage+
-        "declare i32 @native_probe(ptr"+std::string(literal ? ",ptr":"")+
-        ") section \".ksyms\"\ndefine i32 @root(i64 %n){\n"+address+
+        "declare i32 @native_probe(ptr"+std::string(literal || formal ? ",ptr":"")+
+        ") section \".ksyms\"\ndefine i32 @root(i64 %n"+std::string(formal ? ",ptr %companion":"")+"){\n"+address+
         "%v=call i32 @native_probe(ptr "+(firstLiteral ? std::string("@literal,ptr %address"):
-        std::string(mode=="literal-only" ? "@literal":"%address")+(literal ? ",ptr @literal":""))+
+        std::string(mode=="literal-only" ? "@literal":mode=="only-formal" ? "%companion":"%address")+(literal ? ",ptr @literal":formal ? ",ptr "+companion:""))+
         ")\nret i32 %v\n}\n",error,context);assert(module);
     module->addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
     if(mode!="missing-source") {
@@ -121,6 +131,29 @@ int main(int argc,char **argv) {
       auto *expression=mode=="source-expression" ? debug.createExpression({dwarf::DW_OP_plus_uconst,1}):debug.createExpression();
       module->getNamedGlobal("kernel_storage")->addDebugInfo(debug.createGlobalVariableExpression(
           unit,"kernel_storage","kernel_storage",file,1,descriptions.get(object),false,false,expression));
+      if(formal && mode!="missing-source-formal") {
+        auto *root=module->getFunction("root");
+        auto *source=descriptions.get(pointer);
+        auto *declared=mode=="wrong-type-formal" ? descriptions.get(literalPointer):source;
+        auto *signature=debug.createSubroutineType(debug.getOrCreateTypeArray({
+            descriptions.get(i32),descriptions.get(i64),mode=="signature-formal" ? descriptions.get(literalPointer):declared}));
+        auto *scope=debug.createFunction(file,"root","root",file,1,signature,1,
+            DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
+        scope->replaceUnit(unit);root->setSubprogram(scope);
+        for(auto &instruction:instructions(root))instruction.setDebugLoc(DILocation::get(context,1,1,scope));
+        if(mode=="local-formal")root->setLinkage(GlobalValue::InternalLinkage);
+        SmallVector<Metadata *,3> tags;
+        auto tag=[&](StringRef name){return MDTuple::get(context,{
+            MDString::get(context,"btf_decl_tag"),MDString::get(context,name)});};
+        if(mode!="unmarked-formal")tags.push_back(tag(mode=="untrusted-formal" ? "arg:untrusted":"arg:trusted"));
+        if(mode=="nullable-formal")tags.push_back(tag("arg:nullable"));
+        if(mode=="readonly-formal")tags.push_back(tag("arg:read-only"));
+        if(mode=="offset-formal")tags.push_back(tag("arg:offset:8"));
+        debug.createParameterVariable(scope,"companion",2,file,1,declared,true,
+            DINode::FlagZero,debug.getOrCreateArray(tags));
+        if(mode=="inconsistent-formal")debug.createParameterVariable(scope,"conflict",2,file,1,
+            declared,true,DINode::FlagZero,debug.getOrCreateArray({tag("arg:untrusted")}));
+      }
       debug.finalize();
     }
     if(mode=="external-initialization")module->getNamedGlobal("kernel_storage")->setExternallyInitialized(true);
@@ -155,7 +188,8 @@ int main(int argc,char **argv) {
       auto &inner=cast<CallInst>(forward->getEntryBlock().front());
       assert(inner.getCalledFunction()==declaration && inner.getArgOperand(firstLiteral ? 1:0)==forward->getArg(0));
       assert(!site->getMetadata("ebpfos.native.entry") && inner.getMetadata("ebpfos.native.entry")==tag);
-      assert(forward->getSubprogram()->getRetainedNodes().size()==1);
+      assert(forward->getSubprogram()->getRetainedNodes().size()==(formal ? 2u:1u));
+      if(formal)assert(inner.getArgOperand(1)==forward->getArg(1) && site->getArgOperand(1)==module->getFunction("root")->getArg(1));
       if(literal)assert(inner.getArgOperand(firstLiteral ? 0:1)==module->getNamedGlobal("literal") && forward->arg_size()==1);
       if(mode=="memory-effects-literal") {
         assert(!site->getFnAttr(Attribute::Memory).isValid());

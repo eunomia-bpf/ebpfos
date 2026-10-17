@@ -1,0 +1,7 @@
+path,bytes,sha256
+/workspaces/canonical/wk-live-20261017/admission/image/vmlinux,77205144,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd
+/workspaces/canonical/wk-live-20261017/admission/image/arch/x86/boot/bzImage,3437568,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced
+/workspaces/repository/.build/u-ownership-extension-20261017/compiler/driver,2620224,c8afda8fa1a7c5ae4ddf853ca12aba4cf14db3e9dee3d4455df75832043764eb
+/workspaces/repository/.build/u-ownership-extension-20261017/compiler/field-tool,2866728,05c3a5074c4551e26615046f6dcc835beddc3b2ecb524c9c3f285ce6c0859aaf
+/workspaces/repository/.build/u-ownership-extension-20261017/storage-compose,2173552,cd9ca91b499265843b42a08795297ca1e2626ee9974a941b342bf0d8c0a69f4a
+/workspaces/repository/.build/u-ownership-extension-20261017/subprograms-candidate.so,755760,8000c3f6cbb7c9aceb59a258f1c4e3731a83bef406dfa4f974e3aadcaed047f7

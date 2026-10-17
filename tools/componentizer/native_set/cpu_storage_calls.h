@@ -6,6 +6,7 @@
 #include "declarations.h"
 #include "call_witness.h"
 #include "bound_object_consumers.h"
+#include "../btf_object_layout.h"
 #include "../plan/koperation_result.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IRBuilder.h"
@@ -103,6 +104,41 @@ inline bool readonlyLiteral(llvm::Value *value) {
       array && array->getNumElements() && array->getElementType()->isIntegerTy(8) &&
       (isa<ConstantDataArray>(global->getInitializer()) ||
        isa<ConstantAggregateZero>(global->getInitializer()));
+}
+// Compose an existing checked global argument with a permanent storage
+// operand. This is not a producer fact: loaded pointers and interior values
+// do not acquire the incoming argument's type, trust or lifetime. Both the
+// original global entry and the outlined call keep their verifier checks.
+inline bool checkedStorageArgument(llvm::Value *value,ImageTypes &types,unsigned nativeType) {
+  using namespace llvm;
+  auto *argument=dyn_cast<Argument>(value);if(!argument)return false;
+  auto &function=*argument->getParent();auto *scope=function.getSubprogram();
+  if(function.isDeclaration() || function.hasLocalLinkage() || function.isVarArg() ||
+      function.hasFnAttribute("ebpfos.scalar-tail") || !scope || !scope->getType() ||
+      !argument->getType()->isPointerTy() || argument->getType()->getPointerAddressSpace() ||
+      argument->hasByValAttr() || argument->hasStructRetAttr() || argument->hasInAllocaAttr() ||
+      argument->hasPreallocatedAttr())return false;
+  auto signature=scope->getType()->getTypeArray();
+  if(signature.size()!=function.arg_size()+1)return false;
+  auto *source=dyn_cast_or_null<DIType>(signature[argument->getArgNo()+1]);
+  if(!source || !objectParameterLayout(types,nativeType,source))return false;
+  bool seen=false;
+  for(DINode *node:scope->getRetainedNodes())if(auto *variable=dyn_cast<DILocalVariable>(node))
+    if(variable->getScope()==scope && variable->getArg()==argument->getArgNo()+1) {
+      seen=true;
+      if(variable->getType()!=source || variable->getAnnotations().empty())return false;
+      bool trusted=false;
+      for(Metadata *annotation:variable->getAnnotations()->operands()) {
+        auto *pair=dyn_cast<MDTuple>(annotation);
+        auto *kind=pair && pair->getNumOperands()==2 ? dyn_cast<MDString>(pair->getOperand(0)):nullptr;
+        auto *tag=kind ? dyn_cast<MDString>(pair->getOperand(1)):nullptr;
+        if(!kind || kind->getString()!="btf_decl_tag" || !tag)return false;
+        if(tag->getString()=="arg:trusted")trusted=true;
+        else if(tag->getString()!="arg:nullable")return false;
+      }
+      if(!trusted)return false;
+    }
+  return seen;
 }
 // Compile the unchanged native call in a separately checked global function.
 // The ordinary caller must supply the exact BTF object; the global retains its
@@ -208,7 +244,8 @@ inline unsigned outlineStorageCalls(llvm::Module &module) {
         valid &= physical->isPointerTy() && !physical->getPointerAddressSpace() && record &&
             btf_is_struct(record) && record->size;
         if(valid && !directCpuStorage(call->getArgOperand(i),module.getDataLayout()))
-          valid &= persistentKernelStorage(types,call->getArgOperand(i),target,allocated,identities);
+          valid &= persistentKernelStorage(types,call->getArgOperand(i),target,allocated,identities) ||
+              checkedStorageArgument(call->getArgOperand(i),types,btf_params(proto)[i].type);
       }
     }
     if(!valid)continue;
