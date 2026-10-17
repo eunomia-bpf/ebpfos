@@ -30,6 +30,7 @@ __accumulate_pelt_segments,4,P
 __e820__range_add,4,P
 __intel_pmu_enable_all,4,P
 __text_poke,4,P
+__ww_mutex_check_waiters,4,P
 apic_update_irq_cfg,4,P
 cap_task_fix_setuid,4,P
 do_trap,4,P
@@ -98,6 +99,8 @@ __bts_event_start,2,P
 __change_pid,2,P
 __copy_siginfo_from_user,2,P
 __devm_add_action,2,P
+__do_trace_contention_begin,2,P
+__do_trace_contention_end,2,P
 __do_trace_reschedule_entry,2,P
 __do_trace_reschedule_exit,2,P
 __e820__mapped_all,2,P
@@ -113,6 +116,9 @@ __sched_setaffinity,2,P
 __set_cyc2ns_scale,2,P
 __setup_APIC_LVTT,2,P
 __wait_on_bit,2,P
+__ww_mutex_die,2,P
+__ww_mutex_lock,2,P
+__ww_mutex_wound,2,P
 __xstate_dump_leaves,2,P
 _set_pages_array,2,P
 amd_fill_cpuid4_info,2,P
@@ -286,6 +292,7 @@ __do_trace_x86_fpu_after_save,1,P
 __do_trace_x86_fpu_before_save,1,P
 __do_trace_x86_platform_ipi_entry,1,P
 __do_trace_x86_platform_ipi_exit,1,P
+__down_killable,1,P
 __early_make_pgtable,1,P
 __emulate_vsyscall,1,P
 __getparam_dl,1,P
@@ -306,9 +313,12 @@ __sys_setresuid,1,P
 __sys_setreuid,1,P
 __sys_setuid,1,P
 __timer_delete,1,P
+__up,1,P
 __update_load_avg_cfs_rq,1,P
 __wait_on_bit_lock,1,P
 __wrmsr_safe_on_cpu,1,P
+__ww_mutex_lock_interruptible_slowpath,1,P
+__ww_mutex_lock_slowpath,1,P
 __x64_sys_getcpu,1,P
 __x64_sys_gettimeofday,1,P
 __x86_pmu_enable_event.422,1,P
@@ -723,6 +733,7 @@ set_cpu_online,1,P
 set_cyc2ns_scale,1,P
 set_fs_pwd,1,P
 set_fs_root,1,P
+set_groups,1,P
 set_is_seen,1,P
 set_is_seen.4661,1,P
 set_max_threads,1,P
