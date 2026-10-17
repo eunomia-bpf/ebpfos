@@ -27,6 +27,12 @@ remain. All 23 CSVs are at most 281,283 bytes. [Runner](resize_run.py),
 [reader](resize_report.py), [C client](usefulness/sodium_resize.c).
 The five RQs remain unchanged; no new source policy, scheduler policy or
 whole-image batch.
+
+Result commit `d1bc8bd219` is pushed. Cleanup byte-compares all 6,393 archived
+component/tool files before removing 8 owned guest trees (6,409 regular files,
+898,277,254 logical bytes). Raw evidence and borrowed inputs remain. After
+removal, the reader reproduces all 23 result CSVs and the summary exactly.
+[Build cleanup extract](resize-cleanup.csv).
 <!-- resize-end -->
 
 <!-- cohort-state-begin -->
