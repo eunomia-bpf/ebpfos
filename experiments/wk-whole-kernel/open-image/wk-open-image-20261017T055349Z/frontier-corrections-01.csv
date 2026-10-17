@@ -227,3 +227,16 @@ intel_pmu_lbr_filter,597,"native-boundary: native inline variable__ffs in intel_
 intel_pmu_arch_lbr_read,617,native-boundary,native-boundary: outside original function lacks a checked native binding,intel_pmu_store_lbr
 p4_pmu_enable_event,623,native-boundary,native-boundary: outside original function lacks a checked native binding,__p4_pmu_enable_event
 p4_hw_config,626,"native-boundary: native inline __preempt_count_add in p4_hw_config: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,x86_setup_perfctr
+__initstub__kmod_pt__457_1893_pt_init3,646,native-boundary,native-boundary: outside original function lacks a checked native binding,pt_init
+pt_pmu_hw_init,648,native-boundary: native inline __rdmsr in pt_pmu_hw_init: refused frame: inline frame is incomplete or has ,native-boundary: outside original function lacks a checked native binding,pt_cap_show
+pt_event_add,650,native-boundary,native-boundary: outside original function lacks a checked native binding,pt_event_start
+pt_event_del,651,native-boundary,native-boundary: outside original function lacks a checked native binding,pt_event_stop
+pt_event_start,652,native-boundary: native inline __rdmsr in pt_event_start: refused frame: intermediate inline value escapes ,native-boundary: outside original function lacks a checked native binding,perf_aux_output_begin;perf_aux_output_end;perf_event_addr_filters_sync;pt_buffer_reset_markers;pt_buffer_reset_offsets;pt_config_buffer;pt_config_start
+pt_event_stop,653,native-boundary,native-boundary: outside original function lacks a checked native binding,perf_aux_output_end;pt_config_stop;pt_handle_status;pt_read_offset;pt_update_head
+pt_event_snapshot_aux,654,native-boundary,native-boundary: outside original function lacks a checked native binding,perf_output_copy_aux;pt_config_start;pt_config_stop;pt_read_offset;pt_update_head
+pt_buffer_free_aux,657,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,pt_buffer_fini_topa
+pt_buffer_reset_offsets,668,native-boundary,native-boundary: outside original function lacks a checked native binding,pt_topa_entry_for_page
+pt_buffer_reset_markers,669,native-boundary,native-boundary: outside original function lacks a checked native binding,pt_topa_entry_for_page
+intel_pt_interrupt,691,native-boundary,native-boundary: outside original function lacks a checked native binding,perf_aux_output_begin;perf_aux_output_end;pt_buffer_reset_markers;pt_buffer_reset_offsets;pt_config_buffer;pt_config_start;pt_config_stop;pt_handle_status;pt_read_offset;pt_update_head
+cpu_emergency_stop_pt,693,native-boundary,native-boundary: outside original function lacks a checked native binding,pt_event_stop
+zhaoxin_event_sysfs_show,704,native-boundary,native-boundary: outside original function lacks a checked native binding,x86_event_sysfs_show
