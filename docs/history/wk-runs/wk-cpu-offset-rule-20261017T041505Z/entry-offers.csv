@@ -1,0 +1,9 @@
+function,source_own_admitted,source_whole_program_rc,real_compiled_members,entry_prepared,entry_stop,owner,new_links
+kick_process,True,-22,2,True,prepared,,0
+__initstub__kmod_core__1269_8858_migration_initearly,True,0,1,False,outside_live_core_text,P,0
+select_idle_core,True,0,1,False,emitted_native_contract_argument_2,P / U / V,0
+sched_use_asym_prio,True,0,1,False,native_entry_abi: used_pointer_became_scalar,P / U / V,0
+select_task_rq_rt,True,-13,4,True,prepared,,0
+print_rt_stats,True,-13,2,True,prepared,,0
+select_task_rq_dl,True,-13,3,True,prepared,,0
+print_dl_stats,True,-13,2,True,prepared,,0

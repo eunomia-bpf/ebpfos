@@ -1,0 +1,15 @@
+metric,value
+own_admitted_offered,8
+host_entry_prepared,5
+host_entry_refused,3
+KVM_boots,2
+logical_complete_object_loads,10
+physical_load_attempts,10
+load_failures,10
+new_links,0
+scheduler_linked_before,255
+scheduler_linked_after,255
+whole_image_linked_before,358
+whole_image_linked_after,358
+per_call_cost,unmeasured
+entry_hits_added,0

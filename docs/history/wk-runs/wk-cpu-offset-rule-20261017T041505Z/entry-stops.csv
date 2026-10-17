@@ -1,0 +1,6 @@
+function,instruction,normalized_cause,diagnostic,failed_subprogram,owner,links
+kick_process,114,btf_prototype: native argument pointee must be scalar or a scalar-only struct,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",__do_trace_ipi_send_cpu,P / SC / V,0
+select_task_rq_rt,128,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","R1 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)",find_lowest_rq,U / V,0
+print_rt_stats,30,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",print_rt_stats,U / V,0
+select_task_rq_dl,615,other: ptr_ pointer offset # is not allowed,ptr_ pointer offset 536964080 is not allowed,find_later_rq,U / V,0
+print_dl_stats,18,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",print_dl_stats,U / V,0

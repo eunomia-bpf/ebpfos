@@ -35,3 +35,5 @@ When launcher output remains empty, inspect and save process state, process grou
 ## Related lessons
 
 [QEMU build capabilities](qemu-build-missing-network-backend.md), [guest launch diagnostics](silent-guest-launch-preconditions.md), [tracing attachment prerequisites](tracing-btf-without-ftrace-site.md), [process-group completion](process-group-zombie-completion.md).
+
+The October17 [WK eight-entry follow-up](../history/wk-runs/wk-cpu-offset-rule-20261017T041505Z/entry-readback.md) observes an empty shell-background launcher with no entry output directory or matching process. An explicit Popen with detached session and DEVNULL stdin launches the owned preparation. Two later host API/import mistakes stop before QEMU; only the final two actual boots own execution evidence. Their five object refusals add zero links. Raw launcher records and the corrected executed reader remain in that run.
