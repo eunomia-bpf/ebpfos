@@ -1,3 +1,5 @@
 arm,version,function,program_id,live
 scan-forward,0,__x64_sys_mmap,6,0
 scan-forward,1,__x64_sys_mmap,8,0
+lookup-forward,0,__x64_sys_mmap,6,0
+lookup-forward,1,__x64_sys_mmap,8,0

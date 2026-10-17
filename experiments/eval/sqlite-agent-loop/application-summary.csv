@@ -9,3 +9,13 @@ scan-forward,0,0,trial,1,32,256,36812989,263168
 scan-forward,0,0,future,-1,256,2048,38727462,2103297
 scan-forward,1,1,trial,-1,160,16000,7856254,47364
 scan-forward,1,1,future,-1,256,25600,7822684,75776
+lookup-native,0,1,trial,-1,160,16000,7761360,47530
+lookup-native,0,1,future,-1,256,25600,7805831,76032
+lookup-native,1,0,trial,-1,160,1280,38035392,1314571
+lookup-native,1,0,future,-1,256,2048,38638505,2103297
+lookup-forward,0,1,trial,-1,96,9600,8311739,28320
+lookup-forward,0,1,trial,0,32,3200,8509744,9440
+lookup-forward,0,1,trial,1,32,3200,195289958,3286416
+lookup-forward,0,1,future,-1,256,25600,8456413,75520
+lookup-forward,1,0,trial,-1,160,1280,39755275,1314616
+lookup-forward,1,0,future,-1,256,2048,39179332,2103303

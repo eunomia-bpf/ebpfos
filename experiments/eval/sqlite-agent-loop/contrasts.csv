@@ -1,2 +1,3 @@
 arm,metric,ratio,bootstrap_low,bootstrap_high,bootstrap_block_samples,all_samples_retained
 scan-forward,subject batch versus faster paired native neighbors and unchanged,0.9307321721489697,0.9240250758186233,0.9413830874508214,20000,True
+lookup-forward,subject batch versus faster paired native neighbors and unchanged,25.02941498391909,24.662926261765744,25.325254456554664,20000,True

@@ -3,3 +3,7 @@ scan-native,0,56,0,1,2281611264,0
 scan-native,1,57,1,1,632,0
 scan-forward,0,59,0,1,2281611264,0
 scan-forward,1,60,1,1,632,0
+lookup-native,0,59,1,1,632,0
+lookup-native,1,60,0,1,2281611264,0
+lookup-forward,0,57,1,1,632,0
+lookup-forward,1,58,0,1,2281611264,0
