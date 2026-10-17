@@ -1,0 +1,6 @@
+callee,compiled_unlinked_functions_blocked,compiler_cause,owner
+wake_q_add,527,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,V
+housekeeping_setup,2,native-boundary: outside module function lacks a checked native binding,P
+do_idle,2,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+sched_clock_init_late,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U
+sysrq_sched_debug_show,1,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U

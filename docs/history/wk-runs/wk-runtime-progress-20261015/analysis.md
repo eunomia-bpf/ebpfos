@@ -1,3 +1,13 @@
+# Current coherent RT1757 switch
+
+The current [RT three-arm KVM result](../../../../experiments/rt-live/image-intake-analysis.md) links1,757 canonical originals together, including262/827 scheduler originals and138/1,012 canonical BusyBox names. Joining its actual names to WK's1684-member VFS core cut yields86 members:56 submitted as fs and30 generated tracing originals submitted as include/trace/events. Do not confuse submitted source labels with the requested canonical cut. All1,757 names are in the20,965-original canonical inventory.
+
+The current [scope extract](scopes.csv) uses this coherent switch and its positive compiled sample counts:15 names across waves,4 scheduler,0 VFS-core,14 BusyBox. Zero sampled VFS names is not evidence that no VFS function executes. The15 sampled names are lower bounds, not complete current-cohort entry coverage. There are8,292 compiled observer-recursion misses. The old364-member all-entry study's160 observed names and66 scheduler names belong to another cohort/window and are not silently carried into the1,757 count.
+
+Normal and injected-failure guests each link and restore1,757 with0 controller errors. The normal guest has2 complete native-equal workload blocks at the final cohort. The failure guest has no complete block labeled at its final cohort and has an uncredited280-byte tail. Actual direct E9 target checks match; source native calls and checked machine code remain. Isolated per-call binding cost is still unmeasured. Observed instrumented unpaired body/callee median differences range−10..+555ns across sampled rows; those spans include observer/callee effects and do not establish a total native-versus-compiled cost or effect proof. [Actual costs](../../../../experiments/rt-live/image-intake-data/batch-05/sampled-costs.csv), [observed scalar checks](../../../../experiments/rt-live/image-intake-data/batch-05/sampled-differentials.csv). No new compiler/KVM call is made by this host join.
+
+The analyses below are earlier, separately scoped measurements.
+
 Latest coherent runtime:352 total/249 scheduler/134 BusyBox/13 VFS on8fea;[new actual-image readback](linked352-readback.md). Earlier339/343 hit measurements keep their prior9fee scope;P two-entry pair remains separate.
 
 Current runtime:**343 linked/240 scheduler/134 BusyBox/13 VFS**. New update_rq_clock is1 logic/0 wrapper gain,with actual sched_clock_cpu retained;cpu_util still refuses scalar-tail entry transport. Exact retained339 EV observations remain147 fixed/153 any-phase;later4 arrivals have no hit credit orper-call price. [Actual symbols/entry bytes/receipts](linked343-readback.md). Dated earlier cohorts retain their own scope.

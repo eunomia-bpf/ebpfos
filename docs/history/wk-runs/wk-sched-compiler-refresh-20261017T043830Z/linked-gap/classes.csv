@@ -1,0 +1,56 @@
+cause,functions,verdict_scope,owner
+runtime: own-body admitted; current coherent link receipt absent,116,"{""admitted"": 116}",RT
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,89,"{""rejected"": 89}",P / V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,57,"{""not_checked"": 57}",P / V
+ownership: # must be referenced or trusted,35,"{""rejected"": 35}",U / V
+pointer_provenance: # invalid mem access 'scalar',25,"{""rejected"": 25}",U / V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",20,"{""rejected"": 20}",U / V
+btf_metadata: pointer store: stored value is not a BTF pointer,17,"{""rejected"": 17}",U / V
+other: # is ptr_<type> invalid negative access: off=-#,16,"{""rejected"": 16}",U / V
+other: pointer store: destination is not writable,16,"{""rejected"": 16}",U / V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),15,"{""not_checked"": 11, ""rejected"": 4}",P / V
+btf_prototype: arg## fixed memory cannot erase typed write authority,15,"{""not_checked"": 7, ""rejected"": 8}",U / V
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",15,"{""rejected"": 15}",U / V
+memory_bounds: access beyond BTF type bounds,11,"{""rejected"": 11}",U / V
+"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",9,"{""rejected"": 9}",U / V
+other: # type=scalar expected=fp,8,"{""rejected"": 8}",U / V
+dependency not compiled,6,"{""not_checked"": 6}",P / U / V / SC
+lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,6,"{""rejected"": 6}",WK
+return_abi: At subprogram exit the register # is not a scalar value (ptr_),6,"{""rejected"": 6}",P / V
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",5,"{""not_checked"": 5}",U / V
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,4,"{""rejected"": 4}",U / V
+memory_alignment: misaligned access off (#; #)+# size #,3,"{""rejected"": 3}",U / V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",3,"{""rejected"": 3}",U / V
+offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,3,"{""rejected"": 3}",U / V
+other: # cannot write into rdonly_untrusted_mem,3,"{""rejected"": 3}",U / V
+"other: # type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",3,"{""rejected"": 3}",U / V
+"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",3,"{""rejected"": 3}",U / V
+"other: # type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",3,"{""rejected"": 3}",U / V
+other: arg1 expected pointer to func,3,"{""rejected"": 3}",U / V
+other: pointer store: stored value is untrusted or expired,3,"{""rejected"": 3}",U / V
+other: variable ptr_ access var_off=(#; #) disallowed,3,"{""rejected"": 3}",U / V
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),3,"{""rejected"": 3}",P / V
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,"{""rejected"": 3}",P / V
+global_linkage: load succeeded without independent global-root prototype verification,2,"{""not_checked"": 2}",P / V
+"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",2,"{""rejected"": 2}",U / V
+other: kernel function kfree args## pointer type UNKNOWN  is not supported,2,"{""rejected"": 2}",U / V
+other: pointer store: immediate is not a nullable null pointer,2,"{""rejected"": 2}",U / V
+btf_metadata: pointer store: incompatible BTF pointee,1,"{""rejected"": 1}",U / V
+memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,"{""rejected"": 1}",U / V
+no_diagnostic,1,"{""rejected"": 1}",WK
+offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1,"{""rejected"": 1}",U / V
+offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,1,"{""rejected"": 1}",U / V
+"other: # type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",1,"{""rejected"": 1}",V
+"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",1,"{""rejected"": 1}",V
+other: arg2 expected pointer to func,1,"{""rejected"": 1}",U / V
+other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,"{""rejected"": 1}",WK
+other: kernel function __do_once_start args## pointer type INT _Bool is not supported,1,"{""rejected"": 1}",U / V
+other: kernel function trace_print_bitmask_seq args## pointer type UNKNOWN  is not supported,1,"{""rejected"": 1}",U / V
+"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,"{""rejected"": 1}",V
+pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,"{""rejected"": 1}",U / V
+pointer_provenance: Possibly NULL pointer passed to trusted arg2,1,"{""rejected"": 1}",V
+return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),1,"{""rejected"": 1}",P / V
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),1,"{""rejected"": 1}",P / V
+verifier_limit: The sequence of # jumps is too complex.,1,"{""rejected"": 1}",U
+inline assembly,0,{},P
+unimplemented opcode,0,{},U
