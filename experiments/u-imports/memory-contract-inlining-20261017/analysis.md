@@ -23,3 +23,5 @@ The complete guest logs, command records and failed attempts now reside in
 `results/u-memory-contracts-20261017/evidence.tar.gz` under their original relative
 paths; build.tar.gz and final-hints.tar.gz retain the input/tool trees.
 [Every archive member was checked before removal](../generated-field-hints-20261017/archives.csv).
+
+After the analyses/CSVs were pushed, the entire raw directory `results/u-memory-contracts-20261017/` was retired in the [next U cleanup](../nested-memory-calls-20261017/retirement.csv): 8 files / 1,846,735,433 logical bytes. Its compressed archives described above are no longer retained. The next comparison retains its independent replay inputs and evidence.

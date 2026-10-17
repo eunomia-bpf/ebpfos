@@ -1,5 +1,7 @@
 # U — generic effect compiler rules
 
+Afterccbfc7a60 push, removed the U build tree,older pushed memory-contract raw root and expanded current evidence:5,763 files/3,673,791,771 logical bytes. **Zero U build trees remain.** Current member-checked build/evidence archives retained;[inventory](nested-memory-calls-20261017/retirement.csv).
+
 [Nested memory calls/CSVs](nested-memory-calls-20261017/analysis.md):late ordinary inlining now closes newly exposed calls after argument composition. Remaining11 fixed-memory roots+23 controls **advanced3/admitted0/lost0** (target class1 original body plus1 containing graph);all8 own admissions/3 complete loads retained.185 host records,34 stable repeated units,68 authority comparisons with10 source witnesses,2,048 separate-native private records. Six added fallback check sites,cost unmeasured;no new lifetime/write permission or read fact. Hints inference0/Linux213/proposals1;production annotations+0/total1. **Scheduler linked in place261/827,new0.** Nine roots still stop before bodies at original-entry fixed-memory contracts;actual caller lifetime and writer/phase closure remain open. No whole-image run.
 
 After679031c56 push, retired both U build trees and the expanded current evidence:11,067 files/3,069,039,038 logical bytes. Zero U build trees remain;all three compressed archives are member-checked and retained. [Inventory](generated-field-hints-20261017/build-retirement.csv),[archives](generated-field-hints-20261017/archives.csv).
