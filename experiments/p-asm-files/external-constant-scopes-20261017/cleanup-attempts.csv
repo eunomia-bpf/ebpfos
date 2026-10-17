@@ -1,0 +1,3 @@
+attempt,status,freed_allocated_bytes,accounting_scope
+1,stopped_at_directory_symlink,unmeasured,partial
+2,completed,50798592,remaining_paths_lower_bound
