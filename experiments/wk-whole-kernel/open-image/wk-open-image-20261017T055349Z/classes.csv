@@ -1,26 +1,26 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,429,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,360,U
-native-boundary,255,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,449,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,366,U
+native-boundary,264,V
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,138,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",125,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",131,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,103,V
-ownership: # must be referenced or trusted,59,U
+ownership: # must be referenced or trusted,60,U
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",34,V
-unresolved_symbol: unresolved extern or call binding,28,P
+unresolved_symbol: unresolved extern or call binding,33,P
 other: pointer store: destination is not writable,23,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,17,U
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),13,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",13,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),13,V
+assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,12,P
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,12,U
 memory_bounds: access beyond BTF type bounds,12,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",12,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",11,V
 other: # is ptr_<type> invalid negative access: off=-#,11,V
 other: # type=scalar expected=fp,11,V
 pointer_provenance: # invalid mem access 'scalar',10,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,10,V
-assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,8,P
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",8,V
 other: # cannot write into rdonly_untrusted_mem,8,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",8,V
