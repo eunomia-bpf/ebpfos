@@ -1,0 +1,2 @@
+function,caller,address,bytes,instruction
+node_dirty_ok,get_page_from_freelist,0xffffffff81228299,e8121f0100,call   ffffffff8123a1b0 <node_dirty_ok>

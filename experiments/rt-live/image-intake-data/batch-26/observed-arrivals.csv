@@ -1,0 +1,9 @@
+function,module,normal_compiled_calls,per_call_cost,differential
+filemap_fdatawait_range,mm,0,not measured,not measured
+filemap_flush_nr,mm,0,not measured,not measured
+filemap_invalidate_unlock_two,mm,0,not measured,not measured
+folio_end_private_2,mm,0,not measured,not measured
+folio_end_read,mm,0,not measured,not measured
+folio_unlock,mm,0,not measured,not measured
+node_dirty_ok,mm,0,not measured,not measured
+noop_dirty_folio,mm,15075,not measured,not measured

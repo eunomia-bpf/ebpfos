@@ -1,0 +1,12 @@
+function,module,status,stage,reason,diagnostic
+__bpf_trace_reclaim_retry_zone,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__bpf_trace_reclaim_retry_zone"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""__bpf_trace_reclaim_retry_zone"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""__bpf_trace_reclaim_retry_zone"", ""native_arguments"": 8, ""status"": ""native_register_limit""}], ""source"": ""closure-selection""}"
+ct_idle_enter,kernel,native,emit,native-entry: no_entry_trace_site,{}
+filemap_fdatawait_range,mm,emitted,,,{}
+filemap_flush_nr,mm,emitted,,,{}
+filemap_invalidate_unlock_two,mm,emitted,,,{}
+folio_end_private_2,mm,emitted,,,{}
+folio_end_read,mm,emitted,,,{}
+folio_unlock,mm,emitted,,,{}
+mempool_free_pages,mm,native,emit,native-entry: emitted_native_contract_argument_0,{}
+node_dirty_ok,mm,emitted,,,{}
+noop_dirty_folio,mm,emitted,,,{}

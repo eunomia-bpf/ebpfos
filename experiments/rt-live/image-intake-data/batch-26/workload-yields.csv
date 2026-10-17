@@ -1,0 +1,4 @@
+arm,complete_blocks,parent_yields_per_block,worker_yields_per_block,workers_per_block,checked_zero_yield_returns,scope
+native,2,128,32,8,768,ordinary scheduler workload syscalls; complete blocks only
+compiled,326,128,32,8,125184,ordinary scheduler workload syscalls; complete blocks only
+failure,331,128,32,8,127104,ordinary scheduler workload syscalls; complete blocks only

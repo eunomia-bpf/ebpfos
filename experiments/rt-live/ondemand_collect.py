@@ -5,6 +5,7 @@ import csv
 import gzip
 import io
 import json
+import os
 import re
 import shutil
 from collections import Counter
@@ -90,6 +91,32 @@ def verifier_stop(text):
                 instruction_limit=processed[2] if processed else '')
 
 
+def workload_retirement(folder, arm):
+    """Check an observed process drain; old receipts establish no such claim."""
+    path = folder / 'workload-lifecycle.csv.gz'
+    if not path.exists():
+        return None
+    rows = records(path)
+    required = ['subreaper', 'leader-reaped', 'children-empty',
+                'bindings-restore', 'programs-release', 'programs-released']
+    positions = []
+    for event in required:
+        matches = [i for i, row in enumerate(rows) if row['event'] == event]
+        assert len(matches) == 1, (arm, event)
+        positions.append(matches[0])
+    assert positions == sorted(positions), (arm, 'program release preceded drain')
+    assert all(int(row['error']) == 0 for row in rows), (arm, 'failed process drain')
+    assert not any(row['event'] == 'retirement-withheld' for row in rows)
+    descendants = [row for row in rows if row['event'] == 'descendant-reaped']
+    assert all(positions[1] < i < positions[2] for i, row in enumerate(rows)
+               if row['event'] == 'descendant-reaped')
+    failed = sum(os.waitstatus_to_exitcode(int(row['wait_status'])) != 0
+                 for row in descendants)
+    return dict(arm=arm, owned_descendants_reaped=len(descendants),
+                failed_descendants=failed, release_after_ECHILD=True,
+                scope='controller-owned workload processes only')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ['run', 'out', 'baseline', 'prepared', 'candidates', 'busybox']:
@@ -150,6 +177,7 @@ def main():
                 updated.add(name)
     oracle = None
     arms, workload, patches, journals, progress, receipts = [], [], [], [], [], []
+    retirements = []
     refusals = []
     compiled_module_samples = Counter()
     snapshots_file = kvm / 'snapshots.json.gz'
@@ -162,6 +190,11 @@ def main():
         summary = json.loads(read(folder / 'summary.json.gz'))
         assert int(read(folder / 'controller.rc.gz')) == 0
         assert summary['errors'] == 0
+        retirement = workload_retirement(folder, arm)
+        if retirement:
+            if summary['workload_ok']:
+                assert retirement['failed_descendants'] == 0
+            retirements.append(retirement)
         sampled = records(folder / 'sampled-spans.csv.gz') if (folder / 'sampled-spans.csv.gz').exists() else []
         assert summary['new_timing_samples'] == sum(bool(r['ns']) for r in sampled)
         if arm == 'compiled':
@@ -307,6 +340,9 @@ def main():
         arms.append(dict(arm=arm, **summary))
         journals.extend(dict(arm=arm, **r) for r in journal)
         progress.extend(dict(arm=arm, **r) for r in records(folder / 'progress.csv.gz'))
+    if retirements:
+        assert len(retirements) == 3, 'mixed process-drain and legacy arms'
+        write(args.out / 'workload-retirement.csv', retirements)
     for name, rows in [('arms', arms), ('workload', workload),
                        ('entry-bytes', patches), ('journals', journals),
                        ('progress', progress)]:

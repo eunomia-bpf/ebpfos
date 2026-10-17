@@ -24,6 +24,7 @@
 #include <new>
 #include "function_entries.h"
 #include "ondemand_observe.h"
+#include "workload_processes.h"
 #include "../../tools/componentizer/idioms/field_authority.h"
 struct Fields {const btf *types;ebpfos_field_authority *authority;};
 static int fields(bpf_program *,bpf_prog_load_opts *opts,long cookie){
@@ -154,6 +155,10 @@ int main(int argc,char **argv){
  if(setrlimit(RLIMIT_NOFILE,&limit))return 2;
  std::ofstream("/output/fd-limits.csv")<<"soft_before,soft_after,hard\n"<<previous<<','<<limit.rlim_cur<<','<<limit.rlim_max<<'\n';
  auto *types=btf__parse("/sys/kernel/btf/vmlinux",nullptr);if(libbpf_get_error(types))return 2;
+ std::ofstream lifecycle("/output/workload-lifecycle.csv");lifecycle<<"event,pid,wait_status,error\n";
+ auto process_record=[&](const char *event,pid_t pid,int status,int error){lifecycle<<event<<','<<pid<<','<<status<<','<<error<<'\n';lifecycle.flush();};
+ int subreaper=rt_workload_subreaper();process_record("subreaper",getpid(),0,subreaper);
+ if(subreaper)return 2;
  std::ofstream journal("/output/journal.csv");journal<<"step,transport_rc,result,active_version,descriptor,recovery\n";
  std::ofstream outcomes("/output/functions.csv");outcomes<<"module,function,load_first,load_second,cold_link,eligible,linked,per_call_median_ns,per_call_tail_ns,retained_first,offered_cold_link,retained_second,first_only_cold_link,second_only_cold_link\n";
  std::ofstream versions("/output/versions.csv");versions<<"module,function,first_object,second_object,first_fields,second_fields,first_btf_id,second_btf_id,distinct_objects\n";
@@ -381,8 +386,18 @@ int main(int argc,char **argv){
  }
  if(failure||errors)kill(-child,SIGTERM);else marker("/tmp/rt-stop",1);
  if(!child_reaped){pid_t rc;do{rc=waitpid(child,&status,0);}while(rc<0&&errno==EINTR);child_reaped=rc==child;if(!child_reaped)++errors;}
- bool workload_ok=child_reaped&&WIFEXITED(status)&&!WEXITSTATUS(status);
+ process_record("leader-reaped",child,status,child_reaped?0:ECHILD);
+ auto drained=rt_workload_drain(child,failure||errors,process_record);
+ if(!drained.complete){
+  // Keep executable references on an unproven drain. The outer owned-guest
+  // timeout records a failed run and destroys the VM; it cannot credit this
+  // as completed work or leave a running guest with reclaimed programs.
+  process_record("retirement-withheld",0,0,drained.error);
+  for(;;)pause();
+ }
+ bool workload_ok=child_reaped&&WIFEXITED(status)&&!WEXITSTATUS(status)&&!drained.failed;
  observer.finish();
+ process_record("bindings-restore",0,0,0);
  unsigned rollback_count=0;
  for(size_t i=waves.size();i-->0;){auto &w=*waves[i];w.request.operation=4;
   int rc=request(w.manager,w.request,journal,"wave"+std::to_string(i)+(workload_ok?"-restore-native":"-workload-failure-rollback"));if(rc)++errors;else w.version=0;
@@ -395,5 +410,8 @@ int main(int argc,char **argv){
  for(auto &c:ready){linked<<c.module<<','<<c.name<<','<<c.linked<<','<<c.first_target<<','<<c.second_target<<','<<c.ip<<'\n';if(c.linked){++linked_count;++modules[c.module];retained_count+=c.retained_first;retained_second_count+=c.retained_second;}}
  std::ofstream module_counts("/output/modules.csv");module_counts<<"module,linked_in_place\n";for(auto &item:modules)module_counts<<item.first<<','<<item.second<<'\n';
  std::ofstream("/output/summary.json")<<"{\"linked_in_place\":"<<linked_count<<",\"kernel_sched\":"<<modules["kernel/sched"]<<",\"peak_active\":"<<peak<<",\"waves\":"<<waves.size()<<",\"admitted\":"<<admitted<<",\"load_failures\":"<<load_failures<<",\"retained_residents\":"<<retained_count<<",\"retained_seconds\":"<<retained_second_count<<",\"cold_failures\":"<<cold_failures<<",\"offered_cold_failures\":"<<offered_cold_failures<<",\"duplicate_observations\":"<<duplicates<<",\"rolled_back\":"<<rollback_count<<",\"errors\":"<<errors<<",\"workload_ok\":"<<(workload_ok?"true":"false")<<",\"injected_failure\":"<<(failure?"true":"false")<<",\"update_attempts\":"<<update_attempts<<",\"update_admitted\":"<<update_admitted<<",\"update_load_failures\":"<<update_load_failures<<",\"update_cold_failures\":"<<update_cold_failures<<",\"updates_applied\":"<<updates_applied<<",\"new_timing_samples\":"<<observer.count<<"}\n";
- for(auto &w:waves)close(w->manager);for(auto &c:ready){close(c.first);close(c.second);}for(auto &p:generations)close(p);close(resolver);return errors||(!failure&&!workload_ok)?1:0;
+ process_record("programs-release",0,0,0);
+ for(auto &w:waves)close(w->manager);for(auto &c:ready){close(c.first);close(c.second);}for(auto &p:generations)close(p);close(resolver);
+ process_record("programs-released",0,0,0);
+ return errors||(!failure&&!workload_ok)?1:0;
 }

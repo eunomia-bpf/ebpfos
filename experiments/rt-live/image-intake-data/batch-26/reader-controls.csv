@@ -1,0 +1,6 @@
+check,result,new_KVM_runs
+actual native lifecycle ordered before program release,passed,0
+absent historical lifecycle gives no drain claim,passed,0
+program release before drain rejects altered real receipt,passed,0
+withheld/error drain rejects altered real receipt,passed,0
+all three retained Batch25 arms lack lifecycle and receive no retroactive claim,passed,0

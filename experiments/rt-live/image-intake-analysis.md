@@ -1561,3 +1561,132 @@ while preserving 7,149 canonical references. This step's duplicate raw and build
 leaves retire after its evidence push; two RT roots remain below 3GiB each.
 
 After `79214a4ea` was pushed, [retirement](image-intake-data/batch-25/retirement.csv) removed 39,245 completed files/238,624,768 allocated bytes across 11 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,176 canonical cohort-plus-one-repair object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,both execution-image pairs,source/executable/refusal/rollback archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-25/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
+
+### Batch26: drain workload descendants before executable retirement
+
+**2,399 entries linked together (+8); outside project `kernel/ebpfos`
+2,354 (+8), L1 remains45; kernel/sched272 and canonical BusyBox146/1,012
+remain unchanged.** All2,391 previous residents retain, across75 modules.
+The cold workload lifecycle repair is applied to this common cohort on the
+same day. Coverage growth comes from eight independently completed source
+offers; the drain repair itself does not create compiler admissions.
+[Counting scopes](image-intake-data/batch-26/coverage-scopes.csv),
+[functions](image-intake-data/batch-26/functions.csv),
+[modules](image-intake-data/batch-26/modules.csv).
+
+The old controller signalled its workload group and waited only for its
+leader before restoring bindings and releasing program references. Leader
+exit leaves orphan descendants alive. The controller now enables Linux's
+child-subreaper ownership before forking, reaps its leader, and drains all
+owned descendants to `ECHILD` before restoring bindings or releasing executable
+programs. Cancellation completes group termination with SIGKILL; ordinary
+completion waits for remaining work. A wait/signal error withholds retirement
+and lets the independent owned-guest timeout fail the run. A detached group
+must finish independently or likewise times out without retirement credit.
+The controller owns no unrelated children. This changes cold test-workload
+ownership, not the component call path or a kernel-stack quiescence primitive.
+[Implementation](workload_processes.h), [controller](ondemand_switch.cpp),
+[lifecycle receipts](image-intake-data/batch-26/workload-lifecycle.csv).
+
+One separate four-vCPU/2GiB KVM control boot executes16 real Linux process
+cases: eight normal completions and eight cancellations. In every case the
+leader has exited while `/proc` witnesses an adopted descendant sleeping in
+`read`; cancellation descendants ignore SIGTERM. The legacy release condition
+is true while this process is alive in all16 cases. The shared drain helper
+then reaps one descendant per case: normal status0, cancellation signal9,
+with `ECHILD` and actual process disappearance before success. This is a
+negative witness for the old release condition, not an unsafe-free execution
+or evidence of a sleeping selected kernel frame.
+[Control source](workload_processes_control.cpp),
+[16 results](image-intake-data/batch-26/drain-controls.csv),
+[40 journal events](image-intake-data/batch-26/drain-control-journal.csv),
+[actual guest identity](image-intake-data/batch-26/drain-control-arm.csv).
+Five host reader controls accept ordered actual receipts, reject reversed
+release and failed/withheld drain, and give absent historical lifecycle files
+no retroactive credit. These are host checks, not five additional KVM boots.
+[Reader controls](image-intake-data/batch-26/reader-controls.csv).
+
+The separate native, normal switched and injected-failure KVM workload boots
+all return controller0/errors0. Both switched arms install2,399 entries together
+and restore2,399 through20 quiescent journals. All169,664 entry-byte checks
+match; both arms have zero load, cold-link and offered-link failures. Normal326
+and forced331 complete BusyBox bodies match native's two complete oracle
+blocks; normal includes two complete final-cohort blocks. The forced205-byte
+partial tail is excluded. Workload failure is expected in the forced arm;
+its leader exits with signal15, then two adopted descendants with signal15
+are reaped before the empty-child-set receipt, binding restoration and program
+release. Neither normal arm leaves adopted descendants. Binding rollback
+retains shared state and does not undo previous effects.
+[Arms](image-intake-data/batch-26/arms.csv),
+[workload](image-intake-data/batch-26/workload.csv),
+[drain summaries](image-intake-data/batch-26/workload-retirement.csv),
+[journals](image-intake-data/batch-26/journals-parts.csv),
+[entry checks](image-intake-data/batch-26/entry-byte-parts.csv).
+
+The bounded fresh cut selects11 completed WK sources from batches169–173,
+frozen while174 was the latest published batch. Eight emit and independently
+load/link in both copies and both switched arms: `filemap_fdatawait_range`,
+`filemap_flush_nr`, `filemap_invalidate_unlock_two`, `folio_end_private_2`,
+`folio_end_read`, `folio_unlock`, `node_dirty_ok`, `noop_dirty_folio`.
+Three real host refusals remain native: `__bpf_trace_reclaim_retry_zone` has
+an eight-argument register ABI the emitter cannot lower; `ct_idle_enter` has
+no entry trace site; `mempool_free_pages` retains its argument0 native-contract
+refusal. Exact nested diagnostics are retained; these are not executed
+source/effect differential failures. No per-function routing, new authority,
+guessed ABI, KOperation or other lane wait is introduced.
+[Preparation](image-intake-data/batch-26/preparation.csv),
+[barriers and owners](image-intake-data/batch-26/blocked-classes.csv),
+[runtime outcomes](image-intake-data/batch-26/candidates.csv).
+
+`noop_dirty_folio` records15,075 compiled entries in the normal BusyBox arm
+and14,929 in the forced arm; the separate native window observes143. These
+windows differ in length and do not imply a rate or speed comparison. The
+other seven arrival bindings have zero observed hits;2,391 retained residents
+are unsampled here. All40 actual observer attachments pass. The unchanged
+ordinary scheduler workload checks384 successful yield syscalls per complete
+block:768 native,125,184 normal and127,104 forced returns. No address-specific
+test entry calls the arrivals. **Zero new timing samples or eligible scalar
+differentials:** all2,399 individual source/effect differentials and arrival
+per-call costs remain unknown. BusyBox equality and syscall returns are
+narrower observations. Last Batch22 lock spans do not isolate binding overhead.
+[Arrival calls](image-intake-data/batch-26/observed-arrivals.csv),
+[counters](image-intake-data/batch-26/sampled-entry-counts.csv),
+[attachments](image-intake-data/batch-26/sampled-attachments.csv),
+[checked syscall returns](image-intake-data/batch-26/workload-yields.csv),
+[differential scope](image-intake-data/batch-26/sampled-differentials.csv).
+
+Static dumps retain eight roots,2,855 instruction rows across96 machine-body
+records and one aligned native caller edge. No ordinary binding instruction
+is added or removed: all7,173 previous canonical object/authority/final-IR
+references retain their hashes. Removable observers remain instrumentation.
+The historical named union grows2,394→2,402 (+8), not a jointly active2,402.
+[Code](image-intake-data/batch-26/code-counts.csv),
+[instructions](image-intake-data/batch-26/instructions.csv),
+[caller edge](image-intake-data/batch-26/native-callers.csv).
+
+PoCs5/6 remain **not accepted**, before the21:26UTC deadline recorded in
+[the route review](poc-route-review.csv). This fixes an actual userspace
+workload-owner gap and applies it to the common cohort; it does not close
+source-supplied inverse/lifetime contracts, queued kernel effects, arbitrary
+sleeping selected frames, two stateful scheduler algorithms, or compositional
+worker/IRQ compatibility. Further hint-policy fixture variants remain stopped.
+No new per-process/agent-evolution or layout-migration acceptance is claimed.
+
+Raw: `results/rt-image-intake-20261017-01/batch-26/`, plus `application-26/`
+and `open-next30-prepare/` under that parent. Four real KVM boots use the
+retained runtime358 image, distinct from later P context-contract images;
+newer-image admission/bare-entry compatibility is unmeasured. Limits remain
+2,048 subprograms versus upstream256, and1,000,000 processed
+instructions; this step changes neither. Eighteen exact published U producer
+tools,38 base-tool references,actual source/authority,compiler identities,
+commands,final objects,all guest outputs and failure journals are retained.
+The independently built control source/header/binary and its actual build
+command are archived separately; the final archived fixture source includes
+the pre-run correction retaining its pipe writer until drain. No kernel,
+verifier,JIT,program-flag,budget or ordinary-call code change, and no
+whole-image compiler/admission batch. Archives passed full CRC readback;
+all CSV extracts are at most1MB.
+[Execution images](image-intake-data/batch-26/images.csv),
+[replay archives](image-intake-data/batch-26/input-archives.csv).
+Cleanup before this step: pushed `fe16bce91` removed39,245 completed files/
+238,624,768 allocated bytes; this step's duplicates retire after publication.

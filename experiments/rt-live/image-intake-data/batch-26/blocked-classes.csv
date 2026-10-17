@@ -1,0 +1,4 @@
+function,stage,functions,owner,reason,execution_differential_failure
+__bpf_trace_reclaim_retry_zone,host entry preparation,1,U/P/RT,actual eight-argument native entry exceeds supported register ABI; keep native,False
+ct_idle_enter,host entry preparation,1,RT/P,no_entry_trace_site; keep native,False
+mempool_free_pages,host entry preparation,1,U/P/RT,emitted_native_contract_argument_0; keep native,False
