@@ -1208,6 +1208,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 18895,devm_kmalloc_release,drivers/base,kernel-src/drivers/base/devres.c,False,False,False,False,RT-batch-33
 18910,devm_pages_match,drivers/base,kernel-src/drivers/base/devres.c,False,False,False,False,RT-batch-33
 14983,devpts_kill_index,fs/devpts,kernel-src/fs/devpts/inode.c,False,False,False,False,RT-batch-33
+14982,devpts_new_index,fs/devpts,kernel-src/fs/devpts/inode.c,False,False,False,False,WK-ready-entry-round5
 18880,devres_node_add,drivers/base,kernel-src/drivers/base/devres.c,False,False,False,False,RT-batch-33
 19143,devtmpfs_init_fs_context,drivers/base,kernel-src/drivers/base/devtmpfs.c,False,False,True,False,RT-batch-33;SCH-cpu-offset-joins;WK-EV364
 1045,disable_8259A_irq,arch/x86/kernel,kernel-src/arch/x86/kernel/i8259.c,False,False,False,False,RT-batch-33
@@ -1641,6 +1642,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 17908,kbd_match,drivers/tty/vt,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,False,RT-batch-33
 3630,kernel_param_lock,kernel,kernel-src/kernel/params.c,False,False,False,False,RT-batch-33
 3629,kernel_param_unlock,kernel,kernel-src/kernel/params.c,False,False,False,False,RT-batch-33
+14852,kernfs_activate_one,fs/kernfs,kernel-src/fs/kernfs/dir.c,False,False,False,True,WK-ready-entry-round5
 14853,kernfs_active,fs/kernfs,kernel-src/fs/kernfs/dir.c,False,False,True,True,RT-batch-33;SCH-cpu-offset-joins;WK-EV364
 14832,kernfs_get,fs/kernfs,kernel-src/fs/kernfs/dir.c,False,False,False,False,WK-ready-entry-round4
 14855,kernfs_root_flags,fs/kernfs,kernel-src/fs/kernfs/dir.c,False,False,False,False,RT-batch-33

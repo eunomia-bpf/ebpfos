@@ -4,12 +4,12 @@
 
 | Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,536/20,965** | ≥185 witnessed (any wave) | 1 function: sched_yield 2.21–2.26× syscall; binding unmeasured |
+| Whole image | **2,538/20,965** | ≥186 witnessed (any wave) | 1 function: sched_yield 2.21–2.26× syscall; binding unmeasured |
 | Target kernel/sched | **286/827** | ≥72 witnessed (any wave) | 1 function: sched_yield 2.21–2.26× syscall; binding unmeasured |
 | VFS core fs/*.c | **164/1,684** | ≥15 witnessed (any wave) | Unmeasured |
 | BusyBox paths | **151/1,012** | ≥131 witnessed (any wave) | Unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,462 +74 distinct scoped lane names;scheduler +14 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,462,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,462 +76 distinct scoped lane names;scheduler +14 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,462,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
 Per-process: **10 task exports/two same-source versions,including real sleeping frames** ([RT](../rt-live/task-sleeping-analysis.md));agent evolution: **2 bounded no-hook loops;2 memory exports**,separate cohort. **PoC8 unaccepted; profile variants stopped** ([five questions and remaining gaps](../eval/agent-evolution/acceptance/analysis.md)). [Latest entry application](ready-entry-round4/analysis.md): **+54 whole-image /+47 VFS /+0 scheduler /+1 BusyBox**,540 entry-byte checks,0 new individual witnesses. [P-image cold checks](scheduler-bulk-bindings/analysis.md):12 eligible originals already linked;6 context refusals. The strict bulk-binding cut is complete;its native-boundary closure,cost and benefit scopes remain separate. [Compiler checkpoint](scheduler-bulk-bindings/cut/sched-compile/analysis.md): **814/827**,0 gains/0 losses against the same prior names; compiler-only snapshot.

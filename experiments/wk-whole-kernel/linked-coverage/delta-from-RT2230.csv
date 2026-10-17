@@ -83,6 +83,7 @@ addition,deactivate_task,True,False,False,RT-batch-33;U-sized-object-contracts-2
 addition,default_is_visible,False,False,False,RT-batch-33;U-field-storage-layout-20261017,former RT2230 headline
 addition,defer_free_barrier,False,False,False,RT-batch-33;WK-ready-entry-round3,former RT2230 headline
 addition,dequeue_task_dl,True,False,False,P-cold-entry-selection-20261017,former RT2230 headline
+addition,devpts_new_index,False,False,False,WK-ready-entry-round5,former RT2230 headline
 addition,dma_direct_free_pages,False,False,False,RT-batch-33,former RT2230 headline
 addition,do_sched_yield,True,False,False,RT-batch-33;U-mixed-storage-calls-20261017,former RT2230 headline
 addition,down_write_trylock,False,False,False,RT-batch-33,former RT2230 headline
@@ -160,6 +161,7 @@ addition,is_bad_inode,False,True,False,RT-batch-33,former RT2230 headline
 addition,is_current_namespace,False,True,False,RT-batch-33;WK-ready-entry-round4,former RT2230 headline
 addition,is_empty_dir_inode,False,True,False,RT-batch-33;WK-ready-entry-round4,former RT2230 headline
 addition,is_visible,False,False,False,RT-batch-33;U-field-storage-layout-20261017,former RT2230 headline
+addition,kernfs_activate_one,False,False,False,WK-ready-entry-round5,former RT2230 headline
 addition,kernfs_get,False,False,False,WK-ready-entry-round4,former RT2230 headline
 addition,kernfs_test_super,False,False,False,WK-ready-entry-round4,former RT2230 headline
 addition,kill_anon_super,False,True,False,RT-batch-33,former RT2230 headline

@@ -21,6 +21,7 @@ cond_tick_broadcast_enter,4560,kernel-src/kernel/sched/idle.c,True,False,False,s
 cond_tick_broadcast_exit,4561,kernel-src/kernel/sched/idle.c,True,False,False,scheduler logic and initialization,P-boundary-composition
 cpuset_cpumask_can_shrink,4430,kernel-src/kernel/sched/core.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017
 dequeue_task_dl,4635,kernel-src/kernel/sched/deadline.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017
+devpts_new_index,14982,kernel-src/fs/devpts/inode.c,False,False,False,other module,WK-ready-entry-round5
 fileattr_fill_flags,14401,kernel-src/fs/file_attr.c,False,True,False,other module,WK-ready-entry-round4
 fileattr_fill_xflags,14400,kernel-src/fs/file_attr.c,False,True,False,other module,WK-ready-entry-round4
 fpstate_init_user,1353,kernel-src/arch/x86/kernel/fpu/core.c,False,False,False,other module,U-field-writer-spans-20261017
@@ -45,6 +46,7 @@ intel_pebs_aliases_ivb,363,kernel-src/arch/x86/events/intel/core.c,False,False,F
 intel_pebs_aliases_skl,368,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-writer-spans-20261017
 intel_pebs_aliases_snb,362,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-writer-spans-20261017
 iput_not_last,13470,kernel-src/fs/inode.c,False,True,False,other module,WK-ready-entry-round4
+kernfs_activate_one,14852,kernel-src/fs/kernfs/dir.c,False,False,False,other module,WK-ready-entry-round5
 kernfs_get,14832,kernel-src/fs/kernfs/dir.c,False,False,False,other module,WK-ready-entry-round4
 kernfs_test_super,14802,kernel-src/fs/kernfs/mount.c,False,False,False,other module,WK-ready-entry-round4
 m_stop,13768,kernel-src/fs/namespace.c,False,True,False,other module,WK-ready-entry-round4
