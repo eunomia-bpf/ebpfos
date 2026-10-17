@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+2891,__cpuhp_remove_state,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2892,cpuhp_ap_report_dead,1,admitted,0,,,,
+2893,cpuhp_ap_sync_alive,1,admitted,0,,,,
+2894,cpu_maps_update_begin,1,admitted,0,,,,
+2895,cpu_maps_update_done,1,admitted,0,,,,
+2896,cpus_write_lock,1,admitted,0,,,,
+2897,cpus_write_unlock,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+2898,cpu_hotplug_disable_offlining,1,admitted,0,,,,
+2899,cpu_smt_disable,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2900,cpu_smt_set_num_threads,1,admitted,0,,,,
+2901,cpuhp_threads_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2902,cpuhp_init_state,1,admitted,0,,,,
+2903,cpuhp_should_run,1,admitted,0,,,,
+2904,cpuhp_thread_fun,1,rejected,-22,ownership: # must be referenced or trusted,55,55,U
+2905,clear_tasks_mm_cpumask,1,rejected,-22,ownership: # must be referenced or trusted,36,36,U
+2906,cpuhp_report_idle_dead,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2907,cpuhp_complete_idle_dead,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+2908,cpu_device_down,1,admitted,0,,,,
+2909,smp_shutdown_nonboot_cpus,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2910,notify_cpu_starting,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",24,24,V
+2911,cpuhp_online_idle,1,rejected,-22,ownership: # must be referenced or trusted,33,33,U
+2912,cpu_device_up,1,admitted,0,,,,
+2913,bringup_hibernate_cpu,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2914,bringup_nonboot_cpus,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2915,cpuhp_bringup_cpus_parallel,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2916,cpuhp_bringup_mask,1,admitted,0,,,,
+2917,init_cpu_present,1,admitted,0,,,,
+2918,init_cpu_possible,1,admitted,0,,,,
+2919,set_cpu_online,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",22,22,V
+2920,set_cpu_possible,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",22,22,V
+2921,boot_cpu_init,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",20,20,V
+2922,boot_cpu_hotplug_init,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",17,17,V
+2923,rcuwait_wake_up,1,rejected,-22,ownership: # must be referenced or trusted,43,43,U
+2924,do_exit,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2925,coredump_task_exit,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2926,__do_trace_sched_process_exit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,50,V
+2927,release_task,1,rejected,-13,other: pointer store: destination is not writable,43,43,V
+2928,kill_orphaned_pgrp,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',25,25,V
+2929,will_become_orphaned_pgrp,1,admitted,0,,,,
+2930,put_task_struct_rcu_user,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2931,delayed_put_task_struct,1,rejected,-22,other: arg1 expected pointer to func,31,31,V
+2932,__do_trace_sched_process_free,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+2933,abort,1,admitted,0,,,,
+2934,__initstub__kmod_exit__717_124_kernel_exit_sysfs_init7,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2935,oops_count_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2936,__initstub__kmod_exit__715_105_kernel_exit_sysctls_init7,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,9,V
+2937,is_current_pgrp_orphaned,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,21,21,V
+2938,make_task_dead,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2939,refcount_inc.3570,1,admitted,0,,,,
+2940,__x64_sys_exit,1,admitted,0,,,,
+2941,do_group_exit,1,rejected,-22,ownership: # must be referenced or trusted,26,26,U
+2942,__x64_sys_exit_group,1,admitted,0,,,,
+2943,pid_child_should_wake,1,admitted,0,,,,
+2944,__wake_up_parent,1,rejected,-22,ownership: # must be referenced or trusted,19,19,U
+2945,__do_wait,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,111,111,V
+2946,wait_consider_task,1,rejected,-22,ownership: # must be referenced or trusted,205,205,U
+2947,put_task_struct,1,rejected,-22,other: arg1 expected pointer to func,26,26,V
+2948,kernel_waitid_prepare,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2949,__x64_sys_waitid,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2950,do_wait,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2951,__do_trace_sched_process_wait,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+2952,child_wait_callback,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2953,kernel_wait4,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,10,V
+2954,kernel_wait,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,24,24,V
