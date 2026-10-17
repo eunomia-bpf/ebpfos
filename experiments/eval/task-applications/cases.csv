@@ -1,0 +1,4 @@
+case,actual_application,matched_input,groups,phases,repeats,timing_scope
+file,BusyBox cp/cmp/tar/find,32768 ascending numeric lines,2,5,3,fork/exec application wall; input setup and directory cleanup excluded
+pipe,BusyBox cat/sort/sort/cmp pipeline,same32768 lines,2,5,3,complete pipeline application wall
+exec,100 BusyBox true execs in a shell,100 identical successful commands,2,5,3,complete exec-loop application wall
