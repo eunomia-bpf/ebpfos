@@ -381,3 +381,6 @@ The October17 [352-function runtime readback/CSV](../history/wk-runs/wk-runtime-
 
 
 The [whole022937 partial compilation readback/CSVs](../history/wk-runs/wk-full022937-compile-20261017T025719Z/analysis.md) repeats the original/prepared-unit denominator trap:the first1,383 saved rows containonly178 canonical originals(94 compiled,63 real storage failures,21 declared native) alongside1,205 generated auxiliaries. Join the actual canonical source-name inventory before reporting original progress;early unit-order statistics are not representative ofthe20,965 originals. Preserve declared-native bodies separately andpending rows asunattempted,not compiler failures. The compressed cutoff andexecuted reader retain every classified row;the current live log's earlier1,300/49 counter describes a different instant.
+
+
+The [new235158 VMA callback entry attempt/CSV](../history/wk-runs/wk-busybox-open-scope-20261016T235158Z-result/entry-arrival.md) returns host status0/linked1 after emitting a body,while its final entry table has0 prepared entries andrefuses emitted native argument0. Arity compatibility isnot complete argument-contract compatibility. Preserve that distinction:the own admission isreal,but thishost emission establishes0 KVM loads/links andno price. The real source/field contract stayschecked;no body orpointer assertion isfabricated toforce eligibility.
