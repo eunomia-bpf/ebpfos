@@ -1,23 +1,23 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,687,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,480,U
-native-boundary,375,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",242,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,207,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,703,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,481,U
+native-boundary,380,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",246,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,209,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,186,V
-ownership: # must be referenced or trusted,165,U
+ownership: # must be referenced or trusted,181,U
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",68,V
-other: pointer store: destination is not writable,58,V
+other: pointer store: destination is not writable,61,V
 pointer_provenance: # invalid mem access 'scalar',51,V
 unresolved_symbol: unresolved extern or call binding,50,P
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),47,V
-field_authority: pointer store: field authority missing for func## type=# off=# size=#,28,U
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),48,V
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,29,U
 other: # type=scalar expected=fp,27,V
-"memory_write_authority: write into map forbidden, value_size=# off=# size=#",22,V
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",24,V
 other: # cannot write into rdonly_untrusted_mem,22,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,22,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,21,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",21,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg1,21,V
 codegen: unsupported argument ABI,19,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",19,V
 other: # is ptr_<type> invalid negative access: off=-#,16,V
@@ -30,9 +30,9 @@ btf_metadata: pointer store: stored value is not a BTF pointer,12,V
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,12,U
 other: pointer store: stored value is untrusted or expired,12,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",10,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg2,9,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,8,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg2,8,V
-return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),7,V
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),8,V
 "native-boundary: {""native_scalar_packets"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",6,V
 other: # is not a scalar,6,V
@@ -61,7 +61,9 @@ instruction: last insn is not an exit or jmp,2,U
 native-reconcile: unresolved compiler packet ABI at native boundary,2,V
 no_diagnostic,2,V
 "other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",2,V
+other: # pointer |= pointer prohibited,2,V
 other: arg2 expected pointer to func,2,V
+other: kernel function kstrtoint args## pointer type INT int is not supported,2,V
 other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,2,V
 other: kernel function vfree args## pointer type UNKNOWN  is not supported,2,V
 other: math between trusted_ptr_ pointer and # is not allowed,2,V
@@ -287,7 +289,6 @@ native-boundary: native inline variable__ffs in intel_pmu_pebs_event_update_no_d
 offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1,V
 other: # cannot write into rdonly_mem,1,V
-other: # pointer |= pointer prohibited,1,V
 other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
 other: invalid size of register spill,1,V
 other: kernel function __get_file_rcu args## pointer type PTR  is not supported,1,V
@@ -299,6 +300,7 @@ other: kernel function per_cpu_ptr_to_phys args## pointer type UNKNOWN  is not s
 other: kernel function tlb_remove_table args## pointer type UNKNOWN  is not supported,1,V
 other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,1,V
 other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,V
+other: variable ? access var_off=(#; #) disallowed,1,V
 pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),1,V
 stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U
