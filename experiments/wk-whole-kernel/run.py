@@ -65,6 +65,7 @@ PLUGINS = [
     ('percpu-bounds', 'idioms/checked_percpu_arrays.cpp', 'core analysis passes transformutils'),
     ('abi', 'abi_debug_pass.cpp', 'core passes'),
     ('arg-packets', 'idioms/scalar_arg_packets.cpp', 'core analysis passes transformutils'),
+    ('native-register-arguments', 'component_link/register_entry.cpp', 'core analysis passes transformutils ipo linker'),
     ('subprograms', 'whole_kernel/subprograms.cpp', 'core analysis passes transformutils ipo'),
     ('returns', 'source_return_types.cpp', 'core passes'),
     ('induction', 'idioms/pointer_induction.cpp', 'core analysis passes'),
@@ -594,6 +595,7 @@ def stages(build, source, work):
         # a still-live initializer remains refused by the same importer.
         # Source inline-frame reconstruction belongs to the earlier x86 pass.
         ('native-reconcile', ['types'], 'ebpfos-native-reconcile,verify'),
+        ('native-register-arguments', ['native-register-arguments', 'types', *null_checks], 'ebpfos-native-register-arguments,ebpfos-btf-native-object-arguments,'+checked_uses+'verify'),
     ] if NATIVE_SET or NATIVE_UNITS else []) + ([
         ('global-bounds', ['global-bounds'], 'ebpfos-checked-global-words,verify'),
         ('percpu-bounds', ['percpu-bounds'], 'ebpfos-checked-percpu-arrays,verify'),

@@ -1,0 +1,2 @@
+tests,passed,includes
+9,True,stage ordering; late native dependency capture; frozen recipe recovery

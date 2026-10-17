@@ -1,0 +1,2 @@
+family,pairs,mismatches,return_and_state_match,guest_userspace,bpf_execution
+native register and retained private storage ABI,8643,0,True,True,False

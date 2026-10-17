@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Check typed packet elimination, native C writes/results and strict refusals."""
-import argparse,gzip,json,re,subprocess
+import argparse,gzip,json,re,subprocess,sys,struct
 from pathlib import Path
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--tool',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();o=a.out.resolve();o.mkdir(parents=True,exist_ok=True)
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--tool',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--plugin',type=Path);a=p.parse_args();o=a.out.resolve();o.mkdir(parents=True,exist_ok=True)
  def run(label,args,ok=True):
   cmd=list(map(str,args));r=subprocess.run(cmd,capture_output=True);(o/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=cmd,rc=r.returncode)).encode()+b'\n'+r.stdout+r.stderr));assert(r.returncode==0)==ok,(label,r.stderr.decode());return r.stdout
  schema='struct object {long value;long guard;};\n';native=schema+'__attribute__((noinline)) long root(struct object *o,long delta){o->value+=delta;return o->value*7;}\n'
@@ -63,5 +63,59 @@ int main(void){for(long v=-64;v<=64;v++)for(long d=-16;d<=16;d++){struct object 
  start=used.index(definition);end=used.index('\n}',start);part=used[start:end];ret=re.search(r'ret i64 (%[0-9A-Za-z_.]+)',part)
  part=part[:ret.start()]+f'%used = add i64 {ret[1]}, {first}\n  ret i64 %used'+part[ret.end():];used=used[:start]+part+used[end:]
  transform('used-pointer-bits',used,'register_type',o/'unused-native')
+
+ # A retained scalar slot carries a checked caller bound and the source
+ # scope can carry synchronization effects. Neither belongs to the temporary
+ # packet ABI, and neither may disappear when restoring native registers.
+ tagged=physical.replace('long root(long delta,',
+     'long root(long delta __attribute__((btf_decl_tag("arg:max:7"))),')
+ tagged=tagged.replace('long root(', '__attribute__((btf_decl_tag("context_acquire:o"))) long root(',1)
+ (o/'tagged.c').write_text(tagged)
+ run('tagged-source',['clang-18','-g','-O1','-fno-eliminate-unused-debug-types','-emit-llvm','-c',o/'tagged.c','-o',o/'tagged.bc'])
+ tagged=run('tagged-ir',['llvm-dis-18',o/'tagged.bc','-o','-']).decode()
+ line=next(x for x in tagged.splitlines()if x.startswith('define ')and'@logical('in x)
+ ident=re.search(r'!dbg !(\d+)',line)[1];node=next(x for x in tagged.splitlines()if x.startswith('!'+ident+' ='));signature=re.search(r'type: !(\d+)',node)[1]
+ tagged='\n'.join(x.replace(' !dbg',' "ebpfos.scalar-tail"="r1,;0:i64;" !dbg').replace(' {',' !ebpfos.source.value-abi !99999 {')if x.startswith('define ')and'@root('in x else x for x in tagged.splitlines())+'\n!99999 = !{!'+signature+'}\n'
+ result=transform('retained-contracts',tagged,'registers_restored')
+ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+ from test_abi_frame_types import btf_types
+ run('tagged-object',['llc-18','-mtriple=bpf','-filetype=obj',result,'-o',o/'tagged.o'])
+ types=btf_types(o/'tagged.o');functions={i:t['name']for i,t in types.items()if t['kind']==12}
+ tags={(functions.get(t['target']),t['name'],struct.unpack('<i',t['payload'])[0])for t in types.values()if t['kind']==17}
+ assert ('root','arg:max:7',1)in tags and ('root','arg:max:7',0)not in tags,tags
+ assert ('root','context_acquire:o',-1)in tags,tags
+ restored_text=run('tagged-restored-ir',['llvm-dis-18',result,'-o','-']).decode()
+ header=next(x for x in restored_text.splitlines()if x.startswith('define ')and'@root('in x)
+ scope=re.search(r'!dbg !(\d+)',header)[1];nodes={m[1]:m[2]for m in re.finditer(r'^!(\d+) = (.*)$',restored_text,re.M)}
+ signature=re.search(r'type: !(\d+)',nodes[scope])[1]
+ transport=re.search(r'!ebpfos.source.transport-abi !(\d+)',header)[1]
+ assert nodes[transport]=='!{!'+signature+'}',(nodes[transport],signature)
+ # An argument-size tag names a physical register before restoration; its
+ # count must follow the same permutation as that register.
+ sized_native=schema+'long root(struct object *o,unsigned n,long delta){if(n<sizeof(*o))return 0;o->value+=delta;return o->value;}\nint main(void){return 0;}\n'
+ (o/'sized-native.c').write_text(sized_native);run('sized-native',['clang-18','-g','-O1','-fno-eliminate-unused-debug-types','-fno-pie','-no-pie',o/'sized-native.c','-o',o/'sized-native']);run('sized-btf',['pahole','-J',o/'sized-native'])
+ sized=schema+'struct frame{unsigned long slot;};\n__attribute__((noinline)) unsigned long read_packet(const struct frame *p){return p->slot;}\nlong logical(struct object *o,unsigned n,long delta){if(n<sizeof(*o))return 0;o->value+=delta;return o->value;}\nlong root(unsigned n,struct object *o __attribute__((btf_decl_tag("arg:sz:0"))),const struct frame *p){long delta=read_packet(p);if(n<sizeof(*o))return 0;o->value+=delta;return o->value;}\n'
+ (o/'sized.c').write_text(sized);run('sized-source',['clang-18','-g','-O1','-fno-eliminate-unused-debug-types','-emit-llvm','-c',o/'sized.c','-o',o/'sized.bc']);sized=run('sized-ir',['llvm-dis-18',o/'sized.bc','-o','-']).decode()
+ line=next(x for x in sized.splitlines()if x.startswith('define ')and'@logical('in x);ident=re.search(r'!dbg !(\d+)',line)[1];node=next(x for x in sized.splitlines()if x.startswith('!'+ident+' ='));signature=re.search(r'type: !(\d+)',node)[1]
+ sized='\n'.join(x.replace(' !dbg',' "ebpfos.scalar-tail"="r1,0,;2:i64;" !dbg').replace(' {',' !ebpfos.source.value-abi !99999 {')if x.startswith('define ')and'@root('in x else x for x in sized.splitlines())+'\n!99999 = !{!'+signature+'}\n'
+ result=transform('permuted-size-contract',sized,'registers_restored',o/'sized-native')
+ run('sized-object',['llc-18','-mtriple=bpf','-filetype=obj',result,'-o',o/'sized.o']);types=btf_types(o/'sized.o');functions={i:t['name']for i,t in types.items()if t['kind']==12};tags={(functions.get(t['target']),t['name'],struct.unpack('<i',t['payload'])[0])for t in types.values()if t['kind']==17}
+ assert ('root','arg:sz:1',0)in tags and ('root','arg:sz:0',0)not in tags,tags
+ transform('count-in-packet',sized.replace('!"arg:sz:0"','!"arg:sz:2"'),'packet_size_contract',o/'sized-native')
+ if a.plugin:
+  import os
+  # The automatic producer applies the identical checked restoration and
+  # refuses an existing packed caller without publishing a partial draft.
+  for label in ['positive','retained-contracts','permuted-size-contract','existing-caller']:
+   image=o/('sized-native'if label=='permuted-size-contract'else'native')
+   output=o/(label+'-plugin.bc');command=['opt-18','-mtriple=bpf','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-native-register-arguments,verify',str(o/(label+'.bc')),'-o',str(output)]
+   process=subprocess.run(command,env={**os.environ,'EBPFOS_TYPE_BTF':str(image)},capture_output=True)
+   (o/(label+'-plugin.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=command,rc=process.returncode)).encode()+b'\n'+process.stdout+process.stderr));assert process.returncode==0,process.stderr.decode()
+   report=json.loads(process.stdout);assert report['native_register_arguments']==(0 if label=='existing-caller'else 1),report
+   actual=run(label+'-plugin-ir',['llvm-dis-18',output,'-o','-']).decode()
+   assert ('@root.packed('not in actual)
+   if label=='existing-caller':assert 'ebpfos.scalar-tail'in actual and '@caller('in actual
+   else:assert 'ebpfos.scalar-tail'not in next(line for line in actual.splitlines()if line.startswith('define ')and'@root('in line)
+   checks.append(dict(control=label+'-automatic',status='refused_without_mutation'if label=='existing-caller'else'registers_restored'))
  result=dict(controls=checks,host_state_pairs=2*129*33+129,return_and_state_match=True,eliminated_control_packet_allocas_after=0,eliminated_control_packet_casts_after=0,eliminated_control_extra_calls_after=0,retained_control_packet_allocas_after=retained_report['packet_allocas_remaining'],kvm=False);(o/'summary.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()));print(json.dumps(result))
 if __name__=='__main__':main()

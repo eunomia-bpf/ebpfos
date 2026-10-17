@@ -1,0 +1,9 @@
+attempt,result
+inlined formal cast hypothesis,4 contract-count changes:1 add and3 removals;not landed;no admission claim
+LLVM DINodeArray equality build,operator== unsupported;use .get() for node identity;build failure retained
+initial family guest,missing execution.rc;no differential credit;complete rerun passes
+bound control preparation,removed machine operation left local debug value undefined;assembly refused;corrected before load
+publication pass spelling,unknown pass;no execution;not landed
+repeat full type recovery 4147,0 new typed or forwarded argument contracts;not a proposed rule;host diagnostic only
+repeat full type recovery 4932,0 new typed or forwarded argument contracts;not a proposed rule;host diagnostic only
+repeat full type recovery 10903,0 new typed or forwarded argument contracts;not a proposed rule;host diagnostic only

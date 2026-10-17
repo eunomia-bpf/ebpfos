@@ -1,0 +1,16 @@
+metric,value
+screened,1682
+restored,122
+private_packets_eliminated,97
+private_packets_retained,25
+first_stops_changed,93
+advanced,2
+admitted,0
+lost,0
+before_checked,84
+after_checked,17
+write_authority_stops,42
+callback_proto_stops,21
+unknown_pointee_stops,26
+linked_in_place,0
+headline_change,0

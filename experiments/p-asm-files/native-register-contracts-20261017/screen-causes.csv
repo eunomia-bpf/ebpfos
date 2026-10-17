@@ -1,0 +1,9 @@
+status,functions
+no_packet,1417
+registers_restored,122
+native_register_limit,119
+source_prototype_layout,10
+argument_register_type,9
+native_entry_identity,3
+result_register_type,1
+packet_descriptor,1

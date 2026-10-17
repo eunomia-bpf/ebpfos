@@ -1,0 +1,37 @@
+own,stop,functions
+not_checked,arg#1 fixed memory cannot erase typed write authority,25
+not_checked,arg#0 fixed memory cannot erase typed write authority,11
+rejected,R1 type=scalar expected=fp,10
+not_checked,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22,9
+not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,8
+not_checked,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,6
+not_checked,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,5
+not_checked,arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22,4
+not_checked,arg#2 fixed memory cannot erase typed write authority,4
+not_checked,arg#3 reference type('FUNC_PROTO ') size cannot be determined: -22,4
+not_checked,arg#4 reference type('UNKNOWN ') size cannot be determined: -22,4
+not_checked,arg#3 reference type('UNKNOWN ') size cannot be determined: -22,3
+not_checked,arg#0 reference type('FUNC_PROTO ') size cannot be determined: -22,2
+not_checked,arg#4 reference type('FUNC_PROTO ') size cannot be determined: -22,2
+not_checked,arg#3 fixed memory cannot erase typed write authority,2
+rejected,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar",2
+not_checked,libbpf: failed to find BTF for extern 'return_to_handler': -2,2
+rejected,"arg#4 pointer type UNKNOWN  must point to scalar, or struct with scalar",1
+rejected,math between mem pointer and register with unbounded min value is not allowed,1
+not_checked,Global function __wk_btf_5f5f6b7468726561645f6372656174655f6f6e5f6e6f6465() return value not void or scalar. Only those are supported.,1
+not_checked,Global function __wk_btf_6372656174655f7065726370755f697271616374696f6e() return value not void or scalar. Only those are supported.,1
+not_checked,Global function __wk_btf_6972715f646f6d61696e5f6372656174655f73696d706c65() return value not void or scalar. Only those are supported.,1
+rejected,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed,1
+rejected,value -2147483648 makes mem pointer be out of bounds,1
+not_checked,Global function __wk_btf_747269676765725f646174615f616c6c6f63() return value not void or scalar. Only those are supported.,1
+not_checked,Global function __wk_btf_6c6f6f6b75705f6e756c6c735f656c656d5f726177() return value not void or scalar. Only those are supported.,1
+not_checked,Global function __wk_btf_6c6f6f6b75705f656c656d5f726177() return value not void or scalar. Only those are supported.,1
+not_checked,libbpf: failed to alloc map '.bss.wkarg2' content buffer: -EINVAL,1
+not_checked,Global function __wk_btf_66696c656d61705f6765745f656e747279() return value not void or scalar. Only those are supported.,1
+rejected,"arg#3 pointer type PTR  must point to scalar, or struct with scalar",1
+not_checked,Global function __wk_btf_5f5f616c6c6f635f66726f7a656e5f70616765735f6e6f70726f66() return value not void or scalar. Only those are supported.,1
+not_checked,Global function __wk_btf_66696e645f696e6f64655f726375() return value not void or scalar. Only those are supported.,1
+not_checked,Global function __wk_btf_66696e645f696e6f64655f6e6f77616974() return value not void or scalar. Only those are supported.,1
+not_checked,Global function __wk_btf_73696d706c655f646e616d65() return value not void or scalar. Only those are supported.,1
+not_checked,Global function __wk_btf_70726f635f73796d6c696e6b() return value not void or scalar. Only those are supported.,1
+not_checked,Global function __wk_btf_70726f635f6372656174655f73696e676c655f64617461() return value not void or scalar. Only those are supported.,1

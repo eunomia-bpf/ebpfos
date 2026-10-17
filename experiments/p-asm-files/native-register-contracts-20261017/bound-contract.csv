@@ -1,0 +1,5 @@
+arm,input,rc,errno,stage,load_instructions,global_functions,verifier_log_capacity,verifier_log_bytes,verifier_log_full,verifier_log_level
+before,7,0,0,load,9,2,8388608,2872,False,2
+before,8,0,0,load,9,2,8388608,2872,False,2
+after,7,0,0,load,9,2,8388608,3164,False,2
+after,8,-13,13,load,9,0,8388608,2456,False,2

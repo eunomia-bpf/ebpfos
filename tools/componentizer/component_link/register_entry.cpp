@@ -21,6 +21,8 @@
 #include <llvm/Transforms/InstCombine/InstCombine.h>
 #include <llvm/Passes/PassBuilder.h>
 #include <fstream>
+#include <llvm/Passes/PassPlugin.h>
+#include <llvm/TargetParser/Triple.h>
 using namespace llvm;
 using component_link::compiled_import::PacketImport;
 static bool inlineOwned(CallInst &call,StringRef originalName={}) {
@@ -107,6 +109,46 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
    if(plan.flags[i].find(pair.first)!=std::string::npos)abi.addAttribute(pair.second);
   attributes[plan.indices[i]]=AttributeSet::get(c,abi);
  }
+ // Preserve checked declaration contracts when the physical register order
+ // changes. A native logical prototype does not replace the compiled caller
+ // obligations already checked against this body.
+ auto physicalTypes=scope->getType()->getTypeArray();
+ if(physicalTypes.size()!=source.arg_size()+1)return "physical_source_prototype";
+ SmallVector<DILocalVariable *,5> parametersBefore(source.arg_size(),nullptr);
+ bool consistent=true;
+ auto observe=[&](DILocalVariable *variable) {
+  if(variable->getScope()!=scope || !variable->getArg() || variable->getArg()>source.arg_size())return;
+  unsigned index=variable->getArg()-1;
+  auto *&old=parametersBefore[index];
+  consistent &= variable->getType()==physicalTypes[index+1];
+  if(old)consistent &= old->getAnnotations().get()==variable->getAnnotations().get();
+  else old=variable;
+ };
+ for(auto *node:scope->getRetainedNodes())if(auto *variable=dyn_cast<DILocalVariable>(node))observe(variable);
+ for(auto &instruction:instructions(source)) {
+  if(auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction))observe(value->getVariable());
+  for(DPValue &value:instruction.getDbgValueRange())observe(value.getVariable());
+ }
+ if(!consistent)return "ambiguous_argument_contract";
+ SmallVector<SmallVector<Metadata *,4>,5> parameterTags(count);
+ for(unsigned physical=0;physical<plan.registers.size();++physical) {
+  unsigned logicalIndex=plan.registers[physical];
+  auto *variable=parametersBefore[physical];
+  if(!variable)continue;
+  if(erased[physical] && !variable->getAnnotations().empty())return "erased_argument_contract";
+  if(!variable->getAnnotations().empty())for(Metadata *annotation:variable->getAnnotations()->operands()) {
+   auto *pair=dyn_cast<MDTuple>(annotation);
+   auto *kind=pair && pair->getNumOperands()==2?dyn_cast<MDString>(pair->getOperand(0)):nullptr;
+   auto *value=kind?dyn_cast<MDString>(pair->getOperand(1)):nullptr;
+   StringRef text=value?value->getString():StringRef();
+   if(kind && kind->getString()=="btf_decl_tag" && text.consume_front("arg:sz:")) {
+    unsigned oldIndex;
+    if(text.getAsInteger(10,oldIndex) || oldIndex>=plan.registers.size())return "packet_size_contract";
+    annotation=MDTuple::get(c,{kind,MDString::get(c,"arg:sz:"+std::to_string(plan.registers[oldIndex]))});
+   }
+   parameterTags[logicalIndex].push_back(annotation);
+  }
+ }
  std::string name=source.getName().str();source.setName(name+".packed");source.setLinkage(GlobalValue::InternalLinkage);source.setVisibility(GlobalValue::DefaultVisibility);
  auto *entry=Function::Create(FunctionType::get(result,arguments,false),GlobalValue::ExternalLinkage,name,m);
  entry->setCallingConv(CallingConv::C);entry->setSection(source.getSection());
@@ -116,20 +158,26 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
  DIBuilder debug(*m,true);
  SmallVector<Metadata *,6> publicTypes;
  for(auto *type:logical->getTypeArray())publicTypes.push_back(type);
+ for(unsigned physical=0;physical<plan.registers.size();++physical)
+  if(!erased[physical])publicTypes[plan.registers[physical]+1]=physicalTypes[physical+1];
  for(unsigned i=0;i<count;++i)if(opaque[i])
   publicTypes[i+1]=debug.createBasicType("unsigned long",64,dwarf::DW_ATE_unsigned);
  // The physical word has no pointee capability. Keep the original pointer
  // signature separately in source.value-abi for the native logical audit.
  auto *signature=debug.createSubroutineType(debug.getOrCreateTypeArray(publicTypes),logical->getFlags(),0);
  auto *publicScope=debug.createFunction(scope->getScope(),name,name,scope->getFile(),scope->getLine(),signature,
-    scope->getScopeLine(),scope->getFlags(),scope->getSPFlags()&~DISubprogram::SPFlagLocalToUnit);
+    scope->getScopeLine(),scope->getFlags(),scope->getSPFlags()&~DISubprogram::SPFlagLocalToUnit,
+    scope->getTemplateParams(),scope->getDeclaration(),scope->getThrownTypes(),scope->getAnnotations());
  publicScope->replaceUnit(scope->getUnit());entry->setSubprogram(publicScope);
+ entry->setMetadata("ebpfos.source.transport-abi",MDNode::get(c,signature));
  IRBuilder<> ir(BasicBlock::Create(c,"entry",entry));ir.SetCurrentDebugLocation(DILocation::get(c,scope->getLine(),0,publicScope));
  SmallVector<Metadata *,5> parameters;
  for(auto &arg:entry->args()){
   unsigned i=arg.getArgNo();arg.setName("native"+std::to_string(i));
-  auto *variable=debug.createParameterVariable(publicScope,arg.getName(),i+1,scope->getFile(),scope->getLine(),
-      cast<DIType>(publicTypes[i+1]),true);
+  StringRef parameterName=btf__name_by_offset(types.image.data,btf_params(prototype)[i].name_off);
+  if(parameterName.empty())parameterName=arg.getName();
+  auto *variable=debug.createParameterVariable(publicScope,parameterName,i+1,scope->getFile(),scope->getLine(),
+      cast<DIType>(publicTypes[i+1]),true,DINode::FlagZero,debug.getOrCreateArray(parameterTags[i]));
   parameters.push_back(variable);debug.insertDbgValueIntrinsic(&arg,variable,debug.createExpression(),ir.getCurrentDebugLocation(),ir.GetInsertBlock());
  }
  publicScope->replaceRetainedNodes(debug.getOrCreateArray(parameters));
@@ -203,4 +251,52 @@ int main(int argc,char **argv){
  if(verifyModule(*module,&errs()))return 5;
  std::error_code error;{raw_fd_ostream report(argv[5],error,sys::fs::OF_None);if(error)return 6;report<<json::Value(std::move(rows))<<'\n';}
  if(failed)return 7;raw_fd_ostream output(argv[4],error,sys::fs::OF_None);if(error)return 6;WriteBitcodeToFile(*module,output);return 0;
+}
+
+namespace {
+struct NativeRegisterArguments : PassInfoMixin<NativeRegisterArguments> {
+ PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+  if(!Triple(module.getTargetTriple()).isBPF())return PreservedAnalyses::all();
+  const char *image=std::getenv("EBPFOS_TYPE_BTF");
+  if(!image)report_fatal_error("native register arguments require matching-image BTF");
+  ebpfos::ImageTypes types(image,module.getDataLayout());
+  SmallVector<std::string,16> names;
+  for(Function &function:module)if(!function.isDeclaration() && function.use_empty() &&
+      function.hasFnAttribute("ebpfos.scalar-tail")) {
+   auto ids=types.image.find(BTF_KIND_FUNC,function.getName());
+   if(ids.size()==1) {
+    auto *prototype=types.image.type(types.image.type(ids[0])->type);
+    if(prototype && btf_is_func_proto(prototype) && btf_vlen(prototype)<=5)
+     names.push_back(function.getName().str());
+   }
+  }
+  json::Array report;unsigned restored=0;
+  for(auto &name:names) {
+   json::Object row{{"function",name}};
+   // The CLI's atomic refusal also applies in the pass: probe a private
+   // module before touching the published IR. The deterministic successful
+   // rewrite then runs on the original, retaining its module-level metadata.
+   auto trial=CloneModule(module);json::Object probe;
+   auto status=restore(*trial->getFunction(name),types,probe);
+   if(status=="registers_restored") {
+    status=restore(*module.getFunction(name),types,row);
+    if(status!="registers_restored")report_fatal_error("native register restoration diverged from its checked draft");
+    ++restored;
+   }
+   row["status"]=status;report.push_back(std::move(row));
+  }
+  if(verifyModule(module,&errs()))report_fatal_error("invalid native register arguments");
+  outs()<<json::Value(json::Object{{"native_register_arguments",restored},{"functions",std::move(report)}})<<'\n';
+  return restored?PreservedAnalyses::none():PreservedAnalyses::all();
+ }
+};
+}
+extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
+ return {LLVM_PLUGIN_API_VERSION,"native-register-arguments",LLVM_VERSION_STRING,
+  [](PassBuilder &builder) {
+   builder.registerPipelineParsingCallback([](StringRef name,ModulePassManager &passes,ArrayRef<PassBuilder::PipelineElement>) {
+    if(name!="ebpfos-native-register-arguments")return false;
+    passes.addPass(NativeRegisterArguments());return true;
+   });
+  }};
 }

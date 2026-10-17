@@ -1,0 +1,24 @@
+id,function,old_label,actual_rejected_native_call,restored_in_this_step,raw_verifier
+4147,perf_trace_sched_stat_runtime,callback scalar transport,strlen,True,source-object-casts-output.tar.gz and results/p-native-register-contracts-20261017/triage/4147.verifier.gz
+4151,perf_trace_sched_process_template,callback scalar transport,strlen,True,source-object-casts-output.tar.gz and results/p-native-register-contracts-20261017/triage/4151.verifier.gz
+4153,perf_trace_sched_process_fork,callback scalar transport,strlen,True,source-object-casts-output.tar.gz and results/p-native-register-contracts-20261017/triage/4153.verifier.gz
+4157,perf_trace_sched_process_exec,callback scalar transport,strlen,True,source-object-casts-output.tar.gz and results/p-native-register-contracts-20261017/triage/4157.verifier.gz
+4159,perf_trace_sched_prepare_exec,callback scalar transport,strlen,True,source-object-casts-output.tar.gz and results/p-native-register-contracts-20261017/triage/4159.verifier.gz
+4161,perf_trace_sched_pi_setprio,callback scalar transport,strlen,True,source-object-casts-output.tar.gz and results/p-native-register-contracts-20261017/triage/4161.verifier.gz
+4163,perf_trace_sched_migrate_task,callback scalar transport,strlen,True,source-object-casts-output.tar.gz and results/p-native-register-contracts-20261017/triage/4163.verifier.gz
+4173,perf_trace_sched_kthread_stop,callback scalar transport,strlen,True,source-object-casts-output.tar.gz and results/p-native-register-contracts-20261017/triage/4173.verifier.gz
+2968,perf_trace_irq_handler_entry,callback scalar transport,strlen,True,source-object-casts-output.tar.gz and results/p-native-register-contracts-20261017/triage/2968.verifier.gz
+3365,perf_trace_workqueue_queue_work,callback scalar transport,strlen,True,source-object-casts-output.tar.gz and results/p-native-register-contracts-20261017/triage/3365.verifier.gz
+5971,perf_trace_dma_unmap_sg,callback scalar transport,strlen,False,source-object-casts-output.tar.gz and results/p-native-register-contracts-20261017/triage/5971.verifier.gz
+5973,perf_trace_dma_unmap,callback scalar transport,strlen,False,source-object-casts-output.tar.gz and results/p-native-register-contracts-20261017/triage/5973.verifier.gz
+5975,perf_trace_dma_sync_single,callback scalar transport,strlen,True,source-object-casts-output.tar.gz and results/p-native-register-contracts-20261017/triage/5975.verifier.gz
+5977,perf_trace_dma_sync_sg,callback scalar transport,strlen,True,source-object-casts-output.tar.gz and results/p-native-register-contracts-20261017/triage/5977.verifier.gz
+5979,perf_trace_dma_map_sg_err,callback scalar transport,strlen,False,source-object-casts-output.tar.gz and results/p-native-register-contracts-20261017/triage/5979.verifier.gz
+5981,perf_trace_dma_map_sg,callback scalar transport,strlen,False,source-object-casts-output.tar.gz and results/p-native-register-contracts-20261017/triage/5981.verifier.gz
+5983,perf_trace_dma_map,callback scalar transport,strlen,False,source-object-casts-output.tar.gz and results/p-native-register-contracts-20261017/triage/5983.verifier.gz
+5985,perf_trace_dma_free_sgt,callback scalar transport,strlen,True,source-object-casts-output.tar.gz and results/p-native-register-contracts-20261017/triage/5985.verifier.gz
+5989,perf_trace_dma_alloc_sgt,callback scalar transport,strlen,False,source-object-casts-output.tar.gz and results/p-native-register-contracts-20261017/triage/5989.verifier.gz
+6115,perf_trace_swiotlb_bounced,callback scalar transport,strlen,True,source-object-casts-output.tar.gz and results/p-native-register-contracts-20261017/triage/6115.verifier.gz
+11010,perf_trace_mark_victim,callback scalar transport,strlen,True,source-object-casts-output.tar.gz and results/p-native-register-contracts-20261017/triage/11010.verifier.gz
+11755,perf_trace_mm_setup_per_zone_wmarks,callback scalar transport,strlen,True,source-object-casts-output.tar.gz and results/p-native-register-contracts-20261017/triage/11755.verifier.gz
+11757,perf_trace_mm_setup_per_zone_lowmem_reserve,callback scalar transport,strlen,True,source-object-casts-output.tar.gz and results/p-native-register-contracts-20261017/triage/11757.verifier.gz
