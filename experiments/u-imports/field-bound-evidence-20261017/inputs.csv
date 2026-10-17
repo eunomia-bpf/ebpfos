@@ -1,0 +1,6 @@
+path,role,bytes,sha256,cached_blob
+/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/prepared/linked.bc,borrowed complete prepared source,145108612,0fb2aafa416ddc4ef682b708758fac2557074528caf640fa659d41400acaee02,results/wk-cache/blobs/0f/0fb2aafa416ddc4ef682b708758fac2557074528caf640fa659d41400acaee02.gz
+/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,borrowed matching image BTF,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0,
+/workspaces/repository/.build/u-field-bounds-20261017/before-fields,baseline C++ census,2746024,8338df2dcec2def98f46cae72f1e5808d026cc2a3396c3bfa9fd66c51a813bbe,
+/workspaces/repository/.build/u-field-bounds-20261017/after-fields,candidate C++ census,2759888,4e0b1ec13f1daa70695fc05b69282ec629f36acfc55474973fe8e0734b77f278,
+/workspaces/repository/.build/u-field-bounds-20261017/test-bounds,SSA controls,37096,3672237622d0cbab51f2fe6b827cc412d78ab892aa3454c4c2b002d8f95a8e7c,

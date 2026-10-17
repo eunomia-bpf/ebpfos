@@ -1,0 +1,105 @@
+function,instruction,btf_id,type,field,offset,maximum,evidence,read_promotion
+x64_sys_call,865,72935,task_struct,personality,1024,4294967294,source_branch,0
+x86_pmu_add,49,53698,cpu_hw_events,n_events,532,2147483647,source_branch,0
+freeze_on_smi_store,69,77645,x86_pmu,attr_freeze_on_smi,392,1,source_branch,0
+e820_search_gap,52,76156,unsigned long,,0,4294967295,source_branch,0
+e820_search_gap,84,76156,unsigned long,,0,4294967295,source_branch,0
+acpi_map_cpu,12,61309,int,,0,2147483647,source_branch,0
+acpi_get_cpu_uid,15,76155,unsigned int,,0,4294967294,source_branch,0
+acpi_isa_irq_to_gsi,11,76155,unsigned int,,0,4294967294,source_branch,0
+bpf_int_jit_compile,574,50986,bpf_prog,jited_len,16,4294967295,source_branch,0
+copy_clone_args_from_user,123,62343,kernel_clone_args,set_tid_size,80,32,source_branch,0
+__x64_sys_personality,23,72935,task_struct,personality,1024,4294967294,source_branch,0
+ptrace_request,560,72935,task_struct,exit_code,1004,64,source_branch,0
+create_worker,47,77359,worker,id,132,2147483647,source_branch,0
+init_cpu_worker_pool,119,77364,worker_pool,id,12,2147483647,source_branch,0
+set_create_files_as,13,122,,val,0,4294967294,source_branch,0
+select_idle_core,97,61309,int,,0,7,source_branch,0
+select_idle_core,117,61309,int,,0,7,source_branch,0
+try_wait_for_completion,15,53127,completion,done,0,4294967293,source_branch,0
+down_trylock,12,70634,semaphore,count,4,2147483647,source_branch,0
+irq_matrix_alloc_managed,182,76155,unsigned int,,0,4294967294,source_branch,0
+irq_matrix_alloc,117,76155,unsigned int,,0,4294967294,source_branch,0
+dma_map_sgtable,13,71240,sg_table,nents,8,2147483647,source_branch,0
+clocksource_watchdog,178,77276,watchdog_data,wd_seq,8,9223372036854775807,source_branch,0
+clockevents_program_event,14,52941,clock_event_device,next_event,32,9223372036854775807,source_branch,0
+ring_buffer_subbuf_order_set,86,73523,trace_buffer,subbuf_order,244,2147483647,source_branch,0
+rb_allocate_cpu_buffer,404,215,,counter,0,2147483647,source_branch,0
+__find_next_entry,49,61309,int,,0,2147483647,source_branch,0
+__find_next_entry,128,61309,int,,0,4294967295,source_branch,0
+fgraph_reserve_data,80,72935,task_struct,curr_ret_stack,1952,491,source_branch,0
+register_ftrace_graph,158,58196,fgraph_ops,idx,232,2147483647,source_branch,0
+event_trigger_count,8,57779,event_trigger_data,count,0,18446744073709551613,source_branch,0
+__trace_eprobe_create,37,74782,trace_probe_log,argc,16,2147483647,source_branch,0
+bpf_send_signal_common,143,70647,send_signal_irq_work,sig,40,64,source_branch,0
+traceprobe_expand_meta_args,83,61309,int,,0,2147483647,source_branch,0
+__trace_uprobe_create,48,74782,trace_probe_log,argc,16,2147483647,source_branch,0
+bpf_jit_add_poke_descriptor,65,51010,bpf_prog_aux,size_poke_tab,360,1024,source_branch,0
+bpf_link_prime,109,50693,bpf_link_primer,fd,16,2147483647,source_branch,0
+bpf_link_prime,111,50693,bpf_link_primer,id,20,2147483647,source_branch,0
+bpf_prog_alloc_id,32,51010,bpf_prog_aux,id,32,2147483647,source_branch,0
+bpf_map_alloc_id,30,50757,bpf_map,id,84,2147483647,source_branch,0
+fetch_kfunc_meta,199,50644,bpf_kfunc_meta,id,40,2147483647,source_branch,0
+zext_32_to_64,39,51134,bpf_reg_state,smin_value,40,2147483647,source_branch,0
+zext_32_to_64,47,51134,bpf_reg_state,smax_value,48,4294967295,source_branch,0
+__reg_deduce_bounds,333,51134,bpf_reg_state,smin_value,40,2147483647,source_branch,0
+__reg_deduce_bounds,336,51134,bpf_reg_state,umin_value,56,2147483647,source_branch,0
+btf_alloc_id,30,51543,btf,id,100,2147483647,source_branch,0
+bpf_struct_ops_desc_init,314,51271,bpf_struct_ops_desc,type_id,24,2147483647,source_branch,0
+bpf_struct_ops_desc_init,316,51271,bpf_struct_ops_desc,value_id,28,2147483647,source_branch,0
+bpf_core_calc_relo_insn,601,40962,bpf_core_cand_list,len,8,2147483647,source_branch,0
+bpf_core_calc_field_relo,231,76157,unsigned long long,,0,9223372036854775807,source_branch,0
+bpf_core_calc_type_relo,82,76157,unsigned long long,,0,9223372036854775807,source_branch,0
+ebpfos_binding_retire,43,55948,ebpfos_binding,retirement_snapshot,24,9223372036854775807,source_branch,0
+perf_pmu_register,107,67359,pmu,type,88,2147483647,source_branch,0
+mempool_resize,69,63878,mempool,min_nr,4,2147483647,source_branch,0
+mempool_resize,112,63878,mempool,min_nr,4,2147483647,source_branch,0
+__bdi_set_max_ratio,13,40526,backing_dev_info,max_ratio,76,1000000,source_branch,0
+__bdi_set_min_ratio,28,40526,backing_dev_info,min_ratio,72,1000000,source_branch,0
+shmem_file_llseek,43,58224,file,f_pos,104,9223372036854775807,source_branch,0
+vrm_set_new_addr,54,76947,vma_remap_struct,new_addr,32,18446744073709547520,source_branch,0
+set_anon_super_fc,15,72420,super_block,s_dev,16,2147483647,source_branch,0
+set_anon_super,13,72420,super_block,s_dev,16,2147483647,source_branch,0
+get_anon_bdev,9,76155,unsigned int,,0,2147483647,source_branch,0
+begin_new_exec,806,63165,linux_binprm,execfd,124,4294967295,source_branch,0
+__do_pipe_flags,54,61309,int,,0,2147483647,source_branch,0
+statmount_string,546,72171,statmount,mnt_uidmap_num,152,2147483647,source_branch,0
+statmount_string,570,72171,statmount,mnt_gidmap_num,160,2147483647,source_branch,0
+seq_lseek,81,58224,file,f_pos,104,9223372036854775807,source_branch,0
+seq_lseek,85,58224,file,f_pos,104,9223372036854775807,source_branch,0
+dcache_dir_lseek,84,58224,file,f_pos,104,9223372036854775807,source_branch,0
+offset_dir_llseek,24,58224,file,f_pos,104,9223372036854775807,source_branch,0
+splice_direct_to_actor,85,71958,splice_desc,total_len,0,9223372036854775807,source_branch,0
+kernel_read_file,96,76156,unsigned long,,0,9223372036854775807,source_branch,0
+kernfs_set_super,23,72420,super_block,s_dev,16,2147483647,source_branch,0
+ZSTD_DCtx_setFormat,18,24266,ZSTD_DCtx_s,format,30096,1,source_branch,0
+ZSTD_DCtx_setParameter,34,24266,ZSTD_DCtx_s,format,30096,1,source_branch,0
+ZSTD_DCtx_setParameter,45,24266,ZSTD_DCtx_s,outBufferMode,30312,1,source_branch,0
+ZSTD_DCtx_setParameter,56,24266,ZSTD_DCtx_s,forceIgnoreChecksum,30100,1,source_branch,0
+ZSTD_DCtx_setParameter,71,24266,ZSTD_DCtx_s,refMultipleDDicts,30216,1,source_branch,0
+ZSTD_DCtx_setParameter,82,24266,ZSTD_DCtx_s,disableHufAsm,30220,1,source_branch,0
+ZSTD_decompressStream,194,24266,ZSTD_DCtx_s,lhSize,30296,18446744073709551496,source_branch,0
+xz_dec_run,138,77854,xz_dec,check_type,36,15,source_branch,0
+xz_dec_lzma2_run,205,63424,lzma_dec,lc,24,224,source_branch,0
+xz_dec_lzma2_run,331,9603,,size,0,20,source_branch,0
+lzma_main,702,63424,lzma_dec,rep0,0,3,source_branch,0
+acpi_bus_init_power,61,37402,acpi_device_power,state,0,4294967295,source_branch,0
+acpi_device_set_power,131,37402,acpi_device_power,state,0,4,source_branch,0
+acpi_device_set_name,13,37401,acpi_device_pnp,instance_no,8,2147483647,source_branch,0
+acpi_dev_get_irqresource,148,69984,resource,start,0,2147483647,source_branch,0
+acpi_dev_get_irqresource,149,69984,resource,end,8,2147483647,source_branch,0
+acpi_power_transition,38,37402,acpi_device_power,state,0,255,source_branch,0
+acpi_get_ref_args,103,59553,fwnode_reference_args,nargs,8,16,source_branch,0
+acpi_processor_evaluate_lpi,71,38294,acpi_lpi_states_array,size,0,2147483647,source_branch,0
+acpi_processor_set_throttling_fadt,84,38760,acpi_processor_throttling,state,0,2147483647,source_branch,0
+acpi_processor_set_throttling_ptc,158,38760,acpi_processor_throttling,state,0,2147483647,source_branch,0
+get_class_profile,41,67307,platform_profile_option,,0,7,source_branch,0
+tty_buffer_set_limit,5,75639,tty_bufhead,mem_limit,124,2147483647,source_branch,0
+gotoxy,15,76617,vc_state,x,0,4294967295,source_branch,0
+serial_base_port_add,40,75880,uart_port,port_id,164,2147483647,source_branch,0
+misc_register,67,63998,miscdevice,minor,0,2147483647,source_branch,0
+platform_device_add,29,67261,platform_device,id,8,2147483647,source_branch,0
+software_node_get_reference_args,133,59553,fwnode_reference_args,nargs,8,16,source_branch,0
+input_handle_abs_event,23,61193,input_mt,slot,8,2147483647,source_branch,0
+__resolve_freq,310,53896,cpufreq_policy,cached_resolved_idx,648,4294967295,source_branch,0
+ladder_reflect,5,54010,cpuidle_device,last_state_idx,16,2147483647,source_branch,0

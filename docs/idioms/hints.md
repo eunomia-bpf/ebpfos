@@ -34,6 +34,24 @@ describe the new stored value prevent a bound. Pointer candidates still need
 independent pointee, lifetime and phase checks. No general after-initialization
 phase proof is implemented by this output.
 
+The writer census also emits `HINTS.writers.tsv` (or `--writer-bounds PATH`),
+`PATH.fields.tsv` and `PATH.unknown.tsv`. These record each described integer
+write and initializer, the combination of observed writers of each declaring
+field, and every unresolved effect with its source function/instruction and
+affected domain. The unresolved-effect ledger reconciles the all-field and
+scalar-field counts; it does not guess a smaller alias set. A missing bound remains missing
+even if another writer stores a small constant. Initializers participate in
+the maximum. These are writer evidence, not additional accepted field hints.
+
+Executable source branches can bound the exact stored SSA value on a
+dominating edge. Signed and unsigned comparisons, conjunctions that are true,
+disjunctions that are false and BPF identity intrinsics retain their actual
+conditions. PHI inputs use their own predecessor edges. A warning that
+continues, a comparison of another value, range metadata or an optimizer
+assumption supplies no such evidence. The analysis keeps modular arithmetic
+and unknown cycles unresolved. Neither these bounds nor the Linux qualifiers
+authorize a read until every writer and the applicable phases are checked.
+
 The current annotation harvester retains exact `__percpu` and `__rcu` type tags
 on the field pointer’s immediate pointee. It excludes qualifiers beyond another
 pointer indirection instead of flattening their meaning onto the outer field.
