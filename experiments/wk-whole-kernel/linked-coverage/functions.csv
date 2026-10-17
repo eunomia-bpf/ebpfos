@@ -68,6 +68,8 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 5015,__init_rwsem,kernel/locking,kernel-src/kernel/locking/rwsem.c,False,False,False,False,RT-batch-32
 4861,__init_swait_queue_head,kernel/sched,kernel-src/kernel/sched/swait.c,True,False,False,False,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 4860,__init_waitqueue_head,kernel/sched,kernel-src/kernel/sched/wait.c,True,False,False,False,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
+13015,__inode_add_bytes,fs,kernel-src/fs/stat.c,False,True,False,False,WK-ready-entry-round4
+13014,__inode_sub_bytes,fs,kernel-src/fs/stat.c,False,True,False,False,WK-ready-entry-round4
 552,__intel_pmu_pebs_enable,arch/x86/events/intel,kernel-src/arch/x86/events/intel/ds.c,False,False,False,False,U-field-writer-spans-20261017
 5413,__irq_apply_affinity_hint,kernel/irq,kernel-src/kernel/irq/manage.c,False,False,False,False,RT-batch-32
 2056,__irq_msi_compose_msg,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/apic.c,False,False,False,False,RT-batch-32
@@ -80,6 +82,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 11937,__mmap_lock_do_trace_acquire_returned,mm,kernel-src/mm/mmap_lock.c,False,False,False,False,RT-batch-32
 11935,__mmap_lock_do_trace_released,mm,kernel-src/mm/mmap_lock.c,False,False,False,False,RT-batch-32
 11933,__mmap_lock_do_trace_start_locking,mm,kernel-src/mm/mmap_lock.c,False,False,False,False,RT-batch-32
+13683,__mnt_is_readonly,fs,kernel-src/fs/namespace.c,False,True,False,False,WK-ready-entry-round4
 6221,__msecs_to_jiffies,kernel/time,kernel-src/kernel/time/time.c,False,False,False,False,RT-batch-32
 20914,__ndelay,arch/x86/lib,kernel-src/arch/x86/lib/delay.c,False,False,False,False,RT-batch-32
 3930,__ns_common_free,kernel,kernel-src/kernel/nscommon.c,False,False,False,False,RT-batch-32
@@ -611,6 +614,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4680,account_guest_time,kernel/sched,kernel-src/kernel/sched/cputime.c,True,False,False,False,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 4687,account_idle_ticks,kernel/sched,kernel-src/kernel/sched/cputime.c,True,False,False,False,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 4684,account_idle_time,kernel/sched,kernel-src/kernel/sched/cputime.c,True,False,False,False,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
+13087,account_pipe_buffers,fs,kernel-src/fs/pipe.c,False,True,False,False,WK-ready-entry-round4
 4686,account_process_tick,kernel/sched,kernel-src/kernel/sched/cputime.c,True,False,True,True,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 4683,account_steal_time,kernel/sched,kernel-src/kernel/sched/cputime.c,True,False,False,False,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 4681,account_system_index_time,kernel/sched,kernel-src/kernel/sched/cputime.c,True,False,False,False,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
@@ -1034,6 +1038,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 3117,capable,kernel,kernel-src/kernel/capability.c,False,False,False,False,RT-batch-32
 3115,capable_wrt_inode_uidgid,kernel,kernel-src/kernel/capability.c,False,False,False,False,RT-batch-32
 17467,card_remove,drivers/pnp,kernel-src/drivers/pnp/card.c,False,False,False,False,RT-batch-32
+12998,cdev_put,fs,kernel-src/fs/char_dev.c,False,True,False,False,WK-ready-entry-round4
 12982,cdev_set_parent,fs,kernel-src/fs/char_dev.c,False,True,False,False,RT-batch-32
 13289,check_fcntl_cmd,fs,kernel-src/fs/fcntl.c,False,True,False,False,RT-batch-32
 4542,check_same_owner,kernel/sched,kernel-src/kernel/sched/syscalls.c,True,False,False,True,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
@@ -1319,6 +1324,8 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 2422,fault_in_kernel_space,arch/x86,kernel-src/arch/x86/mm/fault.c,False,False,True,True,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 19112,faux_match,drivers/base,kernel-src/drivers/base/faux.c,False,False,False,False,RT-batch-32
 11161,file_ra_state_init,mm,kernel-src/mm/readahead.c,False,False,False,False,RT-batch-32
+14401,fileattr_fill_flags,fs,kernel-src/fs/file_attr.c,False,True,False,False,WK-ready-entry-round4
+14400,fileattr_fill_xflags,fs,kernel-src/fs/file_attr.c,False,True,False,False,WK-ready-entry-round4
 10889,filemap_check_errors,mm,kernel-src/mm/filemap.c,False,False,False,False,RT-batch-32
 10944,filemap_fdatawait_keep_errors,mm,kernel-src/mm/filemap.c,False,False,False,False,RT-batch-32
 10943,filemap_fdatawait_range,mm,kernel-src/mm/filemap.c,False,False,False,False,RT-batch-32
@@ -1365,6 +1372,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 1367,fpu__exception_code,arch/x86/kernel/fpu,kernel-src/arch/x86/kernel/fpu/core.c,False,False,False,False,RT-batch-32
 1358,fpu_thread_struct_whitelist,arch/x86/kernel/fpu,kernel-src/arch/x86/kernel/fpu/core.c,False,False,False,False,RT-batch-32
 11560,frag_stop,mm,kernel-src/mm/vmstat.c,False,False,False,False,RT-batch-32
+12958,free_anon_bdev,fs,kernel-src/fs/super.c,False,True,False,False,WK-ready-entry-round4
 12513,free_frozen_pages,mm,kernel-src/mm/page_alloc.c,False,False,False,False,RT-batch-32
 12514,free_frozen_pages_nolock,mm,kernel-src/mm/page_alloc.c,False,False,False,False,RT-batch-32
 12521,free_pages_nolock,mm,kernel-src/mm/page_alloc.c,False,False,False,False,RT-batch-32;WK-ready-entry-round3
@@ -1375,6 +1383,8 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 14313,fs_param_is_blockdev,fs,kernel-src/fs/fs_parser.c,False,True,False,False,RT-batch-32
 14283,fs_umode_to_dtype,fs,kernel-src/fs/fs_dirent.c,False,True,False,False,RT-batch-32
 14282,fs_umode_to_ftype,fs,kernel-src/fs/fs_dirent.c,False,True,False,False,RT-batch-32
+14413,fserror_mount,fs,kernel-src/fs/fserror.c,False,True,False,False,WK-ready-entry-round4
+14232,fsstack_copy_inode_size,fs,kernel-src/fs/stack.c,False,True,False,False,WK-ready-entry-round4
 6656,futex_cleanup,kernel/futex,kernel-src/kernel/futex/core.c,False,False,True,True,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 6655,futex_cleanup_begin,kernel/futex,kernel-src/kernel/futex/core.c,False,False,True,True,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 6696,futex_do_wait,kernel/futex,kernel-src/kernel/futex/waitwake.c,False,False,False,False,RT-batch-32
@@ -1391,6 +1401,8 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 12862,generic_atomic_write_valid,fs,kernel-src/fs/read_write.c,False,True,False,False,WK-ready-entry-round3
 13951,generic_check_addressable,fs,kernel-src/fs/libfs.c,False,True,False,False,RT-batch-32
 11227,generic_error_remove_folio,mm,kernel-src/mm/truncate.c,False,False,False,False,RT-batch-32
+13013,generic_fill_statx_atomic_writes,fs,kernel-src/fs/stat.c,False,True,False,False,WK-ready-entry-round4
+13012,generic_fill_statx_attr,fs,kernel-src/fs/stat.c,False,True,False,False,WK-ready-entry-round4
 13004,generic_fillattr,fs,kernel-src/fs/stat.c,False,True,True,False,RT-batch-32
 13947,generic_set_sb_d_ops,fs,kernel-src/fs/libfs.c,False,True,False,False,RT-batch-32
 6733,generic_smp_call_function_single_interrupt,kernel,kernel-src/kernel/smp.c,False,False,False,False,RT-batch-32
@@ -1473,6 +1485,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 319,ibs_op_strmst_is_visible,arch/x86/events/amd,kernel-src/arch/x86/events/amd/ibs.c,False,False,False,False,RT-batch-32
 4720,idle_cpu,kernel/sched,kernel-src/kernel/sched/syscalls.c,True,False,False,False,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 2756,idle_dummy,kernel,kernel-src/kernel/fork.c,False,False,False,False,RT-batch-32
+13503,ihold,fs,kernel-src/fs/inode.c,False,True,False,False,WK-ready-entry-round4
 150,in_gate_area,arch/x86/entry/vsyscall,kernel-src/arch/x86/entry/vsyscall/vsyscall_64.c,False,False,False,False,RT-batch-32
 151,in_gate_area_no_mm,arch/x86/entry/vsyscall,kernel-src/arch/x86/entry/vsyscall/vsyscall_64.c,False,False,False,False,RT-batch-32
 4441,in_sched_functions,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
@@ -1489,9 +1502,18 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 5779,init_srcu_struct,kernel/rcu,kernel-src/kernel/rcu/srcutree.c,False,False,False,False,RT-batch-32
 5778,init_srcu_struct_fast,kernel/rcu,kernel-src/kernel/rcu/srcutree.c,False,False,False,False,RT-batch-32
 5777,init_srcu_struct_fast_updown,kernel/rcu,kernel-src/kernel/rcu/srcutree.c,False,False,False,False,RT-batch-32
+13011,inode_add_bytes,fs,kernel-src/fs/stat.c,False,True,False,False,WK-ready-entry-round4
+13494,inode_dio_finished,fs,kernel-src/fs/inode.c,False,True,False,False,WK-ready-entry-round4
+13010,inode_get_bytes,fs,kernel-src/fs/stat.c,False,True,False,False,WK-ready-entry-round4
 13490,inode_init_owner,fs,kernel-src/fs/inode.c,False,True,True,False,RT-batch-32
 13489,inode_just_drop,fs,kernel-src/fs/inode.c,False,True,True,True,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 13528,inode_lru_list_add,fs,kernel-src/fs/inode.c,False,True,False,False,RT-batch-32
+13942,inode_maybe_inc_iversion,fs,kernel-src/fs/libfs.c,False,True,False,False,WK-ready-entry-round4
+13488,inode_needs_sync,fs,kernel-src/fs/inode.c,False,True,False,False,WK-ready-entry-round4
+13941,inode_query_iversion,fs,kernel-src/fs/libfs.c,False,True,False,False,WK-ready-entry-round4
+13009,inode_set_bytes,fs,kernel-src/fs/stat.c,False,True,False,False,WK-ready-entry-round4
+13483,inode_set_flags,fs,kernel-src/fs/inode.c,False,True,False,False,WK-ready-entry-round4
+13008,inode_sub_bytes,fs,kernel-src/fs/stat.c,False,True,False,False,WK-ready-entry-round4
 13449,inode_update_time,fs,kernel-src/fs/inode.c,False,True,True,True,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 19299,input_default_getkeycode,drivers/input,kernel-src/drivers/input/input.c,False,False,False,False,RT-batch-32
 19383,input_dev_poller_finalize,drivers/input,kernel-src/drivers/input/input-poller.c,False,False,False,False,RT-batch-32
@@ -1551,6 +1573,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 3051,iomem_fs_init_fs_context,kernel,kernel-src/kernel/resource.c,False,False,False,False,RT-batch-32
 1011,iommu_shutdown_noop,arch/x86/kernel,kernel-src/arch/x86/kernel/x86_init.c,False,False,False,False,RT-batch-32
 1430,ioperm_active,arch/x86/kernel,kernel-src/arch/x86/kernel/ptrace.c,False,False,False,False,RT-batch-32
+13470,iput_not_last,fs,kernel-src/fs/inode.c,False,True,False,False,WK-ready-entry-round4
 5492,irq_activate,kernel/irq,kernel-src/kernel/irq/chip.c,False,False,False,False,RT-batch-32
 5451,irq_activate_and_startup,kernel/irq,kernel-src/kernel/irq/chip.c,False,False,False,False,RT-batch-32
 5589,irq_affinity_list_proc_show,kernel/irq,kernel-src/kernel/irq/proc.c,False,False,False,False,RT-batch-32
@@ -1589,6 +1612,8 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 8734,is_acquire_function,kernel/bpf,kernel-src/kernel/bpf/verifier.c,False,False,False,False,RT-batch-32
 13566,is_bad_inode,fs,kernel-src/fs/bad_inode.c,False,True,False,False,RT-batch-32
 8347,is_bpf_text_address,kernel/bpf,kernel-src/kernel/bpf/core.c,False,False,False,False,RT-batch-32
+14267,is_current_namespace,fs,kernel-src/fs/nsfs.c,False,True,False,False,WK-ready-entry-round4
+13967,is_empty_dir_inode,fs,kernel-src/fs/libfs.c,False,True,False,False,WK-ready-entry-round4
 12437,is_free_buddy_page,mm,kernel-src/mm/page_alloc.c,False,False,False,False,RT-batch-32
 2274,is_hpet_enabled,arch/x86/kernel,kernel-src/arch/x86/kernel/hpet.c,False,False,False,False,RT-batch-32
 694,is_intel_pt_event,arch/x86/events/intel,kernel-src/arch/x86/events/intel/pt.c,False,False,False,False,RT-batch-32
@@ -1617,9 +1642,11 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 3630,kernel_param_lock,kernel,kernel-src/kernel/params.c,False,False,False,False,RT-batch-32
 3629,kernel_param_unlock,kernel,kernel-src/kernel/params.c,False,False,False,False,RT-batch-32
 14853,kernfs_active,fs/kernfs,kernel-src/fs/kernfs/dir.c,False,False,True,True,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
+14832,kernfs_get,fs/kernfs,kernel-src/fs/kernfs/dir.c,False,False,False,False,WK-ready-entry-round4
 14855,kernfs_root_flags,fs/kernfs,kernel-src/fs/kernfs/dir.c,False,False,False,False,RT-batch-32
 14881,kernfs_should_drain_open_files,fs/kernfs,kernel-src/fs/kernfs/file.c,False,False,False,False,RT-batch-32
 14795,kernfs_statfs,fs/kernfs,kernel-src/fs/kernfs/mount.c,False,False,False,False,RT-batch-32
+14802,kernfs_test_super,fs/kernfs,kernel-src/fs/kernfs/mount.c,False,False,False,False,WK-ready-entry-round4
 14867,kernfs_unbreak_active_protection,fs/kernfs,kernel-src/fs/kernfs/dir.c,False,False,False,False,RT-batch-32
 12947,kill_anon_super,fs,kernel-src/fs/super.c,False,True,False,False,RT-batch-32
 12659,kmem_cache_charge,mm,kernel-src/mm/slub.c,False,False,False,False,RT-batch-32
@@ -1680,6 +1707,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 11206,lru_add_drain_per_cpu,mm,kernel-src/mm/swap.c,False,False,False,False,RT-batch-32;WK-ready-mm
 11207,lru_cache_disable,mm,kernel-src/mm/swap.c,False,False,False,False,RT-batch-32;WK-ready-mm
 11197,lru_note_cost_unlock_irq,mm,kernel-src/mm/swap.c,False,False,False,False,RT-batch-32
+13768,m_stop,fs,kernel-src/fs/namespace.c,False,True,False,False,WK-ready-entry-round4
 1871,mach_reboot_fixups,arch/x86/kernel,kernel-src/arch/x86/kernel/reboot.c,False,False,False,False,RT-batch-32
 1879,machine_emergency_restart,arch/x86/kernel,kernel-src/arch/x86/kernel/reboot.c,False,False,False,False,RT-batch-32
 1881,machine_halt,arch/x86/kernel,kernel-src/arch/x86/kernel/reboot.c,False,False,False,False,RT-batch-32
@@ -1694,6 +1722,8 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 16117,match_any,drivers/acpi,kernel-src/drivers/acpi/glue.c,False,False,False,False,RT-batch-32
 1064,match_id,arch/x86/kernel,kernel-src/arch/x86/kernel/probe_roms.c,False,False,False,False,RT-batch-32
 1913,match_smt,arch/x86/kernel,kernel-src/arch/x86/kernel/smpboot.c,False,False,False,False,RT-batch-32
+13246,may_open_dev,fs,kernel-src/fs/namei.c,False,True,False,False,WK-ready-entry-round4
+13827,may_write_xattr,fs,kernel-src/fs/xattr.c,False,True,False,False,WK-ready-entry-round4
 3389,mayday_cursor_func,kernel,kernel-src/kernel/workqueue.c,False,False,False,False,RT-batch-32
 20395,mbox_chan_tx_slots_available,drivers/mailbox,kernel-src/drivers/mailbox/mailbox.c,False,False,False,False,RT-batch-32
 18303,mem16_serial_in,drivers/tty/serial/8250,kernel-src/drivers/tty/serial/8250/8250_port.c,False,False,False,False,RT-batch-32
@@ -1721,7 +1751,12 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 12121,mmap_read_lock_maybe_expand,mm,kernel-src/mm/mmap.c,False,False,True,True,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 18389,mmap_zero_private_success,drivers/char,kernel-src/drivers/char/mem.c,False,False,False,False,RT-batch-32
 2712,mmput,kernel,kernel-src/kernel/fork.c,False,False,False,False,RT-batch-32
+13650,mnt_get_count,fs,kernel-src/fs/namespace.c,False,True,False,False,WK-ready-entry-round4
+13653,mnt_get_writers,fs,kernel-src/fs/namespace.c,False,True,False,False,WK-ready-entry-round4
 14347,mnt_idmap_put,fs,kernel-src/fs/mnt_idmapping.c,False,True,False,False,RT-batch-32
+13766,mnt_may_suid,fs,kernel-src/fs/namespace.c,False,True,False,False,WK-ready-entry-round4
+13682,mnt_ns_loop,fs,kernel-src/fs/namespace.c,False,True,False,False,WK-ready-entry-round4
+13685,mnt_release_group_id,fs,kernel-src/fs/namespace.c,False,True,False,False,WK-ready-entry-round4
 3444,mod_delayed_work_on,kernel,kernel-src/kernel/workqueue.c,False,False,False,False,RT-batch-32
 6324,mod_timer,kernel/time,kernel-src/kernel/time/timer.c,False,False,False,False,RT-batch-32
 6323,mod_timer_pending,kernel/time,kernel-src/kernel/time/timer.c,False,False,False,False,RT-batch-32
@@ -1789,6 +1824,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 3921,ns_cmp,kernel,kernel-src/kernel/nstree.c,False,False,False,False,RT-batch-32
 3923,ns_cmp_owner,kernel,kernel-src/kernel/nstree.c,False,False,False,False,RT-batch-32
 3922,ns_cmp_unified,kernel,kernel-src/kernel/nstree.c,False,False,False,False,RT-batch-32
+14266,ns_match,fs,kernel-src/fs/nsfs.c,False,True,False,False,WK-ready-entry-round4
 3917,ns_tree_node_empty,kernel,kernel-src/kernel/nstree.c,False,False,False,False,RT-batch-32
 3915,ns_tree_node_init,kernel,kernel-src/kernel/nstree.c,False,False,False,False,RT-batch-32
 3916,ns_tree_root_init,kernel,kernel-src/kernel/nstree.c,False,False,False,False,RT-batch-32
@@ -1799,6 +1835,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 6462,ntp_get_next_leap,kernel/time,kernel-src/kernel/time/ntp.c,False,False,False,False,RT-batch-32
 6461,ntp_tick_length,kernel/time,kernel-src/kernel/time/ntp.c,False,False,False,False,RT-batch-32
 20960,num_digits,arch/x86/lib,kernel-src/arch/x86/lib/misc.c,False,False,False,False,RT-batch-32
+13764,our_mnt,fs,kernel-src/fs/namespace.c,False,True,False,False,WK-ready-entry-round4
 2492,p4d_clear_huge,arch/x86/mm,kernel-src/arch/x86/mm/pgtable.c,False,False,False,False,RT-batch-32
 639,p6_pmu_event_map,arch/x86/events/intel,kernel-src/arch/x86/events/intel/p6.c,False,False,False,False,RT-batch-32
 12238,page_address_in_vma,mm,kernel-src/mm/rmap.c,False,False,False,False,RT-batch-32
@@ -1816,10 +1853,12 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 3647,parameqn,kernel,kernel-src/kernel/params.c,False,False,False,False,RT-batch-32
 518,parse_omr_data_source,arch/x86/events/intel,kernel-src/arch/x86/events/intel/ds.c,False,False,False,False,RT-batch-32
 2614,pat_enabled,arch/x86/mm/pat,kernel-src/arch/x86/mm/pat/memtype.c,False,False,False,False,RT-batch-32
+13061,path_noexec,fs,kernel-src/fs/exec.c,False,True,False,False,WK-ready-entry-round4
 11696,pcpu_block_update,mm,kernel-src/mm/percpu.c,False,False,True,True,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 11712,pcpu_next_fit_region,mm,kernel-src/mm/percpu.c,False,False,True,True,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 11698,pcpu_next_md_free_region,mm,kernel-src/mm/percpu.c,False,False,True,False,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 11727,pcpu_nr_pages,mm,kernel-src/mm/percpu.c,False,False,False,False,RT-batch-32
+14624,pde_put,fs/proc,kernel-src/fs/proc/generic.c,False,False,False,False,WK-ready-entry-round4
 541,pebs_update_adaptive_cfg,arch/x86/events/intel,kernel-src/arch/x86/events/intel/ds.c,False,False,False,False,RT-batch-32;U-field-storage-layout-20261017
 5017,percpu_is_read_locked,kernel/locking,kernel-src/kernel/locking/percpu-rwsem.c,False,False,False,False,RT-batch-32
 10426,perf_adjust_period,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-32
@@ -1878,7 +1917,9 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 2937,pid_child_should_wake,kernel,kernel-src/kernel/exit.c,False,False,True,True,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 14548,pid_delete_dentry,fs/proc,kernel-src/fs/proc/base.c,False,False,True,True,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 3558,pid_table_root_set_ownership,kernel,kernel-src/kernel/pid.c,False,False,False,False,RT-batch-32
+14547,pid_update_inode,fs/proc,kernel-src/fs/proc/base.c,False,False,False,False,WK-ready-entry-round4
 14395,pidfs_export_permission,fs,kernel-src/fs/pidfs.c,False,True,False,False,RT-batch-32
+14366,pidfs_prepare_pid,fs,kernel-src/fs/pidfs.c,False,True,False,False,WK-ready-entry-round4
 14387,pidfs_setattr,fs,kernel-src/fs/pidfs.c,False,True,False,False,RT-batch-32
 18390,pipe_to_null,drivers/char,kernel-src/drivers/char/mem.c,False,False,False,False,RT-batch-32
 20277,pit_next_event,drivers/clocksource,kernel-src/drivers/clocksource/i8253.c,False,False,False,False,RT-batch-32
@@ -1928,6 +1969,8 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4753,prio_changed_idle,kernel/sched,kernel-src/kernel/sched/idle.c,True,False,False,False,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 4940,prio_changed_stop,kernel/sched,kernel-src/kernel/sched/stop_task.c,True,False,False,True,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 3116,privileged_wrt_inode_uidgid,kernel,kernel-src/kernel/capability.c,False,False,False,False,RT-batch-32
+14656,proc_alloc_inum,fs/proc,kernel-src/fs/proc/generic.c,False,False,False,False,WK-ready-entry-round4
+14614,proc_flush_pid,fs/proc,kernel-src/fs/proc/base.c,False,False,False,False,WK-ready-entry-round4
 14657,proc_free_inum,fs/proc,kernel-src/fs/proc/generic.c,False,False,False,False,RT-batch-32
 14640,proc_misc_d_delete,fs/proc,kernel-src/fs/proc/generic.c,False,False,False,False,RT-batch-32
 14639,proc_misc_d_revalidate,fs/proc,kernel-src/fs/proc/generic.c,False,False,False,False,RT-batch-32
@@ -2109,6 +2152,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4937,select_task_rq_stop,kernel/sched,kernel-src/kernel/sched/stop_task.c,True,False,False,False,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 4997,sem_last_holder,kernel/locking,kernel-src/kernel/locking/semaphore.c,False,False,False,False,RT-batch-32
 3179,send_sig_info,kernel,kernel-src/kernel/signal.c,False,False,False,False,RT-batch-32
+13786,seq_put_decimal_ull,fs,kernel-src/fs/seq_file.c,False,True,False,False,WK-ready-entry-round4
 18370,serial8250_console_exit,drivers/tty/serial/8250,kernel-src/drivers/tty/serial/8250/8250_port.c,False,False,False,False,RT-batch-32
 18373,serial8250_early_in,drivers/tty/serial/8250,kernel-src/drivers/tty/serial/8250/8250_early.c,False,False,False,False,RT-batch-32
 18333,serial8250_flush_buffer,drivers/tty/serial/8250,kernel-src/drivers/tty/serial/8250/8250_port.c,False,False,False,False,RT-batch-32
@@ -2160,6 +2204,9 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 3165,signal_wake_up_state,kernel,kernel-src/kernel/signal.c,False,False,True,True,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 13928,simple_done_creating,fs,kernel-src/fs/libfs.c,False,True,False,False,RT-batch-32
 12030,simple_ioremap_prepare,mm,kernel-src/mm/memory.c,False,False,False,False,U-field-writer-spans-20261017
+13960,simple_offset_destroy,fs,kernel-src/fs/libfs.c,False,True,False,False,WK-ready-entry-round4
+13955,simple_offset_init,fs,kernel-src/fs/libfs.c,False,True,False,False,WK-ready-entry-round4
+13898,simple_statfs,fs,kernel-src/fs/libfs.c,False,True,False,False,WK-ready-entry-round4
 13890,simple_unlink,fs,kernel-src/fs/libfs.c,False,True,False,False,RT-batch-32
 13776,single_stop,fs,kernel-src/fs/seq_file.c,False,True,False,False,RT-batch-32
 4320,single_task_running,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
@@ -2192,6 +2239,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4872,sugov_is_governor,kernel/sched,kernel-src/kernel/sched/cpufreq_schedutil.c,True,False,False,False,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 12941,super_s_dev_set,fs,kernel-src/fs/super.c,False,True,False,False,RT-batch-32
 12940,super_s_dev_test,fs,kernel-src/fs/super.c,False,True,False,False,RT-batch-32
+12938,super_trylock_shared,fs,kernel-src/fs/super.c,False,True,False,False,WK-ready-entry-round4
 4887,swake_up_all_locked,kernel/sched,kernel-src/kernel/sched/swait.c,True,False,False,False,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 4781,swake_up_one,kernel/sched,kernel-src/kernel/sched/swait.c,True,False,True,True,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 6126,swiotlb_dev_init,kernel/dma,kernel-src/kernel/dma/swiotlb.c,False,False,False,False,RT-batch-32
@@ -2202,8 +2250,10 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4939,switching_to_stop,kernel/sched,kernel-src/kernel/sched/stop_task.c,True,False,False,False,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 19498,synaptics_detect,drivers/input/mouse,kernel-src/drivers/input/mouse/synaptics.c,False,False,False,False,RT-batch-32
 19528,synaptics_init_smbus,drivers/input/mouse,kernel-src/drivers/input/mouse/synaptics.c,False,False,False,False,RT-batch-32
+14198,sync_filesystem,fs,kernel-src/fs/sync.c,False,True,False,False,WK-ready-entry-round4
 6465,sync_hw_clock,kernel/time,kernel-src/kernel/time/ntp.c,False,False,False,False,RT-batch-32
 14200,sync_inodes_one_sb,fs,kernel-src/fs/sync.c,False,True,False,False,RT-batch-32
+14108,sync_lazytime,fs,kernel-src/fs/fs-writeback.c,False,True,True,False,WK-ready-entry-round4
 5808,sync_rcu_exp_done_unlocked,kernel/rcu,kernel-src/kernel/rcu/tree_exp.h,False,False,False,False,RT-batch-32
 5684,synchronize_rcu_tasks_rude,kernel/rcu,kernel-src/kernel/rcu/tasks.h,False,False,False,False,RT-batch-32
 5748,synchronize_srcu_expedited,kernel/rcu,kernel-src/kernel/rcu/srcutree.c,False,False,False,False,RT-batch-32
@@ -2236,6 +2286,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 338,test_aperfmperf,arch/x86/events,kernel-src/arch/x86/events/msr.c,False,False,False,False,RT-batch-32
 339,test_intel,arch/x86/events,kernel-src/arch/x86/events/msr.c,False,False,False,False,RT-batch-32
 341,test_irperf,arch/x86/events,kernel-src/arch/x86/events/msr.c,False,False,False,False,RT-batch-32
+12955,test_keyed_super,fs,kernel-src/fs/super.c,False,True,False,False,WK-ready-entry-round4
 340,test_ptsc,arch/x86/events,kernel-src/arch/x86/events/msr.c,False,False,False,False,RT-batch-32
 12951,test_single_super,fs,kernel-src/fs/super.c,False,True,False,False,RT-batch-32
 2788,test_taint,kernel,kernel-src/kernel/panic.c,False,False,False,False,RT-batch-32
@@ -2255,6 +2306,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 6611,tick_is_broadcast_device,kernel/time,kernel-src/kernel/time/tick-broadcast.c,False,False,False,False,RT-batch-32
 6590,tick_is_oneshot_available,kernel/time,kernel-src/kernel/time/tick-common.c,False,False,False,False,RT-batch-32
 6621,tick_resume_check_broadcast,kernel/time,kernel-src/kernel/time/tick-broadcast.c,False,False,False,False,RT-batch-32
+14673,tid_fd_update_inode,fs/proc,kernel-src/fs/proc/fd.c,False,False,False,False,WK-ready-entry-round4
 6526,time64_to_tm,kernel/time,kernel-src/kernel/time/timeconv.c,False,False,False,False,RT-batch-32
 6397,timekeeping_clocksource_has_base,kernel/time,kernel-src/kernel/time/timekeeping.c,False,False,False,False,RT-batch-32
 6448,timekeeping_max_deferment,kernel/time,kernel-src/kernel/time/timekeeping.c,False,False,False,False,RT-batch-32
@@ -2271,6 +2323,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4397,to_ratio,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
 13089,too_many_pipe_buffers_hard,fs,kernel-src/fs/pipe.c,False,True,False,False,RT-batch-32
 13088,too_many_pipe_buffers_soft,fs,kernel-src/fs/pipe.c,False,True,False,False,RT-batch-32
+14450,total_mapping_size,fs,kernel-src/fs/binfmt_elf.c,False,True,False,False,WK-ready-entry-round4
 19399,touchscreen_report_pos,drivers/input,kernel-src/drivers/input/touchscreen.c,False,False,False,False,RT-batch-32
 19398,touchscreen_set_mt_pos,drivers/input,kernel-src/drivers/input/touchscreen.c,False,False,False,False,RT-batch-32
 10410,tp_perf_event_destroy,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-32
@@ -2372,6 +2425,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 13007,vfs_getattr,fs,kernel-src/fs/stat.c,False,True,False,False,RT-batch-32
 13325,vfs_pressure_ratio,fs,kernel-src/fs/dcache.c,False,True,False,False,RT-batch-32
 13019,vfs_statx_path,fs,kernel-src/fs/stat.c,False,True,True,True,RT-batch-32;SCH-cpu-offset-joins;WK-EV364
+13628,vfsmount_to_propagation_flags,fs,kernel-src/fs/namespace.c,False,True,False,False,WK-ready-entry-round4
 15861,vgacon_clear,drivers/video/console,kernel-src/drivers/video/console/vgacon.c,False,False,False,False,RT-batch-32
 15877,vgacon_doresize,drivers/video/console,kernel-src/drivers/video/console/vgacon.c,False,False,False,False,RT-batch-32
 15862,vgacon_putcs,drivers/video/console,kernel-src/drivers/video/console/vgacon.c,False,False,False,False,RT-batch-32

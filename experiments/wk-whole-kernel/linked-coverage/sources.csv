@@ -9,6 +9,7 @@ WK-callee-closure,WK,results/wk-callee-closure-20261017T162604Z,experiments/wk-w
 WK-image-registration,WK,results/wk-image-registration-20261017T170822Z,experiments/wk-whole-kernel/image-registration/live/functions.csv,experiments/wk-whole-kernel/image-registration/analysis.md,1,1,0,0,0,0,0
 WK-ready-entry-round2,WK,results/wk-ready-entry-round2-20261017T180225Z,experiments/wk-whole-kernel/ready-entry-round2/live/functions.csv,experiments/wk-whole-kernel/ready-entry-round2/analysis.md,5,4,1,0,0,0,0
 WK-ready-entry-round3,WK,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3,experiments/wk-whole-kernel/ready-entry-round3/live/functions.csv,experiments/wk-whole-kernel/ready-entry-round3/analysis.md,11,10,1,0,2,0,0
+WK-ready-entry-round4,WK,results/wk-ready-entry-round4-20261017T204249Z,experiments/wk-whole-kernel/ready-entry-round4/live/functions.csv,experiments/wk-whole-kernel/ready-entry-round4/analysis.md,54,0,54,0,47,1,0
 WK-ready-mm,WK,results/wk-ready-mm-20261017T172339Z,experiments/wk-whole-kernel/ready-mm/live/functions.csv,experiments/wk-whole-kernel/ready-mm/analysis.md,9,9,0,0,0,0,0
 WK-ready-scheduler,WK,results/wk-ready-scheduler-20261017T153719Z,experiments/wk-whole-kernel/ready-scheduler/live/functions.csv,experiments/wk-whole-kernel/ready-scheduler/analysis.md,1,1,0,0,0,1,0
 P-cold-entry-selection-20261017,P,results/p-cold-entry-selection-20261017,experiments/p-asm-files/cold-entry-selection-20261017/live/functions.csv,experiments/p-asm-files/cold-entry-selection-20261017/analysis.md,12,5,7,12,0,1,0
