@@ -36,3 +36,15 @@ cost. The positive unlocked ratios use only fixed ordinary samples; repeated
 post-refusal work is not independent performance replication. The counters
 establish bounded execution/guard observations, not uninstrumented cost or a
 general application benefit. Raw: `results/ev-eval-20261017-39/`.
+
+
+The [retained-pool growth/shrink follow-up](../../experiments/eval/usefulness/resize-analysis.md)
+observes revised false returns at 1/8 buffers and original true decisions at
+32/64, then false again after shrinking. High-map revised/original timing
+ratios still span 0.719–1.007; a locked unchanged-copy ratio reaches 1.4806
+with zero target calls. These receive no merge-deferral credit. Keep actual
+guard/return observations separate from ordinary costs and retain all copy
+variation. Heartbeat labels describe only the measured request windows:
+`outside-loaded-requests` does not mean outside every publication/control
+request. The initial broad label was corrected before publication without
+changing samples or rerunning guests. Raw: `results/ev-eval-20261017-41/`.

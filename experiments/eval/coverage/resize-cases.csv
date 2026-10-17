@@ -1,0 +1,13 @@
+case,mode,step,pool_size,native_calls,native_false_returns,native_high_map_calls,native_multi_user_calls,native_cpus,original_calls,original_false_returns,original_high_map_calls,original_multi_user_calls,original_cpus,revised_calls,revised_false_returns,revised_high_map_calls,revised_multi_user_calls,revised_cpus
+0,default-locked,0,1,0,0,0,0,,0,0,0,0,,0,0,0,0,
+1,default-locked,1,8,0,0,0,0,,0,0,0,0,,0,0,0,0,
+2,default-locked,2,32,0,0,0,0,,0,0,0,0,,0,0,0,0,
+3,default-locked,3,64,0,0,0,0,,0,0,0,0,,0,0,0,0,
+4,default-locked,4,8,0,0,0,0,,0,0,0,0,,0,0,0,0,
+5,default-locked,5,1,0,0,0,0,,0,0,0,0,,0,0,0,0,
+6,explicit-unlock,0,1,65536,0,0,0,0,32768,0,0,0,0,32768,32768,0,0,0
+7,explicit-unlock,1,8,8192,0,0,0,0,4096,0,0,0,0,4096,4096,0,0,0
+8,explicit-unlock,2,32,2048,0,2048,0,0,1024,0,1024,0,0,1024,0,1024,0,0
+9,explicit-unlock,3,64,1024,0,1024,0,0,512,0,512,0,0,512,0,512,0,0
+10,explicit-unlock,4,8,8192,0,0,0,0,4096,0,0,0,0,4096,4096,0,0,0
+11,explicit-unlock,5,1,65536,0,0,0,0,32768,0,0,0,0,32768,32768,0,0,0

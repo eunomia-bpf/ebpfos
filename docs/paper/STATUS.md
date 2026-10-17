@@ -8,7 +8,22 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest retained-state control (2026-10-17): the existing full-C ordinary-memory
+Latest dynamic-pool control (2026-10-17): a C client of libsodium retains
+its first buffer while growing 1→8→32→64 and shrinking 8→1. Eight KVM boots
+pass 80 jobs/13,565,952 updates/1,656 COW checks/4,140 probes;
+all 8,832 allocations are freed. With all 339 functions installed, two
+ordinary reversed-order triples retain 62.2–66.9% lower initial/returned
+one-buffer cost and 19.8–25.1% lower eight-buffer cost. Separate counters
+confirm false returns at 1/8, true at 32/64 with map_count≥128, and zero
+locked hits. High-map/locked timing differences get no merge-deferral credit;
+copy variation, extra VMAs and prior ENOMEM/state-recovery limits remain.
+Thirty active faulty loads reject before 5,898,240 measured updates in
+fresh commands; only 40/60 loaded requests intersect timed loops.
+Five analyses/23 CSVs: `experiments/eval/*/resize-*`; raw
+`results/ev-eval-20261017-41/`. No new per-call price, confidence interval,
+source policy, scheduler policy or whole-image batch.
+
+Prior retained-state control (2026-10-17): the existing full-C ordinary-memory
 proposal now has a same-process resource control with all 339 functions
 installed. Eight KVM boots pass 64 jobs/2,097 checks/4,407 entry observations/
 48 COW children/1,152 sampled child page stores; all eight arenas are freed.

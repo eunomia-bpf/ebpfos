@@ -1,5 +1,34 @@
 # Evaluation, 2026-10-17
 
+<!-- resize-begin -->
+The ordinary-memory proposal now has a dynamic-pool control: one client keeps
+its first buffer while growing 1→8→32→64 and shrinking 8→1, in locked and
+explicit-unlock modes. Eight KVM boots pass 80 fixed jobs/13,565,952 updates/
+1,656 COW checks/4,140 access probes; all 8,832 allocations are freed.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage | 339 installed; selected memory returns change at high map count and return after shrinking | [Scope](coverage/resize-analysis.md), [all stages/zeros](coverage/resize-cases.csv) |
+| Overhead | Ordinary native/copy controls; timed growth-history stages separate from whole commands | [Costs/limits](overhead/resize-analysis.md), [whole-job ratios](overhead/resize-job-ratios.csv) |
+| Switching | 40/60 loaded requests intersect timed concurrent loops | [Scope](switching/resize-analysis.md), [intersections](switching/resize-overlap.csv) |
+| Safety | Five cold/30 active actual faulty loads reject; preserved buffer data and complete release | [Checks](safety/resize-analysis.md), [refusals](safety/resize-refusals.csv), [cleanup](usefulness/resize-cleanup.csv) |
+| Usefulness | One-buffer initial/returned cost falls 62.2–66.9%; eight-buffer 19.8–25.1%; inactive/locked timing differences retained | [Benefit and limits](usefulness/resize-analysis.md), [all controls](usefulness/resize-benefit.csv) |
+
+Raw: `results/ev-eval-20261017-41/`. Same retained context8459 image/full-C
+ordinary-memory proposal and other 338 source/authority pairs as EV39.
+Two ordinary triples reverse guest and body slot order; two counter boots
+remain separate. No merge-deferral benefit is credited to locked zero-hit
+or high-map true-return stages; copy/workload variation remains. Fork/COW,
+resizing and allocation are outside timed loops; no new per-call price,
+general application speedup or confidence interval. First buffers survive
+within each mode/command, not across fresh commands used after refusal or
+restoration. Extra VMAs, larger-pool regressions and ENOMEM after code rollback
+remain. All 23 CSVs are at most 281,283 bytes. [Runner](resize_run.py),
+[reader](resize_report.py), [C client](usefulness/sodium_resize.c).
+The five RQs remain unchanged; no new source policy, scheduler policy or
+whole-image batch.
+<!-- resize-end -->
+
 <!-- cohort-state-begin -->
 A retained-state control now keeps one process alive across restoration of all
 339 native entries. Eight KVM boots pass 64 fixed jobs, 2,097 controller
