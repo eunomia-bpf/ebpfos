@@ -20,7 +20,7 @@ def extract(raw,out,arms=('forward','reverse'),emit_analysis=True):
   for name,rows in data.items():tables.setdefault(name,[]).extend(dict(arm=arm,**r)for r in rows)
   cc,ss,ww,rr,aa,tt,dd,release=[data[k]for k in ['checks','samples','windows','requests','admissions','trials','decisions','releases']]
   assert all(r['passed']=='1'and r['actual']==r['expected']for r in cc)
-  assert len(ss)==2*len(ww)and len(ww)==3*len(tt)+24 and len(rr)==3*len(tt)+12 and len(dd)==len(aa)==len(release)==6
+  assert len(ss)==2*len(ww)and len(ww)==3*len(tt)+(36 if s.get('matched_episodes',False)else 24)and len(rr)==3*len(tt)+12 and len(dd)==len(aa)==len(release)==6
   assert len({r['target']for r in aa})==6 and all(r['load_rc']=='0'and int(r['view_fd'])>0 for r in aa)and all(r['released']=='1'for r in release)and {r['program_id']for r in aa}=={r['program_id']for r in release}
   for row in ss:
    actor=int(row['actor']);assert int(row['pid'])==s['control_pid'if actor else'selected_pid']and row['completed']==row['units']and row['errors']=='0'and row['maps_before']==row['maps_after']and int(row['maps_before'])>0 and int(row['duration_ns'])>0

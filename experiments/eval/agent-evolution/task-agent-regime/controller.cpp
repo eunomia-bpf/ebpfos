@@ -3,7 +3,7 @@
 #include "../task-agent/controller.cpp"
 #undef WK_AGENT_CONTROLLER_LIBRARY
 
-static int regime(bool reverse,bool short_circuit=false){
+static int regime(bool reverse,bool short_circuit=false,bool matched_episodes=false){
  alarm(180);int errors=0;
  std::ofstream checks("/output/checks.csv"),samples("/output/samples.csv"),windows("/output/windows.csv"),requests("/output/requests.csv"),admissions("/output/admissions.csv"),trials("/output/trials.csv"),decisions("/output/decisions.csv"),releases("/output/releases.csv");
  checks<<"check,actual,expected,passed\n";
@@ -14,6 +14,8 @@ static int regime(bool reverse,bool short_circuit=false){
  trials<<"copy,client,round,original_before_ns,proposal_ns,original_after_ns,original_before_calls,proposal_calls,original_after_calls,timing_pass,fewer_calls,passing\n";
  decisions<<"position,copy,client,was_kept,timing_pass,fewer_calls,minimum_saving_per4096_ns,remaining_units,qualification_begin_ns,decision_ns,cold_charge_ns,qualification_ns,cost_fits,keep\n";
  releases<<"program_id,released\n";
+ std::ofstream episodes;
+ if(matched_episodes){episodes.open("/output/episodes.csv");episodes<<"position,copy,phase,begin_ns,end_ns,wall_ns,cold_charge_ns\n";}
  auto check=[&](const char*label,long actual,long expected){checks<<label<<','<<actual<<','<<expected<<','<<(actual==expected)<<'\n';if(actual!=expected)++errors;};
  cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET(0,&affinity);check("pin CPU0",sched_setaffinity(0,sizeof(affinity),&affinity),0);
  auto cold_begin=stamp();auto manager=load("/task-manager.o",nullptr,nullptr,"/output/manager");if(manager.rc)return 2;
@@ -48,16 +50,21 @@ static int regime(bool reverse,bool short_circuit=false){
   decisions<<position<<','<<copy<<','<<mode<<','<<was_kept<<','<<timing<<','<<fewer<<','<<saving<<','<<remaining<<','<<begin<<','<<decision_time<<','<<cold<<','<<qualification<<','<<fits<<','<<keep<<'\n';decisions.flush();select(copy,keep?1:0,mode=='L'?(keep?"initial-keep":"initial-rollback"):(keep?"monitor-keep":"monitor-rollback"));return keep;
  };
  for(int position=0;position<3&&!errors;++position){int copy=reverse?2-position:position;
-  select(copy,-1,"native-before");window(copy,"native-legacy-before",'L',-1,1048576);window(copy,"native-aligned-before",'N',-1,65536);
+  auto native_episode=[&](const char*side){auto begin=stamp();window(copy,std::string("native-legacy-")+side,'L',-1,1048576);window(copy,std::string("native-aligned-")+side,'N',-1,65536);window(copy,std::string("native-aligned-second-")+side,'N',-1,65536);window(copy,std::string("native-raw-")+side,'L',-1,64);auto end=stamp();episodes<<position<<','<<copy<<",native-"<<side<<','<<begin<<','<<end<<','<<end-begin<<",0\n";episodes.flush();};
+  select(copy,-1,"native-before");
+  if(matched_episodes)native_episode("before");else{window(copy,"native-legacy-before",'L',-1,1048576);window(copy,"native-aligned-before",'N',-1,65536);}
+  auto episode_begin=stamp();
   bool first=qualify(position,copy,'L',false,1048576);window(copy,"deployed-legacy",'L',first?1:0,1048576);
   // Workload input changes while the previously chosen view remains selected.
   // The agent decision below sees only new measurements; it has no mode test.
   window(copy,"shifted-existing-view",'N',first?1:0,65536);
   bool next=qualify(position,copy,'N',first,65536);window(copy,"after-monitor",'N',next?1:0,65536);window(copy,"rollback-raw-probe",'L',next?1:0,64);
-  select(copy,-1,"restore-native");window(copy,"native-legacy-after",'L',-1,1048576);window(copy,"native-aligned-after",'N',-1,65536);
+  select(copy,-1,"restore-native");
+  if(matched_episodes){auto end=stamp();episodes<<position<<','<<copy<<",agent,"<<episode_begin<<','<<end<<','<<end-episode_begin<<','<<(position==0?cold_end-cold_begin:0)<<'\n';episodes.flush();native_episode("after");}
+  else{window(copy,"native-legacy-after",'L',-1,1048576);window(copy,"native-aligned-after",'N',-1,65536);}
  }
  check("final native selection",rt_task_view_select(manager.object,-1),0);Command stop{'X',0};write(commands[1],&stop,sizeof(stop));int status=0;check("wait held process",waitpid(control,&status,0),control);check("held process exit",status,0);::close(commands[1]);::close(reports[0]);::close(backing);
- for(auto&pair:views)for(int view:pair)::close(view);close(manager);for(unsigned id:ids){bool gone=false;for(unsigned n=0;n<200;++n){int fd=bpf_prog_get_fd_by_id(id);if(fd<0){gone=errno==ENOENT;break;}::close(fd);usleep(1000);}releases<<id<<','<<gone<<'\n';check("graph released",gone,1);}
- std::ofstream("/output/summary.json")<<"{\"errors\":"<<errors<<",\"reverse\":"<<reverse<<",\"short_circuit\":"<<short_circuit<<",\"selected_pid\":"<<getpid()<<",\"control_pid\":"<<control<<",\"cold_begin_ns\":"<<cold_begin<<",\"cold_end_ns\":"<<cold_end<<",\"clock\":\"CLOCK_MONOTONIC\"}";return errors?12:0;
+ auto retirement_begin=stamp();for(auto&pair:views)for(int view:pair)::close(view);close(manager);for(unsigned id:ids){bool gone=false;for(unsigned n=0;n<200;++n){int fd=bpf_prog_get_fd_by_id(id);if(fd<0){gone=errno==ENOENT;break;}::close(fd);usleep(1000);}releases<<id<<','<<gone<<'\n';check("graph released",gone,1);}auto retirement_end=stamp();
+ std::ofstream("/output/summary.json")<<"{\"errors\":"<<errors<<",\"reverse\":"<<reverse<<",\"short_circuit\":"<<short_circuit<<",\"matched_episodes\":"<<matched_episodes<<",\"selected_pid\":"<<getpid()<<",\"control_pid\":"<<control<<",\"cold_begin_ns\":"<<cold_begin<<",\"cold_end_ns\":"<<cold_end<<",\"retirement_begin_ns\":"<<retirement_begin<<",\"retirement_end_ns\":"<<retirement_end<<",\"clock\":\"CLOCK_MONOTONIC\"}";return errors?12:0;
 }
-int main(int argc,char**argv){if((argc!=2&&argc!=3)||(strcmp(argv[1],"forward")&&strcmp(argv[1],"reverse"))||(argc==3&&strcmp(argv[2],"early")))return 2;return regime(!strcmp(argv[1],"reverse"),argc==3);}
+int main(int argc,char**argv){if((argc!=2&&argc!=3)||(strcmp(argv[1],"forward")&&strcmp(argv[1],"reverse"))||(argc==3&&strcmp(argv[2],"early")&&strcmp(argv[2],"episodes")))return 2;return regime(!strcmp(argv[1],"reverse"),argc==3,argc==3&&!strcmp(argv[2],"episodes"));}
