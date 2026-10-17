@@ -1,0 +1,7 @@
+stage,live,retired
+base-task-only,20,0
+failed-derive-old-frames,21,0
+published-derived-before-selection,21,0
+derived-selected-peer-sleeping,20,1
+peer-restored-derived-only,11,10
+both-restored-tasks-live,0,21

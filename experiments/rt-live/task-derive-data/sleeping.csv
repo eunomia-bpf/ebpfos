@@ -1,0 +1,9 @@
+arm,stage,group,pid,sleeping_pause,bpf_stack
+original,initial,0,58,1,0
+original,initial,1,59,1,0
+original,derived-selected,1,59,1,0
+compiled,initial,0,58,1,1
+compiled,initial,1,59,1,1
+compiled,after-failed-derive,0,58,1,1
+compiled,after-failed-derive,1,59,1,1
+compiled,derived-selected,1,59,1,1

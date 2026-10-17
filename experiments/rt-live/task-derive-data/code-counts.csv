@@ -1,0 +1,4 @@
+form,function,instructions,instruction_bytes
+jit-new-root,__x64_sys_munmap,35,130
+native-root,__x64_sys_munmap,8,30
+native-caller,do_syscall_64,152,616

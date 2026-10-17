@@ -1,0 +1,8 @@
+obligation,evidence,scope
+representation,same native task/runqueue/mm/file layouts and original source bodies;20 prior target ELFs byte-identical,checked bounded run;no layout migration
+synchronization and lock order,same original bodies/native boundary locks;two groups share file descriptors and memfd backing;self-selection at native bpf entry,no new algorithm or global writer proof
+ownership and lifetimes,owned unreaped children hold source views throughout cold acquisition;temporary program fds close on every return;derived table retains exactly11 target graphs,caller must keep source owners stable;does not infer arbitrary async source ownership
+callbacks and descendants,four BusyBox fork/exec workloads finish before corresponding graph checks;shared-file-table descriptors obey ordinary Linux ownership,no Unix socket transfer on this kernel;arbitrary queued kernel callbacks/IRQs remain open
+in-flight calls,five actual BPF pause stack witnesses;peer stays asleep across other group composition/selection,selected sleeping syscall scope only
+migration,private fresh manager request maps carry two16-entry arrays;kernel state layout and target executable bytes stay unchanged,no live request-map or two-layout migration
+rollback,"bad final compiled export,duplicate update,missing final program and actual partial EMFILE leave old tasks/views unchanged with equal fd counts","binding/descriptor rollback only;AB committed effects preserved,not undone"

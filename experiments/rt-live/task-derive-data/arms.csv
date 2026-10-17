@@ -1,0 +1,3 @@
+arm,controller_rc,errors,functional_rows,BusyBox_blocks,graph_checks,BPF_stack_witnesses,final_graphs_retired,alias_bytes,timing_samples
+original,0,0,57,4,0,0,0,AB,0
+compiled,0,0,57,4,125,5,21,AB,0

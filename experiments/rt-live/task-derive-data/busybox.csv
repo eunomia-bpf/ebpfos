@@ -1,0 +1,9 @@
+arm,file,iterations,native_equal
+original,group0-phase1.busybox.log.gz,8,True
+original,group0-phase0.busybox.log.gz,8,True
+original,group1-phase0.busybox.log.gz,8,True
+original,group1-phase1.busybox.log.gz,8,True
+compiled,group0-phase1.busybox.log.gz,8,True
+compiled,group0-phase0.busybox.log.gz,8,True
+compiled,group1-phase0.busybox.log.gz,8,True
+compiled,group1-phase1.busybox.log.gz,8,True

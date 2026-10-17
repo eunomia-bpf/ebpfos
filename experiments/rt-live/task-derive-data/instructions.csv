@@ -1,0 +1,196 @@
+form,function,address,bytes,instruction
+jit-new-root,__x64_sys_munmap,0xffffffffa000084c,f30f1efa,endbr64
+jit-new-root,__x64_sys_munmap,0xffffffffa0000850,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+jit-new-root,__x64_sys_munmap,0xffffffffa0000855,0f1f00,nopl   (%rax)
+jit-new-root,__x64_sys_munmap,0xffffffffa0000858,55,push   %rbp
+jit-new-root,__x64_sys_munmap,0xffffffffa0000859,4889e5,"mov    %rsp,%rbp"
+jit-new-root,__x64_sys_munmap,0xffffffffa000085c,f30f1efa,endbr64
+jit-new-root,__x64_sys_munmap,0xffffffffa0000860,4885ff,"test   %rdi,%rdi"
+jit-new-root,__x64_sys_munmap,0xffffffffa0000863,7502,jne    0xffffffffa0000867
+jit-new-root,__x64_sys_munmap,0xffffffffa0000865,0f0b,ud2
+jit-new-root,__x64_sys_munmap,0xffffffffa0000867,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+jit-new-root,__x64_sys_munmap,0xffffffffa000086e,4989fb,"mov    %rdi,%r11"
+jit-new-root,__x64_sys_munmap,0xffffffffa0000871,4981c368000000,"add    $0x68,%r11"
+jit-new-root,__x64_sys_munmap,0xffffffffa0000878,4d29d3,"sub    %r10,%r11"
+jit-new-root,__x64_sys_munmap,0xffffffffa000087b,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+jit-new-root,__x64_sys_munmap,0xffffffffa0000885,4d39d3,"cmp    %r10,%r11"
+jit-new-root,__x64_sys_munmap,0xffffffffa0000888,7704,ja     0xffffffffa000088e
+jit-new-root,__x64_sys_munmap,0xffffffffa000088a,31f6,"xor    %esi,%esi"
+jit-new-root,__x64_sys_munmap,0xffffffffa000088c,eb04,jmp    0xffffffffa0000892
+jit-new-root,__x64_sys_munmap,0xffffffffa000088e,488b7768,"mov    0x68(%rdi),%rsi"
+jit-new-root,__x64_sys_munmap,0xffffffffa0000892,49c7c2000060ff,"mov    $0xffffffffff600000,%r10"
+jit-new-root,__x64_sys_munmap,0xffffffffa0000899,4989fb,"mov    %rdi,%r11"
+jit-new-root,__x64_sys_munmap,0xffffffffa000089c,4981c370000000,"add    $0x70,%r11"
+jit-new-root,__x64_sys_munmap,0xffffffffa00008a3,4d29d3,"sub    %r10,%r11"
+jit-new-root,__x64_sys_munmap,0xffffffffa00008a6,49ba0000a00000800000,"movabs $0x800000a00000,%r10"
+jit-new-root,__x64_sys_munmap,0xffffffffa00008b0,4d39d3,"cmp    %r10,%r11"
+jit-new-root,__x64_sys_munmap,0xffffffffa00008b3,7704,ja     0xffffffffa00008b9
+jit-new-root,__x64_sys_munmap,0xffffffffa00008b5,31ff,"xor    %edi,%edi"
+jit-new-root,__x64_sys_munmap,0xffffffffa00008b7,eb04,jmp    0xffffffffa00008bd
+jit-new-root,__x64_sys_munmap,0xffffffffa00008b9,488b7f70,"mov    0x70(%rdi),%rdi"
+jit-new-root,__x64_sys_munmap,0xffffffffa00008bd,ba01000000,"mov    $0x1,%edx"
+jit-new-root,__x64_sys_munmap,0xffffffffa00008c2,e889d23fe1,call   0xffffffff813fdb50
+jit-new-root,__x64_sys_munmap,0xffffffffa00008c7,89c7,"mov    %eax,%edi"
+jit-new-root,__x64_sys_munmap,0xffffffffa00008c9,4863c7,"movslq %edi,%rax"
+jit-new-root,__x64_sys_munmap,0xffffffffa00008cc,c9,leave
+jit-new-root,__x64_sys_munmap,0xffffffffa00008cd,c3,ret
+native-root,__x64_sys_munmap,0xffffffff8133f8b0,f30f1efa,endbr64
+native-root,__x64_sys_munmap,0xffffffff8133f8b4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+native-root,__x64_sys_munmap,0xffffffff8133f8b9,488b7768,"mov    0x68(%rdi),%rsi"
+native-root,__x64_sys_munmap,0xffffffff8133f8bd,488b7f70,"mov    0x70(%rdi),%rdi"
+native-root,__x64_sys_munmap,0xffffffff8133f8c1,ba01000000,"mov    $0x1,%edx"
+native-root,__x64_sys_munmap,0xffffffff8133f8c6,e885e20b00,call   ffffffff813fdb50 <__vm_munmap>
+native-root,__x64_sys_munmap,0xffffffff8133f8cb,4898,cltq
+native-root,__x64_sys_munmap,0xffffffff8133f8cd,c3,ret
+native-caller,do_syscall_64,0xffffffff8162ec80,f30f1efa,endbr64
+native-caller,do_syscall_64,0xffffffff8162ec84,4157,push   %r15
+native-caller,do_syscall_64,0xffffffff8162ec86,4156,push   %r14
+native-caller,do_syscall_64,0xffffffff8162ec88,53,push   %rbx
+native-caller,do_syscall_64,0xffffffff8162ec89,4889fb,"mov    %rdi,%rbx"
+native-caller,do_syscall_64,0xffffffff8162ec8c,fb,sti
+native-caller,do_syscall_64,0xffffffff8162ec8d,654c8b3c2520e01d82,"mov    %gs:0xffffffff821de020,%r15"
+native-caller,do_syscall_64,0xffffffff8162ec96,4d8b7708,"mov    0x8(%r15),%r14"
+native-caller,do_syscall_64,0xffffffff8162ec9a,41f6c6bf,"test   $0xbf,%r14b"
+native-caller,do_syscall_64,0xffffffff8162ec9e,743c,je     ffffffff8162ecdc <do_syscall_64+0x5c>
+native-caller,do_syscall_64,0xffffffff8162eca0,41f6c620,"test   $0x20,%r14b"
+native-caller,do_syscall_64,0xffffffff8162eca4,740c,je     ffffffff8162ecb2 <do_syscall_64+0x32>
+native-caller,do_syscall_64,0xffffffff8162eca6,4889df,"mov    %rbx,%rdi"
+native-caller,do_syscall_64,0xffffffff8162eca9,e8c2c4e8ff,call   ffffffff814bb170 <syscall_user_dispatch>
+native-caller,do_syscall_64,0xffffffff8162ecae,84c0,"test   %al,%al"
+native-caller,do_syscall_64,0xffffffff8162ecb0,7552,jne    ffffffff8162ed04 <do_syscall_64+0x84>
+native-caller,do_syscall_64,0xffffffff8162ecb2,41f6c60c,"test   $0xc,%r14b"
+native-caller,do_syscall_64,0xffffffff8162ecb6,740f,je     ffffffff8162ecc7 <do_syscall_64+0x47>
+native-caller,do_syscall_64,0xffffffff8162ecb8,e83397ffff,call   ffffffff816283f0 <ptrace_report_syscall_entry.541>
+native-caller,do_syscall_64,0xffffffff8162ecbd,41f6c608,"test   $0x8,%r14b"
+native-caller,do_syscall_64,0xffffffff8162ecc1,7541,jne    ffffffff8162ed04 <do_syscall_64+0x84>
+native-caller,do_syscall_64,0xffffffff8162ecc3,85c0,"test   %eax,%eax"
+native-caller,do_syscall_64,0xffffffff8162ecc5,753d,jne    ffffffff8162ed04 <do_syscall_64+0x84>
+native-caller,do_syscall_64,0xffffffff8162ecc7,488b7b78,"mov    0x78(%rbx),%rdi"
+native-caller,do_syscall_64,0xffffffff8162eccb,e88097ffff,call   ffffffff81628450 <syscall_get_nr.542>
+native-caller,do_syscall_64,0xffffffff8162ecd0,89c6,"mov    %eax,%esi"
+native-caller,do_syscall_64,0xffffffff8162ecd2,41f6c602,"test   $0x2,%r14b"
+native-caller,do_syscall_64,0xffffffff8162ecd6,0f85d7010000,jne    ffffffff8162eeb3 <do_syscall_64+0x233>
+native-caller,do_syscall_64,0xffffffff8162ecdc,81fed7010000,"cmp    $0x1d7,%esi"
+native-caller,do_syscall_64,0xffffffff8162ece2,0f87eb010000,ja     ffffffff8162eed3 <do_syscall_64+0x253>
+native-caller,do_syscall_64,0xffffffff8162ece8,81fed8010000,"cmp    $0x1d8,%esi"
+native-caller,do_syscall_64,0xffffffff8162ecee,4819c0,"sbb    %rax,%rax"
+native-caller,do_syscall_64,0xffffffff8162ecf1,21f0,"and    %esi,%eax"
+native-caller,do_syscall_64,0xffffffff8162ecf3,498b8f18090000,"mov    0x918(%r15),%rcx"
+native-caller,do_syscall_64,0xffffffff8162ecfa,4889df,"mov    %rbx,%rdi"
+native-caller,do_syscall_64,0xffffffff8162ecfd,ff14c1,"call   *(%rcx,%rax,8)"
+native-caller,do_syscall_64,0xffffffff8162ed00,48894350,"mov    %rax,0x50(%rbx)"
+native-caller,do_syscall_64,0xffffffff8162ed04,4d8b7708,"mov    0x8(%r15),%r14"
+native-caller,do_syscall_64,0xffffffff8162ed08,41f6c676,"test   $0x76,%r14b"
+native-caller,do_syscall_64,0xffffffff8162ed0c,0f85fd000000,jne    ffffffff8162ee0f <do_syscall_64+0x18f>
+native-caller,do_syscall_64,0xffffffff8162ed12,fa,cli
+native-caller,do_syscall_64,0xffffffff8162ed13,e89897ffff,call   ffffffff816284b0 <tick_nohz_user_enter_prepare.545>
+native-caller,do_syscall_64,0xffffffff8162ed18,4d8b37,"mov    (%r15),%r14"
+native-caller,do_syscall_64,0xffffffff8162ed1b,41f7c6370b0000,"test   $0xb37,%r14d"
+native-caller,do_syscall_64,0xffffffff8162ed22,0f85d5000000,jne    ffffffff8162edfd <do_syscall_64+0x17d>
+native-caller,do_syscall_64,0xffffffff8162ed28,4c89f7,"mov    %r14,%rdi"
+native-caller,do_syscall_64,0xffffffff8162ed2b,e89097ffff,call   ffffffff816284c0 <arch_exit_to_user_mode_prepare.546>
+native-caller,do_syscall_64,0xffffffff8162ed30,498b8758080000,"mov    0x858(%r15),%rax"
+native-caller,do_syscall_64,0xffffffff8162ed37,4885c0,"test   %rax,%rax"
+native-caller,do_syscall_64,0xffffffff8162ed3a,0f8520010000,jne    ffffffff8162ee60 <do_syscall_64+0x1e0>
+native-caller,do_syscall_64,0xffffffff8162ed40,31c9,"xor    %ecx,%ecx"
+native-caller,do_syscall_64,0xffffffff8162ed42,be01000000,"mov    $0x1,%esi"
+native-caller,do_syscall_64,0xffffffff8162ed47,31c0,"xor    %eax,%eax"
+native-caller,do_syscall_64,0xffffffff8162ed49,31d2,"xor    %edx,%edx"
+native-caller,do_syscall_64,0xffffffff8162ed4b,90,nop
+native-caller,do_syscall_64,0xffffffff8162ed4c,90,nop
+native-caller,do_syscall_64,0xffffffff8162ed4d,488b4358,"mov    0x58(%rbx),%rax"
+native-caller,do_syscall_64,0xffffffff8162ed51,483b8380000000,"cmp    0x80(%rbx),%rax"
+native-caller,do_syscall_64,0xffffffff8162ed58,7549,jne    ffffffff8162eda3 <do_syscall_64+0x123>
+native-caller,do_syscall_64,0xffffffff8162ed5a,488b4b30,"mov    0x30(%rbx),%rcx"
+native-caller,do_syscall_64,0xffffffff8162ed5e,483b8b90000000,"cmp    0x90(%rbx),%rcx"
+native-caller,do_syscall_64,0xffffffff8162ed65,0f85a0000000,jne    ffffffff8162ee0b <do_syscall_64+0x18b>
+native-caller,do_syscall_64,0xffffffff8162ed6b,6683bb8800000033,"cmpw   $0x33,0x88(%rbx)"
+native-caller,do_syscall_64,0xffffffff8162ed73,0f8592000000,jne    ffffffff8162ee0b <do_syscall_64+0x18b>
+native-caller,do_syscall_64,0xffffffff8162ed79,6683bba00000002b,"cmpw   $0x2b,0xa0(%rbx)"
+native-caller,do_syscall_64,0xffffffff8162ed81,0f8584000000,jne    ffffffff8162ee0b <do_syscall_64+0x18b>
+native-caller,do_syscall_64,0xffffffff8162ed87,48b900f0ffffff7f0000,"movabs $0x7ffffffff000,%rcx"
+native-caller,do_syscall_64,0xffffffff8162ed91,4839c8,"cmp    %rcx,%rax"
+native-caller,do_syscall_64,0xffffffff8162ed94,7375,jae    ffffffff8162ee0b <do_syscall_64+0x18b>
+native-caller,do_syscall_64,0xffffffff8162ed96,f7839000000000010100,"testl  $0x10100,0x90(%rbx)"
+native-caller,do_syscall_64,0xffffffff8162eda0,0f94c1,sete   %cl
+native-caller,do_syscall_64,0xffffffff8162eda3,89c8,"mov    %ecx,%eax"
+native-caller,do_syscall_64,0xffffffff8162eda5,5b,pop    %rbx
+native-caller,do_syscall_64,0xffffffff8162eda6,415e,pop    %r14
+native-caller,do_syscall_64,0xffffffff8162eda8,415f,pop    %r15
+native-caller,do_syscall_64,0xffffffff8162edaa,c3,ret
+native-caller,do_syscall_64,0xffffffff8162edab,fb,sti
+native-caller,do_syscall_64,0xffffffff8162edac,41f6c630,"test   $0x30,%r14b"
+native-caller,do_syscall_64,0xffffffff8162edb0,7405,je     ffffffff8162edb7 <do_syscall_64+0x137>
+native-caller,do_syscall_64,0xffffffff8162edb2,e8b93a0000,call   ffffffff81632870 <schedule>
+native-caller,do_syscall_64,0xffffffff8162edb7,410fbae608,"bt     $0x8,%r14d"
+native-caller,do_syscall_64,0xffffffff8162edbc,7308,jae    ffffffff8162edc6 <do_syscall_64+0x146>
+native-caller,do_syscall_64,0xffffffff8162edbe,4889df,"mov    %rbx,%rdi"
+native-caller,do_syscall_64,0xffffffff8162edc1,e86abaecff,call   ffffffff814fa830 <uprobe_notify_resume>
+native-caller,do_syscall_64,0xffffffff8162edc6,41f6c606,"test   $0x6,%r14b"
+native-caller,do_syscall_64,0xffffffff8162edca,7408,je     ffffffff8162edd4 <do_syscall_64+0x154>
+native-caller,do_syscall_64,0xffffffff8162edcc,4889df,"mov    %rbx,%rdi"
+native-caller,do_syscall_64,0xffffffff8162edcf,e80c24e5ff,call   ffffffff814811e0 <arch_do_signal_or_restart>
+native-caller,do_syscall_64,0xffffffff8162edd4,41f6c601,"test   $0x1,%r14b"
+native-caller,do_syscall_64,0xffffffff8162edd8,740f,je     ffffffff8162ede9 <do_syscall_64+0x169>
+native-caller,do_syscall_64,0xffffffff8162edda,f0418027fe,"lock andb $0xfe,(%r15)"
+native-caller,do_syscall_64,0xffffffff8162eddf,4983bf2806000000,"cmpq   $0x0,0x628(%r15)"
+native-caller,do_syscall_64,0xffffffff8162ede7,750d,jne    ffffffff8162edf6 <do_syscall_64+0x176>
+native-caller,do_syscall_64,0xffffffff8162ede9,fa,cli
+native-caller,do_syscall_64,0xffffffff8162edea,658b0537f2ba00,"mov    %gs:0xbaf237(%rip),%eax        # ffffffff821de028 <cpu_number>"
+native-caller,do_syscall_64,0xffffffff8162edf1,4d8b37,"mov    (%r15),%r14"
+native-caller,do_syscall_64,0xffffffff8162edf4,eb07,jmp    ffffffff8162edfd <do_syscall_64+0x17d>
+native-caller,do_syscall_64,0xffffffff8162edf6,e8e5d4cdff,call   ffffffff8130c2e0 <task_work_run>
+native-caller,do_syscall_64,0xffffffff8162edfb,ebec,jmp    ffffffff8162ede9 <do_syscall_64+0x169>
+native-caller,do_syscall_64,0xffffffff8162edfd,41f7c637030000,"test   $0x337,%r14d"
+native-caller,do_syscall_64,0xffffffff8162ee04,75a5,jne    ffffffff8162edab <do_syscall_64+0x12b>
+native-caller,do_syscall_64,0xffffffff8162ee06,e91dffffff,jmp    ffffffff8162ed28 <do_syscall_64+0xa8>
+native-caller,do_syscall_64,0xffffffff8162ee0b,31c9,"xor    %ecx,%ecx"
+native-caller,do_syscall_64,0xffffffff8162ee0d,eb94,jmp    ffffffff8162eda3 <do_syscall_64+0x123>
+native-caller,do_syscall_64,0xffffffff8162ee0f,41f6c620,"test   $0x20,%r14b"
+native-caller,do_syscall_64,0xffffffff8162ee13,740e,je     ffffffff8162ee23 <do_syscall_64+0x1a3>
+native-caller,do_syscall_64,0xffffffff8162ee15,4180bf4806000000,"cmpb   $0x0,0x648(%r15)"
+native-caller,do_syscall_64,0xffffffff8162ee1d,0f85a3000000,jne    ffffffff8162eec6 <do_syscall_64+0x246>
+native-caller,do_syscall_64,0xffffffff8162ee23,41f6c602,"test   $0x2,%r14b"
+native-caller,do_syscall_64,0xffffffff8162ee27,740c,je     ffffffff8162ee35 <do_syscall_64+0x1b5>
+native-caller,do_syscall_64,0xffffffff8162ee29,488b7350,"mov    0x50(%rbx),%rsi"
+native-caller,do_syscall_64,0xffffffff8162ee2d,4889df,"mov    %rbx,%rdi"
+native-caller,do_syscall_64,0xffffffff8162ee30,e81bc3e8ff,call   ffffffff814bb150 <trace_syscall_exit>
+native-caller,do_syscall_64,0xffffffff8162ee35,4489f0,"mov    %r14d,%eax"
+native-caller,do_syscall_64,0xffffffff8162ee38,83e048,"and    $0x48,%eax"
+native-caller,do_syscall_64,0xffffffff8162ee3b,41f6c604,"test   $0x4,%r14b"
+native-caller,do_syscall_64,0xffffffff8162ee3f,7509,jne    ffffffff8162ee4a <do_syscall_64+0x1ca>
+native-caller,do_syscall_64,0xffffffff8162ee41,83f840,"cmp    $0x40,%eax"
+native-caller,do_syscall_64,0xffffffff8162ee44,0f85c8feffff,jne    ffffffff8162ed12 <do_syscall_64+0x92>
+native-caller,do_syscall_64,0xffffffff8162ee4a,31f6,"xor    %esi,%esi"
+native-caller,do_syscall_64,0xffffffff8162ee4c,83f840,"cmp    $0x40,%eax"
+native-caller,do_syscall_64,0xffffffff8162ee4f,400f94c6,sete   %sil
+native-caller,do_syscall_64,0xffffffff8162ee53,4889df,"mov    %rbx,%rdi"
+native-caller,do_syscall_64,0xffffffff8162ee56,e80596ffff,call   ffffffff81628460 <ptrace_report_syscall_exit.544>
+native-caller,do_syscall_64,0xffffffff8162ee5b,e9b2feffff,jmp    ffffffff8162ed12 <do_syscall_64+0x92>
+native-caller,do_syscall_64,0xffffffff8162ee60,a801,"test   $0x1,%al"
+native-caller,do_syscall_64,0xffffffff8162ee62,0f85d8feffff,jne    ffffffff8162ed40 <do_syscall_64+0xc0>
+native-caller,do_syscall_64,0xffffffff8162ee68,31c9,"xor    %ecx,%ecx"
+native-caller,do_syscall_64,0xffffffff8162ee6a,f0490fb18f58080000,"lock cmpxchg %rcx,0x858(%r15)"
+native-caller,do_syscall_64,0xffffffff8162ee73,7409,je     ffffffff8162ee7e <do_syscall_64+0x1fe>
+native-caller,do_syscall_64,0xffffffff8162ee75,a801,"test   $0x1,%al"
+native-caller,do_syscall_64,0xffffffff8162ee77,74f1,je     ffffffff8162ee6a <do_syscall_64+0x1ea>
+native-caller,do_syscall_64,0xffffffff8162ee79,e9c2feffff,jmp    ffffffff8162ed40 <do_syscall_64+0xc0>
+native-caller,do_syscall_64,0xffffffff8162ee7e,49c7877808000000000000,"movq   $0x0,0x878(%r15)"
+native-caller,do_syscall_64,0xffffffff8162ee89,498b8760080000,"mov    0x860(%r15),%rax"
+native-caller,do_syscall_64,0xffffffff8162ee90,4885c0,"test   %rax,%rax"
+native-caller,do_syscall_64,0xffffffff8162ee93,0f84a7feffff,je     ffffffff8162ed40 <do_syscall_64+0xc0>
+native-caller,do_syscall_64,0xffffffff8162ee99,c7400800000000,"movl   $0x0,0x8(%rax)"
+native-caller,do_syscall_64,0xffffffff8162eea0,498b8760080000,"mov    0x860(%r15),%rax"
+native-caller,do_syscall_64,0xffffffff8162eea7,48c70000000000,"movq   $0x0,(%rax)"
+native-caller,do_syscall_64,0xffffffff8162eeae,e98dfeffff,jmp    ffffffff8162ed40 <do_syscall_64+0xc0>
+native-caller,do_syscall_64,0xffffffff8162eeb3,4863f6,"movslq %esi,%rsi"
+native-caller,do_syscall_64,0xffffffff8162eeb6,4889df,"mov    %rbx,%rdi"
+native-caller,do_syscall_64,0xffffffff8162eeb9,e862c2e8ff,call   ffffffff814bb120 <trace_syscall_enter>
+native-caller,do_syscall_64,0xffffffff8162eebe,4889c6,"mov    %rax,%rsi"
+native-caller,do_syscall_64,0xffffffff8162eec1,e916feffff,jmp    ffffffff8162ecdc <do_syscall_64+0x5c>
+native-caller,do_syscall_64,0xffffffff8162eec6,41c6874806000000,"movb   $0x0,0x648(%r15)"
+native-caller,do_syscall_64,0xffffffff8162eece,e93ffeffff,jmp    ffffffff8162ed12 <do_syscall_64+0x92>
+native-caller,do_syscall_64,0xffffffff8162eed3,48c7c0daffffff,"mov    $0xffffffffffffffda,%rax"
+native-caller,do_syscall_64,0xffffffff8162eeda,83feff,"cmp    $0xffffffff,%esi"
+native-caller,do_syscall_64,0xffffffff8162eedd,0f851dfeffff,jne    ffffffff8162ed00 <do_syscall_64+0x80>
+native-caller,do_syscall_64,0xffffffff8162eee3,e91cfeffff,jmp    ffffffff8162ed04 <do_syscall_64+0x84>

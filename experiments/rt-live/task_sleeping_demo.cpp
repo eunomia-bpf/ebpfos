@@ -43,6 +43,7 @@ static bool sleeping(pid_t pid,std::string &stat,std::string &call,std::string &
   if(at!=std::string::npos&&stat.size()>at+2&&stat[at+2]=='S'&&(input>>nr)&&nr==SYS_pause){stack=contents(base+"/stack");return true;}usleep(1000);
  }return false;
 }
+#ifndef RT_TASK_SLEEPING_NO_MAIN
 int main(int argc,char **argv){
  if(argc!=3)return 2;bool oracle=!strcmp(argv[1],"original"),native=strcmp(argv[1],"compiled")!=0,killed=!strcmp(argv[2],"kill");int errors=0;
  Loaded manager{};rt_task_component_views component;if(!oracle){manager=load("/task-manager.o",nullptr,nullptr,"/output/manager");if(manager.rc)return 3;int rc=component.open(manager,"/task-components.json",true,true,0,LoadContext::syscall);if(rc){std::ofstream("/output/open-error")<<rc;return 4;}}
@@ -67,3 +68,4 @@ int main(int argc,char **argv){
  for(unsigned g=0;g<2;++g){if(killed&&g==1)continue;int status=0;if(waitpid(pids[g],&status,0)!=pids[g]||!WIFEXITED(status)||WEXITSTATUS(status))++errors;}
  close(manager);munmap(alias0,4096);munmap(alias1,4096);::close(backing);munmap(shared,sizeof(Shared));std::ofstream("/output/summary.csv")<<"errors,groups,exports,versions,mode\n"<<errors<<",2,"<<(component.programs.size()/2)<<",2,"<<(killed?"kill":"signal")<<'\n';return errors?1:0;
 }
+#endif

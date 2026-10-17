@@ -1,0 +1,4 @@
+path,bytes,sha256
+results/rt-task-derive-20261017-01/artifacts/__x64_sys_munmap/component.o,10136,6b4eb6e0b53623e238c7af9f11df2c66a24052a8efa003941cffcd40a02937c7
+results/rt-task-derive-20261017-01/artifacts/__x64_sys_munmap/component-final.bc,15812,e28f4da8c2f9c19decb2523c569cd4f665adac169a5bc14fc9f37585c3a1c08c
+results/rt-task-derive-20261017-01/artifacts/__x64_sys_munmap/fields.tsv,28,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743

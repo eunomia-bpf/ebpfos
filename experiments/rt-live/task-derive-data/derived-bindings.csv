@@ -1,0 +1,12 @@
+function,version,compiled_id,native_id,target,actual_fdinfo_target,reused_graph,observed_new_root_calls
+__x64_sys_sched_get_priority_max,1,17,36811,18446744072098947760,True,True,not sampled after derivation
+__x64_sys_sched_get_priority_min,0,17,36812,18446744072098940704,True,True,not sampled after derivation
+__x64_sys_mmap,0,17,36697,18446744072098941500,True,True,not sampled after derivation
+__x64_sys_time,0,17,36908,18446744072098942356,True,True,not sampled after derivation
+__x64_sys_getegid,0,4,78263,18446744072098943152,True,True,not sampled after derivation
+__x64_sys_geteuid,0,4,78262,18446744072098943920,True,True,not sampled after derivation
+__x64_sys_getgid,0,4,78261,18446744072098944664,True,True,not sampled after derivation
+__x64_sys_getuid,0,4,78260,18446744072098945388,True,True,not sampled after derivation
+__x64_sys_pause,0,4,78256,18446744072098946256,True,True,not sampled after derivation
+__x64_sys_restart_syscall,0,4,78272,18446744072098947144,True,True,not sampled after derivation
+__x64_sys_munmap,2,17,36721,18446744072098941004,True,False,1
