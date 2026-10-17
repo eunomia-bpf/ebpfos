@@ -17,3 +17,9 @@ native_equal_blocks,9
 all_active_normal_blocks,2
 timing_samples,0
 individual_hit_measurements,0
+retired_paths,17
+retired_files,1253
+retired_allocated_bytes,2461184000
+published_raw_runs_retired,3
+remaining_current_native_views,2
+canonical_inputs_removed,0

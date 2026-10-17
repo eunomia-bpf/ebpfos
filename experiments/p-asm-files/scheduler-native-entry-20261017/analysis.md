@@ -11,3 +11,5 @@ Initial activation lacked the common runtime API. Reused the exact published RT 
 Also read all [67 saved prototype failures](saved-prototypes.csv): 59 UNKNOWN/8 FUNC_PROTO. Their source context/type obligations remain; this naming rule claims no removal. WK remains the only full batch.
 
 Raw: `results/p-sched-boundary-intake-20261017/` (failed and final guests, compressed source/tools/objects and exact generated image). [Archive inventory](archives.csv), [reusable handoff](handoff.csv). Canonical inputs were borrowed in place.
+
+After `5b97bd5bf` and its analysis/CSVs reached origin/main, retired17 owned paths:1,253 files/2,461,184,000 allocated bytes,including three published raw runs and obsolete native views. No active file/mapping consumer or canonical input was removed;two current native image views,the complete compiler snapshot and the reusable handoff remain. [Retirement](retirement.csv). The raw paths above are historical after this retirement.
