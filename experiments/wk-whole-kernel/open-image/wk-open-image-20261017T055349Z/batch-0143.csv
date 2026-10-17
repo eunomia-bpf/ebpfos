@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+9160,vma_end_read,1,admitted,0,,,
+9161,__initstub__kmod_task_iter__541_1191_task_iter_init7,0,not_compiled,,native-boundary,,V
+9162,task_iter_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+9163,do_mmap_read_unlock,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+9164,bpf_iter_attach_task,0,not_compiled,,"native-boundary: native inline get_current in bpf_iter_attach_task: refused frame: non-scalar, computationa",,V
+9165,bpf_iter_task_show_fdinfo,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+9166,bpf_iter_fill_link_info,1,admitted,0,,,
+9167,init_seq_pidns,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+9168,fini_seq_pidns,1,admitted,0,,,
+9169,task_vma_seq_start,0,not_compiled,,native-boundary,,V
+9170,task_vma_seq_stop,0,not_compiled,,"native-boundary: native inline arch_atomic_fetch_add in task_vma_seq_stop: refused frame: non-scalar, compu",,V
+9171,task_vma_seq_next,0,not_compiled,,native-boundary,,V
+9172,task_vma_seq_show,0,not_compiled,,native-boundary,,V
+9173,__task_vma_seq_show,0,not_compiled,,native-boundary,,V
+9174,task_vma_seq_get_next,0,not_compiled,,"native-boundary: native inline arch_atomic_fetch_add in task_vma_seq_get_next: refused frame: non-scalar, c",,V
+9175,task_seq_get_next,1,rejected,-22,ownership: # must be referenced or trusted,142,U
+9176,task_file_seq_start,0,not_compiled,,native-boundary,,V
+9177,task_file_seq_stop,0,not_compiled,,"native-boundary: native inline arch_atomic_fetch_add in task_file_seq_stop: refused frame: non-scalar, comp",,V
+9178,task_file_seq_next,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9179,task_file_seq_show,0,not_compiled,,native-boundary,,V
+9180,__task_file_seq_show,0,not_compiled,,native-boundary,,V
+9181,task_file_seq_get_next,0,not_compiled,,"native-boundary: native inline arch_atomic_fetch_add in task_file_seq_get_next: refused frame: non-scalar, ",,V
+9182,task_seq_start,0,not_compiled,,native-boundary,,V
+9183,task_seq_stop,0,not_compiled,,"native-boundary: native inline arch_atomic_fetch_add in task_seq_stop: refused frame: non-scalar, computati",,V
+9184,task_seq_next,0,not_compiled,,"native-boundary: native inline arch_atomic_fetch_add in task_seq_next: refused frame: non-scalar, computati",,V
+9185,task_seq_show,0,not_compiled,,native-boundary,,V
+9186,__task_seq_show,0,not_compiled,,native-boundary,,V
+9187,bpf_iter_task,1,admitted,0,,,
+9188,bpf_iter_task_file,1,admitted,0,,,
+9189,bpf_iter_task_vma,1,admitted,0,,,
+9190,bpf_find_vma,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',26,V
+9191,__initstub__kmod_prog_iter__534_106_bpf_prog_iter_init7,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+9192,bpf_prog_seq_start,0,not_compiled,,native-boundary,,V
+9193,bpf_prog_seq_stop,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9194,bpf_prog_seq_next,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9195,bpf_prog_seq_show,0,not_compiled,,native-boundary,,V
+9196,__bpf_prog_seq_show,0,not_compiled,,native-boundary,,V
+9197,bpf_iter_bpf_prog,1,admitted,0,,,
+9198,__initstub__kmod_link_iter__534_106_bpf_link_iter_init7,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+9199,bpf_link_seq_start,0,not_compiled,,native-boundary,,V
+9200,bpf_link_seq_stop,0,not_compiled,,native-boundary,,V
+9201,bpf_link_seq_next,0,not_compiled,,native-boundary,,V
+9202,bpf_link_seq_show,0,not_compiled,,native-boundary,,V
+9203,__bpf_link_seq_show,0,not_compiled,,native-boundary,,V
+9204,bpf_iter_bpf_link,1,admitted,0,,,
+9205,bpf_percpu_hash_copy,0,not_compiled,,"native-boundary: native inline __preempt_count_add in bpf_percpu_hash_copy: refused frame: non-scalar, comp",,V
+9206,__htab_map_lookup_elem,0,not_compiled,,native-boundary,,V
+9207,htab_map_hash,0,not_compiled,,native-boundary,,V
+9208,lookup_nulls_elem_raw,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,61,V
+9209,jhash.9748,1,admitted,0,,,
+9210,bpf_percpu_hash_update,0,not_compiled,,"native-boundary: native inline __preempt_count_add in bpf_percpu_hash_update: refused frame: non-scalar, co",,V
+9211,__htab_lru_percpu_map_update_elem,0,not_compiled,,native-boundary: native inline __preempt_count_add in __htab_lru_percpu_map_update_elem: refused frame: non,,V
+9212,htab_map_update_elem_in_place,0,not_compiled,,native-boundary: native inline __preempt_count_add in htab_map_update_elem_in_place: refused frame: non-sca,,V
+9213,lookup_elem_raw,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,54,V
+9214,pcpu_copy_value,0,not_compiled,,"native-boundary: native inline variable__ffs in pcpu_copy_value: refused frame: non-scalar, computational o",,V
+9215,alloc_htab_elem,0,not_compiled,,"native-boundary: native inline arch_atomic_inc in alloc_htab_elem: refused frame: non-scalar, computational",,V
+9216,pcpu_init_value,0,not_compiled,,"native-boundary: native inline variable__ffs in pcpu_init_value: refused frame: non-scalar, computational o",,V
+9217,dec_elem_count,1,rejected,-13,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",12,V
+9218,bpf_fd_htab_map_lookup_elem,0,not_compiled,,native-boundary: native inline __preempt_count_add in bpf_fd_htab_map_lookup_elem: refused frame: non-scala,,V
+9219,bpf_fd_htab_map_update_elem,0,not_compiled,,native-boundary: native inline __preempt_count_add in bpf_fd_htab_map_update_elem: refused frame: non-scala,,V
+9220,htab_map_alloc_check,1,rejected,-22,ownership: # must be referenced or trusted,61,U
+9221,htab_map_alloc,0,not_compiled,,"native-boundary: native inline fls64 in htab_map_alloc: refused frame: non-scalar, computational or multi-b",,V
+9222,htab_map_free,0,not_compiled,,"native-boundary: native inline variable__ffs in htab_map_free: refused frame: non-scalar, computational or ",,V
+9223,htab_map_get_next_key,0,not_compiled,,native-boundary,,V
