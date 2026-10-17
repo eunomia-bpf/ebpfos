@@ -111,9 +111,12 @@ select_fallback_rq,2,P
 set_cpus_allowed_common,2,P
 show_signal,2,P
 smp_call_function_single,2,P
+speculation_ctrl_update_tif,2,P
 task_rq_unlock,2,P
 tick_nohz_user_enter_prepare.841,2,P
 tsc_enable_sched_clock,2,P
+update_spec_ctrl_cond,2,P
+user_single_step_report,2,P
 wait_for_common_io,2,P
 wakeup_preempt_dl,2,P
 warn_bad_vsyscall,2,P
@@ -178,6 +181,7 @@ decode_branch_type,1,P
 delay_loop,1,P
 detect_art,1,P
 disable_8259A_irq,1,P
+disable_TSC,1,P
 dl_clear_root_domain,1,P
 dl_cpuset_cpumask_can_shrink,1,P
 dl_task_check_affinity,1,P
@@ -197,6 +201,9 @@ find_oprom,1,P
 fixup_ht_bug,1,P
 force_exit_sig,1,P
 fpu__exception_code,1,P
+fpu__init_system_early_generic,1,P
+fpu__init_system_generic,1,P
+fpu__init_system_xstate,1,P
 fpu_sync_fpstate,1,P
 free_excl_cntrs,1,P
 get_data_src,1,P
@@ -343,7 +350,6 @@ unsynchronized_tsc,1,P
 update_protect_slice,1,P
 update_tfa_sched,1,P
 uprobe_get_trap_addr,1,P
-user_single_step_report,1,P
 write_cr0,1,P
 write_ok_or_segv,1,P
 x64_sys_call,1,P
