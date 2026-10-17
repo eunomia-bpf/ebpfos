@@ -11,15 +11,26 @@ def run(label,args,env=None,ok=(0,)):
 
 def check(name,value):
  assert value,name;checks.append(dict(control=name,passed=True))
-header=w/'scopes.h';header.write_text('''extern void opaque_begin(void);extern void opaque_end(void);extern void opaque_other(void);extern void observe_state(int *);extern void observe_function(void(*)(void));
+(w/'scope-types.h').write_text('''#ifndef SCOPE_TYPES
+#define SCOPE_TYPES
+enum scope_choice { SCOPE_CHOICE=1 };
+struct scope_record { int padding; int member; };
+typedef unsigned char scope_word;
+#endif
+''')
+header=w/'scopes.h';header.write_text('''#include "scope-types.h"
+extern void observe_value(unsigned long);
+extern void opaque_begin(void);extern void opaque_end(void);extern void opaque_other(void);extern void observe_state(int *);extern void observe_function(void(*)(void));
 #ifndef SOURCE_BEGIN
 #define SOURCE_BEGIN opaque_begin
 #endif
-static __attribute__((always_inline)) inline void source_dependency(void){SOURCE_BEGIN();}
+static __attribute__((always_inline)) inline void source_dependency(void){observe_value(SCOPE_CHOICE + __builtin_offsetof(struct scope_record,member) + sizeof(scope_word));SOURCE_BEGIN();}
 static __attribute__((always_inline)) inline void source_begin(void){source_dependency();}
 static __attribute__((always_inline)) inline void source_end(void){opaque_end();}
 static inline void source_state(void){static int state;observe_state(&state);}
 static inline void source_address(void){observe_function(source_dependency);}
+static inline void source_builtin(void){unsigned n;observe_value(__builtin_add_overflow(1u,2u,&n));}
+static inline void source_assert(void){_Static_assert(sizeof(int)==4,"target integer");}
 ''')
 source=w/'stock.c';source.write_text('''#include "scopes.h"
 void stock_begin(void){source_begin();}
@@ -35,6 +46,7 @@ run('object',['llc-18','-filetype=obj',w/'native.bc','-o',w/'native.o'])
 run('btf',[a.pahole,'-j1','--btf_features=encode_force,var,global_var,optimized_func,consistent_func,decl_tag','--btf_encode_detached='+str(w/'native.btf'),w/'native.o'])
 run('source',['clang-18','-fsyntax-only','-Xclang','-load','-Xclang',a.tools/'source-context.so','-Xclang','-add-plugin','-Xclang','ebpfos-source-context-effects','-Xclang','-plugin-arg-ebpfos-source-context-effects','-Xclang',w/'source.json',source])
 facts=json.loads((w/'source.json').read_text());by={x['function']:x for x in facts}
+check('frontend handles builtin placeholders and static-assert diagnostics',{'source_builtin','source_assert'}<=by.keys())
 check('only exact scope source shapes qualify',by['stock_begin']['forwarding_scope']['function']=='source_begin' and by['stock_extra']['forwarding_scope'] is None and by['stock_argument']['forwarding_scope'] is None)
 b=(w/'native.btf').read_bytes();_,_,_,h,off,size,no,ns=struct.unpack_from('<HBBIIIII',b);names=b[h+no:h+no+ns];at=h+off;i=1;ids={}
 while at<h+off+size:
@@ -72,6 +84,13 @@ _,wrong_config=compile('different-config',extra=['-DSOURCE_BEGIN=opaque_other'])
 check('unchanged header with different expanded inline dependency stays original','@stock_begin'not in wrong_config and 'call void @opaque_other('in wrong_config)
 _,kernel_config=compile('different-kernel-config',extra=['-DCONFIG_OTHER_SCOPE_MODEL=1'])
 check('different kernel configuration defers even if direct body tokens match','@stock_begin'not in kernel_config and '@stock_end'not in kernel_config)
+for label,declarations in [
+ ('enum','enum scope_choice { SCOPE_CHOICE=9 };struct scope_record { int padding; int member; };typedef unsigned char scope_word;'),
+ ('layout','enum scope_choice { SCOPE_CHOICE=1 };struct scope_record { long padding; int member; };typedef unsigned char scope_word;'),
+ ('typedef','enum scope_choice { SCOPE_CHOICE=1 };struct scope_record { int padding; int member; };typedef unsigned long scope_word;')]:
+ alternate=w/(label+'-types.h');alternate.write_text('#define SCOPE_TYPES\n'+declarations+'\n')
+ _,semantic=compile('different-'+label,extra=['-include',alternate])
+ check('resolved '+label+' semantics survive unchanged function tokens','@stock_begin'not in semantic and 'call void @observe_value('in semantic)
 _,missing_identity=compile('missing-configured-identity',identities=False)
 check('LLVM checksum alone cannot authorize a configured source binding','@stock_begin'not in missing_identity and '@opaque_begin'in missing_identity)
 legacy=json.loads((w/'aliases.json').read_text())

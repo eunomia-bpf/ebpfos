@@ -1,0 +1,58 @@
+suite,control,passed
+scope-host-verified,frontend handles builtin placeholders and static-assert diagnostics,1
+scope-host-verified,only exact scope source shapes qualify,1
+scope-host-verified,two generic stock aliases without opcode/name cases,1
+scope-host-verified,unregistered alternative is not a target,1
+scope-host-verified,translation-unit local state and function addresses retain their source identity,1
+scope-host-verified,conflicting configured inventories defer instead of first-writer choice,1
+scope-host-verified,existing native choice remains authoritative,1
+scope-host-verified,ambiguous stock wrappers defer,1
+scope-host-verified,native wrapper source mismatch defers,1
+scope-host-verified,unchanged header with different expanded inline dependency stays original,1
+scope-host-verified,different kernel configuration defers even if direct body tokens match,1
+scope-host-verified,resolved enum semantics survive unchanged function tokens,1
+scope-host-verified,resolved layout semantics survive unchanged function tokens,1
+scope-host-verified,resolved typedef semantics survive unchanged function tokens,1
+scope-host-verified,LLVM checksum alone cannot authorize a configured source binding,1
+scope-host-verified,legacy inventory remains nonauthorizing until regenerated,1
+scope-host-verified,nested source scopes remain explicit stock calls,1
+scope-host-verified,ordinary stock kfunc declarations carry their source prototype,1
+scope-host-verified,no native preparation selection changes no calls,1
+scope-host-verified,same prototype with a different source definition is not rebound,1
+scope-host-verified,address-taken primitive retains its source identity,1
+scope-host-verified,defined stock symbol cannot turn a wrapper into recursion,1
+scope-host-verified,lowering repeats exactly,1
+context-host-verified,compiled-out inline fault marker survives,1
+context-host-verified,compiled-out sleep marker survives,1
+context-host-verified,conditional diagnostic is not unconditional sleepability,1
+context-host-verified,exact RCU warning predicate survives configuration,1
+context-host-verified,conditional RCU predicate stays unresolved,1
+context-host-verified,inferred,1
+context-host-verified,source call chain propagates duty,1
+context-host-verified,source RCU duty propagates without granting pointer kinds,1
+context-host-verified,locally satisfied RCU obligations do not become entry duties,1
+context-host-verified,effect selection retains other classes without applying candidates,1
+context-host-verified,unknown effect selection emits no partial registry,1
+context-host-verified,pointee tags remain C string literals,1
+context-host-verified,locking assertion remains an unmodeled obligation,1
+context-host-verified,repeat,1
+context-host-verified,registry repeat is exact,1
+context-host-verified,wrong source,1
+context-host-verified,only stock sleepability and RCU-protection bits change,1
+context-host-verified,RCU pointer-kind acceptance is never added,1
+context-host-verified,relinked old metadata retains every previously required context,1
+context-host-verified,flag repeat changes nothing,1
+context-host-verified,unresolved contract writes no partial flags,1
+reference-host-verified,only exact forwarding release inherits,1
+reference-host-verified,equal pointer types do not merge reference domains,1
+reference-host-verified,stock_extra refuses,1
+reference-host-verified,stock_shifted refuses,1
+reference-host-verified,stock_tagged refuses,1
+reference-host-verified,stock_reserved refuses,1
+reference-host-verified,stock_effects refuses,1
+reference-host-verified,stock_wrongtype refuses,1
+reference-host-verified,stock_unregistered refuses,1
+reference-host-verified,only release and inherited sleepability bits change,1
+reference-host-verified,native release is an ownership requirement,1
+reference-host-verified,repeat preserves registry and complete requirements,1
+reference-host-verified,repeat changes no image byte,1

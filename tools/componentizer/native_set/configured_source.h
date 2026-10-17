@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "clang/AST/RecursiveASTVisitor.h"
+#include "clang/AST/RecordLayout.h"
 #include "clang/Basic/TargetInfo.h"
 #include "clang/Frontend/CompilerInstance.h"
 #include "clang/Lex/Lexer.h"
@@ -12,8 +13,9 @@
 #include <set>
 namespace ebpfos::native_set {
 // Source identity alone misses conditional compilation in unchanged headers.
-// Keep the final expanded tokens, kernel configuration and defined inline
-// dependencies. These facts only restrict an existing source substitution.
+// Keep final expanded tokens, resolved expression semantics, kernel
+// configuration and defined inline dependencies. These facts only restrict
+// an existing source substitution; spelling does not determine C semantics.
 class ConfiguredSource {
   clang::CompilerInstance &compiler;
   struct Spelling {unsigned offset;std::string value;};
@@ -69,13 +71,56 @@ public:
     auto begin=sm.getExpansionLoc(definition->getBeginLoc()),end=sm.getExpansionLoc(definition->getEndLoc());
     std::string result;
     if(begin.isValid() && end.isValid() && sm.getFileID(begin)==sm.getFileID(end)) {
-      llvm::SHA256 hash;add(hash,"configured-source-v1");add(hash,config());
+      llvm::SHA256 hash;add(hash,"configured-source-v2");add(hash,config());
       unsigned first=sm.getFileOffset(begin),last=sm.getFileOffset(end),count=0;
       for(auto &token:tokens[sm.getFileID(begin).getHashValue()])if(token.offset>=first && token.offset<=last){add(hash,token.value);++count;}
       struct Dependencies:clang::RecursiveASTVisitor<Dependencies> {
+        clang::ASTContext &context;
+        llvm::SHA256 &hash;
         std::set<clang::FunctionDecl *> calls;
         std::set<const clang::Expr *> direct;
         bool indirect=false;
+        Dependencies(clang::ASTContext &c,llvm::SHA256 &h):context(c),hash(h){}
+        // Static assertions have no runtime expression; Clang can leave the
+        // diagnostic string without a type while handling a top-level group.
+        bool TraverseStaticAssertDecl(clang::StaticAssertDecl *) {return true;}
+        void integer(const llvm::APSInt &value) {
+          llvm::SmallString<32> text;value.toString(text,10);
+          add(hash,std::to_string(value.getBitWidth()));add(hash,value.isUnsigned()?"unsigned":"signed");add(hash,text);
+        }
+        bool VisitExpr(clang::Expr *expression) {
+          if(expression->getType().isNull()) {indirect=true;return true;}
+          auto type=expression->getType().getCanonicalType();
+          add(hash,expression->getStmtClassName());add(hash,type.getAsString());
+          if(type->isDependentType() || type->isVariablyModifiedType()) {indirect=true;return true;}
+          // A reference to __builtin_add_overflow has Clang's BuiltinFn
+          // placeholder type, which has no target object layout.
+          if(!type->isPlaceholderType() && !type->isIncompleteType() && !type->isFunctionType() && !type->isVoidType()) {
+            auto info=context.getTypeInfo(type);
+            add(hash,std::to_string(info.Width));add(hash,std::to_string(info.Align));
+          }
+          // These expressions refer to declarations outside the captured
+          // function tokens. Hash their resolved values, including typedef
+          // size/alignment and record offsetof, rather than their spelling.
+          if(llvm::isa<clang::UnaryExprOrTypeTraitExpr>(expression) ||
+              llvm::isa<clang::OffsetOfExpr>(expression) ||
+              llvm::isa<clang::TypeTraitExpr>(expression)) {
+            clang::Expr::EvalResult value;
+            if(expression->EvaluateAsInt(value,context) && !value.HasSideEffects && !value.HasUndefinedBehavior)
+              integer(value.Val.getInt());
+            else indirect=true;
+          }
+          return true;
+        }
+        bool VisitMemberExpr(clang::MemberExpr *expression) {
+          auto *field=llvm::dyn_cast<clang::FieldDecl>(expression->getMemberDecl());
+          if(!field || !field->getParent()->isCompleteDefinition()) {indirect=true;return true;}
+          auto &layout=context.getASTRecordLayout(field->getParent());
+          add(hash,field->getName());add(hash,std::to_string(layout.getFieldOffset(field->getFieldIndex())));
+          add(hash,std::to_string(layout.getSize().getQuantity()));add(hash,std::to_string(layout.getAlignment().getQuantity()));
+          if(field->isBitField())add(hash,std::to_string(field->getBitWidthValue(context)));
+          return true;
+        }
         bool VisitCallExpr(clang::CallExpr *call) {
           auto *callee=call->getDirectCallee();if(!callee){indirect=true;return true;}
           direct.insert(call->getCallee()->IgnoreParenImpCasts());
@@ -87,12 +132,13 @@ public:
           return true;
         }
         bool VisitDeclRefExpr(clang::DeclRefExpr *reference) {
+          if(auto *constant=llvm::dyn_cast<clang::EnumConstantDecl>(reference->getDecl()))integer(constant->getInitVal());
           if(auto *variable=llvm::dyn_cast<clang::VarDecl>(reference->getDecl()))
             if(variable->isStaticLocal() || (!variable->hasLocalStorage() && variable->getFormalLinkage()==clang::Linkage::Internal))indirect=true;
           if(llvm::isa<clang::FunctionDecl>(reference->getDecl()) && !direct.count(reference))indirect=true;
           return true;
         }
-      } dependencies;
+      } dependencies(compiler.getASTContext(),hash);
       dependencies.TraverseStmt(statement);
       std::map<std::string,std::string> digests;bool complete=count && !dependencies.indirect;
       for(auto *callee:dependencies.calls) {
