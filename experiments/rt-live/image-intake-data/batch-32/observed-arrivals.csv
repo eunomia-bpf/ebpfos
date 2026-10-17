@@ -1,0 +1,8 @@
+function,module,normal_compiled_calls,per_call_cost,differential
+generic_update_time,fs,552,not measured,not measured
+get_close_on_exec,fs,0,not measured,not measured
+get_nr_dirty_inodes,fs,0,not measured,not measured
+get_nr_inodes,fs,0,not measured,not measured
+get_unused_fd_flags,fs,0,not measured,not measured
+is_bad_inode,fs,0,not measured,not measured
+unlock_two_nondirectories,fs,0,not measured,not measured

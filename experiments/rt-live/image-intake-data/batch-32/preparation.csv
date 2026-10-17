@@ -1,0 +1,14 @@
+function,module,status,stage,reason,diagnostic
+__d_alloc,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": ""__d_alloc"", ""function"": ""__d_alloc"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__d_alloc"", ""function"": ""__d_alloc"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""__d_alloc"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+generic_update_time,fs,emitted,,,{}
+get_close_on_exec,fs,emitted,,,{}
+get_nr_dirty_inodes,fs,emitted,,,{}
+get_nr_inodes,fs,emitted,,,{}
+get_unused_fd_flags,fs,emitted,,,{}
+in_group_or_capable,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""in_group_or_capable"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""in_group_or_capable"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+inode_set_ctime_to_ts,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""inode_set_ctime_to_ts"", ""reason"": ""native_entry_abi"", ""status"": ""native_omits_used_formal""}], ""function"": ""inode_set_ctime_to_ts"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+iput,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": ""iput"", ""function"": ""iput"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""iput"", ""function"": ""iput"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""iput"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+is_bad_inode,fs,emitted,,,{}
+mode_strip_sgid,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""mode_strip_sgid"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""mode_strip_sgid"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+setattr_should_drop_sgid,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""setattr_should_drop_sgid"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""setattr_should_drop_sgid"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+unlock_two_nondirectories,fs,emitted,,,{}

@@ -2237,3 +2237,76 @@ Prior cleanupf61b3e905 removed344 files/15,806,464 allocated bytes;this batch's
 owned duplicate trees retire after analysis and extracts push.
 
 After `51246a1f4` was pushed, [retirement](image-intake-data/batch-31/retirement.csv) removed 41,036 completed files/257,056,768 allocated bytes across 10 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,348 canonical cohort-plus-one-repair-plus-task-version object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,all three execution-image pairs,source/executable/refusal/rollback and new task/native replay archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-31/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
+
+### Batch32: seven filesystem arrivals,including one BusyBox-path member
+
+**2,450 entries linked together (+7);2,405 outside project `kernel/ebpfos`,
+L1 remains45;kernel/sched272,canonical BusyBox148/1,012 (+1).** A bounded
+13-offer cut through completed WK batch212 emits seven;all seven bind at
+their actual entries with every preceding2,443 resident. New BusyBox member
+`generic_update_time` records552 actual compiled calls in the normal workload
+window. The other six arrivals have observed zeros;old residents are
+unsampled. This is linking of previously admitted originals,not another
+whole-image compiler/admission batch.
+[Scopes](image-intake-data/batch-32/coverage-scopes.csv),
+[functions](image-intake-data/batch-32/functions.csv),
+[modules](image-intake-data/batch-32/modules.csv),
+[observations](image-intake-data/batch-32/observed-arrivals.csv).
+
+Separate native,normal switched and forced-failure four-vCPU/2GiB KVM boots
+return controller0/errors0. Both switched arms install and restore all2,450
+through21 quiescent journals each;185,078 entry-byte checks match. Normal338
+and forced332 complete BusyBox bodies equal native's two oracle blocks.
+Normal includes two complete final-cohort blocks;the forced451-byte tail is
+excluded. Every complete block checks384 successful scheduler yields.
+All arms reach ECHILD before restoration and executable release;this covers
+controller-owned processes,not arbitrary kernel sleeping-frame quiescence.
+[Arms](image-intake-data/batch-32/arms.csv),
+[workload](image-intake-data/batch-32/workload.csv),
+[yields](image-intake-data/batch-32/workload-yields.csv),
+[drain](image-intake-data/batch-32/workload-retirement.csv),
+[journals](image-intake-data/batch-32/journals-parts.csv),
+[entry-byte parts](image-intake-data/batch-32/entry-byte-parts.csv).
+
+All35 observer attachments pass,with zero reported recursion misses. No new
+timing samples or eligible scalar differentials. All2,450 individual
+state/effect differentials and per-call median/tail costs remain unknown;
+whole-workload equality is narrower evidence.
+[Attachments](image-intake-data/batch-32/sampled-attachments.csv),
+[misses](image-intake-data/batch-32/sampled-misses.csv),
+[cost scope](image-intake-data/batch-32/sampled-costs.csv),
+[differential scope](image-intake-data/batch-32/sampled-differentials.csv).
+
+Six host refusals remain explicit: `__d_alloc` and `iput` retain poison
+executable operands;`in_group_or_capable`,`mode_strip_sgid` and
+`setattr_should_drop_sgid` fail logical argument layout;`inode_set_ctime_to_ts`
+has a native entry that omits a used formal. None is bypassed. Actual load
+and cold failures are0/0 in both switched arms. There is no verifier,JIT,
+budget,KOperation or compiler rule change in this common-cohort step.
+[Preparation](image-intake-data/batch-32/preparation.csv),
+[classes and owners](image-intake-data/batch-32/blocked-classes.csv).
+
+The frozen committed historical named union moves2,468→2,475 (+7),distinct
+from2,450 active together. All7,329 preceding canonical object/authority/IR
+references remain SHA256-identical. Seven new roots retain3,017 static
+instruction rows and11 aligned native caller edges;not a performance result.
+[Readback](image-intake-data/batch-32/baseline-readback.csv),
+[static bodies](image-intake-data/batch-32/code-counts.csv),
+[instruction parts](image-intake-data/batch-32/instructions-parts.csv),
+[callers](image-intake-data/batch-32/native-callers.csv).
+
+These three boots retain runtime358. The separately running task-entry type
+retention/unused-formal repair is not used or credited here;its additional
+checker binary in the input archive was diagnostic-only for this cut.
+The original producer checker remains unchanged. Earlier observer-free
+four-export task leases remain independently verified;PoCs5/6 still lack
+selected sleeping-frame,queued-effect/two-layout and different stateful
+scheduler-algorithm composition. No acceptance or expired-timebox claim.
+
+Raw:`results/rt-image-intake-20261017-01/batch-32/` and
+`open-next36-prepare/` under its parent. Exact compiler inputs,source,
+authorities,tools,controllers,all three output tarballs and actual commands
+remain in CRC-read [replay archives](image-intake-data/batch-32/input-archives.csv).
+[Images](image-intake-data/batch-32/images.csv). Prior cleanup4dc367b56
+removed41,036 files/257,056,768 allocated bytes;current owned duplicates retire
+after this analysis and extracts are pushed. Two reusable RT build roots stay.
