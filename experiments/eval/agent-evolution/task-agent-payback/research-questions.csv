@@ -1,0 +1,6 @@
+question,result,evidence,limit
+coverage,Same two real bodies re-admitted on two boots; zero new image names,admissions.csv;exports.csv,Not whole module or closure coverage
+overhead,Full aligned allocation loops and separate selection latency,samples.csv;selection-latency.csv,Not isolated ordinary-call/dispatch cost
+switching,Pilot decision rechecked; same held task keeps or rolls back after three original/proposal/original trials,final-decisions.csv;requests.csv,Temporary candidate windows required even for refused pilots; extra validation cost retained
+safety,"Alignment, exact addresses, contents, call counts, no retained VMAs and graph release checked",checks.csv;releases.csv,Native allocator remains owner; general mixed-state compatibility open
+usefulness,Matched same-task holdouts qualify prior different-task control,holdouts.csv;training-cost.csv,Deterministic existing-policy template selection; timing variability not causal proof or universal gain

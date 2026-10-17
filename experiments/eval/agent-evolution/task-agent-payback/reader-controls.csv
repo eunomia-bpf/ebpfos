@@ -1,0 +1,3 @@
+control,field,rejected,scope
+wrong-cost-fit,cost_fits,True,host-only alteration of actual cost receipt; no additional KVM
+wrong-qualification-charge,qualification_ns,True,host-only alteration of actual cost receipt; no additional KVM

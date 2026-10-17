@@ -1,0 +1,7 @@
+copy,objective,qualification_begin_ns,decision_ns,cold_setup_ns,qualification_ns,minimum_saving_per32768_ns,remaining_units,timing_keep,cost_fits,final_keep,projected_remaining_saving_ns,projected_payback_units,scope
+0,unchanged-legacy-client,2627771398,9254936065,813885397,7441050064,0,65536,0,0,0,0,,Observed finite-window rate projection; qualification includes actual native controls/reporting; not measured future profit
+0,optimized-native-client,2627771398,14704962515,813885397,12891076514,1130866,65536,0,0,0,2261732,373532139,Observed finite-window rate projection; qualification includes actual native controls/reporting; not measured future profit
+1,unchanged-legacy-client,15650947740,21355215635,0,5704267895,41791642,65536,1,0,0,83583284,4472604,Observed finite-window rate projection; qualification includes actual native controls/reporting; not measured future profit
+1,optimized-native-client,15650947740,26766687482,0,11115739742,0,65536,0,0,0,0,,Observed finite-window rate projection; qualification includes actual native controls/reporting; not measured future profit
+2,unchanged-legacy-client,27712874241,33387285659,0,5674411418,52643583,65536,1,0,0,105287166,3532038,Observed finite-window rate projection; qualification includes actual native controls/reporting; not measured future profit
+2,optimized-native-client,27712874241,38646085089,0,10933210848,0,65536,0,0,0,0,,Observed finite-window rate projection; qualification includes actual native controls/reporting; not measured future profit

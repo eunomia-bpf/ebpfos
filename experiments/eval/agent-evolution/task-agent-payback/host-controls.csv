@@ -1,0 +1,10 @@
+control,expected,actual,passed
+observed-forward1-short,0,0,1
+observed-forward1-before-payback,0,0,1
+observed-forward1-at-payback,1,1,1
+no-observed-gain,0,0,1
+no-measured-units,0,0,1
+strict-equality,0,0,1
+overflow-equality,0,0,1
+overflow-positive,1,1,1
+overflow-negative,0,0,1

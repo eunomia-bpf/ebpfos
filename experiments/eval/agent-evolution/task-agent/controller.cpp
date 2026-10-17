@@ -4,6 +4,7 @@
 #undef main
 #include "../../../rt-live/task_views_client.h"
 #include "../../native_mmap_call.h"
+#include "../agent_payback.h"
 #include <array>
 #include <sched.h>
 #include <sys/mman.h>
@@ -24,11 +25,13 @@ static Work work(int backing,char mode,unsigned units){
   ++s.munmap_calls;if(munmap(p,length)){++s.errors;break;}++s.completed;
  }s.ns=stamp()-begin;s.after=maps();return s;
 }
-static int experiment(bool native_only,bool reverse,bool holdout){
- alarm(180);int errors=0;std::ofstream checks("/output/checks.csv"),samples("/output/samples.csv"),admissions("/output/admission.csv"),requests("/output/requests.csv"),decisions("/output/decisions.csv"),releases("/output/releases.csv"),holdouts("/output/holdouts.csv");
+static int experiment(bool native_only,bool reverse,bool holdout,bool payback){
+ auto experiment_begin=stamp();
+ alarm(180);int errors=0;std::ofstream checks("/output/checks.csv"),samples("/output/samples.csv"),admissions("/output/admission.csv"),requests("/output/requests.csv"),decisions("/output/decisions.csv"),releases("/output/releases.csv"),holdouts("/output/holdouts.csv"),costs("/output/cost-decisions.csv");
  checks<<"check,actual,expected,passed\n";samples<<"copy,phase,version,client,trial,actor,pid,units,completed,mmap_calls,munmap_calls,retries,errors,maps_before,maps_after,duration_ns\n";
  admissions<<"copy,version,load_rc,compiled_id,native_id,target,program_id,view_fd\n";requests<<"copy,phase,version,descriptor,rc,begin_ns,end_ns,wall_ns\n";
  decisions<<"copy,objective,keep,baseline_median_ns,proposal_median_ns,baseline_mmap_per_unit,proposal_mmap_per_unit,timing_improves,fewer_mmap_calls,training_selected_ns,training_control_ns\n";releases<<"program_id,released\n";holdouts<<"copy,objective,round,before_ns,proposal_ns,after_ns,timing_improves,fewer_mmap_calls,passing\n";
+ costs<<"copy,objective,qualification_begin_ns,decision_ns,cold_setup_ns,qualification_ns,minimum_saving_per32768_ns,remaining_units,timing_keep,cost_fits,final_keep\n";
  auto check=[&](const char *label,int actual,int expected){checks<<label<<','<<actual<<','<<expected<<','<<(actual==expected)<<'\n';checks.flush();if(actual!=expected)++errors;};
  cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET(0,&affinity);check("pin CPU0",sched_setaffinity(0,sizeof(affinity),&affinity),0);
  struct Pair {int views[2]={-1,-1};};std::array<Pair,3>pairs;Loaded manager{};std::vector<unsigned>ids;
@@ -51,14 +54,17 @@ static int experiment(bool native_only,bool reverse,bool holdout){
   }samples.flush();return both;
  };
  auto median=[](std::vector<uint64_t>v){std::sort(v.begin(),v.end());return v[v.size()/2];};
+ auto cold_setup_end=stamp();
  if(native_only){for(char mode:{'L','N'})for(int trial=0;trial<5;++trial)sample(0,"native-profile",-1,mode,trial,2048);}
  else for(int copy=0;copy<3&&!errors;++copy){
+  auto qualification_begin=stamp();
   std::vector<uint64_t>legacy_base,proposal,optimized_native;uint64_t selected_training=0,control_training=0;unsigned legacy_calls=0,proposal_calls=0,optimized_calls=0;
   auto order=(bool(copy%2)^reverse)?std::array<int,2>{1,0}:std::array<int,2>{0,1};
   for(int version:order){select(copy,version,"training");for(int trial=0;trial<5;++trial)for(char mode:{'L','N'}){auto s=sample(copy,"training",version,mode,trial,2048);selected_training+=s[0].ns;control_training+=s[1].ns;if(!version&&mode=='L'){legacy_base.push_back(s[0].ns);legacy_calls=s[0].mmap_calls/s[0].units;}if(version&&mode=='L'){proposal.push_back(s[0].ns);proposal_calls=s[0].mmap_calls/s[0].units;}if(!version&&mode=='N'){optimized_native.push_back(s[1].ns);optimized_calls=s[1].mmap_calls/s[1].units;}}}
   auto candidate=median(proposal),baseline=median(legacy_base),strong=median(optimized_native);
   for(int objective=0;objective<2;++objective){auto reference=objective?strong:baseline;unsigned baseline_calls=objective?optimized_calls:legacy_calls;bool faster=candidate*100<reference*95,fewer=proposal_calls<baseline_calls,keep=!errors&&faster&&fewer;
    decisions<<copy<<','<<(objective?"optimized-native-client":"unchanged-legacy-client")<<','<<keep<<','<<reference<<','<<candidate<<','<<baseline_calls<<','<<proposal_calls<<','<<faster<<','<<fewer<<','<<selected_training<<','<<control_training<<'\n';decisions.flush();
+   uint64_t minimum_saving=UINT64_MAX;
    if(holdout){
     bool passes=true;char client=objective?'N':'L';
     // Each deployment trial is bracketed by unchanged code on the same task.
@@ -67,12 +73,20 @@ static int experiment(bool native_only,bool reverse,bool holdout){
      select(copy,0,"holdout-before");auto before=sample(copy,"holdout-before",0,client,round,32768);
      select(copy,1,"holdout-proposal");auto proposed=sample(copy,"holdout-proposal",1,client,round,32768);
      select(copy,0,"holdout-after");auto after=sample(copy,"holdout-after",0,client,round,32768);
+     auto original_min=std::min(before[0].ns,after[0].ns);minimum_saving=std::min(minimum_saving,original_min>proposed[0].ns?original_min-proposed[0].ns:0);
      bool faster=proposed[0].ns*100<std::min(before[0].ns,after[0].ns)*95;
      bool fewer=proposed[0].mmap_calls<before[0].mmap_calls&&proposed[0].mmap_calls<after[0].mmap_calls;
      bool pass=!errors&&faster&&fewer;passes=passes&&pass;
      holdouts<<copy<<','<<(objective?"optimized-native-client":"unchanged-legacy-client")<<','<<round<<','<<before[0].ns<<','<<proposed[0].ns<<','<<after[0].ns<<','<<faster<<','<<fewer<<','<<pass<<'\n';holdouts.flush();
     }
     keep=keep&&passes;
+   }
+   if(payback){
+    auto decision_time=stamp();uint64_t cold_setup=copy?0:cold_setup_end-experiment_begin;
+    uint64_t qualification=decision_time-qualification_begin+cold_setup;
+    bool fits=agent_cost_fits(qualification,minimum_saving,32768,65536),timing_keep=keep;
+    keep=keep&&fits;
+    costs<<copy<<','<<(objective?"optimized-native-client":"unchanged-legacy-client")<<','<<qualification_begin<<','<<decision_time<<','<<cold_setup<<','<<qualification<<','<<minimum_saving<<",65536,"<<timing_keep<<','<<fits<<','<<keep<<'\n';costs.flush();
    }
    select(copy,keep?1:0,holdout?(keep?"holdout-keep":"holdout-rollback"):(keep?"keep":"rollback"));sample(copy,holdout?(keep?"holdout-kept-evaluation":"holdout-rollback-evaluation"):(keep?"kept-evaluation":"rollback-evaluation"),keep?1:0,objective?'N':'L',0,holdout?65536:262144);
   }
@@ -83,6 +97,6 @@ static int experiment(bool native_only,bool reverse,bool holdout){
  if(!native_only)check("native before process release",rt_task_view_select(manager.object,-1),0);Command stop{'X',0};write(commands[1],&stop,sizeof(stop));int status=0;check("wait held control",waitpid(control,&status,0),control);check("control exit",status,0);::close(commands[1]);::close(reports[0]);::close(backing);
  for(auto &p:pairs)for(int view:p.views)if(view>=0)::close(view);close(manager);
  for(unsigned id:ids){bool gone=false;for(unsigned n=0;n<200;++n){int fd=bpf_prog_get_fd_by_id(id);if(fd<0){gone=errno==ENOENT;break;}::close(fd);usleep(1000);}releases<<id<<','<<gone<<'\n';check("graph released",gone,1);}
- std::ofstream("/output/summary.json")<<"{\"errors\":"<<errors<<",\"native_only\":"<<native_only<<",\"reverse\":"<<reverse<<",\"holdout\":"<<holdout<<",\"selected_pid\":"<<getpid()<<",\"control_pid\":"<<control<<",\"clock\":\"CLOCK_MONOTONIC\"}";return errors?12:0;
+ std::ofstream("/output/summary.json")<<"{\"errors\":"<<errors<<",\"native_only\":"<<native_only<<",\"reverse\":"<<reverse<<",\"holdout\":"<<holdout<<",\"payback\":"<<payback<<",\"selected_pid\":"<<getpid()<<",\"control_pid\":"<<control<<",\"clock\":\"CLOCK_MONOTONIC\"}";return errors?12:0;
 }
-int main(int argc,char **argv){if(argc!=2)return 2;bool holdout=!strcmp(argv[1],"holdout-forward")||!strcmp(argv[1],"holdout-reverse");if(!holdout&&strcmp(argv[1],"native")&&strcmp(argv[1],"forward")&&strcmp(argv[1],"reverse"))return 2;return experiment(!strcmp(argv[1],"native"),!strcmp(argv[1],"reverse")||!strcmp(argv[1],"holdout-reverse"),holdout);}
+int main(int argc,char **argv){if(argc!=2)return 2;bool payback=!strcmp(argv[1],"payback-forward");bool holdout=payback||!strcmp(argv[1],"holdout-forward")||!strcmp(argv[1],"holdout-reverse");if(!holdout&&strcmp(argv[1],"native")&&strcmp(argv[1],"forward")&&strcmp(argv[1],"reverse"))return 2;return experiment(!strcmp(argv[1],"native"),!strcmp(argv[1],"reverse")||!strcmp(argv[1],"holdout-reverse"),holdout,payback);}

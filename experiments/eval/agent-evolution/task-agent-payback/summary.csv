@@ -1,0 +1,3 @@
+arm,objective,pilot_keeps,final_keeps,post_pilot_rollbacks,brackets_passing,minimum_bracket_ratio,median_bracket_ratio,maximum_bracket_ratio
+forward,unchanged-legacy-client,3,0,3,8,0.7831534236732338,0.8217809627782628,1.394745968694254
+forward,optimized-native-client,0,0,0,0,0.9156535545306671,0.9791819574077318,1.0065915360185873

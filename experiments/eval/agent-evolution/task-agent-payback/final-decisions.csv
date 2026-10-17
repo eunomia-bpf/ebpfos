@@ -1,0 +1,7 @@
+arm,copy,objective,pilot_keep,all_holdouts_pass,final_keep,post_pilot_rollback,selected_version,selected_ns,native_control_ns,selected_over_control,selected_mmap_calls,control_mmap_calls,units
+forward,0,unchanged-legacy-client,True,False,False,True,0,584507052,562152945,1.0397651692458891,131072,131072,65536
+forward,0,optimized-native-client,False,False,False,False,0,484114990,460477306,1.0513330053229595,65536,65536,65536
+forward,1,unchanged-legacy-client,True,True,False,True,0,585554015,565222730,1.0359703952457822,131072,131072,65536
+forward,1,optimized-native-client,False,False,False,False,0,475855134,468829923,1.0149845618962337,65536,65536,65536
+forward,2,unchanged-legacy-client,True,True,False,True,0,548388852,577625834,0.9493842202355514,131072,131072,65536
+forward,2,optimized-native-client,False,False,False,False,0,467980685,465616444,1.0050776578672551,65536,65536,65536

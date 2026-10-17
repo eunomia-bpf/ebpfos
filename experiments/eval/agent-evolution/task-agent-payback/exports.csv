@@ -1,0 +1,7 @@
+arm,copy,version,function,btf_id,address,jit_offset,jit_bytes
+forward,0,0,__x64_sys_mmap,17,18446744072098939344,39,348
+forward,0,1,__x64_sys_mmap,17,18446744072098939872,39,487
+forward,1,0,__x64_sys_mmap,17,18446744072098940492,39,348
+forward,1,1,__x64_sys_mmap,17,18446744072098941012,39,487
+forward,2,0,__x64_sys_mmap,17,18446744072098941720,39,348
+forward,2,1,__x64_sys_mmap,17,18446744072098942196,39,487

@@ -1,0 +1,7 @@
+arm,copy,objective,keep,baseline_ns,proposal_ns,proposal_over_baseline,baseline_mmap_per_unit,proposal_mmap_per_unit
+forward,0,unchanged-legacy-client,True,38176534,17931473,0.469698820746797,2,1
+forward,0,optimized-native-client,False,24688607,17931473,0.7263055789255344,1,1
+forward,1,unchanged-legacy-client,True,18222689,14597222,0.8010465414846294,2,1
+forward,1,optimized-native-client,False,14820636,14597222,0.9849254782318384,1,1
+forward,2,unchanged-legacy-client,True,18224069,14786406,0.8113668797017833,2,1
+forward,2,optimized-native-client,False,14670993,14786406,1.0078667476700451,1,1

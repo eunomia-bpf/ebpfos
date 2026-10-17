@@ -11,18 +11,20 @@ def write(p,rs):
   w=csv.DictWriter(f,fieldnames=list(dict.fromkeys(k for r in rs for k in r)),lineterminator='\n');w.writeheader();w.writerows(rs)
  assert p.stat().st_size<=1000000,p
 def dist(v):return dict(samples=len(v),minimum_ns=min(v),median_ns=statistics.median(v),maximum_ns=max(v))
-def extract(raw,out):
+def extract(raw,out,arms=ARMS,payback=False):
  out.mkdir(parents=True,exist_ok=True);samples=[];checks=[];admissions=[];requests=[];releases=[];exports=[];attempts=[];pilots=[];brackets=[];finals=[];training=[]
  with tarfile.open(raw/'prepared-inputs.tar.gz')as t:
   obligations=json.load(t.extractfile('obligations.json'));assert obligations['accepted']and obligations['root']=='__x64_sys_mmap'and obligations['argument']==0
   with tarfile.open(ROOT/'results/wk-task-agent-20261017T100419Z/prepared-inputs.tar.gz')as previous:
    for name in ['v0.o','v1.o','task-manager.o','fields.tsv','policy-native.o']:assert t.extractfile(name).read()==previous.extractfile(name).read(),name
- for arm in ARMS:
+ for arm in arms:
   f=raw/arm;s=json.loads(gzip.decompress((f/'summary.json.gz').read_bytes()));assert s['holdout']and not s['native_only']and bool(s['reverse'])==(arm=='reverse')and s['errors']==0 and s['clock']=='CLOCK_MONOTONIC'and s['selected_pid']!=s['control_pid']
   assert int(gzip.decompress((f/'controller.rc.gz').read_bytes()))==0
   for phase in ['before','after']:assert gzip.decompress((f/f'clock-{phase}.gz').read_bytes()).strip()==b'tsc'
   cmd=json.loads(gzip.decompress((raw/f'{arm}-command.json.gz').read_bytes()));assert cmd['image_sha256']=='4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c'
   attempts.append(dict(arm=arm,controller_rc=0,selected_pid=s['selected_pid'],unselected_pid=s['control_pid'],clock=s['clock'],actual_guest_clock='tsc',image_sha256=cmd['image_sha256'],version=gzip.decompress((f/'version.gz').read_bytes()).decode().strip()))
+  if payback:assert s['payback']
+  cost_rows=read(f/'cost-decisions.csv.gz')if payback else[]
   cs=read(f/'checks.csv.gz');assert cs and all(r['passed']=='1'and r['actual']==r['expected']for r in cs);checks.extend(dict(arm=arm,**r)for r in cs)
   aa=read(f/'admission.csv.gz');rr=read(f/'requests.csv.gz');rel=read(f/'releases.csv.gz');data=read(f/'samples.csv.gz');ds=read(f/'decisions.csv.gz');hh=read(f/'holdouts.csv.gz')
   assert len(rr)==69 and len(aa)==len(rel)==6 and len(ds)==6 and len(hh)==18 and len(data)==246
@@ -60,16 +62,31 @@ def extract(raw,out):
      h=next(r for r in hh if r['copy']==copy and r['objective']==objective and r['round']==trial);assert [int(h[k])for k in ['before_ns','proposal_ns','after_ns','timing_improves','fewer_mmap_calls','passing']]==[b,p,a,int(timing),int(calls),int(passed)]
      brackets.append(dict(arm=arm,copy=copy,objective=objective,round=trial,before_ns=b,proposal_ns=p,after_ns=a,proposal_over_before=p/b,proposal_over_after=p/a,proposal_over_bracket_mean=2*p/(b+a),over_5_percent_faster_than_both=timing,fewer_mmap_calls=calls,passed=passed))
     keep=pilot and passing
+    if payback:
+     c=next(r for r in cost_rows if r['copy']==copy and r['objective']==objective)
+     times={k:int(c[k])for k in ['qualification_begin_ns','decision_ns','cold_setup_ns','qualification_ns','minimum_saving_per32768_ns','remaining_units','timing_keep','cost_fits','final_keep']}
+     assert times['timing_keep']==keep and times['remaining_units']==65536
+     bs=[r for r in brackets if r['arm']==arm and r['copy']==copy and r['objective']==objective]
+     saving=max(0,min(min(r['before_ns'],r['after_ns'])-r['proposal_ns']for r in bs));assert saving==times['minimum_saving_per32768_ns']
+     assert times['qualification_ns']==times['decision_ns']-times['qualification_begin_ns']+times['cold_setup_ns']and times['qualification_ns']>0
+     assert(times['cold_setup_ns']>0)==(copy=='0')
+     own_requests=[r for r in rr if r['copy']==copy]
+     assert times['qualification_begin_ns']<=min(int(r['begin_ns'])for r in own_requests if r['phase']=='training')
+     hold_requests=[r for r in own_requests if r['phase']=='holdout-after'];last=hold_requests[2 if objective==OBJECTIVES[0]else 5];assert int(last['end_ns'])<times['decision_ns']
+     fits=saving*65536>times['qualification_ns']*32768
+     keep=keep and fits;assert times['cost_fits']==fits and times['final_keep']==keep
     final=[r for r in group if r['phase']in ['holdout-kept-evaluation','holdout-rollback-evaluation']and r['client']==client];assert len(final)==2;selected,control=final;assert selected['actor']=='0'and control['actor']=='1'and int(selected['version'])==int(keep)and selected['units']==control['units']=='65536'
     req=[r for r in rr if r['copy']==copy and r['phase']in ['holdout-keep','holdout-rollback']];assert len(req)==2;request=req[OBJECTIVES.index(objective)];assert int(request['version'])==int(keep)
+    if payback:assert times['decision_ns']<int(request['begin_ns'])
     finals.append(dict(arm=arm,copy=copy,objective=objective,pilot_keep=pilot,all_holdouts_pass=passing,final_keep=keep,post_pilot_rollback=pilot and not keep,selected_version=selected['version'],selected_ns=selected['duration_ns'],native_control_ns=control['duration_ns'],selected_over_control=int(selected['duration_ns'])/int(control['duration_ns']),selected_mmap_calls=selected['mmap_calls'],control_mmap_calls=control['mmap_calls'],units=selected['units']))
    probe=[r for r in group if r['phase']=='rollback-legacy-probe'];assert len(probe)==2 and all(r['retries']==r['units']=='64'for r in probe)
    for version in range(2):
     e=next(r for r in read(f/f'copy{copy}-version{version}.exports.csv.gz')if r['function']=='__x64_sys_mmap');exports.append(dict(arm=arm,copy=copy,version=version,**e))
- counts=dict(kvm_boots=2,body_loads=len(admissions),checks=len(checks),failed_checks=0,sample_rows=len(samples),allocation_units=sum(int(r['completed'])for r in samples),mmap_calls=sum(int(r['mmap_calls'])for r in samples),munmap_calls=sum(int(r['munmap_calls'])for r in samples),pilot_keeps=sum(r['keep']for r in pilots),holdout_brackets=len(brackets),passing_legacy_brackets=sum(r['passed']for r in brackets if r['objective']==OBJECTIVES[0]),legacy_brackets=18,final_legacy_keeps=sum(r['final_keep']for r in finals if r['objective']==OBJECTIVES[0]),strong_native_keeps=sum(r['final_keep']for r in finals if r['objective']==OBJECTIVES[1]),post_pilot_rollbacks=sum(r['post_pilot_rollback']for r in finals),rejected_pilots_with_passing_holdouts=sum(not r['pilot_keep']and r['all_holdouts_pass']for r in finals),released_graphs=len(releases),new_whole_image_credit=0)
+ counts=dict(kvm_boots=len(arms),body_loads=len(admissions),checks=len(checks),failed_checks=0,sample_rows=len(samples),allocation_units=sum(int(r['completed'])for r in samples),mmap_calls=sum(int(r['mmap_calls'])for r in samples),munmap_calls=sum(int(r['munmap_calls'])for r in samples),pilot_keeps=sum(r['keep']for r in pilots),holdout_brackets=len(brackets),passing_legacy_brackets=sum(r['passed']for r in brackets if r['objective']==OBJECTIVES[0]),legacy_brackets=9*len(arms),final_legacy_keeps=sum(r['final_keep']for r in finals if r['objective']==OBJECTIVES[0]),strong_native_keeps=sum(r['final_keep']for r in finals if r['objective']==OBJECTIVES[1]),post_pilot_rollbacks=sum(r['post_pilot_rollback']for r in finals),rejected_pilots_with_passing_holdouts=sum(not r['pilot_keep']and r['all_holdouts_pass']for r in finals),released_graphs=len(releases),new_whole_image_credit=0)
+ if payback:counts.update(cost_gate_rollbacks=sum(r['pilot_keep']and r['all_holdouts_pass']and not r['final_keep']for r in finals))
  latency=[dict(phase=phase,**dist([int(r['wall_ns'])for r in requests if r['phase']==phase]),scope='Synchronous selection API; outside work timer; not machine-wide pause')for phase in sorted({r['phase']for r in requests})]
  summaries=[]
- for arm in ARMS:
+ for arm in arms:
   for obj in OBJECTIVES:
    pp=[r for r in pilots if r['arm']==arm and r['objective']==obj];ff=[r for r in finals if r['arm']==arm and r['objective']==obj];bb=[r for r in brackets if r['arm']==arm and r['objective']==obj];summaries.append(dict(arm=arm,objective=obj,pilot_keeps=sum(r['keep']for r in pp),final_keeps=sum(r['final_keep']for r in ff),post_pilot_rollbacks=sum(r['post_pilot_rollback']for r in ff),brackets_passing=sum(r['passed']for r in bb),minimum_bracket_ratio=min(r['proposal_over_bracket_mean']for r in bb),median_bracket_ratio=statistics.median(r['proposal_over_bracket_mean']for r in bb),maximum_bracket_ratio=max(r['proposal_over_bracket_mean']for r in bb)))
  for name,rs in [('attempts',attempts),('checks',checks),('admissions',admissions),('exports',exports),('samples',samples),('pilot-decisions',pilots),('holdouts',brackets),('final-decisions',finals),('training-cost',training),('requests',requests),('selection-latency',latency),('releases',releases),('summary',summaries),('counts',[dict(metric=k,value=v)for k,v in counts.items()])]:write(out/(name+'.csv'),rs)

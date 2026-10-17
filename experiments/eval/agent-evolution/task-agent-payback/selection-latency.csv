@@ -1,0 +1,7 @@
+phase,samples,minimum_ns,median_ns,maximum_ns,scope
+holdout-after,18,11690,15000.0,268776,Synchronous selection API; outside work timer; not machine-wide pause
+holdout-before,18,11200,14760.5,327687,Synchronous selection API; outside work timer; not machine-wide pause
+holdout-proposal,18,12191,14955.5,16330,Synchronous selection API; outside work timer; not machine-wide pause
+holdout-rollback,6,14870,15325.5,43451,Synchronous selection API; outside work timer; not machine-wide pause
+restore-native,3,13531,13900,14800,Synchronous selection API; outside work timer; not machine-wide pause
+training,6,1270,9345.0,14500,Synchronous selection API; outside work timer; not machine-wide pause
