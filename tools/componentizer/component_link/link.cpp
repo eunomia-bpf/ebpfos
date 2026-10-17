@@ -28,6 +28,7 @@
 #include "unit_types.h"
 #include "import_abi.h"
 #include "code_dependencies.h"
+#include "contextual_arguments.h"
 #include "../linker_data_aliases.h"
 #include "../compiler_functions.h"
 #include "../../ownership/btf_model.h"
@@ -874,6 +875,17 @@ int main(int argc, char **argv) {
   for (Function &function : *module) {
     if (function.isDeclaration()) continue;
     bool local = statics.count(function.getName().str());
+    // These source parameters have no independently sized memory contract.
+    // A private member is checked at every real call site, where NULL, a
+    // callback or a typed object has its actual verifier state. Public entry
+    // and cross-component contracts remain independently checked globals.
+    if (Triple(module->getTargetTriple()).isBPF() &&
+        !entries.count(function.getName().str()) &&
+        !plan.exportsSymbol(Component, function.getName()) &&
+        component_link::hasContextualArguments(function)) {
+      local = true;
+      outs() << "static_argument_context " << function.getName() << '\n';
+    }
     // Stock BPF function-address loads require a static FUNC. A separately
     // compiled unit root was made global for independent admission; once it
     // is a non-entry address target in this closed component, check its real

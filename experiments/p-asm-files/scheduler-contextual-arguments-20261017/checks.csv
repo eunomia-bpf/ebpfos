@@ -1,0 +1,12 @@
+case,private_context,instructions_unchanged,public_entry_preserved
+void,True,True,True
+const-void,True,True,True
+typedef,True,True,True
+callback,True,True,True
+record,False,True,True
+byte,False,True,True
+scalar,False,True,True
+public,False,True,True
+manifest-export,False,True,True
+native,False,True,True
+no-debug,False,True,True
