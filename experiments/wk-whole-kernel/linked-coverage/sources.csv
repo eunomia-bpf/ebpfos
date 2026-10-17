@@ -1,11 +1,12 @@
 source_id,lane,source_run,function_table,analysis,linked_functions,overlap_prior,added_to_union,scheduler_functions,VFS_functions,BusyBox_functions,new_KVM_calls
-RT-batch-27,RT,results/rt-image-intake-20261017-01/batch-27,experiments/rt-live/image-intake-data/batch-27/functions.csv,experiments/rt-live/image-intake-analysis.md,2411,0,2411,272,97,146,0
+RT-batch-28,RT,results/rt-image-intake-20261017-01/batch-28,experiments/rt-live/image-intake-data/batch-28/functions.csv,experiments/rt-live/image-intake-analysis.md,2415,0,2415,272,97,146,0
 U-field-storage-layout-20261017,U,results/u-field-layout-20261017,experiments/u-imports/field-storage-layout-20261017/live/functions.csv,experiments/u-imports/field-storage-layout-20261017/analysis.md,32,32,0,0,0,0,0
+U-loop-pointer-origins-20261017,U,results/u-loop-pointer-origins-20261017/live-run-receipts,experiments/u-imports/loop-pointer-origins-20261017/live/compiled-linked.csv,experiments/u-imports/loop-pointer-origins-20261017/analysis.md,4,0,4,4,0,2,0
 U-mixed-storage-calls-20261017,U,results/u-mixed-storage-calls-20261017/live-run-receipts,experiments/u-imports/mixed-storage-calls-20261017/live/compiled-linked.csv,experiments/u-imports/mixed-storage-calls-20261017/analysis.md,1,1,0,1,0,0,0
 U-sized-object-contracts-20261017,U,results/u-scheduler-ownership-20261017/live-run-current,experiments/u-imports/sized-object-contracts-20261017/live/compiled-linked.csv,experiments/u-imports/sized-object-contracts-20261017/analysis.md,3,3,0,3,0,1,0
 WK-callee-closure,WK,results/wk-callee-closure-20261017T162604Z,experiments/wk-whole-kernel/callee-closure/live/functions.csv,experiments/wk-whole-kernel/callee-closure/analysis.md,1,1,0,0,0,0,0
 WK-image-registration,WK,results/wk-image-registration-20261017T170822Z,experiments/wk-whole-kernel/image-registration/live/functions.csv,experiments/wk-whole-kernel/image-registration/analysis.md,1,1,0,0,0,0,0
-WK-ready-mm,WK,results/wk-ready-mm-20261017T172339Z,experiments/wk-whole-kernel/ready-mm/live/functions.csv,experiments/wk-whole-kernel/ready-mm/analysis.md,9,8,1,0,0,0,0
+WK-ready-mm,WK,results/wk-ready-mm-20261017T172339Z,experiments/wk-whole-kernel/ready-mm/live/functions.csv,experiments/wk-whole-kernel/ready-mm/analysis.md,9,9,0,0,0,0,0
 WK-ready-scheduler,WK,results/wk-ready-scheduler-20261017T153719Z,experiments/wk-whole-kernel/ready-scheduler/live/functions.csv,experiments/wk-whole-kernel/ready-scheduler/analysis.md,1,1,0,0,0,1,0
 P-boundary-composition,P,results/p-boundary-contract-composition-20261017,experiments/p-asm-files/boundary-contract-composition-20261017/scheduler-links.csv,experiments/p-asm-files/boundary-contract-composition-20261017/analysis.md,9,6,3,9,0,0,0
 SCH-cpu-offset-joins,SCH,results/sch-cpu-offset-joins-20261017-14,experiments/sch-file-link/cpu-offset-joins-20261017/entry-data/functions.csv,experiments/sch-file-link/cpu-offset-joins-20261017/analysis.md,343,343,0,240,13,134,0

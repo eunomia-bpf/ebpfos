@@ -6,7 +6,7 @@ Compiler `d3897b148618d797a1f1fd06f23584cb01192fb6`, image `aa8331b8475b57d0676b
 
 Own admissions:235 scheduler logic/42 trace-forwarding wrappers/44 generated tracing/2 initstubs. [Complete kind breakdown](kinds.csv). These are membership counts,not causal gains or new links.
 
-**383 compiled functions lack a checked link in the current lane union:225 named refusals /75 not checked /83 admitted.** Of275 linked scheduler names in the [canonical union](../../../linked-coverage/analysis.md),263 compile in this stricter frozen source context;12 remain linked through previously verified artifacts. [Every join](link-join.csv) uses the same names as the STATUS headline. Different source/entry recipes do not establish a new verifier success or an invalid resident;admission alone adds no execution/cost credit.
+**379 compiled functions lack a checked link in the current lane union:221 named refusals /75 not checked /83 admitted.** Of279 linked scheduler names in the [canonical union](../../../linked-coverage/analysis.md),267 compile in this stricter frozen source context;12 remain linked through previously verified artifacts. [Every join](link-join.csv) uses the same names as the STATUS headline. Different source/entry recipes do not establish a new verifier success or an invalid resident;admission alone adds no execution/cost credit.
 
 | Normalized cause among compiled/unlinked | Functions | Owner |
 |---|---:|---|

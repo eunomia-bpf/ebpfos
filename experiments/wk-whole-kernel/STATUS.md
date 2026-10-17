@@ -4,12 +4,12 @@
 
 | Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,415/20,965** | ≥166 witnessed (any wave) | Unmeasured |
-| Target kernel/sched | **275/827** | ≥68 witnessed (any wave) | Unmeasured |
+| Whole image | **2,422/20,965** | ≥169 witnessed (any wave) | Unmeasured |
+| Target kernel/sched | **279/827** | ≥70 witnessed (any wave) | Unmeasured |
 | VFS core fs/*.c | **97/1,684** | ≥12 witnessed (any wave) | Unmeasured |
-| BusyBox paths | **146/1,012** | ≥126 witnessed (any wave) | Unmeasured |
+| BusyBox paths | **148/1,012** | ≥128 witnessed (any wave) | Unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,411 +4 distinct scoped lane names;scheduler +3 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,411,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,415 +7 distinct scoped lane names;scheduler +7 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,415,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
 Per-process plus agent evolution: **2 bounded no-hook loops; memory component 2 exports**. **PoC8 remains unaccepted; profile variants stopped.** [Latest actual entry cut](ready-mm/analysis.md):**+9 whole-image/+0 scheduler/+0 BusyBox**,all mm logic;9 links/restorations per switched KVM arm,90 matched entry-byte checks. Ten new offers:9 own/9 complete loads admit;`lruvec_lru_size`hits jump-sequence complexity atPC34/68,281 processed,limits unchanged. RT independently supplies8 reused receipts. All-eBPF closure,hits and call cost remain unestablished. [Prior image retry](image-registration/analysis.md)and[credential closure](callee-closure/analysis.md)retain zero-gain barriers.
@@ -22,7 +22,7 @@ Open-boundary whole image: **3,007 own admitted /6,605 compiled /11,968 complete
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
-Target **kernel/sched**: frozen scope **646 compiled /323 own /323 complete objects admitted**,235 logic/42 trace-forwarders/44 tracing/2 initstubs. Latest cross-lane links:+3 logic/0 trace wrappers. **383 compiled/unlinked:225 rejected /75 not checked /83 admitted.** [Names,contexts,PCs](open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md).
+Target **kernel/sched**: frozen scope **646 compiled /323 own /323 complete objects admitted**,235 logic/42 trace-forwarders/44 tracing/2 initstubs. Latest cross-lane links:+7 logic/0 trace wrappers. **379 compiled/unlinked:221 rejected /75 not checked /83 admitted.** [Names,contexts,PCs](open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md).
 
 | Normalized compiled-gap cause | Functions | Owner |
 |---|---:|---|
