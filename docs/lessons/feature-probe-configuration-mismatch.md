@@ -134,3 +134,18 @@ repair. The raw failed socket source and the final pipe/pidfd sources remain.
 The [2026-10-17 reader family/CSVs](../../experiments/p-asm-files/native-readonly-bodies-20261017/analysis.md) first attempts XDP on the unchanged NET-disabled scheduler image:load−22 before program verification,0 executed cases. The existing syscall test-run instead accepts fixed-offset context access and copies `ctx_in` back;the final run executes4,096 complete native-C/eBPF comparisons on that same image. No configuration change or XDP repair is claimed.
 
 RT's October17 [shared-mm follow-up](../../experiments/rt-live/shared-mm/analysis.md) repeats the clock-domain trap: raw `clock_gettime(CLOCK_MONOTONIC_RAW)` on the retained minimal-time image returns `EINVAL`(22), leaving a sentinel timespec unchanged, while raw `CLOCK_MONOTONIC` and libc/vDSO reads of both clocks succeed. Three diagnostic workload boots ignored the return and emitted all-zero durations; those timing rows are excluded. Three corrected boots resolve/check the immutable vDSO before shared-mm cloning, and the extractor refuses zero elapsed samples. A separate native KVM probe preserves all four actual return/output pairs; it does not justify calling the entire syscall absent or changing kernel configuration. Socket setup in the same workload separately returns `ENOSYS` on the NET-disabled image; real `pidfd_getfd` reference transfer replaces that transport. Probe each actual interface/clock and check its result before interpreting output bytes as time.
+
+RT's [live task derivation](../../experiments/rt-live/task-derive-analysis.md)
+repeats the transport trap on 2026-10-17: the first native controller exits7
+at socketpair before any target execution on the unchanged NET-disabled image.
+Its binary/source and raw remain in replay archives; it is not a verifier or
+compiled differential failure. The corrected test uses CLONE_FILES plus two
+pipes, keeping distinct process groups/address spaces while sharing the real
+file table and memfd backing. The parent exclusively owns producer/probe
+descriptors: closing copied handles in a CLONE_FILES child would close the
+parent's actual descriptors too. Each child instead owns a separate manager,
+and the parent closes source handles after both selections. The final native/
+compiled guests pass114 functional rows/eight BusyBox blocks/125 graph checks;
+one derived eleven-export view reuses resident graphs. This is shared-file-table
+ownership, not evidence of SCM_RIGHTS or arbitrary queued callback transfer.
+No kernel configuration, verifier budget or target call-path instruction changes.
