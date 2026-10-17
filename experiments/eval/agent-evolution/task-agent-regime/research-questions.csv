@@ -1,0 +1,6 @@
+question,result,evidence,limit
+coverage,Twelve original/proposal graph instances re-admit; no new names,admissions.csv;exports.csv,Retained source objects and checked native callees
+overhead,Legacy deployment/native loops and all actual qualification/cold costs retained,legacy-comparisons.csv;models.csv,Not net agent-lifetime profit; no isolated binding cost
+switching,Retained view spans actual input change; fresh monitor restores original; graphs release,windows.csv;requests.csv;releases.csv,Two held tasks; no asynchronous shared-state composition
+safety,Data/alignment/call/resource checks and original raw-hint behavior after restore,checks.csv;samples.csv,Native state owner retained; finite executed inputs
+usefulness,Prior keep may become an actual post-deployment rollback when no fewer calls remain,models.csv;trials.csv,Scripted workload transition and fixed scalar template; future decisions unproved

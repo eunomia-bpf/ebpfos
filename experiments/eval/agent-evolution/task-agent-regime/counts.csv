@@ -1,0 +1,14 @@
+metric,value
+kvm_boots,2
+checks,2976
+failed_checks,0
+allocation_units,20899968
+mmap_calls,35732864
+loaded_bodies,12
+released_graphs,12
+initial_keeps,4
+post_deployment_rollbacks,4
+monitor_keeps,0
+kept_loops_not_repaying_initial_qualification,1
+new_component_demonstrations,0
+new_whole_image_credit,0

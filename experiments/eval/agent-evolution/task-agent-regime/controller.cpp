@@ -1,0 +1,60 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#define WK_AGENT_CONTROLLER_LIBRARY
+#include "../task-agent/controller.cpp"
+#undef WK_AGENT_CONTROLLER_LIBRARY
+
+static int regime(bool reverse){
+ alarm(180);int errors=0;
+ std::ofstream checks("/output/checks.csv"),samples("/output/samples.csv"),windows("/output/windows.csv"),requests("/output/requests.csv"),admissions("/output/admissions.csv"),trials("/output/trials.csv"),decisions("/output/decisions.csv"),releases("/output/releases.csv");
+ checks<<"check,actual,expected,passed\n";
+ samples<<"copy,phase,client,version,actor,pid,units,completed,mmap_calls,munmap_calls,retries,errors,maps_before,maps_after,duration_ns\n";
+ windows<<"copy,phase,client,version,units,begin_ns,end_ns,wall_ns\n";
+ requests<<"copy,phase,version,rc,begin_ns,end_ns,wall_ns\n";
+ admissions<<"copy,version,load_rc,compiled_id,native_id,target,program_id,view_fd\n";
+ trials<<"copy,client,round,original_before_ns,proposal_ns,original_after_ns,original_before_calls,proposal_calls,original_after_calls,timing_pass,fewer_calls,passing\n";
+ decisions<<"position,copy,client,was_kept,timing_pass,fewer_calls,minimum_saving_per4096_ns,remaining_units,qualification_begin_ns,decision_ns,cold_charge_ns,qualification_ns,cost_fits,keep\n";
+ releases<<"program_id,released\n";
+ auto check=[&](const char*label,long actual,long expected){checks<<label<<','<<actual<<','<<expected<<','<<(actual==expected)<<'\n';if(actual!=expected)++errors;};
+ cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET(0,&affinity);check("pin CPU0",sched_setaffinity(0,sizeof(affinity),&affinity),0);
+ auto cold_begin=stamp();auto manager=load("/task-manager.o",nullptr,nullptr,"/output/manager");if(manager.rc)return 2;
+ auto*native=btf__parse("/sys/kernel/btf/vmlinux",nullptr);if(libbpf_get_error(native))return 3;int nid=btf__find_by_name_kind(native,"__x64_sys_mmap",BTF_KIND_FUNC);btf__free(native);if(nid<=0)return 4;
+ std::array<std::array<int,2>,3>views;std::vector<unsigned>ids;
+ for(int copy=0;copy<3;++copy)for(int version=0;version<2;++version){
+  auto prefix="/output/copy"+std::to_string(copy)+"-version"+std::to_string(version),file="/v"+std::to_string(version)+".o";auto p=load(file.c_str(),"__x64_sys_mmap","/fields.tsv",prefix);check("real body admits",p.rc,0);if(p.rc)return 5;
+  int cid=btf__find_by_name_kind(bpf_object__btf(p.object),"__x64_sys_mmap",BTF_KIND_FUNC);if(cid<=0)return 6;auto address=target(p,cid,prefix);bpf_prog_info info{};unsigned size=sizeof(info);if(bpf_obj_get_info_by_fd(p.fd,&info,&size))return 7;ids.push_back(info.id);
+  rt_task_request request{};request.operation=1;request.count=1;request.generation=400+2*copy+version;request.sources[0]={(unsigned)p.fd,(unsigned)nid,(unsigned)cid};int view=rt_task_view_request(manager.object,&request);views[copy][version]=view;admissions<<copy<<','<<version<<','<<p.rc<<','<<cid<<','<<nid<<','<<address<<','<<info.id<<','<<view<<'\n';admissions.flush();close(p);if(view<0)return 8;
+ }
+ auto cold_end=stamp();
+ int backing=syscall(SYS_memfd_create,"agent-regime",0);if(backing<0||ftruncate(backing,32768))return 9;auto*seed=(unsigned char*)mmap(nullptr,32768,3,MAP_SHARED,backing,0);if(seed==MAP_FAILED)return 10;for(unsigned i=0;i<32768;i+=4096)seed[i]=17;check("seed unmap",munmap(seed,32768),0);
+ int commands[2],reports[2];if(pipe(commands)||pipe(reports))return 11;pid_t control=fork();
+ if(!control){::close(commands[1]);::close(reports[0]);for(auto&pair:views)for(int view:pair)::close(view);close(manager);Command c{};while(read(commands[0],&c,sizeof(c))==sizeof(c)&&c.mode!='X'){auto s=work(backing,c.mode,c.units);if(write(reports[1],&s,sizeof(s))!=sizeof(s))_exit(40);}_exit(0);}
+ check("held native process",control>1,1);::close(commands[0]);::close(reports[1]);
+ auto select=[&](int copy,int version,const std::string&phase){auto begin=stamp();int rc=rt_task_view_select(manager.object,version<0?-1:views[copy][version]);auto end=stamp();requests<<copy<<','<<phase<<','<<version<<','<<rc<<','<<begin<<','<<end<<','<<end-begin<<'\n';requests.flush();check("select verified view",rc,0);};
+ auto window=[&](int copy,const std::string&phase,char mode,int version,unsigned units){auto begin=stamp();auto chosen=work(backing,mode,units);Command command{mode,64};check("send held control",write(commands[1],&command,sizeof(command)),sizeof(command));Work native_work{};check("read held control",read(reports[0],&native_work,sizeof(native_work)),sizeof(native_work));
+  std::array<Work,2>both{chosen,native_work};for(int actor=0;actor<2;++actor){auto&s=both[actor];unsigned count=actor?64:units,retry=mode=='L'&&(actor||version!=1)?count:0;check("same live PID",s.pid,actor?control:getpid());check("complete units",s.completed,count);check("data and address",s.errors,0);check("VMA restored",s.after,s.before);check("actual retries",s.retries,retry);check("actual mmap calls",s.mmap_calls,count+retry);check("actual munmap calls",s.munmap_calls,count+retry);check("clock advances",s.ns>0,1);
+   samples<<copy<<','<<phase<<','<<mode<<','<<(actor?-1:version)<<','<<actor<<','<<s.pid<<','<<s.units<<','<<s.completed<<','<<s.mmap_calls<<','<<s.munmap_calls<<','<<s.retries<<','<<s.errors<<','<<s.before<<','<<s.after<<','<<s.ns<<'\n';
+  }samples.flush();auto end=stamp();windows<<copy<<','<<phase<<','<<mode<<','<<version<<','<<units<<','<<begin<<','<<end<<','<<end-begin<<'\n';windows.flush();checks.flush();return chosen;
+ };
+ auto qualify=[&](int position,int copy,char mode,bool was_kept,unsigned remaining){
+  auto begin=stamp();bool timing=true,fewer=true;uint64_t saving=UINT64_MAX;
+  for(int round=0;round<3;++round){auto prefix=std::string(mode=='L'?"initial":"monitor")+std::to_string(round);select(copy,0,prefix+"-before");auto before=window(copy,prefix+"-before",mode,0,4096);select(copy,1,prefix+"-proposal");auto proposal=window(copy,prefix+"-proposal",mode,1,4096);select(copy,0,prefix+"-after");auto after=window(copy,prefix+"-after",mode,0,4096);
+   auto minimum=std::min(before.ns,after.ns);bool fast=proposal.ns*100<minimum*95,less=proposal.mmap_calls<before.mmap_calls&&proposal.mmap_calls<after.mmap_calls;timing=timing&&fast;fewer=fewer&&less;saving=std::min(saving,minimum>proposal.ns?minimum-proposal.ns:0);
+   trials<<copy<<','<<mode<<','<<round<<','<<before.ns<<','<<proposal.ns<<','<<after.ns<<','<<before.mmap_calls<<','<<proposal.mmap_calls<<','<<after.mmap_calls<<','<<fast<<','<<less<<','<<(fast&&less)<<'\n';trials.flush();
+  }
+  auto decision_time=stamp();uint64_t cold=(position==0&&mode=='L')?cold_end-cold_begin:0,qualification=decision_time-begin+cold;bool fits=agent_cost_fits(qualification,saving,4096,remaining),keep=!errors&&timing&&fewer&&fits;
+  decisions<<position<<','<<copy<<','<<mode<<','<<was_kept<<','<<timing<<','<<fewer<<','<<saving<<','<<remaining<<','<<begin<<','<<decision_time<<','<<cold<<','<<qualification<<','<<fits<<','<<keep<<'\n';decisions.flush();select(copy,keep?1:0,mode=='L'?(keep?"initial-keep":"initial-rollback"):(keep?"monitor-keep":"monitor-rollback"));return keep;
+ };
+ for(int position=0;position<3&&!errors;++position){int copy=reverse?2-position:position;
+  select(copy,-1,"native-before");window(copy,"native-legacy-before",'L',-1,1048576);window(copy,"native-aligned-before",'N',-1,65536);
+  bool first=qualify(position,copy,'L',false,1048576);window(copy,"deployed-legacy",'L',first?1:0,1048576);
+  // Workload input changes while the previously chosen view remains selected.
+  // The agent decision below sees only new measurements; it has no mode test.
+  window(copy,"shifted-existing-view",'N',first?1:0,65536);
+  bool next=qualify(position,copy,'N',first,65536);window(copy,"after-monitor",'N',next?1:0,65536);window(copy,"rollback-raw-probe",'L',next?1:0,64);
+  select(copy,-1,"restore-native");window(copy,"native-legacy-after",'L',-1,1048576);window(copy,"native-aligned-after",'N',-1,65536);
+ }
+ check("final native selection",rt_task_view_select(manager.object,-1),0);Command stop{'X',0};write(commands[1],&stop,sizeof(stop));int status=0;check("wait held process",waitpid(control,&status,0),control);check("held process exit",status,0);::close(commands[1]);::close(reports[0]);::close(backing);
+ for(auto&pair:views)for(int view:pair)::close(view);close(manager);for(unsigned id:ids){bool gone=false;for(unsigned n=0;n<200;++n){int fd=bpf_prog_get_fd_by_id(id);if(fd<0){gone=errno==ENOENT;break;}::close(fd);usleep(1000);}releases<<id<<','<<gone<<'\n';check("graph released",gone,1);}
+ std::ofstream("/output/summary.json")<<"{\"errors\":"<<errors<<",\"reverse\":"<<reverse<<",\"selected_pid\":"<<getpid()<<",\"control_pid\":"<<control<<",\"cold_begin_ns\":"<<cold_begin<<",\"cold_end_ns\":"<<cold_end<<",\"clock\":\"CLOCK_MONOTONIC\"}";return errors?12:0;
+}
+int main(int argc,char**argv){if(argc!=2||(strcmp(argv[1],"forward")&&strcmp(argv[1],"reverse")))return 2;return regime(!strcmp(argv[1],"reverse"));}
