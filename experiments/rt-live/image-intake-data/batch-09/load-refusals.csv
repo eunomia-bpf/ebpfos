@@ -1,0 +1,5 @@
+arm,function,copy,load_rc,log,checked_function,instruction,operation,call_target,diagnostic,processed,instruction_limit
+compiled,get_tsc_mode,first,-22,/workspaces/repository/results/rt-image-intake-20261017-01/batch-09/kvm/compiled/get_tsc_mode-first.verifier.gz,,3,call pc+2,pc+2,sleepable global function get_tsc_mode() called in non-sleepable prog,3,1000000
+compiled,get_tsc_mode,second,-22,/workspaces/repository/results/rt-image-intake-20261017-01/batch-09/kvm/compiled/get_tsc_mode-second.verifier.gz,,3,call pc+2,pc+2,sleepable global function get_tsc_mode() called in non-sleepable prog,3,1000000
+failure,get_tsc_mode,first,-22,/workspaces/repository/results/rt-image-intake-20261017-01/batch-09/kvm/failure/get_tsc_mode-first.verifier.gz,,3,call pc+2,pc+2,sleepable global function get_tsc_mode() called in non-sleepable prog,3,1000000
+failure,get_tsc_mode,second,-22,/workspaces/repository/results/rt-image-intake-20261017-01/batch-09/kvm/failure/get_tsc_mode-second.verifier.gz,,3,call pc+2,pc+2,sleepable global function get_tsc_mode() called in non-sleepable prog,3,1000000

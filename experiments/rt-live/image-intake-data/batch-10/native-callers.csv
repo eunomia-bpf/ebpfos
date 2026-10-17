@@ -1,0 +1,11 @@
+function,caller,address,bytes,instruction
+arch_irq_stat_cpu,print_cpu_stall_info,0xffffffff812b96a1,e86a040000,call   ffffffff812b9b10 <arch_irq_stat_cpu>
+set_task_blockstep,user_disable_single_step,0xffffffff8130feab,e8b03c0000,call   ffffffff81313b60 <set_task_blockstep>
+x86_gsbase_read_task,do_arch_prctl_64,0xffffffff81315779,e842020000,call   ffffffff813159c0 <x86_gsbase_read_task>
+x86_fsbase_read_task,do_arch_prctl_64,0xffffffff813157bf,e83c010000,call   ffffffff81315900 <x86_fsbase_read_task>
+sigaltstack_size_valid,__ebpfos_native_abi_do_sigaltstack,0xffffffff81346343,e8b8f00800,call   ffffffff813d5400 <sigaltstack_size_valid>
+set_task_blockstep,arch_uprobe_pre_xol,0xffffffff813e5ff6,e865dbf2ff,call   ffffffff81313b60 <set_task_blockstep>
+arch_irq_stat_cpu,rcu_watching_snap_recheck,0xffffffff814138c9,e84262eaff,call   ffffffff812b9b10 <arch_irq_stat_cpu>
+arch_irq_stat_cpu,show_stat,0xffffffff814d5068,e8a34adeff,call   ffffffff812b9b10 <arch_irq_stat_cpu>
+sigaltstack_size_valid,do_sigaltstack,0xffffffff81611cd2,e82937dcff,call   ffffffff813d5400 <sigaltstack_size_valid>
+set_task_blockstep,enable_step,0xffffffff8161cac4,e89770cfff,call   ffffffff81313b60 <set_task_blockstep>

@@ -40,6 +40,13 @@ def main():
  p.add_argument('--body-only',action='store_true',help='emit compiled providers without claiming native-entry eligibility or verification')
  p.add_argument('--discard-intermediates',action='store_true',help='keep final object/authority/IR and entry diagnostics after each completed preparation')
  a=p.parse_args();w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
+ providers=set()
+ if a.provider_manifest:
+  payload=a.provider_manifest.read_bytes()
+  providers={r['function']for r in json.loads(gzip.decompress(payload)if a.provider_manifest.suffix=='.gz'else payload)
+             if r.get('status')in ('emitted','compiled')}
+ (w/'functions.complete').unlink(missing_ok=True)
+ initial=w/'functions.json.tmp';initial.write_text('[]');initial.replace(w/'functions.json')
  text_tool=a.tools/'constant-text-variants'
  if not text_tool.is_file():
   # Build the common source-completion check once; callers need no per-entry
@@ -50,13 +57,6 @@ def main():
   built=subprocess.run(command,capture_output=True)
   (o/'native-text-tool.log.gz').write_bytes(gzip.compress(json.dumps(dict(argv=command,rc=built.returncode)).encode()+b'\n'+built.stdout+built.stderr))
   if built.returncode:raise RuntimeError('native text-variant compiler build failed')
- providers=set()
- if a.provider_manifest:
-  payload=a.provider_manifest.read_bytes()
-  providers={r['function']for r in json.loads(gzip.decompress(payload)if a.provider_manifest.suffix=='.gz'else payload)
-             if r.get('status')in ('emitted','compiled')}
- (w/'functions.complete').unlink(missing_ok=True)
- initial=w/'functions.json.tmp';initial.write_text('[]');initial.replace(w/'functions.json')
  rows=json.loads(gzip.decompress(a.manifest.read_bytes()));rows=[r for r in rows if r['status']=='retained'];rows=rows[:a.limit]if a.limit else rows
  source_list=a.native_set.read_text().splitlines();env=dict(os.environ,EBPFOS_TYPE_BTF=str(a.image.resolve()))
  def run(d,label,args,env=env):
