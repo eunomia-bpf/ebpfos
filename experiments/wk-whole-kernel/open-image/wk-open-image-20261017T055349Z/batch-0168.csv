@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+10760,hw_breakpoint_add,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+10761,hw_breakpoint_del,0,not_compiled,,native-boundary,,V
+10762,hw_breakpoint_start,1,admitted,0,,,
+10763,hw_breakpoint_stop,1,admitted,0,,,
+10764,bp_perf_event_destroy,0,not_compiled,,native-boundary,,V
+10765,uprobe_unregister_sync,1,admitted,0,,,
+10766,uprobe_unregister_nosync,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+10767,register_for_each_vma,1,rejected,-22,ownership: # must be referenced or trusted,26,U
+10768,put_uprobe,0,not_compiled,,"native-boundary: native inline arch_atomic_fetch_add in put_uprobe: refused frame: non-scalar, computationa",,V
+10769,uprobe_free_deferred,0,not_compiled,,"native-boundary: native inline get_current in uprobe_free_deferred: refused frame: non-scalar, computationa",,V
+10770,delayed_uprobe_remove,1,rejected,-13,memory_bounds: access beyond BTF type bounds,42,V
+10771,uprobe_free_srcu,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+10772,uprobe_free_rcu_tasks_trace,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,9,V
+10773,install_breakpoint,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+10774,filter_chain,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,37,V
+10775,is_trap_insn,0,not_compiled,,native-boundary,,V
+10776,is_swbp_insn,1,admitted,0,,,
+10777,uprobe_register,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+10778,try_get_uprobe,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),34,V
+10779,uprobe_copy_from_page,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+10780,uprobe_write_opcode,0,not_compiled,,codegen: unsupported argument ABI,,V
+10781,verify_opcode,0,not_compiled,,native-boundary,,V
+10782,uprobe_write,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+10783,update_ref_ctr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+10784,valid_ref_ctr_vma,1,admitted,0,,,
+10785,__update_ref_ctr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+10786,uprobe_apply,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,73,V
+10787,uprobe_mmap,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+10788,uprobe_munmap,1,admitted,0,,,
+10789,vma_has_uprobes,1,rejected,-13,memory_bounds: access beyond BTF type bounds,74,V
+10790,arch_uprobe_get_xol_area,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,23,V
+10791,uprobe_clear_state,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,41,V
+10792,uprobe_start_dup_mmap,1,rejected,-13,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",23,V
+10793,uprobe_end_dup_mmap,1,rejected,-13,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",24,V
+10794,uprobe_dup_mmap,1,admitted,0,,,
+10795,arch_uprobe_copy_ixol,1,rejected,-22,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,87,V
+10796,uprobe_get_swbp_addr,1,admitted,0,,,
+10797,uprobe_get_trap_addr,1,admitted,0,,,
+10798,uprobe_free_utask,1,rejected,-22,ownership: # must be referenced or trusted,19,U
+10799,free_ret_instance,0,not_compiled,,native-boundary,,V
+10800,hprobe_finalize,1,rejected,-22,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,27,V
+10801,ri_free,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,10,V
+10802,uprobe_copy_process,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+10803,alloc_utask,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+10804,hprobe_expire,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+10805,dup_xol_work,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+10806,__create_xol_area,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10807,xol_fault,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',11,V
+10808,xol_mremap,1,admitted,0,,,
+10809,ri_timer,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+10810,uprobe_get_trampoline_vaddr,1,admitted,0,,,
+10811,uprobe_deny_signal,1,rejected,-13,other: pointer store: destination is not writable,15,V
+10812,uprobe_handle_trampoline,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+10813,arch_uprobe_ignore,1,admitted,0,,,
+10814,handle_syscall_uprobe,0,not_compiled,,"native-boundary: native inline get_current in handle_syscall_uprobe: refused frame: non-scalar, computation",,V
+10815,find_active_uprobe_rcu,0,not_compiled,,codegen: only small returns supported,,V
+10816,handler_chain,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+10817,find_uprobe_rcu,1,rejected,-13,memory_bounds: access beyond BTF type bounds,46,V
+10818,put_page,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',15,V
+10819,uprobe_notify_resume,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+10820,xol_free_insn_slot,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+10821,uprobe_pre_sstep_notifier,1,admitted,0,,,
+10822,uprobe_post_sstep_notifier,1,rejected,-13,other: pointer store: destination is not writable,15,V
+10823,uprobes_init,1,admitted,0,,,
