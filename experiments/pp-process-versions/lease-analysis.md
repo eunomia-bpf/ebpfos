@@ -82,3 +82,10 @@ source association alone supplies no general table-identity or ownership/lifetim
 proof. Automatic release placement, task-entry
 routing and larger/contextful components remain open. No PP kernel, verifier,
 JIT or budget change and no whole-image compiler batch.
+
+After evidence commit `302e0edea` was pushed, all four owned build trees
+were removed with no live process references: 1,403,494,400 allocated regular-file
+bytes (1338.5 MiB), counted by unique inode rather than net filesystem
+reclamation. All 36 generated tables reproduce byte-for-byte after deletion.
+[Build retirement](lease-data/build-retirement.csv) retains the path counts;
+raw runs, borrowed inputs and foreign work remain.
