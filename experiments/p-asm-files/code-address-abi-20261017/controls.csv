@@ -1,0 +1,17 @@
+case,code_address_abi,passed
+bits,True,True
+forward,True,True
+null_code,True,True
+select_code,True,True
+code_other,True,True
+data_bits,False,True
+code_read,False,True
+code_call,False,True
+code_native,False,True
+code_save,False,True
+code_required,False,True
+code_tag,False,True
+code_qualified,False,True
+code_address,False,True
+code_bound,False,True
+idempotent,,True

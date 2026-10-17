@@ -2,6 +2,7 @@
 // Prepare BPF objects for libbpf's ordinary ELF linker.
 #include "../debug_linkage.h"
 #include "../native_import_names.h"
+#include "code_address_arguments.h"
 #include "../idioms/constant_word_division.h"
 #include "../idioms/parallel_pointer_selects.h"
 #include "../idioms/finite_effect_loops.h"
@@ -116,6 +117,7 @@ struct ElfPrepare : llvm::PassInfoMixin<ElfPrepare> {
   }
   changed |= ebpfos::lowerBinaryCallResults(module)!=0;
   changed |= ebpfos::lowerAtomicSuccessBranches(module)!=0;
+  changed |= component_link::lowerCodeAddressArguments(module)!=0;
   for (auto &function : module) {
    // BPF calls have no exception-unwind ABI. New compiler-generated C
    // helpers can lack nounwind and otherwise produce native .eh_frame even
@@ -153,6 +155,12 @@ struct AtomicSuccessBranches : llvm::PassInfoMixin<AtomicSuccessBranches> {
       ? llvm::PreservedAnalyses::none() : llvm::PreservedAnalyses::all();
  }
 };
+struct CodeAddressArguments : llvm::PassInfoMixin<CodeAddressArguments> {
+ llvm::PreservedAnalyses run(llvm::Module &module, llvm::ModuleAnalysisManager &) {
+  return component_link::lowerCodeAddressArguments(module)
+      ? llvm::PreservedAnalyses::none() : llvm::PreservedAnalyses::all();
+ }
+};
 }
 extern "C" LLVM_ATTRIBUTE_WEAK llvm::PassPluginLibraryInfo llvmGetPassPluginInfo() {
  return {LLVM_PLUGIN_API_VERSION, "component-elf-preparation", LLVM_VERSION_STRING,
@@ -161,6 +169,9 @@ extern "C" LLVM_ATTRIBUTE_WEAK llvm::PassPluginLibraryInfo llvmGetPassPluginInfo
     llvm::ArrayRef<llvm::PassBuilder::PipelineElement>) {
      if (name == "ebpfos-strong-atomic-branches") {
       passes.addPass(AtomicSuccessBranches()); return true;
+     }
+     if (name == "ebpfos-code-address-arguments") {
+      passes.addPass(CodeAddressArguments()); return true;
      }
      if (name != "ebpfos-component-elf") return false;
      passes.addPass(ElfPrepare()); return true;

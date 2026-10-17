@@ -1,0 +1,9 @@
+function,source_text_before_bytes,source_text_after_bytes,source_text_equal,source_instruction_delta,diagnostic_caller_before_bytes,diagnostic_caller_after_bytes,field_table_equal,class_cleared,source_admitted,source_executed,source_linked
+__traceiter_sched_kthread_work_execute_end,344,344,True,0,80,80,True,False,False,False,False
+__wait_on_bit,2448,2448,True,0,96,104,True,True,False,False,False
+__wait_on_bit_lock,2256,2256,True,0,96,104,True,True,False,False,False
+cpupri_find_fitness,1248,1240,False,-1,88,96,True,True,False,False,False
+out_of_line_wait_on_bit,2768,2768,True,0,104,112,True,True,False,False,False
+out_of_line_wait_on_bit_lock,2584,2584,True,0,104,112,True,True,False,False,False
+out_of_line_wait_on_bit_timeout,2816,2816,True,0,128,136,True,True,False,False,False
+task_call_func,1064,1064,False,0,72,80,True,True,False,False,False

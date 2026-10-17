@@ -7,6 +7,7 @@
 #include "trusted_field_inputs.h"
 #include "native_storage_inputs.h"
 #include "../component_link/unreachable_exits.h"
+#include "../component_link/code_address_arguments.h"
 #include "../btf_debug_types.h"
 #include "../idioms/writable_byte_arguments.h"
 #include "../idioms/buffer_size_arguments.h"
@@ -745,6 +746,9 @@ int main(int argc, char **argv) {
     for (GlobalVariable &g : m->globals()) if (g.isDeclaration()) outs() << "D\t" << g.getName() << '\n';
     return 0;
   }
+  // Choose diagnostic inputs from the actual code-address register ABI, before
+  // making a caller. A one-byte data map is not a function address or scalar.
+  component_link::lowerCodeAddressArguments(*m);
   // Native placement labels such as .init.text/.init.data are not BPF
   // program or map sections. Keep the actual bodies and initializers, but
   // place subprograms in .text and let the BPF backend place ordinary state in

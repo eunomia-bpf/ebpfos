@@ -1,0 +1,2 @@
+rule,class_roots,selected_real_definitions,class_instances_before,class_instances_after,advanced,newly_admitted,lost,scheduler_linked_in_place_delta,synthetic_globals_safe,kvm_userspace_pairs,differences,all_field_tables_equal,source_text_instruction_delta,caller_harness_instruction_delta,verifier_instruction_limit,verifier_subprogram_limit,upstream_subprogram_limit
+post-dispatch code-address register ABI,8,13,8,1,7,0,0,0,4,8192,0,True,-1,7,1000000,2048,256

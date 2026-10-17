@@ -1,0 +1,17 @@
+function,source_id,arm,rc,admitted,func_proto_failure,processed,instruction_limit,final_stop,evidence
+__traceiter_sched_kthread_work_execute_end,3645,before,-22,False,True,5,1000000,arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22,results/p-code-address-arguments-20261017/kvm-bzip2/paired/3645-before.verifier.bz2.gz
+__traceiter_sched_kthread_work_execute_end,3645,after,-22,False,True,5,1000000,arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22,results/p-code-address-arguments-20261017/kvm-bzip2/paired/3645-after.verifier.bz2.gz
+__wait_on_bit,4222,before,-22,False,True,6,1000000,arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22,results/p-code-address-arguments-20261017/kvm-bzip2/paired/4222-before.verifier.bz2.gz
+__wait_on_bit,4222,after,-13,False,False,7,1000000,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-code-address-arguments-20261017/kvm-bzip2/paired/4222-after.verifier.bz2.gz
+__wait_on_bit_lock,4225,before,-22,False,True,6,1000000,arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22,results/p-code-address-arguments-20261017/kvm-bzip2/paired/4225-before.verifier.bz2.gz
+__wait_on_bit_lock,4225,after,-13,False,False,7,1000000,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-code-address-arguments-20261017/kvm-bzip2/paired/4225-after.verifier.bz2.gz
+cpupri_find_fitness,4320,before,-22,False,True,5,1000000,arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22,results/p-code-address-arguments-20261017/kvm-bzip2/paired/4320-before.verifier.bz2.gz
+cpupri_find_fitness,4320,after,-7,False,False,157528,1000000,The sequence of 8193 jumps is too complex.,results/p-code-address-arguments-20261017/kvm-bzip2/paired/4320-after.verifier.bz2.gz
+out_of_line_wait_on_bit,4226,before,-22,False,True,7,1000000,arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22,results/p-code-address-arguments-20261017/kvm-bzip2/paired/4226-before.verifier.bz2.gz
+out_of_line_wait_on_bit,4226,after,-13,False,False,22,1000000,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-code-address-arguments-20261017/kvm-bzip2/paired/4226-after.verifier.bz2.gz
+out_of_line_wait_on_bit_lock,4224,before,-22,False,True,7,1000000,arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22,results/p-code-address-arguments-20261017/kvm-bzip2/paired/4224-before.verifier.bz2.gz
+out_of_line_wait_on_bit_lock,4224,after,-13,False,False,22,1000000,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-code-address-arguments-20261017/kvm-bzip2/paired/4224-after.verifier.bz2.gz
+out_of_line_wait_on_bit_timeout,4221,before,-22,False,True,9,1000000,arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22,results/p-code-address-arguments-20261017/kvm-bzip2/paired/4221-before.verifier.bz2.gz
+out_of_line_wait_on_bit_timeout,4221,after,-13,False,False,25,1000000,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-code-address-arguments-20261017/kvm-bzip2/paired/4221-after.verifier.bz2.gz
+task_call_func,3816,before,-22,False,True,5,1000000,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22,results/p-code-address-arguments-20261017/kvm-bzip2/paired/3816-before.verifier.bz2.gz
+task_call_func,3816,after,-22,False,False,6,1000000,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/p-code-address-arguments-20261017/kvm-bzip2/paired/3816-after.verifier.bz2.gz

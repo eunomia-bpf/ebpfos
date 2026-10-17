@@ -33,3 +33,5 @@ Inspect BTF kinds and references from the actual fixture compiler. Pair correct 
 ## Related lessons
 
 [Observed code-value arguments](observed-code-value-argument-abi.md), [unused pointer checks](unused-pointer-prototype-checks.md), [LLVM annotation operands](llvm-debug-annotation-operand-shape.md), [pointer-tag versions](btf-pointer-tag-versions.md).
+
+The [2026-10-17 code-address control/CSVs](../../experiments/p-asm-files/code-address-abi-20261017/analysis.md) repeats the callback-typedef trap: Clang18 silently omits the attempted `btf_type_tag`, so its expected exclusion failed. The retained failing control is not qualifier coverage. The replacement control explicitly supplies qualified pointer metadata to both the source signature and formal, then verifies refusal. An unrelated `arg:nonnull` contract is checked in actual emitted BTF. This establishes transport/exclusion behavior, not front-end recovery of the missing tag.
