@@ -123,3 +123,13 @@ triples and final ELF/bzImage remain canonical in `artifacts/` and
 `execution-image/`; unchanged earlier triples keep their preceding canonical
 paths. Manifests and native IR/aggregates remain retained. Raw and owned build
 scratch retire after evidence and CSV push.
+
+After `064a81b88` and its extracts were pushed, RT removed the owned
+CPU-arrivals build leaf and published guest/code/preparation output:
+24 paths, 13784 regular files, 1526943744 unique allocated file bytes.
+These deep raw citations now name retired output; the committed tables retain
+observations. All 1076 current artifact/image references remain hash-identical;
+all 6 own/dependency archives pass CRC checks and the three native IR/aggregate
+streams pass gzip checks. Canonical manifests, images, function triples and
+source/input archives remain, with two reusable RT build roots.
+[Retirement inventory](cpu-arrivals-data/retirement.csv).
