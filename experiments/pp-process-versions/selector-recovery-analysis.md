@@ -131,3 +131,13 @@ Factory-only functional runs disable both callback timing loops and unrelated
 historical suites. New timing samples:zero. Raw guest/build outputs are eligible
 for retirement only after this analysis and its small CSVs are pushed; the source
 archive and reused replay bundle remain.
+
+After `77e19be58` and its28 CSVs were pushed, RT removed only the owned
+pp-recovery scratch leaf and before/after raw guest trees: 3 paths,
+8724 regular files, 951357440 unique allocated file bytes.
+No live process referenced those paths. The raw citations above now name retired
+output; committed extracts retain the observations. All1076 latest358 artifact/image
+references, its manifest, the PP replay bundle and source-input archive stayed
+hash-identical. The source archive passes CRC and the replay bundle passes gzip
+integrity checks; both remain. Two reusable RT build roots remain.
+[Removal inventory](selector-recovery-data/retirement.csv).
