@@ -934,3 +934,84 @@ completed scratch retires after this evidence is pushed;two reusable RT
 roots remain below3GiB.
 
 After `ac52ee492` was pushed, [retirement](image-intake-data/batch-19/retirement.csv) removed 38,499 completed files / 236,224,512 allocated bytes across 10 owned preparation,raw,dump and build paths. Raw directory citations above are now historical. All 7,005 canonical 2,334-cohort-plus-one-scoped-repair object/authority/final-IR references, both manifests, both execution-image pairs, exact source/executable/refusal/rollback replays and shared-mm archives remain hash-identical. [Readback checks](image-intake-data/batch-19/retirement-checks.csv). All retained ZIP archives passed full CRC before retirement; no live reader referenced a removed path and no foreign path was removed. Two reusable RT roots remain below3GiB.
+
+### Batch20:bounded BPF arrivals
+
+**Whole image linked in place:2,336 together (+2),75 modules,
+kernel/sched268;canonical BusyBox144/1,012.** The next bounded cut of12
+fresh complete offers emits `bpf_map_put_with_uref` and `bpf_user_rnd_u32`.
+2 arrivals link at the next switch point;the prior2,334 remain active.
+The ten actual preparation refusals remain:two absent trace sites,one emitted
+native-contract argument and seven source/logical/register ABI failures. These
+are original failures,not missing verifier receipts or skipped offers. This is
+not a whole-image compiler/admission batch.
+[Functions](image-intake-data/batch-20/functions.csv),
+[preparation](image-intake-data/batch-20/preparation.csv),
+[actual offers](image-intake-data/batch-20/offer-receipts.csv).
+
+Separate native,normal-switch and forced-rollback KVM boots complete their
+exports. Both switched arms restore2,336 through20
+journals with zero errors;168,692 entry-byte checks match.
+Complete BusyBox bodies match separately booted native:normal
+325 (full cohort2),
+forced328 (full cohort0),
+native2. The forced tail is
+180 bytes and workload_ok=
+False;it earns no complete-workload credit.
+Binding restoration does not undo published effects;PoC5 is measured separately.
+[Arms](image-intake-data/batch-20/arms.csv),
+[journal parts](image-intake-data/batch-20/journals-parts.csv),
+[byte checks](image-intake-data/batch-20/entry-byte-parts.csv),
+[workload](image-intake-data/batch-20/workload.csv).
+
+The existing automatic removable sampler records375,687 instrumented
+body/callee spans across15 functions. Normal per-function/version
+median deltas span0..+470ns;the upper row is `cputime_adjust`
+version1,8192 compiled/453
+native samples,median910.0/440ns,
+p995030ns,max157113ns. These are unpaired,
+state-dependent instrumented spans,not isolated binding cost or causal speed
+comparisons. No targeted timing study runs;all new arrivals remain individually
+unsampled,with unknown hit counts and per-call cost. Empty rows,attachment
+exclusions and recursion misses remain visible.
+[Costs](image-intake-data/batch-20/sampled-costs.csv),
+[attachments](image-intake-data/batch-20/sampled-attachments.csv),
+[exclusions](image-intake-data/batch-20/sampled-exclusions.csv),
+[misses](image-intake-data/batch-20/sampled-misses.csv).
+
+521 common scalar-input observations match across1
+function(s),zero mismatches. Other2,335 individual source/effect
+differentials remain unknown;aggregate workload equality is not their proof.
+Static inspection retains2 new roots,679 instruction rows and
+7 aligned native caller edges. These dumps are not complete transitive
+closure or an execution trace.
+[Differentials](image-intake-data/batch-20/sampled-differentials.csv),
+[instructions](image-intake-data/batch-20/instructions.csv),
+[counts](image-intake-data/batch-20/code-counts.csv),
+[callers](image-intake-data/batch-20/native-callers.csv).
+
+Exact frozen sources,authority,final triples,executables and controller/rollback
+receipts pass full archive CRC readback. Canonical triples remain outside
+prunable build leaves. The three guests use4 vCPUs/2GiB,TSC readback and the
+actual retained runtime358 image,identified separately from the later gitlink.
+LLVM18.1.3 and existing L1 extensions/inherited2,048-subprogram and1,000,000
+processed-instruction limits remain. No kernel,verifier,JIT,budget,KOperation or
+ordinary-call selector change;no upstream-stock whole-kernel claim.
+[Archives](image-intake-data/batch-20/input-archives.csv),
+[receipts](image-intake-data/batch-20/retained-receipts.csv),
+[execution identities](image-intake-data/batch-20/images.csv).
+
+Per-process PoC5 `0440b5070` independently adds the generic cold effect/result
+handoff. Separate native/compiled KVM boots preserve exact AuvBC in32 protected
+alias-graph cancellations;32 deliberately unsafe absent-result replays duplicate
+BC. The source inverse consumes persistent receipts through EINVAL/ERANGE/EBADF,
+with native owner and supplied lifetime/alias obligations. All33 prior regression
+tables pass;four BPF sections exact,no new timing. Stateful scheduler algorithms,
+worker/IRQ propagation and general compatibility inference remain open.
+[Effect/result evidence](../pp-process-versions/effect-commit-analysis.md).
+
+Cleanup `bb5359a96` removed3,700 completed PP files/417,132,544 allocated bytes
+after the effect step pushed;38 CSVs reproduce and7,005 prior canonical reference
+records stay hash-identical. Batch20 scratch retires after this evidence pushes;
+two reusable RT roots remain below3GiB each.
+Raw:`results/rt-image-intake-20261017-01/batch-20/{native,compiled,failure}/`.

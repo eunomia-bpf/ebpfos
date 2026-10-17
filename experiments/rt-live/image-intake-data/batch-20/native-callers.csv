@@ -1,0 +1,8 @@
+function,caller,address,bytes,instruction
+bpf_map_put_with_uref,bpf_map_release,0xffffffff81446443,e848010000,call   ffffffff81446590 <bpf_map_put_with_uref>
+bpf_map_put_with_uref,bpf_iter_attach_map,0xffffffff81452918,e8733cffff,call   ffffffff81446590 <bpf_map_put_with_uref>
+bpf_map_put_with_uref,bpf_iter_detach_map,0xffffffff81452a17,e9743bffff,jmp    ffffffff81446590 <bpf_map_put_with_uref>
+bpf_map_put_with_uref,bpf_iter_fini_hash_map,0xffffffff81454690,e8fb1effff,call   ffffffff81446590 <bpf_map_put_with_uref>
+bpf_map_put_with_uref,bpf_iter_fini_array_map,0xffffffff81456670,e81bfffeff,call   ffffffff81446590 <bpf_map_put_with_uref>
+bpf_map_put_with_uref,map_create,0xffffffff815dd732,e8598ee6ff,call   ffffffff81446590 <bpf_map_put_with_uref>
+bpf_map_put_with_uref,bpf_map_get_fd_by_id,0xffffffff815df05d,e82e75e6ff,call   ffffffff81446590 <bpf_map_put_with_uref>

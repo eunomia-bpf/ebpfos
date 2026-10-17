@@ -1,0 +1,9 @@
+function,bpf_register,x86_register,raw_mentions,ordinary_instruction_mentions,descriptor_mentions,JIT_register_mentions,JIT_save_restore_only,descriptor_only_save
+bpf_map_put_with_uref,6,rbx,6,6,0,8,False,False
+bpf_map_put_with_uref,7,r13,0,0,0,0,False,False
+bpf_map_put_with_uref,8,r14,0,0,0,0,False,False
+bpf_map_put_with_uref,9,r15,0,0,0,0,False,False
+bpf_user_rnd_u32,6,rbx,0,0,0,4,False,False
+bpf_user_rnd_u32,7,r13,2,2,0,4,False,False
+bpf_user_rnd_u32,8,r14,0,0,0,0,False,False
+bpf_user_rnd_u32,9,r15,0,0,0,0,False,False
