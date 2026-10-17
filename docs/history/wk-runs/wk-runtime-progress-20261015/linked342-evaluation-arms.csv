@@ -1,0 +1,3 @@
+arm,functions,checks,workload_jobs,entry_checks,counter_attachments,observer_skips,image_sha256
+native-counted,339,437,32,0,339,91,9fee8d4a292ca8470fcab2b457ee99ba1284dcf529291308cddbedd06c4e8b8d
+compiled-counted,339,1146,32,678,678,122,9fee8d4a292ca8470fcab2b457ee99ba1284dcf529291308cddbedd06c4e8b8d

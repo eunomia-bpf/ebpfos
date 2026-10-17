@@ -1,0 +1,13 @@
+arm,function,copy,attempt,log_level,log_capacity,log_bytes,load_rc,program_fd,retry
+compiled,pcpu_next_fit_region,first,0,2,16777216,136307,0,1913,0
+compiled,pcpu_next_fit_region,second,0,2,16777216,136307,0,1919,0
+compiled,name_to_int,first,0,2,16777216,53607,0,1904,0
+compiled,name_to_int,second,0,2,16777216,53607,0,1907,0
+compiled,pcpu_next_md_free_region,first,0,2,16777216,87461,0,1924,0
+compiled,pcpu_next_md_free_region,second,0,2,16777216,87461,0,1929,0
+failure,pcpu_next_fit_region,first,0,2,16777216,136307,0,1913,0
+failure,pcpu_next_fit_region,second,0,2,16777216,136307,0,1919,0
+failure,name_to_int,first,0,2,16777216,53607,0,1904,0
+failure,name_to_int,second,0,2,16777216,53607,0,1907,0
+failure,pcpu_next_md_free_region,first,0,2,16777216,87461,0,1924,0
+failure,pcpu_next_md_free_region,second,0,2,16777216,87461,0,1929,0

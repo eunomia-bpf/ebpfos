@@ -21,3 +21,8 @@ The report retained the counter gap and made no D_L=0 claim. [Design Measurement
 ## Notice it early
 
 Compare the instrumented methods with every reachable operation, including close and deferred cleanup. Provoke each named probe once, then distinguish probe sensitivity, a measured zero and an unmeasured window. [Whole tmpfs record](https://github.com/eunomia-bpf/ebpfos/blob/f85cc0c8/components/clean/tmpfs-file/README.md), [E3 probe sensitivity](https://github.com/eunomia-bpf/ebpfos/blob/70074400/experiments/e3-replace/STATUS.md).
+
+
+## Whole installed set still needs explicit phase denominators,October17
+
+The [342-link/339-evaluated WK readback](../history/wk-runs/wk-runtime-progress-20261015/linked342-readback.md) checks the exact retained manifest and borrowed actual image before joining EV observations. Fixed workload windows record147 entries/115 canonical BusyBox members;all phases record153/121. The three later RT arrivals have no observation credit. A host-reader assertion initially guessed the all-phase BusyBox count from the fixed-window count;another expected a compiled E9 even for restored native version0 bytes. Both stopped before publication and were corrected using the real phase/version fields,with failed readers retained. Version0 restoration matches original bytes;only compiled version1/2 records require a transfer to the dumped export. Removable observer losses total213 and make recorded call multiplicities lower bounds,not evidence of skipped source work. Keep installed names,evaluated subset,phase window and positive observations distinct even when image and all retained artifact records match.
