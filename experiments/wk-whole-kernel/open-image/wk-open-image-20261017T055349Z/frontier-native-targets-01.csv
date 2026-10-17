@@ -1,6 +1,7 @@
 callee,measured_roots_refused,owner
 irqentry_enter,16,P
 irqentry_exit,16,P
+delta_to_ns_safe,13,P
 _dev_printk,12,P
 on_each_cpu_cond_mask,12,P
 nvidia_force_enable_hpet,11,P
@@ -23,6 +24,7 @@ die,6,P
 double_rq_lock,6,P
 intel_get_event_constraints,6,P
 perf_aux_output_end,6,P
+register_syscore,6,P
 update_curr_dl,6,P
 __flush_tlb_all,5,P
 avg_vruntime,5,P
@@ -36,7 +38,6 @@ memunmap,5,P
 nbcon_context_release,5,P
 nbcon_context_try_acquire,5,P
 pm_qos_update_target,5,P
-register_syscore,5,P
 task_work_cancel_match,5,P
 try_to_take_rt_mutex,5,P
 vruntime_eligible,5,P
@@ -326,6 +327,7 @@ sg_free_table,2,P
 show_signal,2,P
 simple_strtol,2,P
 speculation_ctrl_update_tif,2,P
+stop_machine_cpuslocked,2,P
 swiotlb_init_remap,2,P
 swiotlb_map,2,P
 task_blocks_on_rt_mutex,2,P
@@ -441,6 +443,7 @@ __sys_setresgid,1,P
 __sys_setresuid,1,P
 __sys_setreuid,1,P
 __sys_setuid,1,P
+__timekeeping_inject_offset,1,P
 __up,1,P
 __update_load_avg_cfs_rq,1,P
 __wait_on_bit_lock,1,P
@@ -462,6 +465,7 @@ acpi_reserve_initial_tables,1,P
 add_range_with_merge,1,P
 add_rtc_cmos,1,P
 add_sysfs_param,1,P
+adjust_historical_crosststamp,1,P
 adjust_range_page_size_mask,1,P
 adl_hw_config,1,P
 alloc_taint_buf,1,P
@@ -500,6 +504,7 @@ c_start,1,P
 cache_ap_offline,1,P
 cache_ap_online,1,P
 cache_ap_register,1,P
+calc_global_load,1,P
 calc_global_load_tick,1,P
 call_rcu_hurry,1,P
 call_rcu_tasks_generic_timer,1,P
@@ -511,6 +516,7 @@ cap_ptrace_traceme,1,P
 cap_settime,1,P
 cap_validate_magic,1,P
 cblist_init_generic,1,P
+change_clocksource,1,P
 check_all_holdout_tasks,1,P
 check_flush_dependency,1,P
 check_system_tsc_reliable,1,P
@@ -782,6 +788,7 @@ ksys_setsid,1,P
 ksysfs_init,1,P
 kthread,1,P
 kthreads_online_cpu,1,P
+ktime_get_raw_ts64,1,P
 kvrealloc_node_align_noprof,1,P
 l1d_flush_force_sigbus,1,P
 lapic_next_deadline,1,P
@@ -825,6 +832,7 @@ nr_context_switches,1,P
 ns_tree_from_type,1,P
 ns_tree_node_add,1,P
 nsproxy_ns_active_put,1,P
+ntp_clear,1,P
 oops_enter,1,P
 pagefault_out_of_memory,1,P
 pagerange_is_ram_callback,1,P
@@ -938,6 +946,7 @@ save_microcode_in_initrd,1,P
 save_microcode_patch,1,P
 save_mr,1,P
 sbf_init,1,P
+scale64_check_overflow,1,P
 scan_containers,1,P
 scan_microcode,1,P
 sched_clock_init_late,1,P
@@ -990,7 +999,6 @@ stack_trace_consume_entry_nosched,1,P
 start_kernel,1,P
 start_poll_synchronize_rcu_expedited,1,P
 start_sync_check_timer,1,P
-stop_machine_cpuslocked,1,P
 stop_machine_from_inactive_cpu,1,P
 stpcpy,1,P
 strict_work_handler,1,P
@@ -1014,6 +1022,8 @@ text_poke_memset,1,P
 thread_stack_free_rcu,1,P
 tick_nohz_user_enter_prepare,1,P
 tick_nohz_user_enter_prepare.6673,1,P
+timekeeping_resume,1,P
+timekeeping_suspend,1,P
 tnt_get_event_constraints,1,P
 topology_get_logical_id,1,P
 trace_initcall_finish_cb,1,P

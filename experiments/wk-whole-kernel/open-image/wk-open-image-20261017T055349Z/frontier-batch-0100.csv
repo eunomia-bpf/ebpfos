@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+6406,pvclock_gtod_register_notifier,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+6407,ktime_real_to_base_clock,1,admitted,0,,,,
+6408,ktime_mono_to_any,1,admitted,0,,,,
+6409,ktime_get_with_offset,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6410,delta_to_ns_safe,1,admitted,0,,,,
+6411,ktime_get_ts64,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6412,ktime_get_tai_fast_ns,1,admitted,0,,,,
+6413,ktime_get_mono_fast_ns,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6414,dummy_clock_read,1,admitted,0,,,,
+6415,ktime_get_snapshot,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6416,ktime_get_seconds,1,admitted,0,,,,
+6417,ktime_get_resolution_ns,1,admitted,0,,,,
+6418,ktime_get_real_ts64,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6419,ktime_get_real_seconds,1,admitted,0,,,,
+6420,ktime_get_real_fast_ns,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6421,ktime_get_raw_ts64,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6422,ktime_get_raw_fast_ns,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6423,ktime_get_raw,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6424,ktime_get_coarse_with_offset,1,admitted,0,,,,
+6425,ktime_get_coarse_ts64,1,rejected,-22,ownership: # must be referenced or trusted,34,34,U
+6426,ktime_get_coarse_real_ts64,1,admitted,0,,,,
+6427,ktime_get_clock_ts64,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6428,ktime_get_boot_fast_ns,1,admitted,0,,,,
+6429,ktime_get,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6430,getboottime64,1,admitted,0,,,,
+6431,get_device_system_crosststamp,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6432,adjust_historical_crosststamp,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6433,scale64_check_overflow,1,admitted,0,,,,
+6434,do_settimeofday64,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6435,timekeeping_forward_now,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,0,V
+6436,tk_set_wall_to_mono,1,not_checked,-22,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,,6,V
+6437,timekeeping_update_from_shadow,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6438,__initstub__kmod_timekeeping__393_2245_timekeeping_init_ops6,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6439,timekeeping_syscore_suspend,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6440,timekeeping_syscore_resume,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6441,timekeeping_resume,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6442,tk_xtime_add,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,2,V
+6443,timekeeping_suspend,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6444,timekeeper_lock_irqsave,1,rejected,-22,ownership: # must be referenced or trusted,5,5,U
+6445,timekeeper_unlock_irqrestore,1,rejected,-22,ownership: # must be referenced or trusted,10,10,U
+6446,ktime_expiry_to_cycles,1,admitted,0,,,,
+6447,__ktime_get_real_seconds,1,admitted,0,,,,
+6448,timekeeping_warp_clock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6449,__timekeeping_inject_offset,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6450,timekeeping_notify,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6451,change_clocksource,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6452,tk_setup_internals,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,2,V
+6453,timekeeping_valid_for_hres,1,admitted,0,,,,
+6454,timekeeping_max_deferment,1,admitted,0,,,,
+6455,read_persistent_wall_and_boot_offset,1,rejected,-22,ownership: # must be referenced or trusted,18,18,U
+6456,timekeeping_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6457,update_wall_time,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6458,__timekeeping_advance,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6459,ktime_get_coarse_real_ts64_mg,1,admitted,0,,,,
+6460,ktime_get_real_ts64_mg,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6461,do_timer,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6462,ktime_get_update_offsets_now,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6463,do_adjtimex,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6464,ktime_get_ntp_seconds,1,admitted,0,,,,
+6465,ntp_tick_adj_setup,1,rejected,-22,other: kernel function kstrtoll args## pointer type INT long long is not supported,12,12,V
+6466,ntp_clear,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",13,13,V
+6467,ntp_tick_length,1,admitted,0,,,,
+6468,ntp_get_next_leap,1,admitted,0,,,,
+6469,second_overflow,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
