@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+6855,free_hash_entry,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,3,V
+6856,register_ftrace_function,1,rejected,-13,memory_bounds: access beyond BTF type bounds,49,49,V
+6857,register_ftrace_function_nolock,1,admitted,0,,,,
+6858,ftrace_startup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+6859,__register_ftrace_function,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6860,ftrace_startup_enable,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,14,14,V
+6861,ftrace_pid_func,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',18,18,V
+6862,ftrace_update_trampoline,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",34,34,V
+6863,register_ftrace_direct,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6864,ftrace_find_rec_direct,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",30,30,V
+6865,alloc_ftrace_hash,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U
+6866,add_ftrace_hash_entry_direct,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6867,call_direct_funcs,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",19,19,V
+6868,register_ftrace_direct_cb,1,rejected,-22,ownership: # must be referenced or trusted,9,9,U
+6869,__add_hash_entry,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,3,V
+6870,modify_ftrace_direct_nolock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6871,__modify_ftrace_direct,1,rejected,-13,other: pointer store: stored value is untrusted or expired,38,38,V
+6872,modify_ftrace_direct,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6873,ftrace_set_notrace,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6874,ftrace_set_regex,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6875,ftrace_set_hash,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+6876,cache_mod,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6877,free_ftrace_mod,1,rejected,-13,other: pointer store: destination is not writable,11,11,V
+6878,alloc_and_copy_ftrace_hash,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+6879,match_records,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+6880,ftrace_location,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6881,ftrace_hash_move_and_update_ops,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6882,ftrace_hash_move_and_update_subops,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6883,__ftrace_hash_move_and_update_ops,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6884,__ftrace_hash_move,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6885,ftrace_hash_rec_update_modify,1,rejected,-22,ownership: # must be referenced or trusted,34,34,U
+6886,ftrace_run_modify_code,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,4,V
+6887,__free_ftrace_hash_rcu,1,rejected,-22,ownership: # must be referenced or trusted,9,9,U
+6888,rebuild_hashes,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6889,ftrace_update_ops,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6890,ops_equal,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,146,146,U
+6891,add_first_hash,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6892,add_next_hash,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6893,remove_hash,1,rejected,-13,memory_bounds: access beyond BTF type bounds,48,48,V
+6894,ftrace_location_range,1,rejected,-22,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,38,38,V
+6895,enter_record,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6896,ftrace_match_record,0,not_compiled,,codegen: BPF stack limit exceeded,,,U
+6897,ftrace_match,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6898,arch_ftrace_match_adjust,1,admitted,0,,,,
+6899,ftrace_set_global_notrace,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6900,ftrace_set_global_filter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6901,ftrace_set_filter_ips,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6902,ftrace_set_filter_ip,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6903,ftrace_set_filter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6904,ftrace_ops_set_global_filter,1,admitted,0,,,,
+6905,__initstub__kmod_libftrace__831_9438_ftrace_sysctl_init7,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,9,V
+6906,ftrace_enable_sysctl,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6907,__initstub__kmod_libftrace__723_5248_ftrace_mod_cmd_init1,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6908,register_ftrace_command,1,rejected,-13,memory_bounds: access beyond BTF type bounds,36,36,V
+6909,ftrace_mod_callback,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6910,__initstub__kmod_libftrace__709_4397_ftrace_check_for_weak_functions4,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6911,ftrace_check_for_weak_functions,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6912,ftrace_check_work_func,0,not_compiled,,codegen: BPF stack limit exceeded,,,U
+6913,__initstub__kmod_libftrace__707_4396_ftrace_check_sync7s,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+6914,ftrace_pids_enabled,1,admitted,0,,,,
+6915,ftrace_sync_ipi,1,admitted,0,,,,
+6916,ftrace_ops_trampoline,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),73,73,V
+6917,is_ftrace_trampoline,1,admitted,0,,,,
+6918,ftrace_text_reserved,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
