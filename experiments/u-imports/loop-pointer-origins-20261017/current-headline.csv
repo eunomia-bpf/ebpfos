@@ -1,0 +1,8 @@
+function,attribution,scheduler,BusyBox,evidence_sources
+add_wait_queue,this U rule,True,True,U-loop-pointer-origins-20261017
+add_wait_queue_priority,this U rule,True,False,U-loop-pointer-origins-20261017
+bpf_cpumask_weight,other concurrent delivery,False,False,RT-batch-28
+irq_calc_affinity_vectors,other concurrent delivery,False,False,RT-batch-28
+mm_compute_batch,other concurrent delivery,False,False,RT-batch-28
+prepare_to_wait,this U rule,True,False,U-loop-pointer-origins-20261017
+prepare_to_wait_event,this U rule,True,True,U-loop-pointer-origins-20261017
