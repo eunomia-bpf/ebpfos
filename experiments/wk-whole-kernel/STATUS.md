@@ -19,6 +19,7 @@ Target **kernel/sched:** last complete **813 compiled /323 own-body admitted /81
 |---|---:|---|
 | Native pointee must be scalar/scalar-only struct | 77 | P/V |
 | Must be referenced or trusted | 31 | U/V |
+| BTF pointer has a variable offset | 23 | U/V |
 | Invalid scalar memory access | 22 | U/V |
 | Map write forbidden | 18 | U/V |
 | Pointer-store destination not writable | 16 | U/V |
@@ -26,7 +27,7 @@ Target **kernel/sched:** last complete **813 compiled /323 own-body admitted /81
 | Inline assembly | 0 | P |
 | Unimplemented opcode | 0 | U |
 
-[Every stop/PC/subprogram/owner](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-234507-linked255/verifier-stops.md). Pointee77 splits8 logic/69 instrumentation; trust31 is logic. Extent67 means4 named/63 unchecked; entry42 is linking. The [complete cause-first frontier](scheduler-frontier.md) retains dependency6, assembly0, opcode0. Uncompiled `wake_q_add` blocks530/558 overlapping source closures(U/V). Six new links remove2 old map-write stops and4 ABI obligations; no duplicate source-admission credit.
+[Every stop/PC/subprogram/owner](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-234507-linked255-cause-only/verifier-stops.md). Pointee77 splits8 logic/69 instrumentation; trust31 is logic. Variable-offset23 merges9 record-name keys;verdicts/PCs unchanged. Extent67 means4 named/63 unchecked; entry42 is linking. The [complete cause-first frontier](scheduler-frontier.md) retains dependency6, assembly0, opcode0. Uncompiled `wake_q_add` blocks530/558 overlapping source closures(U/V). Six new links remove2 old map-write stops and4 ABI obligations; no duplicate source-admission credit.
 
 Active BusyBox `20261017T030348Z`: compiler6790/aeda; compilation/admission/closure pending. [Setup](../../docs/history/wk-runs/wk-busybox-open-scope-20261017T030348Z.md). Serial queue: aa83/8518 with committed compiler changes; [plan/CSV](../../docs/history/wk-runs/wk-busybox-030348-8518-queue.md). Last complete **929 compiled /188 own /18 closed of1,012 (1.78%)**, delta **+1/+1/0**,0 admission losses. First stops: **1 newly admitted;6 advanced(3 typed-write/2 entry-trust/1 stack);4 phase regressions**;9 cause/3 PC changes unordered. Four caller-contract refusals mask older body stops. 16 reuses/911 fresh graphs; all927 receipts audited. Console/semaphore/storage blockers each reach964 overlapping paths;80% needs792 more closed. The new VMA own admission refuses native-entry argument0 on its then-current352 image(P/U/V),0 new links. [Flags/stops/blockers/closure](../../docs/history/wk-runs/wk-busybox-open-scope-20261016T235158Z-result/joined-readback.md).
 

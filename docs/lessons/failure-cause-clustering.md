@@ -371,3 +371,6 @@ The [42-entry secondary-obligation readback/CSVs](../history/wk-runs/wk-sched-li
 
 
 The [four logic pointee advances/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/pointee-transport-readback.md) move36→35,34→33,34→33 and55→54 while passing the matched native seq_file contract and reaching format-map write refusal. Direction follows actual controlled call/contract evidence,not a larger PC. All four roots still reject;76 remaining class modules are byte-identical. Keep those scoped advances separate from new admissions,closure/link gains and a not-yet-completed whole-census rerun.
+
+
+The [558-root typed-offset projection/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-234507-linked255-cause-only/analysis.md) foundone check_ptr_to_btf_access predicate split23 named rejects across9 BTF/generated-storage type names,andits negative-access predicate split15 functions across6 names. Normalize onlythe type token forthose exactmessages;keep type/idiom asbreakdown andpreserve distinct variable-offset/negative-access mechanisms. All38 labels changebutno verdict,PC,provider orowner changes;21 host report controls pass. The normalized23-member class isthird-largest,not9 small independent work items ornew admissions.

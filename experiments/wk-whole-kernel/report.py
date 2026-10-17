@@ -143,6 +143,11 @@ def complete_functions(rows, graph):
 
 
 def normalize_cause_label(value):
+    # check_ptr_to_btf_access prints the pointee name at these two shared
+    # checks. Record names (including generated storage IDs) are examples,
+    # not different variable-offset or negative-access failure mechanisms.
+    value = re.sub(r'\bptr_\S+(?= invalid (?:variable offset|negative access):)',
+                   'ptr_<type>', value)
     # Provider names identify examples, not different linker mechanisms.
     return re.sub(r'^(component_link: component unit (?:source type|ABI) mismatch): .*',
                   r'\1: <symbol>', value)

@@ -1,0 +1,16 @@
+normalized_cause,pointee_type,functions,named_rejected,unchecked,own_admitted_runtime_obligation,examples
+other: # is ptr_<type> invalid negative access: off=-#,callback_head,1,1,0,0,destroy_sched_domains_rcu
+other: # is ptr_<type> invalid negative access: off=-#,hrtimer,2,2,0,0,"dl_task_timer, inactive_task_timer"
+other: # is ptr_<type> invalid negative access: off=-#,list_head,4,3,0,1,"balance_rt, dequeue_pushable_task, pull_rt_task, swake_up_locked"
+other: # is ptr_<type> invalid negative access: off=-#,sched_dl_entity,5,5,0,0,"dequeue_dl_entity, enqueue_dl_entity, replenish_dl_entity, start_dl_timer, task_contending"
+other: # is ptr_<type> invalid negative access: off=-#,sched_entity,1,1,0,0,requeue_delayed_entity
+other: # is ptr_<type> invalid negative access: off=-#,wait_queue_entry,2,2,0,0,"var_wake_function, wake_bit_function"
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",__btf_global_storage_1651,1,1,0,0,dirty_sched_domain_sysctl
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",__btf_global_storage_7554,6,6,0,0,"__accumulate_pelt_segments, __update_load_avg_blocked_se, __update_load_avg_cfs_rq, __update_load_avg_se, update_dl_rq_load_avg, update_rt_rq_load_avg"
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",cpudl_item,1,1,0,0,cpudl_heapify
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",cpufreq_policy,1,1,0,0,sugov_should_update_freq
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",cpumask,3,3,0,0,"sched_cpu_activate, sched_cpu_deactivate, select_task_rq_fair"
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",cpupri,1,1,0,0,cpupri_set
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",housekeeping,4,4,0,0,"housekeeping_affine, housekeeping_any_cpu, housekeeping_cpumask, housekeeping_test_cpu"
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",root_domain,5,5,0,0,"enqueue_pushable_dl_task, enqueue_pushable_task, rq_attach_root, set_rq_offline, set_rq_online"
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",task_struct,1,1,0,0,__resched_curr

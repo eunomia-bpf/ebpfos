@@ -28,6 +28,31 @@ class SavedReportClock(unittest.TestCase):
 
 
 class LinkedCompilerCauses(unittest.TestCase):
+    def test_btf_pointee_names_do_not_split_the_same_offset_check(self):
+        rows = [dict(compiled=True, verification='verifier_failure',
+                     verifier_class='other',
+                     verifier_message=f'R2 is ptr_{name} invalid variable offset: off=16, var_off=(0x0; 0xff)')
+                for name in ['root_domain', 'cpumask', '__btf_global_storage_7554']]
+        before = copy.deepcopy(rows)
+        keys = {cause(row) for row in rows}
+        self.assertEqual(keys, {'other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)'})
+        self.assertEqual(rows, before)
+        self.assertEqual(report.normalize_cause_label(next(iter(keys))), next(iter(keys)))
+
+    def test_negative_btf_access_keeps_a_different_cause_and_non_btf_types(self):
+        keys = {cause(dict(compiled=True, verification='verifier_failure',
+                          verifier_class='other',
+                          verifier_message=f'R1 is ptr_{name} invalid negative access: off=-16'))
+                for name in ['list_head', 'sched_dl_entity']}
+        self.assertEqual(keys, {'other: # is ptr_<type> invalid negative access: off=-#'})
+        self.assertNotEqual(next(iter(keys)), cause(dict(compiled=True,
+            verification='verifier_failure', verifier_class='other',
+            verifier_message='R1 is ptr_list_head invalid variable offset: off=16, var_off=(0; 255)')))
+        for text in ['other: R1 is map_value invalid negative access: off=-16',
+                     "pointer_provenance: R1 invalid mem access 'scalar'",
+                     'other: pointer store: destination is not writable']:
+            self.assertEqual(report.normalize_cause_label(text), text)
+
     def test_native_frame_setup_and_kernel_storage_have_their_actual_owners(self):
         self.assertEqual(owner('native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR', []), 'WK')
         self.assertEqual(owner('native-reconcile: LLVM ERROR: native inline template target differs from source module', []), 'SC')
