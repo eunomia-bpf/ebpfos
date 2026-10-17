@@ -4,6 +4,7 @@
 // This does not import a function: the later NativeSet pass still checks the
 // matching image FUNC_PROTO, contracts and outgoing calls before importing it.
 #include "declarations.h"
+#include "source_scope_calls.h"
 #include "llvm/IR/Attributes.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -21,6 +22,7 @@ struct NativeSourceBoundaries : PassInfoMixin<NativeSourceBoundaries> {
     if (!path)
       return PreservedAnalyses::all();
     auto list = ebpfos::native_set::read(path);
+    unsigned scopes = ebpfos::native_set::lowerStockSourceScopes(module);
     unsigned retained = 0;
     SmallPtrSet<GlobalValue *, 16> used;
     SmallVector<GlobalValue *, 16> existing;
@@ -43,7 +45,7 @@ struct NativeSourceBoundaries : PassInfoMixin<NativeSourceBoundaries> {
       }
       retained += changed;
     }
-    if (!retained)
+    if (!retained && !scopes)
       return PreservedAnalyses::all();
     errs() << "ebpfos-native-source: retained " << retained
            << " original definitions\n";

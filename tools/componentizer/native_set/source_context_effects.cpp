@@ -72,6 +72,33 @@ class Consumer:public ASTConsumer,public RecursiveASTVisitor<Consumer> {
     if(auto *label=f->getAttr<AsmLabelAttr>())return label->getLabel().str();
     return f->getNameAsString();
   }
+  std::string digest(SourceLocation location) {
+    auto &sm=compiler.getSourceManager();auto file=sm.getFileID(sm.getExpansionLoc(location));
+    auto &value=fileHashes[file.getHashValue()];
+    if(value.empty()) {
+      llvm::MD5 hash;hash.update(sm.getBufferData(file));llvm::MD5::MD5Result result;hash.final(result);
+      llvm::SmallString<32> text;llvm::MD5::stringifyResult(result,text);value=text.str().str();
+    }
+    return value;
+  }
+  // The stock wrapper and source primitive have identical C interfaces.
+  // Initially support the complete void/no-argument scope family only;
+  // casts, arguments, additional statements and external callees defer.
+  llvm::json::Value forwardingScope(FunctionDecl *wrapper) {
+    auto *body=dyn_cast<CompoundStmt>(wrapper->getBody());
+    if(!wrapper->getReturnType()->isVoidType() || wrapper->getNumParams() ||
+        wrapper->isVariadic() || !body || body->size()!=1)return nullptr;
+    auto *call=dyn_cast<CallExpr>(*body->body_begin());
+    auto *callee=call ? call->getDirectCallee():nullptr;
+    if(!callee || callee->getCanonicalDecl()==wrapper->getCanonicalDecl() ||
+        callee->getStorageClass()!=SC_Static || !callee->hasBody() ||
+        !callee->isInlineSpecified() || callee->isVariadic() ||
+        callee->getNumParams() || call->getNumArgs() ||
+        !compiler.getASTContext().hasSameType(wrapper->getType(),callee->getType()))return nullptr;
+    auto &sm=compiler.getSourceManager();auto where=sm.getExpansionLoc(callee->getLocation());
+    return llvm::json::Object{{"function",symbol(callee)},{"file",sm.getFilename(where).str()},
+      {"line",sm.getSpellingLineNumber(where)},{"source_md5",digest(where)}};
+  }
 public:
   Consumer(std::shared_ptr<State> s,CompilerInstance &c):state(std::move(s)),compiler(c){}
   bool VisitCallExpr(CallExpr *call) {
@@ -107,14 +134,9 @@ public:
     }
     for(auto *tag:f->specific_attrs<BTFDeclTagAttr>())annotations.push_back(tag->getBTFDeclTag().str());
     auto location=sm.getExpansionLoc(f->getLocation());
-    auto file=sm.getFileID(location);auto &digest=fileHashes[file.getHashValue()];
-    if(digest.empty()) {
-      llvm::MD5 hash;hash.update(sm.getBufferData(file));llvm::MD5::MD5Result result;hash.final(result);
-      llvm::SmallString<32> text;llvm::MD5::stringifyResult(result,text);digest=text.str().str();
-    }
     functions.push_back(llvm::json::Object{{"function",symbol(f)},{"source_name",f->getNameAsString()},
         {"file",sm.getFilename(location).str()},{"line",sm.getSpellingLineNumber(location)},
-        {"source_md5",digest},
+        {"source_md5",digest(location)},{"forwarding_scope",forwardingScope(f)},
         {"calls",std::move(edges)},{"effects",std::move(effects)},{"annotations",std::move(annotations)}});
     return true;
   }

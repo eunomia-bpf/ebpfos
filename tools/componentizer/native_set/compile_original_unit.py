@@ -37,6 +37,9 @@ def main():
                    "EBPFOS_NATIVE_SET": str(image / "native-list/linux/ebpfos_native_set.def"),
                    "EBPFOS_TYPE_BTF": str(image / "vmlinux"),
                    "EBPFOS_NATIVE_INLINE_IR": str(image / "kernel/ebpfos/native_inline.o")}
+    scopes = image / "stock-source-scopes.json"
+    if scopes.is_file():
+        environment["EBPFOS_STOCK_SOURCE_SCOPES"] = str(scopes)
     commands = []
 
     def run(label, argv):

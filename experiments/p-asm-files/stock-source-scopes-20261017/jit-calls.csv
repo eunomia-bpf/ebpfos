@@ -1,0 +1,15 @@
+mode,instruction_address,bytes,instruction,target,function
+0,ffffffffa0000144,e8 97 8e 20 e1,direct call,0xffffffff81208fe0,bpf_rcu_read_lock
+0,ffffffffa000014c,e8 af 41 32 e1,direct call,0xffffffff81324300,find_task_by_vpid
+0,ffffffffa000015e,e8 9d 8e 20 e1,direct call,0xffffffff81209000,bpf_rcu_read_unlock
+1,ffffffffa00001f2,e8 e9 8d 20 e1,direct call,0xffffffff81208fe0,bpf_rcu_read_lock
+1,ffffffffa00001fa,e8 01 41 32 e1,direct call,0xffffffff81324300,find_task_by_vpid
+1,ffffffffa0000204,e8 f7 8d 20 e1,direct call,0xffffffff81209000,bpf_rcu_read_unlock
+1,ffffffffa0000210,e8 db 92 20 e1,direct call,0xffffffff812094f0,bpf_task_acquire
+1,ffffffffa0000218,e8 e3 8d 20 e1,direct call,0xffffffff81209000,bpf_rcu_read_unlock
+1,ffffffffa000022e,e8 6d 1a 22 e1,direct call,0xffffffff81221ca0,put_task_struct_rcu_user
+2,ffffffffa00000ba,e8 21 8f 20 e1,direct call,0xffffffff81208fe0,bpf_rcu_read_lock
+2,ffffffffa00000bf,e8 1c 8f 20 e1,direct call,0xffffffff81208fe0,bpf_rcu_read_lock
+2,ffffffffa00000c7,e8 34 42 32 e1,direct call,0xffffffff81324300,find_task_by_vpid
+2,ffffffffa00000cf,e8 2c 8f 20 e1,direct call,0xffffffff81209000,bpf_rcu_read_unlock
+2,ffffffffa00000e2,e8 19 8f 20 e1,direct call,0xffffffff81209000,bpf_rcu_read_unlock

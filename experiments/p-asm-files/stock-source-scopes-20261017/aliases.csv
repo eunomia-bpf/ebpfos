@@ -1,0 +1,3 @@
+source_function,source_line,source_md5,stock_function,stock_btf_id,stock_flags
+rcu_read_lock,833,c084d8bf9e4b8dbd980b39360ba32023,bpf_rcu_read_lock,51308,0
+rcu_read_unlock,864,c084d8bf9e4b8dbd980b39360ba32023,bpf_rcu_read_unlock,51309,0

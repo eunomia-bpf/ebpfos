@@ -3,6 +3,7 @@
 // body and the image's complete logical prototype. A pointee type alone does
 // not identify the reference-count domain.
 #include "declarations.h"
+#include "stock_kfuncs.h"
 #include "../btf_image.h"
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -18,34 +19,6 @@ using namespace llvm;
 using namespace llvm::object;
 namespace {
 constexpr unsigned Release = 1u << 1;
-std::map<unsigned,unsigned> stockFlags(ObjectFile &object)
-{
- std::map<unsigned,unsigned> result;
- for (auto symbol : object.symbols()) {
-  auto name = symbol.getName();
-  if (!name) {consumeError(name.takeError());continue;}
-  if (!name->starts_with("__BTF_ID__set8__")) continue;
-  auto address = symbol.getAddress();auto section = symbol.getSection();
-  if (!address || !section || *section == object.section_end())
-   report_fatal_error("invalid kfunc set symbol");
-  auto bytes = (**section).getContents();auto sectionName = (**section).getName();
-  if (!bytes || !sectionName || *sectionName != ".BTF_ids" ||
-      *address < (**section).getAddress()) report_fatal_error("invalid kfunc set storage");
-  uint64_t offset = *address - (**section).getAddress();
-  uint64_t size = ELFSymbolRef(symbol).getSize();
-  if (offset > bytes->size() || size < 8 || size > bytes->size() - offset)
-   report_fatal_error("truncated kfunc set");
-  const auto *p = reinterpret_cast<const uint8_t *>(bytes->data() + offset);
-  unsigned count = support::endian::read32le(p);
-  // BTF_SET8_KFUNCS distinguishes actual kfunc contracts from other sets.
-  if (support::endian::read32le(p + 4) != 1) continue;
-  if (count > (size - 8) / 8) report_fatal_error("truncated kfunc pairs");
-  for (unsigned i = 0; i < count; ++i)
-   result[support::endian::read32le(p + 8 + i * 8)] |=
-    support::endian::read32le(p + 12 + i * 8);
- }
- return result;
-}
 Function *forwardedRelease(Function &function)
 {
  if (function.isDeclaration() || function.isVarArg() || function.isInterposable() ||
@@ -91,7 +64,7 @@ int main(int argc,char **argv)
  if (!file) {logAllUnhandledErrors(file.takeError(),errs());return 3;}
  auto &object = *file->getBinary();
  if (!object.isELF() || !object.isLittleEndian() || object.getBytesInAddress() != 8) return 3;
- auto flags = stockFlags(object);auto registry = ebpfos::native_set::read(argv[3],false);
+ auto flags = ebpfos::native_set::registeredKfuncFlags(object);auto registry = ebpfos::native_set::read(argv[3],false);
  auto input = MemoryBuffer::getFile(argv[4]);if (!input) return 3;
  auto parsed = json::parse((*input)->getBuffer());auto *report = parsed ? parsed->getAsObject() : nullptr;
  auto *existing = report ? report->getArray("required_contexts") : nullptr;if (!existing) return 3;

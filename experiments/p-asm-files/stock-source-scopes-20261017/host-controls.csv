@@ -1,0 +1,49 @@
+suite,control,passed,controls
+host,only exact scope source shapes qualify,1,1
+host,two generic stock aliases without opcode/name cases,1,1
+host,unregistered alternative is not a target,1,1
+host,existing native choice remains authoritative,1,1
+host,ambiguous stock wrappers defer,1,1
+host,native wrapper source mismatch defers,1,1
+host,nested source scopes remain explicit stock calls,1,1
+host,ordinary stock kfunc declarations carry their source prototype,1,1
+host,no native preparation selection changes no calls,1,1
+host,same prototype with a different source definition is not rebound,1,1
+host,address-taken primitive retains its source identity,1,1
+host,defined stock symbol cannot turn a wrapper into recursion,1,1
+host,lowering repeats exactly,1,1
+reference-host,only exact forwarding release inherits,1,1
+reference-host,equal pointer types do not merge reference domains,1,1
+reference-host,stock_extra refuses,1,1
+reference-host,stock_shifted refuses,1,1
+reference-host,stock_tagged refuses,1,1
+reference-host,stock_reserved refuses,1,1
+reference-host,stock_effects refuses,1,1
+reference-host,stock_wrongtype refuses,1,1
+reference-host,stock_unregistered refuses,1,1
+reference-host,only release and inherited sleepability bits change,1,1
+reference-host,native release is an ownership requirement,1,1
+reference-host,repeat preserves registry and complete requirements,1,1
+reference-host,repeat changes no image byte,1,1
+context-host,compiled-out inline fault marker survives,1,1
+context-host,compiled-out sleep marker survives,1,1
+context-host,conditional diagnostic is not unconditional sleepability,1,1
+context-host,exact RCU warning predicate survives configuration,1,1
+context-host,conditional RCU predicate stays unresolved,1,1
+context-host,inferred,1,1
+context-host,source call chain propagates duty,1,1
+context-host,source RCU duty propagates without granting pointer kinds,1,1
+context-host,locally satisfied RCU obligations do not become entry duties,1,1
+context-host,effect selection retains other classes without applying candidates,1,1
+context-host,unknown effect selection emits no partial registry,1,1
+context-host,pointee tags remain C string literals,1,1
+context-host,locking assertion remains an unmodeled obligation,1,1
+context-host,repeat,1,1
+context-host,registry repeat is exact,1,1
+context-host,wrong source,1,1
+context-host,only stock sleepability and RCU-protection bits change,1,1
+context-host,RCU pointer-kind acceptance is never added,1,1
+context-host,relinked old metadata retains every previously required context,1,1
+context-host,flag repeat changes nothing,1,1
+context-host,unresolved contract writes no partial flags,1,1
+source-retention,"O2/Os,LTO,constant-call ABI,absent selection,untouched body,idempotence",1,16

@@ -103,7 +103,11 @@ def main():
                         help="Complete native IR for the unchanged machine object; infer exact stock release forwarding contracts")
     parser.add_argument("--native-context-contracts", type=Path,
                         help="Generated positive source effects; add stock sleepability checks to registration metadata")
+    parser.add_argument("--stock-source-effects", type=Path, action="append", default=[],
+                        help="Source-effect inventory for exact stock scope wrappers; generate checked source aliases (repeatable)")
     args = parser.parse_args()
+    if args.stock_source_effects and not (args.native_reference_ir or args.native_body_ir):
+        parser.error("stock-source-effects requires the complete native-reference-ir or native-body-ir")
     if args.storage_btf and not args.btf_source:
         parser.error("storage-btf requires retained btf-source")
     if args.storage_source and not args.typed_globals:
@@ -380,6 +384,16 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
             "-l:libbpf.so.1", "-lelf", "-lz", "-o", context_tool])
         run("native-context-flags", [context_tool, output / "vmlinux.unstripped",
             context_source, output / "native-context-flags.json"])
+    if args.stock_source_effects:
+        scope_tool = output / "native-resolver/stock-scope-aliases"
+        scope_flags = shlex.split(subprocess.check_output(
+            ["llvm-config-18", "--cxxflags", "--ldflags", "--system-libs", "--libs", "core", "irreader", "object"], text=True))
+        run("stock-scope-tool", ["clang++-18", *scope_flags, "-O1", "-std=c++17",
+            "-I" + str(btf_include), Path(__file__).resolve().with_name("stock_scope_aliases.cpp"),
+            "-l:libbpf.so.1", "-lelf", "-lz", "-o", scope_tool])
+        run("stock-source-scopes", [scope_tool, reference_ir, output / "vmlinux.unstripped",
+            args.native_set, output / "stock-source-scopes.json", output / "stock-source-scopes-report.json",
+            *args.stock_source_effects])
     # Kallsyms grows .rodata after the pahole input was linked. Rebind only
     # allocation coordinates against this final ELF; preserve nominal IDs and
     # the allocated .BTF span before compression or symbol stripping.

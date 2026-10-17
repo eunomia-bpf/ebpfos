@@ -96,3 +96,6 @@ The [October17 source-context contracts/CSVs](../../experiments/p-asm-files/nati
 
 
 The [October17 native reference generator/diagnostics](../../experiments/p-asm-files/native-reference-contracts-20261017/analysis.md) repeats borrowed-name storage after factoring requirement insertion into a helper taking StringRef. The local target name expires before serialization,corrupting both the host inventory and the automatic image report. The metadata writer refuses the malformed report before a usable image is produced. Store name.str() in the retained JSON value;13 host controls and the final KVM receipts use the owned-name build. The actual malformed bytes remain in compressed raw evidence.
+
+
+The [October17 source-scope generator/CSVs](../../experiments/p-asm-files/stock-source-scopes-20261017/analysis.md) repeats explicit ownership for arrays:an lvalue json::Array does not construct the json::Value used by a retained output Object. Construct a temporary json::Array copy for the first output,then move the original into the report. The initial tool build fails before execution;the repaired generator emits two identical real alias inventories through both direct and integrated image paths. Raw build-scope-tools and build-scope-tools-final logs retain the failure and correction.

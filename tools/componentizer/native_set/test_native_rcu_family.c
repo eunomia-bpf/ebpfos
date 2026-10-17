@@ -6,6 +6,7 @@
 #include <bpf/libbpf.h>
 #include <linux/btf.h>
 #include <errno.h>
+#include <fcntl.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -14,6 +15,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 static struct bpf_insn instructions[64];static unsigned count;
+static const char *source_object;
 static void emit(unsigned code,unsigned dst,unsigned src,int off,int imm)
 {instructions[count++]=(struct bpf_insn){.code=code,.dst_reg=dst,.src_reg=src,.off=off,.imm=imm};}
 static int load(unsigned function,unsigned lock,unsigned unlock,unsigned acquire,unsigned release,unsigned pid_offset,unsigned mode,const char *directory)
@@ -66,13 +68,31 @@ static int load(unsigned function,unsigned lock,unsigned unlock,unsigned acquire
  char *log=calloc(1,131072);if(!log)exit(2);
  LIBBPF_OPTS(bpf_prog_load_opts,options,.prog_flags=BPF_F_SLEEPABLE|BPF_F_EBPFOS_COMPONENT,
      .log_buf=log,.log_size=131072,.log_level=1);
- int fd=bpf_prog_load(BPF_PROG_TYPE_SYSCALL,"native_rcu","GPL",instructions,count,&options);int error=errno;
+ int fd;
+ if(source_object) {
+  LIBBPF_OPTS(bpf_object_open_opts,open,.kernel_log_buf=log,.kernel_log_size=131072,.kernel_log_level=1);
+  struct bpf_object *object=bpf_object__open_file(source_object,&open);
+  if(libbpf_get_error(object))fd=-1;
+  else {
+   char selected[32];snprintf(selected,sizeof(selected),"scope_case_%u",mode);
+   struct bpf_program *program,*chosen=NULL;
+   bpf_object__for_each_program(program,object) {
+    int wanted=!strcmp(bpf_program__name(program),selected);
+    bpf_program__set_autoload(program,wanted);
+    if(wanted) {chosen=program;bpf_program__set_flags(program,BPF_F_SLEEPABLE|BPF_F_EBPFOS_COMPONENT);}
+   }
+   fd=chosen && !bpf_object__load(object) ? fcntl(bpf_program__fd(chosen),F_DUPFD_CLOEXEC,0):-1;
+   int saved=errno;bpf_object__close(object);errno=saved;
+  }
+ } else fd=bpf_prog_load(BPF_PROG_TYPE_SYSCALL,"native_rcu","GPL",instructions,count,&options);
+ int error=errno;
  char path[512];snprintf(path,sizeof(path),"%s/rcu-%u.verifier",directory,mode);
  FILE *out=fopen(path,"w");if(!out)exit(2);fprintf(out,"fd=%d errno=%d\n%s",fd,error,log);fclose(out);free(log);return fd;
 }
 int main(int argc,char **argv)
 {
- if(argc!=3 && argc!=4)return 2;int after=!strcmp(argv[2],"after"),native_release=argc==4;
+ if(argc<3 || argc>5)return 2;int after=!strcmp(argv[2],"after"),native_release=argc>=4;
+ if(argc==5)source_object=argv[4];
  struct btf *types=btf__load_vmlinux_btf();if(libbpf_get_error(types))return 2;
  int function=btf__find_by_name_kind(types,"find_task_by_vpid",BTF_KIND_FUNC);
  int lock=btf__find_by_name_kind(types,"bpf_rcu_read_lock",BTF_KIND_FUNC);

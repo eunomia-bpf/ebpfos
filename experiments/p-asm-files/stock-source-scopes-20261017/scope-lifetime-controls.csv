@@ -1,0 +1,11 @@
+context,expected_admission,admitted,load_only,executed,verifier_stop
+outside_rcu,0,0,1,0,kernel func find_task_by_vpid requires RCU critical section protection
+inside_rcu,1,1,0,1,
+acquire_after_unlock,0,0,1,0,R1 must be a rcu pointer
+reference_after_unlock,1,1,0,1,
+nested_outer_rcu,1,1,0,1,
+relock_expired_pointer,0,0,1,0,R1 must be a rcu pointer
+release_borrow,0,0,1,0,R1 must be referenced or trusted
+release_twice,0,0,1,0,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar"
+release_interior,0,0,1,0,R1 must have zero offset when passed to release func or trusted arg to kfunc
+leaked_reference,0,0,1,0,BPF_EXIT instruction in main prog would lead to reference leak
