@@ -28,6 +28,17 @@ class HintTriage(unittest.TestCase):
   row=dict(function='root',id=1,own_body_verdict='not_checked',verifier_message='nonterminal prototype warning',verifier_instruction=None,load_verifier_message="arg#0 reference type('UNKNOWN ') size cannot be determined: -22",load_verifier_class='btf_prototype',load_verifier_instruction=2)
   got=triage.record(row,0,triage.ROOT/'results/fixture')
   self.assertEqual(got['group'],'not hint-able');self.assertEqual(got['load_instruction'],2);self.assertIsNone(got['own_instruction']);self.assertEqual(got['only_this_group_proven'],'unmeasured')
+ def test_actual_frame_argument_needs_its_last_write_at_the_failing_call(self):
+  message='arg#1 pointer type STRUCT affinity_context must point to scalar, or struct with scalar'
+  before="\nValidating original() func#1...\n11: (bf) r2 = r10 ; R2=fp0 R10=fp0\n12: (07) r2 += -24 ; R2=fp-24\n"
+  tail='13: (85) call __set_cpus_allowed_ptr#34719\n'+message+'\n'
+  proof=triage.stack_argument(message,before+tail)
+  self.assertEqual((proof['producer_register'],proof['producer_state'],proof['producer_instruction']),('R2','fp-24',12))
+  for log in [before.replace('Validating original() func#1...','topological listing'),before+'12: (bf) r2 = r7\n'+tail,before+'12: (85) call other#2\n'+tail,before+tail.replace(message,'another diagnostic'),before.replace('R2=fp-24','R2=untrusted_ptr_affinity_context()')+tail]:
+   with self.subTest(log=log):self.assertIsNone(triage.stack_argument(message,log))
+  row=dict(id=1,function='original',own_body_verdict='rejected',verifier_message=message,verifier_class='btf_prototype',verifier_instruction=13)
+  actual=triage.record(row,0,triage.ROOT/'results/fixture',producer=proof)
+  self.assertEqual((actual['group'],actual['lane'],actual['own_instruction']),('not hint-able','P',13))
  def test_complete_partition_excludes_own_admitted_but_retains_failed_full_load(self):
   with tempfile.TemporaryDirectory()as folder,patch.object(triage,'ROOT',Path(folder)):
    root=Path(folder);raw=root/'results/fixture';arm=raw/'batches/0000';arm.mkdir(parents=True)

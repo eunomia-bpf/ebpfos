@@ -2,7 +2,8 @@
 """Classify saved open-census stops; never assert facts or issue verifier loads."""
 from pathlib import Path
 from collections import Counter,defaultdict
-import argparse,csv,gzip,io,json,re,subprocess,sys,time,traceback
+import argparse,csv,gzip,io,json,re,subprocess,sys,time,traceback,tarfile
+from functools import lru_cache
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from report import cause,owner
@@ -103,16 +104,47 @@ def normalized(message,category):
   label+=' [pointee '+(match[1]if match else'unknown')+']'
  return label
 
-def record(row,batch,raw,full_load=False):
+def stack_argument(message,log):
+ """Require the actual failing call and its last argument write, not a listing."""
+ match=re.fullmatch(r'arg#(\d+) pointer type STRUCT .* must point to scalar, or struct with scalar',message)
+ if not match or message not in log:return None
+ prefix=log[:log.rfind(message)];start=prefix.rfind('\nValidating ')
+ if start<0:return None
+ instructions=list(re.finditer(r'^\s*(\d+): \(([0-9a-f]{2})\) (.*)$',prefix[start:],re.M))
+ if not instructions or not instructions[-1][3].startswith('call '):return None
+ register='R'+str(int(match[1])+1);writes=[]
+ for i,line in enumerate(instructions[:-1]):
+  if re.match(r'[rw]'+register[1:]+r'\b',line[3]):writes.append((i,line))
+ if not writes:return None
+ index,last=writes[-1]
+ state=re.search(r'\b'+register+r'=(fp(?:0)?(?:[+-]\d+)?)\b',last[3].partition(';')[2])
+ if not state or any(line[3].startswith('call ')for line in instructions[index+1:-1]):return None
+ return dict(producer_register=register,producer_state=state[1],producer_instruction=int(last[1]),producer_native_call=instructions[-1][3].partition(';')[0].strip())
+
+@lru_cache(maxsize=512)
+def producer_logs(arm,ids):
+ wanted={str(n)+'.verifier':n for n in ids};found={}
+ for path in sorted((arm/'kvm').glob('*.tar.gz')):
+  with tarfile.open(path)as archive:
+   for member in archive:
+    name=Path(member.name).name
+    if name in wanted and member.isfile():
+     found[wanted[name]]=(archive.extractfile(member).read().decode(errors='replace'),str(path.relative_to(ROOT))+'::'+member.name)
+ return found
+
+def record(row,batch,raw,full_load=False,producer=None):
  own=row.get('own_body_verdict','not_checked');is_own=own=='rejected'and not full_load
  message=(row.get('verifier_message')if is_own else row.get('load_verifier_message'))or row.get('verifier_message')or''
  category=(row.get('verifier_class')if is_own else row.get('load_verifier_class'))or classify(message)
  choice=decision(message,category)
+ if producer:
+  choice=dict(group='not hint-able',lane='P',fact='',reason='Saved native call receives an actual frame pointer to a pointer-bearing record; requires checked local-record transport/ABI, not a field/type fact')
  return dict(id=row['id'],function=row['function'],batch=batch,**choice,cause=normalized(message,category),own_body_verdict=own,
   own_instruction=row.get('verifier_instruction'),load_instruction=row.get('load_verifier_instruction'),stop_subprogram=row.get('failed_subprogram')or'',
   rc=row.get('rc'),loader_stage=row.get('stage')or'',verifier_attempted=row.get('stock_verifier_attempted',False),
   saved_stop=message,source_record=str((raw/'batches'/f'{batch:04d}'/'per-function.jsonl.gz').relative_to(ROOT)),
-  only_this_group_proven='unmeasured',later_stops_censored=True)
+  only_this_group_proven='unmeasured',later_stops_censored=True,
+  **{k:(producer or{}).get(k,'')for k in ['producer_register','producer_state','producer_instruction','producer_native_call','producer_source']})
 
 def history(current):
  """Supplement only with saved paired changes; never merge their causal cohorts."""
@@ -133,12 +165,20 @@ def history(current):
 
 def render(raw,out=OUT):
  raw=Path(raw).resolve()
- publication=read(raw/'stream-publication.json.gz');last=publication['batch'];allrows=[];functions=[];load_only=[]
+ publication=read(raw/'stream-publication.json.gz');last=publication['batch'];allrows=[];functions=[];load_only=[];triaged=[]
  for i in range(last+1):
   arm=raw/'batches'/f'{i:04d}';audit=read(arm/'audit.json.gz');assert audit['own_body_evidence_matches']
-  for line in gzip.open(arm/'per-function.jsonl.gz','rt'):
-   r=json.loads(line);allrows.append(r)
-   if r['compiled']and r.get('own_body_verdict')!='admitted':functions.append(record(r,i,raw))
+  batch_rows=[json.loads(line)for line in gzip.open(arm/'per-function.jsonl.gz','rt')]
+  candidates={r['id']:record(r,i,raw)for r in batch_rows if r['compiled']and r.get('own_body_verdict')!='admitted'}
+  candidates={n:r for n,r in candidates.items()if r['group']=='unknown'and'[pointee STRUCT]'in r['cause']}
+  logs=producer_logs(arm,tuple(sorted(candidates)))if candidates else{}
+  for r in batch_rows:
+   allrows.append(r);producer=None
+   if r['id']in candidates:
+    log,source=logs.get(r['id'],('',''));producer=stack_argument(candidates[r['id']]['saved_stop'],log)
+    if producer:producer['producer_source']=source
+    triaged.append(dict(function=r['function'],id=r['id'],batch=i,before_group='unknown',after_group='not hint-able'if producer else'unknown',saved_stop=candidates[r['id']]['saved_stop'],**{k:(producer or{}).get(k,'')for k in ['producer_register','producer_state','producer_instruction','producer_native_call']},source=source))
+   if r['compiled']and r.get('own_body_verdict')!='admitted':functions.append(record(r,i,raw,producer=producer))
    elif r['compiled']and r.get('own_body_verdict')=='admitted'and r.get('rc')!=0:load_only.append(record(r,i,raw,True))
  counts=publication['counts'];assert len(allrows)==counts['completed']and len({r['function']for r in allrows})==len(allrows)
  assert sum(bool(r['compiled'])for r in allrows)==counts['compiled']
@@ -161,6 +201,7 @@ def render(raw,out=OUT):
  out.mkdir(parents=True,exist_ok=True);table_parts(out,'functions',functions)
  if load_only:table_parts(out,'own-admitted-load-refused',load_only)
  write(out/'groups.csv',summary);write(out/'causes.csv',ranked);write(out/'top10-causes.csv',[r for r in ranked if r['rank']<=10])
+ if triaged:write(out/'producer-triage.csv',triaged)
  write(out/'lanes.csv',[dict(group=g,lane=lane,functions=n)for(g,lane),n in sorted(Counter((r['group'],r['lane'])for r in functions).items())])
  if sequences:table_parts(out,'historical-stop-chains',sequences)
  transitions=defaultdict(list)
@@ -181,6 +222,7 @@ Through published batch **{last}**: **{counts['completed']:,}/20,965 completed;{
 '''
  for r in summary:text+=f"| {r['group']} | {r['primary_stop_functions']:,} | {r['observed_only_this_group']:,} | {r['observed_other_group_in_history']:,} | {r['lanes']} |\n"
  text+='''\n*“Only observed” is a statement about saved evidence,not proof that this is the function's sole remaining blocker. All functions stop at a first failing obligation;unvisited instructions and unexamined bodies remain censored. Proven exclusive-blocker counts are **unmeasured for all three groups**,not zero. Historical checks use separate compiler/image/entry recipes;they identify observed masking and mixed obligations,not a causal change in the current program. The longitudinal supplement is limited to committed`experiments/proto/archive/typed-memory/*/changed-bodies.csv`tables;it is not an exhaustive search of all past experiments. Every current unverified census function is classified regardless of historical coverage. [Group counts](groups.csv),[lane totals](lanes.csv),[historical changed-stop chains](historical-stop-chains-01.csv),[counted transitions](masking-summary.csv). This selected historical population cannot supply an unbiased success-rate multiplier. [Semantic normalization readback](semantic-normalization-readback.csv) checks the same4676 batch221 originals:316 labels and0 owners change after removing incidental symbol/type-driven lock categories,with0 group or verdict changes. [Every correction](semantic-normalization.csv);the earlier source/tables remain compressed.\n'''
+ text+=f"\n[Actual native-argument producer triage](producer-triage.csv) inspects the saved verbose call states for{len(triaged)} STRUCT-pointee stops. {sum(bool(r.get('producer_state'))for r in triaged)} receive a proved actual frame pointer at the failing native call and move unknown→not hint-able(P):local pointer-bearing record transport needs ABI/code shape work. This changes0 compilation,verdict,PC or link flags;unresolved producers remain unknown. Topological listings and earlier argument states alone supply no such evidence. [Same-batch readback](producer-triage-readback.csv) and [changed classifications](producer-triage-changes.csv) retain the initial99 corrections through batch225;five host methods refuse stale argument states,intervening calls and listings without actual validation. Earlier tables/reader remain compressed.\n"
  for g in GROUPS:
   text+=f'\n## {g}: top ten normalized stops\n\n| Cause | Functions | Owner | Own rejected /not checked |\n|---|---:|---|---|\n'
   for r in ranked:
