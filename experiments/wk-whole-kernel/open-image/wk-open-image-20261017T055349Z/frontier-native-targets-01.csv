@@ -228,6 +228,7 @@ ftrace_trace_probe_callback,4,P
 futex_private_hash_get,4,P
 intel_pmu_disable_bts,4,P
 is_swbp_insn,4,P
+logfc,4,P
 mark_ptr_not_null_reg,4,P
 mark_reg_invalid,4,P
 nbcon_kthreads_wake,4,P
@@ -277,6 +278,7 @@ __early_ioremap,3,P
 __fd_array_map_delete_elem,3,P
 __ftrace_hash_move,3,P
 __graph_entry,3,P
+__iterate_supers,3,P
 __kernel_physical_mapping_init,3,P
 __nbcon_atomic_flush_pending_con,3,P
 __pcpu_freelist_push,3,P
@@ -385,7 +387,6 @@ invalidate_inode_pages2_range,3,P
 ksize,3,P
 kstrndup,3,P
 kvrealloc_node_align_noprof,3,P
-logfc,3,P
 longest_prefix_match,3,P
 lookup_nulls_elem_raw,3,P
 mark_wakeup_next_waiter,3,P
@@ -442,6 +443,7 @@ sysfs_add_file_to_group,3,P
 sysfs_emit_at,3,P
 task_clock_event_update,3,P
 task_storage_lookup,3,P
+thaw_super_locked,3,P
 tick_handle_periodic,3,P
 timerqueue_del,3,P
 toggle_bp_slot,3,P
@@ -544,6 +546,7 @@ __task_file_seq_show,2,P
 __task_seq_show,2,P
 __task_vma_seq_show,2,P
 __trace_array_puts,2,P
+__unregister_chrdev_region,2,P
 __update_reg32_bounds,2,P
 __update_reg_bounds,2,P
 __vm_insert_mixed,2,P
@@ -561,6 +564,7 @@ alloc_empty_file_noaccount,2,P
 alloc_frame_masks,2,P
 alloc_htab_elem,2,P
 alloc_perf_context,2,P
+alloc_super,2,P
 allocate_cmdlines_buffer,2,P
 allow_direct_reclaim,2,P
 amd_fill_cpuid4_info,2,P
@@ -687,6 +691,8 @@ dequeue_rt_stack,2,P
 desc_make_final,2,P
 desc_read_finalized_seq,2,P
 destroy_if_dynptr_stack_slot,2,P
+destroy_super_work,2,P
+destroy_unused_super,2,P
 determine_cpu_tsc_frequencies,2,P
 dev_set_name,2,P
 devm_memremap_release,2,P
@@ -809,6 +815,7 @@ get_next_freq,2,P
 get_total_entries_cpu,2,P
 get_trace_buf,2,P
 glc_get_event_constraints,2,P
+grab_super,2,P
 graph_entry,2,P
 handle_bad_irq,2,P
 handle_edge_irq,2,P
@@ -990,6 +997,7 @@ set_fs_root,2,P
 set_tracer_flag,2,P
 sg_alloc_table,2,P
 sg_free_table,2,P
+sget_fc,2,P
 show_signal,2,P
 shrink_folio_list,2,P
 shrink_node,2,P
@@ -1262,6 +1270,7 @@ __put_task_struct,1,P
 __rb_free_aux,1,P
 __rb_map_vma,1,P
 __reg_deduce_bounds,1,P
+__register_chrdev_region,1,P
 __release_child_resources,1,P
 __rt_mutex_start_proxy_lock,1,P
 __setparam_dl,1,P
@@ -1591,6 +1600,8 @@ cap_ptrace_traceme,1,P
 cap_settime,1,P
 cap_validate_magic,1,P
 cblist_init_generic,1,P
+cdev_add,1,P
+cdev_purge,1,P
 change_clocksource,1,P
 check_all_holdout_tasks,1,P
 check_and_init_map_value,1,P
@@ -1732,6 +1743,7 @@ dmam_pool_match,1,P
 do_bpf_send_signal,1,P
 do_check,1,P
 do_check_common,1,P
+do_emergency_remount,1,P
 do_ftruncate,1,P
 do_futex,1,P
 do_getname_kernel,1,P
@@ -1747,6 +1759,7 @@ do_sigbus,1,P
 do_sync_core,1,P
 do_sync_mmap_readahead,1,P
 do_syslog,1,P
+do_thaw_all,1,P
 do_user_addr_fault,1,P
 dontunmap_complete,1,P
 down_trylock,1,P
@@ -1846,6 +1859,8 @@ filemap_get_read_batch,1,P
 filemap_range_has_page,1,P
 filemap_range_has_writeback,1,P
 filemap_read,1,P
+filesystems_freeze_callback,1,P
+filesystems_thaw_callback,1,P
 filter_parse_regex,1,P
 finalize_log,1,P
 find_active_uprobe_rcu,1,P
@@ -1902,6 +1917,7 @@ free_probe_data,1,P
 free_resource,1,P
 free_unmap_vmap_area,1,P
 free_vm_stack_cache,1,P
+freeze_super,1,P
 ftrace_check_for_weak_functions,1,P
 ftrace_destroy_filter_files,1,P
 ftrace_graph_enable_direct,1,P
@@ -1938,6 +1954,7 @@ futex_wake_op,1,P
 fwspec_to_domain,1,P
 generic_file_direct_write,1,P
 generic_file_mmap_prepare,1,P
+generic_parse_monolithic,1,P
 get_boottime_timespec,1,P
 get_cpu_address_sizes,1,P
 get_data,1,P
@@ -2511,6 +2528,7 @@ send_sigtrap,1,P
 seq_buf_hex_dump,1,P
 seq_buf_path,1,P
 seq_buf_to_user,1,P
+set_anon_super_fc,1,P
 set_callee_state,1,P
 set_cpu_online,1,P
 set_cyc2ns_scale,1,P
@@ -2584,6 +2602,9 @@ strncpy_from_bpfptr,1,P
 subsys_virtual_register,1,P
 sugov_kthread_stop,1,P
 sugov_update_single_freq,1,P
+super_s_dev_set,1,P
+super_s_dev_test,1,P
+super_setup_bdi_name,1,P
 sw_perf_event_destroy,1,P
 swevent_hlist_get,1,P
 swiotlb_adjust_nareas,1,P
@@ -2607,8 +2628,9 @@ task_work_func_match,1,P
 tasklet_action,1,P
 tasklet_hi_action,1,P
 tell_cpu_to_push,1,P
+test_keyed_super,1,P
+test_single_super,1,P
 text_poke_memset,1,P
-thaw_super_locked,1,P
 thread_stack_free_rcu,1,P
 tick_broadcast_init_sysfs,1,P
 tick_broadcast_update_freq,1,P
