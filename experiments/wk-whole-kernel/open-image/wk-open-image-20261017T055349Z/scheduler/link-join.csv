@@ -194,7 +194,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4313,select_task_rq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,False,False
 4314,set_task_cpu,1,admitted,0,,,,,True,True
 4315,ttwu_do_activate,1,admitted,0,,,,,True,True
-4316,activate_task,1,rejected,-22,ownership: # must be referenced or trusted,28,28,U,False,False
+4316,activate_task,1,rejected,-22,ownership: # must be referenced or trusted,28,28,U,True,False
 4317,__do_trace_sched_migrate_task,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,V,False,False
 4318,select_fallback_rq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P,False,False
 4319,set_cpus_allowed_force,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V,False,False
@@ -254,9 +254,9 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4373,set_load_weight,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,231,231,U,False,False
 4374,sched_task_on_rq,1,admitted,0,,,,,True,True
 4375,get_wchan,1,admitted,0,,,,,True,True
-4376,enqueue_task,1,rejected,-22,ownership: # must be referenced or trusted,21,21,U,False,False
+4376,enqueue_task,1,rejected,-22,ownership: # must be referenced or trusted,21,21,U,True,False
 4377,dequeue_task,1,rejected,-22,ownership: # must be referenced or trusted,20,20,U,False,False
-4378,deactivate_task,1,rejected,-22,ownership: # must be referenced or trusted,25,25,U,False,False
+4378,deactivate_task,1,rejected,-22,ownership: # must be referenced or trusted,25,25,U,True,False
 4379,task_curr,1,admitted,0,,,,,True,True
 4380,wait_task_inactive,1,admitted,0,,,,,True,True
 4381,__do_trace_sched_wait_task,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V,False,False

@@ -6,14 +6,14 @@ Compiler `d3897b148618d797a1f1fd06f23584cb01192fb6`, image `aa8331b8475b57d0676b
 
 Own admissions:235 scheduler logic/42 trace-forwarding wrappers/44 generated tracing/2 initstubs. [Complete kind breakdown](kinds.csv). These are membership counts,not causal gains or new links.
 
-**387 compiled functions lack a checked link in the current lane union:229 named refusals /75 not checked /83 admitted.** Of271 linked scheduler names in the [canonical union](../../../linked-coverage/analysis.md),259 compile in this stricter frozen source context;12 remain linked through previously verified artifacts. [Every join](link-join.csv) uses the same names as the STATUS headline. Different source/entry recipes do not establish a new verifier success or an invalid resident;admission alone adds no execution/cost credit.
+**384 compiled functions lack a checked link in the current lane union:226 named refusals /75 not checked /83 admitted.** Of274 linked scheduler names in the [canonical union](../../../linked-coverage/analysis.md),262 compile in this stricter frozen source context;12 remain linked through previously verified artifacts. [Every join](link-join.csv) uses the same names as the STATUS headline. Different source/entry recipes do not establish a new verifier success or an invalid resident;admission alone adds no execution/cost credit.
 
 | Normalized cause among compiled/unlinked | Functions | Owner |
 |---|---:|---|
 | runtime: admitted body; no current coherent link receipt | 83 | RT |
 | btf_prototype: native argument pointee must be scalar or a scalar-only struct | 81 | V |
 | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 54 | V |
-| ownership: # must be referenced or trusted | 39 | U |
+| ownership: # must be referenced or trusted | 36 | U |
 | other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #) | 16 | V |
 | other: pointer store: destination is not writable | 11 | V |
 | other: # is ptr_<type> invalid negative access: off=-# | 10 | V |

@@ -64,4 +64,36 @@ class LaneUnion(unittest.TestCase):
                 coverage.write(root/(name+'.csv'),data)
                 with self.assertRaises(AssertionError):coverage.checked_task_component(root)
 
+    def test_split_runtime_receipts_and_native_counts(self):
+        source=coverage.ROOT/'experiments/u-imports/sized-object-contracts-20261017/live'
+        raw=coverage.ROOT/'results/u-scheduler-ownership-20261017'
+        with tempfile.TemporaryDirectory()as temporary:
+            normal=Path(temporary)/'normal';normal.mkdir()
+            functions,metrics,records=coverage.checked_split_cohort(source,raw,normal)
+            self.assertEqual({r['function']:r['execution_hits']for r in functions},{'activate_task':979,'enqueue_task':0,'deactivate_task':0})
+            self.assertEqual(metrics['entry_byte_checks'],30)
+            self.assertEqual(metrics['decoded_nonzero_targets'],24)
+            for name,data in records.items():coverage.write(normal/(name+'.csv'),data)
+            # Pushed extracts must survive the owning lane's later raw retirement.
+            again=coverage.checked_split_cohort(source,Path(temporary)/'retired',normal)
+            self.assertEqual(again[:2],(functions,metrics))
+        for mutation in ['wrong-jump','short-rollback','native-only-hits']:
+            with self.subTest(mutation=mutation),tempfile.TemporaryDirectory()as temporary:
+                root=Path(temporary)/'source';root.mkdir()
+                for name in ['compiled-linked','failure-linked','summaries','compiled-entry-bytes','failure-entry-bytes','call-counts','compiled-sample-misses']:
+                    shutil.copyfile(source/(name+'.csv'),root/(name+'.csv'))
+                name={'wrong-jump':'compiled-entry-bytes','short-rollback':'summaries','native-only-hits':'call-counts'}[mutation];data=coverage.rows(root/(name+'.csv'))
+                if mutation=='wrong-jump':data[0]['word0']=str(int(data[0]['word0'])^256)
+                elif mutation=='short-rollback':next(r for r in data if r['arm']=='failure')['rolled_back']='2'
+                else:
+                    for r in data:
+                        if r['arm']=='compiled':r['calls']='0'
+                coverage.write(root/(name+'.csv'),data)
+                if mutation=='native-only-hits':
+                    ff,mm,_=coverage.checked_split_cohort(root,raw,Path(temporary)/'normal')
+                    self.assertEqual(mm['positive_compiled_calls'],0)
+                    self.assertTrue(all(r['execution_hits']==0 for r in ff))
+                else:
+                    with self.assertRaises(AssertionError):coverage.checked_split_cohort(root,raw,Path(temporary)/'normal')
+
 if __name__=='__main__':unittest.main()

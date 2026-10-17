@@ -1,6 +1,7 @@
 source_id,lane,source_run,function_table,analysis,linked_functions,overlap_prior,added_to_union,scheduler_functions,VFS_functions,BusyBox_functions,new_KVM_calls
-RT-batch-19,RT,results/rt-image-intake-20261017-01/batch-19,experiments/rt-live/image-intake-data/batch-19/functions.csv,experiments/rt-live/image-intake-analysis.md,2334,0,2334,268,97,144,0
+RT-batch-21,RT,results/rt-image-intake-20261017-01/batch-21,experiments/rt-live/image-intake-data/batch-21/functions.csv,experiments/rt-live/image-intake-analysis.md,2337,0,2337,268,97,144,0
 U-field-storage-layout-20261017,U,results/u-field-layout-20261017,experiments/u-imports/field-storage-layout-20261017/live/functions.csv,experiments/u-imports/field-storage-layout-20261017/analysis.md,32,0,32,0,0,0,0
+U-sized-object-contracts-20261017,U,results/u-scheduler-ownership-20261017/live-run-current,experiments/u-imports/sized-object-contracts-20261017/live/compiled-linked.csv,experiments/u-imports/sized-object-contracts-20261017/analysis.md,3,0,3,3,0,1,0
 P-boundary-composition,P,results/p-boundary-contract-composition-20261017,experiments/p-asm-files/boundary-contract-composition-20261017/scheduler-links.csv,experiments/p-asm-files/boundary-contract-composition-20261017/analysis.md,9,6,3,9,0,0,0
 SCH-cpu-offset-joins,SCH,results/sch-cpu-offset-joins-20261017-14,experiments/sch-file-link/cpu-offset-joins-20261017/entry-data/functions.csv,experiments/sch-file-link/cpu-offset-joins-20261017/analysis.md,343,343,0,240,13,134,0
 WK-EV364,WK/EV,results/wk-linked364-20261017T050549Z,experiments/eval/linked364/coverage/linked-coverage-functions.csv,experiments/eval/linked364/analysis.md,364,364,0,261,13,134,0
@@ -8,4 +9,5 @@ WK-task-agent-cold-horizon,WK/EV,results/wk-task-agent-cold-horizon-20261017T143
 WK-task-agent-component,WK/EV,results/wk-task-agent-component-20261017T130126Z,experiments/eval/agent-evolution/task-agent-component/observed-entry.csv,experiments/eval/agent-evolution/task-agent-component/analysis.md,2,2,0,0,0,1,0
 WK-task-agent-demand,WK/EV,results/wk-task-agent-demand-20261017T141620Z,experiments/eval/agent-evolution/task-agent-demand/observed-entry.csv,experiments/eval/agent-evolution/task-agent-demand/analysis.md,2,2,0,0,0,1,0
 WK-task-agent-live,WK/EV,results/wk-task-agent-live-20261017T133652Z,experiments/eval/agent-evolution/task-agent-live/observed-entry.csv,experiments/eval/agent-evolution/task-agent-live/analysis.md,2,2,0,0,0,1,0
+WK-task-agent-preflight,WK/EV,results/wk-task-agent-preflight-20261017T150128Z,experiments/eval/agent-evolution/task-agent-preflight/observed-entry.csv,experiments/eval/agent-evolution/task-agent-preflight/analysis.md,2,2,0,0,0,1,0
 WK-task-agent-transport,WK/EV,results/wk-task-agent-transport-20261017T135240Z,experiments/eval/agent-evolution/task-agent-transport/observed-entry.csv,experiments/eval/agent-evolution/task-agent-transport/analysis.md,2,2,0,0,0,1,0

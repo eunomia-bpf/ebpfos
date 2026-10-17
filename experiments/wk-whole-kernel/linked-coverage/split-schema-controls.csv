@@ -1,0 +1,7 @@
+control,result,new_KVM_calls
+real split cohort,"3 links,979 activate_task calls,30 byte checks,24 decoded targets",0
+changed jump displacement,refused,0
+partial failure rollback,refused,0
+native-only counts,zero compiled observations,0
+raw-retired normalized replay,same functions and metrics,0
+all current host test methods,5 pass,0

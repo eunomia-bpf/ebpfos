@@ -123,7 +123,6 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4308,__do_trace_sched_wakeup,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
 4309,___task_rq_lock,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),52,52,V
 4311,wakeup_preempt,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',25,25,V
-4316,activate_task,1,rejected,-22,ownership: # must be referenced or trusted,28,28,U
 4317,__do_trace_sched_migrate_task,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,V
 4319,set_cpus_allowed_force,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
 4320,sched_change_begin,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',34,34,V
@@ -155,9 +154,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4359,__initstub__kmod_core__1269_8858_migration_initearly,1,admitted,0,,,,
 4369,wake_up_q,1,rejected,-13,other: pointer store: destination is not writable,11,11,V
 4373,set_load_weight,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,231,231,U
-4376,enqueue_task,1,rejected,-22,ownership: # must be referenced or trusted,21,21,U
 4377,dequeue_task,1,rejected,-22,ownership: # must be referenced or trusted,20,20,U
-4378,deactivate_task,1,rejected,-22,ownership: # must be referenced or trusted,25,25,U
 4381,__do_trace_sched_wait_task,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
 4383,dup_user_cpus_ptr,1,rejected,-22,ownership: # must be referenced or trusted,25,25,U
 4384,release_user_cpus_ptr,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,12,12,V

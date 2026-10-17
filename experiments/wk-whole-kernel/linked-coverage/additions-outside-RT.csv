@@ -1,6 +1,7 @@
 function,id,source,scheduler,VFS_core,BusyBox,kind,source_ids
 __sched_clock_gtod_offset,4866,kernel-src/kernel/sched/clock.c,True,False,False,scheduler logic and initialization,P-boundary-composition
 acr_is_visible,412,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-storage-layout-20261017
+activate_task,4310,kernel-src/kernel/sched/core.c,True,False,True,scheduler logic and initialization,U-sized-object-contracts-20261017
 amd_branches_is_visible,257,kernel-src/arch/x86/events/amd/core.c,False,False,False,other module,U-field-storage-layout-20261017
 amd_pmu_limit_period,252,kernel-src/arch/x86/events/amd/core.c,False,False,False,other module,U-field-storage-layout-20261017
 amd_pmu_test_overflow_topbit,238,kernel-src/arch/x86/events/amd/core.c,False,False,False,other module,U-field-storage-layout-20261017
@@ -8,7 +9,9 @@ amd_pmu_v2_enable_event,243,kernel-src/arch/x86/events/amd/core.c,False,False,Fa
 arch_perf_update_userpage,223,kernel-src/arch/x86/events/core.c,False,False,False,other module,U-field-storage-layout-20261017
 cond_tick_broadcast_enter,4560,kernel-src/kernel/sched/idle.c,True,False,False,scheduler logic and initialization,P-boundary-composition
 cond_tick_broadcast_exit,4561,kernel-src/kernel/sched/idle.c,True,False,False,scheduler logic and initialization,P-boundary-composition
+deactivate_task,4372,kernel-src/kernel/sched/core.c,True,False,False,scheduler logic and initialization,U-sized-object-contracts-20261017
 default_is_visible,405,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-storage-layout-20261017
+enqueue_task,4370,kernel-src/kernel/sched/core.c,True,False,False,scheduler logic and initialization,U-sized-object-contracts-20261017
 evtsel_ext_is_visible,414,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-storage-layout-20261017
 exra_is_visible,426,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-storage-layout-20261017
 intel_pmu_aux_output_match,479,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-storage-layout-20261017

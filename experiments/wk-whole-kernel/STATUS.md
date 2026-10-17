@@ -4,12 +4,12 @@
 
 | Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,369/20,965** | ≥161 witnessed (any wave) | Unmeasured |
-| Target kernel/sched | **271/827** | ≥66 witnessed (any wave) | Unmeasured |
+| Whole image | **2,375/20,965** | ≥162 witnessed (any wave) | Unmeasured |
+| Target kernel/sched | **274/827** | ≥67 witnessed (any wave) | Unmeasured |
 | VFS core fs/*.c | **97/1,684** | ≥12 witnessed (any wave) | Unmeasured |
-| BusyBox paths | **144/1,012** | ≥124 witnessed (any wave) | Unmeasured |
+| BusyBox paths | **145/1,012** | ≥125 witnessed (any wave) | Unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,334 +35 distinct scoped lane names;scheduler +3 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,334,not the union. U/P individual hits unmeasured;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,337 +38 distinct scoped lane names;scheduler +6 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,337,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
 Per-process plus agent evolution: **2 bounded no-hook loops; memory component 2 exports**. [Profile preflight](../eval/agent-evolution/task-agent-preflight/analysis.md):6 KVM/2,122 checks/48 releases;960 mmap+960 munmap compiled hits. Two zero-retry native profiles decline before composition/load;raw-hint control still proposes and verifies. Cold200–216ms preflight versus1.744–2.063s forced;all charged sums negative:preflight **−0.572/−0.376s**,forced **−2.237/−2.527s**. Profile/optional compose-transfer/admit/episode/retire charged;tools/startup/common setup excluded. [Prior cold-inclusive horizons](../eval/agent-evolution/task-agent-cold-horizon/analysis.md):short−2.228/−1.044s,long+7.804/+4.552s;one kept long episode loses330ms. Sequential observations;no causal/lifetime-profit claim.
@@ -22,14 +22,14 @@ Open-boundary whole image: **2,462 own admitted /5,214 compiled /9,280 completed
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
-Target **kernel/sched**: frozen scope **646 compiled /323 own /323 complete objects admitted**,235 logic/42 trace-forwarders/44 tracing/2 initstubs. Latest cross-lane links:+3 logic/0 trace wrappers. **387 compiled/unlinked:229 rejected /75 not checked /83 admitted.** [Names,contexts,PCs](open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md).
+Target **kernel/sched**: frozen scope **646 compiled /323 own /323 complete objects admitted**,235 logic/42 trace-forwarders/44 tracing/2 initstubs. Latest cross-lane links:+6 logic/0 trace wrappers. **384 compiled/unlinked:226 rejected /75 not checked /83 admitted.** [Names,contexts,PCs](open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md).
 
 | Normalized compiled-gap cause | Functions | Owner |
 |---|---:|---|
 | Admitted; no checked link receipt | 83 | RT |
 | Native argument pointee restriction | 81 | V |
 | Reference size unknown (not checked) | 54 | V |
-| Must be referenced/trusted | 39 | U |
+| Must be referenced/trusted | 36 | U |
 | Variable BTF-pointer offset | 16 | V |
 | Destination not writable | 11 | V |
 | Negative BTF-pointer offset | 10 | V |

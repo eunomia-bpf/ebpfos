@@ -14,6 +14,8 @@ experiments/p-asm-files/semantic-source-scopes-20261017/scheduler-links.csv,link
 experiments/p-asm-files/stock-source-scopes-20261017/scheduler-links.csv,linked_together,9,9,,
 experiments/u-imports/field-storage-layout-20261017/live/candidates.csv,linked,32,32,,
 experiments/u-imports/field-storage-layout-20261017/live/functions.csv,linked,32,32,,
+experiments/u-imports/sized-object-contracts-20261017/live/compiled-linked.csv,linked,3,3,,
+experiments/u-imports/sized-object-contracts-20261017/live/failure-linked.csv,linked,3,3,,
 experiments/sch-file-link/admitted-intake-20261016/arrivals.csv,linked_in_place,1,1,,
 experiments/sch-file-link/admitted-intake-20261016/functions.csv,linked_in_place,237,237,,
 experiments/sch-file-link/body-providers-20261016/arrivals.csv,linked_in_place,1,1,,
