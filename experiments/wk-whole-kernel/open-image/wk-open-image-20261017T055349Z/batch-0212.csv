@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+13577,receive_fd,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+13578,alloc_fd,1,rejected,-22,ownership: # must be referenced or trusted,23,U
+13579,fd_install,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,V
+13580,put_unused_fd,1,rejected,-22,ownership: # must be referenced or trusted,16,U
+13581,__put_unused_fd,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,36,V
+13582,fd_install_slowpath,1,rejected,-22,ownership: # must be referenced or trusted,19,U
+13583,expand_files,0,not_compiled,,"native-boundary: native inline get_current in expand_files: refused frame: non-scalar, computational or mul",,V
+13584,alloc_fdtable,1,rejected,-22,ownership: # must be referenced or trusted,28,U
+13585,free_fdtable_rcu,1,rejected,-22,ownership: # must be referenced or trusted,9,U
+13586,__free_fdtable,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,9,V
+13587,iterate_fd,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+13588,get_unused_fd_flags,1,admitted,0,,,
+13589,get_file_rcu,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,8,V
+13590,__get_file_rcu,1,rejected,-13,memory_alignment: misaligned access off (#; #)+# size #,15,V
+13591,get_file_active,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,19,V
+13592,fget_task_next,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,47,U
+13593,fget_raw,1,rejected,-22,ownership: # must be referenced or trusted,14,U
+13594,__fget_files,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',29,V
+13595,fget,1,rejected,-22,ownership: # must be referenced or trusted,14,U
+13596,fdget,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',37,V
+13597,close_fd,1,rejected,-22,ownership: # must be referenced or trusted,15,U
+13598,file_close_fd_locked,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,23,V
+13599,__file_ref_put,0,not_compiled,,native-boundary,,V
+13600,__file_ref_put_badval,1,admitted,0,,,
+13601,dup_fd,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13602,sane_fdtable_size,1,not_checked,-22,other: # type=scalar expected=fp,,V
+13603,put_files_struct,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',15,V
+13604,exit_files,1,rejected,-22,ownership: # must be referenced or trusted,18,U
+13605,__get_unused_fd_flags,1,admitted,0,,,
+13606,__x64_sys_close_range,1,rejected,-22,ownership: # must be referenced or trusted,44,U
+13607,file_close_fd,1,rejected,-22,ownership: # must be referenced or trusted,15,U
+13608,do_close_on_exec,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,32,V
+13609,fget_task,1,rejected,-22,ownership: # must be referenced or trusted,20,U
+13610,fdget_raw,1,rejected,-22,ownership: # must be referenced or trusted,36,U
+13611,file_seek_cur_needs_f_lock,1,admitted,0,,,
+13612,fdget_pos,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',12,V
+13613,__f_unlock_pos,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,16,V
+13614,set_close_on_exec,1,rejected,-22,ownership: # must be referenced or trusted,20,U
+13615,get_close_on_exec,1,admitted,0,,,
+13616,replace_fd,0,not_compiled,,"native-boundary: native inline get_current in replace_fd: refused frame: non-scalar, computational or multi",,V
+13617,do_dup2,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,237,V
+13618,receive_fd_replace,0,not_compiled,,native-boundary,,V
+13619,__x64_sys_dup3,1,admitted,0,,,
+13620,ksys_dup3,1,rejected,-22,ownership: # must be referenced or trusted,42,U
+13621,__x64_sys_dup2,1,rejected,-22,ownership: # must be referenced or trusted,35,U
+13622,__fget_files_rcu,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+13623,__x64_sys_dup,1,rejected,-22,ownership: # must be referenced or trusted,16,U
+13624,f_dupfd,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,43,V
+13625,unregister_filesystem,1,rejected,-13,other: pointer store: stored value is untrusted or expired,34,V
+13626,register_filesystem,1,rejected,-13,other: # type=scalar expected=fp,9,V
+13627,find_filesystem,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",22,V
+13628,get_fs_type,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',40,V
+13629,__initstub__kmod_filesystems__427_259_proc_filesystems_init6,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13630,filesystems_proc_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+13631,get_filesystem,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),5,V
+13632,put_filesystem,1,admitted,0,,,
+13633,list_bdev_fs_names,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+13634,set_mphash_entries,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+13635,set_mhash_entries,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+13636,initramfs_options_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+13637,vfsmount_to_propagation_flags,1,admitted,0,,,
+13638,vfs_kern_mount,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13639,fc_mount,1,rejected,-22,ownership: # must be referenced or trusted,19,U
+13640,vfs_create_mount,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",13,V
