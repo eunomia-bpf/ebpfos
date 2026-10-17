@@ -1,0 +1,3 @@
+function,source_own_admitted,ir_sha256,prior_result,source_run
+perf_sample_event_took,True,8f544313b0994efc000a70018518abee3d60648d1b8e5a543e91b72297690b5a,operation not registered,results/wk-callee-closure-20261017T162604Z/runtime-frontier
+perf_sched_delayed,True,6dbc197e2db2fb1cb8aae65cc286f412ad5d4af23ff2ff6dcc578c9496c7f0b0,linked and restored,results/wk-callee-closure-20261017T162604Z/runtime-frontier

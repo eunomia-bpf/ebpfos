@@ -1,0 +1,11 @@
+role,path,bytes,sha256
+prior-image,results/rt-cpu-arrivals-20261017-01/execution-image/bzImage,3445760,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+passed-image,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/null-dispatch-registration/image-closed/arch/x86/boot/bzImage,3453952,cbe4a7d609f31a88608f01be0d81fef5482542ac610020c74e58a30ee47bab0b
+prior-BTF,results/rt-cpu-arrivals-20261017-01/execution-image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+passed-BTF,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/null-dispatch-registration/image-closed/vmlinux,77804928,b7adace790ef4e0355d53016d9f83aff55644a63da149547c4714059471e1ab4
+frozen-derived-input-archive,results/wk-callee-closure-20261017T162604Z/replay-inputs.zip,16622573,b0eac87c39b2726cfda8fb38f4694d97459e6b8f02aa751c8faa69f7fb383804
+compiled-imports,.build/wk-image-registration-20261017T170822Z/compiled-imports,200640,0435a7a77571908c9568a71edfbf0c2f89905ca4d85448dc0629f7b483d00c2f
+prepared-object:perf_sample_event_took,.build/wk-image-registration-20261017T170822Z/prepare/12/component/component.o,13560,199a935d8a98da9db2c8fb8ff0b082bb306203fc7f7ab033b147f2d9bd9cc7e1
+write-authority:perf_sample_event_took,.build/wk-image-registration-20261017T170822Z/prepare/12/component/fields.tsv,132,243d39f340d8f752cce86ae8718086e6e1761a86cbcc796c6a1f0d3da189d446
+prepared-object:perf_sched_delayed,.build/wk-image-registration-20261017T170822Z/prepare/13/component/component.o,227256,27935b5c43a1a2298969418118ac14cda023fcf641a1a280f214503fcc7be939
+write-authority:perf_sched_delayed,.build/wk-image-registration-20261017T170822Z/prepare/13/component/fields.tsv,112,5c8ea7cff41041201a13125c4ba4f98146461e9b8f3339d7094232623dd53c22

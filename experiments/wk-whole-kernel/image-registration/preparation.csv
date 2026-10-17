@@ -1,0 +1,3 @@
+function,module,status,stage,reason
+perf_sample_event_took,kernel/events,emitted,,
+perf_sched_delayed,kernel/events,emitted,,
