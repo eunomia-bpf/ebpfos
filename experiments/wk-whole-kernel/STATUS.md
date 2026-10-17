@@ -4,12 +4,12 @@
 
 | Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,569/20,965** | ≥190 witnessed (any wave) | 2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured |
+| Whole image | **2,576/20,965** | ≥190 witnessed (any wave) | 2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured |
 | Target kernel/sched | **286/827** | ≥72 witnessed (any wave) | 2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured |
 | VFS core fs/*.c | **166/1,684** | ≥15 witnessed (any wave) | Unmeasured |
 | BusyBox paths | **153/1,012** | ≥133 witnessed (any wave) | Unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,477 +92 distinct scoped lane names;scheduler +14 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,477,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,484 +92 distinct scoped lane names;scheduler +14 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,484,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
 Per-process: **11-export derived view /two process groups** ([RT](../rt-live/task-derive-analysis.md));agent evolution:**2 bounded no-hook loops /2 memory exports**,separate cohort. **PoC8 attempt stopped,unaccepted;profile variants stopped** ([questions/gaps](../eval/agent-evolution/acceptance/analysis.md)). Latest [entry application](ready-entry-round7/analysis.md):**+2 whole /+2 VFS-core /+0 scheduler /+0 BusyBox**,20 entry-byte checks,0 new execution witnesses. The initial known-object fault remains failed;the shared wrapper now passes RT's existing exact-object failure ledger. A separate retry admits/links/restores2 of37 runtime offers;64 source-full admissions,38 emitted,1 exact failed object withheld. Five actual boots including the failed attempt. [Library/memory intake](ready-entry-round6/analysis.md):55 full admissions stop at52 missing sites/3 argument contracts;0 new links.
