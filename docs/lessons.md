@@ -1506,6 +1506,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Program descriptor publication added a filesystem boot dependency](lessons/bootstrap-file-descriptor-publication.md) — The public loader wrapper reached anonymous-inode publication before that service had initialized.
 - [The diagnostic’s native triple disabled a BPF-specific pass](lessons/target-triple-before-specific-pass.md) — Matching pass names did not mean the source unit took the intended lowering path.
 - [A scalar diagnostic excluded original narrow arguments](lessons/narrow-scalar-differential-driver.md) — Its width filter blocked execution; the repaired diagnostic also exposed a target already admitted by an earlier rule.
+- [A narrow variadic zero became a huge mmap offset](lessons/syscall-vararg-word-width.md) — A native retry wrote only32 bits of its stacked syscall offset; a typed caller fixes the observed SIGBUS without changing BPF or verifier behavior.
 - [The differential runner expects compressed derived units](lessons/derived-unit-compression-format.md) — Raw bitcode failed before KVM; gzip was an input-format requirement.
 - [A padding control used a layout the pass had already replaced](lessons/padding-control-target-layout.md) — BPF DataLayout conversion invalidated a custom i16-padding fixture before instruction lifting.
 

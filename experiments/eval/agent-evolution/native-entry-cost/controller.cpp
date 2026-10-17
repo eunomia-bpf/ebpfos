@@ -35,11 +35,11 @@ static int experiment(bool reverse){
   query<<c.id<<','<<c.syscall<<','<<c.policy<<','<<c.expected<<','<<batch<<','<<trial<<','<<cpu_before<<','<<cpu_after<<','<<bad<<','<<first_errno<<','<<empty_end-empty_begin<<','<<begin<<','<<end<<','<<end-begin<<'\n';
  }query.flush();
  int backing=syscall(SYS_memfd_create,"native-entry-cost",0);if(backing<0||ftruncate(backing,2*1024*1024))return 2;
- auto *seed=(unsigned char*)mmap(nullptr,2*1024*1024,3,MAP_SHARED,backing,0);if(seed==MAP_FAILED)return 3;for(size_t i=0;i<2*1024*1024;i+=4096)seed[i]=17;check("seed unmap",munmap(seed,2*1024*1024),0);
+ auto *seed=(unsigned char*)mmap(nullptr,2*1024*1024,3,MAP_SHARED,backing,0UL);if(seed==MAP_FAILED)return 3;for(size_t i=0;i<2*1024*1024;i+=4096)seed[i]=17;check("seed unmap",munmap(seed,2*1024*1024),0);
  const int limit=map_limit();check("map limit available",limit>0,1);int page=sysconf(_SC_PAGESIZE);check("page size",page,4096);std::array<unsigned,2>policies=reverse?std::array<unsigned,2>{1,0}:std::array<unsigned,2>{0,1};
  for(unsigned policy:policies)for(unsigned which=0;which<3;++which)for(unsigned trial=0;trial<31;++trial){
   auto adjust=policy?segregated:compact;auto length=std::array<unsigned long,3>{12288,28672,2093056}[which];unsigned long raw_hint=0x4000000000UL+which*0x400000UL+0x12345,expected=adjust(raw_hint,length,3,MAP_SHARED),argument=raw_hint;int before=maps(),cpu_before=sched_getcpu();auto empty_begin=now(),empty_end=now();errno=0;
-  auto begin=now();argument=adjust(raw_hint,length,3,MAP_SHARED);auto result=syscall(SYS_mmap,argument,length,3,MAP_SHARED,backing,0);auto end=now();int saved_errno=errno,cpu_after=sched_getcpu(),after=maps(),bad=0;
+  auto begin=now();argument=adjust(raw_hint,length,3,MAP_SHARED);auto result=syscall(SYS_mmap,argument,length,3,MAP_SHARED,backing,0UL);auto end=now();int saved_errno=errno,cpu_after=sched_getcpu(),after=maps(),bad=0;
   if(result!=-1){auto *p=(unsigned char*)result;bad=p[0]!=17||p[length-4096]!=17;p[0]=29;bad|=p[0]!=29;p[0]=17;}
   auto teardown_begin=now();int unmap=result==-1?-1:munmap((void*)result,length);auto teardown=now()-teardown_begin;int remaining=maps();
   check("exact mapping address",(unsigned long)result==expected,1);check("mmap errno",saved_errno,0);check("mmap content",bad,0);check("mmap unmap",unmap,0);check("mmap map count restored",remaining,before);check("mmap clock advances",end>begin,1);check("mmap CPU before",cpu_before,0);check("mmap CPU after",cpu_after,0);

@@ -33,7 +33,7 @@ static int experiment(bool reverse){
  int backing=syscall(SYS_memfd_create,"wk-matched-placement",0);if(backing<0||ftruncate(backing,2*1024*1024))return 9;
  // Materialize the same backing pages before all forms. Faulting and content
  // checks remain outside the ordinary mapping-operation timer.
- auto *seed=(unsigned char*)mmap(nullptr,2*1024*1024,3,MAP_SHARED,backing,0);if(seed==MAP_FAILED)return 10;
+ auto *seed=(unsigned char*)mmap(nullptr,2*1024*1024,3,MAP_SHARED,backing,0UL);if(seed==MAP_FAILED)return 10;
  for(size_t i=0;i<2*1024*1024;i+=4096)seed[i]=17;seed[2*1024*1024-1]=43;check("seed unmap",munmap(seed,2*1024*1024),0);
  const int limit=map_limit();check("map limit available",limit>0,1);auto page=sysconf(_SC_PAGESIZE);check("native page size",page,4096);
  for(int copy=0;copy<3&&!errors;++copy){auto order=(bool(copy%2)^reverse)?std::array<int,2>{1,0}:std::array<int,2>{0,1};
@@ -46,7 +46,7 @@ static int experiment(bool reverse){
      // includes native policy computation inside the same operation bracket
      // that includes the inlined compiled policy in compiled-policy.
      unsigned long argument=prepared?expected:raw;errno=0;auto start=clock_ns();if(!compiled&&!prepared)argument=adjust(raw,len,3,MAP_SHARED);
-     auto result=syscall(SYS_mmap,argument,len,3,MAP_SHARED,backing,0);auto finish=clock_ns();int saved_errno=errno,cpu_after=sched_getcpu(),maps_after=total_maps(),bad=0;
+     auto result=syscall(SYS_mmap,argument,len,3,MAP_SHARED,backing,0UL);auto finish=clock_ns();int saved_errno=errno,cpu_after=sched_getcpu(),maps_after=total_maps(),bad=0;
      if(result!=-1){auto *p=(unsigned char*)result;bad=p[0]!=17||p[len-4096]!=17;p[0]=29;bad|=p[0]!=29;p[0]=17;}
      auto teardown_begin=clock_ns();int unmap=result==-1?-1:munmap((void*)result,len);auto teardown_ns=clock_ns()-teardown_begin;int remaining=total_maps();
      check("exact adjusted address",(unsigned long)result==expected,1);check("different from native raw-floor address",expected!=(raw&~4095UL),1);check("ordinary mmap errno",saved_errno,0);check("shared content",bad,0);check("mapping released",unmap,0);check("total VMA count restored",remaining,maps_before);check("CPU before",cpu_before,0);check("CPU after",cpu_after,0);

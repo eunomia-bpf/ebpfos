@@ -1,0 +1,9 @@
+arm,controller_rc,admitted_bodies,complete_workload_rows,signal_bus,credited_for_cost,scope
+native-profile,0,0,20,False,False,ABI diagnostic cutoff; the complete evaluation is reported separately
+forward,135,6,0,True,False,ABI diagnostic cutoff; the complete evaluation is reported separately
+fault-detail,135,6,0,True,False,ABI diagnostic cutoff; the complete evaluation is reported separately
+fault-mapping,135,6,0,True,False,ABI diagnostic cutoff; the complete evaluation is reported separately
+native-profile-fixed,0,0,20,False,False,ABI diagnostic cutoff; the complete evaluation is reported separately
+forward-fixed,0,6,138,False,False,ABI diagnostic cutoff; the complete evaluation is reported separately
+bad-native-disassembly,,,,,False,Both mmap offset stores are 32-bit movl to (%rsp); actual mapped file offset 0x7ffc00000000
+fixed-native-disassembly,,,,,False,Both mmap offset stores are 64-bit movq to (%rsp); fixed original/proposal objects byte-identical
