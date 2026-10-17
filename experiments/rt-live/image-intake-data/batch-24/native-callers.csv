@@ -1,0 +1,22 @@
+function,caller,address,bytes,instruction
+perf_ctx_unlock,__perf_event_task_sched_in,0xffffffff81223195,e836c80100,call   ffffffff8123f9d0 <perf_ctx_unlock>
+perf_ctx_unlock,perf_pmu_sched_task,0xffffffff8123fe63,e868fbffff,call   ffffffff8123f9d0 <perf_ctx_unlock>
+perf_adjust_period,__perf_event_account_interrupt,0xffffffff81246e75,e896970100,call   ffffffff81260610 <perf_adjust_period>
+perf_event_throttle,perf_event_throttle_group,0xffffffff812605d6,e805020000,call   ffffffff812607e0 <perf_event_throttle>
+perf_event_throttle,perf_event_throttle_group,0xffffffff812605f9,e8e2010000,call   ffffffff812607e0 <perf_event_throttle>
+perf_ctx_unlock,__perf_install_in_context,0xffffffff812b2987,e844d0f8ff,call   ffffffff8123f9d0 <perf_ctx_unlock>
+perf_ctx_unlock,event_function_call,0xffffffff812b2d13,e8b8ccf8ff,call   ffffffff8123f9d0 <perf_ctx_unlock>
+perf_ctx_unlock,event_function_call,0xffffffff812b2d2f,e89cccf8ff,call   ffffffff8123f9d0 <perf_ctx_unlock>
+perf_ctx_unlock,__ebpfos_native_private_5c2bc31ea1a8eda7eaea16035a0d10c3,0xffffffff812b2dd4,e8f7cbf8ff,call   ffffffff8123f9d0 <perf_ctx_unlock>
+perf_event_unthrottle,perf_event_unthrottle_group,0xffffffff812b3109,e842000000,call   ffffffff812b3150 <perf_event_unthrottle>
+perf_event_unthrottle,perf_event_unthrottle_group,0xffffffff812b313c,e80f000000,call   ffffffff812b3150 <perf_event_unthrottle>
+perf_adjust_period,perf_adjust_freq_unthr_events,0xffffffff812b8d15,e8f678faff,call   ffffffff81260610 <perf_adjust_period>
+perf_ctx_unlock,perf_event_disable_local,0xffffffff8131c87e,e94d31f2ff,jmp    ffffffff8123f9d0 <perf_ctx_unlock>
+ebpfos_admission_gate_lock,ebpfos_executor_root_publish_ioctl,0xffffffff81476b54,e837eeffff,call   ffffffff81475990 <ebpfos_admission_gate_lock>
+ebpfos_admission_gate_unlock,ebpfos_executor_root_publish_ioctl,0xffffffff81476bcb,e8f0edffff,call   ffffffff814759c0 <ebpfos_admission_gate_unlock>
+ebpfos_admission_gate_unlock,ebpfos_executor_root_publish_ioctl,0xffffffff81476c7c,e83fedffff,call   ffffffff814759c0 <ebpfos_admission_gate_unlock>
+ebpfos_admission_gate_lock,ebpfos_executor_root_quiesce,0xffffffff81476d8a,e801ecffff,call   ffffffff81475990 <ebpfos_admission_gate_lock>
+ebpfos_admission_gate_unlock,ebpfos_executor_root_quiesce,0xffffffff81476d9a,e821ecffff,call   ffffffff814759c0 <ebpfos_admission_gate_unlock>
+perf_ctx_unlock,perf_event_exec,0xffffffff81488cfe,e8cd6cdbff,call   ffffffff8123f9d0 <perf_ctx_unlock>
+perf_ctx_unlock,perf_mux_hrtimer_handler,0xffffffff81489fac,e81f5adbff,call   ffffffff8123f9d0 <perf_ctx_unlock>
+perf_ctx_unlock,perf_pmu_resched,0xffffffff8148ac1a,e9b14ddbff,jmp    ffffffff8123f9d0 <perf_ctx_unlock>

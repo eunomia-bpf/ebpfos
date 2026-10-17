@@ -1,0 +1,10 @@
+function,module,status,stage,reason,diagnostic
+ebpfos_admission_gate_unlock,kernel/ebpfos,emitted,,,{}
+ebpfos_admission_gate_lock,kernel/ebpfos,emitted,,,{}
+ebpfos_step_calls_native,kernel/ebpfos,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""ebpfos_step_calls_native"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""ebpfos_step_calls_native"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+perf_adjust_period,kernel/events,emitted,,,{}
+perf_ctx_unlock,kernel/events,emitted,,,{}
+perf_event_throttle,kernel/events,emitted,,,{}
+perf_event_unthrottle,kernel/events,emitted,,,{}
+perf_mux_hrtimer_restart,kernel/events,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""perf_mux_hrtimer_restart"", ""reason"": ""native_entry_abi"", ""status"": ""physical_result_register""}], ""function"": ""perf_mux_hrtimer_restart"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+perf_sched_delayed,kernel/events,emitted,,,{}

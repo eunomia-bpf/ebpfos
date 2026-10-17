@@ -1,0 +1,8 @@
+function,module,normal_compiled_calls,per_call_cost,differential
+ebpfos_admission_gate_lock,kernel/ebpfos,0,not measured,not measured
+ebpfos_admission_gate_unlock,kernel/ebpfos,0,not measured,not measured
+perf_adjust_period,kernel/events,0,not measured,not measured
+perf_ctx_unlock,kernel/events,0,not measured,not measured
+perf_event_throttle,kernel/events,0,not measured,not measured
+perf_event_unthrottle,kernel/events,0,not measured,not measured
+perf_sched_delayed,kernel/events,0,not measured,not measured

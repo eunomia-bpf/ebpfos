@@ -1330,3 +1330,111 @@ references. This batch's completed scratch retires after its evidence push;
 two reusable RT roots remain below3GiB.
 
 After `89cbbe9b3` was pushed, [retirement](image-intake-data/batch-23/retirement.csv) removed 40,610 completed files/258,977,792 allocated bytes across 11 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,128 canonical cohort-plus-one-repair object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,both execution-image pairs,source/executable/refusal/rollback archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-23/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
+
+### Batch24: next bounded source arrivals, with L1 counts explicit
+
+**2,382 entries linked together (+7); kernel/sched 271 and canonical
+BusyBox 146/1,012 retained.** The common total includes
+45 entries from the project's `kernel/ebpfos` source module
+(+2). The count outside that module is **2,337
+(+5)**, previously 2,332. The prior 2,375-entry
+headline likewise included 43 L1 functions. These totals describe actual
+bindings; the L1 subset is not original Linux coverage. Existing reports keep
+their historical wording; this explicit split corrects the interpretation.
+[Counting scopes](image-intake-data/batch-24/coverage-scopes.csv),
+[all functions](image-intake-data/batch-24/functions.csv),
+[modules](image-intake-data/batch-24/modules.csv).
+
+Nine newly completed WK offers, frozen through open-image batch164, were
+prepared independently using the exact published U publication/driver pair
+retained by Batch23. Seven emit; the five original Linux bodies are
+`perf_adjust_period`, `perf_ctx_unlock`, `perf_event_throttle`,
+`perf_event_unthrottle` and `perf_sched_delayed`. The other two emitted
+bodies are `ebpfos_admission_gate_lock` and `ebpfos_admission_gate_unlock`.
+This is a bounded nine-source preparation, followed by linking in the common
+runtime. No whole-image compiler or admission batch was run. The existing
+feeder publishes the new snapshot after the resident offers are processed;
+new eligible bindings join at the next switch point without waiting for a
+module or another lane.
+
+Both remaining preparations retain their actual refusal:
+`ebpfos_step_calls_native` lacks its source/native entry ABI, and
+`perf_mux_hrtimer_restart` retains `physical_result_register`: its retained IR
+has a physical `void` return, while its source signature is `int` and returns
+zero. Recovering that logical value requires a compiler source/IR repair;
+the entry checker does not invent it from a discarded return. The
+[static audit](image-intake-data/batch-24/return-shape-audit.csv) records the
+current source separately from the retained unit; no repaired execution is
+claimed. No guessed ABI,
+replacement body, registration, authority or relaxed contract supplies them.
+The full nested diagnostics and both refusal logs remain in the input archive.
+[Preparation](image-intake-data/batch-24/preparation.csv),
+[runtime outcomes](image-intake-data/batch-24/candidates.csv).
+
+Three separate real four-vCPU/2GiB KVM guests run native, normal switched and
+forced-rollback arms on the retained runtime358 image. Both switched arms
+restore all 2,382 bindings through 20 quiescent journals;
+**169,398 entry-byte checks match**, including decoded jumps to
+the actual compiled exports. Normal errors 0,
+forced errors 0; load failures
+0/0 and cold
+failures 0/0.
+Normal 329 and forced
+326 complete BusyBox bodies match the separately
+booted native oracle; normal includes
+2 full-cohort bodies. The forced arm's
+26-byte partial tail is excluded. Binding
+restoration does not undo already committed state or effects.
+[Arms](image-intake-data/batch-24/arms.csv),
+[journals](image-intake-data/batch-24/journals-parts.csv),
+[entry checks](image-intake-data/batch-24/entry-byte-parts.csv),
+[workload](image-intake-data/batch-24/workload.csv).
+
+The existing arrival sampler uses removable entry-only counters, with no clocks
+or synthetic calls into selected functions. 7 new entries have actual
+count receipts. All seven have observed zero hits, and 2,375 resident functions are
+unsampled here. Installation is distinct from an observed workload invocation.
+[Arrival observations](image-intake-data/batch-24/observed-arrivals.csv),
+[counter receipts](image-intake-data/batch-24/sampled-entry-counts.csv),
+[attachments](image-intake-data/batch-24/sampled-attachments.csv).
+
+**Zero new timing samples and zero eligible scalar differential comparisons.**
+All 2,382 individual source/effect differentials remain unknown; none is
+promoted from aggregate BusyBox equality. Every new entry's per-call cost is
+unmeasured. Last measured instrumented lock spans remain Batch22, with normal
+median deltas 0..+10ns; those unpaired observations do not isolate binding
+cost. The framework's ordinary binding path is unchanged. Static dumps retain
+7 roots across 125 machine-body records and 21 call edges;
+no hot instruction was removed, and these are not full transitive call paths.
+[Differential scope](image-intake-data/batch-24/sampled-differentials.csv),
+[code counts](image-intake-data/batch-24/code-counts.csv),
+[instructions](image-intake-data/batch-24/instructions.csv),
+[caller edges](image-intake-data/batch-24/native-callers.csv).
+
+The historical named union is 2385 (+7) across
+separate cohorts, including the L1 source subset; it is not jointly active.
+The common cohort above is independently installed in each switched guest.
+PoCs5/6 remain **not accepted** as recorded in the
+[route review](poc-route-review.csv), before the 21:26UTC deadline. Further
+fixture/hint variants remain stopped. Automatic joint rollback over sleeping
+selected frames and queued descendants, two stateful scheduler algorithms,
+and compositional worker/IRQ compatibility remain open. This increment
+applies retained intake/linking to fresh source offers the same day; it adds
+no per-process or agent-evolution acceptance claim.
+
+Raw execution: `results/rt-image-intake-20261017-01/batch-24/`;
+preparation: `open-next28-prepare/` under that parent. Exact retained source,
+actual tool hashes, commands, executable objects, refusal logs, machine dumps
+and all three guest output archives are preserved and CRC-read. Canonical
+object/authority/final-IR triples stay outside prunable leaves. All boots keep
+TSC before/after readbacks. The actual image and LLVM18.1.3 identities are
+recorded separately from the later gitlink; existing L1 extensions and inherited
+2,048-subprogram/1,000,000-instruction ceilings remain unchanged. No new kernel,
+verifier, JIT, KOperation, program flag or per-call dispatch change.
+[Images](image-intake-data/batch-24/images.csv),
+[archives](image-intake-data/batch-24/input-archives.csv).
+
+Previous cleanup `e54998d7c` removed 40,610 pushed files/258,977,792 allocated
+bytes and retained 7,128 canonical references. This step's own duplicate raw
+and build leaves retire after its analysis/CSV push; at most two RT build
+roots remain, each below3GiB.
