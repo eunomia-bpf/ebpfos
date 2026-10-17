@@ -1,16 +1,16 @@
 cause,functions,owner
-native-boundary,1760,V
+native-boundary,1764,V
 native-boundary: source ABI differs from matching-image FUNC_PROTO,1647,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1524,U
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1561,U
 "native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1393,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,801,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,798,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,802,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,799,V
 ownership: # must be referenced or trusted,744,U
-pointer_provenance: # invalid mem access 'scalar',362,V
+pointer_provenance: # invalid mem access 'scalar',363,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),255,V
 other: pointer store: destination is not writable,186,V
 codegen: unsupported argument ABI,165,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",144,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",145,V
 other: # type=scalar expected=fp,120,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",117,V
 unresolved_symbol: unresolved extern or call binding,117,P
@@ -20,8 +20,8 @@ field_authority: pointer store: field authority missing for func## type=# off=# 
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",82,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,80,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",79,V
+btf_metadata: pointer store: stored value is not a BTF pointer,78,V
 other: # cannot write into rdonly_untrusted_mem,77,V
-btf_metadata: pointer store: stored value is not a BTF pointer,69,V
 ownership: Unreleased reference id=# alloc_insn=#,64,U
 other: # is ptr_<type> invalid negative access: off=-#,54,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,53,V
@@ -35,8 +35,8 @@ assembly: pointer exchange requires source alignment and typed pointer storage,3
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,29,V
 other: pointer store: stored value is untrusted or expired,28,V
 memory_alignment: misaligned access off (#; #)+# size #,27,V
+return_abi: At subprogram exit the register # is not a scalar value (ptr_),26,V
 codegen: BPF stack limit exceeded,25,U
-return_abi: At subprogram exit the register # is not a scalar value (ptr_),25,V
 lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,24,U
 "native-boundary: {""native_scalar_packets"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",24,V
@@ -80,6 +80,7 @@ return_abi: At subprogram exit the register # is not a scalar value (rdonly_untr
 assembly: typed CPU/context storage binding required,6,U
 "offset_bounds: # unbounded memory access, make sure to bounds check any such access",6,V
 "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",6,V
+other: # cannot write into rdonly_mem,5,V
 other: cannot access ptr member d_revalidate with moff # in struct dentry_operations with off # s,5,V
 other: kernel function kvfree args## pointer type UNKNOWN  is not supported,5,V
 other: kernel function sized_strscpy args## pointer type INT char is not supported,5,V
@@ -88,7 +89,6 @@ verifier_limit: BPF program is too large. Processed # insn,5,U
 codegen: unsupported LLVM opcode,4,U
 "native-boundary: {""native_entries"":#,""stock_helper_reads"":#,""native_deferred_initializers"":#}",4,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,4,V
-other: # cannot write into rdonly_mem,4,V
 "other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",4,V
 other: cannot access ptr member module with moff # in struct (anon) with off # size #,4,V
 other: kernel function notifier_chain_register args## pointer type PTR  is not supported,4,V

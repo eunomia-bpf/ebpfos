@@ -22,7 +22,7 @@ Per-process: **11-export derived view /two process groups** ([RT](../rt-live/tas
 
 [Hot-path specialization/costs](../eval/loaded-scalar-specialization/analysis.md):priority_max,5 boots(1 failed calibration),6,000 real chrt invocations/20M syscalls/560 checks pass. Counted-only:1,001,828 compiled entries,0 peer/native-phase hits;6 graphs retire. Shorter hot path11→5 instructions gives **no reproducible native-relative app gain**;unchanged syscall0.99–1.70×(unstable),selection/restore10.530–679.935µs,global pause unmeasured. Coverage delta0;3–4 useful memory/file/exec targets remain open.
 
-Open-boundary whole image: **3,796 own admitted /9,253 compiled /16,896 completed of20,965**;4,069 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **3,804 own admitted /9,276 compiled /16,960 completed of20,965**;4,005 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
