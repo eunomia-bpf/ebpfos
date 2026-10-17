@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+9160,vma_end_read,1,admitted,0,,,,
+9161,__initstub__kmod_task_iter__541_1191_task_iter_init7,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9162,task_iter_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9163,do_mmap_read_unlock,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+9164,bpf_iter_attach_task,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9165,bpf_iter_task_show_fdinfo,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+9166,bpf_iter_fill_link_info,1,admitted,0,,,,
+9167,init_seq_pidns,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+9168,fini_seq_pidns,1,admitted,0,,,,
+9169,task_vma_seq_start,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9170,task_vma_seq_stop,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9171,task_vma_seq_next,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9172,task_vma_seq_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9173,__task_vma_seq_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9174,task_vma_seq_get_next,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9175,task_seq_get_next,1,rejected,-22,ownership: # must be referenced or trusted,142,142,U
+9176,task_file_seq_start,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9177,task_file_seq_stop,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9178,task_file_seq_next,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9179,task_file_seq_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9180,__task_file_seq_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9181,task_file_seq_get_next,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9182,task_seq_start,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9183,task_seq_stop,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9184,task_seq_next,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9185,task_seq_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9186,__task_seq_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9187,bpf_iter_task,1,admitted,0,,,,
+9188,bpf_iter_task_file,1,admitted,0,,,,
+9189,bpf_iter_task_vma,1,admitted,0,,,,
+9190,bpf_find_vma,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',26,26,V
+9191,__initstub__kmod_prog_iter__534_106_bpf_prog_iter_init7,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9192,bpf_prog_seq_start,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9193,bpf_prog_seq_stop,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9194,bpf_prog_seq_next,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9195,bpf_prog_seq_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9196,__bpf_prog_seq_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9197,bpf_iter_bpf_prog,1,admitted,0,,,,
+9198,__initstub__kmod_link_iter__534_106_bpf_link_iter_init7,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9199,bpf_link_seq_start,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9200,bpf_link_seq_stop,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9201,bpf_link_seq_next,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9202,bpf_link_seq_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9203,__bpf_link_seq_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9204,bpf_iter_bpf_link,1,admitted,0,,,,
+9205,bpf_percpu_hash_copy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9206,__htab_map_lookup_elem,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9207,htab_map_hash,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9208,lookup_nulls_elem_raw,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,61,61,V
+9209,jhash.9748,1,admitted,0,,,,
+9210,bpf_percpu_hash_update,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9211,__htab_lru_percpu_map_update_elem,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9212,htab_map_update_elem_in_place,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9213,lookup_elem_raw,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,54,54,V
+9214,pcpu_copy_value,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9215,alloc_htab_elem,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9216,pcpu_init_value,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9217,dec_elem_count,1,rejected,-13,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",12,12,V
+9218,bpf_fd_htab_map_lookup_elem,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9219,bpf_fd_htab_map_update_elem,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9220,htab_map_alloc_check,1,rejected,-22,ownership: # must be referenced or trusted,61,61,U
+9221,htab_map_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9222,htab_map_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9223,htab_map_get_next_key,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
