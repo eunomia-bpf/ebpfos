@@ -831,3 +831,5 @@ canonical references and two exact six-guest archives stayed hash-identical.
 Fifteen component/single-export tables reproduce byte-for-byte. Batch18 completed
 scratch retires only after this evidence is pushed;two reusable RT roots remain
 below3GiB.
+
+After `cd3a46f25` was pushed, [retirement](image-intake-data/batch-18/retirement.csv) removed 39,624 completed files / 241,045,504 allocated bytes across 10 owned preparation,raw,dump and build paths. Raw directory citations above are now historical. All 6,996 canonical 2,331-cohort-plus-one-scoped-repair object/authority/final-IR references, both manifests, both execution-image pairs, exact source/executable/refusal/rollback replays and shared-mm archives remain hash-identical. [Readback checks](image-intake-data/batch-18/retirement-checks.csv). All retained ZIP archives passed full CRC before retirement; no live reader referenced a removed path and no foreign path was removed. Two reusable RT roots remain below3GiB.
