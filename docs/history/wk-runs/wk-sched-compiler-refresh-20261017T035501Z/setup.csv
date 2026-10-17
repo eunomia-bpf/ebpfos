@@ -1,0 +1,14 @@
+metric,value
+compiler,b5d7582f5e54fa60b9c82a1a553139ad6da297cc
+image,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+baseline_compiled,814
+baseline_own_body,310
+baseline_closure,82
+registry_source,/workspaces/repository/experiments/rt-live/cpu-arrivals-analysis.md
+functions,827
+compiled,pending
+own_body,pending
+closure,pending
+compile_workers,8
+load_preparation_workers,6
+canonical_inputs_copied,0
