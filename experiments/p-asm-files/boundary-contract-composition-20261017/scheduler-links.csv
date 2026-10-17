@@ -1,0 +1,10 @@
+function,linked_together,individually_observed,new_admission
+__sched_clock_gtod_offset,1,0,0
+cond_tick_broadcast_enter,1,0,0
+cond_tick_broadcast_exit,1,0,0
+cpu_util_cfs,1,0,0
+cpu_util_cfs_boost,1,0,0
+effective_cpu_util,1,0,0
+print_rt_rq,1,0,0
+sched_cpu_util,1,0,0
+sugov_get_util,1,0,0

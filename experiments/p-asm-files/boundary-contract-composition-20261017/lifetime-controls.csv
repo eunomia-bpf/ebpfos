@@ -1,0 +1,11 @@
+context,expected_admission,admitted,load_only,executed
+outside_rcu,0,0,1,0
+inside_rcu,1,1,0,1
+acquire_after_unlock,0,0,1,0
+reference_after_unlock,1,1,0,1
+nested_outer_rcu,1,1,0,1
+relock_expired_pointer,0,0,1,0
+release_borrow,0,0,1,0
+release_twice,0,0,1,0
+release_interior,0,0,1,0
+leaked_reference,0,0,1,0

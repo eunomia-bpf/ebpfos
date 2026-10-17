@@ -1,0 +1,30 @@
+function,reason,previous_flags,required_flags
+__ebpfos_native_abi_write_irq_affinity,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE | KF_SLEEPABLE
+bitmap_parse_user,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE | KF_SLEEPABLE
+bitmap_parselist_user,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE | KF_SLEEPABLE
+clear_refs_write,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE | KF_SLEEPABLE
+comm_write,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE | KF_SLEEPABLE
+cp_new_stat,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE | KF_SLEEPABLE
+default_affinity_write,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE | KF_SLEEPABLE
+event_enable_write,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE | KF_SLEEPABLE
+event_filter_write,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE | KF_SLEEPABLE
+event_trigger_write,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE | KF_SLEEPABLE
+kstrtoul_from_user,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE | KF_SLEEPABLE
+kstrtoull_from_user,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE | KF_SLEEPABLE
+memdup_user,argument contracts changed,KF_DESTRUCTIVE | KF_RET_NULL,KF_DESTRUCTIVE | KF_RET_NULL | KF_SLEEPABLE
+memdup_user_nul,argument contracts changed,KF_DESTRUCTIVE | KF_RET_NULL,KF_DESTRUCTIVE | KF_RET_NULL | KF_SLEEPABLE
+oom_adj_write,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE | KF_SLEEPABLE
+oom_score_adj_write,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE | KF_SLEEPABLE
+override_release,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE | KF_SLEEPABLE
+prctl_get_auxv,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE | KF_SLEEPABLE
+proc_ns_readlink,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE | KF_SLEEPABLE
+put_timespec64,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE | KF_SLEEPABLE
+readlink_copy,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE | KF_SLEEPABLE
+restore_altstack,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE | KF_SLEEPABLE
+set_user_sigmask,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE | KF_SLEEPABLE
+strncpy_from_user_nofault,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE
+strndup_user,argument contracts changed,KF_DESTRUCTIVE | KF_RET_NULL,KF_DESTRUCTIVE | KF_RET_NULL | KF_SLEEPABLE
+subsystem_filter_write,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE | KF_SLEEPABLE
+system_enable_write,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE | KF_SLEEPABLE
+timerslack_ns_write,argument contracts changed,KF_DESTRUCTIVE,KF_DESTRUCTIVE | KF_SLEEPABLE
+vmemdup_user,argument contracts changed,KF_DESTRUCTIVE | KF_RET_NULL,KF_DESTRUCTIVE | KF_RET_NULL | KF_SLEEPABLE

@@ -186,3 +186,6 @@ SC’s [current-frontier readback](../../experiments/sc-static-calls/CURRENT-FRO
 
 
 The [October17 native source-context contracts/CSVs](../../experiments/p-asm-files/native-context-contracts-20261017/analysis.md) repeat default CSV CRLF. The private staged whitespace check stops before commit. Normalize the extracts to LF and compare every parsed CSV cell before retrying;the original publication refusal and equality control remain under results/p-native-context-20261017/. Execution verdicts do not change.
+
+
+The [October17 native boundary composition extract](../../experiments/p-asm-files/boundary-contract-composition-20261017/analysis.md) repeats default DictWriter CRLF. The private staged whitespace check stops before commit;explicit LF terminators repair all10 CSVs while an independent readback preserves every parsed row. Compressed publication-check-failure and publication-format records retain the defect and correction.

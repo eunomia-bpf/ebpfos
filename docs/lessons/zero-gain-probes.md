@@ -505,3 +505,6 @@ identity and callback field set unchanged. Unknown stores decrease 706→698;
 credit. Raw screens and actual paired verdicts are retained together in
 `results/sc-null-span-guards-20261014/evidence.tar.gz`. A final-store shape
 census neither exhausts interprocedural matches nor proves an effect change.
+
+
+The [October17 discarded nested-lock candidate/CSV](../../experiments/p-asm-files/boundary-contract-composition-20261017/discarded-lock-candidate.csv) reads390 compiled/unlinked scheduler bodies and finds8 with multiple lock calls plus pointer stores. An ordered nested-lock stack passes30 host controls but changes0 actual regions;multiple calls did not establish an eligible nested region. Remove the unused compiler hunks and retain the diagnostic,then follow the real boundary consumer failure. No KVM or admission credit belongs to that proposal.

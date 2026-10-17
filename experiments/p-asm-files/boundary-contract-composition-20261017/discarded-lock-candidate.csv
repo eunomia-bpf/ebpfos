@@ -1,0 +1,9 @@
+function,unit,lock_call_candidates,pointer_stores,existing_rcu_calls,new_regions_before,new_regions_candidate
+balance_push,4407.bc.gz,2,4,0,0,0
+pick_next_task_fair,4470.bc.gz,2,4,0,0,0
+sched_balance_rq,4510.bc.gz,3,26,0,0,0
+active_load_balance_cpu_stop,4516.bc.gz,2,4,0,0,0
+inactive_task_timer,4714.bc.gz,3,1,0,0,0
+wait_for_common,4775.bc.gz,2,8,2,0,0
+wait_for_common_io,4781.bc.gz,2,7,2,0,0
+swake_up_all,4789.bc.gz,2,12,2,0,0
