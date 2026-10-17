@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+3915,get_cred_namespaces,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,V
+3916,exit_cred_namespaces,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,V
+3917,exec_task_namespaces,1,rejected,-22,ownership: # must be referenced or trusted,33,U
+3918,__x64_sys_setns,0,not_compiled,,"native-boundary: native inline get_current in __x64_sys_setns: refused frame: non-scalar, computational or ",,V
+3919,nsproxy_cache_init,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",14,V
+3920,__ns_tree_remove,1,rejected,-22,ownership: # must be referenced or trusted,17,U
+3921,ns_tree_node_init,1,admitted,0,,,
+3922,ns_tree_root_init,1,admitted,0,,,
+3923,ns_tree_node_empty,1,admitted,0,,,
+3924,ns_tree_node_add,1,rejected,-22,ownership: # must be referenced or trusted,26,U
+3925,ns_tree_node_del,1,rejected,-13,other: pointer store: destination is not writable,18,V
+3926,__ns_tree_add_raw,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+3927,ns_cmp,1,admitted,0,,,
+3928,ns_cmp_unified,1,admitted,0,,,
+3929,ns_cmp_owner,1,admitted,0,,,
+3930,ns_tree_lookup_rcu,0,not_compiled,,native-boundary,,V
+3931,ns_tree_from_type,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),44,V
+3932,__ns_tree_adjoined_rcu,1,admitted,0,,,
+3933,__ns_tree_gen_id,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,15,U
+3934,__x64_sys_listns,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+3935,__ns_common_init,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,17,U
+3936,__ns_common_free,1,admitted,0,,,
+3937,ns_owner,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',7,V
+3938,__ns_ref_active_put,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,12,U
+3939,__ns_ref_active_get,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,11,U
+3940,may_see_all_namespaces,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",12,V
+3941,trace_raw_output_notifier_info,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+3942,trace_event_raw_event_notifier_info,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3943,perf_trace_notifier_info,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3944,__traceiter_notifier_unregister,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3945,__probestub_notifier_unregister,1,admitted,0,,,
+3946,__traceiter_notifier_run,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3947,__probestub_notifier_run,1,admitted,0,,,
+3948,__traceiter_notifier_register,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3949,__probestub_notifier_register,1,admitted,0,,,
+3950,__bpf_trace_notifier_info,1,admitted,0,,,
+3951,unregister_die_notifier,1,rejected,-22,ownership: # must be referenced or trusted,9,U
+3952,atomic_notifier_chain_unregister,1,rejected,-22,other: kernel function notifier_chain_unregister args## pointer type PTR  is not supported,18,V
+3953,notifier_chain_unregister,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,V
+3954,__do_trace_notifier_unregister,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3955,srcu_notifier_chain_unregister,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+3956,srcu_notifier_chain_register,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+3957,notifier_chain_register,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',18,V
+3958,__do_trace_notifier_register,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3959,srcu_notifier_call_chain,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3960,notifier_call_chain,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3961,__do_trace_notifier_run,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3962,srcu_init_notifier_head,1,admitted,0,,,
+3963,register_die_notifier,1,rejected,-22,ownership: # must be referenced or trusted,9,U
+3964,atomic_notifier_chain_register,1,rejected,-22,other: kernel function notifier_chain_register args## pointer type PTR  is not supported,19,V
+3965,raw_notifier_chain_unregister,1,rejected,-22,other: kernel function notifier_chain_unregister args## pointer type PTR  is not supported,10,V
+3966,raw_notifier_chain_register,1,rejected,-22,other: kernel function notifier_chain_register args## pointer type PTR  is not supported,11,V
+3967,raw_notifier_call_chain_robust,0,not_compiled,,native-boundary,,V
+3968,notifier_call_chain_robust,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3969,raw_notifier_call_chain,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3970,blocking_notifier_chain_unregister,1,rejected,-22,other: kernel function notifier_chain_unregister args## pointer type PTR  is not supported,34,V
+3971,blocking_notifier_chain_register_unique_prio,1,admitted,0,,,
+3972,__blocking_notifier_chain_register,1,rejected,-22,other: kernel function notifier_chain_register args## pointer type PTR  is not supported,42,V
+3973,blocking_notifier_chain_register,1,admitted,0,,,
+3974,blocking_notifier_call_chain_robust,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+3975,blocking_notifier_call_chain,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3976,atomic_notifier_chain_register_unique_prio,1,rejected,-22,other: kernel function notifier_chain_register args## pointer type PTR  is not supported,19,V
+3977,atomic_notifier_call_chain,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3978,atomic_notifier_call_chain_is_empty,1,admitted,0,,,
