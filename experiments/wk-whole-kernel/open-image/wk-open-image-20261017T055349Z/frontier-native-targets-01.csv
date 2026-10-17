@@ -1676,6 +1676,7 @@ acpi_ec_submit_request,1,P
 acpi_ec_transaction_unlocked,1,P
 acpi_enable_wakeup_device_power,1,P
 acpi_enter_sleep_state,1,P
+acpi_ev_finish_gpe,1,P
 acpi_evaluate_dsm,1,P
 acpi_expose_nondev_subnodes,1,P
 acpi_free_properties,1,P
@@ -1683,6 +1684,7 @@ acpi_get_parent,1,P
 acpi_get_sleep_type_data,1,P
 acpi_get_table_header,1,P
 acpi_hotplug_work_fn,1,P
+acpi_hw_clear_gpe,1,P
 acpi_info_matches_ids,1,P
 acpi_init,1,P
 acpi_init_device_object,1,P
@@ -1690,6 +1692,7 @@ acpi_install_interface_handler,1,P
 acpi_match_madt,1,P
 acpi_mipi_add_crs_csi2,1,P
 acpi_mipi_check_crs_csi2,1,P
+acpi_ns_validate_handle,1,P
 acpi_nvs_register,1,P
 acpi_os_map_generic_address,1,P
 acpi_os_map_remove,1,P
@@ -1728,6 +1731,9 @@ acpi_sysfs_table_handler,1,P
 acpi_table_events_fn,1,P
 acpi_tie_acpi_dev,1,P
 acpi_untie_nondev_subnodes,1,P
+acpi_ut_execute_CID,1,P
+acpi_ut_execute_HID,1,P
+acpi_ut_is_pci_root_bridge,1,P
 acpi_video_bus_device_release,1,P
 add_boot_memory_ranges,1,P
 add_first_hash,1,P
