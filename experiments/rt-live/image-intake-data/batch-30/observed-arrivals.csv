@@ -1,0 +1,4 @@
+function,module,normal_compiled_calls,per_call_cost,differential
+clear_vm_uninitialized_flag,mm,0,not measured,not measured
+create_init_stack_vma,mm,389,not measured,not measured
+memalloc_restore_scope,mm,0,not measured,not measured

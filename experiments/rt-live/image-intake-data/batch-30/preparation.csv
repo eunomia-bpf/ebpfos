@@ -1,0 +1,11 @@
+function,module,status,stage,reason,diagnostic
+__bpf_trace_alloc_vmap_area,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__bpf_trace_alloc_vmap_area"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""__bpf_trace_alloc_vmap_area"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""__bpf_trace_alloc_vmap_area"", ""native_arguments"": 7, ""status"": ""native_register_limit""}], ""source"": ""closure-selection""}"
+__bpf_trace_mm_migrate_pages,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__bpf_trace_mm_migrate_pages"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""__bpf_trace_mm_migrate_pages"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""__bpf_trace_mm_migrate_pages"", ""native_arguments"": 9, ""status"": ""native_register_limit""}], ""source"": ""closure-selection""}"
+clear_vm_uninitialized_flag,mm,emitted,,,{}
+create_init_stack_vma,mm,emitted,,,{}
+is_vmalloc_addr,mm,emitted,,,{}
+is_vmalloc_or_module_addr,mm,emitted,,,{}
+memalloc_restore_scope,mm,emitted,,,{}
+mm_find_pmd,mm,emitted,,,{}
+mmap_read_unlock.13360,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""mmap_read_unlock.13360"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""mmap_read_unlock.13360"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+mmap_write_unlock.13622,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""mmap_write_unlock.13622"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""mmap_write_unlock.13622"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"

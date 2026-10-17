@@ -1,0 +1,13 @@
+arm,operation,version,result
+native,incomplete,0,-91
+native,duplicate,0,-76
+native,open,0,41
+native,incomplete,1,-91
+native,duplicate,1,-76
+native,open,1,74
+compiled,incomplete,0,-91
+compiled,duplicate,0,-76
+compiled,open,0,41
+compiled,incomplete,1,-91
+compiled,duplicate,1,-76
+compiled,open,1,74

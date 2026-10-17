@@ -1,0 +1,2 @@
+function,caller,address,bytes,instruction
+create_init_stack_vma,alloc_bprm,0xffffffff813264cc,e8af0e0000,call   ffffffff81327380 <create_init_stack_vma>

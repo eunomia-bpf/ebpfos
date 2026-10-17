@@ -1,0 +1,6 @@
+scope,functions,gain,active_together
+frozen named union before Batch30,2436,0,False
+union plus checked Batch30 common cohort,2439,3,False
+union plus real task-entry versions,2440,1,False
+common runtime358 cohort,2422,3,True
+task context image group views,4,1,True

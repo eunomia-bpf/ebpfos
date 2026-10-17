@@ -1,0 +1,17 @@
+arm,version,function,load_rc,compiled_id,native_id,target
+native,0,__x64_sys_sched_get_priority_max,0,17,36811,18446744072098939364
+native,0,__x64_sys_sched_get_priority_min,0,17,36812,18446744072098940136
+native,0,__x64_sys_mmap,0,17,36697,18446744072098940768
+native,0,__x64_sys_time,0,17,36908,18446744072098941704
+native,1,__x64_sys_sched_get_priority_max,0,17,36811,18446744072098942408
+native,1,__x64_sys_sched_get_priority_min,0,17,36812,18446744072098943148
+native,1,__x64_sys_mmap,0,17,36697,18446744072098943820
+native,1,__x64_sys_time,0,17,36908,18446744072098944660
+compiled,0,__x64_sys_sched_get_priority_max,0,17,36811,18446744072098939372
+compiled,0,__x64_sys_sched_get_priority_min,0,17,36812,18446744072098940072
+compiled,0,__x64_sys_mmap,0,17,36697,18446744072098940768
+compiled,0,__x64_sys_time,0,17,36908,18446744072098941772
+compiled,1,__x64_sys_sched_get_priority_max,0,17,36811,18446744072098942512
+compiled,1,__x64_sys_sched_get_priority_min,0,17,36812,18446744072098943128
+compiled,1,__x64_sys_mmap,0,17,36697,18446744072098943824
+compiled,1,__x64_sys_time,0,17,36908,18446744072098944764

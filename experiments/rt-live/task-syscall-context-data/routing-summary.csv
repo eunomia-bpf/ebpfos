@@ -1,0 +1,5 @@
+function,compiled_calls,median_ns,p99_ns,scope
+__x64_sys_sched_get_priority_max,165,not measured,not measured,actual selected syscall calls across two process groups;ordinary function effects not a universal proof
+__x64_sys_sched_get_priority_min,165,not measured,not measured,actual selected syscall calls across two process groups;ordinary function effects not a universal proof
+__x64_sys_mmap,240,not measured,not measured,actual selected syscall calls across two process groups;ordinary function effects not a universal proof
+__x64_sys_time,240,not measured,not measured,actual selected syscall calls across two process groups;ordinary function effects not a universal proof

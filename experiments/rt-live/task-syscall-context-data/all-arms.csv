@@ -1,0 +1,16 @@
+arm,controller,rc,summary_errors,functional_rows,failed_functional_rows,busybox_logs,scope
+before-context,cold diagnostic,0,,0,0,0,final cold matrix
+busybox-compiled,demo,1,2,1032,0,8,earlier diagnostic/regression;not used as final BusyBox result
+busybox-native,demo,1,2,1032,0,8,earlier diagnostic/regression;not used as final BusyBox result
+busybox-original,demo,1,2,1032,0,8,earlier diagnostic/regression;not used as final BusyBox result
+busybox2-compiled,demo,0,0,1032,0,8,earlier diagnostic/regression;not used as final BusyBox result
+busybox2-native,demo,1,2,946,32,8,earlier diagnostic/regression;not used as final BusyBox result
+busybox2-original,demo,0,0,1032,0,8,earlier diagnostic/regression;not used as final BusyBox result
+compiled,demo,0,0,1032,0,0,earlier diagnostic/regression;not used as final BusyBox result
+context,cold diagnostic,0,,0,0,0,earlier diagnostic/regression;not used as final BusyBox result
+context-rebound,cold diagnostic,0,,0,0,0,final cold matrix
+final-compiled,demo,0,0,1032,0,8,final matched process workload
+final-native,demo,0,0,1032,0,8,final matched process workload
+final-original,demo,0,0,1032,0,8,final matched process workload
+native,demo,0,0,1032,0,0,earlier diagnostic/regression;not used as final BusyBox result
+original,demo,0,0,1032,0,0,earlier diagnostic/regression;not used as final BusyBox result

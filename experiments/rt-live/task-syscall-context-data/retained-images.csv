@@ -1,0 +1,5 @@
+role,path,bytes,sha256
+new native image,results/rt-task-syscall-context-20261017-01/execution-image/vmlinux,78124384,41b063c4c7e4a2b8116947c3963b94327a8ef65b3db129fc8850f79274981663
+new boot,results/rt-task-syscall-context-20261017-01/execution-image/bzImage,3453952,62705e7cffa32f77917a423e7353838540355df7adb9a9a35fbe4b3aebb4fc5e
+old task native oracle,results/rt-task-views-20261017-01/execution-image/vmlinux,77909320,5e1e38ec14a205462f4f985a522d46d8a597ed44b3c4069fa1b93f795aafc80b
+old task boot,results/rt-task-views-20261017-01/execution-image/bzImage,3449856,4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c

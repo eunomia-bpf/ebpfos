@@ -2057,3 +2057,89 @@ removed39,329 files/232,349,696 allocated bytes; this step's duplicate build and
 raw paths retire only after this analysis and extracts are pushed.
 
 After `439596064` was pushed, [retirement](image-intake-data/batch-29/retirement.csv) removed 39,631 completed files/248,147,968 allocated bytes across 11 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,260 canonical cohort-plus-one-repair object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,both execution-image pairs,source/executable/refusal/rollback archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-29/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
+
+### Batch30: three memory arrivals, one additional BusyBox-path member
+
+**2,422 entries linked together (+3); 2,377 outside project
+`kernel/ebpfos`, L1 remains45; kernel/sched272, canonical BusyBox147/1,012
+(+1).** All2,419 preceding residents retain. A bounded ten-source cut through
+completed WK batch193 emits six; three actually load and join the existing
+cohort. The new canonical BusyBox member is `create_init_stack_vma`.
+This is not a whole-image compiler/admission batch or new source-admission
+credit. [Scopes](image-intake-data/batch-30/coverage-scopes.csv),
+[functions](image-intake-data/batch-30/functions.csv),
+[modules](image-intake-data/batch-30/modules.csv),
+[all preparation](image-intake-data/batch-30/preparation.csv).
+
+Separate native, normal switched and injected-failure four-vCPU/2GiB KVM boots
+return controller0/errors0. Both switched arms install2,422 together and restore
+all2,422 through20 quiescent journals each; **170,062 entry-byte checks
+match**. Normal332 and forced335 complete BusyBox bodies equal native's2
+oracle blocks. Normal includes2 final-cohort blocks; the forced26-byte
+partial tail is excluded. Each complete block records384 successful checked
+scheduler yields. All three arms reach `ECHILD` before restoration/program
+release; forced cancellation drains one adopted descendant. This covers
+controller-owned processes, not arbitrary sleeping kernel frames or workers.
+[Arms](image-intake-data/batch-30/arms.csv),
+[workload](image-intake-data/batch-30/workload.csv),
+[yields](image-intake-data/batch-30/workload-yields.csv),
+[process retirement](image-intake-data/batch-30/workload-retirement.csv),
+[journals](image-intake-data/batch-30/journals-parts.csv),
+[entry checks](image-intake-data/batch-30/entry-byte-parts.csv).
+
+`create_init_stack_vma` records **389 actual compiled real-entry calls** in
+the normal BusyBox window. `clear_vm_uninitialized_flag` and
+`memalloc_restore_scope` have observed zeros; all2,419 residents are unsampled.
+All18 observer attachments pass. No new timings or eligible observed scalar
+comparisons are collected. All2,422 individual source/effect differentials
+and per-call median/tail costs remain unknown; workload equality is narrower
+evidence. [Observed arrivals](image-intake-data/batch-30/observed-arrivals.csv),
+[counters](image-intake-data/batch-30/sampled-entry-counts.csv),
+[attachments](image-intake-data/batch-30/sampled-attachments.csv),
+[differential scope](image-intake-data/batch-30/sampled-differentials.csv).
+
+Four host refusals retain their nested reasons: two trace callbacks need a
+native register interface (7 and9 arguments), and two suffixed mmap aliases
+lack their source/native entry. Three emitted functions remain native after
+actual entry-load refusals, each reproduced in both copies of both switched
+arms: `is_vmalloc_addr` and `is_vmalloc_or_module_addr` fail their diagnostic
+caller's argument contract after2 processed instructions, before their own
+body is independently checked; `mm_find_pmd` refuses the replacement hook's
+scalar-or-void result requirement before instruction0. No NULL-argument
+specialization, pointer contract or result-ABI exception is added. These are
+caller/attachment eligibility stops, not executed differential failures or
+three independently rejected source bodies. Normal/forced load failures3/3,
+cold failures0/0; passing entries join without waiting for them.
+[Full logs/PCs](image-intake-data/batch-30/load-refusals.csv),
+[blocked classes and owners](image-intake-data/batch-30/blocked-classes.csv).
+
+The frozen named historical union moves2,436→2,439 (+3), distinct from2,422
+jointly active. Three new roots have2,894 static instruction rows,
+56 body records and1 aligned native caller edge; this
+is not a timing result. All7,257 preceding canonical object/authority/final-IR
+references remain SHA256-identical. No ordinary component/binding instruction
+or verifier rule/limit changes in this arrival step.
+[Static extracts](image-intake-data/batch-30/code-counts.csv),
+[instructions](image-intake-data/batch-30/instructions.csv),
+[callers](image-intake-data/batch-30/native-callers.csv),
+[baseline readback](image-intake-data/batch-30/baseline-readback.csv).
+
+The three primary arms still boot retained runtime358, explicitly distinct
+from the [new task-context image](task-syscall-context-analysis.md). No current
+P context-contract or per-process acceptance claim is transferred to this
+older image. PoCs5/6 remain not accepted under the existing
+[time-box review](poc-route-review.csv); arbitrary sleeping selected frames,
+queued effects, source inverse/lifetime obligations and two stateful scheduler
+algorithms remain open. New timing studies remain stopped. Native source
+callee coexistence uses the checked declared set; an all-eBPF kernel is not
+established. LLVM18.1.3, inherited2048-subprogram ceiling and million processed
+instruction budget remain unchanged.
+
+Raw: `results/rt-image-intake-20261017-01/batch-30/`, `application-30/` and
+`open-next34-prepare/` under that parent. Exact compiler/source/authority,
+18 published tools plus38 retained base references, six emitted triples,
+refusals, controllers, all primary outputs and commands are compressed in the
+[CRC-read archives](image-intake-data/batch-30/input-archives.csv).
+[Actual image identities](image-intake-data/batch-30/images.csv).
+Previous pushed cleanup5913fc801 removed39,631 files/248,147,968 allocated bytes;
+current duplicates retire only after their analysis and extracts are pushed.

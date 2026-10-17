@@ -1,0 +1,25 @@
+arm,function,version,scalar_eligible,native_inputs,compiled_inputs,common_inputs,deterministic_native_inputs,mismatching_inputs,scope
+compiled,clear_vm_uninitialized_flag,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,clear_vm_uninitialized_flag,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,clear_vm_uninitialized_flag,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,clear_vm_uninitialized_flag,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,create_init_stack_vma,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,create_init_stack_vma,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,create_init_stack_vma,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,create_init_stack_vma,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,is_vmalloc_addr,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,is_vmalloc_addr,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,is_vmalloc_addr,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,is_vmalloc_addr,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,is_vmalloc_or_module_addr,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,is_vmalloc_or_module_addr,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,is_vmalloc_or_module_addr,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,is_vmalloc_or_module_addr,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,memalloc_restore_scope,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,memalloc_restore_scope,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,memalloc_restore_scope,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,memalloc_restore_scope,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,mm_find_pmd,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,mm_find_pmd,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,mm_find_pmd,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,mm_find_pmd,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof

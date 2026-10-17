@@ -1,0 +1,4 @@
+path,bytes,sha256,members,CRC_readback
+results/rt-task-syscall-context-20261017-01/inputs.zip,35754433,6439cdc4b1a87be5865c6d519e9c4ddd7723e154fa3b11cac58250451418c08c,7660,passed
+results/rt-task-syscall-context-20261017-01/outputs.zip,4251349,a6edd392f8cd49fe91bbde6ba4d10fd3287883c4cc7ead62100f47a8f6e5b2e2,1041,passed
+results/rt-task-syscall-context-20261017-01/native.zip,186639717,2ec892f0c8ba699000a80e47518740fbe6b361b61497c99562b4c582045cb875,59,passed

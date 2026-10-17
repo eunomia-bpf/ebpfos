@@ -24,15 +24,17 @@ int main()
  auto *native=btf__parse("/sys/kernel/btf/vmlinux",nullptr);if(libbpf_get_error(native))return 2;
  auto manager=load("/task-manager.o",nullptr,nullptr,"/output/task-manager");if(manager.rc)return 3;
  std::ofstream out("/output/load-context.csv");
- out<<"function,context,load_rc,program_type,publication_attempted,publication_rc,lease_while_view,graph_gone,errors\n";
+ out<<"case,function,context,load_rc,program_type,publication_attempted,publication_rc,lease_while_view,graph_gone,errors\n";
  unsigned errors=0;
  for(auto &value:*rows){
   auto *row=value.getAsObject();if(!row)return 2;
   auto name=row->getString("function"),object=row->getString("object"),table=row->getString("fields");
   if(!name||!object||!table)return 2;
+  auto label_name=row->getString("case");
+  std::string case_name=label_name?label_name->str():name->str();
   for(auto context:{LoadContext::native_entry,LoadContext::syscall}){
    std::string label=context==LoadContext::syscall?"syscall":"native-entry";
-   std::string prefix="/output/"+name->str()+"-"+label;
+   std::string prefix="/output/"+case_name+"-"+label;
    auto p=load(object->str().c_str(),name->str().c_str(),table->str().c_str(),prefix,16<<20,context);
    int load_rc=p.rc,type=-1,published=-1,attempted=0,leased=-1,gone=-1;unsigned id=0,local=0;
    if(!p.rc){
@@ -53,7 +55,7 @@ int main()
     if(published>=0){leased=program_present(id);if(leased!=1)++local;::close(published);}
     gone=program_gone(id);if(!gone)++local;
    }
-   out<<name->str()<<','<<label<<','<<load_rc<<','<<type<<','<<attempted<<',';
+   out<<case_name<<','<<name->str()<<','<<label<<','<<load_rc<<','<<type<<','<<attempted<<',';
    if(attempted)out<<published;
    out<<','<<leased<<','<<gone<<','<<local<<'\n';out.flush();errors+=local;
   }

@@ -1,0 +1,8 @@
+obligation,evidence,status
+representation,178 task fields and97 auxiliary fields retain named offsets/extents;source export/storage remapping checked,bounded checks pass;no live layout change
+synchronization and lock order,O0/O2 versions derive from same source and keep original Linux locking/native callees;explicit/implicit RCU controls checked,different stateful implementations and mixed worker/IRQ composition remain unproved
+ownership and lifetimes,producer descriptors close before groups;fork/exec inherited routing;parent view/probe references still live;16/16 final loaded graphs release;14/14 final cold graphs release,bounded task/file lease checks pass;general object lifetime inference open
+callbacks,reachable callback implicit-RCU obligation refuses;native mmap callbacks retained,no complete compiled mutable callback/worker family acceptance
+in-flight calls,self-selection remains at native bpf entry;two tasks keep independent views;invalid selections preserve routing,no deterministic sleeping selected-frame witness;USERFAULTFD disabled in this config
+migration,unchanged component and runtime record layouts;no live state conversion in this step,migration acceptance not claimed
+rollback,incomplete/duplicate publication and bad selections refuse;both groups restore native;complete BusyBox outputs match oracle,binding rollback tested;prior state/effects are not undone
