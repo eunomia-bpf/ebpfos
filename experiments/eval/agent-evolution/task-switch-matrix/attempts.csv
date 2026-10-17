@@ -1,0 +1,9 @@
+stage,arm,rc,new_KVM_calls,image_sha256,clock,actual_before,actual_after
+KVM,paced-shared-forward,0,1,4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c,CLOCK_MONOTONIC,tsc,tsc
+KVM,unpaced-shared-forward,0,1,4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c,CLOCK_MONOTONIC,tsc,tsc
+KVM,unpaced-separate-forward,0,1,4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c,CLOCK_MONOTONIC,tsc,tsc
+KVM,paced-separate-forward,0,1,4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c,CLOCK_MONOTONIC,tsc,tsc
+KVM,paced-separate-reverse,0,1,4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c,CLOCK_MONOTONIC,tsc,tsc
+KVM,unpaced-separate-reverse,0,1,4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c,CLOCK_MONOTONIC,tsc,tsc
+KVM,unpaced-shared-reverse,0,1,4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c,CLOCK_MONOTONIC,tsc,tsc
+KVM,paced-shared-reverse,0,1,4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c,CLOCK_MONOTONIC,tsc,tsc

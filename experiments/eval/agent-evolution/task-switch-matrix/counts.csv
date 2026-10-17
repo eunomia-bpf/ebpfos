@@ -1,0 +1,17 @@
+metric,value
+kvm_boots,8
+checks,3100
+failed_checks,0
+loaded_bodies,48
+released_graphs,48
+selected_allocation_units,24576
+native_worker_pairs,416255
+actual_selection_windows,192
+selection_windows_with_complete_pairs,7
+selection_windows_without_complete_pairs,185
+selection_completions,62
+selection_windows_with_completions,55
+lifecycle_windows,16
+lifecycle_windows_with_complete_pairs,15
+new_whole_image_credit,0
+new_component_demonstrations,0

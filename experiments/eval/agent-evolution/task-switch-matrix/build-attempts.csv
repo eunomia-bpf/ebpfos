@@ -1,0 +1,3 @@
+stage,rc,wall_ns,new_KVM_calls,note
+initial-controller-build,0,4541562359,0,Host diagnostic; only final controller executes in guests
+controller-build,0,4499221115,0,Host diagnostic; only final controller executes in guests

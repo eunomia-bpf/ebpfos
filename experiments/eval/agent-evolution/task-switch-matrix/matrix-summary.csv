@@ -1,0 +1,5 @@
+pacing,sharing,boots,worker_pairs,selections,windows_with_complete_pairs,selection_completions,windows_with_completions,cadence_median_min_ns,cadence_median_max_ns,largest_full_completion_gap_ns,maximum_clipped_selection_gap_ns,lifecycle_windows,lifecycle_windows_with_complete_pairs
+paced,shared,2,65286,48,1,14,14,20051.0,20051.0,68741750,10050,4,3
+unpaced,shared,2,165899,48,0,18,18,5340.0,5400.0,94873408,6510,4,4
+unpaced,separate,2,115783,48,6,22,15,5200.0,5270.0,198295473,10180,4,4
+paced,separate,2,69287,48,0,8,8,20051.0,20051.0,120597816,6951,4,4

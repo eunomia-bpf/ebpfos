@@ -1,0 +1,9 @@
+arm,pacing,sharing,order,requested_period_ns,yield_every_pairs,parent_backing_dev,parent_backing_ino,worker_backing_dev,worker_backing_ino,actual_same_file,worker_samples,worker_maps_before,worker_maps_after
+paced-shared-forward,paced,shared,forward,20000,32,1,2,1,2,True,33167,13,13
+unpaced-shared-forward,unpaced,shared,forward,0,32,1,2,1,2,True,71203,13,13
+unpaced-separate-forward,unpaced,separate,forward,0,32,1,2,1,3,False,40707,13,13
+paced-separate-forward,paced,separate,forward,20000,32,1,2,1,3,False,34177,13,13
+paced-separate-reverse,paced,separate,reverse,20000,32,1,2,1,3,False,35110,13,13
+unpaced-separate-reverse,unpaced,separate,reverse,0,32,1,2,1,3,False,75076,13,13
+unpaced-shared-reverse,unpaced,shared,reverse,0,32,1,2,1,2,True,94696,13,13
+paced-shared-reverse,paced,shared,reverse,20000,32,1,2,1,2,True,32119,13,13

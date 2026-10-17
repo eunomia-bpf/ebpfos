@@ -1,0 +1,9 @@
+arm,pacing,sharing,order,worker_pairs,cadence_median_ns,cadence_p99_ns,cadence_maximum_ns,pair_median_ns,pair_maximum_ns,selections,windows_with_complete_pairs,selection_completions,windows_with_completions,request_minimum_ns,request_median_ns,request_maximum_ns,maximum_clipped_selection_gap_ns,largest_full_completion_gap_ns,largest_gap_overlapping_phases,lifecycle_windows,lifecycle_windows_with_complete_pairs
+paced-shared-forward,paced,shared,forward,33167,20051.0,292986,68748290,4610.0,68740610,24,0,6,6,1450,3640.0,10050,10050,68741750,cold-cohort-load,2,2
+unpaced-shared-forward,unpaced,shared,forward,71203,5340.0,305176,25577903,4830.0,25568522,24,0,13,13,2071,3391.0,6510,6510,25672234,cold-cohort-load,2,2
+unpaced-separate-forward,unpaced,separate,forward,40707,5200.0,373028,186147123,4700.0,198294993,24,2,7,5,1740,3645.0,12030,10180,198295473,baseline-after,2,2
+paced-separate-forward,paced,separate,forward,34177,20051.0,283566,120792460,4320.0,120596856,24,0,2,2,1640,3370.0,6951,6951,120597816,cold-cohort-load,2,2
+paced-separate-reverse,paced,separate,reverse,35110,20051.0,276955,17815219,4420.0,17803289,24,0,6,6,1420,3455.0,6330,6330,17804429,cold-cohort-load,2,2
+unpaced-separate-reverse,unpaced,separate,reverse,75076,5270.0,308437,10970420,4780.0,10967740,24,4,15,10,1760,4020.0,16180,7340,10968940,baseline-after,2,2
+unpaced-shared-reverse,unpaced,shared,reverse,94696,5400.0,390108,95313217,4900.0,94872218,24,0,5,5,2550,3485.0,6300,6300,94873408,cold-cohort-load,2,2
+paced-shared-reverse,paced,shared,reverse,32119,20051.0,270286,9696835,5020.0,6838342,24,1,8,8,1350,3620.0,17080,9540,9707676,cold-cohort-load,2,1

@@ -1,0 +1,9 @@
+phase,windows,windows_with_complete_pair,complete_pairs,maximum_clipped_completion_gap_ns,request_minimum_ns,request_median_ns,request_maximum_ns
+cold-cohort-load,8,8,190513,120597816,426281697,578759006.5,1204705330
+original,48,0,0,8391,1350,3400.5,8391
+proposal,48,3,3,9540,2520,3740.0,17080
+original-restored,48,0,0,10180,2060,3470.0,10180
+native-restored,48,4,5,8211,2450,3485.0,16180
+graph-retirement,8,7,123,241805,104712,193789.0,396559
+baseline-before,8,8,29958,116491773,200809910,202205745.5,203539613
+baseline-after,8,8,110636,103456563,200990824,202646540.5,203619912

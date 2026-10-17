@@ -1,0 +1,6 @@
+question,result,evidence,limit
+coverage,Same six graph instances per boot re-admit/release; no new canonical names,admissions.csv;releases.csv,Zero new whole-image credit
+overhead,Pacing/backing controls change observer load; actual cadence and API tails retained,arm-summary.csv;worker-distributions.csv,Not isolated ordinary-call or framework cost
+switching,Complete/partial/absent worker progress distinguished for every request,matrix-summary.csv;intervals.csv;worker-tails.csv,Not a machine-wide pause bound
+safety,"Actual inode/device identity, all contents, full work and VMA restoration checked",configurations.csv;checks.csv;samples.csv,Finite executions; separate mm and disjoint bytes
+usefulness,Resolution control qualifies interpretation of current mmap agent switching,matrix-summary.csv;arm-summary.csv,"No new policy benefit, component or lifetime-profit measurement"
