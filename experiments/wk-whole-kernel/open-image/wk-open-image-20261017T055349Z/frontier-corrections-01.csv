@@ -1694,3 +1694,4 @@ kprobe_prog_func_proto,8055,native-boundary,native-boundary: outside original fu
 tp_prog_func_proto,8057,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_tracing_func_proto
 tracing_prog_is_valid_access,8060,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_ctx_access
 pe_prog_func_proto,8062,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_tracing_func_proto
+trace_raw_output_pm_qos_update_flags,8076,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,trace_output_call

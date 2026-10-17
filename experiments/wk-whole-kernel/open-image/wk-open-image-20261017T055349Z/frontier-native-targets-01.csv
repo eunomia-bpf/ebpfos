@@ -1415,6 +1415,7 @@ trace_initcall_finish_cb,1,P
 trace_initcall_level_cb,1,P
 trace_initcall_start_cb,1,P
 trace_nop_print,1,P
+trace_output_call,1,P
 trace_page_fault_kernel,1,P
 trace_page_fault_user,1,P
 trace_pid_list_alloc,1,P
