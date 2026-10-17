@@ -1,0 +1,5 @@
+phase,samples,minimum_ns,median_ns,maximum_ns,scope
+keep,5,12141,13970,76132,Synchronous task-selection API latency; outside workload timer; not machine pause
+restore-native,6,11371,12945.0,14461,Synchronous task-selection API latency; outside workload timer; not machine pause
+rollback,7,11750,15180,189934,Synchronous task-selection API latency; outside workload timer; not machine pause
+training,12,1171,8870.0,520721,Synchronous task-selection API latency; outside workload timer; not machine pause

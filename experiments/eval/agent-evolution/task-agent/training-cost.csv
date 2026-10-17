@@ -1,0 +1,7 @@
+arm,copy,selected_training_ns,unselected_control_training_ns,scope
+forward-fixed,0,682632302,561375802,All measured training work retained; preloading/composition/publication and host/KVM startup excluded
+forward-fixed,1,284320534,302903336,All measured training work retained; preloading/composition/publication and host/KVM startup excluded
+forward-fixed,2,295865486,321777185,All measured training work retained; preloading/composition/publication and host/KVM startup excluded
+reverse-fixed,0,359828678,343875523,All measured training work retained; preloading/composition/publication and host/KVM startup excluded
+reverse-fixed,1,342432629,360750367,All measured training work retained; preloading/composition/publication and host/KVM startup excluded
+reverse-fixed,2,283458566,299563216,All measured training work retained; preloading/composition/publication and host/KVM startup excluded

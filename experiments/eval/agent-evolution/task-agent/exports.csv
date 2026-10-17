@@ -1,0 +1,13 @@
+arm,copy,version,function,btf_id,address,jit_offset,jit_bytes
+forward-fixed,0,0,__x64_sys_mmap,17,18446744072098939336,39,348
+forward-fixed,0,1,__x64_sys_mmap,17,18446744072098939856,39,487
+forward-fixed,1,0,__x64_sys_mmap,17,18446744072098940488,39,348
+forward-fixed,1,1,__x64_sys_mmap,17,18446744072098940944,39,487
+forward-fixed,2,0,__x64_sys_mmap,17,18446744072098941652,39,348
+forward-fixed,2,1,__x64_sys_mmap,17,18446744072098942176,39,487
+reverse-fixed,0,0,__x64_sys_mmap,17,18446744072098939468,39,348
+reverse-fixed,0,1,__x64_sys_mmap,17,18446744072098939956,39,487
+reverse-fixed,1,0,__x64_sys_mmap,17,18446744072098940564,39,348
+reverse-fixed,1,1,__x64_sys_mmap,17,18446744072098941040,39,487
+reverse-fixed,2,0,__x64_sys_mmap,17,18446744072098941644,39,348
+reverse-fixed,2,1,__x64_sys_mmap,17,18446744072098942156,39,487

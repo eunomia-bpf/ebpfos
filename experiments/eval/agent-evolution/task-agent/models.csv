@@ -1,0 +1,13 @@
+arm,copy,objective,keep,baseline_median_ns,proposal_median_ns,proposal_over_baseline,baseline_mmap_per_unit,proposal_mmap_per_unit,at_least_5_percent_faster,fewer_mmap_calls,scope
+forward-fixed,0,unchanged-legacy-client,True,33947260,18883548,0.5562613300749457,2.0,1.0,True,True,"Five 2048-unit training windows; bounded strict objective, no model-generated policy search"
+forward-fixed,0,optimized-native-client,False,28511611,18883548,0.662310803833568,1.0,1.0,True,False,"Five 2048-unit training windows; bounded strict objective, no model-generated policy search"
+forward-fixed,1,unchanged-legacy-client,True,17665904,13201354,0.7472787127112205,2.0,1.0,True,True,"Five 2048-unit training windows; bounded strict objective, no model-generated policy search"
+forward-fixed,1,optimized-native-client,False,12737165,13201354,1.036443667016954,1.0,1.0,False,False,"Five 2048-unit training windows; bounded strict objective, no model-generated policy search"
+forward-fixed,2,unchanged-legacy-client,True,17612762,13834877,0.7855029778975041,2.0,1.0,True,True,"Five 2048-unit training windows; bounded strict objective, no model-generated policy search"
+forward-fixed,2,optimized-native-client,False,13101223,13834877,1.0559988941490424,1.0,1.0,False,False,"Five 2048-unit training windows; bounded strict objective, no model-generated policy search"
+reverse-fixed,0,unchanged-legacy-client,False,16600598,16985306,1.0231743458880216,2.0,1.0,False,True,"Five 2048-unit training windows; bounded strict objective, no model-generated policy search"
+reverse-fixed,0,optimized-native-client,False,12257976,16985306,1.3856533900865853,1.0,1.0,False,False,"Five 2048-unit training windows; bounded strict objective, no model-generated policy search"
+reverse-fixed,1,unchanged-legacy-client,True,22909060,13256008,0.5786360505407031,2.0,1.0,True,True,"Five 2048-unit training windows; bounded strict objective, no model-generated policy search"
+reverse-fixed,1,optimized-native-client,False,17955626,13256008,0.7382648758667617,1.0,1.0,True,False,"Five 2048-unit training windows; bounded strict objective, no model-generated policy search"
+reverse-fixed,2,unchanged-legacy-client,True,16820092,13901771,0.826497916896055,2.0,1.0,True,True,"Five 2048-unit training windows; bounded strict objective, no model-generated policy search"
+reverse-fixed,2,optimized-native-client,False,12981681,13901771,1.0708760290751251,1.0,1.0,False,False,"Five 2048-unit training windows; bounded strict objective, no model-generated policy search"

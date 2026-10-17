@@ -1,0 +1,8 @@
+arm,controller_rc,primary,scope
+native-profile,0,False,"Earlier successful native profile and SIGBUS diagnostics, when present, are excluded from primary results"
+forward,135,False,"Earlier successful native profile and SIGBUS diagnostics, when present, are excluded from primary results"
+fault-detail,135,False,"Earlier successful native profile and SIGBUS diagnostics, when present, are excluded from primary results"
+fault-mapping,135,False,"Earlier successful native profile and SIGBUS diagnostics, when present, are excluded from primary results"
+native-profile-fixed,0,True,"Earlier successful native profile and SIGBUS diagnostics, when present, are excluded from primary results"
+forward-fixed,0,True,"Earlier successful native profile and SIGBUS diagnostics, when present, are excluded from primary results"
+reverse-fixed,0,True,"Earlier successful native profile and SIGBUS diagnostics, when present, are excluded from primary results"

@@ -1,0 +1,13 @@
+arm,copy,objective,keep,baseline_median_ns,proposal_median_ns,baseline_mmap_per_unit,proposal_mmap_per_unit,timing_improves,fewer_mmap_calls,training_selected_ns,training_control_ns
+forward-fixed,0,unchanged-legacy-client,1,33947260,18883548,2,1,1,1,682632302,561375802
+forward-fixed,0,optimized-native-client,0,28511611,18883548,1,1,1,0,682632302,561375802
+forward-fixed,1,unchanged-legacy-client,1,17665904,13201354,2,1,1,1,284320534,302903336
+forward-fixed,1,optimized-native-client,0,12737165,13201354,1,1,0,0,284320534,302903336
+forward-fixed,2,unchanged-legacy-client,1,17612762,13834877,2,1,1,1,295865486,321777185
+forward-fixed,2,optimized-native-client,0,13101223,13834877,1,1,0,0,295865486,321777185
+reverse-fixed,0,unchanged-legacy-client,0,16600598,16985306,2,1,0,1,359828678,343875523
+reverse-fixed,0,optimized-native-client,0,12257976,16985306,1,1,0,0,359828678,343875523
+reverse-fixed,1,unchanged-legacy-client,1,22909060,13256008,2,1,1,1,342432629,360750367
+reverse-fixed,1,optimized-native-client,0,17955626,13256008,1,1,1,0,342432629,360750367
+reverse-fixed,2,unchanged-legacy-client,1,16820092,13901771,2,1,1,1,283458566,299563216
+reverse-fixed,2,optimized-native-client,0,12981681,13901771,1,1,0,0,283458566,299563216

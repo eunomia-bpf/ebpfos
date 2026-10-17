@@ -1,0 +1,5 @@
+arm,objective,copies,kept,minimum_proposal_over_baseline,median_proposal_over_baseline,maximum_proposal_over_baseline,baseline_mmap_per_unit,proposal_mmap_per_unit
+forward-fixed,unchanged-legacy-client,3,3,0.5562613300749457,0.7472787127112205,0.7855029778975041,2.0,1.0
+forward-fixed,optimized-native-client,3,0,0.662310803833568,1.036443667016954,1.0559988941490424,1.0,1.0
+reverse-fixed,unchanged-legacy-client,3,2,0.5786360505407031,0.826497916896055,1.0231743458880216,2.0,1.0
+reverse-fixed,optimized-native-client,3,0,0.7382648758667617,1.0708760290751251,1.3856533900865853,1.0,1.0
