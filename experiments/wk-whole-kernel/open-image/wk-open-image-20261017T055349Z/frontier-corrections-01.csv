@@ -580,3 +580,17 @@ __bad_area,2442,"native-boundary: native inline arch_atomic_fetch_add in __bad_a
 spurious_kernel_fault,2446,native-boundary,native-boundary: outside original function lacks a checked native binding,spurious_kernel_fault_check
 unxlate_dev_mem_ptr,2464,native-boundary,native-boundary: outside original function lacks a checked native binding,memunmap
 __early_set_fixmap,2468,native-boundary,native-boundary: outside original function lacks a checked native binding,flush_tlb_one_user
+l1d_flush_evaluate,2514,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,l1d_flush_force_sigbus
+flush_tlb_multi,2524,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,flush_tlb_func;on_each_cpu_cond_mask;should_flush_tlb
+do_flush_tlb_all,2530,native-boundary,native-boundary: outside original function lacks a checked native binding,__flush_tlb_all
+do_kernel_range_flush,2533,native-boundary,native-boundary: outside original function lacks a checked native binding,flush_tlb_one_user
+flush_tlb_one_kernel,2535,native-boundary,native-boundary: outside original function lacks a checked native binding,flush_tlb_one_user
+setup_cpu_entry_areas,2541,"native-boundary: native inline variable__ffs in setup_cpu_entry_areas: refused frame: non-scalar, computati",native-boundary: outside original function lacks a checked native binding,init_cea_offsets;setup_cpu_entry_area
+percpu_setup_exception_stacks,2545,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,cea_map_percpu_pages
+percpu_setup_debug_store,2546,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,cea_map_percpu_pages
+slow_virt_to_phys,2550,native-boundary,native-boundary: outside original function lacks a checked native binding,lookup_address_in_pgd_attr
+change_page_attr_set_clr,2554,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__cpa_flush_tlb;lookup_address_in_pgd_attr;on_each_cpu_cond_mask
+cpa_flush_all,2556,native-boundary,native-boundary: outside original function lacks a checked native binding,__cpa_flush_all;on_each_cpu_cond_mask
+__cpa_flush_tlb,2557,native-boundary,native-boundary: outside original function lacks a checked native binding,__cpa_addr;flush_tlb_one_user
+__cpa_flush_all,2560,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__flush_tlb_all
+set_pages_uc,2570,native-boundary,native-boundary: outside original function lacks a checked native binding,set_memory_uc
