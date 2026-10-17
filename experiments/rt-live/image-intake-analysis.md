@@ -1108,3 +1108,5 @@ scratch. The preceding global cleanup `5bf0173bf` removed38,123 files/
 scratch retires after this publication;two reusable RT roots remain below3GiB.
 
 Raw:`results/rt-image-intake-20261017-01/batch-21/{native,compiled,failure}/`.
+
+After `3a036088f` was pushed, [retirement](image-intake-data/batch-21/retirement.csv) removed 37,729 completed files/211,193,856 allocated bytes across 10 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,014 canonical cohort-plus-one-repair object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,both execution-image pairs,source/executable/refusal/rollback archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-21/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
