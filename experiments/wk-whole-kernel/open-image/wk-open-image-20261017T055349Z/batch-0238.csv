@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+15241,import_ubuf,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+15242,import_iovec,0,not_compiled,,codegen: unsupported argument ABI,,V
+15243,__import_iovec,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+15244,copy_compat_iovec_from_user,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+15245,copy_iovec_from_user,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+15246,iovec_from_user,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+15247,fault_in_iov_iter_writeable,0,not_compiled,,native-boundary,,V
+15248,fault_in_iov_iter_readable,1,rejected,-13,other: # type=scalar expected=fp,58,V
+15249,dup_iter,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',11,V
+15250,copy_page_to_iter_nofault,0,not_compiled,,"native-boundary: native inline __preempt_count_add in copy_page_to_iter_nofault: refused frame: non-scalar,",,V
+15251,copy_page_to_iter,1,rejected,-22,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,29,V
+15252,_copy_to_iter,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+15253,copy_page_from_iter,1,rejected,-22,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,29,V
+15254,_copy_from_iter,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+15255,copy_folio_from_iter_atomic,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+15256,_copy_mc_to_iter,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+15257,_copy_from_iter_nocache,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+15259,_copy_from_iter_flushcache,0,not_compiled,,native-boundary: native inline __preempt_count_add in _copy_from_iter_flushcache: refused frame: non-scalar,,V
+15260,iov_iter_restore,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,50,U
+15261,__ctzsi2,1,admitted,0,,,
+15262,__ctzdi2,1,admitted,0,,,
+15263,__clzsi2,1,admitted,0,,,
+15264,__clzdi2,1,admitted,0,,,
+15265,bsearch,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15266,find_random_bit,0,not_compiled,,"native-boundary: native inline variable__ffs in find_random_bit: refused frame: non-scalar, computational o",,V
+15267,__find_nth_bit,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,121,U
+15268,find_next_clump8,1,rejected,-13,other: # type=scalar expected=fp,30,V
+15269,_find_next_bit,1,admitted,0,,,
+15270,_find_next_zero_bit,1,admitted,0,,,
+15271,_find_next_or_bit,1,admitted,0,,,
+15272,_find_next_andnot_bit,1,admitted,0,,,
+15273,_find_next_and_bit,1,admitted,0,,,
+15274,_find_last_bit,1,admitted,0,,,
+15275,_find_first_zero_bit,1,admitted,0,,,
+15276,_find_first_bit,1,admitted,0,,,
+15277,_find_first_andnot_bit,1,admitted,0,,,
+15278,_find_first_and_bit,1,admitted,0,,,
+15279,_find_first_and_and_bit,1,admitted,0,,,
+15280,__find_nth_and_bit,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,157,U
+15281,__find_nth_and_andnot_bit,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,190,U
+15282,llist_reverse_order,1,rejected,-13,other: pointer store: destination is not writable,10,V
+15283,llist_del_first_this,1,rejected,-13,other: pointer store: immediate is not a nullable null pointer,17,V
+15284,llist_del_first,1,rejected,-13,other: pointer store: immediate is not a nullable null pointer,15,V
+15285,lwq_dequeue_all,1,rejected,-13,other: pointer store: immediate is not a nullable null pointer,18,V
+15286,__lwq_dequeue,1,rejected,-13,other: pointer store: immediate is not a nullable null pointer,18,V
+15287,memweight,0,not_compiled,,"native-boundary: native inline __arch_hweight32 in memweight: refused frame: non-scalar, computational or m",,V
+15288,__kfifo_to_user_r,0,not_compiled,,native-boundary,,V
+15289,kfifo_copy_to_user,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+15290,__kfifo_to_user,0,not_compiled,,native-boundary,,V
+15291,__kfifo_skip_r,1,admitted,0,,,
+15292,__kfifo_out_r,0,not_compiled,,native-boundary,,V
+15293,kfifo_out_copy_r,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15294,__kfifo_out_peek_r,0,not_compiled,,native-boundary,,V
+15295,__kfifo_out_peek,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15296,__kfifo_out_linear_r,1,admitted,0,,,
+15297,__kfifo_out_linear,1,admitted,0,,,
+15298,__kfifo_out,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15299,__kfifo_max_r,1,admitted,0,,,
+15300,__kfifo_len_r,1,admitted,0,,,
+15301,__kfifo_init,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15302,__kfifo_in_r,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,101,V
+15303,__kfifo_in,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,127,V
+15304,__kfifo_from_user_r,0,not_compiled,,native-boundary,,V
+15305,kfifo_copy_from_user,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
