@@ -1,0 +1,17 @@
+path,files,logical_bytes,allocated_bytes,evidence_pushed
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/boundary-contract-composition/host-final,114,19586,466944,4b6576e546e9ad1194fdd73f421440551e701ebf
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/boundary-contract-composition/cohort-reader,1,90160,94208,4b6576e546e9ad1194fdd73f421440551e701ebf
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/boundary-contract-composition/cohort.json,1,1213259,1216512,4b6576e546e9ad1194fdd73f421440551e701ebf
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/boundary-contract-composition/cohort-selected.def,1,844114,847872,4b6576e546e9ad1194fdd73f421440551e701ebf
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/boundary-contract-composition/select-before,1,77272,77824,4b6576e546e9ad1194fdd73f421440551e701ebf
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/boundary-contract-composition/host,29,4207,118784,4b6576e546e9ad1194fdd73f421440551e701ebf
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/boundary-contract-composition/selected-reference.json,1,12161,12288,4b6576e546e9ad1194fdd73f421440551e701ebf
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/boundary-contract-composition/kvm,13,21636414,21680128,4b6576e546e9ad1194fdd73f421440551e701ebf
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/boundary-contract-composition/selected-reference.def,1,792146,794624,4b6576e546e9ad1194fdd73f421440551e701ebf
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/boundary-contract-composition/cohort-before.def,1,815754,819200,4b6576e546e9ad1194fdd73f421440551e701ebf
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/boundary-contract-composition/cohort-repeat.def,1,844114,847872,4b6576e546e9ad1194fdd73f421440551e701ebf
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/boundary-contract-composition/image-checks.json,1,17222,20480,4b6576e546e9ad1194fdd73f421440551e701ebf
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/boundary-contract-composition/cohort-current.def,1,822432,823296,4b6576e546e9ad1194fdd73f421440551e701ebf
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/nested-rcu,34,378535,495616,4b6576e546e9ad1194fdd73f421440551e701ebf
+results/p-boundary-contract-composition-20261017,97,1118629,1462272,4b6576e546e9ad1194fdd73f421440551e701ebf
+/tmp/p-rcu-wrappers.ll,1,47782693,47788032,4b6576e546e9ad1194fdd73f421440551e701ebf
