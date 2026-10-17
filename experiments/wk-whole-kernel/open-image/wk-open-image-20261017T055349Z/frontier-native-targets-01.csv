@@ -27,6 +27,7 @@ perf_aux_output_end,6,P
 register_syscore,6,P
 update_curr_dl,6,P
 __flush_tlb_all,5,P
+__futex_unqueue,5,P
 avg_vruntime,5,P
 cpupri_set,5,P
 flush_tlb_one_user,5,P
@@ -54,6 +55,7 @@ desc_update_last_finalized,4,P
 device_initialize,4,P
 devres_remove,4,P
 do_trap,4,P
+futex_private_hash_get,4,P
 intel_pmu_disable_bts,4,P
 nbcon_kthreads_wake,4,P
 perf_aux_output_begin,4,P
@@ -90,12 +92,14 @@ cpudl_clear,3,P
 cpudl_set,3,P
 cpupri_find_fitness,3,P
 crash_nmi_callback,3,P
+do_no_restart_syscall,3,P
 entity_lag,3,P
 find_lowest_rq,3,P
 fixup_vdso_exception,3,P
 flag_nproc_exceeded,3,P
 fpu_sync_fpstate,3,P
-futex_private_hash_get,3,P
+futex_private_hash_put,3,P
+futex_unqueue,3,P
 get_branch_type,3,P
 get_push_task,3,P
 get_work_pool,3,P
@@ -165,7 +169,8 @@ __e820__mapped_all,2,P
 __find_resource_space,2,P
 __free_percpu_irq,2,P
 __futex_hash,2,P
-__futex_unqueue,2,P
+__futex_pivot_hash,2,P
+__futex_wait,2,P
 __get_old_timespec32,2,P
 __hrtimer_get_next_event,2,P
 __init_extra_mapping,2,P
@@ -237,7 +242,6 @@ dmam_release,2,P
 do_getpgid,2,P
 do_idle,2,P
 do_nanosleep,2,P
-do_no_restart_syscall,2,P
 do_sched_setscheduler,2,P
 do_sched_yield,2,P
 do_send_specific,2,P
@@ -257,7 +261,15 @@ fpstate_reset,2,P
 freq_invariance_enable,2,P
 ftrace_modify_code_direct,2,P
 function_graph_enter_regs,2,P
+futex2_setup_timeout,2,P
+futex_hash,2,P
+futex_hash_allocate,2,P
+futex_parse_waitv,2,P
 futex_pivot_hash,2,P
+futex_ref_is_dead,2,P
+futex_requeue,2,P
+futex_wait,2,P
+futex_wake_mark,2,P
 get_microcode_blob,2,P
 get_next_freq,2,P
 glc_get_event_constraints,2,P
@@ -324,6 +336,7 @@ ptrace_do_notify,2,P
 ptrace_fill_bp_fields,2,P
 push_dl_tasks,2,P
 push_rt_tasks,2,P
+put_pi_state,2,P
 rcu_is_cpu_rrupt_from_idle,2,P
 rcu_spawn_tasks_kthread_generic,2,P
 rcu_tasks_pertask,2,P
@@ -363,6 +376,7 @@ update_spec_ctrl_cond,2,P
 user_single_step_report,2,P
 uts_proc_notify,2,P
 wait_for_common_io,2,P
+wake_q_add_safe,2,P
 wakeup_preempt_dl,2,P
 warn_bad_vsyscall,2,P
 workqueue_apply_unbound_cpumask,2,P
@@ -446,7 +460,6 @@ __down_interruptible,1,P
 __down_killable,1,P
 __early_make_pgtable,1,P
 __emulate_vsyscall,1,P
-__futex_pivot_hash,1,P
 __getparam_dl,1,P
 __lapic_update_tsc_freq,1,P
 __p4_pmu_enable_event,1,P
@@ -636,6 +649,7 @@ dma_direct_sync_sg_for_cpu,1,P
 dma_direct_sync_sg_for_device,1,P
 dma_mmap_pages,1,P
 dmam_match,1,P
+do_futex,1,P
 do_initcalls,1,P
 do_int3,1,P
 do_int3_user,1,P
@@ -695,14 +709,26 @@ free_resource,1,P
 free_vm_stack_cache,1,P
 ftrace_check_record,1,P
 ftrace_ops_assist_func,1,P
+futex_do_wait,1,P
 futex_init,1,P
-futex_private_hash_put,1,P
-futex_ref_is_dead,1,P
+futex_lock_pi,1,P
+futex_pivot_pending,1,P
+futex_private_hash,1,P
+futex_ref_rcu,1,P
+futex_setup_timer,1,P
+futex_unlock_pi,1,P
+futex_wait_multiple,1,P
+futex_wait_multiple_setup,1,P
+futex_wait_requeue_pi,1,P
+futex_wait_restart,1,P
+futex_wait_setup,1,P
+futex_wake_op,1,P
 fwspec_to_domain,1,P
 get_boottime_timespec,1,P
 get_cpu_address_sizes,1,P
 get_data,1,P
 get_data_src,1,P
+get_futex_key,1,P
 get_mpc_size,1,P
 get_params,1,P
 get_setup_data_paddr,1,P
@@ -845,6 +871,7 @@ microcode_bsp_resume,1,P
 microcode_init,1,P
 mm_free_global_asid,1,P
 mmap_init,1,P
+mmput_async,1,P
 mmput_async_fn,1,P
 modify_user_hw_breakpoint,1,P
 mp_unmap_irq,1,P
@@ -900,6 +927,7 @@ perf_pmu_register,1,P
 perf_pmu_resched,1,P
 perf_report_aux_output_id,1,P
 pgtable_bad,1,P
+pi_state_update_owner,1,P
 pick_earliest_pushable_dl_task,1,P
 pick_next_task_fair,1,P
 pid_child_should_wake,1,P
@@ -934,7 +962,6 @@ ptrace_register_breakpoint,1,P
 ptrace_report_syscall_entry,1,P
 ptrace_report_syscall_exit,1,P
 ptrace_triggered,1,P
-put_pi_state,1,P
 pwq_release_workfn,1,P
 pwq_tryinc_nr_active,1,P
 raw_irqentry_exit_cond_resched,1,P
@@ -968,6 +995,7 @@ resume_user_mode_work,1,P
 retrigger_next_event,1,P
 romchecksum,1,P
 romsignature,1,P
+rt_mutex_futex_unlock,1,P
 rt_mutex_handle_deadlock,1,P
 rt_mutex_postunlock,1,P
 rt_mutex_slowtrylock,1,P
@@ -1101,7 +1129,6 @@ version_sysfs_builtin,1,P
 vmemmap_populate_address,1,P
 vmemmap_populate_hugepages,1,P
 wait_rcu_exp_gp,1,P
-wake_q_add_safe,1,P
 wake_up_all_idle_cpus,1,P
 work_for_cpu_fn,1,P
 work_on_cpu_key,1,P
