@@ -1,6 +1,6 @@
 # Scheduler verification/link frontier — immediate route review
 
-**Linked in place:239/827. Compiled but unlinked:573.** Largest coherent switch:342 total,239 scheduler/133 BusyBox/13 VFS core. Exact retained339 EV cohort:61 scheduler entries observed;current3 arrivals outside scheduler have no hit measurement. Per-call cost unmeasured. Latest complete WK221501:812 compiled/306 own-body admitted/81 closure-complete,delta+3/−1/0. The573 partition340 named rejects/117 unchecked/116 admitted runtime obligations. Forty-nine linked names lack WK own admission under this different recipe;do not treat the cohorts as a funnel. [Exact current gap/owners/regression](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-221501/analysis.md). Earlier scoped paragraphs below retain their dated recipe/counts.
+**Linked in place:240/827. Compiled but unlinked:572.** Largest coherent switch:343 total,240 scheduler/134 BusyBox/13 VFS core. New arrival:update_rq_clock,1 logic/0 wrappers;cpu_util still needs native scalar-tail register transport(SC/RT). Primary WK221501 remains812 compiled/306 own/81 closed;the572 gap partitions339 named rejects/117 unchecked/116 admitted runtime obligations. [Every current class/name/owner](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-221501-linked240/analysis.md). The exact retained339 EV cohort observes61 scheduler entries;new update_rq_clock has no hit measurement. Per-call cost unmeasured.
 
 Active234507 compile checkpoint:**813/827,+1 logic/0 wrapper gains,0 losses**. The real2604-slot sched_balance_rq provider now emits;the preceding complete812/306/81 cohort remains separate. Current source-only uncompiled rank:wake_q_add710 ofall813 compiled roots,do_idle2,housekeeping_setup2;the earlier543 rank used only compiled-but-unlinked roots. These are overlapping reach counts,not observed admission/closure gains. [All827 flags/actual symbol/current blocker rank](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/sched-compile/joined-readback.md).
 
@@ -73,10 +73,10 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block543 potenti
 | other: # is ptr_sched_dl_entity invalid negative access: off=-# | 5 | 5/0/0 | U / V |
 | other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_ | 5 | 4/0/1 | U / V |
 | memory_alignment: misaligned access off (#; #)+# size # | 4 | 4/0/0 | U / V |
-| offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed | 4 | 4/0/0 | U / V |
 | other: # is ptr_list_head invalid negative access: off=-# | 4 | 3/0/1 | U / V |
 | field_authority: pointer store: field authority missing for func## type=# off=# size=# | 3 | 3/0/0 | U / V |
 | memory_bounds: invalid access to memory, mem_size=# off=# size=# | 3 | 3/0/0 | U / V |
+| offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed | 3 | 3/0/0 | U / V |
 | offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed | 3 | 3/0/0 | U / V |
 | other: # cannot write into rdonly_untrusted_mem | 3 | 3/0/0 | U / V |
 | other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #) | 3 | 3/0/0 | U / V |
@@ -120,7 +120,7 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block543 potenti
 | inline assembly | 0 | 0/0/0 | P |
 | unimplemented opcode | 0 | 0/0/0 | U |
 
-The current full table sums573;it does not count unchecked bodies as named verifier rejections. “No diagnostic” rows remain visible rather than invented causes. Source compilation and image identities,actual global callee bodies,raw receipts and unchanged budget caveat remain in the [completed census](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T221501Z/joined-readback.md). Historical2048 subprograms differs from upstream256. Raw `results/wk-sched-compiler-refresh-20261016T211428Z/sched/` is cited by the completed analysis/CSVs;this route review only reaggregates those committed rows and adds0 compiler/KVM/link/timing calls or new raw run. Scheduler per-call prices remain unmeasured;the separate filesystem/UART measurements keep their own scopes.
+The current full table sums572;it does not count unchecked bodies as named verifier rejections. “No diagnostic” rows remain visible rather than invented causes. Source compilation and image identities,actual global callee bodies,raw receipts and unchanged budget caveat remain in the [completed census](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T221501Z/joined-readback.md). Historical2048 subprograms differs from upstream256. Raw `results/wk-sched-compiler-refresh-20261016T211428Z/sched/` is cited by the completed analysis/CSVs;this route review only reaggregates those committed rows and adds0 compiler/KVM/link/timing calls or new raw run. Scheduler per-call prices remain unmeasured;the separate filesystem/UART measurements keep their own scopes.
 
 211428 removes the duplicate-storage helper link stop for force_compatible_cpus_allowed_ptr;guest libbpf now refuses its missing compiled __schedule binding before named checking. Dependency37→38,duplicate-symbol1→0;0 own/closure/link gains. [Current exact gap/counts](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/analysis.md).
 

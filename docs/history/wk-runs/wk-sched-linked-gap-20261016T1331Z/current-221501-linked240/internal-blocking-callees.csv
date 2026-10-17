@@ -1,0 +1,8 @@
+callee,functions_blocked,owner,state,cause
+sched_balance_rq,542,U / P,not compiled,codegen: BPF stack limit exceeded
+wake_q_add,542,U / V,not compiled,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage
+do_idle,2,U,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+housekeeping_setup,2,P,not compiled,native-boundary: outside module function lacks a checked native binding
+sched_clock_init_late,1,U,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+sched_show_task,1,U,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+sysrq_sched_debug_show,1,U,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage

@@ -1,0 +1,3 @@
+function,source_file,complete_SC_image_admitted,register_entry_status,actual_RT_image_ABI,entry_prepared,newly_linked_in_place
+update_rq_clock,kernel/sched/core.c,1,already_registers,compatible,1,1
+cpu_util,kernel/sched/fair.c,1,packet_descriptor,needs_register_abi_lowering,0,0

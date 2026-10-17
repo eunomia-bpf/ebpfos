@@ -1,0 +1,5 @@
+arm,copy,attempt,log_level,log_capacity,log_bytes,load_rc,program_fd,retry
+compiled,first,0,2,16777216,95903,0,1931,0
+compiled,second,0,2,16777216,95903,0,1933,0
+failure,first,0,2,16777216,95903,0,1931,0
+failure,second,0,2,16777216,95903,0,1933,0

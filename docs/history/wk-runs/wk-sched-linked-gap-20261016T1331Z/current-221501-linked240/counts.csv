@@ -1,0 +1,15 @@
+metric,value
+primary_compiled,812
+primary_own_body_admitted,306
+primary_closure_complete,81
+linked_all,343
+linked_scheduler,240
+linked_BusyBox,134
+linked_VFS,13
+compiled_not_linked,572
+primary_named_rejected,339
+primary_not_checked,117
+primary_own_admitted_runtime_obligations,116
+latest_scheduler_logic_links,1
+latest_trace_forwarder_links,0
+new_WK_KVM_calls,0
