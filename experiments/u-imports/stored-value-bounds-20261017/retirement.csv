@@ -1,0 +1,3 @@
+path,files,logical_bytes,allocated_bytes,removed
+.build/u-stored-bounds-20261017,5982,211938433,227958784,1
+results/u-writer-effects-20261017,28,47024874,47132672,1
