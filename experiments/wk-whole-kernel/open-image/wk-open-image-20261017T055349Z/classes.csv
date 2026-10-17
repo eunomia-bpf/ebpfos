@@ -1,20 +1,20 @@
 cause,functions,owner
-native-boundary,1602,V
+native-boundary,1627,V
 native-boundary: source ABI differs from matching-image FUNC_PROTO,1485,P
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1274,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1277,V
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1131,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,772,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,751,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,776,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,753,V
 ownership: # must be referenced or trusted,717,U
 pointer_provenance: # invalid mem access 'scalar',350,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),247,V
 other: pointer store: destination is not writable,183,V
+codegen: unsupported argument ABI,146,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",144,V
-codegen: unsupported argument ABI,141,V
 unresolved_symbol: unresolved extern or call binding,115,P
 other: # type=scalar expected=fp,111,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",107,V
-field_authority: pointer store: field authority missing for func## type=# off=# size=#,94,U
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,97,U
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",94,V
 memory_bounds: access beyond BTF type bounds,93,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,80,V
@@ -96,6 +96,7 @@ assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 btf_prototype: arg## has invalid combination of tags,3,V
 btf_prototype: arg## scalar exceeds declared maximum #,3,V
 codegen: only small returns supported,3,V
+codegen: unsupported dynamic stack allocation,3,U
 lock_state: kernel function _raw_spin_unlock args## expected pointer to STRUCT raw_spinlock but # has ,3,U
 "native-boundary: {""native_constant_formals"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forw",3,V
@@ -143,7 +144,6 @@ assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,1,P
 "assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1,P
 "assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,P
 assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,P
-codegen: unsupported dynamic stack allocation,1,U
 global_linkage: callback function not static,1,V
 "lock_state: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",1,U
 lock_state: cannot access ptr member s_qcop with moff # in struct super_block with off # size #,1,U

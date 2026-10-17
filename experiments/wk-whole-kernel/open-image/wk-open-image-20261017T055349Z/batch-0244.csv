@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+15632,ZSTD_estimateDDictSize,1,admitted,0,,,
+15633,ZSTD_sizeof_DDict,1,admitted,0,,,
+15634,ZSTD_getDictID_fromDDict,1,admitted,0,,,
+15635,ZSTD_sizeof_DCtx,1,admitted,0,,,
+15636,ZSTD_estimateDCtxSize,1,admitted,0,,,
+15637,ZSTD_initStaticDCtx,0,not_compiled,,native-boundary,,V
+15638,ZSTD_initDCtx_internal,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,8,U
+15639,ZSTD_createDCtx_advanced,0,not_compiled,,codegen: unsupported dynamic stack allocation,,U
+15640,ZSTD_createDCtx,1,admitted,0,,,
+15641,ZSTD_freeDCtx,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,V
+15642,ZSTD_copyDCtx,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,30,U
+15643,ZSTD_isFrame,1,admitted,0,,,
+15644,ZSTD_isSkippableFrame,1,admitted,0,,,
+15645,ZSTD_frameHeaderSize,0,not_compiled,,native-boundary,,V
+15646,ZSTD_frameHeaderSize_internal,1,admitted,0,,,
+15647,ZSTD_getFrameHeader_advanced,0,not_compiled,,native-boundary,,V
+15648,ZSTD_getFrameHeader,0,not_compiled,,native-boundary,,V
+15649,ZSTD_getFrameContentSize,0,not_compiled,,native-boundary,,V
+15650,ZSTD_readSkippableFrame,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15651,ZSTD_findDecompressedSize,0,not_compiled,,native-boundary,,V
+15652,ZSTD_findFrameSizeInfo,0,not_compiled,,native-boundary,,V
+15653,ZSTD_findFrameCompressedSize,0,not_compiled,,native-boundary,,V
+15654,ZSTD_getDecompressedSize,0,not_compiled,,native-boundary,,V
+15655,ZSTD_decompressBound,0,not_compiled,,native-boundary,,V
+15656,ZSTD_decompressionMargin,0,not_compiled,,native-boundary,,V
+15657,ZSTD_insertBlock,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15658,ZSTD_decompress_usingDict,0,not_compiled,,codegen: unsupported argument ABI,,V
+15659,ZSTD_decompressMultiFrame,0,not_compiled,,codegen: unsupported argument ABI,,V
+15660,ZSTD_decompressBegin_usingDDict,0,not_compiled,,native-boundary,,V
+15661,ZSTD_decompressBegin_usingDict,0,not_compiled,,native-boundary,,V
+15662,ZSTD_decodeFrameHeader,0,not_compiled,,native-boundary,,V
+15663,ZSTD_DCtx_selectFrameDDict,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+15664,ZSTD_loadDEntropy,0,not_compiled,,codegen: unsupported argument ABI,,V
+15665,ZSTD_decompressDCtx,0,not_compiled,,codegen: unsupported argument ABI,,V
+15666,ZSTD_getDDict,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,V
+15667,ZSTD_decompress_usingDDict,0,not_compiled,,codegen: unsupported argument ABI,,V
+15668,ZSTD_decompress,1,admitted,0,,,
+15669,ZSTD_nextSrcSizeToDecompress,1,admitted,0,,,
+15670,ZSTD_nextInputType,1,admitted,0,,,
+15671,ZSTD_decompressContinue,0,not_compiled,,native-boundary,,V
+15672,ZSTD_decompressBegin,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,12,U
+15673,ZSTD_getDictID_fromDict,1,admitted,0,,,
+15674,ZSTD_getDictID_fromFrame,0,not_compiled,,native-boundary,,V
+15675,ZSTD_createDStream,1,admitted,0,,,
+15676,ZSTD_initStaticDStream,0,not_compiled,,native-boundary,,V
+15677,ZSTD_createDStream_advanced,0,not_compiled,,codegen: unsupported dynamic stack allocation,,U
+15678,ZSTD_freeDStream,0,not_compiled,,native-boundary,,V
+15679,ZSTD_DStreamInSize,1,admitted,0,,,
+15680,ZSTD_DStreamOutSize,1,admitted,0,,,
+15681,ZSTD_DCtx_loadDictionary_advanced,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+15682,ZSTD_DCtx_loadDictionary_byReference,0,not_compiled,,native-boundary,,V
+15683,ZSTD_DCtx_loadDictionary,0,not_compiled,,native-boundary,,V
+15684,ZSTD_DCtx_refPrefix_advanced,0,not_compiled,,native-boundary,,V
+15685,ZSTD_DCtx_refPrefix,0,not_compiled,,native-boundary,,V
+15686,ZSTD_initDStream_usingDict,0,not_compiled,,native-boundary,,V
+15687,ZSTD_DCtx_reset,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,V
+15688,ZSTD_initDStream,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,24,V
+15689,ZSTD_DCtx_refDDict,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+15690,ZSTD_DDictHashSet_emplaceDDict,0,not_compiled,,native-boundary,,V
+15691,ZSTD_initDStream_usingDDict,0,not_compiled,,native-boundary,,V
+15692,ZSTD_resetDStream,1,admitted,0,,,
+15693,ZSTD_DCtx_setMaxWindowSize,1,admitted,0,,,
+15694,ZSTD_dParam_getBounds,1,admitted,0,,,
+15695,ZSTD_DCtx_setFormat,1,admitted,0,,,
