@@ -1,0 +1,2 @@
+function,module,compiled,own_body_admitted,complete_real_body_load_admitted,all_eBPF_closure_complete,new_whole_image_links,new_scheduler_links,new_BusyBox_links,BusyBox_trace_member,PoC8_accepted,isolated_binding_cost,changed_implementation_benefit,machine_wide_switching_pause
+do_sched_yield,kernel/sched,1,1,1,unestablished,0,0,0,False,False,unmeasured,unmeasured,unmeasured

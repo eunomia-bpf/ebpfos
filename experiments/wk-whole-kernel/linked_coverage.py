@@ -30,6 +30,17 @@ def write(path,data):
     body=stream.getvalue().encode();assert len(body)<=1000000,path
     if not path.exists()or path.read_bytes()!=body:path.write_bytes(body)
 
+def scoped_call_cost(label,directory=None):
+    """Retain a priced syscall scope without projecting it onto the module."""
+    if label not in ['Whole image','Target kernel/sched']:return 'Unmeasured'
+    directory=directory or ROOT/'experiments/wk-whole-kernel/sched-call-cost'
+    path=directory/'contrasts.csv'
+    if not path.exists():return 'Unmeasured'
+    active=[r for r in rows(path)if r['arm']in ['active-forward','active-reverse']]
+    assert len(active)==4
+    ratios=[float(r['ratio'])for r in active]
+    return f'1 function: sched_yield {min(ratios):.2f}–{max(ratios):.2f}× syscall; binding unmeasured'
+
 def leading_classes(data,limit=8):
     """Keep every cause tied at the displayed rank; spelling is not evidence."""
     nonzero=[r for r in data if int(r['functions'])]
@@ -270,7 +281,7 @@ def collect():
     baseline=rt_names;added=set(evidence)-baseline
     scopes=[]
     for label,nn in [('Whole image',set(inventory)),('Target kernel/sched',sched),('VFS core fs/*.c',vfs),('BusyBox paths',bb)]:
-        scopes.append(dict(scope=label,denominator=len(nn),linked_in_place=len(set(evidence)&nn),RT_cohort=len(baseline&nn),other_lane_unique_additions=len(added&nn),observed_compiled_entries=len(observed&nn),per_call_cost_against_native='Unmeasured',scope_note='Union of named scoped KVM cohorts; not one jointly resident cohort'))
+        scopes.append(dict(scope=label,denominator=len(nn),linked_in_place=len(set(evidence)&nn),RT_cohort=len(baseline&nn),other_lane_unique_additions=len(added&nn),observed_compiled_entries=len(observed&nn),per_call_cost_against_native=scoped_call_cost(label),scope_note='Union of named scoped KVM cohorts; not one jointly resident cohort'))
     delta=[dict(function=n,id=inventory[n]['id'],source=inventory[n]['source'],scheduler=n in sched,VFS_core=n in vfs,BusyBox=n in bb,kind=kind(n)if n in sched else'other module',source_ids=';'.join(sorted(evidence[n])))for n in sorted(added)]
     old={r['function']for r in rows(ROOT/'experiments/rt-live/image-intake-data/batch-14/functions.csv')}
     headline_delta=[dict(change='addition'if n in evidence else'withdrawal',function=n,scheduler=n in sched,VFS_core=n in vfs,BusyBox=n in bb,source_ids=';'.join(sorted(evidence.get(n,()))),baseline='former RT2230 headline')for n in sorted(set(evidence)^old)]
@@ -386,7 +397,7 @@ Source evidence:{', '.join('['+r['source_id']+'](../../../'+r['analysis']+')'for
     paths.append(p)
     marker='<!-- WK REAL ENTRY -->';end='<!-- END WK REAL ENTRY -->';status=ROOT/'experiments/wk-whole-kernel/STATUS.md';body=status.read_text();a=body.index(marker);b=body.index(end)+len(end)
     table=marker+'\n\n| Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |\n|---|---:|---|---|\n'
-    for r in data['scopes']:table+=f'| {r["scope"]} | **{r["linked_in_place"]:,}/{r["denominator"]:,}** | ≥{r["observed_compiled_entries"]} witnessed (any wave) | Unmeasured |\n'
+    for r in data['scopes']:table+=f'| {r["scope"]} | **{r["linked_in_place"]:,}/{r["denominator"]:,}** | ≥{r["observed_compiled_entries"]} witnessed (any wave) | {r["per_call_cost_against_native"]} |\n'
     table+=f'\n[One named union](linked-coverage/analysis.md):RT{rt["linked_functions"]:,} +{added} distinct scoped lane names;scheduler +{logic} logic/{wrappers} trace wrappers. Sources/images remain scoped;largest common cohort RT{rt["linked_functions"]:,},not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.\n'+end
     revised=body[:a]+table+body[b:];revised=re.sub(r'\*\*\d+ compiled/unlinked:\d+ rejected /\d+ not checked /\d+ admitted\.\*\*',f"**{gap_counts['compiled_unlinked']} compiled/unlinked:{gap_counts['named_refusals_unlinked']} rejected /{gap_counts['unchecked_unlinked']} not checked /{gap_counts['admitted_unlinked']} admitted.**",revised)
     labels={

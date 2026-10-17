@@ -5,6 +5,16 @@ from pathlib import Path
 import linked_coverage as coverage
 
 class LaneUnion(unittest.TestCase):
+    def test_scoped_price_does_not_price_unmeasured_modules_or_observers(self):
+        directory=coverage.ROOT/'experiments/wk-whole-kernel/sched-call-cost'
+        actual=coverage.scoped_call_cost('Target kernel/sched',directory)
+        self.assertIn('1 function: sched_yield 2.21–2.26× syscall',actual)
+        self.assertIn('binding unmeasured',actual)
+        for label in ['BusyBox paths','VFS core fs/*.c']:
+            self.assertEqual(coverage.scoped_call_cost(label,directory),'Unmeasured')
+        with patch.object(coverage,'rows',return_value=[r for r in coverage.rows(directory/'contrasts.csv')if not r['arm'].startswith('active')]):
+            with self.assertRaises(AssertionError):coverage.scoped_call_cost('Whole image',directory)
+
     def test_historical_hits_survive_a_later_unsampled_round(self):
         root=coverage.ROOT/'experiments/rt-live/image-intake-data'
         paths=[root/'batch-24',root/'batch-23']

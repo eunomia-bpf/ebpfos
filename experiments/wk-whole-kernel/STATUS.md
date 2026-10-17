@@ -4,8 +4,8 @@
 
 | Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,422/20,965** | ≥169 witnessed (any wave) | Unmeasured |
-| Target kernel/sched | **279/827** | ≥70 witnessed (any wave) | Unmeasured |
+| Whole image | **2,422/20,965** | ≥169 witnessed (any wave) | 1 function: sched_yield 2.21–2.26× syscall; binding unmeasured |
+| Target kernel/sched | **279/827** | ≥70 witnessed (any wave) | 1 function: sched_yield 2.21–2.26× syscall; binding unmeasured |
 | VFS core fs/*.c | **97/1,684** | ≥12 witnessed (any wave) | Unmeasured |
 | BusyBox paths | **148/1,012** | ≥128 witnessed (any wave) | Unmeasured |
 
@@ -16,7 +16,7 @@ Per-process plus agent evolution: **2 bounded no-hook loops; memory component 2 
 
 [Matched component calls](../eval/agent-evolution/task-component-cost/analysis.md):5 KVM/58,640 checks/4,500 mappings/60 releases. Native/original/proposal mmap medians1.270–1.280/1.330/1.340–1.360µs;munmap3.490/2.430–2.550/3.490–3.521µs. Munmap copy/size Δ−75.747..+145.925µs;native-only shams−141.229..+249.611µs. Both native neighbors/tails retained. Whole successful syscalls;isolated binding price unmeasured. [Prior mmap-only](../eval/agent-evolution/task-entry-identical/analysis.md) remains separate.
 
-[Five-question PoC8 readback](../eval/agent-evolution/acceptance/analysis.md):24 charged episodes/144 signed call contrasts reconciled;seven host controls pass. Binding cost/global pause remain open;no new execution credit.
+[Matched scheduler calls](sched-call-cost/analysis.md):5 KVM;two unchanged copies,267–271ns/syscall versus native117–123ns;**+148–151ns (2.21–2.26×)**. Shams−0.86..+3.26ns;512,000 separate compiled witnesses. Switch-request walls1.32–130.26ms include transport/quiescence,not a global pause bound. PoC8 remains unaccepted;24 charged agent episodes/144 contrasts retained.
 
 Open-boundary whole image: **3,037 own admitted /6,686 compiled /12,096 completed of20,965**;8,869 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
