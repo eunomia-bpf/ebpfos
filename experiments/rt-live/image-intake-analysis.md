@@ -2572,3 +2572,5 @@ retain all selected units,source authorities,exact frozen tools/control closure,
 commands,three output tarballs and static machine-code comparisons. Expanded
 completed duplicates retire only after this evidence is pushed;canonical
 artifacts and two reusable RT build roots stay.
+
+After `58cd5cebc` was pushed,[retirement](image-intake-data/batch-35/retirement.csv) removed 41,637 completed raw/build files/251,547,648 allocated bytes across10 owned paths. Inventory was persisted before deletion. Raw directory citations above are now historical;all7,452 current canonical object/authority/final-IR references,prior/current manifests,quarantine,three before/after readbacks,two image pairs and all replay archives remain hash-identical. All21 retained ZIPs passed CRC. [Readback checks](image-intake-data/batch-35/retirement-checks.csv). No live reader or foreign path was removed;two reusable RT roots remain below3GiB.
