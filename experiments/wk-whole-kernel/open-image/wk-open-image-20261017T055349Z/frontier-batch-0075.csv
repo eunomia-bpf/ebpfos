@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+3979,notify_die,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3980,ksysfs_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3981,rcu_normal_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3982,rcu_normal_store,1,rejected,-22,other: kernel function kstrtoint args## pointer type INT int is not supported,20,20,V
+3983,rcu_expedited_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3984,rcu_expedited_store,1,rejected,-22,other: kernel function kstrtoint args## pointer type INT int is not supported,20,20,V
+3985,address_bits_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3986,cpu_byteorder_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3987,uevent_seqnum_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3988,fscaps_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3989,set_security_override,1,admitted,0,,,,
+3990,set_create_files_as,1,admitted,0,,,,
+3991,prepare_kernel_cred,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U
+3992,get_task_cred,1,rejected,-13,other: pointer store: destination is not writable,25,25,V
+3993,__put_cred,1,rejected,-22,ownership: # must be referenced or trusted,24,24,U
+3994,put_cred_rcu,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3995,prepare_creds,1,rejected,-22,ownership: # must be referenced or trusted,10,10,U
+3996,abort_creds,1,admitted,0,,,,
+3997,cred_fscmp,1,admitted,0,,,,
+3998,commit_creds,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,19,19,U
+3999,exit_creds,1,rejected,-13,other: pointer store: destination is not writable,17,17,V
+4000,cred_alloc_blank,1,rejected,-22,ownership: # must be referenced or trusted,8,8,U
+4001,prepare_exec_creds,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),10,10,V
+4002,copy_creds,1,rejected,-13,other: pointer store: destination is not writable,32,32,V
+4003,set_cred_ucounts,1,rejected,-22,ownership: # must be referenced or trusted,21,21,U
+4004,cred_init,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",15,15,V
+4005,reboot_setup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4006,hw_protection_setup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4007,hw_protection_action_parse,1,not_checked,-13,other: variable ? access var_off=(#; #) disallowed,,2,V
+4008,unregister_sys_off_handler,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,16,16,V
+4009,unregister_restart_handler,1,rejected,-22,ownership: # must be referenced or trusted,9,9,U
+4010,unregister_reboot_notifier,1,rejected,-22,ownership: # must be referenced or trusted,9,9,U
+4011,unregister_platform_power_off,1,rejected,-22,ownership: # must be referenced or trusted,18,18,U
+4012,register_sys_off_handler,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4013,sys_off_notify,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,7,V
+4014,register_restart_handler,1,rejected,-22,ownership: # must be referenced or trusted,9,9,U
+4015,register_reboot_notifier,1,rejected,-22,ownership: # must be referenced or trusted,10,10,U
+4016,register_platform_power_off,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4017,platform_power_off_notify,1,admitted,0,,,,
+4018,orderly_reboot,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+4019,reboot_work_func,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4020,run_cmd,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,7,7,V
+4021,kernel_restart,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4022,kernel_restart_prepare,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+4023,migrate_to_reboot_cpu,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,80,80,V
+4024,orderly_poweroff,1,rejected,-22,ownership: # must be referenced or trusted,19,19,U
+4025,poweroff_work_func,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4026,kernel_power_off,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4027,kernel_shutdown_prepare,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U
+4028,kernel_halt,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4029,kernel_can_power_off,1,rejected,-13,other: # pointer |= pointer prohibited,8,8,V
+4030,emergency_restart,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,5,5,V
+4031,devm_register_sys_off_handler,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4032,devm_unregister_sys_off_handler,1,admitted,0,,,,
+4033,devm_register_restart_handler,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4034,devm_register_reboot_notifier,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4035,devm_unregister_reboot_notifier,1,rejected,-22,ownership: # must be referenced or trusted,15,15,U
+4036,devm_register_power_off_handler,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4037,__initstub__kmod_reboot__471_1417_reboot_ksysfs_init7,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4038,reboot_ksysfs_init,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,9,V
+4039,cpu_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4040,cpu_store,1,rejected,-22,ownership: # must be referenced or trusted,26,26,U
+4041,type_show.4604,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4042,type_store,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U

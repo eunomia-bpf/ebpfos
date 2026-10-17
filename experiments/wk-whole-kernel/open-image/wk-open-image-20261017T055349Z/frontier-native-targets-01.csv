@@ -4,8 +4,8 @@ irqentry_exit,16,P
 _dev_printk,12,P
 on_each_cpu_cond_mask,12,P
 nvidia_force_enable_hpet,11,P
+atomic_notifier_call_chain,8,P
 kstrtobool,8,P
-atomic_notifier_call_chain,7,P
 do_error_trap,7,P
 old_ich_force_enable_hpet,7,P
 __flush_work,6,P
@@ -97,6 +97,7 @@ __bpf_arch_text_poke,2,P
 __bts_event_start,2,P
 __change_pid,2,P
 __copy_siginfo_from_user,2,P
+__devm_add_action,2,P
 __do_trace_reschedule_entry,2,P
 __do_trace_reschedule_exit,2,P
 __e820__mapped_all,2,P
@@ -139,6 +140,7 @@ dequeue_pushable_task,2,P
 dequeue_rt_stack,2,P
 determine_cpu_tsc_frequencies,2,P
 devm_region_release,2,P
+devm_register_sys_off_handler,2,P
 devres_remove,2,P
 do_getpgid,2,P
 do_idle,2,P
@@ -254,7 +256,6 @@ __cpa_flush_all,1,P
 __cpa_flush_tlb,1,P
 __cpuhp_remove_state_cpuslocked,1,P
 __cpuhp_state_add_instance_cpuslocked,1,P
-__devm_add_action,1,P
 __do_trace_call_function_entry,1,P
 __do_trace_call_function_exit,1,P
 __do_trace_emulate_vsyscall,1,P
@@ -419,6 +420,8 @@ device_initialize,1,P
 devm_region_match,1,P
 devm_resource_match,1,P
 devm_resource_release,1,P
+devm_unregister_reboot_notifier,1,P
+devm_unregister_sys_off_handler,1,P
 devm_workqueue_release,1,P
 disable_8259A_irq,1,P
 disable_TSC,1,P
@@ -503,6 +506,7 @@ hpet_clkevt_set_state_shutdown,1,P
 hpet_disable,1,P
 hpet_late_init,1,P
 hsw_hw_config,1,P
+hw_protection_action_parse,1,P
 icl_get_event_constraints,1,P
 idle_cull_fn,1,P
 idle_worker_timeout,1,P
@@ -655,6 +659,7 @@ pid_child_should_wake,1,P
 pidfs_alloc_file,1,P
 pit_hpet_ptimer_calibrate_cpu,1,P
 pit_timer_init,1,P
+platform_power_off_notify,1,P
 pnc_latency_data,1,P
 poison_endbr,1,P
 pool_mayday_timeout,1,P
@@ -682,6 +687,7 @@ rcu_free_pool,1,P
 rcu_free_wq,1,P
 rcu_work_rcufn,1,P
 read_cr0,1,P
+reboot_ksysfs_init,1,P
 receive_fd,1,P
 register_pidns_sysctls,1,P
 reload_ucode_amd,1,P
@@ -744,6 +750,7 @@ sugov_kthread_stop,1,P
 sugov_update_single_freq,1,P
 swiotlb_init_remap,1,P
 sys_info_parse_param,1,P
+sys_off_notify,1,P
 syscall_get_nr,1,P
 syscall_user_dispatch,1,P
 sysfs_emit_at,1,P

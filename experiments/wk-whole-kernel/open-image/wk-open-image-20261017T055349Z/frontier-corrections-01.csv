@@ -826,3 +826,12 @@ __ns_tree_add_raw,3926,"native-boundary: {""native_entries"":#,""native_bodies""
 ns_tree_lookup_rcu,3930,native-boundary,native-boundary: outside original function lacks a checked native binding,ns_tree_from_type
 raw_notifier_call_chain_robust,3967,native-boundary,native-boundary: outside original function lacks a checked native binding,notifier_call_chain_robust
 blocking_notifier_call_chain_robust,3974,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,notifier_call_chain_robust
+notify_die,3979,native-boundary,native-boundary: outside original function lacks a checked native binding,atomic_notifier_call_chain
+hw_protection_setup,4006,native-boundary,native-boundary: outside original function lacks a checked native binding,hw_protection_action_parse
+register_sys_off_handler,4012,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,sys_off_notify
+register_platform_power_off,4016,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,platform_power_off_notify
+devm_register_sys_off_handler,4031,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__devm_add_action;devm_unregister_sys_off_handler
+devm_register_restart_handler,4033,native-boundary,native-boundary: outside original function lacks a checked native binding,devm_register_sys_off_handler
+devm_register_reboot_notifier,4034,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,devm_unregister_reboot_notifier
+devm_register_power_off_handler,4036,native-boundary,native-boundary: outside original function lacks a checked native binding,devm_register_sys_off_handler
+__initstub__kmod_reboot__471_1417_reboot_ksysfs_init7,4037,native-boundary,native-boundary: outside original function lacks a checked native binding,reboot_ksysfs_init
