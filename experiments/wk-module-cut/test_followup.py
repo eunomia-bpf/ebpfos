@@ -98,7 +98,8 @@ class FollowupPublication(unittest.TestCase):
             report=root/'docs/rt-analysis.md';report.write_text('Published KVM evidence fixture.\n')
             state=dict(raw=str(raw),build=str(root/'.build/old'),output=str(output),
                        image=str(image),definition='native.def',image_sha256='old fixture',
-                       source_reader='reader',next_inputs=dict(image=str(image),
+                       source_reader='reader',compile_jobs=4,load_jobs=4,
+                       next_inputs=dict(image=str(image),compile_jobs=8,load_jobs=6,
                        image_sha256='new fixture',registration_report=str(report)))
             with patch.object(module,'ROOT',root),patch.object(module,'retire'), \
                  patch.object(module.subprocess,'check_output',return_value=b'# frozen fixture\n'), \
@@ -111,6 +112,8 @@ class FollowupPublication(unittest.TestCase):
             evidence=json.loads(gzip.decompress((new_raw/'registration-evidence.json.gz').read_bytes()))
             self.assertEqual(evidence['report'],str(report))
             self.assertEqual(current['registration_report'],str(report))
+            self.assertEqual((current['compile_jobs'],current['load_jobs']),(8,6))
+            self.assertEqual((state['compile_jobs'],state['load_jobs']),(4,4))
             self.assertIn('retired raw serial log is not reconstructed',setup.read_text())
             self.assertNotIn('reuses the measured bootstrap',setup.read_text())
 

@@ -1,0 +1,17 @@
+metric,value
+active_compile_workers,4
+queued_compile_workers,8
+active_load_preparation_workers,4
+queued_load_preparation_workers,6
+guest_CPUs,4
+guest_memory_MiB,4096
+guest_configuration_changed,False
+verifier_budgets_changed,False
+host_CPUs,16
+host_MemTotal_kB,32863292
+observed_nproc,16
+new_scheduler_runs,0
+observer_pid,2369790
+host_controls_passed,17
+cycle_seconds,pending
+speedup,unmeasured
