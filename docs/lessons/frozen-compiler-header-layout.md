@@ -1043,3 +1043,6 @@ The same WK replay then found the preceding callee-closure archive lacked `tools
 
 
 The [October17 source-context replay/attempts](../../experiments/p-asm-files/rcu-preservation-20261017/analysis.md) repeats encoder drift:system /usr/bin/pahole returns64 for the existing --btf_features option. The recorded canonical native-encoder/pahole is1.31;using that borrowed binary completes all39 source controls. Retain the refused argv/output and avoid treating this host preparation failure as a verifier verdict.
+
+
+The [WK second cached-entry cut](../../experiments/wk-whole-kernel/ready-entry-round2/analysis.md) repeats the transitive Python dependency trap:current committed rt-live/component.py imports codegen_flags from sibling wk-whole-kernel/pipeline.py. Copying the runtime directory alone made all28 initial emit drivers stop with ModuleNotFoundError before actual emission or KVM. Restore that sibling module from the same committed parent,and preserve the raw prepare-initial-host-import/ logs separately. These are host driver failures,not native-entry contract or verifier refusals;the outer emit:1 label is insufficient attribution. Raw:`results/wk-ready-entry-round2-20261017T180225Z/prepare-initial-host-import/`;the adjacent host-setup-failures CSV keeps all28 false refusal candidates explicit.

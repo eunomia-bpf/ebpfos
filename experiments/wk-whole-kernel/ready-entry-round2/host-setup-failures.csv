@@ -1,0 +1,57 @@
+function,stage,cause,actual_compiler_ran,KVM_calls
+__x64_sys_mmap_pgoff,host component driver import,ModuleNotFoundError: pipeline,False,0
+_raw_spin_rq_lock_irqsave,host component driver import,ModuleNotFoundError: pipeline,False,0
+count_shadow_nodes,host component driver import,ModuleNotFoundError: pipeline,False,0
+cpu_idle_poll,host component driver import,ModuleNotFoundError: pipeline,False,0
+folio_pte_batch,host component driver import,ModuleNotFoundError: pipeline,False,0
+get_avenrun,host component driver import,ModuleNotFoundError: pipeline,False,0
+gup_fast_folio_allowed,host component driver import,ModuleNotFoundError: pipeline,False,0
+gup_signal_pending,host component driver import,ModuleNotFoundError: pipeline,False,0
+handle_pte_marker,host component driver import,ModuleNotFoundError: pipeline,False,0
+idle_inject_timer_fn,host component driver import,ModuleNotFoundError: pipeline,False,0
+list_lru_add_obj,host component driver import,ModuleNotFoundError: pipeline,False,0
+list_lru_del_obj,host component driver import,ModuleNotFoundError: pipeline,False,0
+local_clock_noinstr,host component driver import,ModuleNotFoundError: pipeline,False,0
+migrate_disable,host component driver import,ModuleNotFoundError: pipeline,False,0
+migrate_enable,host component driver import,ModuleNotFoundError: pipeline,False,0
+min_vruntime_cb_rotate,host component driver import,ModuleNotFoundError: pipeline,False,0
+mlock_drain_remote,host component driver import,ModuleNotFoundError: pipeline,False,0
+mprotect_folio_pte_batch,host component driver import,ModuleNotFoundError: pipeline,False,0
+need_mlock_drain,host component driver import,ModuleNotFoundError: pipeline,False,0
+preempt_schedule_common,host component driver import,ModuleNotFoundError: pipeline,False,0
+preempt_schedule_notrace,host component driver import,ModuleNotFoundError: pipeline,False,0
+remap_pfn_range_complete,host component driver import,ModuleNotFoundError: pipeline,False,0
+replenish_dl_new_period,host component driver import,ModuleNotFoundError: pipeline,False,0
+shmem_match,host component driver import,ModuleNotFoundError: pipeline,False,0
+upgrade_mmap_lock_carefully,host component driver import,ModuleNotFoundError: pipeline,False,0
+validate_page_before_insert,host component driver import,ModuleNotFoundError: pipeline,False,0
+vma_interval_tree_augment_rotate,host component driver import,ModuleNotFoundError: pipeline,False,0
+workingset_update_node,host component driver import,ModuleNotFoundError: pipeline,False,0
+__x64_sys_mmap_pgoff,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+_raw_spin_rq_lock_irqsave,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+count_shadow_nodes,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+cpu_idle_poll,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+folio_pte_batch,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+get_avenrun,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+gup_fast_folio_allowed,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+gup_signal_pending,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+handle_pte_marker,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+idle_inject_timer_fn,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+list_lru_add_obj,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+list_lru_del_obj,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+local_clock_noinstr,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+migrate_disable,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+migrate_enable,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+min_vruntime_cb_rotate,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+mlock_drain_remote,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+mprotect_folio_pte_batch,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+need_mlock_drain,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+preempt_schedule_common,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+preempt_schedule_notrace,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+remap_pfn_range_complete,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+replenish_dl_new_period,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+shmem_match,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+upgrade_mmap_lock_carefully,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+validate_page_before_insert,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+vma_interval_tree_augment_rotate,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0
+workingset_update_node,host non-resumable staging,FileExistsError: existing numbered unit symlink,False,0

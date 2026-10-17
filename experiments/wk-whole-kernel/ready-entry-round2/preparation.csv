@@ -1,0 +1,29 @@
+function,module,status,stage,reason,diagnostic
+__x64_sys_mmap_pgoff,mm,emitted,,,{}
+_raw_spin_rq_lock_irqsave,kernel/sched,native,emit,native-entry: no_entry_trace_site,{}
+count_shadow_nodes,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": ""count_shadow_nodes"", ""function"": ""count_shadow_nodes"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""count_shadow_nodes"", ""function"": ""count_shadow_nodes"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""count_shadow_nodes"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+cpu_idle_poll,kernel/sched,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""cpu_idle_poll"", ""reason"": ""native_entry_abi"", ""status"": ""physical_result_register""}], ""function"": ""cpu_idle_poll"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+folio_pte_batch,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""folio_pte_batch"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""folio_pte_batch"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""folio_pte_batch"", ""native_arguments"": 4, ""status"": ""argument_register_type""}], ""source"": ""closure-selection""}"
+get_avenrun,kernel/sched,native,emit,native-entry: emitted_native_contract_argument_0,{}
+gup_fast_folio_allowed,mm,emitted,,,{}
+gup_signal_pending,mm,emitted,,,{}
+handle_pte_marker,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": ""handle_pte_marker"", ""function"": ""handle_pte_marker"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""handle_pte_marker"", ""function"": ""handle_pte_marker"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""handle_pte_marker"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+list_lru_add_obj,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": ""list_lru_add_obj"", ""function"": ""list_lru_add_obj"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""list_lru_add_obj"", ""function"": ""list_lru_add_obj"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""list_lru_add_obj"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+idle_inject_timer_fn,kernel/sched,native,emit,native-entry: emitted_native_contract_argument_0,{}
+list_lru_del_obj,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": ""list_lru_del_obj"", ""function"": ""list_lru_del_obj"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""list_lru_del_obj"", ""function"": ""list_lru_del_obj"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""list_lru_del_obj"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+local_clock_noinstr,kernel/sched,native,emit,native-entry: no_entry_trace_site,{}
+migrate_disable,kernel/sched,emitted,,,{}
+migrate_enable,kernel/sched,emitted,,,{}
+min_vruntime_cb_rotate,kernel/sched,native,emit,native-entry: emitted_native_contract_argument_0,{}
+mprotect_folio_pte_batch,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""mprotect_folio_pte_batch"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""mprotect_folio_pte_batch"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""mprotect_folio_pte_batch"", ""native_arguments"": 5, ""status"": ""argument_register_type""}], ""source"": ""closure-selection""}"
+mlock_drain_remote,mm,emitted,,,{}
+need_mlock_drain,mm,emitted,,,{}
+preempt_schedule_common,kernel/sched,native,emit,native-entry: no_entry_trace_site,{}
+preempt_schedule_notrace,kernel/sched,native,emit,native-entry: no_entry_trace_site,{}
+remap_pfn_range_complete,mm,emitted,,,{}
+replenish_dl_new_period,kernel/sched,native,emit,native-entry: no_entry_trace_site,{}
+shmem_match,mm,emitted,,,{}
+upgrade_mmap_lock_carefully,mm,native,emit,native-entry: no_entry_trace_site,{}
+validate_page_before_insert,mm,emitted,,,{}
+workingset_update_node,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": ""workingset_update_node"", ""function"": ""workingset_update_node"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""workingset_update_node"", ""function"": ""workingset_update_node"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""workingset_update_node"", ""function"": ""workingset_update_node"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""workingset_update_node"", ""function"": ""workingset_update_node"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""workingset_update_node"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+vma_interval_tree_augment_rotate,mm,native,emit,native-entry: emitted_native_contract_argument_0,{}

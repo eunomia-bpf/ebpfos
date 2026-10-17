@@ -1,0 +1,6 @@
+function,rule,scope,current_first_stop,already_linked,additional_WK_verdict
+prepare_to_wait_event,U128664477 list-loop pointer origins,U paired actual source loads,,True,not rerun; actual checked U receipt reused
+prepare_to_wait,U128664477 list-loop pointer origins,U paired actual source loads,,True,not rerun; actual checked U receipt reused
+add_wait_queue_priority,U128664477 list-loop pointer origins,U paired actual source loads,,True,not rerun; actual checked U receipt reused
+add_wait_queue,U128664477 list-loop pointer origins,U paired actual source loads,,True,not rerun; actual checked U receipt reused
+trace_set_ring_buffer_expanded,U128664477 list-loop pointer origins,completed active whole-image prefix,other: same insn cannot be used with different pointers atPC9,False,not measured by this scalar/void entry cut

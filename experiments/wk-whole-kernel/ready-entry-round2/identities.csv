@@ -1,0 +1,10 @@
+role,path,bytes,sha256
+execution-image,results/rt-cpu-arrivals-20261017-01/execution-image/bzImage,3445760,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+execution-BTF,results/rt-cpu-arrivals-20261017-01/execution-image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+compiled-imports,.build/wk-ready-entry-round2-20261017T180225Z/compiled-imports,200640,0435a7a77571908c9568a71edfbf0c2f89905ca4d85448dc0629f7b483d00c2f
+--native-pass,.build/rt-whole-scheduler-20261016-01/image-intake/tools/native-fixed.so,2115928,955941c954793e40e860fef3c75821667859216b53e3684dae7dd68d8d948acb
+--storage-pass,.build/rt-whole-scheduler-20261016-01/image-intake/tools/wk-storage.so,291824,25b9281d4052cfe10752f0994c1a7f9bd806dfdee1745fa42221ea5f053d9bcb
+--null-pass,.build/rt-whole-scheduler-20261016-01/image-intake/tools/null.so,251928,03f81561cd86c64120d6a1665dfe24c8d903a6310a2e4af89c575c892a2c0835
+--global-bounds-pass,.build/rt-whole-scheduler-20261016-01/image-intake/tools/global-bounds.so,111240,53d223cf493ab8edbdd2799d5f567000ae39be3050e95ea3c53ec184d80dd642
+--percpu-bounds-pass,.build/rt-whole-scheduler-20261016-01/image-intake/tools/percpu-bounds.so,142024,c28f32f65833eb720ae897784190ab34a043173192565ca39a01051f1b0e9432
+--register-entry,.build/rt-whole-scheduler-20261016-01/image-intake/tools/register-entry-next,2197192,973407ca4fb1e6984de403a9b4d60f5fcc2eb534e1d301002ef9e00723ad6e4a
