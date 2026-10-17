@@ -66,11 +66,14 @@ def main():
                 assert final[3:]==['0','0','1']
                 refusals.append(dict(group=group,result=-1,error=errno.ENOENT,first_export_present=1,
                     second_export_absent=1,first_program=programs[1],final_program_present=0))
+            elif ['factory-component-updates','2']in records:
+                failed,=failed;assert list(map(int,failed[2:]))==[-1,errno.ENOENT,1]
             else:assert not failed
         outcome,=[r for r in totals if r['arm']==arm]
         outcome.update(component_exports=2,remap_requests=32,remap_successes=24,remap_refusals=8,
                        remap_timed_calls=524288,timed_calls=int(outcome['timed_calls'])+524288)
-        if arm=='compiled':outcome['refused_constructors']=int(outcome['refused_constructors'])+2
+        if arm=='compiled'or ['factory-component-updates','2']in records:
+            outcome['refused_constructors']=int(outcome['refused_constructors'])+2
     for name,data in [('component-remaps',checks),('component-samples',samples),('component-costs',costs),
                       ('component-coherence',coherence),('component-refusals',refusals),('factory-outcomes',totals)]:save(a.out,name,data)
     inputs=json.loads(read(a.run,'factory-inputs.json'));image=Path(inputs['image_run'])

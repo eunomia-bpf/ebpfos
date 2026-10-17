@@ -1,0 +1,26 @@
+case,rc,accepted,diagnostic
+valid-inferred,0,1,
+valid-explicit,0,1,
+valid-projection,0,1,
+scalar-inferred,1,0,ops-constructor: publication destination is not a pointer field of the table's source record type
+scalar-explicit,1,0,ops-constructor: publication destination is not a pointer field of the table's source record type
+scalar-previous,0,1,
+scalar-projection,1,0,ops-projection: publication destination is not a pointer field of the table's source record type
+wrong-record-inferred,1,0,ops-constructor: publication destination is not a pointer field of the table's source record type
+wrong-record-explicit,1,0,ops-constructor: publication destination is not a pointer field of the table's source record type
+wrong-record-previous,0,1,
+wrong-record-projection,1,0,ops-projection: publication destination is not a pointer field of the table's source record type
+dynamic-inferred,1,0,ops-constructor: table destination is not a constant field address
+dynamic-explicit,1,0,ops-constructor: table destination is not a constant field address
+dynamic-previous,0,1,
+dynamic-projection,1,0,ops-projection: table destination is not a constant field address
+interior-inferred,1,0,ops-constructor: publication destination is not a pointer field of the table's source record type
+interior-explicit,1,0,ops-constructor: publication destination is not a pointer field of the table's source record type
+interior-previous,0,1,
+interior-projection,1,0,ops-projection: publication destination is not a pointer field of the table's source record type
+two-tables-inferred,1,0,ops-constructor: operations table selection is ambiguous
+two-tables-projection,1,0,ops-projection: operations table selection is ambiguous
+two-functions-inferred,1,0,ops-constructor: constructor selection is ambiguous
+two-functions-projection,1,0,ops-projection: constructor selection is ambiguous
+inferred/explicit bitcode equality,0,1,byte identical
+64 source behavior comparisons,0,1,host diagnostic only

@@ -1,0 +1,5 @@
+case,stage,byte_offset,member,native_btf_id,native_function,pointer_bytes,prototype_btf_id,record,record_bytes
+memory,host plan only,24,may_split,68555,special_mapping_split,8,746,vm_operations_struct,112
+scheduler,host plan only,0,enqueue_task,53755,enqueue_task_fair,8,4983,sched_class,232
+scheduler-two,host plan only,0,enqueue_task,53755,enqueue_task_fair,8,4983,sched_class,232
+scheduler-two,host plan only,48,pick_task,63746,pick_task_fair,8,4993,sched_class,232

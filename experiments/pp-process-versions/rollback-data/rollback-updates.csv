@@ -1,0 +1,17 @@
+arm,group,phase,descriptor_flags,restored_version,program,result,error,selector_fdinfo_unchanged,descriptor_flags_preserved,descriptor_count_unchanged,candidate_first_export_present,candidate_second_export_missing
+native,0,0,0,1,0,-1,2,1,1,1,1,1
+native,0,0,1,1,0,-1,2,1,1,1,1,1
+native,0,1,0,2,0,-1,2,1,1,1,1,1
+native,0,1,1,2,0,-1,2,1,1,1,1,1
+native,1,0,0,2,0,-1,2,1,1,1,1,1
+native,1,0,1,2,0,-1,2,1,1,1,1,1
+native,1,1,0,1,0,-1,2,1,1,1,1,1
+native,1,1,1,1,0,-1,2,1,1,1,1,1
+compiled,0,0,0,1,1110,-1,2,1,1,1,1,1
+compiled,0,0,1,1,1110,-1,2,1,1,1,1,1
+compiled,0,1,0,2,1112,-1,2,1,1,1,1,1
+compiled,0,1,1,2,1112,-1,2,1,1,1,1,1
+compiled,1,0,0,2,1112,-1,2,1,1,1,1,1
+compiled,1,0,1,2,1112,-1,2,1,1,1,1,1
+compiled,1,1,0,1,1110,-1,2,1,1,1,1,1
+compiled,1,1,1,1,1110,-1,2,1,1,1,1,1

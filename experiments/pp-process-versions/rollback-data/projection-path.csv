@@ -1,0 +1,4 @@
+byte_offset,member,operation,record
+8,file,load pointer,vm_area_desc
+24,private_data,load pointer,file
+8,mapping_operations,record address,policy_file

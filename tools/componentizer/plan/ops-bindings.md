@@ -99,3 +99,6 @@ factory and reference handling remain native diagnostics.
 The [retained-component KVM analysis](../../../experiments/pp-process-versions/retained-analysis.md)
 executes both methods after selector/file closure and after parent VMA release;
 the child relies on inherited VMA references to retain each complete graph.
+The [component-update KVM analysis](../../../experiments/pp-process-versions/rollback-analysis.md)
+checks that refusal at the second export restores the process selector and
+leaves both methods unchanged on existing files and new files created afterward.

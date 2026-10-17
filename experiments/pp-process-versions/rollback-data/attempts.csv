@@ -1,0 +1,6 @@
+raw,kind,result,executed_guest,note
+results/pp-rollback-host-20261017-01,host diagnostic,2 builds and controller syntax exit 0,0,existing userspace kernel-header warning retained
+results/pp-rollback-report-regression-20261017-01,report regression,42 tables byte-identical,0,updated common reader reproduces preceding retained-component extract
+results/pp-rollback-kvm-20261017-01/native,KVM oracle,pass,1,8 refused updates; 128 splits/96 remaps; flags and descriptor counts preserved
+results/pp-rollback-kvm-20261017-01/compiled,KVM verified policies,pass,1,same bounded checks; all 272 shared RT bindings restored
+results/pp-rollback-kvm-20261017-01,report,46 generated tables pass,0,source snapshots match executed worker/controller/policy; syntax and extraction pass

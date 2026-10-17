@@ -137,6 +137,70 @@ static void retained_calls(void)
   retained[object][shared]=remap_call(object,retained[object][shared],versions[object],shared,0,1);
  printf("factory-retained-state,%u,%u,8,1\n",group,phase);
 }
+static void selector_snapshot(char *buffer,unsigned size)
+{
+ char path[80];snprintf(path,sizeof(path),"/proc/thread-self/fdinfo/%d",PP_PROCESS_VIEW_FD);
+ int fd=open(path,O_RDONLY);CHECK(fd>=0);int length=read(fd,buffer,size-1);
+ CHECK(length>0&&(unsigned)length<size-1&&!close(fd));buffer[length]=0;
+}
+static void rollback_policy(int file,unsigned version,unsigned program,unsigned flags,unsigned role)
+{
+ char path[80],line[256];snprintf(path,sizeof(path),"/proc/thread-self/fdinfo/%d",file);
+ FILE *input=fopen(path,"r");CHECK(input);unsigned generation=0,split=~0U,remap=~0U;
+ while(fgets(line,sizeof(line),input)){
+  sscanf(line,"policy_generation: %u",&generation);
+  sscanf(line,"policy_program: %u",&split);
+  sscanf(line,"policy_remap_program: %u",&remap);
+ }
+ CHECK(!fclose(input)&&generation==version&&split==program&&remap==program);
+ printf("factory-rollback-object,%u,%u,%u,%u,%u,%u,%u\n",group,phase,flags,role,version,split,remap);
+ for(unsigned shared=0;shared<2;shared++){
+  /* Align the mapping so the split request is deliberately off the policy's
+   * 64 KiB boundary. The remap uses a separate complete VMA. */
+  unsigned long reserve_length=196608;
+  void *reservation=mmap(NULL,reserve_length,PROT_NONE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);CHECK(reservation!=MAP_FAILED);
+  unsigned long start=((unsigned long)reservation+65535)&~65535UL;
+  unsigned char *p=mmap((void*)start,131072,PROT_READ|PROT_WRITE,(shared?MAP_SHARED:MAP_PRIVATE)|MAP_FIXED,file,0);CHECK(p!=MAP_FAILED);
+  if(start>(unsigned long)reservation)CHECK(!munmap(reservation,start-(unsigned long)reservation));
+  unsigned long end=start+131072,limit=(unsigned long)reservation+reserve_length;
+  if(end<limit)CHECK(!munmap((void*)end,limit-end));
+  int wanted=version==2?-EINVAL:0;
+  errno=0;int rc=mprotect(p+4096,4096,PROT_READ),error=errno;
+  int actual=rc==0?0:rc==-1?-error:1;CHECK(actual==wanted);
+  if(!actual)CHECK(!mprotect(p+4096,4096,PROT_READ|PROT_WRITE));
+  CHECK(!munmap(p,131072));
+  printf("factory-rollback-policy,%u,%u,%u,%u,%u,%u,%u,split,%d,1\n",group,phase,flags,role,version,program,shared,actual);
+  p=mmap(NULL,65536,PROT_READ|PROT_WRITE,shared?MAP_SHARED:MAP_PRIVATE,file,0);CHECK(p!=MAP_FAILED&&p[0]=='Z');
+  unsigned byte=16384+256*group+8*phase+2*flags+role;CHECK(!p[byte]);p[byte]=0xd0+group;
+  void *target=mmap(NULL,65536,PROT_NONE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);CHECK(target!=MAP_FAILED);
+  wanted=version==2&&!shared?-EINVAL:0;
+  errno=0;unsigned char *moved=mremap(p,65536,65536,MREMAP_MAYMOVE|MREMAP_FIXED,target);error=errno;
+  actual=moved==target?0:moved==MAP_FAILED?-error:1;CHECK(actual==wanted);
+  unsigned char *live=actual?p:moved,present[16];
+  errno=0;CHECK(mincore(actual?target:p,65536,present)==-1&&errno==ENOMEM);
+  CHECK(live[0]=='Z'&&live[byte]==0xd0+group);live[byte]=0;CHECK(!munmap(live,65536));
+  printf("factory-rollback-policy,%u,%u,%u,%u,%u,%u,%u,remap,%d,1\n",group,phase,flags,role,version,program,shared,actual);
+ }
+}
+static void rollback_updates(int existing,unsigned version,unsigned program)
+{
+ CHECK(missing_view>=0);int original_flags=fcntl(PP_PROCESS_VIEW_FD,F_GETFD);CHECK(original_flags>=0);
+ for(unsigned flags=0;flags<2;flags++){
+  CHECK(!fcntl(PP_PROCESS_VIEW_FD,F_SETFD,flags));unsigned count=fd_count();char before[2048],after[2048];
+  selector_snapshot(before,sizeof(before));
+  /* The update owns the writer lock; call the constructor directly inside
+   * apply rather than recursively entering rt_function_view_create. */
+  errno=0;int result=rt_function_view_update(&owner,missing_view,construct,&source),error=errno;
+  CHECK(result==-1&&error==ENOENT);
+  selector_snapshot(after,sizeof(after));CHECK(!strcmp(before,after));
+  CHECK(fcntl(PP_PROCESS_VIEW_FD,F_GETFD)==(int)flags&&fd_count()==count);
+  int fresh=rt_function_view_create(&owner,construct,&source);CHECK(fresh>=0);
+  rollback_policy(existing,version,program,flags,0);rollback_policy(fresh,version,program,flags,1);
+  CHECK(!close(fresh)&&fd_count()==count);
+  printf("factory-rollback-update,%u,%u,%u,%u,%u,%d,%d,1,1,1\n",group,phase,flags,version,program,result,error);
+ }
+ CHECK(!fcntl(PP_PROCESS_VIEW_FD,F_SETFD,original_flags));
+}
 #endif
 static void mapping(unsigned object,int file,unsigned version)
 {
@@ -210,12 +274,22 @@ int main(int argc,char **argv)
   !caps[0].effective&&!caps[1].effective&&!caps[0].permitted&&!caps[1].permitted&&!caps[0].inheritable&&!caps[1].inheritable);
  printf("factory-identity,%u,%d,%d,%d,1000,0\n",group,getpid(),getppid(),getpgrp());
  source=open("/file-store/factory-policy",O_RDWR);CHECK(source>=0);controls();
+#ifndef PP_MEMORY_COMPONENT
  if(missing_view>=0)CHECK(!close(missing_view));
+#endif
  int first=rt_function_view_create(&owner,construct,&source);CHECK(first>=0);
- mapping(0,first,group+1);observe(1);token(output,'r',1);token(input,'g',0);
+ mapping(0,first,group+1);
+#ifdef PP_MEMORY_COMPONENT
+ rollback_updates(first,group+1,programs[0]);
+#endif
+ observe(1);token(output,'r',1);token(input,'g',0);
  phase=1;CHECK(rt_function_view_update(&owner,next,unchanged,NULL)==0);close(next);
  mapping(1,first,group+1);int second=rt_function_view_create(&owner,construct,&source);CHECK(second>=0);
- mapping(2,second,2-group);observe(3);
+ mapping(2,second,2-group);
+#ifdef PP_MEMORY_COMPONENT
+ rollback_updates(second,2-group,programs[2]);CHECK(!close(missing_view));
+#endif
+ observe(3);
  struct rt_function_view_offer offer={getpid(),second,0};transfer(output,&offer,sizeof(offer),1);transfer(input,&offer,sizeof(offer),0);
  phase=2;int peer=rt_function_view_pull(&offer);CHECK(peer>=0);mapping(3,peer,group+1);busybox(peer);
  token(output,'r',1);token(input,'g',0);close(first);close(second);close(peer);close(PP_PROCESS_VIEW_FD);

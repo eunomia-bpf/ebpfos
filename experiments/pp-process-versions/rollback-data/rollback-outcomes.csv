@@ -1,0 +1,3 @@
+arm,refused_updates,flag_values,retained_versions,existing_object_observations,new_file_observations,split_requests,split_successes,split_refusals,remap_requests,remap_successes,remap_refusals,selector_or_flag_errors,descriptor_leaks,method_errors
+native,8,2,2,8,8,32,16,16,32,24,8,0,0,0
+compiled,8,2,2,8,8,32,16,16,32,24,8,0,0,0

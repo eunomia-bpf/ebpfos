@@ -51,6 +51,7 @@ int pp_factory_main(bool compiled)
 #ifdef PP_MEMORY_COMPONENT
  unsigned remap=btf__find_by_name_kind(types,"special_mapping_mremap",BTF_KIND_FUNC);CHECK(memory&&remap);
  printf("factory-component,2\n");
+ printf("factory-component-updates,2\n");
 #else
  unsigned scheduler=compiled?btf__find_by_name_kind(types,"to_ratio",BTF_KIND_FUNC):0;CHECK(memory&&(!compiled||scheduler));
 #endif
@@ -112,6 +113,9 @@ int pp_factory_main(bool compiled)
   request.sources[0]={unsigned(bpf_program__fd(bpf_object__next_program(objects[0],nullptr))),memory,
    unsigned(btf__find_by_name_kind(bpf_object__btf(objects[0]),"special_mapping_split",BTF_KIND_FUNC))};
   CHECK(!rt_function_view_publish(pp_rt_manager,&request)&&request.result>=0);views[0]=request.result;
+ }else{
+  pp_view_create request={};request.source={-1,memory,0,1};
+  CHECK(!ioctl(device,PP_VIEW_CREATE,&request));views[0]=request.descriptor;
  }
 #endif
  int pipes[2][2][2];pid_t children[2];rt_function_view_offer offers[2]={};
@@ -123,7 +127,7 @@ int pp_factory_main(bool compiled)
     if(other!=group||end!=direction)close(pipes[other][direction][end]);
    // Preserve incoming views before selection can replace descriptor127.
    int next=fcntl(views[2-group],F_DUPFD,PP_PROCESS_VIEW_FD+1);if(next<0)_exit(3);
-   int missing=compiled?fcntl(views[0],F_DUPFD,PP_PROCESS_VIEW_FD+1):-1;if(compiled&&missing<0)_exit(3);
+   int missing=views[0]>=0?fcntl(views[0],F_DUPFD,PP_PROCESS_VIEW_FD+1):-1;if(views[0]>=0&&missing<0)_exit(3);
    if(setpgid(0,0)||setgroups(0,nullptr)||setresgid(1000,1000,1000)||setresuid(1000,1000,1000)||
       rt_function_view_enter(views[group+1],PP_PROCESS_VIEW_FD)!=PP_PROCESS_VIEW_FD)_exit(2);
    char command[256];snprintf(command,sizeof(command),"exec /factory-worker %u %d %d %u %d %d %d",group,device,next,memory,pipes[group][0][0],pipes[group][1][1],missing);
