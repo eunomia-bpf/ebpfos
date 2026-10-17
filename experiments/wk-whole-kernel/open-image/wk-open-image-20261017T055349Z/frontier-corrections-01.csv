@@ -143,3 +143,19 @@ get_branch_type,234,"native-boundary: native inline get_current in get_branch_ty
 branch_type_fused,236,native-boundary,native-boundary: outside original function lacks a checked native binding,get_branch_type
 amd_pmu_v2_enable_all,241,native-boundary: native inline __wrmsrq in amd_pmu_v2_enable_all: refused frame: inline instruction operand,native-boundary: outside original function lacks a checked native binding,amd_pmu_lbr_enable_all
 amd_pmu_v2_disable_all,242,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,amd_pmu_check_overflow;amd_pmu_lbr_disable_all
+amd_pmu_disable_all,262,native-boundary,native-boundary: outside original function lacks a checked native binding,amd_pmu_check_overflow;x86_pmu_disable_all
+amd_pmu_enable_all,263,native-boundary,native-boundary: outside original function lacks a checked native binding,__amd_pmu_enable_all
+amd_pmu_enable_event,264,native-boundary,native-boundary: outside original function lacks a checked native binding,__x86_pmu_enable_event
+amd_event_sysfs_show,273,native-boundary,native-boundary: outside original function lacks a checked native binding,x86_event_sysfs_show
+amd_pmu_lbr_sched_task,290,native-boundary,native-boundary: outside original function lacks a checked native binding,amd_pmu_lbr_reset
+__initstub__kmod_ibs__450_2018_amd_ibs_init6,295,native-boundary,native-boundary: outside original function lacks a checked native binding,amd_ibs_init
+x86_pmu_amd_ibs_dying_cpu,299,native-boundary: native inline __rdmsr in x86_pmu_amd_ibs_dying_cpu: refused frame: intermediate inline val,native-boundary: outside original function lacks a checked native binding,setup_APIC_eilvt
+perf_ibs_fetch_init,301,native-boundary,native-boundary: outside original function lacks a checked native binding,perf_ibs_pmu_init
+perf_ibs_op_init,302,native-boundary,native-boundary: outside original function lacks a checked native binding,perf_ibs_pmu_init
+perf_ibs_init,303,native-boundary,native-boundary: outside original function lacks a checked native binding,perf_allow_kernel
+perf_ibs_add,304,native-boundary,native-boundary: outside original function lacks a checked native binding,perf_ibs_start
+perf_ibs_del,305,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,perf_ibs_stop
+perf_ibs_start,306,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,perf_ibs_set_period
+perf_ibs_stop,307,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,perf_ibs_event_update
+perf_ibs_nmi_handler,314,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,perf_ibs_handle_irq;perf_sample_event_took
+perf_ibs_pmu_init,317,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,perf_pmu_register
