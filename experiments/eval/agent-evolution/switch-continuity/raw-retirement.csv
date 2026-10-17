@@ -1,0 +1,4 @@
+path,regular_files,allocated_file_bytes,analysis,pushed_extracts
+results/wk-agent-order-20261017T080625Z,113,24121344,experiments/eval/agent-evolution/order-control/analysis.md,10
+results/wk-agent-pressure-20261017T081512Z,64,13541376,experiments/eval/agent-evolution/pressure/analysis.md,10
+results/wk-call-spans-20261017T082506Z,244,30912512,experiments/eval/agent-evolution/call-spans/analysis.md,13
