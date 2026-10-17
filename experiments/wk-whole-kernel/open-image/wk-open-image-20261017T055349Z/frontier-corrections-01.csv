@@ -2959,3 +2959,8 @@ pin_user_pages_remote,11902,"native-boundary: {""native_scalar_packets"":#}
 memfd_pin_folios,11910,"native-boundary: native inline get_current in memfd_pin_folios: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,filemap_get_folios_contig;unpin_folios
 get_user_pages_remote,11912,"native-boundary: {""native_scalar_packets"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,is_valid_gup_args
+fault_in_subpage_writeable,11919,native-boundary,native-boundary: outside original function lacks a checked native binding,fault_in_writeable
+fault_in_safe_writeable,11920,"native-boundary: native inline get_current in fault_in_safe_writeable: refused frame: non-scalar, computati",native-boundary: outside original function lacks a checked native binding,fixup_user_fault
+kref_put,11964,"native-boundary: native inline arch_atomic_fetch_add in kref_put: refused frame: non-scalar, computational ",native-boundary: outside original function lacks a checked native binding,pat_pagerange_is_ram
+zap_special_vma_range,11966,native-boundary,native-boundary: outside original function lacks a checked native binding,zap_vma_range
+vmf_insert_pfn_prot,11972,"native-boundary: native inline __preempt_count_add in vmf_insert_pfn_prot: refused frame: non-scalar, compu",native-boundary: outside original function lacks a checked native binding,insert_pfn;pfn_modify_allowed
