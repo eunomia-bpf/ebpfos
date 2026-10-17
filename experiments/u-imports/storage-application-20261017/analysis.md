@@ -98,3 +98,7 @@ Eight KVM boots ran in this step: five admission/diagnostic boots and three
 runtime boots. Hints and read promotions remain zero. The acceptance PoCs
 remain unaccepted. The replay archive and owned-build retirement follow this
 verified delivery; compressed raw execution evidence remains.
+
+The complete owned compiler/source/control/runtime replay is compressed; every archived file and link matches the live inventory. [Archive identity](archive.csv). It includes both withdrawn-candidate binaries and exact source/header closures, the final applied compiler, all 97 original/terminal sources and object/table pairs, the common runtime source/tools/SDK and final entry objects. Canonical images remain borrowed by their recorded hashes. The owned build retires after this archive record is pushed.
+
+The canonical collector accepts this checked cohort and reports **2,555 whole-image / 286 scheduler / 153 BusyBox** named replacements, including __kernfs_setattr with an observed compiled entry. Our contribution is +1/+0/+0; the union is not one jointly resident kernel. [Canonical readback](canonical-readback.csv).
