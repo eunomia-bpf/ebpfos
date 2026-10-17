@@ -30,26 +30,35 @@ inline bool sourceAtomicWord(llvm::Value *pointer, llvm::BasicBlock &entry) {
   auto *storage = gep ? dyn_cast<StructType>(gep->getResultElementType()) : nullptr;
   if (!storage || storage->isOpaque() || storage->getNumElements() != 1 ||
       !storage->getElementType(0)->isIntegerTy(32)) return false;
+  // Check every matching view: a later qualified alias must not be hidden
+  // by the first ordinary-looking debug record.
+  bool ordinary = false;
   for (auto &instruction : entry) {
     auto *debug = dyn_cast<DbgValueInst>(&instruction);
     if (!debug || debug->getNumVariableLocationOps() != 1 || debug->getValue() != pointer ||
         debug->getExpression()->getNumElements()) continue;
+    if (!debug->getVariable()->getAnnotations().empty()) return false;
     auto *type = dyn_cast_or_null<DIDerivedType>(debug->getVariable()->getType());
     if (!type || type->getTag() != dwarf::DW_TAG_pointer_type) continue;
+    if (type->getSizeInBits() != 64 || type->getDWARFAddressSpace() ||
+        !type->getAnnotations().empty()) return false;
     auto *alias = dyn_cast_or_null<DIDerivedType>(type->getBaseType());
+    if (alias && !alias->getAnnotations().empty()) return false;
     if (!alias || alias->getTag() != dwarf::DW_TAG_typedef ||
         alias->getName() != "atomic_t") continue;
     auto *object = dyn_cast_or_null<DICompositeType>(alias->getBaseType());
     if (!object || object->getTag() != dwarf::DW_TAG_structure_type ||
         object->getSizeInBits() != 32 || object->getElements().size() != 1) continue;
+    if (!object->getAnnotations().empty()) return false;
     auto *field = dyn_cast<DIDerivedType>(object->getElements()[0]);
+    if (field && !field->getAnnotations().empty()) return false;
     auto *scalar = field ? dyn_cast_or_null<DIBasicType>(field->getBaseType()) : nullptr;
     if (field && field->getTag() == dwarf::DW_TAG_member &&
         field->getName() == "counter" && field->getOffsetInBits() == 0 &&
         field->getSizeInBits() == 32 && scalar && scalar->getSizeInBits() == 32 &&
-        scalar->getEncoding() == dwarf::DW_ATE_signed) return true;
+        scalar->getEncoding() == dwarf::DW_ATE_signed) ordinary = true;
   }
-  return false;
+  return ordinary;
 }
 inline bool retryBarrier(llvm::Instruction &instruction) {
   using namespace llvm;

@@ -30,7 +30,8 @@ inline uint64_t writableScalarSourceExtent(llvm::DIType *source,
   };
   auto *pointer=dyn_cast_or_null<DIDerivedType>(strip(source));
   if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
-      !pointer->getAnnotations().empty() || pointer->getSizeInBits()!=layout.getPointerSizeInBits(0))return false;
+      !pointer->getAnnotations().empty() || pointer->getDWARFAddressSpace() ||
+      pointer->getSizeInBits()!=layout.getPointerSizeInBits(0))return false;
   auto *scalar=strip(pointer->getBaseType());
   auto *basic=dyn_cast_or_null<DIBasicType>(scalar);
   auto *enumeration=dyn_cast_or_null<DICompositeType>(scalar);

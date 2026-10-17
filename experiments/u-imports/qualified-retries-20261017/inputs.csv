@@ -1,0 +1,11 @@
+kind,path,bytes,sha256,canonical_copied
+borrowed_source_image,.build/wk-whole-kernel/wk-open-image-20261017T055349Z/prepared/linked.bc,145108612,0fb2aafa416ddc4ef682b708758fac2557074528caf640fa659d41400acaee02,0
+selected_original,.build/u-qualified-retries-20261017/ring-source.bc,932272,0fc64a88155e46f2399c004029812c76aad774a85e51a98fe6cdd032c63a86d2,0
+assembly_btf,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0,0
+guest_image,/workspaces/canonical/wk-live-20261017/admission/image/arch/x86/boot/bzImage,3437568,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced,0
+baseline_plugin,.build/u-qualified-retries-20261017/before-memory.so,293568,e778c543762b1a32ca47f40844e75465a56e01eae94bff0041e2d291d2e2dbe4,0
+candidate_plugin,.build/u-qualified-retries-20261017/after-memory.so,297728,ea4aeac9a0e4606a4ada3e2b3ff46ae21099df2685d98a3cdc3d64e7358c62b6,0
+before_elf,.build/u-qualified-retries-20261017/before.o,1536,d68a225f297a3ec6e4f9967d5c2604cc95ec0ad7029ae70eef9c1456d6918478,0
+after_elf,.build/u-qualified-retries-20261017/after.o,1536,d68a225f297a3ec6e4f9967d5c2604cc95ec0ad7029ae70eef9c1456d6918478,0
+source_assembly_tool,.build/wk-whole-kernel/wk-open-image-20261017T055349Z/assembly.so,1873544,a66b5b600bf357b208dd6c3c4e6b4b26244ae756dabf00eb09476382461fa74e,0
+descriptor_tool,.build/wk-whole-kernel/wk-open-image-20261017T055349Z/kop-bindings.so,529024,ea4b4a5a71c85b79ead0894ba0c1769755b21fea703a468e2f4ad553a9c94e4b,0

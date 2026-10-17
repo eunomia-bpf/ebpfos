@@ -2,6 +2,17 @@
 
 An instruction can return the expected integer while changing carry, overflow, direction flag or atomicity incorrectly. These effects drive later Linux control flow and memory access.
 
+The [October 17 qualified retry controls](../../experiments/u-imports/qualified-retries-20261017/analysis.md)
+find eleven incorrect ordinary-memory recoveries through annotated source
+views, explicit debug address spaces and conflicting aliases. A matching
+`atomic_t` layout was insufficient. Check every source view before accepting
+the ordinary-memory API; do not stop at the first favorable debug record.
+The corrected compiler keeps those retry graphs intact, preserves the 34
+existing control results, and retains identical code for the actual ordinary
+ring-buffer body. Its private-buffer differential matches 1,024 complete
+buffers in separate native/BPF KVM guests; forced-fault, suspension and cleanup
+semantics remain unproved by that control.
+
 The [October 12 TRAP transport repair and CSV](../../experiments/p-asm-files/trap-record-transport-20261012.md)
 finds handler records lost when unit extraction omits `llvm.compiler.used`,
 and stale records when optimization removes their trap. Emit the dependency

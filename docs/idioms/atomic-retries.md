@@ -18,6 +18,14 @@ field permission or lifetime. L1 checks literal NULL as well as nullable
 pointer states at a non-null global argument. There is no function-name rule
 or new safety annotation.
 
+The [qualified-source repair](../../experiments/u-imports/qualified-retries-20261017/analysis.md)
+checks annotations on every matching variable, pointer, typedef, record and
+member, and rejects explicit debug address spaces. A first ordinary alias
+cannot hide a later qualified view. The scalar writable ABI keeps the same
+address-space restriction. Eleven previously transformed counterexamples now
+retain their complete source retry graphs; all 34 existing controls retain
+their result. These source checks grant no field hint or reader capability.
+
 [ACPI release control and CSVs](../../experiments/u-imports/atomic-bitwise-20261011.md):
 24→5 body instructions, independent global admission on stock and L1, and
 4,096 sequential / 32 four-CPU separate-native comparisons with zero differences.

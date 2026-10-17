@@ -81,6 +81,34 @@ def main():
         ('scalar_escape', SCALAR.replace('  %initial =',
                                         '  %escaped = ptrtoint ptr %object to i64\n  %initial ='), False),
     ])
+    # A one-word debug layout is not an ordinary-memory contract when any
+    # source layer retains a qualifier. Refuse these before erasing retries.
+    annotations = '\n!15 = !{!16}\n!16 = !{!"btf_type_tag", !"__iomem"}\n'
+    for name, needle in [
+        ('atomic_variable_tag', 'line: 1, type: !10)'),
+        ('atomic_pointer_tag', 'baseType: !9, size: 64)'),
+        ('atomic_alias_tag', 'baseType: !6)'),
+        ('atomic_record_tag', 'size: 32, elements: !7)'),
+        ('atomic_field_tag', 'baseType: !5, size: 32)'),
+    ]:
+        assert needle in SOURCE
+        cases.append((name, SOURCE.replace(needle, needle[:-1]+', annotations: !15)')+annotations, False))
+    for qualifier in ('percpu', 'rcu'):
+        cases.append(('atomic_'+qualifier, SOURCE.replace('baseType: !9, size: 64)',
+            'baseType: !9, size: 64, annotations: !15)')+
+            annotations.replace('__iomem', qualifier), False))
+    for name, source, needle in [
+        ('atomic_debug_space', SOURCE, 'baseType: !9, size: 64)'),
+        ('scalar_debug_space', SCALAR, 'baseType: !5, size: 64)'),
+    ]:
+        cases.append((name, source.replace(needle, needle[:-1]+', dwarfAddressSpace: 3)'), False))
+    # One ordinary debug alias must not hide another qualified view of the
+    # same pointer, regardless of the order of their debug instructions.
+    ordinary = '  call void @llvm.dbg.value(metadata ptr %p, metadata !12, metadata !DIExpression()), !dbg !13\n'
+    qualified = ordinary.replace('metadata !12', 'metadata !17')
+    extra = annotations + '\n!17 = !DILocalVariable(name: "other", scope: !4, file: !1, line: 1, type: !18)\n!18 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !9, size: 64, annotations: !15)\n'
+    for order, views in [('before', qualified+ordinary), ('after', ordinary+qualified)]:
+        cases.append(('atomic_conflicting_'+order, SOURCE.replace(ordinary, views)+extra, False))
     mutations = {
         'retry_load': ('  %new =', '  %extra = load volatile i32, ptr %p\n  %new ='),
         'retry_store': ('  %new =', '  store volatile i32 9, ptr %p\n  %new ='),

@@ -1,0 +1,6 @@
+table,function,field,type,offset,property_or_value,source,read_promotion
+pointer.tsv,__switch_to,current_task,34212,81952,integer_address_not_pointee,,0
+pointer.tsv,futex_mm_init,futex_ref,64038,272,null,,0
+pointer.tsv,futex_hash_allocate,futex_ref,64038,272,maybe_null,,0
+null.tsv.hints.tsv,,futex_ref,240,272,percpu,2,0
+null.tsv.hints.tsv,,current_task,34212,81952,nonnull,3,0
