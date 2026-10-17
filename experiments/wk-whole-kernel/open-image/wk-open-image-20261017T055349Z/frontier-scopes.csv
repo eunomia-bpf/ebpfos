@@ -1,5 +1,5 @@
 scope,functions,measured,pending,compiled,own_body_admitted,complete_load_admitted,compiled_image_closure
 kernel/sched,827,827,0,646,323,323,not measured by open-boundary census
-VFS core,1684,728,956,467,104,103,not measured by open-boundary census
-BusyBox paths,1012,802,210,601,150,148,not measured by open-boundary census
-whole image,20965,13504,7461,7511,3233,3192,not measured by open-boundary census
+VFS core,1684,792,892,521,131,130,not measured by open-boundary census
+BusyBox paths,1012,812,200,609,152,150,not measured by open-boundary census
+whole image,20965,13568,7397,7565,3260,3219,not measured by open-boundary census

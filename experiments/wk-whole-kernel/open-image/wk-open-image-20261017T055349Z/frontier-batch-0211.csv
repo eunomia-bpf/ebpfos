@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+13513,igrab,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),42,42,V
+13514,iget_locked,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13515,iget5_locked_rcu,0,not_compiled,,codegen: unsupported argument ABI,,,V
+13516,iget5_locked,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13517,get_next_ino,1,admitted,0,,,,
+13518,free_inode_nonrcu,1,rejected,-22,ownership: # must be referenced or trusted,33,33,U
+13519,find_inode_rcu,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+13520,find_inode_nowait,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+13521,find_inode_by_ino_rcu,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",44,44,V
+13522,file_update_time,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,7,7,V
+13523,file_remove_privs,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,7,7,V
+13524,file_modified,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,7,7,V
+13525,evict_inodes,1,rejected,-13,memory_bounds: access beyond BTF type bounds,21,21,V
+13526,dispose_list,1,rejected,-13,other: pointer store: destination is not writable,15,15,V
+13527,drop_nlink,1,rejected,-13,other: pointer store: destination is not writable,38,38,V
+13528,discard_new_inode,1,rejected,-22,other: math between trusted_ptr_ pointer and # is not allowed,40,40,V
+13529,clear_nlink,1,rejected,-13,other: pointer store: destination is not writable,37,37,V
+13530,address_space_init_once,1,rejected,-13,memory_bounds: access beyond BTF type bounds,29,29,V
+13531,__insert_inode_hash,1,rejected,-22,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,39,39,V
+13532,__initstub__kmod_inode__627_209_init_fs_inode_sysctlsearly,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,9,V
+13533,proc_nr_inodes,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+13534,get_nr_inodes,1,admitted,0,,,,
+13535,__destroy_inode,1,rejected,-13,other: pointer store: destination is not writable,35,35,V
+13536,get_nr_dirty_inodes,1,admitted,0,,,,
+13537,inode_lru_list_add,1,admitted,0,,,,
+13538,dump_mapping,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+13539,prune_icache_sb,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+13540,inode_lru_isolate,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+13541,inode_unpin_lru_isolating,1,rejected,-22,other: math between trusted_ptr_ pointer and # is not allowed,39,39,V
+13542,inode_init_early,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+13543,inode_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13544,init_once,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+13545,setattr_should_drop_suidgid,1,rejected,-22,ownership: # must be referenced or trusted,53,53,U
+13546,setattr_should_drop_sgid,1,admitted,0,,,,
+13547,setattr_prepare,1,rejected,-22,ownership: # must be referenced or trusted,85,85,U
+13548,inode_newsize_ok,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,58,58,V
+13549,setattr_copy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13550,notify_change,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13551,may_setattr,1,rejected,-22,ownership: # must be referenced or trusted,53,53,U
+13552,make_bad_inode,1,rejected,-13,other: cannot access ptr member lookup with moff # in struct inode_operations with off # size #,50,50,V
+13553,bad_file_open,1,admitted,0,,,,
+13554,bad_inode_lookup,1,admitted,0,,,,
+13555,bad_inode_get_link,1,admitted,0,,,,
+13556,bad_inode_permission,1,admitted,0,,,,
+13557,bad_inode_get_acl,1,admitted,0,,,,
+13558,bad_inode_readlink,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,8,V
+13559,bad_inode_create,1,admitted,0,,,,
+13560,bad_inode_link,1,admitted,0,,,,
+13561,bad_inode_unlink,1,admitted,0,,,,
+13562,bad_inode_symlink,1,admitted,0,,,,
+13563,bad_inode_mkdir,1,admitted,0,,,,
+13564,bad_inode_rmdir,1,admitted,0,,,,
+13565,bad_inode_mknod,1,admitted,0,,,,
+13566,bad_inode_rename2,1,admitted,0,,,,
+13567,bad_inode_setattr,1,admitted,0,,,,
+13568,bad_inode_getattr,1,admitted,0,,,,
+13569,bad_inode_listxattr,1,admitted,0,,,,
+13570,bad_inode_fiemap,1,admitted,0,,,,
+13571,bad_inode_update_time,1,admitted,0,,,,
+13572,bad_inode_atomic_open,1,admitted,0,,,,
+13573,bad_inode_tmpfile,1,admitted,0,,,,
+13574,bad_inode_set_acl,1,admitted,0,,,,
+13575,is_bad_inode,1,admitted,0,,,,
+13576,iget_failed,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P

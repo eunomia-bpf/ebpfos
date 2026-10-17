@@ -257,6 +257,7 @@ stack_trace_consume_entry,4,P
 subprog_name,4,P
 subprog_returns_void,4,P
 task_seq_get_next,4,P
+timestamp_truncate,4,P
 trigger_data_free,4,P
 umwait_update_control_msr,4,P
 unlock_device_hotplug,4,P
@@ -264,6 +265,7 @@ unlock_rename,4,P
 update_last_data_if_empty,4,P
 verifier_remove_insns,4,P
 vmemmap_populate_address,4,P
+wait_on_new_inode,4,P
 walk_res_desc,4,P
 xas_pause,4,P
 zap_vma_range,4,P
@@ -459,7 +461,6 @@ task_storage_lookup,3,P
 thaw_super_locked,3,P
 tick_handle_periodic,3,P
 timerqueue_del,3,P
-timestamp_truncate,3,P
 toggle_bp_slot,3,P
 trace_get_user,3,P
 trace_graph_entry,3,P
@@ -469,7 +470,6 @@ unpin_uptr_kaddr,3,P
 unregister_ftrace_function_probe_func,3,P
 vma_interval_tree_augment_rotate,3,P
 vt8237_force_enable_hpet,3,P
-wait_on_new_inode,3,P
 walk_system_ram_range,3,P
 x86_event_sysfs_show,3,P
 x86_match_cpu,3,P
@@ -786,6 +786,7 @@ filename_mkdirat,2,P
 filename_rmdir,2,P
 find_canonical_prog_ctx_type,2,P
 find_get_task,2,P
+find_inode_fast,2,P
 find_instance,2,P
 find_later_rq,2,P
 find_lock_later_rq,2,P
@@ -853,11 +854,14 @@ hrtimer_nanosleep,2,P
 htab_elem_free,2,P
 htab_free_elems,2,P
 hw_protection_action_parse,2,P
+ilookup5,2,P
 incomplete_read_marks,2,P
 init_file,2,P
 init_func_state,2,P
+init_once,2,P
 init_refill_work,2,P
 init_tracer_tracefs,2,P
+inode_insert5,2,P
 insert_page,2,P
 insert_page_into_pte_locked,2,P
 insert_pfn,2,P
@@ -1920,7 +1924,6 @@ find_fetch_type,1,P
 find_first_fitting_seq,1,P
 find_get_task_by_vpid,1,P
 find_good_pkt_pointers,1,P
-find_inode_fast,1,P
 find_irq_entry,1,P
 find_kfunc_desc_btf,1,P
 find_lock_lowest_rq,1,P
@@ -2066,7 +2069,6 @@ idle_worker_timeout,1,P
 idr_cmpxchg,1,P
 ignore_task_cpu,1,P
 ignore_task_cpu.8189,1,P
-ilookup5,1,P
 ilookup5_nowait,1,P
 in_egroup_p,1,P
 in_task_stack,1,P
@@ -2085,7 +2087,6 @@ init_hw_perf_events,1,P
 init_ia32_feat_ctl,1,P
 init_idle,1,P
 init_intel_cacheinfo,1,P
-init_once,1,P
 init_per_zone_wmark_min,1,P
 init_pipe_fs,1,P
 init_pod_type,1,P
@@ -2109,7 +2110,7 @@ init_vdso_image,1,P
 initcall_blacklisted,1,P
 inode_add_bytes,1,P
 inode_init_early,1,P
-inode_insert5,1,P
+inode_set_ctime_deleg,1,P
 insert_resource,1,P
 insert_stat,1,P
 insn_has_def32,1,P
@@ -2240,6 +2241,7 @@ loop_flag_is_zero,1,P
 lru_add_drain_per_cpu,1,P
 lruvec_unlock_irq,1,P
 make_alloc_exact,1,P
+make_bad_inode,1,P
 map_check_btf,1,P
 map_create,1,P
 map_delete_elem,1,P
@@ -2783,6 +2785,7 @@ umwait_cpu_offline,1,P
 umwait_cpu_online,1,P
 umwait_init,1,P
 unknown_nmi_error,1,P
+unlock_new_inode,1,P
 unmark_stack_slots_iter,1,P
 unpin_folios,1,P
 unpin_user_pages,1,P

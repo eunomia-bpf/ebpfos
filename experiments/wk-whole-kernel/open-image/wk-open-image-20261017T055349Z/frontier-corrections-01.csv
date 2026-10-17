@@ -3341,3 +3341,11 @@ inode_set_ctime_deleg,13493,"native-boundary: {""native_entries"":#,""native_bod
 ilookup,13508,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,find_inode_fast;wait_on_new_inode
 find_inode_fast,13509,"native-boundary: native inline __preempt_count_add in find_inode_fast: refused frame: non-scalar, computati",native-boundary: outside original function lacks a checked native binding,__wait_on_freeing_inode
 ilookup5,13511,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ilookup5_nowait;wait_on_new_inode
+iget_locked,13514,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,find_inode_fast;wait_on_new_inode
+iget5_locked,13516,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ilookup5;inode_insert5
+inode_init,13543,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,init_once
+setattr_copy,13549,"native-boundary: {""native_scalar_results"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,inode_set_ctime_deleg
+notify_change,13550,"native-boundary: {""native_scalar_results"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,timestamp_truncate
+iget_failed,13576,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,make_bad_inode;unlock_new_inode
