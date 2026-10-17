@@ -93,7 +93,13 @@ Raw:`{raw.relative_to(ROOT)}/`;compressed plan, frozen source/prepared inputs, a
 '''
  (out/'analysis.md').write_text(text)
  questions=[dict(question=q,result=v,evidence=e,limit=l)for q,v,e,l in [('coverage','One existing no-hook predicate; zero new whole-image names','loads.csv;exports.csv','Frozen9fee image; separate current census'),('overhead','Whole episode includes cold publication and restoration; loop and lifecycle separately retained','episodes.csv;publication-latency.csv','No isolated function or selector price'),('switching','All selected episodes restore native and check actual entry bytes','entries.csv;requests.csv','Synchronous API time; no machine-pause bound'),('safety','Selected/control content and syscall completion; all fresh mappings released','checks.csv;controls.csv','Finite private-mapping contract; no general shared-state proof'),('usefulness','Horizon-aware keep/skip with pilot cost and forecast misses retained','decisions.csv;comparisons.csv;paid-calibration.csv','Deterministic bounded objective; no new policy-search claim')]]
- write(out/'research-questions.csv',questions);return counts
+ write(out/'research-questions.csv',questions)
+ receipt=raw/'retirement.json.gz'
+ if receipt.exists():
+  retirement=json.loads(gzip.decompress(receipt.read_bytes()));assert retirement['result_commit']=='8f546222e'and retirement['archives_compared']>0
+  write(out/'retirements.csv',retirement['removed'])
+  with(out/'analysis.md').open('a')as f:f.write('\nAfter result commit`8f546222e` was pushed, the owned horizon build and the older dense-continuity raw directory were retired. All prepared/source/guest archive members were compared against the build before deletion;the older analysis and CSVs matched origin/main before raw retirement. [Removed paths and allocated byte counts](retirements.csv) record regular-file allocation, not exclusive filesystem savings. The latest call-cost/horizon compressed raw runs and three essential foundation inputs remain; no canonical inputs or active census files were removed.\n')
+ return counts
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();print(json.dumps(extract(a.raw.resolve(),a.out.resolve()),indent=2))
 if __name__=='__main__':main()
