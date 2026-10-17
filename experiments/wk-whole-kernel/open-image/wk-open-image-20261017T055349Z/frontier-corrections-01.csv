@@ -270,3 +270,8 @@ math_error,804,"native-boundary: native inline get_current in math_error: refuse
 exc_simd_coprocessor_error,805,native-boundary,native-boundary: outside original function lacks a checked native binding,irqentry_enter;irqentry_exit;math_error
 exc_spurious_interrupt_bug,806,native-boundary,native-boundary: outside original function lacks a checked native binding,irqentry_enter;irqentry_exit
 exc_device_not_available,807,native-boundary,native-boundary: outside original function lacks a checked native binding,die;handle_xfd_event;irqentry_enter;irqentry_exit;read_cr0;write_cr0
+__initstub__kmod_irq__698_74_trace_init_perf_perm_irq_work_exitearly,921,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,perf_perm_irq_work_exit
+__sysvec_x86_platform_ipi,931,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__do_trace_x86_platform_ipi_entry;__do_trace_x86_platform_ipi_exit
+get_stack_info_noinstr,943,"native-boundary: native inline get_current in get_stack_info_noinstr: refused frame: non-scalar, computatio",native-boundary: outside original function lacks a checked native binding,in_task_stack
+hpet_time_init,946,native-boundary,native-boundary: outside original function lacks a checked native binding,hpet_enable;pit_timer_init;setup_default_timer_irq
+oops_begin,964,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,oops_enter

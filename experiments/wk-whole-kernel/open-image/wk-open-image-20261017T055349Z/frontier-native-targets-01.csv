@@ -100,6 +100,8 @@ warn_bad_vsyscall,2,P
 __amd_pmu_enable_all,1,P
 __checkparam_dl,1,P
 __do_trace_emulate_vsyscall,1,P
+__do_trace_x86_platform_ipi_entry,1,P
+__do_trace_x86_platform_ipi_exit,1,P
 __early_make_pgtable,1,P
 __emulate_vsyscall,1,P
 __flush_tlb_all,1,P
@@ -163,8 +165,10 @@ handle_bug,1,P
 handle_invalid_op,1,P
 handle_xfd_event,1,P
 housekeeping_setup,1,P
+hpet_enable,1,P
 hsw_hw_config,1,P
 icl_get_event_constraints,1,P
+in_task_stack,1,P
 init_hw_perf_events,1,P
 init_idle,1,P
 init_rmdir,1,P
@@ -208,6 +212,7 @@ mtl_get_event_constraints,1,P
 native_sched_clock_from_tsc,1,P
 not_visible,1,P
 notify_debug,1,P
+oops_enter,1,P
 pebs_update_adaptive_cfg,1,P
 perf_allow_kernel,1,P
 perf_aux_output_skip,1,P
@@ -219,11 +224,13 @@ perf_ibs_set_period,1,P
 perf_ibs_start,1,P
 perf_ibs_stop,1,P
 perf_output_copy_aux,1,P
+perf_perm_irq_work_exit,1,P
 perf_pmu_register,1,P
 perf_pmu_resched,1,P
 perf_report_aux_output_id,1,P
 pick_earliest_pushable_dl_task,1,P
 pick_next_task_fair,1,P
+pit_timer_init,1,P
 pnc_latency_data,1,P
 populate_rootfs,1,P
 preempt_schedule_common,1,P
@@ -245,6 +252,7 @@ sched_setaffinity,1,P
 send_sigtrap,1,P
 set_preempt_buddy,1,P
 setup_APIC_eilvt,1,P
+setup_default_timer_irq,1,P
 setup_new_dl_entity,1,P
 setup_pebs_time,1,P
 simple_strtoull,1,P
