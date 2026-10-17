@@ -26,7 +26,7 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `references.txt`: docs/lessons/rcu-pointer-qualifier-after-unlock.md:3:Entry protection, local scope ownership and a saved pointer's verifier qualifier are distinct. A pointer can remain readable after a local unlock yet fail an operation requiring a stronger argument contract. Replacing the saved value with a new load can change Linux semantics. [Prototype](../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/README.md).
+- `references.txt`: docs/lessons/rcu-pointer-qualifier-after-unlock.md:3:Entry protection, local scope ownership and a saved pointer's verifier qualifier are distinct. A pointer can remain readable after a local unlock yet fail an operation requiring a stronger argument contract. Replacing the saved value with a new load can change Linux semantics. [Prototype](../../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/README.md).
 - `original-index.md`: | Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
 - `current-index.md`: | Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
 - `original-report.md`: BPF v3 components. The module supplies a raw tracepoint, native result oracle

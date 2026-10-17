@@ -21,7 +21,7 @@ No explicit invocation was recovered from the selected text; the existing analys
 Observed results (source statements, including failed attempts):
 
 - `original-report.md`: Result: a four-vCPU KVM guest completed 48 cases with zero unexpected failures
-- `references.txt`: docs/implementation.md:97:| [Syscall user memory](../experiments/proto/archive/native-abi/syscall-user-memory/README.md) | 48 native/BPF cases pass their stated contracts. Both helpers compile to 15 instructions/87 JIT bytes. Seven partial copies retain native prefixes that the BPF helper clears; nofault access fails on a valid nonresident mapping. Scalar dereference and sleeping-helper misuse reject. |
+- `references.txt`: docs/implementation.md:97:| [Syscall user memory](../../../experiments/proto/archive/native-abi/syscall-user-memory/README.md) | 48 native/BPF cases pass their stated contracts. Both helpers compile to 15 instructions/87 JIT bytes. Seven partial copies retain native prefixes that the BPF helper clears; nofault access fails on a valid nonresident mapping. Scalar dereference and sleeping-helper misuse reject. |
 - `original-report.md`: and seven expected native/BPF prefix differences. Both admitted components
 - `original-report.md`: | 1–7 readable bytes before `PROT_NONE` | Retained prefix, zero tail, `8-prefix` uncopied | Entire result zero, `-EFAULT` | Entire result zero, `-EFAULT` |
 - `docs-cleanup-syscall-user-memory-20261010.tar.gz:artifact-counts`: regular_files=4

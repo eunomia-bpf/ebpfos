@@ -23,7 +23,7 @@ Observed results (source statements, including failed attempts):
 - `original-report.md`: Clang 18's direct acquire/release version failed compilation, so the executed
 - `original-report.md`: failed selection (`AtomicLoad`/`AtomicStore`, return code 1). The input LLVM
 - `original-report.md`: Result: independent acquire-load and release-store compiler controls both
-- `references.txt`: docs/implementation.md:101:| [Message publication](../experiments/proto/archive/native-abi/message-publication/README.md) | Direct acquire-load/release-store fail Clang 18 BPF v3 selection. A stronger 58-instruction/299-byte component and native acquire/release show zero stale reads; deliberately reversed publication exposes 7,164/807 native/compiled stale reads. Compiler-order-only x86 controls are also clean, so they do not distinguish barrier fidelity. |
+- `references.txt`: docs/implementation.md:101:| [Message publication](../../../experiments/proto/archive/native-abi/message-publication/README.md) | Direct acquire-load/release-store fail Clang 18 BPF v3 selection. A stronger 58-instruction/299-byte component and native acquire/release show zero stale reads; deliberately reversed publication exposes 7,164/807 native/compiled stale reads. Compiler-order-only x86 controls are also clean, so they do not distinguish barrier fidelity. |
 - `docs-cleanup-message-publication-20261010.tar.gz:artifact-counts`: regular_files=4
 - `docs-cleanup-message-publication-20261010.tar.gz:artifact-counts`: member_bytes=8348
 
