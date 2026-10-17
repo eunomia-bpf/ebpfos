@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+2763,create_io_thread,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,51,V
+2764,kernel_clone,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,47,V
+2765,__do_trace_sched_process_fork,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,47,V
+2766,ptrace_event_pid,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",44,V
+2767,kernel_thread,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,70,V
+2768,user_mode_thread,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,V
+2769,__x64_sys_fork,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,V
+2770,__x64_sys_vfork,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,V
+2771,__x64_sys_clone,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,V
+2772,__x64_sys_clone3,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2773,copy_clone_args_from_user,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+2774,walk_process_tree,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+2775,mm_cache_init,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",16,V
+2776,proc_caches_init,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+2777,sighand_ctor,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+2778,ksys_unshare,1,rejected,-22,ownership: # must be referenced or trusted,72,U
+2779,unshare_fd,1,rejected,-22,ownership: # must be referenced or trusted,20,U
+2780,__x64_sys_unshare,1,admitted,0,,,
+2781,unshare_files,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,8,V
+2782,__initstub__kmod_exec_domain__425_35_proc_execdomains_init6,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+2783,execdomains_proc_show,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,17,V
+2784,__x64_sys_personality,1,admitted,0,,,
+2785,setup_panic_sys_info,0,not_compiled,,native-boundary,,V
+2786,panic_on_taint_setup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2787,oops_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2788,panic_print_set,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2789,panic_print_get,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2790,vpanic,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2791,panic_smp_self_stop,1,admitted,0,,,
+2792,no_blink,1,admitted,0,,,
+2793,crash_smp_send_stop,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2794,test_taint,1,admitted,0,,,
+2795,panic_try_start,1,admitted,0,,,
+2796,panic_reset,1,admitted,0,,,
+2797,panic_on_this_cpu,1,admitted,0,,,
+2798,panic_on_other_cpu,1,admitted,0,,,
+2799,panic_in_progress,1,admitted,0,,,
+2800,panic,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,V
+2801,nmi_panic,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2802,add_taint,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2803,__initstub__kmod_panic__378_898_alloc_taint_buf2,0,not_compiled,,native-boundary,,V
+2804,alloc_taint_buf,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2805,__initstub__kmod_panic__366_249_kernel_panic_sysfs_init7,0,not_compiled,,native-boundary,,V
+2806,warn_count_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2807,__initstub__kmod_panic__364_221_kernel_panic_sysctls_init7,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,V
+2808,proc_taint,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2809,sysctl_panic_print_handler,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2810,check_panic_on_warn,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2811,print_tainted,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),4,V
+2812,_print_tainted,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2813,print_tainted_verbose,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),4,V
+2814,get_taint,1,admitted,0,,,
+2815,oops_may_print,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2816,oops_enter,0,not_compiled,,"native-boundary: native inline __preempt_count_add in oops_enter: refused frame: non-scalar, computational ",,V
+2817,do_oops_enter_exit,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2818,oops_exit,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2819,__warn,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2820,__do_trace_error_report_end,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+2821,trace_raw_output_cpuhp_multi_enter,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2822,trace_raw_output_cpuhp_exit,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2823,trace_raw_output_cpuhp_enter,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2824,trace_event_raw_event_cpuhp_multi_enter,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+2825,perf_trace_cpuhp_multi_enter,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+2826,trace_event_raw_event_cpuhp_exit,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
