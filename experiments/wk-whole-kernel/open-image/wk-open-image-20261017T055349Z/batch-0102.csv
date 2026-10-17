@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+6534,timecounter_init,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,14,V
+6535,trace_event_raw_event_alarm_class,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+6536,perf_trace_alarm_class,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+6537,trace_raw_output_alarm_class,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6538,__traceiter_alarmtimer_start,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,V
+6539,__probestub_alarmtimer_start,1,admitted,0,,,
+6540,__traceiter_alarmtimer_fired,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,V
+6541,__probestub_alarmtimer_fired,1,admitted,0,,,
+6542,__traceiter_alarmtimer_cancel,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,V
+6543,__probestub_alarmtimer_cancel,1,admitted,0,,,
+6544,__bpf_trace_alarm_class,1,admitted,0,,,
+6545,alarm_try_to_cancel,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6546,__do_trace_alarmtimer_cancel,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+6547,alarm_start_relative,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6548,alarm_start,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6549,alarmtimer_enqueue,0,not_compiled,,native-boundary,,V
+6550,__do_trace_alarmtimer_start,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+6551,alarm_restart,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6552,alarm_init,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6553,alarmtimer_fired,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6554,__do_trace_alarmtimer_fired,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,V
+6555,alarm_forward_now,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6556,alarm_forward,1,admitted,0,,,
+6557,alarm_expires_remaining,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",11,V
+6558,alarm_cancel,0,not_compiled,,native-boundary,,V
+6559,__initstub__kmod_alarmtimer__468_895_alarmtimer_init6,0,not_compiled,,native-boundary,,V
+6560,alarmtimer_init,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6561,ktime_get_real,1,admitted,0,,,
+6562,ktime_get_boottime,1,admitted,0,,,
+6563,get_boottime_timespec,1,admitted,0,,,
+6564,alarmtimer_suspend,1,admitted,0,,,
+6565,alarmtimer_resume,1,admitted,0,,,
+6566,__x64_sys_clock_settime,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6567,__x64_sys_clock_gettime,1,rejected,-13,other: # type=scalar expected=fp,38,V
+6568,__x64_sys_clock_getres,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6569,__x64_sys_clock_nanosleep,0,not_compiled,,"native-boundary: native inline get_current in __x64_sys_clock_nanosleep: refused frame: non-scalar, computa",,V
+6570,clockevents_unbind_device,0,not_compiled,,"native-boundary: native inline get_current in clockevents_unbind_device: refused frame: non-scalar, computa",,V
+6571,__clockevents_unbind,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6572,clockevents_register_device,1,rejected,-13,btf_metadata: pointer store: incompatible BTF pointee,26,V
+6573,clockevents_config_and_register,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6574,clockevents_config,1,rejected,-7,no_diagnostic,106,V
+6575,clockevent_delta2ns,1,admitted,0,,,
+6576,__initstub__kmod_clockevents__196_827_clockevents_init_sysfs6,0,not_compiled,,native-boundary,,V
+6577,clockevents_init_sysfs,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6578,tick_init_sysfs,0,not_compiled,,"native-boundary: native inline variable__ffs in tick_init_sysfs: refused frame: non-scalar, computational o",,V
+6579,tick_broadcast_init_sysfs,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6580,unbind_device_store,0,not_compiled,,"native-boundary: native inline get_current in unbind_device_store: refused frame: non-scalar, computational",,V
+6581,current_device_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6582,clockevents_switch_state,1,admitted,0,,,
+6583,clockevents_shutdown,1,admitted,0,,,
+6584,clockevents_tick_resume,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,V
+6585,clockevents_program_event,1,admitted,0,,,
+6586,clockevents_program_min_delta,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6587,__clockevents_update_freq,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6588,clockevents_update_freq,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6589,clockevents_handle_noop,1,admitted,0,,,
+6590,clockevents_exchange_device,1,rejected,-13,other: pointer store: destination is not writable,34,V
+6591,clockevents_suspend,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,9,V
+6592,clockevents_resume,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,9,V
+6593,tick_offline_cpu,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,31,V
+6594,tick_broadcast_oneshot_control,1,admitted,0,,,
+6595,tick_get_device,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),6,V
+6596,tick_is_oneshot_available,1,admitted,0,,,
+6597,tick_handle_periodic,1,admitted,0,,,
