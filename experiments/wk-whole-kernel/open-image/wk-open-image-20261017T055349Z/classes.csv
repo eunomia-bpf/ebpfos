@@ -1,30 +1,30 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,703,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,711,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,481,U
-native-boundary,380,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",246,V
+native-boundary,386,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",251,V
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,209,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,186,V
-ownership: # must be referenced or trusted,181,U
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",68,V
-other: pointer store: destination is not writable,61,V
-pointer_provenance: # invalid mem access 'scalar',51,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,189,V
+ownership: # must be referenced or trusted,187,U
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",75,V
+other: pointer store: destination is not writable,62,V
+pointer_provenance: # invalid mem access 'scalar',54,V
 unresolved_symbol: unresolved extern or call binding,50,P
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),48,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),49,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,29,U
 other: # type=scalar expected=fp,27,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",24,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,24,V
 other: # cannot write into rdonly_untrusted_mem,22,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg1,22,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,21,V
+codegen: unsupported argument ABI,21,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",21,V
-codegen: unsupported argument ABI,19,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",19,V
-other: # is ptr_<type> invalid negative access: off=-#,16,V
-memory_bounds: access beyond BTF type bounds,15,V
+other: # is ptr_<type> invalid negative access: off=-#,17,V
+memory_bounds: access beyond BTF type bounds,16,V
+return_abi: At subprogram exit the register # is not a scalar value (ptr_),16,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg0,15,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,14,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg0,14,V
-return_abi: At subprogram exit the register # is not a scalar value (ptr_),14,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 btf_metadata: pointer store: stored value is not a BTF pointer,12,V
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,12,U
@@ -42,13 +42,14 @@ other: kernel function kfree args## pointer type UNKNOWN  is not supported,5,V
 pointer_provenance: # invalid mem access '<symbol>',5,V
 assembly: pointer exchange requires source alignment and typed pointer storage,4,V
 codegen: BPF stack limit exceeded,4,U
+offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,4,V
 other: kernel function notifier_chain_register args## pointer type PTR  is not supported,4,V
 ownership: Unreleased reference id=# alloc_insn=#,4,U
 assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 btf_prototype: arg## scalar exceeds declared maximum #,3,V
-offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,3,V
 "other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",3,V
 other: kernel function notifier_chain_unregister args## pointer type PTR  is not supported,3,V
+other: math between trusted_ptr_ pointer and # is not allowed,3,V
 return_abi: At subprogram exit the register # is not a scalar value (map_value),3,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V
 verifier_limit: The sequence of # jumps is too complex.,3,U
@@ -66,7 +67,6 @@ other: arg2 expected pointer to func,2,V
 other: kernel function kstrtoint args## pointer type INT int is not supported,2,V
 other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,2,V
 other: kernel function vfree args## pointer type UNKNOWN  is not supported,2,V
-other: math between trusted_ptr_ pointer and # is not allowed,2,V
 other: pointer store: immediate is not a nullable null pointer,2,V
 "pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",2,V
 "pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",2,V
@@ -142,6 +142,7 @@ native-boundary: native inline __wrmsrq in speculation_ctrl_update: refused fram
 "native-boundary: native inline arch_atomic_fetch_add in put_task_stack: refused frame: non-scalar, computat",1,U
 native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user: refused frame: non-scalar,1,V
 "native-boundary: native inline arch_atomic_fetch_add in switched_to_dl: refused frame: non-scalar, computat",1,V
+"native-boundary: native inline arch_atomic_inc in __async_schedule_node_domain: refused frame: non-scalar, ",1,V
 "native-boundary: native inline arch_atomic_inc in __mmput: refused frame: non-scalar, computational or mult",1,V
 "native-boundary: native inline arch_atomic_inc in dequeue_entities: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline arch_atomic_inc in rq_online_dl: refused frame: non-scalar, computational or",1,V
@@ -161,6 +162,7 @@ native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user
 "native-boundary: native inline get_current in __x64_sys_getpriority: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline get_current in __x64_sys_kill: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in __x64_sys_ptrace: refused frame: non-scalar, computational or",1,V
+"native-boundary: native inline get_current in __x64_sys_reboot: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline get_current in __x64_sys_rt_sigqueueinfo: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline get_current in __x64_sys_rt_tgsigqueueinfo: refused frame: non-scalar, compu",1,V
 "native-boundary: native inline get_current in __x64_sys_setdomainname: refused frame: non-scalar, computati",1,V
@@ -179,6 +181,7 @@ native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user
 "native-boundary: native inline get_current in call_usermodehelper_exec_work: refused frame: non-scalar, com",1,V
 "native-boundary: native inline get_current in cpu_startup_entry: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline get_current in cpumask_store: refused frame: non-scalar, computational or mu",1,V
+"native-boundary: native inline get_current in current_is_async: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline get_current in default_idle_call: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline get_current in do_jobctl_trap: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in do_pidfd_send_signal: refused frame: non-scalar, computationa",1,V
@@ -193,6 +196,7 @@ native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user
 "native-boundary: native inline get_current in enable_c02_store: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline get_current in exc_debug_user: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in exc_int3: refused frame: non-scalar, computational or multi-b",1,V
+"native-boundary: native inline get_current in force_store: refused frame: non-scalar, computational or mult",1,V
 "native-boundary: native inline get_current in fpregs_lock_and_load: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline get_current in fpu_flush_thread: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline get_current in fpu_xstate_prctl: refused frame: non-scalar, computational or",1,V
@@ -202,6 +206,7 @@ native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user
 "native-boundary: native inline get_current in gp_try_fixup_and_notify: refused frame: non-scalar, computati",1,V
 "native-boundary: native inline get_current in gp_user_force_sig_segv: refused frame: non-scalar, computatio",1,V
 "native-boundary: native inline get_current in handle_invalid_op: refused frame: non-scalar, computational o",1,V
+"native-boundary: native inline get_current in hw_protection_store: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline get_current in irq_exit: refused frame: non-scalar, computational or multi-b",1,V
 "native-boundary: native inline get_current in kernel_waitid_prepare: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline get_current in ksys_setsid: refused frame: non-scalar, computational or mult",1,V
@@ -304,4 +309,5 @@ other: variable ? access var_off=(#; #) disallowed,1,V
 pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),1,V
 stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1,SC
 verifier_limit: BPF program is too large. Processed # insn,1,U

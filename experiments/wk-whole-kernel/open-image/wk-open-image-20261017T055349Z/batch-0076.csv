@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+4043,force_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+4044,force_store,0,not_compiled,,"native-boundary: native inline get_current in force_store: refused frame: non-scalar, computational or mult",,V
+4045,mode_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+4046,mode_store,1,rejected,-22,ownership: # must be referenced or trusted,26,U
+4047,hw_protection_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+4048,hw_protection_store,0,not_compiled,,"native-boundary: native inline get_current in hw_protection_store: refused frame: non-scalar, computational",,V
+4049,__hw_protection_trigger,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+4050,hw_failure_emergency_action_func,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+4051,do_kernel_restart,0,not_compiled,,native-boundary,,V
+4052,do_kernel_power_off,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+4053,legacy_pm_power_off,1,admitted,0,,,
+4054,__x64_sys_reboot,0,not_compiled,,"native-boundary: native inline get_current in __x64_sys_reboot: refused frame: non-scalar, computational or",,V
+4055,ctrl_alt_del,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+4056,deferred_cad,0,not_compiled,,native-boundary,,V
+4057,current_is_async,0,not_compiled,,"native-boundary: native inline get_current in current_is_async: refused frame: non-scalar, computational or",,V
+4058,async_run_entry_fn,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+4059,async_synchronize_full_domain,1,admitted,0,,,
+4060,async_synchronize_cookie_domain,1,rejected,-22,ownership: # must be referenced or trusted,30,U
+4061,lowest_in_progress,1,rejected,-22,ownership: # must be referenced or trusted,7,U
+4062,async_synchronize_full,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,5,V
+4063,async_synchronize_cookie,1,admitted,0,,,
+4064,async_schedule_node_domain,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+4065,__async_schedule_node_domain,0,not_compiled,,"native-boundary: native inline arch_atomic_inc in __async_schedule_node_domain: refused frame: non-scalar, ",,V
+4066,async_schedule_node,0,not_compiled,,native-boundary,,V
+4067,async_schedule_dev_nocall,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+4068,async_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+4069,add_range,1,rejected,-22,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,23,V
+4070,add_range_with_merge,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",74,V
+4071,subtract_range,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+4072,clean_sort_range,0,not_compiled,,codegen: unsupported argument ABI,,V
+4073,cmp_range,1,admitted,0,,,
+4074,sort_range,0,not_compiled,,codegen: unsupported argument ABI,,V
+4075,smpboot_unregister_percpu_thread,1,rejected,-13,other: pointer store: destination is not writable,27,V
+4076,smpboot_destroy_threads,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',75,V
+4077,smpboot_register_percpu_thread,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',93,V
+4078,__smpboot_create_thread,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",17,V
+4079,smpboot_thread_fn,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+4080,idle_thread_get,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),16,V
+4081,idle_thread_set_boot_cpu,1,admitted,0,,,
+4082,idle_threads_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+4083,smpboot_create_threads,1,rejected,-22,ownership: # must be referenced or trusted,35,U
+4084,smpboot_unpark_threads,1,rejected,-13,memory_bounds: access beyond BTF type bounds,31,V
+4085,smpboot_park_threads,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,31,V
+4086,__initstub__kmod_ucount__186_362_user_namespace_sysctl_init4,0,not_compiled,,native-boundary,,V
+4087,user_namespace_sysctl_init,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+4088,setup_userns_sysctls,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+4089,set_is_seen.4661,1,admitted,0,,,
+4090,set_lookup,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),8,V
+4091,set_permissions,1,rejected,-22,ownership: # must be referenced or trusted,23,U
+4092,retire_userns_sysctls,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+4093,alloc_ucounts,1,rejected,-22,other: math between trusted_ptr_ pointer and # is not allowed,15,V
+4094,find_ucounts,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',43,V
+4095,put_ucounts,1,rejected,-22,ownership: # must be referenced or trusted,60,U
+4096,inc_ucount,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",28,V
+4097,dec_ucount,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,10,V
+4098,inc_rlimit_ucounts,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",27,V
+4099,dec_rlimit_ucounts,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",25,V
+4100,dec_rlimit_put_ucounts,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,12,V
+4101,do_dec_rlimit_put_ucounts,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",22,V
+4102,inc_rlimit_get_ucounts,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",35,V
+4103,is_rlimit_overlimit,1,admitted,0,,,
+4104,regset_get_alloc,0,not_compiled,,native-boundary,,V
+4105,__regset_get,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,SC
+4106,regset_get,0,not_compiled,,native-boundary,,V
