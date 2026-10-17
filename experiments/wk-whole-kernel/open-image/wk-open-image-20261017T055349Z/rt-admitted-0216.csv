@@ -1,0 +1,3 @@
+id,function,complete_load_admitted,unit,object,load_object,fields
+13836,may_write_xattr,1,results/wk-open-image-20261017T055349Z/units/13836.bc.gz,results/wk-open-image-20261017T055349Z/objects/13836.o.gz,results/wk-open-image-20261017T055349Z/batches/0216/load-objects/13836.o.gz,results/wk-open-image-20261017T055349Z/batches/0216/link/13836/field-authority.tsv.gz
+13885,jhash.14808,1,results/wk-open-image-20261017T055349Z/units/13885.bc.gz,results/wk-open-image-20261017T055349Z/objects/13885.o.gz,results/wk-open-image-20261017T055349Z/batches/0216/load-objects/13885.o.gz,results/wk-open-image-20261017T055349Z/batches/0216/link/13885/field-authority.tsv.gz
