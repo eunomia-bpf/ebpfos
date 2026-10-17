@@ -13,3 +13,5 @@ The independently pinned scheduler221501 and BusyBox205113 processes remain acti
 Raw `results/wk-20261016T054519Z/` retains actual failure,identity,compile checkpoint and saved preparation/cache data. input-loss-readback/ retains this reader,count/input checks and the exact controller log compressed. The new analysis and adjacent CSV cover those additions;the original incomplete analysis now cites this interruption. This host readback adds0 compiler/KVM/link/timing calls. Canonical IR,BTF and images are never copied;limits are unchanged.
 
 [Actual pushed-plan scratch retirement/CSV](wk-full-input-loss-scratch-20261016.md) removes17.60GB of rebuildable .build load scratch;all22812 rows,18166 terminal objects and6031 compressed loads survive. Exact-image restoration remains the blocker;cleanup does not add or alter a verifier result.
+
+On2026-10-17 WK supersedes this unavailable-image continuation with [full015712 on the verified8501-ID image](wk-full-restart-20261017/analysis.md). The old watcher is stopped;no lane is waiting for image restoration. Old compilation counts remain historical andsupply no own-body/closure verdict.

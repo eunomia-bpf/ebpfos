@@ -1,0 +1,18 @@
+metric,value
+new_run,wk-20261017T015712Z
+original_denominator,20965
+phase,compiler build and preparation; no new terminal function counts yet
+new_pid,2247684
+old_interrupted_run,wk-20261016T054519Z
+old_compiled_originals,17739
+old_compiled_auxiliaries,427
+old_own_body,unmeasured
+old_closure,unmeasured
+new_image,e77eaca3f9ca47414ffc1aa46bf83ea6e884ace5c69b041513eb36cf44c3bff8
+new_vmlinux,931c7b39689d8b2ce07d30fc38a2ff64f9ab885638de608afef147e41096dd93
+compile_jobs,2
+preparation_jobs,2
+guest_CPUs,4
+guest_memory_MiB,4096
+canonical_IR_copies,0
+old_verdicts_relabelled,0
