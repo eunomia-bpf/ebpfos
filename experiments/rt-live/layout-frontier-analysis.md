@@ -122,3 +122,14 @@ dependencies are referenced by hash rather than duplicated. The accepted next
 intake is current-functions.json.gz plus artifacts/ for the three new roots;
 all359 residents keep their prior canonical paths. Raw/build retirement follows
 analysis/CSV push and preserves canonical inputs.
+
+After `46c976e76` and its30 CSVs were pushed, RT removed only its completed
+layout-frontier build leaf and published preparation/guest/code trees: 8 paths,
+9255 regular files, 547389440 unique allocated file bytes.
+No live process referenced those paths. Deep raw citations above now identify
+retired output; committed extracts retain observations. All1088 current362
+artifact/image references and its manifest remain hash-identical. All4 retained
+source/runtime/SDK dependency archives pass CRC; inputs.zip also retains the
+actual JIT/native assembly/binary readback. Canonical362 triples, current image,
+manifest and all input archives remain, with two reusable RT build roots.
+[Removal inventory](layout-frontier-data/retirement.csv).
