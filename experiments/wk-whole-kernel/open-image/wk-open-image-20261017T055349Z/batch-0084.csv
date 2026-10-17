@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+5382,wake_up_and_wait_for_irq_thread_ready,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+5383,irq_thread,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5384,irq_thread_fn,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,21,V
+5385,irq_forced_thread_fn,1,admitted,0,,,
+5386,irq_thread_dtor,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5387,irq_finalize_oneshot,1,admitted,0,,,
+5388,request_percpu_irq_affinity,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5389,create_percpu_irqaction,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+5390,request_any_context_irq,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+5391,irq_wake_thread,1,rejected,-22,ownership: # must be referenced or trusted,21,U
+5392,irq_set_vcpu_affinity,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+5393,irq_set_parent,1,rejected,-22,ownership: # must be referenced or trusted,12,U
+5394,irq_set_irqchip_state,1,rejected,-22,ownership: # must be referenced or trusted,54,U
+5395,irq_set_irq_wake,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5396,set_irq_wake_real,1,rejected,-22,ownership: # must be referenced or trusted,12,U
+5397,irq_set_affinity_notifier,1,rejected,-22,ownership: # must be referenced or trusted,11,U
+5398,irq_affinity_notify,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+5399,irq_set_affinity,1,admitted,0,,,
+5400,__irq_set_affinity,1,rejected,-22,ownership: # must be referenced or trusted,16,U
+5401,irq_set_affinity_locked,1,rejected,-13,other: pointer store: destination is not writable,57,V
+5402,irq_do_set_affinity,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5403,irq_affinity_schedule_notify_work,1,rejected,-13,other: pointer store: destination is not writable,15,V
+5404,irq_percpu_is_enabled,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",30,V
+5405,irq_has_action,1,rejected,-22,ownership: # must be referenced or trusted,20,U
+5406,irq_get_irqchip_state,1,rejected,-22,ownership: # must be referenced or trusted,54,U
+5407,irq_force_affinity,1,admitted,0,,,
+5408,irq_check_status_bit,1,rejected,-22,ownership: # must be referenced or trusted,24,U
+5409,free_percpu_irq,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5410,__free_percpu_irq,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5411,free_irq,0,not_compiled,,"native-boundary: native inline get_current in free_irq: refused frame: non-scalar, computational or multi-b",,V
+5412,enable_percpu_irq,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",76,V
+5413,enable_irq,1,admitted,0,,,
+5414,disable_percpu_irq,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",61,V
+5415,disable_irq_nosync,1,admitted,0,,,
+5416,__disable_irq_nosync,1,admitted,0,,,
+5417,disable_irq,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5418,disable_hardirq,1,admitted,0,,,
+5419,__irq_apply_affinity_hint,1,admitted,0,,,
+5420,irq_can_set_affinity,1,rejected,-22,ownership: # must be referenced or trusted,8,U
+5421,irq_can_set_affinity_usr,1,rejected,-22,ownership: # must be referenced or trusted,8,U
+5422,irq_update_affinity_desc,1,admitted,0,,,
+5423,irq_setup_affinity,1,rejected,-13,other: pointer store: destination is not writable,39,V
+5424,__disable_irq,1,admitted,0,,,
+5425,disable_nmi_nosync,1,admitted,0,,,
+5426,enable_nmi,1,admitted,0,,,
+5427,can_request_irq,1,admitted,0,,,
+5428,wake_threads_waitq,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg4,20,V
+5429,free_nmi,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5430,__cleanup_nmi,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5431,request_nmi,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5432,enable_percpu_nmi,0,not_compiled,,native-boundary,,V
+5433,disable_percpu_nmi,0,not_compiled,,native-boundary,,V
+5434,free_percpu_nmi,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5435,request_percpu_nmi,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5436,prepare_percpu_nmi,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5437,teardown_percpu_nmi,1,admitted,0,,,
+5438,noirqdebug_setup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5439,irqpoll_setup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5440,irqfixup_setup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5441,note_interrupt,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5442,__report_bad_irq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5443,misrouted_irq,0,not_compiled,,"native-boundary: native inline arch_atomic_dec in misrouted_irq: refused frame: non-scalar, computational o",,V
+5444,poll_spurious_irqs,0,not_compiled,,"native-boundary: native inline arch_atomic_dec in poll_spurious_irqs: refused frame: non-scalar, computatio",,V
+5445,try_one_irq,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
