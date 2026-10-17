@@ -1,0 +1,6 @@
+function,caller,address,bytes,instruction
+acpi_power_on,acpi_power_on_list,0xffffffff813396df,e82c010000,call   ffffffff81339810 <acpi_power_on>
+acpi_power_on,acpi_power_off_list,0xffffffff81339747,e8c4000000,call   ffffffff81339810 <acpi_power_on>
+acpi_map_cpuid,acpi_processor_add,0xffffffff814fee1e,e8fd050000,call   ffffffff814ff420 <acpi_map_cpuid>
+acpi_map_cpuid,acpi_get_cpuid,0xffffffff814ff416,e905000000,jmp    ffffffff814ff420 <acpi_map_cpuid>
+acpi_map_cpuid,processor_physically_present,0xffffffff8211096d,e8aeea3eff,call   ffffffff814ff420 <acpi_map_cpuid>

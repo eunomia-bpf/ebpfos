@@ -1,0 +1,5 @@
+failure_class,count,owner
+emitted_native_contract_result,1,P/RT
+no_entry_trace_site,20,P/RT
+outside_live_core_text,3,P/RT
+poison_control,1,U/RT

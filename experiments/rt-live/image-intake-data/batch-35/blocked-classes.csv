@@ -1,0 +1,26 @@
+function,stage,failure_class,owner,reason,diagnostic
+__bitmap_weight_and,host preparation,no_entry_trace_site,P/RT,native-entry: no_entry_trace_site,{}
+__bitmap_weight,host preparation,no_entry_trace_site,P/RT,native-entry: no_entry_trace_site,{}
+__bitmap_weight_andnot,host preparation,no_entry_trace_site,P/RT,native-entry: no_entry_trace_site,{}
+__bitmap_weighted_or,host preparation,no_entry_trace_site,P/RT,native-entry: no_entry_trace_site,{}
+__bitmap_weighted_xor,host preparation,no_entry_trace_site,P/RT,native-entry: no_entry_trace_site,{}
+__do_once_sleepable_done,host preparation,no_entry_trace_site,P/RT,native-entry: no_entry_trace_site,{}
+__rhltable_init_noprof,host preparation,poison_control,U/RT,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": ""__rhltable_init_noprof"", ""function"": ""__rhltable_init_noprof"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__rhltable_init_noprof"", ""function"": ""__rhltable_init_noprof"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""__rhltable_init_noprof"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+__do_once_sleepable_start,host preparation,no_entry_trace_site,P/RT,native-entry: no_entry_trace_site,{}
+__sg_page_iter_start,host preparation,no_entry_trace_site,P/RT,native-entry: no_entry_trace_site,{}
+__uuid_parse,host preparation,no_entry_trace_site,P/RT,native-entry: no_entry_trace_site,{}
+_kstrtol,host preparation,no_entry_trace_site,P/RT,native-entry: no_entry_trace_site,{}
+_kstrtoul,host preparation,no_entry_trace_site,P/RT,native-entry: no_entry_trace_site,{}
+kstrtoint,host preparation,no_entry_trace_site,P/RT,native-entry: no_entry_trace_site,{}
+kstrtos16,host preparation,no_entry_trace_site,P/RT,native-entry: no_entry_trace_site,{}
+kstrtos8,host preparation,no_entry_trace_site,P/RT,native-entry: no_entry_trace_site,{}
+kstrtou16,host preparation,no_entry_trace_site,P/RT,native-entry: no_entry_trace_site,{}
+kstrtou8,host preparation,no_entry_trace_site,P/RT,native-entry: no_entry_trace_site,{}
+kstrtouint,host preparation,no_entry_trace_site,P/RT,native-entry: no_entry_trace_site,{}
+match_u64,host preparation,no_entry_trace_site,P/RT,native-entry: no_entry_trace_site,{}
+match_uint,host preparation,no_entry_trace_site,P/RT,native-entry: no_entry_trace_site,{}
+sg_miter_stop,host preparation,no_entry_trace_site,P/RT,native-entry: no_entry_trace_site,{}
+acpi_apd_init,host preparation,outside_live_core_text,P/RT,native-entry: outside_live_core_text,{}
+acpi_get_first_physical_node,host preparation,emitted_native_contract_result,P/RT,native-entry: emitted_native_contract_result,{}
+acpi_platform_init,host preparation,outside_live_core_text,P/RT,native-entry: outside_live_core_text,{}
+acpi_pnp_init,host preparation,outside_live_core_text,P/RT,native-entry: outside_live_core_text,{}

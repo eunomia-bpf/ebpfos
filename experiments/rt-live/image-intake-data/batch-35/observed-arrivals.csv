@@ -1,0 +1,8 @@
+function,module,normal_compiled_calls,per_call_cost,differential
+acpi_bus_unregister_driver,drivers/acpi,0,not measured,not measured
+acpi_is_pnp_device,drivers/acpi,0,not measured,not measured
+acpi_lock_hp_context,drivers/acpi,0,not measured,not measured
+acpi_map_cpuid,drivers/acpi,0,not measured,not measured
+acpi_os_enter_sleep,drivers/acpi,0,not measured,not measured
+acpi_os_prepare_sleep,drivers/acpi,0,not measured,not measured
+acpi_power_on,drivers/acpi,0,not measured,not measured
