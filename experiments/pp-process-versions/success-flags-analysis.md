@@ -127,3 +127,14 @@ raw output. Raw/build deletion follows this analysis/CSV push, retaining both
 archives and the current362 canonical artifacts. Native diagnostic factory and
 reference helpers, supplied lifetime contracts, task-entry routing, arbitrary
 external-effect undo and live-object migration remain open.
+
+After `f7498ad02` and its31 CSVs were pushed, RT removed only
+its completed pp-success-flags build leaf, both corrected guest pairs, initial
+diagnostic guests and extracted raw packages: 16 paths,
+11701 regular files, 1423142912 unique allocated file bytes.
+No live process referenced those paths. Deep raw citations above now identify
+retired output; committed extracts retain the observations. All1088 current362
+artifact/image references and its manifest, the retained PP replay bundle and
+source-input archive stayed hash-identical. The archive passes CRC and the replay
+bundle passes gzip integrity. Two reusable RT build roots remain.
+[Removal inventory](success-flags-data/retirement.csv).
