@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+13769,statmount_string,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13770,__x64_sys_listmount,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+13771,mnt_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+13772,init_mount_tree,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+13773,our_mnt,1,admitted,0,,,
+13774,current_chrooted,1,rejected,-22,ownership: # must be referenced or trusted,12,U
+13775,mnt_may_suid,1,admitted,0,,,
+13776,m_start,1,admitted,0,,,
+13777,m_stop,1,admitted,0,,,
+13778,m_next,1,admitted,0,,,
+13779,m_show,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+13780,single_release,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,V
+13781,single_open_size,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+13782,single_open,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13783,single_start,1,admitted,0,,,
+13784,single_next,1,admitted,0,,,
+13785,single_stop,1,admitted,0,,,
+13786,seq_open,1,rejected,-22,ownership: # must be referenced or trusted,14,U
+13787,seq_write,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,105,V
+13788,seq_vprintf,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",24,V
+13789,seq_release_private,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',11,V
+13790,seq_release,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,V
+13791,seq_read_iter,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+13792,traverse,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,23,V
+13793,seq_read,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+13794,seq_putc,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,19,V
+13795,seq_put_decimal_ull,1,admitted,0,,,
+13796,seq_put_decimal_ull_width,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,111,U
+13797,seq_put_decimal_ll,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,103,U
+13798,seq_printf,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",43,V
+13799,seq_path,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",31,V
+13800,mangle_path,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",65,V
+13801,seq_pad,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,58,U
+13802,seq_open_private,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,V
+13803,__seq_open_private,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,23,V
+13804,seq_lseek,1,rejected,-13,memory_alignment: misaligned access off (#; #)+# size #,24,V
+13805,seq_list_start_rcu,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,38,U
+13806,seq_list_start_head_rcu,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,39,U
+13807,seq_list_start_head,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,39,U
+13808,seq_list_start,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,38,U
+13809,seq_list_next_rcu,1,admitted,0,,,
+13810,seq_list_next,1,admitted,0,,,
+13811,seq_hlist_start_rcu,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,27,U
+13812,seq_hlist_start_percpu,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+13813,seq_hlist_start_head_rcu,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,32,U
+13814,seq_hlist_start_head,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,32,U
+13815,seq_hlist_start,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,27,U
+13816,seq_hlist_next_rcu,1,admitted,0,,,
+13817,seq_hlist_next_percpu,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+13818,seq_hlist_next,1,admitted,0,,,
+13819,seq_hex_dump,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+13820,seq_file_path,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,V
+13821,seq_escape_mem,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",45,V
+13822,seq_dentry,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",29,V
+13823,seq_bprintf,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",25,V
+13824,__seq_puts,1,rejected,-13,other: # type=scalar expected=fp,74,V
+13825,seq_path_root,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",35,V
+13826,seq_put_hex_ll,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,108,U
+13827,seq_file_init,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",15,V
+13828,xattr_supports_user_prefix,1,rejected,-13,other: # type=scalar expected=fp,88,V
+13829,xattr_full_name,1,rejected,-13,other: # type=scalar expected=fp,42,V
+13830,vfs_setxattr,0,not_compiled,,codegen: unsupported argument ABI,,V
+13831,__vfs_setxattr_locked,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13832,xattr_permission,0,not_compiled,,"native-boundary: native inline get_current in xattr_permission: refused frame: non-scalar, computational or",,V

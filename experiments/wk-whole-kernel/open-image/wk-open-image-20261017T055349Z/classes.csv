@@ -1,29 +1,29 @@
 cause,functions,owner
 native-boundary,1404,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1378,P
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1075,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1070,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,667,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,665,V
-ownership: # must be referenced or trusted,608,U
-pointer_provenance: # invalid mem access 'scalar',291,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),196,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1382,P
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1078,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1071,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,670,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,667,V
+ownership: # must be referenced or trusted,610,U
+pointer_provenance: # invalid mem access 'scalar',294,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),199,V
 other: pointer store: destination is not writable,160,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",139,V
-codegen: unsupported argument ABI,115,V
+codegen: unsupported argument ABI,116,V
 unresolved_symbol: unresolved extern or call binding,112,P
-other: # type=scalar expected=fp,97,V
+other: # type=scalar expected=fp,100,V
 memory_bounds: access beyond BTF type bounds,87,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",76,V
-field_authority: pointer store: field authority missing for func## type=# off=# size=#,73,U
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",84,V
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,77,U
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",70,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",66,V
-other: # cannot write into rdonly_untrusted_mem,64,V
+other: # cannot write into rdonly_untrusted_mem,66,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,59,V
-"memory_write_authority: write into map forbidden, value_size=# off=# size=#",58,V
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",59,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,48,V
 ownership: Unreleased reference id=# alloc_insn=#,47,U
-btf_metadata: pointer store: stored value is not a BTF pointer,45,V
+btf_metadata: pointer store: stored value is not a BTF pointer,46,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,43,V
 "other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",40,V
 other: # is ptr_<type> invalid negative access: off=-#,39,V
@@ -33,7 +33,8 @@ return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,27,SC
 assembly: pointer exchange requires source alignment and typed pointer storage,26,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),25,V
-memory_alignment: misaligned access off (#; #)+# size #,23,V
+memory_alignment: misaligned access off (#; #)+# size #,24,V
+verifier_limit: The sequence of # jumps is too complex.,24,U
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,23,V
 codegen: BPF stack limit exceeded,22,U
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,18,V
@@ -43,7 +44,6 @@ offset_bounds: math between ptr_ pointer and register with unbounded min value i
 btf_metadata: pointer store: incompatible BTF pointee,16,V
 lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,16,U
 offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V
-verifier_limit: The sequence of # jumps is too complex.,16,U
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,15,U
 other: # is not a scalar,15,V
 pointer_provenance: # bitwise operator &= on pointer prohibited,15,V
@@ -894,6 +894,7 @@ native-boundary: native inline get_current in workqueue_unbound_housekeeping_upd
 "native-boundary: native inline get_current in ww_mutex_lock_interruptible: refused frame: non-scalar, compu",1,V
 "native-boundary: native inline get_current in ww_mutex_trylock: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline get_current in xa_insert: refused frame: non-scalar, computational or multi-",1,V
+"native-boundary: native inline get_current in xattr_permission: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline get_current in xfpregs_get: refused frame: non-scalar, computational or mult",1,V
 "native-boundary: native inline get_current in xstateregs_get: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in yield: refused frame: non-scalar, computational or multi-bloc",1,V
