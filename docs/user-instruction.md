@@ -434,3 +434,9 @@ Improved plan (fixed north star, no more metric changes): on one running Linux k
   - WK: the five research questions plus the agent-evolution loop. An agent proposes a component change; it is verified, switched in for chosen processes, measured, and kept or rolled back. WK also measures coverage, twice a day rather than hourly.
   - U and V: coverage through inferred and harvested field-level hints across the whole image, checked at writes. No small per-class fixes.
   - P: boundary contracts beyond the ABI. Locking, RCU, reference counts and execution context are derived for calls into native code. This answers the strongest related-work critique and covers the shared-state question for per-process versions.
+
+> 是不是先做各种 poc, 然后在推进正式系统? 我们的 poc 做的怎样了? 能不能分析整理一下完整的记录, 包括之前做的很多的 poc? — repo 里面的内容也需要整理
+
+Coordinator plan:
+- A one-time assistant task (PR) reviews every prototype (about 717 under experiments/proto/ plus the evaluation and runtime experiments) in docs/poc-review-2026-10-17.md. For each prototype it records the question, the result and the status (adopted, superseded or not adopted), groups them by theme, lists the gaps, and names the next PoCs to run before building into the formal system.
+- A second one-time task (RO) starts after PR finishes and organizes the repository: docs/repo-layout.md, archiving superseded prototypes with every reference updated, an index of prototypes, lesson consolidation, and moving bulky uncited data out of git.
