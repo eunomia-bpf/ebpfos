@@ -69,6 +69,19 @@ def main():
      assert c<6 and phase<4
      version=0 if summary['native'] else slot+1
      decisions.append(dict(**key,case=c,phase=phase,version=version,policy=role(group,arm,version),cpu=r['cpu'],high_map_count=encoding//4,multiple_mm_users=(encoding%4)//2,returned_true=encoding%2,calls=n))
+ overlap=[];refusal_order=[]
+ for item in switches:
+  if item['step'].startswith('loaded-switch-'):
+   loops=[c for c in cases if c['group']==item['group'] and c['arm']==item['arm'] and c['phase']=='concurrent']
+   overlap.append(dict(group=item['group'],arm=item['arm'],step=item['step'],operation=item['operation'],result=item['result'],intersecting_case_loops=sum(int(item['begin_ns'])<=int(c['end_ns']) and int(item['end_ns'])>=int(c['begin_ns']) for c in loops)))
+ for refusal in refusals:
+  after=[c for c in cases if c['group']==refusal['group'] and c['arm']==refusal['arm'] and c['block']=='live-after-'+refusal['active_version']+'-'+refusal['attempt']]
+  assert len(after)==6
+  lo=min(int(c['begin_ns']) for c in after);hi=max(int(c['end_ns']) for c in after)
+  publications=[item for item in switches if item['group']==refusal['group'] and item['arm']==refusal['arm'] and item['operation'] in ['1','4'] and item['result']=='0']
+  assert not [item for item in publications if int(item['begin_ns'])<hi and int(item['end_ns'])>=lo]
+  following=min(int(item['begin_ns']) for item in publications if int(item['begin_ns'])>hi)
+  refusal_order.append(dict(group=refusal['group'],arm=refusal['arm'],active_version=refusal['active_version'],attempt=refusal['attempt'],work_begin_ns=lo,work_end_ns=hi,next_publication_begin_ns=following,intervening_publications=0))
  benefit=[]
  for group in ['ordinary/repeat-00','ordinary/repeat-01']:
   for c in range(6):
@@ -77,13 +90,13 @@ def main():
    if not all(cost.values()):continue
    assert [len(cost[k]) for k in cost]==[2,1,1,1,1]
    benefit.append(dict(group=group,case=c,mode=selected[0]['mode'],message_bytes=selected[0]['message_bytes'],native_ns=statistics.median(cost['native']),original_ns=cost['original'][0],revised_ns=cost['revised'][0],revised_over_original=cost['revised'][0]/cost['original'][0],copy_second_over_first=cost['copy-2'][0]/cost['copy-1'][0]))
- for name,rr in [('completions',completed),('cases',cases),('refusals',refusals),('jobs',jobs),('coverage',coverage),('decisions',decisions),('switches',switches),('releases',releases),('benefit',benefit)]:
+ for name,rr in [('completions',completed),('cases',cases),('refusals',refusals),('jobs',jobs),('coverage',coverage),('decisions',decisions),('switches',switches),('releases',releases),('benefit',benefit),('overlap',overlap),('refusal-order',refusal_order)]:
   if not rr:continue
   p=out/(name+'.csv')
   with p.open('w') as f:
    w=csv.DictWriter(f,fieldnames=list(rr[0]),lineterminator='\n');w.writeheader();w.writerows(rr)
   assert p.stat().st_size<=1000000,p
- counts=dict(completed_primary_guests=len(completed),planned_primary_guests=8,diagnostic_guests=1,fixed_jobs=len(jobs),healthy_loads=len(admissions),entry_checks=sum(r['entry_checks'] for r in completed),commands=len(cases)//6,cases=len(cases),measured_crypto_pairs=sum(int(r['updates']) for r in cases),COW_checks=sum(int(r['cow_checks']) for r in cases),access_faults=len(cases)*3,authentication_refusals=len(cases),allocations_freed=len(releases),actual_active_faulty_refusals=len(refusals),counted_guests=len(coverage),readback_KVM_calls=0)
+ counts=dict(completed_primary_guests=len(completed),planned_primary_guests=8,diagnostic_guests=1,fixed_jobs=len(jobs),healthy_loads=len(admissions),entry_checks=sum(r['entry_checks'] for r in completed),commands=len(cases)//6,cases=len(cases),measured_crypto_pairs=sum(int(r['updates']) for r in cases),COW_checks=sum(int(r['cow_checks']) for r in cases),access_faults=len(cases)*3,authentication_refusals=len(cases),allocations_freed=len(releases),actual_active_faulty_refusals=len(refusals),counted_guests=len(coverage),loaded_switch_requests=len(overlap),intersecting_switch_requests=sum(r['intersecting_case_loops']>0 for r in overlap),after_refusal_pairs=sum(int(r['updates']) for r in cases if r['phase']=='after-refusal'),native_recovery_pairs=sum(int(r['updates']) for r in cases if r['phase']=='recovery'),readback_KVM_calls=0)
  p=out/'counts.csv'
  with p.open('w') as f:
   w=csv.writer(f,lineterminator='\n');w.writerow(['metric','value']);w.writerows(counts.items())

@@ -12,7 +12,7 @@ HERE=Path(__file__).resolve().parent
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw',type=Path,required=True);a=p.parse_args()
     data=defaultdict(list);primary=a.raw/'primary';outputs=defaultdict(set)
-    for path in sorted(primary.rglob('summary.json.gz')):
+    for path in [primary/'ordinary/repeat-00'/arm/'summary.json.gz' for arm in ['identical-plain','native-plain']]:
         base=path.parent;arm=base.name;group=str(base.parent.relative_to(primary));key=dict(group=group,arm=arm)
         assert group=='ordinary/repeat-00' and arm in ['native-plain','identical-plain'], 'This reader covers only the EV handoff controls'
         summary=json.loads(text(path));native=arm.startswith('native')

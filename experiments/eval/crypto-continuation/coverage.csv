@@ -1,0 +1,3 @@
+group,arm,entries,returns,decode_errors,recursion_misses
+coverage,native-counted,73728,73728,0,0
+coverage,policy-counted,270336,270336,0,0
