@@ -2012,3 +2012,26 @@ bpf_task_work_destroy,8959,"native-boundary: {""native_entries"":#,""native_bodi
 __bpf_strnstr,8960,"native-boundary: native inline get_current in __bpf_strnstr: refused frame: non-scalar, computational or mu",native-boundary: outside original function lacks a checked native binding,copy_from_kernel_nofault_allowed
 __bpf_strncasecmp,8961,"native-boundary: native inline get_current in __bpf_strncasecmp: refused frame: non-scalar, computational o",native-boundary: outside original function lacks a checked native binding,copy_from_kernel_nofault_allowed
 __bpf_obj_drop_impl,8962,"native-boundary: native inline arch_atomic_fetch_add in __bpf_obj_drop_impl: refused frame: non-scalar, com",native-boundary: outside original function lacks a checked native binding,bpf_mem_free_rcu;bpf_obj_free_fields
+__bpf_dynptr_read,8968,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_file_fetch_bytes
+bpf_base_func_proto,8969,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_token_capable
+bpf_strtol,8983,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_strtoull
+__bpf_strtoull,8984,native-boundary,native-boundary: outside original function lacks a checked native binding,_parse_integer;_parse_integer_fixup_radix
+bpf_strtoul,8985,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_strtoull
+bpf_timer_init,8993,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_async_init
+bpf_timer_set_callback,8994,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_async_update_prog_callback
+bpf_timer_start,8995,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_async_refcount_put;bpf_async_schedule_op
+bpf_timer_cancel,8996,"native-boundary: native inline arch_atomic_inc in bpf_timer_cancel: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,bpf_async_update_prog_callback
+bpf_dynptr_read,8999,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_dynptr_read
+bpf_dynptr_write,9000,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_dynptr_write
+bpf_copy_from_user_task,9004,native-boundary,native-boundary: outside original function lacks a checked native binding,access_process_vm
+__initstub__kmod_helpers__834_4911_kfunc_init7,9009,native-boundary,native-boundary: outside original function lacks a checked native binding,kfunc_init
+bpf_ktime_get_coarse_ns,9012,native-boundary,native-boundary: outside original function lacks a checked native binding,ktime_get_coarse_ts64
+bpf_event_output_data,9014,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_event_output
+bpf_timer_cancel_and_free,9016,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_async_cancel_and_free
+bpf_wq_cancel_and_free,9017,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_async_cancel_and_free
+bpf_list_head_free,9024,"native-boundary: native inline __preempt_count_add in bpf_list_head_free: refused frame: non-scalar, comput",native-boundary: outside original function lacks a checked native binding,__bpf_obj_drop_impl
+bpf_rb_root_free,9025,"native-boundary: native inline __preempt_count_add in bpf_rb_root_free: refused frame: non-scalar, computat",native-boundary: outside original function lacks a checked native binding,__bpf_obj_drop_impl
+bpf_dynptr_from_file_sleepable,9026,native-boundary,native-boundary: outside original function lacks a checked native binding,make_file_dynptr
+__bpf_dynptr_data,9027,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_dynptr_slice
+__bpf_dynptr_data_rw,9028,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_dynptr_slice
+bpf_map_free_internal_structs,9029,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_async_cancel_and_free;bpf_task_work_cancel_and_free
