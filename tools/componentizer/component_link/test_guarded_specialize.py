@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
 """Compare original and guarded native effects across matching and fallback inputs."""
-import ctypes,json,os,subprocess,tempfile,unittest
+import ctypes,json,os,shlex,subprocess,tempfile,unittest
 from pathlib import Path
-TOOL=Path(os.environ.get('GUARDED_SPECIALIZE_TOOL','.build/wk-application-evolution-current/specialize')).resolve()
+TOOL=os.environ.get('GUARDED_SPECIALIZE_TOOL')
 SOURCE='''unsigned fixture(unsigned mode,unsigned *state){unsigned value=*state;for(unsigned i=0;i<(mode&31);++i)value=(value^i)*1664525u+1013904223u;*state=value;return value+(mode^0xabcdef);} unsigned recursive(unsigned n){return n?recursive(n-1)+1:0;}'''
 class Specialization(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
   cls.temp=tempfile.TemporaryDirectory(prefix='wk-guarded-');cls.work=Path(cls.temp.name);w=cls.work
+  if TOOL:cls.tool=Path(TOOL).resolve()
+  else:
+   cls.tool=w/'specialize'
+   flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','bitwriter','transformutils'],text=True))
+   subprocess.run(['clang++-18','-O1',str(Path(__file__).with_name('guarded_specialize.cpp')),*flags,'-std=c++17','-o',str(cls.tool)],check=True)
   (w/'input.c').write_text(SOURCE)
   subprocess.run(['clang-18','-O1','-g','-fno-optimize-sibling-calls','-emit-llvm','-c',str(w/'input.c'),'-o',str(w/'input.bc')],check=True)
  @classmethod
  def tearDownClass(cls):cls.temp.cleanup()
  def compose(self,index=0,value=17,root='fixture'):
   w=self.work
-  q=subprocess.run([str(TOOL),str(w/'input.bc'),root,str(index),str(value),str(w/'output.bc'),str(w/'report.json')],capture_output=True)
+  q=subprocess.run([str(self.tool),str(w/'input.bc'),root,str(index),str(value),str(w/'output.bc'),str(w/'report.json')],capture_output=True)
   return q,json.loads((w/'report.json').read_text())
  def test_actual_native_returns_and_mutations(self):
   q,r=self.compose();self.assertEqual(q.returncode,0,q.stderr);self.assertTrue(r['accepted']);w=self.work

@@ -1,0 +1,5 @@
+check,actual,passed,new_KVM_calls
+compressed replay members byte-equal before removal,85,True,0
+older pushed entry-round5 runtime tables reproduce,9,True,0
+frozen reader reproduces tables after build removal,16,True,0
+restored archived compiler passes native-effect controls after build removal,6,True,0
