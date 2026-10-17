@@ -1,17 +1,17 @@
 cause,functions,owner
 native-boundary,1760,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1633,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1448,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1379,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,798,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,795,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1637,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1490,U
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1383,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,800,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,796,V
 ownership: # must be referenced or trusted,743,U
-pointer_provenance: # invalid mem access 'scalar',358,V
+pointer_provenance: # invalid mem access 'scalar',362,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),255,V
 other: pointer store: destination is not writable,186,V
-codegen: unsupported argument ABI,163,V
+codegen: unsupported argument ABI,165,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",144,V
-other: # type=scalar expected=fp,119,V
+other: # type=scalar expected=fp,120,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",117,V
 unresolved_symbol: unresolved extern or call binding,117,P
 memory_bounds: access beyond BTF type bounds,101,V

@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+16784,acpi_hw_legacy_sleep,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16785,acpi_hw_legacy_wake_prep,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16786,acpi_hw_legacy_wake,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16787,acpi_hw_read_port,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16788,acpi_hw_validate_io_request,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16789,acpi_hw_write_port,1,admitted,0,,,
+16790,acpi_hw_validate_io_block,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16791,acpi_write_bit_register,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16792,acpi_write,1,admitted,0,,,
+16793,acpi_reset,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16794,acpi_read_bit_register,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16795,acpi_read,1,admitted,0,,,
+16796,acpi_get_sleep_type_data,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16797,acpi_set_firmware_waking_vector,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16798,acpi_leave_sleep_state_prep,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16799,acpi_leave_sleep_state,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16800,acpi_enter_sleep_state_s4bios,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16801,acpi_enter_sleep_state_prep,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16802,acpi_enter_sleep_state,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16803,acpi_ns_root_initialize,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16804,acpi_ns_lookup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16805,acpi_ns_create_node,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16806,acpi_ns_delete_node,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16807,acpi_ns_remove_node,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16808,acpi_ns_install_node,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16809,acpi_ns_delete_children,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16810,acpi_ns_delete_namespace_subtree,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16811,acpi_ns_delete_namespace_by_owner,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16812,acpi_ns_check_argument_types,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16813,acpi_ns_check_acpi_compliance,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16814,acpi_ns_check_argument_count,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16815,acpi_ns_convert_to_integer,1,rejected,-13,other: # type=scalar expected=fp,42,V
+16816,acpi_ns_convert_to_string,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',21,V
+16817,acpi_ns_convert_to_buffer,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,17,V
+16818,acpi_ns_convert_to_unicode,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',136,V
+16819,acpi_ns_convert_to_resource,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',49,V
+16820,acpi_ns_convert_to_reference,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16821,acpi_ns_print_pathname,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16822,acpi_ns_dump_one_object,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16823,acpi_ns_dump_objects,0,not_compiled,,codegen: unsupported argument ABI,,V
+16824,acpi_ns_dump_object_paths,0,not_compiled,,codegen: unsupported argument ABI,,V
+16825,acpi_ns_get_max_depth,1,admitted,0,,,
+16826,acpi_ns_dump_one_object_path,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16827,acpi_ns_dump_entry,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+16828,acpi_ns_evaluate,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16829,acpi_ns_initialize_objects,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16830,acpi_ns_init_one_object,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16831,acpi_ns_init_one_package,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16832,acpi_ns_initialize_devices,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16833,acpi_ns_find_ini_methods,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',30,V
+16834,acpi_ns_init_one_device,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16835,acpi_ns_load_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16836,acpi_ns_get_external_pathname,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16837,acpi_ns_get_normalized_pathname,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16838,acpi_ns_build_normalized_path,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16839,acpi_ns_get_pathname_length,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16840,acpi_ns_handle_to_name,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16841,acpi_ns_handle_to_pathname,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16842,acpi_ns_build_prefixed_pathname,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,V
+16843,acpi_ns_normalize_pathname,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16844,acpi_ns_attach_object,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16845,acpi_ns_detach_object,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16846,acpi_ns_get_attached_object,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16847,acpi_ns_get_secondary_object,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
