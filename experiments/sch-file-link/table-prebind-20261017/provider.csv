@@ -1,0 +1,4 @@
+function,role,path,uncompressed_bytes,sha256,complete_graph_admitted,native_entry_present,linked_in_place
+__accumulate_pelt_segments,body.bc,results/sch-table-prebind-20261017-12/provider-artifacts/__accumulate_pelt_segments/body.bc.gz,13160,5cdfad243aaa751ee87e7cff37bc2eaef75f6cf292fe708192c1d07a25b2d03b,1,0,0
+__accumulate_pelt_segments,object.o,results/sch-table-prebind-20261017-12/provider-artifacts/__accumulate_pelt_segments/object.o.gz,8592,3049d4f81940b6cbab6b47c156ccffe1e9afd607fa818db352fc3bf2b3e43ddc,1,0,0
+__accumulate_pelt_segments,fields.tsv,results/sch-table-prebind-20261017-12/provider-artifacts/__accumulate_pelt_segments/fields.tsv.gz,28,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,1,0,0

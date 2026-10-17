@@ -9,6 +9,21 @@ only their existing constant data addresses or NULL in CFG/PHI form. Adjacent
 equal cells share a branch. The masked lane keeps every shift below 64,
 independently of byte order.
 
+Run this pass before native global binding discards source initializers, and
+again during refinement for tables exposed later. For an immutable integer
+table with more than eight cells, a single unit-scale index and zero constant
+offset, a proven unsigned index bound permits a private read-only literal pool.
+Known bits or a dominating unsigned comparison supply that bound; narrow
+sign-extended indices must also exclude negative values. The pool contains only
+the matched integer constants, shares identical initializers, and carries the
+existing generated-program-storage role. Source address uses keep their actual
+Linux allocation. No pointer values, mutable initializers, new checks or pointer
+authority enter this rule. Unproved indices retain scalar selection; repeated
+passes leave generated program storage alone. The
+[scheduler paired checks](../../experiments/sch-file-link/table-prebind-20261017/analysis.md)
+record six admitted named bodies, one admitted complete graph and zero new
+links; five real tracing callees retain their argument-contract rejection.
+
 Packed integer results retain the initializer's actual unsigned maximum.
 When it is below the type's full range, the compiler emits an identity
 remainder by `maximum + 1`; every packed lane, including fallback lanes,

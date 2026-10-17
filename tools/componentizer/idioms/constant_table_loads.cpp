@@ -2,6 +2,7 @@
 // Select the actual contents of small immutable tables, retaining pointer roots.
 #include "constant_record_tables.h"
 #include "finite_global_loads.h"
+#include "../program_storage.h"
 #include "llvm/ADT/MapVector.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"
@@ -345,6 +346,8 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
       for (Instruction &instruction : instructions(function))
         if (auto *load = dyn_cast<LoadInst>(&instruction))
           {
+            if (auto *global=dyn_cast<GlobalVariable>(getUnderlyingObject(load->getPointerOperand()));
+                global && ebpfos::isProgramStorage(*global))continue;
             auto source = table(*load, layout);
             if (!source) source = storageTable(*load, layout);
             if (!source) source = fieldTable(*load);
@@ -405,7 +408,53 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
           for (Constant *value : source->values)
             if (!value->isNullValue()) {fallback = value; break;}
         Value *result = fallback;
-        if (load->getType()->isIntegerTy()) {
+        // For an already bounded integer lookup, keep a compact literal pool
+        // instead of a long chain of scalar selects. These are compiler
+        // constants, not a replacement allocation for the Linux variable:
+        // other address users and the original allocation remain unchanged.
+        // Unproved indices keep the existing scalar folding, including its
+        // modular-address/undefined-input behavior. No bounds check is added.
+        bool literalPool=false;
+        if (!predicate && load->getType()->isIntegerTy() &&
+            isPowerOf2_32(load->getType()->getIntegerBitWidth()) &&
+            load->getType()->getIntegerBitWidth()>=8 &&
+            source->values.size()>8 && source->offset==0 &&
+            source->terms.size()==1 && source->terms.front().second==1) {
+          Value *key=source->terms.front().first;
+          bool signedIndex=key->getType()->getIntegerBitWidth()<64;
+          if (auto *extension=dyn_cast<CastInst>(key);
+              extension && (isa<SExtInst>(extension) || isa<ZExtInst>(extension))) {
+            signedIndex=isa<SExtInst>(extension);key=extension->getOperand(0);
+          }
+          auto known=computeKnownBits(key,layout,0,nullptr,load);
+          auto *limit=ConstantInt::get(key->getType(),source->values.size());
+          bool bounded=known.getMaxValue().getLimitedValue()<source->values.size() ||
+              isImpliedByDomCondition(CmpInst::ICMP_ULT,key,limit,load,layout).value_or(false);
+          if (signedIndex && !known.isNonNegative() &&
+              !isUIntN(key->getType()->getIntegerBitWidth()-1,source->values.size()-1))
+            bounded=false; // A narrow GEP index is sign-extended.
+          if (bounded) {
+            auto *type=ArrayType::get(load->getType(),source->values.size());
+            auto *literal=ConstantArray::get(type,source->values);
+            GlobalVariable *pool=nullptr;
+            for (auto &candidate:module.globals())
+              if (candidate.isConstant() && candidate.hasGlobalUnnamedAddr() &&
+                  ebpfos::isProgramStorage(candidate) && candidate.getInitializer()==literal) {
+                pool=&candidate;break;
+              }
+            if (!pool) {
+              pool=new GlobalVariable(module,type,true,GlobalValue::PrivateLinkage,
+                  literal,"__ebpfos_integer_constants");
+              pool->setUnnamedAddr(GlobalValue::UnnamedAddr::Global);
+              pool->setAlignment(Align(load->getType()->getIntegerBitWidth()/8));
+              pool->setSection(".rodata");ebpfos::describeProgramStorage(*pool);
+            }
+            auto *address=builder.CreateGEP(type,pool,{builder.getInt64(0),index});
+            result=builder.CreateAlignedLoad(load->getType(),address,pool->getAlign());
+            literalPool=true;++integers;
+          }
+        }
+        if (!literalPool && load->getType()->isIntegerTy()) {
           if (source->values.size() > 32) {
             unsigned bits = resultType->getIntegerBitWidth(), cells = 64 / bits;
             SmallVector<Constant *, 32> words;
@@ -468,7 +517,7 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
             }
           }
           ++integers;
-        } else {
+        } else if (!literalPool) {
           // Keep actual pointer alternatives in CFG/PHI form. A scalar
           // bit-mask implementation of a pointer select loses its capability.
           BasicBlock *before = load->getParent();

@@ -1,0 +1,10 @@
+function,stored_function,address_export,address_export_in_catalog,owner,scope
+fair_server_init,fair_server_pick_task,__ebpfos_function_ref_fair_server_pick_task,0,P/SC,source/compiled IR diagnosis; no fresh load
+init_rootdomain,rto_push_irq_work_func,__ebpfos_function_ref_rto_push_irq_work_func,0,P/SC,source/compiled IR diagnosis; no fresh load
+prio_changed_dl,pull_dl_task,__ebpfos_function_ref_pull_dl_task,0,P/SC,source/compiled IR diagnosis; no fresh load
+prio_changed_rt,pull_rt_task,__ebpfos_function_ref_pull_rt_task,0,P/SC,source/compiled IR diagnosis; no fresh load
+set_next_task_dl,push_dl_tasks,__ebpfos_function_ref_push_dl_tasks,0,P/SC,source/compiled IR diagnosis; no fresh load
+set_next_task_rt,push_rt_tasks,__ebpfos_function_ref_push_rt_tasks,0,P/SC,source/compiled IR diagnosis; no fresh load
+switched_from_rt,pull_rt_task,__ebpfos_function_ref_pull_rt_task,0,P/SC,source/compiled IR diagnosis; no fresh load
+switched_to_dl,push_dl_tasks,__ebpfos_function_ref_push_dl_tasks,0,P/SC,source/compiled IR diagnosis; no fresh load
+switched_to_rt,push_rt_tasks,__ebpfos_function_ref_push_rt_tasks,0,P/SC,source/compiled IR diagnosis; no fresh load

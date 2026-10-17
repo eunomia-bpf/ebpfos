@@ -1,0 +1,3 @@
+role,image,sha256,matching_symbols,matches
+admission,.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd,0,
+latest-RT,results/rt-context8459-20261016-01/execution-image/vmlinux,3e8f9bd6039b42ed6ab74fd262930c0e6559782c1f153a1ed4dba92c3b842f7c,0,

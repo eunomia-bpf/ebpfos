@@ -73,6 +73,8 @@ class PipelineRecovery(unittest.TestCase):
             stages=run.stages(None,None,None)
         names=[s[0] for s in stages]
         self.assertLess(names.index('assembly'),names.index('kernel-globals'))
+        self.assertLess(names.index('assembly'),names.index('constant-data'))
+        self.assertLess(names.index('constant-data'),names.index('kernel-globals'))
         self.assertLess(names.index('kernel-globals'),names.index('optimize'))
 
     def test_callback_initializer_storage_precedes_native_address_rejection(self):

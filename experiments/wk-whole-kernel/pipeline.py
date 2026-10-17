@@ -16,6 +16,10 @@ def optimizer_stages():
     # extension-point plugins: returns at pipeline start; memory and cttz at
     # optimizer-last. Later refinements have no O2 callbacks.
     return [
+        # Fold source immutable data while its actual initializer is still
+        # present. Native storage binding deliberately discards that witness;
+        # the late table pass cannot reconstruct it from an external symbol.
+        ('constant-data', ['tables'], 'ebpfos-constant-table-loads,verify'),
         # Assembly still needs source initializers for GS/current-task facts.
         # Afterwards, bind every live Linux allocation before O2 can turn
         # source storage into a private program copy. Typed images refuse an

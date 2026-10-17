@@ -1,0 +1,13 @@
+function,arm,source_text_bytes,source_bpf_instruction_slots
+update_rt_rq_load_avg,before,1640,205
+update_rt_rq_load_avg,after,4752,594
+__accumulate_pelt_segments,before,264,33
+__accumulate_pelt_segments,after,264,33
+__update_load_avg_blocked_se,before,1368,171
+__update_load_avg_blocked_se,after,4432,554
+__update_load_avg_se,before,2032,254
+__update_load_avg_se,after,5064,633
+__update_load_avg_cfs_rq,before,1888,236
+__update_load_avg_cfs_rq,after,4968,621
+update_dl_rq_load_avg,before,1640,205
+update_dl_rq_load_avg,after,4752,594

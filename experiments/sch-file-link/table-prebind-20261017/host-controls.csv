@@ -1,0 +1,2 @@
+function,bounded_host_pairs,differences,period_values,scalar_values,scope
+__accumulate_pelt_segments,131520,0,2055,8,original Linux scalar body vs early constant folding; C adapter retains actual LLVM call convention; host only
