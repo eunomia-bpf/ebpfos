@@ -25,3 +25,5 @@ On the complete80-object scope,the correction withdraws one previously unbound g
 The owned build is fully archived and every regular/hard-link member and symlink is checked against its inventory. [Corrective archive](global-archives.csv). The tree remains until this record is pushed; exact input/source/probe/image artifacts remain available for replay.
 
 The final symbol-exclusion compiler/source/program/control closure is fully archived and all7,881 regular members match the live inventory. [Corrective archive](global-archives.csv). Both canonical kernel/boot image hashes still match the originally measured inputs. The corrective build remains until this record is pushed.
+
+After6e8d3d901 was pushed,checked the corrective archive SHA and every unchanged live member,fsynced the inventory,then removed only the7,881-file corrective build:154,931,001 logical bytes. Zero U build directories remain. Both checked current compiler/program archives,949 focused prior artifacts and all raw source/verifier/KVM records remain. No foreign files were removed. [Corrective retirement](global-retirement.csv).
