@@ -1,0 +1,19 @@
+metric,value
+after_allocated_bytes,189999996928
+before_allocated_bytes,191323942912
+blob_bytes_before,163630120960
+blobs_before,459076
+bounded,True
+elapsed_seconds,198.16081023216248
+max_bytes,200000000000
+protected_blobs,50967
+protected_bytes_at_inventory,9697304576
+record_bytes,27693821952
+records,5925689
+released_allocated_bytes,1323945984
+removed_blobs,7708
+root_free_bytes_after,329113079808
+root_free_bytes_before,327995535360
+symlink_count,4798
+target_bytes,190000000000
+report_timestamp,2026-10-17 04:59:49 UTC
