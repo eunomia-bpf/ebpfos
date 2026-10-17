@@ -1,40 +1,4 @@
 function,id,source,scheduler,VFS_core,BusyBox,kind,source_ids
 __sched_clock_gtod_offset,4866,kernel-src/kernel/sched/clock.c,True,False,False,scheduler logic and initialization,P-boundary-composition
-__try_to_del_timer_sync,6302,kernel-src/kernel/time/timer.c,False,False,True,other module,WK-ready-scheduler
-acr_is_visible,412,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-storage-layout-20261017
-activate_task,4310,kernel-src/kernel/sched/core.c,True,False,True,scheduler logic and initialization,U-sized-object-contracts-20261017
-amd_branches_is_visible,257,kernel-src/arch/x86/events/amd/core.c,False,False,False,other module,U-field-storage-layout-20261017
-amd_pmu_limit_period,252,kernel-src/arch/x86/events/amd/core.c,False,False,False,other module,U-field-storage-layout-20261017
-amd_pmu_test_overflow_topbit,238,kernel-src/arch/x86/events/amd/core.c,False,False,False,other module,U-field-storage-layout-20261017
-amd_pmu_v2_enable_event,243,kernel-src/arch/x86/events/amd/core.c,False,False,False,other module,U-field-storage-layout-20261017
-arch_perf_update_userpage,223,kernel-src/arch/x86/events/core.c,False,False,False,other module,U-field-storage-layout-20261017
 cond_tick_broadcast_enter,4560,kernel-src/kernel/sched/idle.c,True,False,False,scheduler logic and initialization,P-boundary-composition
 cond_tick_broadcast_exit,4561,kernel-src/kernel/sched/idle.c,True,False,False,scheduler logic and initialization,P-boundary-composition
-deactivate_task,4372,kernel-src/kernel/sched/core.c,True,False,False,scheduler logic and initialization,U-sized-object-contracts-20261017
-default_is_visible,405,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-storage-layout-20261017
-enqueue_task,4370,kernel-src/kernel/sched/core.c,True,False,False,scheduler logic and initialization,U-sized-object-contracts-20261017
-evtsel_ext_is_visible,414,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-storage-layout-20261017
-exra_is_visible,426,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-storage-layout-20261017
-intel_pmu_aux_output_match,479,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-storage-layout-20261017
-intel_pmu_check_period,478,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-storage-layout-20261017
-intel_pmu_large_pebs_flags,432,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-storage-layout-20261017
-intel_pmu_lbr_reset,581,kernel-src/arch/x86/events/intel/lbr.c,False,False,False,other module,U-field-storage-layout-20261017
-intel_pmu_lbr_reset_32,579,kernel-src/arch/x86/events/intel/lbr.c,False,False,False,other module,U-field-storage-layout-20261017
-intel_pmu_lbr_reset_64,580,kernel-src/arch/x86/events/intel/lbr.c,False,False,False,other module,U-field-storage-layout-20261017
-is_visible,170,kernel-src/arch/x86/events/core.c,False,False,False,other module,U-field-storage-layout-20261017
-lbr_is_visible,418,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-storage-layout-20261017
-mem_is_visible,428,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-storage-layout-20261017
-pebs_update_adaptive_cfg,541,kernel-src/arch/x86/events/intel/ds.c,False,False,False,other module,U-field-storage-layout-20261017
-perf_check_microcode,222,kernel-src/arch/x86/events/core.c,False,False,False,other module,U-field-storage-layout-20261017
-perf_events_lapic_init,218,kernel-src/arch/x86/events/core.c,False,False,False,other module,U-field-storage-layout-20261017
-perf_get_hw_event_config,230,kernel-src/arch/x86/events/core.c,False,False,False,other module,U-field-storage-layout-20261017
-perf_get_x86_pmu_capability,229,kernel-src/arch/x86/events/core.c,False,False,False,other module,U-field-storage-layout-20261017
-td_is_visible,429,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-storage-layout-20261017
-x86_perf_get_lbr,618,kernel-src/arch/x86/events/intel/lbr.c,False,False,False,other module,U-field-storage-layout-20261017
-x86_pmu_dead_cpu,166,kernel-src/arch/x86/events/core.c,False,False,False,other module,U-field-storage-layout-20261017
-x86_pmu_disable,173,kernel-src/arch/x86/events/core.c,False,False,False,other module,U-field-storage-layout-20261017
-x86_pmu_dying_cpu,168,kernel-src/arch/x86/events/core.c,False,False,False,other module,U-field-storage-layout-20261017
-x86_pmu_max_precise,197,kernel-src/arch/x86/events/core.c,False,False,False,other module,U-field-storage-layout-20261017
-x86_pmu_prepare_cpu,165,kernel-src/arch/x86/events/core.c,False,False,False,other module,U-field-storage-layout-20261017
-x86_pmu_starting_cpu,167,kernel-src/arch/x86/events/core.c,False,False,False,other module,U-field-storage-layout-20261017
-zhaoxin_pmu_enable_all,699,kernel-src/arch/x86/events/zhaoxin/core.c,False,False,False,other module,U-field-storage-layout-20261017

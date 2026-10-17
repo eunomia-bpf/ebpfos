@@ -4,12 +4,12 @@
 
 | Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,377/20,965** | ≥162 witnessed (any wave) | Unmeasured |
+| Whole image | **2,378/20,965** | ≥163 witnessed (any wave) | Unmeasured |
 | Target kernel/sched | **274/827** | ≥67 witnessed (any wave) | Unmeasured |
 | VFS core fs/*.c | **97/1,684** | ≥12 witnessed (any wave) | Unmeasured |
-| BusyBox paths | **146/1,012** | ≥125 witnessed (any wave) | Unmeasured |
+| BusyBox paths | **146/1,012** | ≥126 witnessed (any wave) | Unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,338 +39 distinct scoped lane names;scheduler +6 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,338,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,375 +3 distinct scoped lane names;scheduler +3 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,375,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
 Per-process plus agent evolution: **2 bounded no-hook loops; memory component 2 exports**. **PoC8 remains unaccepted; profile variants stopped.** [Direct application](ready-scheduler/analysis.md) adds **+1 whole-image/+0 scheduler/+1 BusyBox**:kernel/time`__try_to_del_timer_sync`links/restores in fresh normal/failure KVM with10 matched entry-byte checks and native-equal complete BusyBox bodies. Seven actual KVM attempts retain eight scheduler pointer-result refusals and one compiled NULL-trap fault;the exact faulted object stays native. Generic cold preparation now reports the existing result restriction earlier. Individual hits/cost unmeasured. [Prior profile outcomes](../eval/agent-evolution/task-agent-profile-size/analysis.md) retain all negative charged sums and the196,800-unit workload-shift miss.
@@ -22,7 +22,7 @@ Open-boundary whole image: **2,669 own admitted /5,625 compiled /10,368 complete
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
-Target **kernel/sched**: frozen scope **646 compiled /323 own /323 complete objects admitted**,235 logic/42 trace-forwarders/44 tracing/2 initstubs. Latest cross-lane links:+6 logic/0 trace wrappers. **384 compiled/unlinked:226 rejected /75 not checked /83 admitted.** [Names,contexts,PCs](open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md).
+Target **kernel/sched**: frozen scope **646 compiled /323 own /323 complete objects admitted**,235 logic/42 trace-forwarders/44 tracing/2 initstubs. Latest cross-lane links:+3 logic/0 trace wrappers. **384 compiled/unlinked:226 rejected /75 not checked /83 admitted.** [Names,contexts,PCs](open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md).
 
 | Normalized compiled-gap cause | Functions | Owner |
 |---|---:|---|

@@ -7,7 +7,7 @@ compiled_unlinked,384
 named_refusals_unlinked,226
 unchecked_unlinked,75
 admitted_unlinked,83
-RT_scheduler_linked,268
+RT_scheduler_linked,271
 RT_linked_not_compiled_in_this_context,12
 new_links,0
 new_compiler_calls,0
@@ -15,4 +15,4 @@ new_kvm_calls,0
 union_scheduler_linked,274
 union_linked_compiled_this_context,262
 union_linked_not_compiled_this_context,12
-cross_lane_linked_compiled,6
+cross_lane_linked_compiled,3
