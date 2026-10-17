@@ -68,7 +68,7 @@ def run(target,arm):
  sys.path.insert(0,str(ROOT/'experiments/rt-live'));from component_run import guest
  files={n:w/n for n in ['controller','applications','libsqlite3.so.0','libc.so.6','libm.so.6','ld-linux-x86-64.so.2']}
  files.update({n:w/'users'/n for n in ['task-manager.o','observer.o']});files.update({n:w/target/n for n in ['v0.o','v1.o','fields.tsv','task-components.json']})
- mode='native'if arm=='native'else'counted'if arm=='counted'else'compiled';order='reverse'if arm=='reverse'else'forward'
+ mode='native'if arm.startswith('native')else'counted'if arm=='counted'else'compiled';order='reverse'if arm=='reverse'else'forward'
  launch=f'/bin/busybox --install -s /bin\n/controller {mode} {order} {target} {TARGETS[target][0]} > /output/controller.log 2>&1\necho $? > /output/controller.rc\n'
  packed(raw/(label+'-launch.sh.gz'),launch.encode());start=time.monotonic_ns();print('starting '+label,flush=True)
  guest(w/'guests'/label,raw/'kvm',IMAGE,files,launch,label,retire_staging=True,timeout_seconds=600)
@@ -76,7 +76,7 @@ def run(target,arm):
  packed(raw/(label+'-attempt.json.gz'),json.dumps(dict(target=target,arm=arm,controller_rc=rc,host_guest_round_wall_ns=end-start,pricing_eligible=rc==0)).encode());print(label,'rc',rc,flush=True)
  if rc:raise SystemExit(1)
 if __name__=='__main__':
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--prepare',action='store_true');p.add_argument('--resume-host',action='store_true');p.add_argument('--target',choices=TARGETS);p.add_argument('--arm',choices=['native','forward','reverse','counted']);a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--prepare',action='store_true');p.add_argument('--resume-host',action='store_true');p.add_argument('--target',choices=TARGETS);p.add_argument('--arm',choices=['native','native-final','forward','reverse','counted']);a=p.parse_args()
  if a.prepare or a.resume_host:prepare(a.resume_host)
  elif a.target and a.arm:run(a.target,a.arm)
  else:p.error('choose --prepare or --target/--arm')
