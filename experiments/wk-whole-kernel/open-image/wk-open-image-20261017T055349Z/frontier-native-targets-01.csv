@@ -103,6 +103,7 @@ pidfd_get_pid,6,P
 print_verifier_state,6,P
 register_syscore,6,P
 ring_buffer_record_on,6,P
+simple_strtoull,6,P
 stack_slot_obj_get_spi,6,P
 task_work_cancel_match,6,P
 trace_ignore_this_task,6,P
@@ -147,7 +148,6 @@ reg_bounds_sync,5,P
 reg_btf_record,5,P
 register_btf_kfunc_id_set,5,P
 seq_print_ip_sym,5,P
-simple_strtoull,5,P
 task_work_match,5,P
 trace_function,5,P
 trace_pid_list_free,5,P
@@ -489,6 +489,7 @@ __intel_pmu_snapshot_branch_stack,2,P
 __kthread_queue_delayed_work,2,P
 __memblock_reserve,2,P
 __migrate_task,2,P
+__mincore_unmapped_range,2,P
 __modify_ftrace_direct,2,P
 __pause_named_trigger,2,P
 __percpu_counter_compare,2,P
@@ -531,6 +532,8 @@ allocate_cmdlines_buffer,2,P
 allow_direct_reclaim,2,P
 amd_fill_cpuid4_info,2,P
 amd_pmu_check_overflow,2,P
+apply_mlockall_flags,2,P
+apply_vma_lock_flags,2,P
 arch_exit_to_user_mode_prepare.842,2,P
 arena_alloc_pages,2,P
 array_map_alloc,2,P
@@ -661,6 +664,7 @@ dmam_release,2,P
 do_call_rcu_ttrace,2,P
 do_getpgid,2,P
 do_idle,2,P
+do_mlock,2,P
 do_nanosleep,2,P
 do_sched_setscheduler,2,P
 do_sched_yield,2,P
@@ -814,6 +818,7 @@ maybe_free_verifier_state,2,P
 mayday_cursor_func,2,P
 memblock_alloc_try_nid,2,P
 mempool_exit,2,P
+mlock_fixup,2,P
 mmdrop_async_fn,2,P
 mmput_async,2,P
 modify_user_hw_breakpoint_check,2,P
@@ -2053,6 +2058,7 @@ map_range,1,P
 map_update_elem,1,P
 mark_ptr_or_null_reg,1,P
 mark_reg_stack_read,1,P
+mas_prev,1,P
 mask_and_ack_8259A,1,P
 match_id,1,P
 match_number,1,P
@@ -2573,6 +2579,7 @@ vm_flags_set,1,P
 vm_insert_pages,1,P
 vma_end_read,1,P
 vma_needs_dirty_tracking,1,P
+vma_wants_writenotify,1,P
 vmemmap_populate_address,1,P
 vmemmap_populate_hugepages,1,P
 vmf_insert_pfn_prot,1,P

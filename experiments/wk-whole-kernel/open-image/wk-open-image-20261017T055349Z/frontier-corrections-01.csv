@@ -2982,3 +2982,15 @@ generic_access_phys,12019,"native-boundary: {""native_entries"":#,""native_bodie
 apply_to_page_range,12023,native-boundary,native-boundary: outside original function lacks a checked native binding,__apply_to_page_range
 vmf_insert_mixed_mkwrite,12036,native-boundary,native-boundary: outside original function lacks a checked native binding,__vm_insert_mixed
 apply_to_existing_page_range,12040,native-boundary,native-boundary: outside original function lacks a checked native binding,__apply_to_page_range
+mincore_pte_range,12049,native-boundary: native inline __preempt_count_dec_and_test in mincore_pte_range: refused frame: inline fra,native-boundary: outside original function lacks a checked native binding,__mincore_unmapped_range
+mincore_unmapped_range,12050,native-boundary,native-boundary: outside original function lacks a checked native binding,__mincore_unmapped_range
+__x64_sys_mlock,12061,native-boundary,native-boundary: outside original function lacks a checked native binding,do_mlock
+do_mlock,12062,"native-boundary: native inline get_current in do_mlock: refused frame: non-scalar, computational or multi-b",native-boundary: outside original function lacks a checked native binding,apply_vma_lock_flags
+apply_vma_lock_flags,12063,"native-boundary: native inline get_current in apply_vma_lock_flags: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,mas_prev;mlock_fixup
+__x64_sys_mlock2,12066,native-boundary,native-boundary: outside original function lacks a checked native binding,do_mlock
+__x64_sys_munlock,12067,"native-boundary: native inline get_current in __x64_sys_munlock: refused frame: non-scalar, computational o",native-boundary: outside original function lacks a checked native binding,apply_vma_lock_flags
+__x64_sys_mlockall,12068,"native-boundary: native inline get_current in __x64_sys_mlockall: refused frame: non-scalar, computational ",native-boundary: outside original function lacks a checked native binding,apply_mlockall_flags
+apply_mlockall_flags,12069,"native-boundary: native inline get_current in apply_mlockall_flags: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,mlock_fixup
+__x64_sys_munlockall,12070,"native-boundary: native inline get_current in __x64_sys_munlockall: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,apply_mlockall_flags
+cmdline_parse_stack_guard_gap,12083,native-boundary,native-boundary: outside original function lacks a checked native binding,simple_strtoull
+vma_set_page_prot,12094,native-boundary,native-boundary: outside original function lacks a checked native binding,vma_wants_writenotify
