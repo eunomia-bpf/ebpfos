@@ -12,12 +12,14 @@ struct rt_task_component_program {
  std::string function;
  bpf_object *observer=nullptr;
  bpf_link *link=nullptr;
+ unsigned compiled_id=0,native_id=0;
+ uint64_t entry=0;
 };
 struct rt_task_component_views {
  std::vector<int> views;
  std::vector<rt_task_component_program> programs;
  int counts=-1;
- int open(Loaded &manager,const char *manifest,bool observed,bool refusal_control=false){
+ int open(Loaded &manager,const char *manifest,bool observed,bool refusal_control=false,unsigned observe_from=2){
   auto bytes=llvm::MemoryBuffer::getFile(manifest);if(!bytes)return -ENOENT;
   auto parsed=llvm::json::parse((*bytes)->getBuffer());if(!parsed)return -EINVAL;
   auto *versions=parsed->getAsArray();if(!versions||versions->empty())return -EINVAL;
@@ -41,8 +43,9 @@ struct rt_task_component_views {
     if(p.rc||cid<0||nid<0||!address){rc=p.rc?p.rc:-EPROTOTYPE;break;}
     bpf_prog_info info{};unsigned size=sizeof(info);if(bpf_obj_get_info_by_fd(p.fd,&info,&size)){rc=-errno;break;}
     programs.push_back({v,slot,info.id,name->str()});
+    programs.back().compiled_id=cid;programs.back().native_id=nid;programs.back().entry=address;
     request.sources[f]={(unsigned)p.fd,(unsigned)nid,(unsigned)cid};
-    if(observed&&v>=2){
+    if(observed&&v>=observe_from){
      auto &record=programs.back();auto *o=bpf_object__open_file("/observer.o",nullptr);rc=libbpf_get_error(o);if(rc)break;record.observer=o;
      if(counts>=0&&bpf_map__reuse_fd(bpf_object__find_map_by_name(o,"calls"),counts)){rc=-errno;break;}
      bpf_map *m;bpf_object__for_each_map(m,o){size_t n=0;auto *data=bpf_map__initial_value(m,&n);if(data&&bpf_map__is_internal(m)&&n==sizeof(slot))bpf_map__set_initial_value(m,&slot,n);}

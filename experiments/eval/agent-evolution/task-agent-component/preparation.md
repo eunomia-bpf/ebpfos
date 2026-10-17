@@ -1,0 +1,9 @@
+# Two-export component agent measurement preparation
+
+The static controller builds in `results/wk-task-agent-component-20261017T130126Z/`; [actual preparation attempts](preparation.csv). The initial Python preparation failed before compiler/KVM invocation when an archive-member loop shadowed a source Path; the explicit finish operation repaired the same staged directory. This preparation claims no new guest execution.
+
+Six immutable views each own two real verified exports: mmap original/proposal plus unchanged Linux-derived munmap. The existing RT generic cold loader now retains resolved export metadata for measurement and allows a chosen starting version for diagnostic probes; defaults and ordinary calls are unchanged. All bodies come from retained prepared objects; no canonical IR/BTF/image is copied. The proposed scalar mmap policy and native allocator remain as before. The observed diagnostic will instrument every loaded version, separately from the two uninstrumented timing boots.
+
+Two planned primary boots repeat the shared-mm native-control agent protocol: same L/N/N/L useful job counts, CLOCK_MONOTONIC, three resident copies, qualification and actual input-shift rollback, with cold load/retirement charged once. One short third boot will check real mmap and munmap entry counts for every version; its instrumented durations will not supply cost estimates. Same 4ef kernel, 4 CPUs/2 GiB and unchanged verifier limits. The general episode reader counts each actual export graph and reproduces all 28 previous shared-mm result CSVs byte-for-byte.
+
+This is a bounded two-export memory component, not a whole memory subsystem or arbitrary internal-function routing. Native locking and memory ownership remain. No new whole-image name or third no-hook algorithm demonstration is expected. The active census, RT handoff publisher and twelve-hour coverage epochs continue independently.

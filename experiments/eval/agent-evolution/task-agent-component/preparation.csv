@@ -1,0 +1,4 @@
+stage,rc,wall_ns,claim
+initial-host-preparation,1,,Archive member variable shadowed source Path; zero compiler/KVM calls
+host-controller-build,0,4977674215,Same staged inputs after explicit finish-preparation
+old-shared-mm-reader-readback,0,,28 historical result CSVs byte-identical; no new KVM
