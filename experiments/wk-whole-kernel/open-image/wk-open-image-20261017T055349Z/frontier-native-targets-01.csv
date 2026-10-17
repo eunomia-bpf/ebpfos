@@ -101,6 +101,7 @@ simple_strtoull,7,P
 sysctl_head_finish,7,P
 sysctl_head_grab,7,P
 trace_event_trigger_enable_disable,7,P
+want_pages_array,7,P
 __anon_inode_getfile,6,P
 __bpf_get_stack,6,P
 __d_obtain_alias,6,P
@@ -140,6 +141,7 @@ __flush_tlb_all,5,P
 __futex_unqueue,5,P
 __trace_stack,5,P
 __update_prog_stats,5,P
+__xas_next,5,P
 add_ftrace_hash_entry_direct,5,P
 avg_vruntime,5,P
 bpf_async_refcount_put,5,P
@@ -280,6 +282,8 @@ remap_vmalloc_range_partial,4,P
 ring_buffer_nest_end,4,P
 scc_visit_lookup,4,P
 set_fs_root,4,P
+sg_copy_buffer,4,P
+sg_miter_stop,4,P
 simple_strtol,4,P
 simple_xattr_rcu_free,4,P
 stack_trace_consume_entry,4,P
@@ -331,7 +335,6 @@ __unregister_chrdev_region,3,P
 __wait_on_freeing_inode,3,P
 __wq_cpumask_show,3,P
 __x86_pmu_enable_event,3,P
-__xas_next,3,P
 __zone_watermark_ok,3,P
 _e820__mapped_any,3,P
 acpi_table_print_madt_entry,3,P
@@ -485,7 +488,7 @@ ring_buffer_wake_waiters,3,P
 scalar32_min_max_add,3,P
 scalar_min_max_add,3,P
 set_user,3,P
-sg_miter_stop,3,P
+sg_free_table,3,P
 sget_fc,3,P
 show_rcu_tasks_generic_gp_kthread,3,P
 smp_call_function_many_cond,3,P
@@ -612,6 +615,7 @@ __task_vma_seq_show,2,P
 __trace_array_puts,2,P
 __update_reg32_bounds,2,P
 __update_reg_bounds,2,P
+__uuid_parse,2,P
 __vm_insert_mixed,2,P
 __vm_map_pages,2,P
 __wait_on_bit,2,P
@@ -846,6 +850,7 @@ find_lock_later_rq,2,P
 find_prev_entry,2,P
 find_unlink_vmap_area,2,P
 find_user,2,P
+first_iovec_segment,2,P
 fixup_user_fault,2,P
 fold_diff,2,P
 folio_clear_dirty_for_io,2,P
@@ -1112,8 +1117,10 @@ set_cpus_allowed_common,2,P
 set_tracefs_inode_owner,2,P
 set_tracer_flag,2,P
 sg_alloc_table,2,P
-sg_free_table,2,P
+sg_kmalloc,2,P
 sg_miter_get_next_page,2,P
+sg_miter_next,2,P
+sg_miter_skip,2,P
 show_signal,2,P
 shrink_folio_list,2,P
 shrink_node,2,P
@@ -1411,6 +1418,7 @@ __release_child_resources,1,P
 __rt_mutex_start_proxy_lock,1,P
 __setparam_dl,1,P
 __setup_pebs_counter_group,1,P
+__sg_alloc_table,1,P
 __sg_page_iter_next,1,P
 __sha256_final,1,P
 __simple_rmdir,1,P
@@ -1727,6 +1735,7 @@ btf_vmlinux_init,1,P
 bts_event_start,1,P
 bts_event_stop,1,P
 bts_init,1,P
+bvec_npages,1,P
 c_start,1,P
 cache_ap_offline,1,P
 cache_ap_online,1,P
@@ -2158,6 +2167,7 @@ get_si_code,1,P
 get_timespec64,1,P
 get_topology_cpu_type,1,P
 get_total_entries,1,P
+get_user_pages_fast,1,P
 get_vm_area,1,P
 get_xsave_compacted_size,1,P
 getname_maybe_null,1,P
@@ -2289,6 +2299,16 @@ ioctl_preallocate,1,P
 iomem_init_inode,1,P
 ioremap_prot,1,P
 ioresources_init,1,P
+iov_iter_alignment_iovec,1,P
+iov_iter_bvec_advance,1,P
+iov_iter_extract_bvec_pages,1,P
+iov_iter_extract_folioq_pages,1,P
+iov_iter_extract_kvec_pages,1,P
+iov_iter_extract_pages,1,P
+iov_iter_extract_xarray_pages,1,P
+iov_iter_folioq_advance,1,P
+iov_iter_iovec_advance,1,P
+iov_npages,1,P
 irq_affinity_list_proc_show,1,P
 irq_affinity_proc_show,1,P
 irq_alloc_matrix,1,P
@@ -2314,6 +2334,8 @@ is_flex_arr,1,P
 is_live_before,1,P
 is_ptr_cast_function,1,P
 is_trap_insn,1,P
+iter_folioq_get_pages,1,P
+iter_xarray_get_pages,1,P
 jhash,1,P
 jhash.14808,1,P
 jhash.9748,1,P
@@ -2594,6 +2616,7 @@ pid_list_refill_irq,1,P
 pidfd_get_task,1,P
 pidfs_alloc_file,1,P
 pidfs_register_pid,1,P
+pin_user_pages_fast,1,P
 pipe_resize_ring,1,P
 pit_hpet_ptimer_calibrate_cpu,1,P
 pit_timer_init,1,P
@@ -2825,9 +2848,8 @@ setup_pebs_time,1,P
 setup_userns_sysctls,1,P
 setup_zone_pageset,1,P
 setxattr_copy,1,P
-sg_copy_buffer,1,P
-sg_miter_next,1,P
-sg_miter_skip,1,P
+sg_alloc_append_table_from_pages,1,P
+sg_free_append_table,1,P
 shmem_fill_super,1,P
 shmem_match,1,P
 shmem_next_opt,1,P

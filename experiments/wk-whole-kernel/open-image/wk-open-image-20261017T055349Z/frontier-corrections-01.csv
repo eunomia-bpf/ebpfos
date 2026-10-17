@@ -3740,3 +3740,23 @@ sg_miter_skip,15171,native-boundary,native-boundary: outside original function l
 sg_miter_next,15172,"native-boundary: native inline __preempt_count_add in sg_miter_next: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,sg_miter_get_next_page;sg_miter_stop
 sg_miter_get_next_page,15174,native-boundary,native-boundary: outside original function lacks a checked native binding,__sg_page_iter_next
 sg_pcopy_to_buffer,15176,native-boundary,native-boundary: outside original function lacks a checked native binding,sg_copy_buffer
+sg_copy_buffer,15177,native-boundary,native-boundary: outside original function lacks a checked native binding,sg_miter_next;sg_miter_skip;sg_miter_stop
+sg_pcopy_from_buffer,15178,native-boundary,native-boundary: outside original function lacks a checked native binding,sg_copy_buffer
+sg_copy_to_buffer,15188,native-boundary,native-boundary: outside original function lacks a checked native binding,sg_copy_buffer
+sg_copy_from_buffer,15189,native-boundary,native-boundary: outside original function lacks a checked native binding,sg_copy_buffer
+sg_alloc_table_from_pages_segment,15190,native-boundary,native-boundary: outside original function lacks a checked native binding,sg_alloc_append_table_from_pages;sg_free_append_table
+sg_alloc_append_table_from_pages,15191,native-boundary,native-boundary: outside original function lacks a checked native binding,sg_kmalloc
+sg_alloc_table,15193,native-boundary,native-boundary: outside original function lacks a checked native binding,__sg_alloc_table;sg_free_table;sg_kmalloc
+uuid_parse,15200,native-boundary,native-boundary: outside original function lacks a checked native binding,__uuid_parse
+guid_parse,15204,native-boundary,native-boundary: outside original function lacks a checked native binding,__uuid_parse
+iov_iter_npages,15213,native-boundary,native-boundary: outside original function lacks a checked native binding,bvec_npages;iov_npages
+__iov_iter_get_pages_alloc,15219,"native-boundary: native inline arch_atomic_inc in __iov_iter_get_pages_alloc: refused frame: non-scalar, co",native-boundary: outside original function lacks a checked native binding,first_iovec_segment;get_user_pages_fast;iter_folioq_get_pages;iter_xarray_get_pages;want_pages_array
+iov_iter_advance,15222,native-boundary,native-boundary: outside original function lacks a checked native binding,iov_iter_bvec_advance;iov_iter_folioq_advance;iov_iter_iovec_advance
+iter_folioq_get_pages,15223,"native-boundary: native inline arch_atomic_inc in iter_folioq_get_pages: refused frame: non-scalar, computa",native-boundary: outside original function lacks a checked native binding,want_pages_array
+iter_xarray_get_pages,15224,"native-boundary: native inline __preempt_count_add in iter_xarray_get_pages: refused frame: non-scalar, com",native-boundary: outside original function lacks a checked native binding,__xas_next;want_pages_array
+iov_iter_extract_pages,15231,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,first_iovec_segment;iov_iter_extract_bvec_pages;iov_iter_extract_folioq_pages;iov_iter_extract_kvec_pages;iov_iter_extract_xarray_pages;pin_user_pages_fast;want_pages_array
+iov_iter_extract_bvec_pages,15233,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,want_pages_array
+iov_iter_extract_folioq_pages,15234,native-boundary,native-boundary: outside original function lacks a checked native binding,want_pages_array
+iov_iter_extract_xarray_pages,15235,native-boundary: native inline __preempt_count_add in iov_iter_extract_xarray_pages: refused frame: non-sca,native-boundary: outside original function lacks a checked native binding,__xas_next;want_pages_array
+iov_iter_extract_bvecs,15236,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,iov_iter_extract_pages
+iov_iter_alignment,15239,native-boundary,native-boundary: outside original function lacks a checked native binding,iov_iter_alignment_iovec

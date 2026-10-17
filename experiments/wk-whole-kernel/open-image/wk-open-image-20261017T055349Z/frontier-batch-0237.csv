@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+15177,sg_copy_buffer,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15178,sg_pcopy_from_buffer,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15179,sg_nents_for_len,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,279,279,U
+15180,sg_nents_for_dma,1,admitted,0,,,,
+15181,sg_nents,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,42,42,U
+15182,sg_miter_start,1,rejected,-13,memory_bounds: access beyond the end of member sg_pgoffset (mend:#) in struct sg_page_iter with off # siz,14,14,V
+15183,sg_last,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,31,31,U
+15184,sg_init_table,1,rejected,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,41,41,V
+15185,sg_init_one,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+15186,sg_free_table,1,rejected,-22,other: # is not a scalar,53,53,V
+15187,sg_free_append_table,1,rejected,-22,other: # is not a scalar,53,53,V
+15188,sg_copy_to_buffer,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15189,sg_copy_from_buffer,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15190,sg_alloc_table_from_pages_segment,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15191,sg_alloc_append_table_from_pages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15192,sg_kmalloc,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),16,16,V
+15193,sg_alloc_table,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15194,__sg_alloc_table,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',45,45,V
+15195,extract_iter_to_sg,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+15196,__sg_page_iter_start,1,admitted,0,,,,
+15197,__sg_page_iter_dma_next,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,52,52,U
+15198,__sg_free_table,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",44,44,V
+15199,list_sort,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,8,V
+15200,uuid_parse,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15201,__uuid_parse,1,admitted,0,,,,
+15202,uuid_is_valid,1,admitted,0,,,,
+15203,uuid_gen,1,admitted,0,,,,
+15204,guid_parse,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15205,guid_gen,1,admitted,0,,,,
+15206,generate_random_uuid,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",21,21,V
+15207,generate_random_guid,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",21,21,V
+15208,iov_iter_zero,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+15209,xas_next_entry,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,2,V
+15210,iov_iter_xarray,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,43,43,U
+15211,iov_iter_single_seg_count,1,admitted,0,,,,
+15212,iov_iter_revert,1,rejected,-13,no_diagnostic,31,31,V
+15213,iov_iter_npages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15214,iov_npages,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,519,519,U
+15215,bvec_npages,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,485,485,U
+15216,iov_iter_kvec,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,22,22,U
+15217,iov_iter_init,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,22,22,U
+15218,iov_iter_get_pages_alloc2,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,17,17,V
+15219,__iov_iter_get_pages_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15220,first_iovec_segment,1,admitted,0,,,,
+15221,want_pages_array,1,admitted,0,,,,
+15222,iov_iter_advance,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15223,iter_folioq_get_pages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15224,iter_xarray_get_pages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15225,iov_iter_iovec_advance,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,241,241,U
+15226,iov_iter_bvec_advance,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,233,233,U
+15227,iov_iter_folioq_advance,1,rejected,-13,no_diagnostic,21,21,V
+15228,iov_iter_get_pages2,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,22,22,V
+15229,iov_iter_gap_alignment,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,679,679,U
+15230,iov_iter_folio_queue,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,44,44,U
+15231,iov_iter_extract_pages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15232,iov_iter_extract_kvec_pages,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+15233,iov_iter_extract_bvec_pages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15234,iov_iter_extract_folioq_pages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15235,iov_iter_extract_xarray_pages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15236,iov_iter_extract_bvecs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15237,iov_iter_discard,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,16,16,U
+15238,iov_iter_bvec,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,22,22,U
+15239,iov_iter_alignment,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15240,iov_iter_alignment_iovec,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,608,608,U
