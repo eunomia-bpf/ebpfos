@@ -3514,3 +3514,24 @@ pidfs_free_pid,14379,"native-boundary: {""native_entries"":#,""native_bodies"":#
 pidfs_stash_dentry,14393,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,pidfs_register_pid
 pidfs_xattr_set,14400,"native-boundary: {""native_scalar_packets"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,simple_xattr_rcu_free
+ioctl_setflags,14413,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,fileattr_fill_flags;mnt_drop_write_file;mnt_want_write_file;vfs_fileattr_set
+ioctl_fssetxattr,14415,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,fileattr_fill_xflags;mnt_drop_write_file;mnt_want_write_file;vfs_fileattr_set
+__x64_sys_file_setattr,14417,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,fileattr_fill_xflags;getname_maybe_null;vfs_fileattr_set
+__initstub__kmod_fserror__354_194_fserror_init5,14421,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,mempool_kfree;mempool_kmalloc
+nullfs_fs_get_tree,14425,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,nullfs_fs_fill_super;test_single_super
+mounts_open,14428,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,show_vfsmnt
+mounts_release,14429,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,put_mnt_ns
+mounts_open_common,14431,"native-boundary: native inline arch_atomic_fetch_add in mounts_open_common: refused frame: non-scalar, comp",native-boundary: outside original function lacks a checked native binding,put_mnt_ns
+mountinfo_open,14435,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,show_mountinfo
+mountstats_open,14437,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,show_vfsstat
+anon_inode_make_secure_inode,14439,native-boundary,native-boundary: outside original function lacks a checked native binding,alloc_anon_inode
+anon_inode_getfile_fmode,14442,native-boundary,native-boundary: outside original function lacks a checked native binding,__anon_inode_getfile
+__anon_inode_getfile,14443,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,alloc_anon_inode
+anon_inode_getfile,14444,native-boundary,native-boundary: outside original function lacks a checked native binding,__anon_inode_getfile
+anon_inode_getfd,14445,native-boundary,native-boundary: outside original function lacks a checked native binding,__anon_inode_getfd
+__anon_inode_getfd,14446,"native-boundary: native inline get_current in __anon_inode_getfd: refused frame: non-scalar, computational ",native-boundary: outside original function lacks a checked native binding,__anon_inode_getfile
+anon_inode_create_getfile,14447,native-boundary,native-boundary: outside original function lacks a checked native binding,__anon_inode_getfile
+__initstub__kmod_anon_inodes__419_359_anon_inode_init5,14448,native-boundary,native-boundary: outside original function lacks a checked native binding,anon_inode_init
+anon_inode_create_getfd,14452,native-boundary,native-boundary: outside original function lacks a checked native binding,__anon_inode_getfd
+load_elf_interp,14462,"native-boundary: native inline get_current in load_elf_interp: refused frame: non-scalar, computational or ",native-boundary: outside original function lacks a checked native binding,total_mapping_size

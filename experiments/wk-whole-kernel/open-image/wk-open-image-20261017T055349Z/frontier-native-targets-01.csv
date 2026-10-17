@@ -15,13 +15,13 @@ perf_event__output_id_sample,18,P
 perf_output_end,18,P
 __bpf_prog_get,17,P
 mas_prev,17,P
+__anon_inode_getfd,16,P
 __bpf_map_area_alloc,16,P
 irqentry_enter,16,P
 irqentry_exit,16,P
 on_each_cpu_cond_mask,16,P
 perf_output_begin,16,P
 __htab_map_lookup_elem,15,P
-__anon_inode_getfd,14,P
 btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
 _dev_printk,12,P
@@ -65,6 +65,7 @@ mark_reg_unknown,8,P
 nbcon_get_cpu_emergency_nesting,8,P
 perf_event_pid,8,P
 perf_event_tid,8,P
+put_mnt_ns,8,P
 rb_event_length,8,P
 rcu_barrier,8,P
 rw_verify_area,8,P
@@ -93,6 +94,7 @@ perf_output_copy,7,P
 printk_get_console_flush_type,7,P
 reg_type_str,7,P
 trace_event_trigger_enable_disable,7,P
+__anon_inode_getfile,6,P
 __bpf_get_stack,6,P
 __queue_work,6,P
 __shmem_file_setup,6,P
@@ -107,11 +109,12 @@ double_rq_lock,6,P
 ebpfos_component_gate_enter,6,P
 generic_file_llseek_size,6,P
 intel_get_event_constraints,6,P
+mnt_drop_write_file,6,P
+mnt_want_write_file,6,P
 pat_pagerange_is_ram,6,P
 perf_aux_output_end,6,P
 pidfd_get_pid,6,P
 print_verifier_state,6,P
-put_mnt_ns,6,P
 register_syscore,6,P
 ring_buffer_record_on,6,P
 simple_strtoull,6,P
@@ -241,8 +244,6 @@ intel_pmu_disable_bts,4,P
 is_swbp_insn,4,P
 mark_ptr_not_null_reg,4,P
 mark_reg_invalid,4,P
-mnt_drop_write_file,4,P
-mnt_want_write_file,4,P
 nbcon_kthreads_wake,4,P
 path_getxattrat,4,P
 path_listxattrat,4,P
@@ -487,6 +488,7 @@ trace_pid_start,3,P
 trace_user_fault_destroy,3,P
 unpin_uptr_kaddr,3,P
 unregister_ftrace_function_probe_func,3,P
+vfs_fileattr_set,3,P
 vfs_fsync_range,3,P
 vma_interval_tree_augment_rotate,3,P
 vt8237_force_enable_hpet,3,P
@@ -500,7 +502,6 @@ xattr_permission,3,P
 xstate_calculate_size,3,P
 ___bpf_copy_key,2,P
 __alloc,2,P
-__anon_inode_getfile,2,P
 __anon_vma_interval_tree_augment_rotate,2,P
 __bad_area_nosemaphore,2,P
 __bitmap_andnot,2,P
@@ -598,6 +599,7 @@ __xstate_dump_leaves,2,P
 _set_pages_array,2,P
 add_tracer_options,2,P
 alarmtimer_enqueue,2,P
+alloc_anon_inode,2,P
 alloc_frame_masks,2,P
 alloc_htab_elem,2,P
 alloc_perf_context,2,P
@@ -804,6 +806,7 @@ event_trigger_parse_num,2,P
 event_trigger_separate_filter,2,P
 fair_server_pick_task,2,P
 fasync_remove_entry,2,P
+fileattr_fill_xflags,2,P
 filemap_end_dropbehind,2,P
 filemap_get_pages,2,P
 filemap_invalidate_pages,2,P
@@ -1089,6 +1092,7 @@ task_set_jobctl_pending,2,P
 task_storage_delete,2,P
 task_vma_seq_get_next,2,P
 tasklet_action_common,2,P
+test_single_super,2,P
 tick_handle_periodic_broadcast,2,P
 tick_nohz_user_enter_prepare.841,2,P
 topology_register_apic,2,P
@@ -1438,6 +1442,7 @@ amd_ibs_init,1,P
 amd_pmu_lbr_disable_all,1,P
 amd_pmu_lbr_enable_all,1,P
 amd_pmu_lbr_reset,1,P
+anon_inode_init,1,P
 anon_pipe_read,1,P
 anon_pipe_write,1,P
 anon_vma_ctor,1,P
@@ -1960,6 +1965,7 @@ fgraph_update_pid_func,1,P
 file_end_write,1,P
 file_setxattr,1,P
 file_start_write,1,P
+fileattr_fill_flags,1,P
 filemap_dirty_folio,1,P
 filemap_fault_recheck_pte_none,1,P
 filemap_get_folios_contig,1,P
@@ -2091,6 +2097,7 @@ get_topology_cpu_type,1,P
 get_total_entries,1,P
 get_vm_area,1,P
 get_xsave_compacted_size,1,P
+getname_maybe_null,1,P
 getreg,1,P
 graph_trace_init,1,P
 graph_trace_reset,1,P
@@ -2353,6 +2360,8 @@ memfd_folio_has_extra_refs,1,P
 memfd_wait_for_pins,1,P
 memmap_init_range,1,P
 mempool_free_bulk,1,P
+mempool_kfree,1,P
+mempool_kmalloc,1,P
 microcode_bsp_resume,1,P
 microcode_init,1,P
 mlock_drain_remote,1,P
@@ -2393,6 +2402,7 @@ ns_tree_from_type,1,P
 ns_tree_node_add,1,P
 nsproxy_ns_active_put,1,P
 ntp_clear,1,P
+nullfs_fs_fill_super,1,P
 oom_init,1,P
 oops_enter,1,P
 open_namespace_file,1,P
@@ -2714,6 +2724,9 @@ shmem_match,1,P
 shmem_next_opt,1,P
 shmem_put_link,1,P
 should_flush_tlb,1,P
+show_mountinfo,1,P
+show_vfsmnt,1,P
+show_vfsstat,1,P
 shrink_slab,1,P
 shrinker_free_rcu_cb,1,P
 sigaction_compat_abi,1,P
@@ -2800,7 +2813,6 @@ tasklet_action,1,P
 tasklet_hi_action,1,P
 tell_cpu_to_push,1,P
 test_keyed_super,1,P
-test_single_super,1,P
 text_poke_memset,1,P
 thread_stack_free_rcu,1,P
 tick_broadcast_init_sysfs,1,P
@@ -2822,6 +2834,7 @@ tnum_mul,1,P
 tnum_step,1,P
 token_create,1,P
 topology_get_logical_id,1,P
+total_mapping_size,1,P
 tp_perf_event_destroy,1,P
 trace_alloc_tgid_map,1,P
 trace_array_destroy,1,P
