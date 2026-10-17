@@ -1,0 +1,8 @@
+function,module,status,stage,reason,diagnostic
+probe_sched_wakeup,kernel/trace,native,emit,native-entry: no_entry_trace_site,{}
+l_stop,kernel/trace,native,emit,native-entry: no_entry_trace_site,{}
+s_stop.7591,kernel/trace,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""s_stop.7591"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""s_stop.7591"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""s_stop.7591"", ""status"": ""native_entry_identity""}], ""source"": ""closure-selection""}"
+t_stop.7628,kernel/trace,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""t_stop.7628"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""t_stop.7628"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+trace_user_fault_get,kernel/trace,native,emit,native-entry: no_entry_trace_site,{}
+trace_user_fault_put,kernel/trace,native,emit,native-entry: no_entry_trace_site,{}
+unregister_trace_event,kernel/trace,native,emit,native-entry: no_entry_trace_site,{}

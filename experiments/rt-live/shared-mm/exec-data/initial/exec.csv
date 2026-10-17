@@ -1,0 +1,4 @@
+arm,pid,expected,actual,pass
+native-exec-component,58,/exec-worker,/exec-worker,1
+compiled-exec-component,58,/exec-worker,/exec-worker,1
+compiled-observed-exec-component,58,/exec-worker,/exec-worker,1

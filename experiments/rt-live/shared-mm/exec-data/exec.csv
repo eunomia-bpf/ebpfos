@@ -1,0 +1,4 @@
+arm,pid,expected,actual,state,syscall,descriptor,blocked_read,pass
+native-exec-component,58,/exec-worker,/exec-worker,S,0,241,1,1
+compiled-exec-component,61,/exec-worker,/exec-worker,S,0,241,1,1
+compiled-observed-exec-component,58,/exec-worker,/exec-worker,S,0,241,1,1

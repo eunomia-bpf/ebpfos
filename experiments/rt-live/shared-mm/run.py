@@ -14,6 +14,7 @@ def main():
  p.add_argument('--policy-source',type=Path,default=RT/'placement/policies.c',help='Recompose both checked hint policies from this source instead of reusing archived objects')
  p.add_argument('--demo-source',type=Path,default=HERE/'demo.cpp')
  p.add_argument('--worker-source',type=Path,default=HERE/'worker.c')
+ p.add_argument('--exec-worker-source',type=Path,help='Freestanding native stimulus for exec lease checks')
  p.add_argument('--component-manifest',type=Path,help='Additional verified exports for controllers that read task-components.json')
  a=p.parse_args();w=a.work.resolve();out=a.out.resolve();w.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
  def build(label,args):
@@ -45,6 +46,9 @@ def main():
  libs=shlex.split(subprocess.check_output(['llvm-config-18','--link-static','--ldflags','--system-libs','--libs','support'],text=True))
  build('controller',['clang++-18','-static','-O2','-std=c++17','-DRT_ENTRY_CAPACITY=1','-DRT_INDEPENDENT_OBJECTS',*inc,'-I/usr/lib/llvm-18/include',a.demo_source,w/'worker.o',w/'policies.o',sdk/'tools/field_authority.o',sdk/'tools/field_authority_load.o',sdk/'libbpf/libbpf.a',*libs,'-lelf','-lz','-lzstd','-o',w/'demo'])
  files={n:w/n for n in ['fields.tsv','v0.o','v1.o','v2.o','v3.o','demo']}
+ if a.exec_worker_source:
+  build('exec-stimulus',['clang-18','-static','-nostdlib','-O2','-ffreestanding','-fno-builtin','-fno-stack-protector','-fno-pie','-no-pie','-ffunction-sections','-fdata-sections','-Wl,--gc-sections',a.exec_worker_source,w/'policies.o','-o',w/'exec-worker'])
+  files['exec-worker']=w/'exec-worker'
  versions=[[dict(function='__x64_sys_mmap',object=f'/v{v}.o',fields='/fields.tsv')]for v in range(4)]
  if a.component_manifest:
   additional=json.loads(gzip.decompress(a.component_manifest.read_bytes()))

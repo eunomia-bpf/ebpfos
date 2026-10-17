@@ -11,7 +11,8 @@ static bool await(unsigned *value){
 static void proceed(unsigned *value){__atomic_store_n(value,1,__ATOMIC_RELEASE);}
 int main(int argc,char **argv){
  if(argc!=3||prepare_clock()||prctl(PR_SET_CHILD_SUBREAPER,1))return 2;
- bool oracle=!strcmp(argv[1],"native"),observed=strstr(argv[2],"observed");
+ bool oracle=!strcmp(argv[1],"native"),observed=strstr(argv[2],"observed"),exec_mode=strstr(argv[2],"exec");
+ unsigned creator_version=exec_mode?3:2,peer_version=exec_mode?2:3;
  int errors=0;Loaded manager{},controllers[2]{};rt_task_component_views component;
  if(oracle){std::ofstream("/output/admission.csv")<<"version,function,slot,load_rc,compiled_id,native_id,target\n";
   std::ofstream("/output/view-refusals.csv")<<"version,exports,invalid_index,result\n";}
@@ -21,7 +22,10 @@ int main(int argc,char **argv){
   if(component.views.size()!=4)return 5;
   for(unsigned g=0;g<2;++g){controllers[g]=load("/task-manager.o",nullptr,nullptr,"/output/group"+std::to_string(g));if(controllers[g].rc)return 12;}
  }
- auto *s=new(mmap(nullptr,sizeof(rt_mm_lease_shared),3,MAP_SHARED|MAP_ANONYMOUS,-1,0))rt_mm_lease_shared{};
+ int control=-1,gate[2]={-1,-1};
+ if(exec_mode){control=syscall(SYS_memfd_create,"exec-control",0);if(control<0||ftruncate(control,sizeof(rt_mm_lease_shared))||pipe(gate))return 20;}
+ auto *mapping=mmap(nullptr,sizeof(rt_mm_lease_shared),3,MAP_SHARED|(exec_mode?0:MAP_ANONYMOUS),control,0);if(mapping==MAP_FAILED)return 21;
+ auto *s=new(mapping)rt_mm_lease_shared{};s->exec_mode=exec_mode;s->control_fd=control;s->gate_read=gate[0];
  int backing=syscall(SYS_memfd_create,"shared-mm-lease",0);if(backing<0||ftruncate(backing,65536))return 13;
  rt_mm_lease_worker workers[2]{};void *stacks[2];pid_t children[2];
  for(unsigned g=0;g<2;++g){
@@ -42,22 +46,37 @@ int main(int argc,char **argv){
  };
  auto detach=[&](unsigned v){component.detach(v);};
  if(!await(&s->closed[0])||!await(&s->closed[1]))return 16;
- component.close_producers();::close(backing);close(manager);
- if(!oracle){expect("all_producers_closed",0,false);expect("all_producers_closed",1,false);expect("selected_tasks_only",2,true);expect("selected_tasks_only",3,true);}
+ component.close_producers();::close(backing);close(manager);if(exec_mode){::close(control);::close(gate[0]);}
+ if(!oracle){expect("all_producers_closed",0,false);expect("all_producers_closed",1,false);expect("selected_tasks_only",creator_version,true);expect("selected_tasks_only",peer_version,true);}
  proceed(&s->proceed[0]);int status[3]={-1,-1,-1};
  if(waitpid(children[0],&status[0],0)!=children[0]||status[0])++errors;
  if(!await(&s->child_pid))return 17;
- if(!oracle){expect("creator_exited_fork_child_waiting",2,true);expect("other_group_waiting",3,true);}
+ if(!oracle){expect("creator_exited_fork_child_waiting",creator_version,true);expect("other_group_waiting",peer_version,true);}
  proceed(&s->proceed[1]);if(!await(&s->child_called))return 18;
  // Observers pin their attachment targets. Remove both link and object before
  // testing disappearance, so probes cannot stand in for a task-owned lease.
- detach(2);proceed(&s->proceed[2]);
+ if(exec_mode){
+  char path[80],executable[160];snprintf(path,sizeof(path),"/proc/%u/exe",s->child_pid);int n=readlink(path,executable,sizeof(executable)-1);if(n>=0)executable[n]=0;
+  bool good=n>=0&&!strcmp(executable,"/exec-worker"),blocked=false;char state='?';long call=-1;unsigned long descriptor=0;
+  for(unsigned attempt=0;attempt<10000;++attempt){
+   std::ifstream status_file("/proc/"+std::to_string(s->child_pid)+"/stat");std::string status_line;std::getline(status_file,status_line);auto end=status_line.rfind(')');
+   if(end!=std::string::npos&&end+2<status_line.size())state=status_line[end+2];
+   std::ifstream syscall_file("/proc/"+std::to_string(s->child_pid)+"/syscall");
+   if(syscall_file>>call>>std::hex>>descriptor){blocked=state=='S'&&call==SYS_read&&descriptor==RT_MM_EXEC_GATE;if(blocked)break;}
+   usleep(1000);
+  }
+  good&=blocked;errors+=!good;
+  std::ofstream("/output/exec.csv")<<"pid,expected,actual,state,syscall,descriptor,blocked_read,pass\n"<<s->child_pid<<",/exec-worker,"<<(n>=0?executable:"readlink failed")<<','<<state<<','<<call<<','<<descriptor<<','<<blocked<<','<<good<<'\n';
+ }
+ detach(creator_version);
+ if(exec_mode){if(!oracle){expect("exec_task_only_without_observers",creator_version,true);expect("other_group_during_exec",peer_version,true);}char ready='G';if(write(gate[1],&ready,1)!=1)++errors;::close(gate[1]);}
+ else proceed(&s->proceed[2]);
  if(waitpid(s->child_pid,&status[1],0)!=(pid_t)s->child_pid||status[1])++errors;
- if(!oracle){expect("final_fork_child_exited",2,false);expect("surviving_group_only",3,true);}
+ if(!oracle){expect("final_fork_child_exited",creator_version,false);expect("surviving_group_only",peer_version,true);}
  proceed(&s->proceed[3]);if(!await(&s->survivor_called))return 19;
- detach(3);proceed(&s->proceed[4]);
+ detach(peer_version);proceed(&s->proceed[4]);
  if(waitpid(children[1],&status[2],0)!=children[1]||status[2])++errors;
- if(!oracle)expect("survivor_restored_native",3,false);
+ if(!oracle)expect("survivor_restored_native",peer_version,false);
  std::ofstream groups("/output/groups.csv");groups<<"role,pid,wait_status\n";
  groups<<"creator,"<<children[0]<<','<<status[0]<<"\nfork_descendant,"<<s->child_pid<<','<<status[1]<<"\nsurvivor,"<<children[1]<<','<<status[2]<<'\n';
  std::ofstream checks("/output/checks.csv");checks<<"pid,pgid,group,phase,version,kind,input,expected,result,pass\n";

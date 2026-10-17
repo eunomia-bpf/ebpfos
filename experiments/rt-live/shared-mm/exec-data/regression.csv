@@ -1,0 +1,3 @@
+check,count,result
+historical two/single-export lease CSVs,15,byte-identical from retained observations
+fresh non-exec two-export regression,3,three KVM boots;45 functional/36 graph checks;8 actual compiled calls
