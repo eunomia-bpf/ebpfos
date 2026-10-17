@@ -1,0 +1,14 @@
+check,name,records,passed,new_KVM_calls
+runtime extract reproduces,arms,5,True,0
+runtime extract reproduces,requests,30,True,0
+runtime extract reproduces,workers,10,True,0
+runtime extract reproduces,pairs,962,True,0
+runtime extract reproduces,worker-windows,60,True,0
+runtime extract reproduces,baseline,20,True,0
+runtime extract reproduces,entry-bytes,65,True,0
+runtime extract reproduces,execution-counts,8,True,0
+runtime extract reproduces,loads,10,True,0
+runtime extract reproduces,per-subprogram,20,True,0
+runtime extract reproduces,primary-summary,14,True,0
+runtime extract reproduces,scope,1,True,0
+compressed replay matches retained derived inputs,replay-inputs.zip,44,True,0

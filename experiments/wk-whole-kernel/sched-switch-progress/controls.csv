@@ -1,0 +1,5 @@
+control,passed,new_KVM_calls
+completion inside with entry outside receives no complete-pair credit,True,0
+pair exiting after request receives no complete-pair credit,True,0
+contained pair and full overlapping span retain endpoints,True,0
+event overflow withholds complete slow-event coverage,True,0

@@ -1,0 +1,21 @@
+arm,copy,root,body,verdict,basis
+active-forward,first,do_sched_yield,do_sched_yield,admitted,complete load of real emitted bodies admitted
+active-forward,first,do_sched_yield,__ebpfos_native_member__raw_spin_unlock,admitted,explicit safe-body message
+active-forward,second,do_sched_yield,do_sched_yield,admitted,complete load of real emitted bodies admitted
+active-forward,second,do_sched_yield,__ebpfos_native_member__raw_spin_unlock,admitted,explicit safe-body message
+sham-forward,first,do_sched_yield,do_sched_yield,admitted,complete load of real emitted bodies admitted
+sham-forward,first,do_sched_yield,__ebpfos_native_member__raw_spin_unlock,admitted,explicit safe-body message
+sham-forward,second,do_sched_yield,do_sched_yield,admitted,complete load of real emitted bodies admitted
+sham-forward,second,do_sched_yield,__ebpfos_native_member__raw_spin_unlock,admitted,explicit safe-body message
+sham-reverse,first,do_sched_yield,do_sched_yield,admitted,complete load of real emitted bodies admitted
+sham-reverse,first,do_sched_yield,__ebpfos_native_member__raw_spin_unlock,admitted,explicit safe-body message
+sham-reverse,second,do_sched_yield,do_sched_yield,admitted,complete load of real emitted bodies admitted
+sham-reverse,second,do_sched_yield,__ebpfos_native_member__raw_spin_unlock,admitted,explicit safe-body message
+active-reverse,first,do_sched_yield,do_sched_yield,admitted,complete load of real emitted bodies admitted
+active-reverse,first,do_sched_yield,__ebpfos_native_member__raw_spin_unlock,admitted,explicit safe-body message
+active-reverse,second,do_sched_yield,do_sched_yield,admitted,complete load of real emitted bodies admitted
+active-reverse,second,do_sched_yield,__ebpfos_native_member__raw_spin_unlock,admitted,explicit safe-body message
+observed-forward,first,do_sched_yield,do_sched_yield,admitted,complete load of real emitted bodies admitted
+observed-forward,first,do_sched_yield,__ebpfos_native_member__raw_spin_unlock,admitted,explicit safe-body message
+observed-forward,second,do_sched_yield,do_sched_yield,admitted,complete load of real emitted bodies admitted
+observed-forward,second,do_sched_yield,__ebpfos_native_member__raw_spin_unlock,admitted,explicit safe-body message

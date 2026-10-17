@@ -1,0 +1,11 @@
+arm,copy,function,complete_real_body_load_admitted,own_body_admitted,all_eBPF_closure_complete
+active-forward,first,do_sched_yield,True,True,unestablished
+active-forward,second,do_sched_yield,True,True,unestablished
+sham-forward,first,do_sched_yield,True,True,unestablished
+sham-forward,second,do_sched_yield,True,True,unestablished
+sham-reverse,first,do_sched_yield,True,True,unestablished
+sham-reverse,second,do_sched_yield,True,True,unestablished
+active-reverse,first,do_sched_yield,True,True,unestablished
+active-reverse,second,do_sched_yield,True,True,unestablished
+observed-forward,first,do_sched_yield,True,True,unestablished
+observed-forward,second,do_sched_yield,True,True,unestablished

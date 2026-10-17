@@ -1,0 +1,6 @@
+arm,primary,controller_rc,workers,operations,entry_byte_checks,distinct_resident_copies,workers_reaped,native_restored,clock_before,clock_after,new_distinct_names
+active-forward,True,0,2,6,13,2,True,True,tsc,tsc,0
+sham-forward,True,0,2,6,13,2,True,True,tsc,tsc,0
+sham-reverse,True,0,2,6,13,2,True,True,tsc,tsc,0
+active-reverse,True,0,2,6,13,2,True,True,tsc,tsc,0
+observed-forward,False,0,2,6,13,2,True,True,tsc,tsc,0
