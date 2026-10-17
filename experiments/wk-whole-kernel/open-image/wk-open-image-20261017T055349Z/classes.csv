@@ -1,14 +1,14 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1061,P
-native-boundary,710,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1070,P
+native-boundary,711,V
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,631,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",564,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,367,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,357,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",565,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,375,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,375,V
 ownership: # must be referenced or trusted,353,U
-pointer_provenance: # invalid mem access 'scalar',134,V
+pointer_provenance: # invalid mem access 'scalar',135,V
 other: pointer store: destination is not writable,110,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),106,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),108,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",106,V
 unresolved_symbol: unresolved extern or call binding,94,P
 memory_bounds: access beyond BTF type bounds,58,V
@@ -154,6 +154,7 @@ native-boundary: native inline __preempt_count_add in fred_sysvec_reschedule_ipi
 "native-boundary: native inline __preempt_count_add in group_send_sig_info: refused frame: non-scalar, compu",1,V
 "native-boundary: native inline __preempt_count_add in irq_enter: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline __preempt_count_add in irq_work_queue: refused frame: non-scalar, computatio",1,V
+"native-boundary: native inline __preempt_count_add in irq_work_queue_on: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline __preempt_count_add in irqentry_nmi_enter: refused frame: non-scalar, comput",1,V
 "native-boundary: native inline __preempt_count_add in kill_proc_info: refused frame: non-scalar, computatio",1,V
 "native-boundary: native inline __preempt_count_add in migration_cpu_stop: refused frame: non-scalar, comput",1,V
@@ -240,6 +241,7 @@ native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user
 "native-boundary: native inline fls64 in dma_free_noncontiguous: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline fls64 in dma_free_pages: refused frame: non-scalar, computational or multi-b",1,V
 "native-boundary: native inline fls64 in xstate_calculate_size: refused frame: non-scalar, computational or ",1,V
+"native-boundary: native inline get_current in __bpf_prog_select_runtime: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline get_current in __die_body: refused frame: non-scalar, computational or multi",1,SC
 "native-boundary: native inline get_current in __emulate_vsyscall: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline get_current in __ftrace_trace_stack: refused frame: non-scalar, computationa",1,U
