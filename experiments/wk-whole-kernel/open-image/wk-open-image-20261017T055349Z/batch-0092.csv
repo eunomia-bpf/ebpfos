@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+5894,rcu_watching_snap_save,0,not_compiled,,native-boundary,,V
+5895,rcu_cleanup_dead_rnp,1,rejected,-22,ownership: # must be referenced or trusted,14,U
+5896,rcu_softirq_qs,1,admitted,0,,,
+5897,rcu_watching_zero_in_eqs,1,admitted,0,,,
+5898,rcu_needs_cpu,1,admitted,0,,,
+5899,rcu_request_urgent_qs_task,1,admitted,0,,,
+5900,rcu_sched_clock_irq,0,not_compiled,,"native-boundary: native inline get_current in rcu_sched_clock_irq: refused frame: non-scalar, computational",,V
+5901,rcu_stall_kick_kthreads,0,not_compiled,,"native-boundary: native inline arch_atomic_xchg in rcu_stall_kick_kthreads: refused frame: non-scalar, comp",,V
+5902,print_cpu_stall,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5903,print_other_cpu_stall,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5904,print_cpu_stall_info,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5905,rcu_dump_cpu_stacks,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5906,rcu_check_gp_kthread_expired_fqs_timer,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5907,rcu_check_gp_kthread_starvation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5908,rcu_cpu_online,1,admitted,0,,,
+5909,rcutree_prepare_cpu,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5910,rcu_iw_handler,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+5911,rcu_cpu_beenfullyonline,1,admitted,0,,,
+5912,rcutree_online_cpu,1,rejected,-22,ownership: # must be referenced or trusted,13,U
+5913,rcutree_report_cpu_starting,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5914,rcutree_report_cpu_dead,1,admitted,0,,,
+5915,rcutree_migrate_callbacks,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5916,rcutree_dead_cpu,1,admitted,0,,,
+5917,rcutree_dying_cpu,1,admitted,0,,,
+5918,rcutree_offline_cpu,1,rejected,-22,ownership: # must be referenced or trusted,13,U
+5919,rcu_scheduler_starting,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5920,rcu_init_geometry,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5921,rcu_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5922,rcu_bootup_announce_oddness,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5923,sanitize_kthread_prio,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5924,rcu_init_one,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5925,rcu_dump_rcu_node_tree,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5926,rcu_core_si,1,admitted,0,,,
+5927,sync_rcu_do_polled_gp,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5928,rcu_boot_init_percpu_data,0,not_compiled,,native-boundary,,V
+5929,strict_work_handler,1,admitted,0,,,
+5930,rcu_sysrq_start,1,admitted,0,,,
+5931,rcu_sysrq_end,1,admitted,0,,,
+5932,rcu_cpu_stall_reset,1,admitted,0,,,
+5933,exit_rcu,1,admitted,0,,,
+5934,rcu_cblist_init,1,rejected,-13,other: cannot access ptr member head with moff # in struct rcu_cblist with off # size #,7,V
+5935,rcu_cblist_enqueue,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,12,V
+5936,rcu_cblist_flush_enqueue,1,rejected,-13,other: pointer store: stored value is untrusted or expired,13,V
+5937,rcu_cblist_dequeue,1,rejected,-13,other: pointer store: stored value is untrusted or expired,11,V
+5938,rcu_segcblist_get_seglen,1,admitted,0,,,
+5939,rcu_segcblist_n_segment_cbs,1,admitted,0,,,
+5940,rcu_segcblist_add_len,1,admitted,0,,,
+5941,rcu_segcblist_inc_len,1,admitted,0,,,
+5942,rcu_segcblist_init,1,rejected,-13,other: cannot access ptr member head with moff # in struct rcu_segcblist with off # size #,18,V
+5943,rcu_segcblist_disable,1,admitted,0,,,
+5944,rcu_segcblist_ready_cbs,1,admitted,0,,,
+5945,rcu_segcblist_pend_cbs,1,admitted,0,,,
+5946,rcu_segcblist_first_cb,1,admitted,0,,,
+5947,rcu_segcblist_first_pend_cb,1,admitted,0,,,
+5948,rcu_segcblist_nextgp,1,admitted,0,,,
+5949,rcu_segcblist_enqueue,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,31,V
+5950,rcu_segcblist_entrain,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,57,V
+5951,rcu_segcblist_extract_done_cbs,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,24,V
+5952,rcu_segcblist_extract_pend_cbs,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,29,V
+5953,rcu_segcblist_insert_count,1,admitted,0,,,
+5954,rcu_segcblist_insert_done_cbs,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,23,V
+5955,rcu_segcblist_insert_pend_cbs,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,22,V
+5956,rcu_segcblist_advance,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,40,V
+5957,rcu_segcblist_accelerate,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,78,V
