@@ -2194,3 +2194,35 @@ __pcpu_freelist_push,9347,"native-boundary: native inline __preempt_count_add in
 pcpu_freelist_push,9348,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__pcpu_freelist_push
 __pcpu_freelist_pop,9350,"native-boundary: native inline variable__ffs in __pcpu_freelist_pop: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,resilient_queued_spin_lock_slowpath
 pcpu_freelist_pop,9351,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__pcpu_freelist_pop
+bpf_lru_pop_free,9352,"native-boundary: native inline __preempt_count_add in bpf_lru_pop_free: refused frame: non-scalar, computat",native-boundary: outside original function lacks a checked native binding,__bpf_lru_list_rotate;__bpf_lru_list_shrink;__bpf_lru_node_move;__bpf_lru_node_move_to_free;resilient_queued_spin_lock_slowpath
+__bpf_lru_list_rotate,9353,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_lru_node_move
+__bpf_lru_list_shrink,9354,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__bpf_lru_node_move;__bpf_lru_node_move_to_free
+bpf_lru_push_free,9357,"native-boundary: native inline __preempt_count_add in bpf_lru_push_free: refused frame: non-scalar, computa",native-boundary: outside original function lacks a checked native binding,__bpf_lru_node_move;resilient_queued_spin_lock_slowpath
+trie_alloc,9361,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__bpf_map_area_alloc;bpf_map_init_from_attr;bpf_mem_alloc_init
+trie_free,9362,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_mem_alloc_destroy
+trie_get_next_key,9363,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,longest_prefix_match
+trie_update_elem,9365,"native-boundary: native inline __preempt_count_add in trie_update_elem: refused frame: non-scalar, computat",native-boundary: outside original function lacks a checked native binding,longest_prefix_match;resilient_queued_spin_lock_slowpath;unit_alloc;unit_free;unit_free_rcu
+trie_delete_elem,9366,"native-boundary: native inline __preempt_count_add in trie_delete_elem: refused frame: non-scalar, computat",native-boundary: outside original function lacks a checked native binding,longest_prefix_match;resilient_queued_spin_lock_slowpath;unit_free_rcu
+bpf_map_meta_alloc,9370,"native-boundary: native inline arch_atomic_fetch_add in bpf_map_meta_alloc: refused frame: non-scalar, comp",native-boundary: outside original function lacks a checked native binding,btf_record_dup
+bpf_map_meta_equal,9372,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_record_equal
+bpf_map_fd_put_ptr,9374,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_ebpfos_map_external_put_rcu
+bloom_map_alloc,9378,"native-boundary: native inline fls64 in bloom_map_alloc: refused frame: non-scalar, computational or multi-",native-boundary: outside original function lacks a checked native binding,__bpf_map_area_alloc;bpf_map_init_from_attr
+bloom_map_push_elem,9384,native-boundary,native-boundary: outside original function lacks a checked native binding,hash
+bloom_map_peek_elem,9386,native-boundary,native-boundary: outside original function lacks a checked native binding,hash
+hash,9389,native-boundary,native-boundary: outside original function lacks a checked native binding,jhash.9831
+queue_stack_map_alloc,9392,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_map_area_alloc;bpf_map_init_from_attr
+queue_stack_map_push_elem,9398,"native-boundary: native inline __preempt_count_add in queue_stack_map_push_elem: refused frame: non-scalar,",native-boundary: outside original function lacks a checked native binding,resilient_queued_spin_lock_slowpath
+queue_map_pop_elem,9399,native-boundary,native-boundary: outside original function lacks a checked native binding,__queue_map_get
+queue_map_peek_elem,9400,native-boundary,native-boundary: outside original function lacks a checked native binding,__queue_map_get
+__queue_map_get,9402,"native-boundary: native inline __preempt_count_add in __queue_map_get: refused frame: non-scalar, computati",native-boundary: outside original function lacks a checked native binding,resilient_queued_spin_lock_slowpath
+stack_map_pop_elem,9403,native-boundary,native-boundary: outside original function lacks a checked native binding,__stack_map_get
+stack_map_peek_elem,9404,native-boundary,native-boundary: outside original function lacks a checked native binding,__stack_map_get
+__stack_map_get,9405,"native-boundary: native inline __preempt_count_add in __stack_map_get: refused frame: non-scalar, computati",native-boundary: outside original function lacks a checked native binding,resilient_queued_spin_lock_slowpath
+bpf_ringbuf_reserve,9406,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_ringbuf_reserve
+__bpf_ringbuf_reserve,9407,"native-boundary: native inline __preempt_count_add in __bpf_ringbuf_reserve: refused frame: non-scalar, com",native-boundary: outside original function lacks a checked native binding,resilient_queued_spin_lock_slowpath
+bpf_ringbuf_submit,9408,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_ringbuf_commit
+bpf_ringbuf_discard,9410,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_ringbuf_commit
+bpf_ringbuf_output,9411,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_ringbuf_reserve;bpf_ringbuf_commit
+bpf_ringbuf_reserve_dynptr,9413,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_ringbuf_reserve
+bpf_ringbuf_submit_dynptr,9414,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_ringbuf_commit
+bpf_ringbuf_discard_dynptr,9415,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_ringbuf_commit

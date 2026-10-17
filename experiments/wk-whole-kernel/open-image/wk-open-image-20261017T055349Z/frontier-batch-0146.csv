@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+9352,bpf_lru_pop_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9353,__bpf_lru_list_rotate,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9354,__bpf_lru_list_shrink,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9355,__bpf_lru_node_move,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",29,29,V
+9356,__bpf_lru_node_move_to_free,1,rejected,-13,other: pointer store: stored value is untrusted or expired,20,20,V
+9357,bpf_lru_push_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9358,bpf_lru_populate,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+9359,bpf_lru_init,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+9360,bpf_lru_destroy,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,20,20,V
+9361,trie_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9362,trie_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9363,trie_get_next_key,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9364,trie_lookup_elem,1,admitted,0,,,,
+9365,trie_update_elem,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9366,trie_delete_elem,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9367,trie_check_btf,1,admitted,0,,,,
+9368,trie_mem_usage,1,admitted,0,,,,
+9369,longest_prefix_match,1,not_checked,-22,other: # type=scalar expected=fp,,8,V
+9370,bpf_map_meta_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9371,bpf_map_meta_free,1,rejected,-22,ownership: # must be referenced or trusted,10,10,U
+9372,bpf_map_meta_equal,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9373,bpf_map_fd_get_ptr,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',21,21,V
+9374,bpf_map_fd_put_ptr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9375,bpf_ebpfos_map_external_put_rcu,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+9376,bpf_map_fd_sys_lookup_elem,1,admitted,0,,,,
+9377,bloom_map_alloc_check,1,admitted,0,,,,
+9378,bloom_map_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9379,bloom_map_free,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+9380,bloom_map_get_next_key,1,admitted,0,,,,
+9381,bloom_map_lookup_elem,1,admitted,0,,,,
+9382,bloom_map_update_elem,1,admitted,0,,,,
+9383,bloom_map_delete_elem,1,admitted,0,,,,
+9384,bloom_map_push_elem,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9385,bloom_map_pop_elem,1,admitted,0,,,,
+9386,bloom_map_peek_elem,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9387,bloom_map_check_btf,1,admitted,0,,,,
+9388,bloom_map_mem_usage,1,admitted,0,,,,
+9389,hash,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9390,jhash.9831,1,admitted,0,,,,
+9391,queue_stack_map_alloc_check,1,admitted,0,,,,
+9392,queue_stack_map_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9393,queue_stack_map_free,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+9394,queue_stack_map_get_next_key,1,admitted,0,,,,
+9395,queue_stack_map_lookup_elem,1,admitted,0,,,,
+9396,queue_stack_map_update_elem,1,admitted,0,,,,
+9397,queue_stack_map_delete_elem,1,admitted,0,,,,
+9398,queue_stack_map_push_elem,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9399,queue_map_pop_elem,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9400,queue_map_peek_elem,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9401,queue_stack_map_mem_usage,1,admitted,0,,,,
+9402,__queue_map_get,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9403,stack_map_pop_elem,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9404,stack_map_peek_elem,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9405,__stack_map_get,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9406,bpf_ringbuf_reserve,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9407,__bpf_ringbuf_reserve,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9408,bpf_ringbuf_submit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9409,bpf_ringbuf_commit,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,8,V
+9410,bpf_ringbuf_discard,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9411,bpf_ringbuf_output,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9412,bpf_ringbuf_query,1,admitted,0,,,,
+9413,bpf_ringbuf_reserve_dynptr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9414,bpf_ringbuf_submit_dynptr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9415,bpf_ringbuf_discard_dynptr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
