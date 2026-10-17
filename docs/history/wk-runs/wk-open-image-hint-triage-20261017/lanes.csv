@@ -1,9 +1,9 @@
 group,lane,functions
-hint-able,U,1453
-hint-able,V,482
-not hint-able,P,1486
-not hint-able,SC,120
-not hint-able,U,431
-not hint-able,V,206
+hint-able,U,1464
+hint-able,V,487
+not hint-able,P,1491
+not hint-able,SC,121
+not hint-able,U,433
+not hint-able,V,207
 unknown,U,44
-unknown,V,516
+unknown,V,519
