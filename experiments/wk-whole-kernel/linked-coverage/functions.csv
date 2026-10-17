@@ -1801,7 +1801,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 2326,perf_reg_abi,arch/x86/kernel,kernel-src/arch/x86/kernel/perf_regs.c,False,False,False,False,RT-batch-24
 2325,perf_reg_validate,arch/x86/kernel,kernel-src/arch/x86/kernel/perf_regs.c,False,False,False,False,RT-batch-24
 2324,perf_reg_value,arch/x86/kernel,kernel-src/arch/x86/kernel/perf_regs.c,False,False,False,False,RT-batch-24
-10452,perf_sched_delayed,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-24
+10452,perf_sched_delayed,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-24;WK-callee-closure
 10409,perf_swevent_read,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-24
 10413,perf_swevent_set_period,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-24
 10407,perf_swevent_start,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-24
