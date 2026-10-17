@@ -1,2 +1,2 @@
 path,files,allocated_bytes,archive,archive_bytes,analysis_and_CSVs_pushed,open_readers,removed
-results/wk-20261016T054519Z,136709,749568000,results/wk-history/wk-20261016T054519Z-compile-summary.tar.gz,28161702,True,0,False
+results/wk-20261016T054519Z,136709,749568000,results/wk-history/wk-20261016T054519Z-compile-summary.tar.gz,28161702,True,0,True
