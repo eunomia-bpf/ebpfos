@@ -1,0 +1,11 @@
+path,files,allocated_file_bytes,analysis_and_CSV_pushed,removed
+.build/wk-whole-kernel/cpu-offset-rule-022753,5705,2765910016,True,True
+.build/wk-whole-kernel/catalog-selection-8518,108,135233536,True,True
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261017T035501Z,1213,65232896,True,True
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261017T043405Z,1214,65294336,True,True
+results/wk-cpu-offset-rule-20261017T041505Z/load-objects,98,56643584,True,True
+results/wk-cpu-offset-rule-20261017T041505Z/objects,98,15757312,True,True
+results/wk-cpu-offset-rule-20261017T041505Z/units,814,225239040,True,True
+results/wk-cpu-offset-rule-20261017T041505Z/before/load-objects,98,53284864,True,True
+results/wk-cpu-offset-rule-20261017T041505Z/before/objects,0,0,True,True
+results/wk-cpu-offset-rule-20261017T041505Z/before/units,814,223989760,True,True
