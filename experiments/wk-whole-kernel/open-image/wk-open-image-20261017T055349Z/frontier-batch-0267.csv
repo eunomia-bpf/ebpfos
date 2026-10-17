@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+17104,acpi_ut_execute_power_methods,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17105,acpi_ut_hex_to_ascii_char,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17106,acpi_ut_ascii_to_hex_byte,1,admitted,0,,,,
+17107,acpi_ut_ascii_char_to_hex,1,admitted,0,,,,
+17108,acpi_ut_execute_HID,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17109,acpi_ut_execute_UID,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17110,acpi_ut_execute_CID,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17111,acpi_ut_execute_CLS,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17112,acpi_ut_init_globals,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17113,acpi_ut_subsystem_shutdown,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17114,acpi_ut_create_rw_lock,1,rejected,-22,other: kernel function acpi_os_create_semaphore args## pointer type PTR  is not supported,12,12,V
+17115,acpi_ut_delete_rw_lock,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,11,11,V
+17116,acpi_ut_acquire_read_lock,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,12,V
+17117,acpi_ut_release_read_lock,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,12,V
+17118,acpi_ut_acquire_write_lock,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,11,11,V
+17119,acpi_ut_release_write_lock,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,11,11,V
+17120,acpi_ut_short_multiply,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17121,acpi_ut_short_shift_left,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17122,acpi_ut_short_shift_right,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17123,acpi_ut_short_divide,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17124,acpi_ut_divide,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17125,acpi_ut_is_pci_root_bridge,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",10,10,V
+17126,acpi_ut_dword_byte_swap,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,14,14,V
+17127,acpi_ut_set_integer_width,1,admitted,0,,,,
+17128,acpi_ut_create_update_state_and_push,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,18,18,V
+17129,acpi_ut_walk_package_tree,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17130,acpi_ut_display_init_pathname,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17131,acpi_ut_mutex_initialize,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17132,acpi_ut_mutex_terminate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17133,acpi_ut_acquire_mutex,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17134,acpi_ut_release_mutex,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17135,acpi_ut_strlwr,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,13,13,V
+17136,acpi_ut_strupr,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,13,13,V
+17137,acpi_ut_stricmp,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,58,58,U
+17138,acpi_ut_safe_strcpy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17139,acpi_ut_safe_strcat,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",20,20,V
+17140,acpi_ut_safe_strncat,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17141,acpi_ut_create_internal_object_dbg,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17142,acpi_ut_allocate_object_desc_dbg,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17143,acpi_ut_delete_object_desc,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17144,acpi_ut_create_package_object,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17145,acpi_ut_create_integer_object,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17146,acpi_ut_create_buffer_object,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17147,acpi_ut_create_string_object,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17148,acpi_ut_valid_internal_object,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17149,acpi_ut_get_object_size,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17150,acpi_ut_get_element_length,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,28,28,V
+17151,acpi_ut_get_simple_object_size,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17152,acpi_ut_initialize_interfaces,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,9,9,V
+17153,acpi_ut_interface_terminate,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,9,9,V
+17154,acpi_ut_install_interface,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17155,acpi_ut_remove_interface,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",16,16,V
+17156,acpi_ut_update_interfaces,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,32,32,U
+17157,acpi_ut_get_interface,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",17,17,V
+17158,acpi_ut_osi_implementation,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17159,acpi_ut_allocate_owner_id,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17160,acpi_ut_release_owner_id,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17161,acpi_ut_get_next_predefined_method,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (mem),15,15,V
+17162,acpi_ut_match_predefined_method,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,123,123,U
+17163,acpi_ut_get_expected_return_types,1,rejected,-13,pointer_provenance: # invalid mem access 'mem_or_null',11,11,V
+17164,acpi_ut_walk_aml_resources,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17165,acpi_ut_validate_resource,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17166,acpi_ut_get_descriptor_length,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,21,21,V
+17167,acpi_ut_get_resource_type,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,12,12,V

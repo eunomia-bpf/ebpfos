@@ -26,8 +26,8 @@ perf_output_begin,16,P
 __htab_map_lookup_elem,15,P
 acpi_debug_print,14,P
 acpi_ns_validate_handle,14,P
+acpi_os_printf,14,P
 kernfs_remove_by_name_ns,14,P
-acpi_os_printf,13,P
 btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
 kstrtobool,13,P
@@ -194,6 +194,7 @@ register_btf_kfunc_id_set,5,P
 remove_proc_subtree,5,P
 seq_print_ip_sym,5,P
 set_fs_pwd,5,P
+strcpy,5,P
 task_work_match,5,P
 trace_function,5,P
 trace_pid_list_free,5,P
@@ -550,7 +551,6 @@ sget_fc,3,P
 show_rcu_tasks_generic_gp_kthread,3,P
 srcu_barrier,3,P
 stop_machine_cpuslocked,3,P
-strcpy,3,P
 sugov_get_util,3,P
 sugov_iowait_apply,3,P
 sugov_iowait_boost,3,P
@@ -3281,6 +3281,7 @@ stop_machine_yield,1,P
 stpcpy,1,P
 strict_work_handler,1,P
 string_unescape,1,P
+strncat,1,P
 strncpy_from_bpfptr,1,P
 subsys_virtual_register,1,P
 sugov_kthread_stop,1,P
