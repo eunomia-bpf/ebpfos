@@ -1,0 +1,9 @@
+metric,value
+checks,44748
+mmap_calls,4464
+compiled_calls,1116
+loaded_bodies,24
+released_graphs,24
+kvm_boots,4
+failed_checks,0
+new_whole_image_credit,0

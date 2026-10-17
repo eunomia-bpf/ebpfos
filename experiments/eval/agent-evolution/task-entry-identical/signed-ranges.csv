@@ -1,0 +1,9 @@
+arm,label_version,strata,minimum_delta_ns,median_delta_ns,maximum_delta_ns
+active-forward,0,9,-245.0,60.0,450.0
+active-forward,1,9,-225.0,-5.0,625.0
+sham-forward,0,9,-450.0,-0.5,524.5
+sham-forward,1,9,-470.0,0.0,475.0
+sham-reverse,0,9,-500.0,-30.0,60.0
+sham-reverse,1,9,-480.0,-10.0,350.0
+active-reverse,0,9,-550.0,100.0,615.0
+active-reverse,1,9,-550.0,90.0,459.5

@@ -1,0 +1,13 @@
+arm,label_version,actual_version,samples,minimum_ns,median_ns,p95_ns,maximum_ns
+active-forward,-1,-1,558,1170,1240.5,1980,26730
+active-forward,0,0,279,1240,1330,2210,105013
+active-forward,1,1,279,1210,1310,2100,2590
+sham-forward,-1,-1,558,1170,1250.0,2070,5461
+sham-forward,0,-1,279,1170,1280,2090,2910
+sham-forward,1,-1,279,1170,1270,2010,26900
+sham-reverse,-1,-1,558,1170,1250.0,2071,62521
+sham-reverse,0,-1,279,1180,1240,1970,2940
+sham-reverse,1,-1,279,1160,1250,2010,2490
+active-reverse,-1,-1,558,1160,1250.0,2080,82312
+active-reverse,0,0,279,1220,1330,2090,2540
+active-reverse,1,1,279,1250,1330,2130,13721

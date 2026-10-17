@@ -1,0 +1,6 @@
+question,result,evidence,limit
+coverage,Same source root; 24 graph instances; no new image names,admissions.csv;exports.csv,Checked native closure; no all-eBPF closure credit
+overhead,Identical syscall arguments and effects for native/original/proposal; all signed strata retained,pooled.csv;contrasts.csv;input-matches.csv,Whole syscall on existing substrate; not isolated binding cost
+switching,Active and native-sham selections measured separately; all graphs release,selection-latency.csv;releases.csv,"API wall time, not machine-wide pause"
+safety,"Exact addresses, data, CPU and VMA checks pass after real admission",*-checks.csv;*-samples.csv,Finite warmed mappings; native owner retained
+usefulness,Aligned input suppresses retry-removal benefit by construction,input-matches.csv,No new agent keep decision or application benefit
