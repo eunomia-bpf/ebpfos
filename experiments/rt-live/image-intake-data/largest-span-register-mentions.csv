@@ -1,0 +1,5 @@
+function,bpf_register,x86_register,raw_mentions,ordinary_instruction_mentions,descriptor_mentions,JIT_register_mentions,JIT_save_restore_only,descriptor_only_save
+update_curr_fair,6,rbx,0,0,0,0,False,False
+update_curr_fair,7,r13,0,0,0,0,False,False
+update_curr_fair,8,r14,0,0,0,0,False,False
+update_curr_fair,9,r15,0,0,0,0,False,False

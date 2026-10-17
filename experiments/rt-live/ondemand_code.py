@@ -208,8 +208,8 @@ def main():
 
 def register_mentions(args, roots, machine, observed_prefixes):
     """Read descriptor fields as data; do not execute or rewrite bytecode."""
-    current = json.loads(gzip.decompress(
-        (args.run / 'current-functions.json.gz').read_bytes()))
+    current_path = args.run / 'current-functions.json.gz'
+    current = json.loads(gzip.decompress(current_path.read_bytes())) if current_path.exists() else []
     objects = {r['function']: Path(r['object']) for r in current}
     if any(name not in objects for name in roots):
         # Unlinked roots are intentionally absent from the canonical binding

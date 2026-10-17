@@ -1,0 +1,2 @@
+path,files,bytes,sha256,scope
+/workspaces/repository/results/rt-image-intake-20261017-01/source-inputs.zip,27532,943607906,4e952c26bb00457d005e44944f8b7f41d43aee18d12122611ccc63b75eebb29a,"actual selected IR, authority, emitted triples, exact compiler tools/providers and replay drivers; borrowed canonical images remain external"

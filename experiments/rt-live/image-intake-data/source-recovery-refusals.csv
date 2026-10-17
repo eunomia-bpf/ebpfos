@@ -1,0 +1,227 @@
+function,stage,diagnostic,raw,linked_credit
+__bitmap_weight,assembly-requirements,"error: unlowered x86 assembly: opcode=CALL64pcrel32; configured machine features required for alternatives in __bitmap_weight.bounded.step
+unlowered x86 assembly: opcode=CALL64pcrel32; configured machine features required for alternatives in __bitmap_weight.bounded.step at line 2148049160
+",results/rt-image-intake-20261017-01/recovery/65,0
+__bitmap_weight_and,assembly-requirements,"error: unlowered x86 assembly: opcode=CALL64pcrel32; configured machine features required for alternatives in __bitmap_weight_and.bounded.step
+unlowered x86 assembly: opcode=CALL64pcrel32; configured machine features required for alternatives in __bitmap_weight_and.bounded.step at line 2148049160
+",results/rt-image-intake-20261017-01/recovery/66,0
+__bitmap_weight_andnot,assembly-requirements,"error: unlowered x86 assembly: opcode=CALL64pcrel32; configured machine features required for alternatives in __bitmap_weight_andnot.bounded.step
+unlowered x86 assembly: opcode=CALL64pcrel32; configured machine features required for alternatives in __bitmap_weight_andnot.bounded.step at line 2148049160
+",results/rt-image-intake-20261017-01/recovery/67,0
+__bitmap_weighted_xor,assembly-requirements,"error: unlowered x86 assembly: opcode=CALL64pcrel32; configured machine features required for alternatives in __bitmap_weighted_xor.bounded.step
+unlowered x86 assembly: opcode=CALL64pcrel32; configured machine features required for alternatives in __bitmap_weighted_xor.bounded.step at line 2148049160
+",results/rt-image-intake-20261017-01/recovery/69,0
+__bitmap_weighted_or,assembly-requirements,"error: unlowered x86 assembly: opcode=CALL64pcrel32; configured machine features required for alternatives in __bitmap_weighted_or.bounded.step
+unlowered x86 assembly: opcode=CALL64pcrel32; configured machine features required for alternatives in __bitmap_weighted_or.bounded.step at line 2148049160
+",results/rt-image-intake-20261017-01/recovery/68,0
+__flush_tlb_all,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in __flush_tlb_all
+unlowered x86 assembly: opcode=INVPCID64; effect instruction requires its lowering: INVPCID64 in __flush_tlb_all at line 2149582903
+",results/rt-image-intake-20261017-01/recovery/295,0
+__get_pfnblock_flags_mask,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in __get_pfnblock_flags_mask at line 2149751799
+",results/rt-image-intake-20261017-01/recovery/303,0
+__initstub__kmod_early_ioremap__438_105_check_early_ioremap_leak7,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/319,0
+__initstub__kmod_states__536_667_unbound_reg_init7,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/331,0
+__initstub__kmod_vmstat__471_2231_vmstat_late_init7,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/339,0
+__pageblock_pfn_to_page,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in __pageblock_pfn_to_page
+unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in __pageblock_pfn_to_page
+unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in __pageblock_pfn_to_page
+unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in __pageblock_pfn_to_page at line 2149751799
+",results/rt-image-intake-20261017-01/recovery/368,0
+__virt_addr_valid,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/715,0
+__x64_sys_time,assembly-requirements,"error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in __x64_sys_time at line 2158071880
+",results/rt-image-intake-20261017-01/recovery/904,0
+acpi_force_table_verification_setup,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/991,0
+acpi_hw_validate_io_block,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1005,0
+acr_is_visible,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1103,0
+adjust_zone_range_for_zone_movable,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1111,0
+amd_branches_is_visible,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1126,0
+amd_pmu_lbr_disable_all,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1136,0
+amd_pmu_lbr_enable_all,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1137,0
+amd_pmu_lbr_hw_config,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1138,0
+amd_pmu_limit_period,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1139,0
+amd_pstate_init_floor_perf,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in amd_pstate_init_floor_perf at line 2149487203
+",results/rt-image-intake-20261017-01/recovery/1144,0
+amd_pstate_set_floor_perf,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in amd_pstate_set_floor_perf at line 2149487203
+",results/rt-image-intake-20261017-01/recovery/1147,0
+apic_is_clustered_box,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1157,0
+arch_exit_to_user_mode_prepare.6674,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in arch_exit_to_user_mode_prepare.6674
+unlowered x86 assembly: opcode=CALL64pcrel32; configured machine features required for alternatives in arch_exit_to_user_mode_prepare.6674 at line 2149283293
+",results/rt-image-intake-20261017-01/recovery/1184,0
+apic_needs_pit,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1160,0
+arch_perf_update_userpage,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1193,0
+atom_get_val,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in atom_get_val at line 2149829952
+",results/rt-image-intake-20261017-01/recovery/1253,0
+bpf_cpumask_weight,assembly-requirements,"error: unlowered x86 assembly: opcode=CALL64pcrel32; configured machine features required for alternatives in bpf_cpumask_weight at line 2149302759
+",results/rt-image-intake-20261017-01/recovery/1345,0
+bpf_ebpfos_effect_pkru_read,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in bpf_ebpfos_effect_pkru_read at line 2150309064
+",results/rt-image-intake-20261017-01/recovery/1360,0
+bpf_ebpfos_effect_tsc,assembly-requirements,"error: unlowered x86 assembly: opcode=RDTSC; configured machine features required for alternatives in bpf_ebpfos_effect_tsc at line 2151016413
+",results/rt-image-intake-20261017-01/recovery/1362,0
+bpf_get_kmem_cache,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1412,0
+check_msr,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1622,0
+check_tsc_unstable,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1624,0
+choose_new_asid,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in choose_new_asid
+unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in choose_new_asid
+unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in choose_new_asid
+unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in choose_new_asid
+unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in choose_new_asid
+unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in choose_new_asid at line 2149582903
+",results/rt-image-intake-20261017-01/recovery/1626,0
+cmt_latency_data,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1657,0
+copy_cpu_funcs,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1697,0
+core_get_val,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in core_get_val at line 2149829952
+",results/rt-image-intake-20261017-01/recovery/1700,0
+cppc_khz_to_perf,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1710,0
+cppc_perf_to_khz,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1711,0
+cpuidle_install_idle_handler,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1753,0
+cpuidle_not_available,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1754,0
+disable_cpufreq,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1861,0
+disable_cpuidle,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1862,0
+disable_timer_pin_setup,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1872,0
+do_compute_shiftstate,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1892,0
+do_oops_enter_exit,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1896,0
+do_start,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1908,0
+do_skip,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1907,0
+early_ioremap_debug_setup,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1941,0
+early_ioremap_reset,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1943,0
+early_ioremap_setup,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/1944,0
+error,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2010,0
+evtsel_ext_is_visible,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2030,0
+exra_is_visible,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2042,0
+first_valid_pfn.12496,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in first_valid_pfn.12496 at line 2149888100
+",results/rt-image-intake-20261017-01/recovery/2075,0
+first_valid_pfn.13795,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in first_valid_pfn.13795 at line 2149537702
+",results/rt-image-intake-20261017-01/recovery/2076,0
+floor_freq_visibility,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in floor_freq_visibility at line 2149487203
+",results/rt-image-intake-20261017-01/recovery/2080,0
+force_storage_d3,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in force_storage_d3 at line 2149644349
+",results/rt-image-intake-20261017-01/recovery/2108,0
+fpu_idle_fpregs,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in fpu_idle_fpregs
+unlowered x86 assembly: opcode=XGETBV; effect instruction requires its lowering: XGETBV in fpu_idle_fpregs
+unlowered x86 assembly: opcode=TILERELEASE; memory instruction requires its lowering: TILERELEASE in fpu_idle_fpregs at line 2149408078
+",results/rt-image-intake-20261017-01/recovery/2115,0
+fs_names_setup,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2135,0
+ftrace_is_dead,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2153,0
+get_MP_intsrc_index,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2188,0
+get_pfnblock_bit,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in get_pfnblock_bit at line 2149751799
+",results/rt-image-intake-20261017-01/recovery/2208,0
+grt_latency_data,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2235,0
+hpet_disable,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2253,0
+icl_set_topdown_event_period,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2300,0
+inat_get_avx_attribute,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2311,0
+inat_get_escape_attribute,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2312,0
+inat_get_xop_attribute,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2316,0
+init_setup,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2331,0
+initramfs_options_setup,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2337,0
+intel_check_pebs_isolation,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2381,0
+intel_detect_tlb,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2383,0
+intel_pmu_arch_lbr_reset,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2386,0
+intel_pmu_arch_lbr_xrstors,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in intel_pmu_arch_lbr_xrstors
+unlowered x86 assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6 in intel_pmu_arch_lbr_xrstors at line 2149272565
+",results/rt-image-intake-20261017-01/recovery/2387,0
+intel_pmu_arch_lbr_xsaves,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in intel_pmu_arch_lbr_xsaves
+unlowered x86 assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6 in intel_pmu_arch_lbr_xsaves at line 2149272565
+",results/rt-image-intake-20261017-01/recovery/2388,0
+intel_pmu_aux_output_match,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2389,0
+intel_pmu_lbr_enable_all,native-boundary,LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,results/rt-image-intake-20261017-01/recovery/2399,0
+intel_pmu_has_pebs_counter_group,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2395,0
+intel_pmu_large_pebs_flags,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2397,0
+intel_pmu_lbr_init,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2400,0
+intel_pmu_lbr_init_core,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2401,0
+intel_pmu_lbr_init_knl,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2402,0
+intel_pmu_lbr_init_nhm,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2403,0
+intel_pmu_lbr_init_snb,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2404,0
+intel_pmu_lbr_restore,native-boundary,LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,results/rt-image-intake-20261017-01/recovery/2407,0
+intel_pmu_lbr_reset_32,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2405,0
+intel_pmu_lbr_reset_64,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2406,0
+intel_pmu_pebs_data_source_cmt,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2408,0
+intel_pmu_pebs_data_source_grt,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2409,0
+intel_pmu_pebs_data_source_nhm,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2410,0
+intel_pmu_pebs_data_source_skl,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2411,0
+intel_pmu_store_lbr,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2416,0
+intel_pstate_disable_hwp_interrupt,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in intel_pstate_disable_hwp_interrupt at line 2149829952
+",results/rt-image-intake-20261017-01/recovery/2419,0
+irq_calc_affinity_vectors,assembly-requirements,"error: unlowered x86 assembly: opcode=CALL64pcrel32; configured machine features required for alternatives in irq_calc_affinity_vectors at line 2148028664
+",results/rt-image-intake-20261017-01/recovery/2461,0
+is_console_locked,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2501,0
+is_vmalloc_addr,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in is_vmalloc_addr at line 2149890254
+",results/rt-image-intake-20261017-01/recovery/2524,0
+is_vmalloc_or_module_addr,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in is_vmalloc_or_module_addr at line 2149890254
+",results/rt-image-intake-20261017-01/recovery/2525,0
+lapic_cal_handler,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2613,0
+lbr_is_visible,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2619,0
+load_gs_index,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in load_gs_index
+unlowered x86 assembly: decode failed at logical offset 0 in load_gs_index at line 2149349490
+",results/rt-image-intake-20261017-01/recovery/2637,0
+mem_debugging_and_hardening_init,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2685,0
+memblock_allow_resize,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2691,0
+memblock_end_of_DRAM,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2692,0
+memblock_get_current_limit,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2693,0
+memblock_has_mirror,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2694,0
+memblock_phys_mem_size,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2696,0
+memblock_reserved_size,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2697,0
+memblock_set_current_limit,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2698,0
+memblock_start_of_DRAM,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2700,0
+mm_compute_batch,assembly-requirements,"error: unlowered x86 assembly: opcode=CALL64pcrel32; configured machine features required for alternatives in mm_compute_batch at line 2148075683
+",results/rt-image-intake-20261017-01/recovery/2718,0
+mm_compute_batch_init,assembly-requirements,"error: unlowered x86 assembly: opcode=CALL64pcrel32; configured machine features required for alternatives in mm_compute_batch_init at line 2148075683
+",results/rt-image-intake-20261017-01/recovery/2719,0
+mm_find_pmd,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in mm_find_pmd
+unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in mm_find_pmd at line 2149623538
+",results/rt-image-intake-20261017-01/recovery/2720,0
+no_scroll,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2786,0
+notimercheck,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2822,0
+notify_hwp_interrupt,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in notify_hwp_interrupt
+unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in notify_hwp_interrupt at line 2149829952
+",results/rt-image-intake-20261017-01/recovery/2821,0
+oops_may_print,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2856,0
+parse_acpi_skip_timer_override,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2886,0
+parse_acpi_use_timer_override,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2887,0
+parse_disable_apic_timer,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2891,0
+parse_nolapic_timer,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2895,0
+pebs_update_adaptive_cfg,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2911,0
+perf_events_lapic_init,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/2938,0
+pfn_valid,assembly-requirements,"error: unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in pfn_valid
+unlowered x86 assembly: opcode=JMP_1; configured machine features required for alternatives in pfn_valid at line 2149890254
+",results/rt-image-intake-20261017-01/recovery/2964,0
+processor_validated_ids_update,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3049,0
+rdinit_setup,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3176,0
+reset_all_zones_managed_pages,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3219,0
+retain_initrd_param,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3222,0
+root_data_setup,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3271,0
+root_dev_setup,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3272,0
+sbf_read,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3305,0
+scalar_reg_for_stack,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3314,0
+set_cmdline_ftrace,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3364,0
+set_memory_wc,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3379,0
+set_nohugeiomap,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3382,0
+set_nohugevmalloc,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3383,0
+set_proc_pid_nlink,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3386,0
+set_trace_boot_clock,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3390,0
+set_traceoff_after_boot,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3392,0
+set_tracepoint_printk_stop,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3393,0
+setup_noreplace_smp,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3401,0
+setup_sgl_buf,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3405,0
+shmem_truncate_range,native-boundary,LLVM ERROR: native-set inode_set_ctime_current: source ABI differs from matching-image FUNC_PROTO,results/rt-image-intake-20261017-01/recovery/3423,0
+td_is_visible,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3554,0
+topology_get_primary_thread,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3645,0
+topology_reset_possible_cpus_up,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3646,0
+trace_printk_start_comm,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3681,0
+trace_printk_start_stop_comm,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3682,0
+tsc_cs_tick_stable,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3737,0
+umask2_show,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3782,0
+uni2char,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3792,0
+unsynchronized_tsc,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3806,0
+valid_phys_addr_range,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3836,0
+vmap_page_range,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3882,0
+vmemmap_populate_print_last,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3883,0
+vulnerable_to_its,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3901,0
+vulnerable_to_rfds,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3902,0
+x86_del_exclusive,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3945,0
+x86_pmu_disable,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3955,0
+x86_pmu_max_precise,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3957,0
+zhaoxin_pmu_enable_all,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,results/rt-image-intake-20261017-01/recovery/3983,0
+zone_set_pageset_high_and_batch,assembly-requirements,"error: unlowered x86 assembly: opcode=CALL64pcrel32; configured machine features required for alternatives in zone_set_pageset_high_and_batch
+unlowered x86 assembly: opcode=CALL64pcrel32; configured machine features required for alternatives in zone_set_pageset_high_and_batch
+unlowered x86 assembly: opcode=CALL64pcrel32; configured machine features required for alternatives in zone_set_pageset_high_and_batch at line 2149454122
+",results/rt-image-intake-20261017-01/recovery/3989,0

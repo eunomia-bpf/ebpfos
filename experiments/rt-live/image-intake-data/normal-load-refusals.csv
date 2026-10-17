@@ -1,0 +1,285 @@
+function,load_rc,checked_function,instruction,operation,call_target,diagnostic,processed,instruction_limit
+___free_pages,-22,___free_pages.bounded.step,82,r1 += r2,,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,139,1000000
+__pick_first_entity,-22,,,,,replacement requires a scalar or void result,0,1000000
+__pick_last_entity,-22,,,,,replacement requires a scalar or void result,0,1000000
+__ns_tree_adjoined_rcu,-22,,,,,replacement requires a scalar or void result,0,1000000
+__pick_root_entity,-22,,,,,replacement requires a scalar or void result,0,1000000
+__x64_sys_exit,-22,,,,,Attaching fexit/fsession/fmod_ret to __noreturn function '__x64_sys_exit' is rejected.,0,1000000
+__x64_sys_exit_group,-22,,,,,Attaching fexit/fsession/fmod_ret to __noreturn function '__x64_sys_exit_group' is rejected.,0,1000000
+__x64_sys_getcpu,-22,,2,call pc+2,pc+2,sleepable global function __x64_sys_getcpu() called in non-sleepable prog,2,1000000
+adl_get_hybrid_cpu_type,-22,,,,,replacement requires a scalar or void result,0,1000000
+amd_pmu_event_map,-22,amd_pmu_event_map,17,r2 += r1,,math between ptr_ pointer and register with unbounded min value is not allowed,14,1000000
+apic_send_IPI_allbutself,-22,apic_send_IPI_allbutself,24,call __SCT__apic_call_send_IPI_mask_allbutself#24795,__SCT__apic_call_send_IPI_mask_allbutself#24795,R1 must be referenced or trusted,23,1000000
+apply_microcode_late,-22,,,,,replacement requires a scalar or void result,0,1000000
+arch_cpu_idle_enter,-2,,,,,kfunc btf_id 41184 is not registered as a KOperation,0,1000000
+arch_dup_task_struct,-13,arch_dup_task_struct,62,call pc+5,pc+5,Caller passes invalid args into func#5 ('arch_dup_task_struct.bounded.step'),60,1000000
+arch_get_shadow_stack_status,-22,,5,call pc+2,pc+2,Caller passes invalid args into func#1 ('arch_get_shadow_stack_status'),4,1000000
+arch_prctl_get_branch_landing_pad_state,-22,,5,call pc+2,pc+2,Caller passes invalid args into func#1 ('arch_prctl_get_branch_landing_pad_state'),4,1000000
+arch_scale_cpu_capacity,-22,arch_scale_cpu_capacity,49,r2 += r1,,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,25,1000000
+cache_ap_offline,-13,cache_ap_offline,17,lock *(u64 *)(r3 +0) &= r2,,"R3 is ptr___btf_global_storage_1651 invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",16,1000000
+cache_enable,-22,cache_enable,44,call _raw_spin_unlock#37077,_raw_spin_unlock#37077,R1 must be referenced or trusted,46,1000000
+cache_disable,-22,cache_disable,5,call _raw_spin_lock#37070,_raw_spin_lock#37070,R1 must be referenced or trusted,5,1000000
+clear_IO_APIC,-13,clear_IO_APIC.bounded.step,80,r3 = *(u32 *)(r3 +0),,"R3 is ptr___btf_global_storage_6048 invalid variable offset: off=0, var_off=(0x0; 0x3ffffffff8)",170,1000000
+copy_from_kernel_nofault_allowed,-22,,5,call pc+2,pc+2,Caller passes invalid args into func#1 ('copy_from_kernel_nofault_allowed'),4,1000000
+cpuhp_kick_ap,-13,cpuhp_kick_ap,37,r1 = *(u64 *)(r9 +0),,"R9 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",34,1000000
+cr4_update_pce,-2,,,,,kfunc btf_id 41180 is not registered as a KOperation,0,1000000
+detect_insn_reg_usage,-22,detect_insn_reg_usage,52,call pc+5,pc+5,Caller passes invalid args into func#4 ('detect_insn_reg_usage.bounded.step'),49,1000000
+devm_region_match,-22,,6,call pc+2,pc+2,Caller passes invalid args into func#1 ('devm_region_match'),4,1000000
+devm_resource_match,-22,,6,call pc+2,pc+2,Caller passes invalid args into func#1 ('devm_resource_match'),4,1000000
+disable_TSC,-2,,,,,kfunc btf_id 41180 is not registered as a KOperation,0,1000000
+disable_pid_allocation,-22,disable_pid_allocation,8,call _raw_spin_lock#37070,_raw_spin_lock#37070,R1 must be referenced or trusted,7,1000000
+early_init_hygon,-2,,,,,kfunc btf_id 41241 is not registered as a KOperation,0,1000000
+eoi_ioapic_pin,-22,eoi_ioapic_pin,12,call _raw_spin_lock_irqsave#37073,_raw_spin_lock_irqsave#37073,R1 must be referenced or trusted,10,1000000
+flush_tlb_one_user,-2,,,,,kfunc btf_id 41106 is not registered as a KOperation,0,1000000
+fpu__init_cpu_xstate,-2,,,,,kfunc btf_id 41180 is not registered as a KOperation,0,1000000
+free_kernel_image_pages,-22,,6,call pc+2,pc+2,Caller passes invalid args into func#1 ('free_kernel_image_pages'),4,1000000
+func_ptr_is_kernel_text,-22,,2,call pc+2,pc+2,Caller passes invalid args into func#1 ('func_ptr_is_kernel_text'),2,1000000
+get_kthread_comm,-13,get_kthread_comm.bounded.step,75,r5 = *(u64 *)(r5 +104),,R5 invalid mem access 'scalar',191,1000000
+get_topology_cpu_type,-22,,,,,replacement requires a scalar or void result,0,1000000
+handle_irq_event_percpu,-22,,,,,replacement requires a scalar or void result,0,1000000
+i8042_command,-22,i8042_command,17,call _raw_spin_lock_irqsave#37073,_raw_spin_lock_irqsave#37073,R1 must be referenced or trusted,14,1000000
+i8237A_resume,-22,i8237A_resume,8,call _raw_spin_lock_irqsave#37073,_raw_spin_lock_irqsave#37073,R1 must be referenced or trusted,7,1000000
+i8259A_irq_pending,-22,i8259A_irq_pending,9,call _raw_spin_lock_irqsave#37073,_raw_spin_lock_irqsave#37073,R1 must be referenced or trusted,8,1000000
+intel_find_matching_signature,-22,,4,call pc+2,pc+2,Caller passes invalid args into func#1 ('intel_find_matching_signature'),3,1000000
+intel_pmu_disable_bts,-2,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+intel_pmu_enable_bts,-2,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+intel_pmu_lbr_disable_all,-2,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+intel_pmu_pebs_late_setup,-22,intel_pmu_pebs_late_setup.bounded.step,84,r4 += r3,,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,185,1000000
+intel_pt_validate_cap,-22,intel_pt_validate_cap,15,r7 += r0,,math between mem pointer and register with unbounded min value is not allowed,14,1000000
+intel_pt_validate_hw_cap,-22,intel_pt_validate_hw_cap,11,r1 += r0,,math between ptr_ pointer and register with unbounded min value is not allowed,10,1000000
+intel_set_tfa,-2,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+irqd_cfg,-22,,,,,replacement requires a scalar or void result,0,1000000
+kernel_can_power_off,-13,kernel_can_power_off,9,r2 |= r1,,R2 pointer |= pointer prohibited,8,1000000
+kernel_fpu_end,-2,,,,,kfunc btf_id 41185 is not registered as a KOperation,0,1000000
+knc_pmu_disable_all,-2,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+knc_pmu_enable_all,-2,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+knc_pmu_enable_event,-2,,,,,kfunc btf_id 41271 is not registered as a KOperation,0,1000000
+kthread_complete_and_exit,-22,,,,,Attaching fexit/fsession/fmod_ret to __noreturn function 'kthread_complete_and_exit' is rejected.,0,1000000
+kthread_data,-22,,,,,replacement requires a scalar or void result,0,1000000
+kthread_func,-22,,,,,replacement requires a scalar or void result,0,1000000
+load_current_idt,-22,load_current_idt,15,call bpf_ebpfos_x86_lidt64#41330,bpf_ebpfos_x86_lidt64#41330,R1 must be referenced or trusted,15,1000000
+load_ucode_amd_ap,-13,load_ucode_amd_ap,19,*(u32 *)(r2 +0) = r6,,"R2 is ptr___btf_global_storage_5767 invalid variable offset: off=0, var_off=(0x0; 0x1ffffffff8)",17,1000000
+local_touch_nmi,-2,,,,,kfunc btf_id 41184 is not registered as a KOperation,0,1000000
+lock_vector_lock,-22,lock_vector_lock,5,call _raw_spin_lock#37070,_raw_spin_lock#37070,R1 must be referenced or trusted,5,1000000
+lookup_address_in_pgd_attr,-22,,,,,replacement requires a scalar or void result,0,1000000
+lowest_in_progress,-22,lowest_in_progress,8,call _raw_spin_lock_irqsave#37073,_raw_spin_lock_irqsave#37073,R1 must be referenced or trusted,7,1000000
+mask_8259A,-22,mask_8259A,5,call _raw_spin_lock_irqsave#37073,_raw_spin_lock_irqsave#37073,R1 must be referenced or trusted,5,1000000
+mask_8259A_irq,-22,mask_8259A_irq,11,call _raw_spin_lock_irqsave#37073,_raw_spin_lock_irqsave#37073,R1 must be referenced or trusted,10,1000000
+mp_find_ioapic_pin,-13,mp_find_ioapic_pin,16,r3 = *(u32 *)(r1 +28),,"R1 is ptr___btf_global_storage_6048 invalid variable offset: off=28, var_off=(0x0; 0x3ffffffff8)",14,1000000
+mp_ioapic_registered,-22,mp_ioapic_registered.bounded.step,77,r5 += r3,,math between ptr_ pointer and register with unbounded min value is not allowed,182,1000000
+mp_irqdomain_activate,-22,mp_irqdomain_activate,13,call _raw_spin_lock_irqsave#37073,_raw_spin_lock_irqsave#37073,R1 must be referenced or trusted,11,1000000
+mpc_ioapic_addr,-22,mpc_ioapic_addr,11,r2 += r1,,value -154618822656 makes ptr_ pointer be out of bounds,10,1000000
+mpc_ioapic_id,-22,mpc_ioapic_id,11,r2 += r1,,value -154618822656 makes ptr_ pointer be out of bounds,10,1000000
+open_softirq,-22,,5,call pc+2,pc+2,Caller passes invalid args into func#1 ('open_softirq'),4,1000000
+p4_pmu_event_map,-22,p4_pmu_event_map,14,r1 += r0,,math between ptr_ pointer and register with unbounded min value is not allowed,13,1000000
+p6_pmu_disable_all,-2,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+p6_pmu_enable_all,-2,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+p6_pmu_enable_event,-2,,,,,kfunc btf_id 41271 is not registered as a KOperation,0,1000000
+pfn_range_is_mapped,-22,pfn_range_is_mapped.bounded.step,88,r6 += r5,,math between ptr_ pointer and register with unbounded min value is not allowed,198,1000000
+pgd_page_get_mm,-22,,,,,replacement requires a scalar or void result,0,1000000
+pick_earliest_pushable_dl_task,-22,,,,,replacement requires a scalar or void result,0,1000000
+pick_next_pushable_dl_task,-22,,,,,replacement requires a scalar or void result,0,1000000
+pick_next_pushable_task,-22,,,,,replacement requires a scalar or void result,0,1000000
+pick_task_rt,-22,,,,,replacement requires a scalar or void result,0,1000000
+pick_task_stop,-22,,,,,replacement requires a scalar or void result,0,1000000
+pid_task,-22,,,,,replacement requires a scalar or void result,0,1000000
+r_next,-22,,,,,replacement requires a scalar or void result,0,1000000
+read_hpet,-13,read_hpet,32,r8 = *(u64 *)(r7 +0),,access beyond struct qspinlock at off 0 size 8,29,1000000
+release_evntsel_nmi,-13,release_evntsel_nmi,48,lock *(u64 *)(r3 +0) &= r1,,"R3 is ptr___btf_global_storage_3239 invalid variable offset: off=0, var_off=(0x0; 0x8)",39,1000000
+release_perfctr_nmi,-13,release_perfctr_nmi,48,lock *(u64 *)(r3 +0) &= r1,,"R3 is ptr___btf_global_storage_3239 invalid variable offset: off=0, var_off=(0x0; 0x8)",39,1000000
+reserve_evntsel_nmi,-13,reserve_evntsel_nmi,49,"r2 = atomic64_fetch_or((u64 *)(r1 +0), r2)",,"R1 is ptr___btf_global_storage_3239 invalid variable offset: off=0, var_off=(0x0; 0x8)",45,1000000
+reserve_perfctr_nmi,-13,reserve_perfctr_nmi,49,"r2 = atomic64_fetch_or((u64 *)(r1 +0), r2)",,"R1 is ptr___btf_global_storage_3239 invalid variable offset: off=0, var_off=(0x0; 0x8)",45,1000000
+reusable_anon_vma,-22,,,,,replacement requires a scalar or void result,0,1000000
+run_ktimerd,-2,,,,,kfunc btf_id 41184 is not registered as a KOperation,0,1000000
+set_cpu_possible,-13,set_cpu_possible,22,"r2 = atomic64_fetch_or((u64 *)(r3 +0), r2)",,"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",20,1000000
+set_cpu_online,-13,set_cpu_online,22,"r2 = atomic64_fetch_or((u64 *)(r3 +0), r2)",,"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",20,1000000
+set_cpuid_faulting,-2,,,,,kfunc btf_id 41180 is not registered as a KOperation,0,1000000
+sched_set_normal,-22,sched_set_normal,140,call _task_rq_lock#37100,_task_rq_lock#37100,R1 must be referenced or trusted,84,1000000
+set_emergency_nmi_handler,-22,,5,call pc+2,pc+2,Caller passes invalid args into func#1 ('set_emergency_nmi_handler'),4,1000000
+sched_setattr,-22,sched_setattr,108,call cap_capable#52558,cap_capable#52558,R1 must be referenced or trusted,134,1000000
+sched_setattr_nocheck,-22,sched_setattr_nocheck,129,call _task_rq_lock#37100,_task_rq_lock#37100,R1 must be referenced or trusted,126,1000000
+siginfo_layout,-22,,,,,replacement requires a scalar or void result,0,1000000
+task_active_pid_ns,-22,,,,,replacement requires a scalar or void result,0,1000000
+task_work_func_match,-22,,4,call pc+2,pc+2,Caller passes invalid args into func#1 ('task_work_func_match'),3,1000000
+task_work_match,-22,,4,call pc+2,pc+2,Caller passes invalid args into func#1 ('task_work_match'),3,1000000
+text_poke_memcpy,-13,,7,call pc+2,pc+2,Caller passes invalid args into func#1 ('text_poke_memcpy'),5,1000000
+tsx_clear_cpuid,-2,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+tsx_disable,-2,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+tsx_enable,-2,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+umwait_cpu_offline,-2,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+unmask_8259A_irq,-22,unmask_8259A_irq,12,call _raw_spin_lock_irqsave#37073,_raw_spin_lock_irqsave#37073,R1 must be referenced or trusted,11,1000000
+unmask_8259A,-22,unmask_8259A,5,call _raw_spin_lock_irqsave#37073,_raw_spin_lock_irqsave#37073,R1 must be referenced or trusted,5,1000000
+umwait_update_control_msr,-2,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+unlock_vector_lock,-22,unlock_vector_lock,5,call _raw_spin_unlock#37077,_raw_spin_unlock#37077,R1 must be referenced or trusted,5,1000000
+update_cache_mode_entry,-13,update_cache_mode_entry,16,*(u8 *)(r4 +0) = r2,,"R4 is ptr___btf_global_storage_6154 invalid variable offset: off=0, var_off=(0x0; 0xffffffff)",30,1000000
+update_page_count,-22,update_page_count,13,call _raw_spin_lock#37070,_raw_spin_lock#37070,R1 must be referenced or trusted,11,1000000
+update_spec_ctrl_cond,-2,,,,,kfunc btf_id 41180 is not registered as a KOperation,0,1000000
+update_spec_ctrl,-2,,,,,kfunc btf_id 41180 is not registered as a KOperation,0,1000000
+wq_worker_last_func,-22,,,,,replacement requires a scalar or void result,0,1000000
+x86_default_set_root_pointer,-13,x86_default_set_root_pointer,8,*(u8 *)(r2 +112) = r1,,pointer store: field authority missing for func#1 type=40806 off=112 size=1,7,1000000
+x86_has_pat_wp,-13,x86_has_pat_wp,15,r1 = *(u8 *)(r2 +0),,"R2 is ptr___btf_global_storage_6154 invalid variable offset: off=0, var_off=(0x0; 0x7)",14,1000000
+LZ4_setStreamDecode,-22,LZ4_setStreamDecode,17,r2 += r3,,value -2147483648 makes mem pointer be out of bounds,15,1000000
+ZSTD_frameHeaderSize_internal,-22,,8,call pc+2,pc+2,Caller passes invalid args into func#1 ('ZSTD_frameHeaderSize_internal'),6,1000000
+ZSTD_getErrorCode,-22,,,,,replacement requires a scalar or void result,0,1000000
+ZSTD_getDictID_fromDict,-22,,5,call pc+2,pc+2,Caller passes invalid args into func#1 ('ZSTD_getDictID_fromDict'),4,1000000
+ZSTD_getcBlockSize,-22,,7,call pc+2,pc+2,Caller passes invalid args into func#1 ('ZSTD_getcBlockSize'),5,1000000
+ZSTD_nextInputType,-22,,,,,replacement requires a scalar or void result,0,1000000
+__bdi_set_max_ratio,-22,__bdi_set_max_ratio,14,call _raw_spin_lock_bh#37071,_raw_spin_lock_bh#37071,R1 must be referenced or trusted,12,1000000
+__bdi_set_min_ratio,-22,__bdi_set_min_ratio,14,call _raw_spin_lock_bh#37071,_raw_spin_lock_bh#37071,R1 must be referenced or trusted,12,1000000
+__bpf_prog_put_rcu,-13,__bpf_prog_put_rcu.bounded.step,54,r1 = *(u32 *)(r7 -1192),,R7 is ptr_callback_head invalid negative access: off=-1192,104,1000000
+__bpf_free_used_btfs,-13,__bpf_free_used_btfs.bounded.step,67,r1 = *(u64 *)(r1 +0),,"R1 unbounded memory access, make sure to bounds check any such access",121,1000000
+__get_old_timespec32,-22,,4,call pc+2,pc+2,sleepable global function __get_old_timespec32() called in non-sleepable prog,3,1000000
+__lapic_timer_propagate_broadcast,-22,,2,call pc+2,pc+2,Caller passes invalid args into func#1 ('__lapic_timer_propagate_broadcast'),2,1000000
+__lookup_mnt,-22,,,,,replacement requires a scalar or void result,0,1000000
+__sha256_final,-22,__sha256_final.bounded.step,111,r6 += r5,,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,200,1000000
+__thermal_thresholds_cmp,-22,,6,call pc+2,pc+2,Caller passes invalid args into func#1 ('__thermal_thresholds_cmp'),4,1000000
+__wrmsr_on_cpu,-2,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+acpi_debug_trace,-13,acpi_debug_trace,27,*(u64 *)(r1 +0) = r6,,pointer store: stored value is not a BTF pointer,22,1000000
+acpi_ev_find_region_handler,-22,,,,,replacement requires a scalar or void result,0,1000000
+acpi_ex_do_math_op,-13,acpi_ex_do_math_op,20,*(u64 *)(r4 +0) = r5,,pointer store: stored value is not a BTF pointer,17,1000000
+acpi_ev_low_get_gpe_info,-22,,,,,replacement requires a scalar or void result,0,1000000
+acpi_ex_pci_cls_to_string,-13,acpi_ex_pci_cls_to_string,17,*(u64 *)(r1 +0) = r2,,pointer store: stored value is not a BTF pointer,15,1000000
+acpi_ex_system_do_sleep,-13,acpi_ex_system_do_sleep,14,*(u64 *)(r2 +0) = r3,,pointer store: stored value is not a BTF pointer,13,1000000
+acpi_ex_truncate_for32bit_table,-13,acpi_ex_truncate_for32bit_table,13,*(u64 *)(r2 +0) = r3,,pointer store: stored value is not a BTF pointer,12,1000000
+acpi_fan_speed_cmp,-22,,4,call pc+2,pc+2,Caller passes invalid args into func#1 ('acpi_fan_speed_cmp'),3,1000000
+acpi_fwnode_device_get_dma_attr,-22,,,,,replacement requires a scalar or void result,0,1000000
+acpi_fwnode_get_parent,-22,,,,,replacement requires a scalar or void result,0,1000000
+acpi_get_dma_attr,-22,,,,,replacement requires a scalar or void result,0,1000000
+acpi_node_get_parent,-22,,,,,replacement requires a scalar or void result,0,1000000
+acpi_ns_get_attached_data,-22,,6,call pc+2,pc+2,Caller passes invalid args into func#1 ('acpi_ns_get_attached_data'),4,1000000
+acpi_ns_get_next_node,-22,,,,,replacement requires a scalar or void result,0,1000000
+acpi_ns_get_next_node_typed,-22,,,,,replacement requires a scalar or void result,0,1000000
+acpi_ns_validate_handle,-22,,,,,replacement requires a scalar or void result,0,1000000
+acpi_os_set_prepare_sleep,-22,,2,call pc+2,pc+2,Caller passes invalid args into func#1 ('acpi_os_set_prepare_sleep'),2,1000000
+acpi_ps_get_parent_scope,-22,,,,,replacement requires a scalar or void result,0,1000000
+acpi_rs_set_resource_length,-13,acpi_rs_set_resource_length,16,*(u64 *)(r4 +0) = r3,,pointer store: stored value is not a BTF pointer,14,1000000
+acpi_tb_is_table_loaded,-13,acpi_tb_is_table_loaded,20,r7 = *(u8 *)(r1 +26),,"R1 is ptr_acpi_table_desc invalid variable offset: off=26, var_off=(0x0; 0x1fffffffe0)",19,1000000
+acpi_trace_point,-13,acpi_trace_point,21,*(u64 *)(r5 +0) = r0,,pointer store: stored value is not a BTF pointer,17,1000000
+acpi_ut_dword_byte_swap,-13,acpi_ut_dword_byte_swap,15,*(u64 *)(r1 +0) = r2,,pointer store: stored value is not a BTF pointer,14,1000000
+acpi_ut_get_descriptor_length,-22,,2,call pc+2,pc+2,Caller passes invalid args into func#1 ('acpi_ut_get_descriptor_length'),2,1000000
+acpi_ut_generate_checksum,-22,,8,call pc+2,pc+2,Caller passes invalid args into func#1 ('acpi_ut_generate_checksum'),6,1000000
+acpi_ut_get_resource_header_length,-13,acpi_ut_get_resource_header_length,13,*(u64 *)(r2 +0) = r3,,pointer store: stored value is not a BTF pointer,12,1000000
+acpi_ut_get_resource_length,-22,,2,call pc+2,pc+2,Caller passes invalid args into func#1 ('acpi_ut_get_resource_length'),2,1000000
+acpi_ut_get_resource_type,-13,acpi_ut_get_resource_type,13,*(u64 *)(r2 +0) = r3,,pointer store: stored value is not a BTF pointer,12,1000000
+acpi_ut_init_stack_ptr_trace,-13,acpi_ut_init_stack_ptr_trace,7,*(u64 *)(r1 +0) = r2,,pointer store: stored value is not a BTF pointer,7,1000000
+acpi_ut_push_generic_state,-13,acpi_ut_push_generic_state,15,*(u64 *)(r3 +0) = r4,,pointer store: stored value is not a BTF pointer,13,1000000
+acpi_ut_track_stack_ptr,-13,acpi_ut_track_stack_ptr,11,*(u64 *)(r1 +0) = r2,,pointer store: stored value is not a BTF pointer,11,1000000
+airmont_get_scaling,-2,,,,,kfunc btf_id 41242 is not registered as a KOperation,0,1000000
+adjust_managed_page_count,-13,adjust_managed_page_count,17,lock *(u64 *)(r3 +128) += r1,,"R3 is ptr_pglist_data invalid variable offset: off=128, var_off=(0x0; 0xfc0)",15,1000000
+alps_get_pkt_id_ss4_v2,-22,,,,,replacement requires a scalar or void result,0,1000000
+anon_vma_interval_tree_iter_first,-22,,,,,replacement requires a scalar or void result,0,1000000
+arg_to_dynptr_type,-22,,,,,replacement requires a scalar or void result,0,1000000
+array_map_gen_lookup,-13,array_map_gen_lookup,23,*(u32 *)(r6 +12) = 0,,R6 min value is outside of the allowed memory range,22,1000000
+array_map_lookup_elem,-22,,,,,replacement requires a scalar or void result,0,1000000
+array_of_map_gen_lookup,-13,array_of_map_gen_lookup,17,*(u32 *)(r6 +12) = 0,,R6 min value is outside of the allowed memory range,16,1000000
+array_of_map_lookup_elem,-22,,,,,replacement requires a scalar or void result,0,1000000
+atkbd_pre_receive_byte,-22,,,,,replacement requires a scalar or void result,0,1000000
+atom_get_max_pstate,-2,,,,,kfunc btf_id 41242 is not registered as a KOperation,0,1000000
+atom_get_min_pstate,-2,,,,,kfunc btf_id 41242 is not registered as a KOperation,0,1000000
+atom_get_turbo_pstate,-2,,,,,kfunc btf_id 41242 is not registered as a KOperation,0,1000000
+atom_get_vid,-2,,,,,kfunc btf_id 41242 is not registered as a KOperation,0,1000000
+attribute_container_classdev_to_container,-22,,,,,replacement requires a scalar or void result,0,1000000
+bad_chained_irq,-22,,,,,replacement requires a scalar or void result,0,1000000
+bad_inode_readlink,-22,,8,call pc+2,pc+2,Caller passes invalid args into func#1 ('bad_inode_readlink'),6,1000000
+bdi_set_strict_limit,-22,bdi_set_strict_limit,14,call _raw_spin_lock_bh#37071,_raw_spin_lock_bh#37071,R1 must be referenced or trusted,12,1000000
+bpf_cast_to_kern_ctx,-22,,,,,replacement requires a scalar or void result,0,1000000
+bpf_array_map_seq_start,-22,,,,,replacement requires a scalar or void result,0,1000000
+bpf_cpumask_populate,-22,,7,call pc+2,pc+2,Caller passes invalid args into func#1 ('bpf_cpumask_populate'),5,1000000
+bpf_dynptr_is_rdonly,-22,,2,call pc+2,pc+2,Caller passes invalid args into func#1 ('bpf_dynptr_is_rdonly'),2,1000000
+bpf_dynptr_size,-22,,2,call pc+2,pc+2,Caller passes invalid args into func#1 ('bpf_dynptr_size'),2,1000000
+bpf_ebpfos_x86_cpuid,-2,,,,,kfunc btf_id 41079 is not registered as a KOperation,0,1000000
+bpf_ebpfos_x86_invlpg,-2,,,,,kfunc btf_id 41106 is not registered as a KOperation,0,1000000
+bpf_ebpfos_x86_rdseed64,-2,,,,,kfunc btf_id 41244 is not registered as a KOperation,0,1000000
+bpf_ebpfos_x86_rdtscp,-2,,,,,kfunc btf_id 41246 is not registered as a KOperation,0,1000000
+bpf_ebpfos_x86_reload_cr3,-2,,,,,kfunc btf_id 41257 is not registered as a KOperation,0,1000000
+bpf_internal_load_pointer_neg_helper,-22,,,,,replacement requires a scalar or void result,0,1000000
+bpf_list_back,-22,,,,,replacement requires a scalar or void result,0,1000000
+bpf_list_front,-22,,,,,replacement requires a scalar or void result,0,1000000
+bpf_map_fd_sys_lookup_elem,-22,,2,call pc+2,pc+2,Caller passes invalid args into func#1 ('bpf_map_fd_sys_lookup_elem'),2,1000000
+bpf_rbtree_first,-22,,,,,replacement requires a scalar or void result,0,1000000
+bpf_rbtree_left,-22,,,,,replacement requires a scalar or void result,0,1000000
+bpf_rbtree_right,-22,,,,,replacement requires a scalar or void result,0,1000000
+bpf_rbtree_root,-22,,,,,replacement requires a scalar or void result,0,1000000
+bpf_rdonly_cast,-22,,,,,replacement requires a scalar or void result,0,1000000
+bpf_struct_ops_id,-22,,2,call pc+2,pc+2,Caller passes invalid args into func#1 ('bpf_struct_ops_id'),2,1000000
+bpf_struct_ops_map_dissoc_progs,-13,bpf_struct_ops_map_dissoc_progs.bounded.step,61,r3 = *(u64 *)(r3 +0),,R3 invalid mem access 'scalar',113,1000000
+bpf_struct_ops_map_free_image,-22,bpf_struct_ops_map_free_image.bounded.step,62,r5 += r3,,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,111,1000000
+bpf_struct_ops_map_free_ksyms,-22,bpf_struct_ops_map_free_ksyms.bounded.step,69,call kfree#62550,kfree#62550,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",118,1000000
+btf_sec_info_cmp,-22,,4,call pc+2,pc+2,Caller passes invalid args into func#1 ('btf_sec_info_cmp'),3,1000000
+btf_repeat_fields,-13,btf_repeat_fields.bounded.step,176,r9 = *(u8 *)(r7 +0),,"R7 is ptr_btf_field_info invalid variable offset: off=0, var_off=(0x0; 0x1fffffffff)",251,1000000
+btf_record_free,-22,btf_record_free.bounded.step,65,r5 += r3,,value -103079215104 makes mem pointer be out of bounds,112,1000000
+btf_struct_metas_free,-22,btf_struct_metas_free.bounded.step,64,r1 += r2,,math between mem pointer and register with unbounded min value is not allowed,108,1000000
+char2uni,-13,char2uni,19,r2 = *(u16 *)(r3 +0),,"R3 is ptr___btf_global_storage_13509 invalid variable offset: off=0, var_off=(0x0; 0x1fe)",16,1000000
+class_child_ns_type,-22,,,,,replacement requires a scalar or void result,0,1000000
+class_dir_child_ns_type,-22,,,,,replacement requires a scalar or void result,0,1000000
+cmp_subprogs,-22,,4,call pc+2,pc+2,Caller passes invalid args into func#1 ('cmp_subprogs'),3,1000000
+component_compare_dev,-22,,4,call pc+2,pc+2,Caller passes invalid args into func#1 ('component_compare_dev'),3,1000000
+component_compare_of,-22,,4,call pc+2,pc+2,Caller passes invalid args into func#1 ('component_compare_of'),3,1000000
+conv_8bit_to_uni,-13,conv_8bit_to_uni,13,r1 = *(u16 *)(r2 +1536),,"R2 is ptr___btf_global_storage_15838 invalid variable offset: off=1536, var_off=(0x0; 0x1fe)",12,1000000
+conv_uni_to_8bit,-13,conv_uni_to_8bit.bounded.step,44,r4 = *(u16 *)(r5 +1536),,"R5 is ptr___btf_global_storage_15838 invalid variable offset: off=1536, var_off=(0x0; 0x1fe)",59,1000000
+cpuidle_remove_device_sysfs,-22,cpuidle_remove_device_sysfs,70,call kobject_put#62739,kobject_put#62739,R1 must be referenced or trusted,67,1000000
+cpuidle_setup_broadcast_timer,-22,,2,call pc+2,pc+2,Caller passes invalid args into func#1 ('cpuidle_setup_broadcast_timer'),2,1000000
+crc32_be,-22,,8,call pc+2,pc+2,Caller passes invalid args into func#1 ('crc32_be'),6,1000000
+crc32_le,-22,,8,call pc+2,pc+2,Caller passes invalid args into func#1 ('crc32_le'),6,1000000
+crc32c,-22,,8,call pc+2,pc+2,Caller passes invalid args into func#1 ('crc32c'),6,1000000
+d_exchange,-22,d_exchange,12,call _raw_spin_lock#37070,_raw_spin_lock#37070,R1 must be referenced or trusted,11,1000000
+d_move,-22,d_move,12,call _raw_spin_lock#37070,_raw_spin_lock#37070,R1 must be referenced or trusted,11,1000000
+delete_gpe_attr_array,-22,delete_gpe_attr_array.bounded.step,51,call kfree#62550,kfree#62550,kernel function kfree args#0 pointer type UNKNOWN  is not supported,96,1000000
+desc_read,-22,,,,,replacement requires a scalar or void result,0,1000000
+dev_uevent_name,-22,,,,,replacement requires a scalar or void result,0,1000000
+device_create_bin_file,-3,,4,call pc+2,pc+2,Caller passes invalid args into func#1 ('device_create_bin_file'),3,1000000
+device_match_acpi_dev,-22,,4,call pc+2,pc+2,Caller passes invalid args into func#1 ('device_match_acpi_dev'),3,1000000
+device_match_acpi_handle,-22,,4,call pc+2,pc+2,Caller passes invalid args into func#1 ('device_match_acpi_handle'),3,1000000
+device_match_fwnode,-22,,4,call pc+2,pc+2,Caller passes invalid args into func#1 ('device_match_fwnode'),3,1000000
+device_match_of_node,-22,,4,call pc+2,pc+2,Caller passes invalid args into func#1 ('device_match_of_node'),3,1000000
+device_match_type,-22,,4,call pc+2,pc+2,Caller passes invalid args into func#1 ('device_match_type'),3,1000000
+devm_input_device_match,-22,,6,call pc+2,pc+2,Caller passes invalid args into func#1 ('devm_input_device_match'),4,1000000
+devm_irq_desc_release,-22,,4,call pc+2,pc+2,Caller passes invalid args into func#1 ('devm_irq_desc_release'),3,1000000
+devm_kmalloc_match,-22,,6,call pc+2,pc+2,Caller passes invalid args into func#1 ('devm_kmalloc_match'),4,1000000
+devm_irq_match,-22,,6,call pc+2,pc+2,Caller passes invalid args into func#1 ('devm_irq_match'),4,1000000
+devm_memremap_match,-22,,6,call pc+2,pc+2,Caller passes invalid args into func#1 ('devm_memremap_match'),4,1000000
+devm_pages_release,-22,,4,call pc+2,pc+2,Caller passes invalid args into func#1 ('devm_pages_release'),3,1000000
+devpts_get_priv,-22,,,,,replacement requires a scalar or void result,0,1000000
+dmam_match,-22,,6,call pc+2,pc+2,Caller passes invalid args into func#1 ('dmam_match'),4,1000000
+dmam_pool_match,-22,,6,call pc+2,pc+2,Caller passes invalid args into func#1 ('dmam_pool_match'),4,1000000
+drop_super,-22,drop_super,12,call _raw_spin_lock#37070,_raw_spin_lock#37070,R1 must be referenced or trusted,12,1000000
+ebpfos_admission_consume_bundle_locked,-13,ebpfos_admission_consume_bundle_locked.bounded.step,73,r2 = *(u64 *)(r9 +0),,R9 max value is outside of the allowed memory range,72,1000000
+ebpfos_binding_descriptor,-22,,,,,replacement requires a scalar or void result,0,1000000
+ebpfos_binding_map,-22,,,,,replacement requires a scalar or void result,0,1000000
+ebpfos_binding_put,-22,ebpfos_binding_put.bounded.step,69,call bpf_prog_put#51063,bpf_prog_put#51063,R1 must be referenced or trusted,122,1000000
+execmem_is_rox,-13,execmem_is_rox,14,r0 = *(u32 *)(r2 +44),,"R2 is ptr_execmem_info invalid variable offset: off=44, var_off=(0x0; 0x3ffffffff0)",13,1000000
+exclusive_event_installable,-13,exclusive_event_installable,15,r1 = *(u32 *)(r7 +92),,R7 invalid mem access 'scalar',14,1000000
+find_inode_by_ino_rcu,-22,,,,,replacement requires a scalar or void result,0,1000000
+fixup_red_left,-22,,,,,replacement requires a scalar or void result,0,1000000
+folio_anon_vma,-22,,,,,replacement requires a scalar or void result,0,1000000
+folio_mapping,-22,,,,,replacement requires a scalar or void result,0,1000000
+free_pages_exact,-22,,5,call pc+2,pc+2,Caller passes invalid args into func#1 ('free_pages_exact'),4,1000000
+free_reserved_page,-13,free_reserved_page,33,lock *(u64 *)(r2 +128) += r3,,"R2 is ptr_pglist_data invalid variable offset: off=128, var_off=(0x0; 0xfc0)",33,1000000
+fw_mbox_index_xlate,-22,,,,,replacement requires a scalar or void result,0,1000000
+get_dynptr_type_flag,-22,,,,,replacement requires a scalar or void result,0,1000000
+get_governor_parent_kobj,-22,,,,,replacement requires a scalar or void result,0,1000000
+get_timespec64,-22,,4,call pc+2,pc+2,sleepable global function get_timespec64() called in non-sleepable prog,3,1000000
+get_therm_status,-2,,,,,kfunc btf_id 41242 is not registered as a KOperation,0,1000000
+has_managed_zone,-13,has_managed_zone,11,r1 = *(u64 *)(r2 +128),,"R2 is ptr_pglist_data invalid variable offset: off=128, var_off=(0x0; 0x7ffffffffc0)",10,1000000
+has_locked_children,-22,has_locked_children,10,call _raw_spin_lock#37070,_raw_spin_lock#37070,R1 must be referenced or trusted,10,1000000
+htab_free_elems,-13,htab_free_elems.bounded.step,69,r1 = *(u64 *)(r2 +48),,R2 invalid mem access 'scalar',121,1000000
+hwp_check_dec,-2,,,,,kfunc btf_id 41242 is not registered as a KOperation,0,1000000
+i8042_remove_filter,-22,,2,call pc+2,pc+2,Caller passes invalid args into func#1 ('i8042_remove_filter'),2,1000000
+inat_get_opcode_attribute,-13,inat_get_opcode_attribute,11,r0 = *(u32 *)(r2 +0),,"R2 is ptr___btf_global_storage_17278 invalid variable offset: off=0, var_off=(0x0; 0x3fc)",10,1000000
+inat_get_group_attribute,-13,inat_get_group_attribute,70,r4 = *(u32 *)(r4 +0),,"R4 is ptr___btf_global_storage_17280 invalid variable offset: off=0, var_off=(0x0; 0x1c)",29,1000000
+inat_get_last_prefix_id,-13,inat_get_last_prefix_id,11,r1 = *(u32 *)(r2 +0),,"R2 is ptr___btf_global_storage_17278 invalid variable offset: off=0, var_off=(0x0; 0x3fc)",10,1000000
+index_update,-13,index_update,60,call pc+5,pc+5,Caller passes invalid args into func#5 ('index_update.bounded.step'),58,1000000
+input_devices_seq_next,-22,,,,,replacement requires a scalar or void result,0,1000000
+insn_array_lookup_elem,-22,,,,,replacement requires a scalar or void result,0,1000000
+insn_decode_mmio,-22,,,,,replacement requires a scalar or void result,0,1000000
+insn_get_modrm_reg_ptr,-22,,,,,replacement requires a scalar or void result,0,1000000
+intlog2,-13,intlog2,28,r7 = *(u16 *)(r3 +0),,"R3 is ptr___btf_global_storage_13678 invalid variable offset: off=0, var_off=(0x0; 0x1fe)",26,1000000
+invalid_folio_referenced_vma,-22,,4,call pc+2,pc+2,Caller passes invalid args into func#1 ('invalid_folio_referenced_vma'),3,1000000
+invalid_migration_vma,-22,,4,call pc+2,pc+2,Caller passes invalid args into func#1 ('invalid_migration_vma'),3,1000000
+inverse_translate,-13,inverse_translate,56,r1 = *(u32 *)(r1 +0),,"R1 is ptr___btf_global_storage_15834 invalid variable offset: off=0, var_off=(0x0; 0x3fffc)",58,1000000
+invalid_mkclean_vma,-22,,4,call pc+2,pc+2,Caller passes invalid args into func#1 ('invalid_mkclean_vma'),3,1000000
+irq_default_primary_handler,-22,,,,,replacement requires a scalar or void result,0,1000000
+irq_forced_secondary_handler,-22,,,,,replacement requires a scalar or void result,0,1000000
+irq_nested_primary_handler,-22,,,,,replacement requires a scalar or void result,0,1000000
+irqchip_fwnode_get_name,-22,,,,,replacement requires a scalar or void result,0,1000000
+irqchip_fwnode_get_parent,-22,,,,,replacement requires a scalar or void result,0,1000000

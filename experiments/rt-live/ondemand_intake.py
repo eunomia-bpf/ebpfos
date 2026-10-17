@@ -75,7 +75,37 @@ def intake(verdict, archives, source_runs, out, jobs=4):
  return manifest
 
 
+def intake_offers(offers, image, out):
+ """Materialize WK's actual final units and owning writer rows for cold linking."""
+ out.mkdir(parents=True,exist_ok=True);units=out/'units';units.mkdir(exist_ok=True)
+ selected={}
+ for offer in offers:
+  for row in csv.DictReader(offer.open()):
+   if row['complete_load_admitted']=='1':selected[row['function']]=dict(row,verdict=str(offer))
+ manifest=[]
+ for index,(name,row) in enumerate(sorted(selected.items())):
+  record=dict(id=index,function=name,source_own_admitted=True,verdict=row['verdict'],status='source_refused',module='unknown',source_file='')
+  try:
+   payload=gzip.decompress(Path(row['unit']).read_bytes());unit=units/(str(index)+'.bc');unit.write_bytes(payload)
+   file,module=source_location(unit,name)
+   # These are already-lowered units. Their actual authority and type image
+   # travel with them; the cold linker still checks every type and entry.
+   authority=Path(row['fields']).resolve();gzip.decompress(authority.read_bytes())
+   record.update(status='retained',ir_sha256=hashlib.sha256(payload).hexdigest(),source=row['unit'],source_file=file,module=module,
+                 source_btf=str(image.resolve()),source_authority=str(authority))
+  except (OSError,ValueError,subprocess.CalledProcessError,KeyError,EOFError)as e:record['reason']=str(e)
+  manifest.append(record)
+ packed(out/'manifest.json.gz',manifest)
+ packed(out/'intake.json.gz',dict(complete_offers=len(selected),retained=sum(r['status']=='retained'for r in manifest),module_filter=False))
+ return manifest
+
+
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--verdict',type=Path,required=True);p.add_argument('--archive',type=Path,action='append',default=[]);p.add_argument('--source-run',type=Path,action='append',default=[]);p.add_argument('--out',type=Path,required=True);p.add_argument('--jobs',type=int,default=4);a=p.parse_args()
- intake(a.verdict,a.archive,a.source_run,a.out,a.jobs)
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--verdict',type=Path);p.add_argument('--offers',type=Path,action='append',default=[]);p.add_argument('--offer-image',type=Path);p.add_argument('--archive',type=Path,action='append',default=[]);p.add_argument('--source-run',type=Path,action='append',default=[]);p.add_argument('--out',type=Path,required=True);p.add_argument('--jobs',type=int,default=4);a=p.parse_args()
+ if a.offers:
+  if a.verdict or not a.offer_image:p.error('--offers requires --offer-image and no --verdict')
+  intake_offers(a.offers,a.offer_image,a.out)
+ else:
+  if not a.verdict:p.error('provide --verdict or --offers')
+  intake(a.verdict,a.archive,a.source_run,a.out,a.jobs)
 if __name__=='__main__':main()

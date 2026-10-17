@@ -1,0 +1,13 @@
+root,function,form,symbol_present,instructions,bytes
+update_curr_fair,update_curr_fair,jit,True,27,85
+update_curr_fair,__ebpfos_read_64_a16,jit,True,20,65
+update_curr_fair,__ebpfos_read_32_a4_volatile,jit,True,20,64
+update_curr_fair,__ebpfos_cpu_instance_72756e717565756573,native,True,10,37
+update_curr_fair,__ebpfos_read_32_a4_volatile,native,False,0,0
+update_curr_fair,__ebpfos_read_64_a16,native,False,0,0
+update_curr_fair,update_curr,native,True,62,236
+update_curr_fair,update_curr_fair,native,True,7,36
+update_curr_fair,update_se,native,True,20,75
+update_curr_fair,update_deadline,native,True,27,94
+update_curr_fair,update_curr_dl_se,native,True,187,688
+update_curr_fair,__resched_curr,native,True,85,272

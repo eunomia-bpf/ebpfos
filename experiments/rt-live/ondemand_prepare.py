@@ -65,11 +65,15 @@ def main():
    source=a.units/(str(row['id'])+'.bc');assert hashlib.sha256(source.read_bytes()).hexdigest()==row['ir_sha256']
    # A stale or incompatible field in an unrelated original must not gate
    # this original. Filter existing owning rows only; infer no permissions.
-   stage='source-fields'
+   stage='source-fields';own_authority=authority.get(name,[])
+   if row.get('source_authority'):
+    table=Path(row['source_authority']);data=table.read_bytes()
+    own_authority=[r for r in csv.DictReader(io.StringIO(gzip.decompress(data).decode()if table.suffix=='.gz'else data.decode()),delimiter='\t')if r['function']==name]
+   source_btf=Path(row.get('source_btf',str(a.source_btf)))
    with(b/'original-fields.tsv').open('w')as f:
-    writer=csv.DictWriter(f,fieldnames=['function','btf_id','offset','size'],delimiter='\t',lineterminator='\n');writer.writeheader();writer.writerows(authority.get(name,[]))
-   run(d,stage,[a.tools/'field-relocate-allocated',a.source_btf,a.image,b/'original-fields.tsv',b/'source-fields.tsv',b/'source-types.csv','--percpu-symbols'])
-   stage='image-link';run(d,stage,[a.tools/'image-link-allocated',source,a.source_btf,a.image,b/'image.bc'])
+    writer=csv.DictWriter(f,fieldnames=['function','btf_id','offset','size'],delimiter='\t',lineterminator='\n');writer.writeheader();writer.writerows(own_authority)
+   run(d,stage,[a.tools/'field-relocate-allocated',source_btf,a.image,b/'original-fields.tsv',b/'source-fields.tsv',b/'source-types.csv','--percpu-symbols'])
+   stage='image-link';run(d,stage,[a.tools/'image-link-allocated',source,source_btf,a.image,b/'image.bc'])
    # Only this original is compiled in this unit. All other registered calls
    # use the normal checked native boundary, whose real entries can be linked
    # independently in a later wave. No function-specific adapters are made.
