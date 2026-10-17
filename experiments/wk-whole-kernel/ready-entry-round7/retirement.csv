@@ -1,0 +1,4 @@
+path,allocated_regular_bytes,reason
+.build/wk-ready-entry-round7-20261017T213730Z,282910720,pushed analysis/CSV; replay byte readback passed
+results/wk-ready-entry-round7-20261017T213730Z/artifacts,344064,pushed analysis/CSV; replay byte readback passed
+results/wk-ready-entry-round4-20261017T204249Z,48705536,older full scoped raw; pushed analysis/CSV and nine-table readback
