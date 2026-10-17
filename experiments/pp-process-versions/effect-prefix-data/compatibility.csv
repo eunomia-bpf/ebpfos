@@ -1,0 +1,8 @@
+obligation,checked_contract,evidence_scope
+representation,owner88/selected40/update-result8/effect-result16 unchanged;new separate ledger24;owned work layouts16/24,host layout and six C/C++ clients;actual EIO and2^40 receipts in KVM;Linux VMA/file layouts unchanged
+synchronization and lock order,"operation,result and prefix publication share disabled cancellation;caller serializes;helper takes no owner mutex",32 protected cancellations wait for gate release;32 deliberately split controls publish both results but only one prefix entry
+ownership and lifetimes,"surviving caller owns ledger,entries,arguments,code and object leases;operation cannot mutate ledger/slots",two receipt slots persist through three inverse refusals;fd balance and selector flags restored;reset/reuse only after readers and recovery finish
+callbacks and effects,"operation returns normally;failed return still completes an attempt;helper never interprets,retries or sums effects",32 protected AuvBC histories;32 deliberately unsafe prefix replays produce AuvBCC;source inverse sums only committed prefix;audit count unused
+in-flight calls,pending cancellation waits for protected operation;no bounded completion promise,actual blocked read syscall/fd;controller releases protected gate;no process-death or general compiled-frame recovery
+migration and rollback,inverse projects source progress from prefix;retains alias cursor and old view through EINVAL/ERANGE/EBADF,64 real graph scenarios;160 protected/192 control bytes;generated owned-record16-to24 migration;no external output erasure
+ordinary-call cost,cold native helper only;four policy executable sections exact,zero new timing samples;general stateful scheduler algorithms and compatibility inference remain open

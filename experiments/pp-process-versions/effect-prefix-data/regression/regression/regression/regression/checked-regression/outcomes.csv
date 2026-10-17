@@ -1,0 +1,3 @@
+arm,cancellation_cases,cancelled_threads,cleanup_owner_checks,contended_constructors,pending_constructor_refusals,coherent_final_constructors,consumer_bytes,total_split,total_remap,failed,new_timing_samples
+native,8,16,16,24,16,8,40,512,480,0,0
+compiled,8,16,16,24,16,8,40,512,480,0,0
