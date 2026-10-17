@@ -23,6 +23,12 @@ SCH-cpu-offset-joins,normal_restored,343
 SCH-cpu-offset-joins,failure_restored,343
 WK-EV364,linked,364
 WK-EV364,compiled_any_phase_observed,160
+WK-task-agent-cold-horizon,linked_exports,2
+WK-task-agent-cold-horizon,positive_compiled_calls,1920
+WK-task-agent-cold-horizon,graph_instances,12
+WK-task-agent-cold-horizon,graph_releases,12
+WK-task-agent-cold-horizon,controller_checks,282
+WK-task-agent-cold-horizon,native_control_hits,0
 WK-task-agent-component,linked_exports,2
 WK-task-agent-component,positive_compiled_calls,1920
 WK-task-agent-component,graph_instances,12
