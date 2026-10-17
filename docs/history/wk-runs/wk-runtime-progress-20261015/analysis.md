@@ -1,4 +1,16 @@
-# Current accepted RT2210 cohort
+# Current accepted RT2230 cohort
+
+[RT batch14](../../../../experiments/rt-live/image-intake-analysis.md) links **2,230/20,965** canonical functions across74 modules:268/827 scheduler,97/1,684 VFS core and142/1,012 BusyBox. [Named additions](linked2230-delta.csv) retain all prior2,210 bindings:20 additions,0 withdrawals,0 scheduler logic or trace-forwarder gains. The kernel-thread/workqueue arrivals remain outside the historical sampler,so their individual workload execution/cost stays unknown.
+
+The [independent readback](linked2230-counts.csv) verifies153,064 matching entry-byte observations,including148,604 nonzero direct targets. Normal and forced-failure arms activate/restore2,230 in19 journals each with0 runtime errors. Separate native has2 complete workload blocks;normal271 total/2 final native-equal blocks;failure264 total/0 final and an uncredited140-byte tail. WK makes0 new compiler/KVM calls for this receipt readback.
+
+Compiled-only counters reproduce16 observed names(4 scheduler/0 VFS/15 BusyBox),15 timed,with13,522 observer recursion misses. Keep those lower bounds and all raw distributions. Instrumented median deltas span0..821ns;upper `update_curr_fair` generation1 has209 compiled but only2 native samples. This is neither isolated binding cost nor a causal improvement from the earlier68,646.5ns sparse upper row;that larger historical tail remains below. All74 module totals match the actual named function/version rows and sum once to167,227 compiled timing samples;failure/native retain146,927/52,541 separately.
+
+The collector's two instruction parts retain all13,239 rows for exactly20 new roots. This reader independently checks every present named static extent's decoded instruction count and byte length,with no orphan instruction group,and preserves21 native caller edges. [Code partition](../../../../experiments/rt-live/image-intake-data/batch-14/code-partition.csv), [parts](../../../../experiments/rt-live/image-intake-data/batch-14/instructions-parts.csv). This is one-hop static coverage,not evidence every machine path or an unlimited native closure executed.
+
+Inputs are committed CSVs under `experiments/rt-live/image-intake-data/batch-14/`. Execution paths `results/rt-image-intake-20261017-01/batch-14/{native,compiled,failure}/` are historical after RT's pushed retirement;compact runtime/input/source/executable replays and actual canonical execution references remain. WK's compressed reader/receipt are `results/wk-open-image-20261017T055349Z/runtime2230-{reader.py,readback.json}.gz`. No canonical input copy. [Scope rows](scopes.csv) join named canonical cuts,not submitted module labels. Earlier cohorts retain their original scope.
+
+# Earlier accepted RT2210 cohort
 
 [RT batch13](../../../../experiments/rt-live/image-intake-analysis.md) links **2,210/20,965** canonical functions across74 modules:268/827 scheduler,97/1,684 VFS core and142/1,012 BusyBox. [All18 additions](linked2210-delta.csv) retain every prior2,192 binding:0 withdrawals and0 scheduler logic/trace-forwarder gains. The18 additions remain outside the historical execution sampler;their individual workload execution and cost are unknown.
 
