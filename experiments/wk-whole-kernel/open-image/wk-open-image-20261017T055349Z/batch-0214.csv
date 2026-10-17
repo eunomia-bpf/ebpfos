@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+13705,__detach_mounts,1,rejected,-22,ownership: # must be referenced or trusted,17,U
+13706,lookup_mountpoint,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",36,V
+13707,may_mount,1,rejected,-22,ownership: # must be referenced or trusted,20,U
+13708,path_umount,0,not_compiled,,"native-boundary: native inline get_current in path_umount: refused frame: non-scalar, computational or mult",,V
+13709,__x64_sys_umount,0,not_compiled,,native-boundary,,V
+13710,ksys_umount,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+13711,__x64_sys_oldumount,0,not_compiled,,native-boundary,,V
+13712,from_mnt_ns,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),5,V
+13713,get_sequential_mnt_ns,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',64,V
+13714,mnt_ns_from_dentry,1,admitted,0,,,
+13715,copy_tree,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,78,V
+13716,collect_paths,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',20,V
+13717,drop_collected_paths,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,15,V
+13718,dissolve_on_fput,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+13719,has_locked_children,1,rejected,-22,ownership: # must be referenced or trusted,9,U
+13720,count_mounts,1,admitted,0,,,
+13721,__x64_sys_open_tree,0,not_compiled,,"native-boundary: native inline get_current in __x64_sys_open_tree: refused frame: non-scalar, computational",,V
+13722,vfs_open_tree,0,not_compiled,,"native-boundary: native inline __arch_hweight32 in vfs_open_tree: refused frame: non-scalar, computational ",,V
+13723,open_new_namespace,0,not_compiled,,"native-boundary: native inline get_current in open_new_namespace: refused frame: non-scalar, computational ",,V
+13724,__do_loopback,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',26,V
+13725,lock_mount_exact,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+13726,lock_mnt_tree,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,24,U
+13727,__unlock_mount,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+13728,get_mountpoint,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+13729,finish_automount,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13730,do_add_mount,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+13731,graft_tree,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+13732,attach_recursive_mnt,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+13733,invent_group_ids,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,22,U
+13734,cleanup_group_ids,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,20,U
+13735,path_mount,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+13736,can_change_locked_flags,1,not_checked,-22,other: # type=scalar expected=fp,,V
+13737,set_mount_attributes,1,rejected,-13,other: pointer store: destination is not writable,20,V
+13738,mnt_warn_timestamp_expiry,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+13739,do_lock_mount,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+13740,do_change_type,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+13741,do_move_mount_old,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13742,do_new_mount,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13743,mount_too_revealing,1,rejected,-22,ownership: # must be referenced or trusted,58,U
+13744,do_move_mount,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+13745,may_use_mount,1,admitted,0,,,
+13746,can_move_mount_beneath,1,rejected,-22,ownership: # must be referenced or trusted,44,U
+13747,tree_contains_unbindable,1,admitted,0,,,
+13748,do_mount,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+13749,copy_mnt_ns,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,362,V
+13750,__x64_sys_mount,1,rejected,-13,other: # type=scalar expected=fp,19,V
+13751,__x64_sys_fsmount,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+13752,class_fd_prepare_destructor.14684,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,V
+13753,__x64_sys_move_mount,0,not_compiled,,"native-boundary: native inline get_current in __x64_sys_move_mount: refused frame: non-scalar, computationa",,V
+13754,vfs_move_mount,0,not_compiled,,"native-boundary: native inline get_current in vfs_move_mount: refused frame: non-scalar, computational or m",,V
+13755,is_path_reachable,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,64,V
+13756,path_pivot_root,1,rejected,-22,ownership: # must be referenced or trusted,29,U
+13757,attach_mnt,1,rejected,-13,other: pointer store: stored value is untrusted or expired,12,V
+13758,touch_mnt_namespace,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg4,17,V
+13759,__x64_sys_pivot_root,1,rejected,-13,other: # type=scalar expected=fp,18,V
+13760,__x64_sys_mount_setattr,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13761,wants_mount_setattr,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+13762,do_mount_setattr,0,not_compiled,,"native-boundary: native inline get_current in do_mount_setattr: refused frame: non-scalar, computational or",,V
+13763,__x64_sys_open_tree_attr,0,not_compiled,,"native-boundary: native inline get_current in __x64_sys_open_tree_attr: refused frame: non-scalar, computat",,V
+13764,show_path,1,rejected,-22,ownership: # must be referenced or trusted,22,U
+13765,__x64_sys_statmount,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+13766,copy_mnt_id_req,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+13767,grab_requested_mnt_ns,1,not_checked,-22,other: # type=scalar expected=fp,,V
+13768,grab_requested_root,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
