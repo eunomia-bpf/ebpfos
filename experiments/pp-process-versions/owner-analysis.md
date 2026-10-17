@@ -97,3 +97,10 @@ No PP kernel-submodule, verifier, JIT or budget change and no whole-image batch.
 Earlier [projection evidence](projection-analysis.md) retains the policy and
 object-transfer scope. RT's newer338-function result is separate; this run
 reuses the retained272-function PP cohort.
+
+After evidence commit `5d5372691` was pushed, all three owned build trees
+were removed with no live process references: 1,451,143,168 allocated regular-file
+bytes (1383.9 MiB), counted by unique inode rather than net filesystem
+reclamation. All 29 generated tables reproduce byte-for-byte after deletion.
+[Build retirement](owner-data/build-retirement.csv) retains the path counts;
+raw runs, borrowed inputs and foreign work remain.

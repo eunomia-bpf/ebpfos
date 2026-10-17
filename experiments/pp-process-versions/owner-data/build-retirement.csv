@@ -1,0 +1,4 @@
+path,regular_files,allocated_regular_file_bytes,logical_regular_file_bytes,evidence_commit,live_references,removed
+.build/pp-owner-host-20261016-01,1017,49074176,46450154,5d5372691c43da914d8196dbd28a071d468f2862,0,1
+.build/pp-owner-image-20261016-01,2323,913158144,935809240,5d5372691c43da914d8196dbd28a071d468f2862,0,1
+.build/pp-owner-kvm-20261016-01,2786,488910848,479820901,5d5372691c43da914d8196dbd28a071d468f2862,0,1
