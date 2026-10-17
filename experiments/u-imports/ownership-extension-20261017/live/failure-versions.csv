@@ -1,0 +1,15 @@
+module,function,first_object,second_object,first_fields,second_fields,first_btf_id,second_btf_id,distinct_objects
+kernel,register_die_notifier,/0.o,/0.o,/1.tsv,/1.tsv,11,11,0
+kernel,unregister_die_notifier,/2.o,/2.o,/3.tsv,/3.tsv,11,11,0
+kernel,unregister_restart_handler,/4.o,/4.o,/5.tsv,/5.tsv,11,11,0
+kernel,unregister_reboot_notifier,/6.o,/6.o,/7.tsv,/7.tsv,11,11,0
+kernel,register_restart_handler,/8.o,/8.o,/9.tsv,/9.tsv,11,11,0
+kernel,register_reboot_notifier,/10.o,/10.o,/11.tsv,/11.tsv,11,11,0
+mm,unregister_oom_notifier,/12.o,/12.o,/13.tsv,/13.tsv,11,11,0
+mm,register_oom_notifier,/14.o,/14.o,/15.tsv,/15.tsv,11,11,0
+mm,unregister_vmap_purge_notifier,/16.o,/16.o,/17.tsv,/17.tsv,11,11,0
+mm,register_vmap_purge_notifier,/18.o,/18.o,/19.tsv,/19.tsv,11,11,0
+drivers/acpi,acpi_reconfig_notifier_unregister,/20.o,/20.o,/21.tsv,/21.tsv,11,11,0
+drivers/acpi,acpi_reconfig_notifier_register,/22.o,/22.o,/23.tsv,/23.tsv,11,11,0
+drivers/acpi,unregister_acpi_notifier,/24.o,/24.o,/25.tsv,/25.tsv,11,11,0
+drivers/acpi,register_acpi_notifier,/26.o,/26.o,/27.tsv,/27.tsv,11,11,0

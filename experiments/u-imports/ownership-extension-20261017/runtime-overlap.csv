@@ -1,0 +1,15 @@
+function,in_frozen_ledger,newly_linked,BusyBox
+register_die_notifier,False,True,False
+unregister_die_notifier,False,True,False
+unregister_restart_handler,False,True,False
+unregister_reboot_notifier,False,True,False
+register_restart_handler,False,True,False
+register_reboot_notifier,False,True,False
+unregister_oom_notifier,False,True,False
+register_oom_notifier,False,True,False
+unregister_vmap_purge_notifier,False,True,False
+register_vmap_purge_notifier,False,True,False
+acpi_reconfig_notifier_unregister,False,True,False
+acpi_reconfig_notifier_register,False,True,False
+unregister_acpi_notifier,False,True,False
+register_acpi_notifier,False,True,False

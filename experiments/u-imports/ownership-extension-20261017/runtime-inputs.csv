@@ -1,0 +1,8 @@
+path,bytes,sha256
+/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,3445760,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+/workspaces/repository/.build/u-ownership-extension-20261017/runtime-tools/publication-current.so,2368568,4c8cf9584f0c66c6d8ccd23523e14c85eed700d06492e59a853f4b8d87a6513d
+/workspaces/repository/.build/u-ownership-extension-20261017/runtime-tools/component-driver-current,2615296,6b2a40159488b9a667ad98e745aa75e4a3988e30eb9b3c619e0fa5727d618b80
+/workspaces/repository/.build/u-ownership-extension-20261017/runtime-tools/field-tool-published,2866728,3cc72ab5d2e33133c8ac2db30e1757eed6e05fb25d453c1e4ef384e9ccfec5fd
+/workspaces/repository/.build/u-ownership-extension-20261017/live-run/runtime-build/controller,6941672,770477d065cd269fcdc3d8a6aa9fefff17245ac6f638af67d4ed10c77d110c66
+/workspaces/repository/.build/u-ownership-extension-20261017/live-run/runtime-build/function_entries.bpf.o,15160,ff4a8d959de4b6b5b37f3f8a6984f5e1acc94d925d7da4ee1dcb9c175443df95
