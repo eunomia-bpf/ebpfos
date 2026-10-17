@@ -1,0 +1,4 @@
+path,bytes,sha256,members,CRC_readback
+results/rt-image-intake-20261017-01/batch-27/inputs.zip,10979527,f12be6dc364111fc537e4f5d26e3329f83b1f8a1c856b9045f179e31a9fac8ec,777,passed
+results/rt-image-intake-20261017-01/batch-27/executables.zip,20107866,e5f578ae266c3c04086eb10cd1b6177c2360bb3eda6c7ce8dc43007042b6f863,46,passed
+results/rt-image-intake-20261017-01/batch-27/runtime-receipts.zip,151743,267618ef39a778b4f89c87d4a8fdbb3c890c8cf47e55b222326dfdbb25c7663e,33,passed

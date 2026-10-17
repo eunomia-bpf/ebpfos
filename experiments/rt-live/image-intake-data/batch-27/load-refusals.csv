@@ -1,0 +1,5 @@
+arm,function,copy,load_rc,log,checked_function,instruction,operation,call_target,diagnostic,processed,instruction_limit
+compiled,shmem_match,first,-22,/workspaces/repository/results/rt-image-intake-20261017-01/batch-27/kvm/compiled/shmem_match-first.verifier.gz,,4,call pc+2,pc+2,Caller passes invalid args into func#1 ('shmem_match'),3,1000000
+compiled,shmem_match,second,-22,/workspaces/repository/results/rt-image-intake-20261017-01/batch-27/kvm/compiled/shmem_match-second.verifier.gz,,4,call pc+2,pc+2,Caller passes invalid args into func#1 ('shmem_match'),3,1000000
+failure,shmem_match,first,-22,/workspaces/repository/results/rt-image-intake-20261017-01/batch-27/kvm/failure/shmem_match-first.verifier.gz,,4,call pc+2,pc+2,Caller passes invalid args into func#1 ('shmem_match'),3,1000000
+failure,shmem_match,second,-22,/workspaces/repository/results/rt-image-intake-20261017-01/batch-27/kvm/failure/shmem_match-second.verifier.gz,,4,call pc+2,pc+2,Caller passes invalid args into func#1 ('shmem_match'),3,1000000

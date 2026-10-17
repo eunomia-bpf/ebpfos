@@ -1,0 +1,13 @@
+function,module,normal_compiled_calls,per_call_cost,differential
+lru_add_drain_all,mm,0,not measured,not measured
+lru_add_drain_per_cpu,mm,0,not measured,not measured
+lru_cache_disable,mm,0,not measured,not measured
+mapping_evict_folio,mm,0,not measured,not measured
+page_offline_begin,mm,0,not measured,not measured
+page_offline_end,mm,0,not measured,not measured
+shmem_mapping,mm,0,not measured,not measured
+vma_is_anon_shmem,mm,0,not measured,not measured
+vma_is_shmem,mm,0,not measured,not measured
+vma_is_stack_for_current,mm,0,not measured,not measured
+vmstat_cpu_down_prep,mm,3,not measured,not measured
+zone_reclaimable_pages,mm,0,not measured,not measured

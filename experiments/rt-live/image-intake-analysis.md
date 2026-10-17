@@ -1692,3 +1692,105 @@ Cleanup before this step: pushed `fe16bce91` removed39,245 completed files/
 238,624,768 allocated bytes; this step's duplicates retire after publication.
 
 After `50ffde116` was pushed, [retirement](image-intake-data/batch-26/retirement.csv) removed 39,300 completed files/240,857,088 allocated bytes across 11 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,200 canonical cohort-plus-one-repair object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,both execution-image pairs,source/executable/refusal/rollback archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-26/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
+
+### Batch27: link the next memory-management arrivals without a module wait
+
+**2,411 entries linked together (+12); outside project `kernel/ebpfos`
+2,366, L1 45; kernel/sched272 and canonical BusyBox146/1,012.**
+All2,399 previous residents retain. This is a bounded16-source arrival cut,
+frozen through WK batch180, not a whole-image compiler/admission batch or a
+compiler-rule gain. The upper bound was32;only16 fresh offers remained after
+prior actual attempts. They come from batches175–180. Thirteen prepare for
+independent replacement-entry checks in both copies and both switched arms.
+[Scopes](image-intake-data/batch-27/coverage-scopes.csv),
+[functions](image-intake-data/batch-27/functions.csv),
+[modules](image-intake-data/batch-27/modules.csv),
+[preparation](image-intake-data/batch-27/preparation.csv).
+
+The three host refusals are the complete common entry-ABI class in this cut:
+`__bpf_trace_mm_vmscan_lru_isolate` and
+`__bpf_trace_mm_vmscan_lru_shrink_active` require eight native arguments;
+`__bpf_trace_mm_vmscan_lru_shrink_inactive` requires seven. Their actual
+register-ABI lowering refusals remain, with nested diagnostics;none is replaced
+by a guessed argument adapter. These are not executed differential failures.
+Normal/forced load failures are1/1,
+cold failures0/0;all passing
+arrivals join through the existing generic on-demand binding framework.
+[Barriers and owners](image-intake-data/batch-27/blocked-classes.csv),
+[all runtime outcomes](image-intake-data/batch-27/candidates.csv),
+[actual load stops](image-intake-data/batch-27/load-refusals.csv).
+`shmem_match` refuses in all four replacement load copies,rc−22 after three
+processed instructions:its global caller has an UNKNOWN reference type with no
+determined size. The existing argument check is retained;the function stays
+native. This is not an executed differential failure.
+
+Separate native,normal switched and injected-failure four-vCPU/2GiB KVM guests
+return controller0/errors0. Both switched arms restore2,411 through
+20 quiescent journals each;169,832 entry-byte checks match.
+Normal337 and forced336
+complete BusyBox bodies match native's2 oracle
+blocks. Normal has2 complete full-cohort
+blocks;the forced305-byte partial tail is
+excluded. The shared scheduler workload and source are unchanged,including384
+checked yields per complete block. Layout and shared state stay in place;
+binding rollback does not undo previously completed effects.
+[Arms](image-intake-data/batch-27/arms.csv),
+[workload](image-intake-data/batch-27/workload.csv),
+[checked yields](image-intake-data/batch-27/workload-yields.csv),
+[journals](image-intake-data/batch-27/journals-parts.csv),
+[entry bytes](image-intake-data/batch-27/entry-byte-parts.csv).
+
+The Batch26 cold workload-owner drain is retained. All three actual lifecycle
+receipts require `ECHILD` before binding restoration and executable release;
+forced cancellation reaps1
+adopted descendants. This reruns the deployed ownership fix,not the earlier16
+standalone control cases. It establishes no arbitrary sleeping selected-frame,
+kernel-worker or IRQ closure.
+[Process retirement](image-intake-data/batch-27/workload-retirement.csv).
+
+Positive real-entry counts for newly linked bodies in the normal BusyBox window:
+**vmstat_cpu_down_prep: 3**. Other selected arrival counters are observed zeros;
+2,399 prior residents are unsampled. All61 actual observer
+attachments pass. The observer is removable entry-only instrumentation.
+**Zero new timings or eligible observed scalar comparisons:** individual
+source/effect differentials and per-call median/tail remain unknown for all
+2,411 functions. Workload equality and checked syscalls are narrower evidence.
+No near-native cost or algorithmic benefit follows from these counts.
+[Arrival execution](image-intake-data/batch-27/observed-arrivals.csv),
+[raw counter extracts](image-intake-data/batch-27/sampled-entry-counts.csv),
+[attachments](image-intake-data/batch-27/sampled-attachments.csv),
+[differential scope](image-intake-data/batch-27/sampled-differentials.csv).
+
+Static dumps retain12 newly linked roots,9,134 instruction
+rows,157 machine-body records and4 aligned native caller
+edges. No hot instruction is changed or removed. All7,197 prior canonical
+object/authority/final-IR references retain hashes. The frozen named historical
+union moves2411→2415 (+4);it is distinct
+from this jointly resident cohort and overlapping lane receipts are not counted
+as newly unique names again.
+[Code](image-intake-data/batch-27/code-counts.csv),
+[instructions](image-intake-data/batch-27/instructions.csv),
+[caller edges](image-intake-data/batch-27/native-callers.csv).
+
+PoCs5/6 remain **not accepted** before the21:26UTC deadline in
+[the route review](poc-route-review.csv). Source-supplied inverse/lifetime
+contracts,queued kernel effects,arbitrary sleeping selected frames,two genuinely
+stateful scheduler algorithms and compositional worker/IRQ compatibility remain
+open. Further hint-policy variants stay stopped. This step adds no per-process,
+agent-evolution or migration acceptance. Inspection found a separate concrete
+intake availability bug:historical source-missing rows could permanently
+suppress later available offers. Its repair and recovered offers have their own
+follow-up execution result;they receive no admission/link credit in this step.
+
+Raw:`results/rt-image-intake-20261017-01/batch-27/` and
+`open-next31-prepare/` under that parent. All three guests use retained
+runtime358,not later P context-contract images. Existing L1 extensions and
+inherited2,048-subprogram/1,000,000-instruction limits are unchanged. Eighteen
+exact published U prep tools and38 unchanged base references retain actual
+identities;source/authority,recipes,final objects,controllers and all guest
+outputs are archived/CRC-read. No kernel,verifier,JIT,KOperation,budget,
+program-flag or ordinary call-path change. Each committed CSV is at most1MB.
+[Images](image-intake-data/batch-27/images.csv),
+[replay archives](image-intake-data/batch-27/input-archives.csv).
+Cleanup before this step:pushed `20e7e629e` removed39,300 completed files/
+240,857,088 allocated bytes. This step's duplicates retire after publication.

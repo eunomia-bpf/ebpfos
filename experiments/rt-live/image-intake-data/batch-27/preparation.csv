@@ -1,0 +1,17 @@
+function,module,status,stage,reason,diagnostic
+__bpf_trace_mm_vmscan_lru_shrink_active,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__bpf_trace_mm_vmscan_lru_shrink_active"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""__bpf_trace_mm_vmscan_lru_shrink_active"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""__bpf_trace_mm_vmscan_lru_shrink_active"", ""native_arguments"": 8, ""status"": ""native_register_limit""}], ""source"": ""closure-selection""}"
+__bpf_trace_mm_vmscan_lru_isolate,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__bpf_trace_mm_vmscan_lru_isolate"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""__bpf_trace_mm_vmscan_lru_isolate"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""__bpf_trace_mm_vmscan_lru_isolate"", ""native_arguments"": 8, ""status"": ""native_register_limit""}], ""source"": ""closure-selection""}"
+__bpf_trace_mm_vmscan_lru_shrink_inactive,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__bpf_trace_mm_vmscan_lru_shrink_inactive"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""__bpf_trace_mm_vmscan_lru_shrink_inactive"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""__bpf_trace_mm_vmscan_lru_shrink_inactive"", ""native_arguments"": 7, ""status"": ""native_register_limit""}], ""source"": ""closure-selection""}"
+lru_add_drain_all,mm,emitted,,,{}
+lru_add_drain_per_cpu,mm,emitted,,,{}
+lru_cache_disable,mm,emitted,,,{}
+page_offline_begin,mm,emitted,,,{}
+mapping_evict_folio,mm,emitted,,,{}
+page_offline_end,mm,emitted,,,{}
+shmem_mapping,mm,emitted,,,{}
+shmem_match,mm,emitted,,,{}
+vma_is_anon_shmem,mm,emitted,,,{}
+vma_is_shmem,mm,emitted,,,{}
+vma_is_stack_for_current,mm,emitted,,,{}
+vmstat_cpu_down_prep,mm,emitted,,,{}
+zone_reclaimable_pages,mm,emitted,,,{}
