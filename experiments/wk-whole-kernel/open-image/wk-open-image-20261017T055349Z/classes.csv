@@ -1,13 +1,13 @@
 cause,functions,owner
-native-boundary,1659,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1487,P
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1288,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1144,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,778,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,759,V
+native-boundary,1667,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1491,P
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1290,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1147,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,787,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,767,V
 ownership: # must be referenced or trusted,721,U
 pointer_provenance: # invalid mem access 'scalar',352,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),247,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),250,V
 other: pointer store: destination is not writable,183,V
 codegen: unsupported argument ABI,153,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",144,V
@@ -57,9 +57,9 @@ offset_bounds: math between trusted_ptr_ pointer and register with unbounded min
 "other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",13,V
 other: math between trusted_ptr_ pointer and # is not allowed,13,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,13,V
+return_abi: At subprogram exit the register # is not a scalar value (map_value),13,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),13,V
 "pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",12,V
-return_abi: At subprogram exit the register # is not a scalar value (map_value),12,V
 other: arg1 expected pointer to func,11,V
 btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,10,V
 "native-boundary: {""native_scalar_results"":#}
@@ -85,6 +85,7 @@ other: kernel function kvfree args## pointer type UNKNOWN  is not supported,5,V
 return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),5,V
 verifier_limit: BPF program is too large. Processed # insn,5,U
 codegen: unsupported LLVM opcode,4,U
+"native-boundary: {""native_entries"":#,""stock_helper_reads"":#,""native_deferred_initializers"":#}",4,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,4,V
 other: # cannot write into rdonly_mem,4,V
 "other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",4,V
@@ -100,7 +101,6 @@ codegen: unsupported dynamic stack allocation,3,U
 lock_state: kernel function _raw_spin_unlock args## expected pointer to STRUCT raw_spinlock but # has ,3,U
 "native-boundary: {""native_constant_formals"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forw",3,V
-"native-boundary: {""native_entries"":#,""stock_helper_reads"":#,""native_deferred_initializers"":#}",3,V
 offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,3,V
 other: # pointer |= pointer prohibited,3,V
 "other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",3,V

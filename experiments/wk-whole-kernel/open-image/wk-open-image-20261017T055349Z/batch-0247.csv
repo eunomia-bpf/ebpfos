@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+15824,perf_trace_msr_trace_class,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15825,__traceiter_write_msr,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,35,V
+15826,__probestub_write_msr,1,admitted,0,,,
+15827,__traceiter_read_msr,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,35,V
+15828,__probestub_read_msr,1,admitted,0,,,
+15829,__traceiter_rdpmc,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,35,V
+15830,__probestub_rdpmc,1,admitted,0,,,
+15831,__bpf_trace_msr_trace_class,1,admitted,0,,,
+15832,msrs_free,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+15833,msrs_alloc,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+15834,do_trace_write_msr,1,admitted,0,,,
+15835,__do_trace_write_msr,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,56,V
+15836,do_trace_read_msr,1,admitted,0,,,
+15837,__do_trace_read_msr,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,56,V
+15838,do_trace_rdpmc,0,not_compiled,,"native-boundary: {""native_entries"":#,""stock_helper_reads"":#,""native_deferred_initializers"":#}",,V
+15839,__do_trace_rdpmc,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,56,V
+15840,msr_set_bit,1,admitted,0,,,
+15841,msr_clear_bit,1,admitted,0,,,
+15842,memset_io,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15843,memcpy_toio,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+15844,memcpy_fromio,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+15845,trace_raw_output_pcie_ltssm_state_transition,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+15846,trace_raw_output_pcie_link_event,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+15847,trace_raw_output_pci_hp_event,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+15848,trace_event_raw_event_pcie_ltssm_state_transition,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15849,perf_trace_pcie_ltssm_state_transition,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15850,trace_event_raw_event_pcie_link_event,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15851,perf_trace_pcie_link_event,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15852,trace_event_raw_event_pci_hp_event,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15853,perf_trace_pci_hp_event,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15854,__traceiter_pcie_ltssm_state_transition,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,37,V
+15855,__probestub_pcie_ltssm_state_transition,1,admitted,0,,,
+15856,__traceiter_pcie_link_event,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,43,V
+15857,__probestub_pcie_link_event,1,admitted,0,,,
+15858,__traceiter_pci_hp_event,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,37,V
+15859,__probestub_pci_hp_event,1,admitted,0,,,
+15860,__bpf_trace_pcie_ltssm_state_transition,1,admitted,0,,,
+15861,__bpf_trace_pcie_link_event,1,admitted,0,,,
+15862,__bpf_trace_pci_hp_event,1,admitted,0,,,
+15863,dummycon_startup,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (map_value),4,V
+15864,dummycon_init,0,not_compiled,,native-boundary,,V
+15865,dummycon_deinit,1,admitted,0,,,
+15866,dummycon_clear,1,admitted,0,,,
+15867,dummycon_putc,1,admitted,0,,,
+15868,dummycon_putcs,1,admitted,0,,,
+15869,dummycon_cursor,1,admitted,0,,,
+15870,dummycon_scroll,1,admitted,0,,,
+15871,dummycon_switch,1,admitted,0,,,
+15872,dummycon_blank,1,admitted,0,,,
+15873,no_scroll,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+15874,vgacon_startup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+15875,vgacon_init,0,not_compiled,,native-boundary,,V
+15876,vgacon_deinit,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+15877,vgacon_clear,1,admitted,0,,,
+15878,vgacon_putcs,1,admitted,0,,,
+15879,vgacon_cursor,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+15880,vgacon_scroll,0,not_compiled,,native-boundary,,V
+15881,vgacon_switch,0,not_compiled,,native-boundary,,V
+15882,vgacon_blank,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+15883,vgacon_font_set,0,not_compiled,,native-boundary,,V
+15884,vgacon_font_get,0,not_compiled,,native-boundary,,V
+15885,vgacon_resize,0,not_compiled,,native-boundary,,V
+15886,vgacon_set_palette,0,not_compiled,,native-boundary,,V
+15887,vgacon_scrolldelta,1,admitted,0,,,
