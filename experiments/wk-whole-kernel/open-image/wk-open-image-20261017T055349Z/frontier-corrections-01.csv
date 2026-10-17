@@ -1289,3 +1289,21 @@ __initstub__kmod_libftrace__723_5248_ftrace_mod_cmd_init1,6907,native-boundary,n
 ftrace_mod_callback,6909,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,cache_mod;match_records
 __initstub__kmod_libftrace__709_4397_ftrace_check_for_weak_functions4,6910,native-boundary,native-boundary: outside original function lacks a checked native binding,ftrace_check_for_weak_functions
 ftrace_text_reserved,6918,native-boundary,native-boundary: outside original function lacks a checked native binding,ftrace_location_range
+ftrace_update_record,6925,native-boundary,native-boundary: outside original function lacks a checked native binding,ftrace_check_record
+ftrace_test_record,6926,native-boundary,native-boundary: outside original function lacks a checked native binding,ftrace_check_record
+t_mod_start,6945,native-boundary,native-boundary: outside original function lacks a checked native binding,t_probe_next
+allocate_ftrace_func_mapper,6947,native-boundary,native-boundary: outside original function lacks a checked native binding,alloc_ftrace_hash
+ftrace_func_mapper_add_ip,6949,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__add_hash_entry
+register_ftrace_function_probe,6952,"native-boundary: native inline get_current in register_ftrace_function_probe: refused frame: non-scalar, co",native-boundary: outside original function lacks a checked native binding,alloc_and_copy_ftrace_hash;ftrace_hash_move_and_update_ops;function_trace_probe_call;match_records;release_probe
+clear_ftrace_function_probes,6956,native-boundary,native-boundary: outside original function lacks a checked native binding,unregister_ftrace_function_probe_func
+ftrace_filter_write,6958,native-boundary,native-boundary: outside original function lacks a checked native binding,ftrace_regex_write
+ftrace_notrace_write,6961,native-boundary,native-boundary: outside original function lacks a checked native binding,ftrace_regex_write
+update_ftrace_direct_add,6962,"native-boundary: native inline get_current in update_ftrace_direct_add: refused frame: non-scalar, computat",native-boundary: outside original function lacks a checked native binding,call_direct_funcs;call_rcu_tasks_generic;ftrace_update_ops;hash_add;register_ftrace_direct_cb
+hash_add,6963,"native-boundary: native inline fls in hash_add: refused frame: non-scalar, computational or multi-block bou",native-boundary: outside original function lacks a checked native binding,add_ftrace_hash_entry_direct;alloc_and_copy_ftrace_hash
+update_ftrace_direct_del,6964,"native-boundary: native inline get_current in update_ftrace_direct_del: refused frame: non-scalar, computat",native-boundary: outside original function lacks a checked native binding,call_rcu_tasks_generic;ftrace_update_ops;hash_sub;register_ftrace_direct_cb
+hash_sub,6965,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,alloc_and_copy_ftrace_hash
+ftrace_set_early_filter,6967,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ftrace_set_regex
+ftrace_regex_release,6969,"native-boundary: native inline get_current in ftrace_regex_release: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,ftrace_hash_move_and_update_ops;ftrace_process_regex
+ftrace_create_filter_files,6970,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,trace_create_file
+ftrace_notrace_open,6971,native-boundary,native-boundary: outside original function lacks a checked native binding,ftrace_regex_open
+ftrace_filter_open,6972,native-boundary,native-boundary: outside original function lacks a checked native binding,ftrace_regex_open

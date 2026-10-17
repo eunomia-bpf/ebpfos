@@ -29,10 +29,13 @@ register_syscore,6,P
 update_curr_dl,6,P
 __flush_tlb_all,5,P
 __futex_unqueue,5,P
+alloc_and_copy_ftrace_hash,5,P
 avg_vruntime,5,P
+call_rcu_tasks_generic,5,P
 cpupri_set,5,P
 flush_tlb_one_user,5,P
 ftrace_call_replace,5,P
+ftrace_set_regex,5,P
 kill_pid_info_type,5,P
 lookup_address_in_pgd_attr,5,P
 memunmap,5,P
@@ -47,6 +50,8 @@ __e820__range_add,4,P
 __intel_pmu_enable_all,4,P
 __text_poke,4,P
 __ww_mutex_check_waiters,4,P
+add_ftrace_hash_entry_direct,4,P
+alloc_ftrace_hash,4,P
 apic_update_irq_cfg,4,P
 cap_task_fix_setuid,4,P
 clockevents_config,4,P
@@ -55,7 +60,6 @@ desc_update_last_finalized,4,P
 device_initialize,4,P
 devres_remove,4,P
 do_trap,4,P
-ftrace_set_regex,4,P
 futex_private_hash_get,4,P
 intel_pmu_disable_bts,4,P
 nbcon_kthreads_wake,4,P
@@ -67,6 +71,7 @@ task_work_match,4,P
 umwait_update_control_msr,4,P
 unlock_device_hotplug,4,P
 walk_res_desc,4,P
+__add_hash_entry,3,P
 __copy_xstate_to_uabi_buf,3,P
 __die_body,3,P
 __die_header,3,P
@@ -81,13 +86,10 @@ __wq_cpumask_show,3,P
 __x86_pmu_enable_event,3,P
 _e820__mapped_any,3,P
 acpi_table_print_madt_entry,3,P
-add_ftrace_hash_entry_direct,3,P
-alloc_ftrace_hash,3,P
 apic_smt_update,3,P
 apic_soft_disable,3,P
 arch_stack_walk,3,P
 assign_vector_locked,3,P
-call_rcu_tasks_generic,3,P
 clear_irq_vector,3,P
 clockevents_handle_noop,3,P
 copy_uabi_to_xstate,3,P
@@ -102,7 +104,9 @@ find_lowest_rq,3,P
 fixup_vdso_exception,3,P
 flag_nproc_exceeded,3,P
 fpu_sync_fpstate,3,P
+ftrace_check_record,3,P
 ftrace_set_hash,3,P
+ftrace_update_ops,3,P
 futex_private_hash_put,3,P
 futex_unqueue,3,P
 get_branch_type,3,P
@@ -129,6 +133,7 @@ rcu_barrier,3,P
 rcu_barrier_entrain,3,P
 rcu_gpnum_ovf,3,P
 rcu_segcblist_entrain,3,P
+register_ftrace_direct_cb,3,P
 remove_waiter,3,P
 requeue_task_rt,3,P
 ring_buffer_record_off,3,P
@@ -152,7 +157,6 @@ x86_event_sysfs_show,3,P
 x86_match_cpu,3,P
 x86_perf_event_update,3,P
 xstate_calculate_size,3,P
-__add_hash_entry,2,P
 __bad_area_nosemaphore,2,P
 __bitmap_andnot,2,P
 __bitmap_weight,2,P
@@ -203,7 +207,6 @@ __ww_mutex_wound,2,P
 __xstate_dump_leaves,2,P
 _set_pages_array,2,P
 alarmtimer_enqueue,2,P
-alloc_and_copy_ftrace_hash,2,P
 amd_fill_cpuid4_info,2,P
 amd_pmu_check_overflow,2,P
 arch_exit_to_user_mode_prepare.842,2,P
@@ -217,6 +220,7 @@ cache_mod,2,P
 cache_rendezvous_handler,2,P
 calc_global_load,2,P
 calc_wheel_index,2,P
+call_direct_funcs,2,P
 cea_map_percpu_pages,2,P
 change_pid,2,P
 check_kill_permission,2,P
@@ -272,9 +276,12 @@ find_lock_later_rq,2,P
 find_user,2,P
 fpstate_reset,2,P
 freq_invariance_enable,2,P
+ftrace_hash_move_and_update_ops,2,P
 ftrace_location_range,2,P
 ftrace_modify_code_direct,2,P
 ftrace_ops_assist_func,2,P
+ftrace_regex_open,2,P
+ftrace_regex_write,2,P
 function_graph_enter_regs,2,P
 futex2_setup_timeout,2,P
 futex_hash,2,P
@@ -314,6 +321,7 @@ kthread_cancel_delayed_work_timer,2,P
 kthread_create_worker_on_node,2,P
 kthread_flush_work_fn,2,P
 lock_device_hotplug,2,P
+match_records,2,P
 math_error,2,P
 matrix_alloc_area,2,P
 mayday_cursor_func,2,P
@@ -570,7 +578,6 @@ cache_ap_offline,1,P
 cache_ap_online,1,P
 cache_ap_register,1,P
 calc_global_load_tick,1,P
-call_direct_funcs,1,P
 call_rcu_hurry,1,P
 call_rcu_tasks_generic_timer,1,P
 call_usermodehelper_exec_async,1,P
@@ -737,12 +744,12 @@ free_kthread_struct,1,P
 free_resource,1,P
 free_vm_stack_cache,1,P
 ftrace_check_for_weak_functions,1,P
-ftrace_check_record,1,P
 ftrace_hash_move_and_update_subops,1,P
 ftrace_hash_rec_update_modify,1,P
 ftrace_pid_func,1,P
+ftrace_process_regex,1,P
 ftrace_run_modify_code,1,P
-ftrace_update_ops,1,P
+function_trace_probe_call,1,P
 futex_do_wait,1,P
 futex_init,1,P
 futex_lock_pi,1,P
@@ -778,6 +785,8 @@ handle_fasteoi_irq,1,P
 handle_invalid_op,1,P
 handle_xfd_event,1,P
 has_ns_capability_noaudit,1,P
+hash_add,1,P
+hash_sub,1,P
 housekeeping_affine,1,P
 housekeeping_setup,1,P
 hpet_clkevt_legacy_resume,1,P
@@ -898,7 +907,6 @@ log_buf_len_update,1,P
 lookup_or_create_module_kobject,1,P
 mask_and_ack_8259A,1,P
 match_id,1,P
-match_records,1,P
 maybe_kfree_parameter,1,P
 memblock_alloc_try_nid,1,P
 memblock_is_region_memory,1,P
@@ -1026,8 +1034,8 @@ reboot_ksysfs_init,1,P
 rebuild_hashes,1,P
 receive_fd,1,P
 register_ftrace_command,1,P
-register_ftrace_direct_cb,1,P
 register_pidns_sysctls,1,P
+release_probe,1,P
 reload_ucode_amd,1,P
 restore_ioapic_entries,1,P
 resume_user_mode_work,1,P
@@ -1118,6 +1126,7 @@ sys_info_parse_param,1,P
 sys_off_notify,1,P
 syscall_get_nr,1,P
 syscall_user_dispatch,1,P
+t_probe_next,1,P
 takeover_tasklets,1,P
 task_clear_jobctl_trapping,1,P
 task_contending,1,P
@@ -1141,6 +1150,7 @@ timekeeping_suspend,1,P
 timerqueue_add,1,P
 tnt_get_event_constraints,1,P
 topology_get_logical_id,1,P
+trace_create_file,1,P
 trace_initcall_finish_cb,1,P
 trace_initcall_level_cb,1,P
 trace_initcall_start_cb,1,P
@@ -1157,6 +1167,7 @@ umwait_cpu_offline,1,P
 umwait_cpu_online,1,P
 umwait_init,1,P
 unknown_nmi_error,1,P
+unregister_ftrace_function_probe_func,1,P
 unsynchronized_tsc,1,P
 update_mp_table,1,P
 update_protect_slice,1,P
