@@ -17,6 +17,7 @@ avg_vruntime,5,P
 cpupri_set,5,P
 flush_tlb_one_user,5,P
 ftrace_call_replace,5,P
+get_option,5,P
 lookup_address_in_pgd_attr,5,P
 memunmap,5,P
 smp_call_function_single,5,P
@@ -27,7 +28,6 @@ __intel_pmu_enable_all,4,P
 __text_poke,4,P
 apic_update_irq_cfg,4,P
 do_trap,4,P
-get_option,4,P
 intel_pmu_disable_bts,4,P
 kstrtobool,4,P
 perf_aux_output_begin,4,P
@@ -198,6 +198,7 @@ tasklet_action_common,2,P
 tick_nohz_user_enter_prepare.841,2,P
 topology_register_apic,2,P
 tsc_enable_sched_clock,2,P
+uid_hash_find,2,P
 update_spec_ctrl_cond,2,P
 user_single_step_report,2,P
 wait_for_common_io,2,P
@@ -308,6 +309,7 @@ calc_global_load_tick,1,P
 cap_capset,1,P
 cap_ptrace_traceme,1,P
 cap_validate_magic,1,P
+check_kill_permission,1,P
 check_system_tsc_reliable,1,P
 check_xstate_against_struct,1,P
 check_xtile_data_against_struct,1,P
@@ -452,6 +454,7 @@ init_sched_dl_class,1,P
 init_sched_fair_class,1,P
 init_sched_rt_class,1,P
 init_sigframe_size,1,P
+init_signal_sysctls,1,P
 init_stat,1,P
 init_tsc_clocksource,1,P
 init_unlink,1,P
@@ -496,6 +499,7 @@ irq_matrix_reserve_managed,1,P
 irqentry_nmi_enter,1,P
 irqentry_nmi_exit,1,P
 is_errata93,1,P
+kill_pid_info_type,1,P
 knc_pmu_disable_all,1,P
 knc_pmu_enable_all,1,P
 ksysfs_init,1,P
@@ -585,6 +589,7 @@ ptrace_report_syscall_entry,1,P
 ptrace_report_syscall_exit,1,P
 ptrace_triggered,1,P
 read_cr0,1,P
+recalc_sigpending_tsk,1,P
 reload_ucode_amd,1,P
 restore_ioapic_entries,1,P
 ring_buffer_record_off,1,P
@@ -620,6 +625,7 @@ setup_new_dl_entity,1,P
 setup_pebs_time,1,P
 should_flush_tlb,1,P
 sighand_ctor,1,P
+siginfo_layout,1,P
 simple_strtoull,1,P
 smp_scan_config,1,P
 smp_text_poke_int3_handler,1,P
@@ -644,6 +650,7 @@ sysfs_emit_at,1,P
 takeover_tasklets,1,P
 task_clear_jobctl_trapping,1,P
 task_contending,1,P
+task_set_jobctl_pending,1,P
 task_work_cancel_match,1,P
 task_work_match,1,P
 tasklet_action,1,P
@@ -664,6 +671,7 @@ trace_reschedule_exit,1,P
 trace_syscall_enter,1,P
 trace_syscall_exit,1,P
 tsc_sync_check_timer_fn,1,P
+uid_cache_init,1,P
 umwait_cpu_offline,1,P
 umwait_cpu_online,1,P
 umwait_init,1,P

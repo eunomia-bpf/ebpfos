@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+3147,__initstub__kmod_user__350_261_uid_cache_init4,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3148,uid_cache_init,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",14,14,V
+3149,find_user,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3150,uid_hash_find,1,rejected,-13,memory_bounds: access beyond BTF type bounds,39,39,V
+3151,alloc_uid,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3152,trace_raw_output_signal_generate,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3153,trace_raw_output_signal_deliver,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3154,trace_event_raw_event_signal_generate,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+3155,perf_trace_signal_generate,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+3156,trace_event_raw_event_signal_deliver,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,9,V
+3157,perf_trace_signal_deliver,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,9,V
+3158,__traceiter_signal_generate,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,66,66,V
+3159,__probestub_signal_generate,1,admitted,0,,,,
+3160,__traceiter_signal_deliver,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,37,37,V
+3161,__probestub_signal_deliver,1,admitted,0,,,,
+3162,setup_print_fatal_signals,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3163,__bpf_trace_signal_generate,1,admitted,0,,,,
+3164,__bpf_trace_signal_deliver,1,admitted,0,,,,
+3165,sigprocmask,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,8,V
+3166,__set_current_blocked,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,3,V
+3167,__set_task_blocked,1,admitted,0,,,,
+3168,retarget_shared_pending,1,not_checked,-22,other: # type=scalar expected=fp,,5,V
+3169,recalc_sigpending,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3170,recalc_sigpending_tsk,1,admitted,0,,,,
+3171,signal_wake_up_state,1,admitted,0,,,,
+3172,send_sig_mceerr,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,10,V
+3173,do_send_sig_info,1,rejected,-22,ownership: # must be referenced or trusted,42,42,U
+3174,lock_task_sighand,1,rejected,-13,other: # type=scalar expected=fp,22,22,V
+3175,send_signal_locked,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3176,siginfo_layout,1,admitted,0,,,,
+3177,__send_signal_locked,1,rejected,-22,ownership: # must be referenced or trusted,806,806,U
+3178,flush_sigqueue_mask,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,4,V
+3179,task_clear_jobctl_pending,1,rejected,-22,other: math between trusted_ptr_ pointer and # is not allowed,38,38,V
+3180,ptrace_trap_notify,1,admitted,0,,,,
+3181,print_dropped_signal,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3182,__do_trace_signal_generate,0,not_compiled,,native-reconcile: unresolved compiler packet ABI at native boundary,,,V
+3183,task_set_jobctl_pending,1,admitted,0,,,,
+3184,__sigqueue_free,1,rejected,-22,ownership: # must be referenced or trusted,14,14,U
+3185,send_sig_info,1,admitted,0,,,,
+3186,send_sig,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,22,22,V
+3187,kill_pid_usb_asyncio,1,not_checked,-22,btf_prototype: Arg## type UNION in <function>() is not supported yet.,,13,V
+3188,kill_pid,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3189,kill_pid_info_type,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,14,V
+3190,group_send_sig_info,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3191,check_kill_permission,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,6,V
+3192,kill_pgrp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+3193,__kill_pgrp_info,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,11,V
+3194,kernel_sigaction,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,5,V
+3195,force_sig,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,21,21,V
+3196,force_sig_info_to_task,1,rejected,-22,ownership: # must be referenced or trusted,24,24,U
+3197,flush_signals,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+3198,flush_sigqueue,1,rejected,-13,other: pointer store: destination is not writable,18,18,V
+3199,dequeue_signal,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,32,32,V
+3200,__dequeue_signal,1,not_checked,-22,other: # type=scalar expected=fp,,13,V
+3201,__initstub__kmod_signal__538_5014_init_signal_sysctlsearly,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3202,init_signal_sysctls,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",10,10,V
+3203,calculate_sigpending,1,rejected,-22,ownership: # must be referenced or trusted,10,10,U
+3204,next_signal,1,admitted,0,,,,
+3205,task_clear_jobctl_trapping,1,rejected,-22,other: math between trusted_ptr_ pointer and # is not allowed,21,21,V
+3206,task_join_group_stop,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3207,ignore_signals,1,rejected,-13,other: pointer store: destination is not writable,14,14,V
+3208,flush_signal_handlers,1,rejected,-13,other: pointer store: destination is not writable,59,59,V
+3209,unhandled_signal,1,admitted,0,,,,
+3210,force_sig_info,1,admitted,0,,,,

@@ -693,3 +693,13 @@ ptrace_writedata,3138,"native-boundary: {""native_entries"":#,""native_bodies"":
 generic_ptrace_peekdata,3140,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ptrace_access_vm
 generic_ptrace_pokedata,3143,native-boundary,native-boundary: outside original function lacks a checked native binding,ptrace_access_vm
 __x64_sys_ptrace,3144,"native-boundary: native inline get_current in __x64_sys_ptrace: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,arch_ptrace;bit_wait;cap_ptrace_traceme;find_get_task_by_vpid;out_of_line_wait_on_bit;ptrace_link
+__initstub__kmod_user__350_261_uid_cache_init4,3147,native-boundary,native-boundary: outside original function lacks a checked native binding,uid_cache_init
+find_user,3149,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,uid_hash_find
+alloc_uid,3151,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,uid_hash_find
+setup_print_fatal_signals,3162,native-boundary,native-boundary: outside original function lacks a checked native binding,get_option
+recalc_sigpending,3169,"native-boundary: native inline get_current in recalc_sigpending: refused frame: non-scalar, computational o",native-boundary: outside original function lacks a checked native binding,recalc_sigpending_tsk
+send_signal_locked,3175,"native-boundary: native inline get_current in send_signal_locked: refused frame: non-scalar, computational ",native-boundary: outside original function lacks a checked native binding,siginfo_layout
+kill_pid,3188,native-boundary,native-boundary: outside original function lacks a checked native binding,kill_pid_info_type
+group_send_sig_info,3190,"native-boundary: native inline __preempt_count_add in group_send_sig_info: refused frame: non-scalar, compu",native-boundary: outside original function lacks a checked native binding,check_kill_permission
+__initstub__kmod_signal__538_5014_init_signal_sysctlsearly,3201,native-boundary,native-boundary: outside original function lacks a checked native binding,init_signal_sysctls
+task_join_group_stop,3206,"native-boundary: native inline get_current in task_join_group_stop: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,task_set_jobctl_pending
