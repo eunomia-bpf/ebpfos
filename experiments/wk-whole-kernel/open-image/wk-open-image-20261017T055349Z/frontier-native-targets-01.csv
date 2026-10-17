@@ -4,17 +4,18 @@ trace_seq_printf,46,P
 bpf_log,33,P
 resilient_queued_spin_lock_slowpath,29,P
 ebpfos_effect_current,28,P
+kernfs_put,28,P
 __btf_verifier_log_type,26,P
+logfc,21,P
 btf_type_skip_modifiers,20,P
-logfc,20,P
 btf_verifier_log,19,P
 smp_call_function_single,19,P
 bpf_verifier_log_write,18,P
 do_getname_kernel,18,P
+kernfs_put_active,18,P
 perf_event__output_id_sample,18,P
 perf_output_end,18,P
 __bpf_prog_get,17,P
-kernfs_put_active,17,P
 mas_prev,17,P
 __anon_inode_getfd,16,P
 __bpf_map_area_alloc,16,P
@@ -23,9 +24,9 @@ irqentry_exit,16,P
 on_each_cpu_cond_mask,16,P
 perf_output_begin,16,P
 __htab_map_lookup_elem,15,P
-kernfs_put,15,P
 btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
+kernfs_remove_by_name_ns,13,P
 simple_read_from_buffer,13,P
 _dev_printk,12,P
 btf_type_id_size,12,P
@@ -63,6 +64,7 @@ bpf_token_capable,8,P
 btf_name_valid_identifier,8,P
 call_rcu_tasks_generic,8,P
 env_stack_push,8,P
+generic_file_llseek_size,8,P
 mark_reg_unknown,8,P
 nbcon_get_cpu_emergency_nesting,8,P
 perf_event_pid,8,P
@@ -87,7 +89,6 @@ check_and_cancel_fields,7,P
 do_error_trap,7,P
 ebpfos_component_gate_exit,7,P
 env_type_is_resolve_sink,7,P
-generic_file_llseek_size,7,P
 get_option,7,P
 lookup_elem_raw,7,P
 lru_add,7,P
@@ -157,7 +158,6 @@ ftrace_call_replace,5,P
 ftrace_probe_print,5,P
 ftrace_set_regex,5,P
 generic_parse_monolithic,5,P
-kernfs_remove_by_name_ns,5,P
 kill_pid_info_type,5,P
 lookup_address_in_pgd_attr,5,P
 mas_next_range,5,P
@@ -250,6 +250,7 @@ intel_pmu_disable_bts,4,P
 is_swbp_insn,4,P
 kernfs_find_ns,4,P
 kernfs_get_inode,4,P
+kernfs_setattr,4,P
 mark_ptr_not_null_reg,4,P
 mark_reg_invalid,4,P
 memcmp,4,P
@@ -432,6 +433,8 @@ internal_add_timer,3,P
 invalidate_inode_pages2_range,3,P
 iterate_dir,3,P
 kernel_read_file,3,P
+kernfs_get_parent,3,P
+kernfs_rename_ns,3,P
 ksize,3,P
 kstrndup,3,P
 kvrealloc_node_align_noprof,3,P
@@ -934,13 +937,13 @@ kallsyms_show_value,2,P
 kernel_restart,2,P
 kernelmode_fixup_or_oops,2,P
 kernfs_drain,2,P
-kernfs_get_parent,2,P
 kernfs_name_compare,2,P
 kernfs_name_hash,2,P
 kernfs_next_descendant_post,2,P
 kernfs_unlink_open_file,2,P
 kill_proc_info,2,P
 kmem_cache_destroy,2,P
+kobj_ns_drop,2,P
 kpage_read,2,P
 ksym_prog_seq_show,2,P
 ksys_sync_file_range,2,P
@@ -1858,6 +1861,7 @@ devm_resource_release,1,P
 devm_unregister_reboot_notifier,1,P
 devm_unregister_sys_off_handler,1,P
 devm_workqueue_release,1,P
+devpts_fill_super,1,P
 direct_file_splice_eof,1,P
 direct_write_fallback,1,P
 disable_8259A_irq,1,P
@@ -2190,6 +2194,7 @@ init_bsp_APIC,1,P
 init_cea_offsets,1,P
 init_clocksource_sysfs,1,P
 init_currently_empty_zone,1,P
+init_devpts_fs,1,P
 init_dynamic_event,1,P
 init_fs_dcache_sysctls,1,P
 init_func_cmd_traceon,1,P
@@ -2295,9 +2300,14 @@ kallsyms_callback,1,P
 kallsyms_on_each_symbol,1,P
 kernel_add_sysfs_param,1,P
 kernel_halt,1,P
+kernfs_create_empty_dir,1,P
+kernfs_create_root,1,P
+kernfs_destroy_root,1,P
 kernfs_dir_pos,1,P
 kernfs_find_and_get_node_by_id,1,P
 kernfs_free_rcu,1,P
+kernfs_get_tree,1,P
+kernfs_kill_sb,1,P
 kernfs_lock_init,1,P
 kernfs_notify,1,P
 kernfs_remove_self,1,P
@@ -2316,6 +2326,8 @@ kmem_cache_prefill_sheaf,1,P
 kmem_cache_return_sheaf,1,P
 knc_pmu_disable_all,1,P
 knc_pmu_enable_all,1,P
+kobj_ns_current_may_mount,1,P
+kobj_ns_grab_current,1,P
 kstrtoint_from_user,1,P
 kstrtos16,1,P
 kstrtou16,1,P
@@ -2874,6 +2886,8 @@ sys_info_parse_param,1,P
 sys_off_notify,1,P
 syscall_get_nr,1,P
 syscall_user_dispatch,1,P
+sysfs_group_change_owner,1,P
+sysfs_groups_change_owner,1,P
 t_next.8193,1,P
 t_probe_next,1,P
 t_show.8201,1,P
