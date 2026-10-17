@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+6662,futex_cleanup,1,admitted,0,,,
+6663,exit_robust_list,1,rejected,-13,other: # type=scalar expected=fp,71,V
+6664,exit_pi_state_list,0,not_compiled,,"native-boundary: native inline get_current in exit_pi_state_list: refused frame: non-scalar, computational ",,V
+6665,handle_futex_death,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6666,futex_exit_release,1,admitted,0,,,
+6667,futex_mm_init,1,admitted,0,,,
+6668,futex_hash_free,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,V
+6669,futex_hash_allocate_default,0,not_compiled,,"native-boundary: native inline get_current in futex_hash_allocate_default: refused frame: non-scalar, compu",,V
+6670,futex_hash_allocate,0,not_compiled,,"native-boundary: native inline get_current in futex_hash_allocate: refused frame: non-scalar, computational",,V
+6671,futex_pivot_pending,0,not_compiled,,"native-boundary: native inline __preempt_count_add in futex_pivot_pending: refused frame: non-scalar, compu",,V
+6672,futex_ref_rcu,0,not_compiled,,"native-boundary: native inline variable__ffs in futex_ref_rcu: refused frame: non-scalar, computational or ",,V
+6673,futex_hash_prctl,0,not_compiled,,"native-boundary: native inline __preempt_count_add in futex_hash_prctl: refused frame: non-scalar, computat",,V
+6674,__x64_sys_set_robust_list,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,13,V
+6675,__x64_sys_get_robust_list,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+6676,do_futex,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6677,__x64_sys_futex,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6678,futex_parse_waitv,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+6679,__x64_sys_futex_waitv,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6680,futex2_setup_timeout,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+6681,__x64_sys_futex_wake,1,rejected,-13,other: # type=scalar expected=fp,34,V
+6682,__x64_sys_futex_wait,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6683,__x64_sys_futex_requeue,0,not_compiled,,native-boundary,,V
+6684,refill_pi_state_cache,1,rejected,-22,ownership: # must be referenced or trusted,16,U
+6685,get_pi_state,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+6686,put_pi_state,0,not_compiled,,"native-boundary: native inline arch_atomic_fetch_add in put_pi_state: refused frame: non-scalar, computatio",,V
+6687,pi_state_update_owner,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+6688,futex_lock_pi_atomic,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6689,lock_pi_update_atomic,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6690,handle_exit_race,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6691,put_task_struct.7152,1,rejected,-22,other: arg1 expected pointer to func,24,V
+6692,fixup_pi_owner,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6693,futex_lock_pi,0,not_compiled,,codegen: unsupported argument ABI,,V
+6694,futex_unlock_pi,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6695,futex_requeue,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6696,requeue_pi_wake_futex,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6697,futex_wait_requeue_pi,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6698,__futex_wake_mark,0,not_compiled,,native-boundary,,V
+6699,futex_wake_mark,0,not_compiled,,"native-boundary: native inline arch_atomic_fetch_add in futex_wake_mark: refused frame: non-scalar, computa",,V
+6700,futex_wake,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6701,futex_wake_op,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6702,futex_do_wait,1,admitted,0,,,
+6703,futex_unqueue_multiple,0,not_compiled,,native-boundary,,V
+6704,futex_wait_multiple_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6705,futex_wait_multiple,0,not_compiled,,"native-boundary: native inline get_current in futex_wait_multiple: refused frame: non-scalar, computational",,V
+6706,futex_wait_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6707,__futex_wait,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6708,futex_wait,0,not_compiled,,"native-boundary: native inline get_current in futex_wait: refused frame: non-scalar, computational or multi",,V
+6709,futex_wait_restart,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6710,request_dma,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",27,V
+6711,free_dma,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6712,__initstub__kmod_dma__290_144_proc_dma_init6,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6713,proc_dma_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6714,trace_raw_output_csd_queue_cpu,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6715,trace_raw_output_csd_function,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6716,trace_event_raw_event_csd_queue_cpu,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+6717,perf_trace_csd_queue_cpu,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+6718,trace_event_raw_event_csd_function,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+6719,perf_trace_csd_function,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+6720,__traceiter_csd_queue_cpu,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+6721,__probestub_csd_queue_cpu,1,admitted,0,,,
+6722,__traceiter_csd_function_exit,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+6723,__probestub_csd_function_exit,1,admitted,0,,,
+6724,__traceiter_csd_function_entry,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+6725,__probestub_csd_function_entry,1,admitted,0,,,
