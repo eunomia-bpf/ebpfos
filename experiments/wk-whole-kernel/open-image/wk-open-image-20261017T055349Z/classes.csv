@@ -1,25 +1,25 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,995,P
-native-boundary,621,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1001,P
+native-boundary,639,V
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,598,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",492,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",503,V
 ownership: # must be referenced or trusted,329,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,326,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,328,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,319,V
 other: pointer store: destination is not writable,107,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",105,V
 pointer_provenance: # invalid mem access 'scalar',99,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),94,V
-unresolved_symbol: unresolved extern or call binding,88,P
-other: # cannot write into rdonly_untrusted_mem,42,V
-memory_bounds: access beyond BTF type bounds,39,V
+unresolved_symbol: unresolved extern or call binding,89,P
+other: # cannot write into rdonly_untrusted_mem,43,V
+memory_bounds: access beyond BTF type bounds,41,V
 other: # type=scalar expected=fp,39,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,38,U
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",38,V
 codegen: unsupported argument ABI,33,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",33,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",32,V
-btf_metadata: pointer store: stored value is not a BTF pointer,29,V
+btf_metadata: pointer store: stored value is not a BTF pointer,31,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,26,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",26,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,26,V
@@ -32,19 +32,19 @@ offset_bounds: value -# makes ptr_ pointer be out of bounds,15,V
 pointer_provenance: # invalid mem access '<symbol>',15,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,13,U
-ownership: Unreleased reference id=# alloc_insn=#,12,U
+ownership: Unreleased reference id=# alloc_insn=#,13,U
 assembly: pointer exchange requires source alignment and typed pointer storage,11,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,11,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),11,V
 codegen: BPF stack limit exceeded,10,U
+other: # is not a scalar,9,V
 btf_metadata: pointer store: incompatible BTF pointee,8,V
-other: # is not a scalar,8,V
 other: arg1 expected pointer to func,8,V
+verifier_limit: The sequence of # jumps is too complex.,8,U
 memory_alignment: misaligned access off (#; #)+# size #,7,V
 "native-boundary: {""native_scalar_packets"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",7,V
-verifier_limit: The sequence of # jumps is too complex.,7,U
-other: kernel function kfree args## pointer type UNKNOWN  is not supported,6,V
+other: kernel function kfree args## pointer type UNKNOWN  is not supported,7,V
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,6,SC
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,5,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,5,V
@@ -67,7 +67,9 @@ other: kernel function notifier_chain_unregister args## pointer type PTR  is not
 other: kernel function trace_seq_putmem_hex args## pointer type UNKNOWN  is not supported,3,V
 other: math between trusted_ptr_ pointer and # is not allowed,3,V
 pointer_provenance: # bitwise operator |= on pointer prohibited,3,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg3,3,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,3,V
+return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),3,V
 assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,P
 assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,2,P
 assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
@@ -93,7 +95,6 @@ other: kernel function trace_seq_putmem args## pointer type UNKNOWN  is not supp
 other: kernel function vfree args## pointer type UNKNOWN  is not supported,2,V
 "pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",2,V
 "pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",2,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg3,2,V
 return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),2,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),2,V
 stack: invalid write to stack # off=# size=#,2,U
@@ -171,6 +172,7 @@ native-boundary: native inline __preempt_count_add in speculation_ctrl_update_cu
 "native-boundary: native inline __preempt_count_add in trace_user_stack_print: refused frame: non-scalar, co",1,U
 "native-boundary: native inline __preempt_count_add in tracing_event_time_stamp: refused frame: non-scalar, ",1,V
 "native-boundary: native inline __preempt_count_add in tracing_mark_raw_write: refused frame: non-scalar, co",1,V
+native-boundary: native inline __preempt_count_add in tracing_saved_cmdlines_size_write: refused frame: non,1,V
 "native-boundary: native inline __preempt_count_add in tracing_stats_read: refused frame: non-scalar, comput",1,V
 "native-boundary: native inline __preempt_count_add in work_busy: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline __preempt_count_add in work_grab_pending: refused frame: non-scalar, computa",1,V
@@ -298,6 +300,11 @@ native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user
 "native-boundary: native inline get_current in ftrace_graph_release: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline get_current in ftrace_graph_write: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline get_current in ftrace_regex_release: refused frame: non-scalar, computationa",1,V
+"native-boundary: native inline get_current in function_args_trace_call: refused frame: non-scalar, computat",1,V
+"native-boundary: native inline get_current in function_no_repeats_trace_call: refused frame: non-scalar, co",1,V
+native-boundary: native inline get_current in function_stack_no_repeats_trace_call: refused frame: non-scal,1,U
+"native-boundary: native inline get_current in function_stack_trace_call: refused frame: non-scalar, computa",1,U
+"native-boundary: native inline get_current in function_trace_call: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline get_current in futex_hash_allocate: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline get_current in futex_hash_allocate_default: refused frame: non-scalar, compu",1,V
 "native-boundary: native inline get_current in futex_pivot_hash: refused frame: non-scalar, computational or",1,V
@@ -525,7 +532,7 @@ other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,V
 other: same insn cannot be used with different pointers,1,V
 other: variable ? access var_off=(#; #) disallowed,1,V
 pointer_provenance: # bitwise operator &= on pointer prohibited,1,V
+pointer_provenance: # invalid mem access 'mem_or_null',1,V
 pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,V
 return_abi: At subprogram exit the register # is not a scalar value (mem),1,V
-return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),1,V
 stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U
