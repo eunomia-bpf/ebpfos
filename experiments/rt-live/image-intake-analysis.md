@@ -1478,6 +1478,8 @@ new KOperation, registration bypass or guessed contract is added. The original
 function stays native. These are admission/entry barriers, not executed
 differential failures. [Actual verifier stops](image-intake-data/batch-25/load-refusals.csv),
 [BTF resolution](image-intake-data/batch-25/refusal-target-resolution.csv).
+[Three blocked classes and owners](image-intake-data/batch-25/blocked-classes.csv)
+count functions separately from the four failed load copies.
 
 The shared [scheduler workload](scheduler_load.c) now checks 128 ordinary
 `sched_yield()` calls in its parent and 32 in each of eight RR workers, alongside
@@ -1557,3 +1559,5 @@ leaves. [Images](image-intake-data/batch-25/images.csv),
 Previous cleanup `f6abfb49c` removed 38,933 pushed files/227,135,488 allocated bytes
 while preserving 7,149 canonical references. This step's duplicate raw and build
 leaves retire after its evidence push; two RT roots remain below 3GiB each.
+
+After `79214a4ea` was pushed, [retirement](image-intake-data/batch-25/retirement.csv) removed 39,245 completed files/238,624,768 allocated bytes across 11 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,176 canonical cohort-plus-one-repair object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,both execution-image pairs,source/executable/refusal/rollback archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-25/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.

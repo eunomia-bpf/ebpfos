@@ -1,0 +1,4 @@
+stage,failure_class,functions,load_copies,example,owner,decision
+native-entry preparation,needs_register_abi_lowering,1,0,perf_get_event,P/SC entry ABI,keep native;recover the actual source ABI before preparing an entry
+native-entry preparation,outside_live_core_text,1,0,uprobes_init,RT entry lifecycle,keep native;do not patch discarded init text
+replacement load,existing per-CPU register-store KOperation unavailable for load,1,4,perf_sample_event_took,RT/P image and compiler interface compatibility,keep native;no new KOperation or unchecked registration
