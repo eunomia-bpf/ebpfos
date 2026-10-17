@@ -1,0 +1,66 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+12169,__x64_sys_mremap,0,not_compiled,,"native-boundary: native inline get_current in __x64_sys_mremap: refused frame: non-scalar, computational or",,V
+12170,check_prep_vma,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+12171,mremap_to,0,not_compiled,,"native-boundary: native inline get_current in mremap_to: refused frame: non-scalar, computational or multi-",,V
+12172,mremap_at,0,not_compiled,,"native-boundary: native inline get_current in mremap_at: refused frame: non-scalar, computational or multi-",,V
+12173,shrink_vma,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+12174,vrm_calc_charge,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+12175,vrm_uncharge,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+12176,vrm_stat_account,0,not_compiled,,"native-boundary: native inline get_current in vrm_stat_account: refused frame: non-scalar, computational or",,V
+12177,vrm_set_new_addr,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+12178,move_vma,0,not_compiled,,"native-boundary: native inline get_current in move_vma: refused frame: non-scalar, computational or multi-b",,V
+12179,dontunmap_complete,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+12180,__x64_sys_msync,1,rejected,-22,ownership: # must be referenced or trusted,48,U
+12181,page_vma_mapped_walk,1,rejected,-22,ownership: # must be referenced or trusted,17,U
+12182,walk_page_range_mm_unsafe,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,91,V
+12183,walk_page_test,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',16,V
+12184,__walk_page_range,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+12185,walk_pgd_range,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+12186,walk_pte_range_inner,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+12187,walk_page_range,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+12188,walk_kernel_page_table_range,0,not_compiled,,native-boundary,,V
+12189,walk_kernel_page_table_range_lockless,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,53,V
+12190,walk_page_range_debug,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+12191,walk_page_range_vma_unsafe,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,93,V
+12192,walk_page_range_vma,0,not_compiled,,native-boundary,,V
+12193,walk_page_vma,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,81,V
+12194,walk_page_mapping,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,105,V
+12195,folio_walk_start,1,rejected,-13,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",48,V
+12196,pgd_clear_bad,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+12197,p4d_clear_bad,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+12198,pud_clear_bad,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+12199,pmd_clear_bad,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+12200,ptep_clear_flush,1,rejected,-22,ownership: # must be referenced or trusted,56,U
+12201,__pte_offset_map,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+12202,pte_offset_map_ro_nolock,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+12203,pte_offset_map_rw_nolock,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+12204,pte_offset_map_lock,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+12205,trace_raw_output_migration_pte,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+12206,trace_raw_output_mm_migrate_pages_start,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+12207,trace_raw_output_mm_migrate_pages,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+12208,trace_event_raw_event_mm_migrate_pages_start,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+12209,perf_trace_mm_migrate_pages_start,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+12210,trace_event_raw_event_mm_migrate_pages,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+12211,perf_trace_mm_migrate_pages,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+12212,trace_event_raw_event_migration_pte,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+12213,perf_trace_migration_pte,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+12214,__traceiter_set_migration_pte,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,35,V
+12215,__probestub_set_migration_pte,1,admitted,0,,,
+12216,__traceiter_remove_migration_pte,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,35,V
+12217,__probestub_remove_migration_pte,1,admitted,0,,,
+12218,__traceiter_mm_migrate_pages_start,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,30,V
+12219,__probestub_mm_migrate_pages_start,1,admitted,0,,,
+12220,__traceiter_mm_migrate_pages,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,92,V
+12221,__probestub_mm_migrate_pages,1,admitted,0,,,
+12222,__bpf_trace_migration_pte,1,admitted,0,,,
+12223,__bpf_trace_mm_migrate_pages_start,1,admitted,0,,,
+12224,__bpf_trace_mm_migrate_pages,1,admitted,0,,,
+12225,mapping_wrprotect_range,0,not_compiled,,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",,V
+12226,mapping_wrprotect_range_one,0,not_compiled,,native-boundary,,V
+12227,invalid_mkclean_vma,1,admitted,0,,,
+12228,__rmap_walk_file,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,116,V
+12229,page_vma_mkclean_one,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+12230,folio_mkclean,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+12231,page_mkclean_one,0,not_compiled,,native-boundary,,V
+12232,rmap_walk,1,rejected,-13,pointer_provenance: # bitwise operator &= on pointer prohibited,10,V
