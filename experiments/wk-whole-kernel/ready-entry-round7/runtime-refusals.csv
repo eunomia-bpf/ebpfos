@@ -1,0 +1,63 @@
+function,stage,cause,owner,instruction,processed,stop_subprogram,source_scope
+__x64_sys_exit,actual entry load,attachment: noreturn native function refuses tracing replacement,RT/P,,0,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+__wait_on_bit,actual entry load,btf_prototype: reference size unknown,V,8,6,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+__x64_sys_exit_group,actual entry load,attachment: noreturn native function refuses tracing replacement,RT/P,,0,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+__x64_sys_getcpu,actual entry load,btf_prototype: reference size unknown,V,2,2,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+__x64_sys_getgroups,actual entry load,btf_prototype: reference size unknown,V,2,2,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+__x64_sys_getresgid,actual entry load,btf_prototype: reference size unknown,V,2,2,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+__x64_sys_getresuid,actual entry load,btf_prototype: reference size unknown,V,2,2,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+__x64_sys_rt_sigsuspend,actual entry load,btf_prototype: reference size unknown,V,2,2,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+copy_from_kernel_nofault_allowed,actual entry load,btf_prototype: reference size unknown,V,5,4,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+devm_memremap_match,actual entry load,btf_prototype: reference size unknown,V,6,4,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+devm_region_match,actual entry load,btf_prototype: reference size unknown,V,6,4,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+devm_resource_match,actual entry load,btf_prototype: reference size unknown,V,6,4,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+dmam_match,actual entry load,btf_prototype: reference size unknown,V,6,4,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+exclusive_event_installable,actual entry load,pointer_provenance: # invalid mem access 'scalar',U/V,15,14,exclusive_event_installable,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+flush_tlb_one_user,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,0,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+func_ptr_is_kernel_text,actual entry load,btf_prototype: reference size unknown,V,2,2,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+handle_irq_event_percpu,actual entry load,native_entry: replacement result ABI is not scalar or void,P/RT,,0,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+kernel_fpu_end,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,0,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+kernfs_encode_fh,actual entry load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",U/V,34,31,kernfs_encode_fh,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+kthread_complete_and_exit,actual entry load,attachment: noreturn native function refuses tracing replacement,RT/P,,0,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+kthread_unuse_mm,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,0,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+nsfs_encode_fh,actual entry load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",U/V,41,38,nsfs_encode_fh,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+perf_addr_filter_vma_adjust,actual entry load,pointer_provenance: # invalid mem access 'scalar',U/V,39,36,perf_addr_filter_vma_adjust,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+proc_int_k2u_conv_kop,actual entry load,btf_prototype: reference size unknown,V,8,5,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+pidfs_encode_fh,actual entry load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",U/V,34,31,pidfs_encode_fh,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+proc_int_u2k_conv_uop,actual entry load,btf_prototype: reference size unknown,V,8,5,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+proc_uint_u2k_conv_uop,actual entry load,btf_prototype: reference size unknown,V,6,4,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+run_ktimerd,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,0,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+siginfo_layout,actual entry load,native_entry: replacement result ABI is not scalar or void,P/RT,,0,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+static_call_site_cmp,actual entry load,btf_prototype: reference size unknown,V,4,3,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+task_work_func_match,actual entry load,btf_prototype: reference size unknown,V,4,3,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+task_work_match,actual entry load,btf_prototype: reference size unknown,V,4,3,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+try_release_thread_stack_to_cache,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,0,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+unwind_deferred_request,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,0,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+unwind_user_next_common,actual entry load,btf_prototype: reference size unknown,V,4,3,,results/wk-ready-entry-round7-20261017T213730Z/runtime/compiled
+__check_sticky,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+__set_task_blocked,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+cmask_show,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+dma_pgprot,cold preparation,native_entry: nonregister_argument,P/RT,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+emulate_vsyscall_gp,cold preparation,native_text: unresolved runtime text variants,P,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+fixup_vdso_exception,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+groups_search,cold preparation,native_entry: nonregister_argument,P/RT,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+generic_encode_ino32_fh,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+in_egroup_p,cold preparation,native_entry: nonregister_argument,P/RT,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+in_group_p,cold preparation,native_entry: nonregister_argument,P/RT,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+inv_show,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+is_rlimit_overlimit,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+kthread_use_mm,cold preparation,native_entry: poison_control,U,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+lookup_one_common,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+mm_free_global_asid,cold preparation,native_text: unresolved runtime text variants,P,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+may_create_dentry,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+next_signal,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+perf_mux_hrtimer_restart,cold preparation,native_entry: physical_result_register,P/RT,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+perf_mux_hrtimer_restart_ipi,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+pid_nr_ns,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+ref_ctr_offset_show,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+retprobe_show,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+sched_cpu_wait_empty,cold preparation,native_entry: poison_control,U,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+select_idle_core,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+simple_setattr,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+static_call_site_swap,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-ready-entry-round7-20261017T213730Z/prepare
+will_become_orphaned_pgrp,prior actual execution; exact object withheld,runtime: recorded JIT execution fault,U/V,,,,results/wk-ready-entry-round7-20261017T213730Z/runtime

@@ -1,0 +1,9 @@
+arm,function,version,slot,rc
+native,kernel_fpu_end,0,0,0
+native,copy_from_kernel_nofault_allowed,0,1,0
+native,do_proc_uint_conv_pipe_maxsz,0,2,0
+native,kernfs_encode_fh,0,3,0
+compiled,do_proc_uint_conv_pipe_maxsz,1,2,0
+compiled,do_proc_uint_conv_pipe_maxsz,2,18,0
+failure,do_proc_uint_conv_pipe_maxsz,1,2,0
+failure,do_proc_uint_conv_pipe_maxsz,2,18,0

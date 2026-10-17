@@ -1,0 +1,63 @@
+function,stage,cause,owner,instruction,diagnostic
+__check_sticky,cold preparation,native_entry: logical_argument_layout,P/RT,,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__check_sticky"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""__check_sticky"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+__set_task_blocked,cold preparation,native_entry: argument contract unavailable,P/V,,{}
+__x64_sys_exit,actual entry load,attachment: noreturn native function refuses tracing replacement,RT/P,,see actual copy/arm load logs
+__wait_on_bit,actual entry load,btf_prototype: reference size unknown,V,8,see actual copy/arm load logs
+__x64_sys_exit_group,actual entry load,attachment: noreturn native function refuses tracing replacement,RT/P,,see actual copy/arm load logs
+__x64_sys_getcpu,actual entry load,btf_prototype: reference size unknown,V,2,see actual copy/arm load logs
+__x64_sys_getgroups,actual entry load,btf_prototype: reference size unknown,V,2,see actual copy/arm load logs
+__x64_sys_getresgid,actual entry load,btf_prototype: reference size unknown,V,2,see actual copy/arm load logs
+__x64_sys_getresuid,actual entry load,btf_prototype: reference size unknown,V,2,see actual copy/arm load logs
+__x64_sys_rt_sigsuspend,actual entry load,btf_prototype: reference size unknown,V,2,see actual copy/arm load logs
+cmask_show,cold preparation,native_entry: argument contract unavailable,P/V,,{}
+copy_from_kernel_nofault_allowed,actual entry load,btf_prototype: reference size unknown,V,5,see actual copy/arm load logs
+devm_memremap_match,actual entry load,btf_prototype: reference size unknown,V,6,see actual copy/arm load logs
+devm_region_match,actual entry load,btf_prototype: reference size unknown,V,6,see actual copy/arm load logs
+devm_resource_match,actual entry load,btf_prototype: reference size unknown,V,6,see actual copy/arm load logs
+dma_pgprot,cold preparation,native_entry: nonregister_argument,P/RT,,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""dma_pgprot"", ""reason"": ""native_entry_abi"", ""status"": ""nonregister_argument""}], ""function"": ""dma_pgprot"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+dmam_match,actual entry load,btf_prototype: reference size unknown,V,6,see actual copy/arm load logs
+emulate_vsyscall_gp,cold preparation,native_text: unresolved runtime text variants,P,,"{""accepted"": false, ""constant_source"": true, ""function"": ""emulate_vsyscall_gp"", ""refusal"": ""constant_source_has_unresolved_native_text_variants"", ""sites"": [{""feature_flags"": 117, ""offset"": 9, ""section"": "".altinstructions""}, {""feature_flags"": 390, ""offset"": 9, ""section"": "".altinstructions""}]}"
+fixup_vdso_exception,cold preparation,native_entry: argument contract unavailable,P/V,,{}
+exclusive_event_installable,actual entry load,pointer_provenance: # invalid mem access 'scalar',U/V,15,see actual copy/arm load logs
+flush_tlb_one_user,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,see actual copy/arm load logs
+func_ptr_is_kernel_text,actual entry load,btf_prototype: reference size unknown,V,2,see actual copy/arm load logs
+groups_search,cold preparation,native_entry: nonregister_argument,P/RT,,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""groups_search"", ""reason"": ""native_entry_abi"", ""status"": ""nonregister_argument""}], ""function"": ""groups_search"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+generic_encode_ino32_fh,cold preparation,native_entry: argument contract unavailable,P/V,,{}
+in_egroup_p,cold preparation,native_entry: nonregister_argument,P/RT,,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""in_egroup_p"", ""reason"": ""native_entry_abi"", ""status"": ""nonregister_argument""}], ""function"": ""in_egroup_p"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+handle_irq_event_percpu,actual entry load,native_entry: replacement result ABI is not scalar or void,P/RT,,see actual copy/arm load logs
+in_group_p,cold preparation,native_entry: nonregister_argument,P/RT,,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""in_group_p"", ""reason"": ""native_entry_abi"", ""status"": ""nonregister_argument""}], ""function"": ""in_group_p"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+inv_show,cold preparation,native_entry: argument contract unavailable,P/V,,{}
+is_rlimit_overlimit,cold preparation,native_entry: argument contract unavailable,P/V,,{}
+kernel_fpu_end,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,see actual copy/arm load logs
+kernfs_encode_fh,actual entry load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",U/V,34,see actual copy/arm load logs
+kthread_complete_and_exit,actual entry load,attachment: noreturn native function refuses tracing replacement,RT/P,,see actual copy/arm load logs
+kthread_use_mm,cold preparation,native_entry: poison_control,U,,"{""refused"": [{""dependencies"": [{""callee"": ""kthread_use_mm"", ""function"": ""kthread_use_mm"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""kthread_use_mm"", ""function"": ""kthread_use_mm"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""kthread_use_mm"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+kthread_unuse_mm,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,see actual copy/arm load logs
+lookup_one_common,cold preparation,native_entry: logical_argument_layout,P/RT,,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""lookup_one_common"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""lookup_one_common"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+mm_free_global_asid,cold preparation,native_text: unresolved runtime text variants,P,,"{""accepted"": false, ""constant_source"": true, ""function"": ""mm_free_global_asid"", ""refusal"": ""constant_source_has_unresolved_native_text_variants"", ""sites"": [{""feature_flags"": 117, ""offset"": 10, ""section"": "".altinstructions""}, {""feature_flags"": 419, ""offset"": 10, ""section"": "".altinstructions""}, {""feature_flags"": 117, ""offset"": 19, ""section"": "".altinstructions""}, {""feature_flags"": 419, ""offset"": 19, ""section"": "".altinstructions""}]}"
+may_create_dentry,cold preparation,native_entry: logical_argument_layout,P/RT,,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""may_create_dentry"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""may_create_dentry"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+next_signal,cold preparation,native_entry: argument contract unavailable,P/V,,{}
+nsfs_encode_fh,actual entry load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",U/V,41,see actual copy/arm load logs
+perf_addr_filter_vma_adjust,actual entry load,pointer_provenance: # invalid mem access 'scalar',U/V,39,see actual copy/arm load logs
+perf_mux_hrtimer_restart,cold preparation,native_entry: physical_result_register,P/RT,,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""perf_mux_hrtimer_restart"", ""reason"": ""native_entry_abi"", ""status"": ""physical_result_register""}], ""function"": ""perf_mux_hrtimer_restart"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+perf_mux_hrtimer_restart_ipi,cold preparation,native_entry: argument contract unavailable,P/V,,{}
+pid_nr_ns,cold preparation,native_entry: argument contract unavailable,P/V,,{}
+proc_int_k2u_conv_kop,actual entry load,btf_prototype: reference size unknown,V,8,see actual copy/arm load logs
+pidfs_encode_fh,actual entry load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",U/V,34,see actual copy/arm load logs
+proc_int_u2k_conv_uop,actual entry load,btf_prototype: reference size unknown,V,8,see actual copy/arm load logs
+proc_uint_u2k_conv_uop,actual entry load,btf_prototype: reference size unknown,V,6,see actual copy/arm load logs
+ref_ctr_offset_show,cold preparation,native_entry: argument contract unavailable,P/V,,{}
+run_ktimerd,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,see actual copy/arm load logs
+retprobe_show,cold preparation,native_entry: argument contract unavailable,P/V,,{}
+sched_cpu_wait_empty,cold preparation,native_entry: poison_control,U,,"{""refused"": [{""dependencies"": [{""callee"": ""sched_cpu_wait_empty"", ""function"": ""sched_cpu_wait_empty"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""sched_cpu_wait_empty"", ""function"": ""sched_cpu_wait_empty"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""sched_cpu_wait_empty"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+select_idle_core,cold preparation,native_entry: argument contract unavailable,P/V,,{}
+siginfo_layout,actual entry load,native_entry: replacement result ABI is not scalar or void,P/RT,,see actual copy/arm load logs
+simple_setattr,cold preparation,native_entry: logical_argument_layout,P/RT,,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""simple_setattr"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""simple_setattr"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+static_call_site_cmp,actual entry load,btf_prototype: reference size unknown,V,4,see actual copy/arm load logs
+static_call_site_swap,cold preparation,native_entry: argument contract unavailable,P/V,,{}
+task_work_func_match,actual entry load,btf_prototype: reference size unknown,V,4,see actual copy/arm load logs
+task_work_match,actual entry load,btf_prototype: reference size unknown,V,4,see actual copy/arm load logs
+try_release_thread_stack_to_cache,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,see actual copy/arm load logs
+unwind_deferred_request,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,see actual copy/arm load logs
+unwind_user_next_common,actual entry load,btf_prototype: reference size unknown,V,4,see actual copy/arm load logs
+will_become_orphaned_pgrp,prior actual execution; exact object withheld,runtime: recorded JIT execution fault,U/V,,"{""function"": ""will_become_orphaned_pgrp"", ""reason"": ""recorded runtime differential failed"", ""object"": ""/workspaces/repository/.build/wk-ready-entry-round7-20261017T213730Z/prepare/63/component/component.o""}"

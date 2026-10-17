@@ -1,0 +1,17 @@
+cause,functions,owner
+btf_prototype: reference size unknown,19,V
+native_entry: argument contract unavailable,13,P/V
+koperation_registration: kfunc btf_id # is not registered as a KOperation,6,P
+native_entry: logical_argument_layout,4,P/RT
+native_entry: nonregister_argument,4,P/RT
+attachment: noreturn native function refuses tracing replacement,3,RT/P
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",3,U/V
+native_entry: poison_control,2,U
+native_entry: replacement result ABI is not scalar or void,2,P/RT
+native_text: unresolved runtime text variants,2,P
+pointer_provenance: # invalid mem access 'scalar',2,U/V
+native_entry: physical_result_register,1,P/RT
+runtime: recorded JIT execution fault,1,U/V
+assembly: inline asm,0,P
+codegen: unimplemented opcode,0,U
+dependency not compiled,0,P/U/V/SC

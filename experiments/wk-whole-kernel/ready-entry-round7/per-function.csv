@@ -1,0 +1,65 @@
+function,source,scheduler,canonical_BusyBox,source_compiled,source_own_admitted,source_complete_load_admitted,entry_emitted,entry_own_verdict,complete_entry_load_verdict,all_eBPF_closure_complete,linked,cause,instruction
+__check_sticky,kernel-src/fs/namei.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: logical_argument_layout,
+__set_task_blocked,kernel-src/kernel/signal.c,False,True,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: argument contract unavailable,
+__x64_sys_exit,kernel-src/kernel/exit.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,attachment: noreturn native function refuses tracing replacement,
+__wait_on_bit,kernel-src/kernel/sched/wait_bit.c,True,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,8
+__x64_sys_exit_group,kernel-src/kernel/exit.c,False,True,1,1,1,True,not checked,rejected,unestablished,False,attachment: noreturn native function refuses tracing replacement,
+__x64_sys_getcpu,kernel-src/kernel/sys.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,2
+__x64_sys_getgroups,kernel-src/kernel/groups.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,2
+__x64_sys_getresgid,kernel-src/kernel/sys.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,2
+__x64_sys_getresuid,kernel-src/kernel/sys.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,2
+__x64_sys_rt_sigsuspend,kernel-src/kernel/signal.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,2
+cmask_show,kernel-src/arch/x86/events/amd/core.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: argument contract unavailable,
+copy_from_kernel_nofault_allowed,kernel-src/arch/x86/mm/maccess.c,False,True,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,5
+devm_memremap_match,kernel-src/kernel/iomem.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,6
+devm_region_match,kernel-src/kernel/resource.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,6
+devm_resource_match,kernel-src/kernel/resource.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,6
+dma_pgprot,kernel-src/kernel/dma/mapping.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: nonregister_argument,
+do_proc_uint_conv_pipe_maxsz,kernel-src/fs/pipe.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+dmam_match,kernel-src/kernel/dma/mapping.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,6
+emulate_vsyscall_gp,kernel-src/arch/x86/entry/vsyscall/vsyscall_64.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_text: unresolved runtime text variants,
+fixup_vdso_exception,kernel-src/arch/x86/entry/vdso/extable.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: argument contract unavailable,
+exclusive_event_installable,kernel-src/kernel/events/core.c,False,False,1,1,1,True,rejected,rejected,unestablished,False,pointer_provenance: # invalid mem access 'scalar',15
+flush_tlb_one_user,kernel-src/arch/x86/mm/tlb.c,False,True,1,1,1,True,not checked,rejected,unestablished,False,koperation_registration: kfunc btf_id # is not registered as a KOperation,
+func_ptr_is_kernel_text,kernel-src/kernel/extable.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,2
+groups_search,kernel-src/kernel/groups.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: nonregister_argument,
+generic_encode_ino32_fh,kernel-src/fs/libfs.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: argument contract unavailable,
+in_egroup_p,kernel-src/kernel/groups.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: nonregister_argument,
+handle_irq_event_percpu,kernel-src/kernel/irq/handle.c,False,True,1,1,1,True,not checked,rejected,unestablished,False,native_entry: replacement result ABI is not scalar or void,
+in_group_p,kernel-src/kernel/groups.c,False,True,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: nonregister_argument,
+inv_show,kernel-src/arch/x86/events/amd/core.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: argument contract unavailable,
+is_rlimit_overlimit,kernel-src/kernel/ucount.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: argument contract unavailable,
+kernel_fpu_end,kernel-src/arch/x86/kernel/fpu/core.c,False,True,1,1,1,True,not checked,rejected,unestablished,False,koperation_registration: kfunc btf_id # is not registered as a KOperation,
+kernfs_encode_fh,kernel-src/fs/kernfs/mount.c,False,False,1,1,1,True,rejected,rejected,unestablished,False,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",34
+kthread_complete_and_exit,kernel-src/kernel/kthread.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,attachment: noreturn native function refuses tracing replacement,
+kthread_use_mm,kernel-src/kernel/kthread.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: poison_control,
+kthread_unuse_mm,kernel-src/kernel/kthread.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,koperation_registration: kfunc btf_id # is not registered as a KOperation,
+lookup_one_common,kernel-src/fs/namei.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: logical_argument_layout,
+mm_free_global_asid,kernel-src/arch/x86/mm/tlb.c,False,True,1,1,1,False,not measured,not loaded,unestablished,False,native_text: unresolved runtime text variants,
+may_create_dentry,kernel-src/fs/namei.c,False,True,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: logical_argument_layout,
+next_signal,kernel-src/kernel/signal.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: argument contract unavailable,
+nsfs_encode_fh,kernel-src/fs/nsfs.c,False,False,1,1,1,True,rejected,rejected,unestablished,False,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",41
+perf_addr_filter_vma_adjust,kernel-src/kernel/events/core.c,False,False,1,1,1,True,rejected,rejected,unestablished,False,pointer_provenance: # invalid mem access 'scalar',39
+perf_mux_hrtimer_restart,kernel-src/kernel/events/core.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: physical_result_register,
+perf_mux_hrtimer_restart_ipi,kernel-src/kernel/events/core.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: argument contract unavailable,
+pid_nr_ns,kernel-src/kernel/pid.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: argument contract unavailable,
+proc_int_k2u_conv_kop,kernel-src/kernel/sysctl.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,8
+pidfs_encode_fh,kernel-src/fs/pidfs.c,False,False,1,1,1,True,rejected,rejected,unestablished,False,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",34
+proc_int_u2k_conv_uop,kernel-src/kernel/sysctl.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,8
+proc_uint_u2k_conv_uop,kernel-src/kernel/sysctl.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,6
+propagation_would_overmount,kernel-src/fs/pnode.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+ref_ctr_offset_show,kernel-src/kernel/events/core.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: argument contract unavailable,
+run_ktimerd,kernel-src/kernel/softirq.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,koperation_registration: kfunc btf_id # is not registered as a KOperation,
+retprobe_show,kernel-src/kernel/events/core.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: argument contract unavailable,
+sched_cpu_wait_empty,kernel-src/kernel/sched/core.c,True,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: poison_control,
+select_idle_core,kernel-src/kernel/sched/fair.c,True,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: argument contract unavailable,
+siginfo_layout,kernel-src/kernel/signal.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,native_entry: replacement result ABI is not scalar or void,
+simple_setattr,kernel-src/fs/libfs.c,False,True,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: logical_argument_layout,
+static_call_site_cmp,kernel-src/kernel/static_call_inline.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,4
+static_call_site_swap,kernel-src/kernel/static_call_inline.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: argument contract unavailable,
+task_work_func_match,kernel-src/kernel/task_work.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,4
+task_work_match,kernel-src/kernel/task_work.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,4
+try_release_thread_stack_to_cache,kernel-src/kernel/fork.c,False,True,1,1,1,True,not checked,rejected,unestablished,False,koperation_registration: kfunc btf_id # is not registered as a KOperation,
+unwind_deferred_request,kernel-src/kernel/unwind/deferred.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,koperation_registration: kfunc btf_id # is not registered as a KOperation,
+unwind_user_next_common,kernel-src/kernel/unwind/user.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,4
+will_become_orphaned_pgrp,kernel-src/kernel/exit.c,False,False,1,1,1,True,not measured,not loaded,unestablished,False,runtime: recorded JIT execution fault,

@@ -1,0 +1,21 @@
+arm,function,version,samples,native_samples,median_ns,p99_ns,maximum_ns,native_median_ns,median_delta_ns,scope
+native,kernel_fpu_end,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,kernel_fpu_end,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,kernel_fpu_end,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,kernel_fpu_end,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,kernel_fpu_end,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,copy_from_kernel_nofault_allowed,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,copy_from_kernel_nofault_allowed,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,copy_from_kernel_nofault_allowed,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,copy_from_kernel_nofault_allowed,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,copy_from_kernel_nofault_allowed,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,do_proc_uint_conv_pipe_maxsz,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,do_proc_uint_conv_pipe_maxsz,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,do_proc_uint_conv_pipe_maxsz,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,do_proc_uint_conv_pipe_maxsz,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,do_proc_uint_conv_pipe_maxsz,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,kernfs_encode_fh,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,kernfs_encode_fh,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,kernfs_encode_fh,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,kernfs_encode_fh,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,kernfs_encode_fh,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated

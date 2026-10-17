@@ -34,6 +34,7 @@ def load_stop(name,text,accepted):
  if not accepted:
   if 'replacement requires a scalar or void result'in text:cause,owner='native_entry: replacement result ABI is not scalar or void','P/RT';pc=''
   elif 'Attaching tracing programs to function'in text:cause,owner='attachment: native function refuses tracing replacement','RT/P';pc=''
+  elif 'Attaching fexit/fsession/fmod_ret to __noreturn function'in text:cause,owner='attachment: noreturn native function refuses tracing replacement','RT/P';pc=''
   elif 'reference type('in text and 'size cannot be determined'in text:cause,owner='btf_prototype: reference size unknown','V'
   elif 'must point to scalar, or struct with scalar'in text:cause,owner='btf_prototype: native argument pointee restriction','V'
   elif 'math between mem pointer and register with unbounded min value is not allowed'in text:cause,owner='pointer_provenance: memory pointer minus unbounded scalar','V'
@@ -48,8 +49,11 @@ def report(raw,out):
  raw=raw.resolve();scope=raw.relative_to(ROOT)
  out.mkdir(parents=True,exist_ok=True);candidates={r['function']:r for r in rows(HERE/'candidates.csv')};prepared=rows(HERE/'preparation.csv');offered={r['function']for r in rows(HERE/'runtime-selection.csv')if r['offered']=='True'}
  linked={r['function']for r in rows(HERE/'live/functions.csv')};loads=[];subprograms=[];first=[];refusals=[];byname={}
+ filtered=raw/'runtime/runtime-refusals.json.gz'
+ withheld={r['function']:r for r in json.loads(gzip.decompress(filtered.read_bytes()))}if filtered.exists()else{}
+ assert set(withheld)<=offered
  for arm in ['compiled','failure']:
-  actual={r['function']:r for r in rows(raw/'runtime'/arm/'functions.csv.gz')};assert set(actual)==offered
+  actual={r['function']:r for r in rows(raw/'runtime'/arm/'functions.csv.gz')};assert set(actual)==offered-set(withheld)
   for name,r in actual.items():
    for copy in ['first','second']:
     text=gzip.decompress((raw/'runtime'/arm/(name+'-'+copy+'.verifier.gz')).read_bytes()).decode();accepted=r['load_'+copy]=='0';stop,safe=load_stop(name,text,accepted)
@@ -62,12 +66,14 @@ def report(raw,out):
      if not accepted:refusals.append(dict(function=name,stage='actual entry load',cause=stop['cause'],owner=stop['owner'],instruction=stop['instruction'],processed=stop['processed'],stop_subprogram=stop['stop_subprogram'],source_scope=str(scope/'runtime'/arm)))
  for r in prepared:
   n=r['function'];p=candidates[n];record=byname.get(n)
-  if r['status']!='emitted':
+  if n in withheld:
+   first.append(dict(function=n,stage='prior actual execution; exact object withheld',cause='runtime: recorded JIT execution fault',owner='U/V',instruction='',diagnostic=json.dumps(withheld[n])))
+  elif r['status']!='emitted':
    cause,owner=cold_stop(r);first.append(dict(function=n,stage='cold preparation',cause=cause,owner=owner,instruction='',diagnostic=r['diagnostic']or r['reason']))
   elif n in byname and not record['complete_entry_load_admitted']:
    first.append(dict(function=n,stage='actual entry load',cause=record['cause'],owner=record['owner'],instruction=record['instruction'],diagnostic='see actual copy/arm load logs'))
  for r in first:
-  if r['stage']=='cold preparation':refusals.append(dict(function=r['function'],stage=r['stage'],cause=r['cause'],owner=r['owner'],instruction='',processed='',stop_subprogram='',source_scope=str(scope/'prepare')))
+  if r['stage']in ['cold preparation','prior actual execution; exact object withheld']:refusals.append(dict(function=r['function'],stage=r['stage'],cause=r['cause'],owner=r['owner'],instruction='',processed='',stop_subprogram='',source_scope=str(scope/'prepare'if r['stage']=='cold preparation'else scope/'runtime')))
  per_function=[]
  for r in prepared:
   n=r['function'];p=candidates[n];b=byname.get(n);stop=next((x for x in first if x['function']==n),{})
@@ -83,7 +89,7 @@ def report(raw,out):
  tables={'runtime-loads':loads,'per-subprogram':subprograms,'per-function':per_function,'first-stops':first,'classes':classes,'runtime-refusals':refusals,'busybox-first-stop-delta':bb,'headline-delta':[dict(function=n,new_vs_captured_union=n not in old,scheduler=candidates[n]['source'].startswith('kernel-src/kernel/sched/'),canonical_BusyBox_member=candidates[n]['BusyBox']=='True',source_run=str(scope))for n in sorted(linked)],'blocking-callees':[dict(callee='<none observed uncompiled>',functions_blocked=0,scope='actual source-admitted cold/load cut; native/ABI/attachment obligations are separate')]}
  for n,data in tables.items():write(out,n,data)
  (raw/'per-function.csv.gz').write_bytes(gzip.compress((out/'per-function.csv').read_bytes(),mtime=0))
- return dict(selected=len(prepared),offered=len(offered),entry_own=Counter(r['entry_own_verdict']for r in byname.values()),complete_entry_loads=sum(r['complete_entry_load_admitted']for r in byname.values()),linked=len(linked),new_vs_captured_union=len(linked-old),KVM_boots=3,load_logs=len(loads),all_eBPF_closure_complete='unestablished')
+ return dict(selected=len(prepared),emitted=len(offered),offered=len(offered)-len(withheld),runtime_withheld=len(withheld),entry_own=Counter(r['entry_own_verdict']for r in byname.values()),complete_entry_loads=sum(r['complete_entry_load_admitted']for r in byname.values()),linked=len(linked),new_vs_captured_union=len(linked-old),KVM_boots=3,load_logs=len(loads),all_eBPF_closure_complete='unestablished')
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,default=HERE);a=p.parse_args();print(json.dumps(report(a.raw,a.out)))
 if __name__=='__main__':main()

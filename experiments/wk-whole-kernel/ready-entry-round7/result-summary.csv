@@ -1,0 +1,22 @@
+metric,value
+selected,64
+emitted,38
+offered,37
+runtime_withheld,1
+entry_own,"{'not checked': 30, 'admitted': 2, 'rejected': 5}"
+complete_entry_loads,2
+linked,2
+new_vs_captured_union,2
+KVM_boots,3
+load_logs,148
+all_eBPF_closure_complete,unestablished
+new_whole,2
+new_scheduler,0
+new_BusyBox,0
+new_VFS,2
+positive_sampled_functions,0
+entry_byte_checks,20
+replay_members,743
+total_actual_KVM_boots_including_initial_fault_attempt,5
+initial_incomplete_fault_guests,1
+initial_completed_native_guests,1

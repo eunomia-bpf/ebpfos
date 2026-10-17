@@ -1,0 +1,3 @@
+check,records,passed,new_KVM_calls
+initial failed runtime final inputs match archive,7,True,0
+known fault object hash equals committed RT failure,1,True,0

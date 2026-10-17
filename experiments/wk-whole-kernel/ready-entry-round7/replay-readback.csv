@@ -1,0 +1,6 @@
+check,actual,passed,new_KVM_calls
+compressed replay members match,743,True,0
+runtime tables reproduce,9,True,0
+checked final object/field/IR files match,6,True,0
+matched decoded entry-byte records,20,True,0
+host runner/attribution/union control methods,22,True,0

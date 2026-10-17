@@ -4,6 +4,12 @@ import importlib.util,json,unittest
 from pathlib import Path
 s=importlib.util.spec_from_file_location('entry_report',Path(__file__).with_name('report.py'));m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
 class Attribution(unittest.TestCase):
+ def test_noreturn_attachment_is_before_any_body_or_instruction(self):
+  text="Attaching fexit/fsession/fmod_ret to __noreturn function '__x64_sys_exit' is rejected."
+  self.assertEqual(m.verifier_failure(text+'\nprocessed 0 insns (limit 1000000)\n'),(text,None))
+  self.assertEqual(m.classify(text),'attachment')
+  r,_=m.load_stop('__x64_sys_exit',text+'\nprocessed 0 insns (limit 1000000)\n',False)
+  self.assertEqual((r['own'],r['instruction'],r['owner']),('not checked','','RT/P'))
  def test_structured_text_variant_refusal_keeps_its_preload_scope(self):
   row=dict(function='mm_free_global_asid',stage='native-text-variants',reason='native-text-variants: 1',diagnostic=json.dumps(dict(accepted=False,constant_source=True,refusal='constant_source_has_unresolved_native_text_variants')))
   self.assertEqual(m.cold_stop(row),('native_text: unresolved runtime text variants','P'))

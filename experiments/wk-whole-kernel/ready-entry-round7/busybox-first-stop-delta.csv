@@ -1,0 +1,12 @@
+function,previous_cause,previous_instruction,current_entry_cause,current_entry_instruction,newly_admitted,advanced,regressed,comparable_verifier_stages,scope
+may_create_dentry,admitted,,native_entry: logical_argument_layout,,0,0,0,False,source verifier and cold entry stages differ; no full BusyBox remeasurement
+simple_setattr,admitted,,native_entry: logical_argument_layout,,0,0,0,False,source verifier and cold entry stages differ; no full BusyBox remeasurement
+try_release_thread_stack_to_cache,admitted,,koperation_registration: kfunc btf_id # is not registered as a KOperation,,0,0,0,False,source verifier and cold entry stages differ; no full BusyBox remeasurement
+__x64_sys_exit_group,admitted,,attachment: noreturn native function refuses tracing replacement,,0,0,0,False,source verifier and cold entry stages differ; no full BusyBox remeasurement
+__set_task_blocked,admitted,,native_entry: argument contract unavailable,,0,0,0,False,source verifier and cold entry stages differ; no full BusyBox remeasurement
+in_group_p,admitted,,native_entry: nonregister_argument,,0,0,0,False,source verifier and cold entry stages differ; no full BusyBox remeasurement
+handle_irq_event_percpu,admitted,,native_entry: replacement result ABI is not scalar or void,,0,0,0,False,source verifier and cold entry stages differ; no full BusyBox remeasurement
+kernel_fpu_end,admitted,,koperation_registration: kfunc btf_id # is not registered as a KOperation,,0,0,0,False,source verifier and cold entry stages differ; no full BusyBox remeasurement
+mm_free_global_asid,admitted,,native_text: unresolved runtime text variants,,0,0,0,False,source verifier and cold entry stages differ; no full BusyBox remeasurement
+flush_tlb_one_user,admitted,,koperation_registration: kfunc btf_id # is not registered as a KOperation,,0,0,0,False,source verifier and cold entry stages differ; no full BusyBox remeasurement
+copy_from_kernel_nofault_allowed,admitted,,btf_prototype: reference size unknown,5,0,0,0,False,source verifier and cold entry stages differ; no full BusyBox remeasurement

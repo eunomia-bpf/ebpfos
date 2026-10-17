@@ -25,6 +25,8 @@ def classify(text):
         return 'instruction'
     if re.search(r"^Attaching tracing programs to function '.*' is rejected\.", text):
         return 'attachment'
+    if re.search(r"^Attaching \S+ to __noreturn function '.*' is rejected\.", text):
+        return 'attachment'
     if re.search(r'^sleepable global function .* called in non-sleepable prog\b', text):
         return 'program_context'
     if re.search(r'^kernel func \S+ requires RCU critical section protection\b',text):
@@ -88,6 +90,7 @@ def verifier_failure(text):
         r"kfunc btf_id \d+ is not registered as a KOperation|"
         r"bad relo|undefined symbol|failed to (?:resolve|find BTF)|not supported|do not support|"
         r"^Attaching tracing programs to function '.*' is rejected\.|"
+        r"^Attaching \S+ to __noreturn function '.*' is rejected\.|"
         r"^sleepable global function .* called in non-sleepable prog\b|"
         r"^kernel func \S+ requires RCU critical section protection\b|"
         r"^R\d+ tried to subtract pointer from scalar\b|"

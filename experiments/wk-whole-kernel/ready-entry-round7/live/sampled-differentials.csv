@@ -1,0 +1,17 @@
+arm,function,version,scalar_eligible,native_inputs,compiled_inputs,common_inputs,deterministic_native_inputs,mismatching_inputs,scope
+compiled,kernel_fpu_end,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,kernel_fpu_end,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,kernel_fpu_end,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,kernel_fpu_end,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,copy_from_kernel_nofault_allowed,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,copy_from_kernel_nofault_allowed,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,copy_from_kernel_nofault_allowed,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,copy_from_kernel_nofault_allowed,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,do_proc_uint_conv_pipe_maxsz,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,do_proc_uint_conv_pipe_maxsz,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,do_proc_uint_conv_pipe_maxsz,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,do_proc_uint_conv_pipe_maxsz,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,kernfs_encode_fh,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,kernfs_encode_fh,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,kernfs_encode_fh,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,kernfs_encode_fh,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof

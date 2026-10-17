@@ -1,0 +1,3 @@
+function,new_vs_captured_union,scheduler,canonical_BusyBox_member,source_run
+do_proc_uint_conv_pipe_maxsz,True,False,False,results/wk-ready-entry-round7-20261017T213730Z
+propagation_would_overmount,True,False,False,results/wk-ready-entry-round7-20261017T213730Z
