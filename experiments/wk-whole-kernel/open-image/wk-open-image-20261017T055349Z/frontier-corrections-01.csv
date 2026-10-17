@@ -594,3 +594,13 @@ cpa_flush_all,2556,native-boundary,native-boundary: outside original function la
 __cpa_flush_tlb,2557,native-boundary,native-boundary: outside original function lacks a checked native binding,__cpa_addr;flush_tlb_one_user
 __cpa_flush_all,2560,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__flush_tlb_all
 set_pages_uc,2570,native-boundary,native-boundary: outside original function lacks a checked native binding,set_memory_uc
+set_pages_array_wc,2572,native-boundary,native-boundary: outside original function lacks a checked native binding,_set_pages_array
+set_pages_array_uc,2575,native-boundary,native-boundary: outside original function lacks a checked native binding,_set_pages_array
+lookup_address,2581,native-boundary,native-boundary: outside original function lacks a checked native binding,lookup_address_in_pgd_attr
+lookup_address_in_pgd,2589,native-boundary,native-boundary: outside original function lacks a checked native binding,lookup_address_in_pgd_attr
+set_memory_enc_stop_conversion,2605,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,down_write_trylock
+kernel_page_present,2613,native-boundary,native-boundary: outside original function lacks a checked native binding,lookup_address_in_pgd_attr
+kernel_map_pages_in_pgd,2614,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__flush_tlb_all
+kernel_unmap_pages_in_pgd,2615,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__flush_tlb_all
+pat_pfn_immune_to_uc_mtrr,2627,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,pat_pagerange_is_ram
+pat_pagerange_is_ram,2628,native-boundary,native-boundary: outside original function lacks a checked native binding,pagerange_is_ram_callback;walk_system_ram_range
