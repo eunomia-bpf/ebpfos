@@ -1,0 +1,7 @@
+# Retire pushed EV raw after the WK handoff
+
+The coordinator transfers EV coverage, overhead, switching, safety and ordinary-code usefulness measurements to WK. Retire **41 completed EV raw directories**, 154329 regular files, 5392143989 logical bytes /5956108288 allocated file bytes, only after this plan/extract are pushed. [Every raw run, pushed analysis and adjacent CSV](runs.csv). Each listed source analysis and its linked small CSVs is read from origin/main; all CSVs are at most1MB. Those publications retain counts, timings, refusals and limitations. Deep raw replay of these retired runs will no longer be available.
+
+The inventory follows no symlinks, counts each regular inode once per run and checks active process commands/open descriptors. Allocated file bytes are an inventory, not promised net filesystem reclamation on a shared filesystem. No compiler/KVM call or result change comes from collection. Canonical IR/BTF/images, current WK runs/baselines/cache, borrowed RT/SC/P inputs and EV39's executed-tools foundation remain. EV42's three completed control/diagnostic boots and continuing primary run remain in results/ev-eval-20261017-42/.
+
+EV39 is the input foundation for that actual cryptographic-client run, not merely old measurement output: its retained tools contain the339 source/authority pairs and current controller. This is the observed input-lifetime exception already required by the disk lesson. Older EV results have already retired their private builds; the sole EV42 build is active. No new image tree is made.
