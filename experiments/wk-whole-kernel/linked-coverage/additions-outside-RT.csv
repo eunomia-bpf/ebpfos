@@ -45,37 +45,25 @@ intel_pebs_aliases_ivb,363,kernel-src/arch/x86/events/intel/core.c,False,False,F
 intel_pebs_aliases_skl,368,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-writer-spans-20261017
 intel_pebs_aliases_snb,362,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-writer-spans-20261017
 iput_not_last,13470,kernel-src/fs/inode.c,False,True,False,other module,WK-ready-entry-round4
-is_current_namespace,14267,kernel-src/fs/nsfs.c,False,True,False,other module,WK-ready-entry-round4
-is_empty_dir_inode,13967,kernel-src/fs/libfs.c,False,True,False,other module,WK-ready-entry-round4
 kernfs_get,14832,kernel-src/fs/kernfs/dir.c,False,False,False,other module,WK-ready-entry-round4
 kernfs_test_super,14802,kernel-src/fs/kernfs/mount.c,False,False,False,other module,WK-ready-entry-round4
 m_stop,13768,kernel-src/fs/namespace.c,False,True,False,other module,WK-ready-entry-round4
 may_open_dev,13246,kernel-src/fs/namei.c,False,True,False,other module,WK-ready-entry-round4
 may_write_xattr,13827,kernel-src/fs/xattr.c,False,True,False,other module,WK-ready-entry-round4
-mnt_get_count,13650,kernel-src/fs/namespace.c,False,True,False,other module,WK-ready-entry-round4
-mnt_get_writers,13653,kernel-src/fs/namespace.c,False,True,False,other module,WK-ready-entry-round4
-mnt_may_suid,13766,kernel-src/fs/namespace.c,False,True,False,other module,WK-ready-entry-round4
-mnt_ns_loop,13682,kernel-src/fs/namespace.c,False,True,False,other module,WK-ready-entry-round4
-mnt_release_group_id,13685,kernel-src/fs/namespace.c,False,True,False,other module,WK-ready-entry-round4
 ns_match,14266,kernel-src/fs/nsfs.c,False,True,False,other module,WK-ready-entry-round4
-our_mnt,13764,kernel-src/fs/namespace.c,False,True,False,other module,WK-ready-entry-round4
 path_noexec,13061,kernel-src/fs/exec.c,False,True,False,other module,WK-ready-entry-round4
 pde_put,14624,kernel-src/fs/proc/generic.c,False,False,False,other module,WK-ready-entry-round4
 perf_event_aux_pause,10415,kernel-src/kernel/events/core.c,False,False,False,other module,U-field-writer-spans-20261017
 pid_update_inode,14547,kernel-src/fs/proc/base.c,False,False,False,other module,WK-ready-entry-round4
-pidfs_prepare_pid,14366,kernel-src/fs/pidfs.c,False,True,False,other module,WK-ready-entry-round4
 prepare_to_wait,4791,kernel-src/kernel/sched/wait.c,True,False,False,scheduler logic and initialization,U-loop-pointer-origins-20261017
 prepare_to_wait_event,4790,kernel-src/kernel/sched/wait.c,True,False,True,scheduler logic and initialization,U-loop-pointer-origins-20261017
 proc_alloc_inum,14656,kernel-src/fs/proc/generic.c,False,False,False,other module,WK-ready-entry-round4
 proc_flush_pid,14614,kernel-src/fs/proc/base.c,False,False,False,other module,WK-ready-entry-round4
-seq_put_decimal_ull,13786,kernel-src/fs/seq_file.c,False,True,False,other module,WK-ready-entry-round4
 simple_ioremap_prepare,12030,kernel-src/mm/memory.c,False,False,False,other module,U-field-writer-spans-20261017
 simple_offset_destroy,13960,kernel-src/fs/libfs.c,False,True,False,other module,WK-ready-entry-round4
 simple_offset_init,13955,kernel-src/fs/libfs.c,False,True,False,other module,WK-ready-entry-round4
 simple_statfs,13898,kernel-src/fs/libfs.c,False,True,False,other module,WK-ready-entry-round4
 super_trylock_shared,12938,kernel-src/fs/super.c,False,True,False,other module,WK-ready-entry-round4
-sync_filesystem,14198,kernel-src/fs/sync.c,False,True,False,other module,WK-ready-entry-round4
-sync_lazytime,14108,kernel-src/fs/fs-writeback.c,False,True,True,other module,WK-ready-entry-round4
 task_tick_dl,4649,kernel-src/kernel/sched/deadline.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017
 test_keyed_super,12955,kernel-src/fs/super.c,False,True,False,other module,WK-ready-entry-round4
 tid_fd_update_inode,14673,kernel-src/fs/proc/fd.c,False,False,False,other module,WK-ready-entry-round4

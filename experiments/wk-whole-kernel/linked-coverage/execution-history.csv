@@ -1,4 +1,5 @@
 function,execution_hits,source_id,source_run,function_table
+generic_update_time,552,RT-batch-32,results/rt-image-intake-20261017-01/batch-32,experiments/rt-live/image-intake-data/batch-32/functions.csv
 slub_cpu_dead,2,RT-batch-31,results/rt-image-intake-20261017-01/batch-31,experiments/rt-live/image-intake-data/batch-31/functions.csv
 slub_cpu_setup,2,RT-batch-31,results/rt-image-intake-20261017-01/batch-31,experiments/rt-live/image-intake-data/batch-31/functions.csv
 create_init_stack_vma,389,RT-batch-30,results/rt-image-intake-20261017-01/batch-30,experiments/rt-live/image-intake-data/batch-30/functions.csv
