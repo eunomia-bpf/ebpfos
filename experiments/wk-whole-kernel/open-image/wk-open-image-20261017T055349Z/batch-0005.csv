@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+4441,balance_push_set,1,admitted,0,,,
+4442,sched_cpu_deactivate,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",29,V
+4443,sched_cpu_starting,1,admitted,0,,,
+4444,sched_cpu_wait_empty,1,admitted,0,,,
+4445,sched_cpu_dying,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+4446,sched_init_smp,0,not_compiled,,"native-boundary: native inline get_current in sched_init_smp: refused frame: non-scalar, computational or m",,V
+4447,in_sched_functions,1,admitted,0,,,
+4448,sched_init,0,not_compiled,,"native-boundary: native inline variable__ffs in sched_init: refused frame: non-scalar, computational or mul",,V
+4449,dump_cpu_task,1,rejected,-22,ownership: # must be referenced or trusted,46,U
+4450,call_trace_sched_update_nr_running,1,admitted,0,,,
+4451,__do_trace_sched_update_nr_running_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,51,V
+4452,setup_sched_thermal_decay_shift,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+4453,__initstub__kmod_fair__823_162_sched_fair_sysctl_init7,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+4454,sched_init_granularity,1,admitted,0,,,
+4455,avg_vruntime,1,admitted,0,,,
+4456,entity_eligible,0,not_compiled,,native-boundary,,V
+4457,vruntime_eligible,1,admitted,0,,,
+4458,__pick_root_entity,1,admitted,0,,,
+4459,__pick_first_entity,1,admitted,0,,,
+4460,__pick_last_entity,1,admitted,0,,,
+4461,sched_update_scaling,1,admitted,0,,,
+4462,init_entity_runnable_average,1,rejected,-13,memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,17,V
+4463,post_init_entity_util_avg,1,admitted,0,,,
+4464,enqueue_task_fair,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+4465,dequeue_task_fair,1,admitted,0,,,
+4466,yield_task_fair,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+4467,yield_to_task_fair,0,not_compiled,,native-boundary,,V
+4468,wakeup_preempt_fair,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+4469,pick_task_fair,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),42,V
+4470,pick_next_task_fair,1,admitted,0,,,
+4471,put_prev_task_fair,1,rejected,-22,ownership: # must be referenced or trusted,63,U
+4472,set_next_task_fair,1,rejected,-22,ownership: # must be referenced or trusted,83,U
+4473,select_task_rq_fair,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",76,V
+4474,migrate_task_rq_fair,1,admitted,0,,,
+4475,set_cpus_allowed_fair,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+4476,rq_online_fair,1,admitted,0,,,
+4477,rq_offline_fair,1,admitted,0,,,
+4478,task_tick_fair,1,rejected,-22,ownership: # must be referenced or trusted,59,U
+4479,task_fork_fair,1,admitted,0,,,
+4480,task_dead_fair,1,admitted,0,,,
+4481,switching_from_fair,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',14,V
+4482,switched_from_fair,1,rejected,-22,ownership: # must be referenced or trusted,50,U
+4483,switched_to_fair,1,admitted,0,,,
+4484,prio_changed_fair,1,admitted,0,,,
+4485,reweight_task_fair,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+4486,get_rr_interval_fair,1,admitted,0,,,
+4487,update_curr_fair,1,admitted,0,,,
+4488,update_curr,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+4489,update_se,1,rejected,-13,other: pointer store: destination is not writable,19,V
+4490,update_deadline,0,not_compiled,,native-boundary,,V
+4491,__do_trace_sched_stat_runtime,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,V
+4492,entity_lag,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+4493,__dequeue_entity,1,rejected,-13,other: pointer store: stored value is untrusted or expired,50,V
+4494,__enqueue_entity,1,rejected,-22,other: arg2 expected pointer to func,380,V
+4495,min_vruntime_cb_rotate,1,admitted,0,,,
+4496,update_load_avg,1,rejected,-13,memory_bounds: access beyond BTF type bounds,22,V
+4497,attach_entity_load_avg,1,rejected,-13,memory_bounds: access beyond BTF type bounds,96,V
+4498,set_task_max_allowed_capacity,1,rejected,-13,memory_bounds: access beyond BTF type bounds,36,V
+4499,__do_trace_pelt_cfs_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,V
+4500,update_cfs_rq_load_avg,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+4501,detach_entity_load_avg,1,rejected,-13,memory_bounds: access beyond BTF type bounds,122,V
+4502,__do_trace_sched_util_est_se_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,V
+4503,dequeue_entities,0,not_compiled,,"native-boundary: native inline arch_atomic_inc in dequeue_entities: refused frame: non-scalar, computationa",,V
+4504,remove_entity_load_avg,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,9,V
