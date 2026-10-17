@@ -1,7 +1,7 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,730,U,730,0
+hint-able,1,ownership: # must be referenced or trusted,731,U,731,0
 hint-able,2,pointer_provenance: # invalid mem access 'scalar',354,U,354,0
-hint-able,3,other: pointer store: destination is not writable,183,U,183,0
+hint-able,3,other: pointer store: destination is not writable,184,U,184,0
 hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,149,V,149,0
 hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",112,V,112,0
 hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,98,U,98,0
@@ -17,7 +17,7 @@ hint-able,15,offset_bounds: math between ptr_ pointer and register with unbounde
 hint-able,16,offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V,16,0
 hint-able,17,offset_bounds: value -# makes mem pointer be out of bounds,15,V,15,0
 hint-able,18,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,13,V,13,0
-hint-able,19,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",12,V,12,0
+hint-able,19,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",13,V,13,0
 hint-able,20,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,10,V,10,0
 hint-able,21,memory_bounds: access beyond the end of member <field> (mend:#) in struct <type> with off # size #,9,V,9,0
 hint-able,22,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,9,V,9,0
@@ -41,7 +41,7 @@ hint-able,39,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,
 hint-able,40,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,U,1,0
 hint-able,41,pointer_provenance: # invalid mem access 'mem_or_null',1,V,1,0
 hint-able,42,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1,V,1,0
-not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],718,P,0,718
+not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],719,P,0,719
 not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],491,P,491,0
 not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",145,U,145,0
 not hint-able,4,unresolved_symbol: unresolved extern or call binding,117,P,0,117
@@ -55,8 +55,8 @@ not hint-able,11,btf_prototype: arg## reference type('<symbol>') size cannot be 
 not hint-able,12,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,53,U,53,0
 not hint-able,13,native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,52,P,52,0
 not hint-able,14,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee PTR],36,P,36,0
-not hint-able,15,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),31,V,31,0
-not hint-able,16,verifier_limit: The sequence of # jumps is too complex.,31,U,31,0
+not hint-able,15,verifier_limit: The sequence of # jumps is too complex.,32,U,32,0
+not hint-able,16,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),31,V,31,0
 not hint-able,17,return_abi: At subprogram exit the register # is not a scalar value (ptr_),25,V,25,0
 not hint-able,18,pointer_member_access: cannot access ptr member <field> with moff # in struct <type> with off # size #,19,U,19,0
 not hint-able,19,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FWD],17,P,0,17
@@ -77,10 +77,10 @@ not hint-able,33,"typed_pointer_offset: # is ptr_ invalid variable offset: off=#
 not hint-able,34,return_abi: At subprogram exit the register # is not a scalar value (mem),8,V,8,0
 not hint-able,35,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),8,V,8,0
 not hint-able,36,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),7,V,7,0
-not hint-able,37,native_argument: kernel function <symbol> args## pointer type INT unsigned int is not supported,5,P,5,0
-not hint-able,38,native_argument: kernel function <symbol> args## pointer type INT unsigned long is not supported,5,P,5,0
-not hint-able,39,pointer_member_access: cannot access ptr member <field> with moff # in struct <type> with off # s,5,U,5,0
-not hint-able,40,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),5,V,5,0
+not hint-able,37,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),6,V,6,0
+not hint-able,38,native_argument: kernel function <symbol> args## pointer type INT unsigned int is not supported,5,P,5,0
+not hint-able,39,native_argument: kernel function <symbol> args## pointer type INT unsigned long is not supported,5,P,5,0
+not hint-able,40,pointer_member_access: cannot access ptr member <field> with moff # in struct <type> with off # s,5,U,5,0
 not hint-able,41,verifier_limit: BPF program is too large. Processed # insn,5,U,5,0
 not hint-able,42,other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,4,P,0,4
 not hint-able,43,btf_prototype: arg## has invalid combination of tags,3,P,0,3
