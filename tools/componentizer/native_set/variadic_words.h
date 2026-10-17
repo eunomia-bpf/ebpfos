@@ -40,7 +40,7 @@ inline bool variadicFormatMatches(llvm::StringRef format, llvm::StringRef profil
       else while (i < format.size() && format[i] >= '0' && format[i] <= '9') ++i;
     }
     bool qualified = false;
-    if (i < format.size() && llvm::StringRef("hlzt").contains(format[i])) {
+    if (i < format.size() && llvm::StringRef("hlztL").contains(format[i])) {
       char length = format[i++]; qualified = true;
       if (i < format.size() && (length == 'h' || length == 'l') && format[i] == length) ++i;
     }

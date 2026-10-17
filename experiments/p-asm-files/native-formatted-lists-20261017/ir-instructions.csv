@@ -1,0 +1,9 @@
+allocas,function,gp_headers,instructions,new_formatter_calls,old_formatter_calls,stores,arm,id
+138,print_cfs_rq,46,1882,0,46,353,before,4301
+7,print_cfs_rq,0,903,46,0,14,after,4301
+18,print_rt_rq,6,178,0,6,39,before,4302
+0,print_rt_rq,0,58,6,0,0,after,4302
+30,print_dl_rq,10,327,0,10,69,before,4303
+0,print_dl_rq,0,119,10,0,0,after,4303
+144,proc_sched_show_task,48,1690,0,48,364,before,4305
+9,proc_sched_show_task,2,695,46,2,23,after,4305

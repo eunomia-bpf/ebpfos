@@ -1,0 +1,222 @@
+callee,caller,format,format_index,list_index,profile,reason,saved_prefix,unit,words
+seq_vprintf,print_rt_rq,"
+",1,2,,,01,4302.bc,0
+seq_vprintf,print_rt_rq,"rt_rq[%d]:
+",1,2,w,,01,4302.bc,1
+seq_vprintf,print_rt_rq,"  .%-30s: %lu
+",1,2,sw,,01,4302.bc,2
+vprintk_emit,print_rt_rq,"c
+",3,4,,,3,4302.bc,0
+vprintk_emit,print_rt_rq,"crt_rq[%d]:
+",3,4,w,,3,4302.bc,1
+vprintk_emit,print_rt_rq,"c  .%-30s: %lu
+",3,4,sw,,3,4302.bc,2
+seq_vprintf,print_cfs_rq,"
+",1,2,,,01,4301.bc,0
+seq_vprintf,print_cfs_rq,"cfs_rq[%d]:
+",1,2,w,,01,4301.bc,1
+vprintk_emit,print_cfs_rq,"c
+",3,4,,,3,4301.bc,0
+vprintk_emit,print_cfs_rq,"ccfs_rq[%d]:
+",3,4,w,,3,4301.bc,1
+seq_vprintf,print_cfs_rq,"  .%-30s: %Ld.%06ld
+",1,2,sww,,01,4301.bc,3
+vprintk_emit,print_cfs_rq,"c  .%-30s: %Ld.%06ld
+",3,4,sww,,3,4301.bc,3
+seq_vprintf,print_cfs_rq,"  .%-30s: %Ld.%06ld
+",1,2,sww,,01,4301.bc,3
+vprintk_emit,print_cfs_rq,"c  .%-30s: %Ld.%06ld
+",3,4,sww,,3,4301.bc,3
+seq_vprintf,print_cfs_rq,"  .%-30s: %Ld.%06ld
+",1,2,sww,,01,4301.bc,3
+seq_vprintf,print_cfs_rq,"  .%-30s: %Ld (%d bits)
+",1,2,sww,,01,4301.bc,3
+seq_vprintf,print_cfs_rq,"  .%-30s: %Lu
+",1,2,sw,,01,4301.bc,2
+seq_vprintf,print_cfs_rq,"  .%-30s: %u
+",1,2,sw,,01,4301.bc,2
+vprintk_emit,print_cfs_rq,"c  .%-30s: %Ld.%06ld
+",3,4,sww,,3,4301.bc,3
+vprintk_emit,print_cfs_rq,"c  .%-30s: %Ld (%d bits)
+",3,4,sww,,3,4301.bc,3
+vprintk_emit,print_cfs_rq,"c  .%-30s: %Lu
+",3,4,sw,,3,4301.bc,2
+vprintk_emit,print_cfs_rq,"c  .%-30s: %u
+",3,4,sw,,3,4301.bc,2
+seq_vprintf,print_cfs_rq,"  .%-30s: %Ld.%06ld
+",1,2,sww,,01,4301.bc,3
+vprintk_emit,print_cfs_rq,"c  .%-30s: %Ld.%06ld
+",3,4,sww,,3,4301.bc,3
+seq_vprintf,print_cfs_rq,"  .%-30s: %Ld.%06ld
+",1,2,sww,,01,4301.bc,3
+vprintk_emit,print_cfs_rq,"c  .%-30s: %Ld.%06ld
+",3,4,sww,,3,4301.bc,3
+seq_vprintf,print_cfs_rq,"  .%-30s: %Ld.%06ld
+",1,2,sww,,01,4301.bc,3
+seq_vprintf,print_cfs_rq,"  .%-30s: %d
+",1,2,sw,,01,4301.bc,2
+seq_vprintf,print_cfs_rq,"  .%-30s: %d
+",1,2,sw,,01,4301.bc,2
+seq_vprintf,print_cfs_rq,"  .%-30s: %d
+",1,2,sw,,01,4301.bc,2
+seq_vprintf,print_cfs_rq,"  .%-30s: %d
+",1,2,sw,,01,4301.bc,2
+seq_vprintf,print_cfs_rq,"  .%-30s: %ld
+",1,2,sw,,01,4301.bc,2
+seq_vprintf,print_cfs_rq,"  .%-30s: %lu
+",1,2,sw,,01,4301.bc,2
+seq_vprintf,print_cfs_rq,"  .%-30s: %lu
+",1,2,sw,,01,4301.bc,2
+seq_vprintf,print_cfs_rq,"  .%-30s: %lu
+",1,2,sw,,01,4301.bc,2
+seq_vprintf,print_cfs_rq,"  .%-30s: %u
+",1,2,sw,,01,4301.bc,2
+seq_vprintf,print_cfs_rq,"  .%-30s: %ld
+",1,2,sw,,01,4301.bc,2
+seq_vprintf,print_cfs_rq,"  .%-30s: %ld
+",1,2,sw,,01,4301.bc,2
+seq_vprintf,print_cfs_rq,"  .%-30s: %ld
+",1,2,sw,,01,4301.bc,2
+vprintk_emit,print_cfs_rq,"c  .%-30s: %Ld.%06ld
+",3,4,sww,,3,4301.bc,3
+vprintk_emit,print_cfs_rq,"c  .%-30s: %d
+",3,4,sw,,3,4301.bc,2
+vprintk_emit,print_cfs_rq,"c  .%-30s: %d
+",3,4,sw,,3,4301.bc,2
+vprintk_emit,print_cfs_rq,"c  .%-30s: %d
+",3,4,sw,,3,4301.bc,2
+vprintk_emit,print_cfs_rq,"c  .%-30s: %d
+",3,4,sw,,3,4301.bc,2
+vprintk_emit,print_cfs_rq,"c  .%-30s: %ld
+",3,4,sw,,3,4301.bc,2
+vprintk_emit,print_cfs_rq,"c  .%-30s: %lu
+",3,4,sw,,3,4301.bc,2
+vprintk_emit,print_cfs_rq,"c  .%-30s: %lu
+",3,4,sw,,3,4301.bc,2
+vprintk_emit,print_cfs_rq,"c  .%-30s: %lu
+",3,4,sw,,3,4301.bc,2
+vprintk_emit,print_cfs_rq,"c  .%-30s: %u
+",3,4,sw,,3,4301.bc,2
+vprintk_emit,print_cfs_rq,"c  .%-30s: %ld
+",3,4,sw,,3,4301.bc,2
+vprintk_emit,print_cfs_rq,"c  .%-30s: %ld
+",3,4,sw,,3,4301.bc,2
+vprintk_emit,print_cfs_rq,"c  .%-30s: %ld
+",3,4,sw,,3,4301.bc,2
+seq_vprintf,proc_sched_show_task,"%s (%d, #threads: %d)
+",1,2,,pointer word is not an anonymous immutable C string,01,4305.bc,3
+seq_vprintf,proc_sched_show_task,"-------------------------------------------------------------------
+",1,2,,,01,4305.bc,0
+vprintk_emit,proc_sched_show_task,"c%s (%d, #threads: %d)
+",3,4,,pointer word is not an anonymous immutable C string,3,4305.bc,3
+vprintk_emit,proc_sched_show_task,"c-------------------------------------------------------------------
+",3,4,,,3,4305.bc,0
+seq_vprintf,proc_sched_show_task,"%-45s:%14Ld.%06ld
+",1,2,sww,,01,4305.bc,3
+vprintk_emit,proc_sched_show_task,"c%-45s:%14Ld.%06ld
+",3,4,sww,,3,4305.bc,3
+seq_vprintf,proc_sched_show_task,"%-45s:%14Ld.%06ld
+",1,2,sww,,01,4305.bc,3
+vprintk_emit,proc_sched_show_task,"c%-45s:%14Ld.%06ld
+",3,4,sww,,3,4305.bc,3
+vprintk_emit,proc_sched_show_task,"c%-45s:%14Ld.%06ld
+",3,4,sww,,3,4305.bc,3
+vprintk_emit,proc_sched_show_task,"c%-45s:%21Ld
+",3,4,sw,,3,4305.bc,2
+vprintk_emit,proc_sched_show_task,"c%-45s:%21Ld
+",3,4,sw,,3,4305.bc,2
+vprintk_emit,proc_sched_show_task,"c%-45s:%21Ld
+",3,4,sw,,3,4305.bc,2
+vprintk_emit,proc_sched_show_task,"c%-45s:%21Ld
+",3,4,sw,,3,4305.bc,2
+vprintk_emit,proc_sched_show_task,"c%-45s:%21Ld
+",3,4,sw,,3,4305.bc,2
+vprintk_emit,proc_sched_show_task,"c%-45s:%21Ld
+",3,4,sw,,3,4305.bc,2
+vprintk_emit,proc_sched_show_task,"c%-45s:%21Ld
+",3,4,sw,,3,4305.bc,2
+vprintk_emit,proc_sched_show_task,"c%-45s:%21Ld
+",3,4,sw,,3,4305.bc,2
+vprintk_emit,proc_sched_show_task,"c%-45s:%21Ld
+",3,4,sw,,3,4305.bc,2
+vprintk_emit,proc_sched_show_task,"c%-45s:%21Ld
+",3,4,sw,,3,4305.bc,2
+vprintk_emit,proc_sched_show_task,"c%-45s:%21Ld
+",3,4,sw,,3,4305.bc,2
+vprintk_emit,proc_sched_show_task,"c%-45s:%21Ld
+",3,4,sw,,3,4305.bc,2
+vprintk_emit,proc_sched_show_task,"c%-45s:%21Ld
+",3,4,sw,,3,4305.bc,2
+vprintk_emit,proc_sched_show_task,"c%-45s:%21Ld
+",3,4,sw,,3,4305.bc,2
+vprintk_emit,proc_sched_show_task,"c%-45s:%21Ld
+",3,4,sw,,3,4305.bc,2
+seq_vprintf,proc_sched_show_task,"%-45s:%14Ld.%06ld
+",1,2,sww,,01,4305.bc,3
+seq_vprintf,proc_sched_show_task,"%-45s:%21Ld
+",1,2,sw,,01,4305.bc,2
+seq_vprintf,proc_sched_show_task,"%-45s:%21Ld
+",1,2,sw,,01,4305.bc,2
+seq_vprintf,proc_sched_show_task,"%-45s:%21Ld
+",1,2,sw,,01,4305.bc,2
+seq_vprintf,proc_sched_show_task,"%-45s:%21Ld
+",1,2,sw,,01,4305.bc,2
+seq_vprintf,proc_sched_show_task,"%-45s:%21Ld
+",1,2,sw,,01,4305.bc,2
+seq_vprintf,proc_sched_show_task,"%-45s:%21Ld
+",1,2,sw,,01,4305.bc,2
+seq_vprintf,proc_sched_show_task,"%-45s:%21Ld
+",1,2,sw,,01,4305.bc,2
+seq_vprintf,proc_sched_show_task,"%-45s:%21Ld
+",1,2,sw,,01,4305.bc,2
+seq_vprintf,proc_sched_show_task,"%-45s:%21Ld
+",1,2,sw,,01,4305.bc,2
+seq_vprintf,proc_sched_show_task,"%-45s:%21Ld
+",1,2,sw,,01,4305.bc,2
+seq_vprintf,proc_sched_show_task,"%-45s:%21Ld
+",1,2,sw,,01,4305.bc,2
+seq_vprintf,proc_sched_show_task,"%-45s:%21Ld
+",1,2,sw,,01,4305.bc,2
+seq_vprintf,proc_sched_show_task,"%-45s:%21Ld
+",1,2,sw,,01,4305.bc,2
+seq_vprintf,proc_sched_show_task,"%-45s:%21Ld
+",1,2,sw,,01,4305.bc,2
+seq_vprintf,proc_sched_show_task,"%-45s:%21Ld
+",1,2,sw,,01,4305.bc,2
+seq_vprintf,proc_sched_show_task,"%-45s:%21Ld
+",1,2,sw,,01,4305.bc,2
+seq_vprintf,proc_sched_show_task,"%-45s:%21Ld
+",1,2,sw,,01,4305.bc,2
+vprintk_emit,proc_sched_show_task,"c%-45s:%21Ld
+",3,4,sw,,3,4305.bc,2
+vprintk_emit,proc_sched_show_task,"c%-45s:%21Ld
+",3,4,sw,,3,4305.bc,2
+seq_vprintf,proc_sched_show_task,"%-45s:%21Ld
+",1,2,sw,,01,4305.bc,2
+vprintk_emit,proc_sched_show_task,"c%-45s:%21Ld
+",3,4,sw,,3,4305.bc,2
+seq_vprintf,proc_sched_show_task,"%-45s:%21Ld
+",1,2,sw,,01,4305.bc,2
+vprintk_emit,proc_sched_show_task,"c%-45s:%21Ld
+",3,4,sw,,3,4305.bc,2
+seq_buf_vprintf,preempt_model_str,LAZY%s,1,2,,pointer word is not an anonymous immutable C string,01,3852.bc,1
+seq_vprintf,print_dl_rq,"
+",1,2,,,01,4303.bc,0
+seq_vprintf,print_dl_rq,"dl_rq[%d]:
+",1,2,w,,01,4303.bc,1
+seq_vprintf,print_dl_rq,"  .%-30s: %lu
+",1,2,sw,,01,4303.bc,2
+seq_vprintf,print_dl_rq,"  .%-30s: %lld
+",1,2,sw,,01,4303.bc,2
+seq_vprintf,print_dl_rq,"  .%-30s: %lld
+",1,2,sw,,01,4303.bc,2
+vprintk_emit,print_dl_rq,"c
+",3,4,,,3,4303.bc,0
+vprintk_emit,print_dl_rq,"cdl_rq[%d]:
+",3,4,w,,3,4303.bc,1
+vprintk_emit,print_dl_rq,"c  .%-30s: %lu
+",3,4,sw,,3,4303.bc,2
+vprintk_emit,print_dl_rq,"c  .%-30s: %lld
+",3,4,sw,,3,4303.bc,2
+vprintk_emit,print_dl_rq,"c  .%-30s: %lld
+",3,4,sw,,3,4303.bc,2

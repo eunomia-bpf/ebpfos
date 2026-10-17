@@ -51,6 +51,7 @@
 #include "native_set/forwarded_addresses.h"
 #include "native_set/forwarded_scalar_bounds.h"
 #include "native_set/forwarded_trusted_arguments.h"
+#include "native_set/formatted_list_calls.h"
 #include "native_set/string_contract_calls.h"
 #include "native_set/bound_object_consumers.h"
 #include "native_set/scalar_packet_calls.h"
@@ -711,6 +712,9 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     unsigned nativeObjectFormals=ebpfos::native_set::bindObjectFormalCalls(module,list,types,
         [](ImageTypes &types,Type *value,unsigned id){return matches(types,value,id);});
     if(nativeObjectFormals)outs()<<"{\"native_object_formals\":"<<nativeObjectFormals<<"}\n";
+    unsigned nativeLists=ebpfos::native_set::bindFormattedListCalls(module,list,types,
+        [](ImageTypes &types,Function &function,const btf_type *proto){return matches(types,function,proto);});
+    if(nativeLists)outs()<<"{\"native_formatted_lists\":"<<nativeLists<<"}\n";
     unsigned nativeStrings=ebpfos::native_set::bindStringContractCalls(module,list,types,
         [](ImageTypes &types,Function &function,const btf_type *proto){return matches(types,function,proto);});
     if(nativeStrings)outs()<<"{\"native_string_contracts\":"<<nativeStrings<<"}\n";

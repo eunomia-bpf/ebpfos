@@ -1,0 +1,2 @@
+screened_functions,formatter_calls,rewritten_calls,refused_calls,affected_functions,native_interfaces,scalar_tail_interfaces,advanced,admitted,lost,linked_in_place_delta,host_controls,kvm_pairs,differences,removed_gp_headers,net_removed_ir_instructions,net_removed_stores,net_removed_allocas,prior_bindings_lost,scope
+80,111,108,3,4,30,3,3,0,0,0,16,28672,0,108,2302,788,314,0,four affected frozen scheduler bodies with real internal providers; WK module delta and RT activation pending

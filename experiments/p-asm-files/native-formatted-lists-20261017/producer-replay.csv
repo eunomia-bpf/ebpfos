@@ -1,0 +1,4 @@
+linked_input,final_producer_output,sha256,equal
+native.bc,span-native.bc,8966ace3fb055e45ca27c10d8e5c96cb44b8e53f9ac8397d975de8fa84a0aa08,True
+contracts.btf,span-contracts.btf,e9058787e775b9497a3ce06e3b59a9476875ada00e5bb03e4fde8e44670bee18,True
+fragment.def,span-fragment.def,9772724177188076ad84924f95dbee1776568aebc24498a4cefe0ebee4fa918f,True

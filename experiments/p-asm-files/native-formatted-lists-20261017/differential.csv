@@ -1,0 +1,2 @@
+family,pairs,differences,scope,raw,boot_sha256,binary_sha256
+disposable SysV formatted-list ABI,28672,0,"KVM userspace C; complete 168-byte state plus return; GP8/GP16, scalar tail, string, Linux L and overflow; no original scheduler execution",results/p-native-lists-20261017/verified-family/family.txt.gz,e77eaca3f9ca47414ffc1aa46bf83ea6e884ace5c69b041513eb36cf44c3bff8,1f7865c88fb76787431b4c1b35d9879baf6191807ad4ea436f8a8a56d338723a

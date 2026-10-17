@@ -43,3 +43,6 @@ LLVM modules produce invalid UTF-8 in `probe-first.json`. Owning both names
 with `.str()` repairs the static inventory. Initial/final probes are in
 `results/v-typed-global-inputs-20261014/checks.tar.gz`; this query repair adds
 no admissions.
+
+
+The [October17 formatted-list name decoder](../../experiments/p-asm-files/native-formatted-lists-20261017/analysis.md) initially returns the original-name StringRef into a local reconstructed string. Only two of six expected aliases select;the retained zero.ll records that intermediate. Validate the reversible encoding with the temporary,then return the original-name slice from the stable input symbol. The final seven-profile family selects correctly,including forwarded fixed arguments and GP overflow. No bad-name result receives admission credit.

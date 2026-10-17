@@ -838,3 +838,6 @@ bytes stay unchanged. Corrected normal/failure KVM reaches339/restores339 with
 7104 matching observations. Its separate native oracle is explicitly reused
 from the immediately preceding boot because that mode consumes no entry metadata;
 it is not counted as an additional boot. No new product identity gate is added.
+
+
+The [October17 formatted-list evidence](../../experiments/p-asm-files/native-formatted-lists-20261017/analysis.md) catches similarly named family-final/final-family directories during extraction:the latest frozen producer’s binary is a different artifact. Run that exact binary in the final verified-family KVM guest and record its command-input hash;do not attach the earlier binary’s receipt to a later test directory. The reported28,672 pairs use only the final receipt,not a sum of repeated controls.

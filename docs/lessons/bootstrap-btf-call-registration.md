@@ -213,3 +213,6 @@ now reports a short active set before attempting to read the absent PP
 result, rather than obscuring registration failure as a missing output file.
 No verifier rule, budget or native interface is relaxed. Raw failed and final
 guests remain under `results/pp-field-20261016-02/` and `-03/`.
+
+
+The [October17 formatted-list adapter](../../experiments/p-asm-files/native-formatted-lists-20261017/analysis.md) repeats the stale-selector trap:30 added bindings move native_init’s counter8882→8912. The first scoped boot omits registration and its eight disallowed-call verdicts receive no progress credit. Rebinding actual archive symbols with retained_order preserves all282 ordinary/two console initializers;only that selector changes. The corrected KVM registers8,501 IDs with registration=0,replacement=0,and only its paired body verdicts are credited.

@@ -1,0 +1,15 @@
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| Recover disposable SysV formatter lists into checked typed arguments and scalar tails | Advanced3, admitted0, lost0 in four scoped scheduler bodies | KVM28,672 complete return/state pairs,0 differences;16 host controls |
+
+Linked in place:+0. [All80 retained class members](class.csv),[111 calls](profiles.csv):108 calls across four bodies select30 interfaces together;three unproven string arguments keep their original boundary. [Real paired stops](stops.csv):the CFS printer advances to `avg_vruntime`'s trusted-pointer obligation;RT/DL printers advance to the native nullable-argument obligation;`proc_sched_show_task` keeps its first va_list stop. Real internal providers remain. WK alone measures the module delta;RT activation is pending.
+
+The generic adapter preserves GP offsets,initialized saved prefix/argument values,and eight-byte overflow slots. Pointers stay typed;only scalar tails use records. Original prototypes,flags and other contracts remain checked. Escaped/observed lists,unknown string provenance and unbounded byte-buffer prefixes refuse. [Controls](controls.csv),[family execution](differential.csv). Host native builds are diagnostics;the KVM family is userspace C,not original scheduler execution.
+
+The compiler removes108 dead GP headers:net2,302 LLVM instructions,788 stores and314 allocas disappear in the four bodies. [Before/after IR](ir-instructions.csv). [Thirty native entries](machine.csv) contain the real bodies with0 original forwarding calls and0 SIMD instructions;their2,533 instructions include reconstructed native GP frames. This is no complete-call-path or timing claim.
+
+The corrected KVM image registers8,501 IDs,registration=0,replacement=0. All8,471 prior function IDs and20,386 reachable prototype nodes retain their semantics. [Registration](registration.csv),[prior bindings](prior-bindings.csv),[final producer replay](producer-replay.csv). The first image's stale initcall selector skipped registration and receives no verifier progress credit;all282 ordinary/two console selectors are now accounted for. [Failed attempts](diagnostics.csv).
+
+WK/SC/RT:build with `build-formatted-lists.sh`,inventory the complete affected source class using matching Clang annotations,then run the generic producer on current coherent native IR/BTF/catalog. Append its fragment and retained BTF;refresh retained initcall selectors against actual archive symbols before linking. Durable diagnostic inputs are `.build/p-native-binding-bulk-20261014/string-contracts/lists/`;the matched image is `image-lists/` beside them. Coalesce on the current RT substrate and keep active pins. Next P step:existing literal-NULL projection at the optional native prefix;U/V retain the internal trusted-pointer obligation. No whole-image batch,new KOperation,verifier/budget change or timing study.
+
+Raw:`results/p-native-lists-20261017/` retains exact sources,commands,registration,eight final verifier triplets,family output and failed setup. [Identities](identities.csv),[raw inventory](archives.csv). Canonical IR/BTF/images were borrowed in place.

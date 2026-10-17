@@ -1,0 +1,2 @@
+count,registration,replacement,prior_bindings,prior_reachable_nodes,prior_graph_or_id_changes,source_order_selectors,console_selectors,refreshed_selector,raw
+8501,0,0,8471,20386,0,282,2,native_init:8882->8912,results/p-native-lists-20261017/sc-scoped/kernel.log.gz

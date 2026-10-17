@@ -1,0 +1,81 @@
+function,id,kind,bound_calls,changed,scope
+__do_trace_cpu_idle,3986,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_ipi_send_cpu,3745,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_pelt_cfs_tp,3920,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_pelt_cfs_tp.4967,4057,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_pelt_dl_tp,4059,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_pelt_rt_tp,4038,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_pelt_se_tp,4054,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_sched_cpu_capacity_tp,3938,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_sched_dl_replenish_tp,4085,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_sched_dl_server_start_tp,4122,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_sched_dl_server_stop_tp,4101,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_sched_dl_throttle_tp,4087,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_sched_dl_update_tp,4091,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_sched_entry_tp,3758,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_sched_exit_tp,3764,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_sched_migrate_task,3738,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_sched_pi_setprio,3851,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_sched_set_need_resched_tp,3744,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_sched_set_state_tp,3779,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_sched_stat_runtime,3912,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_sched_switch,3762,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_sched_update_nr_running_tp,3872,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_sched_util_est_cfs_tp,3942,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_sched_util_est_se_tp,3923,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_sched_wait_task,3802,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_sched_wake_idle_without_ipi,3746,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_sched_wakeup,3729,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_sched_wakeup_new,3826,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__do_trace_sched_waking,3728,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_pelt_cfs_tp,3679,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_pelt_dl_tp,3677,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_pelt_hw_tp,3675,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_pelt_irq_tp,3673,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_pelt_rt_tp,3671,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_pelt_se_tp,3669,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_compute_energy_tp,3667,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_cpu_capacity_tp,3665,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_dl_replenish_tp,3663,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_dl_server_start_tp,3661,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_dl_server_stop_tp,3659,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_dl_throttle_tp,3657,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_dl_update_tp,3655,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_entry_tp,3653,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_exit_tp,3651,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_kthread_stop,3649,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_kthread_stop_ret,3647,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_kthread_work_execute_start,3643,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_kthread_work_queue_work,3641,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_migrate_task,3639,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_overutilized_tp,3637,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_pi_setprio,3635,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_prepare_exec,3633,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_process_exec,3631,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_process_exit,3629,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_process_fork,3627,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_process_free,3625,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_process_wait,3623,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_set_need_resched_tp,3621,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_set_state_tp,3619,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_stat_runtime,3617,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_switch,3615,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_update_nr_running_tp,3613,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_util_est_cfs_tp,3611,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_util_est_se_tp,3609,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_wait_task,3607,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_wake_idle_without_ipi,3605,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_wakeup,3603,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_wakeup_new,3601,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__traceiter_sched_waking,3599,tracepoint/perf instrumentation,0,False,retained 80-member pointee class; host interface selection only
+__x64_sys_sched_rr_get_interval,4171,scheduler logic and initialization,0,False,retained 80-member pointee class; host interface selection only
+cpupri_cleanup,4323,scheduler logic and initialization,0,False,retained 80-member pointee class; host interface selection only
+dattrs_equal,4353,scheduler logic and initialization,0,False,retained 80-member pointee class; host interface selection only
+free_sched_domains,4343,scheduler logic and initialization,0,False,retained 80-member pointee class; host interface selection only
+preempt_model_str,3852,scheduler logic and initialization,0,False,retained 80-member pointee class; host interface selection only
+print_cfs_rq,4301,scheduler logic and initialization,46,True,retained 80-member pointee class; host interface selection only
+print_dl_rq,4303,scheduler logic and initialization,10,True,retained 80-member pointee class; host interface selection only
+print_rt_rq,4302,scheduler logic and initialization,6,True,retained 80-member pointee class; host interface selection only
+proc_sched_show_task,4305,scheduler logic and initialization,46,True,retained 80-member pointee class; host interface selection only
+sugov_exit,4267,scheduler logic and initialization,0,False,retained 80-member pointee class; host interface selection only
+sugov_stop,4269,scheduler logic and initialization,0,False,retained 80-member pointee class; host interface selection only

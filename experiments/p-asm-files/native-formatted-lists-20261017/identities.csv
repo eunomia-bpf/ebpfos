@@ -1,0 +1,57 @@
+role,path,bytes,sha256
+product source,/workspaces/repository/tools/componentizer/btf_type_pass.cpp,173872,9dcd48fe9a58afd80779cd8e326f5e18d5c418319264dcb8cb5d178156c202cd
+product source,/workspaces/repository/tools/componentizer/native_set/formatted_list_calls.h,8232,017d20d9c0ff46a2d317c983ff903243c5140098f4bc266d3f56f4d4790358f2
+product source,/workspaces/repository/tools/componentizer/native_set/formatted_list_entries.cpp,16345,ee2ab77187360d741c08d187c5cc2584f5edbdf9635959f4c64c871befd6bf47
+product source,/workspaces/repository/tools/componentizer/native_set/formatted_list_name.h,2100,ea3a9c043ac2b65c824540fdfe9264b3517c40f822153dd0c25bb97c7ffd4e9b
+product source,/workspaces/repository/tools/componentizer/native_set/formatted_list_words.h,8300,4668c481eaa01495ad181e0630c47465b6d154c637bc5265d97b6cb70488e73b
+product source,/workspaces/repository/tools/componentizer/native_set/test_formatted_list_calls.cpp,2756,cf7740cc9dc5ef2c0673b8531fbb75c09cf6915de6f3f98abfef56f208005be9
+product source,/workspaces/repository/tools/componentizer/native_set/test_formatted_list_entries.py,10575,5b9e9834ef4daec4f1234bffd2ebf76ddb18c5b7f67447aec4e769c4f140b733
+product source,/workspaces/repository/tools/componentizer/native_set/build-formatted-lists.sh,714,f3569691b9f9e7ebb100a4254624051af656c46b77575949b8de96a54e102a84
+product source,/workspaces/repository/tools/componentizer/native_set/variadic_words.h,9192,2a7231c4d137f8ae49e3c8a6befd299a128605f4b5c76d87acc791186f7579d8
+frozen tested compiler source,/tmp/p-native-va-20261016/source/tools/componentizer/btf_type_pass.cpp,173872,9dcd48fe9a58afd80779cd8e326f5e18d5c418319264dcb8cb5d178156c202cd
+frozen tested compiler source,/tmp/p-native-va-20261016/source/tools/componentizer/native_set/formatted_list_calls.h,8232,017d20d9c0ff46a2d317c983ff903243c5140098f4bc266d3f56f4d4790358f2
+frozen tested compiler source,/tmp/p-native-va-20261016/source/tools/componentizer/native_set/formatted_list_entries.cpp,16345,ee2ab77187360d741c08d187c5cc2584f5edbdf9635959f4c64c871befd6bf47
+frozen tested compiler source,/tmp/p-native-va-20261016/source/tools/componentizer/native_set/formatted_list_name.h,2100,ea3a9c043ac2b65c824540fdfe9264b3517c40f822153dd0c25bb97c7ffd4e9b
+frozen tested compiler source,/tmp/p-native-va-20261016/source/tools/componentizer/native_set/formatted_list_words.h,8300,4668c481eaa01495ad181e0630c47465b6d154c637bc5265d97b6cb70488e73b
+frozen tested compiler source,/tmp/p-native-va-20261016/source/tools/componentizer/native_set/variadic_words.h,9192,2a7231c4d137f8ae49e3c8a6befd299a128605f4b5c76d87acc791186f7579d8
+actual derived input/tool,/tmp/p-native-va-20261016/checked-types.so,2277696,d93e1f6c972148f5a4464643407eb7611cf33f3591df34d7f192a44f47bcb5a4
+actual derived input/tool,/tmp/p-native-va-20261016/frozen-final-tools/formatted-list-entries,229280,0ed9f9077b401803d3debdd580eac69660fdbad7f12cfb0795b946318cb79309
+actual derived input/tool,/tmp/p-native-va-20261016/frozen-final-tools/test-formatted-list-calls,181552,53ee4a538106b2d9d527f43250b0d774b03f2118178216cdd5f75567e29cf779
+actual derived input/tool,/tmp/p-native-va-20261016/final-family/family,799744,1f7865c88fb76787431b4c1b35d9879baf6191807ad4ea436f8a8a56d338723a
+actual derived input/tool,/tmp/p-native-va-20261016/baseline.def,725783,fa115f9a08a1574b50a59bac84ec9ee592df1a46a785a4656fcb166551a209e1
+actual derived input/tool,/tmp/p-native-va-20261016/before.def,725783,fa115f9a08a1574b50a59bac84ec9ee592df1a46a785a4656fcb166551a209e1
+actual derived input/tool,/tmp/p-native-va-20261016/after.def,731662,1abd1dc7a5c01f660bfbaaadc07197b20135d779ec41b9a588e13b050ec14a3d
+actual derived input/tool,/tmp/p-native-va-20261016/formats.json,4059,69813391a770c87c0de1e10b9189a2ce675e0737b073ebfa46f03525e2e0449e
+actual derived input/tool,/tmp/p-native-va-20261016/profiles.json,21164,d69a4305ea35807dc284e9158ca5f0829d5dc259ec3ebc2738be4af77d612be3
+actual derived input/tool,/tmp/p-native-va-20261016/compiler.def,762640,175ed3dcacf80c450b816f4c651930b056f1ecb3d3b514f15180ece8b158bbb5
+actual derived input/tool,/tmp/p-native-va-20261016/registration.def,800458,fb05088cf9d25c14c0ed3453b52f70a6011c88a6c47638c92d0957abe48e428e
+actual derived input/tool,/tmp/p-native-va-20261016/native.bc,137844156,8966ace3fb055e45ca27c10d8e5c96cb44b8e53f9ac8397d975de8fa84a0aa08
+actual derived input/tool,/tmp/p-native-va-20261016/contracts.btf,3211224,e9058787e775b9497a3ce06e3b59a9476875ada00e5bb03e4fde8e44670bee18
+actual derived input/tool,/tmp/p-native-va-20261016/initcalls.lds,19052,921d48e33c32c8069b49683b364e8dc04a07abe00c57387bc8d2e87401125673
+actual derived input/tool,/tmp/p-native-va-20261016/vmlinux.o,125519016,0c08461d569861614499a4e7dffb64613fe7a2a6c92ac136ab7d8c46a0d42dff
+actual derived input/tool,/tmp/p-native-va-20261016/native_set.o,7201696,1d9d3b95df8a1b5d71ce96ac43ce4d37c6aa9f7ca8508003ef62baa00c704f6b
+actual derived input/tool,/tmp/p-native-va-20261016/wk-tools/loader,3614512,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+actual derived input/tool,/tmp/p-native-va-20261016/wk-tools/driver,2181816,e8668c24a06d01ac68aaf48c5d3c5ac756dd22c49cb8db2277010157de223f0c
+actual derived input/tool,/tmp/p-native-va-20261016/wk-tools/linker,2144776,83bed25e15b0e5c34823651f711a669235c33bfa944e7f6158f1d7a895eac961
+actual derived input/tool,/tmp/p-native-va-20261016/wk-tools/field-tool,2322432,d0ce79ce4cecfa0d8a20082597000478ae55c663277f21354b8f6fdbc6fe3077
+actual derived input/tool,/tmp/p-native-va-20261016/semantic-retained-audit,69592,f2ab1ec1fff09ac05d431884e866bbcaa574c0862ff373a5a8e8d8fcd2d358b2
+actual derived input/tool,/tmp/p-native-va-20261016/stats,27464,b9a1fcb07b219f73ab1b387014c772d10db5839b131b14db554daa7455f2f77a
+actual derived input/tool,/tmp/p-native-va-20261016/prepare-scoped.py,3590,abb65cd5bb7689c26f080bf88be7630b48136163cdba1f6a384da06e7f978260
+actual derived input/tool,/tmp/p-native-va-20261016/run-scoped.py,1422,3e3935bebf48c449ea3ac847d3f0f9d0c0616d51f215d16f48247413e873160d
+actual derived input/tool,/tmp/p-native-va-20261016/build-image.py,2480,cd84633e16059ec1a170440b9bd66d2abc0161eec2dc0e39e4f64d2ca4745ed6
+borrowed prior or current diagnostic image,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/image-sc/vmlinux,77292416,b69a65343cb4c81682aa2806b723ac1380e5009821d351cec89dd9af3f4a564a
+borrowed prior or current diagnostic image,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/image-sc/arch/x86/boot/bzImage,3441664,caa3083e15431fb9650656034822a30446c3e09b6570642d78e7675971e33338
+borrowed prior or current diagnostic image,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/image-lists/vmlinux,77343288,931c7b39689d8b2ce07d30fc38a2ff64f9ab885638de608afef147e41096dd93
+borrowed prior or current diagnostic image,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/image-lists/arch/x86/boot/bzImage,3441664,e77eaca3f9ca47414ffc1aa46bf83ea6e884ace5c69b041513eb36cf44c3bff8
+durable diagnostic handoff,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/lists/compiler.def,762640,175ed3dcacf80c450b816f4c651930b056f1ecb3d3b514f15180ece8b158bbb5
+durable diagnostic handoff,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/lists/contracts.btf,3211224,e9058787e775b9497a3ce06e3b59a9476875ada00e5bb03e4fde8e44670bee18
+durable diagnostic handoff,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/lists/formats.json,4059,69813391a770c87c0de1e10b9189a2ce675e0737b073ebfa46f03525e2e0449e
+durable diagnostic handoff,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/lists/fragment.def,5878,9772724177188076ad84924f95dbee1776568aebc24498a4cefe0ebee4fa918f
+durable diagnostic handoff,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/lists/initcalls.lds,19052,921d48e33c32c8069b49683b364e8dc04a07abe00c57387bc8d2e87401125673
+durable diagnostic handoff,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/lists/native.bc,137844156,8966ace3fb055e45ca27c10d8e5c96cb44b8e53f9ac8397d975de8fa84a0aa08
+durable diagnostic handoff,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/lists/native_set.o,7201696,1d9d3b95df8a1b5d71ce96ac43ce4d37c6aa9f7ca8508003ef62baa00c704f6b
+durable diagnostic handoff,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/lists/profiles.json,21164,d69a4305ea35807dc284e9158ca5f0829d5dc259ec3ebc2738be4af77d612be3
+durable diagnostic handoff,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/lists/registration.def,800458,fb05088cf9d25c14c0ed3453b52f70a6011c88a6c47638c92d0957abe48e428e
+durable diagnostic handoff,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/lists/vmlinux.a,5542,299c7d2c0a8e365039a662ee6133974e354d066ca204e0173036cea8f4073443
+durable diagnostic handoff,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/lists/vmlinux.o,125519016,0c08461d569861614499a4e7dffb64613fe7a2a6c92ac136ab7d8c46a0d42dff
+final span-checked producer; outputs equal linked inputs,/tmp/p-native-va-20261016/span-producer,237928,7e85d578e4514e4af5e66c47a3aec54a6110419ac5a772a8ad8653f32c11fdb6

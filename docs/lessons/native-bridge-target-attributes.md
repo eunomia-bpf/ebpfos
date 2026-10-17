@@ -21,3 +21,6 @@ The historical binding pass copied target constraints rather than source purity 
 ## Notice it early
 
 Inspect attributes and native disassembly of compiler-created functions under actual Kbuild flags. Exercise the earliest reachable call, before FPU setup as applicable, rather than relying only on a userspace host test.
+
+
+The [October17 formatter generator](../../experiments/p-asm-files/native-formatted-lists-20261017/analysis.md) initially creates entries without the original kernel target attributes;that diagnostic link is stopped before image execution. Preserve the native attributes while clearing the obsolete parameter-relative memory summary after arguments become local/global storage. The final30 native entries contain2,533 instructions,zero SIMD operands and zero original forwarding calls;the family also checks no-FPU codegen. These are machine checks,not original scheduler execution.
