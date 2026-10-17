@@ -723,3 +723,26 @@ __x64_sys_rt_sigqueueinfo,3261,"native-boundary: native inline get_current in __
 __copy_siginfo_from_user,3262,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,post_copy_siginfo_from_user
 __x64_sys_rt_tgsigqueueinfo,3263,"native-boundary: native inline get_current in __x64_sys_rt_tgsigqueueinfo: refused frame: non-scalar, compu",native-boundary: outside original function lacks a checked native binding,__copy_siginfo_from_user;do_send_specific
 do_sigaction,3265,"native-boundary: native inline get_current in do_sigaction: refused frame: non-scalar, computational or mul",native-boundary: outside original function lacks a checked native binding,sigaction_compat_abi
+__x64_sys_setpriority,3279,"native-boundary: native inline get_current in __x64_sys_setpriority: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,find_user;set_one_prio
+set_one_prio,3280,"native-boundary: native inline get_current in set_one_prio: refused frame: non-scalar, computational or mul",native-boundary: outside original function lacks a checked native binding,can_nice
+__x64_sys_getpriority,3281,"native-boundary: native inline get_current in __x64_sys_getpriority: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,find_user
+__x64_sys_setregid,3283,native-boundary,native-boundary: outside original function lacks a checked native binding,__sys_setregid
+__x64_sys_setgid,3285,native-boundary,native-boundary: outside original function lacks a checked native binding,__sys_setgid
+__sys_setreuid,3286,"native-boundary: native inline get_current in __sys_setreuid: refused frame: non-scalar, computational or m",native-boundary: outside original function lacks a checked native binding,cap_task_fix_setuid;flag_nproc_exceeded;set_user
+set_user,3287,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,alloc_uid
+__x64_sys_setreuid,3289,native-boundary,native-boundary: outside original function lacks a checked native binding,__sys_setreuid
+__sys_setuid,3290,"native-boundary: native inline get_current in __sys_setuid: refused frame: non-scalar, computational or mul",native-boundary: outside original function lacks a checked native binding,cap_task_fix_setuid;flag_nproc_exceeded;set_user
+__x64_sys_setuid,3291,native-boundary,native-boundary: outside original function lacks a checked native binding,__sys_setuid
+__sys_setresuid,3292,"native-boundary: native inline get_current in __sys_setresuid: refused frame: non-scalar, computational or ",native-boundary: outside original function lacks a checked native binding,cap_task_fix_setuid;flag_nproc_exceeded;set_user
+__x64_sys_setresuid,3293,native-boundary,native-boundary: outside original function lacks a checked native binding,__sys_setresuid
+__x64_sys_setresgid,3296,native-boundary,native-boundary: outside original function lacks a checked native binding,__sys_setresgid
+__sys_setfsuid,3298,"native-boundary: native inline get_current in __sys_setfsuid: refused frame: non-scalar, computational or m",native-boundary: outside original function lacks a checked native binding,cap_task_fix_setuid
+__x64_sys_setfsuid,3299,native-boundary,native-boundary: outside original function lacks a checked native binding,__sys_setfsuid
+__x64_sys_setfsgid,3301,native-boundary,native-boundary: outside original function lacks a checked native binding,__sys_setfsgid
+__x64_sys_setpgid,3310,"native-boundary: native inline get_current in __x64_sys_setpgid: refused frame: non-scalar, computational o",native-boundary: outside original function lacks a checked native binding,change_pid
+__x64_sys_getpgid,3311,native-boundary,native-boundary: outside original function lacks a checked native binding,do_getpgid
+__x64_sys_getpgrp,3313,native-boundary,native-boundary: outside original function lacks a checked native binding,do_getpgid
+ksys_setsid,3315,"native-boundary: native inline get_current in ksys_setsid: refused frame: non-scalar, computational or mult",native-boundary: outside original function lacks a checked native binding,change_pid;proc_clear_tty
+__x64_sys_setsid,3316,native-boundary,native-boundary: outside original function lacks a checked native binding,ksys_setsid
+__x64_sys_sethostname,3321,"native-boundary: native inline get_current in __x64_sys_sethostname: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,uts_proc_notify
+__x64_sys_setdomainname,3323,"native-boundary: native inline get_current in __x64_sys_setdomainname: refused frame: non-scalar, computati",native-boundary: outside original function lacks a checked native binding,uts_proc_notify
