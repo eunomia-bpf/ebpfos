@@ -275,3 +275,9 @@ __sysvec_x86_platform_ipi,931,"native-boundary: {""native_entries"":#,""native_b
 get_stack_info_noinstr,943,"native-boundary: native inline get_current in get_stack_info_noinstr: refused frame: non-scalar, computatio",native-boundary: outside original function lacks a checked native binding,in_task_stack
 hpet_time_init,946,native-boundary,native-boundary: outside original function lacks a checked native binding,hpet_enable;pit_timer_init;setup_default_timer_irq
 oops_begin,964,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,oops_enter
+__die,966,native-boundary,native-boundary: outside original function lacks a checked native binding,__die_body;__die_header
+__die_body,968,"native-boundary: native inline get_current in __die_body: refused frame: non-scalar, computational or multi",native-boundary: outside original function lacks a checked native binding,atomic_notifier_call_chain
+die,970,native-boundary,native-boundary: outside original function lacks a checked native binding,__die_body;__die_header;oops_begin;oops_end
+die_addr,971,native-boundary,native-boundary: outside original function lacks a checked native binding,__die_body;__die_header;oops_begin;oops_end
+default_do_nmi,984,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,io_check_error;nmi_handle;pci_serr_error;run_crash_ipi_callback;unknown_nmi_error
+trim_bios_range,1005,native-boundary,native-boundary: outside original function lacks a checked native binding,__e820__range_update;e820__range_remove;e820__update_table
