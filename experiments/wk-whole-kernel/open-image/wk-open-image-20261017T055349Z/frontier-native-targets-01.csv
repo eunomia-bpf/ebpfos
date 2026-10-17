@@ -13,6 +13,7 @@ perf_aux_output_end,6,P
 update_curr_dl,6,P
 avg_vruntime,5,P
 cpupri_set,5,P
+on_each_cpu_cond_mask,5,P
 vruntime_eligible,5,P
 __accumulate_pelt_segments,4,P
 __intel_pmu_enable_all,4,P
@@ -20,7 +21,6 @@ __text_poke,4,P
 do_trap,4,P
 intel_pmu_disable_bts,4,P
 memunmap,4,P
-on_each_cpu_cond_mask,4,P
 perf_aux_output_begin,4,P
 __copy_xstate_to_uabi_buf,3,P
 __die_body,3,P
@@ -134,6 +134,7 @@ wakeup_preempt_dl,2,P
 warn_bad_vsyscall,2,P
 xfeature_get_offset,2,P
 __amd_pmu_enable_all,1,P
+__bpf_arch_ibpb,1,P
 __checkparam_dl,1,P
 __do_trace_emulate_vsyscall,1,P
 __do_trace_irq_work_entry,1,P
@@ -368,6 +369,8 @@ setup_new_dl_entity,1,P
 setup_pebs_time,1,P
 simple_strtoull,1,P
 smp_text_poke_int3_handler,1,P
+spec_ctrl_current,1,P
+speculation_ctrl_update_current,1,P
 start_kernel,1,P
 stop_machine_cpuslocked,1,P
 stop_machine_from_inactive_cpu,1,P
