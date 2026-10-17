@@ -16,7 +16,7 @@ Per-process plus agent evolution: **1 bounded no-hook loop /2 processes /1 selec
 
 [Scoped predicate call spans](../eval/agent-evolution/call-spans/analysis.md):native30ns;plain/routed-original30–40ns medians by input state,260,000 accepted calls. Tracing remains;binding-only cost unresolved.
 
-Open-boundary whole image: **820 own admitted /1,429 compiled /2,624 completed of20,965**;18,341 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **834 own admitted /1,449 compiled /2,688 completed of20,965**;18,277 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 Target **kernel/sched**: frozen scope **646 compiled /323 own /323 complete objects admitted**,235 logic/42 trace-forwarders/44 tracing/2 initstubs. Latest links:+5 logic/0 wrappers. **390 compiled/unlinked:229 rejected /75 not checked /86 admitted.** [Names,contexts,PCs](open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md).
 

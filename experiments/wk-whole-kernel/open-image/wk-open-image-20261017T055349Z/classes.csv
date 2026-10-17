@@ -1,15 +1,15 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,376,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,341,U
-native-boundary,228,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,397,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,349,U
+native-boundary,240,V
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,138,V
 "native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",117,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,103,V
-ownership: # must be referenced or trusted,57,U
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",32,V
+ownership: # must be referenced or trusted,58,U
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",33,V
 other: pointer store: destination is not writable,23,V
-unresolved_symbol: unresolved extern or call binding,20,P
-field_authority: pointer store: field authority missing for func## type=# off=# size=#,16,U
+unresolved_symbol: unresolved extern or call binding,22,P
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,17,U
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),13,V
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,12,U
 memory_bounds: access beyond BTF type bounds,12,V
@@ -19,9 +19,9 @@ other: # is ptr_<type> invalid negative access: off=-#,11,V
 other: # type=scalar expected=fp,11,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),11,V
 pointer_provenance: # invalid mem access 'scalar',10,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg0,9,V
 other: # cannot write into rdonly_untrusted_mem,8,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",8,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg0,8,V
 other: pointer store: stored value is untrusted or expired,7,V
 btf_metadata: pointer store: stored value is not a BTF pointer,6,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,6,V
@@ -105,6 +105,8 @@ native-boundary: native inline __wrmsrq in speculation_ctrl_update: refused fram
 "native-boundary: native inline get_current in __emulate_vsyscall: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline get_current in __sched_setscheduler: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline get_current in __set_cpus_allowed_ptr_locked: refused frame: non-scalar, com",1,V
+"native-boundary: native inline get_current in acpi_register_gsi_ioapic: refused frame: non-scalar, computat",1,V
+"native-boundary: native inline get_current in acpi_unregister_gsi_ioapic: refused frame: non-scalar, comput",1,V
 "native-boundary: native inline get_current in arch_prctl_spec_ctrl_set: refused frame: non-scalar, computat",1,V
 "native-boundary: native inline get_current in cpu_startup_entry: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline get_current in default_idle_call: refused frame: non-scalar, computational o",1,V
@@ -150,6 +152,7 @@ native-boundary: native inline native_cpuid in save_microcode_in_initrd: refused
 "native-boundary: native inline native_read_msr_safe in perf_msr_probe: refused frame: non-scalar, computati",1,V
 "native-boundary: native inline variable__ffs in __setup_pebs_counter_group: refused frame: non-scalar, comp",1,V
 "native-boundary: native inline variable__ffs in allocate_fake_cpuc: refused frame: non-scalar, computationa",1,V
+"native-boundary: native inline variable__ffs in amd_detect_prefcore: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline variable__ffs in can_migrate_task: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline variable__ffs in dequeue_rt_stack: refused frame: non-scalar, computational ",1,U
 "native-boundary: native inline variable__ffs in dl_task_offline_migration: refused frame: non-scalar, compu",1,V
