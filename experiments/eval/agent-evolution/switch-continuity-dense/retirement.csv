@@ -1,0 +1,2 @@
+path,regular_files,allocated_file_bytes,archived_members_byte_compared,verified_result_commit,canonical_copies
+.build/wk-whole-kernel/wk-switch-continuity-dense-20261017T085557Z,62,55087104,44,68e5eb2f9,0

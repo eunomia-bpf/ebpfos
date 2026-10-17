@@ -1,0 +1,3 @@
+path,mode,regular_files,allocated_file_bytes,analysis,pushed_extracts,retained
+results/wk-matched-20261017T083829Z,retire directory,78,13537280,experiments/eval/agent-evolution/matched/analysis.md,14,
+results/wk-agent-evolution-20261017T072943Z,retire payloads except retained inputs,203,29278208,experiments/eval/agent-evolution/analysis.md,11,controller-final-build.json.gz;controller-source.tar.gz;prepared-inputs.tar.gz
