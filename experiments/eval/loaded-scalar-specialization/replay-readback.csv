@@ -1,0 +1,6 @@
+check,actual,passed,new_KVM_calls
+compressed replay members checked against current build,44,True,0
+frozen reader result tables byte equal,16,True,0
+older round7 result tables byte equal before retirement,9,True,0
+host compiler methods; 82020 native return/write pairs,10,True,0
+existing lane union regression methods,10,True,0

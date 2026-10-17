@@ -33,12 +33,19 @@ def write(path,data):
 def scoped_call_cost(label,directory=None):
     """Retain a priced syscall scope without projecting it onto the module."""
     if label not in ['Whole image','Target kernel/sched']:return 'Unmeasured'
+    include_specialization=directory is None
     directory=directory or ROOT/'experiments/wk-whole-kernel/sched-call-cost'
     path=directory/'contrasts.csv'
     if not path.exists():return 'Unmeasured'
     active=[r for r in rows(path)if r['arm']in ['active-forward','active-reverse']]
     assert len(active)==4
     ratios=[float(r['ratio'])for r in active]
+    extra=ROOT/'experiments/eval/loaded-scalar-specialization/unchanged-overhead.csv'
+    if include_specialization and extra.exists():
+        overhead=rows(extra)
+        assert {(r['arm'],r['baseline'])for r in overhead}=={(a,b)for a in ['forward','reverse']for b in ['before','after']}and len(overhead)==4
+        ratios.extend(float(r['ratio'])for r in overhead)
+        return f'2 measured syscalls: {min(ratios):.2f}–{max(ratios):.2f}× (priority_max unstable); binding unmeasured'
     return f'1 function: sched_yield {min(ratios):.2f}–{max(ratios):.2f}× syscall; binding unmeasured'
 
 def leading_classes(data,limit=8):
