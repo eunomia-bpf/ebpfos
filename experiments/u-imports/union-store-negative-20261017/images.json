@@ -1,0 +1,20 @@
+[
+  {
+    "arm": "before",
+    "path": ".build/u-store-union-overlap-20261017/before/image/vmlinux",
+    "bytes": 77894832,
+    "sha256": "66f2a82b63bfacefc4a1d23da425eee1ade5407a9075cbf911cbf53e1d5e89bf",
+    "native_bindings": 8518,
+    "native_flags_equal": true,
+    "btf_bytes": 3215318
+  },
+  {
+    "arm": "after",
+    "path": ".build/u-store-union-overlap-20261017/after/image/vmlinux",
+    "bytes": 77898776,
+    "sha256": "40b1c5eaba5dde8debb67fcf7f331e6dd2def1774db6a5a7ab24c29d52ed3814",
+    "native_bindings": 8518,
+    "native_flags_equal": true,
+    "btf_bytes": 3215318
+  }
+]

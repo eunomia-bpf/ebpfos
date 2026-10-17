@@ -1,5 +1,7 @@
 # Repeated narrow contracts signaled a memory-model gap
 
+The [discarded union-store restriction](../../experiments/u-imports/union-store-negative-20261017/analysis.md) shows why accepting scalar union representation writes is not evidence of a pointer safety defect. The actual reload remains scalar and its dereference refuses. Rejecting every alternate pointer view loses11 of20 admitted real bodies without justifying a stronger read fact. Preserve valid representation writes and distinguish field permission, stored-value checks and actual read facts before changing the verifier. The candidate was discarded; the initial control oracle is explicitly corrected.
+
 The [mixed packet/object correction](../../experiments/u-imports/sized-object-contracts-20261017/analysis.md)
 finds a prototype-wide inference exclusion behind the scheduler ownership
 class: one sized buffer suppressed requirements for unrelated object inputs.

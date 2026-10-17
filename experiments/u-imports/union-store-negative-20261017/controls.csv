@@ -1,0 +1,27 @@
+arm,case,admitted,errno,executed,initial_expected,interpretation
+before,scalar-union,1,0,0,1,load-only storage control; initial oracle is not a safety proof
+before,missing-authority,0,13,0,0,load-only storage control; initial oracle is not a safety proof
+before,union-read-is-not-pointer,0,13,0,0,scalar read gives no pointer fact
+before,pointer-overlay,1,0,0,0,load-only storage control; initial oracle is not a safety proof
+before,pointer-overlay-full,1,0,0,0,load-only storage control; initial oracle is not a safety proof
+before,pointer-overlay-tail,0,13,0,0,load-only storage control; initial oracle is not a safety proof
+before,pointer-overlay-callback,1,0,0,0,load-only storage control; initial oracle is not a safety proof
+before,pointer-null,1,0,0,1,load-only storage control; initial oracle is not a safety proof
+before,pointer-valid,1,0,0,1,load-only storage control; initial oracle is not a safety proof
+before,pointer-scalar,0,13,0,0,load-only storage control; initial oracle is not a safety proof
+before,pointer-partial,0,13,0,0,load-only storage control; initial oracle is not a safety proof
+before,wrong-pointee,0,13,0,0,load-only storage control; initial oracle is not a safety proof
+before,wrong-space,0,13,0,0,load-only storage control; initial oracle is not a safety proof
+after,scalar-union,1,0,0,1,load-only storage control; initial oracle is not a safety proof
+after,missing-authority,0,13,0,0,load-only storage control; initial oracle is not a safety proof
+after,union-read-is-not-pointer,0,13,0,0,scalar read gives no pointer fact
+after,pointer-overlay,0,13,0,0,load-only storage control; initial oracle is not a safety proof
+after,pointer-overlay-full,0,13,0,0,load-only storage control; initial oracle is not a safety proof
+after,pointer-overlay-tail,0,13,0,0,load-only storage control; initial oracle is not a safety proof
+after,pointer-overlay-callback,0,13,0,0,load-only storage control; initial oracle is not a safety proof
+after,pointer-null,1,0,0,1,load-only storage control; initial oracle is not a safety proof
+after,pointer-valid,1,0,0,1,load-only storage control; initial oracle is not a safety proof
+after,pointer-scalar,0,13,0,0,load-only storage control; initial oracle is not a safety proof
+after,pointer-partial,0,13,0,0,load-only storage control; initial oracle is not a safety proof
+after,wrong-pointee,0,13,0,0,load-only storage control; initial oracle is not a safety proof
+after,wrong-space,0,13,0,0,load-only storage control; initial oracle is not a safety proof
