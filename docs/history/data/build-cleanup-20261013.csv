@@ -314,3 +314,5 @@ asm-source-inputs,2026-10-15T05:42Z
 rt-native-entry-20261014-01,2026-10-15T05:42Z
 asm-source-inputs,2026-10-16T09:24Z
 p-entry-callbacks-20261015,2026-10-16T09:24Z
+kernel-x86_64,2026-10-16T21:12Z
+kvm-test-kernel-x86_64,2026-10-16T21:12Z
