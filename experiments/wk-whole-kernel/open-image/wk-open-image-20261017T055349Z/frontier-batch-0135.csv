@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+8648,check_subprogs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8649,check_and_resolve_insns,0,not_compiled,,codegen: unsupported argument ABI,,,V
+8650,check_attach_btf_id,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8651,sort_subprogs_topo,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8652,mark_fastcall_patterns,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8653,do_check_common,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8654,do_check_subprogs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8655,convert_pseudo_ld_imm64,1,admitted,-22,,,56,
+8656,adjust_btf_func,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',46,46,V
+8657,subprog_name,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,92,92,U
+8658,init_func_state,1,admitted,0,,,,
+8659,subprog_returns_void,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8660,mark_reg_unknown,1,rejected,-13,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",19,19,V
+8661,acquire_reference_state,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8662,do_check,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8663,pop_stack,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8664,__check_reg_arg,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8665,adjust_scalar_min_max_vals,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8666,assign_scalar_id_before_mov,1,admitted,0,,,,
+8667,coerce_reg_to_size_sx,1,admitted,0,,,,
+8668,coerce_subreg_to_size_sx,1,admitted,0,,,,
+8669,zext_32_to_64,1,admitted,0,,,,
+8670,reg_bounds_sync,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8671,adjust_reg_min_max_vals,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8672,reg_bounds_sanity_check,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8673,check_load_mem,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8674,atomic_ptr_type_ok,1,admitted,0,,,,
+8675,check_mem_access,0,not_compiled,,codegen: unsupported argument ABI,,,V
+8676,save_aux_ptr_type,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8677,check_store_reg,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8678,kfunc_spin_allowed,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8679,check_func_call,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8680,check_kfunc_call,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8681,check_helper_call,0,not_compiled,,codegen: unsupported argument ABI,,,V
+8682,push_stack,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8683,check_resource_leak,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8684,prepare_func_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8685,check_global_subprog_return_code,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8686,check_return_code,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8687,find_prev_entry,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,306,306,U
+8688,widen_imprecise_scalars,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8689,regs_refine_cond_op,1,admitted,0,,,,
+8690,sanitize_speculative_path,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8691,collect_linked_regs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8692,linked_regs_pack,1,admitted,0,,,,
+8693,regs_bounds_sanity_check_branches,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8694,sync_linked_regs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8695,mark_ptr_not_null_reg,1,admitted,0,,,,
+8696,mark_ptr_or_null_regs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8697,try_match_pkt_pointers,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8698,__check_ptr_off_reg,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8699,__mark_reg_unknown,1,admitted,0,,,,
+8700,find_good_pkt_pointers,1,rejected,-13,other: pointer store: destination is not writable,76,76,V
+8701,release_reference_nomark,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8702,mark_ptr_or_null_reg,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8703,reg_btf_record,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8704,release_reference_state,1,rejected,-22,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,89,89,V
+8705,scalar32_min_max_add,1,admitted,0,,,,
+8706,scalar_min_max_add,1,admitted,0,,,,
+8707,__collect_linked_regs,1,rejected,-22,offset_bounds: value -# makes mem pointer be out of bounds,48,48,V
+8708,maybe_widen_reg,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,47,47,V
+8709,verbose_invalid_scalar,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8710,check_reg_type,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8711,check_func_arg_reg_off,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P

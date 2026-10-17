@@ -1824,3 +1824,38 @@ __add_used_map,8644,"native-boundary: {""native_entries"":#,""native_bodies"":#,
 __add_used_btf,8645,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,verbose
 add_subprog_and_kfunc,8646,native-boundary,native-boundary: outside original function lacks a checked native binding,add_subprog;bpf_add_kfunc_desc;btf_find_by_name_kind;btf_find_decl_tag_value;verbose
 lower_kop_proof_regions,8647,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_add_kfunc_desc;bpf_patch_insn_data;bpf_prog_kop_requirements;bpf_validate_kop_proof_seq;bpf_validate_kop_single_entry;verbose;verifier_remove_insns
+check_subprogs,8648,native-boundary,native-boundary: outside original function lacks a checked native binding,verbose
+sort_subprogs_topo,8651,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_find_containing_subprog;subprog_name;verbose
+mark_fastcall_patterns,8652,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_get_call_summary
+do_check_common,8653,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acquire_reference_state;bpf_free_backedges;bpf_free_verifier_state;bpf_get_btf_vmlinux;bpf_log;bpf_vlog_reset;btf_prepare_func_arg_info;do_check;init_func_state;mark_reg_unknown;pop_stack;subprog_name;subprog_returns_void;verbose
+do_check_subprogs,8654,native-boundary,native-boundary: outside original function lacks a checked native binding,do_check_common;subprog_name;verbose
+subprog_returns_void,8659,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_log;btf_type_skip_modifiers
+acquire_reference_state,8661,native-boundary,native-boundary: outside original function lacks a checked native binding,realloc_array
+pop_stack,8663,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_copy_verifier_state;bpf_free_verifier_state;bpf_vlog_reset
+__check_reg_arg,8664,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_is_reg64;mark_reg_unknown;verbose
+adjust_scalar_min_max_vals,8665,native-boundary,native-boundary: outside original function lacks a checked native binding,__update_reg32_bounds;__update_reg_bounds;coerce_reg_to_size;maybe_fork_scalars;reg_bounds_sync;scalar32_min_max_add;scalar32_min_max_sdiv;scalar32_min_max_smod;scalar32_min_max_sub;scalar_min_max_add;scalar_min_max_sdiv;scalar_min_max_smod;scalar_min_max_sub;tnum_mul;verbose;zext_32_to_64
+reg_bounds_sync,8670,"native-boundary: native inline fls64 in reg_bounds_sync: refused frame: non-scalar, computational or multi-",native-boundary: outside original function lacks a checked native binding,__reg_deduce_bounds;__update_reg_bounds
+adjust_reg_min_max_vals,8671,native-boundary,native-boundary: outside original function lacks a checked native binding,adjust_ptr_min_max_vals;adjust_scalar_min_max_vals;bpf_mark_chain_precision;mark_reg_unknown;print_verifier_state;verbose
+reg_bounds_sanity_check,8672,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_log
+check_load_mem,8673,native-boundary,native-boundary: outside original function lacks a checked native binding,__check_reg_arg;check_mem_access;reg_bounds_sanity_check;save_aux_ptr_type
+save_aux_ptr_type,8676,native-boundary,native-boundary: outside original function lacks a checked native binding,verbose
+check_store_reg,8677,native-boundary,native-boundary: outside original function lacks a checked native binding,__check_reg_arg;check_mem_access;save_aux_ptr_type
+check_func_call,8679,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_find_containing_subprog;bpf_log;btf_check_subprog_call;check_resource_leak;clear_all_pkt_pointers;clear_caller_saved_regs;mark_reg_unknown;print_verifier_state;push_stack;set_callee_state;setup_func_entry;subprog_name;subprog_returns_void;verbose
+push_stack,8682,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_copy_verifier_state;verbose
+check_resource_leak,8683,native-boundary,native-boundary: outside original function lacks a checked native binding,verbose
+prepare_func_exit,8684,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_log;bpf_mark_chain_precision;find_prev_entry;free_func_state;print_verifier_state;verbose;verbose_invalid_scalar;widen_imprecise_scalars
+check_global_subprog_return_code,8685,native-boundary,native-boundary: outside original function lacks a checked native binding,__check_reg_arg;reg_type_str;subprog_returns_void;verbose
+check_return_code,8686,"native-boundary: native inline fls64 in check_return_code: refused frame: non-scalar, computational or mult",native-boundary: outside original function lacks a checked native binding,__check_ptr_off_reg;__check_reg_arg;bpf_mark_chain_precision;btf_type_resolve_ptr;reg_type_str;subprog_returns_void;verbose;verbose_invalid_scalar
+widen_imprecise_scalars,8688,native-boundary,native-boundary: outside original function lacks a checked native binding,maybe_widen_reg
+sanitize_speculative_path,8690,native-boundary,native-boundary: outside original function lacks a checked native binding,mark_reg_unknown;push_stack
+collect_linked_regs,8691,native-boundary,native-boundary: outside original function lacks a checked native binding,__collect_linked_regs
+regs_bounds_sanity_check_branches,8693,native-boundary,native-boundary: outside original function lacks a checked native binding,reg_bounds_sanity_check
+sync_linked_regs,8694,native-boundary,native-boundary: outside original function lacks a checked native binding,reg_bounds_sync;scalar32_min_max_add;scalar_min_max_add;zext_32_to_64
+mark_ptr_or_null_regs,8696,native-boundary,native-boundary: outside original function lacks a checked native binding,mark_ptr_or_null_reg;release_reference_nomark
+try_match_pkt_pointers,8697,native-boundary,native-boundary: outside original function lacks a checked native binding,find_good_pkt_pointers
+__check_ptr_off_reg,8698,native-boundary,native-boundary: outside original function lacks a checked native binding,reg_type_str;tnum_strn;verbose
+release_reference_nomark,8701,native-boundary,native-boundary: outside original function lacks a checked native binding,release_reference_state
+mark_ptr_or_null_reg,8702,native-boundary,native-boundary: outside original function lacks a checked native binding,mark_ptr_not_null_reg;reg_btf_record
+reg_btf_record,8703,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_find_struct_meta
+verbose_invalid_scalar,8709,native-boundary,native-boundary: outside original function lacks a checked native binding,verbose
+check_func_arg_reg_off,8711,native-boundary,native-boundary: outside original function lacks a checked native binding,__check_ptr_off_reg;verbose
