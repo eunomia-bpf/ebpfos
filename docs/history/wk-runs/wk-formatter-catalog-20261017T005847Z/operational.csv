@@ -1,0 +1,11 @@
+metric,value
+cache_allocated_bytes,189999443968
+cache_bound_bytes,200000000000
+collector_released_bytes,2018140160
+collector_bounded,True
+full_raw_directories,2
+registry_scratch_retired,True
+canonical_asset_copies,0
+new_full_batches,0
+new_original_admissions,0
+new_links,0
