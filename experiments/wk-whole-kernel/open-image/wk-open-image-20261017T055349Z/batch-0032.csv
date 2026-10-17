@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+1223,flush_ptrace_hw_breakpoint,1,rejected,-22,ownership: # must be referenced or trusted,10,U
+1224,hw_breakpoint_restore,0,not_compiled,,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,,P
+1225,hw_breakpoint_exceptions_notify,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1226,hw_breakpoint_pmu_read,1,admitted,0,,,
+1227,tsc_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1228,mark_tsc_unstable,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1229,read_tsc,1,admitted,0,,,
+1230,tsc_cs_enable,1,admitted,0,,,
+1231,tsc_resume,1,admitted,0,,,
+1232,tsc_cs_mark_unstable,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1233,tsc_cs_tick_stable,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1234,tsc_early_khz_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1235,notsc_setup,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",7,V
+1236,recalibrate_cpu_khz,1,admitted,0,,,
+1237,check_tsc_unstable,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1238,__initstub__kmod_tsc__396_1453_init_tsc_clocksource6,0,not_compiled,,native-boundary,,V
+1239,init_tsc_clocksource,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1240,tsc_refine_calibration_work,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1241,tsc_read_refs,1,admitted,0,,,
+1242,set_cyc2ns_scale,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+1243,__set_cyc2ns_scale,1,admitted,0,,,
+1244,__initstub__kmod_tsc__393_1071_cpufreq_register_tsc_scaling1,0,not_compiled,,native-boundary,,V
+1245,cpufreq_register_tsc_scaling,0,not_compiled,,native-boundary,,V
+1246,time_cpufreq_notifier,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+1247,__cyc2ns_read,1,admitted,0,,,
+1248,cyc2ns_read_begin,1,admitted,0,,,
+1249,cyc2ns_read_end,1,admitted,0,,,
+1250,native_sched_clock,1,admitted,0,,,
+1251,native_sched_clock_from_tsc,1,admitted,0,,,
+1252,using_native_sched_clock,1,admitted,0,,,
+1253,paravirt_set_sched_clock,1,admitted,0,,,
+1254,sched_clock,1,admitted,0,,,
+1255,native_calibrate_tsc,1,admitted,0,,,
+1256,native_calibrate_cpu_early,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1257,tsc_save_sched_clock_state,1,admitted,0,,,
+1258,tsc_restore_sched_clock_state,1,admitted,0,,,
+1259,unsynchronized_tsc,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1260,tsc_early_init,0,not_compiled,,native-boundary,,V
+1261,determine_cpu_tsc_frequencies,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1262,tsc_enable_sched_clock,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+1263,cyc2ns_init_boot_cpu,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+1264,pit_hpet_ptimer_calibrate_cpu,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1265,tsc_init,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+1266,native_calibrate_cpu,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+1267,cyc2ns_init_secondary_cpus,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,71,U
+1268,check_system_tsc_reliable,1,admitted,0,,,
+1269,detect_art,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,43,U
+1270,calibrate_delay_is_known,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1271,cpu_khz_from_msr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1272,io_delay_param,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",10,V
+1273,native_io_delay,0,not_compiled,,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,,V
+1274,io_delay_init,1,admitted,0,,,
+1275,rtc_cmos_write,1,admitted,0,,,
+1276,rtc_cmos_read,1,admitted,0,,,
+1277,__initstub__kmod_rtc__323_147_add_rtc_cmos6,0,not_compiled,,native-boundary,,V
+1278,add_rtc_cmos,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1279,mach_set_cmos_time,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1280,mach_get_cmos_time,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1281,update_persistent_clock64,1,admitted,0,,,
+1282,read_persistent_clock64,1,rejected,-22,ownership: # must be referenced or trusted,15,U
+1283,arch_remove_reservations,1,admitted,0,,,
+1284,arch_static_call_transform,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+1285,__static_call_validate,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1286,__static_call_transform,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
