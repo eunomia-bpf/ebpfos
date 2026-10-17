@@ -96,3 +96,14 @@ for a physical word and correctly failed emitted ABI checks; corrected physical
 metadata then passes. Initial BPF root counts stopped at local labels; complete
 .text disassembly filtered by STT_FUNC bounds gives the counts above. Neither
 failed diagnostic was activated. [Diagnostics](busybox-abi-data/diagnostics.csv).
+
+After `42b18f62c` and its scoped CSVs were pushed, RT removed only its completed
+busybox-abi build leaf, three guest outputs, preparation/code trees and raw packages:
+34 paths, 10849 regular files,
+751525888 unique allocated file bytes. No live process
+referenced those paths. Deep raw citations above now name retired output;
+committed extracts retain observations. All1100 current366 artifact/image
+references, its manifest and7 retained archives remain hash-identical; all7
+archives pass CRC. Canonical366 triples and all older referenced artifacts,
+actual images and archives remain, with two reusable RT build roots.
+[Removal inventory](busybox-abi-data/retirement.csv).
