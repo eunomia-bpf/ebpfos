@@ -87,3 +87,7 @@ pointer-word raw root: **6,174 files / 214,287,555 logical bytes**
 SHA was rechecked and inventory fsynced before deletion. Zero U build trees
 remain. Current compressed source/tools/metadata/checks, provisional metadata
 and unchanged prior source packet are retained. [Inventory](retirement.csv).
+
+## Raw-path retirement after the scheduler step
+
+After64b113d44 reached origin/main, `results/u-cpu-writer-roots-20261017/` was removed. Its complete checked build archive remains byte-identical at `results/u-scheduler-ownership-20261017/prior-cpu-writer-evidence.tar.gz` (SHA256 `66b34279602b1e44f01bccab10ff24519b26c905e00426805053f0dd37668145`), including all13 before/after source tables and frozen tools. The older32-name source/authority/differential handoff is at `results/u-scheduler-ownership-20261017/previous-live-handoff/`. Standalone old raw logs outside that archive are gone; no new execution claim is made. [New inventory](../sized-object-contracts-20261017/retirement.csv).
