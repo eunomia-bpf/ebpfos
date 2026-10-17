@@ -1,0 +1,9 @@
+function,version,slot,rc
+read_persistent_clock64,1,1,0
+read_persistent_clock64,2,17,0
+acpi_register_gsi,1,2,0
+acpi_register_gsi,2,18,0
+arch_cpuhp_kick_ap_alive,1,0,0
+arch_cpuhp_kick_ap_alive,2,16,0
+handle_irq_desc,1,3,0
+handle_irq_desc,2,19,0

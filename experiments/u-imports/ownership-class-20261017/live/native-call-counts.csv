@@ -1,0 +1,17 @@
+function,version,cpu,calls
+arch_cpuhp_kick_ap_alive,0,0,0
+arch_cpuhp_kick_ap_alive,0,1,0
+arch_cpuhp_kick_ap_alive,0,2,0
+arch_cpuhp_kick_ap_alive,0,3,0
+read_persistent_clock64,0,0,0
+read_persistent_clock64,0,1,0
+read_persistent_clock64,0,2,0
+read_persistent_clock64,0,3,0
+acpi_register_gsi,0,0,0
+acpi_register_gsi,0,1,0
+acpi_register_gsi,0,2,0
+acpi_register_gsi,0,3,0
+handle_irq_desc,0,0,0
+handle_irq_desc,0,1,0
+handle_irq_desc,0,2,0
+handle_irq_desc,0,3,0

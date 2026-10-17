@@ -1,0 +1,14 @@
+metric,value
+new_linked_in_place,4
+scheduler_new_linked,0
+BusyBox_new_linked,0
+common_resident,4
+entry_byte_checks,40
+decoded_nonzero_targets,32
+normal_restored,4
+forced_restored,4
+observed_compiled_calls,0
+per_call_timing_samples,0
+new_field_hints,0
+new_read_promotions,0
+runtime_guests,3

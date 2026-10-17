@@ -1,0 +1,10 @@
+path,bytes,sha256
+/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,3445760,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+/workspaces/repository/.build/u-ownership-class-20261017/runtime-tools/publication-current.so,2368568,4c8cf9584f0c66c6d8ccd23523e14c85eed700d06492e59a853f4b8d87a6513d
+/workspaces/repository/.build/u-ownership-class-20261017/runtime-tools/component-driver-current,2615296,6b2a40159488b9a667ad98e745aa75e4a3988e30eb9b3c619e0fa5727d618b80
+/workspaces/repository/.build/u-ownership-class-20261017/runtime-tools/field-tool-published,2866728,6b547f2fbeb2a73cd95b2b5227749cd0c83d6d13ce16832c577e38e2b16e4574
+/workspaces/repository/.build/u-ownership-class-20261017/runtime-build-inputs/scheduler-load,798976,910d43bb3778519866a31249e846e3de35eb543eec72cfad82f7f1e5828574fd
+/workspaces/repository/.build/u-ownership-class-20261017/live-run/runtime-build/controller,6945768,065662dc917e9d1f44be6becc04c81eb7fb7df4fb45f85ac7ad188e0ae850e5f
+/workspaces/repository/.build/u-ownership-class-20261017/live-run/runtime-build/function_entries.bpf.o,15120,651837248d7588708d8600c3e8743384865faec569c7faae2fe41cd53ee5ec64
+/workspaces/repository/.build/u-ownership-class-20261017/runtime-source/experiments/rt-live/workload.sh,1130,317eaf8eb36704a51341ff4783d5757ce7dfa198e4b00169a04b27b4627d0bd2

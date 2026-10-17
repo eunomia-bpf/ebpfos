@@ -1,0 +1,5 @@
+module,function,first_object,second_object,first_fields,second_fields,first_btf_id,second_btf_id,distinct_objects
+arch/x86/kernel,read_persistent_clock64,/0.o,/0.o,/1.tsv,/1.tsv,8,8,0
+arch/x86/kernel/acpi,acpi_register_gsi,/2.o,/2.o,/3.tsv,/3.tsv,105,105,0
+arch/x86/kernel,arch_cpuhp_kick_ap_alive,/4.o,/4.o,/5.tsv,/5.tsv,236,236,0
+kernel/irq,handle_irq_desc,/6.o,/6.o,/7.tsv,/7.tsv,98,98,0

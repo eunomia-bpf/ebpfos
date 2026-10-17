@@ -1,0 +1,7 @@
+function,stage,reason,detail
+dequeue_task,emit,native-entry: no_entry_trace_site,{}
+read_persistent_wall_and_boot_offset,emit,native-entry: outside_live_core_text,{}
+__set_tracer_option,emit,native-entry: no_entry_trace_site,{}
+event_trigger_register,emit,native-entry: no_entry_trace_site,{}
+inode_permission,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""inode_permission"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""inode_permission"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+event_trigger_unregister,emit,native-entry: no_entry_trace_site,{}
