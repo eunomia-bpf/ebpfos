@@ -89,3 +89,10 @@ factory and reference helpers remain native diagnostics. Owner and final-release
 contracts remain supplied; automatic release placement, general lifetime proof,
 task-entry routing and larger contextful components remain open. No new
 original Linux body admission or whole-image compiler batch is claimed.
+
+After evidence commit `b241cbfcb` was pushed, all three owned build trees
+were removed with no live process references: 490,782,720 allocated regular-file
+bytes (468.0 MiB), counted by unique inode rather than net filesystem
+reclamation. All 42 generated tables reproduce byte-for-byte after deletion.
+[Build retirement](retained-data/build-retirement.csv) retains the path counts;
+raw runs, borrowed inputs and foreign work remain.

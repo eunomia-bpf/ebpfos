@@ -1,0 +1,4 @@
+path,regular_files,allocated_regular_file_bytes,logical_regular_file_bytes,evidence_commit,live_references,removed
+.build/pp-retained-host-20261017-01,0,0,0,b241cbfcbe6bce5cf72da07605315fdced51b74b,0,1
+.build/pp-retained-host-20261017-02,2,1884160,1879768,b241cbfcbe6bce5cf72da07605315fdced51b74b,0,1
+.build/pp-retained-kvm-20261017-01,2793,488898560,479902608,b241cbfcbe6bce5cf72da07605315fdced51b74b,0,1
