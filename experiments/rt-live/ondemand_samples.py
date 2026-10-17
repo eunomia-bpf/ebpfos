@@ -19,7 +19,7 @@ def write(path,items,fields):
 
 def report(run,out,quiet=False):
  plan=json.loads(gzip.decompress((run/'sample-plan.json.gz').read_bytes()));metadata={r['function']:r for r in plan}
- cells=defaultdict(list);exclusions=[];events=defaultdict(lambda:defaultdict(set));attachments=[];misses=[]
+ cells=defaultdict(list);exclusions=[];events=defaultdict(lambda:defaultdict(set));attachments=[];misses=[];entry_counts=[]
  for arm in ['native','compiled','failure']:
   root=run/arm
   seen=set()
@@ -30,6 +30,7 @@ def report(run,out,quiet=False):
     seen.add(cpu);exclusions.append(dict(arm=arm,**{k:row[k]for k in ['function','version','cpu','entries','total','omitted','unpaired','migrated','switched','entry_lost']}))
   for row in rows(root/'sample-attachments.csv.gz'):attachments.append(dict(arm=arm,**row))
   for row in rows(root/'sample-misses.csv.gz'):misses.append(dict(arm=arm,**row))
+  for row in rows(root/'call-counts.csv.gz'):entry_counts.append(dict(arm=arm,**row))
   for row in rows(root/'scalar-observations.csv.gz'):
    if row['argument_status']!='0' or row['result_status']!='0':continue
    name=row['function'];args=tuple(int(row['arg'+str(i)])for i in range(min(5,int(row['argc']))));bits=metadata[name]['result_bits'];result=int(row['result'])&((1<<bits)-1) if bits else 0
@@ -45,6 +46,7 @@ def report(run,out,quiet=False):
      native=events.get(('native',name,'0'),{});actual=events.get((arm,name,version),{});common=set(native)&set(actual);comparable=[k for k in common if len(native[k])==1];different=[k for k in comparable if actual[k]!=native[k]]
      diffs.append(dict(arm=arm,function=name,version=version,scalar_eligible=metadata[name]['scalar_differential'],native_inputs=len(native),compiled_inputs=len(actual),common_inputs=len(common),deterministic_native_inputs=len(comparable),mismatching_inputs=len(different),scope='observed equal scalar inputs only; no state/effect proof'))
  write(out/'sampled-costs.csv',summary,list(summary[0]));write(out/'sampled-differentials.csv',diffs,list(diffs[0]));write(out/'sampled-exclusions.csv',exclusions,['arm','function','version','cpu','entries','total','omitted','unpaired','migrated','switched','entry_lost']);write(out/'sampled-attachments.csv',attachments,['arm','function','version','slot','rc']);write(out/'sampled-misses.csv',misses,['arm','program_id','recursion_misses'])
+ if entry_counts:write(out/'sampled-entry-counts.csv',entry_counts,['arm','function','version','cpu','calls'])
  # Join actual observations into the per-function report. Unsampled entries
  # keep an explicit unknown; a bounded scalar match is never an effect proof.
  function_file=out/'functions.csv'
@@ -53,8 +55,11 @@ def report(run,out,quiet=False):
   for part in rows(out/'functions-parts.csv'):
    if part['file']!=function_file.name:functions+=rows(out/part['file'])
   costs={(r['function'],r['version']):r for r in summary if r['arm']=='compiled'and r['samples']};observed=defaultdict(int)
+  counted=set()
+  for r in entry_counts:
+   if r['arm']=='compiled':observed[r['function']]+=int(r['calls']);counted.add(r['function'])
   for r in exclusions:
-   if r['arm']=='compiled':observed[r['function']]+=int(r['entries'])
+   if r['arm']=='compiled'and r['function']not in counted:observed[r['function']]+=int(r['entries'])
   for row in functions:
    name=row['function'];checks=[r for r in diffs if r['arm']=='compiled'and r['function']==name]
    matched=sum(r['deterministic_native_inputs']for r in checks);mismatches=sum(r['mismatching_inputs']for r in checks)
@@ -69,6 +74,7 @@ def report(run,out,quiet=False):
   from ondemand_collect import write as bounded_write
   bounded_write(function_file,functions)
  result=dict(samples=sum(len(v)for v in cells.values()),sampled_functions=sum(bool(cells.get(('compiled',n,'1'),[])or cells.get(('compiled',n,'2'),[]))for n in metadata),mismatching_observed_inputs=sum(r['mismatching_inputs']for r in diffs))
+ if entry_counts:result['compiled_entry_count_calls']=sum(int(r['calls'])for r in entry_counts if r['arm']=='compiled')
  if not quiet:print(json.dumps(result),flush=True)
  return result
 

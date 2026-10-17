@@ -1203,3 +1203,128 @@ after its own evidence push;two reusable RT roots stay below3GiB.
 Raw:`results/rt-image-intake-20261017-01/batch-22/{native,compiled,failure}/`.
 
 After `c72edcb48` was pushed, [retirement](image-intake-data/batch-22/retirement.csv) removed 37,815 completed files/212,193,280 allocated bytes across 10 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,017 canonical cohort-plus-one-repair object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,both execution-image pairs,source/executable/refusal/rollback archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-22/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
+
+### Batch23:apply retained source cohorts through the common runtime
+
+**Whole image linked in place:2,375 active together (+37),kernel/sched271
+(+3),canonical BusyBox146/1,012 (+2).** Both switched KVM arms independently
+load,link and restore this common cohort,with zero load/cold/controller errors.
+All2,338 prior bindings retain. Thirty-five prepared originals come from U's
+published source cohorts;one fresh WK offer and WK's checked timer artifact
+complete the37 arrivals. This is a bounded35+2-source preparation and one ready
+artifact,not a whole-image compiler/admission batch.
+[Functions](image-intake-data/batch-23/functions.csv),
+[modules](image-intake-data/batch-23/modules.csv),
+[every preparation](image-intake-data/batch-23/preparation.csv).
+
+Do not add this gain to the named-lane union:36 arrivals already had separate
+lane receipts. Relative to the committed2,377-name union snapshot,only
+`bpf_cpumask_any_distribute` adds a distinct name,giving2,378 across historical
+cohorts. That union is not jointly active. The measured common cohort is2,375;
+its scheduler count is271 rather than the historical union274.
+[Explicit counting scopes](image-intake-data/batch-23/coverage-scopes.csv).
+`bpf_cpumask_set_cpu` retains its exact
+`emitted_native_contract_argument_1` refusal;its stronger argument requirement
+is not erased. No per-function ABI adapter or guessed native registration is
+introduced.
+
+The generic [source-cohort intake](ondemand_intake.py) now accepts existing
+retained-unit ZIP manifests plus their producer field authorities. This lets
+completed lane rules reach RT without waiting for WK to recensus those bodies.
+It copies exact source units and permissions,infers no new authority or
+admission,and retains ordinary preparation,verification and cold entry checks.
+Local unit indices from separate cohorts are not joined as diagnostic identities.
+All35 source-unit digests and paired authorities retain;missing authority,
+duplicate original definitions and changed retained bytes refuse.
+[Actual input controls](image-intake-data/batch-23/host-checks.csv).
+
+RT's retained publication/driver pair predates U's mixed object/sized-packet
+contract rule. This run recovers the exact published matching binaries from
+U's pushed replay archive;it does not guess contracts or call the older pair
+current. Those binaries and all actual commands are archived. All35 originals
+emit and then independently admit in both runtime copies. No isolated compiler
+comparison is claimed;this applies the existing rule to the common resident
+set. The timer artifact is independently loaded again alongside that set.
+
+Separate native,normal and forced-rollback KVM boots pass the shared runtime
+checks. Both switched arms restore2,375 through20 quiescent journals;
+**169,106 entry-byte checks match**,including decoded jumps to
+actual JIT exports. Normal325 and forced
+327 complete BusyBox bodies match separately
+booted native Linux;normal includes2
+full-cohort bodies. The injected failure's384-byte
+tail receives no complete-workload credit. Restoring bindings does not undo
+previous state/effects.
+[Arms](image-intake-data/batch-23/arms.csv),
+[journals](image-intake-data/batch-23/journals-parts.csv),
+[entry checks](image-intake-data/batch-23/entry-byte-parts.csv),
+[workload](image-intake-data/batch-23/workload.csv).
+
+## Observe new entries without another timing study
+
+The generic runner can sample new arrivals round-robin over their actual
+modules,instead of repeatedly selecting old resident locks. This run observes
+16 arrivals across all seven arrival modules with removable entry-only counters.
+All80 native/compiled/failure attachment attempts pass. Normal compiled counters
+record **1,760 activate_task calls and329 __try_to_del_timer_sync calls** at their
+real Linux entries. The other14 selected functions have observed zero hits;
+the other2,359 functions are unsampled in this run. No test entry invokes the
+selected bodies. Counters cover their attachment window,not all future calls.
+[Per-CPU/version counts](image-intake-data/batch-23/sampled-entry-counts.csv),
+[per-function observations](image-intake-data/batch-23/observed-arrivals.csv),
+[attachments](image-intake-data/batch-23/sampled-attachments.csv).
+
+The shared reader now joins the existing counter protocol into execution_hits,
+keeping observed zero distinct from unknown. A retained real scheduler receipt
+reproduces979 activate_task calls plus two zero-hit functions,without a new KVM
+run or invented costs. All six legacy timing CSVs from Batch22's140,390 spans
+remain byte-identical. Default spacing/history sampling also retains.
+[Reader regressions](image-intake-data/batch-23/reader-regressions.csv).
+
+**Zero new timing samples.** The most recent timing distribution remains
+Batch22:four existing lock names,normal instrumented median deltas0..+10ns,
+not isolated binding overhead or a causal speed comparison. All37 arrivals'
+per-call costs remain unknown. Count-only data supplies no scalar differential;
+all2,375 individual source/effect differentials remain unknown,with zero
+function-level matches or failures established here. Aggregate BusyBox equality
+is separate evidence. Static dumps retain37 new roots,10,822 instruction rows
+and44 aligned native caller edges;no hot instruction is removed and these are
+not full transitive call paths.
+[Differential scope](image-intake-data/batch-23/sampled-differentials.csv),
+[code counts](image-intake-data/batch-23/code-counts.csv),
+[instruction parts](image-intake-data/batch-23/instructions-parts.csv),
+[caller edges](image-intake-data/batch-23/native-callers.csv).
+
+## Acceptance boundary and application
+
+[PoC route review](poc-route-review.csv) records5 and6 as **not accepted** before
+the21:26 UTC deadline,without an expired-deadline claim. Aliased inverse/effect
+prefix cases retain their bounded result;general queued-descendant/sleeping
+closure and automatically inferred inverse/lifetime obligations remain open.
+The per-process fork/exec/SIGKILL tests retain their result,but distinct hint
+policies over the same native allocator do not establish two stateful scheduler
+algorithms or compositional worker/IRQ compatibility. Further fixture/hint
+variants stop. This batch applies retained compilation/linking mechanisms to
+whole-image functions the same day;it does not close those acceptance gaps,
+add a per-process/agent demonstration or credit the historical union as a new
+37-name coverage gain. Native layouts/state and Linux allocation/locking remain
+in use. Representation,lock order,ownership,callbacks,in-flight calls,migration
+and rollback require the existing explicit obligations rather than an ABI-only
+compatibility claim.
+
+Raw:`results/rt-image-intake-20261017-01/batch-23/{native,compiled,failure}/`;
+source preparation:`application-23/` and `open-next27-prepare/` under that parent.
+All three boots use4 vCPUs/2GiB and TSC before/after readback. The actual
+runtime358 image,LLVM18.1.3,published U tools,existing L1 extensions and inherited
+2,048-subprogram/1,000,000-instruction limits are recorded independently of the
+later kernel gitlink. No kernel,verifier,JIT,budget,KOperation,program-flag or
+ordinary binding-path change;no upstream-stock whole-kernel or compiled-boot
+claim. [Execution identities](image-intake-data/batch-23/images.csv),
+[exact archives](image-intake-data/batch-23/input-archives.csv),
+[compact receipts](image-intake-data/batch-23/retained-receipts.csv).
+
+Input and observation archives pass full CRC readback. Canonical triples stay
+outside prunable build leaves. Previous cleanup `4e332f302` removed37,815 owned
+files/212,193,280 allocated bytes after the Batch22 push,retaining7,017 canonical
+references. This batch's completed scratch retires after its evidence push;
+two reusable RT roots remain below3GiB.

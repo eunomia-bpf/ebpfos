@@ -1,0 +1,17 @@
+function,normal_compiled_calls,positive,per_call_cost,differential
+__try_to_del_timer_sync,329,True,not measured,not measured
+acr_is_visible,0,False,not measured,not measured
+activate_task,1760,True,not measured,not measured
+amd_branches_is_visible,0,False,not measured,not measured
+amd_pmu_limit_period,0,False,not measured,not measured
+amd_pmu_test_overflow_topbit,0,False,not measured,not measured
+arch_perf_update_userpage,0,False,not measured,not measured
+bpf_cpumask_any_distribute,0,False,not measured,not measured
+deactivate_task,0,False,not measured,not measured
+default_is_visible,0,False,not measured,not measured
+enqueue_task,0,False,not measured,not measured
+evtsel_ext_is_visible,0,False,not measured,not measured
+is_visible,0,False,not measured,not measured
+perf_check_microcode,0,False,not measured,not measured
+perf_events_lapic_init,0,False,not measured,not measured
+zhaoxin_pmu_enable_all,0,False,not measured,not measured

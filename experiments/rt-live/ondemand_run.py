@@ -5,6 +5,22 @@ from pathlib import Path
 from component_run import guest,packed
 from fault_feedback import record_fault
 
+def sample_functions(by_name, scores, size, arrivals=None):
+ """Sample automatically; a new-arrival cut covers modules round-robin."""
+ names=by_name if arrivals is None else arrivals
+ ranked=sorted(names,key=lambda n:(-scores.get(n,0),by_name[n]['module'],n))
+ if arrivals is None:
+  return ranked[:size]if scores else ranked[::max(1,len(ranked)//max(1,size))][:size]
+ groups={}
+ for name in ranked:groups.setdefault(by_name[name]['module'],[]).append(name)
+ chosen=[]
+ while groups and len(chosen)<size:
+  for module in list(groups):
+   chosen.append(groups[module].pop(0))
+   if not groups[module]:del groups[module]
+   if len(chosen)==size:break
+ return chosen
+
 def build_runtime(snapshots, inputs, work, out):
  from entry_build import build
  specification=json.loads(inputs.read_text())
@@ -31,6 +47,7 @@ def main():
  p.add_argument('--snapshot',type=Path,action='append',required=True)
  p.add_argument('--sample-history',type=Path,help='prior observed entry counts; default uses deterministic module sampling')
  p.add_argument('--sample-size',type=int,default=0,choices=range(0,17))
+ p.add_argument('--sample-new',action='store_true',help='sample newly offered names across modules instead of repeatedly observing resident names')
  p.add_argument('--count-only',action='store_true',help='use removable entry counters without timing or scalar observations')
  p.add_argument('--batch-size',type=int,default=128)
  p.add_argument('--runtime-failures',type=Path,help='actual failed differential versions; changed objects can be offered again')
@@ -69,8 +86,11 @@ def main():
  if a.sample_history:
   for row in csv.DictReader(a.sample_history.open()):
    name=row.get('function','');scores[name]=scores.get(name,0)+int(row.get('entries')or row.get('calls')or 0)
- ranked=sorted(by_name,key=lambda n:(-scores.get(n,0),by_name[n]['module'],n))
- chosen=ranked[:a.sample_size] if scores else ranked[::max(1,len(ranked)//max(1,a.sample_size))][:a.sample_size]
+ arrivals=None
+ if a.sample_new:
+  previous={r['function']for r in raw_snapshots[0]if r['status']=='emitted'}if len(raw_snapshots)>1 else set()
+  arrivals=set(by_name)-previous
+ chosen=sample_functions(by_name,scores,a.sample_size,arrivals)
  plan=[dict(function=n,slot=i,result_bits=by_name[n]['site'].get('result_bits',0),scalar_differential=by_name[n]['site'].get('scalar_differential',False))for i,n in enumerate(chosen)]
  sample_plan=w/'sample-plan.json';sample_plan.write_text(json.dumps(plan));files['sample-plan.json']=sample_plan;packed(o/'sample-plan.json.gz',sample_plan.read_bytes())
  if a.sample_size:

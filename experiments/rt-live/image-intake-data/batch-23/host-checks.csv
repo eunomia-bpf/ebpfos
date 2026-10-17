@@ -1,0 +1,7 @@
+check,count,result
+actual retained source cohorts,35,all originals and paired authorities retained;unit digests exact;no admission inferred
+missing paired authority,1,refused
+duplicate original source versions,1,refused instead of overwriting
+changed retained source bytes,1,source_refused;no unit emitted
+actual fresh-arrival module sample,16,37 arrivals;all 7 modules represented;resident names excluded;empty/zero requests empty
+legacy sample selection,2,default spacing and history-score priority retained

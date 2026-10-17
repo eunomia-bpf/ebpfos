@@ -100,9 +100,46 @@ def intake_offers(offers, image, out):
  return manifest
 
 
+def intake_cohorts(cohorts, authorities, image, out):
+ """Consume a lane's retained source cohort without waiting for a WK census.
+
+ The existing cohort manifest identifies source units,not ready bindings.
+ Every retained original still goes through ordinary preparation,stock
+ admission and cold linking. Field authority is copied from the producer;
+ this importer infers no permissions or native-call contracts.
+ """
+ if len(cohorts)!=len(authorities):raise ValueError('each source cohort needs its field authority')
+ out.mkdir(parents=True,exist_ok=True);units=out/'units';units.mkdir(exist_ok=True)
+ manifest=[];seen=set()
+ for cohort,authority in zip(cohorts,authorities):
+  data=authority.read_bytes();gzip.decompress(data)if authority.suffix=='.gz'else data.decode()
+  with zipfile.ZipFile(cohort)as z:
+   for original in json.loads(z.read('manifest.json')):
+    if original.get('status')!='retained':continue
+    name=original['function']
+    if name in seen:raise ValueError('duplicate source original: '+name)
+    seen.add(name);index=len(manifest)
+    record=dict(id=index,function=name,status='source_refused',module=original.get('module','unknown'),source=str(cohort)+':'+original['member'],source_btf=str(image.resolve()),source_authority=str(authority.resolve()))
+    try:
+     payload=gzip.decompress(z.read(original['member']))
+     if hashlib.sha256(payload).hexdigest()!=original['ir_sha256']:raise ValueError('retained source digest differs')
+     unit=units/(str(index)+'.bc');unit.write_bytes(payload)
+     file,module=source_location(unit,name)
+     record.update(status='retained',ir_sha256=original['ir_sha256'],source_file=file,module=module)
+    except (OSError,ValueError,subprocess.CalledProcessError,KeyError,EOFError)as e:record['reason']=str(e)
+    manifest.append(record)
+ packed(out/'manifest.json.gz',manifest)
+ packed(out/'intake.json.gz',dict(cohort_originals=len(manifest),retained=sum(r['status']=='retained'for r in manifest),module_filter=False,source_admission_claim=False))
+ return manifest
+
+
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--verdict',type=Path);p.add_argument('--offers',type=Path,action='append',default=[]);p.add_argument('--offer-image',type=Path);p.add_argument('--archive',type=Path,action='append',default=[]);p.add_argument('--source-run',type=Path,action='append',default=[]);p.add_argument('--out',type=Path,required=True);p.add_argument('--jobs',type=int,default=4);a=p.parse_args()
- if a.offers:
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--verdict',type=Path);p.add_argument('--offers',type=Path,action='append',default=[]);p.add_argument('--offer-image',type=Path);p.add_argument('--archive',type=Path,action='append',default=[]);p.add_argument('--source-run',type=Path,action='append',default=[]);p.add_argument('--cohort',type=Path,action='append',default=[]);p.add_argument('--cohort-authority',type=Path,action='append',default=[]);p.add_argument('--out',type=Path,required=True);p.add_argument('--jobs',type=int,default=4);a=p.parse_args()
+ if a.cohort:
+  if a.verdict or a.offers or not a.offer_image or len(a.cohort)!=len(a.cohort_authority):p.error('--cohort requires --offer-image and one --cohort-authority per cohort;no verdict/offers')
+  intake_cohorts(a.cohort,a.cohort_authority,a.offer_image,a.out)
+ elif a.cohort_authority:p.error('--cohort-authority requires --cohort')
+ elif a.offers:
   if a.verdict or not a.offer_image:p.error('--offers requires --offer-image and no --verdict')
   intake_offers(a.offers,a.offer_image,a.out)
  else:

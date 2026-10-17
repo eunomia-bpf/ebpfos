@@ -1,0 +1,3 @@
+scope,prior,current,gain,meaning
+common KVM resident cohort,2338,2375,37,both switched arms independently load/link/restore together
+previous committed named lane union plus this run,2377,2378,1,distinct names across historical cohorts;not active together

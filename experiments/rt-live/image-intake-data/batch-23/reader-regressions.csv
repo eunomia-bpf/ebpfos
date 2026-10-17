@@ -1,0 +1,3 @@
+check,tables,functions,actual_compiled_calls,historical_samples,new_timing_samples,new_KVM_runs,result
+retained Batch22 instrumented sample reader,6,,,140390,0,0,all CSVs byte-identical;counter import adds no legacy output
+retained real scheduler counter protocol,,3,979,,0,0,all raw per-CPU/version counts joined;zero differs from unknown;no invented timing or scalar differential

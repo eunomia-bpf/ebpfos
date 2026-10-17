@@ -1,0 +1,39 @@
+source,function,module,status,stage,reason,diagnostic
+retained source cohort,activate_task,kernel/sched,emitted,,,{}
+retained source cohort,enqueue_task,kernel/sched,emitted,,,{}
+retained source cohort,x86_pmu_dead_cpu,arch/x86/events,emitted,,,{}
+retained source cohort,deactivate_task,kernel/sched,emitted,,,{}
+retained source cohort,x86_pmu_prepare_cpu,arch/x86/events,emitted,,,{}
+retained source cohort,x86_pmu_starting_cpu,arch/x86/events,emitted,,,{}
+retained source cohort,perf_get_x86_pmu_capability,arch/x86/events,emitted,,,{}
+retained source cohort,perf_get_hw_event_config,arch/x86/events,emitted,,,{}
+retained source cohort,x86_perf_get_lbr,arch/x86/events/intel,emitted,,,{}
+retained source cohort,x86_pmu_dying_cpu,arch/x86/events,emitted,,,{}
+retained source cohort,is_visible,arch/x86/events,emitted,,,{}
+retained source cohort,x86_pmu_disable,arch/x86/events,emitted,,,{}
+retained source cohort,x86_pmu_max_precise,arch/x86/events,emitted,,,{}
+retained source cohort,perf_events_lapic_init,arch/x86/events,emitted,,,{}
+retained source cohort,perf_check_microcode,arch/x86/events,emitted,,,{}
+retained source cohort,arch_perf_update_userpage,arch/x86/events,emitted,,,{}
+retained source cohort,amd_pmu_test_overflow_topbit,arch/x86/events/amd,emitted,,,{}
+retained source cohort,amd_pmu_v2_enable_event,arch/x86/events/amd,emitted,,,{}
+retained source cohort,amd_pmu_limit_period,arch/x86/events/amd,emitted,,,{}
+retained source cohort,amd_branches_is_visible,arch/x86/events/amd,emitted,,,{}
+retained source cohort,acr_is_visible,arch/x86/events/intel,emitted,,,{}
+retained source cohort,default_is_visible,arch/x86/events/intel,emitted,,,{}
+retained source cohort,evtsel_ext_is_visible,arch/x86/events/intel,emitted,,,{}
+retained source cohort,lbr_is_visible,arch/x86/events/intel,emitted,,,{}
+retained source cohort,exra_is_visible,arch/x86/events/intel,emitted,,,{}
+retained source cohort,mem_is_visible,arch/x86/events/intel,emitted,,,{}
+retained source cohort,td_is_visible,arch/x86/events/intel,emitted,,,{}
+retained source cohort,intel_pmu_large_pebs_flags,arch/x86/events/intel,emitted,,,{}
+retained source cohort,intel_pmu_check_period,arch/x86/events/intel,emitted,,,{}
+retained source cohort,intel_pmu_aux_output_match,arch/x86/events/intel,emitted,,,{}
+retained source cohort,pebs_update_adaptive_cfg,arch/x86/events/intel,emitted,,,{}
+retained source cohort,intel_pmu_lbr_reset_32,arch/x86/events/intel,emitted,,,{}
+retained source cohort,intel_pmu_lbr_reset_64,arch/x86/events/intel,emitted,,,{}
+retained source cohort,intel_pmu_lbr_reset,arch/x86/events/intel,emitted,,,{}
+retained source cohort,zhaoxin_pmu_enable_all,arch/x86/events/zhaoxin,emitted,,,{}
+fresh WK offer,bpf_cpumask_set_cpu,kernel/bpf,native,emit,native-entry: emitted_native_contract_argument_1,{}
+fresh WK offer,bpf_cpumask_any_distribute,kernel/bpf,emitted,,,{}
+checked timer ready artifact,__try_to_del_timer_sync,kernel/time,emitted,,,{}
