@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+10888,filemap_get_entry,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,42,42,V
+10889,read_cache_page,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,28,V
+10890,read_cache_folio,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,28,V
+10891,page_cache_prev_miss,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10892,page_cache_next_miss,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10893,mapping_read_folio_gfp,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,37,37,V
+10894,kiocb_write_and_wait,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10895,filemap_range_has_writeback,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,50,V
+10896,filemap_write_and_wait_range,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg4,49,49,V
+10897,filemap_check_errors,1,admitted,0,,,,
+10898,filemap_writeback,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,126,126,V
+10899,__filemap_fdatawait_range,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,79,79,V
+10900,filemap_get_folios_tag,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10901,kiocb_invalidate_pages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10902,filemap_invalidate_pages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10903,filemap_range_has_page,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,50,V
+10904,generic_perform_write,1,rejected,-22,ownership: # must be referenced or trusted,37,37,U
+10905,generic_file_write_iter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10906,__generic_file_write_iter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10907,generic_file_direct_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10908,kiocb_invalidate_post_direct_write,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10909,generic_file_readonly_mmap_prepare,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10910,generic_file_mmap_prepare,1,rejected,-22,ownership: # must be referenced or trusted,32,32,U
+10911,filemap_fault,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10912,filemap_map_pages,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,67,67,V
+10913,filemap_page_mkwrite,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',9,9,V
+10914,next_uptodate_folio,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,26,V
+10915,__do_trace_mm_filemap_map_pages,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,76,76,V
+10916,__do_trace_mm_filemap_fault,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+10917,filemap_fault_recheck_pte_none,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10918,do_sync_mmap_readahead,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10919,generic_file_readonly_mmap,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,58,58,V
+10920,generic_file_read_iter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10921,filemap_read,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10922,filemap_get_pages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10923,filemap_end_dropbehind,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10924,filemap_get_read_batch,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10925,__do_trace_mm_filemap_get_pages,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+10926,generic_file_mmap,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,42,42,V
+10927,folio_wait_private_2_killable,1,admitted,0,,,,
+10928,folio_wait_private_2,1,admitted,0,,,,
+10929,folio_wait_bit_killable,1,admitted,0,,,,
+10930,folio_wait_bit,1,admitted,0,,,,
+10931,folio_unlock,1,admitted,0,,,,
+10932,folio_end_writeback_no_dropbehind,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10933,folio_end_writeback,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10934,folio_end_dropbehind,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10935,folio_end_read,1,admitted,0,,,,
+10936,folio_end_private_2,1,admitted,0,,,,
+10937,filemap_splice_read,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10938,splice_folio_into_pipe,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,9,V
+10939,filemap_release_folio,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',37,37,V
+10940,filemap_invalidate_unlock_two,1,admitted,0,,,,
+10941,filemap_invalidate_lock_two,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,32,V
+10942,filemap_invalidate_inode,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10943,filemap_get_folios_contig,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10944,filemap_get_folios,1,admitted,0,,,,
+10945,filemap_flush_range,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg4,36,36,V
+10946,filemap_flush_nr,1,admitted,0,,,,
+10947,filemap_flush,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg4,33,33,V
+10948,filemap_fdatawrite_range,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg4,36,36,V
+10949,filemap_fdatawrite,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg4,33,33,V
+10950,filemap_fdatawait_range_keep_errors,1,admitted,0,,,,
+10951,filemap_fdatawait_range,1,admitted,0,,,,
