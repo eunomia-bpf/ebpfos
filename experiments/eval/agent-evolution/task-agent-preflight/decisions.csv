@@ -1,0 +1,14 @@
+arm,position,copy,proposed,rounds,timing_pass,fewer_calls,minimum_saving_per4096_ns,remaining_units,qualification_begin_ns,decision_ns,cold_charge_ns,qualification_ns,cost_fits,keep
+always-forward,0,0,1,1,0,0,0,65536,5808816668,5948871186,1743869321,1883923839,0,0
+always-forward,1,1,1,1,0,0,0,65536,7972972925,8075435539,0,102462614,0,0
+always-forward,2,2,1,1,0,0,378158,65536,9577439292,9672454270,0,95014978,0,0
+preflight-forward,0,0,0,0,0,0,0,65536,0,0,0,0,0,0
+preflight-forward,1,1,0,0,0,0,0,65536,0,0,0,0,0,0
+preflight-forward,2,2,0,0,0,0,0,65536,0,0,0,0,0,0
+preflight-reverse,0,2,0,0,0,0,0,65536,0,0,0,0,0,0
+preflight-reverse,1,1,0,0,0,0,0,65536,0,0,0,0,0,0
+preflight-reverse,2,0,0,0,0,0,0,65536,0,0,0,0,0,0
+always-reverse,0,2,1,1,1,0,8941937,65536,4802951129,4990142600,2063475587,2250667058,0,0
+always-reverse,1,1,1,1,0,0,0,65536,6622938778,6736182380,0,113243602,0,0
+always-reverse,2,0,1,1,0,0,0,65536,8157709282,8239519276,0,81809994,0,0
+retry-control,0,0,1,1,0,1,2178051,65536,3756196897,4263588823,1822179298,2329571224,0,0

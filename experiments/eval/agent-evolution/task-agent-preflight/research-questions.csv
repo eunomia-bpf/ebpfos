@@ -1,0 +1,6 @@
+question,result,evidence,limit
+coverage,Same two exports observed; abstention has zero graphs,observed-entry.csv;arm-counts.csv,No new names or closure
+overhead,Actual cold and complete same-task episodes retained,cold-costs.csv;cost-components.csv,No isolated binding cost; tools/startup/common setup excluded
+switching,Only verified actual views are selected; abstention remains native,requests.csv;sharing.csv,Sequential shared-mm work; no machine-wide pause bound
+safety,"Both zero-retry decline and positive retry proposal execute; all source bytes, real metadata, functional checks and release retained",preflight.csv;checks.csv;admissions.csv;releases.csv,"Heuristic is not verification, policy proof or future workload guarantee"
+usefulness,Avoid optional proposal work on an already one-call native workload,episode-totals.csv;arm-counts.csv,Finite fixed-template objective and sequential shared-host boots; no causal/lifetime claim

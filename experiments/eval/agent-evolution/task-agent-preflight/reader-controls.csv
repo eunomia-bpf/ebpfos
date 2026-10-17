@@ -1,0 +1,5 @@
+control,rejected,rejection_location,new_KVM_calls,scope
+wrong-observed-opportunity,True,experiments/eval/agent-evolution/task-agent-preflight/report.py:28,0,Host reader only; actual raw untouched
+artifact-on-abstention,True,experiments/eval/agent-evolution/task-agent-preflight/report.py:52,0,Host reader only; actual raw untouched
+removed-first-profile-charge,True,experiments/eval/agent-evolution/task-agent-preflight/report.py:74,0,Host reader only; actual raw untouched
+mismatched-useful-work,True,experiments/eval/agent-evolution/task-agent-preflight/report.py:77,0,Host reader only; actual raw untouched
