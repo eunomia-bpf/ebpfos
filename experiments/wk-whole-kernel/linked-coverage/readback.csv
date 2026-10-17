@@ -59,6 +59,12 @@ WK-task-agent-preflight,graph_instances,12
 WK-task-agent-preflight,graph_releases,12
 WK-task-agent-preflight,controller_checks,254
 WK-task-agent-preflight,native_control_hits,0
+WK-task-agent-profile-size,linked_exports,2
+WK-task-agent-profile-size,positive_compiled_calls,1920
+WK-task-agent-profile-size,graph_instances,12
+WK-task-agent-profile-size,graph_releases,12
+WK-task-agent-profile-size,controller_checks,254
+WK-task-agent-profile-size,native_control_hits,0
 WK-task-agent-transport,linked_exports,2
 WK-task-agent-transport,positive_compiled_calls,1920
 WK-task-agent-transport,graph_instances,12
