@@ -1,3 +1,13 @@
+# Current coherent RT2140 switch
+
+The current [RT three-arm KVM result](../../../../experiments/rt-live/image-intake-analysis.md) links2,140 canonical originals together, including263/827 scheduler originals and139/1,012 canonical BusyBox names. Joining its actual names to WK's1684-member VFS core cut yields97 members:67 submitted as fs and30 generated tracing originals submitted as include/trace/events. Do not confuse submitted source labels with the requested canonical cut. All2,140 names are in the20,965-original canonical inventory.
+
+The current [scope extract](scopes.csv) uses this coherent switch and its positive compiled sample counts:15 names across waves,4 scheduler,0 VFS-core,14 BusyBox. Zero sampled VFS names is not evidence that no VFS function executes. The15 sampled names are lower bounds, not complete current-cohort entry coverage. There are11,568 compiled observer-recursion misses. The old364-member all-entry study's160 observed names and66 scheduler names belong to another cohort/window and are not silently carried into the2,140 count.
+
+Normal and injected-failure guests each link and restore2,140 with0 controller errors. The normal guest has2 complete native-equal workload blocks at the final cohort. The failure guest has no complete block labeled at its final cohort and has an uncredited294-byte tail. Actual direct E9 target checks match; source native calls and checked machine code remain. Isolated per-call binding cost is still unmeasured. Observed instrumented unpaired body/callee median differences range0..+890ns across sampled rows; those spans include observer/callee effects and do not establish a total native-versus-compiled cost or effect proof. [Actual costs](../../../../experiments/rt-live/image-intake-data/batch-06/sampled-costs.csv), [observed scalar checks](../../../../experiments/rt-live/image-intake-data/batch-06/sampled-differentials.csv). No new compiler/KVM call is made by this host join.
+
+The analyses below are earlier, separately scoped measurements.
+
 # Current coherent RT1757 switch
 
 The current [RT three-arm KVM result](../../../../experiments/rt-live/image-intake-analysis.md) links1,757 canonical originals together, including262/827 scheduler originals and138/1,012 canonical BusyBox names. Joining its actual names to WK's1684-member VFS core cut yields86 members:56 submitted as fs and30 generated tracing originals submitted as include/trace/events. Do not confuse submitted source labels with the requested canonical cut. All1,757 names are in the20,965-original canonical inventory.

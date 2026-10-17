@@ -1,0 +1,15 @@
+# Current runtime cohort and five research questions
+
+The completed [RT2140 three-arm KVM measurement](../../rt-live/image-intake-analysis.md) links2,140 canonical originals together,263 scheduler/97 members of the canonical1684-function VFS core cut/139 canonical BusyBox-path functions. [Independent counts](counts.csv), [scope/entry/cost table](scopes.csv). This reader performs0 compiler/KVM calls; it independently counts the actual bounded CSV parts and source-name intersections rather than adding another experiment.
+
+| Question | Measured result | Limit |
+|---|---|---|
+| Coverage |2,140 linked;15 names have positive compiled real-entry samples,4 scheduler/0 VFS/14 BusyBox |Samples across waves are lower bounds;11,568 compiled observer recursion misses remain. Unsampled functions receive no execution credit. |
+| Overhead |168,627 normal compiled/141,188 failure compiled/54,120 native instrumented spans;median deltas0..+890ns |Source body/callee spans include instrumentation and state/copy variation. Isolated per-call binding cost remains unmeasured. |
+| Switching |17 normal waves;both switched guests restore2,140;0 controller errors;125,218 entry-byte checks match |Observed quiescent switch/rollback behavior,not proof for every in-flight call. |
+| Safety |2 complete final-cohort normal workload blocks match native;84 actual normal load refusals remain visible;observed scalar comparisons report0 mismatches |The failure arm has0 final-cohort complete blocks and an uncredited294-byte tail. Load admission,scalar samples and output checks do not prove universal state/effect equivalence. |
+| Usefulness without a hook |The earlier339-function crypto-policy cohort measures conditional benefit on ordinary `mm/vma.c:is_mergeable_anon_vma` |No new policy intervention/benefit is measured for the2,140-function cohort. Its larger installation count cannot inherit the earlier application speedup. |
+
+The [crypto continuation](../crypto-continuation/analysis.md) separately completes all eight primary boots and the five original research questions. Unlocked crypto-pair improvements,locked zero-hit controls,large unchanged-copy variation,larger-pool regressions and ENOMEM after code restoration remain distinct measured results. Those ratios include user cryptographic work and protection changes;they do not price a kernel call.
+
+Raw source: `results/rt-image-intake-20261017-01/`;RT retains exact replay inputs/compressed receipts and has retired duplicate batch05 staging only after its evidence was pushed. This analysis derives from committed `image-intake-data/batch-06/{arms,functions,entry-byte-parts,sampled-costs,sampled-differentials,sampled-misses,workload}.csv` and every indexed entry-byte part. All2,140 names occur in the20,965-original canonical inventory;the canonical IR/BTF/images are borrowed,not copied. VFS has67 submitted fs labels plus30 generated tracing originals belonging to the requested canonical cut. No new link or source-admission credit follows from this readback.

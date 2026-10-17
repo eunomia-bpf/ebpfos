@@ -1,9 +1,9 @@
 metric,value
 scheduler_originals,827
 compiled,814
-linked_in_place,262
-compiled_but_not_linked,552
-named_verifier_refusals,348
+linked_in_place,263
+compiled_but_not_linked,551
+named_verifier_refusals,347
 not_checked,88
 own_admitted_without_current_link_receipt,116
 new_links_from_this_join,0

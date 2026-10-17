@@ -1,9 +1,11 @@
+Current [2,140-function coherent runtime readback](linked2140/analysis.md) observes15 sampled real entries across waves and retains per-call-cost and policy-usefulness gaps explicitly. Both switched KVM arms restore2,140;all125,218 entry-byte checks match. The earlier339-function crypto-policy experiment separately completes all five research questions. [Current counts/scopes](linked2140/counts.csv).
+
 # Evaluation, 2026-10-17
 
-Current364-function replay observes154 fixed-window entries(66 scheduler/12 VFS/118 canonical BusyBox),728 healthy loads and32 completed jobs. All55 observer recursion misses stayvisible;0/6 new names observed. No new links orper-call price. [Current coverage/CSVs](linked364/analysis.md).
+Earlier364-function replay observes154 fixed-window entries(66 scheduler/12 VFS/118 canonical BusyBox),728 healthy loads and32 completed jobs. All55 observer recursion misses stayvisible;0/6 new names observed. No new links orper-call price. [Current coverage/CSVs](linked364/analysis.md).
 
 
-Current358-function RT-image replay observes154 fixed-window functions(66 scheduler/12 VFS/118 canonical BusyBox),716 healthy loads and32 completed jobs. All70 observer recursion misses remain visible;all6 new selected functions havezero observed hits. No new links orper-call price. [Current execution coverage and CSVs](linked358/analysis.md).
+Earlier358-function RT-image replay observes154 fixed-window functions(66 scheduler/12 VFS/118 canonical BusyBox),716 healthy loads and32 completed jobs. All70 observer recursion misses remain visible;all6 new selected functions havezero observed hits. No new links orper-call price. [Current execution coverage and CSVs](linked358/analysis.md).
 
 
 Earlier352-function RT-image replay measured154 fixed-window entries(65 scheduler/12 VFS/119 canonical BusyBox),704 healthy loads and32 completed jobs. All126 observer recursion misses remain visible;no new links orper-call price. [Earlier-image coverage and CSVs](linked352/analysis.md).

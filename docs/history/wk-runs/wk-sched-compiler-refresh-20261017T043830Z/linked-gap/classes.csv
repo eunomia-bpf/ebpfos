@@ -8,9 +8,9 @@ pointer_provenance: # invalid mem access 'scalar',25,"{""rejected"": 25}",U / V
 btf_metadata: pointer store: stored value is not a BTF pointer,17,"{""rejected"": 17}",U / V
 other: # is ptr_<type> invalid negative access: off=-#,16,"{""rejected"": 16}",U / V
 other: pointer store: destination is not writable,16,"{""rejected"": 16}",U / V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),15,"{""not_checked"": 11, ""rejected"": 4}",P / V
 btf_prototype: arg## fixed memory cannot erase typed write authority,15,"{""not_checked"": 7, ""rejected"": 8}",U / V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",15,"{""rejected"": 15}",U / V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),14,"{""not_checked"": 11, ""rejected"": 3}",P / V
 memory_bounds: access beyond BTF type bounds,11,"{""rejected"": 11}",U / V
 "other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",9,"{""rejected"": 9}",U / V
 other: # type=scalar expected=fp,8,"{""rejected"": 8}",U / V
