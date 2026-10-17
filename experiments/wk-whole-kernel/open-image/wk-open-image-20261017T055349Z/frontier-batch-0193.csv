@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+12361,find_vm_area,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+12362,vunmap_range_noflush,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12363,vunmap_range,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12364,vmap_pages_range_noflush,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,42,42,V
+12365,vmap_pages_range,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,16,16,V
+12366,vm_area_map_pages,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,78,78,V
+12367,vm_area_unmap_pages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12368,get_vm_area_page_order,1,admitted,0,,,,
+12369,vm_area_add_early,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12370,vm_area_register_early,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12371,clear_vm_uninitialized_flag,1,admitted,0,,,,
+12372,__get_vm_area_caller,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,14,V
+12373,get_vm_area,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+12374,memalloc_restore_scope,1,admitted,0,,,,
+12375,vread_iter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12376,find_vmap_area_exceed_addr_lock,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12377,zero_iter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12378,aligned_vread_iter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12379,pcpu_get_vm_areas,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12380,pvm_determine_end_from_reverse,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',27,27,V
+12381,pcpu_free_vm_areas,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12382,vmalloc_dump_obj,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12383,vmalloc_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12384,delayed_vfree_work,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,,V
+12385,vmap_init_free_space,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12386,vmap_node_shrink_count,1,rejected,-13,memory_bounds: access beyond BTF type bounds,27,27,V
+12387,vmap_node_shrink_scan,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12388,remove_vma,1,rejected,-13,other: cannot access ptr member open with moff # in struct vm_operations_struct with off # size #,35,35,V
+12389,unmap_region,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,33,33,V
+12390,vma_merge_new_range,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12391,can_vma_merge_left,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12392,can_vma_merge_right,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12393,vma_expand,1,rejected,-22,ownership: # must be referenced or trusted,46,46,U
+12394,commit_merge,1,rejected,-13,other: pointer store: destination is not writable,37,37,V
+12395,vma_prepare,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',11,11,V
+12396,vma_complete,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,18,V
+12397,__remove_shared_vm_struct,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,23,V
+12398,__vma_link_file,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,23,V
+12399,is_mergeable_anon_vma,1,admitted,0,,,,
+12400,vma_shrink,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,45,45,V
+12401,do_vmi_align_munmap,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,99,99,V
+12402,vms_gather_munmap_vmas,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12403,vms_complete_munmap_vmas,1,rejected,-13,other: pointer store: destination is not writable,18,18,V
+12404,reattach_vmas,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,2,V
+12405,__split_vma,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12406,do_vmi_munmap,0,not_compiled,,codegen: unsupported argument ABI,,,V
+12407,mmap_write_unlock.13622,1,admitted,0,,,,
+12408,vma_modify_flags,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,68,68,V
+12409,vma_modify,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12410,vma_modify_name,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,72,72,V
+12411,vma_modify_policy,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,72,72,V
+12412,vma_modify_flags_uffd,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,86,86,V
+12413,vma_merge_extend,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12414,unlink_file_vma_batch_init,1,admitted,0,,,,
+12415,unlink_file_vma_batch_add,1,rejected,-22,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,26,26,V
+12416,unlink_file_vma_batch_process,1,rejected,-22,ownership: # must be referenced or trusted,58,58,U
+12417,unlink_file_vma_batch_final,1,admitted,0,,,,
+12418,copy_vma,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12419,vma_link,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,47,47,V
+12420,vma_link_file,1,rejected,-22,ownership: # must be referenced or trusted,31,31,U
+12421,find_mergeable_anon_vma,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12422,reusable_anon_vma,1,admitted,0,,,,
+12423,vma_needs_dirty_tracking,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12424,vma_fs_can_writeback,1,admitted,0,,,,

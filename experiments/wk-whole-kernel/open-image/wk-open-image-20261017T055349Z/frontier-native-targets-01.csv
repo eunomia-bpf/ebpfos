@@ -24,7 +24,9 @@ delta_to_ns_safe,13,P
 _dev_printk,12,P
 btf_type_id_size,12,P
 kstrtobool,12,P
+mas_prev,12,P
 perf_event_ctx_lock_nested,12,P
+xa_load,12,P
 __bpf_dynptr_write,11,P
 bpf_iter_run_prog,11,P
 bpf_map_init_from_attr,11,P
@@ -32,7 +34,6 @@ nvidia_force_enable_hpet,11,P
 prb_next_reserve_seq,11,P
 ring_buffer_record_off,11,P
 simple_read_from_buffer,11,P
-xa_load,11,P
 __folio_batch_add_and_move,10,P
 atomic_notifier_call_chain,10,P
 bpf_dynptr_slice_rdwr,10,P
@@ -48,6 +49,7 @@ perf_iterate_sb,9,P
 swiotlb_bounce,9,P
 __btf_type_int_is_regular,8,P
 __htab_map_lookup_and_delete_batch,8,P
+__vunmap_range_noflush,8,P
 alloc_ftrace_hash,8,P
 bpf_map_put_with_uref,8,P
 bpf_obj_free_fields,8,P
@@ -118,7 +120,6 @@ __futex_unqueue,5,P
 __shmem_file_setup,5,P
 __trace_stack,5,P
 __update_prog_stats,5,P
-__vunmap_range_noflush,5,P
 add_ftrace_hash_entry_direct,5,P
 avg_vruntime,5,P
 bpf_async_refcount_put,5,P
@@ -140,7 +141,6 @@ ftrace_probe_print,5,P
 ftrace_set_regex,5,P
 kill_pid_info_type,5,P
 lookup_address_in_pgd_attr,5,P
-mas_prev,5,P
 nbcon_context_release,5,P
 nbcon_context_try_acquire,5,P
 percpu_counter_destroy_many,5,P
@@ -214,7 +214,9 @@ do_trap,4,P
 ebpfos_binding_put,4,P
 ebpfos_component_typed_enter_inner,4,P
 event_function_call,4,P
+find_vma_prev,4,P
 folio_lock_anon_vma_read,4,P
+free_vm_area,4,P
 ftrace_location,4,P
 ftrace_trace_probe_callback,4,P
 futex_private_hash_get,4,P
@@ -339,7 +341,6 @@ event_trigger_print,3,P
 fd_array_map_free,3,P
 fgraph_retrieve_parent_data,3,P
 find_lowest_rq,3,P
-find_vma_prev,3,P
 fixup_vdso_exception,3,P
 flag_nproc_exceeded,3,P
 folio_not_mapped,3,P
@@ -347,7 +348,6 @@ format_callchain,3,P
 fpu_sync_fpstate,3,P
 free_func_state,3,P
 free_htab_elem,3,P
-free_vm_area,3,P
 free_vmap_area_rb_augment_cb_rotate,3,P
 ftrace_check_record,3,P
 ftrace_ops_assist_func,3,P
@@ -371,6 +371,7 @@ logfc,3,P
 longest_prefix_match,3,P
 lookup_nulls_elem_raw,3,P
 mark_wakeup_next_waiter,3,P
+mas_next_range,3,P
 memblock_free,3,P
 mempool_alloc_from_pool,3,P
 microcode_loader_disabled,3,P
@@ -626,6 +627,8 @@ cache_rendezvous_handler,2,P
 calc_global_load,2,P
 calc_wheel_index,2,P
 call_direct_funcs,2,P
+can_vma_merge_left,2,P
+can_vma_merge_right,2,P
 cea_map_percpu_pages,2,P
 change_pid,2,P
 check_deadlock_AA,2,P
@@ -643,6 +646,7 @@ clocksource_unbind,2,P
 close_pipe_on_cpu,2,P
 cmt_get_event_constraints,2,P
 copy_from_bpfptr,2,P
+copy_page_to_iter_nofault,2,P
 copy_remote_vm_str,2,P
 cpudl_heapify,2,P
 cpudl_heapify_up,2,P
@@ -654,6 +658,7 @@ ct_kernel_enter_state,2,P
 ct_kernel_exit_state,2,P
 data_push_tail,2,P
 dec_elem_count,2,P
+decay_va_pool_node,2,P
 dequeue_pushable_task,2,P
 dequeue_rt_stack,2,P
 desc_make_final,2,P
@@ -803,6 +808,7 @@ irq_domain_free_irqs,2,P
 irq_matrix_remove_managed,2,P
 irq_work_claim,2,P
 irqchip_fwnode_get_name,2,P
+is_mergeable_anon_vma,2,P
 is_prefetch,2,P
 is_range_tree_set,2,P
 is_valid_gup_args,2,P
@@ -826,6 +832,7 @@ lru_deactivate_file,2,P
 lru_lazyfree,2,P
 lru_move_tail,2,P
 make_file_dynptr,2,P
+mas_prev_range,2,P
 match_records,2,P
 math_error,2,P
 matrix_alloc_area,2,P
@@ -1029,6 +1036,7 @@ x86_read_arch_cap_msr,2,P
 xas_find_marked,2,P
 xas_nomem,2,P
 xfeature_get_offset,2,P
+zero_iter,2,P
 zext_32_to_64,2,P
 MP_lintsrc_info,1,P
 MP_processor_info,1,P
@@ -1271,6 +1279,7 @@ alarm_start,1,P
 alarm_try_to_cancel,1,P
 alarmtimer_fired,1,P
 alarmtimer_init,1,P
+aligned_vread_iter,1,P
 alloc_extra_elems,1,P
 alloc_percpu_trace_buffer,1,P
 alloc_taint_buf,1,P
@@ -1620,7 +1629,6 @@ cycles_to_nsec_safe,1,P
 data_alloc,1,P
 dattrs_equal,1,P
 debug_locks_off,1,P
-decay_va_pool_node,1,P
 decode_branch_type,1,P
 default_affinity_show,1,P
 defer_free_barrier,1,P
@@ -1798,6 +1806,7 @@ find_lock_state,1,P
 find_mergeable_anon_vma,1,P
 find_microcode_in_initrd,1,P
 find_oprom,1,P
+find_vmap_area_exceed_addr_lock,1,P
 fixup_ht_bug,1,P
 flush_tlb_func,1,P
 fmt_reg_mask,1,P
@@ -2346,6 +2355,7 @@ reserve_bp_slot,1,P
 restore_ioapic_entries,1,P
 resume_user_mode_work,1,P
 retrigger_next_event,1,P
+reusable_anon_vma,1,P
 rht_unlock,1,P
 ri_free,1,P
 ri_timer,1,P
@@ -2624,6 +2634,7 @@ vm_flags_set.13568,1,P
 vm_insert_page,1,P
 vm_insert_pages,1,P
 vma_end_read,1,P
+vma_fs_can_writeback,1,P
 vma_merge_extend,1,P
 vma_needs_dirty_tracking,1,P
 vma_set_page_prot,1,P
