@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+8008,bpf_snprintf_btf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8009,bpf_get_func_ip_tracing,1,admitted,0,,,,
+8010,bpf_get_func_ip_kprobe,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',39,39,V
+8011,bpf_get_func_ip_kprobe_multi,1,admitted,0,,,,
+8012,bpf_get_attach_cookie_kprobe_multi,1,admitted,0,,,,
+8013,bpf_get_func_ip_uprobe_multi,1,admitted,0,,,,
+8014,bpf_get_attach_cookie_uprobe_multi,1,admitted,0,,,,
+8015,bpf_get_attach_cookie_trace,1,admitted,0,,,,
+8016,bpf_get_attach_cookie_pe,1,admitted,0,,,,
+8017,bpf_get_attach_cookie_tracing,1,admitted,0,,,,
+8018,bpf_get_branch_snapshot,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+8019,get_func_arg,1,not_checked,-22,other: # type=scalar expected=fp,,15,V
+8020,get_func_ret,1,not_checked,-22,other: # type=scalar expected=fp,,15,V
+8021,get_func_arg_cnt,1,admitted,0,,,,
+8022,bpf_perf_event_output_tp,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8023,bpf_get_stackid_tp,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8024,bpf_get_stack_tp,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8025,bpf_perf_prog_read_value,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8026,bpf_read_branch_records,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',148,148,V
+8027,bpf_perf_event_output_raw_tp,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8028,bpf_get_stackid_raw_tp,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8029,bpf_get_stack_raw_tp,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8030,tracing_prog_func_proto,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8031,raw_tp_prog_func_proto,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8032,bpf_d_path_allowed,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8033,bpf_tracing_func_proto,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8034,bpf_prog_test_run_tracing,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,8,V
+8035,perf_event_attach_bpf_prog,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8036,perf_event_detach_bpf_prog,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8037,perf_event_query_prog_array,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8038,bpf_get_raw_tracepoint,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8039,bpf_put_raw_tracepoint,1,admitted,0,,,,
+8040,bpf_probe_register,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8041,bpf_probe_unregister,1,rejected,-22,ownership: # must be referenced or trusted,18,18,U
+8042,bpf_get_perf_event_info,0,not_compiled,,codegen: unsupported argument ABI,,,V
+8043,bpf_kprobe_multi_link_attach,1,admitted,0,,,,
+8044,bpf_uprobe_multi_link_attach,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8045,uprobe_multi_link_handler,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8046,uprobe_multi_link_ret_handler,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8047,uprobe_multi_link_filter,1,admitted,0,,,,
+8048,bpf_uprobe_unregister,1,admitted,-13,,,67,
+8049,put_task_struct.8487,1,rejected,-22,other: arg1 expected pointer to func,24,24,V
+8050,bpf_uprobe_multi_link_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8051,bpf_uprobe_multi_link_dealloc,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",8,8,V
+8052,bpf_uprobe_multi_show_fdinfo,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8053,bpf_uprobe_multi_link_fill_link_info,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8054,uprobe_prog_run,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',37,37,V
+8055,kprobe_prog_func_proto,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8056,kprobe_prog_is_valid_access,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',34,34,V
+8057,tp_prog_func_proto,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8058,tp_prog_is_valid_access,1,admitted,0,,,,
+8059,raw_tp_prog_is_valid_access,1,admitted,0,,,,
+8060,tracing_prog_is_valid_access,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8061,raw_tp_writable_prog_is_valid_access,1,admitted,0,,,,
+8062,pe_prog_func_proto,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8063,pe_prog_is_valid_access,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,43,43,U
+8064,pe_prog_convert_ctx_access,1,admitted,0,,,,
+8065,trace_raw_output_error_report_template,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8066,trace_event_raw_event_error_report_template,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,8,V
+8067,perf_trace_error_report_template,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,8,V
+8068,__traceiter_error_report_end,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,30,30,V
+8069,__probestub_error_report_end,1,admitted,0,,,,
+8070,__bpf_trace_error_report_template,1,admitted,0,,,,
+8071,trace_raw_output_wakeup_source,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P

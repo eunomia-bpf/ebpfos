@@ -1676,3 +1676,21 @@ bpf_perf_event_output,8000,"native-boundary: native inline __preempt_count_add i
 bpf_event_output,8001,"native-boundary: native inline __preempt_count_add in bpf_event_output: refused frame: non-scalar, computat",native-boundary: outside original function lacks a checked native binding,perf_event_output
 bpf_send_signal,8005,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_send_signal_common
 bpf_send_signal_thread,8006,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_send_signal_common
+bpf_snprintf_btf,8008,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_btf_printf_prepare;btf_snprintf_show;btf_type_show
+bpf_perf_event_output_tp,8022,"native-boundary: native inline __preempt_count_add in bpf_perf_event_output_tp: refused frame: non-scalar, ",native-boundary: outside original function lacks a checked native binding,perf_event_output
+bpf_get_stackid_tp,8023,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_get_stackid
+bpf_get_stack_tp,8024,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_get_stack
+bpf_perf_prog_read_value,8025,native-boundary,native-boundary: outside original function lacks a checked native binding,perf_event_read_local
+bpf_perf_event_output_raw_tp,8027,native-boundary: native inline __preempt_count_add in bpf_perf_event_output_raw_tp: refused frame: non-scal,native-boundary: outside original function lacks a checked native binding,perf_event_output
+bpf_get_stackid_raw_tp,8028,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_get_stackid
+bpf_get_stack_raw_tp,8029,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_get_stack
+raw_tp_prog_func_proto,8031,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_tracing_func_proto
+bpf_tracing_func_proto,8033,"native-boundary: native inline get_current in bpf_tracing_func_proto: refused frame: non-scalar, computatio",native-boundary: outside original function lacks a checked native binding,bpf_base_func_proto
+bpf_probe_register,8040,native-boundary,native-boundary: outside original function lacks a checked native binding,tracepoint_probe_register_prio_may_exist
+uprobe_multi_link_handler,8045,native-boundary,native-boundary: outside original function lacks a checked native binding,uprobe_prog_run
+uprobe_multi_link_ret_handler,8046,native-boundary,native-boundary: outside original function lacks a checked native binding,uprobe_prog_run
+bpf_uprobe_multi_link_release,8050,native-boundary: native inline arch_atomic_fetch_add in bpf_uprobe_multi_link_release: refused frame: non-s,native-boundary: outside original function lacks a checked native binding,bpf_uprobe_unregister
+kprobe_prog_func_proto,8055,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_tracing_func_proto
+tp_prog_func_proto,8057,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_tracing_func_proto
+tracing_prog_is_valid_access,8060,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_ctx_access
+pe_prog_func_proto,8062,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_tracing_func_proto
