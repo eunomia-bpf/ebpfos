@@ -1,0 +1,17 @@
+function,module,observed_fixed_in_364_coverage
+arch_cpu_idle_exit,kernel/sched,True
+arch_cpu_idle_prepare,kernel/sched,True
+avg_vruntime,kernel/sched,True
+balance_push_set,kernel/sched,True
+calc_global_load,kernel/sched,True
+cputime_adjust,kernel/sched,True
+post_init_entity_util_avg,kernel/sched,True
+rq_offline_fair,kernel/sched,True
+rq_online_fair,kernel/sched,True
+sched_cpu_starting,kernel/sched,True
+task_tick_stop,kernel/sched,True
+vruntime_eligible,kernel/sched,True
+sd_degenerate,kernel/sched,True
+group_balance_cpu,kernel/sched,False
+account_system_time,kernel/sched,False
+place_entity,kernel/sched,True

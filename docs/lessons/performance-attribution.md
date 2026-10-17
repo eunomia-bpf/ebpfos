@@ -440,3 +440,6 @@ The [354-image physical readback/CSVs](../history/wk-runs/wk-runtime-progress-20
 
 
 The [358-function replay/20 CSVs](../../experiments/eval/linked358/analysis.md) observes154 fixed-window bodies including66 scheduler functions,butnone ofthe6 newly installed names. Link-count gain isnot measured execution gain. Seventy recursion misses remain lower-bound limitations. The earlier352-image replay alsoobserved154 total but65 scheduler;one newly observed task_tick_stop andone absent pcpu_next_md_free_region showwhy equal aggregate counts do not imply identical exercised code orcausal compiler progress. The changed image/windows prevent attributing that membership difference toone rule.
+
+
+The [364-cohort timing setup andselected-name CSV](../history/wk-runs/wk-linked364-costs-20261017T051226Z/analysis.md) corrects its initial descriptive count15 toall16 actual selected names,including group_balance_cpu. The unchanged controller selection comesfromthe actual manifest join,not fromwhich earlier functions retained spans. A zero-sample orzero-hit function isstill selected;keep membership,execution andretained-sample denominators separate. No guest outcome orcost isclaimed bythis setup check.

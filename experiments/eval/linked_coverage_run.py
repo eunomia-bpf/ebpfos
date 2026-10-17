@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Count execution of RT's complete published handoff under fixed workloads.
+"""Measure RT's complete published handoff under fixed workloads.
 
 No Linux source is compiled or searched here. All replacement objects and
 authority tables are the already linked RT artifacts. Automatic controller
-timestamps remain raw; this experiment adds no timing study.
+timestamps remain raw; optional observed arms use the existing reservoir sampler.
 """
 import argparse
 import csv
@@ -26,8 +26,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ['handoff', 'foundation-run', 'image', 'sdk', 'work', 'out']:
         p.add_argument('--' + name, type=Path, required=True)
-    p.add_argument('--arm', action='append', choices=['native-counted', 'compiled-counted'],
+    p.add_argument('--arm', action='append', choices=['native-counted', 'compiled-counted',
+                   'native-plain', 'compiled-plain', 'native-observed', 'compiled-observed'],
                    help='select an observation arm; default runs both')
+    p.add_argument('--repeat', type=int, default=1,
+                   help='independent guest repetitions; reverse arm order on odd repetitions')
     a = p.parse_args()
     work, out = a.work.resolve(), a.out.resolve()
     inputs, source = work / 'inputs', work / 'source'
@@ -81,7 +84,8 @@ def main():
                     (not controller_inputs.is_file() and m.name in
                      ['inputs/field_authority.o', 'inputs/field_authority_load.o', 'inputs/libbpf.a'])):
                 (inputs / Path(m.name).name).write_bytes(t.extractfile(m).read())
-    own = ['controller.cpp', 'bench.c', 'invalid.bpf.c', 'coverage/hits.bpf.c']
+    own = ['controller.cpp', 'bench.c', 'invalid.bpf.c', 'coverage/hits.bpf.c',
+           'overhead/reservoir.bpf.c']
     own += [str(p.relative_to(ROOT / 'experiments/eval'))
             for p in sorted((ROOT / 'experiments/eval').rglob('*.h'))]
     for name in own:
@@ -104,7 +108,8 @@ def main():
               ('bench', ['gcc', '-static', '-O2', '-Wall', '-Wextra', source / 'experiments/eval/bench.c'])]
     for label, path in [('manager.o', 'experiments/rt-live/function_entries.bpf.c'),
                         ('invalid.o', 'experiments/eval/invalid.bpf.c'),
-                        ('hits.o', 'experiments/eval/coverage/hits.bpf.c')]:
+                        ('hits.o', 'experiments/eval/coverage/hits.bpf.c'),
+                        ('observer.o', 'experiments/eval/overhead/reservoir.bpf.c')]:
         builds.append((label, ['clang-18', '-target', 'bpf', '-mcpu=v3', '-O2', '-g', *defines,
                                *includes, '-I/usr/include/x86_64-linux-gnu', '-c', source / path]))
     dependencies = set()
@@ -132,23 +137,29 @@ def main():
     packed(out / 'method.json.gz', json.dumps(dict(argv=sys.argv, installed_functions=len(rows),
            versions='unchanged already linked artifacts in two independent loaded copies',
            observation='all selected entries, per fixed workload windows; includes background events',
-           new_policy=False, new_timing_study=False, capacity=len(rows)), indent=2).encode())
+           new_policy=False, new_timing_study=any(x.endswith('-observed') for x in a.arm or []),
+           span_sampling='existing full-run per-CPU reservoir; observers remain in spans',
+           repetitions=a.repeat, capacity=len(rows)), indent=2).encode())
     files = {p.name: p for p in inputs.iterdir() if p.is_file()
              and p.name not in ['field_authority.o', 'field_authority_load.o', 'libbpf.a']}
-    for arm in a.arm or ['native-counted', 'compiled-counted']:
-        mode = arm.split('-')[0]
+    arms = a.arm or ['native-counted', 'compiled-counted']
+    for repetition in range(a.repeat):
+      for arm in arms if repetition % 2 == 0 else reversed(arms):
+        mode, observation = arm.split('-')
+        group = out if a.repeat == 1 else out / ('repeat-%02d' % repetition)
+        run_work = work / 'runs' if a.repeat == 1 else work / 'runs' / ('repeat-%02d' % repetition)
         launch = ('/bin/busybox --install -s /bin\nmkdir -p /tmp\n'
                   'RT_CPU_HOTPLUG=1 EV_PROGRESS=1 EV_JOB_COUNTS=1 '
-                  '/bin/busybox taskset -c 0 /controller /functions.json /manager.o /hits.o '
-                  + mode + ' counted > /output/controller.log 2>&1\necho $? > /output/controller.rc\n')
-        packed(out / (arm + '-launch.sh.gz'), launch.encode())
-        guest(work / 'runs' / arm, out, a.image.resolve(), files, launch, arm)
-        base = out / arm
+                  '/bin/busybox taskset -c 0 /controller /functions.json /manager.o /observer.o '
+                  + mode + ' ' + observation + ' > /output/controller.log 2>&1\necho $? > /output/controller.rc\n')
+        packed(group / (arm + '-launch.sh.gz'), launch.encode())
+        guest(run_work / arm, group, a.image.resolve(), files, launch, arm)
+        base = group / arm
         rc = int(gzip.decompress((base / 'controller.rc.gz').read_bytes()))
         if rc:
             raise RuntimeError('Controller rc=' + str(rc) + '; retain ' + str(base))
         summary = json.loads(gzip.decompress((base / 'summary.json.gz').read_bytes()))
-        print(json.dumps(dict(arm=arm, controller_rc=rc, **summary)), flush=True)
+        print(json.dumps(dict(repetition=repetition, arm=arm, controller_rc=rc, **summary)), flush=True)
         if summary['errors']:
             raise RuntimeError('Retain failed guest: ' + str(base))
 

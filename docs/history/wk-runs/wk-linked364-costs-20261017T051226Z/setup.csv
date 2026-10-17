@@ -1,0 +1,20 @@
+metric,value
+name,wk-linked364-costs-20261017T051226Z
+raw,/workspaces/repository/results/wk-linked364-costs-20261017T051226Z
+build,/workspaces/repository/.build/wk-whole-kernel/wk-linked364-costs-20261017T051226Z
+output,/workspaces/repository/docs/history/wk-runs/wk-linked364-costs-20261017T051226Z
+functions,364
+scheduler,261
+busybox,134
+cpus,4
+memory_mib,2048
+planned_guests,8
+repetitions,2
+arm_order,"native plain,compiled plain,native observed,compiled observed;reverse in repeat01"
+selected,existing16 scheduler timing names;all16 present in cohort
+sampling,existing full-run per-CPU reservoir;2048 retained spans per CPU/function/version
+new_links,0
+entry_hits,pending
+per_call_cost,pending instrumented spans;isolated binding cost remains unmeasured
+canonical_copies,0
+image,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
