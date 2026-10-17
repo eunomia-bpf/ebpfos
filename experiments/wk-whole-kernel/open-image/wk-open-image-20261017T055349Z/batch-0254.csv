@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+16272,acpi_map_cpuid,1,admitted,0,,,
+16273,acpi_map_madt_entry,0,not_compiled,,native-boundary,,V
+16274,acpi_get_madt_revision,0,not_compiled,,native-boundary,,V
+16275,acpi_processor_set_pdc,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16276,acpi_early_processor_set_pdc,0,not_compiled,,codegen: unsupported argument ABI,,V
+16277,early_init_pdc,0,not_compiled,,native-boundary,,V
+16278,param_set_event_clearing,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16279,param_get_event_clearing,1,admitted,0,,,
+16280,ec_write,0,not_compiled,,native-boundary,,V
+16281,acpi_ec_transaction,0,not_compiled,,"native-boundary: native inline get_current in acpi_ec_transaction: refused frame: non-scalar, computational",,V
+16282,acpi_ec_transaction_unlocked,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16283,acpi_ec_submit_request,0,not_compiled,,native-boundary,,V
+16284,ec_guard,0,not_compiled,,"native-boundary: native inline get_current in ec_guard: refused frame: non-scalar, computational or multi-b",,V
+16285,advance_transaction,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16286,acpi_ec_unmask_events,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16287,acpi_ec_complete_request,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16288,acpi_ec_mask_events,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16289,ec_transaction_completed,1,admitted,0,,,
+16290,ec_transaction,0,not_compiled,,native-boundary,,V
+16291,ec_read,0,not_compiled,,native-boundary,,V
+16292,ec_get_handle,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),8,V
+16293,acpi_ec_remove_query_handler,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16294,acpi_ec_remove_query_handlers,0,not_compiled,,"native-boundary: native inline get_current in acpi_ec_remove_query_handlers: refused frame: non-scalar, com",,V
+16295,acpi_ec_put_query_handler,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,20,V
+16296,acpi_ec_add_query_handler,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+16297,acpi_ec_block_transactions,0,not_compiled,,"native-boundary: native inline get_current in acpi_ec_block_transactions: refused frame: non-scalar, comput",,V
+16298,acpi_ec_stop,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16299,acpi_ec_unblock_transactions,0,not_compiled,,native-boundary,,V
+16300,acpi_ec_start,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16301,acpi_ec_register_opregions,0,not_compiled,,native-boundary,,V
+16302,acpi_ec_dsdt_probe,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16303,acpi_ec_alloc,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16304,ec_parse_device,0,not_compiled,,native-boundary,,V
+16305,acpi_ec_setup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16306,acpi_ec_space_handler,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16307,acpi_ec_register_query_methods,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16308,acpi_ec_gpe_handler,0,not_compiled,,native-boundary,,V
+16309,acpi_ec_irq_handler,0,not_compiled,,native-boundary,,V
+16310,ec_remove_handlers,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16311,acpi_ec_handle_interrupt,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16312,ec_parse_io_ports,1,admitted,0,,,
+16313,acpi_ec_event_handler,0,not_compiled,,"native-boundary: native inline get_current in acpi_ec_event_handler: refused frame: non-scalar, computation",,V
+16314,acpi_ec_event_processor,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16315,acpi_ec_ecdt_probe,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16316,acpi_ec_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16317,acpi_ec_ecdt_start,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16318,acpi_ec_probe,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16319,acpi_ec_remove,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16320,acpi_apd_init,1,admitted,0,,,
+16321,acpi_apd_create_device,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16322,acpi_create_platform_device,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16323,acpi_platform_resource_count,1,admitted,0,,,
+16324,acpi_platform_init,1,admitted,0,,,
+16325,acpi_platform_device_remove_notify,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16326,acpi_is_pnp_device,1,admitted,0,,,
+16327,acpi_pnp_match,1,rejected,-13,other: # type=scalar expected=fp,53,V
+16328,acpi_pnp_attach,1,admitted,0,,,
+16329,acpi_pnp_init,1,admitted,0,,,
+16330,acpi_power_resources_list_free,1,rejected,-13,other: pointer store: destination is not writable,21,V
+16331,acpi_extract_power_resources,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16332,acpi_add_power_resource,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16333,acpi_release_power_resource,0,not_compiled,,"native-boundary: native inline get_current in acpi_release_power_resource: refused frame: non-scalar, compu",,V
+16334,acpi_power_get_state,0,not_compiled,,native-boundary,,V
+16335,__acpi_power_on,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,V
