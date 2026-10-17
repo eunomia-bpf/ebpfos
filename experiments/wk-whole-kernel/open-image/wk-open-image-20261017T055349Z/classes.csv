@@ -1,28 +1,28 @@
 cause,functions,owner
-native-boundary,1235,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1164,P
+native-boundary,1241,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1171,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,906,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",862,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,472,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,459,V
-ownership: # must be referenced or trusted,416,U
-pointer_provenance: # invalid mem access 'scalar',217,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",865,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,478,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,472,V
+ownership: # must be referenced or trusted,422,U
+pointer_provenance: # invalid mem access 'scalar',219,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),144,V
 other: pointer store: destination is not writable,121,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",120,V
-unresolved_symbol: unresolved extern or call binding,99,P
+unresolved_symbol: unresolved extern or call binding,100,P
 codegen: unsupported argument ABI,93,V
 memory_bounds: access beyond BTF type bounds,78,V
 other: # type=scalar expected=fp,68,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",62,V
 other: # cannot write into rdonly_untrusted_mem,56,V
-"memory_bounds: invalid access to map value, value_size=# off=# size=#",49,V
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",50,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,47,U
 btf_prototype: arg## fixed memory cannot erase typed write authority,43,V
 ownership: Unreleased reference id=# alloc_insn=#,43,U
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",41,V
 btf_metadata: pointer store: stored value is not a BTF pointer,40,V
-"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",33,V
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",35,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,33,V
 other: # is ptr_<type> invalid negative access: off=-#,32,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,30,V
@@ -44,22 +44,22 @@ lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,14
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 other: # is not a scalar,12,V
 other: arg1 expected pointer to func,11,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg4,10,V
 "native-boundary: {""native_scalar_packets"":#}
-{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",9,V
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",10,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg4,10,V
 return_abi: At subprogram exit the register # is not a scalar value (map_value),9,V
 "other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",8,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,7,V
 other: pointer store: immediate is not a nullable null pointer,7,V
 btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,6,V
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,6,V
+pointer_provenance: # bitwise operator &= on pointer prohibited,6,V
 "pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",6,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),6,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),6,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),6,V
 "other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",5,V
 other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,5,V
-pointer_provenance: # bitwise operator &= on pointer prohibited,5,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),5,V
 assembly: typed CPU/context storage binding required,4,U
 codegen: unsupported LLVM opcode,4,U
@@ -78,6 +78,7 @@ btf_prototype: arg## has invalid combination of tags,3,V
 btf_prototype: arg## scalar exceeds declared maximum #,3,V
 call_structure: recursive call,3,SC
 codegen: only small returns supported,3,V
+native-reconcile: unresolved compiler packet ABI at native boundary,3,V
 no_diagnostic,3,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,3,V
 other: # cannot write into rdonly_mem,3,V
@@ -88,6 +89,7 @@ other: kernel function trace_seq_putmem_hex args## pointer type UNKNOWN  is not 
 other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,3,V
 other: math between trusted_ptr_ pointer and # is not allowed,3,V
 pointer_provenance: # bitwise operator |= on pointer prohibited,3,V
+"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",3,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg3,3,V
 verifier_limit: BPF program is too large. Processed # insn,3,U
 assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,P
@@ -96,7 +98,6 @@ assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
 instruction: last insn is not an exit or jmp,2,U
 "native-boundary: native inline get_current in s_start.#: refused frame: non-scalar, computational or multi-",2,V
 "native-boundary: {""native_entries"":#,""stock_helper_reads"":#,""native_deferred_initializers"":#}",2,V
-native-reconcile: unresolved compiler packet ABI at native boundary,2,V
 "offset_bounds: # unbounded memory access, make sure to bounds check any such access",2,V
 "offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",2,V
 offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,2,V
@@ -114,7 +115,6 @@ other: kernel function strlen args## pointer type INT char is not supported,2,V
 other: kernel function trace_seq_putmem args## pointer type UNKNOWN  is not supported,2,V
 other: kernel function vfree args## pointer type UNKNOWN  is not supported,2,V
 other: type_id=# offset=# size=#,2,V
-"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",2,V
 return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),2,V
 stack: invalid write to stack # off=# size=#,2,U
 assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,1,P
@@ -365,6 +365,9 @@ native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user
 "native-boundary: native inline arch_atomic_xchg in bpf_mem_refill: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline arch_atomic_xchg in do_call_rcu_ttrace: refused frame: non-scalar, computati",1,V
 "native-boundary: native inline arch_atomic_xchg in rcu_stall_kick_kthreads: refused frame: non-scalar, comp",1,V
+"native-boundary: native inline fls in __folio_end_writeback: refused frame: non-scalar, computational or mu",1,V
+"native-boundary: native inline fls in __folio_mark_dirty: refused frame: non-scalar, computational or multi",1,V
+"native-boundary: native inline fls in __folio_start_writeback: refused frame: non-scalar, computational or ",1,V
 "native-boundary: native inline fls in __ftrace_hash_move: refused frame: non-scalar, computational or multi",1,V
 "native-boundary: native inline fls in bpf_mem_alloc: refused frame: non-scalar, computational or multi-bloc",1,V
 "native-boundary: native inline fls in bpf_mem_alloc_percpu_unit_init: refused frame: non-scalar, computatio",1,V
