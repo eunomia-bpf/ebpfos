@@ -1,0 +1,10 @@
+path,bytes,sha256,role
+/workspaces/repository/.build/u-encoded-writer-declarations-20261017/before-globals,2615312,b0f175261605a9d52b6b3ab6b316614ddf1a0ed50ad47ddc0930c4db93c31569,owned
+/workspaces/repository/.build/u-encoded-writer-declarations-20261017/after-globals,2615328,04fe8c8b806a39eab0eb3966756a13a7b22dea68be02d245f6c9a52c421f80cf,owned
+/workspaces/repository/.build/u-encoded-writer-declarations-20261017/before-fields,2851688,ad345f193fa941207716df4a5c4729fa970ed83fb3f41cdf6c780a7fd5b5c246,owned
+/workspaces/repository/.build/u-encoded-writer-declarations-20261017/after-fields,2851704,9741743db625e9d5c2b05207ed3c65062edaf7ee4ce46d2121a8354c66ab5a29,owned
+/workspaces/repository/.build/u-encoded-writer-declarations-20261017/encoder,2133744,8154e105daad9a5429b356ec0bd9b13b7d3bec1e1418caf6e0cbc1cc5bfef2a3,owned
+/workspaces/repository/.build/u-encoded-writer-declarations-20261017/reader,1998936,4d6d99db797480fc4651d71105e2a37f4bfa67ede71602c305a7ef315b5383c4,owned
+/workspaces/repository/.build/u-encoded-writer-declarations-20261017/after-kernel-globals.so,791408,6b4eddd9c65bf0c723efe234cc862b01be9180d35bb06725ce4fbd345cc03422,owned
+/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0,borrowed
+/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,140173176,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,borrowed

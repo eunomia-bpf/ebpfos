@@ -112,10 +112,10 @@ public:
         !physical || !btf_is_int(physical) || btf_int_offset(physical) ||
         (btf_int_encoding(physical)&~BTF_INT_CHAR) ||
         btf_int_bits(physical)!=physical->size*8 || types.declarationTags.count(value))return false;
-    auto key=SourceStaticVariables::sourceKey(source,true);if(!key)return false;
+    auto key=SourceStaticVariables::sourceKey(source,true,symbol);if(!key)return false;
     for(auto &other:global.getParent()->globals())if(&other!=&global) {
       SmallVector<DIGlobalVariableExpression *,2> descriptions;sourceDescriptions(other,descriptions);
-      if(SourceStaticVariables::sourceKey(descriptions,true)==key)return false;
+      if(SourceStaticVariables::sourceKey(descriptions,true,symbol)==key)return false;
     }
     std::optional<ScalarStorageExpression> expression;
     for(auto *description:source) {

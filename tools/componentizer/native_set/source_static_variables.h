@@ -35,13 +35,19 @@ public:
     return sourceKey(descriptions,valueExpression);
   }
   static std::optional<Key> sourceKey(llvm::ArrayRef<llvm::DIGlobalVariableExpression *> descriptions,
-      bool valueExpression=false) {
+      bool valueExpression=false,llvm::StringRef externalSymbol={}) {
     using namespace llvm;
     std::optional<Key> result;
     for(auto *description:descriptions) {
       auto *variable=description->getVariable();auto *file=variable->getFile();
       auto checksum=file ? file->getChecksum():std::nullopt;
-      if(!variable->isLocalToUnit() || variable->getName().empty() ||
+      // Representation matching may also identify an original external C
+      // declaration which whole-image optimization has compressed. Unlike
+      // static-symbol recovery, that use must retain its exact linkage name;
+      // the caller separately checks the native allocation and value encoding.
+      auto linkage=variable->getLinkageName().empty() ? variable->getName() : variable->getLinkageName();
+      if((!variable->isLocalToUnit() &&
+          (externalSymbol.empty() || linkage!=externalSymbol)) || variable->getName().empty() ||
           !variable->getLine() || !checksum || checksum->Kind!=DIFile::CSK_MD5 ||
           (!isa_and_nonnull<DICompileUnit>(variable->getScope()) && !isa_and_nonnull<DIFile>(variable->getScope())) ||
           (!valueExpression && description->getExpression()->getNumElements()))return {};
