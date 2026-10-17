@@ -2143,3 +2143,5 @@ refusals, controllers, all primary outputs and commands are compressed in the
 [Actual image identities](image-intake-data/batch-30/images.csv).
 Previous pushed cleanup5913fc801 removed39,631 files/248,147,968 allocated bytes;
 current duplicates retire only after their analysis and extracts are pushed.
+
+After `4078c87b9` was pushed, [retirement](image-intake-data/batch-30/retirement.csv) removed 47,880 completed files/1,116,962,816 allocated bytes across 15 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,285 canonical cohort-plus-one-repair-plus-task-version object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,both execution-image pairs,source/executable/refusal/rollback and new task/native replay archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-30/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.

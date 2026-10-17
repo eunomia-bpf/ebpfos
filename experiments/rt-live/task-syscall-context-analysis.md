@@ -133,3 +133,5 @@ inherited2048-subprogram/one-million instruction limits are unchanged. This
 image is distinct from runtime358 used by Batch30; no cohort sum across boots.
 Previous pushed RT cleanup5913fc801 removed39,631 files/248,147,968 allocated
 bytes. This step's duplicates retire after the parent analysis/extract push.
+
+After `4078c87b9` pushed both reports and extracts, combined [retirement](image-intake-data/batch-30/retirement.csv) removed 47,880 completed files/1,116,962,816 allocated bytes from owned arrival,task-native build and raw paths. All 7,285 canonical cohort/repair/task-version artifact references,three execution-image pairs and compressed replay archives remain hash-identical;all retained ZIP CRC readbacks pass. [Checks](image-intake-data/batch-30/retirement-checks.csv). Raw paths above are now historical;two reusable RT roots remain below3GiB.
