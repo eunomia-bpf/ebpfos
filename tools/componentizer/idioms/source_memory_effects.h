@@ -1,15 +1,17 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "llvm/IR/IntrinsicInst.h"
+#include "source_assembly_value_effects.h"
 
 namespace ebpfos {
 // A writer graph uses source bodies and intrinsic semantics, never ordinary
 // call-site or declaration memory attributes. An opaque call may still hide
 // a writer, even when optimization has described it as memory(none/read).
-inline bool sourceCallNeedsWriterProof(const llvm::CallBase &call) {
+inline bool sourceCallNeedsWriterProof(llvm::CallBase &call) {
   using namespace llvm;
   if (isa<DbgInfoIntrinsic>(call))return false;
-  if (call.isInlineAsm() || call.hasOperandBundles())return true;
+  if (call.hasOperandBundles())return true;
+  if (call.isInlineAsm())return !sourceAssemblyPreservesValues(call);
   auto *callee=dyn_cast<Function>(call.getCalledOperand()->stripPointerCastsAndAliases());
   if (!callee || call.getFunctionType()!=callee->getFunctionType() ||
       call.getCallingConv()!=callee->getCallingConv())return true;

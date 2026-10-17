@@ -14,6 +14,7 @@ struct Case {
  int assemblyProof=-1;
  const char *moduleAssembly="";
  bool dismissUnknown=false;
+ const char *triple="";
 };
 int main() {
  std::vector<Case> cases={
@@ -73,10 +74,17 @@ int main() {
   {"unrelated_volatile_read","ptr @first","%other=load volatile i64,ptr @second",true,"all_stored_object_addresses_nonzero"},
   {"unrelated_atomic_read","ptr @first","%other=load atomic i64,ptr @second seq_cst,align 8",true,"all_stored_object_addresses_nonzero"},
   {"fence_only","ptr @first","fence seq_cst",true,"all_stored_object_addresses_nonzero"},
+  {"decoded_x86_register","ptr @first","call void asm sideeffect \"movq %rax,%rbx\",\"~{memory}\"()",true,"all_stored_object_addresses_nonzero","internal",false,-1,"",false,"x86_64-pc-linux-gnu"},
+  {"decoded_x86_read","ptr @first","call void asm sideeffect \"movq (%rax),%rbx\",\"~{memory}\"()",true,"all_stored_object_addresses_nonzero","internal",false,-1,"",false,"x86_64-pc-linux-gnu"},
+  {"decoded_x86_store","ptr @first","call void asm sideeffect \"movq %rbx,(%rax)\",\"\"() memory(none)",false,"open_machine_effect","internal",false,-1,"",false,"x86_64-pc-linux-gnu"},
+  {"decoded_x86_call","ptr @first","call void asm sideeffect \"callq writer\",\"\"() memory(none)",false,"open_machine_effect","internal",false,-1,"",false,"x86_64-pc-linux-gnu"},
+  {"decoded_x86_escape","ptr @first","call void asm sideeffect \"\",\"r\"(ptr @cell)",false,"escaped_or_nonordinary_access","internal",false,-1,"",false,"x86_64-pc-linux-gnu"},
+  {"empty_unknown_bundle","ptr @first","call void asm sideeffect \"\",\"\"() [ \"unknown.writer\"(ptr @second) ]",false,"open_machine_effect"},
  };
  unsigned failures=0;
  for(const auto &test:cases) {
-  std::string source="target datalayout=\"e-m:e-p:64:64-i64:64-n8:16:32:64-S128\"\n%pair=type {ptr,ptr}\n"
+  std::string source="target triple=\"";source+=test.triple;source+="\"\n";
+  source+="target datalayout=\"e-m:e-p:64:64-i64:64-n8:16:32:64-S128\"\n%pair=type {ptr,ptr}\n"
    "@first=internal global %pair zeroinitializer\n@second=internal global i64 0\n@construction=internal global %pair zeroinitializer\n"
    "@weak=weak global i64 0\n@external=external global i64\n@available=available_externally global i64 0\n"
    "@escaped=internal global ptr null\n@cell=";

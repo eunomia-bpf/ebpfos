@@ -163,11 +163,10 @@ inline ImageGlobalPointerCells collectImageGlobalPointerCells(llvm::Module &modu
   SmallVector<Instruction *,64> writes;
   for (Function &function:module)for (Instruction &instruction:instructions(function)) {
     if (auto *call=dyn_cast<CallBase>(&instruction);call && call->isInlineAsm()) {
-      auto *assembly=cast<InlineAsm>(call->getCalledOperand());
-      // An empty compiler barrier emits no machine instruction. Source loads
-      // and ordering remain unchanged; an operand containing this cell's
-      // address is still rejected by the ordinary use/escape walk below.
-      machineEffects|=!StringRef(assembly->getAsmString()).trim().empty();
+      // The shared source effect proof checks the complete machine stream.
+      // A cell address passed as an operand still escapes through the use
+      // graph below, even when this instruction cannot assign stored bytes.
+      machineEffects|=sourceCallNeedsWriterProof(*call);
     }
     if (instruction.mayWriteToMemory() || isa<CallBase>(instruction))writes.push_back(&instruction);
   }

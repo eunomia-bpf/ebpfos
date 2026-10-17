@@ -57,15 +57,29 @@ even if another writer stores a small constant. Initializers participate in
 the maximum. These are writer evidence, not additional accepted field hints.
 
 Opaque call and assembly effects remain writer obligations even when an LLVM
-declaration or call carries `memory(none)` or `memory(read)`. Only an exactly
-bound, retained source body, traversed separately, or LLVM's fixed intrinsic
-definition can discharge that call's value-write obligation. Mutable intrinsic
-attributes cannot override its definition. Lifetime transitions still leave
+declaration or call carries `memory(none)` or `memory(read)`. An exactly bound,
+retained source body, traversed separately, or LLVM's fixed intrinsic definition
+can discharge a call's value-write obligation. Mutable intrinsic attributes
+cannot override its definition. Assembly additionally needs a complete decoded
+instruction proof; its attributes supply none. Lifetime transitions still leave
 phase obligations. The field census and pointer-cell inference share this rule;
 neither an alias guess nor an optimization attribute closes a writer graph.
 The [opaque-writer correction](../../experiments/u-imports/opaque-writer-closure-20261017/analysis.md)
 retains5,348 previously omitted obligations across3,571 original functions,
 including354 obligations in192 scheduler functions. No stronger read follows.
+
+A [complete-stream value-effect proof](../../experiments/u-imports/assembly-value-effects-20261017/analysis.md)
+now distinguishes assembly that cannot assign source bytes. Empty barriers emit
+no instruction; ordinary register operations and read-only loads qualify only
+after binding the actual constraints, encoding and decoding every instruction.
+Memory stores, calls, branches, traps, implicit stack writes, stack-pointer
+changes and unmodeled effects remain unresolved. Literal bytes, relocations,
+alignment and alternate sections cannot be silently discarded. Unknown operand
+bundles remain open even on empty assembly. This emits an
+`assembly_preserves_values` effect record, preserves the source and its ordering,
+and grants no initialization, lifetime, CPU-state or publication fact. It removes
+10,290 false value-writer obligations across3,881 bodies, including793 in265
+scheduler functions; all3,812 field graphs remain open and no reads strengthen.
 
 Executable source branches can bound the exact stored SSA value on a
 dominating edge. Signed and unsigned comparisons, conjunctions that are true,

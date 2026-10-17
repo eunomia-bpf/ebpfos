@@ -1,0 +1,2 @@
+path,bytes,sha256,regular_members,symlinks,logical_bytes,verification
+results/u-assembly-writers-20261017/build.tar.gz,26862138,66a2fa428864fb4f187a402c9480ab9a1a04d5721c4b44fa8caf4665bc19197e,5883,0,237836411,every regular and symlink member matches;canonical IR/BTF/images absent

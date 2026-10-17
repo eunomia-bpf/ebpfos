@@ -12,6 +12,14 @@ retaining every authority row, stored-value observation and existing qualifier.
 These are metadata measurements, with no new KVM or in-place gain; every field
 phase and unknown writer remains an obligation under the existing model.
 
+The [assembly value-effect follow-up/CSVs](../../experiments/u-imports/assembly-value-effects-20261017/analysis.md)
+keeps opaque writers open without mistaking every compiler barrier or read-only
+instruction for a stored-value assignment. Complete constraint binding and MC
+encoding/decoding remove10,290 such obligations across3,881 bodies; memory
+clobbers and read-only call attributes are not effect proofs. Unknown bundles,
+frame changes and unresolved machine effects still refuse. The source and all
+write permissions remain unchanged; this supplies no phase or read capability.
+
 The [original-caller retention control/CSV](../../experiments/u-imports/boundary-nullability-20261014/analysis.md)
 finds two source-proof losses: aggregate call-return pointer members were
 ineligible even under an exact source guard, and the native boundary erased

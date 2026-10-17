@@ -19,7 +19,7 @@ def main():
   'null':('p->value=0;',True,False,None),
   'mixed':('p->value=x ? &target : 0;',True,False,None),
   'integer':('p->value=(struct cell *)256;',True,False,None),
-  'opaque':('asm volatile("":::"memory");p->value=&target;',True,False,None),
+  'opaque':('asm volatile("callq concealed_writer":::"memory");p->value=&target;',True,False,None),
   'scalar-mask':('p->index=x&3;',True,False,'unsigned_max=3'),
   'scalar-unknown':('p->index=x;',True,False,None),
   'scalar-assume':('__builtin_assume(x<4);p->index=x;',True,False,None),

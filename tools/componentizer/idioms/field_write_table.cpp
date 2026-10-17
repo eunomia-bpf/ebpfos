@@ -1293,7 +1293,8 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
               isa<InlineAsm>(call->getCalledOperand()) ? "unmodeled_assembly" :
               lifetime ? "lifetime_transition" : callee ? "declaration_memory_effect" : "indirect_memory_effect",
               callee ? callee->getName() : StringRef());
-        }
+        } else if(call->isInlineAsm())
+          effects<<function.getName()<<'\t'<<site<<"\tassembly_preserves_values\t\t\t\t0\t0\t0\n";
         continue;
       }
       if (!destination || isa<AllocaInst>(getUnderlyingObject(destination))) continue;

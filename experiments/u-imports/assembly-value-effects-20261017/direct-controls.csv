@@ -1,0 +1,5 @@
+suite,cases,additional_checks,log,sha256,passed
+source_assembly_value_effects,50,0,results/u-assembly-writers-20261017/source_assembly_value_effects-final-test.log.gz,522ebc3f932680bef09b91339a967ecc2315c00ead3a52227d67d43e1568ca7b,1
+source_memory_effects,14,0,results/u-assembly-writers-20261017/source_memory_effects-final-test.log.gz,4d13f0076477a865cd5dd4fafa2e720efb253a2ce33e19d898acfda89e4ea2ad,1
+image_global_pointer_cells,62,9,results/u-assembly-writers-20261017/image_global_pointer_cells-final-test.log.gz,f5a8ae6a9134dab2346ab0c55892d82aa171865423153559eb425dc9e9c9599f,1
+source_stored_integer_bounds,18,1184256,results/u-assembly-writers-20261017/source_stored_integer_bounds-test.log.gz,e3669fbbb1618fcd586e2752798d04de228572778fa7edfe8b517699a37497ad,1

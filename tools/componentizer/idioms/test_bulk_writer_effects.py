@@ -29,7 +29,7 @@ def main():
   'dynamic-length':('__builtin_memset(p,0,n);',None,1),
   'zero-length':('__builtin_memset((void*)0,0,0);','zero_length_memory',0),
   'mixed-null':('p->ptr=&target;__builtin_memset(&p->ptr,0,sizeof(p->ptr));','bulk_fill',0),
-  'opaque':('__builtin_memset(p,0,sizeof(*p));asm volatile("":::"memory");','bulk_fill',1),
+  'opaque':('__builtin_memset(p,0,sizeof(*p));asm volatile("callq concealed_writer":::"memory");','bulk_fill',1),
   'assume':('__builtin_assume(n<4);p->n=n;','optimizer_constraint',0),
  }
  for name,(body,kind,unknown)in cases.items():
