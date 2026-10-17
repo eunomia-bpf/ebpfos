@@ -7,11 +7,11 @@ delta_to_ns_safe,13,P
 _dev_printk,12,P
 nvidia_force_enable_hpet,11,P
 prb_next_reserve_seq,11,P
+ring_buffer_record_off,11,P
 simple_read_from_buffer,11,P
 smp_call_function_single,11,P
 atomic_notifier_call_chain,10,P
 kstrtobool,10,P
-ring_buffer_record_off,10,P
 console_unlock,9,P
 swiotlb_bounce,9,P
 nbcon_get_cpu_emergency_nesting,8,P
@@ -25,6 +25,7 @@ do_error_trap,7,P
 get_option,7,P
 old_ich_force_enable_hpet,7,P
 printk_get_console_flush_type,7,P
+trace_event_trigger_enable_disable,7,P
 __flush_work,6,P
 __queue_work,6,P
 alloc_and_copy_ftrace_hash,6,P
@@ -34,13 +35,17 @@ double_rq_lock,6,P
 intel_get_event_constraints,6,P
 perf_aux_output_end,6,P
 register_syscore,6,P
+ring_buffer_record_on,6,P
 trace_ignore_this_task,6,P
+update_cond_flag,6,P
 update_curr_dl,6,P
 __flush_tlb_all,5,P
 __futex_unqueue,5,P
+__trace_stack,5,P
 avg_vruntime,5,P
 call_rcu_tasks_generic,5,P
 cpupri_set,5,P
+find_event_file,5,P
 flush_tlb_one_user,5,P
 ftrace_call_replace,5,P
 ftrace_probe_print,5,P
@@ -51,7 +56,6 @@ memunmap,5,P
 nbcon_context_release,5,P
 nbcon_context_try_acquire,5,P
 pm_qos_update_target,5,P
-ring_buffer_record_on,5,P
 seq_print_ip_sym,5,P
 task_work_cancel_match,5,P
 trace_function,5,P
@@ -63,7 +67,6 @@ __accumulate_pelt_segments,4,P
 __e820__range_add,4,P
 __intel_pmu_enable_all,4,P
 __text_poke,4,P
-__trace_stack,4,P
 __ww_mutex_check_waiters,4,P
 add_ftrace_hash_entry_direct,4,P
 apic_update_irq_cfg,4,P
@@ -86,6 +89,7 @@ remove_proc_subtree,4,P
 ring_buffer_nest_end,4,P
 stack_trace_consume_entry,4,P
 task_work_match,4,P
+trigger_data_free,4,P
 umwait_update_control_msr,4,P
 unlock_device_hotplug,4,P
 update_last_data_if_empty,4,P
@@ -124,6 +128,7 @@ cpupri_find_fitness,3,P
 crash_nmi_callback,3,P
 do_no_restart_syscall,3,P
 entity_lag,3,P
+event_trigger_print,3,P
 fgraph_retrieve_parent_data,3,P
 find_lowest_rq,3,P
 fixup_vdso_exception,3,P
@@ -162,6 +167,7 @@ rcu_barrier,3,P
 rcu_barrier_entrain,3,P
 rcu_gpnum_ovf,3,P
 rcu_segcblist_entrain,3,P
+register_event_command,3,P
 register_ftrace_command,3,P
 register_ftrace_direct_cb,3,P
 remove_waiter,3,P
@@ -230,6 +236,7 @@ __kthread_queue_delayed_work,2,P
 __memblock_reserve,2,P
 __migrate_task,2,P
 __modify_ftrace_direct,2,P
+__pause_named_trigger,2,P
 __regset_get,2,P
 __remove_instance,2,P
 __rt_mutex_slowtrylock,2,P
@@ -319,8 +326,9 @@ event_filter_pid_sched_switch_probe_pre,2,P
 event_filter_pid_sched_wakeup_probe_post,2,P
 event_filter_pid_sched_wakeup_probe_pre,2,P
 event_pid_write,2,P
+event_trigger_parse_num,2,P
+event_trigger_separate_filter,2,P
 fair_server_pick_task,2,P
-find_event_file,2,P
 find_get_task,2,P
 find_later_rq,2,P
 find_lock_later_rq,2,P
@@ -495,11 +503,13 @@ tracing_iter_reset,2,P
 tracing_open_generic_tr,2,P
 tracing_resize_ring_buffer,2,P
 trigger_create_kthread_locked,2,P
+trigger_data_alloc,2,P
 trigger_data_free_queued_locked,2,P
 try_one_irq,2,P
 tsc_enable_sched_clock,2,P
 uid_hash_find,2,P
 unregister_console_locked,2,P
+unregister_event_command,2,P
 unregister_ftrace_command,2,P
 unregister_ftrace_graph,2,P
 unregister_sysctl_table,2,P
@@ -525,6 +535,7 @@ __amd_pmu_enable_all,1,P
 __apic_intr_mode_select,1,P
 __bad_area,1,P
 __bpf_arch_ibpb,1,P
+__bpf_dynptr_write,1,P
 __checkparam_dl,1,P
 __control_devkmsg,1,P
 __cpa_addr,1,P
@@ -622,6 +633,7 @@ __sys_setreuid,1,P
 __sys_setuid,1,P
 __timekeeping_inject_offset,1,P
 __trace_early_add_event_dirs,1,P
+__trace_eprobe_create,1,P
 __tracing_open,1,P
 __up,1,P
 __update_load_avg_cfs_rq,1,P
@@ -685,6 +697,7 @@ async_schedule_node_domain,1,P
 bad_area_access_error,1,P
 boot_params_ksysfs_init,1,P
 bp_init_aperfmperf,1,P
+bpf_dynptr_slice_rdwr,1,P
 bpf_iter_run_prog,1,P
 bpf_prog_pack_alloc,1,P
 bpf_task_storage_free,1,P
@@ -788,6 +801,7 @@ devm_unregister_sys_off_handler,1,P
 devm_workqueue_release,1,P
 disable_8259A_irq,1,P
 disable_TSC,1,P
+disable_eprobe,1,P
 disable_percpu_irq,1,P
 disable_trace_buffered_event,1,P
 dl_clear_root_domain,1,P
@@ -842,6 +856,7 @@ enable_IO_APIC,1,P
 enable_instances,1,P
 enable_percpu_irq,1,P
 enable_trace_buffered_event,1,P
+enable_trigger_private_data_free,1,P
 enqueue_pushable_dl_task,1,P
 event_filter_pid_sched_process_exit,1,P
 event_filter_pid_sched_process_fork,1,P
@@ -1173,6 +1188,7 @@ printk_sprint,1,P
 probe_sched_switch,1,P
 probe_sched_wakeup,1,P
 proc_clear_tty,1,P
+process_fetch_insn_bottom,1,P
 process_srcu,1,P
 pt_buffer_fini_topa,1,P
 pt_cap_show,1,P
@@ -1221,6 +1237,8 @@ regex_match_glob,1,P
 regex_match_middle,1,P
 register_pidns_sysctls,1,P
 register_tracer,1,P
+register_trigger_enable_disable_cmds,1,P
+register_trigger_traceon_traceoff_cmds,1,P
 release_probe,1,P
 reload_ucode_amd,1,P
 restore_ioapic_entries,1,P
@@ -1368,7 +1386,8 @@ trace_event_enable_cmd_record,1,P
 trace_event_enable_tgid_record,1,P
 trace_event_follow_fork,1,P
 trace_event_init,1,P
-trace_event_trigger_enable_disable,1,P
+trace_event_probe_cleanup,1,P
+trace_events_eprobe_init_early,1,P
 trace_graph_thresh_return,1,P
 trace_initcall_finish_cb,1,P
 trace_initcall_level_cb,1,P
@@ -1379,6 +1398,8 @@ trace_page_fault_user,1,P
 trace_pid_list_alloc,1,P
 trace_print_graph_duration,1,P
 trace_printk_start_stop_comm,1,P
+trace_probe_create,1,P
+trace_probe_match_command_args,1,P
 trace_reschedule_entry,1,P
 trace_reschedule_exit,1,P
 trace_seq_bitmask,1,P
