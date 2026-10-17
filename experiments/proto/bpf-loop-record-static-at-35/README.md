@@ -64,7 +64,7 @@ and contracts; it is not solely a changed BTF-linkage bit.
 pointer to const/volatile 24-byte `Input` and an 8-byte integer result. Only
 the global has `arg:nonnull`. [Optimized signatures](optimized-signature.csv)
 retain one physical pointer argument in both bodies: internal `fastcc` static
-and external global. The earlier [constant one-visit specialization](../bpf-record-pointer-nonnull/README.md)
+and external global. The earlier [constant one-visit specialization](../archive/native-abi/bpf-record-pointer-nonnull/README.md)
 removed the static argument; that confound does not occur here.
 
 Both load ten functions, 770 slots and 4,388 total JIT bytes: entry 708,

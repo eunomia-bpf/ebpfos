@@ -7,7 +7,7 @@ the serial console. Successful guest work does not supply missing evidence.
 
 On 2026-10-10, [7c14160c](https://github.com/eunomia-bpf/ebpfos/commit/7c14160c0100a201730b9297ae963014be0a3562)
 retained the failed export beside the corrected fresh KVM run.
-The first [REP store run](../../experiments/proto/rep-stos-fault-progress/README.md)
+The first [REP store run](../../experiments/proto/archive/native-abi/rep-stos-fault-progress/README.md)
 reported `PX3_EXIT=0`, began its base64 log export, and powered off before
 `LOGS_END` reached the host. The exact `[    2.469396] reboot: Power down`
 notice appeared inside the output, followed by a truncated archive tail.
@@ -16,7 +16,7 @@ inspection found no complete archive and rejected all case-total claims.
 Raw `results/px3-rep-stos-fault-progress-20261010-01/` retains the unchanged
 compressed console, original runner and explicit audit metadata. Its exit,
 notice and audit failure are included in the
-[CSV](../../experiments/proto/rep-stos-fault-progress/measurements.csv).
+[CSV](../../experiments/proto/archive/native-abi/rep-stos-fault-progress/measurements.csv).
 
 Run `02`, with unchanged module source, delayed power-off one second after
 export and retained the complete end marker and archive. Its full gzip

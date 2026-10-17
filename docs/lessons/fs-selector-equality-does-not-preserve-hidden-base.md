@@ -11,10 +11,10 @@ published these native controls. The [saved-run assessment](../history/data/px3-
 retains frozen `b809cfaaf37b` source/headers, GCC 13.3.0/GNU ld 2.42,
 native Linux build #63, QEMU 8.2.2 and AMD EPYC 7R12.
 
-The [native selector/base prototype](../../experiments/proto/fs-selector-base-restore/README.md)
+The [native selector/base prototype](../../experiments/proto/archive/native-abi/fs-selector-base-restore/README.md)
 executed 256 calls in a four-vCPU KVM guest, including 128 hard-timer calls.
 Its analysis cites `results/px3-fs-selector-base-restore-20261010-01/`; the
-adjacent [261-row CSV](../../experiments/proto/fs-selector-base-restore/measurements.csv)
+adjacent [261-row CSV](../../experiments/proto/archive/native-abi/fs-selector-base-restore/measurements.csv)
 retains full values, context checks, timings and a clock-watchdog notice.
 
 Every call began with selector zero and an explicitly installed base. In
@@ -54,7 +54,7 @@ the visible selector. The paired restore orders and nonzero bases expose
 the loss; zero-only tests would mask it. The measured guest's null-segment
 behavior is bounded to its reported CPU condition. Inferring all processors
 or Linux's full scheduler switch from this contained native window would
-exceed the [complete state audit](../../experiments/proto/fs-selector-base-restore/README.md).
+exceed the [complete state audit](../../experiments/proto/archive/native-abi/fs-selector-base-restore/README.md).
 
 ## Options and trade-offs
 
@@ -73,7 +73,7 @@ and clocks, so no standalone cost or optimized restore preference follows.
 ## Decision and rule location
 
 The existing [instruction/context design](../design.md) owns complete state
-and source ordering. The [native probe](../../experiments/proto/fs-selector-base-restore/probe.c)
+and source ordering. The [native probe](../../experiments/proto/archive/native-abi/fs-selector-base-restore/probe.c)
 records intermediate selectors/bases and restores actual state before C
 resumes. It is a bounded oracle for future lifting, not a scheduler-switch,
 user-entry or NMI protocol.
@@ -83,7 +83,7 @@ user-entry or NMI protocol.
 Use nonzero high-bit bases and inspect both intermediate and final selector/base
 values. Pair null reload, nonnull-then-null and opposite restore orders; retain
 original/restored RDMSR checks and CPU null-segment status. The
-[CSV](../../experiments/proto/fs-selector-base-restore/measurements.csv) keeps
+[CSV](../../experiments/proto/archive/native-abi/fs-selector-base-restore/measurements.csv) keeps
 the watchdog notice and untraced timing outliers rather than declaring bounds.
 
 ## Related lessons

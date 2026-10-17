@@ -8,7 +8,7 @@ whether reprogramming or a bit write stops anything.
 
 On 2026-10-10, [5954436b](https://github.com/eunomia-bpf/ebpfos/commit/5954436b)
 published PX3's
-[native in-flight EDU control](../../experiments/proto/device-inflight-reprogram/README.md)
+[native in-flight EDU control](../../experiments/proto/archive/native-abi/device-inflight-reprogram/README.md)
 ran 48 cases / 112 joined transfers in one four-vCPU KVM guest. Each case
 first filled the device's buffer and joined that transfer, then requested
 256 bytes into an allocated original destination. A proposed successor
@@ -65,7 +65,7 @@ retirement; [AGENTS.md](../../AGENTS.md) owns actual execution evidence.
 
 Raw `results/px3-device-inflight-reprogram-20261010-01/` remains compressed.
 The linked README and adjacent
-[55-row CSV](../../experiments/proto/device-inflight-reprogram/measurements.csv)
+[55-row CSV](../../experiments/proto/archive/native-abi/device-inflight-reprogram/measurements.csv)
 retain every case, register/DMA data, context counts, CPU identity, zero guest
 exit and the original decoder error. Exact shutdown-insertion removal recovered
 a separate archive with full gzip checksum validation; original console and

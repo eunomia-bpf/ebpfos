@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-cold-error-outlining-long-20261010`. Run
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/cold-error-outlining/README.md](../../../experiments/proto/cold-error-outlining/README.md):
+From [experiments/proto/archive/native-abi/cold-error-outlining/README.md](../../../experiments/proto/archive/native-abi/cold-error-outlining/README.md):
 
 > 4,096-input raw logs/diagnostics/samples;
 > 512-input raw records

@@ -4,7 +4,7 @@ Explicit page-fault nesting and inherited interrupt protection are different OS 
 
 ## What happened
 
-On 2026-10-10 [dc2df0a4](https://github.com/eunomia-bpf/ebpfos/commit/dc2df0a4), the [nested page-fault scope prototype](../../experiments/proto/nested-pagefault-scopes/README.md)
+On 2026-10-10 [dc2df0a4](https://github.com/eunomia-bpf/ebpfos/commit/dc2df0a4), the [nested page-fault scope prototype](../../experiments/proto/archive/native-abi/nested-pagefault-scopes/README.md)
 measured inherited `current->pagefault_disabled` counts 0/1/2 in a real KVM
 Linux guest. Native `copy_from_kernel_nofault` and two compiled raw tracepoint
 readers preserved each count across mapped, unmapped and crossing reads.

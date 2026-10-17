@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-narrow-signed-faults-20261010.tar
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/narrow-signed-faults/README.md](../../../experiments/proto/narrow-signed-faults/README.md):
+From [experiments/proto/archive/native-abi/narrow-signed-faults/README.md](../../../experiments/proto/archive/native-abi/narrow-signed-faults/README.md):
 
 > Raw: `results/px3-narrow-signed-faults-20261010-01/` contains compressed
 > build/disassembly, serial, verifier logs, own objects and admitted machine

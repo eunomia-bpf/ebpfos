@@ -6,7 +6,7 @@ nonzero-divisor exceptions and the independent remainder/register results.
 
 ## What happened
 
-On 2026-10-10 [a4b6ec06](https://github.com/eunomia-bpf/ebpfos/commit/a4b6ec06e6738f763eb7182852ec5c2edbf2298d), the [native divide control](../../experiments/proto/divide-error-results/README.md)
+On 2026-10-10 [a4b6ec06](https://github.com/eunomia-bpf/ebpfos/commit/a4b6ec06e6738f763eb7182852ec5c2edbf2298d), the [native divide control](../../experiments/proto/archive/native-abi/divide-error-results/README.md)
 ran 768 unsigned/signed 64-bit instruction cases in a four-vCPU KVM guest,
 including 384 actual hard-timer calls. All expected outputs, exception counts
 and context checks passed; the guest exited zero.
@@ -22,7 +22,7 @@ by two produced quotient 2^63; omitting that word would instead give zero.
 Raw `results/px3-divide-error-results-20261010-01/` retains the native module,
 disassembly, unchanged console and recovered archive. Its README analyzes
 all cases and exact transport repair; the adjacent
-[775-row CSV](../../experiments/proto/divide-error-results/measurements.csv)
+[775-row CSV](../../experiments/proto/archive/native-abi/divide-error-results/measurements.csv)
 retains the original decoder error. Independent Python integer arithmetic
 validated both results and range classification from the captured operands.
 No compiled component or BPF admission ran.

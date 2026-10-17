@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-bootstrap-linking-20261010-02`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/bootstrap-jit-linking/README.md](../../../experiments/proto/bootstrap-jit-linking/README.md):
+From [experiments/proto/archive/native-abi/bootstrap-jit-linking/README.md](../../../experiments/proto/archive/native-abi/bootstrap-jit-linking/README.md):
 
 > Raw: `results/px3-bootstrap-linking-20261010-02/` (`linux-console.log.gz`,
 > full verifier log in `guest-logs.tar.gz`, `early-boot.log.gz`, `build.log.gz`,

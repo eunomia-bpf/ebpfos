@@ -27,7 +27,7 @@ def main():
   command(out,['opt-18','-mtriple=bpf','-load-pass-plugin='+str(work/'prepare.so'),'-passes=ebpfos-component-elf,verify',work/'context.bc','-o',work/'prepared.bc'],'prepare')
   command(out,['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',work/'prepared.bc','-o',work/'zone.o'],'emit');packed(out/'zone.o.gz',(work/'zone.o').read_bytes())
   command(out,['clang++-18','-O2','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include','-I',ROOT/'kernel/tools/include/uapi',HERE/'zone_load.cpp',image/'tools/bpf/resolve_btfids/libbpf/libbpf.a','-lelf','-lz','-lzstd','-o',work/'zone-load'],'loader')
-  path=ROOT/'experiments/proto/percpu-gs-origin/run.py';spec=importlib.util.spec_from_file_location('zone_transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+  path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py';spec=importlib.util.spec_from_file_location('zone_transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
   transport.guest(out,work,image/'arch/x86/boot/bzImage',{'zone-load':work/'zone-load','zone.o':work/'zone.o'},'/zone-load > /output/zone-load.stdout 2> /output/zone-load.log\necho $? > /output/control.rc\n','compiled')
   assert gzip.decompress((out/'compiled/control.rc.gz').read_bytes()).strip()==b'0'
 

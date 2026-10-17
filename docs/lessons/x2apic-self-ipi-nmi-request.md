@@ -6,7 +6,7 @@ An interrupt API's vector name does not establish its delivery mode. A completed
 
 The 2026-10-10 [e6b47f92](https://github.com/eunomia-bpf/ebpfos/commit/e6b47f92) commit preserves the failed setups and corrected control.
 
-The first [NMI private-stack control](../../experiments/proto/private-stack-nmi/README.md)
+The first [NMI private-stack control](../../experiments/proto/archive/native-abi/private-stack-nmi/README.md)
 called `__apic_send_IPI_self(NMI_VECTOR)` with task IRQs disabled. Its Linux
 KVM guest selected physical x2APIC routing. All 256 native attempts timed
 out; zero NMI callbacks ran, despite all native task calls completing with
@@ -32,7 +32,7 @@ Evidence: `results/px3-private-stack-nmi-20261010-01/` retains the failed
 native delivery run; `results/px3-private-stack-nmi-20261010-02/` retains
 the two-symbol modpost failure; `results/px3-private-stack-nmi-20261010-03/`
 retains the corrected native/BPF controls. All are analyzed by the prototype
-README with its neighboring [18-record CSV](../../experiments/proto/private-stack-nmi/measurements.csv).
+README with its neighboring [18-record CSV](../../experiments/proto/archive/native-abi/private-stack-nmi/measurements.csv).
 Guest Linux `7.1.8-00269-gb809cfaaf37b-dirty`, GCC 13.3.0 / GNU ld 2.42,
 build #63, 2026-10-03 23:25:12 UTC; QEMU 8.2.2 with KVM. The intermediate
 build has no guest execution claim. Raw remains retained.
@@ -47,11 +47,11 @@ The self interface is concise but supplies no measured NMI delivery in this conf
 
 ## Decision and rule location
 
-The [prototype](../../experiments/proto/private-stack-nmi/README.md) owns the corrected CPU-addressed request and three-run evidence. [AGENTS.md](../../AGENTS.md) owns honest execution/failure reporting; no product check or new policy is introduced. The unrecognized watchdog option and pre-KVM modpost failure remain recorded rather than silently removed from the experiment's history.
+The [prototype](../../experiments/proto/archive/native-abi/private-stack-nmi/README.md) owns the corrected CPU-addressed request and three-run evidence. [AGENTS.md](../../AGENTS.md) owns honest execution/failure reporting; no product check or new policy is introduced. The unrecognized watchdog option and pre-KVM modpost failure remain recorded rather than silently removed from the experiment's history.
 
 ## Notice it early
 
-Inspect the selected driver's emitted request, then observe the native handler's real context before attributing missed compiled work to BPF. Test module linkage independently of source-header inclusion. Keep requested attempts, timeouts, delivered interrupts and inner body calls distinct; only the corrected run supports a nested-work comparison. The [18-record CSV](../../experiments/proto/private-stack-nmi/measurements.csv) separates the failed guest, failed module build and successful final control.
+Inspect the selected driver's emitted request, then observe the native handler's real context before attributing missed compiled work to BPF. Test module linkage independently of source-header inclusion. Keep requested attempts, timeouts, delivered interrupts and inner body calls distinct; only the corrected run supports a nested-work comparison. The [18-record CSV](../../experiments/proto/archive/native-abi/private-stack-nmi/measurements.csv) separates the failed guest, failed module build and successful final control.
 
 ## Related lessons
 

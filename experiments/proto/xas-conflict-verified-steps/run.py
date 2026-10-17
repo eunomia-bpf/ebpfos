@@ -12,9 +12,9 @@ def command(out,args,name):
 def main():
  resource.setrlimit(resource.RLIMIT_CORE,(0,0))
  p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--reuse-native',type=Path);p.add_argument('--source',type=Path,default=ROOT/'results/proto-xas-conflict-20261013-preflight/source.bc.gz');a=p.parse_args();out=a.out.resolve();out.mkdir(exist_ok=True);w=out/'work';w.mkdir(exist_ok=True)
- frozen=w/'sources';source=frozen/HERE.name;source.mkdir(parents=True)
+ frozen=w/'sources';source=frozen / HERE.relative_to(ROOT);source.mkdir(parents=True)
  for name in ('run.py','shape.cpp','control.cpp','reader.bpf.c','fixture.h'):shutil.copyfile(HERE/name,source/name);packed(out/(name+'.gz'),(source/name).read_bytes())
- generic=frozen/'integer-parser-verified-steps';generic.mkdir();shutil.copyfile(HERE.parent/'integer-parser-verified-steps/shape.cpp',generic/'shape.cpp');packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes())
+ generic=frozen / 'experiments/proto/integer-parser-verified-steps';generic.mkdir();shutil.copyfile(HERE.parent/'integer-parser-verified-steps/shape.cpp',generic/'shape.cpp');packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes())
  try:
   archive_path=ROOT/'results/wk-history/wk-20261013T025513Z.tar.gz'
   with tarfile.open(archive_path) as archive:
@@ -46,7 +46,7 @@ def main():
   packed(out/'native.ll.gz',command(out,['llvm-dis-18',w/'native.bc','-o','-'],'native-ir'));packed(out/'native.bc.gz',(w/'native.bc').read_bytes());packed(out/'native.o.gz',(w/'native.o').read_bytes())
   command(out,['clang++-18','-O2','-std=c++17','-Wall','-Wextra','-Werror','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',source/'control.cpp',w/'native.o',CANONICAL/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',w/'control'],'control-build')
   packed(out/'control.gz',(w/'control').read_bytes())
-  path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+  path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
   image=ROOT/'.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage'
   packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),source=str(a.source),function='xas_find_conflict',native_plan='docs/native-set.md',wk_image_scope='latest WK completed on its recorded L1 image; this uses existing diagnostic image',scope='XArray conflict iterator: initial and later descent, scan/climb, iterator writes; no registration or full batch')).encode())
   if a.reuse_native:

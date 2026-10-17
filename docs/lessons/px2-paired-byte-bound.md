@@ -5,8 +5,8 @@ Giving a loop counter and its source bound the same narrow type does not guarant
 ## What happened
 
 On 2026-10-10 [eba81ef1](https://github.com/eunomia-bpf/ebpfos/commit/eba81ef1) published the
-[Prototype and analysis](../../experiments/proto/paired-byte-bound/README.md),
-[eight-row CSV](../../experiments/proto/paired-byte-bound/results.csv), raw
+[Prototype and analysis](../../experiments/proto/archive/native-abi/paired-byte-bound/README.md),
+[eight-row CSV](../../experiments/proto/archive/native-abi/paired-byte-bound/results.csv), raw
 `results/proto-paired-byte-bound-20261010/`. LLVM 18.1.3/O2/BPF v3,
 unchanged stock Linux 7.1.8 #10 in one-vCPU/4-GiB KVM.
 

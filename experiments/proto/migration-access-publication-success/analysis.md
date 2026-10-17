@@ -83,7 +83,7 @@ All 48 stock loads admit 507 BPF instructions / 2663 JIT bytes /
 Complete level-two logs are 698475 bytes each within the inherited 16 MiB
 logger. Saved translated/JIT bytes and function lengths match queried sizes.
 Clang 18.1.3 builds native x86 and BPF `-mcpu=v3` at O2; C++ links the canonical
-static libbpf archive in place. Archived [transport](../percpu-gs-origin/run.py)
+static libbpf archive in place. Archived [transport](../archive/native-abi/percpu-gs-origin/run.py)
 changes only its host archive deadline 240→600 seconds as in the earlier
 transport retry, without changing verifier or hold limits.
 

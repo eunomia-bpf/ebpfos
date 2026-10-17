@@ -7,7 +7,7 @@ even though its bytecode was admitted unchanged.
 
 ## What happened
 
-The [private-stack entry prototype](../../experiments/proto/private-stack-entry/README.md)
+The [private-stack entry prototype](../../experiments/proto/archive/native-abi/private-stack-entry/README.md)
 measured task-to-hardirq nesting in KVM on 2026-10-10. Its stock-admitted raw
 tracepoint function used 99 instructions, 433 JIT bytes and a 128-byte frame:
 64 bytes of source array plus compiler spills. Exact JIT text selects a

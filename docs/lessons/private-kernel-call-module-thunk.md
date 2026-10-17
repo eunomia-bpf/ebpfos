@@ -4,7 +4,7 @@ A callable native address is not sufficient for a module call: generated mitigat
 
 ## What happened
 
-On 2026-10-10 [363b5e11](https://github.com/eunomia-bpf/ebpfos/commit/363b5e11), the first build of the [nofault store prototype](../../experiments/proto/nofault-store-prefix/README.md)
+On 2026-10-10 [363b5e11](https://github.com/eunomia-bpf/ebpfos/commit/363b5e11), the first build of the [nofault store prototype](../../experiments/proto/archive/native-abi/nofault-store-prefix/README.md)
 attempted a private call to unexported `copy_to_kernel_nofault`, with temporary
 kprobe address discovery and a non-ENDBR indirect-call declaration. Module
 modpost failed on `__x86_indirect_thunk_nt_rax`, which this configured image's
@@ -38,7 +38,7 @@ Keeping the private call preserves a direct core-function observation only if it
 `results/px3-nofault-store-prefix-20261010-01/` retains commands and compressed
 host build failure. `results/px3-nofault-store-prefix-20261010-02/` retains the
 successful KVM control's build and instruction evidence. The prototype README
-analyzes both, and its neighboring [CSV](../../experiments/proto/nofault-store-prefix/measurements.csv)
+analyzes both, and its neighboring [CSV](../../experiments/proto/archive/native-abi/nofault-store-prefix/measurements.csv)
 includes the explicit modpost failure row as well as measured guest results.
 [AGENTS.md](../../AGENTS.md) owns truthful execution scope;
 [Design P1/P4](../design.md) owns product architecture and source semantics.

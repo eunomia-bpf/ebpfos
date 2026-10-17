@@ -4,7 +4,7 @@ Question: where does RT's instrumented 37.5 us `randomize_page` interval come
 from, and can a bound call enter normally verified BPF without per-call
 switching bookkeeping?
 
-The [typed direct-call follow-up](../../../link-call-directions/README.md) completes
+The [typed direct-call follow-up](../../native-abi/link-call-directions/README.md) completes
 both scalar call directions, including entry without an argument-frame adapter.
 
 The [outer-entry follow-up](../outer-entry-cost/README.md) now measures the

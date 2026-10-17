@@ -40,7 +40,7 @@ Inspect the source guard, final versus intermediate uses, divisor facts, modular
 
 ## Mixed-width state and source zero behavior, 2026-10-11
 
-The [division prototype](../../experiments/proto/division-recurrence-collapse/analysis.md)
+The [division prototype](../../experiments/proto/archive/native-abi/division-recurrence-collapse/analysis.md)
 selects WK's eight-slot `iter_div_u64_rem`, still rejected in report `020934`.
 Its remaining dividend is u64 and its incrementing quotient is u32, so it
 does not meet the existing summary's equal-PHI-type predicate. A C++ prototype

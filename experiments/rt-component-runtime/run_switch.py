@@ -127,7 +127,7 @@ def main():
         packed(out/'context.json.gz',json.dumps(dict(compiler_run=str(args.compiler_run),compiler=record['compiler'],stages=record['lowering_stages'],
             source_run=str(args.source_run),image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),
             effects=args.effects,scope='Two resident typed caller graphs, compiled close/drain/publication'+ (' with export-registration journals, partial rollback and removal' if args.effects else '')+', unchanged shared layout; no text retirement.'),indent=2).encode())
-        path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes())
+        path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes())
         spec=importlib.util.spec_from_file_location('rt_switch_transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
         for mode in ('native','compiled'):
             files={'control':work/'control','required-min.bin':work/'required-min.bin',

@@ -61,7 +61,7 @@ hold, log level or verifier budget changed. Ubuntu
 Clang 18.1.3 compiles the same C field operations at O2 for native x86 and
 BPF `-mcpu=v3`. Native and compiled programs execute in separate Linux KVM
 guests; the C++ controller uses the existing static libbpf archive in place.
-The runner archives the original and locally adjusted [transport](../percpu-gs-origin/run.py) and reads
+The runner archives the original and locally adjusted [transport](../archive/native-abi/percpu-gs-origin/run.py) and reads
 `.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage` in place (SHA256
 `af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39`).
 Linux identifies as `7.1.8-00269-gb809cfaaf37b-dirty`, #63 PREEMPT_DYNAMIC,

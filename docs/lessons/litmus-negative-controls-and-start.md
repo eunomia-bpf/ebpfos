@@ -18,7 +18,7 @@ operation remained in BPF. A separate plain fence failed code generation,
 confirming the existing fence lesson. Shared locked scratch state would add
 contention and is not a universal product lowering. Memory-model requirements
 remain in `docs/design.md` P4/P7.
-Evidence: `experiments/proto/memory-ordering/README.md`, compressed raw output
+Evidence: `experiments/proto/archive/native-abi/memory-ordering/README.md`, compressed raw output
 in `results/px3-memory-ordering-20261010-01/` and `-02/`.
 
 ## Root cause

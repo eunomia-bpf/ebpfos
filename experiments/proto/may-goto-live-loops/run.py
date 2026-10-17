@@ -24,7 +24,7 @@ def main():
   packed(out/'final.ll.gz',command('ir',['llvm-dis-18',w/'final.bc','-o','-']));command('disassembly',['llvm-objdump-18','-dr',w/'probe.o'])
   command('control-build',['clang++-18','-O2','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',HERE/'control.cpp',CANON/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',w/'control']);packed(out/'control.gz',(w/'control').read_bytes())
   mod=w/'module';mod.mkdir();shutil.copyfile(HERE/'stress.c',mod/'stress.c');(mod/'Makefile').write_text('obj-m += stress.o\n');command('stress-build',['make','-C',ROOT/'kernel','O='+str(ROOT/'.build/kvm-test-kernel-x86_64'),'M='+str(mod),'modules','-j2']);packed(out/'stress.ko.gz',(mod/'stress.ko').read_bytes())
-  path=ROOT/'experiments/proto/percpu-gs-origin/run.py';spec=importlib.util.spec_from_file_location('transport',path);t=importlib.util.module_from_spec(spec);spec.loader.exec_module(t)
+  path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py';spec=importlib.util.spec_from_file_location('transport',path);t=importlib.util.module_from_spec(spec);spec.loader.exec_module(t)
   image=ROOT/'.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage';packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),llvm='18.1.3',source=str(CANON/'linked-ir.bc'),scope='Actual fexit calls during BusyBox; source byte reads use checked probe-read; stock may_goto; no budget change')).encode())
   for label in ('native','shadow'):
    t.guest(out,w,image,{'control':w/'control','probe.o':w/'probe.o','workload.sh':HERE/'workload.sh','stress.ko':mod/'stress.ko'},'/control /probe.o '+label+' > /output/control.txt 2> /output/control.log\necho $? > /output/control.rc',label)

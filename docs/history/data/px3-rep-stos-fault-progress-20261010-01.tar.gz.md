@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-rep-stos-fault-progress-20261010-01.tar.gz
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/rep-stos-fault-progress/README.md](../../../experiments/proto/rep-stos-fault-progress/README.md):
+From [experiments/proto/archive/native-abi/rep-stos-fault-progress/README.md](../../../experiments/proto/archive/native-abi/rep-stos-fault-progress/README.md):
 
 > **Evidence and reproduction.** The committed CSV is
 > 519 data rows / 159,963 bytes. Raw paths are

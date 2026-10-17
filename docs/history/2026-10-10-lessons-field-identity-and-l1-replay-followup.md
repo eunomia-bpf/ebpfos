@@ -19,7 +19,7 @@ of all historical revisions or every lesson in the catalog.
 |---|---|---|
 | An optimized record name lost source field identity | [LLVM GEP attribution](../lessons/llvm-gep-layout-is-not-source-field-identity.md) | [Census and native controls](../../experiments/proto/archive/typed-memory/list-tree-writer-phases/analysis.md): 2,294 layout candidates excluded; actual hlist pointer-to-pointer store spelled as list_head; no field authority or admission from shape |
 | Private callback flow stayed hidden after inlining | [Indirect calls](../lessons/indirect-callx.md) | [Private helpers](../../experiments/sc-static-calls/PRIVATE-CALLBACK-HELPERS-20261010.md): twelve inlined calls, eight impossible switch cases removed in two existing specializations; 25 host controls, KVM/WK pending |
-| A consumer drain left future producers enabled | [Effect retirement](../lessons/effect-ledger-retirement.md) | [Timer shutdown](../../experiments/proto/rcu-work-timer-shutdown/analysis.md): deletion allows eight rearms; shutdown suppresses sixteen; independent RCU/work still require drains; no timer fires or code retires |
+| A consumer drain left future producers enabled | [Effect retirement](../lessons/effect-ledger-retirement.md) | [Timer shutdown](../../experiments/proto/archive/native-abi/rcu-work-timer-shutdown/analysis.md): deletion allows eight rearms; shutdown suppresses sixteen; independent RCU/work still require drains; no timer fires or code retires |
 | A rerun instruction selected a different verifier | [Measurement identity](../lessons/measurement-identity-drift.md) | [L1 report control](wk-runs/wk-typed-store-image-094d11884.md): recorded image path survives later rounds and shell quoting; 124 host tests contain mocks, paired result pending |
 
 The first file now has an opening problem paragraph and dated publication
@@ -60,7 +60,7 @@ guest: 48 standard-history replacement cases retain overwritten payload at
 the unchanged virtual address. Equal-value reload and compacted-history
 controls refresh selected words. Original PTE/state restoration passes, but
 timing includes remapping and preparation, not an isolated opcode cost.
-[Both attempts and CSV](../../experiments/proto/xsaveopt-page-replacement/analysis.md).
+[Both attempts and CSV](../../experiments/proto/archive/native-abi/xsaveopt-page-replacement/analysis.md).
 
 The packed-cell data record at this cutoff remains a trial: both objects
 reject, moving from an allocation-bound stop to jump complexity. A later

@@ -4,7 +4,7 @@ CPU-local storage need not belong to one active call. Interrupt re-entry can ali
 
 ## What happened
 
-On 2026-10-10 [7cf8d5b0](https://github.com/eunomia-bpf/ebpfos/commit/7cf8d5b0), the [stack-barrier prototype](../../experiments/proto/stack-barrier-entry/README.md)
+On 2026-10-10 [7cf8d5b0](https://github.com/eunomia-bpf/ebpfos/commit/7cf8d5b0), the [stack-barrier prototype](../../experiments/proto/archive/native-abi/stack-barrier-entry/README.md)
 ran a stock-admitted 256-operation function from a native task and from a
 100-us hard hrtimer on the same vCPU, using different seeds. The socket-filter
 JIT allocated an eight-byte word at `rbp-8`, rather than a private per-CPU

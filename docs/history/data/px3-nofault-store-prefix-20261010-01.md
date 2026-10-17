@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-nofault-store-prefix-20261010-01`. Run dat
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/nofault-store-prefix/README.md](../../../experiments/proto/nofault-store-prefix/README.md):
+From [experiments/proto/archive/native-abi/nofault-store-prefix/README.md](../../../experiments/proto/archive/native-abi/nofault-store-prefix/README.md):
 
 > Raw and analysis: `results/px3-nofault-store-prefix-20261010-01/` is a host-only
 > failed module build, with commands and compressed build log. An attempted

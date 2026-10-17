@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-keyboard-guard-20261014-01.tar.gz`. Run 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/keyboard-word-index-guard/analysis.md](../../../experiments/proto/keyboard-word-index-guard/analysis.md):
+From [experiments/proto/archive/native-abi/keyboard-word-index-guard/analysis.md](../../../experiments/proto/archive/native-abi/keyboard-word-index-guard/analysis.md):
 
 > `results/proto-keyboard-guard-20261014-preflight/` retains successful
 > preparation and the [0,4) analysis, no guest. The first full pair in

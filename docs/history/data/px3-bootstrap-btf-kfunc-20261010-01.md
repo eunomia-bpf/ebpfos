@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-bootstrap-btf-kfunc-20261010-01`. Run date
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/bootstrap-btf-kfunc/README.md](../../../experiments/proto/bootstrap-btf-kfunc/README.md):
+From [experiments/proto/archive/native-abi/bootstrap-btf-kfunc/README.md](../../../experiments/proto/archive/native-abi/bootstrap-btf-kfunc/README.md):
 
 > **Identity and raw path.** Source kernel
 > `c8da94d597d1d356fc3af0563133a1d0b33c5308`; guest

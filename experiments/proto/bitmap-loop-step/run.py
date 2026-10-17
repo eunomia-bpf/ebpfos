@@ -39,7 +39,7 @@ def main():
   invoke(out,['clang++-18','-O2','-static',HERE/'native.cpp',*native,'-o',w/'executor'],'native-build')
   common=['clang++-18','-O2','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include'];libs=[CANONICAL/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd']
   for name in ['load','btf']:
-   source=ROOT/'experiments/proto/memcmp-length-proof'/(name+'.cpp');packed(out/(name+'.cpp.gz'),source.read_bytes())
+   source=ROOT/'experiments/proto/archive/native-abi/memcmp-length-proof'/(name+'.cpp');packed(out/(name+'.cpp.gz'),source.read_bytes())
    invoke(out,[*common,source,*libs,'-o',w/('loader' if name=='load' else name)],name+'-build')
   invoke(out,[driver,'--input',w/'unit.bc','--entry','__bitmap_weight','--btf',CANONICAL/'vmlinux.btf','--out',w/'driver.bc'],'driver')
   variants=[]

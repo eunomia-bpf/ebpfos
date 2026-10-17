@@ -6,7 +6,7 @@ word, while the register-operand form wraps within the register.
 
 ## What happened
 
-On 2026-10-10 [3aaab03e](https://github.com/eunomia-bpf/ebpfos/commit/3aaab03e50f6d4b6540544d1ee94c39da532f3cd), the [native bit-index control](../../experiments/proto/bit-index-page-boundary/README.md)
+On 2026-10-10 [3aaab03e](https://github.com/eunomia-bpf/ebpfos/commit/3aaab03e50f6d4b6540544d1ee94c39da532f3cd), the [native bit-index control](../../experiments/proto/archive/native-abi/bit-index-page-boundary/README.md)
 ran 576 cases in a four-vCPU KVM guest: register BTQ, memory BTQ and unlocked
 memory BTSQ, with six register indices in task and actual hard-timer
 contexts. The base word occupied the last eight bytes of a mapped page,
@@ -22,7 +22,7 @@ read faults (code 0), 64 write faults (code 2). Register BT never faulted.
 
 Raw `results/px3-bit-index-page-boundary-20261010-01/` retains the module,
 disassembly, logs and exact archive recovery. The neighboring
-[583-row CSV](../../experiments/proto/bit-index-page-boundary/measurements.csv)
+[583-row CSV](../../experiments/proto/archive/native-abi/bit-index-page-boundary/measurements.csv)
 retains every case and the original decoder error. The README analyzes it.
 This is native instruction evidence; no compiled component or BPF admission
 ran. Page lifetime, fault recovery and CPU-local context remained intact.

@@ -16,7 +16,7 @@ this run, while shared-host noise reversed end-to-end syscall medians.
 This demonstrates a small scalar entry only. It does not establish general
 syscall task/register types or user-pointer authority. Context rules live in
 `docs/design.md` P7/P8; the carrier lives only in the prototype.
-Evidence: `experiments/proto/syscall-component/README.md`,
+Evidence: `experiments/proto/archive/native-abi/syscall-component/README.md`,
 `results/px3-syscall-20261010-07/` (compressed raw output and verifier logs).
 
 ## Root cause

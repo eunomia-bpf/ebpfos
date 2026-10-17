@@ -77,7 +77,7 @@ def main():
  packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),
   compiler=record['compiler'],compiler_overrides=record['overrides'],stages=record['lowering_stages'],source_run=str(a.compiler_run),
   kfuncs=['bpf_iter_num_new','bpf_iter_num_next','bpf_iter_num_destroy'],scope='Selected Linux min/max component; stock numeric iterator kfunc contracts, no native-set hub execution.'),indent=2).encode())
- spec=importlib.util.spec_from_file_location('transport',ROOT/'experiments/proto/percpu-gs-origin/run.py');transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+ spec=importlib.util.spec_from_file_location('transport',ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py');transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
  transport.guest(out,work,image,{'control':work/'control'},'/control native > /output/native.log 2>&1\necho $? > /output/native.rc','native')
  files={'control':work/'control',**{name+'.o':work/(name+'-linked.o') for name in cases if name!='ordinary'}}
  launch='cd /output\n'+''.join('/control '+name+' > /output/'+name+'.log 2>&1\necho $? > /output/'+name+'.rc\n' for name in cases if name!='ordinary')

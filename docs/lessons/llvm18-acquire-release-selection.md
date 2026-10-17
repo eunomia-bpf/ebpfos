@@ -11,7 +11,7 @@ backend failure, not a verifier verdict. The exclusion test uses a supported
 sequentially consistent atomic XOR instead; product ordering and instructions
 are unchanged. This does not establish direct atomic-store support.
 
-On 2026-10-10 the [message-publication prototype](../../experiments/proto/message-publication/README.md), retained by [3f9943f9](https://github.com/eunomia-bpf/ebpfos/commit/3f9943f9),
+On 2026-10-10 the [message-publication prototype](../../experiments/proto/archive/native-abi/message-publication/README.md), retained by [3f9943f9](https://github.com/eunomia-bpf/ebpfos/commit/3f9943f9),
 compiled independent acquire-load and release-store controls using Clang
 18.1.3, target BPF `-mcpu=v3`. Both failed instruction selection, with
 `AtomicLoad` and `AtomicStore` diagnostics and compiler return code 1.

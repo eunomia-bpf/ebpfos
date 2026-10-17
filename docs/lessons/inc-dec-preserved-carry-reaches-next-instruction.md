@@ -10,8 +10,8 @@ On 2026-10-10,
 [d1c06b86](https://github.com/eunomia-bpf/ebpfos/commit/d1c06b86f7079f30c75cf94818c66a335491631c)
 published this native downstream-effect control.
 
-The [prototype analysis](../../experiments/proto/inc-dec-carry-consumer/README.md)
-and [adjacent CSV](../../experiments/proto/inc-dec-carry-consumer/measurements.csv)
+The [prototype analysis](../../experiments/proto/archive/native-abi/inc-dec-carry-consumer/README.md)
+and [adjacent CSV](../../experiments/proto/archive/native-abi/inc-dec-carry-consumer/measurements.csv)
 record one real four-vCPU KVM guest on 2026-10-10: QEMU 8.2.2,
 AuthenticAMD AMD EPYC 7R12, Linux `b809cfaaf37b-dirty #63`, GCC 13.3.0.
 Native register updates run at 8/16/32/64 bits with eight boundary inputs

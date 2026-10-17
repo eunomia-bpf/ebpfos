@@ -6,7 +6,7 @@ The [case measurements](px3-xsetbv-feature-dependencies-20261010-01.cases.csv) p
 
 The [audit groups](px3-xsetbv-feature-dependencies-20261010-01.audit-groups.csv) retain task/hard context and duration distributions; one hard callback includes a soft-IRQ bit whose overlapping work was untraced. Context, flags, full CR4 and restoration checks pass; guest exits successfully. Windows include restoring writes, observer reads, snapshots and clocks, not isolated instruction cycles. Exception error codes and FPU data contents were unmeasured.
 
-Current assessment: the [completed native producer](../../../experiments/proto/xsetbv-feature-dependencies/README.md) and [dependency/index lesson](../../lessons/xsetbv-masks-have-dependencies-and-read-write-asymmetry.md) require source initialization dependencies and failure effects. This adds no BPF admission/JIT, compiled boot handoff, FPU-data restoration, ownership transfer, NMI protocol or WK gain.
+Current assessment: the [completed native producer](../../../experiments/proto/archive/native-abi/xsetbv-feature-dependencies/README.md) and [dependency/index lesson](../../lessons/xsetbv-masks-have-dependencies-and-read-write-asymmetry.md) require source initialization dependencies and failure effects. This adds no BPF admission/JIT, compiled boot handoff, FPU-data restoration, ownership transfer, NMI protocol or WK gain.
 
 Storage, date and raw status are in the [index](INDEX.md). Young raw remains retained. No compiler or guest ran for this data review.
 

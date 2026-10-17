@@ -59,7 +59,7 @@ Compare executable and BTF/debug relocations, then inspect actual reachable IR u
 
 ## Unused initializer graphs after outlining a count region, October 14
 
-The [rwsem count-region prototype/CSVs](../../experiments/proto/rwsem-count-acquisition-steps/README.md)
+The [rwsem count-region prototype/CSVs](../../experiments/proto/archive/native-abi/rwsem-count-acquisition-steps/README.md)
 removes the full caller from its isolated module, but hidden task/global
 initializer graphs remain external roots. They introduce native-link imports
 for init_stack, init_top_pgt and scheduling symbols even though the selected

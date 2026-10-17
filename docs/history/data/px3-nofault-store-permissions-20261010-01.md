@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-nofault-store-permissions-20261010-01`. Ru
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/nofault-store-permissions/README.md](../../../experiments/proto/nofault-store-permissions/README.md):
+From [experiments/proto/archive/native-abi/nofault-store-permissions/README.md](../../../experiments/proto/archive/native-abi/nofault-store-permissions/README.md):
 
 > Raw: `results/px3-nofault-store-permissions-20261010-01/` retains compressed
 > module/build/native disassembly, own BPF object, serial, verifier logs,

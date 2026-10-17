@@ -3,7 +3,7 @@
 The saved Linux `strcspn` body rejects unchanged, but an actual LLVM backedge
 cut admits as an independent global under unchanged stock limits. This
 answers the compiler-lowering gap left by the [hand-written nested scan
-prototype](../strcspn-nested-steps/analysis.md). It does not admit a complete WK
+prototype](../archive/native-abi/strcspn-nested-steps/analysis.md). It does not admit a complete WK
 root or execute a BPF entry.
 
 Raw: `results/proto-strcspn-compiled-steps-20261011/`. Every attempt cited below

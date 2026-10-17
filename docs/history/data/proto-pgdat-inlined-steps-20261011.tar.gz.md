@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-pgdat-inlined-steps-20261011.tar.gz`. Ru
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/pgdat-inlined-steps/README.md](../../../experiments/proto/pgdat-inlined-steps/README.md):
+From [experiments/proto/archive/native-abi/pgdat-inlined-steps/README.md](../../../experiments/proto/archive/native-abi/pgdat-inlined-steps/README.md):
 
 > Analysis and 15 adjacent CSVs cite
 > `results/proto-pgdat-inlined-steps-20261011/`, including both host failures.
@@ -46,9 +46,9 @@ Table format revision: 2.
 
 Extraction limitations (current raw availability is recorded in the inventory):
 
-- proto-pgdat-inlined-steps-20261011/publication-contents.json.gz: scalar experiments/proto/pgdat-inlined-steps/commands.csv too large for a key-data record
-- proto-pgdat-inlined-steps-20261011/publication-contents.json.gz: scalar experiments/proto/pgdat-inlined-steps/native-cases.csv too large for a key-data record
-- proto-pgdat-inlined-steps-20261011/publication-contents.json.gz: scalar experiments/proto/pgdat-inlined-steps/shape.cpp too large for a key-data record
+- proto-pgdat-inlined-steps-20261011/publication-contents.json.gz: scalar experiments/proto/archive/native-abi/pgdat-inlined-steps/commands.csv too large for a key-data record
+- proto-pgdat-inlined-steps-20261011/publication-contents.json.gz: scalar experiments/proto/archive/native-abi/pgdat-inlined-steps/native-cases.csv too large for a key-data record
+- proto-pgdat-inlined-steps-20261011/publication-contents.json.gz: scalar experiments/proto/archive/native-abi/pgdat-inlined-steps/shape.cpp too large for a key-data record
 - proto-pgdat-inlined-steps-20261011/attempt-3/2-btf.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
 - proto-pgdat-inlined-steps-20261011/attempt-3/0-btf.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
 - proto-pgdat-inlined-steps-20261011/attempt-3/3-btf.csv.gz: no unambiguous named header; cells retained by position, column meanings need review

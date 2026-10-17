@@ -6,7 +6,7 @@ A multi-output instruction expansion can compute the right sum and flags yet com
 
 On 2026-10-10 [6145592d8](https://github.com/eunomia-bpf/ebpfos/commit/6145592d8aeb2456ab28a471ae4d1aabc2208344) published the native alias comparison using GCC 13.3.0, QEMU 8.2.2 and Linux `b809cfaaf37b` #63.
 
-The [native register XADD control](../../experiments/proto/xadd-register-write-order/README.md)
+The [native register XADD control](../../experiments/proto/archive/native-abi/xadd-register-write-order/README.md)
 compares XADD with an executed three-instruction expansion: save the old
 destination in a temporary, ADD source to destination, then copy the saved
 value to source. Four-vCPU KVM completes 400 comparisons, including 200 hard
@@ -32,7 +32,7 @@ combining field updates must preserve both outputs and the bits above them.
 The observed ordering agrees with the [Intel XADD reference](https://cdrdv2-public.intel.com/789589/334569-sdm-vol-2d.pdf#page=25).
 
 Evidence: `results/px3-xadd-register-write-order-20261010-01/`, analyzed by
-the prototype README with an [adjacent CSV](../../experiments/proto/xadd-register-write-order/measurements.csv).
+the prototype README with an [adjacent CSV](../../experiments/proto/archive/native-abi/xadd-register-write-order/measurements.csv).
 Independent analysis matches all 1,600 full-register observations and 800
 six-flag results. All expected-value, flag, CPU, interrupt, page-fault,
 before/after context and timeout checks pass. The passing verdict checks
@@ -51,7 +51,7 @@ The measured save/ADD/MOV expansion is compact but overwrites the sum on same-fi
 
 ## Decision and rule location
 
-[Design Compilation and P4](../design.md) owns faithful instruction effects. [The prototype](../../experiments/proto/xadd-register-write-order/README.md) supplies this native write-priority evidence; it changes no product lowerer, verifier rule or budget. The passing control verifies predicted disagreement as well as agreement, rather than declaring the expansion equivalent.
+[Design Compilation and P4](../design.md) owns faithful instruction effects. [The prototype](../../experiments/proto/archive/native-abi/xadd-register-write-order/README.md) supplies this native write-priority evidence; it changes no product lowerer, verifier rule or budget. The passing control verifies predicted disagreement as well as agreement, rather than declaring the expansion equivalent.
 
 ## Notice it early
 

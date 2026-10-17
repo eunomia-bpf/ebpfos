@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-syscall-machine-handoff-20261010-01.tar.gz
 
 The existing committed document records experiment context and inputs:
 
-Experiment context and CSV data: [experiments/proto/syscall-machine-handoff/README.md](../../../experiments/proto/syscall-machine-handoff/README.md).
+Experiment context and CSV data: [experiments/proto/archive/native-abi/syscall-machine-handoff/README.md](../../../experiments/proto/archive/native-abi/syscall-machine-handoff/README.md).
 
 Recorded command/input/tool observations:
 

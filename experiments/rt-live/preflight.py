@@ -9,7 +9,7 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--work',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--reports',type=Path,required=True);p.add_argument('--start',type=int,default=0);p.add_argument('--count',type=int);p.add_argument('--guest-members',type=int,default=20);a=p.parse_args()
  work=a.work.resolve();out=a.out.resolve();out.mkdir(exist_ok=True);guestwork=work/out.name;guestwork.mkdir(exist_ok=True)
  selected=[r for r in json.loads(gzip.decompress(a.reports.read_bytes())) if r['status']=='emitted'][a.start:None if a.count is None else a.start+a.count]
- spec=importlib.util.spec_from_file_location('transport',ROOT/'experiments/proto/percpu-gs-origin/run.py');transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+ spec=importlib.util.spec_from_file_location('transport',ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py');transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
  if a.guest_members<1:raise RuntimeError('guest member count must be positive')
  destination=out/'prepare';destination.mkdir()
  for start in range(0,len(selected),a.guest_members):

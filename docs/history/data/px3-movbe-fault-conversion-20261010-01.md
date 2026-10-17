@@ -8,7 +8,7 @@ Native 32/64-bit MOVBE is compared with a fault-recovering MOV followed by uncon
 
 Current assessment: successful byte conversion does not establish equivalent failed-load effects. Conversion must follow the source failure contract; a scalar result/status also supplies no pointer authority. The native fixture establishes bounded register/fault behavior, not a compiled BPF replacement or arbitrary CPU behavior. Sixteen-bit loads, stores and user mappings are outside this run.
 
-The [producer report](../../../experiments/proto/movbe-fault-conversion/README.md) and [lesson](../../lessons/byte-conversion-must-follow-successful-faulting-load.md) analyze the measured compiler obligation. Elapsed samples include dispatch, flag capture, fault bookkeeping and recovery; they supply no native/BPF overhead or WK gain.
+The [producer report](../../../experiments/proto/archive/native-abi/movbe-fault-conversion/README.md) and [lesson](../../lessons/byte-conversion-must-follow-successful-faulting-load.md) analyze the measured compiler obligation. Elapsed samples include dispatch, flag capture, fault bookkeeping and recovery; they supply no native/BPF overhead or WK gain.
 
 Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 

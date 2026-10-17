@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-core-evidence-links-20261010.tar.
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/core-verifier-size/README.md](../../../experiments/proto/core-verifier-size/README.md):
+From [experiments/proto/archive/native-abi/core-verifier-size/README.md](../../../experiments/proto/archive/native-abi/core-verifier-size/README.md):
 
 > Full technical record and rounds.
 >

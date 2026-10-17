@@ -84,7 +84,7 @@ restored-object family with 1,024 native/BPF KVM matches and stock load at 117
 processed instructions; no restored canonical Linux body executes. The
 [SC source-contract report/CSV](../../experiments/sc-static-calls/CORE-TYPE-FLOW-20261010.md)
 retains the actual firmware identities and unknown effects rather than guessing
-a producer set. The [one-visit](../../experiments/proto/bpf-record-pointer-nonnull/README.md)
+a producer set. The [one-visit](../../experiments/proto/archive/native-abi/bpf-record-pointer-nonnull/README.md)
 and [bound-40](../../experiments/proto/bpf-loop-record-nonnull-work/README.md)
 reports retain 64 and 656 admitted BPF checks respectively. Only targets zero
 and seven execute in the one-visit control; verified closure membership is
@@ -101,8 +101,8 @@ chain, field authority, arbitrary Linux annotation rule or WK gain follows.
 | [Pending wake state](../lessons/px1-wait-transfer-pending-wake.md) | Twenty-four zero-return callbacks set the pending bit; eight cleared-state transfers lose the event, while sixteen unchanged/preserved controls consume it without sleeping. Equal callback/task pointers are insufficient. |
 
 These are native KVM controls with separate
-[multiply](../../experiments/proto/multiply-full-product-sign/README.md),
-[MULX](../../experiments/proto/mulx-overlapping-registers/README.md),
+[multiply](../../experiments/proto/archive/native-abi/multiply-full-product-sign/README.md),
+[MULX](../../experiments/proto/archive/native-abi/mulx-overlapping-registers/README.md),
 [drain](../../experiments/proto/drain-cross-component/analysis.md) and
 [wake-transfer](../../experiments/proto/wait-transfer-pending-wake/analysis.md)
 analyses and adjacent CSVs. They run no compiled replacement or BPF protocol.

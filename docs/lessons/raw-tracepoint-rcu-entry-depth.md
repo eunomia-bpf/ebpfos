@@ -1,6 +1,6 @@
 # A raw-tracepoint wrapper adds its own RCU scope
 
-The native caller's context is only part of a compiled entry's context. An entry wrapper can add protection and nesting before the program runs, so an oracle that expects identical counters at both points can reject correct execution. [Prototype](../../experiments/proto/interrupt-rcu-pointers/README.md).
+The native caller's context is only part of a compiled entry's context. An entry wrapper can add protection and nesting before the program runs, so an oracle that expects identical counters at both points can reject correct execution. [Prototype](../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/README.md).
 
 ## What happened
 
@@ -8,7 +8,7 @@ On 2026-10-10 commit `61cfccd1` records a four-vCPU KVM control using Clang 18.1
 
 The native caller's RCU nesting count was not the compiled callee's entry
 count in the
-[interrupt pointer prototype](../../experiments/proto/interrupt-rcu-pointers/README.md).
+[interrupt pointer prototype](../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/README.md).
 The first runtime oracle assumed equality. All 12,288 compiled calls arrived,
 but every one of the 24 context/level/program cells reported a depth error:
 the compiled entry count was exactly one greater than the native count.
@@ -37,11 +37,11 @@ Recording both points and checking balanced restoration costs diagnostic
 instrumentation while preserving the actual Linux entry semantics. Removing
 the wrapper to simplify the comparison would change the tested context.
 This fits design P4/P7; stock verification is unchanged, and nesting counts
-establish neither entry performance nor arbitrary pointer lifetime. [Design](../design.md), [control](../../experiments/proto/interrupt-rcu-pointers/README.md).
+establish neither entry performance nor arbitrary pointer lifetime. [Design](../design.md), [control](../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/README.md).
 
 ## Decision and rule location
 
-The [native control](../../experiments/proto/interrupt-rcu-pointers/control.cpp)
+The [native control](../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/control.cpp)
 models the wrapper's extra level; the [design](../design.md) owns typed entry
 contexts and [AGENTS.md](../../AGENTS.md#execution-evidence) owns measured
 claims. No product compiler or verifier rule resulted.

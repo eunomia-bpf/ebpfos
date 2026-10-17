@@ -6,7 +6,7 @@ This native KVM module measures literal REPE CMPSQ register progress, arithmetic
 
 This initial attempt expected a partial fault to restore the initially armed flags. Its first partial source fault instead returns and saves the flags from the completed equal comparisons, causing the diagnostic assertion to fail. Two module initializations stop at that same stage; the extract keeps each initialization separately. The guest exits with failure and a clock-watchdog notice is retained. This is an observed disagreement with the diagnostic expectation, not a passing instruction-equivalence test. The [later run](px3-repe-cmps-fault-flags-20261010-02.md) changes the expectation and records the behavior without erasing this failure.
 
-CSV extracts: [px3-repe-cmps-fault-flags-20261010-01.001.csv](px3-repe-cmps-fault-flags-20261010-01.001.csv), [px3-repe-cmps-fault-flags-20261010-01.cases.csv](px3-repe-cmps-fault-flags-20261010-01.cases.csv), [measurements.csv](../../../experiments/proto/repe-cmps-fault-flags/measurements.csv).
+CSV extracts: [px3-repe-cmps-fault-flags-20261010-01.001.csv](px3-repe-cmps-fault-flags-20261010-01.001.csv), [px3-repe-cmps-fault-flags-20261010-01.cases.csv](px3-repe-cmps-fault-flags-20261010-01.cases.csv), [measurements.csv](../../../experiments/proto/archive/native-abi/repe-cmps-fault-flags/measurements.csv).
 
 Reader inspection version: 9.
 Table format revision: 2.

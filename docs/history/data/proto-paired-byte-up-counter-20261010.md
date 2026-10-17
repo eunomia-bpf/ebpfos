@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-paired-byte-up-counter-20261010`. Run da
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/paired-byte-up-counter/README.md](../../../experiments/proto/paired-byte-up-counter/README.md):
+From [experiments/proto/archive/native-abi/paired-byte-up-counter/README.md](../../../experiments/proto/archive/native-abi/paired-byte-up-counter/README.md):
 
 > **Data/raw:** results.csv, eight rows/1,948 bytes, records
 > verdicts, counts, states, JIT sizes, coverage and IR widths/constants.

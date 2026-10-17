@@ -46,9 +46,9 @@ spill experiments do not close those contracts or the memory-model work.
 
 Two completed machine-state files cover [OS initialization of TSC_AUX labels](../lessons/tsc-aux-label-needs-cpu-initialization-contract.md)
 and [WRMSR parent-register versus full-value widths](../lessons/wrmsr-parent-bits-and-msr-bits-have-different-contracts.md).
-The [TSC producer](../../experiments/proto/tsc-aux-cpu-labels/README.md)
+The [TSC producer](../../experiments/proto/archive/native-abi/tsc-aux-cpu-labels/README.md)
 records 256 native calls: changed labels leave the actual CPU fixed, including
-out-of-array values. The [WRMSR producer](../../experiments/proto/wrmsr-width-vendor/README.md)
+out-of-array values. The [WRMSR producer](../../experiments/proto/archive/native-abi/wrmsr-width-vendor/README.md)
 records 128 native calls in each of two guest-vendor profiles: dirty parent
 halves do not change results, while high MSR-value bits distinguish successful
 discard from Linux safe-write recovery. These are configured KVM observations,

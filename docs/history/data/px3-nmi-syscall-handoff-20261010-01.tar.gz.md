@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-nmi-syscall-handoff-20261010-01.tar.gz`. R
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/nmi-syscall-handoff/README.md](../../../experiments/proto/nmi-syscall-handoff/README.md):
+From [experiments/proto/archive/native-abi/nmi-syscall-handoff/README.md](../../../experiments/proto/archive/native-abi/nmi-syscall-handoff/README.md):
 
 > Raw: `results/px3-nmi-syscall-handoff-20261010-01/` retains compressed guest
 > ELF/flat binary, KVM host, build/disassembly and execution logs, commands and
@@ -13,7 +13,7 @@ From [experiments/proto/nmi-syscall-handoff/README.md](../../../experiments/prot
 > cells, guest verdict and host counts. Numeric fields are decimal. Body value
 > fields are final samples; counters and host snapshots cover every NMI. Raw
 > remains retained. Reproduce:
-> `python3 experiments/proto/nmi-syscall-handoff/run.py --out results/<new-run>`.
+> `python3 experiments/proto/archive/native-abi/nmi-syscall-handoff/run.py --out results/<new-run>`.
 
 Recorded command/input/tool observations:
 

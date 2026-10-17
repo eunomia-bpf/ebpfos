@@ -7,11 +7,11 @@ state can lose the original product or retain the wrong half.
 ## What happened
 
 On 2026-10-10, [5861a6ec](https://github.com/eunomia-bpf/ebpfos/commit/5861a6ec94a658fe0a712eee7377c5c931fa5813)
-published the native [overlapping-register prototype](../../experiments/proto/mulx-overlapping-registers/README.md). It
+published the native [overlapping-register prototype](../../experiments/proto/archive/native-abi/mulx-overlapping-registers/README.md). It
 measured 512 MULX calls at 32/64 bits in a real four-vCPU KVM guest,
 including 256 hard timers. Its README analyzes
 `results/px3-mulx-overlapping-registers-20261010-01/`; the adjacent
-[CSV](../../experiments/proto/mulx-overlapping-registers/measurements.csv)
+[CSV](../../experiments/proto/archive/native-abi/mulx-overlapping-registers/measurements.csv)
 retains every full-register observation, flag seed/result, context and timing.
 
 RDX supplied the implicit input and R10 the explicit source. Eight destination

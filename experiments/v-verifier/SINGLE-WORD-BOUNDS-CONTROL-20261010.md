@@ -11,7 +11,7 @@ Canonical stock Linux 7.1.8 #10 rejects the baseline at map offset 536870904
 (rc 0, 17 processed, two globals). Translated program sizes are 24 and 19
 instructions. These are real scoped results, **not a shipped compiler fix**.
 The source uses indexed memory BTQ; the existing [neighboring-word and fault
-control](../proto/bit-index-page-boundary/README.md) establishes why changing
+control](../proto/archive/native-abi/bit-index-page-boundary/README.md) establishes why changing
 its word index cannot follow from the named global's size. No out-of-domain
 candidate execution or whole-image round ran.
 

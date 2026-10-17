@@ -66,9 +66,9 @@ Raw: `results/px3-hard-interrupt-faults-20261010-02/` contains compressed
 build/disassembly, serial, verifier logs, own objects, admitted machine
 bytes and JIT disassembly. The admission failure remains in
 `results/px3-hard-interrupt-faults-20261010-01/`. The committed
-[CSV extract](../../experiments/proto/hard-interrupt-faults/measurements.csv) retains both runs' verdicts and all final
+[CSV extract](../../experiments/proto/archive/native-abi/hard-interrupt-faults/measurements.csv) retains both runs' verdicts and all final
 native/compiled context, count, value and status records.
 
 ```sh
-python3 experiments/proto/hard-interrupt-faults/run.py --out results/px3-irq-fault-repeat
+python3 experiments/proto/archive/native-abi/hard-interrupt-faults/run.py --out results/px3-irq-fault-repeat
 ```

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-nofault-tlb-transitions-20261010-01.tar.gz
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/nofault-tlb-transitions/README.md](../../../experiments/proto/nofault-tlb-transitions/README.md):
+From [experiments/proto/archive/native-abi/nofault-tlb-transitions/README.md](../../../experiments/proto/archive/native-abi/nofault-tlb-transitions/README.md):
 
 > Raw: `results/px3-nofault-tlb-transitions-20261010-01/` retains the failed
 > context-assumption run; `results/px3-nofault-tlb-transitions-20261010-02/`

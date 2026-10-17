@@ -6,7 +6,7 @@ address while remaining a scalar; a C cast does not grant memory access.
 
 ## What happened
 
-On 2026-10-10 [1da808fc](https://github.com/eunomia-bpf/ebpfos/commit/1da808fc)'s [PX3 task-register prototype](../../experiments/proto/syscall-task-registers/README.md)
+On 2026-10-10 [1da808fc](https://github.com/eunomia-bpf/ebpfos/commit/1da808fc)'s [PX3 task-register prototype](../../experiments/proto/archive/native-abi/syscall-task-registers/README.md)
 executed 192 real `gettid` syscall entries in separate native/BPF KVM guests:
 64 native, 64 raw entries using the typed current-task/register helpers and
 64 typed BTF entries. All thirteen sampled fields matched the controlled
@@ -34,14 +34,14 @@ latency or isolated check cost.
 Evidence: `results/px3-syscall-task-registers-20261010-01/` contains the executed
 frames and stock verdicts; `results/px3-syscall-task-registers-20261010-02/`
 contains the repeated load verdicts and bytecode/JIT inspection, with zero
-entry cases. Their combined [CSV](../../experiments/proto/syscall-task-registers/measurements.csv)
+entry cases. Their combined [CSV](../../experiments/proto/archive/native-abi/syscall-task-registers/measurements.csv)
 keeps every frame, expected values, errors, sizes and code-inspection counts.
 
 The four-vCPU guest is Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63,
 GCC 13.3.0/GNU ld 2.42, with Clang 18.1.3 O2/BPF v3 and QEMU 8.2.2 KVM.
 The controller pins itself to CPU 0. Both typed paths read resident frames;
 the load-only inspection supplies no further entry samples.
-[Complete identities and two-run scope](../../experiments/proto/syscall-task-registers/README.md).
+[Complete identities and two-run scope](../../experiments/proto/archive/native-abi/syscall-task-registers/README.md).
 
 ## Root cause
 
@@ -50,7 +50,7 @@ would discard the entry/helper contract the stock verifier actually checks.
 Source casts preserve bits but do not supply authority or trust. Independent
 native/helper frame comparisons and the BTF reader's self-comparison are
 different observations; the latter cannot independently establish current-task
-frame identity. [Actual verifier types and observation paths](../../experiments/proto/syscall-task-registers/README.md).
+frame identity. [Actual verifier types and observation paths](../../experiments/proto/archive/native-abi/syscall-task-registers/README.md).
 
 ## Options and trade-offs
 
@@ -83,7 +83,7 @@ attaching a reader. Compare saved original syscall number, entry AX and final
 result separately; do not label a self-comparison independent identity
 evidence. Preserve raw load failures, public bytecode and actual JIT text,
 and keep a load-only inspection separate from executed samples.
-[192 executed frame samples and separate inspection rows](../../experiments/proto/syscall-task-registers/measurements.csv).
+[192 executed frame samples and separate inspection rows](../../experiments/proto/archive/native-abi/syscall-task-registers/measurements.csv).
 
 ## Related lessons
 

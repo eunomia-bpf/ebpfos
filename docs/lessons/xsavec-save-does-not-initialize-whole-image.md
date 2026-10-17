@@ -10,12 +10,12 @@ On 2026-10-10 [b280f816](https://github.com/eunomia-bpf/ebpfos/commit/b280f816e5
 published the control below. GCC first rejected adjacent cleanup statements
 under `-Werror=misleading-indentation`; no guest ran for that attempt. Splitting
 those statements allowed the measured run. Both attempts remain in the
-[analysis and 327-row CSV](../../experiments/proto/xsavec-initial-bytes/analysis.md);
+[analysis and 327-row CSV](../../experiments/proto/archive/native-abi/xsavec-initial-bytes/analysis.md);
 the fix supplies no new instruction semantics.
 
-The [native control](../../experiments/proto/xsavec-initial-bytes/README.md)
+The [native control](../../experiments/proto/archive/native-abi/xsavec-initial-bytes/README.md)
 paired 320 XSAVE64/XSAVEC64 operations in one four-vCPU AMD/KVM guest. Its
-[analysis and adjacent CSV](../../experiments/proto/xsavec-initial-bytes/analysis.md)
+[analysis and adjacent CSV](../../experiments/proto/archive/native-abi/xsavec-initial-bytes/analysis.md)
 cite `results/px3-xsavec-initial-bytes-20261010-01/` (rejected host build) and
 `results/px3-xsavec-initial-bytes-20261010-02/` (real guest). Four prepared states,
 five masks, two buffer fillers and eight trials produced 640 successful
@@ -69,7 +69,7 @@ can create a valid restore input where the source requires it; inserting that
 operation as a replacement for XSAVEC would add observable stores. The control
 adopts neither rewrite, and establishes no stock verifier contract for the FPU
 operation. Its full-window timing cannot price either design option.
-[Measured setup, bytes and limits](../../experiments/proto/xsavec-initial-bytes/analysis.md).
+[Measured setup, bytes and limits](../../experiments/proto/archive/native-abi/xsavec-initial-bytes/analysis.md).
 
 ## Decision and rule location
 
@@ -88,7 +88,7 @@ selected/unselected components and reserved-header checks. Keep valid restore
 images separate from diagnostic canaries; compare the before/after bytes and
 the header's state meaning separately. Changed bytes cannot expose stores that
 reproduce the filler. These controls appear in the
-[executed probe and independent audit](../../experiments/proto/xsavec-initial-bytes/analysis.md);
+[executed probe and independent audit](../../experiments/proto/archive/native-abi/xsavec-initial-bytes/analysis.md);
 faulting mappings and other layouts need their own evidence.
 
 ## Related lessons

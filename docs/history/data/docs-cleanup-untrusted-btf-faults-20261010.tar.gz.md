@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-untrusted-btf-faults-20261010.tar
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/untrusted-btf-faults/README.md](../../../experiments/proto/untrusted-btf-faults/README.md):
+From [experiments/proto/archive/native-abi/untrusted-btf-faults/README.md](../../../experiments/proto/archive/native-abi/untrusted-btf-faults/README.md):
 
 > Raw: `results/px3-untrusted-btf-faults-20261010-02/` contains compressed
 > serial, native diagnostics, verifier logs, object and admitted machine bytes,

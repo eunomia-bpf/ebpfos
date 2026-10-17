@@ -4,7 +4,7 @@ An unroll request is not evidence that a compiler removed the loop. A warning ca
 
 ## What happened
 
-On 2026-10-10 [b0190943](https://github.com/eunomia-bpf/ebpfos/commit/b0190943), the [kernel copy-prefix prototype](../../experiments/proto/nofault-copy-prefix/README.md)
+On 2026-10-10 [b0190943](https://github.com/eunomia-bpf/ebpfos/commit/b0190943), the [kernel copy-prefix prototype](../../experiments/proto/archive/native-abi/nofault-copy-prefix/README.md)
 compiled three Clang 18 BPF v3 callers, each with `#pragma unroll` on a
 32-byte destination inspection loop. Each compilation warned `loop not
 unrolled`. The emitted programs retained a bounded inspection loop, and

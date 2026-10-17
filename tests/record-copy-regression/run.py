@@ -27,7 +27,7 @@ def main():
     build, out = args.build.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     spec = importlib.util.spec_from_file_location('transport', ROOT /
-        'experiments/proto/koperation-instructions/run.py')
+        'experiments/proto/archive/native-abi/koperation-instructions/run.py')
     transport = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(transport)
     files = {name: build / name for name in

@@ -8,7 +8,7 @@ Native 16-bit MOVBE is compared with MOV plus eight-bit word rotate and MOV plus
 
 Current assessment: equal swapped words do not establish equal live-flag consumers. AL/AH exchange works within this measured legacy-register shape, with no arbitrary register-allocation or memory-atomicity claim. All fault paths skip conversion; other CPUs and compiled replacements remain unmeasured. The retained boot watchdog notice and timing outliers are no instruction-cycle or replacement-overhead measurement.
 
-The [producer report](../../../experiments/proto/word-byte-swap-carry/README.md) and [lesson](../../lessons/word-byte-swap-rotate-changes-carry.md) analyze the measured compiler obligation. Elapsed samples include dispatch, flag capture, fault bookkeeping and recovery; they supply no native/BPF overhead or WK gain.
+The [producer report](../../../experiments/proto/archive/native-abi/word-byte-swap-carry/README.md) and [lesson](../../lessons/word-byte-swap-rotate-changes-carry.md) analyze the measured compiler obligation. Elapsed samples include dispatch, flag capture, fault bookkeeping and recovery; they supply no native/BPF overhead or WK gain.
 
 Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 

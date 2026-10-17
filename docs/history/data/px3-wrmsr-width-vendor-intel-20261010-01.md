@@ -6,7 +6,7 @@ The IRQ-disabled window installs a baseline, attempts WRMSR from EDX:EAX, captur
 
 The [grouped audit](px3-wrmsr-width-vendor-intel-20261010-01.grouped-audit.csv) retains native timing distributions and the watchdog notice. Those windows include baseline installation, write/recovery, reads, snapshots, restoration and clocks; virtualization/outlier causes are untraced. They are no isolated WRMSR price or native/BPF comparison.
 
-Current assessment: the [producer report](../../../experiments/proto/wrmsr-width-vendor/README.md) and [register/value-width lesson](../../lessons/wrmsr-parent-bits-and-msr-bits-have-different-contracts.md) support preserving the full source MSR value and configured CPU/fixup contract. Narrowing the value before WRMSR would erase the observed cross-profile failure. There is no BPF admission, general physical-CPU claim, memory-ordering/migration/NMI guarantee, product rule or WK gain.
+Current assessment: the [producer report](../../../experiments/proto/archive/native-abi/wrmsr-width-vendor/README.md) and [register/value-width lesson](../../lessons/wrmsr-parent-bits-and-msr-bits-have-different-contracts.md) support preserving the full source MSR value and configured CPU/fixup contract. Narrowing the value before WRMSR would erase the observed cross-profile failure. There is no BPF admission, general physical-CPU claim, memory-ordering/migration/NMI guarantee, product rule or WK gain.
 
 Storage, date and raw status are in the [index](INDEX.md). Young raw remains retained. No compiler or guest ran for this data review.
 

@@ -10,7 +10,7 @@ On 2026-10-10,
 [commit e4bbb316](https://github.com/eunomia-bpf/ebpfos/commit/e4bbb316225595122cc17c54c275a853dc55199b)
 published both attempts and their separate outcomes.
 
-The first [double-shift prototype](../../experiments/proto/double-shift-count-domain/README.md)
+The first [double-shift prototype](../../experiments/proto/archive/native-abi/double-shift-count-domain/README.md)
 failed before guest execution because each multiline if/else ended with
 `else DOUBLE(...); break;` at the else indentation. The switch break was
 unconditional, but its layout suggested that the else guarded it.
@@ -19,7 +19,7 @@ GCC/Kbuild rejected all three operand-width cases with
 `-Werror=misleading-indentation`, then make returned 2. Raw
 `results/px3-double-shift-count-domain-20261010-01/` retains the exact
 source in `initial-probe.c.gz`, complete build log, commands and frozen
-build-source archive. The [combined CSV](../../experiments/proto/double-shift-count-domain/measurements.csv)
+build-source archive. The [combined CSV](../../experiments/proto/archive/native-abi/double-shift-count-domain/measurements.csv)
 preserves three build-error rows and the original CalledProcessError.
 No kernel module, guest console or execution result came from that attempt.
 

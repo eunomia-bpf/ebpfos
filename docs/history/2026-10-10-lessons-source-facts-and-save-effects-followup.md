@@ -81,11 +81,11 @@ preparation evidence at this cut, with no terminal admission result.
 and [XSAVEOPT restore history](../lessons/xsaveopt-destination-depends-on-restore-history.md)
 now have dated evidence, cause, alternatives, decision/rule location, early
 controls and related lessons; original producer/data-review text is retained.
-[XSAVEC's two-attempt analysis/CSV](../../experiments/proto/xsavec-initial-bytes/analysis.md)
+[XSAVEC's two-attempt analysis/CSV](../../experiments/proto/archive/native-abi/xsavec-initial-bytes/analysis.md)
 records the failed host build separately from 320 native pairs/640 studied
 saves: initial-state payload and reserved header bytes can remain untouched.
 [XSAVEOPT history](../../experiments/proto/archive/performance/xsaveopt-save-history/analysis.md)
-and [format follow-up](../../experiments/proto/xsaveopt-restore-format/analysis.md)
+and [format follow-up](../../experiments/proto/archive/native-abi/xsaveopt-restore-format/analysis.md)
 each retain 288 pairs/576 studied saves. Standard versus compacted restore
 changes overwritten-slot updates despite equal measured YMM0/MXCSR. No FPU
 stock admission, general fault atomicity, interrupt ownership or isolated opcode

@@ -61,10 +61,10 @@ libbpf's C API. The image and running BTF were read in place.
 Raw: `results/px3-fault-conditional-store-20261010-01/` contains compressed
 build/object disassembly, serial, verifier logs, own objects, admitted
 machine bytes and JIT disassembly. The committed
-[CSV extract](../../experiments/proto/fault-conditional-store/measurements.csv) retains admission, sizes and every native
+[CSV extract](../../experiments/proto/archive/native-abi/fault-conditional-store/measurements.csv) retains admission, sizes and every native
 and compiled count/value/status record. This sole run passed: the measured
 differences are expected negative-control results, with zero unexpected errors.
 
 ```sh
-python3 experiments/proto/fault-conditional-store/run.py --out results/px3-store-repeat
+python3 experiments/proto/archive/native-abi/fault-conditional-store/run.py --out results/px3-store-repeat
 ```

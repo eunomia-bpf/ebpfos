@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-private-stack-subprogram-nmi-20261010-03.t
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/private-stack-subprogram-nmi/README.md](../../../experiments/proto/private-stack-subprogram-nmi/README.md):
+From [experiments/proto/archive/native-abi/private-stack-subprogram-nmi/README.md](../../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/README.md):
 
 > Setup: separate native and compiled Linux KVM guests have four vCPUs. A
 > module invokes a CPU-0 task tracepoint with IRQs and preemption disabled under

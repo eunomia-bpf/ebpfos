@@ -6,7 +6,7 @@ string-operation direction in the measured set-DF entries.
 
 ## What happened
 
-On 2026-10-10, the [native DF entry control](../../experiments/proto/interrupt-direction-flag/README.md)
+On 2026-10-10, the [native DF entry control](../../experiments/proto/archive/native-abi/interrupt-direction-flag/README.md)
 completed three four-vCPU KVM runs of 128 actual hard timer interrupts each.
 In each run, sixty-four
 clear-mode callers had DF clear before interruption, in the saved frame,
@@ -58,7 +58,7 @@ that all architectural flags are preserved.
 Raw `results/px3-interrupt-direction-flag-20261010-01/`,
 `results/px3-interrupt-direction-flag-20261010-02/` and
 `results/px3-interrupt-direction-flag-20261010-03/` remain compressed.
-The linked README analyzes all three and adjacent [404-row CSV](../../experiments/proto/interrupt-direction-flag/measurements.csv)
+The linked README analyzes all three and adjacent [404-row CSV](../../experiments/proto/archive/native-abi/interrupt-direction-flag/measurements.csv)
 retains every flag/copy observation, verdict, timing and earlier build
 warning. Exact shutdown insertion removal recovered separate first/second
 archives with full passing gzip checksums; original consoles/errors and

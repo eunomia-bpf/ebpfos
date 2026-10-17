@@ -57,7 +57,7 @@ while [ "$i" -lt 128 ]; do
  i=$((i+1))
 done
 ''';(work/'console-workload').write_text(script);packed(out/'workload.gz',script.encode())
- spec=importlib.util.spec_from_file_location('transport',ROOT/'experiments/proto/percpu-gs-origin/run.py');transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+ spec=importlib.util.spec_from_file_location('transport',ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py');transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
  image=a.kernel_build/'arch/x86/boot/bzImage'
  packed(out/'context.json.gz',json.dumps(dict(wk=snapshot,original_units=list(map(str,native_units)),runtime_image=str(image),runtime_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),scope='unpublished load-only controls, no driver replacement'),indent=2).encode())
  for mode in ['native','compiled']:

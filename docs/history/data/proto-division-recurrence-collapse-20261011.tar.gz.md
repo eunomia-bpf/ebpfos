@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-division-recurrence-collapse-20261011.ta
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/division-recurrence-collapse/README.md](../../../experiments/proto/division-recurrence-collapse/README.md):
+From [experiments/proto/archive/native-abi/division-recurrence-collapse/README.md](../../../experiments/proto/archive/native-abi/division-recurrence-collapse/README.md):
 
 > Raw: `results/proto-division-recurrence-collapse-20261011/`, compressed and
 > retained. Thirteen adjacent CSVs (34,592 bytes) retain verdicts, counts, selected inputs, negative
@@ -23,7 +23,7 @@ Observed results (source statements, including failed attempts):
 - `proto-division-recurrence-collapse-20261011/wk-row.json.gz`: failed_subprogram=null
 - `proto-division-recurrence-collapse-20261011/stock-stats-serial.log.gz`: PROTO_RESULTS_BEGIN
 - `proto-division-recurrence-collapse-20261011/stock-stats-serial.log.gz`: PROTO_RESULTS_END
-- `proto-division-recurrence-collapse-20261011/commit.log.gz`: create mode 100644 experiments/proto/division-recurrence-collapse/native-summary.csv
+- `proto-division-recurrence-collapse-20261011/commit.log.gz`: create mode 100644 experiments/proto/archive/native-abi/division-recurrence-collapse/native-summary.csv
 - `proto-division-recurrence-collapse-20261011/native/zero.csv.gz`: outcomes[7].status=9
 - `proto-division-recurrence-collapse-20261011/native/zero.csv.gz`: outcomes[8].status=9
 - `proto-division-recurrence-collapse-20261011/native/zero.csv.gz`: numeric.watchdog_ms.count=9
@@ -50,7 +50,7 @@ Extraction limitations (current raw availability is recorded in the inventory):
 - proto-division-recurrence-collapse-20261011/5-btf.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
 - proto-division-recurrence-collapse-20261011/0-btf.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
 - proto-division-recurrence-collapse-20261011/3-btf.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
-- proto-division-recurrence-collapse-20261011/publication.json.gz: scalar experiments/proto/division-recurrence-collapse/selected-cases.csv too large for a key-data record
+- proto-division-recurrence-collapse-20261011/publication.json.gz: scalar experiments/proto/archive/native-abi/division-recurrence-collapse/selected-cases.csv too large for a key-data record
 - proto-division-recurrence-collapse-20261011/publication.json.gz: scalar docs/lessons/px2-verifier-log-capacity.md too large for a key-data record
 - proto-division-recurrence-collapse-20261011/1-btf.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
 - proto-division-recurrence-collapse-20261011/4-btf.csv.gz: no unambiguous named header; cells retained by position, column meanings need review

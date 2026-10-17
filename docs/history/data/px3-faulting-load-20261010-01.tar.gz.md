@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-faulting-load-20261010-01.tar.gz`. Run dat
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/faulting-load/README.md](../../../experiments/proto/faulting-load/README.md):
+From [experiments/proto/archive/native-abi/faulting-load/README.md](../../../experiments/proto/archive/native-abi/faulting-load/README.md):
 
 > Raw: `results/px3-faulting-load-20261010-01/` (`linux-console.log.gz`,
 > `build.log.gz`, `summary.json`). Image read in place:

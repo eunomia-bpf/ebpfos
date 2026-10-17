@@ -6,7 +6,7 @@ architectural floating-point register state.
 
 ## What happened
 
-On 2026-10-10, the [native interrupt/FPU control](../../experiments/proto/interrupt-fpu-ownership/README.md)
+On 2026-10-10, the [native interrupt/FPU control](../../experiments/proto/archive/native-abi/interrupt-fpu-ownership/README.md)
 completed two four-vCPU KVM runs, each with 192 cases and actual hard timer
 interrupts. Both ordinary-kernel controls permitted 64 interrupt-side FPU
 begin/end pairs and produced the expected callback words. Over an active
@@ -58,7 +58,7 @@ full FP-state preservation and userspace state were not tested.
 
 Raw `results/px3-interrupt-fpu-ownership-20261010-01/` and
 `results/px3-interrupt-fpu-ownership-20261010-02/` remain compressed. The
-linked README analyzes both and adjacent [392-row CSV](../../experiments/proto/interrupt-fpu-ownership/measurements.csv)
+linked README analyzes both and adjacent [392-row CSV](../../experiments/proto/archive/native-abi/interrupt-fpu-ownership/measurements.csv)
 retains all 384 cases/interrupts, actual context counts, timings and zero
 exits. Both original archives pass full gzip checksums; no transport
 recovery occurred. Native Linux #63, GCC 13.3.0, QEMU 8.2.2 / AMD EPYC 7R12.

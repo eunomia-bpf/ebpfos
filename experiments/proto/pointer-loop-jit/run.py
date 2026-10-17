@@ -16,7 +16,7 @@ def main():
   flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','bitwriter'],text=True))
   invoke(out,['clang++-18','-O2',*flags,'-std=c++17',HERE/'wrapper.cpp','-o',w/'wrapper'],'wrapper-build')
   common=['clang++-18','-O2','-std=c++17','-static','-ffunction-sections','-Wl,--gc-sections','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include'];libs=[CANONICAL/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd']
-  source=ROOT/'experiments/proto/division-recurrence-collapse/stats_load.cpp';packed(out/'load.cpp.gz',source.read_bytes());invoke(out,[*common,source,*libs,'-o',w/'loader'],'loader-build')
+  source=ROOT/'experiments/proto/archive/native-abi/division-recurrence-collapse/stats_load.cpp';packed(out/'load.cpp.gz',source.read_bytes());invoke(out,[*common,source,*libs,'-o',w/'loader'],'loader-build')
   evidence={}
   for kind,attempt in [('zone',2),('xarray',3)]:
    previous=ROOT/f'results/proto-{kind}-compiled-steps-20261011/attempt-{attempt}';evidence[kind]=str(previous)

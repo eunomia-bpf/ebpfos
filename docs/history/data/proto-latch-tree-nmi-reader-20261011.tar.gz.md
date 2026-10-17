@@ -4,12 +4,12 @@ Recorded 2026-10-10 from `results/proto-latch-tree-nmi-reader-20261011.tar.gz`. 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/latch-tree-nmi-reader/README.md](../../../experiments/proto/latch-tree-nmi-reader/README.md):
+From [experiments/proto/archive/native-abi/latch-tree-nmi-reader/README.md](../../../experiments/proto/archive/native-abi/latch-tree-nmi-reader/README.md):
 
 > **Raw.** results/proto-latch-tree-nmi-reader-20261011/; compressed inputs,
 > failed host build, native module, KVM log/archive and scratch archive remain.
 > Analysis and seven adjacent CSVs retain the measured data.
-> Reproduce with python3 experiments/proto/latch-tree-nmi-reader/run.py --out
+> Reproduce with python3 experiments/proto/archive/native-abi/latch-tree-nmi-reader/run.py --out
 > results/another-latch-run, followed by extract.py with the same output path.
 
 Recorded command/input/tool observations:
@@ -44,6 +44,6 @@ Table format revision: 2.
 
 Extraction limitations (current raw availability is recorded in the inventory):
 
-- proto-latch-tree-nmi-reader-20261011/publication-files.json.gz: scalar experiments/proto/latch-tree-nmi-reader/nmi.csv too large for a key-data record
+- proto-latch-tree-nmi-reader-20261011/publication-files.json.gz: scalar experiments/proto/archive/native-abi/latch-tree-nmi-reader/nmi.csv too large for a key-data record
 
 CSV extracts: [proto-latch-tree-nmi-reader-20261011.tar.gz.001.csv](proto-latch-tree-nmi-reader-20261011.tar.gz.001.csv).

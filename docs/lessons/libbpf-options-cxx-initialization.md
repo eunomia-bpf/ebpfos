@@ -4,7 +4,7 @@ The libbpf C API remains usable from C++, but an options macro's partial aggrega
 
 ## What happened
 
-On 2026-10-10 the first syscall user-memory control built and disassembled its BPF objects, then failed compiling `control.cpp`: `LIBBPF_OPTS(bpf_object_open_opts, opts, ...)` left `object_name` uninitialized under `-Werror,-Wmissing-field-initializers`. Raw: `results/px3-syscall-user-memory-20261010-01/build.log.gz`. The corrected [910a0618 control](https://github.com/eunomia-bpf/ebpfos/blob/910a0618/experiments/proto/syscall-user-memory/control.cpp) uses `bpf_object_open_opts opts = {};`, assigns `opts.sz`, then sets the log fields. The [committed report](../../experiments/proto/syscall-user-memory/README.md) records later KVM observations; the failed build supplies none.
+On 2026-10-10 the first syscall user-memory control built and disassembled its BPF objects, then failed compiling `control.cpp`: `LIBBPF_OPTS(bpf_object_open_opts, opts, ...)` left `object_name` uninitialized under `-Werror,-Wmissing-field-initializers`. Raw: `results/px3-syscall-user-memory-20261010-01/build.log.gz`. The corrected [910a0618 control](https://github.com/eunomia-bpf/ebpfos/blob/910a0618/experiments/proto/syscall-user-memory/control.cpp) uses `bpf_object_open_opts opts = {};`, assigns `opts.sz`, then sets the log fields. The [committed report](../../experiments/proto/archive/native-abi/syscall-user-memory/README.md) records later KVM observations; the failed build supplies none.
 
 ## Root cause
 

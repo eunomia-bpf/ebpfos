@@ -83,7 +83,7 @@ done
   (work/'workload').write_text(workload);packed(out/'workload.gz',workload.encode())
   image=a.kernel_build/'arch/x86/boot/bzImage';packed(out/'context.json.gz',json.dumps(dict(image=str(image.resolve()),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),binding_btf=str((a.kernel_build/'vmlinux').resolve()),compiler=record['compiler'],runtime_compiler=rr['compiler'],libbpf_sha256=hashlib.sha256(library.read_bytes()).hexdigest(),native_body_counter="unavailable: KPROBES disabled; x86 kernel execution breakpoints also require it",scope='One real unsupported-rseq entry via stock fmod_ret; no stateful component switch or arbitrary native-entry replacement.'),indent=2).encode())
   packed(out/'native-disassembly.log.gz',command(out,['llvm-objdump-18','--disassemble-symbols=__x64_sys_rseq',a.kernel_build/'vmlinux'],'native-disassembly'))
-  path=ROOT/'experiments/proto/percpu-gs-origin/run.py';spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+  path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py';spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
   packed(out/'transport.py.gz',path.read_bytes())
   for mode in ('native','compiled'):
    transport.guest(out,work,image,{n:work/n for n in ('control','manager.o','component.o','observer.o','workload')},'/bin/busybox mkdir -p /sys/kernel/tracing\n/bin/busybox mount -t tracefs tracefs /sys/kernel/tracing\n/control '+mode+' > /output/control.stdout 2> /output/control.log\necho $? > /output/control.rc\n',mode)

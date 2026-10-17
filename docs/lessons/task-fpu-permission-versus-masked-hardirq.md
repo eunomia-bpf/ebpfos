@@ -6,7 +6,7 @@ context-dependent distinction without any live task SIMD state.
 
 ## What happened
 
-On 2026-10-10, the [native BH/FPU control](../../experiments/proto/interrupt-fpu-bh-masking/README.md)
+On 2026-10-10, the [native BH/FPU control](../../experiments/proto/archive/native-abi/interrupt-fpu-bh-masking/README.md)
 completed 192 trials / 384 actual hard timer interrupts in four-vCPU KVM.
 A CPU-1 worker held zero, one or two nested bottom-half masks, executed no
 SIMD, and reported `irq_fpu_usable()` true at every task observation.
@@ -28,7 +28,7 @@ count without starting a task FPU scope. This source inspection explains
 why the same task-side true value coexists with interrupt-side false, and
 why an inner release leaves the outer mask effective.
 [Image-revision implementation](https://github.com/eunomia-bpf/ebpfos-linux/blob/b809cfaaf37b/arch/x86/kernel/fpu/core.c).
-The previous [FPU ownership control](../../experiments/proto/interrupt-fpu-ownership/README.md)
+The previous [FPU ownership control](../../experiments/proto/archive/native-abi/interrupt-fpu-ownership/README.md)
 changed masking and FPU ownership together; this experiment isolates masking.
 
 ## Options and trade-offs
@@ -53,7 +53,7 @@ interrupt-side FPU guarantee. The [generic API documentation](https://docs.kerne
 only guarantees its critical-section calls from process context.
 
 Raw `results/px3-interrupt-fpu-bh-masking-20261010-01/` remains compressed.
-The linked README analyzes it and adjacent [388-row CSV](../../experiments/proto/interrupt-fpu-bh-masking/measurements.csv)
+The linked README analyzes it and adjacent [388-row CSV](../../experiments/proto/archive/native-abi/interrupt-fpu-bh-masking/measurements.csv)
 retains every stage, context count, verdict and timing. Its original archive
 passes the full gzip checksum; no transport recovery or rerun occurred.
 Native Linux #63, GCC 13.3.0, QEMU 8.2.2 / AMD EPYC 7R12. Wait timing includes

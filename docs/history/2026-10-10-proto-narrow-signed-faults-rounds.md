@@ -62,11 +62,11 @@ libbpf's C API. Image/BTF inputs were read in place.
 
 Raw: `results/px3-narrow-signed-faults-20261010-01/` contains compressed
 build/disassembly, serial, verifier logs, own objects and admitted machine
-bytes. [measurements.csv](../../experiments/proto/narrow-signed-faults/measurements.csv) extracts all admission, size,
-native-value and compiled-count/value records; [load-modes.csv](../../experiments/proto/narrow-signed-faults/load-modes.csv)
+bytes. [measurements.csv](../../experiments/proto/archive/native-abi/narrow-signed-faults/measurements.csv) extracts all admission, size,
+native-value and compiled-count/value records; [load-modes.csv](../../experiments/proto/archive/native-abi/narrow-signed-faults/load-modes.csv)
 extracts object/exported field opcodes and relocated offsets. This is the
 only run created for this prototype; it passed without a diagnostic retry.
 
 ```sh
-python3 experiments/proto/narrow-signed-faults/run.py --out results/px3-narrow-repeat
+python3 experiments/proto/archive/native-abi/narrow-signed-faults/run.py --out results/px3-narrow-repeat
 ```

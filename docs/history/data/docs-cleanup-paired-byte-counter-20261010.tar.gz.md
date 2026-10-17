@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-paired-byte-counter-20261010.tar.
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/paired-byte-counter/README.md](../../../experiments/proto/paired-byte-counter/README.md):
+From [experiments/proto/archive/native-abi/paired-byte-counter/README.md](../../../experiments/proto/archive/native-abi/paired-byte-counter/README.md):
 
 > **Data/raw:** results.csv, eight rows/3,425 bytes: both
 > attempts, proof counts, timings and coverage. Unavailable translated/JIT

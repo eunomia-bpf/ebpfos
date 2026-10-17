@@ -76,4 +76,4 @@ initial host receipts, final complete transport and the explicit credit
 exclusion remain in `results/sc-described-pointer-reads-20261014/`.
 
 
-The October15 [scheduler native-context fallback](../../experiments/proto/sched-native-context-subset/analysis.md) reused the fixed context-guest/fs work path for its second control. mkdir refused before KVM, preserving the earlier guest. Keep a distinct outer work directory per attempt even when the inner output label stays constant. The stopped attempt remains native-context-02 in results/proto-sched-native-context-subset-20261015-01/; later positive/negative guests use independent work roots.
+The October15 [scheduler native-context fallback](../../experiments/proto/archive/native-abi/sched-native-context-subset/analysis.md) reused the fixed context-guest/fs work path for its second control. mkdir refused before KVM, preserving the earlier guest. Keep a distinct outer work directory per attempt even when the inner output label stays constant. The stopped attempt remains native-context-02 in results/proto-sched-native-context-subset-20261015-01/; later positive/negative guests use independent work roots.

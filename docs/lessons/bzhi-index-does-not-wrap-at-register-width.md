@@ -7,11 +7,11 @@ case; a hardware shift instead wraps its count at the operand width.
 ## What happened
 
 On 2026-10-10, [5f3be84c](https://github.com/eunomia-bpf/ebpfos/commit/5f3be84c92006b603e328c90b17ec6c65d0266e5)
-published the native [BZHI index prototype](../../experiments/proto/bzhi-index-domain/README.md), which
+published the native [BZHI index prototype](../../experiments/proto/archive/native-abi/bzhi-index-domain/README.md), which
 measured 576 pairs of BZHI and actual `MOV -1; SHLX; NOT; AND` sequences
 at 32/64 bits in a real four-vCPU KVM guest, including 288 hard timers.
 Its README analyzes `results/px3-bzhi-index-domain-20261010-01/`; the
-adjacent [CSV](../../experiments/proto/bzhi-index-domain/measurements.csv)
+adjacent [CSV](../../experiments/proto/archive/native-abi/bzhi-index-domain/measurements.csv)
 retains every full result, source/index, flag, context and timing observation.
 
 All 288 pairs whose low-byte index was below the width agreed in value and

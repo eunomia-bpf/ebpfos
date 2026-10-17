@@ -6,7 +6,7 @@ both successful and unsuccessful searches? Completed WK `140427Z` records
 this loop rejection behind **841 overlapping BusyBox paths**. These counts
 do not predict an isolated admission gain. [Selection](priority.csv).
 
-The earlier [native NMI reader](../latch-tree-nmi-reader/README.md) measured
+The earlier [native NMI reader](../archive/native-abi/latch-tree-nmi-reader/README.md) measured
 interrupted-writer behavior but supplied no BPF compilation, verification or
 execution. This prototype answers the distinct compiler question on the
 actual extracted Linux function. It does not repeat the NMI experiment.

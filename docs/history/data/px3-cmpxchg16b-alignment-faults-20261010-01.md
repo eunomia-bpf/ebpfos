@@ -34,4 +34,4 @@ Table format revision: 2.
 
 CSV extracts: [px3-cmpxchg16b-alignment-faults-20261010-01.001.csv](px3-cmpxchg16b-alignment-faults-20261010-01.001.csv), [px3-cmpxchg16b-alignment-faults-20261010-01.002.csv](px3-cmpxchg16b-alignment-faults-20261010-01.002.csv).
 
-Published [experiment analysis](../../../experiments/proto/cmpxchg16b-alignment-faults/README.md) and [experiment CSV](../../../experiments/proto/cmpxchg16b-alignment-faults/measurements.csv) retain the measured scope and earlier failures.
+Published [experiment analysis](../../../experiments/proto/archive/native-abi/cmpxchg16b-alignment-faults/README.md) and [experiment CSV](../../../experiments/proto/archive/native-abi/cmpxchg16b-alignment-faults/measurements.csv) retain the measured scope and earlier failures.

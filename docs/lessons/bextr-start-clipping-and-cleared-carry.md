@@ -7,12 +7,12 @@ must retain both control-byte semantics and the instruction's flag effects.
 ## What happened
 
 On 2026-10-10, [079d884b](https://github.com/eunomia-bpf/ebpfos/commit/079d884ba3e3e269ef10253201bba158713b5ebe)
-published the native [start/length prototype](../../experiments/proto/bextr-start-length-domain/README.md), which
+published the native [start/length prototype](../../experiments/proto/archive/native-abi/bextr-start-length-domain/README.md), which
 compares BEXTR with actual SHRX→BZHI at 32/64 bits. Each of two real
 four-vCPU KVM guests completes 896 pairs, including 448 hard timers.
 The README analyzes `results/px3-bextr-start-length-domain-20261010-01/`
 and `results/px3-bextr-start-length-domain-20261010-02/`; its adjacent
-[CSV](../../experiments/proto/bextr-start-length-domain/measurements.csv)
+[CSV](../../experiments/proto/archive/native-abi/bextr-start-length-domain/measurements.csv)
 retains both runs. Initial case records lose suffixes; the corrected final
 records retain all register, flag, context, error and timing fields.
 

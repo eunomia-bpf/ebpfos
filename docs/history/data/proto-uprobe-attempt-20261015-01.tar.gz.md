@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-uprobe-attempt-20261015-01.tar.gz`. Run 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/uprobe-attempt-outlining/README.md](../../../experiments/proto/uprobe-attempt-outlining/README.md):
+From [experiments/proto/archive/native-abi/uprobe-attempt-outlining/README.md](../../../experiments/proto/archive/native-abi/uprobe-attempt-outlining/README.md):
 
 > Short analysis, measurements,
 > boundaries, saved state,

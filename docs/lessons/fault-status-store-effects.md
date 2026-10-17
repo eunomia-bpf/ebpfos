@@ -6,7 +6,7 @@ Stock admission and a recovered load value do not identify whether the original 
 
 On 2026-10-10 [081fd009](https://github.com/eunomia-bpf/ebpfos/commit/081fd009) recorded this constructed source-protocol control on dirty Linux #63/Clang 18.1.3 in four-vCPU KVM. This lane did not rerun it.
 
-The [fault-dependent store prototype](../../experiments/proto/fault-conditional-store/README.md)
+The [fault-dependent store prototype](../../experiments/proto/archive/native-abi/fault-conditional-store/README.md)
 tested one native exception load followed by a store only on success. Five
 stock-admitted compiled controls executed 3,840 calls in real KVM. An
 explicit helper-status control preserved all 512 native store decisions
@@ -37,7 +37,7 @@ The explicit helper status preserved the tested success/store decision at the co
 
 ## Decision and rule location
 
-[The prototype and CSV](../../experiments/proto/fault-conditional-store/README.md) own the bounded protocol comparisons. [Design P4](../design.md) and the [user-copy idiom](../idioms/user-copies.md) own exact source success and exception continuation semantics. No product helper substitution rule was adopted.
+[The prototype and CSV](../../experiments/proto/archive/native-abi/fault-conditional-store/README.md) own the bounded protocol comparisons. [Design P4](../design.md) and the [user-copy idiom](../idioms/user-copies.md) own exact source success and exception continuation semantics. No product helper substitution rule was adopted.
 
 ## Notice it early
 

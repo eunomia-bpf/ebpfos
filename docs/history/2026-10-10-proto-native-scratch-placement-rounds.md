@@ -78,7 +78,7 @@ addresses, geometry, paired spreads, frozen sources, object relocations,
 linked executable and disassembly. Canonical inputs were not copied.
 
 ```sh
-python3 experiments/proto/native-scratch-placement/run.py --out results/proto-native-scratch-placement-NEW
+python3 experiments/proto/archive/native-abi/native-scratch-placement/run.py --out results/proto-native-scratch-placement-NEW
 ```
 
 Next question: do branch-prediction histories from other component entries

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-radix-retry-ranking-20261011.tar.gz`. Ru
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/radix-retry-ranking/README.md](../../../experiments/proto/radix-retry-ranking/README.md):
+From [experiments/proto/archive/native-abi/radix-retry-ranking/README.md](../../../experiments/proto/archive/native-abi/radix-retry-ranking/README.md):
 
 > **Scope and raw.** Synthetic synchronous publishers and private paths do
 > not establish Linux construction, concurrent RCU lifetime or BPF execution.

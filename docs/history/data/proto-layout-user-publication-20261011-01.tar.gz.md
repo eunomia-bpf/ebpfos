@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-layout-user-publication-20261011-01.tar.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/layout-user-publication/README.md](../../../experiments/proto/layout-user-publication/README.md):
+From [experiments/proto/archive/native-abi/layout-user-publication/README.md](../../../experiments/proto/archive/native-abi/layout-user-publication/README.md):
 
 > Analysis, summary, cases,
 > stages, bindings, layouts,
@@ -22,7 +22,7 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `proto-layout-user-publication-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/layout-user-publication/summary.csv
+- `proto-layout-user-publication-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/archive/native-abi/layout-user-publication/summary.csv
 - `proto-layout-user-publication-20261011-01/compiled/w-3-8-verifier.log.gz`: processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
 - `proto-layout-user-publication-20261011-01/compiled/w-3-11-verifier.log.gz`: processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
 - `proto-layout-user-publication-20261011-01/native/kernel.log.gz`: [    1.540749] x86/mm: Checked W+X mappings: passed, no W+X pages found.

@@ -17,7 +17,7 @@ timer calls, with 2,115 value errors in the timer bucket and none in the
 task bucket. Exact JIT disassembly locates the saved entry kind at `r9-80`;
 2,109 measured timer interruptions hit the task's live-value loop.
 
-The [private-stack report](../../experiments/proto/private-stack-entry/README.md)
+The [private-stack report](../../experiments/proto/archive/native-abi/private-stack-entry/README.md)
 records Clang 18.1.3/BPF v3 and the dirty Linux #63 stock verifier/JIT in
 four-vCPU KVM. Compressed serial, native/BPF/JIT disassembly, independent
 counts, IP records and summary remain in `results/px3-private-stack-entry-20261010-04/`.

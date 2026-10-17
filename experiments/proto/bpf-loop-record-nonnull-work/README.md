@@ -1,7 +1,7 @@
 # Nonnull record contracts and bound-40 caller work
 
 **Question:** Does stock `arg:nonnull`, which admitted the [one-visit global
-record read](../bpf-record-pointer-nonnull/README.md), reduce verifier work when
+record read](../archive/native-abi/bpf-record-pointer-nonnull/README.md), reduce verifier work when
 the bound-40 caller loop is restored?
 
 **Setup:** Three entries retain the same four-visit countdown, remainder last,

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-cross-cpu-nmi-frames-20261011-01.tar.gz`
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/cross-cpu-nmi-frames/README.md](../../../experiments/proto/cross-cpu-nmi-frames/README.md):
+From [experiments/proto/archive/native-abi/cross-cpu-nmi-frames/README.md](../../../experiments/proto/archive/native-abi/cross-cpu-nmi-frames/README.md):
 
 > Analysis, case counts, frame observations,
 > function sizes, summary, guest identities.

@@ -25,7 +25,7 @@ def main():
   shape=next(csv.DictReader(gzip.decompress((out/'native-1-shape.log.gz').read_bytes()).decode().splitlines()[1:3]));slots=int(shape['slots'])
   common=['clang++-18','-O2','-std=c++17','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include'];libs=[CANONICAL/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd']
   invoke(out,['clang++-18','-O2','-std=c++17','-static',HERE/'native.cpp',native[0],'-o',w/'executor'],'native-source-build')
-  source=ROOT/'experiments/proto/memcmp-length-proof/load.cpp';packed(out/'load.cpp.gz',source.read_bytes());invoke(out,[*common,source,*libs,'-o',w/'loader'],'load-build')
+  source=ROOT/'experiments/proto/archive/native-abi/memcmp-length-proof/load.cpp';packed(out/'load.cpp.gz',source.read_bytes());invoke(out,[*common,source,*libs,'-o',w/'loader'],'load-build')
   for q in [0,1,4,16]:
    bc=w/f'{q}.bc';obj=w/f'{q}.o';invoke(out,[w/'shape',w/'unit.bc','bpf',q,bc],f'{q}-shape');invoke(out,['llc-18','-mtriple=bpf','-mcpu=v3','-stack-size-section','-filetype=obj',bc,'-o',obj],f'{q}-codegen');packed(out/f'{q}.bc.gz',bc.read_bytes());packed(out/f'{q}.o.gz',obj.read_bytes());packed(out/f'{q}.ll.gz',invoke(out,['llvm-dis-18',bc,'-o','-'],f'{q}-ir'));invoke(out,['llvm-readobj-18','--stack-sizes',obj],f'{q}-stack');invoke(out,['llvm-objdump-18','-dr',obj],f'{q}-disassembly')
   path=ROOT/'experiments/proto/atomic-or-retry-collapse/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)

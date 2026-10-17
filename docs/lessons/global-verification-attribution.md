@@ -227,7 +227,7 @@ The October 12 [copy-count differential/CSV](../../experiments/v-verifier/UNSIGN
 
 ## ChaCha clone visibility recurrence, 2026-10-13
 
-The [ChaCha arithmetic prototype](../../experiments/proto/chacha-round-verification/analysis.md)
+The [ChaCha arithmetic prototype](../../experiments/proto/archive/native-abi/chacha-round-verification/analysis.md)
 loads and executes three returning forms, but `CloneFunctionInto` copies the
 source's hidden visibility. The generated step is `GLOBAL HIDDEN`; libbpf
 checks it in caller context, with no named independent step success. Raw:

@@ -133,10 +133,10 @@ class PrototypeCleanup(unittest.TestCase):
         self.assertTrue(guests[0].cleaned)
 
     def test_native_family_collection_error(self):
-        self.check_collection_error('experiments/proto/rep-movs-fault-side/run.py')
+        self.check_collection_error('experiments/proto/archive/native-abi/rep-movs-fault-side/run.py')
 
     def test_source_load_collection_error(self):
-        self.check_collection_error('experiments/proto/zone-order-call-boundary/run.py')
+        self.check_collection_error('experiments/proto/archive/native-abi/zone-order-call-boundary/run.py')
 
 
 if __name__ == '__main__':

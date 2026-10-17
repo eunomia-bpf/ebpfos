@@ -2,7 +2,7 @@
 
 Raw: `results/px1-rcu-work-timer-shutdown-20261010a/`.
 
-The [producer analysis](../../../experiments/proto/rcu-work-timer-shutdown/analysis.md) records one native Linux #63 KVM guest with four CPUs and 512 MiB RAM, using QEMU 8.2.2 and the existing GCC 13.3/ld 2.42 image in place. A small module owns one RCU callback, ordinary work item, timer and private waitqueue. No eBPF program or runtime code replacement executes. [Commands](px1-rcu-work-timer-shutdown-20261010a.commands.csv) retain module/client construction and the focused guest invocation.
+The [producer analysis](../../../experiments/proto/archive/native-abi/rcu-work-timer-shutdown/analysis.md) records one native Linux #63 KVM guest with four CPUs and 512 MiB RAM, using QEMU 8.2.2 and the existing GCC 13.3/ld 2.42 image in place. A small module owns one RCU callback, ordinary work item, timer and private waitqueue. No eBPF program or runtime code replacement executes. [Commands](px1-rcu-work-timer-shutdown-20261010a.commands.csv) retain module/client construction and the focused guest invocation.
 
 The [native results](px1-rcu-work-timer-shutdown-20261010a.native-results.csv) were regenerated from the original compressed console by the read-only producer extractor and matched against its published CSV. The matrix compares synchronous timer deletion, shutdown while actual work is parked, and shutdown before the single RCU root is queued. An idle-work cancellation precedes that queue. The RCU callback schedules work; the actual worker sleeps on a closed private gate immediately before trying to rearm the timer. RCU barriers drain the known root without closing any general future producer.
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-native-sibling-calls-20261010`. Run date
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/native-sibling-calls/README.md](../../../experiments/proto/native-sibling-calls/README.md):
+From [experiments/proto/archive/native-abi/native-sibling-calls/README.md](../../../experiments/proto/archive/native-abi/native-sibling-calls/README.md):
 
 > **Raw path.** `results/proto-native-sibling-calls-20261010/`: compressed guest
 > serial, 404 sample pairs, result JSON, compiler commands, both native object

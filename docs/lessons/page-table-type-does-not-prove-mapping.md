@@ -3,7 +3,7 @@
 A permitted full-width write to a PTE object does not prove that its integer
 bits name a live physical page with the right mapping permissions. Likewise,
 a fence after changing those bits does not establish that a CPU uses the new
-translation. The [native and load-only controls](../../experiments/proto/page-table-typed-update/analysis.md)
+translation. The [native and load-only controls](../../experiments/proto/archive/native-abi/page-table-typed-update/analysis.md)
 separate these obligations from ordinary field bounds and write authority.
 
 ## What happened
@@ -12,9 +12,9 @@ On 2026-10-10, [f8e0bb13](https://github.com/eunomia-bpf/ebpfos/commit/f8e0bb137
 published the attempts below. The first failed before KVM; the successful
 retry preserved the intended volatile field store and ran two distinct guests.
 
-The [PTE/TLB prototype](../../experiments/proto/page-table-typed-update/README.md),
-[analysis](../../experiments/proto/page-table-typed-update/analysis.md) and
-[CSV](../../experiments/proto/page-table-typed-update/measurements.csv) cite
+The [PTE/TLB prototype](../../experiments/proto/archive/native-abi/page-table-typed-update/README.md),
+[analysis](../../experiments/proto/archive/native-abi/page-table-typed-update/analysis.md) and
+[CSV](../../experiments/proto/archive/native-abi/page-table-typed-update/measurements.csv) cite
 `results/px3-page-table-typed-update-20261010-01/` (host volatile-struct
 assignment failure) and `results/px3-page-table-typed-update-20261010-02/`
 (native mapping guest plus four-vCPU landed-rule load guest). C++'s implicit
@@ -33,7 +33,7 @@ operation or compiled MM execution follows. Image matches U's published
 
 ## Executed preservation follow-up
 
-The October 11 [compiled PTE-store follow-up](../../experiments/proto/pte-preserve-jit/analysis.md)
+The October 11 [compiled PTE-store follow-up](../../experiments/proto/archive/native-abi/pte-preserve-jit/analysis.md)
 executes 1,024 preserving full-width field stores at the real
 `ptep_clear_flush` entry on the unchanged landed-rule image. All fields retain
 their bits; all parent/child bytes match the separate native KVM workload.
@@ -67,7 +67,7 @@ remote completion or reclamation cost is established.
 
 ## Options and trade-offs
 
-Inference from the [seven load verdicts and local remapping matrix](../../experiments/proto/page-table-typed-update/analysis.md):
+Inference from the [seven load verdicts and local remapping matrix](../../experiments/proto/archive/native-abi/page-table-typed-update/analysis.md):
 checking typed field bounds and per-function authority is necessary but
 cannot interpret a scalar PFN as a live page reference. Preserving Linux's
 compiled allocation, mapping locks, page references and shootdown protocol
@@ -102,7 +102,7 @@ authority and out-of-bounds negatives; do not execute the unproved mapping.
 Inspect the actual entry context before attributing a refused operation to
 its pointer type. For a native remapping control with privately owned live
 pages, compare the physical destination before and after invalidation and
-restore the original mapping. The [retained matrix](../../experiments/proto/page-table-typed-update/measurements.csv)
+restore the original mapping. The [retained matrix](../../experiments/proto/archive/native-abi/page-table-typed-update/measurements.csv)
 shows why updated PTE bytes and a successful read are insufficient. Local
 success leaves remote completion and reclamation to separate evidence.
 

@@ -16,7 +16,7 @@ prototype checks its actual hardirq and IRQ-state requirements.
 A non-sleepable socket-filter entry is accepted, and a sleepable flag for that
 type is rejected, but neither establishes a verifier token for inherited IRQ
 disable state. End-state context typing remains in `docs/design.md` P7/P8.
-Evidence: `experiments/proto/interrupt-component/README.md`, compressed raw
+Evidence: `experiments/proto/archive/native-abi/interrupt-component/README.md`, compressed raw
 output and corrected report in `results/px3-interrupt-20261010-02/`.
 
 ## Root cause

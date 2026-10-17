@@ -100,8 +100,8 @@ separate traps instead of keeping multi-problem appendices.
 | [Final count versus caller history](../lessons/px1-rollback-final-count-versus-call-history.md) | Sixteen atomic-delta cases retain incorrect earlier returns despite correct final totals; eight snapshot-delta cases also have correct totals with incorrect returns. |
 
 These are native KVM controls, with separate
-[ADX](../../experiments/proto/adx-independent-carry-flags/README.md),
-[INC/DEC](../../experiments/proto/inc-dec-carry-consumer/README.md),
+[ADX](../../experiments/proto/archive/native-abi/adx-independent-carry-flags/README.md),
+[INC/DEC](../../experiments/proto/archive/native-abi/inc-dec-carry-consumer/README.md),
 [nested-drain](../../experiments/proto/drain-nested-admission/analysis.md) and
 [copyback](../../experiments/proto/rollback-counter-copyback/analysis.md) analyses
 and adjacent CSVs. They execute no compiled replacement and measure no stock

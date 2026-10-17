@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-bootstrap-before-scheduler-20261010-01`. R
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/bootstrap-before-scheduler/README.md](../../../experiments/proto/bootstrap-before-scheduler/README.md):
+From [experiments/proto/archive/native-abi/bootstrap-before-scheduler/README.md](../../../experiments/proto/archive/native-abi/bootstrap-before-scheduler/README.md):
 
 > | Raw directory | Analysis |
 > |---|---|

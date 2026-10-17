@@ -69,7 +69,7 @@ BPF objects, exact JIT bytes/disassembly and result JSON, compressed (about
 3.6 MiB together). Canonical image and library stay in place.
 
 ```sh
-python3 experiments/proto/cold-error-outlining/run.py --out results/proto-cold-error-outlining-NEW
+python3 experiments/proto/archive/native-abi/cold-error-outlining/run.py --out results/proto-cold-error-outlining-NEW
 ```
 
 Next question: how much do JIT loop alignment, private-stack placement and

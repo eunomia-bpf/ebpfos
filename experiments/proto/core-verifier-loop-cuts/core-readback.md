@@ -50,7 +50,7 @@ Outlining scalar blocks alone did not admit `__zone_watermark_ok` or
 [analysis](analysis.md). Unfolding the proven three-visit inner allocation
 loop also leaves the outer rejection. A caller-supplied 0–10 order admits
 only a static, caller-checked body in the
-[call-boundary control](../zone-order-call-boundary/README.md); that range
+[call-boundary control](../archive/native-abi/zone-order-call-boundary/README.md); that range
 does not survive independent global verification and is not an all-caller
 source fact. The original `hrtimer_active` and marked XArray outlining
 controls also remain rejected. These are measured limitations, not remaining

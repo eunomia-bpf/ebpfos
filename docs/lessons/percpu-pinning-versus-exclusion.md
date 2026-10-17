@@ -6,7 +6,7 @@ on that CPU changes its contents. CPU identity does not supply exclusivity.
 ## What happened
 
 On 2026-10-10 the
-[native per-CPU context prototype](../../experiments/proto/percpu-context-exclusion/README.md)
+[native per-CPU context prototype](../../experiments/proto/archive/native-abi/percpu-context-exclusion/README.md)
 ran 320 trials in a four-vCPU KVM guest. A reader selected CPU 1's original
 per-CPU slot and retained the pointer while a second task or hard hrtimer
 wrote the same slot. Every saved pointer equaled a fresh selection at the
@@ -24,7 +24,7 @@ preemption-disabled scopes, 64 times each. In 64 IRQ-disabled controls the
 armed timer had not written at the snapshot after a deliberate 3 ms hold;
 it wrote after IRQ restoration while preemption was still disabled. All
 192 callbacks recorded real hardirq state with IRQs disabled. The reader's
-entry IRQ, preemption and migration state was restored in every trial. [6230c1b8](https://github.com/eunomia-bpf/ebpfos/commit/6230c1b8) publishes the measured control and extract. The guest was native Linux 7.1.8 #63 with lazy dynamic preemption, GCC 13.3.0/GNU ld 2.42, four vCPUs and 512 MiB; no BPF compiler or verifier ran. [Identity and complete cases](../../experiments/proto/percpu-context-exclusion/README.md).
+entry IRQ, preemption and migration state was restored in every trial. [6230c1b8](https://github.com/eunomia-bpf/ebpfos/commit/6230c1b8) publishes the measured control and extract. The guest was native Linux 7.1.8 #63 with lazy dynamic preemption, GCC 13.3.0/GNU ld 2.42, four vCPUs and 512 MiB; no BPF compiler or verifier ran. [Identity and complete cases](../../experiments/proto/archive/native-abi/percpu-context-exclusion/README.md).
 
 ## Root cause
 
@@ -41,7 +41,7 @@ interrupt behavior. Preserve the source's actual scopes and locks instead.
 
 ## Options and trade-offs
 
-Treating migration disable as an exclusive borrow is simple but contradicts the observed task writes. Replacing it with preemption disable would prevent voluntary scheduling in that scope, while still admitting hard interrupts; also disabling IRQs would change interrupt latency and still establish no NMI or remote-writer exclusion. Neither substitution preserves the source operation. Retaining separate CPU identity, nesting and synchronization effects costs compiler/context analysis but fits Linux fidelity and design P4/P7. The stock verifier's pointer representation remains a separate obligation, not something these native scopes grant. The paced timings measure no BPF performance benefit. [Native controls and limits](../../experiments/proto/percpu-context-exclusion/README.md).
+Treating migration disable as an exclusive borrow is simple but contradicts the observed task writes. Replacing it with preemption disable would prevent voluntary scheduling in that scope, while still admitting hard interrupts; also disabling IRQs would change interrupt latency and still establish no NMI or remote-writer exclusion. Neither substitution preserves the source operation. Retaining separate CPU identity, nesting and synchronization effects costs compiler/context analysis but fits Linux fidelity and design P4/P7. The stock verifier's pointer representation remains a separate obligation, not something these native scopes grant. The paced timings measure no BPF performance benefit. [Native controls and limits](../../experiments/proto/archive/native-abi/percpu-context-exclusion/README.md).
 
 ## Decision and rule location
 
@@ -49,7 +49,7 @@ Preserve the source's actual migration, preemption, interrupt and synchronizatio
 
 ## Notice it early
 
-Ask separately which CPU a pointer names, whether the task may sleep, which local entries can interrupt it, and which writers share its slot. Compare migration-disabled sleeping, preemption-disabled task and hard-timer cases before claiming exclusivity. These controls observed all three distinctions; NMI, remote writes and PREEMPT_RT remain untested. [Matrix](../../experiments/proto/percpu-context-exclusion/README.md).
+Ask separately which CPU a pointer names, whether the task may sleep, which local entries can interrupt it, and which writers share its slot. Compare migration-disabled sleeping, preemption-disabled task and hard-timer cases before claiming exclusivity. These controls observed all three distinctions; NMI, remote writes and PREEMPT_RT remain untested. [Matrix](../../experiments/proto/archive/native-abi/percpu-context-exclusion/README.md).
 
 ## Related lessons
 
@@ -61,7 +61,7 @@ scheduling proof. Recorded hold times include deliberate waits; the guest's
 clock-watchdog timeout is preserved rather than used as a latency claim.
 
 Raw: `results/px3-percpu-context-exclusion-20261010-01/`; the linked README
-and adjacent [325-row CSV](../../experiments/proto/percpu-context-exclusion/measurements.csv)
+and adjacent [325-row CSV](../../experiments/proto/archive/native-abi/percpu-context-exclusion/measurements.csv)
 retain all cases, the watchdog notice, zero guest exit and the original host
 archive failure. Exact shutdown-notice removal recovered a separately saved,
 checksum-valid archive of the same run. No raw was deleted and no guest was

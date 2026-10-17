@@ -16,7 +16,7 @@ def main():
   for q in (1,16):
    data=(a.raw/(str(q)+'.o.gz')).read_bytes();packed(out/(str(q)+'.o.gz'),gzip.decompress(data));(w/(str(q)+'.o')).write_bytes(gzip.decompress(data));files[str(q)+'.o']=w/(str(q)+'.o')
   packed(out/'context.json.gz',json.dumps(dict(original_run=str(a.raw),scope='same exact two admitted objects; named global loads only; no BPF execution',log_level=6,log_capacity=16<<20)).encode())
-  path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+  path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
   image=ROOT/'.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage'
   transport.guest(out,w,image,files,'/control > /output/control.log 2>&1\necho $? > /output/control.rc','compiled')
   assert gzip.decompress((out/'compiled/control.rc.gz').read_bytes()).strip()==b'0'

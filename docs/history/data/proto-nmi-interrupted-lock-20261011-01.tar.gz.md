@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-nmi-interrupted-lock-20261011-01.tar.gz`
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/nmi-interrupted-lock/analysis.md](../../../experiments/proto/nmi-interrupted-lock/analysis.md):
+From [experiments/proto/archive/native-abi/nmi-interrupted-lock/analysis.md](../../../experiments/proto/archive/native-abi/nmi-interrupted-lock/analysis.md):
 
 > Run `results/proto-nmi-interrupted-lock-20261011-01/` also has two successful
 > guests and identical case values. Its first host extraction failed because

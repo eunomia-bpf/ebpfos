@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-native-scratch-placement-20261010
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/native-scratch-placement/README.md](../../../experiments/proto/native-scratch-placement/README.md):
+From [experiments/proto/archive/native-abi/native-scratch-placement/README.md](../../../experiments/proto/archive/native-abi/native-scratch-placement/README.md):
 
 > Compressed raw (~1.9 MiB): identity/serial, 6,464 samples, addresses/geometry/spreads, frozen sources/relocations/executable/disassembly. Image read in place; no canonical copies. Full report/reproduction/next question. Preservation audit.
 

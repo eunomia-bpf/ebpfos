@@ -62,12 +62,12 @@ Raw: `results/px3-untrusted-btf-faults-20261010-02/` contains compressed
 serial, native diagnostics, verifier logs, object and admitted machine bytes,
 plus `summary.json` and commands. The failed NULL control is retained under
 `results/px3-untrusted-btf-faults-20261010-01/`.
-The committed [CSV extract](../../experiments/proto/untrusted-btf-faults/measurements.csv) retains both runs' admission
+The committed [CSV extract](../../experiments/proto/archive/native-abi/untrusted-btf-faults/measurements.csv) retains both runs' admission
 verdicts, component sizes, final native and compiled values, and completion
 counts; run 01 is explicitly marked as an incomplete native oops.
 
 Reproduce from the repository root:
 
 ```sh
-python3 experiments/proto/untrusted-btf-faults/run.py --out results/px3-btf-fault-repeat
+python3 experiments/proto/archive/native-abi/untrusted-btf-faults/run.py --out results/px3-btf-fault-repeat
 ```

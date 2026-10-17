@@ -82,7 +82,7 @@ def main():
             image=str(image), image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),
             source_btf=str(CANONICAL / 'vmlinux.btf'), source_btf_sha256=record['input']['source_btf']
         ), indent=2).encode())
-        path = ROOT / 'experiments/proto/percpu-gs-origin/run.py'
+        path = ROOT / 'experiments/proto/archive/native-abi/percpu-gs-origin/run.py'
         packed(out / 'transport.py.gz', path.read_bytes())
         spec = importlib.util.spec_from_file_location('rt_link_transport', path)
         transport = importlib.util.module_from_spec(spec); spec.loader.exec_module(transport)

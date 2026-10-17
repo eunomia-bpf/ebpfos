@@ -1,16 +1,16 @@
 # XRSTOR selection keeps header checks and MXCSR obligations
 
-State selection, saved-state presence and header format are separate inputs to a restore instruction. Collapsing them can lose initialization, MXCSR effects and faults even when the final vector words agree. The [standard](../../experiments/proto/xrstor-header-selection/analysis.md) and [compacted](../../experiments/proto/xrstor-compacted-header/analysis.md) controls measure this problem.
+State selection, saved-state presence and header format are separate inputs to a restore instruction. Collapsing them can lose initialization, MXCSR effects and faults even when the final vector words agree. The [standard](../../experiments/proto/archive/native-abi/xrstor-header-selection/analysis.md) and [compacted](../../experiments/proto/archive/native-abi/xrstor-compacted-header/analysis.md) controls measure this problem.
 
 ## What happened
 
 Both controls ran on 2026-10-10 using GCC 13.3, QEMU 8.2.2, AMD EPYC 7R12 and native Linux 7.1.8-b809cfaaf37b-dirty #63; their linked analyses retain actual tools and four-vCPU KVM scope. The observations below belong to those native guests.
 
-The [native XRSTOR64 prototype](../../experiments/proto/xrstor-header-selection/README.md)
+The [native XRSTOR64 prototype](../../experiments/proto/archive/native-abi/xrstor-header-selection/README.md)
 ran 896 task-side calls in one four-vCPU KVM guest. Its
-[analysis](../../experiments/proto/xrstor-header-selection/analysis.md) cites
+[analysis](../../experiments/proto/archive/native-abi/xrstor-header-selection/analysis.md) cites
 `results/px3-xrstor-header-selection-20261010-01/`; adjacent
-[900-row CSV](../../experiments/proto/xrstor-header-selection/measurements.csv)
+[900-row CSV](../../experiments/proto/archive/native-abi/xrstor-header-selection/measurements.csv)
 retains full instruction inputs, selected-state results, actual recoveries,
 restoration snapshots and timings. No build or guest warning occurred.
 
@@ -44,11 +44,11 @@ NMI, BPF admission, full FPU-preservation proof or boot handoff ran.
 
 ## Compacted-format follow-up
 
-The [compacted-header control](../../experiments/proto/xrstor-compacted-header/README.md)
+The [compacted-header control](../../experiments/proto/archive/native-abi/xrstor-compacted-header/README.md)
 on 2026-10-10 extends this same header/MXCSR problem. Its
-[analysis](../../experiments/proto/xrstor-compacted-header/analysis.md) cites
+[analysis](../../experiments/proto/archive/native-abi/xrstor-compacted-header/analysis.md) cites
 `results/px3-xrstor-compacted-header-20261010-01/`; adjacent
-[508-row CSV](../../experiments/proto/xrstor-compacted-header/measurements.csv)
+[508-row CSV](../../experiments/proto/archive/native-abi/xrstor-compacted-header/measurements.csv)
 retains 504 native calls, 336 successes, 96 page faults, 72 GP faults,
 zero check failures and exit 0. One four-vCPU AMD/KVM guest, no warning.
 
@@ -78,7 +78,7 @@ No other FPU-state proof, BPF admission, JIT or boot handoff follows.
 
 ## Root cause
 
-The mistaken abstraction treats XRSTOR as loading only requested, present payloads. The two [producer analyses](../../experiments/proto/xrstor-compacted-header/analysis.md) distinguish selection, initialization, format and control-register effects. This explains the measured mismatches without proving every CPU's fault ordering.
+The mistaken abstraction treats XRSTOR as loading only requested, present payloads. The two [producer analyses](../../experiments/proto/archive/native-abi/xrstor-compacted-header/analysis.md) distinguish selection, initialization, format and control-register effects. This explains the measured mismatches without proving every CPU's fault ordering.
 
 ## Options and trade-offs
 
@@ -90,7 +90,7 @@ No lowering was selected. [Design Architecture](../design.md#architecture) requi
 
 ## Notice it early
 
-Use distinct incoming, prepared and initial MXCSR values; vary header format, present-state bits and instruction masks independently. Snapshot before restoration, then verify restoration before ordinary C resumes. The [508-row compacted CSV](../../experiments/proto/xrstor-compacted-header/measurements.csv) records those separate fields.
+Use distinct incoming, prepared and initial MXCSR values; vary header format, present-state bits and instruction masks independently. Snapshot before restoration, then verify restoration before ordinary C resumes. The [508-row compacted CSV](../../experiments/proto/archive/native-abi/xrstor-compacted-header/measurements.csv) records those separate fields.
 
 ## Related lessons
 

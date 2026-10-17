@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-remote-tlb-completion-20261010-01`. Run da
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/remote-tlb-completion/README.md](../../../experiments/proto/remote-tlb-completion/README.md):
+From [experiments/proto/archive/native-abi/remote-tlb-completion/README.md](../../../experiments/proto/archive/native-abi/remote-tlb-completion/README.md):
 
 > Raw: `results/px3-remote-tlb-completion-20261010-01/` (first setup) and
 > `results/px3-remote-tlb-completion-20261010-02/` (final setup). This README

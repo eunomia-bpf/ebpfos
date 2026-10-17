@@ -5,7 +5,7 @@ window. The returned bits need not describe the device's active operation.
 
 ## What happened
 
-On 2026-10-10, the [native BAR/DMA control](../../experiments/proto/device-bar-decoding-dma/README.md)
+On 2026-10-10, the [native BAR/DMA control](../../experiments/proto/archive/native-abi/device-bar-decoding-dma/README.md)
 passed 48 cases / 96 joined transfers in its corrected four-vCPU KVM run.
 All 16 cases that cleared PCI memory decoding while an EDU command was
 active first read command 7, then read identity, command and interrupt status
@@ -53,7 +53,7 @@ execution evidence. No BPF compiler/verifier/JIT ran and no freed buffer was use
 
 Raw `results/px3-device-bar-decoding-dma-20261010-01/` and
 `results/px3-device-bar-decoding-dma-20261010-02/` remain compressed. The linked
-README and adjacent [156-row CSV](../../experiments/proto/device-bar-decoding-dma/measurements.csv)
+README and adjacent [156-row CSV](../../experiments/proto/archive/native-abi/device-bar-decoding-dma/measurements.csv)
 retain every case and initialization, original assertion failure, zero final
 exit and first-run watchdog notice. Both original archives pass their full
 gzip checksums; no transport recovery occurred. Native Linux #63, GCC 13.3.0,

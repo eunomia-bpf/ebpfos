@@ -8,7 +8,7 @@ The [calls, state and verdicts](px3-xgetbv-control-state-20261010-01.cases.csv) 
 
 The [grouped audit](px3-xgetbv-control-state-20261010-01.grouped-audit.csv) retains native timing distributions. Windows include CR4 writes/reads, snapshots, recovery and clocks, with untraced virtualization/outlier costs. There is no isolated instruction-cycle or native/BPF cost claim.
 
-Current assessment: the [producer report](../../../experiments/proto/xgetbv-control-state/README.md) and [control/index lesson](../../lessons/xgetbv-needs-control-state-and-index-specific-semantics.md) distinguish CPUID capability, OS initialization and dynamic indexed reads. Source control order and exception effects must remain faithful. No BPF admission, boot handoff, FPU ownership change, NMI guarantee, product rule or WK gain follows.
+Current assessment: the [producer report](../../../experiments/proto/archive/native-abi/xgetbv-control-state/README.md) and [control/index lesson](../../lessons/xgetbv-needs-control-state-and-index-specific-semantics.md) distinguish CPUID capability, OS initialization and dynamic indexed reads. Source control order and exception effects must remain faithful. No BPF admission, boot handoff, FPU ownership change, NMI guarantee, product rule or WK gain follows.
 
 Storage, date and raw status are in the [index](INDEX.md). Young raw remains retained. No compiler or guest ran for this data review.
 

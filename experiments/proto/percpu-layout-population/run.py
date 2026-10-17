@@ -37,7 +37,7 @@ def main():
     work.mkdir()
     for name in SOURCES:
         packed(out / (name + '.gz'), (HERE / name).read_bytes())
-    spec = importlib.util.spec_from_file_location('transport', ROOT / 'experiments/proto/percpu-gs-origin/run.py')
+    spec = importlib.util.spec_from_file_location('transport', ROOT / 'experiments/proto/archive/native-abi/percpu-gs-origin/run.py')
     packed(out / 'transport-run.py.gz', Path(spec.origin).read_bytes())
     transport = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(transport)

@@ -8,7 +8,7 @@ intended native oracle from building.
 
 On 2026-10-10 [74d3b711c](https://github.com/eunomia-bpf/ebpfos/commit/74d3b711c8f2802bc9dcc1cc3b365ba6f3f138e1)
 recorded the first host build of the
-[memory-exchange prototype](../../experiments/proto/xchg-memory-implicit-lock/README.md)
+[memory-exchange prototype](../../experiments/proto/archive/native-abi/xchg-memory-implicit-lock/README.md)
 used `current` for its local chain cursor. Linux's x86 header defines
 `current` as `get_current()`, so the declaration became a conflicting
 function declaration and cursor assignments were no longer lvalues. GCC
@@ -17,7 +17,7 @@ with the existing task-pointer accessor. No module or KVM execution was
 produced by that attempt.
 
 The source was corrected to use `chain_value`; the separately recorded final
-attempt built and ran the native control. [Both attempts and CSV](../../experiments/proto/xchg-memory-implicit-lock/README.md).
+attempt built and ran the native control. [Both attempts and CSV](../../experiments/proto/archive/native-abi/xchg-memory-implicit-lock/README.md).
 
 ## Root cause
 
@@ -40,14 +40,14 @@ not separately measured builds.
 
 ## Decision and rule location
 
-The prototype uses `chain_value` in its [native module](../../experiments/proto/xchg-memory-implicit-lock/probe.c).
+The prototype uses `chain_value` in its [native module](../../experiments/proto/archive/native-abi/xchg-memory-implicit-lock/probe.c).
 [Design Compilation](../design.md) owns actual source/header context;
 [AGENTS.md Execution evidence](../../AGENTS.md) separates a failed host build
 from a real KVM result. No new naming rule is needed.
 
 The README analyzes `results/px3-xchg-memory-implicit-lock-20261010-01/`
 and the subsequent run. Its
-[adjacent CSV](../../experiments/proto/xchg-memory-implicit-lock/measurements.csv)
+[adjacent CSV](../../experiments/proto/archive/native-abi/xchg-memory-implicit-lock/measurements.csv)
 retains all four original error notices and the failed make command. Raw
 retains the compressed original C/runner/Makefile, build log, commands and
 frozen source headers. The defining header is
@@ -59,7 +59,7 @@ at the build's frozen `b809cfaaf37b` revision in the raw header archive.
 Inspect preprocessing when diagnostics describe a declaration absent from the
 intended source. Build against the real kernel headers before scheduling the
 guest, and retain the failed attempt separately from successful execution.
-[Four original diagnostics](../../experiments/proto/xchg-memory-implicit-lock/measurements.csv).
+[Four original diagnostics](../../experiments/proto/archive/native-abi/xchg-memory-implicit-lock/measurements.csv).
 
 ## Related lessons
 

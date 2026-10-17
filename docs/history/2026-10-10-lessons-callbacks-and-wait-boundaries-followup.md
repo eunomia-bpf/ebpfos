@@ -66,8 +66,8 @@ already preserve header edits and partial-mask restores. Their whole primary
 assessments were reviewed: present bits do not establish refreshed payload,
 and restore selection affects subsequent component writes. These controls
 provide no product lowering, stock admission, larger-layout conversion or
-isolated opcode cost. [Header assessment/CSV](../../experiments/proto/xsaveopt-header-edits/analysis.md),
-[partial-mask assessment/CSV](../../experiments/proto/xsaveopt-partial-restore/analysis.md).
+isolated opcode cost. [Header assessment/CSV](../../experiments/proto/archive/native-abi/xsaveopt-header-edits/analysis.md),
+[partial-mask assessment/CSV](../../experiments/proto/archive/native-abi/xsaveopt-partial-restore/analysis.md).
 A later committed address-copy paragraph changed that file during editing;
 the baseline assertion stopped the dependent edit. It was preserved, inspected
 only for ownership, and excluded from this fixed-source experiment review.

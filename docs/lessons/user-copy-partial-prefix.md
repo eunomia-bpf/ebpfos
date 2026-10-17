@@ -4,7 +4,7 @@ A stock helper can have different failure semantics from the Linux operation wit
 
 ## What happened
 
-On 2026-10-10 [910a0618](https://github.com/eunomia-bpf/ebpfos/commit/910a0618) ran eight-byte copies across readable/PROT_NONE page boundaries in four-vCPU repository-test KVM. With one through seven readable bytes, native `copy_from_user` retained the prefix, zeroed the tail and returned the uncopied count. The compiled helper returned EFAULT and cleared all eight bytes: seven expected differences among 48 completed cases, even after native error normalization. Evidence: [the report](../../experiments/proto/syscall-user-memory/README.md), `results/px3-syscall-user-memory-20261010-03/`, complete verifier logs and output rows. These are helper/native controls, with zero original copy-closure or image-function admission credit.
+On 2026-10-10 [910a0618](https://github.com/eunomia-bpf/ebpfos/commit/910a0618) ran eight-byte copies across readable/PROT_NONE page boundaries in four-vCPU repository-test KVM. With one through seven readable bytes, native `copy_from_user` retained the prefix, zeroed the tail and returned the uncopied count. The compiled helper returned EFAULT and cleared all eight bytes: seven expected differences among 48 completed cases, even after native error normalization. Evidence: [the report](../../experiments/proto/archive/native-abi/syscall-user-memory/README.md), `results/px3-syscall-user-memory-20261010-03/`, complete verifier logs and output rows. These are helper/native controls, with zero original copy-closure or image-function admission credit.
 
 ## Root cause
 
@@ -27,4 +27,4 @@ Test every readable prefix length and capture destination bytes plus native unco
 [fault semantics](fault-semantics.md), [exception table types](exception-table-types.md), [user memory residency and sleeping](user-memory-residency-and-sleeping.md).
 
 The separate [bounded string lesson](user-string-termination-and-tail.md)
-records [7e279586's October 10 entry control](https://github.com/eunomia-bpf/ebpfos/commit/7e279586c84e9f78c5a31e56bf312e434e86d349): failed string helpers repeat the lost-prefix issue, while successful tails and final-slot NUL ambiguity need their own byte/return contract. Whole-buffer equality on successful cases does not repair the failed-prefix mismatch. [153-case analysis and adjacent CSV](../../experiments/proto/syscall-user-strings/README.md).
+records [7e279586's October 10 entry control](https://github.com/eunomia-bpf/ebpfos/commit/7e279586c84e9f78c5a31e56bf312e434e86d349): failed string helpers repeat the lost-prefix issue, while successful tails and final-slot NUL ambiguity need their own byte/return contract. Whole-buffer equality on successful cases does not repair the failed-prefix mismatch. [153-case analysis and adjacent CSV](../../experiments/proto/archive/native-abi/syscall-user-strings/README.md).

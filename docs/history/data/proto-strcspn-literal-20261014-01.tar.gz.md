@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-strcspn-literal-20261014-01.tar.gz`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/strcspn-literal-inner-bound/analysis.md](../../../experiments/proto/strcspn-literal-inner-bound/analysis.md):
+From [experiments/proto/archive/native-abi/strcspn-literal-inner-bound/analysis.md](../../../experiments/proto/archive/native-abi/strcspn-literal-inner-bound/analysis.md):
 
 > - `results/proto-strcspn-literal-20261014-discovery/`: C++ scans only actual
 >   calls to the selected function, records literal global/offset/caller data,

@@ -12,7 +12,7 @@ def main():
     p.add_argument('--l1', type=Path, required=True)
     a = p.parse_args(); w = a.work.resolve(); out = a.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    spec = importlib.util.spec_from_file_location('transport', ROOT/'experiments/proto/koperation-instructions/run.py')
+    spec = importlib.util.spec_from_file_location('transport', ROOT/'experiments/proto/archive/native-abi/koperation-instructions/run.py')
     transport = importlib.util.module_from_spec(spec); spec.loader.exec_module(transport)
     def guest(name, image, files, launch):
         d = out/name; d.mkdir(exist_ok=False)

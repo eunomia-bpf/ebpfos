@@ -44,7 +44,7 @@ Check whether a machine result is an address, offset or slot containing another 
 
 ## GS observations under the landed store rule
 
-The [2026-10-11 GS-origin prototype](../../experiments/proto/percpu-gs-origin/analysis.md),
+The [2026-10-11 GS-origin prototype](../../experiments/proto/archive/native-abi/percpu-gs-origin/analysis.md),
 raw `results/proto-percpu-gs-origin-20261011/`, records 64 native KVM cases
 on four CPUs. GS base, RDGSBASE and `this_cpu_off` agree with the relocation
 delta. Template plus delta selects the private Linux per-CPU slot; a

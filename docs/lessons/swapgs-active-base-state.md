@@ -17,7 +17,7 @@ both guest outputs. This does not establish asynchronous NMI/entry behavior
 or permit dereferencing a returned scalar GS value. Private calls from
 `__switch_to` still need their original context boundary.
 
-On 2026-10-10 [92d811e2](https://github.com/eunomia-bpf/ebpfos/commit/92d811e2) ran a minimal ring-0 KVM guest with two mapped self-pointer slots. Sixty-four native SWAPGS instructions alternated GS reads between the bases with zero mismatches; CPL stayed zero and the final base matched the initial one. [The report](../../experiments/proto/swapgs-entry-state/README.md) and `results/px3-swapgs-20261010-01/` retain instruction, build and disassembly logs.
+On 2026-10-10 [92d811e2](https://github.com/eunomia-bpf/ebpfos/commit/92d811e2) ran a minimal ring-0 KVM guest with two mapped self-pointer slots. Sixty-four native SWAPGS instructions alternated GS reads between the bases with zero mismatches; CPL stayed zero and the final base matched the initial one. [The report](../../experiments/proto/archive/native-abi/swapgs-entry-state/README.md) and `results/px3-swapgs-20261010-01/` retain instruction, build and disassembly logs.
 
 Nine warm batches measured a median 48.807 virtual TSC ticks per pair. These are neither core cycles nor product JIT costs. The control ran no BPF verifier and injected no real interrupt or NMI; this lane did not repeat it.
 

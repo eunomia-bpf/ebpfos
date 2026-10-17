@@ -6,7 +6,7 @@ passing a caller-stack pointer does not erase which frame owns that pointer.
 
 ## What happened
 
-On 2026-10-10 [375525a9](https://github.com/eunomia-bpf/ebpfos/commit/375525a9)'s [PX3 prototype](../../experiments/proto/private-stack-subprogram-nmi/README.md)
+On 2026-10-10 [375525a9](https://github.com/eunomia-bpf/ebpfos/commit/375525a9)'s [PX3 prototype](../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/README.md)
 executed separate native and compiled KVM controls in
 `results/px3-private-stack-subprogram-nmi-20261010-03/`. Caller and callee each
 held sixteen volatile words across a real NMI request in the callee. The
@@ -22,7 +22,7 @@ completed with zero local-word or caller-pointer errors. Sharing one active
 compiled instance instead delivered 256 hardware NMIs but skipped all 256
 compiled NMI invocations through the stock recursion guard. No guard bypass
 was attempted. Counts, allocation observations and sizes are in the
-[64-row CSV](../../experiments/proto/private-stack-subprogram-nmi/measurements.csv).
+[64-row CSV](../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/measurements.csv).
 
 The four-vCPU guest was Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63,
 with GCC 13.3.0/GNU ld 2.42, LLVM 18.1.3 O2/BPF v3 and QEMU 8.2.2.
@@ -31,9 +31,9 @@ native request kept IRQ/preemption disabled and RCU protection in place;
 the measured boundary remained intact. The earlier two runs stopped at an
 [observer layout mismatch](probe-module-image-member-offsets.md), after
 stock loading and before compiled entry; they are retained failed controls.
-[Run identities and complete analysis](../../experiments/proto/private-stack-subprogram-nmi/README.md).
+[Run identities and complete analysis](../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/README.md).
 
-The October 11 [cross-CPU follow-up](../../experiments/proto/cross-cpu-nmi-frames/analysis.md)
+The October 11 [cross-CPU follow-up](../../experiments/proto/archive/native-abi/cross-cpu-nmi-frames/analysis.md)
 loads one compiled instance at both task and NMI entries. A task holds live
 caller/callee words while three remote CPUs enter that same call tree and
 hold their own frames. Each CPU takes the task role for 64 groups. Separate
@@ -56,7 +56,7 @@ sizes or the entry guard alone would conflate three different properties:
 subprogram allocation, typed access to a caller's live frame and permission
 to enter the program again. The observed `fp[0]-128`, four allocation bases
 and separate missed/executed counters distinguish them in this control.
-[Actual program metadata and counters](../../experiments/proto/private-stack-subprogram-nmi/measurements.csv).
+[Actual program metadata and counters](../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/measurements.csv).
 
 ## Options and trade-offs
 
@@ -93,7 +93,7 @@ caller-pointer type, then count hardware delivery, inner execution and
 recursion misses separately. Intact outer values are insufficient when
 required inner work never ran. Use actual function addresses when interpreting
 relative calls, since concatenated exported bytes omit allocation gaps.
-[Retained observations](../../experiments/proto/private-stack-subprogram-nmi/README.md).
+[Retained observations](../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/README.md).
 
 NMI occurred inside the native request kfunc, not at an arbitrary JIT
 instruction. The original control did not measure cross-CPU overlap; the

@@ -6,7 +6,7 @@ A host tool can compile against a recent libbpf header while accidentally taking
 
 On October 5 the registration generator stopped building after libbpf added `struct bpf_ebpfos_field_access`: its `<linux/bpf.h>` came from the older host installation. Putting the pinned kernel’s tool UAPI headers first repaired the generator. Against the f696333e3 input it reported 1,363 native candidates, 18 selected and 45 capacity-deferred; none of 165 first native-permission failures was eligible or merely capacity-deferred. Raw: `results/u-audit-20261005/`. The repair changed zero compiled, admitted or composed counts. [October 5 audit](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/u-imports/IMPORT-WALL-20261005.md), [a90d276f](https://github.com/eunomia-bpf/ebpfos/commit/a90d276f).
 
-The October 11 [PTE store fixture](../../experiments/proto/pte-preserve-jit/analysis.md)
+The October 11 [PTE store fixture](../../experiments/proto/archive/native-abi/pte-preserve-jit/analysis.md)
 also exposes a linked-library mismatch. The current tool headers declare the
 field-access setter, but the older canonical libbpf archive lacks its symbol
 (attempt 03, no guest). A callback through that cached library route then

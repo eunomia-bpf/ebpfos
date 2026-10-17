@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-cmov-predicate-effects-20261010-01.tar.gz`
 
 The existing committed document records experiment context and inputs:
 
-Experiment context and CSV data: [experiments/proto/cmov-predicate-effects/README.md](../../../experiments/proto/cmov-predicate-effects/README.md).
+Experiment context and CSV data: [experiments/proto/archive/native-abi/cmov-predicate-effects/README.md](../../../experiments/proto/archive/native-abi/cmov-predicate-effects/README.md).
 
 Recorded command/input/tool observations:
 

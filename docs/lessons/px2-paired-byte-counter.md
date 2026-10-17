@@ -6,8 +6,8 @@ A source range that fits in a byte does not guarantee that BPF code generation p
 
 On 2026-10-10 [8b98e50e](https://github.com/eunomia-bpf/ebpfos/commit/8b98e50e) retained the admitted controls and all failed byte-counter loads below. This lane did not rerun them.
 
-[Prototype and analysis](../../experiments/proto/paired-byte-counter/README.md),
-[eight-row CSV](../../experiments/proto/paired-byte-counter/results.csv), raw
+[Prototype and analysis](../../experiments/proto/archive/native-abi/paired-byte-counter/README.md),
+[eight-row CSV](../../experiments/proto/archive/native-abi/paired-byte-counter/results.csv), raw
 `results/proto-paired-byte-counter-20261010/`. LLVM 18.1.3/O2/BPF v3,
 unchanged stock Linux 7.1.8 #10 in one-vCPU/4-GiB KVM.
 
@@ -58,7 +58,7 @@ Retaining the 32-bit internal counter preserved source work and admitted in all 
 
 ## Decision and rule location
 
-The [prototype](../../experiments/proto/paired-byte-counter/README.md) remains a negative control, with no product narrowing rule or WK credit. [Design Measurement](../design.md) and [AGENTS.md](../../AGENTS.md) own failed-load scope and unchanged stock semantics.
+The [prototype](../../experiments/proto/archive/native-abi/paired-byte-counter/README.md) remains a negative control, with no product narrowing rule or WK credit. [Design Measurement](../design.md) and [AGENTS.md](../../AGENTS.md) own failed-load scope and unchanged stock semantics.
 
 ## Notice it early
 

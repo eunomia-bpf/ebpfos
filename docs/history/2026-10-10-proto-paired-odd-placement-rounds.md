@@ -47,7 +47,7 @@ and decreased it for the other; aggregate logs do not identify the exact
 pruning cause. No general rule for reordering effectful Linux loops or WK
 admission gain; [lesson](../lessons/px2-paired-odd-placement.md).
 
-**Data/raw:** [results.csv](../../experiments/proto/paired-odd-placement/results.csv): eight verdicts, counts, states,
+**Data/raw:** [results.csv](../../experiments/proto/archive/native-abi/paired-odd-placement/results.csv): eight verdicts, counts, states,
 JIT sizes, coverage and IR constants, 1,808 bytes. `head` means before,
 `tail` after; `global_linkage=1` means independent global verification.
 [results/proto-paired-odd-placement-20261010/](../../results/proto-paired-odd-placement-20261010):
@@ -59,8 +59,8 @@ afterward. Canonical image/library read in place; no whole-image run.
 Reproduce from the repository root with a fresh output path:
 
 ```sh
-python3 experiments/proto/paired-odd-placement/run.py --out results/proto-paired-odd-placement-NEW
-python3 experiments/proto/paired-odd-placement/extract.py --out results/proto-paired-odd-placement-NEW --csv experiments/proto/paired-odd-placement/results.csv
+python3 experiments/proto/archive/native-abi/paired-odd-placement/run.py --out results/proto-paired-odd-placement-NEW
+python3 experiments/proto/archive/native-abi/paired-odd-placement/extract.py --out results/proto-paired-odd-placement-NEW --csv experiments/proto/archive/native-abi/paired-odd-placement/results.csv
 ```
 
 **Next:** Does a 32-bit paired-loop counter change code size or proof work

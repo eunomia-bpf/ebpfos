@@ -1,6 +1,6 @@
 # Memory XADD needs LOCK to allocate unique shared tickets
 
-Recorded from `results/px3-xadd-memory-ticket-races-20261010-02/`. GCC/G++ 13.3.0 and GNU ld 2.42 build against frozen `b809cfaaf37b` headers. QEMU 8.2.2 runs four-vCPU/512-MiB KVM on existing Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC; the guest reports AMD EPYC 7R12. This is native execution, with no LLVM/BPF/verifier/JIT result. The [producer report](../../../experiments/proto/xadd-memory-ticket-races/README.md) retains disassembly and the complete ticket audit.
+Recorded from `results/px3-xadd-memory-ticket-races-20261010-02/`. GCC/G++ 13.3.0 and GNU ld 2.42 build against frozen `b809cfaaf37b` headers. QEMU 8.2.2 runs four-vCPU/512-MiB KVM on existing Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC; the guest reports AMD EPYC 7R12. This is native execution, with no LLVM/BPF/verifier/JIT result. The [producer report](../../../experiments/proto/archive/native-abi/xadd-memory-ticket-races/README.md) retains disassembly and the complete ticket audit.
 
 Four pinned workers begin together and each performs a fixed loop of XADD increments on aligned ordinary RAM. Unprefixed and explicit LOCK forms run at narrow and wide widths. Each worker saves the complete returned register into private storage; release/acquire completion and joins precede export. Guards, context and narrow high halves are checked. There is no inner-loop synchronization or forced mid-instruction schedule.
 

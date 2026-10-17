@@ -6,7 +6,7 @@ softirq processing. It cannot alone describe a compiled entry's context.
 ## What happened
 
 On 2026-10-10 PX3's
-[native softirq prototype](../../experiments/proto/softirq-entry-deferral/README.md)
+[native softirq prototype](../../experiments/proto/archive/native-abi/softirq-entry-deferral/README.md)
 ran 128 trials in one four-vCPU KVM guest. A pinned hard timer scheduled a
 tasklet on the reader's CPU and acknowledged that queue operation. A reader
 holding one or two `local_bh_disable()` scopes had `in_softirq()=1`, but
@@ -22,7 +22,7 @@ deferred tasklets ran when the outer scope ended. Preemption disable alone allow
 all 32 tasklets to run inside the reader's scope. In 32 IRQ-disabled
 controls the timer itself stayed undelivered until IRQ restoration. All 128
 timers had real hardirq state; one additionally inherited serving-softirq
-state. Each timer and tasklet was joined before the next trial. [7d324c0d](https://github.com/eunomia-bpf/ebpfos/commit/7d324c0d) publishes the control. Its native Linux 7.1.8 #63 guest used four vCPUs, 512 MiB and lazy dynamic preemption, GCC 13.3.0/GNU ld 2.42. [Recorded setup](../../experiments/proto/softirq-entry-deferral/README.md).
+state. Each timer and tasklet was joined before the next trial. [7d324c0d](https://github.com/eunomia-bpf/ebpfos/commit/7d324c0d) publishes the control. Its native Linux 7.1.8 #63 guest used four vCPUs, 512 MiB and lazy dynamic preemption, GCC 13.3.0/GNU ld 2.42. [Recorded setup](../../experiments/proto/archive/native-abi/softirq-entry-deferral/README.md).
 
 ## Root cause
 
@@ -38,7 +38,7 @@ raises the softirq; it does not join its execution.
 
 ## Options and trade-offs
 
-Using `in_softirq()` as one entry label is easy but merges a masked task with a serving callback, losing observable nesting and permissions. Treating a queue acknowledgment as completion would ignore pending code. Keeping the full source predicates and scope counts requires more context analysis, but preserves task/softirq behavior and fits design P4/P7. Replacing bottom-half deferral with hardware IRQ disable would change timer delivery and latency. None of these native observations supplies a BPF admission or a bound on callback delay; stock context checking must still apply to the actual compiled entry. [Counter and dispatch controls](../../experiments/proto/softirq-entry-deferral/README.md).
+Using `in_softirq()` as one entry label is easy but merges a masked task with a serving callback, losing observable nesting and permissions. Treating a queue acknowledgment as completion would ignore pending code. Keeping the full source predicates and scope counts requires more context analysis, but preserves task/softirq behavior and fits design P4/P7. Replacing bottom-half deferral with hardware IRQ disable would change timer delivery and latency. None of these native observations supplies a BPF admission or a bound on callback delay; stock context checking must still apply to the actual compiled entry. [Counter and dispatch controls](../../experiments/proto/archive/native-abi/softirq-entry-deferral/README.md).
 
 ## Decision and rule location
 
@@ -52,7 +52,7 @@ callback join remains necessary where its owner uses it. This supplements
 [design P4/P7](../design.md), without adding a verifier rule or product path.
 
 Raw: `results/px3-softirq-entry-deferral-20261010-01/`; the linked README and
-adjacent [675-row CSV](../../experiments/proto/softirq-entry-deferral/measurements.csv)
+adjacent [675-row CSV](../../experiments/proto/archive/native-abi/softirq-entry-deferral/measurements.csv)
 retain every case/context, successful guest exit and a clock-watchdog timeout.
 The original archive checksum passes and all raw is retained. This native
 diagnostic invokes no BPF compiler/verifier/JIT and establishes no general
@@ -61,7 +61,7 @@ hold durations are fixture timing. [AGENTS.md](../../AGENTS.md) owns evidence.
 
 ## Notice it early
 
-Record `in_serving_softirq`, task state, full preemption counts and IRQ state alongside the legacy predicate. Exercise nested disables with one inner release and join queued callbacks before reusing their state. The measured inner release left all 32 callbacks pending; a true legacy softirq predicate alone would have hidden that distinction. [Cases and 544 context snapshots](../../experiments/proto/softirq-entry-deferral/measurements.csv).
+Record `in_serving_softirq`, task state, full preemption counts and IRQ state alongside the legacy predicate. Exercise nested disables with one inner release and join queued callbacks before reusing their state. The measured inner release left all 32 callbacks pending; a true legacy softirq predicate alone would have hidden that distinction. [Cases and 544 context snapshots](../../experiments/proto/archive/native-abi/softirq-entry-deferral/measurements.csv).
 
 ## Related lessons
 

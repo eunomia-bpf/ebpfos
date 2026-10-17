@@ -12,9 +12,9 @@ def command(out,args,name):
 def main():
  resource.setrlimit(resource.RLIMIT_CORE,(0,0))
  p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--source',type=Path);p.add_argument('--prepare-only',action='store_true');a=p.parse_args();out=a.out.resolve();out.mkdir(exist_ok=True);w=out/'work';w.mkdir(exist_ok=True)
- frozen=w/'sources';source=frozen/HERE.name;source.mkdir(parents=True)
+ frozen=w/'sources';source=frozen / HERE.relative_to(ROOT);source.mkdir(parents=True)
  for name in ('run.py','shape.cpp','control.cpp','reader.bpf.c','fixture.h'):shutil.copyfile(HERE/name,source/name);packed(out/(name+'.gz'),(source/name).read_bytes())
- generic=frozen/'integer-parser-verified-steps';generic.mkdir();shutil.copyfile(HERE.parent/'integer-parser-verified-steps/shape.cpp',generic/'shape.cpp');packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes());shutil.copyfile(HERE.parent/'integer-parser-verified-steps/cases.h',generic/'cases.h');packed(out/'cases.h.gz',(generic/'cases.h').read_bytes())
+ generic=frozen / 'experiments/proto/integer-parser-verified-steps';generic.mkdir();shutil.copyfile(HERE.parent/'integer-parser-verified-steps/shape.cpp',generic/'shape.cpp');packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes());shutil.copyfile(HERE.parent/'integer-parser-verified-steps/cases.h',generic/'cases.h');packed(out/'cases.h.gz',(generic/'cases.h').read_bytes())
  try:
   history=ROOT/'docs/history/wk-runs/wk-20261013T184705Z-busybox-worklist/functions-01.csv';current=next(r for r in csv.DictReader(history.open()) if r['function']=='_parse_integer_limit');history=ROOT/'experiments/proto/integer-parser-verified-steps/priority.csv';row=next(r for r in csv.DictReader(history.open()) if r['function']=='_parse_integer_limit');assert row['verifier_class']=='verifier_limit'
   scoped=ROOT/'docs/history/wk-runs/wk-busybox-open-scope-20261014T200028Z-result/blocking-callees.csv';latest=next(r for r in csv.DictReader(scoped.open()) if r['callee']=='_parse_integer_limit')
@@ -40,7 +40,7 @@ def main():
   if a.prepare_only:return
   command(out,['clang++-18','-O2','-std=c++17','-Wall','-Wextra','-Werror','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',source/'control.cpp',w/'native.o',CANONICAL/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',w/'control'],'control-build')
   packed(out/'control.gz',(w/'control').read_bytes())
-  path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+  path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
   image=ROOT/'.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage'
   packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),source=str(a.source) if a.source else str(CANONICAL/'linked-ir.bc'),function='_parse_integer_limit',native_plan='docs/native-set.md',scope='Same parser source and loop cut; outline only the overflow arithmetic with scalar inputs/result; no new operation or full batch')).encode())
   transport.guest(out,w,image,{'control':w/'control'},'/control native > /output/cases.csv 2> /output/control.log\necho $? > /output/control.rc\n/bin/busybox gzip /output/oracle.txt','native')

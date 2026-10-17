@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-cold-error-outlining-20261010.tar
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/cold-error-outlining/README.md](../../../experiments/proto/cold-error-outlining/README.md):
+From [experiments/proto/archive/native-abi/cold-error-outlining/README.md](../../../experiments/proto/archive/native-abi/cold-error-outlining/README.md):
 
 > 4,096-input raw logs/diagnostics/samples;
 > 512-input raw records
@@ -20,7 +20,7 @@ Observed results (source statements, including failed attempts):
 - `original-report.md`: # Outlining a cold error path
 - `original-report.md`: two bounded 16-iteration loops. That error path is either always inlined into
 - `original-report.md`: per cohort: hot-only inputs, one error in 256 inputs, and all-error inputs.
-- `references.txt`: experiments/proto/cold-error-outlining/README.md:66:python3 experiments/proto/cold-error-outlining/run.py --out results/proto-cold-error-outlining-NEW
+- `references.txt`: experiments/proto/archive/native-abi/cold-error-outlining/README.md:66:python3 experiments/proto/archive/native-abi/cold-error-outlining/run.py --out results/proto-cold-error-outlining-NEW
 - `docs-cleanup-cold-error-outlining-20261010.tar.gz:artifact-counts`: regular_files=4
 - `docs-cleanup-cold-error-outlining-20261010.tar.gz:artifact-counts`: member_bytes=8151
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-bootstrap-btf-kfunc-20261010.tar.
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/bootstrap-btf-kfunc/README.md](../../../experiments/proto/bootstrap-btf-kfunc/README.md):
+From [experiments/proto/archive/native-abi/bootstrap-btf-kfunc/README.md](../../../experiments/proto/archive/native-abi/bootstrap-btf-kfunc/README.md):
 
 > The runner builds only this native test kernel and the four tiny components.
 >

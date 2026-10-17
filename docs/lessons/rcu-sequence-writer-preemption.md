@@ -27,7 +27,7 @@ Check writer preemption and reader execution context together. Keep blocking wor
 
 ## A latch reader completes inside its paused writer's NMI, 2026-10-11
 
-The [latched-tree prototype](../../experiments/proto/latch-tree-nmi-reader/analysis.md)
+The [latched-tree prototype](../../experiments/proto/archive/native-abi/latch-tree-nmi-reader/analysis.md)
 uses Linux's actual header reader and per-copy insertion/erasure on private
 trees in native KVM. A targeted APIC NMI interrupts the writer at six latch
 boundaries. All 2,016 bounded-step comparisons in 672 actual NMIs match the

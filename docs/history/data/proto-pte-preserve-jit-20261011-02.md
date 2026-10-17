@@ -11,7 +11,7 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `proto-pte-preserve-jit-20261011-02/control-build.log.gz`: /workspaces/repository/kernel/tools/include/linux/types.h:33:18: error: type alias redefinition with different types ('uint64_t' (aka 'unsigned long') vs 'unsigned long long')
-- `proto-pte-preserve-jit-20261011-02/control-build.log.gz`: /workspaces/repository/experiments/proto/pte-preserve-jit/control.cpp:34:3: error: missing field 'object_name' initializer [-Werror,-Wmissing-field-initializers]
+- `proto-pte-preserve-jit-20261011-02/control-build.log.gz`: /workspaces/repository/experiments/proto/archive/native-abi/pte-preserve-jit/control.cpp:34:3: error: missing field 'object_name' initializer [-Werror,-Wmissing-field-initializers]
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

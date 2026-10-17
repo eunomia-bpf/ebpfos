@@ -1,6 +1,6 @@
 # Typed PTE field stores and local translation validity
 
-Raw: `results/px3-page-table-typed-update-20261010-02/`. The [producer analysis](../../../experiments/proto/page-table-typed-update/analysis.md) records two real KVM controls with distinct purposes.
+Raw: `results/px3-page-table-typed-update-20261010-02/`. The [producer analysis](../../../experiments/proto/archive/native-abi/page-table-typed-update/analysis.md) records two real KVM controls with distinct purposes.
 
 Clang 18.1.3 compiles a small native ring-0 guest with private live physical pages, one studied alias and interrupts disabled. A one-vCPU KVM API 12 runner executes direct assembly and compiled volatile-field versions. Both warm the old translation, write the replacement leaf, fence, optionally invalidate, access the alias, sample destinations and restore the original mapping. [Measurements](px3-page-table-typed-update-20261010-02.measurements.csv), compared against every original native case record, preserve the full matrix and timing samples. With INVLPG accesses use the new frame; without it the observed reads and stores keep using the old frame despite updated PTE bits. These unflushed outcomes are bounded observations, not a universal retention guarantee.
 

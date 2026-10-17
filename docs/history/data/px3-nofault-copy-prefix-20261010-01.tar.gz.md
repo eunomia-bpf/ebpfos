@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-nofault-copy-prefix-20261010-01.tar.gz`. R
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/nofault-copy-prefix/README.md](../../../experiments/proto/nofault-copy-prefix/README.md):
+From [experiments/proto/archive/native-abi/nofault-copy-prefix/README.md](../../../experiments/proto/archive/native-abi/nofault-copy-prefix/README.md):
 
 > Raw: `results/px3-nofault-copy-prefix-20261010-01/` retains compressed build,
 > module and native-copy disassembly, serial, verifier logs, own objects,

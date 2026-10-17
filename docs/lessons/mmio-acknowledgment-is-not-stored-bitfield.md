@@ -5,7 +5,7 @@ RAM store. Reading and preserving other set bits can acknowledge them instead.
 
 ## What happened
 
-On 2026-10-10, the [native acknowledgment control](../../experiments/proto/device-irq-ack-bitfields/README.md)
+On 2026-10-10, the [native acknowledgment control](../../experiments/proto/archive/native-abi/device-irq-ack-bitfields/README.md)
 ran 160 cases in four-vCPU KVM. EDU's interrupt-raise register set two real
 pending bits, 0x100 and 0x1, with PCI INTx delivery masked. Directly writing
 0x100 to its acknowledgment register cleared only the target in all 32
@@ -51,7 +51,7 @@ This control is native only, with injected pending causes, no DMA and no
 actual IRQ handler; it supplies no BPF admission or hardware-wide claim.
 
 Raw `results/px3-device-irq-ack-bitfields-20261010-01/` remains compressed.
-The linked README analyzes it and adjacent [167-row CSV](../../experiments/proto/device-irq-ack-bitfields/measurements.csv)
+The linked README analyzes it and adjacent [167-row CSV](../../experiments/proto/archive/native-abi/device-irq-ack-bitfields/measurements.csv)
 retains every case, expected negative outcome, timing and zero exit. An
 exact shutdown insertion broke archive transport; the unchanged console,
 original error and separately recovered archive remain, with full gzip

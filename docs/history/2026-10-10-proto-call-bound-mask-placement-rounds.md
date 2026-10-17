@@ -30,7 +30,7 @@ Inputs cross every selected branch with counts 0–63 and large raw counts cover
 **Raw:** [results/proto-call-bound-mask-placement-20261010/](../../results/proto-call-bound-mask-placement-20261010) (~2.7 MiB, compressed): exact executed sources/runner, optimized IR, objects/symbols/disassembly, argument and pair-byte measurements, loader builds, KVM serial/archive, full verifier logs, all native comparisons and results. Canonical image/library read in place; no canonical IR/BTF/image copy or whole-image batch.
 
 ```sh
-python3 experiments/proto/call-bound-mask-placement/run.py --out results/proto-call-bound-mask-placement-rerun
+python3 experiments/proto/archive/native-abi/call-bound-mask-placement/run.py --out results/proto-call-bound-mask-placement-rerun
 ```
 
 Next: for the same bounded operation, does a 32-bit versus 64-bit loop counter change stock proof work or JIT size?

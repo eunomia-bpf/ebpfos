@@ -141,7 +141,7 @@ RT still owns the BusyBox switch and rollback journal. Its retained
 compiled functions observed. There is no same-input body attribution in that
 observer run and no new real entry published here. Its empty stop-machine
 callback does not prove old calls have drained; old-program retention is a
-separate obligation. [Callback-layout diagnosis](../../../sched-callback-layout/README.md)
+separate obligation. [Callback-layout diagnosis](../../native-abi/sched-callback-layout/README.md)
 provides P/RT a concrete way to test 23 of the remaining 24 preflight refusals.
 
 Raw failures remain compressed: first carrier compile used a literal macro

@@ -9,10 +9,10 @@ dynamic state and the source's failure continuation.
 On 2026-10-10 [16b5770b](https://github.com/eunomia-bpf/ebpfos/commit/16b5770b2843eadb1645b6d6130965d2ab3a5e45)
 published the following control.
 
-The [native XGETBV prototype](../../experiments/proto/xgetbv-control-state/README.md)
+The [native XGETBV prototype](../../experiments/proto/archive/native-abi/xgetbv-control-state/README.md)
 ran 256 calls in one four-vCPU KVM guest, including 128 hard timers. Its
 analysis cites `results/px3-xgetbv-control-state-20261010-01/`; the adjacent
-[260-row CSV](../../experiments/proto/xgetbv-control-state/measurements.csv)
+[260-row CSV](../../experiments/proto/archive/native-abi/xgetbv-control-state/measurements.csv)
 retains complete register/control-state results, vectors, contexts and timings.
 
 XSAVE and optional XGETBV index 1 were supported. With CR4.OSXSAVE enabled,
@@ -47,7 +47,7 @@ The cause of timing outliers was not traced.
 
 ## Options and trade-offs
 
-These compiler choices are inferred from the [control](../../experiments/proto/xgetbv-control-state/README.md).
+These compiler choices are inferred from the [control](../../experiments/proto/archive/native-abi/xgetbv-control-state/README.md).
 Using CPUID alone is cheap but admits a read that faults with OS support
 disabled. Replacing index 1 by index 0 reduces state modeling effort and changes
 the value. Treating recovery as a zero result loses the Linux handler's writes
@@ -70,7 +70,7 @@ bootstrap semantics; it adds no verifier rule. This was native AMD/KVM
 execution, without BPF admission, boot handoff, XCR writes, FPU ownership
 changes or an NMI protocol test.
 
-The [probe](../../experiments/proto/xgetbv-control-state/probe.c) and its
+The [probe](../../experiments/proto/archive/native-abi/xgetbv-control-state/probe.c) and its
 adjacent CSV own the native observation. [Design Compilation and Bootstrap](../design.md)
 own faithful instruction/section interpretation and OS initialization. No
 product constant-mask lowering or new verifier rule is established here.

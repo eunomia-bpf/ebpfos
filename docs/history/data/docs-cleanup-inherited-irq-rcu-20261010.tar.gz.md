@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-inherited-irq-rcu-20261010.tar.gz
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/inherited-irq-rcu/README.md](../../../experiments/proto/inherited-irq-rcu/README.md):
+From [experiments/proto/archive/native-abi/inherited-irq-rcu/README.md](../../../experiments/proto/archive/native-abi/inherited-irq-rcu/README.md):
 
 > Raw compressed build/disassembly, console, seven verifier logs, summary and commands.
 > Runner checks archive/negative diagnostics. No canonical IR/BTF/image copies;

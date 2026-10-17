@@ -12,4 +12,4 @@ Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a
 
 Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
 
-The producer has published its [full report](../../../experiments/proto/xadd-register-write-order/README.md) and [alias-write lesson](../../lessons/xadd-sum-write-wins-over-old-value-output.md), with the same native execution boundaries.
+The producer has published its [full report](../../../experiments/proto/archive/native-abi/xadd-register-write-order/README.md) and [alias-write lesson](../../lessons/xadd-sum-write-wins-over-old-value-output.md), with the same native execution boundaries.

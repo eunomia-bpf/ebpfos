@@ -12,9 +12,9 @@ def command(out,args,name):
 def main():
  resource.setrlimit(resource.RLIMIT_CORE,(0,0))
  p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--source',type=Path);p.add_argument('--prepare-only',action='store_true');a=p.parse_args();out=a.out.resolve();out.mkdir(exist_ok=True);w=out/'work';w.mkdir(exist_ok=True)
- frozen=w/'sources';source=frozen/HERE.name;source.mkdir(parents=True)
+ frozen=w/'sources';source=frozen / HERE.relative_to(ROOT);source.mkdir(parents=True)
  for name in ('run.py','shape.cpp','control.cpp','reader.bpf.c','fixture.h'):shutil.copyfile(HERE/name,source/name);packed(out/(name+'.gz'),(source/name).read_bytes())
- generic=frozen/'integer-parser-verified-steps';generic.mkdir();shutil.copyfile(HERE.parent/'integer-parser-verified-steps/shape.cpp',generic/'shape.cpp');packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes())
+ generic=frozen / 'experiments/proto/integer-parser-verified-steps';generic.mkdir();shutil.copyfile(HERE.parent/'integer-parser-verified-steps/shape.cpp',generic/'shape.cpp');packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes())
  try:
   if a.source:(w/'source.bc').write_bytes(gzip.decompress(a.source.read_bytes()))
   else:command(out,['llvm-extract-18','--func=__dequeue_entity','--func=__rb_erase_color','--func=min_vruntime_cb_rotate',CANONICAL/'linked-ir.bc','-o',w/'source.bc'],'source-extraction')
@@ -37,7 +37,7 @@ def main():
   if a.prepare_only:return
   command(out,['clang++-18','-O2','-std=c++17','-Wall','-Wextra','-Werror','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',source/'control.cpp',w/'native.o',w/'traced.o',CANONICAL/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',w/'control'],'control-build')
   packed(out/'control.gz',(w/'control').read_bytes())
-  path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+  path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
   image=ROOT/'.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage'
   packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),source=str(a.source),function='__dequeue_entity',native_plan='docs/native-set.md',native_set_wk_measurement='wk-20261013T184705Z; selected loop blocker on 842 overlapping BusyBox paths',scope='Complete __dequeue_entity with actual erase and rotation helpers;finite rotation kept global before six cuts;private augmented tree and weights;no new operation or full batch')).encode())
   transport.guest(out,w,image,{'control':w/'control'},'/control native > /output/cases.csv 2> /output/control.log\necho $? > /output/control.rc\n/bin/busybox gzip /output/oracle.txt /output/inputs.bin','native')

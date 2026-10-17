@@ -6,7 +6,7 @@ separate from both guest outcomes and BPF verification.
 
 ## What happened
 
-The [direction-flag interrupt prototype](../../experiments/proto/interrupt-direction-flag/README.md)
+The [direction-flag interrupt prototype](../../experiments/proto/archive/native-abi/interrupt-direction-flag/README.md)
 ran three four-vCPU KVM boots on 2026-10-10. Each passed 128 actual timer
 interrupts, including 64 set-DF callers whose C callbacks copied forward
 and whose interrupted flag was restored afterward.
@@ -53,7 +53,7 @@ observed build warnings into its CSV; no admission gate was added.
 Raw `results/px3-interrupt-direction-flag-20261010-01/`,
 `results/px3-interrupt-direction-flag-20261010-02/` and
 `results/px3-interrupt-direction-flag-20261010-03/` remain compressed.
-The linked README analyzes them and adjacent [404-row CSV](../../experiments/proto/interrupt-direction-flag/measurements.csv)
+The linked README analyzes them and adjacent [404-row CSV](../../experiments/proto/archive/native-abi/interrupt-direction-flag/measurements.csv)
 retains both build warnings, all 384 cases and zero guest exits. First/second
 archive recovery preserves original errors and consoles; all analyzed
 archives pass their full gzip checksums. The final run needed no recovery.

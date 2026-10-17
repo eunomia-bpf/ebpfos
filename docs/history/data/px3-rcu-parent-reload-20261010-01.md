@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-rcu-parent-reload-20261010-01`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/rcu-parent-reload/README.md](../../../experiments/proto/rcu-parent-reload/README.md):
+From [experiments/proto/archive/native-abi/rcu-parent-reload/README.md](../../../experiments/proto/archive/native-abi/rcu-parent-reload/README.md):
 
 > Raw: results/px3-rcu-parent-reload-20261010-01/.
 > Compressed console, guest kernel log, module, disassembly, configuration and

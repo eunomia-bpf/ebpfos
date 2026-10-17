@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-paired-byte-bound-20261010`. Run date 20
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/paired-byte-bound/README.md](../../../experiments/proto/paired-byte-bound/README.md):
+From [experiments/proto/archive/native-abi/paired-byte-bound/README.md](../../../experiments/proto/archive/native-abi/paired-byte-bound/README.md):
 
 > **Data/raw:** results.csv, eight rows/3,156 bytes, records
 > source types, IR widths, generated progress/tests, byte equality, proof

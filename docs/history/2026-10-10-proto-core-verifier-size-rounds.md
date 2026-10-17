@@ -4,7 +4,7 @@ Archived on 2026-10-10. These are historical snapshots; current work follows [th
 
 <a id="readme"></a>
 
-## Original report: `experiments/proto/core-verifier-size/README.md`
+## Original report: `experiments/proto/archive/native-abi/core-verifier-size/README.md`
 
 <a id="readme-large-core-functions-and-block-boundaries"></a>
 # Large core functions and block boundaries
@@ -60,7 +60,7 @@ attempt**, retained only to explain the inventory-numbering trap.
 Reproduce after building `boundaries.cpp` against LLVM 18's `core irreader`:
 
 ```sh
-python3 experiments/proto/core-verifier-size/run.py \
+python3 experiments/proto/archive/native-abi/core-verifier-size/run.py \
   --compiler .build/wk-whole-kernel/20261010T001808Z \
   --inventory results/wk-20261010T001808Z/functions.tsv.gz \
   --boundaries .build/proto-core-verifier-size/boundaries \

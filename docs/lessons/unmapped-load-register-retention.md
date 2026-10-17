@@ -18,7 +18,7 @@ The existing exception-table-type lesson still applies. A value/status
 contract must describe register initialization, continuation and entry type;
 recovery does not create read authority. Rules remain in `docs/design.md` P4
 and the assembly/exception compilation architecture.
-Evidence: `experiments/proto/faulting-load/README.md`, compressed raw output
+Evidence: `experiments/proto/archive/native-abi/faulting-load/README.md`, compressed raw output
 in `results/px3-faulting-load-20261010-01/`.
 
 ## Root cause

@@ -38,7 +38,7 @@ Enumerate every entry that shares the source lock, including kernel-side signal 
 
 ## Bounded compiled work at actual NMI entry (2026-10-11)
 
-The [NMI context prototype](../../experiments/proto/nmi-context-contract/README.md)
+The [NMI context prototype](../../experiments/proto/archive/native-abi/nmi-context-contract/README.md)
 executes a small compiled body during 256 real APIC NMIs, with 256 native body
 calls on four KVM vCPUs. Sixteen local words, trusted current-task PID reads,
 CPU/time helper results and completion counts match. All handlers observe NMI
@@ -56,7 +56,7 @@ faultability in `bpf_raw_tp_link_attach()`. Program admission and the actual
 entry therefore establish different facts; a load-only entry test can miss
 that distinction.
 
-The [analysis and adjacent CSV](../../experiments/proto/nmi-context-contract/analysis.md)
+The [analysis and adjacent CSV](../../experiments/proto/archive/native-abi/nmi-context-contract/analysis.md)
 cite all four raw attempts: incomplete header preparation, GCC indentation
 errors, the failed load expectation with successful body execution, and the
 corrected final control. Final raw is

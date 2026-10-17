@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-tlb-immediate-access-20261010-01`. Run dat
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/tlb-immediate-access/README.md](../../../experiments/proto/tlb-immediate-access/README.md):
+From [experiments/proto/archive/native-abi/tlb-immediate-access/README.md](../../../experiments/proto/archive/native-abi/tlb-immediate-access/README.md):
 
 > Raw: `results/px3-tlb-immediate-access-20261010-01/` retains compressed module,
 > controller, build/native disassembly, serial and kernel log, plus commands

@@ -1,12 +1,12 @@
 # XRSTOR faults named the last AVX byte rather than the guard boundary
 
-A fault address is an observed machine result, not a calculated mapping boundary, and a saved exception register can outlive the fault that set it. Using either as a guessed status/address pair changes recovery semantics. The [native fault-address analysis](../../experiments/proto/xrstor-fault-address/analysis.md) measures both distinctions.
+A fault address is an observed machine result, not a calculated mapping boundary, and a saved exception register can outlive the fault that set it. Using either as a guessed status/address pair changes recovery semantics. The [native fault-address analysis](../../experiments/proto/archive/native-abi/xrstor-fault-address/analysis.md) measures both distinctions.
 
 ## What happened
 
 On 2026-10-10, GCC 13.3, QEMU 8.2.2 and native Linux 7.1.8-b809cfaaf37b-dirty #63 ran this control in four-vCPU AMD/KVM. Its source, instruction snapshots and CSV retain actual exception status alongside CR2; the observations below are bounded to that guest.
 
-The [native fault-address prototype](../../experiments/proto/xrstor-fault-address/README.md)
+The [native fault-address prototype](../../experiments/proto/archive/native-abi/xrstor-fault-address/README.md)
 moved the mapped XRSTOR64 source boundary through its header and AVX area.
 In one AMD EPYC 7R12 / KVM guest, all 144 AVX selections with only
 576/640/768 mapped bytes faulted with CR2 equal to source offset 831,
@@ -39,9 +39,9 @@ error codes and full access order remain untraced. Compiler exception
 handling must retain the actual address/status pair rather than substitute
 a calculated first-unmapped address. No product rule was added.
 
-The [analysis](../../experiments/proto/xrstor-fault-address/analysis.md)
+The [analysis](../../experiments/proto/archive/native-abi/xrstor-fault-address/analysis.md)
 cites `results/px3-xrstor-fault-address-20261010-01/`; adjacent
-[508-row CSV](../../experiments/proto/xrstor-fault-address/measurements.csv)
+[508-row CSV](../../experiments/proto/archive/native-abi/xrstor-fault-address/measurements.csv)
 retains all 504 cases, 216 successes, 288 faults, zero check failures and
 exit 0. Executed sources and compressed raw remain available. No warning
 occurred. Every case restores all four measured original YMM0 words and
@@ -53,7 +53,7 @@ its measured scope.
 
 ## Root cause
 
-The faulty inference substitutes a logical boundary for a processor-reported address, or treats retained CR2 as a current-fault flag. The [504-case report](../../experiments/proto/xrstor-fault-address/analysis.md) disproves those substitutions here. The mechanism selecting the endpoint and the full access sequence remain untraced.
+The faulty inference substitutes a logical boundary for a processor-reported address, or treats retained CR2 as a current-fault flag. The [504-case report](../../experiments/proto/archive/native-abi/xrstor-fault-address/analysis.md) disproves those substitutions here. The mechanism selecting the endpoint and the full access sequence remain untraced.
 
 ## Options and trade-offs
 
@@ -61,11 +61,11 @@ Synthesizing the first unmapped address simplifies a model but disagrees with th
 
 ## Decision and rule location
 
-No compiler rule was selected. [Design Architecture](../design.md#architecture) requires preserving the operation and Linux exception recovery; [the producer](../../experiments/proto/xrstor-fault-address/analysis.md) retains the measured address/status pairs.
+No compiler rule was selected. [Design Architecture](../design.md#architecture) requires preserving the operation and Linux exception recovery; [the producer](../../experiments/proto/archive/native-abi/xrstor-fault-address/analysis.md) retains the measured address/status pairs.
 
 ## Notice it early
 
-Vary the mapped prefix, include success after a fault, and record incoming CR2, actual trap vector and outgoing CR2 before ordinary C. The [508-row CSV](../../experiments/proto/xrstor-fault-address/measurements.csv) keeps success with stale addresses separate from faults.
+Vary the mapped prefix, include success after a fault, and record incoming CR2, actual trap vector and outgoing CR2 before ordinary C. The [508-row CSV](../../experiments/proto/archive/native-abi/xrstor-fault-address/measurements.csv) keeps success with stale addresses separate from faults.
 
 ## Related lessons
 

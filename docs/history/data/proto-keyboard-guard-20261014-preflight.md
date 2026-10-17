@@ -4,15 +4,15 @@ Recorded 2026-10-10 from `results/proto-keyboard-guard-20261014-preflight`. Run 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/keyboard-word-index-guard/README.md](../../../experiments/proto/keyboard-word-index-guard/README.md):
+From [experiments/proto/archive/native-abi/keyboard-word-index-guard/README.md](../../../experiments/proto/archive/native-abi/keyboard-word-index-guard/README.md):
 
 > Short analysis, measurements,
 > accesses, records and
 > attempts accompany compressed raw
 > `results/proto-keyboard-guard-20261014-preflight/` and `-01/`. Selected
 > workspaces are removed by the runner; no lane `.build` tree is created.
-> Reproduce with `python3 experiments/proto/keyboard-word-index-guard/run.py --out results/<fresh-run>`,
-> then `python3 experiments/proto/keyboard-word-index-guard/extract.py --raw results/<fresh-run>`.
+> Reproduce with `python3 experiments/proto/archive/native-abi/keyboard-word-index-guard/run.py --out results/<fresh-run>`,
+> then `python3 experiments/proto/archive/native-abi/keyboard-word-index-guard/extract.py --raw results/<fresh-run>`.
 
 Recorded command/input/tool observations:
 

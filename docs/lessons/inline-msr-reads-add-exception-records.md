@@ -9,7 +9,7 @@ On 2026-10-10 [c07eab406](https://github.com/eunomia-bpf/ebpfos/commit/c07eab406
 retained the initial failed host audit and its repair with the native result.
 
 The first host audit of the
-[selector-fault prototype](../../experiments/proto/fs-selector-fault-recovery/README.md)
+[selector-fault prototype](../../experiments/proto/archive/native-abi/fs-selector-fault-recovery/README.md)
 asserted that its emitted exception table was exactly 24 bytes: two
 12-byte entries for the two explicit selector-load sites. It failed after
 the KVM guest had already completed all 512 calls with zero failures.
@@ -24,7 +24,7 @@ They remain present even though this control exercised valid FS-base reads.
 Raw `results/px3-fs-selector-fault-recovery-20261010-01/` retains the original
 executed runner/auditor, first assertion traceback, actual module and
 corrected analysis. The adjacent
-[CSV](../../experiments/proto/fs-selector-fault-recovery/measurements.csv)
+[CSV](../../experiments/proto/archive/native-abi/fs-selector-fault-recovery/measurements.csv)
 contains the host diagnostic and four total/two MSR record counts. The
 corrected audit checks the relevant type-1/type-5 entries and reports all
 entries. It no longer requires unrelated inline helpers to contribute none.
@@ -40,7 +40,7 @@ fixture/toolchain fact; the current execution-evidence rule stays in
 
 The table expectation counted the two written selector sites but omitted
 compiled inline read helpers. Their type-9 entries exist even when the tested
-MSR accesses succeed. The [producer's source and module audit](../../experiments/proto/fs-selector-fault-recovery/README.md)
+MSR accesses succeed. The [producer's source and module audit](../../experiments/proto/archive/native-abi/fs-selector-fault-recovery/README.md)
 establish the cause; no failed guest behavior was inferred from the assertion.
 
 ## Options and trade-offs
@@ -58,7 +58,7 @@ compiled performance or verifier gain follows from fixing the auditor.
 
 ## Decision and rule location
 
-The [corrected host audit and CSV](../../experiments/proto/fs-selector-fault-recovery/README.md)
+The [corrected host audit and CSV](../../experiments/proto/archive/native-abi/fs-selector-fault-recovery/README.md)
 check actual relevant records and report the complete table. [AGENTS.md execution
 evidence](../../AGENTS.md) owns honest failed/successful stage attribution;
 this fixture repair adds no product gate.
@@ -68,7 +68,7 @@ this fixture repair adds no product gate.
 Disassemble/list emitted records, map each to source helpers, and distinguish
 host assertion failure from the completed guest outcome. Preserve the initial
 traceback and exact repaired audit instead of rerunning to erase the failure.
-[Retained key evidence](../../experiments/proto/fs-selector-fault-recovery/measurements.csv).
+[Retained key evidence](../../experiments/proto/archive/native-abi/fs-selector-fault-recovery/measurements.csv).
 
 ## Related lessons
 

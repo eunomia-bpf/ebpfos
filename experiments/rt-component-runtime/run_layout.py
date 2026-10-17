@@ -178,7 +178,7 @@ def main():
         packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),
             compiler=record['compiler'],stages=record['lowering_stages'],source_run=str(args.source_run),
             reactivation=args.reactivation, registration_reuse=args.registration_reuse, transaction_tokens=args.transaction_tokens, runtime_handover=args.runtime_handover, recovery=args.recovery, prefix_layout=args.prefix_layout, reorder_layout=args.reorder_layout, grow_samples=args.grow_samples, native_oracle='original selected Linux record/algorithm with native-only member copying' if args.prefix_layout else 'separately compiled layout graph', scope='Three private min/max objects, two resident typed graphs, BTF '+('prefix' if args.prefix_layout else 'tail')+' addition, generated forward/checked inverse and compiled journal publication.'),indent=2).encode())
-        path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes())
+        path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes())
         spec=importlib.util.spec_from_file_location('layout_transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
         for mode in ('native','compiled'):
             files={'control':work/'control',**{f'contract-v{v}-min.bin':work/f'contract-v{v}-min.bin' for v in (1,2)}}

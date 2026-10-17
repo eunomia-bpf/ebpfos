@@ -4,9 +4,9 @@ Unsigned and signed fault-protected BPF loads need not export the same instructi
 
 ## What happened
 
-On 2026-10-10 [0a827ae8](https://github.com/eunomia-bpf/ebpfos/commit/0a827ae8) recorded the signed-load control below. Its [execution CSV](../../experiments/proto/narrow-signed-faults/measurements.csv) and [opcode CSV](../../experiments/proto/narrow-signed-faults/load-modes.csv) retain the values, counts and representation differences.
+On 2026-10-10 [0a827ae8](https://github.com/eunomia-bpf/ebpfos/commit/0a827ae8) recorded the signed-load control below. Its [execution CSV](../../experiments/proto/archive/native-abi/narrow-signed-faults/measurements.csv) and [opcode CSV](../../experiments/proto/archive/native-abi/narrow-signed-faults/load-modes.csv) retain the values, counts and representation differences.
 
-The [narrow signed-load prototype](../../experiments/proto/narrow-signed-faults/README.md)
+The [narrow signed-load prototype](../../experiments/proto/archive/native-abi/narrow-signed-faults/README.md)
 compared Clang 18 BPF v3/v4 loads against native x86 instructions in real
 KVM. All sixteen components admitted; 6,656 compiled reads included 2,432
 actual kernel guard-page or crossing faults. Signed v4 loads extended mapped
@@ -39,7 +39,7 @@ The BPF v3 narrow signed form uses a load plus two shifts; v4 uses one signed lo
 
 ## Decision and rule location
 
-The [prototype](../../experiments/proto/narrow-signed-faults/README.md) and [dump implementation](../../kernel/kernel/bpf/syscall.c) distinguish the representations. [Design P4](../design.md) owns source exception fidelity, and [AGENTS.md](../../AGENTS.md) owns actual execution claims. This bounded observation adds no product lowering rule or lifetime authority.
+The [prototype](../../experiments/proto/archive/native-abi/narrow-signed-faults/README.md) and [dump implementation](../../kernel/kernel/bpf/syscall.c) distinguish the representations. [Design P4](../design.md) owns source exception fidelity, and [AGENTS.md](../../AGENTS.md) owns actual execution claims. This bounded observation adds no product lowering rule or lifetime authority.
 
 ## Notice it early
 

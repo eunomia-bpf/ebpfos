@@ -30,7 +30,7 @@ On 2026-10-10, raw-directory compression also broke front-page evidence links.
 The completed WK summary and both core-size controls remained in their
 `.tar.gz` archives. The WK member `wk-20261009T212020Z/summary.json.gz`
 still records 13,893 compiled, 2,829 admitted and 2,602 closure-complete;
-no result changed. The [core report](../../experiments/proto/core-verifier-size/README.md)
+no result changed. The [core report](../../experiments/proto/archive/native-abi/core-verifier-size/README.md)
 now links its retained archives, including the explicitly invalid earlier
 selection. [Repair audit](../../results/docs-cleanup-core-evidence-links-20261010.tar.gz)
 retains the old/new page and archive member checks.

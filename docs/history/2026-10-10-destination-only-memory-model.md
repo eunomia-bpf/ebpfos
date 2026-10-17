@@ -55,9 +55,9 @@ whose priority comes from `getpriority`. JIT export shows one GS-relative MOV,
 then the original field read. Moving the unchanged syscall test-run routine
 into BPF core enables this CONFIG_NET=n execution; no verifier change.
 U's writes and invalid-pointer cases were not executed. Published
-[PX3 fault controls](../../experiments/proto/untrusted-btf-faults/README.md) on
+[PX3 fault controls](../../experiments/proto/archive/native-abi/untrusted-btf-faults/README.md) on
 a different image confirm typed reads return zero where native exception
-recovery retains its sentinel and fault flag. [Dependent-store controls](../../experiments/proto/fault-conditional-store/README.md)
+recovery retains its sentinel and fault flag. [Dependent-store controls](../../experiments/proto/archive/native-abi/fault-conditional-store/README.md)
 show that guessed fault status changes store effects; P4 remains open. These
 prototype observations do not establish general lifetime or pointer-store safety.
 

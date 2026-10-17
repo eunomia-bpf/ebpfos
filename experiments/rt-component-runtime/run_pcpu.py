@@ -141,7 +141,7 @@ done
   image=a.kernel_build/'arch/x86/boot/bzImage'
   packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),compiler=record['compiler'],
    stages=record['lowering_stages'],source=str(a.source_run),arrivals=a.arrivals,scope='Three private allocator metadata objects; original source C export; generated BTF prefix migration; concurrent BusyBox FIFO; live kernel routing remains native.'),indent=2).encode())
-  path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes())
+  path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes())
   spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
   for mode in ('native','compiled'):
    files={'control':work/'control','workload':work/'workload',**{f'contract-v{v}-min.bin':work/f'contract-v{v}-min.bin' for v in (1,2)}}

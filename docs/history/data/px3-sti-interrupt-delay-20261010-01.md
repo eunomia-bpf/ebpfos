@@ -8,4 +8,4 @@ In the captured cases, immediate STI/CLI leaves the callback for the fallback wi
 
 The result supports a distinction between the IF bit and recognition of a pending interrupt in these tested instruction sequences. It remains a native observation on the recorded image. No BPF compiler lowering, verifier admission, compiled entry, NMI or general interrupt-order proof was tested. Current experiment source may have changed after this capture; source intent cannot replace the recorded instruction forms, CPU observations or verdicts. Young raw remains retained.
 
-The published [experiment analysis](../../../experiments/proto/sti-interrupt-delay/README.md) and [experiment CSV](../../../experiments/proto/sti-interrupt-delay/measurements.csv) preserve the measured scope and earlier failures.
+The published [experiment analysis](../../../experiments/proto/archive/native-abi/sti-interrupt-delay/README.md) and [experiment CSV](../../../experiments/proto/archive/native-abi/sti-interrupt-delay/measurements.csv) preserve the measured scope and earlier failures.

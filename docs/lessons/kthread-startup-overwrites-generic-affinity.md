@@ -8,7 +8,7 @@ to move CPUs between trials despite requesting CPU 1 before wake-up.
 
 On 2026-10-10, [6203ece5](https://github.com/eunomia-bpf/ebpfos/commit/6203ece5fe61e56b58768968f4cecb182d2e1cc7) published the initial migration and the separate bound-worker repeat.
 
-The initial [STI control](../../experiments/proto/sti-interrupt-delay/README.md)
+The initial [STI control](../../experiments/proto/archive/native-abi/sti-interrupt-delay/README.md)
 called `set_cpus_allowed_ptr(worker, cpumask_of(1))` after `kthread_create`
 and before `wake_up_process`. In the actual four-vCPU KVM run, 169 cases ran
 on CPU 1, then mode 2 trial 41 and the remaining 87 ran on CPU 2. Task and
@@ -21,7 +21,7 @@ module, logs and disassembly. The final source calls `kthread_bind(worker, 1)`
 before the first wake-up and checks CPU 1 in each trial. Its rerun
 `results/px3-sti-interrupt-delay-20261010-02/` completed all 256 cases on CPU 1
 with matching callback CPUs and the same interrupt-order results. Both guests
-exited zero. The [520-row CSV](../../experiments/proto/sti-interrupt-delay/measurements.csv)
+exited zero. The [520-row CSV](../../experiments/proto/archive/native-abi/sti-interrupt-delay/measurements.csv)
 retains the original CPU transition and the corrected run; the README
 analyzes both compressed raw directories. No kernel or product code changed.
 

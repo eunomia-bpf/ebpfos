@@ -79,7 +79,7 @@ closure or WK credit. Its existing [sentinel lesson](../lessons/immutable-record
 already retains these recurrences.
 
 Native and older-workload records follow those current obligations. The
-[equal-image address control](../../experiments/proto/xsaveopt-address-copies/analysis.md)
+[equal-image address control](../../experiments/proto/archive/native-abi/xsaveopt-address-copies/analysis.md)
 fully publishes 384 pairs: equal bytes do not remove optimized-save address
 history. The producer extends the existing [save-history lesson](../lessons/xsaveopt-destination-depends-on-restore-history.md).
 The [exit-release snapshot](data/px1-user-join-exit-release-20261010a.md)

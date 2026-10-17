@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-message-publication-20261010-03`. Run date
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/message-publication/README.md](../../../experiments/proto/message-publication/README.md):
+From [experiments/proto/archive/native-abi/message-publication/README.md](../../../experiments/proto/archive/native-abi/message-publication/README.md):
 
 > Passing separate guest consoles, verifier/kernel archives, compiler/IR/disassembly and summary;
 > preliminary compiler control;
@@ -18,15 +18,15 @@ From [experiments/proto/message-publication/README.md](../../../experiments/prot
 
 Recorded command/input/tool observations:
 
-- `px3-message-publication-20261010-03/build.log.gz`: 0.	Program arguments: clang-18 -O2 -g -target bpf -mcpu=v3 -I/usr/include/x86_64-linux-gnu -DBUILTIN -c /workspaces/repository/experiments/proto/message-publication/component.c -o /workspaces/repository/results/px3-message-publication-20261010-03/build-zqpu1pqk/builtin.o
+- `px3-message-publication-20261010-03/build.log.gz`: 0.	Program arguments: clang-18 -O2 -g -target bpf -mcpu=v3 -I/usr/include/x86_64-linux-gnu -DBUILTIN -c /workspaces/repository/experiments/proto/archive/native-abi/message-publication/component.c -o /workspaces/repository/results/px3-message-publication-20261010-03/build-zqpu1pqk/builtin.o
 - `px3-message-publication-20261010-03/build.log.gz`: Ubuntu clang version 18.1.3 (1ubuntu1)
-- `px3-message-publication-20261010-03/build.log.gz`: 0.	Program arguments: clang-18 -O2 -g -target bpf -mcpu=v3 -I/usr/include/x86_64-linux-gnu -DSTORE_ONLY -c /workspaces/repository/experiments/proto/message-publication/component.c -o /workspaces/repository/results/px3-message-publication-20261010-03/build-zqpu1pqk/store.o
+- `px3-message-publication-20261010-03/build.log.gz`: 0.	Program arguments: clang-18 -O2 -g -target bpf -mcpu=v3 -I/usr/include/x86_64-linux-gnu -DSTORE_ONLY -c /workspaces/repository/experiments/proto/archive/native-abi/message-publication/component.c -o /workspaces/repository/results/px3-message-publication-20261010-03/build-zqpu1pqk/store.o
 
 Observed results (source statements, including failed attempts):
 
-- `px3-message-publication-20261010-03/build.log.gz`: fatal error: error in backend: Cannot select: 0x5f46e31a4220: i64,ch = AtomicLoad<(volatile dereferenceable load acquire (s64) from `ptr getelementptr inbounds (%struct.state, ptr @shared, i64 0, i32 1)`, align 64)> 0x5f46e311d760, 0x5f46e31a40d0, experiments/proto/message-publication/component.c:21:30
+- `px3-message-publication-20261010-03/build.log.gz`: fatal error: error in backend: Cannot select: 0x5f46e31a4220: i64,ch = AtomicLoad<(volatile dereferenceable load acquire (s64) from `ptr getelementptr inbounds (%struct.state, ptr @shared, i64 0, i32 1)`, align 64)> 0x5f46e311d760, 0x5f46e31a40d0, experiments/proto/archive/native-abi/message-publication/component.c:21:30
 - `px3-message-publication-20261010-03/build.log.gz`: clang-18: error: clang frontend command failed with exit code 70 (use -v to see invocation)
-- `px3-message-publication-20261010-03/build.log.gz`: 3.	Running pass 'Function Pass Manager' on module '/workspaces/repository/experiments/proto/message-publication/component.c'.
+- `px3-message-publication-20261010-03/build.log.gz`: 3.	Running pass 'Function Pass Manager' on module '/workspaces/repository/experiments/proto/archive/native-abi/message-publication/component.c'.
 - `px3-message-publication-20261010-03/build.log.gz`: 4.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@component'
 - `px3-message-publication-20261010-03/native/linux-summary.txt`: PX3_EXIT=0
 - `px3-message-publication-20261010-03:artifact-counts`: regular_files=17

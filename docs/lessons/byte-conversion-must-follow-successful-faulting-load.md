@@ -1,14 +1,14 @@
 # Byte conversion must follow a successful faulting load
 
-A successful byte-swapped value does not establish a correct expansion of a faulting load. If the original instruction's exception continuation retains its old destination, running conversion after a failed constituent load changes Linux's observed register state. [Native continuation report](../../experiments/proto/movbe-fault-conversion/README.md).
+A successful byte-swapped value does not establish a correct expansion of a faulting load. If the original instruction's exception continuation retains its old destination, running conversion after a failed constituent load changes Linux's observed register state. [Native continuation report](../../experiments/proto/archive/native-abi/movbe-fault-conversion/README.md).
 
 ## What happened
 
 On 2026-10-10 [42970a8e9](https://github.com/eunomia-bpf/ebpfos/commit/42970a8e9) published
-the [MOVBE continuation prototype](../../experiments/proto/movbe-fault-conversion/README.md), which
+the [MOVBE continuation prototype](../../experiments/proto/archive/native-abi/movbe-fault-conversion/README.md), which
 measured 288 native operations in a four-vCPU KVM Linux guest, including
 144 hard-timer calls and 192 page faults. Its
-[CSV](../../experiments/proto/movbe-fault-conversion/measurements.csv) extracts
+[CSV](../../experiments/proto/archive/native-abi/movbe-fault-conversion/measurements.csv) extracts
 `results/px3-movbe-fault-conversion-20261010-01/`; compressed raw is retained.
 
 A MOVBE load with an ordinary register-preserving exception-table fixup
@@ -21,11 +21,11 @@ and all mapped results agree. Skipping BSWAP on the failed-load path matches
 native results in every tested input. Zero or palindromic old values can
 hide the unwanted conversion.
 
-The guest is Linux `7.1.8-00269-gb809cfaaf37b-dirty #63`, GCC 13.3.0, GNU ld 2.42 and QEMU 8.2.2 on AMD EPYC 7R12. CPU-1 task and pinned hard-timer controls use both 32/64-bit widths, mapped ends, guard starts and crossing operands. All 866 raw semantic records match the 292-row CSV. No BPF compiler/verifier/JIT runs. [Identity, disassembly and scope](../../experiments/proto/movbe-fault-conversion/README.md), [data review](../history/data/px3-movbe-fault-conversion-20261010-01.md).
+The guest is Linux `7.1.8-00269-gb809cfaaf37b-dirty #63`, GCC 13.3.0, GNU ld 2.42 and QEMU 8.2.2 on AMD EPYC 7R12. CPU-1 task and pinned hard-timer controls use both 32/64-bit widths, mapped ends, guard starts and crossing operands. All 866 raw semantic records match the 292-row CSV. No BPF compiler/verifier/JIT runs. [Identity, disassembly and scope](../../experiments/proto/archive/native-abi/movbe-fault-conversion/README.md), [data review](../history/data/px3-movbe-fault-conversion-20261010-01.md).
 
 ## Root cause
 
-The exception entry protects the load, but its continuation still reaches the extra conversion. That conversion acts on the old value, not a newly loaded result. Starting at `0xdecafbad12345678`, the failed unsafe 32-bit form returns `0x78563412`; the 64-bit form returns `0x78563412adfbcade`, while native/guarded forms retain the original. Equal status one and equal flags conceal these destination differences. This cause is observed in the retained sequences and results, rather than inferred from status alone. [Setup and comparisons](../../experiments/proto/movbe-fault-conversion/README.md).
+The exception entry protects the load, but its continuation still reaches the extra conversion. That conversion acts on the old value, not a newly loaded result. Starting at `0xdecafbad12345678`, the failed unsafe 32-bit form returns `0x78563412`; the 64-bit form returns `0x78563412adfbcade`, while native/guarded forms retain the original. Equal status one and equal flags conceal these destination differences. This cause is observed in the retained sequences and results, rather than inferred from status alone. [Setup and comparisons](../../experiments/proto/archive/native-abi/movbe-fault-conversion/README.md).
 
 ## Options and trade-offs
 
@@ -48,7 +48,7 @@ guest. Other processors, stores and the 16-bit form remain untested.
 
 ## Notice it early
 
-Draw both successful and exceptional edges before expanding a protected instruction. Test asymmetric nonzero old values with nonzero upper halves, guard-start and crossing faults, and compare full destinations as well as flags/status. Preserve actual fault records and inspect emitted sequences so a matching successful result cannot hide execution of a failure-only conversion. [Executed controls](../../experiments/proto/movbe-fault-conversion/README.md).
+Draw both successful and exceptional edges before expanding a protected instruction. Test asymmetric nonzero old values with nonzero upper halves, guard-start and crossing faults, and compare full destinations as well as flags/status. Preserve actual fault records and inspect emitted sequences so a matching successful result cannot hide execution of a failure-only conversion. [Executed controls](../../experiments/proto/archive/native-abi/movbe-fault-conversion/README.md).
 
 ## Related lessons
 

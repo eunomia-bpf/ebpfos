@@ -26,7 +26,7 @@ def main():
    command('control',['clang++-18','-O2','-static',*inc,HERE/'control.cpp','/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',w/'control'])
    for name in ['outer.o','bare.o','actual.o','control']:packed(out/(name+'.gz'),(w/name).read_bytes())
    print('built',flush=True);return
-  helper=HERE / '../../../percpu-gs-origin/run.py';spec=importlib.util.spec_from_file_location('outer_transport',helper);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport);exec(compile(helper.read_text().replace("'-smp','4'","'-smp','1'"),str(helper),'exec'),transport.__dict__)
+  helper=HERE / '../../native-abi/percpu-gs-origin/run.py';spec=importlib.util.spec_from_file_location('outer_transport',helper);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport);exec(compile(helper.read_text().replace("'-smp','4'","'-smp','1'"),str(helper),'exec'),transport.__dict__)
   image=ROOT/'.build/rt-live-20261015-01/image/arch/x86/boot/bzImage';image_fd=None
   if not image.exists():
    with tarfile.open(ROOT/'results/rt-random-native-image-20261015-02/retained-images-and-native-objects.tar.gz') as t:content=t.extractfile('image-fixed/arch/x86/boot/bzImage').read()

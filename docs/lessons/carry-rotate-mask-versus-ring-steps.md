@@ -9,8 +9,8 @@ to zero also did not establish unchanged OF in the measured narrow forms.
 [ee52be0f](https://github.com/eunomia-bpf/ebpfos/commit/ee52be0fe861de9fd90f0c6967bbe6addf67c90e)
 published these controls on 2026-10-10.
 
-The [prototype analysis](../../experiments/proto/rotate-carry-count/README.md)
-and [adjacent CSV](../../experiments/proto/rotate-carry-count/measurements.csv)
+The [prototype analysis](../../experiments/proto/archive/native-abi/rotate-carry-count/README.md)
+and [adjacent CSV](../../experiments/proto/archive/native-abi/rotate-carry-count/measurements.csv)
 cover one real four-vCPU KVM boot on 2026-10-10: QEMU 8.2.2, AMD EPYC 7R12,
 Linux `b809cfaaf37b-dirty #63`, GCC 13.3.0. Native CL-count RCL/RCR run at
 8/16/32/64 bits with ten count slots, three inputs and both initial carry
@@ -46,7 +46,7 @@ values/carries and defined flags. No warnings or extraction failures occurred.
 
 Masking precedes the narrow carry-ring reduction. The reduced movement count
 does not replace the masked-count condition for defined overflow, and operand
-width still governs upper-register writes. The [independent ring recomputation](../../experiments/proto/rotate-carry-count/README.md)
+width still governs upper-register writes. The [independent ring recomputation](../../experiments/proto/archive/native-abi/rotate-carry-count/README.md)
 supports the observed values and carries, without assigning a required value
 to undefined OF or explaining the untraced context-count anomaly.
 
@@ -59,7 +59,7 @@ movement count and width separately takes compiler effort and may add scalar
 operations; no replacement timing was measured. Arithmetic lifting must
 preserve defined Linux instruction effects and stock acceptance; a permitted
 single-instruction KOperation must do likewise. [Design Compilation/KOperations](../design.md),
-[native limits](../../experiments/proto/rotate-carry-count/README.md).
+[native limits](../../experiments/proto/archive/native-abi/rotate-carry-count/README.md).
 
 ## Decision and rule location
 
@@ -82,7 +82,7 @@ the separate 32-bit destination effect without a carry ring.
 
 Test width, width+1, count-mask aliases and both incoming carry values.
 Record masked counts separately from movements and compare complete registers
-and only defined flags. The [CSV](../../experiments/proto/rotate-carry-count/measurements.csv)
+and only defined flags. The [CSV](../../experiments/proto/archive/native-abi/rotate-carry-count/measurements.csv)
 keeps zero masked counts distinct from 9/17-ring full turns.
 
 ## Related lessons

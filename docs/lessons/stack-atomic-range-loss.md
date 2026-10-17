@@ -4,7 +4,7 @@ A stored value can remain unchanged during execution while the verifier loses th
 
 ## What happened
 
-The [stack-barrier prototype](../../experiments/proto/stack-barrier-entry/README.md)
+The [stack-barrier prototype](../../experiments/proto/archive/native-abi/stack-barrier-entry/README.md)
 in [7cf8d5b0](https://github.com/eunomia-bpf/ebpfos/commit/7cf8d5b0) measured stock admission in KVM on 2026-10-10. Clang 18.1.3 BPF v3 retained
 `__sync_fetch_and_add(&local, 0)` for both ordinary and volatile initialized
 64-bit locals and selected atomic OR-by-zero. Both six-instruction programs

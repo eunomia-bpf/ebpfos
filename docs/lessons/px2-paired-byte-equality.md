@@ -5,8 +5,8 @@ An admitted bounded loop can still have sharply different verifier cost when che
 ## What happened
 
 On 2026-10-10 [d70a8d18](https://github.com/eunomia-bpf/ebpfos/commit/d70a8d18) published the
-[Prototype and analysis](../../experiments/proto/paired-byte-equality/README.md),
-[eight-row CSV](../../experiments/proto/paired-byte-equality/results.csv), raw
+[Prototype and analysis](../../experiments/proto/archive/native-abi/paired-byte-equality/README.md),
+[eight-row CSV](../../experiments/proto/archive/native-abi/paired-byte-equality/results.csv), raw
 `results/proto-paired-byte-equality-20261010/`. LLVM 18.1.3/O2/BPF v3,
 unchanged stock Linux 7.1.8 #10 in one-vCPU/4-GiB KVM.
 

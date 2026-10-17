@@ -36,7 +36,7 @@ def main():
     work.mkdir()
     for name in SOURCES:
         packed(out / (name + '.gz'), (HERE / name).read_bytes())
-    spec = importlib.util.spec_from_file_location('transport', ROOT / 'experiments/proto/percpu-gs-origin/run.py')
+    spec = importlib.util.spec_from_file_location('transport', ROOT / 'experiments/proto/archive/native-abi/percpu-gs-origin/run.py')
     transport_source = Path(spec.origin).read_text()
     packed(out / 'transport-original-run.py.gz', transport_source.encode())
     assert transport_source.count('time.monotonic()-start<240') == 1

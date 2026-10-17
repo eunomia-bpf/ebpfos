@@ -53,7 +53,7 @@ On October 4, U's `guest-8` candidate log records the same console interference 
 
 [Canonical round notes](../history/m2-busybox-set-canonical-round-notes.md) record a split RC line undercounting `irq_fpu_usable` on 2026-10-03. [WK history](../history/2026-10-10-wk-whole-kernel-rounds.md) records poweroff interleaving, three bitmap loaders killed before results, `WK_COMPLETE` host shutdown and retries of only missing records. Raw controls: `results/wk-transport-state-controls-20261008/`. Original partial compressed output remains retained.
 
-The [syscall user-memory prototype](../../experiments/proto/syscall-user-memory/README.md)
+The [syscall user-memory prototype](../../experiments/proto/archive/native-abi/syscall-user-memory/README.md)
 completed 48 cases in `results/px3-syscall-user-memory-20261010-02/`, but a
 kernel stack-depth diagnostic split a result line and corrupted the base64
 log archive. Decoding produced a gzip error, so the counter alone could not
@@ -63,7 +63,7 @@ records and an intact archive. Its runner now validates gzip integrity and
 reads the actual negative diagnostics before publishing its summary. This
 check catches the observed transport bug and adds no admission condition.
 
-The [message-publication prototype](../../experiments/proto/message-publication/README.md)
+The [message-publication prototype](../../experiments/proto/archive/native-abi/message-publication/README.md)
 hit the same archive corruption in `results/px3-message-publication-20261010-02/`
 despite `dmesg -n 1`: emergency-level `reboot: Power down` split base64 output
 while serial data was still pending. Native measurement lines completed, but
@@ -132,7 +132,7 @@ Inspect around a missing token before inferring that the application did not run
 
 ## PX3 archive recovery, 2026-10-10
 
-PX3's [non-temporal store control](../../experiments/proto/non-temporal-completion/README.md)
+PX3's [non-temporal store control](../../experiments/proto/archive/native-abi/non-temporal-completion/README.md)
 on 2026-10-10 encountered one shutdown notice inside a base64 archive line.
 The guest completed 150,000 trials and exited zero, but the host decoder
 reported `Incorrect padding`. Removing the exact `[   10.108645] reboot: Power down`
@@ -145,7 +145,7 @@ retain both the original decoder error and the recovered measurements.
 No guest was rerun. This is another parsing-view repair, not permission to
 filter unknown notices or silently discard damaged output.
 
-The subsequent [per-CPU context control](../../experiments/proto/percpu-context-exclusion/README.md)
+The subsequent [per-CPU context control](../../experiments/proto/archive/native-abi/percpu-context-exclusion/README.md)
 hit the same stream problem in `results/px3-percpu-context-exclusion-20261010-01/`.
 Its guest exited zero after 320 cases, but permissive base64 decoding accepted
 parts of the `[    2.056070] reboot: Power down` insertion and saved an invalid
@@ -157,7 +157,7 @@ produced a separate archive whose full gzip checksum passed. Its README and
 notice. Extraction now checks the actual gzip payload before reading members;
 this catches the observed corruption and makes no execution claim by itself.
 
-The [three-writer completion control](../../experiments/proto/multi-cpu-completion-order/README.md)
+The [three-writer completion control](../../experiments/proto/archive/native-abi/multi-cpu-completion-order/README.md)
 encountered the same transport problem after 90,000 completed trials and a
 zero guest exit. The exact `[    7.924673] reboot: Power down` insertion
 caused base64 decoding to fail before saving an original decoded archive.
@@ -168,7 +168,7 @@ metadata; its README and 74-row CSV retain the exact transport notice,
 independent clock-watchdog notice and complete measurements. No guest rerun
 occurred. This recurrence adds no broad filtering rule.
 
-The [EDU DMA completion control](../../experiments/proto/device-doorbell-completion/README.md)
+The [EDU DMA completion control](../../experiments/proto/archive/native-abi/device-doorbell-completion/README.md)
 completed 64 cases / 128 transfers with guest exit zero, then encountered
 `Incorrect padding` from the exact `[   15.037843] reboot: Power down`
 archive insertion. Raw `results/px3-device-doorbell-completion-20261010-01/`
@@ -177,7 +177,7 @@ full gzip checksum validation passes. Its README and 71-row CSV record every
 case and the exact removed notice. No original decoded archive existed,
 no guest was rerun and no broader filtering rule was added.
 
-The [in-flight EDU reprogramming control](../../experiments/proto/device-inflight-reprogram/README.md)
+The [in-flight EDU reprogramming control](../../experiments/proto/archive/native-abi/device-inflight-reprogram/README.md)
 completed 48 cases / 112 joined transfers and exited zero before the exact
 `[   13.218655] reboot: Power down` insertion broke archive decoding.
 Raw `results/px3-device-inflight-reprogram-20261010-01/` retains the unchanged
@@ -185,7 +185,7 @@ console/error and separate recovered archive; full gzip checksum validation
 passes. The README and 55-row CSV retain all cases and the exact notice.
 No original decoded archive existed and no guest was rerun.
 
-The [EDU interrupt identity control](../../experiments/proto/device-irq-completion-identity/README.md)
+The [EDU interrupt identity control](../../experiments/proto/archive/native-abi/device-irq-completion-identity/README.md)
 completed 48 cases / 144 transfers / 64 hard-IRQ entries and exited zero
 before the exact `[   16.620004] reboot: Power down` insertion broke base64
 decoding. Raw `results/px3-device-irq-completion-identity-20261010-01/`
@@ -194,7 +194,7 @@ full gzip checksum validation. Its README and 119-row CSV retain every
 entry/case and the exact notice. No original decoded archive existed and
 no guest was rerun; this recurrence adds no broader filtering rule.
 
-The [EDU acknowledgment-register control](../../experiments/proto/device-irq-ack-bitfields/README.md)
+The [EDU acknowledgment-register control](../../experiments/proto/archive/native-abi/device-irq-ack-bitfields/README.md)
 completed 160 cases and exited zero before the exact
 `[    1.917971] reboot: Power down` insertion broke base64 decoding.
 Raw `results/px3-device-irq-ack-bitfields-20261010-01/` retains the unchanged
@@ -203,7 +203,7 @@ passing. The README and 167-row CSV retain every case, expected negative
 outcome and exact notice. No original decoded archive existed, no guest
 was rerun and this recurrence adds no broader filtering rule.
 
-The [direction-flag entry control](../../experiments/proto/interrupt-direction-flag/README.md)
+The [direction-flag entry control](../../experiments/proto/archive/native-abi/interrupt-direction-flag/README.md)
 completed three 128-case hard-interrupt runs with zero guest exits. Exact
 `[    1.504325] reboot: Power down` and `[    1.794415] reboot: Power down`
 insertions broke first/second archive decoding with `Incorrect padding`.
@@ -214,7 +214,7 @@ checksums. The third original archive passes without recovery. Its README
 and 404-row CSV retain all cases, exact notices and earlier objtool warnings;
 recovery itself reran no guest, while subsequent boots tested source changes.
 
-The [CMPXCHG16B alignment control](../../experiments/proto/cmpxchg16b-alignment-faults/README.md)
+The [CMPXCHG16B alignment control](../../experiments/proto/archive/native-abi/cmpxchg16b-alignment-faults/README.md)
 retained all 512 final cases and exited zero, but the exact
 `[    8.027785] reboot: Power down` insertion corrupted its decoded archive
 with `BadGzipFile:CRC check failed`. Raw
@@ -224,7 +224,7 @@ its full checksum passing. The README and 971-row CSV retain all final
 cases, exact notice and recovery; the earlier run's separate printk-buffer
 loss is also explicit. Recovery reran no guest and adds no broader filter.
 
-The [bit-index page-boundary control](../../experiments/proto/bit-index-page-boundary/README.md)
+The [bit-index page-boundary control](../../experiments/proto/archive/native-abi/bit-index-page-boundary/README.md)
 completed 576 cases / 288 hard timers and exited zero before the exact
 `[    1.290714] reboot: Power down` insertion corrupted the decoded archive.
 Raw `results/px3-bit-index-page-boundary-20261010-01/` retains unchanged
@@ -233,7 +233,7 @@ archive whose full gzip checksum passes. The README and 583-row CSV retain
 all cases, the exact notice and recovery metadata. Recovery reran no guest
 and adds no broader filtering rule.
 
-The [divide-error register control](../../experiments/proto/divide-error-results/README.md)
+The [divide-error register control](../../experiments/proto/archive/native-abi/divide-error-results/README.md)
 completed 768 cases / 384 hard timers and exited zero before the exact
 `[    2.642518] reboot: Power down` insertion broke base64 decoding. Raw
 `results/px3-divide-error-results-20261010-01/` retains unchanged console,
@@ -316,7 +316,7 @@ Raw `results/px1-exit-rcu-descendants-20261010b/` remains unchanged;
 line-filtered summary output alone loses the continuation. No broad filter
 or guest rerun was used to recover it.
 
-The [RCU/work/timer shutdown control](../../experiments/proto/rcu-work-timer-shutdown/analysis.md)
+The [RCU/work/timer shutdown control](../../experiments/proto/archive/native-abi/rcu-work-timer-shutdown/analysis.md)
 retains a watchdog notice splitting case 4's `stopped_task_matches`.
 Inspection preceded extraction; only that exact CRLF fragment is removed
 at checked case/neighbor positions in a parsing copy. The 31-record CSV

@@ -9,10 +9,10 @@ part of the instruction's contract even when a related read succeeds.
 On 2026-10-10 [35fa2f72](https://github.com/eunomia-bpf/ebpfos/commit/35fa2f725750a6587a238c1248a639308a22f2ae)
 published the following control.
 
-The [native XSETBV prototype](../../experiments/proto/xsetbv-feature-dependencies/README.md)
+The [native XSETBV prototype](../../experiments/proto/archive/native-abi/xsetbv-feature-dependencies/README.md)
 ran 224 calls in one four-vCPU KVM guest, including 112 hard timers. Its
 analysis cites `results/px3-xsetbv-feature-dependencies-20261010-01/`; the
-adjacent [228-row CSV](../../experiments/proto/xsetbv-feature-dependencies/measurements.csv)
+adjacent [228-row CSV](../../experiments/proto/archive/native-abi/xsetbv-feature-dependencies/measurements.csv)
 retains full input registers, observed/restored masks, vectors and contexts.
 
 CPUID's supported XCR0 mask and the original enabled mask were both 7.
@@ -48,7 +48,7 @@ narrowing or restoration of unobserved FPU contents.
 
 ## Options and trade-offs
 
-These compiler choices are inferred from the [control](../../experiments/proto/xsetbv-feature-dependencies/README.md).
+These compiler choices are inferred from the [control](../../experiments/proto/archive/native-abi/xsetbv-feature-dependencies/README.md).
 Checking only unsupported bits is simpler and misclassifies masks 0 and 5.
 Dropping the upper value half would turn the bit-63 failure into another
 operation. Reusing XGETBV's valid indices also loses the index-1 write fault.
@@ -72,7 +72,7 @@ instruction semantics and adds no verifier rule. The control did not test
 BPF admission, boot handoff, FPU register contents, ownership transfer or an
 NMI protocol; restoring XCR0 here is not evidence of full FPU-data restoration.
 
-The [probe](../../experiments/proto/xsetbv-feature-dependencies/probe.c) and
+The [probe](../../experiments/proto/archive/native-abi/xsetbv-feature-dependencies/probe.c) and
 adjacent CSV own these native observations. [Design Compilation and Bootstrap](../design.md)
 own faithful instruction/section semantics and initialization order; no
 product write-mask shortcut or new verifier rule is established here.

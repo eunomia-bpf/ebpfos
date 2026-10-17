@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-non-temporal-completion-20261010-01`. Run 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/non-temporal-completion/README.md](../../../experiments/proto/non-temporal-completion/README.md):
+From [experiments/proto/archive/native-abi/non-temporal-completion/README.md](../../../experiments/proto/archive/native-abi/non-temporal-completion/README.md):
 
 > Raw: results/px3-non-temporal-completion-20261010-01/.
 > Guest exit was zero. The host archive decoder initially failed with

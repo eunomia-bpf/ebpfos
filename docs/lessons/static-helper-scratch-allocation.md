@@ -55,7 +55,7 @@ Inspect the first block after ABI cloning and again after inlining. Pair origina
 
 ## A resumable prologue displaced a fixed argument array, 2026-10-11
 
-The [real caller/callee cut prototype](../../experiments/proto/pgdat-inlined-steps/analysis.md)
+The [real caller/callee cut prototype](../../experiments/proto/archive/native-abi/pgdat-inlined-steps/analysis.md)
 reencountered entry placement while cloning saved `pgdat_balanced`. Cutting
 only its loops retained the original `[2 x i64]` scalar argument array for
 the actual `__zone_watermark_ok` call. The new guard/dispatch became the

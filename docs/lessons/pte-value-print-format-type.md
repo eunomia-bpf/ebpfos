@@ -12,7 +12,7 @@ published the initial failure and corrected native PTE control. The
 retain GCC 13.3.0, frozen `b809cfaaf37b` headers, the exact format diagnostic
 and cascading make failures, with no KVM invocation in the first attempt.
 
-The first [PTE A/D prototype](../../experiments/proto/pte-access-dirty-rearm/README.md)
+The first [PTE A/D prototype](../../experiments/proto/archive/native-abi/pte-access-dirty-rearm/README.md)
 build stopped before KVM: `%llu` expected `unsigned long long`, but
 `pte_val(original)` had type `pteval_t`, an `unsigned long` in the frozen
 x86-64 `arch/x86/include/asm/pgtable_64_types.h`. Equal integer width does
@@ -22,7 +22,7 @@ changing the PTE operation. No warning flag was disabled.
 
 The README analyzes `results/px3-pte-access-dirty-rearm-20261010-01/`
 and the subsequent `...20261010-02/` KVM run. Its adjacent
-[CSV](../../experiments/proto/pte-access-dirty-rearm/measurements.csv)
+[CSV](../../experiments/proto/archive/native-abi/pte-access-dirty-rearm/measurements.csv)
 retains the original diagnostic and failed make command; compressed raw
 retains original source and frozen headers. The first build supplies no
 execution result, and this type fact adds no compiler/verifier rule.
@@ -51,7 +51,7 @@ no product compiler lowering or new admission follows from a successful build.
 ## Decision and rule location
 
 The display-only cast lives in the
-[prototype probe](../../experiments/proto/pte-access-dirty-rearm/probe.c).
+[prototype probe](../../experiments/proto/archive/native-abi/pte-access-dirty-rearm/probe.c).
 [AGENTS.md Execution evidence](../../AGENTS.md) owns honest outcome reporting;
 the later run's PTE facts live in their own lesson rather than being credited
 to the failed build.

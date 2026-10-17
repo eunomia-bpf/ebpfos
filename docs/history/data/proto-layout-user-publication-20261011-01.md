@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-layout-user-publication-20261011-01`. Ru
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/layout-user-publication/README.md](../../../experiments/proto/layout-user-publication/README.md):
+From [experiments/proto/archive/native-abi/layout-user-publication/README.md](../../../experiments/proto/archive/native-abi/layout-user-publication/README.md):
 
 > Analysis, summary, cases,
 > stages, bindings, layouts,
@@ -22,7 +22,7 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `proto-layout-user-publication-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/layout-user-publication/summary.csv
+- `proto-layout-user-publication-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/archive/native-abi/layout-user-publication/summary.csv
 - `proto-layout-user-publication-20261011-01/native-serial.log.gz`: PROTO_RESULTS_BEGIN
 - `proto-layout-user-publication-20261011-01/native-serial.log.gz`: PROTO_RESULTS_END
 - `proto-layout-user-publication-20261011-01/native/kernel.log.gz`: [    1.540749] x86/mm: Checked W+X mappings: passed, no W+X pages found.
@@ -48,8 +48,8 @@ Table format revision: 2.
 Extraction limitations (current raw availability is recorded in the inventory):
 
 - proto-layout-user-publication-20261011-01/publication-base.json.gz: scalar docs/implementation.md too large for a key-data record
-- proto-layout-user-publication-20261011-01/publication-expected.json.gz: scalar experiments/proto/layout-user-publication/cases.csv too large for a key-data record
-- proto-layout-user-publication-20261011-01/publication-expected.json.gz: scalar experiments/proto/layout-user-publication/stages.csv too large for a key-data record
+- proto-layout-user-publication-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/native-abi/layout-user-publication/cases.csv too large for a key-data record
+- proto-layout-user-publication-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/native-abi/layout-user-publication/stages.csv too large for a key-data record
 - proto-layout-user-publication-20261011-01/publication-expected.json.gz: scalar docs/implementation.md too large for a key-data record
 - proto-layout-user-publication-20261011-01/compiled/r-1-11-program.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
 - proto-layout-user-publication-20261011-01/compiled/w-3-3-admission.csv.gz: no unambiguous named header; cells retained by position, column meanings need review

@@ -21,7 +21,7 @@ comparisons preserve all reads and results. [Attempts CSV](../../experiments/pro
 and raw `results/proto-sched-clock-verified-steps-20261012-03/`, `-04/`
 retain the failure and repair. This supplies no typed kernel GS authority.
 
-The October 13 [timer JIT execution follow-up](../../experiments/proto/hrtimer-active-jit/analysis.md)
+The October 13 [timer JIT execution follow-up](../../experiments/proto/archive/native-abi/hrtimer-active-jit/analysis.md)
 repeats this trap in a private field adapter. Its first returning load rejects
 at 189 processed instructions: the guard constrains `address - base`, while
 the eventual map addition uses the original address register with an unbounded

@@ -8,7 +8,7 @@ work is archived and checked before removal, after publication.
 
 This answers the explicit next question in
 [record relocation](../continuation-record-relocation/README.md). Earlier
-[layout migration](../btf-layout-migration/README.md) ran a native migration
+[layout migration](../archive/native-abi/btf-layout-migration/README.md) ran a native migration
 planner; [copy preferences](../continuation-copy-coalescing/README.md) assigned
 shared spill storage. Neither measured this independently verified copy of
 an executing packed continuation. The original WK selection was `strpbrk`,

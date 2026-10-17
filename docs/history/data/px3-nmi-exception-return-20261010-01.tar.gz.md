@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-nmi-exception-return-20261010-01.tar.gz`. 
 
 The existing committed document records experiment context and inputs:
 
-Experiment context and CSV data: [experiments/proto/nmi-exception-return/README.md](../../../experiments/proto/nmi-exception-return/README.md).
+Experiment context and CSV data: [experiments/proto/archive/native-abi/nmi-exception-return/README.md](../../../experiments/proto/archive/native-abi/nmi-exception-return/README.md).
 
 Recorded command/input/tool observations:
 

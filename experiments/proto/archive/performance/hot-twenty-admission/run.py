@@ -14,7 +14,7 @@ def main():
  chosen=sorted(rows,key=lambda r:int(r['events']),reverse=True)[:20]
  with gzip.open(out/'native-profile-selection.json.gz','wt') as f:
   json.dump(dict(source=str(profile),scope='twenty most frequent entries in retained canonical native trace; no new profiling run',functions=chosen),f,indent=2)
- spec=importlib.util.spec_from_file_location('core_probe',HERE / '../../../core-verifier-size/run.py')
+ spec=importlib.util.spec_from_file_location('core_probe',HERE / '../../native-abi/core-verifier-size/run.py')
  module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
  module.NAMES=[r['function'] for r in chosen]
  module.main()

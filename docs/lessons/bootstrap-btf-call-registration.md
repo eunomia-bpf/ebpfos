@@ -38,7 +38,7 @@ corrected KVM image registers7,323 IDs with return0. Both the boot-without-
 registration and corrected outputs remain in the cited run;BTF presence was
 never counted as successful registration.
 
-The [early BTF prototype](../../experiments/proto/bootstrap-btf-kfunc/README.md)
+The [early BTF prototype](../../experiments/proto/archive/native-abi/bootstrap-btf-kfunc/README.md)
 parsed the native test kernel's 2,418,571-byte BTF before workqueue
 initialization. Both RCU function IDs had already been resolved at image link
 time. A two-instruction constant component admitted and executed at all seven

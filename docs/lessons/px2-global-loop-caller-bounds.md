@@ -79,7 +79,7 @@ pair as a comparison of verification boundaries alone.
 
 ## Real allocator recurrence, 2026-10-11
 
-The [allocation-order boundary prototype](../../experiments/proto/zone-order-call-boundary/README.md)
+The [allocation-order boundary prototype](../../experiments/proto/archive/native-abi/zone-order-call-boundary/README.md)
 loads the archived real `__zone_watermark_ok` body in stock canonical KVM.
 Its unsigned order becomes a signed outer-loop start; the existing signed
 upper test alone does not exclude negative starts over an unrestricted u32.
@@ -98,7 +98,7 @@ helpers remain global. Five loads, zero executions, no valid-object or
 all-Linux-caller proof. The synthetic range does not authorize a Linux guard
 or a new scalar contract. Splitting at basic-block boundaries still needs
 facts that survive the resulting verification boundary.
-[Analysis and CSV](../../experiments/proto/zone-order-call-boundary/analysis.md),
+[Analysis and CSV](../../experiments/proto/archive/native-abi/zone-order-call-boundary/analysis.md),
 raw `results/proto-zone-order-call-boundary-20261011/final-corrected/loads/`.
 
 ## Core bitmap extent, 2026-10-11
@@ -124,7 +124,7 @@ retain all verdicts and the preceding host failure.
 
 ## Real memcmp word and byte loops, 2026-10-11
 
-The [memcmp length prototype](../../experiments/proto/memcmp-length-proof/analysis.md)
+The [memcmp length prototype](../../experiments/proto/archive/native-abi/memcmp-length-proof/analysis.md)
 loads ten controls of one saved WK body in canonical stock KVM. All ten
 compiler-emitted roots are byte-identical at 51 BPF slots and zero stack.
 Unchanged static caller ranges 0–7, 0–8, 0–64, 0–512 and 0–4,096 admit at
@@ -155,7 +155,7 @@ Design P3/P4; changing the caller in a diagnostic cannot supply them.
 
 ## Static linkage also loses a global pointer contract, 2026-10-11
 
-The [radix restart prototype](../../experiments/proto/radix-retry-ranking/analysis.md)
+The [radix restart prototype](../../experiments/proto/archive/native-abi/radix-retry-ranking/analysis.md)
 loads a saved `__radix_tree_lookup` body in four stock KVM controls. Original
 and ordinary four-way partial-unroll globals reject at the same root-restart
 cycle: 49 processed instructions, four total/peak states, instruction 28.

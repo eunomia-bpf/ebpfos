@@ -89,7 +89,7 @@ def main():
         native_effects=('historical image; explicit three-function C-ABI catalog; driver models their destructive effect; typed frontends register real KF_DESTRUCTIVE' if args.destructive else
           'historical image; explicit three-function ordinary C-ABI catalog; no declared-native effects set'),
         compiler=subprocess.check_output(['clang-18', '--version'], text=True).splitlines()[0])).encode())
-    transport = root/'experiments/proto/percpu-gs-origin/run.py'
+    transport = root/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py'
     spec = importlib.util.spec_from_file_location('transport', transport)
     guest = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(guest)

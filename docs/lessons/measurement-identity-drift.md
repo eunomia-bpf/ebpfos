@@ -45,7 +45,7 @@ current WK repair. The failed selection and frozen inputs remain under
 `results/proto-parser-overflow-20261014-preflight/`; the corrected first
 actual preparation, KVM pair and report pass without changing any verdict.
 
-The [attribute resume-phase prototype/CSVs](../../experiments/proto/xattr-phase-functions/README.md)
+The [attribute resume-phase prototype/CSVs](../../experiments/proto/archive/native-abi/xattr-phase-functions/README.md)
 initially carries the earlier selection's `loop_bound` label into its report
 assertion. The captured WK181433Z row actually says `verifier_limit`, while
 the separate private uncut fixture rejects as an infinite loop. Both failure

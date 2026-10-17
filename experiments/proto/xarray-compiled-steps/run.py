@@ -39,10 +39,10 @@ def main():
   common=['clang++-18','-O2','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include']
   libs=[CANONICAL/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd']
   for name in ['load','btf']:
-   source=ROOT/'experiments/proto/memcmp-length-proof'/(name+'.cpp');packed(out/(name+'.cpp.gz'),source.read_bytes())
+   source=ROOT/'experiments/proto/archive/native-abi/memcmp-length-proof'/(name+'.cpp');packed(out/(name+'.cpp.gz'),source.read_bytes())
    invoke(out,[*common,source,*libs,'-o',w/('loader' if name=='load' else name)],name+'-build')
   invoke(out,[driver,'--input',w/'unit.bc','--entry','xas_find_marked','--btf',CANONICAL/'vmlinux.btf','--out',w/'driver.bc'],'driver')
-  source=ROOT/'experiments/proto/division-recurrence-collapse/stats_load.cpp';packed(out/'stats_load.cpp.gz',source.read_bytes())
+  source=ROOT/'experiments/proto/archive/native-abi/division-recurrence-collapse/stats_load.cpp';packed(out/'stats_load.cpp.gz',source.read_bytes())
   invoke(out,[*common,source,*libs,'-o',w/'stats-loader'],'stats-load-build')
   variants=[]
   for i,(mode,quantum) in enumerate([('bpf',0),('bpf-naive',1),('bpf',1),('bpf',4),('bpf',16)]):

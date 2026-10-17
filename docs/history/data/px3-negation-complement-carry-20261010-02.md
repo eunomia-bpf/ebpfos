@@ -6,7 +6,7 @@ The [case extract](px3-negation-complement-carry-20261010-02.cases.csv) preserve
 
 The [extraction notice](px3-negation-complement-carry-20261010-02.extraction-notice.csv) preserves a later CSV schema failure omitting literal setup fields. Corrected extraction uses the original archive without another guest. The [schema lesson](../../lessons/extract-schema-omitted-setup-fields.md) and owner [instruction lesson](../../lessons/negation-expansion-complements-carry-flags.md) distinguish that reporting repair from the measured semantic requirement. The [first build](px3-negation-complement-carry-20261010-01.md) remains failed.
 
-Current assessment: integer equality alone does not justify negation expansion when flags reach later code. A faithful lowering needs NEG's subtraction flags or justified dead-flag use. Memory/LOCK forms, other processors and compiled replacements remain unmeasured; no BPF admission or WK gain follows. The producer [report](../../../experiments/proto/negation-complement-carry/README.md) preserves full scope.
+Current assessment: integer equality alone does not justify negation expansion when flags reach later code. A faithful lowering needs NEG's subtraction flags or justified dead-flag use. Memory/LOCK forms, other processors and compiled replacements remain unmeasured; no BPF admission or WK gain follows. The producer [report](../../../experiments/proto/archive/native-abi/negation-complement-carry/README.md) preserves full scope.
 
 Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 

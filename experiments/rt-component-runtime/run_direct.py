@@ -139,7 +139,7 @@ def main():
             source_btf=str(CANONICAL/'vmlinux.btf'), source_btf_sha256=record['input']['source_btf'],
             scope='Separate input ELF components statically linked into a verifier-visible publication image.'
         ), indent=2).encode())
-        transport_path = ROOT/'experiments/proto/percpu-gs-origin/run.py'
+        transport_path = ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py'
         packed(out/'transport.py.gz', transport_path.read_bytes())
         spec = importlib.util.spec_from_file_location('rt_direct_transport', transport_path)
         transport = importlib.util.module_from_spec(spec); spec.loader.exec_module(transport)

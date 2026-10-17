@@ -4,7 +4,7 @@ A final-value oracle can miss a required memory effect when the source writes th
 
 ## What happened
 
-On 2026-10-10 [081fd009](https://github.com/eunomia-bpf/ebpfos/commit/081fd009) recorded the [fault-dependent store control](../../experiments/proto/fault-conditional-store/README.md). One deliberately wrong compiled control guessed failure when the recovered value equaled the destination's initial word. For 128 valid reads it skipped the required volatile store while leaving the correct final word. Paired native/compiled store counters exposed these missing effects; both exclude initialization. The [CSV](../../experiments/proto/fault-conditional-store/measurements.csv) and `results/px3-fault-conditional-store-20261010-01/` retain counters, values, admitted instructions and JIT disassembly from dirty Linux #63/Clang 18.1.3 in real four-vCPU KVM.
+On 2026-10-10 [081fd009](https://github.com/eunomia-bpf/ebpfos/commit/081fd009) recorded the [fault-dependent store control](../../experiments/proto/archive/native-abi/fault-conditional-store/README.md). One deliberately wrong compiled control guessed failure when the recovered value equaled the destination's initial word. For 128 valid reads it skipped the required volatile store while leaving the correct final word. Paired native/compiled store counters exposed these missing effects; both exclude initialization. The [CSV](../../experiments/proto/archive/native-abi/fault-conditional-store/measurements.csv) and `results/px3-fault-conditional-store-20261010-01/` retain counters, values, admitted instructions and JIT disassembly from dirty Linux #63/Clang 18.1.3 in real four-vCPU KVM.
 
 All five controls admitted and completed 3,840 compiled calls. The negative controls were deliberately wrong fixtures, not a product miscompilation, and the actual diagnostic checked counts as well as final words. No previously published product result is declared invalid by this example.
 
@@ -18,7 +18,7 @@ Final-word comparison is cheap and useful for data, but incomplete for this vola
 
 ## Decision and rule location
 
-The [prototype](../../experiments/proto/fault-conditional-store/README.md) retains store multiplicity and final values as separate observations. [Design P4](../design.md) owns source effects; [AGENTS.md](../../AGENTS.md) owns executed scope. No product instrumentation or compiler rule was added.
+The [prototype](../../experiments/proto/archive/native-abi/fault-conditional-store/README.md) retains store multiplicity and final values as separate observations. [Design P4](../design.md) owns source effects; [AGENTS.md](../../AGENTS.md) owns executed scope. No product instrumentation or compiler rule was added.
 
 ## Notice it early
 

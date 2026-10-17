@@ -8,7 +8,7 @@ with the memory effects, rather than a status bit alone.
 
 On 2026-10-10, [7c14160c](https://github.com/eunomia-bpf/ebpfos/commit/7c14160c0100a201730b9297ae963014be0a3562)
 published the native observations, incomplete first export and adjacent CSV.
-The [REP store prototype](../../experiments/proto/rep-stos-fault-progress/README.md)
+The [REP store prototype](../../experiments/proto/archive/native-abi/rep-stos-fault-progress/README.md)
 ran 512 native cases / 256 hard timers on four-vCPU KVM. In all 128 partial
 cases, `REP STOSQ` requested four words and faulted after storing two. Both
 forward and backward cases left those stores visible, RCX=2 and RDI pointing
@@ -16,7 +16,7 @@ to the unmapped next word. The actual page-fault frame and returned registers
 agreed; all 256 actual faults were nonpresent supervisor writes. Initial
 unmapped destinations with count zero completed 128 times without a fault or
 store. All mapped words, fill values and execution contexts matched.
-[519-row key CSV](../../experiments/proto/rep-stos-fault-progress/measurements.csv).
+[519-row key CSV](../../experiments/proto/archive/native-abi/rep-stos-fault-progress/measurements.csv).
 
 Raw `results/px3-rep-stos-fault-progress-20261010-02/` retains the complete
 checksummed archive, module, disassembly and observations. The earlier

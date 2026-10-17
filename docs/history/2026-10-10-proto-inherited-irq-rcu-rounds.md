@@ -59,7 +59,7 @@ rebuild of that image. Component/controller compiler: Clang 18.1.3;
 controller uses the existing libbpf archive. No canonical IR, BTF or images
 copied; temporary builds are removed.
 
-Reproduce: `python3 experiments/proto/inherited-irq-rcu/run.py --out
+Reproduce: `python3 experiments/proto/archive/native-abi/inherited-irq-rcu/run.py --out
 results/px3-inherited-irq-rcu-<unique-run>`; optional `--kernel` selects a
 module-capable kernel build. Native Linux entry, context storage, timing and
 the caller's outer protection remain outside the compiled functions.

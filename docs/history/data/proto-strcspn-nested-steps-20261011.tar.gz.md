@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-strcspn-nested-steps-20261011.tar.gz`. R
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/strcspn-nested-steps/README.md](../../../experiments/proto/strcspn-nested-steps/README.md):
+From [experiments/proto/archive/native-abi/strcspn-nested-steps/README.md](../../../experiments/proto/archive/native-abi/strcspn-nested-steps/README.md):
 
 > **What it teaches.** The reject cursor is retained within a scan and reset
 > between scans. Input position alone is insufficient. A sentinel's existence
@@ -17,9 +17,9 @@ From [experiments/proto/strcspn-nested-steps/README.md](../../../experiments/pro
 > archives, serial logs, original IR, emitted objects and compilation output.
 > See analysis and adjacent CSVs for the measured scope.
 >
-> Reproduce with `python3 experiments/proto/strcspn-nested-steps/run.py --out
+> Reproduce with `python3 experiments/proto/archive/native-abi/strcspn-nested-steps/run.py --out
 > results/<fresh-name>` and extract with `python3
-> experiments/proto/strcspn-nested-steps/extract.py --raw results/<fresh-name>`.
+> experiments/proto/archive/native-abi/strcspn-nested-steps/extract.py --raw results/<fresh-name>`.
 > The runner reuses the frozen driver from the bitmap prototype, the loader/BTF
 > reader from the memcmp prototype, and the atomic-OR prototype's KVM transport.
 > Canonical IR, BTF and images are read in place; no whole-image run is made.

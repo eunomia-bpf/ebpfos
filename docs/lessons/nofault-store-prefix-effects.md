@@ -4,7 +4,7 @@ A failed multi-instruction store does not roll back its completed writes. Return
 
 ## What happened
 
-On 2026-10-10 [363b5e11](https://github.com/eunomia-bpf/ebpfos/commit/363b5e11), the [nofault store prototype](../../experiments/proto/nofault-store-prefix/README.md)
+On 2026-10-10 [363b5e11](https://github.com/eunomia-bpf/ebpfos/commit/363b5e11), the [nofault store prototype](../../experiments/proto/archive/native-abi/nofault-store-prefix/README.md)
 executed 9,600 native store calls and 9,600 deliberately unsuitable compiled
 user-helper calls in a real four-vCPU KVM guest, including 4,800 hard timer
 callbacks. Native bulk controls compiled Linux's C store body locally with
@@ -40,7 +40,7 @@ Rollback would change source writes, while ignoring all failed destinations is v
 ## Decision and rule location
 
 Raw KVM evidence: `results/px3-nofault-store-prefix-20261010-02/`. The prototype
-README analyzes it, and its neighboring [CSV](../../experiments/proto/nofault-store-prefix/measurements.csv)
+README analyzes it, and its neighboring [CSV](../../experiments/proto/archive/native-abi/nofault-store-prefix/measurements.csv)
 records counts, verdicts, destination snapshots and context checks. The
 earlier `results/px3-nofault-store-prefix-20261010-01/` was only a host link
 failure, analyzed separately there. [Design P4](../design.md) owns preservation

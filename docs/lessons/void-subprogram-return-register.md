@@ -2,7 +2,7 @@
 
 ## What happened
 
-The [NMI faulting-read prototype](../../experiments/proto/nmi-faulting-read/README.md)
+The [NMI faulting-read prototype](../../experiments/proto/archive/native-abi/nmi-faulting-read/README.md)
 first compiled a void C++ callee that received pointers to caller locals,
 checked volatile words and updated a caller-owned answer. Clang 18.1.3 emitted
 its exit while BPF R0 still held the caller's local-array pointer. Stock Linux
@@ -10,7 +10,7 @@ its exit while BPF R0 still held the caller's local-array pointer. Stock Linux
 processed instructions, with the normal 1,000,000 work limit. The program was
 never attached or executed. Raw:
 `results/proto-nmi-faulting-read-20261011-01/typed/verifier.log.gz` and the
-adjacent compressed object/IR/disassembly; [attempts and admission CSVs](../../experiments/proto/nmi-faulting-read/analysis.md).
+adjacent compressed object/IR/disassembly; [attempts and admission CSVs](../../experiments/proto/archive/native-abi/nmi-faulting-read/analysis.md).
 
 The fixture's callee now returns its scalar local-check error count, which its
 caller consumes. That emitted return passes stock verification: 780 processed

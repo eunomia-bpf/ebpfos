@@ -12,9 +12,9 @@ def command(out,args,name):
 def main():
  resource.setrlimit(resource.RLIMIT_CORE,(0,0))
  p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--source',type=Path);p.add_argument('--prepare-only',action='store_true');a=p.parse_args();out=a.out.resolve();out.mkdir(exist_ok=True);w=out/'work';w.mkdir(exist_ok=True)
- frozen=w/'sources';source=frozen/HERE.name;source.mkdir(parents=True)
+ frozen=w/'sources';source=frozen / HERE.relative_to(ROOT);source.mkdir(parents=True)
  for name in ('run.py','shape.cpp','control.cpp','reader.bpf.c','fixture.h','selective-cut.h','local-values.h','transport.py'):shutil.copyfile(HERE/name,source/name);packed(out/(name+'.gz'),(source/name).read_bytes())
- generic=frozen/'integer-parser-verified-steps';generic.mkdir();shutil.copyfile(HERE.parent/'integer-parser-verified-steps/shape.cpp',generic/'shape.cpp');packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes())
+ generic=frozen / 'experiments/proto/integer-parser-verified-steps';generic.mkdir();shutil.copyfile(HERE.parent/'integer-parser-verified-steps/shape.cpp',generic/'shape.cpp');packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes())
  try:
   history=ROOT/'docs/history/wk-runs/wk-20261013T184705Z-busybox-worklist/functions-01.csv';row=next(r for r in csv.DictReader(history.open()) if r['function']=='do_compute_shiftstate');assert row['cause'].startswith(('loop_bound:','verifier_limit:'))
   packed(out/'selection.json.gz',json.dumps(dict(wk_run=history.parent.name,row=row,previous='keyboard-shift-verified-steps already measures both cuts',question='Cut only the outer selected-key loop, preserving the source-bounded four-word inner search; same per-entry SSA loads in both forms',original_admission_gain=0,new_operations=0)).encode())

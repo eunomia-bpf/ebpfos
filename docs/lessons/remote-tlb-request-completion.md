@@ -1,6 +1,6 @@
 # A remote invalidation request and its queue lock do not establish completion
 
-The [remote TLB prototype](../../experiments/proto/remote-tlb-completion/README.md)
+The [remote TLB prototype](../../experiments/proto/archive/native-abi/remote-tlb-completion/README.md)
 separates a page-table store, asynchronous remote dispatch and acknowledgment
 of the actual `INVLPG`. An access that already follows the new PTE can also
 precede the remote operation; freshness does not identify completion.
@@ -75,7 +75,7 @@ Measure callback entry, actual invalidation and completion publication separatel
 
 Raw: `results/px3-remote-tlb-completion-20261010-01/` and
 `results/px3-remote-tlb-completion-20261010-02/`; both are analyzed by the
-prototype README with its neighboring [16-record CSV](../../experiments/proto/remote-tlb-completion/measurements.csv).
+prototype README with its neighboring [16-record CSV](../../experiments/proto/archive/native-abi/remote-tlb-completion/measurements.csv).
 ## Related lessons
 
 [PTE fences versus invalidation](pte-fence-versus-tlb-invalidation.md), [SMP callbacks in task context](smp-callback-task-context.md), [mapping transitions](nofault-mapping-transitions.md), [fault-store effects](fault-status-store-effects.md).

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-nmi-faulting-read-20261011-03.tar.gz`. R
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/nmi-faulting-read/analysis.md](../../../experiments/proto/nmi-faulting-read/analysis.md):
+From [experiments/proto/archive/native-abi/nmi-faulting-read/analysis.md](../../../experiments/proto/archive/native-abi/nmi-faulting-read/analysis.md):
 
 > Final raw: `results/proto-nmi-faulting-read-20261011-03/`. Native, typed and
 > helper programs boot separately on the same existing Linux #63 image with KVM,

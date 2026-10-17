@@ -44,7 +44,7 @@ and [named-checks.csv](named-checks.csv) retain the actual verdicts and counts.
 
 Execution uses existing NET-enabled test Linux
 `7.1.8-00269-gb809cfaaf37b-dirty #63`, four vCPUs / 4 GiB, the same carrier
-used by the [NMI prototype](../nmi-context-contract/README.md). Its project
+used by the [NMI prototype](../archive/native-abi/nmi-context-contract/README.md). Its project
 KOperation support is present; these objects use ordinary BPF instructions,
 no KOperation and no native source callee. The stock syscall test-run interface
 invokes its BPF JIT. The process is pinned to CPU 0. Canonical stock admission

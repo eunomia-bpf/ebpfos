@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-percpu-migration-20261010-02`. Run date 20
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/percpu-migration/README.md](../../../experiments/proto/percpu-migration/README.md):
+From [experiments/proto/archive/native-abi/percpu-migration/README.md](../../../experiments/proto/archive/native-abi/percpu-migration/README.md):
 
 > Raw: `results/px3-percpu-migration-20261010-02/` (`linux-console.log.gz`,
 > `build.log.gz`, `summary.json`). Image read in place:

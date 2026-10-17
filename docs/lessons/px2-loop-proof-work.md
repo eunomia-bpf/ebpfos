@@ -92,7 +92,7 @@ runtime, source pointer lifetime/authority and legal same-context completion.
 
 ## Caller-only cuts leave the child's cycles, 2026-10-11
 
-The [real caller/callee prototype](../../experiments/proto/pgdat-inlined-steps/analysis.md)
+The [real caller/callee prototype](../../experiments/proto/archive/native-abi/pgdat-inlined-steps/analysis.md)
 extends allocation-loop cuts to saved `pgdat_balanced` and its actual
 `__zone_watermark_ok` closure. Original and caller-only cuts both hit
 8,193 jumps, at 143,376 and 324,061 processed instructions. Cutting the

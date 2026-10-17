@@ -5,7 +5,7 @@ admits independently verified compiled steps under stock limits. Native
 execution of the saved and transformed LLVM bodies agrees across 45,864
 comparisons, including exact read traces, while a record-pointer spill
 exposes a separate admission trap. This follows the [core block-cut control](../core-verifier-loop-cuts/README.md)
-and [caller-order control](../zone-order-call-boundary/README.md); it measures
+and [caller-order control](../archive/native-abi/zone-order-call-boundary/README.md); it measures
 actual resumable compiler output rather than another caller-range premise.
 
 ## Input, transformation and guests

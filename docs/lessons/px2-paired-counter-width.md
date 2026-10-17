@@ -6,8 +6,8 @@ A smaller source counter type can reduce native instruction size without reducin
 
 On 2026-10-10 [2fc4c436](https://github.com/eunomia-bpf/ebpfos/commit/2fc4c436) recorded this control; this lane did not rerun it.
 
-[Prototype and analysis](../../experiments/proto/paired-counter-width/README.md),
-[eight-row CSV](../../experiments/proto/paired-counter-width/results.csv), raw
+[Prototype and analysis](../../experiments/proto/archive/native-abi/paired-counter-width/README.md),
+[eight-row CSV](../../experiments/proto/archive/native-abi/paired-counter-width/results.csv), raw
 `results/proto-paired-counter-width-20261010/`. LLVM 18.1.3/O2/BPF v3,
 unchanged stock Linux 7.1.8 #10 in one-vCPU KVM. No product compiler change
 or WK admission gain.
@@ -49,7 +49,7 @@ Keeping the 64-bit internal counter directly retains the source width. Narrowing
 
 ## Decision and rule location
 
-The [prototype and CSV](../../experiments/proto/paired-counter-width/README.md) retain width, code and proof-work observations. No product pass was adopted; [Design Measurement](../design.md) owns admission and performance claims. The local source range establishes fixture narrowing, not a new API contract.
+The [prototype and CSV](../../experiments/proto/archive/native-abi/paired-counter-width/README.md) retain width, code and proof-work observations. No product pass was adopted; [Design Measurement](../design.md) owns admission and performance claims. The local source range establishes fixture narrowing, not a new API contract.
 
 ## Notice it early
 

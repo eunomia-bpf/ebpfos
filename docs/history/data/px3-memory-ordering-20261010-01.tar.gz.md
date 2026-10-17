@@ -11,13 +11,13 @@ From [docs/lessons/litmus-negative-controls-and-start.md](../../../docs/lessons/
 > confirming the existing fence lesson. Shared locked scratch state would add
 > contention and is not a universal product lowering. Memory-model requirements
 > remain in `docs/design.md` P4/P7.
-> Evidence: `experiments/proto/memory-ordering/README.md`, compressed raw output
+> Evidence: `experiments/proto/archive/native-abi/memory-ordering/README.md`, compressed raw output
 > in `results/px3-memory-ordering-20261010-01/` and `-02/`.
 
 Recorded command/input/tool observations:
 
 - `px3-memory-ordering-20261010-01/bpf/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-memory-ordering-20261010-01/build.log.gz`: 0.	Program arguments: clang-18 -O2 -target bpf -mcpu=v3 -c /workspaces/repository/experiments/proto/memory-ordering/fence-control.c -o /workspaces/repository/results/px3-memory-ordering-20261010-01/build-xo_etth9/fence.o
+- `px3-memory-ordering-20261010-01/build.log.gz`: 0.	Program arguments: clang-18 -O2 -target bpf -mcpu=v3 -c /workspaces/repository/experiments/proto/archive/native-abi/memory-ordering/fence-control.c -o /workspaces/repository/results/px3-memory-ordering-20261010-01/build-xo_etth9/fence.o
 - `px3-memory-ordering-20261010-01/build.log.gz`: Ubuntu clang version 18.1.3 (1ubuntu1)
 
 Observed results (source statements, including failed attempts):

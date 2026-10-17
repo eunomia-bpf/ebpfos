@@ -4,7 +4,7 @@ The preceding [exported-reference control](../exported-object-write/README.md)
 kept one object layout throughout publication. This experiment measures the
 next layout obligation: a scalar export can access state whose layout is not
 represented by its callable arguments. The earlier
-[BTF migration control](../btf-layout-migration/README.md) measured native
+[BTF migration control](../archive/native-abi/btf-layout-migration/README.md) measured native
 field copying and quiescence; it did not measure stock helper attachment to
 a map shared by differently compiled accessors.
 

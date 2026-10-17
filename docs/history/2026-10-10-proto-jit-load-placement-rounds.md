@@ -9,7 +9,7 @@ Commands retain their original repository working-directory context.
 **Question.** Does the cold-path comparison give a consistent cycle cost
 across repeated stock JIT loads of the same BPF object in one guest?
 
-**Setup.** The [previous cold-error control](../../experiments/proto/cold-error-outlining/README.md)
+**Setup.** The [previous cold-error control](../../experiments/proto/archive/native-abi/cold-error-outlining/README.md)
 retained its source bodies: a direct worker returns `x ^ 1`, except when the
 low byte is 255, when two bounded loops fill and fold a volatile 128-byte
 array. The array/loops are either inlined into the worker or placed in a

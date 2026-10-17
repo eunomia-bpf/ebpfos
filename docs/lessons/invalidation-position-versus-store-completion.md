@@ -6,7 +6,7 @@ the opcode and a fresh mapping does not preserve the ordering of later stores.
 ## What happened
 
 On 2026-10-10 PX3's
-[native INVLPG ordering prototype](../../experiments/proto/invlpg-completion-order/README.md)
+[native INVLPG ordering prototype](../../experiments/proto/archive/native-abi/invlpg-completion-order/README.md)
 ran 75,000 trials on four KVM vCPUs. CPU 0 changed an owned virtual alias
 from allocated page A to allocated page B. CPU 1 had warmed A, received the
 shared request, wrote eight separate cache lines through A's retained direct
@@ -20,7 +20,7 @@ invalidation had 14,941 / 118,733; ordinary stores plus INVLPG and MOVNTI
 plus SFENCE plus INVLPG each had zero. Every nonzero word matched its
 generation. Both pages stayed allocated and all cleanup/context checks passed.
 
-[e673d4a1](https://github.com/eunomia-bpf/ebpfos/commit/e673d4a1) publishes the control and extract. It used native Linux 7.1.8 #63 on AMD EPYC 7R12 KVM, four vCPUs and 512 MiB, GCC 13.3.0/GNU ld 2.42. The full run contains 600,000 word observations; no BPF compiler or verifier ran. [Setup and complete mode counts](../../experiments/proto/invlpg-completion-order/README.md).
+[e673d4a1](https://github.com/eunomia-bpf/ebpfos/commit/e673d4a1) publishes the control and extract. It used native Linux 7.1.8 #63 on AMD EPYC 7R12 KVM, four vCPUs and 512 MiB, GCC 13.3.0/GNU ld 2.42. The full run contains 600,000 word observations; no BPF compiler or verifier ran. [Setup and complete mode counts](../../experiments/proto/archive/native-abi/invlpg-completion-order/README.md).
 
 ## Root cause
 
@@ -39,7 +39,7 @@ remains an EPYC/KVM control, not proof for every machine or hypervisor.
 
 ## Options and trade-offs
 
-Moving invalidation earlier can preserve a later mapping probe while losing the tested old-page store ordering, as the reversed control shows. Preserving the source instruction position and memory effects costs faithful lifting/ordering analysis rather than a new runtime check. Adding SFENCE before publication is a measured clean control here but adds a machine operation and does not establish a generic minimal protocol; deleting source fences based on this result is equally unjustified. Ordinary and streaming stores also differ. No isolated instruction cost, stock admission or WK gain was measured. [Sequences and limits](../../experiments/proto/invlpg-completion-order/README.md), [design P4/P8](../design.md).
+Moving invalidation earlier can preserve a later mapping probe while losing the tested old-page store ordering, as the reversed control shows. Preserving the source instruction position and memory effects costs faithful lifting/ordering analysis rather than a new runtime check. Adding SFENCE before publication is a measured clean control here but adds a machine operation and does not establish a generic minimal protocol; deleting source fences based on this result is equally unjustified. Ordinary and streaming stores also differ. No isolated instruction cost, stock admission or WK gain was measured. [Sequences and limits](../../experiments/proto/archive/native-abi/invlpg-completion-order/README.md), [design P4/P8](../design.md).
 
 ## Decision and rule location
 
@@ -53,7 +53,7 @@ This extends [remote completion](remote-tlb-request-completion.md) and
 [streaming-store publication](non-temporal-stores-before-completion.md).
 
 Raw: `results/px3-invlpg-completion-order-20261010-01/`; the linked README and
-adjacent [68-row CSV](../../experiments/proto/invlpg-completion-order/measurements.csv)
+adjacent [68-row CSV](../../experiments/proto/archive/native-abi/invlpg-completion-order/measurements.csv)
 retain every batch, first stale samples, mapping/CPU metadata, successful
 exit and the clock-watchdog timeout. Original compressed archives remain;
 their checksum passes. Native GCC 13.3.0/Linux #63 executed no BPF verifier,
@@ -63,7 +63,7 @@ owns evidence; batch durations include coordination and scheduling.
 
 ## Notice it early
 
-Inspect emitted store kind, invalidation position and completion publication as one source sequence. Keep reader-time snapshots separate from later translation probes and cleanup fences. Test a deliberately reversed order alongside source-order controls, preserving original diagnostics; the reversed case exposed 14,943 stale trials here even though all later probes followed B. [Recorded observations](../../experiments/proto/invlpg-completion-order/README.md).
+Inspect emitted store kind, invalidation position and completion publication as one source sequence. Keep reader-time snapshots separate from later translation probes and cleanup fences. Test a deliberately reversed order alongside source-order controls, preserving original diagnostics; the reversed case exposed 14,943 stale trials here even though all later probes followed B. [Recorded observations](../../experiments/proto/archive/native-abi/invlpg-completion-order/README.md).
 
 ## Related lessons
 

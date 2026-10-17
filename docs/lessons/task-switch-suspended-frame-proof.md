@@ -3,7 +3,7 @@
 Saving a typed frame pointer does not establish that another task can safely
 resume its suspended call. Native stack transfer can preserve local state
 while ordinary BPF frame and scalar-pointer rules still reject its proposed
-representation. The [pilot](../../experiments/proto/task-switch-handover/analysis.md)
+representation. The [pilot](../../experiments/proto/archive/native-abi/task-switch-handover/analysis.md)
 isolates the memory and continuation obligations without claiming a compiled
 scheduler or a new verifier permission.
 
@@ -14,9 +14,9 @@ published the two attempts below. Removing the link-only `-no-pie` from the
 IR command repaired preparation without changing the guest instructions;
 the first attempt supplies no execution verdict.
 
-The [task-handover prototype](../../experiments/proto/task-switch-handover/README.md),
-[analysis](../../experiments/proto/task-switch-handover/analysis.md) and
-[CSV](../../experiments/proto/task-switch-handover/measurements.csv) cite
+The [task-handover prototype](../../experiments/proto/archive/native-abi/task-switch-handover/README.md),
+[analysis](../../experiments/proto/archive/native-abi/task-switch-handover/analysis.md) and
+[CSV](../../experiments/proto/archive/native-abi/task-switch-handover/measurements.csv) cite
 `results/px3-task-switch-handover-20261010-01/` (IR command rejected link-only
 flag) and `results/px3-task-switch-handover-20261010-02/` (two real KVM controls).
 The first is host diagnostics; the second retains 2,048 checked native handovers,
@@ -56,7 +56,7 @@ arbitrary return address would weaken verification. This control neither
 implements nor proposes those paths. The generic approved typed-store rule
 checks stores and adds no continuation permission.
 
-Inference from the [native and stock controls](../../experiments/proto/task-switch-handover/analysis.md):
+Inference from the [native and stock controls](../../experiments/proto/archive/native-abi/task-switch-handover/analysis.md):
 ordinary BPF calls preserve the verifier's existing frame rules but supply
 no cross-task resume edge. Explicit compiled preparation with each machine
 instruction represented separately fits the source-fidelity and KOperation
@@ -82,7 +82,7 @@ frame that remains suspended at the end. Separate native preservation from
 load-only BPF controls, and inspect the exact saved-SP register type rather
 than inferring it from a trusted task pointer. Preserve preparation failures
 before counting guest attempts. These checks follow the
-[recorded matrix](../../experiments/proto/task-switch-handover/measurements.csv);
+[recorded matrix](../../experiments/proto/archive/native-abi/task-switch-handover/measurements.csv);
 they provide neither complete scheduler coverage nor a switching proof.
 
 ## Related lessons

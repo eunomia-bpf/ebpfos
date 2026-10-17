@@ -5,7 +5,7 @@ A remote callback API does not uniquely determine the entry's task-versus-hard-i
 ## What happened
 
 On 2026-10-10 [3a10af08](https://github.com/eunomia-bpf/ebpfos/commit/3a10af08) published the original failed run and corrected control.
-The first real KVM run of the [TLB transition prototype](../../experiments/proto/nofault-tlb-transitions/README.md)
+The first real KVM run of the [TLB transition prototype](../../experiments/proto/archive/native-abi/nofault-tlb-transitions/README.md)
 completed 1,152 native load/store observations and 1,152 compiled reads on
 four CPUs. All memory/status, per-call IRQ/preemption/RCU/page-fault boundary
 checks passed, but its controller reported two failures. It inferred that
@@ -53,7 +53,7 @@ Retaining the erroneous assertion costs no analysis and misclassifies two valid 
 
 Raw: `results/px3-nofault-tlb-transitions-20261010-01/` (original failure) and
 `results/px3-nofault-tlb-transitions-20261010-02/` (corrected pass). The prototype
-README analyzes both and its neighboring [CSV](../../experiments/proto/nofault-tlb-transitions/measurements.csv)
+README analyzes both and its neighboring [CSV](../../experiments/proto/archive/native-abi/nofault-tlb-transitions/measurements.csv)
 retains the CPU-3 cells, all counts and final verdicts. [Design P7](../design.md)
 owns entry context and [AGENTS.md](../../AGENTS.md) owns honest failed-run scope.
 Do not classify entry solely by the registration API's name or target CPU.

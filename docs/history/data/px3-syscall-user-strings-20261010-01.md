@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-syscall-user-strings-20261010-01`. Run dat
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/syscall-user-strings/README.md](../../../experiments/proto/syscall-user-strings/README.md):
+From [experiments/proto/archive/native-abi/syscall-user-strings/README.md](../../../experiments/proto/archive/native-abi/syscall-user-strings/README.md):
 
 > Inputs: sixteen resident NUL positions, a resident unterminated buffer, NULL,
 > PROT_NONE, an unmapped page, every 1–15-byte readable prefix before an unmapped

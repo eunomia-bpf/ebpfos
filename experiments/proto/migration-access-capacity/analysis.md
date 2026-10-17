@@ -59,7 +59,7 @@ Only attempt: `results/proto-migration-access-capacity-20261011-01/`.
 Ubuntu Clang 18.1.3 compiles the same C body at O2 for native x86 and BPF
 `-mcpu=v3`. Native Linux runs it in a separate KVM guest. The C++ controller
 links the canonical static libbpf archive in place. The runner reuses committed
-[transport](../percpu-gs-origin/run.py), archives its exact source and reads
+[transport](../archive/native-abi/percpu-gs-origin/run.py), archives its exact source and reads
 `.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage` in place. Image SHA256:
 `af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39`.
 Linux reports `7.1.8-00269-gb809cfaaf37b-dirty`, #63 PREEMPT_DYNAMIC,

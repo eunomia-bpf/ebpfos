@@ -4,7 +4,7 @@ An entry can supply IRQ or RCU protection without giving its callee ownership of
 
 ## What happened
 
-[8d6e80d3](https://github.com/eunomia-bpf/ebpfos/commit/8d6e80d3), the [inherited IRQ/RCU prototype](../../experiments/proto/inherited-irq-rcu/README.md),
+[8d6e80d3](https://github.com/eunomia-bpf/ebpfos/commit/8d6e80d3), the [inherited IRQ/RCU prototype](../../experiments/proto/archive/native-abi/inherited-irq-rcu/README.md),
 ran the same three stock-admitted programs from task context and a real hard
 timer interrupt in KVM. On 2026-10-10, all 36,864 calls preserved IRQ state,
 explicit RCU nesting and preemption state, with correct results. Task calls

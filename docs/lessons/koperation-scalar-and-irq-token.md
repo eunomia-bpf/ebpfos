@@ -1,6 +1,6 @@
 # Machine instruction results need different verifier contracts
 
-An encoded machine instruction and a typed descriptor do not supply the source context needed to use it safely. Scalar observations, pointer capabilities and saved IRQ-state tokens carry different obligations; a restore operation must also preserve the state established by the original Linux control flow. [October 4 source-contract record](../history/2026-10-10-p-planner-kop-opcodes-rounds.md#status-opcode-candidate-source-proof-labels-2026-10-04), [instruction prototype](../../experiments/proto/koperation-instructions/README.md).
+An encoded machine instruction and a typed descriptor do not supply the source context needed to use it safely. Scalar observations, pointer capabilities and saved IRQ-state tokens carry different obligations; a restore operation must also preserve the state established by the original Linux control flow. [October 4 source-contract record](../history/2026-10-10-p-planner-kop-opcodes-rounds.md#status-opcode-candidate-source-proof-labels-2026-10-04), [instruction prototype](../../experiments/proto/archive/native-abi/koperation-instructions/README.md).
 
 ## What happened
 
@@ -18,7 +18,7 @@ not core cycles or costs of the product JIT. A real section base still needs
 pointer bounds and a CPU lifetime contract. IRQ save/restore needs the stock
 stack token. Source macros can contain several machine instructions.
 
-Evidence: [instruction prototype](../../experiments/proto/koperation-instructions/README.md), compressed `results/px3-koperations-20261010-01/`. The halted-guest transport trap has its own related lesson.
+Evidence: [instruction prototype](../../experiments/proto/archive/native-abi/koperation-instructions/README.md), compressed `results/px3-koperations-20261010-01/`. The halted-guest transport trap has its own related lesson.
 
 On October 4 the [candidate catalog](../history/data/q-candidate-source-proof-20261004.tar.gz.descriptors.csv) corrected six descriptors from `ready` to `source_proof_required`: PUSHF, CLI, POPF, STI, scalar INVLPG and adjacent CR3 reload. The 39 candidates retain fourteen ready classifications and nineteen semantic-proof requirements; none is a verifier verdict. Source requirements include modeled stack use, the same IRQ token, initial IF enabled, preservation of the address scalar, and the adjacent CR3 read-value relation. The saved archive contains tables/header only, with no invocation or execution evidence. [Whole recovery](https://github.com/eunomia-bpf/ebpfos/blob/14f150aa25f5992ed3975dbe59db650e581bbc25/docs/history/data/q-candidate-source-proof-20261004.tar.gz.md).
 

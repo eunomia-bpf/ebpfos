@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-stack-barrier-20261010-05`. Run date 2026-
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/stack-barrier-entry/README.md](../../../experiments/proto/stack-barrier-entry/README.md):
+From [experiments/proto/archive/native-abi/stack-barrier-entry/README.md](../../../experiments/proto/archive/native-abi/stack-barrier-entry/README.md):
 
 > Raw: `results/px3-stack-barrier-20261010-05/`: compressed serial, verifier/kernel
 > archives, LLVM IR, BPF/native/JIT disassembly, exact JIT bytes, IP counts,

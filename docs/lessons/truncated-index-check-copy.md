@@ -4,9 +4,9 @@ A source check can constrain a copy of an index while the emitted address calcul
 
 ## What happened
 
-On 2026-10-10 [a87ae26c](https://github.com/eunomia-bpf/ebpfos/commit/a87ae26c) retained the initial rejection and completed fixture control below. Their [CSV](../../experiments/proto/hard-interrupt-faults/measurements.csv) distinguishes both load outcomes; this lane did not rerun either.
+On 2026-10-10 [a87ae26c](https://github.com/eunomia-bpf/ebpfos/commit/a87ae26c) retained the initial rejection and completed fixture control below. Their [CSV](../../experiments/proto/archive/native-abi/hard-interrupt-faults/measurements.csv) distinguishes both load outcomes; this lane did not rerun either.
 
-The first [hard-interrupt fault fixture](../../experiments/proto/hard-interrupt-faults/README.md)
+The first [hard-interrupt fault fixture](../../experiments/proto/archive/native-abi/hard-interrupt-faults/README.md)
 rejected before test execution. Clang 18.1.3/BPF v3 emitted a 64-bit context
 index load into R7, a 32-bit copy into W2, then a `W2 > 3` rejection branch.
 It spilled that bounded copy and later truncated the original R7 through
@@ -45,7 +45,7 @@ The fixture's two-bit mask is cheap and lossless only for its four-case producer
 
 ## Decision and rule location
 
-The [fixture](../../experiments/proto/hard-interrupt-faults/README.md) owns its four-case selector. The later [scalar-entry idiom](../idioms/scalar-entry-extension.md) owns the generic source-width buffer repair; [scalar_index_arguments.h](../../tools/componentizer/idioms/scalar_index_arguments.h) selects eligible source argument uses and the existing packet pass emits the narrow load. [Design P2/P3/P4](../design.md) owns faithful generic lowering; WK alone measures full-image recovery. This scope does not authorize changing unrelated verifier analyses.
+The [fixture](../../experiments/proto/archive/native-abi/hard-interrupt-faults/README.md) owns its four-case selector. The later [scalar-entry idiom](../idioms/scalar-entry-extension.md) owns the generic source-width buffer repair; [scalar_index_arguments.h](../../tools/componentizer/idioms/scalar_index_arguments.h) selects eligible source argument uses and the existing packet pass emits the narrow load. [Design P2/P3/P4](../design.md) owns faithful generic lowering; WK alone measures full-image recovery. This scope does not authorize changing unrelated verifier analyses.
 
 ## Notice it early
 

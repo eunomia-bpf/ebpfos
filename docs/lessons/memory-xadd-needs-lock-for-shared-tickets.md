@@ -7,7 +7,7 @@ operation; checking final memory alone also misses tickets already consumed.
 ## What happened
 
 On 2026-10-10 [36a9efe5b](https://github.com/eunomia-bpf/ebpfos/commit/36a9efe5b22c3ca90b16d55467edca36b906d8b9)
-published the [XADD ticket prototype](../../experiments/proto/xadd-memory-ticket-races/README.md), which
+published the [XADD ticket prototype](../../experiments/proto/archive/native-abi/xadd-memory-ticket-races/README.md), which
 executes 262,144 native operations in a real four-vCPU KVM AMD guest.
 Each of 32 LOCK trials returns the complete `0..4095` interval exactly once
 and finishes with counter 4,096. All 32 unprefixed trials lose increments
@@ -27,7 +27,7 @@ observed by callers; loss counts and duplicate-return counts are distinct.
 XADD's update and old-value result do not receive memory XCHG's implicit
 locking. These native unprefixed trials expose different update/return
 histories from the LOCK trials. The experiment does not isolate a forced
-mid-instruction schedule. [Actual controls and disassembly](../../experiments/proto/xadd-memory-ticket-races/README.md).
+mid-instruction schedule. [Actual controls and disassembly](../../experiments/proto/archive/native-abi/xadd-memory-ticket-races/README.md).
 
 The [primary XADD reference](https://cdrdv2-public.intel.com/789589/334569-sdm-vol-2d.pdf#page=25)
 requires LOCK for its atomic memory form. This differs from
@@ -54,7 +54,7 @@ Locked worker-batch medians are 42,970/40,340 ns at 32/64 bits versus
 19,670/19,350 unprefixed, for 1,024 operations each. They include ticket stores,
 dispatch, clocks and contention. The faster loop has different concurrency
 results; these clocks supply no instruction-cycle or native/BPF overhead
-claim. [Timing scope and retained outliers](../../experiments/proto/xadd-memory-ticket-races/README.md).
+claim. [Timing scope and retained outliers](../../experiments/proto/archive/native-abi/xadd-memory-ticket-races/README.md).
 
 ## Decision and rule location
 
@@ -65,8 +65,8 @@ lowering, new atomic primitive or verifier exception.
 
 The README analyzes `results/px3-xadd-memory-ticket-races-20261010-01/`
 (the failed host build) and `results/px3-xadd-memory-ticket-races-20261010-02/`
-(the final KVM run). Adjacent [measurements](../../experiments/proto/xadd-memory-ticket-races/measurements.csv)
-and [stream counts](../../experiments/proto/xadd-memory-ticket-races/ticket-streams.csv)
+(the final KVM run). Adjacent [measurements](../../experiments/proto/archive/native-abi/xadd-memory-ticket-races/measurements.csv)
+and [stream counts](../../experiments/proto/archive/native-abi/xadd-memory-ticket-races/ticket-streams.csv)
 retain diagnostics, every trial aggregate and every worker summary.
 Raw remains compressed and retained. All final expected counts, full returns,
 narrow memory upper bits, guards and contexts pass. No BPF admission, compiled
@@ -79,7 +79,7 @@ Check opcode, operand form and prefix independently. Save every old-value
 return and compare its complete multiset and worker sequence with final
 memory; loss and duplicate counts need separate definitions. Include narrow
 upper-register and upper-memory observations and retain failed host builds
-separately from real KVM execution. [Independent audit and CSVs](../../experiments/proto/xadd-memory-ticket-races/README.md).
+separately from real KVM execution. [Independent audit and CSVs](../../experiments/proto/archive/native-abi/xadd-memory-ticket-races/README.md).
 
 ## Related lessons
 

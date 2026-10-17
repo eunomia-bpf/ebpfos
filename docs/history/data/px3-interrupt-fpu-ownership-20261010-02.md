@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-interrupt-fpu-ownership-20261010-02`. Run 
 
 The existing committed document records experiment context and inputs:
 
-Experiment context and CSV data: [experiments/proto/interrupt-fpu-ownership/README.md](../../../experiments/proto/interrupt-fpu-ownership/README.md).
+Experiment context and CSV data: [experiments/proto/archive/native-abi/interrupt-fpu-ownership/README.md](../../../experiments/proto/archive/native-abi/interrupt-fpu-ownership/README.md).
 
 Recorded command/input/tool observations:
 
@@ -22,7 +22,7 @@ Observed results (source statements, including failed attempts):
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
-This is the later native KVM control of FPU ownership across hard timer entry. The [CSV](px3-interrupt-fpu-ownership-20261010-02.001.csv) preserves handler permission/action fields and original/replacement XMM words. Allowed handler use, guarded skips and deliberately unguarded clobbers retain separate expected outcomes. Bypassing the guard while a task owns kernel FPU state overwrites that task’s live words; the negative control does not establish safe use. The [experiment analysis](../../../experiments/proto/interrupt-fpu-ownership/README.md) supplies both runs’ scope. No BPF component or general FPU protocol was tested.
+This is the later native KVM control of FPU ownership across hard timer entry. The [CSV](px3-interrupt-fpu-ownership-20261010-02.001.csv) preserves handler permission/action fields and original/replacement XMM words. Allowed handler use, guarded skips and deliberately unguarded clobbers retain separate expected outcomes. Bypassing the guard while a task owns kernel FPU state overwrites that task’s live words; the negative control does not establish safe use. The [experiment analysis](../../../experiments/proto/archive/native-abi/interrupt-fpu-ownership/README.md) supplies both runs’ scope. No BPF component or general FPU protocol was tested.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 

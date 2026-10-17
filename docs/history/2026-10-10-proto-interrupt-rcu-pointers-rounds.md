@@ -64,5 +64,5 @@ The public bytecode dump normalizes probe-load modes, so it cannot by itself
 identify exception handling.
 
 ```sh
-python3 experiments/proto/interrupt-rcu-pointers/run.py --out results/px3-rcu-pointers-new
+python3 experiments/proto/archive/native-abi/interrupt-rcu-pointers/run.py --out results/px3-rcu-pointers-new
 ```

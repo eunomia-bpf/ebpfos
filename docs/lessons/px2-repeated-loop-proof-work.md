@@ -105,7 +105,7 @@ loads discarded BTF and failed at a scalar read before the loop; the
 
 ## Real scalar rotate boundary after a loop cut, 2026-10-13
 
-The [ChaCha prototype](../../experiments/proto/chacha-round-verification/analysis.md)
+The [ChaCha prototype](../../experiments/proto/archive/native-abi/chacha-round-verification/analysis.md)
 compares one complete source loop with 32 constant i32 rotate sites, four
 outlined scalar helpers, and the unchanged source back-edge cut. Both uncut
 forms reach 1,000,001 processed instructions despite only 588/593 emitted

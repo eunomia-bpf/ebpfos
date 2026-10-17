@@ -7,7 +7,7 @@ Accepting another NMI request does not imply immediate nested execution. Confusi
 On 2026-10-10 [20e81592](https://github.com/eunomia-bpf/ebpfos/commit/20e815921) published this bounded native control. This lesson reads the published evidence, with no new execution.
 
 An accepted NMI request and a delivered NMI are separate events. In the
-[queued-NMI prototype](../../experiments/proto/nmi-queued-ist/README.md),
+[queued-NMI prototype](../../experiments/proto/archive/native-abi/nmi-queued-ist/README.md),
 the host queues a second actual KVM NMI while the first native handler has
 four live stack words on IST1. All 64 pairs complete, delivering 128 NMIs,
 with maximum C++ handler depth one, all scratch words intact and zero
@@ -41,7 +41,7 @@ semantics; [AGENTS.md](../../AGENTS.md) owns the safety and evidence rules.
 No product rule, gate or verifier change follows from this native control.
 
 Evidence: `results/px3-nmi-queued-ist-20261010-01/`, analyzed by the prototype
-README and its neighboring [450-record CSV](../../experiments/proto/nmi-queued-ist/measurements.csv).
+README and its neighboring [450-record CSV](../../experiments/proto/archive/native-abi/nmi-queued-ist/measurements.csv).
 Native Clang 18.1.3, KVM API 12, host Linux `6.8.0-124-generic` #124-Ubuntu;
 2 MiB supervisor RWX fixture mappings and one retained flat-ELF RWX warning.
 No Linux guest entry, BPF admission/JIT, timing or whole-image run is claimed.

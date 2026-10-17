@@ -15,7 +15,7 @@ def main():
  out=a.out.resolve();out.mkdir(exist_ok=True);w=out/'work';w.mkdir(exist_ok=True)
  try:
   previous=ROOT/'results/proto-strcspn-nested-steps-20261011/wk-row.json.gz'
-  row=json.loads(gzip.decompress(previous.read_bytes())) if previous.exists() else next(csv.DictReader((ROOT/'experiments/proto/strcspn-nested-steps/wk.csv').open()))
+  row=json.loads(gzip.decompress(previous.read_bytes())) if previous.exists() else next(csv.DictReader((ROOT/'experiments/proto/archive/native-abi/strcspn-nested-steps/wk.csv').open()))
   packed(out/'wk-row.json.gz',json.dumps(row).encode());key=row['compilation_cache_key']
   with zipfile.ZipFile(ROOT/'results/wk-cache/records'/key[:2]/(key+'.zip')) as archive:record=json.loads(archive.read('record.json'))
   packed(out/'cache-record.json.gz',json.dumps(record).encode());h=record['outputs']['unit']
@@ -38,7 +38,7 @@ def main():
   common=['clang++-18','-O2','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include']
   libs=[CANONICAL/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd']
   for name in ['load','btf']:
-   source=ROOT/'experiments/proto/memcmp-length-proof'/(name+'.cpp');packed(out/(name+'.cpp.gz'),source.read_bytes())
+   source=ROOT/'experiments/proto/archive/native-abi/memcmp-length-proof'/(name+'.cpp');packed(out/(name+'.cpp.gz'),source.read_bytes())
    invoke(out,[*common,source,*libs,'-o',w/('loader' if name=='load' else name)],name+'-build')
   invoke(out,[driver,'--input',w/'unit.bc','--entry','strcspn','--btf',CANONICAL/'vmlinux.btf','--out',w/'driver.bc'],'driver')
   variants=[]

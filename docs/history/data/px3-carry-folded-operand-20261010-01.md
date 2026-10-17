@@ -8,9 +8,9 @@ The [case CSV](px3-carry-folded-operand-20261010-01.cases.csv) shows equal final
 
 Current assessment: a compiler may use folded operands for a value only when it separately preserves all source-observed flags. These bounded native observations establish neither a compiled replacement nor a portable timing improvement. Measurement includes clocks and flag handling. Immediate, memory and register-alias forms and other processors remain outside this run; elapsed intervals are not instruction cycles.
 
-Published related evidence: [README.md](../../../experiments/proto/carry-folded-operand/README.md).
+Published related evidence: [README.md](../../../experiments/proto/archive/native-abi/carry-folded-operand/README.md).
 
-Published related evidence: [measurements.csv](../../../experiments/proto/carry-folded-operand/measurements.csv).
+Published related evidence: [measurements.csv](../../../experiments/proto/archive/native-abi/carry-folded-operand/measurements.csv).
 
 Earlier observation extracts: [px3-carry-folded-operand-20261010-01.001.csv](px3-carry-folded-operand-20261010-01.001.csv), [px3-carry-folded-operand-20261010-01.002.csv](px3-carry-folded-operand-20261010-01.002.csv).
 

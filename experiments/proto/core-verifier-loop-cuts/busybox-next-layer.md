@@ -49,7 +49,7 @@ earlier prepared modules and inlining can rename cloned blocks. The new
 bitmap's own measured [boundary extract](../bitmap-last-verified-steps/boundaries.csv)
 records its actual cut labels.
 
-The separate [timer execution follow-up](../hrtimer-active-jit/README.md)
+The separate [timer execution follow-up](../archive/native-abi/hrtimer-active-jit/README.md)
 closes the coordinator's earlier `hrtimer_active` gap: 80 actual JIT
 comparisons, 3,136 reads, both retry paths and a permanently odd pending
 control. It is not one of these six next-layer entries.

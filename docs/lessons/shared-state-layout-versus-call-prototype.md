@@ -59,7 +59,7 @@ and measures actual stock map reuse and scalar helper attachment.
 
 ## Migrated state with partially published accessors, 2026-10-11
 
-The [layout-user publication control](../../experiments/proto/layout-user-publication/README.md)
+The [layout-user publication control](../../experiments/proto/archive/native-abi/layout-user-publication/README.md)
 first executes an admitted scalar field migration, then publishes its writer,
 reader or both. All 16 writer-only trials per separate native/stock-JIT guest
 return the marker through the old-layout reader even though the final counter
@@ -69,8 +69,8 @@ after the missing writer attaches. All 16 both-accessor controls preserve the
 counter history and both helper returns. Native and JIT match 192 source calls
 / 384 helper calls each, 48 migrations each and 896 combined stage rows. All
 97 loads admit and 96 compiled links attach/close; unexpected errors are zero.
-[Analysis and raw path](../../experiments/proto/layout-user-publication/analysis.md)
-and [summary](../../experiments/proto/layout-user-publication/summary.csv) retain
+[Analysis and raw path](../../experiments/proto/archive/native-abi/layout-user-publication/analysis.md)
+and [summary](../../experiments/proto/archive/native-abi/layout-user-publication/summary.csv) retain
 the measured scope.
 
 Correct field transfer does not repair an accessor still compiled against the

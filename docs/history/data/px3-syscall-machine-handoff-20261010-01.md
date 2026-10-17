@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-syscall-machine-handoff-20261010-01`. Run 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/syscall-machine-handoff/README.md](../../../experiments/proto/syscall-machine-handoff/README.md):
+From [experiments/proto/archive/native-abi/syscall-machine-handoff/README.md](../../../experiments/proto/archive/native-abi/syscall-machine-handoff/README.md):
 
 > Raw: `results/px3-syscall-machine-handoff-20261010-01/` retains compressed
 > native guest ELF/flat binary, KVM host, build/disassembly and execution logs,
@@ -12,7 +12,7 @@ From [experiments/proto/syscall-machine-handoff/README.md](../../../experiments/
 > measurements.csv commits all 197 records (20,625 bytes):
 > 192 checkpoint observations, three component cells, guest verdict and host
 > count. Numeric fields are decimal. Raw remains retained. Reproduce:
-> `python3 experiments/proto/syscall-machine-handoff/run.py --out results/<new-run>`.
+> `python3 experiments/proto/archive/native-abi/syscall-machine-handoff/run.py --out results/<new-run>`.
 
 Recorded command/input/tool observations:
 

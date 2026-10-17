@@ -2,7 +2,7 @@
 
 ## Question and setup
 
-The [preceding shutdown control](../rcu-work-timer-shutdown/README.md)
+The [preceding shutdown control](../archive/native-abi/rcu-work-timer-shutdown/README.md)
 deliberately prevented timer expiry, isolating work-to-timer rearming.
 This follow-up lets the timer really fire while the work sleeps and
 compares two native drains after a second invocation has been queued.

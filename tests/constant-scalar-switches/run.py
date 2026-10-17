@@ -92,7 +92,7 @@ def main():
         ROOT/'tests/constant-scalar-switches/control.cpp', CANONICAL/'libbpf-current-cc0b.a',
         '-lelf', '-lz', '-lzstd', '-o', build/'control'])
     spec = importlib.util.spec_from_file_location('transport', ROOT/
-        'experiments/proto/koperation-instructions/run.py')
+        'experiments/proto/archive/native-abi/koperation-instructions/run.py')
     transport = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(transport)
     for directory in ('native', 'canonical', 'compiled'):

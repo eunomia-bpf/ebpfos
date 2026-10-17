@@ -145,7 +145,7 @@ The [October 5 returned-import archive](../history/data/lk-import-returned-20261
 
 ## Allocation diagnostic linkage, 2026-10-11
 
-The [allocation-order boundary prototype](../../experiments/proto/zone-order-call-boundary/analysis.md)
+The [allocation-order boundary prototype](../../experiments/proto/archive/native-abi/zone-order-call-boundary/analysis.md)
 reencountered this graph-ownership trap when changing only a diagnostic
 root's linkage. Replacing all uses of its permanent `DISubprogram` asserted
 `Expected temporary/replaceable node`; assigning a pointer directly to the
@@ -162,7 +162,7 @@ global/static FUNC linkage, and their first four emitted bodies are equal.
 One canonical stock KVM run makes five loads, admitting two in caller context;
 neither global root admits, and no entry executes. Repairing debug ownership
 is separate from establishing the source contract or admission.
-[Attempts CSV](../../experiments/proto/zone-order-call-boundary/attempts.csv),
+[Attempts CSV](../../experiments/proto/archive/native-abi/zone-order-call-boundary/attempts.csv),
 raw `results/proto-zone-order-call-boundary-20261011/`, including the failed
 `2-shape.log.gz`, `retry/shape-build.log.gz`, `final/2-shape.log.gz` and successful
 `final-corrected/` build/load output.

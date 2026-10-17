@@ -4,9 +4,9 @@ An x86 exception-table entry does not make every numeric address recoverable. A 
 
 ## What happened
 
-On 2026-10-10 [56d13791](https://github.com/eunomia-bpf/ebpfos/commit/56d13791) recorded the failed and corrected controls below. The running image was dirty Linux `7.1.8-00269-gb809cfaaf37b` #63 in four-vCPU KVM; components used Clang 18.1.3/BPF v3. The [committed extract](../../experiments/proto/untrusted-btf-faults/measurements.csv) marks run 01 as incomplete.
+On 2026-10-10 [56d13791](https://github.com/eunomia-bpf/ebpfos/commit/56d13791) recorded the failed and corrected controls below. The running image was dirty Linux `7.1.8-00269-gb809cfaaf37b` #63 in four-vCPU KVM; components used Clang 18.1.3/BPF v3. The [committed extract](../../experiments/proto/archive/native-abi/untrusted-btf-faults/measurements.csv) marks run 01 as incomplete.
 
-The [untrusted BTF fault prototype](../../experiments/proto/untrusted-btf-faults/README.md)
+The [untrusted BTF fault prototype](../../experiments/proto/archive/native-abi/untrusted-btf-faults/README.md)
 first included NULL alongside native kernel guard-page addresses. In real
 KVM, its native `EX_TYPE_UACCESS` MOV oopsed at `native_load+0xf` on address
 zero. The two compiled programs had admitted, but their NULL input was never

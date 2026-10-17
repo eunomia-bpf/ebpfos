@@ -5,7 +5,7 @@ has stopped writing its destination.
 
 ## What happened
 
-On 2026-10-10, the [native EDU IRQ/DMA control](../../experiments/proto/device-irq-dma-quiescence/README.md)
+On 2026-10-10, the [native EDU IRQ/DMA control](../../experiments/proto/archive/native-abi/device-irq-dma-quiescence/README.md)
 ran 48 cases / 96 joined transfers / 48 actual hard IRQs in a four-vCPU KVM
 guest. Each case submitted a 256-byte DMA into a live poisoned destination.
 In all 16 PCI-mask-plus-synchronize cases and all 16 disable-IRQ-plus-synchronize
@@ -53,7 +53,7 @@ kernel path changed. [AGENTS.md](../../AGENTS.md) owns execution evidence.
 
 Raw `results/px3-device-irq-dma-quiescence-20261010-01/` remains compressed.
 The linked README and adjacent
-[100-row CSV](../../experiments/proto/device-irq-dma-quiescence/measurements.csv)
+[100-row CSV](../../experiments/proto/archive/native-abi/device-irq-dma-quiescence/measurements.csv)
 retain every case/interrupt, CPU identity and zero guest exit. The original
 archive passes its full gzip checksum; no extraction recovery or rerun
 occurred. Native Linux #63, GCC 13.3.0, QEMU 8.2.2 / AMD EPYC 7R12; no BPF

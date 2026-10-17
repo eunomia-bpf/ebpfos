@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-syscall-task-registers-20261010-02.tar.gz`
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/syscall-task-registers/README.md](../../../experiments/proto/syscall-task-registers/README.md):
+From [experiments/proto/archive/native-abi/syscall-task-registers/README.md](../../../experiments/proto/archive/native-abi/syscall-task-registers/README.md):
 
 > `results/px3-syscall-task-registers-20261010-02/` is a separate **load-only KVM
 > inspection**: the same five verdicts and two sizes recur; no entry samples are

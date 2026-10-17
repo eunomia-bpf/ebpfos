@@ -2,11 +2,11 @@
 
 Recorded 2026-10-10 from `results/px3-interrupt-direction-flag-20261010-03`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
-This native four-vCPU KVM control compares clear and set interrupted x86 direction flags during actual hard-timer entry. The saved frame and resumed task retain the interrupted direction flag, while the C callback sees it clear and REP MOVSB advances forward. The CSV preserves per-case flags, copy/guard outcomes, actual hard-interrupt context, timeouts and cleanup state. No expected-outcome failures are reported. Submission-to-callback times include the requested timer delay and callback work. The first two runs retain decoder errors and separately recovered archives; the third needs no archive recovery. Source and objtool diagnostics belong to their individual attempts. This supports the saved-frame/current-machine-state distinction for these native entries, with no BPF admission, NMI protocol or general flags-preservation proof. Published [experiment analysis](../../../experiments/proto/interrupt-direction-flag/README.md) and [experiment CSV](../../../experiments/proto/interrupt-direction-flag/measurements.csv).
+This native four-vCPU KVM control compares clear and set interrupted x86 direction flags during actual hard-timer entry. The saved frame and resumed task retain the interrupted direction flag, while the C callback sees it clear and REP MOVSB advances forward. The CSV preserves per-case flags, copy/guard outcomes, actual hard-interrupt context, timeouts and cleanup state. No expected-outcome failures are reported. Submission-to-callback times include the requested timer delay and callback work. The first two runs retain decoder errors and separately recovered archives; the third needs no archive recovery. Source and objtool diagnostics belong to their individual attempts. This supports the saved-frame/current-machine-state distinction for these native entries, with no BPF admission, NMI protocol or general flags-preservation proof. Published [experiment analysis](../../../experiments/proto/archive/native-abi/interrupt-direction-flag/README.md) and [experiment CSV](../../../experiments/proto/archive/native-abi/interrupt-direction-flag/measurements.csv).
 
 The existing committed document records experiment context and inputs:
 
-Experiment context and CSV data: [experiments/proto/interrupt-direction-flag/README.md](../../../experiments/proto/interrupt-direction-flag/README.md).
+Experiment context and CSV data: [experiments/proto/archive/native-abi/interrupt-direction-flag/README.md](../../../experiments/proto/archive/native-abi/interrupt-direction-flag/README.md).
 
 Recorded command/input/tool observations:
 

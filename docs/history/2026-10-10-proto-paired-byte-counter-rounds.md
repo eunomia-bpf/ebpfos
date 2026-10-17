@@ -54,7 +54,7 @@ masked copy, supporting loss of their useful relation. Source bounds alone
 do not keep the generated proof bounded;
 [lesson](../lessons/px2-paired-byte-counter.md). No product change/WK gain.
 
-**Data/raw:** [results.csv](../../experiments/proto/paired-byte-counter/results.csv), eight rows/3,425 bytes: both
+**Data/raw:** [results.csv](../../experiments/proto/archive/native-abi/paired-byte-counter/results.csv), eight rows/3,425 bytes: both
 attempts, proof counts, timings and coverage. Unavailable translated/JIT
 sizes and named checks lost to log saturation are blank.
 [results/proto-paired-byte-counter-20261010/](../../results/proto-paired-byte-counter-20261010):
@@ -67,9 +67,9 @@ Canonical inputs read in place; no whole-image run.
 Reproduce from the repository root with a fresh output path:
 
 ```sh
-python3 experiments/proto/paired-byte-counter/run.py --out results/proto-paired-byte-counter-NEW
-python3 experiments/proto/paired-byte-counter/retry-stats.py --out results/proto-paired-byte-counter-NEW
-python3 experiments/proto/paired-byte-counter/extract.py --out results/proto-paired-byte-counter-NEW --csv experiments/proto/paired-byte-counter/results.csv
+python3 experiments/proto/archive/native-abi/paired-byte-counter/run.py --out results/proto-paired-byte-counter-NEW
+python3 experiments/proto/archive/native-abi/paired-byte-counter/retry-stats.py --out results/proto-paired-byte-counter-NEW
+python3 experiments/proto/archive/native-abi/paired-byte-counter/extract.py --out results/proto-paired-byte-counter-NEW --csv experiments/proto/archive/native-abi/paired-byte-counter/results.csv
 ```
 
 **Next:** Does a byte counter counting upward to the same bound retain

@@ -218,8 +218,8 @@ that changed after its tokens/offsets were recorded; the final edited header
 alone does not reproduce that transient input. Raw host diagnostics and the
 compiler-generated reproducer are retained in
 `results/px3-bootstrap-before-scheduler-20261010-05/`. No KVM ran in that attempt.
-[Analysis](../../experiments/proto/bootstrap-before-scheduler/README.md),
-[host verdict and bootstrap records](../../experiments/proto/bootstrap-before-scheduler/key-data.csv).
+[Analysis](../../experiments/proto/archive/native-abi/bootstrap-before-scheduler/README.md),
+[host verdict and bootstrap records](../../experiments/proto/archive/native-abi/bootstrap-before-scheduler/key-data.csv).
 
 The repair reads those seven observed mutable source files from the selected
 kernel commit into the fixture's own overlay, retaining their include layout
@@ -228,7 +228,7 @@ place. It changes neither the shared kernel checkout nor verifier semantics,
 and copies no canonical IR, BTF or images. This stabilizes the observed inputs;
 it is not a general clean-tree gate, source-identity proof or bootstrap result.
 
-The recurrence is published in [4f71f2ed](https://github.com/eunomia-bpf/ebpfos/commit/4f71f2edb5da292b4c6b06c95ae9898aca1f86d2). The transient-input explanation is an inference supported by the malformed source expansion and concurrent edits; a final header comparison alone does not establish the exact race. Preserving the seven small observed inputs costs preparation effort and avoids that live dependency without changing Linux behavior or stock analysis. Expanding this into a universal clean-checkout gate would not address the observed relative-path and mutable-input bugs more precisely. The [prototype analysis](../../experiments/proto/bootstrap-before-scheduler/README.md) explicitly leaves other native source live and makes no claim that all inputs were frozen.
+The recurrence is published in [4f71f2ed](https://github.com/eunomia-bpf/ebpfos/commit/4f71f2edb5da292b4c6b06c95ae9898aca1f86d2). The transient-input explanation is an inference supported by the malformed source expansion and concurrent edits; a final header comparison alone does not establish the exact race. Preserving the seven small observed inputs costs preparation effort and avoids that live dependency without changing Linux behavior or stock analysis. Expanding this into a universal clean-checkout gate would not address the observed relative-path and mutable-input bugs more precisely. The [prototype analysis](../../experiments/proto/archive/native-abi/bootstrap-before-scheduler/README.md) explicitly leaves other native source live and makes no claim that all inputs were frozen.
 
 ## Frozen reader interface recurrence, 2026-10-10
 
@@ -766,7 +766,7 @@ The [native checked-provider class/CSVs](../../experiments/p-asm-files/native-ch
 
 ## Native metadata headers differed from the execution image, 2026-10-15
 
-The [typed scalar call prototype](../../experiments/proto/link-call-directions/analysis.md) initially loads its verified functions but refuses publication: current headers read three functions and zero function-info records from the historical image. Its BTF places the count at byte1152. The C++ libbpf layout tool reads that existing image in place and emits five metadata offsets used only at publication; it copies neither canonical BTF nor code. Both failed guests and the diagnostic are retained, and no failed target executes. Matching the compiler snapshot does not by itself match native metadata layouts in a different execution image.
+The [typed scalar call prototype](../../experiments/proto/archive/native-abi/link-call-directions/analysis.md) initially loads its verified functions but refuses publication: current headers read three functions and zero function-info records from the historical image. Its BTF places the count at byte1152. The C++ libbpf layout tool reads that existing image in place and emits five metadata offsets used only at publication; it copies neither canonical BTF nor code. Both failed guests and the diagnostic are retained, and no failed target executes. Matching the compiler snapshot does not by itself match native metadata layouts in a different execution image.
 
 The [scheduler matching-image check/CSVs](../../experiments/sc-static-calls/SCHEDULER-MATCHING-IMAGE-20261015.md)
 recurs in P's frozen checked-call pass: its copy still dereferences an empty

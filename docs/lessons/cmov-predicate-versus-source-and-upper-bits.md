@@ -6,7 +6,7 @@ is accessed regardless of the predicate; a successful false 32-bit CMOV in
 
 ## What happened
 
-On 2026-10-10 [cd956d33](https://github.com/eunomia-bpf/ebpfos/commit/cd956d33a0508a3e0cc2f53e49766a32e6abe1d3), the [native CMOV control](../../experiments/proto/cmov-predicate-effects/README.md)
+On 2026-10-10 [cd956d33](https://github.com/eunomia-bpf/ebpfos/commit/cd956d33a0508a3e0cc2f53e49766a32e6abe1d3), the [native CMOV control](../../experiments/proto/archive/native-abi/cmov-predicate-effects/README.md)
 compared literal memory CMOVNZ and an explicit branch around MOV, with two
 widths, two source mappings and both predicates in task and actual hard-timer
 contexts. Its four-vCPU KVM run completed 1,024 cases / 512 hard interrupts,
@@ -26,7 +26,7 @@ fault status, selected value and destination-width effects distinct.
 
 Raw `results/px3-cmov-predicate-effects-20261010-01/` retains the native module,
 disassembly and complete logs, with an intact original archive. Its README
-and adjacent [1,028-row CSV](../../experiments/proto/cmov-predicate-effects/measurements.csv)
+and adjacent [1,028-row CSV](../../experiments/proto/archive/native-abi/cmov-predicate-effects/measurements.csv)
 analyze every case. No compiler lowering, BPF admission or JIT ran.
 
 ## Root cause

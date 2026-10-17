@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-paired-odd-placement-20261010.tar
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/paired-odd-placement/README.md](../../../experiments/proto/paired-odd-placement/README.md):
+From [experiments/proto/archive/native-abi/paired-odd-placement/README.md](../../../experiments/proto/archive/native-abi/paired-odd-placement/README.md):
 
 > **Data/raw:** results.csv: eight verdicts, counts, states,
 > JIT sizes, coverage and IR constants, 1,808 bytes. `head` means before,

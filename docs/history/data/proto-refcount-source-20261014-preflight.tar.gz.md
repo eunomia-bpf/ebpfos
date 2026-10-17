@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-refcount-source-20261014-preflight.tar.g
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/uprobe-attempt-outlining/README.md](../../../experiments/proto/uprobe-attempt-outlining/README.md):
+From [experiments/proto/archive/native-abi/uprobe-attempt-outlining/README.md](../../../experiments/proto/archive/native-abi/uprobe-attempt-outlining/README.md):
 
 > Use the complete selected canonical Linux LLVM body, retained as
 > `results/proto-refcount-source-20261014-preflight/try_get_uprobe.bc.gz`.

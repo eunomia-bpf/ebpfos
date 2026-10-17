@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-call-bound-mask-placement-20261010`. Run
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/call-bound-mask-placement/README.md](../../../experiments/proto/call-bound-mask-placement/README.md):
+From [experiments/proto/archive/native-abi/call-bound-mask-placement/README.md](../../../experiments/proto/archive/native-abi/call-bound-mask-placement/README.md):
 
 > **Evidence:** compressed sources, IR/objects, byte comparisons, builds, KVM/verifier logs and native results (~2.7 MiB). Canonical image/library read in place; no canonical copies or whole-image batch.
 

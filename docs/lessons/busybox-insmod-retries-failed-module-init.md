@@ -5,7 +5,7 @@ initialization function when that function returns an error.
 
 ## What happened
 
-The first [BAR decoding control](../../experiments/proto/device-bar-decoding-dma/README.md)
+The first [BAR decoding control](../../experiments/proto/archive/native-abi/device-bar-decoding-dma/README.md)
 on 2026-10-10 issued one BusyBox `insmod /probe.ko` in its guest init script.
 Its native initializer completed 48 cases / 96 joins, then returned EINVAL
 for 32 assertions based on the wrong all-ones register-read expectation.
@@ -48,7 +48,7 @@ Raw `results/px3-device-bar-decoding-dma-20261010-01/` retains the compressed
 original console and complete kernel archive, original module/disassembly,
 failed C source and runner, host BusyBox version diagnostic and versioned
 loader source. Its original gzip checksum passes. The linked README and
-adjacent [156-row CSV](../../experiments/proto/device-bar-decoding-dma/measurements.csv)
+adjacent [156-row CSV](../../experiments/proto/archive/native-abi/device-bar-decoding-dma/measurements.csv)
 retain the first run's 104 rows, including both failed initializations,
 exit/error and watchdog notice, plus the corrected run's 52 rows. Native
 Linux #63, GCC 13.3.0, QEMU 8.2.2 / AMD EPYC 7R12; no BPF admission claim.

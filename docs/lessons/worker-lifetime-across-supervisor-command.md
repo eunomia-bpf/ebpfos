@@ -32,7 +32,7 @@ A worker that ceases producing actual progress without a completion event needs 
 
 ## Selected verifier guest recovery, 2026-10-11
 
-The [memcmp prototype](../../experiments/proto/memcmp-length-proof/analysis.md)
+The [memcmp prototype](../../experiments/proto/archive/native-abi/memcmp-length-proof/analysis.md)
 recurs with an experiment runner rather than a compiler agent. Two attached
 runners and their QEMU processes disappear without a completion bundle: one
 after guest uname, one during compressed result transfer. Continuation messages

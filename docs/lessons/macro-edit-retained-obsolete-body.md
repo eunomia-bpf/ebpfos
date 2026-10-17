@@ -18,7 +18,7 @@ Editing the entire continued definition makes its boundary reviewable at low eff
 
 ## Decision and rule location
 
-The corrected [negation prototype](../../experiments/proto/negation-complement-carry/README.md) owns the fixture repair; [AGENTS.md](../../AGENTS.md) owns honest execution evidence. The [negation lesson](negation-expansion-complements-carry-flags.md) owns the measured arithmetic/flag requirement. No product rule is derived from the failed host build.
+The corrected [negation prototype](../../experiments/proto/archive/native-abi/negation-complement-carry/README.md) owns the fixture repair; [AGENTS.md](../../AGENTS.md) owns honest execution evidence. The [negation lesson](negation-expansion-complements-carry-flags.md) owns the measured arithmetic/flag requirement. No product rule is derived from the failed host build.
 
 ## Notice it early
 

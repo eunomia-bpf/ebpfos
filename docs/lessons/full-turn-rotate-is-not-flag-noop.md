@@ -9,8 +9,8 @@ carry bit even when its value movement reduces to zero.
 [c808525f](https://github.com/eunomia-bpf/ebpfos/commit/c808525f011650d16b6a3036e474339aee689ef6)
 published these controls on 2026-10-10.
 
-The [prototype analysis](../../experiments/proto/rotate-full-turn-flags/README.md)
-and [adjacent CSV](../../experiments/proto/rotate-full-turn-flags/measurements.csv)
+The [prototype analysis](../../experiments/proto/archive/native-abi/rotate-full-turn-flags/README.md)
+and [adjacent CSV](../../experiments/proto/archive/native-abi/rotate-full-turn-flags/measurements.csv)
 cover one real four-vCPU KVM boot on 2026-10-10: QEMU 8.2.2, AMD EPYC 7R12,
 Linux `b809cfaaf37b-dirty #63`, GCC 13.3.0. CL-count ROL/ROR execute at
 8/16/32/64 bits with ten count slots, three inputs and both initial CF
@@ -44,7 +44,7 @@ The masked count remains nonzero for narrow full turns, although reducing
 it modulo the value width yields zero movement. Returned CF selects a value
 edge bit in those cases. Inference: a value-only no-op fold would lose that
 defined carry effect; no such compiler replacement was executed here.
-[Observed controls](../../experiments/proto/rotate-full-turn-flags/README.md).
+[Observed controls](../../experiments/proto/archive/native-abi/rotate-full-turn-flags/README.md).
 
 ## Options and trade-offs
 
@@ -55,7 +55,7 @@ was measured. Lifting to arithmetic or a permitted instruction operation must
 preserve these defined effects under [Design Compilation/KOperations](../design.md)
 and still meet unchanged stock verification. Requiring one observed multibit
 OF value would invent a semantic constraint absent from these controls.
-[Scope and alternatives](../../experiments/proto/rotate-full-turn-flags/README.md).
+[Scope and alternatives](../../experiments/proto/archive/native-abi/rotate-full-turn-flags/README.md).
 
 ## Decision and rule location
 
@@ -77,7 +77,7 @@ rotated state, while ordinary rotates do not.
 
 Seed CF opposite to the selected edge bit and include full turns alongside
 masked-zero aliases. Compare all register bits and defined flags, retaining
-undefined OF only as an observation. [CSV](../../experiments/proto/rotate-full-turn-flags/measurements.csv).
+undefined OF only as an observation. [CSV](../../experiments/proto/archive/native-abi/rotate-full-turn-flags/measurements.csv).
 
 ## Related lessons
 

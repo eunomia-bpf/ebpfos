@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-syscall-user-memory-20261010-01`. Run date
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/syscall-user-memory/README.md](../../../experiments/proto/syscall-user-memory/README.md):
+From [experiments/proto/archive/native-abi/syscall-user-memory/README.md](../../../experiments/proto/archive/native-abi/syscall-user-memory/README.md):
 
 > Passing compressed console/verifier/compiler/disassembly logs and summary;
 > initial options-initializer warning;
@@ -20,7 +20,7 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `px3-syscall-user-memory-20261010-01/build.log.gz`: /workspaces/repository/experiments/proto/syscall-user-memory/control.cpp:21:2: error: missing field 'object_name' initializer [-Werror,-Wmissing-field-initializers]
+- `px3-syscall-user-memory-20261010-01/build.log.gz`: /workspaces/repository/experiments/proto/archive/native-abi/syscall-user-memory/control.cpp:21:2: error: missing field 'object_name' initializer [-Werror,-Wmissing-field-initializers]
 - `px3-syscall-user-memory-20261010-01/build.log.gz`: 1 error generated.
 - `px3-syscall-user-memory-20261010-01:artifact-counts`: regular_files=2
 - `px3-syscall-user-memory-20261010-01:artifact-counts`: member_bytes=4873

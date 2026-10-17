@@ -6,7 +6,7 @@ build before it tests any BPF entry or context behavior.
 
 ## What happened
 
-The [private-stack entry prototype](../../experiments/proto/private-stack-entry/README.md)
+The [private-stack entry prototype](../../experiments/proto/archive/native-abi/private-stack-entry/README.md)
 on 2026-10-10 initially declared a module's bare hooks with
 `DECLARE_TRACE(px3_private_task, ...)` and called `trace_px3_private_task`.
 GCC Kbuild rejected the call as an implicit declaration, suggesting
@@ -18,7 +18,7 @@ records GCC 13.3.0 Kbuild for Linux
 `7.1.8-00269-gb809cfaaf37b-dirty` #63 and the later four-vCPU KVM run.
 
 The same trap recurred in the 2026-10-10
-[user-store context prototype](../../experiments/proto/user-store-interrupt-context/README.md).
+[user-store context prototype](../../experiments/proto/archive/native-abi/user-store-interrupt-context/README.md).
 `trace_px3_user_store_context` failed native compilation; the configured
 declaration generated `trace_px3_user_store_context_tp`. Run
 `results/px3-user-store-interrupt-context-20261010-01/` retains the compressed

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-syscall-user-stores-20261010-01.tar.gz`. R
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/syscall-user-stores/README.md](../../../experiments/proto/syscall-user-stores/README.md):
+From [experiments/proto/archive/native-abi/syscall-user-stores/README.md](../../../experiments/proto/archive/native-abi/syscall-user-stores/README.md):
 
 > Result: `results/px3-syscall-user-stores-20261010-01/` completes **63 cases**
 > with zero unexpected failures: 21 native nofault entry writes, 21 compiled

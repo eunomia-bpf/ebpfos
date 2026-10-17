@@ -6,7 +6,7 @@ and agreement on early members do not establish agreement on later members.
 
 ## What happened
 
-On 2026-10-10 [375525a9](https://github.com/eunomia-bpf/ebpfos/commit/375525a9)'s [PX3 subprogram/NMI prototype](../../experiments/proto/private-stack-subprogram-nmi/README.md)
+On 2026-10-10 [375525a9](https://github.com/eunomia-bpf/ebpfos/commit/375525a9)'s [PX3 subprogram/NMI prototype](../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/README.md)
 retained two failed KVM runs:
 `results/px3-private-stack-subprogram-nmi-20261010-01/` and
 `results/px3-private-stack-subprogram-nmi-20261010-02/`. Both completed 256
@@ -24,7 +24,7 @@ verifier rejection or evidence that subprograms lacked private storage.
 
 The booted existing image was Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63,
 four-vCPU KVM, with the probe built using GCC 13.3.0/GNU ld 2.42.
-The [run analysis and 64-row extract](../../experiments/proto/private-stack-subprogram-nmi/README.md)
+The [run analysis and 64-row extract](../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/README.md)
 retain tool identities and both failed runs, rather than replacing them
 with the final success.
 
@@ -56,7 +56,7 @@ The final prototype derives the observation offsets from the actual image's
 debug types, read in place, and copies only those fields from referenced
 program objects. The final KVM control then observes two private frames and
 executes correctly. All three runs' saved type listings and neighboring
-[CSV](../../experiments/proto/private-stack-subprogram-nmi/measurements.csv)
+[CSV](../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/measurements.csv)
 retain the exact offset comparison. This changes prototype observation only;
 it supplies no product access authority or stable internal kernel ABI.
 
@@ -70,7 +70,7 @@ Compare the specific fields an observer actually dereferences when a loaded
 fixture reports impossible metadata. Preserve the boot-image and module type
 listings, the stop before entry and the original error. Matching a version
 string, module load or one early member does not establish the rest of the
-layout. [Observed offset comparison](../../experiments/proto/private-stack-subprogram-nmi/measurements.csv).
+layout. [Observed offset comparison](../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/measurements.csv).
 
 ## Related lessons
 

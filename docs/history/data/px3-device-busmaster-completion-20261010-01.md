@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-device-busmaster-completion-20261010-01`. 
 
 The existing committed document records experiment context and inputs:
 
-Experiment context and CSV data: [experiments/proto/device-busmaster-completion/README.md](../../../experiments/proto/device-busmaster-completion/README.md).
+Experiment context and CSV data: [experiments/proto/archive/native-abi/device-busmaster-completion/README.md](../../../experiments/proto/archive/native-abi/device-busmaster-completion/README.md).
 
 Recorded command/input/tool observations:
 

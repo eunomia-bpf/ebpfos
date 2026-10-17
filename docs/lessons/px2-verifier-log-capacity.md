@@ -116,7 +116,7 @@ On 2026-09-21 [cdd75815](https://github.com/eunomia-bpf/ebpfos/commit/cdd7581535
 
 The September 21 [BTF-support addition](https://github.com/eunomia-bpf/ebpfos/commit/1b38c3823ec3c48e81ffb16e0c54cb13b10da4e5) supplies another diagnostic distinction. BPF_BTF_LOAD uses the same mapped buffer as a later logged BPF_PROG_LOAD retry. The new path explicitly clears that buffer before the retry, explaining that a successful type dump can otherwise hide an early function-info refusal. Its source reports BTF-load failure separately and keeps the initial program load silent. This is an inspected new-path precaution, with no retained stale-buffer execution or claim that a previously published guest was misclassified. The [blanket BTF-input restriction](function-btf-versus-blanket-load-restrictions.md) is a separate interface defect; clearing a log does not repair it.
 
-The later [private-stack entry prototype](../../experiments/proto/private-stack-entry/README.md)
+The later [private-stack entry prototype](../../experiments/proto/archive/native-abi/private-stack-entry/README.md)
 reproduced this at much smaller proof work: a 99-instruction entry finished
 1,181 processed instructions but returned `ENOSPC` with a 1-MiB level-2
 buffer. Run `results/px3-private-stack-entry-20261010-02/` retains the saturated
@@ -136,7 +136,7 @@ this budget failure; it does not recover missing earlier named-function
 checks or change WK's attribution requirements. Programs and budgets stayed
 unchanged.
 
-The [paired byte-counter prototype](../../experiments/proto/paired-byte-counter/README.md)
+The [paired byte-counter prototype](../../experiments/proto/archive/native-abi/paired-byte-counter/README.md)
 reproduced this distinction with a different stock budget: four u8 loops
 retained exactly 8,388,607 bytes in 8-MiB level-one buffers and returned
 ENOSPC while reporting an 8,193-jump sequence. Statistics-only re-loads of
@@ -146,7 +146,7 @@ logs. This confirms the 8,192 pending-path limit before the million-instruction
 budget; it does not recover the missing verbose prefixes. Both KVM rounds,
 original return values and first-warning/terminal-error distinction are in
 `results/proto-paired-byte-counter-20261010/` and the
-[eight-row extract](../../experiments/proto/paired-byte-counter/results.csv).
+[eight-row extract](../../experiments/proto/archive/native-abi/paired-byte-counter/results.csv).
 
 On October 5 the [V form-origin report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/v-verifier/ABI-TYPE-PROPAGATION.md) retained early verbose guests that exhausted the 4-MiB log buffer or timed out while printing libbpf tables. Exact objects were retried at log level one with libbpf DEBUG output disabled; WARN/ERROR and verifier output remained. Raw `results/v-form-origin-20261005.tar.gz`. Later guests saved complete output in their guest filesystem and transferred it compressed; six corrupt transport blocks were replayed with printk retained separately. Saturation and transport errors were excluded from terminal rejection counts. Less verbosity reduces memory/time but can lose earlier named-function attribution; retaining compressed full output avoids flooding serial transport at orchestration effort. These are separate from verifier proof budgets and change neither program source nor stock acceptance policy. Check capacity, actual syscall outcome and complete case logs before calling a timeout or ENOSPC a semantic rejection.
 
@@ -232,7 +232,7 @@ Label each load attempt with its own errno, logging mode and true/captured size.
 
 ## Even a 256-MiB trace hid the terminal arithmetic-loop refusal
 
-The [2026-10-11 mixed-width division prototype](../../experiments/proto/division-recurrence-collapse/analysis.md)
+The [2026-10-11 mixed-width division prototype](../../experiments/proto/archive/native-abi/division-recurrence-collapse/analysis.md)
 retains two global controls whose level-2 logs each occupy exactly
 268,435,455 bytes and return ENOSPC. Their retained trace begins in precision
 backtracking, with the earlier named-check start lost. Reloading only these
@@ -243,7 +243,7 @@ total/peak states. Budgets and program bytes are unchanged.
 
 Raw `results/proto-division-recurrence-collapse-20261011/` retains both completed
 stock guests separately from its native guest, all six initial loads and the
-two retries. [Diagnostics CSV](../../experiments/proto/division-recurrence-collapse/diagnostics.csv)
+two retries. [Diagnostics CSV](../../experiments/proto/archive/native-abi/division-recurrence-collapse/diagnostics.csv)
 keeps initial and retry errno, capacity outcome and raw paths; the adjacent
 admission table attributes terminal work counts to the compact retry.
 The summarized static control already admitted in the first round and is

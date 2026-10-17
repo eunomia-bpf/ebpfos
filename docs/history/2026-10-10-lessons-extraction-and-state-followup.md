@@ -37,9 +37,9 @@ are retained; independent scalar admission is not source-equivalence evidence.
 Completed [XGETBV](../lessons/xgetbv-needs-control-state-and-index-specific-semantics.md)
 and [XSETBV](../lessons/xsetbv-masks-have-dependencies-and-read-write-asymmetry.md)
 files now state their design alternatives and early controls. Their
-[read producer](../../experiments/proto/xgetbv-control-state/README.md) records
+[read producer](../../experiments/proto/archive/native-abi/xgetbv-control-state/README.md) records
 256 native calls, distinguishing enabled and in-use state and changed exception
-classes when OS support is disabled. The [write producer](../../experiments/proto/xsetbv-feature-dependencies/README.md)
+classes when OS support is disabled. The [write producer](../../experiments/proto/archive/native-abi/xsetbv-feature-dependencies/README.md)
 records 224 calls, including supported subsets that violate dependencies and
 a readable but unwritable index. Both preserve actual restoration and Linux
 recovery effects. Neither establishes a KOperation proof, compiled BPF

@@ -1,6 +1,6 @@
 # px3-nmi-context-contract-20261010-01: NMI entry control
 
-Raw `results/px3-nmi-context-contract-20261010-01/` is analyzed with the [producer report](../../../experiments/proto/nmi-context-contract/analysis.md). The [measurements](px3-nmi-context-contract-20261010-01.measurements.csv) retain this attempt's outcomes and per-CPU/mode observations. Header preparation was interrupted with no surviving runner, recorded exit or guest output. The cause remains unknown; empty diagnostics do not establish a successful build.
+Raw `results/px3-nmi-context-contract-20261010-01/` is analyzed with the [producer report](../../../experiments/proto/archive/native-abi/nmi-context-contract/analysis.md). The [measurements](px3-nmi-context-contract-20261010-01.measurements.csv) retain this attempt's outcomes and per-CPU/mode observations. Header preparation was interrupted with no surviving runner, recorded exit or guest output. The cause remains unknown; empty diagnostics do not establish a successful build.
 
 The completed attempts use Clang 18.1.3/BPF v3, the existing Linux 7.1.8 #63 image built with GCC 13.3.0, and QEMU 8.2.2 with KVM and four vCPUs. Frozen native module headers match the recorded b809cfaaf37b source rather than today's changing checkout. Canonical inputs and images are read in place. Native/compiled timings include APIC delivery, waiting and bookkeeping; they do not isolate entry/body cost or establish a hard latency bound.
 

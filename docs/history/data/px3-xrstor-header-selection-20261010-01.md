@@ -8,7 +8,7 @@ Malformed XSTATE/XCOMP/reserved-header variants fault even with zero request mas
 
 [Audit groups](px3-xrstor-header-selection-20261010-01.audit-groups.csv) retain instrumented durations and failure classes. Value/flags/context/image checks pass and the guest exits successfully; clocks include attempt, restoration and observations, with no isolated instruction cost. Error codes/fault addresses remain unmeasured.
 
-Current assessment: the [completed producer](../../../experiments/proto/xrstor-header-selection/analysis.md) and [selection lesson](../../lessons/xrstor-selection-keeps-header-and-mxcsr-obligations.md) retain header validity separately from state selection and initialization. This supplies no general interrupt FPU permission, ownership transfer, NMI API, BPF/JIT admission, boot handoff or WK gain.
+Current assessment: the [completed producer](../../../experiments/proto/archive/native-abi/xrstor-header-selection/analysis.md) and [selection lesson](../../lessons/xrstor-selection-keeps-header-and-mxcsr-obligations.md) retain header validity separately from state selection and initialization. This supplies no general interrupt FPU permission, ownership transfer, NMI API, BPF/JIT admission, boot handoff or WK gain.
 
 Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 

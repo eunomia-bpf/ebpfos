@@ -15,7 +15,7 @@ No function-name case, cap, kernel change or annotation is added. U annotations
 WK containing acceptance remains pending. The first width-only candidate
 independently admitted the original global at 19 processed instructions, but
 that acceptance is **withdrawn as source-faithful**. The already-recorded
-[zero counterexample](../proto/division-recurrence-collapse/analysis.md) shows
+[zero counterexample](../proto/archive/native-abi/division-recurrence-collapse/analysis.md) shows
 why the saved lowered `mustprogress` flag cannot erase the actual source loop.
 The initial positive-only native comparison did not test zero and could not
 justify that removal. Its raw successful load and finite records are retained,

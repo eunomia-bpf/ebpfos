@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-sleep-restart-20261010a.tar.gz`. Run date 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/sleeping-call-restart/README.md](../../../experiments/proto/sleeping-call-restart/README.md):
+From [experiments/proto/archive/native-abi/sleeping-call-restart/README.md](../../../experiments/proto/archive/native-abi/sleeping-call-restart/README.md):
 
 > **What it teaches.** A blocking operation can publish effects before its
 > wait. Entry replay alone loses its progress and changes Linux behavior.
@@ -20,7 +20,7 @@ From [experiments/proto/sleeping-call-restart/README.md](../../../experiments/pr
 >
 > ```sh
 > python3 experiments/proto/rcu-function-switch/run.py \
->   --probe experiments/proto/sleeping-call-restart --native \
+>   --probe experiments/proto/archive/native-abi/sleeping-call-restart --native \
 >   --out results/px1-sleep-restart-new
 > ```
 

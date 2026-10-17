@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-nested-pagefault-scopes-20261010-01`. Run 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/nested-pagefault-scopes/README.md](../../../experiments/proto/nested-pagefault-scopes/README.md):
+From [experiments/proto/archive/native-abi/nested-pagefault-scopes/README.md](../../../experiments/proto/archive/native-abi/nested-pagefault-scopes/README.md):
 
 > Raw: `results/px3-nested-pagefault-scopes-20261010-01/` (failed native oracle)
 > and `results/px3-nested-pagefault-scopes-20261010-02/` (corrected oracle).

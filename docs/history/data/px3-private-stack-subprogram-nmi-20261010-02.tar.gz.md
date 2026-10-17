@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-private-stack-subprogram-nmi-20261010-02.t
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/private-stack-subprogram-nmi/README.md](../../../experiments/proto/private-stack-subprogram-nmi/README.md):
+From [experiments/proto/archive/native-abi/private-stack-subprogram-nmi/README.md](../../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/README.md):
 
 > Earlier runs: `results/px3-private-stack-subprogram-nmi-20261010-01/` and
 > `results/px3-private-stack-subprogram-nmi-20261010-02/` each pass 256 native

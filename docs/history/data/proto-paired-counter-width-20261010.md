@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-paired-counter-width-20261010`. Run date
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/paired-counter-width/README.md](../../../experiments/proto/paired-counter-width/README.md):
+From [experiments/proto/archive/native-abi/paired-counter-width/README.md](../../../experiments/proto/archive/native-abi/paired-counter-width/README.md):
 
 > **Data/raw:** results.csv: eight verdicts, counts, states,
 > JIT sizes, coverage, IR widths and constants, 1,956 bytes.

@@ -8,7 +8,7 @@ GS-relative memory owner or a kernel-owned stack for an ordinary call.
 
 On 2026-10-10 [c5aaffcb](https://github.com/eunomia-bpf/ebpfos/commit/c5aaffcb) published this native entry control.
 
-The [machine-handoff prototype](../../experiments/proto/syscall-machine-handoff/README.md)
+The [machine-handoff prototype](../../experiments/proto/archive/native-abi/syscall-machine-handoff/README.md)
 executes 64 actual CPL-3 SYSCALL/SYSRET round trips and an additional terminating
 SYSCALL in a minimal native KVM guest. Each tested entry calls the same native
 C++ component before handoff, after SWAPGS, and after kernel CR3/RSP selection.
@@ -69,7 +69,7 @@ implements Linux's complete protocol.
 Record each entry transition before its first stack use. Use distinct physical backing for the same GS virtual address under two roots, and inspect CALL plus callee-local stores rather than counting explicit assembly stack switches alone. Verify the interrupted/return state separately. Compare per-call counters with final canary samples; this source reports 64 round trips plus a distinct terminating SYSCALL, not only 64 instructions executed.
 
 Raw: `results/px3-syscall-machine-handoff-20261010-01/`, analyzed by the
-prototype README and its neighboring [197-record CSV](../../experiments/proto/syscall-machine-handoff/measurements.csv).
+prototype README and its neighboring [197-record CSV](../../experiments/proto/archive/native-abi/syscall-machine-handoff/measurements.csv).
 ## Related lessons
 
 [NMI GS ownership](nmi-interrupted-gs-owner.md),

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-private-stack-entry-20261010-04`. Run date
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/private-stack-entry/README.md](../../../experiments/proto/private-stack-entry/README.md):
+From [experiments/proto/archive/native-abi/private-stack-entry/README.md](../../../experiments/proto/archive/native-abi/private-stack-entry/README.md):
 
 > Raw: `results/px3-private-stack-entry-20261010-04/` contains compressed serial,
 > verifier/kernel archives, IR, BPF/native/JIT disassembly, exact JIT bytes,

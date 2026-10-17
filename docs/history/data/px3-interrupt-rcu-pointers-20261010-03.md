@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-interrupt-rcu-pointers-20261010-03`. Run d
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/interrupt-rcu-pointers/README.md](../../../experiments/proto/interrupt-rcu-pointers/README.md):
+From [experiments/proto/archive/native-abi/interrupt-rcu-pointers/README.md](../../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/README.md):
 
 > **Identity and raw path.** Guest Linux
 > `7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC`, built October 3

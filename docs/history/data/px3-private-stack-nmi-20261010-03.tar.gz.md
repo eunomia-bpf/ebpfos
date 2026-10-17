@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-private-stack-nmi-20261010-03.tar.gz`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/private-stack-nmi/README.md](../../../experiments/proto/private-stack-nmi/README.md):
+From [experiments/proto/archive/native-abi/private-stack-nmi/README.md](../../../experiments/proto/archive/native-abi/private-stack-nmi/README.md):
 
 > Setup: separate native and compiled Linux KVM guests have four vCPUs; the
 > carrier runs on CPU 0 with task IRQs disabled, preemption disabled and RCU

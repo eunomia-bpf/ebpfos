@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-koperations-20261010-01.tar.gz`. Run date 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/koperation-instructions/README.md](../../../experiments/proto/koperation-instructions/README.md):
+From [experiments/proto/archive/native-abi/koperation-instructions/README.md](../../../experiments/proto/archive/native-abi/koperation-instructions/README.md):
 
 > Raw: `results/px3-koperations-20261010-01/` (`instruction.log.gz`,
 > `linux-console.log.gz`, `build.log.gz`, `cycles.json`, `linux-summary.txt`).

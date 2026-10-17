@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-softirq-entry-deferral-20261010-01`. Run d
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/softirq-entry-deferral/README.md](../../../experiments/proto/softirq-entry-deferral/README.md):
+From [experiments/proto/archive/native-abi/softirq-entry-deferral/README.md](../../../experiments/proto/archive/native-abi/softirq-entry-deferral/README.md):
 
 > Raw: `results/px3-softirq-entry-deferral-20261010-01/`, including compressed
 > console, guest kernel log archive, build/disassembly, module, header source,

@@ -57,7 +57,7 @@ index masking or assumed private inputs would lose source behavior.
 No compiler change, stock load, differential run or admission follows from
 the query or its overlapping priority counts.
 
-The [page-table pilot](../../experiments/proto/page-table-typed-update/analysis.md)
+The [page-table pilot](../../experiments/proto/archive/native-abi/page-table-typed-update/analysis.md)
 uses separate native mapping and landed-rule load guests. Its first
 volatile-struct assignment fails before KVM; the explicit volatile field
 store retry preserves full width. In 1,024 private local updates, 512

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-memory-ordering-20261010-02.tar.gz`. Run d
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/memory-ordering/README.md](../../../experiments/proto/memory-ordering/README.md):
+From [experiments/proto/archive/native-abi/memory-ordering/README.md](../../../experiments/proto/archive/native-abi/memory-ordering/README.md):
 
 > Raw: `results/px3-memory-ordering-20261010-02/` (`summary.json`,
 > `bpf-disassembly.log.gz`, `fence-compiler.log.gz`, `build.log.gz`, separate
@@ -17,7 +17,7 @@ From [experiments/proto/memory-ordering/README.md](../../../experiments/proto/me
 Recorded command/input/tool observations:
 
 - `px3-memory-ordering-20261010-02/bpf/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-memory-ordering-20261010-02/build.log.gz`: 0.	Program arguments: clang-18 -O2 -target bpf -mcpu=v3 -c /workspaces/repository/experiments/proto/memory-ordering/fence-control.c -o /workspaces/repository/results/px3-memory-ordering-20261010-02/build-7725ir4o/fence.o
+- `px3-memory-ordering-20261010-02/build.log.gz`: 0.	Program arguments: clang-18 -O2 -target bpf -mcpu=v3 -c /workspaces/repository/experiments/proto/archive/native-abi/memory-ordering/fence-control.c -o /workspaces/repository/results/px3-memory-ordering-20261010-02/build-7725ir4o/fence.o
 - `px3-memory-ordering-20261010-02/build.log.gz`: Ubuntu clang version 18.1.3 (1ubuntu1)
 
 Observed results (source statements, including failed attempts):

@@ -7,8 +7,8 @@ discard effects that native Linux can observe through recovery paths.
 ## What happened
 
 On 2026-10-10 [ceec01bc1](https://github.com/eunomia-bpf/ebpfos/commit/ceec01bc1)
-published the native control and its [measurement CSV](../../experiments/proto/cache-hint-fault-contract/measurements.csv).
-The [cache-operation prototype](../../experiments/proto/cache-hint-fault-contract/README.md)
+published the native control and its [measurement CSV](../../experiments/proto/archive/native-abi/cache-hint-fault-contract/measurements.csv).
+The [cache-operation prototype](../../experiments/proto/archive/native-abi/cache-hint-fault-contract/README.md)
 executes 320 native calls, including 160 actual hard-timer callbacks, in
 a real KVM AMD guest. PREFETCHT0 and PREFETCHNTA complete all 128 calls
 without faults, including 64 unmapped/noncanonical-address calls. CLFLUSH
@@ -33,7 +33,7 @@ address faults, permissions and cache effects separately from changes to
 data bytes. This supplies no product fix or new verifier permission.
 
 The README analyzes `results/px3-cache-hint-fault-contract-20261010-01/`;
-its adjacent [CSV](../../experiments/proto/cache-hint-fault-contract/measurements.csv)
+its adjacent [CSV](../../experiments/proto/archive/native-abi/cache-hint-fault-contract/measurements.csv)
 retains all calls. There are 64 traced page faults and 48 noncanonical
 recoveries without page-fault traces; #GP is specified by the contract but
 was not separately traced. Full register/flag, page, guard and context checks
@@ -58,11 +58,11 @@ The stock verifier must receive the actual operand contract; a successful
 prefetch is no pointer authority. No BPF form was loaded, and native windows
 include observation/recovery work without a completion fence. These data
 therefore select no fastest lowering and establish no writeback, persistence
-or ordering completion. [Producer scope and timings](../../experiments/proto/cache-hint-fault-contract/README.md).
+or ordering completion. [Producer scope and timings](../../experiments/proto/archive/native-abi/cache-hint-fault-contract/README.md).
 
 ## Decision and rule location
 
-The [prototype](../../experiments/proto/cache-hint-fault-contract/README.md)
+The [prototype](../../experiments/proto/archive/native-abi/cache-hint-fault-contract/README.md)
 keeps separate hint, flush, load and store controls, with task and actual hard
 interrupt observations. No product repair or verifier permission is claimed.
 [Design Compilation, Verification and Safety](../design.md) owns faithful
@@ -75,7 +75,7 @@ Cross readable, writable, absent and noncanonical operands. Retain recovery
 status and fault frames along with full registers, flags and bytes; successful
 hint execution alone misses the distinction. Trace exception vectors directly
 before promoting the observed noncanonical recovery to a measured vector.
-[Retained observations](../../experiments/proto/cache-hint-fault-contract/measurements.csv).
+[Retained observations](../../experiments/proto/archive/native-abi/cache-hint-fault-contract/measurements.csv).
 
 ## Related lessons
 

@@ -4,7 +4,7 @@ A duration below the active boot clock’s resolution can appear as zero despite
 
 ## What happened
 
-On 2026-10-10 [cdb43ece](https://github.com/eunomia-bpf/ebpfos/commit/cdb43ece) recorded five KVM boot-stage admission/execution controls. At the first four stages `ktime_get_ns` measured zero for successful verifier/JIT work and invalid-pointer rejection. Readings were multiples of 4 ms (88/112/372/384 ms), with CONFIG_HZ=250. Console placed the switch to `tsc-early` after the core probe. Late-init readings were 2,982,258 ns and 35,315 ns. Evidence: `results/px3-bootstrap-loader-20261010-02/linux-console.log.gz`, saved config and [the report](../../experiments/proto/bootstrap-loader-stages/README.md). The early durations remain unresolved; admission and returned values are separate observations.
+On 2026-10-10 [cdb43ece](https://github.com/eunomia-bpf/ebpfos/commit/cdb43ece) recorded five KVM boot-stage admission/execution controls. At the first four stages `ktime_get_ns` measured zero for successful verifier/JIT work and invalid-pointer rejection. Readings were multiples of 4 ms (88/112/372/384 ms), with CONFIG_HZ=250. Console placed the switch to `tsc-early` after the core probe. Late-init readings were 2,982,258 ns and 35,315 ns. Evidence: `results/px3-bootstrap-loader-20261010-02/linux-console.log.gz`, saved config and [the report](../../experiments/proto/archive/native-abi/bootstrap-loader-stages/README.md). The early durations remain unresolved; admission and returned values are separate observations.
 
 ## Root cause
 

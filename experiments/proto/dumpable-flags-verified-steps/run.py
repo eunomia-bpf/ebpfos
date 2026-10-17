@@ -11,9 +11,9 @@ def command(out,args,name,allow_failure=False):
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);a=p.parse_args();out=a.out.resolve();out.mkdir();w=out/'work';w.mkdir();resource.setrlimit(resource.RLIMIT_CORE,(0,0))
- frozen=w/'sources';source=frozen/HERE.name;source.mkdir(parents=True)
+ frozen=w/'sources';source=frozen / HERE.relative_to(ROOT);source.mkdir(parents=True)
  for name in ('run.py','shape.cpp','control.cpp','reader.bpf.c','fixture.h'):shutil.copyfile(HERE/name,source/name);packed(out/(name+'.gz'),(source/name).read_bytes())
- generic=frozen/'integer-parser-verified-steps';generic.mkdir();shutil.copyfile(HERE.parent/'integer-parser-verified-steps/shape.cpp',generic/'shape.cpp');packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes())
+ generic=frozen / 'experiments/proto/integer-parser-verified-steps';generic.mkdir();shutil.copyfile(HERE.parent/'integer-parser-verified-steps/shape.cpp',generic/'shape.cpp');packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes())
  try:
   command(out,['llvm-extract-18','--recursive','--func=set_dumpable',CANONICAL/'linked-ir.bc','-o',w/'source.bc'],'source-extraction');packed(out/'source.bc.gz',(w/'source.bc').read_bytes())
   compiler=ROOT/'results/wk-20261012T163930Z/compiler/assembly.so.gz';data=gzip.decompress(compiler.read_bytes());(w/'assembly.so').write_bytes(data);packed(out/'assembly.so.gz',data)
@@ -34,7 +34,7 @@ def main():
   command(out,['llc-18','-mtriple=x86_64-linux-gnu','-filetype=obj',w/'native.bc','-o',w/'native.o'],'native-codegen');packed(out/'native.o.gz',(w/'native.o').read_bytes())
   command(out,['clang++-18','-O2','-std=c++17','-Wall','-Wextra','-Werror','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',source/'control.cpp',w/'native.o',CANONICAL/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',w/'control'],'control-build');packed(out/'control.gz',(w/'control').read_bytes())
   command(out,['clang++-18','--version'],'compiler');command(out,['qemu-system-x86_64','--version'],'qemu')
-  path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+  path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
   image=ROOT/'.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage';packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),source=str(CANONICAL/'linked-ir.bc'),function='set_dumpable',flags_offset=offset,scope='cut refuses aggregate; original native stable controls; uncut BPF load only; no compiled source execution')).encode())
   transport.guest(out,w,image,{'control':w/'control'},f'/control native {offset} > /output/cases.csv 2> /output/control.log\necho $? > /output/control.rc','native')
   assert gzip.decompress((out/'native/control.rc.gz').read_bytes()).strip()==b'0';print('Original native KVM flags checks complete',flush=True)

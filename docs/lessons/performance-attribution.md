@@ -141,7 +141,7 @@ different interval, and neither measures source execution or an isolated pass.
 
 [5eb00ad5](https://github.com/eunomia-bpf/ebpfos/commit/5eb00ad5), 2026-07-27, records that `tsc=reliable` did not select TSC over kvm-clock; the failed clocksource preflight supplied no measurements. The [execution study](../history/before-end-state/execution-model.md) explicitly studies call shape rather than latency. October [runtime history](../history/runtime-before-end-state/README.md) retains overlapping timing ranges without claiming speedups. [Native cohort rounds](../history/runtime-before-end-state/NATIVE-COHORT.md) report scheduling/window differences rather than causal execution gains. Current [PX2 tail-call lesson](px2-native-tailcall-comparison.md) records different native/BPF call optimization.
 
-The 2026-10-10 [cold-error outlining control](../../experiments/proto/cold-error-outlining/README.md)
+The 2026-10-10 [cold-error outlining control](../../experiments/proto/archive/native-abi/cold-error-outlining/README.md)
 retained a paired all-error penalty of 4.396 cycles per input in its initial
 512-input KVM guest and 27.845 cycles in a 4,096-input guest. Both matched
 all outputs; hot/rare timing spreads included zero. Batch size, actual JIT
@@ -294,7 +294,7 @@ PX2's [controlled bound-entry measurements](../../experiments/proto/archive/perf
 
 The completed [clock attribution](../../experiments/proto/archive/performance/bound-entry-cost/README.md) adds a separate native oracle and repaired per-call controls: 512 real-entry intervals and256 exact observed-RNG matches. Final TSC medians are180/230 ns native and70/115 ns compiled without/with the RNG observer; native observer transitions and compiled inner clocks are different brackets. On HPET the observer-enabled medians are38.240/38.155 us. Neither a cross-clock ratio nor these unequal instrumentation brackets prices activation.
 
-The [typed scalar direct-call follow-up](../../experiments/proto/link-call-directions/README.md) removes the earlier argument-frame adapter and compares the same loaded JIT target through fixed and switchable direct sites. Median differences below0.005 ns are quantization/noise, while paired p99s retain7.3–8.5 ns outliers. Native implementation contrasts of+0.30/−0.31 ns include code generation and layout. Four loaded import bodies contain an ordinary direct E8 call to the native symbol. These small scalar fixtures add no real Linux entry count or general context/effect proof.
+The [typed scalar direct-call follow-up](../../experiments/proto/archive/native-abi/link-call-directions/README.md) removes the earlier argument-frame adapter and compares the same loaded JIT target through fixed and switchable direct sites. Median differences below0.005 ns are quantization/noise, while paired p99s retain7.3–8.5 ns outliers. Native implementation contrasts of+0.30/−0.31 ns include code generation and layout. Four loaded import bodies contain an ordinary direct E8 call to the native symbol. These small scalar fixtures add no real Linux entry count or general context/effect proof.
 
 The [outer-entry follow-up](../../experiments/proto/archive/performance/outer-entry-cost/README.md)
 observes720 actual source calls in separate original/compiled KVM guests.

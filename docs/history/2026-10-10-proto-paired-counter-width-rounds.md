@@ -49,7 +49,7 @@ without reducing BPF size or measured proof work, even with fused 64-bit
 arithmetic around it. This establishes no speedup, general Linux narrowing
 rule or WK admission gain; [lesson](../lessons/px2-paired-counter-width.md).
 
-**Data/raw:** [results.csv](../../experiments/proto/paired-counter-width/results.csv): eight verdicts, counts, states,
+**Data/raw:** [results.csv](../../experiments/proto/archive/native-abi/paired-counter-width/results.csv): eight verdicts, counts, states,
 JIT sizes, coverage, IR widths and constants, 1,956 bytes.
 `style=u32/u64` identifies counter width; `global_linkage=1` means independent
 verification. [results/proto-paired-counter-width-20261010/](../../results/proto-paired-counter-width-20261010):
@@ -62,8 +62,8 @@ afterward. Canonical image/library read in place; no whole-image run.
 Reproduce from the repository root with a fresh output path:
 
 ```sh
-python3 experiments/proto/paired-counter-width/run.py --out results/proto-paired-counter-width-NEW
-python3 experiments/proto/paired-counter-width/extract.py --out results/proto-paired-counter-width-NEW --csv experiments/proto/paired-counter-width/results.csv
+python3 experiments/proto/archive/native-abi/paired-counter-width/run.py --out results/proto-paired-counter-width-NEW
+python3 experiments/proto/archive/native-abi/paired-counter-width/extract.py --out results/proto-paired-counter-width-NEW --csv experiments/proto/archive/native-abi/paired-counter-width/results.csv
 ```
 
 **Next:** Does an 8-bit countdown introduce extra truncation instructions

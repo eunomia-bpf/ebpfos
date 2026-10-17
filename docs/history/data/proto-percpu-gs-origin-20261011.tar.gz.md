@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-percpu-gs-origin-20261011.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/percpu-gs-origin/README.md](../../../experiments/proto/percpu-gs-origin/README.md):
+From [experiments/proto/archive/native-abi/percpu-gs-origin/README.md](../../../experiments/proto/archive/native-abi/percpu-gs-origin/README.md):
 
 > What it teaches: a GS prefix on LEA cannot implement per-CPU address selection.
 > The type contract must describe the selected object and retain its source CPU

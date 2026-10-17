@@ -6,8 +6,8 @@ A semantics-preserving loop rearrangement can change verifier work in opposite d
 
 On 2026-10-10 [f2747aa7](https://github.com/eunomia-bpf/ebpfos/commit/f2747aa7) recorded this placement comparison.
 
-[Prototype and analysis](../../experiments/proto/paired-odd-placement/README.md),
-[eight-row CSV](../../experiments/proto/paired-odd-placement/results.csv), raw
+[Prototype and analysis](../../experiments/proto/archive/native-abi/paired-odd-placement/README.md),
+[eight-row CSV](../../experiments/proto/archive/native-abi/paired-odd-placement/results.csv), raw
 `results/proto-paired-odd-placement-20261010/`. LLVM 18.1.3/O2/BPF v3,
 unchanged stock Linux 7.1.8 #10 in one-vCPU KVM; no product compiler change
 or WK admission gain.
@@ -45,7 +45,7 @@ Keeping the odd step after the loop preserves the simple paired source form. Mov
 
 ## Decision and rule location
 
-No product placement rule was adopted. The [prototype and CSV](../../experiments/proto/paired-odd-placement/README.md) preserve both directions and linkage forms; [Design Measurement](../design.md) owns honest gain and timing scope. Aggregate verifier statistics do not prove a particular pruning mechanism.
+No product placement rule was adopted. The [prototype and CSV](../../experiments/proto/archive/native-abi/paired-odd-placement/README.md) preserve both directions and linkage forms; [Design Measurement](../design.md) owns honest gain and timing scope. Aggregate verifier statistics do not prove a particular pruning mechanism.
 
 ## Notice it early
 

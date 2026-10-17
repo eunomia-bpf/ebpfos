@@ -4,7 +4,7 @@ Moving an error path into a separate function can shrink the hot function's loca
 
 ## What happened
 
-[4a2077ef](https://github.com/eunomia-bpf/ebpfos/commit/4a2077ef), the [cold-error outlining prototype](../../experiments/proto/cold-error-outlining/README.md),
+[4a2077ef](https://github.com/eunomia-bpf/ebpfos/commit/4a2077ef), the [cold-error outlining prototype](../../experiments/proto/archive/native-abi/cold-error-outlining/README.md),
 loaded and executed two source variants in unchanged stock Linux KVM on
 2026-10-10. Outlining a 128-byte local array and two bounded loops reduced
 the global worker's BPF frame from 128 to zero bytes and its JIT text from

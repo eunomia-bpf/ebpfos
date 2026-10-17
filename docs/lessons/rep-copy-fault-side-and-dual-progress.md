@@ -7,7 +7,7 @@ source/destination progress and the actual failing read or write matter.
 
 On 2026-10-10, [8f294fe0](https://github.com/eunomia-bpf/ebpfos/commit/8f294fe035079a57a1e3a5fd234c6de777c9b279)
 published these native observations and the adjacent CSV.
-The [REP copy prototype](../../experiments/proto/rep-movs-fault-side/README.md)
+The [REP copy prototype](../../experiments/proto/archive/native-abi/rep-movs-fault-side/README.md)
 ran 512 native cases / 256 hard timers in real four-vCPU KVM. Its 192 partial
 cases retained two copied words and RCX=2; RSI and RDI both advanced 16 bytes
 forward or backward, even when only one range reached an unmapped guard.
@@ -19,7 +19,7 @@ All 128 cases with both sides invalid at the next iteration reported a
 source-read fault. The guest measured this choice without requiring it in
 its verdict. The whole run recorded 256 source-read faults (hardware code 0)
 and 128 destination-write faults (code 2), with zero context/memory/register
-errors. The [516-row CSV](../../experiments/proto/rep-movs-fault-side/measurements.csv)
+errors. The [516-row CSV](../../experiments/proto/archive/native-abi/rep-movs-fault-side/measurements.csv)
 and analysis cite `results/px3-rep-movs-fault-side-20261010-01/`, whose original
 complete archive passes its gzip checksum. GCC 13.3.0 and Linux
 `7.1.8-00269-gb809cfaaf37b-dirty #63` supplied this native behavior on an AMD

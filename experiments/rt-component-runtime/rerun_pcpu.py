@@ -26,7 +26,7 @@ def main():
  packed(out/'context.json.gz',json.dumps(dict(prepared_run=str(a.from_run),image=str(a.image),arrivals=a.arrivals,
   image_sha256=hashlib.sha256(a.image.read_bytes()).hexdigest(),object_sha256=hashlib.sha256((work/'layout.o').read_bytes()).hexdigest(),
   scope='Same admitted object and native source objects; current observation/timing bootstrap; acknowledged BusyBox workload and exact ftrace symbol selection.'),indent=2).encode())
- path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes())
+ path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes())
  spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
  for mode in ('native','compiled'):
   files={name:work/name for name in ('control','contract-v1-min.bin','contract-v2-min.bin','workload')}

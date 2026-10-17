@@ -6,7 +6,7 @@ Preserved private-stack words do not establish that required nested work ran. A 
 
 The 2026-10-10 [e6b47f92](https://github.com/eunomia-bpf/ebpfos/commit/e6b47f92) commit records the following control.
 
-The [NMI private-stack prototype](../../experiments/proto/private-stack-nmi/README.md)
+The [NMI private-stack prototype](../../experiments/proto/archive/native-abi/private-stack-nmi/README.md)
 delivers 768 actual APIC NMIs across native, same-program and distinct-program
 controls. Every NMI interrupts a task function with sixteen volatile stack
 words live across the native NMI-request call. Task IRQs are disabled; the
@@ -35,14 +35,14 @@ delivery rather than supplying a proof for every entry context.
 
 Evidence: final `results/px3-private-stack-nmi-20261010-03/`, analyzed by
 the prototype README and its neighboring
-[18-record CSV](../../experiments/proto/private-stack-nmi/measurements.csv),
+[18-record CSV](../../experiments/proto/archive/native-abi/private-stack-nmi/measurements.csv),
 which also covers the two preceding setup failures. Linux KVM test image
 `7.1.8-00269-gb809cfaaf37b-dirty`, build #63, 2026-10-03 23:25:12 UTC;
 GCC 13.3.0, Clang 18.1.3, QEMU 8.2.2. No image copy or whole-image run.
 
 ## Root cause
 
-The measured raw-tracepoint path checks per-program recursion before executing the compiled body. Actual hardware delivery and the native handler therefore succeed while the same compiled program contributes no inner work. Its zero value errors are consistent with suppressed execution, not a demonstration of safe simultaneous use of one private frame. The [probe, controller and exact JIT analysis](../../experiments/proto/private-stack-nmi/README.md) distinguish handler fires, body calls and misses. The source array is 128 bytes, while compiler spills produce the measured 344-byte frame; source-local size alone does not describe the storage at risk.
+The measured raw-tracepoint path checks per-program recursion before executing the compiled body. Actual hardware delivery and the native handler therefore succeed while the same compiled program contributes no inner work. Its zero value errors are consistent with suppressed execution, not a demonstration of safe simultaneous use of one private frame. The [probe, controller and exact JIT analysis](../../experiments/proto/archive/native-abi/private-stack-nmi/README.md) distinguish handler fires, body calls and misses. The source array is 128 bytes, while compiler spills produce the measured 344-byte frame; source-local size alone does not describe the storage at risk.
 
 ## Options and trade-offs
 
@@ -50,11 +50,11 @@ Keeping the guard preserves stock storage safety but drops all nested compiled w
 
 ## Decision and rule location
 
-The [prototype README](../../experiments/proto/private-stack-nmi/README.md) and CSV retain the observed suppression and separate-instance control. [Design execution/context](../design.md) owns faithful compiled entry; [AGENTS.md](../../AGENTS.md) owns unchanged stock safety and honest evidence. No runtime implementation or product policy is selected. The [implementation's PX3 questions](../implementation.md#px3-prototypes) retain deeper nesting and subprogram storage as open work.
+The [prototype README](../../experiments/proto/archive/native-abi/private-stack-nmi/README.md) and CSV retain the observed suppression and separate-instance control. [Design execution/context](../design.md) owns faithful compiled entry; [AGENTS.md](../../AGENTS.md) owns unchanged stock safety and honest evidence. No runtime implementation or product policy is selected. The [implementation's PX3 questions](../implementation.md#px3-prototypes) retain deeper nesting and subprogram storage as open work.
 
 ## Notice it early
 
-Count requested interrupts, actual handler fires, compiled body executions and recursion misses separately. Keep outer storage live across the interruption and inspect the actual private allocation and JIT frame, including spills. A successful outer value comparison with zero inner body calls is evidence of omission. Record the actual interrupted code: this NMI arrives inside a native request kfunc with BPF locals live, not at a random JIT instruction. The [retained 18-record extract](../../experiments/proto/private-stack-nmi/measurements.csv) preserves the two failed setups as well as final success.
+Count requested interrupts, actual handler fires, compiled body executions and recursion misses separately. Keep outer storage live across the interruption and inspect the actual private allocation and JIT frame, including spills. A successful outer value comparison with zero inner body calls is evidence of omission. Record the actual interrupted code: this NMI arrives inside a native request kfunc with BPF locals live, not at a random JIT instruction. The [retained 18-record extract](../../experiments/proto/archive/native-abi/private-stack-nmi/measurements.csv) preserves the two failed setups as well as final success.
 
 ## Related lessons
 

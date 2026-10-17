@@ -4,7 +4,7 @@ A nofault copy and a hand-written faulting MOV need not have the same failure-va
 
 ## What happened
 
-On 2026-10-10 [dc2df0a4](https://github.com/eunomia-bpf/ebpfos/commit/dc2df0a4), run 01 of the [nested page-fault scope prototype](../../experiments/proto/nested-pagefault-scopes/README.md)
+On 2026-10-10 [dc2df0a4](https://github.com/eunomia-bpf/ebpfos/commit/dc2df0a4), run 01 of the [nested page-fault scope prototype](../../experiments/proto/archive/native-abi/nested-pagefault-scopes/README.md)
 768 native eight-byte `copy_from_kernel_nofault` calls against a guard or a
 crossing address left destination value `1`, despite its initialization to
 `0x1122334455667788`. Twelve native case checks failed; all measured fault
@@ -90,7 +90,7 @@ Requiring the raw MOV initializer rule produces false failures for this source A
 
 ## Decision and rule location
 
-The [native probe](../../experiments/proto/nested-pagefault-scopes/probe.c) owns the corrected control's status/data oracle. [Linux maccess](../../kernel/mm/maccess.c) and [the BPF helper](../../kernel/include/linux/bpf.h) define different source effects. [Design P4/Measurement](../design.md) and [AGENTS.md](../../AGENTS.md) own faithful comparisons and retained failures. No product substitution was added.
+The [native probe](../../experiments/proto/archive/native-abi/nested-pagefault-scopes/probe.c) owns the corrected control's status/data oracle. [Linux maccess](../../kernel/mm/maccess.c) and [the BPF helper](../../kernel/include/linux/bpf.h) define different source effects. [Design P4/Measurement](../design.md) and [AGENTS.md](../../AGENTS.md) own faithful comparisons and retained failures. No product substitution was added.
 
 ## Notice it early
 

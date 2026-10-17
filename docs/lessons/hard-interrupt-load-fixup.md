@@ -4,9 +4,9 @@ Inherited hard-interrupt protection does not establish that a memory address is 
 
 ## What happened
 
-On 2026-10-10 [a87ae26c](https://github.com/eunomia-bpf/ebpfos/commit/a87ae26c) recorded the following control using dirty Linux `7.1.8-00269-gb809cfaaf37b` #63 and Clang 18.1.3/BPF v3. The [committed CSV](../../experiments/proto/hard-interrupt-faults/measurements.csv) retains both the excluded admission failure and final context/value/count observations.
+On 2026-10-10 [a87ae26c](https://github.com/eunomia-bpf/ebpfos/commit/a87ae26c) recorded the following control using dirty Linux `7.1.8-00269-gb809cfaaf37b` #63 and Clang 18.1.3/BPF v3. The [committed CSV](../../experiments/proto/archive/native-abi/hard-interrupt-faults/measurements.csv) retains both the excluded admission failure and final context/value/count observations.
 
-The [hard-interrupt fault prototype](../../experiments/proto/hard-interrupt-faults/README.md)
+The [hard-interrupt fault prototype](../../experiments/proto/archive/native-abi/hard-interrupt-faults/README.md)
 executed two stock raw tracepoint readers from 768 real hard hrtimer
 callbacks in KVM. They delivered all 1,536 compiled interrupt calls,
 including 768 reads of a confirmed unmapped guard or a crossing word.
@@ -32,7 +32,7 @@ The source's recoverable instruction can retain a sentinel and fault flag, while
 
 ## Decision and rule location
 
-[The prototype](../../experiments/proto/hard-interrupt-faults/README.md) records the three contracts and inherited states. [Design P4/P7](../design.md) owns faithful recovery and context obligations, and the [user-copy idiom](../idioms/user-copies.md) owns source exception distinctions. No product instruction, verifier or context rule changed.
+[The prototype](../../experiments/proto/archive/native-abi/hard-interrupt-faults/README.md) records the three contracts and inherited states. [Design P4/P7](../design.md) owns faithful recovery and context obligations, and the [user-copy idiom](../idioms/user-copies.md) owns source exception distinctions. No product instruction, verifier or context rule changed.
 
 ## Notice it early
 

@@ -41,7 +41,7 @@ Adding explicit setup columns preserves the records in one table with empty nona
 
 ## Decision and rule location
 
-The schema repair lives in [the native prototype's extraction](../../experiments/proto/negation-complement-carry/README.md); [AGENTS.md](../../AGENTS.md) owns committed analyses and small key CSVs. The original guest verdict and host writer exception remain separately identified. No second guest is claimed.
+The schema repair lives in [the native prototype's extraction](../../experiments/proto/archive/native-abi/negation-complement-carry/README.md); [AGENTS.md](../../AGENTS.md) owns committed analyses and small key CSVs. The original guest verdict and host writer exception remain separately identified. No second guest is claimed.
 
 ## Notice it early
 

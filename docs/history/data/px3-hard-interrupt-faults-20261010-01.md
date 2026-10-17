@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-hard-interrupt-faults-20261010-01`. Run da
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/hard-interrupt-faults/README.md](../../../experiments/proto/hard-interrupt-faults/README.md):
+From [experiments/proto/archive/native-abi/hard-interrupt-faults/README.md](../../../experiments/proto/archive/native-abi/hard-interrupt-faults/README.md):
 
 > Raw: `results/px3-hard-interrupt-faults-20261010-02/` contains compressed
 > build/disassembly, serial, verifier logs, own objects, admitted machine

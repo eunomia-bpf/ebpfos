@@ -67,5 +67,5 @@ GCC 13.3. This is the existing repository test image, not pristine upstream.
 No canonical IR, BTF or image was copied; scratch files are removed and raw
 logs compressed. No whole-image compiler batch runs.
 
-Reproduce: `python3 experiments/proto/syscall-user-memory/run.py --out
+Reproduce: `python3 experiments/proto/archive/native-abi/syscall-user-memory/run.py --out
 results/px3-syscall-user-memory-<unique-run>`.

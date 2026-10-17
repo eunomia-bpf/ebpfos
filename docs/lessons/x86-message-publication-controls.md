@@ -4,7 +4,7 @@ A clean weak-ordering control cannot distinguish source ordering variants when t
 
 ## What happened
 
-The [message-publication prototype](../../experiments/proto/message-publication/README.md), retained by [3f9943f9](https://github.com/eunomia-bpf/ebpfos/commit/3f9943f9),
+The [message-publication prototype](../../experiments/proto/archive/native-abi/message-publication/README.md), retained by [3f9943f9](https://github.com/eunomia-bpf/ebpfos/commit/3f9943f9),
 observed zero stale payloads in 10,000 trials each of native acquire/release,
 compiled locked ordering, and their compiler-order-only controls, on
 2026-10-10. Readers did see ready in all four cases. Native disassembly

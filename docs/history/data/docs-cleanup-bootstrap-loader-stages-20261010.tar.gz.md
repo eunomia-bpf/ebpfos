@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-bootstrap-loader-stages-20261010.
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/bootstrap-loader-stages/README.md](../../../experiments/proto/bootstrap-loader-stages/README.md):
+From [experiments/proto/archive/native-abi/bootstrap-loader-stages/README.md](../../../experiments/proto/archive/native-abi/bootstrap-loader-stages/README.md):
 
 > Passing logs/config/commands/summary;
 > descriptor fault/first build.

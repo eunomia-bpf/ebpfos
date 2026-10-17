@@ -18,7 +18,7 @@ migration from availability of the completed layout. Admission of the
 atomic and field operations does not establish that protocol. Joining
 ordered calls demonstrates this interval; simultaneous copying, memory
 ordering, failure recovery and repeated application remain unproved.
-This differs from [publishing the wrong set of layout users](../../experiments/proto/layout-user-publication/README.md):
+This differs from [publishing the wrong set of layout users](../../experiments/proto/archive/native-abi/layout-user-publication/README.md):
 here one accessor already selects its fields by the actual tag, whose
 premature ready value supplies the wrong interpretation.
 

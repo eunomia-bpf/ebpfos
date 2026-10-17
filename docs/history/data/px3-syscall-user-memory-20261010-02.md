@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-syscall-user-memory-20261010-02`. Run date
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/syscall-user-memory/README.md](../../../experiments/proto/syscall-user-memory/README.md):
+From [experiments/proto/archive/native-abi/syscall-user-memory/README.md](../../../experiments/proto/archive/native-abi/syscall-user-memory/README.md):
 
 > Passing compressed console/verifier/compiler/disassembly logs and summary;
 > initial options-initializer warning;

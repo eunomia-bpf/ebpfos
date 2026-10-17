@@ -4,12 +4,12 @@ Recorded 2026-10-10 from `results/proto-pte-preserve-jit-20261011-09`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/pte-preserve-jit/README.md](../../../experiments/proto/pte-preserve-jit/README.md):
+From [experiments/proto/archive/native-abi/pte-preserve-jit/README.md](../../../experiments/proto/archive/native-abi/pte-preserve-jit/README.md):
 
 > The extractor for the published nine attempts is:
 >
 > ```sh
-> python3 experiments/proto/pte-preserve-jit/extract.py --raw results/proto-pte-preserve-jit-20261011-09
+> python3 experiments/proto/archive/native-abi/pte-preserve-jit/extract.py --raw results/proto-pte-preserve-jit-20261011-09
 > ```
 
 Recorded command/input/tool observations:

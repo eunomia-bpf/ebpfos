@@ -19,7 +19,7 @@ points. Mitigation return thunks can be external dependencies of JIT code; the
 existing minimal export image was built without mitigations and emitted RET.
 Bootstrap architecture remains in `docs/design.md` P8.
 
-Evidence: `experiments/proto/bootstrap-precompiled/README.md` and compressed
+Evidence: `experiments/proto/archive/native-abi/bootstrap-precompiled/README.md` and compressed
 raw output in `results/px3-bootstrap-20261010-02/`.
 
 ## Root cause

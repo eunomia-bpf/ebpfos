@@ -17,7 +17,7 @@ def main():
  selected=[r for r in rows if ',entry_verified,0,' in r.get('result_csv','')][a.start:None if a.count is None else a.start+a.count]
  if not selected:raise RuntimeError('no entry-admitted members in the requested slice')
  packed(out/'members.json.gz',json.dumps(selected).encode())
- spec=importlib.util.spec_from_file_location('transport',ROOT/'experiments/proto/percpu-gs-origin/run.py');transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+ spec=importlib.util.spec_from_file_location('transport',ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py');transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
  # A fresh guest bounds each slice. This avoids silently truncating a large
  # admitted cohort at the transport's existing 240-second guest deadline.
  if a.guest_members<1:raise RuntimeError('guest member count must be positive')

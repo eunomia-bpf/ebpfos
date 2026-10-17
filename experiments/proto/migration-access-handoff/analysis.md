@@ -62,7 +62,7 @@ The C body is compiled by Ubuntu Clang 18.1.3 at O2, with BPF `-mcpu=v3`;
 the same body is compiled natively and run in a separate Linux KVM guest.
 The C++ controller links the existing canonical static libbpf archive in place.
 The runner reuses the committed
-[transport](../percpu-gs-origin/run.py), archives its exact source and reads the
+[transport](../archive/native-abi/percpu-gs-origin/run.py), archives its exact source and reads the
 existing `.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage` in place.
 Image SHA256 is
 `af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39`.

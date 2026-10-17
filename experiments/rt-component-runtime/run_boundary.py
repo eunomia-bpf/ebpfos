@@ -86,7 +86,7 @@ def main():
             scope=('Compiled admission closure, pre-entry refusal and post-drain abort; no code switch.' if args.admission else
                    'Compiled boundary record production and passive drain during three held task entries; no code switch.')),indent=2).encode())
         command(out,['clang-18','--version'],'compiler-version')
-        path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes())
+        path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes())
         spec=importlib.util.spec_from_file_location('rt_boundary_transport',path)
         transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
         for mode in ('native','compiled'):

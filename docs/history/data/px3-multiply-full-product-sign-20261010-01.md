@@ -12,8 +12,8 @@ Earlier observation extracts: [px3-multiply-full-product-sign-20261010-01.001.cs
 
 Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
 
-Published related evidence: [README.md](../../../experiments/proto/multiply-full-product-sign/README.md).
+Published related evidence: [README.md](../../../experiments/proto/archive/native-abi/multiply-full-product-sign/README.md).
 
-Published related evidence: [measurements.csv](../../../experiments/proto/multiply-full-product-sign/measurements.csv).
+Published related evidence: [measurements.csv](../../../experiments/proto/archive/native-abi/multiply-full-product-sign/measurements.csv).
 
 Published related evidence: [multiply-high-half-and-signed-overflow.md](../../lessons/multiply-high-half-and-signed-overflow.md).

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-hrtimer-active-jit-20261013-02`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/hrtimer-active-jit/analysis.md](../../../experiments/proto/hrtimer-active-jit/analysis.md):
+From [experiments/proto/archive/native-abi/hrtimer-active-jit/analysis.md](../../../experiments/proto/archive/native-abi/hrtimer-active-jit/analysis.md):
 
 > `results/proto-hrtimer-active-jit-20261013-02/` changes only BPF fixture reads
 > to constant accesses selected by the six actual source field addresses.

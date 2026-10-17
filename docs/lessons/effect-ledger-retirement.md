@@ -45,7 +45,7 @@ behavior. The compiled removal protocol must instead satisfy the source's
 actual registration and lifetime contracts under
 [Design Safety](../design.md#safety). The parked, nonfiring timer control
 measures no actively rearming cycle, runtime speedup or verifier gain.
-[Protocol comparison and source contracts](../../experiments/proto/rcu-work-timer-shutdown/analysis.md).
+[Protocol comparison and source contracts](../../experiments/proto/archive/native-abi/rcu-work-timer-shutdown/analysis.md).
 
 The [actual timer-requeue control](../../experiments/proto/timer-queued-work-drain/analysis.md),
 published on 2026-10-10 in [6dbaf7bc](https://github.com/eunomia-bpf/ebpfos/commit/6dbaf7bc7867770f0514a705b6eef8e30ccfcfb0),
@@ -106,7 +106,7 @@ does not mean no invocation existed. The recorded 24-case control retains
 those outcomes and the still-allocated work object's function; no code is
 freed while it is inspected.
 [33e6ed15 publication, 2026-10-10](https://github.com/eunomia-bpf/ebpfos/commit/33e6ed1561776392bc027fa37e66030c24f52fea),
-[analysis and key CSV](../../experiments/proto/rcu-work-timer-shutdown/analysis.md).
+[analysis and key CSV](../../experiments/proto/archive/native-abi/rcu-work-timer-shutdown/analysis.md).
 
 ## Related lessons
 
@@ -152,7 +152,7 @@ measured recurrence of the existing producer/drain obligation in
 
 ## Timer shutdown closes rearming, not independent RCU producers
 
-The [RCU/work/timer control](../../experiments/proto/rcu-work-timer-shutdown/analysis.md)
+The [RCU/work/timer control](../../experiments/proto/archive/native-abi/rcu-work-timer-shutdown/analysis.md)
 passes 24 native KVM cases. One RCU callback queues work that sleeps just
 before rearming a timer. Deleting the timer allows rearming in all eight
 controls and leaves it pending after the work drain. Shutting it down
@@ -175,7 +175,7 @@ all known registrations are inactive, while the allocated work object still
 stores its function. Code stays native and resident; no retirement or eBPF
 admission is claimed. Raw
 `results/px1-rcu-work-timer-shutdown-20261010a/`, the analysis and its
-[31-record CSV](../../experiments/proto/rcu-work-timer-shutdown/measurements.csv)
+[31-record CSV](../../experiments/proto/archive/native-abi/rcu-work-timer-shutdown/measurements.csv)
 retain all contexts, waits, return values and timings, with the clock notice
 unchanged. This recurrence extends the existing producer/drain obligation
 without adding a rule, gate or general shutdown proof.

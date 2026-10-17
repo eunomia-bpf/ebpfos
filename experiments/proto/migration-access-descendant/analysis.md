@@ -87,7 +87,7 @@ and JIT bytes and function lengths agree with queried sizes.
 
 Clang 18.1.3 builds native x86 and BPF `-mcpu=v3` at O2; C++ links the existing
 canonical static libbpf archive in place. The runner reuses and archives
-[transport](../percpu-gs-origin/run.py), reading
+[transport](../archive/native-abi/percpu-gs-origin/run.py), reading
 `.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage` in place, SHA256
 `af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39`.
 Linux reports `7.1.8-00269-gb809cfaaf37b-dirty`, #63 PREEMPT_DYNAMIC,

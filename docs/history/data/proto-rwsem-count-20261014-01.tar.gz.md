@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-rwsem-count-20261014-01.tar.gz`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/rwsem-count-acquisition-steps/README.md](../../../experiments/proto/rwsem-count-acquisition-steps/README.md):
+From [experiments/proto/archive/native-abi/rwsem-count-acquisition-steps/README.md](../../../experiments/proto/archive/native-abi/rwsem-count-acquisition-steps/README.md):
 
 > Analysis, measurements,
 > coverage, native, cases,

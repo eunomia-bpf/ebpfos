@@ -4,7 +4,7 @@ A page-table store and a memory fence do not make cached permissions and physica
 
 ## What happened
 
-On 2026-10-10 [023772d6](https://github.com/eunomia-bpf/ebpfos/commit/023772d6), the [immediate-access prototype](../../experiments/proto/tlb-immediate-access/README.md)
+On 2026-10-10 [023772d6](https://github.com/eunomia-bpf/ebpfos/commit/023772d6), the [immediate-access prototype](../../experiments/proto/archive/native-abi/tlb-immediate-access/README.md)
 ran 6,144 native load/store pairs in real four-vCPU KVM. A single assembly
 block warmed read/write translation to page A, wrote its test-owned PTE to
 A/read-only, absent or B/writable, executed `MFENCE`, optionally executed
@@ -21,7 +21,7 @@ classified destination and IRQ/preemption/RCU/page-fault count checks passed.
 Counts 0/2 were tested; actual context was 4,608 hard interrupt observations
 and 1,536 IRQ-disabled task observations.
 
-The cited README identifies Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63, GCC 13.3/GNU ld 2.42, PREEMPT_DYNAMIC/PREEMPT_RCU, with CR0.WP enabled and a Clang 18.1.3 controller. Raw: `results/px3-tlb-immediate-access-20261010-01/`; the [CSV](../../experiments/proto/tlb-immediate-access/measurements.csv) has 48 aggregate cases, four mapping records and a final verdict. Final samples are distinct from counters covering all repetitions. No BPF KOperation was compiled, admitted or executed.
+The cited README identifies Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63, GCC 13.3/GNU ld 2.42, PREEMPT_DYNAMIC/PREEMPT_RCU, with CR0.WP enabled and a Clang 18.1.3 controller. Raw: `results/px3-tlb-immediate-access-20261010-01/`; the [CSV](../../experiments/proto/archive/native-abi/tlb-immediate-access/measurements.csv) has 48 aggregate cases, four mapping records and a final verdict. Final samples are distinct from counters covering all repetitions. No BPF KOperation was compiled, admitted or executed.
 
 ## Root cause
 

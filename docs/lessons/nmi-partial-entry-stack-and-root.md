@@ -9,7 +9,7 @@ entry state and ordinary compiled locals overwrite user bytes.
 
 On 2026-10-10 [3ce6d537](https://github.com/eunomia-bpf/ebpfos/commit/3ce6d537) published this bounded native entry control. This lesson reviews its evidence; it does not rerun it.
 
-The [partial-entry NMI prototype](../../experiments/proto/nmi-syscall-handoff/README.md)
+The [partial-entry NMI prototype](../../experiments/proto/archive/native-abi/nmi-syscall-handoff/README.md)
 executes 64 native CPL-3 SYSCALL/SYSRET round trips plus a terminating reporting
 SYSCALL. Actual KVM NMIs enter at four CPL-0 boundaries per tested entry:
 before SWAPGS, after SWAPGS, after CR3 selection, and after RSP selection.
@@ -64,7 +64,7 @@ A useful next question is whether queued NMI delivery can reuse an IST stack
 before the previous handler returns.
 
 Raw: `results/px3-nmi-syscall-handoff-20261010-01/`, analyzed by the prototype
-README with its neighboring [522-record CSV](../../experiments/proto/nmi-syscall-handoff/measurements.csv).
+README with its neighboring [522-record CSV](../../experiments/proto/archive/native-abi/nmi-syscall-handoff/measurements.csv).
 ## Options and trade-offs
 
 GS-only normalization is small and leaves the observed root/stack errors. Switching a stack immediately before C++ avoids later locals on the old stack but cannot undo the hardware frame and register saves already written there. Hardware IST selection establishes a configured entry stack earlier; selecting kernel CR3 also supplies the intended GS translation. Both need reachable entry code/tables and exact restoration of the interrupted state, with assembly/compiler effort and machine-operation cost. The combined positive mode tests those two changes together; it does not select every possible ordering or measure latency. Trusting CPL 0 to supply all ownership facts changes Linux entry behavior. The faithful option fits [Design P4/P7/P8](../design.md) and unchanged stock semantics, but this native control admits no compiled handler.

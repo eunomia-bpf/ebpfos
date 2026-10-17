@@ -9,8 +9,8 @@ value would also lose the source's preserved arithmetic flags.
 [494897d3](https://github.com/eunomia-bpf/ebpfos/commit/494897d320db9ff29c5893064af075e6500748b4)
 published these controls on 2026-10-10.
 
-The [prototype analysis](../../experiments/proto/shift-masked-zero/README.md)
-and [adjacent CSV](../../experiments/proto/shift-masked-zero/measurements.csv)
+The [prototype analysis](../../experiments/proto/archive/native-abi/shift-masked-zero/README.md)
+and [adjacent CSV](../../experiments/proto/archive/native-abi/shift-masked-zero/measurements.csv)
 cover one real four-vCPU KVM boot on 2026-10-10: QEMU 8.2.2, AMD EPYC 7R12,
 Linux `b809cfaaf37b-dirty #63`, GCC 13.3.0. Native CL-count SHL/SHR/SAR run
 at 32/64 bits with nine counts, four inputs and four trials in task and
@@ -45,7 +45,7 @@ The effective count governs low-value movement, while the executed operand
 width still determines complete-register writeback. Zero-count flags retain
 their incoming state instead of being recomputed from that low value.
 Inference: folding solely by movement count would erase the measured upper
-write; no compiler wrong-code incident was run here. [Native controls](../../experiments/proto/shift-masked-zero/README.md).
+write; no compiler wrong-code incident was run here. [Native controls](../../experiments/proto/archive/native-abi/shift-masked-zero/README.md).
 
 ## Options and trade-offs
 
@@ -56,7 +56,7 @@ compiler state handling and potentially emitted operations; their performance
 was not measured. Native instruction operations must retain the same defined
 effects if used under [Design KOperations](../design.md); arithmetic lifting
 needs equivalent controls and stock verification, neither supplied by this
-native-only run. [Measured scope](../../experiments/proto/shift-masked-zero/README.md).
+native-only run. [Measured scope](../../experiments/proto/archive/native-abi/shift-masked-zero/README.md).
 
 ## Decision and rule location
 
@@ -79,7 +79,7 @@ forms here does not close that compiler gap.
 
 Seed nonzero upper bits and flags inconsistent with the low value; test raw
 0/32/64 aliases and capture the whole register. Exclude undefined flags from
-required results while retaining their observations. [CSV](../../experiments/proto/shift-masked-zero/measurements.csv).
+required results while retaining their observations. [CSV](../../experiments/proto/archive/native-abi/shift-masked-zero/measurements.csv).
 
 ## Related lessons
 

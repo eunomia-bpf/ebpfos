@@ -13,12 +13,12 @@ The [task record](https://github.com/eunomia-bpf/ebpfos/blob/206f9faf212e1096b3c
 ## Root cause
 
 The current 2026-10-10 [375525a9](https://github.com/eunomia-bpf/ebpfos/commit/375525a9)
-[private-subprogram control](../../experiments/proto/private-stack-subprogram-nmi/README.md)
+[private-subprogram control](../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/README.md)
 observes the same reporting distinction without reviving native placement:
 1,041/1,945 exported caller/callee bytes are concatenated, while actual JIT
 addresses include allocation gaps. A relative call decoded at the export's
 file offset cannot identify the live callee address. The retained metadata
-and [64-row extract](../../experiments/proto/private-stack-subprogram-nmi/measurements.csv)
+and [64-row extract](../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/measurements.csv)
 report actual function addresses and allocation bases separately. Raw:
 `results/px3-private-stack-subprogram-nmi-20261010-03/`. These are observations
 of already stock-loaded programs, not permission to remap their bytes.

@@ -6,7 +6,7 @@ This second native KVM pending-timer control uses kthread_bind before the worker
 
 The existing committed document records experiment context and inputs:
 
-Experiment context and CSV data: [experiments/proto/sti-interrupt-delay/README.md](../../../experiments/proto/sti-interrupt-delay/README.md).
+Experiment context and CSV data: [experiments/proto/archive/native-abi/sti-interrupt-delay/README.md](../../../experiments/proto/archive/native-abi/sti-interrupt-delay/README.md).
 
 Recorded command/input/tool observations:
 
@@ -40,4 +40,4 @@ Table format revision: 2.
 
 CSV extracts: [px3-sti-interrupt-delay-20261010-02.001.csv](px3-sti-interrupt-delay-20261010-02.001.csv).
 
-The published [experiment analysis](../../../experiments/proto/sti-interrupt-delay/README.md) and [experiment CSV](../../../experiments/proto/sti-interrupt-delay/measurements.csv) preserve the measured scope and earlier failures.
+The published [experiment analysis](../../../experiments/proto/archive/native-abi/sti-interrupt-delay/README.md) and [experiment CSV](../../../experiments/proto/archive/native-abi/sti-interrupt-delay/measurements.csv) preserve the measured scope and earlier failures.

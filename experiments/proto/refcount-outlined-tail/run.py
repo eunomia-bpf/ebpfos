@@ -10,9 +10,9 @@ def command(out,args,name,**kwargs):
  if r.returncode:raise RuntimeError(name+': '+r.stderr.decode(errors='replace')[-2500:])
  return r.stdout
 def main():
- resource.setrlimit(resource.RLIMIT_CORE,(0,0));p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--source',type=Path,default=ROOT/'results/proto-refcount-source-20261014-preflight/refcount_inc_not_zero.bc.gz');a=p.parse_args();out=a.out.resolve();out.mkdir();w=out/'work';w.mkdir();frozen=w/'sources';source=frozen/HERE.name;source.mkdir(parents=True)
+ resource.setrlimit(resource.RLIMIT_CORE,(0,0));p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--source',type=Path,default=ROOT/'results/proto-refcount-source-20261014-preflight/refcount_inc_not_zero.bc.gz');a=p.parse_args();out=a.out.resolve();out.mkdir();w=out/'work';w.mkdir();frozen=w/'sources';source=frozen / HERE.relative_to(ROOT);source.mkdir(parents=True)
  for name in ('run.py','shape.cpp','control.cpp','reader.bpf.c','fixture.h'):shutil.copyfile(HERE/name,source/name);packed(out/(name+'.gz'),(source/name).read_bytes())
- generic=frozen/'integer-parser-verified-steps';generic.mkdir();shutil.copyfile(HERE.parent/'integer-parser-verified-steps/shape.cpp',generic/'shape.cpp');packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes())
+ generic=frozen / 'experiments/proto/integer-parser-verified-steps';generic.mkdir();shutil.copyfile(HERE.parent/'integer-parser-verified-steps/shape.cpp',generic/'shape.cpp');packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes())
  try:
   with tarfile.open(ROOT/'results/wk-history/wk-20261013T221458Z.tar.gz') as archive:s=json.loads(gzip.decompress(archive.extractfile('summary.json.gz').read()))
   selected=next(r for r in s['busybox']['blocking_callees'] if r['callee']=='refcount_inc_not_zero');assert selected['cause'].startswith(('loop_bound:','verifier_limit:'))
@@ -37,7 +37,7 @@ def main():
   for leaf in ('native.bc','native.o'):packed(out/(leaf+'.gz'),(w/leaf).read_bytes())
   packed(out/'native-disassembly.log.gz',command(out,['objdump','-dr',w/'native.o'],'native-disassembly'))
   command(out,['clang++-18','-O2','-std=c++17','-Wall','-Wextra','-Werror','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',source/'control.cpp',w/'native.o',CANONICAL/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',w/'control'],'control-build');packed(out/'control.gz',(w/'control').read_bytes())
-  path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+  path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
   image=image_root/'arch/x86/boot/bzImage';packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),function='refcount_inc_not_zero',source=str(a.source),scope='Complete original reference acquisition in separate native and compiled KVM guests; staged interfering count writes; inline versus outlined saturation tail; existing stock BPF atomic; no new operation or whole-image run')).encode())
   transport.guest(out,w,image,{'control':w/'control'},'/control native > /output/cases.csv 2> /output/control.log\necho $? > /output/control.rc','native');assert gzip.decompress((out/'native/control.rc.gz').read_bytes()).strip()==b'0';print('Separate native KVM complete',flush=True)
   (w/'oracle.bin').write_bytes(gzip.decompress((out/'native/oracle.bin.gz').read_bytes()));files={'control':w/'control','oracle.bin':w/'oracle.bin'};files.update({f'{q}.o':w/f'{q}.o' for q in (0,1,2,16)})

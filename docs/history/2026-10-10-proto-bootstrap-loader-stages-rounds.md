@@ -73,7 +73,7 @@ with source differences captured at build start (present for `-01`, none for
 directory `.build/px3-bootstrap-loader-20261010-01/`; no canonical image, IR
 or BTF was copied. This is the repository kernel and a native diagnostic.
 
-Reproduce: `python3 experiments/proto/bootstrap-loader-stages/run.py --out
+Reproduce: `python3 experiments/proto/archive/native-abi/bootstrap-loader-stages/run.py --out
 results/px3-bootstrap-loader-<unique-run>`. A separate negative control uses
 `--fd-before-initcalls`. `--reuse-build` may point to this prototype's own
 previous scratch directory for an incremental rebuild; it does not copy a

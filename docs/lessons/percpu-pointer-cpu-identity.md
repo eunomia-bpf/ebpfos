@@ -15,7 +15,7 @@ Bounds and object lifetime did not preserve “this CPU” semantics.
 This is native evidence, not BPF admission or a new product representation.
 Context and per-CPU rules remain in `docs/design.md` P7 and
 `docs/idioms/per-cpu-pointers.md` (owned by lane U).
-Evidence: `experiments/proto/percpu-migration/README.md`, compressed raw
+Evidence: `experiments/proto/archive/native-abi/percpu-migration/README.md`, compressed raw
 output in `results/px3-percpu-migration-20261010-02/`.
 
 This lessons lane did not rerun its reported KVM experiment.

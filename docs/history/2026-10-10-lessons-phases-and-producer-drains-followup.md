@@ -51,7 +51,7 @@ The virtual-alias control has 384 native pairs/768 saves. One page frame and
 equal bytes still produce different standard-history save effects through
 different virtual addresses. Its paired timing includes preparation and
 restoration, and supplies no isolated opcode cost or eBPF result.
-[Producer assessment and CSV](../../experiments/proto/xsaveopt-virtual-aliases/analysis.md).
+[Producer assessment and CSV](../../experiments/proto/archive/native-abi/xsaveopt-virtual-aliases/analysis.md).
 
 The [clean generic-image report](wk-runs/wk-typed-store-image-094d11884.md)
 now records a completed resumed host build (181.228 seconds), unchanged

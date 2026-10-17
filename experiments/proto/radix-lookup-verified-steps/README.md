@@ -5,7 +5,7 @@ execute its complete restart/descent behavior, preserving its answer and both
 caller outputs under unchanged stock limits?
 
 **Setup.** Reuse the exact small function retained by the earlier
-[height/retry study](../radix-retry-ranking/README.md). The parser's C++ loop
+[height/retry study](../archive/native-abi/radix-retry-ranking/README.md). The parser's C++ loop
 cut carries both loop states; caller output cells follow the spill fields.
 Separate native and stock-JIT KVM guests test 320 private path histories, at
 depths 1/3/6/11 with up to 65 staged root replacements. Both outputs are enabled.

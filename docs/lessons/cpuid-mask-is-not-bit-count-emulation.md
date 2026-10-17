@@ -10,8 +10,8 @@ did not test the old hardware interpretation of these instruction bytes.
 [091c2a96](https://github.com/eunomia-bpf/ebpfos/commit/091c2a96facb58ed24dbcb9df314915421237764)
 published these controls on 2026-10-10.
 
-The [prototype analysis](../../experiments/proto/bit-count-cpuid-mask/README.md)
-and [adjacent CSV](../../experiments/proto/bit-count-cpuid-mask/measurements.csv)
+The [prototype analysis](../../experiments/proto/archive/native-abi/bit-count-cpuid-mask/README.md)
+and [adjacent CSV](../../experiments/proto/archive/native-abi/bit-count-cpuid-mask/measurements.csv)
 cover two sequential real four-vCPU KVM boots on 2026-10-10, using QEMU 8.2.2,
 AMD EPYC 7R12 and the existing Linux `b809cfaaf37b-dirty #63` image. Each boot
 executes 768 native register cases / 384 hard timers: BSF/BSR/TZCNT/LZCNT,
@@ -58,7 +58,7 @@ semantic implementation and would not supply the native Linux oracle or
 stock admission. Portable arithmetic lowering needs its own defined-source
 and backend argument; replacing undefined scan outputs with observed retained
 values could invent verifier bounds. No replacement or speedup was measured.
-[Measured choices and limits](../../experiments/proto/bit-count-cpuid-mask/README.md),
+[Measured choices and limits](../../experiments/proto/archive/native-abi/bit-count-cpuid-mask/README.md),
 [Design Compilation](../design.md).
 
 ## Decision and rule location
@@ -77,7 +77,7 @@ No verifier, JIT, compiler or kernel source change was made by this prototype.
 ## Notice it early
 
 Check CPUID and Linux bits on the executing CPU, retain actual encodings,
-and choose values/flags that distinguish count from scan. The [CSV](../../experiments/proto/bit-count-cpuid-mask/measurements.csv)
+and choose values/flags that distinguish count from scan. The [CSV](../../experiments/proto/archive/native-abi/bit-count-cpuid-mask/measurements.csv)
 keeps 96 ambiguous cases per boot separate from 288 distinguishing ones.
 
 ## Related lessons

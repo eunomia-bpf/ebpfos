@@ -99,7 +99,7 @@ while [ "$i" -le 128 ]; do
 done
 '''
  (work/'workload').write_text(workload);packed(out/'workload.gz',workload.encode())
- spec=importlib.util.spec_from_file_location('transport',ROOT/'experiments/proto/percpu-gs-origin/run.py');transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+ spec=importlib.util.spec_from_file_location('transport',ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py');transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
  files={'control':work/'control','workload':work/'workload',**{f'contract-v{i}.bin':work/f'contract-v{i}.bin' for i in (1,2)}}
  for mode in ('native','compiled'):
   launch='''/bin/busybox mkdir -p /sys/kernel/tracing

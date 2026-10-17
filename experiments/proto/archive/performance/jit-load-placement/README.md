@@ -3,7 +3,7 @@
 **Prototype; zero image-function admission credit.** Canonical KVM Linux 7.1.8
 #10 from `2d3e88d9f`, one vCPU, `-cpu host`, 4 GiB; AMD EPYC 7R12 host.
 Clang/LLVM 18.1.3, BPF v3, `-O2`, one linked object without post-link optimization/
-bytecode changes. [Cold-error fixture](../../../cold-error-outlining/README.md):
+bytecode changes. [Cold-error fixture](../../native-abi/cold-error-outlining/README.md):
 worker returns `x ^ 1`; low byte 255 fills/folds volatile 128-byte array in two
 bounded loops, in worker or global error callee.
 

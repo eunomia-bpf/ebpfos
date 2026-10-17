@@ -55,7 +55,7 @@ now records these trade-offs, zero/full-width maxima and the mutable-storage
 refusal. Selected-address, header-layout and CSV publication recurrences
 already have producer updates in their existing lessons; no duplicate is added.
 
-The [task-handover analysis](../../experiments/proto/task-switch-handover/analysis.md)
+The [task-handover analysis](../../experiments/proto/archive/native-abi/task-switch-handover/analysis.md)
 and the separate data records for [failed preparation](data/px3-task-switch-handover-20261010-01.md)
 and [successful retry](data/px3-task-switch-handover-20261010-02.md) distinguish
 native preservation from load-only BPF controls. The retry checks 2,048 native

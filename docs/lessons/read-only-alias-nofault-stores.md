@@ -4,7 +4,7 @@ Successful reads, allocation and physical-page identity do not establish that a 
 
 ## What happened
 
-On 2026-10-10 [6b7692cd](https://github.com/eunomia-bpf/ebpfos/commit/6b7692cd) published the [store-permissions prototype](../../experiments/proto/nofault-store-permissions/README.md).
+On 2026-10-10 [6b7692cd](https://github.com/eunomia-bpf/ebpfos/commit/6b7692cd) published the [store-permissions prototype](../../experiments/proto/archive/native-abi/nofault-store-permissions/README.md).
 Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63, GCC 13.3/GNU ld 2.42 ran in four-vCPU x86 KVM; the BPF v3 reader/controller used Clang 18.1.3 and the libbpf C API. The prototype
 used two stock `vmap` mappings of one allocated page in real KVM. Present
 4-KiB entries named the same physical page; one allowed writes, the other
@@ -48,7 +48,7 @@ A writable alias initializes and observes the fixture cheaply, but substituting 
 ## Decision and rule location
 
 Raw: `results/px3-nofault-store-permissions-20261010-01/`. The prototype README
-analyzes this successful run and its neighboring [CSV](../../experiments/proto/nofault-store-permissions/measurements.csv)
+analyzes this successful run and its neighboring [CSV](../../experiments/proto/archive/native-abi/nofault-store-permissions/measurements.csv)
 records 768 native/compiled case rows among 784 total records (113,362 bytes), full final destination snapshots, read values,
 mapping permissions and verdicts. Per-call counters verify all 16 repetitions
 behind each final sample. Compressed logs retain native and admitted compiled

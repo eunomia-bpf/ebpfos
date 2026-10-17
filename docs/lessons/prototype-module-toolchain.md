@@ -6,7 +6,7 @@ The recorded failure or scope limit shows why private ioctl numbers must not col
 
 On 2026-10-10 the prototype/archive lane recorded the following evidence. These are its reported observations; this lessons lane did not rerun the experiment.
 
-On 2026-10-10, literal ioctl command 2 collided with Linux FIGETBSZ before reaching the module and returned EFAULT for the scalar request. Private _IO(0xf5, ...) commands reached the test handler. Evidence: `results/px3-syscall-20261010-01/`, `-02/`, `-04/`, corrected KVM `-07/`; [syscall prototype](../../experiments/proto/syscall-component/README.md). The same setup also hit module-toolchain and license-symbol failures, now recorded separately in the related lessons. The earlier combined note remains in Git history.
+On 2026-10-10, literal ioctl command 2 collided with Linux FIGETBSZ before reaching the module and returned EFAULT for the scalar request. Private _IO(0xf5, ...) commands reached the test handler. Evidence: `results/px3-syscall-20261010-01/`, `-02/`, `-04/`, corrected KVM `-07/`; [syscall prototype](../../experiments/proto/archive/native-abi/syscall-component/README.md). The same setup also hit module-toolchain and license-symbol failures, now recorded separately in the related lessons. The earlier combined note remains in Git history.
 
 ## Root cause
 

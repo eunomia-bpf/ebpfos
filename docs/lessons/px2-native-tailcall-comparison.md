@@ -13,7 +13,7 @@ disassembly and timing archives. A call-cost comparison must report that
 compiler difference rather than attribute the entire gap to register or
 instruction quality; the fixture now uses identical XOR work in every target.
 
-The follow-up [native tail-call control](../../experiments/proto/native-sibling-calls/README.md)
+The follow-up [native tail-call control](../../experiments/proto/archive/native-abi/native-sibling-calls/README.md)
 measured both native variants in the same stock KVM guest. Disabling sibling
 calls added a median 3.003 hardware cycles per direct dispatch and
 2.001/1.985/2.058 cycles for indirect dispatch over 2/8/64 targets. There were

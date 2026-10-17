@@ -8,7 +8,7 @@ platform whose source behavior the compiler must preserve.
 
 On 2026-10-10, [ea2e31e8](https://github.com/eunomia-bpf/ebpfos/commit/ea2e31e823cd48df30612af78b06ca36f15f4a0a)
 published the failed oracle expectation, subsequent observations and CSV.
-The [REPE CMPSQ prototype](../../experiments/proto/repe-cmps-fault-flags/README.md)
+The [REPE CMPSQ prototype](../../experiments/proto/archive/native-abi/repe-cmps-fault-flags/README.md)
 seeded arithmetic flags `0x95` or `0x40` before equal comparisons. The initial
 four-vCPU KVM run expected fault flags to restore the seed, following Intel's
 reference. Both module initializations failed that assertion at their first
@@ -23,10 +23,10 @@ faults retaining initial flags, and 64 zero-count unmapped calls retaining
 initial flags without a fault. All frames match continuations; partial RSI/RDI
 advance 16 bytes in the chosen direction and RCX=2. All mapped words stay
 unchanged. All 128 both-invalid comparisons select the destination guard,
-while the earlier [MOVSQ control](../../experiments/proto/rep-movs-fault-side/README.md)
+while the earlier [MOVSQ control](../../experiments/proto/archive/native-abi/rep-movs-fault-side/README.md)
 selected the source. Both comparison operands fault as reads (code 0).
 
-The [750-row CSV](../../experiments/proto/repe-cmps-fault-flags/measurements.csv)
+The [750-row CSV](../../experiments/proto/archive/native-abi/repe-cmps-fault-flags/measurements.csv)
 and analysis cite `results/px3-repe-cmps-fault-flags-20261010-01/` and
 `results/px3-repe-cmps-fault-flags-20261010-02/`. Both original archives pass
 their full gzip checksums. Native GCC 13.3.0, Linux

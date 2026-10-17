@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-interrupt-rcu-pointers-20261010.t
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/interrupt-rcu-pointers/README.md](../../../experiments/proto/interrupt-rcu-pointers/README.md):
+From [experiments/proto/archive/native-abi/interrupt-rcu-pointers/README.md](../../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/README.md):
 
 > **Identity and raw path.** Guest Linux
 > `7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC`, built October 3
@@ -26,7 +26,7 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `references.txt`: docs/lessons/rcu-pointer-qualifier-after-unlock.md:3:Entry protection, local scope ownership and a saved pointer's verifier qualifier are distinct. A pointer can remain readable after a local unlock yet fail an operation requiring a stronger argument contract. Replacing the saved value with a new load can change Linux semantics. [Prototype](../../experiments/proto/interrupt-rcu-pointers/README.md).
+- `references.txt`: docs/lessons/rcu-pointer-qualifier-after-unlock.md:3:Entry protection, local scope ownership and a saved pointer's verifier qualifier are distinct. A pointer can remain readable after a local unlock yet fail an operation requiring a stronger argument contract. Replacing the saved value with a new load can change Linux semantics. [Prototype](../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/README.md).
 - `original-index.md`: | Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
 - `current-index.md`: | Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
 - `original-report.md`: BPF v3 components. The module supplies a raw tracepoint, native result oracle

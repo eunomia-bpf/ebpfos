@@ -7,7 +7,7 @@ that contract follows from the actual source calls.
 ## What happened
 
 On 2026-10-10, [b3793d4e](https://github.com/eunomia-bpf/ebpfos/commit/b3793d4e3100c684b67973c164c2efd0484b070c)
-published the [one-visit pointer prototype](../../experiments/proto/bpf-record-pointer-nonnull/README.md). It
+published the [one-visit pointer prototype](../../experiments/proto/archive/native-abi/bpf-record-pointer-nonnull/README.md). It
 removed the caller loop that exhausted work in the bound-40 predecessor.
 Canonical stock Linux 7.1.8 #10 in one-vCPU KVM reached independent global
 verification and rejected the first record read with `R3 invalid mem access

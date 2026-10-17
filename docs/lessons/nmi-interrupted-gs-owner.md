@@ -8,7 +8,7 @@ identify which per-CPU state a GS-relative access will reach.
 
 On 2026-10-10 [3ba58b59](https://github.com/eunomia-bpf/ebpfos/commit/3ba58b59) published this boundary control.
 
-The [NMI/GS prototype](../../experiments/proto/nmi-swapgs-entry/README.md) runs
+The [NMI/GS prototype](../../experiments/proto/archive/native-abi/nmi-swapgs-entry/README.md) runs
 one native x86 KVM guest with two mapped self-pointer slots, A/kernel and
 B/other. A real vector-2 handler is entered through `KVM_NMI` at four explicit
 boundaries around each SWAPGS pair. The host records the stopped registers;
@@ -67,7 +67,7 @@ The next entry question is preservation of GS ownership together with CR3
 and stack selection across an actual user entry.
 
 Raw: `results/px3-nmi-swapgs-entry-20261010-01/`, analyzed by the prototype
-README and its neighboring [266-record CSV](../../experiments/proto/nmi-swapgs-entry/measurements.csv).
+README and its neighboring [266-record CSV](../../experiments/proto/archive/native-abi/nmi-swapgs-entry/measurements.csv).
 The host requests and handler executions are both retained; injection
 requests alone would not establish delivery.
 

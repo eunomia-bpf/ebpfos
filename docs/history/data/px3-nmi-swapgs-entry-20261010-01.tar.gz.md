@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-nmi-swapgs-entry-20261010-01.tar.gz`. Run 
 
 The existing committed document records experiment context and inputs:
 
-Experiment context and CSV data: [experiments/proto/nmi-swapgs-entry/README.md](../../../experiments/proto/nmi-swapgs-entry/README.md).
+Experiment context and CSV data: [experiments/proto/archive/native-abi/nmi-swapgs-entry/README.md](../../../experiments/proto/archive/native-abi/nmi-swapgs-entry/README.md).
 
 Recorded command/input/tool observations:
 

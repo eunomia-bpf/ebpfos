@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-nmi-swapgs-entry-20261010-01`. Run date 20
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/nmi-swapgs-entry/README.md](../../../experiments/proto/nmi-swapgs-entry/README.md):
+From [experiments/proto/archive/native-abi/nmi-swapgs-entry/README.md](../../../experiments/proto/archive/native-abi/nmi-swapgs-entry/README.md):
 
 > Raw: `results/px3-nmi-swapgs-entry-20261010-01/` retains compressed guest ELF,
 > flat guest binary, KVM host executable, build/disassembly and execution logs,
@@ -13,7 +13,7 @@ From [experiments/proto/nmi-swapgs-entry/README.md](../../../experiments/proto/n
 > 256 injection observations, eight handler cells, guest verdict and host count.
 > Counters cover all calls; handler word/base fields are final samples.
 > Raw remains retained. Reproduce:
-> `python3 experiments/proto/nmi-swapgs-entry/run.py --out results/<new-run>`.
+> `python3 experiments/proto/archive/native-abi/nmi-swapgs-entry/run.py --out results/<new-run>`.
 
 Recorded command/input/tool observations:
 

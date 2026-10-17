@@ -18,7 +18,7 @@ def main():
   command(out,['llvm-objdump-18','-dr',w/'component.o'],'bpf-disassembly')
   command(out,['clang++-18','-O2','-fno-jump-tables','-static','-Wall','-Wextra','-Werror','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',HERE/'control.cpp','/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',w/'control'],'controller-build')
   packed(out/'control.gz',(w/'control').read_bytes());command(out,['objdump','-dr',w/'control'],'native-disassembly')
-  path=HERE / '../../../percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);t=importlib.util.module_from_spec(spec);spec.loader.exec_module(t)
+  path=HERE / '../../native-abi/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);t=importlib.util.module_from_spec(spec);spec.loader.exec_module(t)
   image=ROOT/'.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage'
   for mode in ('native','compiled'):
    t.guest(out,w,image,{'control':w/'control','component.o':w/'component.o'},f'/control {mode} > /output/cases.csv 2> /output/control.log\necho $? > /output/control.rc',mode)

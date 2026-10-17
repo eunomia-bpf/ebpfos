@@ -6,12 +6,12 @@ this optimized private call.
 ## What happened
 
 On 2026-10-10, [b3793d4e](https://github.com/eunomia-bpf/ebpfos/commit/b3793d4e3100c684b67973c164c2efd0484b070c)
-published the [one-visit pointer prototype](../../experiments/proto/bpf-record-pointer-nonnull/README.md).
+published the [one-visit pointer prototype](../../experiments/proto/archive/native-abi/bpf-record-pointer-nonnull/README.md).
 LLVM 18.1.3 specialized `static_record` for the caller's constant record-zero
 address. Optimized IR has `static_record()` with zero physical parameters,
 and BPF reads that record through its own global-data relocation. The emitted
 BTF still has one pointer parameter to const/volatile 24-byte `Input`.
-[Signature CSV](../../experiments/proto/bpf-record-pointer-nonnull/optimized-signature.csv)
+[Signature CSV](../../experiments/proto/archive/native-abi/bpf-record-pointer-nonnull/optimized-signature.csv)
 retains both descriptions, and code/BTF extracts sit beside the analysis.
 Canonical stock Linux 7.1.8 #10 in one-vCPU KVM admitted the static program at
 3,936 processed instructions; its 32 bounded execution cases match the oracle.

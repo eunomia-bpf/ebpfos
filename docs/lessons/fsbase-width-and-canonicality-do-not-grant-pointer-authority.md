@@ -11,10 +11,10 @@ published these native controls. The [saved-run assessment](../history/data/px3-
 records GCC 13.3.0/GNU ld 2.42, frozen `b809cfaaf37b` headers and native
 Linux build #63 on QEMU 8.2.2/AMD EPYC 7R12, with no BPF execution.
 
-The [native FS-base prototype](../../experiments/proto/fsbase-width-faults/README.md)
+The [native FS-base prototype](../../experiments/proto/archive/native-abi/fsbase-width-faults/README.md)
 executed 192 calls in a four-vCPU KVM guest, including 96 hard-timer calls.
 Its analysis cites `results/px3-fsbase-width-faults-20261010-01/`; the adjacent
-[197-row CSV](../../experiments/proto/fsbase-width-faults/measurements.csv)
+[197-row CSV](../../experiments/proto/archive/native-abi/fsbase-width-faults/measurements.csv)
 retains complete values, context checks, timings and a clock-watchdog notice.
 
 All 96 WRFSBASE r32 calls installed the zero-extended low input bits; 64
@@ -50,7 +50,7 @@ The mistaken inference joins four different facts: operand width, canonical
 address form, mapping and typed authority. Actual native installation accepts
 the unmapped canonical guard, while narrow forms truncate and failed wide
 writes retain prior state. No dereference occurred, so this control supplies
-no bounds/lifetime permission. [Independent complete-value audit](../../experiments/proto/fsbase-width-faults/README.md).
+no bounds/lifetime permission. [Independent complete-value audit](../../experiments/proto/archive/native-abi/fsbase-width-faults/README.md).
 
 ## Options and trade-offs
 
@@ -70,7 +70,7 @@ recovery; their timings select no efficient compiled implementation.
 
 The existing [KOperation and typed-memory design](../design.md) owns the rule:
 preserve instruction state transitions and prove later memory accesses
-separately. The [native probe](../../experiments/proto/fsbase-width-faults/probe.c)
+separately. The [native probe](../../experiments/proto/archive/native-abi/fsbase-width-faults/probe.c)
 contains the measured contained assembly window. No new verifier rule or
 compiler lowering is established by these observations.
 
@@ -80,7 +80,7 @@ Pair narrow/full reads and writes with nonzero upper bits, a verified absent
 canonical mapping and a noncanonical input. Record prior/restored base and
 full destination registers, and distinguish recovery from a traced exception
 vector. Test later dereference authority separately; the
-[CSV](../../experiments/proto/fsbase-width-faults/measurements.csv) retains no FS dereference.
+[CSV](../../experiments/proto/archive/native-abi/fsbase-width-faults/measurements.csv) retains no FS dereference.
 
 ## Related lessons
 

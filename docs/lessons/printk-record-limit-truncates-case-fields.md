@@ -3,11 +3,11 @@
 An aggregate passing result and every expected case number can survive while
 the fields at the end of every measurement record are lost. The 2026-10-10
 BEXTR control hit a per-record limit, so preserving complete differential
-evidence required shorter joined records. [Prototype analysis](../../experiments/proto/bextr-start-length-domain/README.md).
+evidence required shorter joined records. [Prototype analysis](../../experiments/proto/archive/native-abi/bextr-start-length-domain/README.md).
 
 ## What happened
 
-The [BEXTR prototype](../../experiments/proto/bextr-start-length-domain/README.md)
+The [BEXTR prototype](../../experiments/proto/archive/native-abi/bextr-start-length-domain/README.md)
 first runs 896 native pairs in real KVM with `log_buf_len=2M`. Raw at
 `results/px3-bextr-start-length-domain-20261010-01/` retains every CASE and
 the zero-failure RESULT, yet all 896 CASE messages stop at 1,021 characters.
@@ -38,7 +38,7 @@ or duplicate tail and records missing suffixes instead of assuming success.
 At `results/px3-bextr-start-length-domain-20261010-02/`, the maximum message
 is 739 characters. All 896 cases retain their suffixes and all 1,794 raw
 records match the joined CSV. The prototype README analyzes both runs; the
-[adjacent 824,724-byte CSV](../../experiments/proto/bextr-start-length-domain/measurements.csv)
+[adjacent 824,724-byte CSV](../../experiments/proto/archive/native-abi/bextr-start-length-domain/measurements.csv)
 retains the initial blanks/truncated numeric tokens and its explicit
 `log_truncation` record. Both original archives pass gzip checksums.
 
@@ -48,7 +48,7 @@ The original control confused total ring capacity with a reservation limit
 on one record. The frozen source constants and the identical 1,021-character
 observations above explain that boundary. A parser can still accept a truncated
 numeric prefix, so syntactic numeric validity cannot restore its missing suffix.
-[BEXTR analysis and audit](../../experiments/proto/bextr-start-length-domain/README.md).
+[BEXTR analysis and audit](../../experiments/proto/archive/native-abi/bextr-start-length-domain/README.md).
 
 ## Options and trade-offs
 
@@ -73,7 +73,7 @@ but cannot solve per-record truncation. Missing fields must remain missing;
 aggregate counters, parsed numeric prefixes and a zero guest exit cannot
 substitute for the measurements that were not retained.
 The concrete writer and extractor live beside the
-[prototype README](../../experiments/proto/bextr-start-length-domain/README.md);
+[prototype README](../../experiments/proto/archive/native-abi/bextr-start-length-domain/README.md);
 [AGENTS.md](../../AGENTS.md) owns raw and CSV publication requirements.
 
 ## Notice it early

@@ -35,7 +35,7 @@ def main():
    (module/'Makefile').write_text('obj-m += activation.o\n')
    command('module',['make','-C',ROOT/'kernel','O='+str(ROOT/'.build/kvm-test-kernel-x86_64'),'M='+str(module),'-j2','modules']);pack(out/'activation.ko.gz',(module/'activation.ko').read_bytes());pack(out/'activation-disassembly.log.gz',command('disassembly',['objdump','-drw',module/'activation.o']))
    inc=['-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include/uapi','-I','/usr/include/x86_64-linux-gnu'];command('activation-control',['clang++-18','-O2','-static','-pthread',*inc,HERE/'activation_control.cpp',CANON/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',w/'activation-control']);pack(out/'activation-control.gz',(w/'activation-control').read_bytes());print('activation built',flush=True);return
-  path=HERE / '../../../percpu-gs-origin/run.py';spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+  path=HERE / '../../native-abi/percpu-gs-origin/run.py';spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
   if a.stage in ('attribute','oracle'):
    # One vCPU avoids the observed inter-CPU TSC skew. Select and record both
    # stock clock sources in each guest; do not assert that TSC is reliable.

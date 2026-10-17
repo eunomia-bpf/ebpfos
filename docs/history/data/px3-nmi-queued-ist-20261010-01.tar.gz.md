@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-nmi-queued-ist-20261010-01.tar.gz`. Run da
 
 The existing committed document records experiment context and inputs:
 
-Experiment context and CSV data: [experiments/proto/nmi-queued-ist/README.md](../../../experiments/proto/nmi-queued-ist/README.md).
+Experiment context and CSV data: [experiments/proto/archive/native-abi/nmi-queued-ist/README.md](../../../experiments/proto/archive/native-abi/nmi-queued-ist/README.md).
 
 Recorded command/input/tool observations:
 

@@ -2,7 +2,7 @@
 
 ## What happened
 
-The [NMI interrupted-lock prototype](../../experiments/proto/nmi-interrupted-lock/README.md)
+The [NMI interrupted-lock prototype](../../experiments/proto/archive/native-abi/nmi-interrupted-lock/README.md)
 loads two ordinary BPF programs from one ELF object. Both programs admit and
 execute: a separate native KVM guest and the compiled guest each complete
 768 outer calls and 1,536 NMIs, with matching case tables and zero measured
@@ -18,7 +18,7 @@ cases with a byte-identical BPF object and preserves both traces: task 414
 processed instructions, NMI 1,545, each at the unchanged 1,000,000 work limit.
 Raw: `results/proto-nmi-interrupted-lock-20261011-02/`. The corrected extractor
 also audits run 01 and leaves its missing task work/state values blank.
-[Analysis and adjacent CSVs](../../experiments/proto/nmi-interrupted-lock/analysis.md)
+[Analysis and adjacent CSVs](../../experiments/proto/archive/native-abi/nmi-interrupted-lock/analysis.md)
 separate the reporting failure from successful guest execution.
 
 ## Root cause

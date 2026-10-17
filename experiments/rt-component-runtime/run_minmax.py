@@ -214,7 +214,7 @@ def main():
                       library, '-lelf', '-lz', '-lzstd', '-o', work / 'control'], 'control')
         command(out, ['clang-18', '--version'], 'compiler-version')
         image = args.kernel_build / 'arch/x86/boot/bzImage'
-        path = ROOT / 'experiments/proto/percpu-gs-origin/run.py'
+        path = ROOT / 'experiments/proto/archive/native-abi/percpu-gs-origin/run.py'
         packed(out / 'transport.py.gz', path.read_bytes())
         spec = importlib.util.spec_from_file_location('rt_transport', path)
         transport = importlib.util.module_from_spec(spec); spec.loader.exec_module(transport)

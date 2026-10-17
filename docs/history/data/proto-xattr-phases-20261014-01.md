@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-xattr-phases-20261014-01`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/xattr-phase-functions/README.md](../../../experiments/proto/xattr-phase-functions/README.md):
+From [experiments/proto/archive/native-abi/xattr-phase-functions/README.md](../../../experiments/proto/archive/native-abi/xattr-phase-functions/README.md):
 
 > Raw: `results/proto-xattr-phases-20261014-preflight/` and
 > `results/proto-xattr-phases-20261014-01/`, all compressed. The default source

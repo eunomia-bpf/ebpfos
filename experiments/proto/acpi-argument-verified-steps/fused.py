@@ -9,10 +9,10 @@ def command(out,args,name):
  if r.returncode:raise RuntimeError(name+': '+r.stderr.decode(errors='replace')[-2500:])
  return r.stdout
 def main():
- resource.setrlimit(resource.RLIMIT_CORE,(0,0));p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();out=a.out.resolve();out.mkdir();w=out/'work';w.mkdir();frozen=w/'snapshot';source=frozen/'experiments/proto'/HERE.name;source.mkdir(parents=True)
+ resource.setrlimit(resource.RLIMIT_CORE,(0,0));p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();out=a.out.resolve();out.mkdir();w=out/'work';w.mkdir();frozen=w/'snapshot';source=frozen / HERE.relative_to(ROOT);source.mkdir(parents=True)
  try:
   for name in ('fused.py','shape.cpp','control.cpp','reader.bpf.c','fixture.h','cut.h','guest.py'):shutil.copyfile(HERE/name,source/name);packed(out/(name+'.gz'),(source/name).read_bytes())
-  generic=source.parent/'integer-parser-verified-steps';generic.mkdir();(generic/'shape.cpp').write_bytes(gzip.decompress((a.raw/'generic-cut.cpp.gz').read_bytes()));packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes())
+  generic=frozen / 'experiments/proto/integer-parser-verified-steps';generic.mkdir();(generic/'shape.cpp').write_bytes(gzip.decompress((a.raw/'generic-cut.cpp.gz').read_bytes()));packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes())
   with tarfile.open(a.raw/'reused-headers.tar.gz') as archive:archive.extractall(frozen,filter='data')
   for name in ('scope.bc','native.o'):(w/name).write_bytes(gzip.decompress((a.raw/(name+'.gz')).read_bytes()))
   (w/'oracle.bin.z').write_bytes(gzip.decompress((a.raw/'native/oracle.bin.z.gz').read_bytes()));assert gzip.decompress((a.raw/'native/control.rc.gz').read_bytes()).strip()==b'0'

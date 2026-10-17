@@ -37,8 +37,8 @@ They establish neither compiled BPF lowering nor scheduler/NMI behavior.
 The additional completed [inline MSR exception-record lesson](../lessons/inline-msr-reads-add-exception-records.md)
 explains the failed two-entry host audit after the successful 512-call guest:
 inline observations add two records, and repairing the auditor needs no rerun.
-[Selector/base producer](../../experiments/proto/fs-selector-base-restore/README.md),
-[fault-recovery producer and key CSV](../../experiments/proto/fs-selector-fault-recovery/README.md).
+[Selector/base producer](../../experiments/proto/archive/native-abi/fs-selector-base-restore/README.md),
+[fault-recovery producer and key CSV](../../experiments/proto/archive/native-abi/fs-selector-fault-recovery/README.md).
 
 ## Components, switching and measurement
 

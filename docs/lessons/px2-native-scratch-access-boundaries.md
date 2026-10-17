@@ -4,7 +4,7 @@ Equal instruction counts and fixed code addresses do not fix the cost of the mem
 
 ## What happened
 
-[0c39d60c](https://github.com/eunomia-bpf/ebpfos/commit/0c39d60c), the [native scratch-placement prototype](../../experiments/proto/native-scratch-placement/README.md),
+[0c39d60c](https://github.com/eunomia-bpf/ebpfos/commit/0c39d60c), the [native scratch-placement prototype](../../experiments/proto/archive/native-abi/native-scratch-placement/README.md),
 kept two loop functions and their code addresses fixed while selecting only
 data addresses at run time. Each filled and folded sixteen eight-byte words,
 with either a backward conditional branch or an exit branch plus backward

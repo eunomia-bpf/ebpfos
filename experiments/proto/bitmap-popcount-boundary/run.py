@@ -50,7 +50,7 @@ def main():
         common=['clang++-18','-O2','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include']
         libs=[CANONICAL/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd']
         for name in ['load','btf']:
-            source=ROOT/'experiments/proto/memcmp-length-proof'/(name+'.cpp')
+            source=ROOT/'experiments/proto/archive/native-abi/memcmp-length-proof'/(name+'.cpp')
             packed(out/(name+'.cpp.gz'),source.read_bytes())
             invoke(out,[*common,source,*libs,'-o',w/('loader' if name=='load' else name)],name+'-build')
         base=w/'driver.bc'

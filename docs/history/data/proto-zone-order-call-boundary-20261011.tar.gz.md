@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-zone-order-call-boundary-20261011.tar.gz
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/zone-order-call-boundary/README.md](../../../experiments/proto/zone-order-call-boundary/README.md):
+From [experiments/proto/archive/native-abi/zone-order-call-boundary/README.md](../../../experiments/proto/archive/native-abi/zone-order-call-boundary/README.md):
 
 > **Evidence.** Analysis, admission counts,
 > BTF linkage, attempts, guest.

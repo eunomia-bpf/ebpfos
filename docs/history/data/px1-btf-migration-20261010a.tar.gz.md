@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-btf-migration-20261010a.tar.gz`. Run date 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/btf-layout-migration/README.md](../../../experiments/proto/btf-layout-migration/README.md):
+From [experiments/proto/archive/native-abi/btf-layout-migration/README.md](../../../experiments/proto/archive/native-abi/btf-layout-migration/README.md):
 
 > **What it teaches.** Quiescence can cost more than copying all objects.
 > Member names and integer metadata suffice for this reorder/add/remove/widen
@@ -20,7 +20,7 @@ From [experiments/proto/btf-layout-migration/README.md](../../../experiments/pro
 >
 > ```sh
 > python3 experiments/proto/rcu-function-switch/run.py \
->   --probe experiments/proto/btf-layout-migration --native --btf \
+>   --probe experiments/proto/archive/native-abi/btf-layout-migration --native --btf \
 >   --out results/px1-btf-migration-new
 > ```
 

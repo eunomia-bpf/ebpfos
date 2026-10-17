@@ -200,7 +200,7 @@ done
   command(out,['clang++-18','-O2',*includes,HERE/'entry_types.cpp',library,'-lelf','-lz','-lzstd','-o',work/'entry-types'],'entry-types-build')
   packed(out/'native-entry-types.csv.gz',command(out,[work/'entry-types',a.kernel_build/'vmlinux',*dict.fromkeys(entry_names)],'entry-types'))
   image=a.kernel_build/'arch/x86/boot/bzImage';packed(out/'context.json.gz',json.dumps(dict(image=str(image),sha256=hashlib.sha256(image.read_bytes()).hexdigest(),source='execution-image retained original Linux units; selected originals: '+', '.join(members),scope='Exclusive typed native entries, compatible code-only graph; no layout migration or physical freeing'),indent=2).encode())
-  transport_path=ROOT/'experiments/proto/percpu-gs-origin/run.py';spec=importlib.util.spec_from_file_location('transport',transport_path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+  transport_path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py';spec=importlib.util.spec_from_file_location('transport',transport_path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
   if a.busybox_wait:
    workload='#!/bin/busybox sh\nset -e\ni=0\nwhile [ "$i" -lt 16 ]; do\n /bin/busybox sh -c "sleep 0.01; exit 3" &\n chosen=$!\n /bin/busybox true &\n other=$!\n set +e\n wait "$chosen"\n status=$?\n set -e\n test "$status" -eq 3\n wait "$other"\n printf "wait %s\\n" "$i"\n i=$((i+1))\ndone\n'
    (work/'wait-workload').write_text(workload);packed(out/'wait-workload.gz',workload.encode())

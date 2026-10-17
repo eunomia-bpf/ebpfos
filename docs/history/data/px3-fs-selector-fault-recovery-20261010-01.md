@@ -8,7 +8,7 @@ The [cases, state and verdicts](px3-fs-selector-fault-recovery-20261010-01.cases
 
 The [initial host audit failure](px3-fs-selector-fault-recovery-20261010-01.audit-attempt.csv) preserves an incorrect fixed exception-record assumption. Inline RDMSR emitted extra records; the corrected audit preserves them and checks relevant MOV-FS recovery types without another guest. See the [inline-MSR lesson](../../lessons/inline-msr-reads-add-exception-records.md).
 
-Current assessment: the [producer report](../../../experiments/proto/fs-selector-fault-recovery/README.md) and [recovery-effect lesson](../../lessons/fs-selector-fault-recovery-changes-hidden-base.md) support preserving the original exception contract as well as the instruction. This native bounded fixture establishes no BPF admission, scheduler/user/NMI replacement or pointer authority. Timings include state installation, snapshots, recovery, cleanup, clocks and untraced waits; no isolated instruction cost, native/BPF overhead or WK gain follows.
+Current assessment: the [producer report](../../../experiments/proto/archive/native-abi/fs-selector-fault-recovery/README.md) and [recovery-effect lesson](../../lessons/fs-selector-fault-recovery-changes-hidden-base.md) support preserving the original exception contract as well as the instruction. This native bounded fixture establishes no BPF admission, scheduler/user/NMI replacement or pointer authority. Timings include state installation, snapshots, recovery, cleanup, clocks and untraced waits; no isolated instruction cost, native/BPF overhead or WK gain follows.
 
 Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 

@@ -9,7 +9,7 @@ Commands retain their original repository working-directory context.
 **Question.** Can an early boot component call a BTF-typed kernel function
 as soon as the kernel's BTF is parsed, or does it need another initialization
 step? This follows the helper-free
-[boot loader control](../../experiments/proto/bootstrap-loader-stages/README.md).
+[boot loader control](../../experiments/proto/archive/native-abi/bootstrap-loader-stages/README.md).
 
 **Setup.** One real KVM boot with four vCPUs and 512 MiB. Four tiny Clang
 18.1.3 BPF v3 components return 74565: a constant, a balanced
@@ -67,7 +67,7 @@ native build failure from using the classic instruction member instead of
 Reproduce from the repository root:
 
 ```sh
-python3 experiments/proto/bootstrap-btf-kfunc/run.py --out results/px3-boot-btf-new
+python3 experiments/proto/archive/native-abi/bootstrap-btf-kfunc/run.py --out results/px3-boot-btf-new
 ```
 
 The runner builds only this native test kernel and the four tiny components.

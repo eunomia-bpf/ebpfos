@@ -8,7 +8,7 @@ The shared constructor's unused-main warning remains. Scratch is archived
 and byte-checked before removal, after analysis and CSVs are pushed.
 
 The twenty recorded root questions are complete. This addresses their
-unmeasured record cost. The [block-boundary study](../core-verifier-size/README.md)
+unmeasured record cost. The [block-boundary study](../archive/native-abi/core-verifier-size/README.md)
 estimated traffic but implemented no split. The [nested `strcspn` cut](../strcspn-compiled-steps/analysis.md)
 retained redundant cells; [first-match pointer steps](../strpbrk-verified-steps/README.md)
 executed BPF with a 184-byte record. None measured this promotion. There is

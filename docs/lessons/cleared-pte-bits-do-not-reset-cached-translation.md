@@ -12,7 +12,7 @@ published the failed build and completed native control. The separate
 and [guest assessment](../history/data/px3-pte-access-dirty-rearm-20261010-02.md)
 keep their outcomes distinct.
 
-The [PTE A/D prototype](../../experiments/proto/pte-access-dirty-rearm/README.md)
+The [PTE A/D prototype](../../experiments/proto/archive/native-abi/pte-access-dirty-rearm/README.md)
 runs 384 native cases / 192 actual hard-timer callbacks in a real KVM AMD
 guest. Every case warms a private translation with a same-value store,
 then clears hardware accessed and dirty bits while keeping the PFN and
@@ -35,7 +35,7 @@ completion or cache-placement claims.
 
 The README analyzes `results/px3-pte-access-dirty-rearm-20261010-01/`
 (failed host build) and `results/px3-pte-access-dirty-rearm-20261010-02/`
-(successful KVM run); its adjacent [CSV](../../experiments/proto/pte-access-dirty-rearm/measurements.csv)
+(successful KVM run); its adjacent [CSV](../../experiments/proto/archive/native-abi/pte-access-dirty-rearm/measurements.csv)
 retains both outcomes. Complete register, PTE, page, guard and context checks
 pass; compressed raw remains retained. This tests a private single-CPU
 alias, not remote shootdown, concurrent page-table mutation, user mappings,
@@ -49,7 +49,7 @@ the paired local-invalidation control changes whether the measured access
 rearms them. Unchanged page values do not imply no store. This is a bounded
 single-CPU observation with the PTE sampled before cleanup; extrapolation to
 remote CPUs, cache-hint completion or reclamation would be inferred rather
-than measured. [Setup and complete audit](../../experiments/proto/pte-access-dirty-rearm/README.md).
+than measured. [Setup and complete audit](../../experiments/proto/archive/native-abi/pte-access-dirty-rearm/README.md).
 
 ## Options and trade-offs
 
@@ -71,7 +71,7 @@ The existing source-faithful MC/KOperation and ordering requirements remain in
 [the design](../design.md). The prototype supplies a local negative control
 for A/D observations, not a product lowering or admission gain. Its native
 instruction expectations and cleanup live in the
-[probe and analysis](../../experiments/proto/pte-access-dirty-rearm/README.md).
+[probe and analysis](../../experiments/proto/archive/native-abi/pte-access-dirty-rearm/README.md).
 
 ## Notice it early
 
@@ -79,7 +79,7 @@ Record whether the translation was warmed and invalidated, sample the PTE
 before cleanup, and inspect data through another alias. Pair same-value stores
 with loads/NOP and retain full PTE bits. Separate required load/store verdicts
 from optional hint observations and keep the first failed host build.
-[Measured fields](../../experiments/proto/pte-access-dirty-rearm/measurements.csv).
+[Measured fields](../../experiments/proto/archive/native-abi/pte-access-dirty-rearm/measurements.csv).
 
 ## Related lessons
 

@@ -71,8 +71,8 @@ The worker owns the FPU, masks interrupts during its assembly window and restore
 
 ## Compacted-restore follow-up
 
-The [restore-format control](../../experiments/proto/xsaveopt-restore-format/README.md)
-and its [analysis/CSV](../../experiments/proto/xsaveopt-restore-format/analysis.md)
+The [restore-format control](../../experiments/proto/archive/native-abi/xsaveopt-restore-format/README.md)
+and its [analysis/CSV](../../experiments/proto/archive/native-abi/xsaveopt-restore-format/analysis.md)
 cite `results/px3-xsaveopt-restore-format-20261010-01/`: one four-vCPU AMD/KVM
 guest, 288 pairs / 576 studied saves, zero state/register/flag/context failures.
 All 144 matched format pairs had equal measured pre-save YMM0/MXCSR.
@@ -115,7 +115,7 @@ that changing a Linux save's destination is semantics-preserving. Stock BPF
 admission of any such FPU operation remains untested. Exact instruction effects
 fit [design P1/P4](../design.md#required-properties); a completed lowered rule
 still needs its verifier and context obligations.
-[History and format controls](../../experiments/proto/xsaveopt-restore-format/analysis.md).
+[History and format controls](../../experiments/proto/archive/native-abi/xsaveopt-restore-format/analysis.md).
 
 ## Decision and rule location
 
@@ -126,7 +126,7 @@ and native-evidence scope in [AGENTS.md](../../AGENTS.md). The format follow-up
 extends this same problem: equal measured YMM0/MXCSR did not determine payload
 updates, and XSAVEOPT did not replace XCOMP_BV. The one-extended-component
 layout does not establish conversion of arbitrary compacted images.
-[Follow-up analysis](../../experiments/proto/xsaveopt-restore-format/analysis.md).
+[Follow-up analysis](../../experiments/proto/archive/native-abi/xsaveopt-restore-format/analysis.md).
 
 ## Notice it early
 
@@ -137,7 +137,7 @@ unchanged intact bytes alone cannot distinguish a repeated store from omission.
 Restore only known-valid originals before returning to C. These discriminating
 controls and the corrected audit-key failure are retained in the
 [initial analysis](../../experiments/proto/archive/performance/xsaveopt-save-history/analysis.md)
-and [format follow-up](../../experiments/proto/xsaveopt-restore-format/analysis.md).
+and [format follow-up](../../experiments/proto/archive/native-abi/xsaveopt-restore-format/analysis.md).
 
 ## Related lessons
 
@@ -147,9 +147,9 @@ and [format follow-up](../../experiments/proto/xsaveopt-restore-format/analysis.
 
 ## Header edits after restore
 
-The [saved-header control](../../experiments/proto/xsaveopt-header-edits/README.md)
-and its [analysis](../../experiments/proto/xsaveopt-header-edits/analysis.md) /
-[CSV](../../experiments/proto/xsaveopt-header-edits/measurements.csv)
+The [saved-header control](../../experiments/proto/archive/native-abi/xsaveopt-header-edits/README.md)
+and its [analysis](../../experiments/proto/archive/native-abi/xsaveopt-header-edits/analysis.md) /
+[CSV](../../experiments/proto/archive/native-abi/xsaveopt-header-edits/measurements.csv)
 cite `results/px3-xsaveopt-header-edits-20261010-01/`: one four-vCPU AMD/KVM
 guest, 288 pairs / 576 studied saves, zero state/register/flag/context failures.
 Every case records the valid seed header before overwriting saved vector
@@ -182,9 +182,9 @@ fault-atomicity, stock admission or boot result is claimed.
 
 ## Partial-mask restore follow-up
 
-The [partial-restore prototype](../../experiments/proto/xsaveopt-partial-restore/README.md),
-[analysis](../../experiments/proto/xsaveopt-partial-restore/analysis.md) and
-[CSV](../../experiments/proto/xsaveopt-partial-restore/measurements.csv) cite
+The [partial-restore prototype](../../experiments/proto/archive/native-abi/xsaveopt-partial-restore/README.md),
+[analysis](../../experiments/proto/archive/native-abi/xsaveopt-partial-restore/analysis.md) and
+[CSV](../../experiments/proto/archive/native-abi/xsaveopt-partial-restore/measurements.csv) cite
 `results/px3-xsaveopt-partial-restore-20261010-01/`: one AMD/KVM guest, 480
 native task pairs / 960 studied saves, zero state/register/flag/context failures.
 Standard/compacted seeds are restored with masks 0/2/4/6/7 before saved vector
@@ -217,9 +217,9 @@ product rule or duplicate file.
 
 ## Identical copies at different addresses
 
-The [address-copy control](../../experiments/proto/xsaveopt-address-copies/README.md),
-[analysis](../../experiments/proto/xsaveopt-address-copies/analysis.md) and
-[CSV](../../experiments/proto/xsaveopt-address-copies/measurements.csv) cite
+The [address-copy control](../../experiments/proto/archive/native-abi/xsaveopt-address-copies/README.md),
+[analysis](../../experiments/proto/archive/native-abi/xsaveopt-address-copies/analysis.md) and
+[CSV](../../experiments/proto/archive/native-abi/xsaveopt-address-copies/measurements.csv) cite
 `results/px3-xsaveopt-address-copies-20261010-01/`: one AMD/KVM guest, 384
 native task pairs / 768 studied saves, zero state/register/flag/context failures.
 Each case copies a valid seed into a second independent page, restores either
@@ -251,9 +251,9 @@ stock admission or boot result was established.
 
 ## Two virtual mappings of one physical page
 
-The [virtual-alias control](../../experiments/proto/xsaveopt-virtual-aliases/README.md),
-[analysis](../../experiments/proto/xsaveopt-virtual-aliases/analysis.md) and
-[CSV](../../experiments/proto/xsaveopt-virtual-aliases/measurements.csv) cite
+The [virtual-alias control](../../experiments/proto/archive/native-abi/xsaveopt-virtual-aliases/README.md),
+[analysis](../../experiments/proto/archive/native-abi/xsaveopt-virtual-aliases/analysis.md) and
+[CSV](../../experiments/proto/archive/native-abi/xsaveopt-virtual-aliases/measurements.csv) cite
 `results/px3-xsaveopt-virtual-aliases-20261010-01/`: one AMD/KVM guest, 384
 native task pairs / 768 studied saves, zero state/register/flag/context failures.
 The direct and writable vmap addresses resolve to the same page frame, 8936.
@@ -284,9 +284,9 @@ was established. Conservative tracking may save unchanged state elsewhere.
 
 ## Replacement page at a fixed virtual address
 
-The [page-replacement control](../../experiments/proto/xsaveopt-page-replacement/README.md),
-[analysis](../../experiments/proto/xsaveopt-page-replacement/analysis.md) and
-[CSV](../../experiments/proto/xsaveopt-page-replacement/measurements.csv) cite
+The [page-replacement control](../../experiments/proto/archive/native-abi/xsaveopt-page-replacement/README.md),
+[analysis](../../experiments/proto/archive/native-abi/xsaveopt-page-replacement/analysis.md) and
+[CSV](../../experiments/proto/archive/native-abi/xsaveopt-page-replacement/measurements.csv) cite
 `results/px3-xsaveopt-page-replacement-20261010-01/` (rejected host logging
 format, corrected by a PTE cast) and `results/px3-xsaveopt-page-replacement-20261010-02/`
 (one AMD/KVM guest, 384 native task pairs / 768 studied saves, zero checks).

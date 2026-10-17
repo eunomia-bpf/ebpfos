@@ -36,6 +36,6 @@ Table format revision: 2.
 
 Extraction limitations (current raw availability is recorded in the inventory):
 
-- proto-latch-tree-nmi-reader-20261011/publication-files.json.gz: scalar experiments/proto/latch-tree-nmi-reader/nmi.csv too large for a key-data record
+- proto-latch-tree-nmi-reader-20261011/publication-files.json.gz: scalar experiments/proto/archive/native-abi/latch-tree-nmi-reader/nmi.csv too large for a key-data record
 
 CSV extracts: [proto-latch-tree-nmi-reader-20261011.001.csv](proto-latch-tree-nmi-reader-20261011.001.csv).

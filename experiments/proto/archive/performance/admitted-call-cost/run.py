@@ -47,7 +47,7 @@ def main():
    (mod/'Makefile').write_text('obj-m += measure.o\nmeasure-y := probe.o native_blob.o\n');command('module-build',['make','-C',ROOT/'kernel','O='+str(NATIVE),'M='+str(mod),'modules','-j2']);packed(out/'measure.ko.gz',(mod/'measure.ko').read_bytes());command('module-disassembly',['objdump','-drw',mod/'measure.o'])
    command('controller-build',['clang++-18','-O2','-std=c++17','-static',*inc,HERE/'control.cpp',CANON/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',w/'control']);packed(out/'control.gz',(w/'control').read_bytes())
    print('Build complete',flush=True);return
-  path=HERE / '../../../percpu-gs-origin/run.py';source=path.read_text().replace('timeout=240','timeout=600').replace('-start<240','-start<600');packed(out/'transport.py.gz',source.encode());spec=importlib.util.spec_from_file_location('transport',path);t=importlib.util.module_from_spec(spec);exec(compile(source,str(path),'exec'),t.__dict__)
+  path=HERE / '../../native-abi/percpu-gs-origin/run.py';source=path.read_text().replace('timeout=240','timeout=600').replace('-start<240','-start<600');packed(out/'transport.py.gz',source.encode());spec=importlib.util.spec_from_file_location('transport',path);t=importlib.util.module_from_spec(spec);exec(compile(source,str(path),'exec'),t.__dict__)
   files={'control':w/'control','manifest.csv':w/'manifest.csv','measure.ko':w/'module/measure.ko'}
   for row in csv.DictReader((w/'manifest.csv').open()):files[row['path'].lstrip('/')]=w/row['path'].lstrip('/')
   if a.stage=='compiled':(w/'oracle.csv').write_bytes(gzip.decompress((out/'native/oracle.csv.gz').read_bytes()));files['oracle.csv']=w/'oracle.csv'

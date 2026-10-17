@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-pid-rematerialize-20261014-preflight`. R
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/pid-lookup-rematerialized-indices/analysis.md](../../../experiments/proto/pid-lookup-rematerialized-indices/analysis.md):
+From [experiments/proto/archive/native-abi/pid-lookup-rematerialized-indices/analysis.md](../../../experiments/proto/archive/native-abi/pid-lookup-rematerialized-indices/analysis.md):
 
 > Raw roots, all compressed, are
 > `results/proto-pid-rematerialize-20261014-preflight/`, `-preflight-02/`,

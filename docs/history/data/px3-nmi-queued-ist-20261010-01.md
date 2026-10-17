@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-nmi-queued-ist-20261010-01`. Run date 2026
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/nmi-queued-ist/README.md](../../../experiments/proto/nmi-queued-ist/README.md):
+From [experiments/proto/archive/native-abi/nmi-queued-ist/README.md](../../../experiments/proto/archive/native-abi/nmi-queued-ist/README.md):
 
 > Raw: `results/px3-nmi-queued-ist-20261010-01/` retains compressed native guest
 > ELF/binary, host executable, build/disassembly and execution logs, commands
@@ -14,7 +14,7 @@ From [experiments/proto/nmi-queued-ist/README.md](../../../experiments/proto/nmi
 > 128 body records, guest verdict and host counts. Numeric fields are decimal;
 > `masked_*`, `pending_*` and `injected_*` are KVM event snapshots before/after
 > the host action, and body records cover every delivery. Raw remains retained.
-> Reproduce: `python3 experiments/proto/nmi-queued-ist/run.py --out results/<new-run>`.
+> Reproduce: `python3 experiments/proto/archive/native-abi/nmi-queued-ist/run.py --out results/<new-run>`.
 
 Recorded command/input/tool observations:
 

@@ -168,7 +168,7 @@ without changing the helper body. The final named helper admits and matches
 2,048 separate-native records. Initial units and receipts remain compressed
 alongside the final receipts; neither earlier failure receives admission credit.
 
-The [scheduler-set binding prototype](../../experiments/proto/sched-set-binding/README.md)
+The [scheduler-set binding prototype](../../experiments/proto/archive/native-abi/sched-set-binding/README.md)
 recurs on64 generated scalar globals: all256 parameter names are absent and
 libbpf discards program BTF. The diagnostic stops before publication when
 callable function records are missing; that ordinary fallback load is not an

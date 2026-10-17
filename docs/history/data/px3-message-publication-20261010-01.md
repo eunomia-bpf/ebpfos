@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-message-publication-20261010-01`. Run date
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/message-publication/README.md](../../../experiments/proto/message-publication/README.md):
+From [experiments/proto/archive/native-abi/message-publication/README.md](../../../experiments/proto/archive/native-abi/message-publication/README.md):
 
 > Passing separate guest consoles, verifier/kernel archives, compiler/IR/disassembly and summary;
 > preliminary compiler control;
@@ -18,14 +18,14 @@ From [experiments/proto/message-publication/README.md](../../../experiments/prot
 
 Recorded command/input/tool observations:
 
-- `px3-message-publication-20261010-01/builtin-compile.log.gz`: 0.	Program arguments: clang-18 -O2 -g -target bpf -mcpu=v3 -I/usr/include/x86_64-linux-gnu -DBUILTIN -c experiments/proto/message-publication/component.c -o results/px3-message-publication-20261010-01/builtin.o
+- `px3-message-publication-20261010-01/builtin-compile.log.gz`: 0.	Program arguments: clang-18 -O2 -g -target bpf -mcpu=v3 -I/usr/include/x86_64-linux-gnu -DBUILTIN -c experiments/proto/archive/native-abi/message-publication/component.c -o results/px3-message-publication-20261010-01/builtin.o
 - `px3-message-publication-20261010-01/builtin-compile.log.gz`: Ubuntu clang version 18.1.3 (1ubuntu1)
 
 Observed results (source statements, including failed attempts):
 
-- `px3-message-publication-20261010-01/builtin-compile.log.gz`: fatal error: error in backend: Cannot select: 0x5eff20ec5dc0: i64,ch = AtomicLoad<(volatile dereferenceable load acquire (s64) from `ptr getelementptr inbounds (%struct.state, ptr @shared, i64 0, i32 1)`, align 64)> 0x5eff20dd1160, 0x5eff20ec5d50, experiments/proto/message-publication/component.c:21:30
+- `px3-message-publication-20261010-01/builtin-compile.log.gz`: fatal error: error in backend: Cannot select: 0x5eff20ec5dc0: i64,ch = AtomicLoad<(volatile dereferenceable load acquire (s64) from `ptr getelementptr inbounds (%struct.state, ptr @shared, i64 0, i32 1)`, align 64)> 0x5eff20dd1160, 0x5eff20ec5d50, experiments/proto/archive/native-abi/message-publication/component.c:21:30
 - `px3-message-publication-20261010-01/builtin-compile.log.gz`: clang-18: error: clang frontend command failed with exit code 70 (use -v to see invocation)
-- `px3-message-publication-20261010-01/builtin-compile.log.gz`: 3.	Running pass 'Function Pass Manager' on module 'experiments/proto/message-publication/component.c'.
+- `px3-message-publication-20261010-01/builtin-compile.log.gz`: 3.	Running pass 'Function Pass Manager' on module 'experiments/proto/archive/native-abi/message-publication/component.c'.
 - `px3-message-publication-20261010-01/builtin-compile.log.gz`: 4.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@component'
 - `px3-message-publication-20261010-01:artifact-counts`: regular_files=4
 - `px3-message-publication-20261010-01:artifact-counts`: member_bytes=6486

@@ -4,9 +4,9 @@ Unchanged bytes after a compare/exchange mismatch do not make the operation a re
 
 ## What happened
 
-On 2026-10-10, [ee865e2c](https://github.com/eunomia-bpf/ebpfos/commit/ee865e2c1fbd2b87c675b2d8a0a26c53cb0b1c67) published this native KVM control and its 517-row CSV. Eleven compressed files remain under the cited raw run. The fixed guest reports Linux 7.1.8 #63, GCC 13.3 and ld 2.42 under QEMU 8.2.2; no BPF compiler, admission or JIT ran. [Environment and measured scope](../../experiments/proto/cmpxchg-readonly-mismatch/README.md).
+On 2026-10-10, [ee865e2c](https://github.com/eunomia-bpf/ebpfos/commit/ee865e2c1fbd2b87c675b2d8a0a26c53cb0b1c67) published this native KVM control and its 517-row CSV. Eleven compressed files remain under the cited raw run. The fixed guest reports Linux 7.1.8 #63, GCC 13.3 and ld 2.42 under QEMU 8.2.2; no BPF compiler, admission or JIT ran. [Environment and measured scope](../../experiments/proto/archive/native-abi/cmpxchg-readonly-mismatch/README.md).
 
-The [native compare/exchange control](../../experiments/proto/cmpxchg-readonly-mismatch/README.md)
+The [native compare/exchange control](../../experiments/proto/archive/native-abi/cmpxchg-readonly-mismatch/README.md)
 uses writable and read-only kernel mappings of one physical page, with
 CR0.WP enabled. All operands are 16-byte aligned and wholly inside a mapped
 64-byte window. Expected values match or deliberately differ from memory;
@@ -20,7 +20,7 @@ cases, 256 actual hard interrupts, 256 recovered faults, 128 exchanges and
 record at the operand with hardware error code 3: a supervisor write access
 blocked by page protection. All 1,024 preceding word reads match. All memory,
 alias, guard and context checks pass. The prototype's neighboring
-[CSV](../../experiments/proto/cmpxchg-readonly-mismatch/measurements.csv)
+[CSV](../../experiments/proto/archive/native-abi/cmpxchg-readonly-mismatch/measurements.csv)
 retains all cases, mapping facts, results and the clock-watchdog notice.
 
 A writable mismatch returns the old value in the instruction's expected

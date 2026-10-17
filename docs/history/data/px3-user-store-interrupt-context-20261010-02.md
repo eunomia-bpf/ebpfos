@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-user-store-interrupt-context-20261010-02`.
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/user-store-interrupt-context/README.md](../../../experiments/proto/user-store-interrupt-context/README.md):
+From [experiments/proto/archive/native-abi/user-store-interrupt-context/README.md](../../../experiments/proto/archive/native-abi/user-store-interrupt-context/README.md):
 
 > - `results/px3-user-store-interrupt-context-20261010-01/`: native build rejects
 >   the unsuffixed tracepoint call; no guest or BPF admission. Compressed build
@@ -26,10 +26,10 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `px3-user-store-interrupt-context-20261010-02/build.log.gz`: /workspaces/repository/experiments/proto/user-store-interrupt-context/control.cpp:16:18: error: redefinition of 'link' as different kind of symbol
-- `px3-user-store-interrupt-context-20261010-02/build.log.gz`: /workspaces/repository/experiments/proto/user-store-interrupt-context/control.cpp:36:7: error: non-object type 'int (const char *, const char *) noexcept(true)' is not assignable
+- `px3-user-store-interrupt-context-20261010-02/build.log.gz`: /workspaces/repository/experiments/proto/archive/native-abi/user-store-interrupt-context/control.cpp:16:18: error: redefinition of 'link' as different kind of symbol
+- `px3-user-store-interrupt-context-20261010-02/build.log.gz`: /workspaces/repository/experiments/proto/archive/native-abi/user-store-interrupt-context/control.cpp:36:7: error: non-object type 'int (const char *, const char *) noexcept(true)' is not assignable
 - `px3-user-store-interrupt-context-20261010-02/measurements.csv`: rows=2
-- `px3-user-store-interrupt-context-20261010-02/build.log.gz`: /workspaces/repository/experiments/proto/user-store-interrupt-context/control.cpp:94:18: error: no matching function for call to 'bpf_link__destroy'
+- `px3-user-store-interrupt-context-20261010-02/build.log.gz`: /workspaces/repository/experiments/proto/archive/native-abi/user-store-interrupt-context/control.cpp:94:18: error: no matching function for call to 'bpf_link__destroy'
 - `px3-user-store-interrupt-context-20261010-02:artifact-counts`: regular_files=5
 - `px3-user-store-interrupt-context-20261010-02:artifact-counts`: member_bytes=10312
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-core-verifier-size-20261010-matched.tar.
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/core-verifier-size/README.md](../../../experiments/proto/core-verifier-size/README.md):
+From [experiments/proto/archive/native-abi/core-verifier-size/README.md](../../../experiments/proto/archive/native-abi/core-verifier-size/README.md):
 
 > Raw: results/proto-core-verifier-size-20261010-matched/ (rows, boundaries, compiler logs and KVM load evidence). The earlier results/proto-core-verifier-size-20261010/ is an invalid selection attempt. Full cost qualifications and reproduction commands remain in history.
 

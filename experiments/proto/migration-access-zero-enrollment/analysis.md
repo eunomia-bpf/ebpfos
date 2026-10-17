@@ -78,7 +78,7 @@ bytes, JIT bytes and per-function lengths.
 
 Clang 18.1.3 builds BPF `-mcpu=v3` and native x86 at O2; C++ links the existing
 canonical static libbpf archive in place. The runner archives and reuses
-[transport](../percpu-gs-origin/run.py), with only its archive deadline changed
+[transport](../archive/native-abi/percpu-gs-origin/run.py), with only its archive deadline changed
 from 240 to 600 seconds as in the earlier publication-window retry. This is
 host evidence transport, not a verifier budget or hold limit. Both original
 and used transport sources are retained. The image is read in place from

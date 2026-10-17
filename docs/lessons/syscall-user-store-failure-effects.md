@@ -7,7 +7,7 @@ memory writes or grant direct BPF store authority.
 
 ## What happened
 
-On 2026-10-10 [eecc3cbd](https://github.com/eunomia-bpf/ebpfos/commit/eecc3cbd)'s [PX3 syscall-store prototype](../../experiments/proto/syscall-user-stores/README.md)
+On 2026-10-10 [eecc3cbd](https://github.com/eunomia-bpf/ebpfos/commit/eecc3cbd)'s [PX3 syscall-store prototype](../../experiments/proto/archive/native-abi/syscall-user-stores/README.md)
 ran separate native and BPF KVM guests, with actual `gettid` syscall entries.
 `results/px3-syscall-user-stores-20261010-01/` retains 63 completed cases:
 21 native `copy_to_user_nofault` entry calls, 21 compiled
@@ -28,7 +28,7 @@ destination to the helper and an initialized sixteen-byte stack source.
 Directly storing through that scalar rejected with EACCES after 14 processed
 instructions. Stock helper admission, therefore, supplied neither direct
 pointer authority nor general copy equivalence. The neighboring
-[CSV](../../experiments/proto/syscall-user-stores/measurements.csv) preserves byte
+[CSV](../../experiments/proto/archive/native-abi/syscall-user-stores/measurements.csv) preserves byte
 masks, statuses, admission verdicts and residency observations. Only the native
 entry callback sampled IRQ/preemption/RCU/page-fault state; BPF console zeros
 for those fields were unset placeholders and are empty in the extract.
@@ -38,7 +38,7 @@ The four-vCPU guest is existing Linux `7.1.8-00269-gb809cfaaf37b-dirty`
 KVM. Native/BPF entry observations use actual syscalls; the faulting-copy
 comparison uses the native task ioctl instead. These contexts cannot be
 silently treated as one interchangeable copy API. [Complete analysis and
-identities](../../experiments/proto/syscall-user-stores/README.md).
+identities](../../experiments/proto/archive/native-abi/syscall-user-stores/README.md).
 
 ## Root cause
 
@@ -47,7 +47,7 @@ Inference: treating it as rollback loses the observed writable prefix;
 treating helper admission as full user-copy equivalence loses valid-page
 faulting/residency behavior and the source's uncopied-byte return contract.
 The actual helper call also accepts scalar destination bits without granting
-direct store authority to those bits. [Byte masks, statuses and residency](../../experiments/proto/syscall-user-stores/measurements.csv).
+direct store authority to those bits. [Byte masks, statuses and residency](../../experiments/proto/archive/native-abi/syscall-user-stores/measurements.csv).
 
 ## Options and trade-offs
 
@@ -81,7 +81,7 @@ Compare every destination byte before/after failed copies, including each
 cross-page prefix, no-progress addresses and valid nonresident memory.
 Record the native uncopied count before errno normalization. Separate
 context fields actually sampled from unset placeholders, and preserve
-direct-store rejection beside helper success. [Observed case matrix](../../experiments/proto/syscall-user-stores/measurements.csv).
+direct-store rejection beside helper success. [Observed case matrix](../../experiments/proto/archive/native-abi/syscall-user-stores/measurements.csv).
 
 ## Related lessons
 

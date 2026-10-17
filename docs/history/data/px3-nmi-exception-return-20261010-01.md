@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-nmi-exception-return-20261010-01`. Run dat
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/nmi-exception-return/README.md](../../../experiments/proto/nmi-exception-return/README.md):
+From [experiments/proto/archive/native-abi/nmi-exception-return/README.md](../../../experiments/proto/archive/native-abi/nmi-exception-return/README.md):
 
 > Raw: `results/px3-nmi-exception-return-20261010-01/` retains compressed guest
 > ELF/binary, host executable, build/disassembly and execution logs, commands
@@ -14,7 +14,7 @@ From [experiments/proto/nmi-exception-return/README.md](../../../experiments/pro
 > of 64 carriers. Numeric fields are decimal. KVM event fields are snapshots
 > before/after the host action; every carrier is represented. Raw remains
 > retained. Reproduce:
-> `python3 experiments/proto/nmi-exception-return/run.py --out results/<new-run>`.
+> `python3 experiments/proto/archive/native-abi/nmi-exception-return/run.py --out results/<new-run>`.
 
 Recorded command/input/tool observations:
 

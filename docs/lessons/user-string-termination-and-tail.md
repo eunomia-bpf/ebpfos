@@ -7,7 +7,7 @@ buffers or use them as fixed-size map keys.
 
 ## What happened
 
-The [PX3 syscall string prototype](../../experiments/proto/syscall-user-strings/README.md),
+The [PX3 syscall string prototype](../../experiments/proto/archive/native-abi/syscall-user-strings/README.md),
 published in [7e279586](https://github.com/eunomia-bpf/ebpfos/commit/7e279586c84e9f78c5a31e56bf312e434e86d349),
 executed 153 actual `gettid` entries in separate four-vCPU native/BPF KVM
 guests on 2026-10-10. A native wrapper around exported `strncpy_from_user`
@@ -33,7 +33,7 @@ and fails for all three nofault readers.
 
 Evidence: `results/px3-syscall-user-strings-20261010-01/` retains compressed
 execution and stock admission output. Its analyzed
-[163-row CSV](../../experiments/proto/syscall-user-strings/measurements.csv)
+[163-row CSV](../../experiments/proto/archive/native-abi/syscall-user-strings/measurements.csv)
 keeps full destination bytes, controlled NUL positions, statuses and observed
 residency. Both components admit at 38 instructions / 194 JIT bytes, processing
 40 instructions with stock limits. The native test image is Linux
@@ -45,7 +45,7 @@ Only the native callback measures execution-context fields; the BPF CSV
 fields are empty placeholders. Its nineteen failures are nofault observations,
 not a claim that valid nonresident memory is inaccessible to Linux's faulting
 copy path. Logged bytes 16–31 are compiler-folded sentinels in the BPF arm,
-so they are not an independent overrun control. [Full observation scope](../../experiments/proto/syscall-user-strings/README.md).
+so they are not an independent overrun control. [Full observation scope](../../experiments/proto/archive/native-abi/syscall-user-strings/README.md).
 
 ## Root cause
 
@@ -77,7 +77,7 @@ it is appropriate only when the caller's actual source requests that padding.
 Compiling the original Linux closure requires more compiler/fault-recovery
 work under unchanged stock contracts and fits [Design P2–P4](../design.md).
 No latency was measured, so equal 38-instruction sizes do not establish equal
-cost. [Case and admission evidence](../../experiments/proto/syscall-user-strings/README.md).
+cost. [Case and admission evidence](../../experiments/proto/archive/native-abi/syscall-user-strings/README.md).
 
 ## Decision and rule location
 

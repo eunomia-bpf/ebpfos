@@ -60,7 +60,7 @@ the inherited 16 MiB logger. Saved translated/JIT bytes and function lengths
 agree with actual queried sizes. First builds, both guests and first extraction
 pass. Unexpected errors and recursion misses are zero.
 
-The runner archives and reuses [transport](../percpu-gs-origin/run.py), reading
+The runner archives and reuses [transport](../archive/native-abi/percpu-gs-origin/run.py), reading
 `.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage` in place (SHA256
 `af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39`).
 Linux reports `7.1.8-00269-gb809cfaaf37b-dirty`, #63 PREEMPT_DYNAMIC,

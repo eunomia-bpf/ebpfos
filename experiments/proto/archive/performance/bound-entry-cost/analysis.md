@@ -59,7 +59,7 @@ TSC reliable. The interrupted retry is not reported as execution evidence;
 the later complete oracle does supply the separate native comparison.
 
 The original argument-frame adapter costs about2.7 ns above its native scalar
-control. The [typed direct-call follow-up](../../../link-call-directions/README.md)
+control. The [typed direct-call follow-up](../../native-abi/link-call-directions/README.md)
 removes that adapter by binding independently verified scalar globals, and
 measures both call directions. No WK function count or whole-kernel speed
 claim follows from either fixture.

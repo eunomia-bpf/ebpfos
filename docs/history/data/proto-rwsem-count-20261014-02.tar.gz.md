@@ -4,13 +4,13 @@ Recorded 2026-10-10 from `results/proto-rwsem-count-20261014-02.tar.gz`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/rwsem-count-acquisition-steps/README.md](../../../experiments/proto/rwsem-count-acquisition-steps/README.md):
+From [experiments/proto/archive/native-abi/rwsem-count-acquisition-steps/README.md](../../../experiments/proto/archive/native-abi/rwsem-count-acquisition-steps/README.md):
 
 > ```sh
-> python3 experiments/proto/rwsem-count-acquisition-steps/run.py --out results/<fresh>
-> python3 experiments/proto/rwsem-count-acquisition-steps/extract.py --raw results/<fresh>
+> python3 experiments/proto/archive/native-abi/rwsem-count-acquisition-steps/run.py --out results/<fresh>
+> python3 experiments/proto/archive/native-abi/rwsem-count-acquisition-steps/extract.py --raw results/<fresh>
 > # Historical cleanup comparison:
-> python3 experiments/proto/rwsem-count-acquisition-steps/compare.py --before results/proto-rwsem-count-20261014-02 --after results/proto-rwsem-count-20261014-03
+> python3 experiments/proto/archive/native-abi/rwsem-count-acquisition-steps/compare.py --before results/proto-rwsem-count-20261014-02 --after results/proto-rwsem-count-20261014-03
 > ```
 
 Recorded command/input/tool observations:

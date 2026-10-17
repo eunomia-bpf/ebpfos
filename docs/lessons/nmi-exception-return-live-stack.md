@@ -8,7 +8,7 @@ On 2026-10-10 [091fff3d](https://github.com/eunomia-bpf/ebpfos/commit/091fff3d) 
 
 NMI blocking did not protect the complete lifetime of a native NMI handler
 that took and returned from another exception. The
-[exception-return prototype](../../experiments/proto/nmi-exception-return/README.md)
+[exception-return prototype](../../experiments/proto/archive/native-abi/nmi-exception-return/README.md)
 delivers 128 actual KVM NMIs and 64 real UD2 exceptions in 64 small carriers.
 Every carrier reaches C++ NMI depth two while the first body's locals and
 saved entry frame are still live.
@@ -51,7 +51,7 @@ does when an NMI interrupts a compiled invocation that already owns it.
 
 Evidence: `results/px3-nmi-exception-return-20261010-01/`, analyzed by the
 prototype README and its neighboring
-[576-record CSV](../../experiments/proto/nmi-exception-return/measurements.csv).
+[576-record CSV](../../experiments/proto/archive/native-abi/nmi-exception-return/measurements.csv).
 Native Clang 18.1.3, KVM API 12 on host Linux `6.8.0-124-generic` #124-Ubuntu;
 2 MiB supervisor RWX fixture mappings and one retained flat-ELF RWX warning.
 No Linux guest, BPF admission/JIT, custom JIT or whole-image run is claimed.

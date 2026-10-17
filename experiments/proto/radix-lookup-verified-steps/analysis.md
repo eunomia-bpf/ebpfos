@@ -14,7 +14,7 @@ There is no whole-image batch, product change, cycle measurement or WK gain.
 The parser's [priority CSV](../integer-parser-verified-steps/priority.csv)
 ranks this root sixth, reaching 12,269 compiled callers in WK `175901`'s
 recorded graph. Counts overlap and include other blockers. The existing
-[radix study](../radix-retry-ranking/analysis.md) answers why height fails to
+[radix study](../archive/native-abi/radix-retry-ranking/analysis.md) answers why height fails to
 bound restarts and why partial unrolling does not admit the reader. It contains
 no generic returning transformation or BPF execution. This prototype answers
 that remaining compiler/execution question, without repeating its cap and

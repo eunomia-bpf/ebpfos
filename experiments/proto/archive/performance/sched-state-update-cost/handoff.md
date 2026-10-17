@@ -66,5 +66,5 @@ full state outside the timed window. It does not implement the set-wide
 BusyBox drain. You own the single publication point, rollback journal,
 whole-call drain and active-set count. Current retained evidence stays
 87 installed /six observed; PX2 adds zero. For the 24 remaining preflight
-refusals, P has [23 missing callback-prototype comparisons](../../../sched-callback-layout/README.md)
+refusals, P has [23 missing callback-prototype comparisons](../../native-abi/sched-callback-layout/README.md)
 to implement and recheck; a possible 110 entries remains a prediction.

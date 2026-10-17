@@ -76,7 +76,7 @@ Measure outside the replacement and disable accounting during timing. Removing
 measurement code saves about0.39–0.45us here. The remaining whole-entry gap is
 about0.26–0.31us, which should not be assigned wholly to JIT code generation.
 
-The already measured [direct binding](../../../link-call-directions/README.md) is
+The already measured [direct binding](../../native-abi/link-call-directions/README.md) is
 the compiler shape to use: verify a typed global and its complete dependencies;
 resolve physical argument ABI and imports before publication; patch native
 entry sites directly to its JIT address; retain immutable old caller/callee

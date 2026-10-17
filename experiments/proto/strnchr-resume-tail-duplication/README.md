@@ -5,7 +5,7 @@
 After cutting `strnchr`'s loop, does giving fresh and resumed entry separate
 copies of its finite search tail reduce verifier work? Both copies stay in
 **one verified function**. This differs from the earlier
-[phase-function experiment](../xattr-phase-functions/README.md), which added
+[phase-function experiment](../archive/native-abi/xattr-phase-functions/README.md), which added
 separately verified calls, and from [local SSA forwarding](../strnchr-local-spill-values/README.md),
 which is present in both controls here.
 

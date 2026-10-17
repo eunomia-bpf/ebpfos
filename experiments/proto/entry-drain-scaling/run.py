@@ -45,7 +45,7 @@ def main():
   command(out,['clang++-18','-O2','-std=c++17','-Wall','-Wextra','-Werror','-static','-I',source,'-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',source/'control.cpp',w/'native.o',LIBRARY,'-lelf','-lz','-lzstd','-o',w/'control'],'control-build')
   for name in ('native.o','control'):packed(out/(name+'.gz'),(w/name).read_bytes())
   packed(out/'context.json.gz',json.dumps(dict(image=str(IMAGE),image_sha256=hashlib.sha256(IMAGE.read_bytes()).hexdigest(),library=str(LIBRARY),runtime=snapshots,entries=[8,32,128],loads=3,trials=101,warmups=10,cpus=4,guest_memory_mb=1024,limit_changes=False),indent=2).encode())
-  path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes())
+  path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes())
   spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
   for mode in ('native','compiled','null'):
    files={'control':w/'control'}

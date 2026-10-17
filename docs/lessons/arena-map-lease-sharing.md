@@ -48,7 +48,7 @@ On October 6 the [component PUSHF regression](https://github.com/eunomia-bpf/ebp
 
 The October 11 [early WK checkpoint and CSV](../history/wk-runs/wk-early-ready-20261011T0326.md) finds the same L1 ownership boundary on ordinary generated maps: `in_gate_area` and `topology_get_logical_id` return `EBUSY`, print `map is exclusively owned by another BPF program`, and process zero verifier instructions. Separate fresh individual guests repeat both exact object/loader/image/BTF/authority observations, so concurrent cohort loading alone does not explain them. Neither body is checked. The reporting parser previously selected the following statistics line; it now preserves the actual ownership diagnostic and its own normalized cause. This is a reporting repair, not a lease-policy change or evidence that retrying after a delay succeeds in these cases. Complete raw triplets, serials and 152 host tests are cited in that analysis.
 
-The October 11 [PTE execution fixture](../../experiments/proto/pte-preserve-jit/analysis.md)
+The October 11 [PTE execution fixture](../../experiments/proto/archive/native-abi/pte-preserve-jit/analysis.md)
 repeats the optional internal-map alias stop in attempt 04: `EBUSY`, zero
 processed instructions. Removing only `BPF_F_MMAPABLE` reaches body checking.
 After successful admission, attempt 07 stops at the initial userspace map

@@ -4,7 +4,7 @@ Two nofault APIs can return the same error and preserve context while leaving di
 
 ## What happened
 
-On 2026-10-10 [b0190943](https://github.com/eunomia-bpf/ebpfos/commit/b0190943), the [partial kernel nofault copy prototype](../../experiments/proto/nofault-copy-prefix/README.md)
+On 2026-10-10 [b0190943](https://github.com/eunomia-bpf/ebpfos/commit/b0190943), the [partial kernel nofault copy prototype](../../experiments/proto/archive/native-abi/nofault-copy-prefix/README.md)
 ran 4,800 native `copy_from_kernel_nofault` and 4,800 compiled helper calls
 in KVM. Both returned EFAULT on 3,008 calls and preserved inherited
 page-fault-disable counts 0/2, IRQ state, preemption count and RCU depth at

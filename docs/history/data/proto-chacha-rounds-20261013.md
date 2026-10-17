@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-chacha-rounds-20261013`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/chacha-round-verification/README.md](../../../experiments/proto/chacha-round-verification/README.md):
+From [experiments/proto/archive/native-abi/chacha-round-verification/README.md](../../../experiments/proto/archive/native-abi/chacha-round-verification/README.md):
 
 > A split must retain the original cached word snapshot and defer source stores
 > until the same exit. Separately checking the step also avoids repeatedly
@@ -17,8 +17,8 @@ From [experiments/proto/chacha-round-verification/README.md](../../../experiment
 > `results/proto-chacha-rounds-20261013-global/`. Reproduce the corrected form:
 >
 > ```sh
-> python3 experiments/proto/chacha-round-verification/run.py --out results/<new-run>
-> python3 experiments/proto/chacha-round-verification/extract.py --raw results/<new-run>
+> python3 experiments/proto/archive/native-abi/chacha-round-verification/run.py --out results/<new-run>
+> python3 experiments/proto/archive/native-abi/chacha-round-verification/extract.py --raw results/<new-run>
 > ```
 
 Recorded command/input/tool observations:

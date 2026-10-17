@@ -29,7 +29,7 @@ def main():
         oracle = work/'oracle.txt'
         oracle.write_bytes(gzip.decompress((raw/'native/oracle.txt.gz').read_bytes()))
         files['oracle.txt'] = oracle
-        transport_path = ROOT/'experiments/proto/percpu-gs-origin/run.py'
+        transport_path = ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py'
         spec = importlib.util.spec_from_file_location('transport', transport_path)
         transport = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(transport)

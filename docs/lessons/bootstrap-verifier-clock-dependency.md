@@ -6,7 +6,7 @@ can inspect that program.
 
 ## What happened
 
-[4f71f2ed](https://github.com/eunomia-bpf/ebpfos/commit/4f71f2edb5da292b4c6b06c95ae9898aca1f86d2) records the seven boots and four failed host preparations described below. The fixture uses Clang/LLD 18.1.3, QEMU 8.2.2, four vCPUs and 512 MiB; native carriers `7.1.8-px3-boot-early #1/#2` come from kernel `286c34d8`. It disables project runtime/KOperation options, LTO and BTF. This is a native-loader control, not a compiled-kernel boot. [Configuration, exact identities and failures](../../experiments/proto/bootstrap-before-scheduler/README.md).
+[4f71f2ed](https://github.com/eunomia-bpf/ebpfos/commit/4f71f2edb5da292b4c6b06c95ae9898aca1f86d2) records the seven boots and four failed host preparations described below. The fixture uses Clang/LLD 18.1.3, QEMU 8.2.2, four vCPUs and 512 MiB; native carriers `7.1.8-px3-boot-early #1/#2` come from kernel `286c34d8`. It disables project runtime/KOperation options, LTO and BTF. This is a native-loader control, not a compiled-kernel boot. [Configuration, exact identities and failures](../../experiments/proto/archive/native-abi/bootstrap-before-scheduler/README.md).
 
 On 2026-10-10 PX3 ran four separate four-vCPU KVM boots with a native carrier
 immediately after memory initialization, text-patching setup, scheduler setup
@@ -16,8 +16,8 @@ then faulted at `ktime_get+0x88/0xd0`, address zero, through
 record appeared, and the invalid-pointer control was never reached. All four
 entries had one online CPU, IRQs disabled, slab available and preemption count
 one. Raw: `results/px3-bootstrap-before-scheduler-20261010-04/`, stage
-subdirectories. [Analysis and identities](../../experiments/proto/bootstrap-before-scheduler/README.md),
-[small key data](../../experiments/proto/bootstrap-before-scheduler/key-data.csv).
+subdirectories. [Analysis and identities](../../experiments/proto/archive/native-abi/bootstrap-before-scheduler/README.md),
+[small key data](../../experiments/proto/archive/native-abi/bootstrap-before-scheduler/key-data.csv).
 
 The same-image follow-up is described next; the five faulting boots supply no program-rejection verdict.
 
@@ -42,7 +42,7 @@ the linked analysis and CSV include these controls and all host failures.
 
 ## Root cause
 
-The observed fault is before verifier-state allocation, at its unconditional clock read. Bracketing timekeeping on the same image supports timekeeper initialization as this fixture's missing prerequisite; it does not isolate every preceding initialization call or establish an earliest boundary on every configuration. The text-patching hypothesis remained untested. [Source explanation and stage matrix](../../experiments/proto/bootstrap-before-scheduler/README.md).
+The observed fault is before verifier-state allocation, at its unconditional clock read. Bracketing timekeeping on the same image supports timekeeper initialization as this fixture's missing prerequisite; it does not isolate every preceding initialization call or establish an earliest boundary on every configuration. The text-patching hypothesis remained untested. [Source explanation and stage matrix](../../experiments/proto/archive/native-abi/bootstrap-before-scheduler/README.md).
 
 ## Options and trade-offs
 
@@ -61,7 +61,7 @@ Pre-admitting self-contained bootstrap code avoids this particular loader depend
 
 [Design Bootstrap/P1/P8](../design.md) owns the eventual compiled loader and
 single handoff. [AGENTS.md](../../AGENTS.md) owns execution evidence and
-the permitted verifier changes. The fixture waits until the measured working boundary and defers its reference puts; it supplies no new product rule or claim of synchronous reclamation. [Recorded decision](../../experiments/proto/bootstrap-before-scheduler/README.md).
+the permitted verifier changes. The fixture waits until the measured working boundary and defers its reference puts; it supplies no new product rule or claim of synchronous reclamation. [Recorded decision](../../experiments/proto/archive/native-abi/bootstrap-before-scheduler/README.md).
 
 ## Notice it early
 
@@ -71,7 +71,7 @@ Keep pre-timekeeping faults separate from the later
 [zero-resolution timing observation](early-boot-timing-resolution.md) and from
 [file-descriptor publication dependencies](bootstrap-file-descriptor-publication.md).
 
-Retain an early console and bracket the suspected prerequisite on the same image. Separate host compilation failures, entry faults, analysis outcomes, JIT publication, execution and reclamation; the [key-data extract](../../experiments/proto/bootstrap-before-scheduler/key-data.csv) does so without turning an unreached negative control into a rejection.
+Retain an early console and bracket the suspected prerequisite on the same image. Separate host compilation failures, entry faults, analysis outcomes, JIT publication, execution and reclamation; the [key-data extract](../../experiments/proto/archive/native-abi/bootstrap-before-scheduler/key-data.csv) does so without turning an unreached negative control into a rejection.
 
 ## Related lessons
 

@@ -13,7 +13,7 @@ all guest identities and commands' raw paths.
 The [actual-core survey](../core-verifier-loop-cuts/analysis.md) measured
 `xas_find_marked` as the largest confirmed CORE body in its selected verifier
 clusters: 328 BPF slots. Scalar outlining retained its infinite-loop
-rejection. The [native marked-step prototype](../xarray-marked-steps/analysis.md)
+rejection. The [native marked-step prototype](../archive/native-abi/xarray-marked-steps/analysis.md)
 then showed which traversal state a handwritten step needs; it did not
 transform or load the saved LLVM function. This prototype answers that
 remaining compiler/admission question for one selected body.

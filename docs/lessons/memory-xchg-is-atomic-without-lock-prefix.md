@@ -7,7 +7,7 @@ memory then hides returned values that no indivisible exchange could produce.
 ## What happened
 
 On 2026-10-10 [74d3b711c](https://github.com/eunomia-bpf/ebpfos/commit/74d3b711c8f2802bc9dcc1cc3b365ba6f3f138e1)
-published the [four-worker exchange prototype](../../experiments/proto/xchg-memory-implicit-lock/README.md), which
+published the [four-worker exchange prototype](../../experiments/proto/archive/native-abi/xchg-memory-implicit-lock/README.md), which
 runs 768 native trials / 3,072 operations in a real four-vCPU KVM Linux
 AMD guest. Unprefixed XCHG and LOCK XCHG each fit a complete serial exchange
 order in all 256 trials. A split MOV/MFENCE/read-rendezvous/MFENCE/MOV control
@@ -38,7 +38,7 @@ and effect recognition costs more lifter work than a prefix test but preserves
 the source. The split control adds a rendezvous, so its timing is no lowering
 overhead comparison. Native medians of 610/580/1770 ns at 32 bits and
 620/630/1770 ns at 64 bits include clocks and contention; they establish no
-prefix speed advantage. [Producer analysis](../../experiments/proto/xchg-memory-implicit-lock/README.md).
+prefix speed advantage. [Producer analysis](../../experiments/proto/archive/native-abi/xchg-memory-implicit-lock/README.md).
 
 ## Decision and rule location
 
@@ -53,7 +53,7 @@ and do not establish fault, MMIO or interrupt behavior.
 The README analyzes `results/px3-xchg-memory-implicit-lock-20261010-01/`
 (the initial host compilation failure) and
 `results/px3-xchg-memory-implicit-lock-20261010-02/` (the successful KVM run).
-Its [777-row CSV](../../experiments/proto/xchg-memory-implicit-lock/measurements.csv)
+Its [777-row CSV](../../experiments/proto/archive/native-abi/xchg-memory-implicit-lock/measurements.csv)
 retains both attempts. All expected outcomes, full returns, narrow memory
 upper bits, guards and contexts pass in the final run. Original diagnostics
 and all compressed raw remain retained; timing outlier causes are untraced.
@@ -69,7 +69,7 @@ Classify the complete opcode and operand form before lowering. Observe all
 returned old values, guards and final memory under a conflicting schedule,
 then ask whether one serial exchange order explains the whole observation.
 Include narrow register zero-extension and preserved memory upper bits.
-[Run and independent audit](../../experiments/proto/xchg-memory-implicit-lock/README.md).
+[Run and independent audit](../../experiments/proto/archive/native-abi/xchg-memory-implicit-lock/README.md).
 
 ## Related lessons
 

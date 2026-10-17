@@ -4,7 +4,7 @@ A native instruction oracle must compile against the configured kernel’s real 
 
 ## What happened
 
-On 2026-10-10 the safe-MSR prototype first tried `rdmsrl_safe`, while the configured header exposed `rdmsrq_safe`. The first build failure is retained in `results/px3-msr-fault-status-20261010-01/`; the corrected comparison is reported in [the prototype README](../../experiments/proto/msr-fault-status/README.md) and `results/px3-msr-fault-status-20261010-02/`. This lessons lane did not rerun it.
+On 2026-10-10 the safe-MSR prototype first tried `rdmsrl_safe`, while the configured header exposed `rdmsrq_safe`. The first build failure is retained in `results/px3-msr-fault-status-20261010-01/`; the corrected comparison is reported in [the prototype README](../../experiments/proto/archive/native-abi/msr-fault-status/README.md) and `results/px3-msr-fault-status-20261010-02/`. This lessons lane did not rerun it.
 
 ## Root cause
 

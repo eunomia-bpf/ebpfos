@@ -4,7 +4,7 @@ User-address validity does not imply success without resolving a page fault. Cho
 
 ## What happened
 
-On 2026-10-10 [910a0618](https://github.com/eunomia-bpf/ebpfos/commit/910a0618) reset anonymous pages with MADV_DONTNEED and checked mincore in four-vCPU repository-test KVM. Native copy_from_user and a compiled sleepable helper returned zero successfully and made the page resident; native/BPF nofault reads returned EFAULT and left it nonresident. Both helper components admitted as sleepable SYSCALL programs. Direct dereference of their scalar address rejected; faulting helper use in raw tracepoint rejected as non-sleepable. Evidence: [the report](../../experiments/proto/syscall-user-memory/README.md), `results/px3-syscall-user-memory-20261010-03/`. The native carrier used the kernel’s bounded sleepable entry wrapper; it supplies no actual task-register typing or compiled syscall-entry result.
+On 2026-10-10 [910a0618](https://github.com/eunomia-bpf/ebpfos/commit/910a0618) reset anonymous pages with MADV_DONTNEED and checked mincore in four-vCPU repository-test KVM. Native copy_from_user and a compiled sleepable helper returned zero successfully and made the page resident; native/BPF nofault reads returned EFAULT and left it nonresident. Both helper components admitted as sleepable SYSCALL programs. Direct dereference of their scalar address rejected; faulting helper use in raw tracepoint rejected as non-sleepable. Evidence: [the report](../../experiments/proto/archive/native-abi/syscall-user-memory/README.md), `results/px3-syscall-user-memory-20261010-03/`. The native carrier used the kernel’s bounded sleepable entry wrapper; it supplies no actual task-register typing or compiled syscall-entry result.
 
 ## Root cause
 

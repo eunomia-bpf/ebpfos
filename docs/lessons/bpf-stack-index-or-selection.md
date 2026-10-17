@@ -4,7 +4,7 @@ A numerically equivalent address calculation can use a pointer operation the sto
 
 ## What happened
 
-On 2026-10-10 [7cf8d5b0](https://github.com/eunomia-bpf/ebpfos/commit/7cf8d5b0), an initial [stack-barrier prototype](../../experiments/proto/stack-barrier-entry/README.md)
+On 2026-10-10 [7cf8d5b0](https://github.com/eunomia-bpf/ebpfos/commit/7cf8d5b0), an initial [stack-barrier prototype](../../experiments/proto/archive/native-abi/stack-barrier-entry/README.md)
 control used a volatile eight-byte stack array and `index = len & 7`, intending
 to compare that index before and after atomic OR-by-zero. The no-atomic
 baseline itself rejected in KVM: Clang 18.1.3 BPF v3 emitted `r2 = r10`,
@@ -117,7 +117,7 @@ under [design P2–P4/P6](../design.md).
 
 ## Decision and rule location
 
-[Design Compilation and Verification](../design.md) require generic faithful lowering into stock-supported operations. The [prototype report](../../experiments/proto/stack-barrier-entry/README.md) retains this rejected baseline and labels its replacement as a diagnostic. The initial prototype implemented no product repair; the later compiler repair and its measured subset are recorded above.
+[Design Compilation and Verification](../design.md) require generic faithful lowering into stock-supported operations. The [prototype report](../../experiments/proto/archive/native-abi/stack-barrier-entry/README.md) retains this rejected baseline and labels its replacement as a diagnostic. The initial prototype implemented no product repair; the later compiler repair and its measured subset are recorded above.
 
 ## Notice it early
 

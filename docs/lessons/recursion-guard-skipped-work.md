@@ -16,7 +16,7 @@ task storage was live. Distinct admitted instances delivered all 2,058
 timer attempts with no errors/misses and 2,026 measured loop overlaps.
 Each case made 100,000 task attempts.
 
-The [prototype report](../../experiments/proto/private-stack-entry/README.md)
+The [prototype report](../../experiments/proto/archive/native-abi/private-stack-entry/README.md)
 identifies Clang 18.1.3/BPF v3 and Linux
 `7.1.8-00269-gb809cfaaf37b-dirty` #63's stock verifier/JIT in four-vCPU KVM,
 with both carriers pinned to CPU 0. Raw compressed logs, JIT/IP records,

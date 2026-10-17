@@ -7,8 +7,8 @@ returned carry is correct.
 ## What happened
 
 On 2026-10-10 [d73a31862](https://github.com/eunomia-bpf/ebpfos/commit/d73a31862)
-published the native control and its complete [trial CSV](../../experiments/proto/bit-update-shared-word/measurements.csv).
-The [bit-update prototype](../../experiments/proto/bit-update-shared-word/README.md)
+published the native control and its complete [trial CSV](../../experiments/proto/archive/native-abi/bit-update-shared-word/measurements.csv).
+The [bit-update prototype](../../experiments/proto/archive/native-abi/bit-update-shared-word/README.md)
 executes 1,536 native four-worker trials / 6,144 BTS/BTR/BTC operations in
 a real KVM AMD guest. Workers select either one common bit or four distinct
 bits in an aligned ordinary RAM word. Independent analysis compares every
@@ -36,7 +36,7 @@ binding obligation. This prototype adds a measured shared-word counterexample,
 not a product fix or a general concurrency proof.
 
 The README analyzes `results/px3-bit-update-shared-word-20261010-01/`;
-its adjacent [CSV](../../experiments/proto/bit-update-shared-word/measurements.csv)
+its adjacent [CSV](../../experiments/proto/archive/native-abi/bit-update-shared-word/measurements.csv)
 retains all trials, carries, timing windows and verdicts. All guards,
 unrelated bits and context checks pass. Compressed raw remains retained.
 No BPF admission, replacement, other width, fault or interrupt execution was
@@ -46,7 +46,7 @@ The guest was four-vCPU/512-MiB KVM with QEMU 8.2.2, native Linux
 `b809cfaaf37b-dirty #63`, GCC 13.3.0/GNU ld 2.42 and AMD EPYC 7R12.
 Workers were bound before wakeup and joined before removal; the start
 rendezvous does not force overlap within an instruction. Only CF was measured.
-[Setup, disassembly and complete observation scope](../../experiments/proto/bit-update-shared-word/README.md).
+[Setup, disassembly and complete observation scope](../../experiments/proto/archive/native-abi/bit-update-shared-word/README.md).
 
 ## Options and trade-offs
 
@@ -65,11 +65,11 @@ Comparing complete memory and returned bits against all 24 orders takes more
 oracle effort than checking CF alone, but catches this observed failure.
 Operation windows include dispatch, clocks, SETC and contention, sometimes
 with zero resolution; they select no fastest lowering or native/BPF overhead.
-[Measured limits](../../experiments/proto/bit-update-shared-word/README.md).
+[Measured limits](../../experiments/proto/archive/native-abi/bit-update-shared-word/README.md).
 
 ## Decision and rule location
 
-The [prototype](../../experiments/proto/bit-update-shared-word/README.md)
+The [prototype](../../experiments/proto/archive/native-abi/bit-update-shared-word/README.md)
 retains the complete word/carry histories and explicit LOCK controls.
 The [unlocked carry contract](unlocked-bit-carry-contract.md) owns the
 existing compiler binding obligation; this lesson adds the shared-word
@@ -82,7 +82,7 @@ Use different bits in one word as well as one shared bit. Compare the complete
 word and every old-bit return together, preserving all compatible orders
 rather than inventing one unique order. Retain successful unlocked trials
 without treating their bounded absence of loss as an atomicity proof.
-[Full trial data](../../experiments/proto/bit-update-shared-word/measurements.csv).
+[Full trial data](../../experiments/proto/archive/native-abi/bit-update-shared-word/measurements.csv).
 
 ## Related lessons
 

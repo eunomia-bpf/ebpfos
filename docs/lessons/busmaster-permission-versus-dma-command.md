@@ -5,7 +5,7 @@ command still finishes and reports its ordinary completion cause.
 
 ## What happened
 
-On 2026-10-10, the [native bus-master control](../../experiments/proto/device-busmaster-completion/README.md)
+On 2026-10-10, the [native bus-master control](../../experiments/proto/archive/native-abi/device-busmaster-completion/README.md)
 ran 80 cases / 240 joined DMA commands in a four-vCPU KVM guest. A coherent
 allocation held a seeded source and a poisoned 256-byte destination. All
 16 requests submitted with PCI bus mastering disabled and all 16 disabled
@@ -54,7 +54,7 @@ and retirement; no product rule or kernel path changed.
 
 Raw `results/px3-device-busmaster-completion-20261010-01/` remains compressed.
 The linked README and adjacent
-[84-row CSV](../../experiments/proto/device-busmaster-completion/measurements.csv)
+[84-row CSV](../../experiments/proto/archive/native-abi/device-busmaster-completion/measurements.csv)
 retain every case, complete command/configuration readbacks, destination
 counts, CPU identity and zero guest exit. The original archive passes its
 full gzip checksum; no extraction recovery or rerun occurred. Native Linux

@@ -8,7 +8,7 @@ equal negated values but different ADC results.
 
 ## What happened
 
-The [native negation control](../../experiments/proto/negation-complement-carry/README.md)
+The [native negation control](../../experiments/proto/archive/native-abi/negation-complement-carry/README.md)
 runs 128 comparisons at 8/16/32/64 bits on four-vCPU KVM, including 64
 hard timer interrupts. It compares NEG with NOT followed by ADD 1 and
 passes each operation's carry directly to an actual ADC on a distinct
@@ -28,7 +28,7 @@ The observed CF rule agrees with Intel's [NEG reference](https://www.intel.com/c
 
 NEG produces subtraction flags; NOT followed by ADD produces addition flags.
 Equal modular integers do not imply equal borrow and carry state. The
-[independent arithmetic audit](../../experiments/proto/negation-complement-carry/README.md)
+[independent arithmetic audit](../../experiments/proto/archive/native-abi/negation-complement-carry/README.md)
 derives the flags separately and retains every following receiver result.
 
 A compiler recognizing this integer identity must also account for live
@@ -39,7 +39,7 @@ At 32 bits both sequences clear upper register bits; at 8/16 bits both
 retain them. Those correct register writes do not repair the flag mismatch.
 
 Evidence: `results/px3-negation-complement-carry-20261010-02/`, analyzed in
-the prototype README with an [adjacent CSV](../../experiments/proto/negation-complement-carry/measurements.csv).
+the prototype README with an [adjacent CSV](../../experiments/proto/archive/native-abi/negation-complement-carry/measurements.csv).
 Independent arithmetic checks all values, six flags and receiver outputs;
 all context and timeout checks pass. The same analysis and CSV retain the
 initial failed host build in `results/px3-negation-complement-carry-20261010-01/`
@@ -72,7 +72,7 @@ cycles. No product code or canonical image was changed.
 
 The [design's compilation and P4 requirements](../design.md) own faithful
 instruction lifting. This control constrains a future lowering; it publishes
-no product rewrite. The [prototype](../../experiments/proto/negation-complement-carry/README.md)
+no product rewrite. The [prototype](../../experiments/proto/archive/native-abi/negation-complement-carry/README.md)
 and adjacent CSV retain successful execution, failed build and failed
 extraction separately.
 

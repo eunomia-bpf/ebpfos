@@ -15,7 +15,7 @@ in this VM. This is not a bare-metal cost or BPF admission result.
 The explicit error is part of source semantics, and this handler differs from
 type-3 MOV register retention. Existing exception semantics remain
 in `docs/design.md` P4 and the assembly architecture.
-Evidence: `experiments/proto/msr-fault-status/README.md`, compressed raw output
+Evidence: `experiments/proto/archive/native-abi/msr-fault-status/README.md`, compressed raw output
 in `results/px3-msr-fault-status-20261010-02/`; build failure in `-01/`.
 
 ## Root cause
