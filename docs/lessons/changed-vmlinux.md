@@ -39,3 +39,8 @@ Establish that the shared producer is complete before BTF extraction; distinguis
 ## Related lessons
 
 [canonical inputs tmp](canonical-inputs-tmp.md), [descriptor id drift](descriptor-id-drift.md), [measurement identity drift](measurement-identity-drift.md).
+
+
+## A retained seed and the final linked image are different stages,October17
+
+The [8471-interface WK handoff/CSVs](../history/wk-runs/wk-string-catalog-20261017T000152Z/analysis.md) starts from P's older8459 BTF seed,but its actual link log already runs the newer post-kallsyms storage finalizer. A fresh replay against the final ELF finds10813 exact allocation coordinates and0 remaining moves;all8459 prior callable IDs/20362 reachable prototype records remain equal to the current final-storage guest. Inspect the actual final artifact and executed link tail before inferring a storage regression from seed age. Conversely,preserved numeric callable IDs alone do not justify old verdict reuse:the changed boot/BTF and12 extra interfaces still require matching-image cache keys. The one unchanged4CPU/4GiB bootstrap checks registry/native guards only;it adds0 original admissions,links or timing samples. Raw commands/serial/finalizer readback remain under `results/wk-string-catalog-20261017T000152Z/`.
