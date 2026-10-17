@@ -1,0 +1,7 @@
+arm,position,copy,local_keep,episode_ns,native_before_ns,native_after_ns,saving_against_min_native_ns,saving_against_mean_native_ns,cold_load_charged_ns,episode_over_native_mean,scope
+forward,0,0,False,10065495511,9198016472,9036132265,-1029363246,-948421142.5,610613321,1.1040269174261481,"Fresh boot and loaded graph instances; copy denotes load-order index, not the same physical address across boots"
+forward,1,1,True,7617636161,8722455872,9670897299,1104819711,1579040424.5,0,0.8283031473576439,"Fresh boot and loaded graph instances; copy denotes load-order index, not the same physical address across boots"
+forward,2,2,True,7851777299,9160746499,9487627026,1308969200,1472409463.5,0,0.8420870901662186,"Fresh boot and loaded graph instances; copy denotes load-order index, not the same physical address across boots"
+reverse,0,2,False,9968507563,9303632265,9027105480,-941402083,-803138690.5,985609018,1.0876275359641834,"Fresh boot and loaded graph instances; copy denotes load-order index, not the same physical address across boots"
+reverse,1,1,True,7844347253,9315499416,8964960862,1120613609,1295882886.0,0,0.8582220724978619,"Fresh boot and loaded graph instances; copy denotes load-order index, not the same physical address across boots"
+reverse,2,0,True,7320339097,9189574883,8888069080,1567729983,1718482884.5,0,0.8098775605917159,"Fresh boot and loaded graph instances; copy denotes load-order index, not the same physical address across boots"

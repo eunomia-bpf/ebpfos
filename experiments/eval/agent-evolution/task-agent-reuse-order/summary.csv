@@ -1,0 +1,3 @@
+arm,copy_order,long_keeps,long_faster_than_both,long_slower_than_native_mean,signed_long_saving_against_min_native_ns,checks,allocation_units,short_tasks_skipped,loaded,released
+forward,0;1;2,2,2,1,1384425665,531,10065600,3,6,6
+reverse,2;1;0,2,2,1,1746941509,531,10065600,3,6,6

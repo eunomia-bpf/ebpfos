@@ -1,0 +1,3 @@
+control,rejected,scope
+wrong-reverse-label,True,host-only altered actual comparison input; no new KVM
+changed-reverse-controller,True,host-only altered actual comparison input; no new KVM

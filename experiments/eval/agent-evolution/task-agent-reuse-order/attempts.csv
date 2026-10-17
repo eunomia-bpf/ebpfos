@@ -1,0 +1,4 @@
+stage,arm,rc,KVM
+shared-host-controller-build,both,0,False
+KVM,forward,0,True
+KVM,reverse,0,True

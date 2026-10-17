@@ -1,0 +1,17 @@
+metric,value
+kvm_boots,2
+controller_builds,1
+checks,1062
+failed_checks,0
+allocation_units,20131200
+mmap_calls,36043520
+loaded_real_bodies,12
+released_graphs,12
+short_tasks_skipping_qualification,6
+long_keeps,4
+long_episodes_faster_than_both_native_neighbors,4
+long_episodes_slower_than_native_mean,2
+copy_indices_with_changed_keep,2
+copy_indices_with_changed_benefit_sign,2
+summed_long_saving_against_min_native_ns,3131367174
+new_whole_image_credit,0

@@ -3,7 +3,7 @@
 #include "../task-agent/controller.cpp"
 #undef WK_AGENT_CONTROLLER_LIBRARY
 struct Calibration {uint64_t saving,units,refresh,cold;};
-static int reuse_experiment(){
+static int reuse_experiment(bool reverse){
  alarm(180);int errors=0;
  std::ofstream checks("/output/checks.csv"),samples("/output/samples.csv"),windows("/output/windows.csv"),requests("/output/requests.csv"),admissions("/output/admissions.csv"),episodes("/output/episodes.csv"),releases("/output/releases.csv");
  checks<<"check,actual,expected,passed\n";samples<<"case,copy,phase,actor,pid,version,units,completed,mmap_calls,munmap_calls,retries,errors,maps_before,maps_after,duration_ns\n";
@@ -46,9 +46,9 @@ static int reuse_experiment(){
   window(name,copy,"chosen-work",attempt?(keep?1:0):-1,units);select(name,copy,-1,"restore-native");if(final)close_cohort();auto end=stamp();auto after=window(name,copy,"after-native",-1,units);
   episodes<<name<<','<<copy<<','<<units<<','<<attempt<<','<<prior.saving<<','<<prior.units<<','<<estimated_cost<<','<<keep<<','<<qualified<<','<<saving<<",4096,"<<begin<<','<<end<<','<<end-begin<<','<<before.second<<','<<after.second<<','<<load_begin<<','<<load_end<<'\n';episodes.flush();
  };
- episode("cold-short",0,65536,false);check("no cold body loads for skipped short",ids.size(),0);
- for(int copy=0;copy<3&&!errors;++copy){episode("long",copy,1048576,copy==2);if(copy<2)episode("warm-short",copy,65536,false);}
+ episode("cold-short",reverse?2:0,65536,false);check("no cold body loads for skipped short",ids.size(),0);
+ for(int position=0;position<3&&!errors;++position){int copy=reverse?2-position:position;episode("long",copy,1048576,position==2);if(position<2)episode("warm-short",copy,65536,false);}
  if(manager.object)close_cohort();Command stop{'X',0};write(commands[1],&stop,sizeof(stop));int status=0;check("wait held process",waitpid(control,&status,0),control);check("held process exit",status,0);::close(commands[1]);::close(reports[0]);::close(backing);
- std::ofstream("/output/summary.json")<<"{\"errors\":"<<errors<<",\"selected_pid\":"<<getpid()<<",\"control_pid\":"<<control<<",\"clock\":\"CLOCK_MONOTONIC\"}";return errors?10:0;
+ std::ofstream("/output/summary.json")<<"{\"errors\":"<<errors<<",\"reverse\":"<<reverse<<",\"selected_pid\":"<<getpid()<<",\"control_pid\":"<<control<<",\"clock\":\"CLOCK_MONOTONIC\"}";return errors?10:0;
 }
-int main(){return reuse_experiment();}
+int main(int argc,char **argv){if(argc>2)return 2;bool reverse=argc==2&&!strcmp(argv[1],"reverse");if(argc==2&&!reverse&&strcmp(argv[1],"forward"))return 2;return reuse_experiment(reverse);}

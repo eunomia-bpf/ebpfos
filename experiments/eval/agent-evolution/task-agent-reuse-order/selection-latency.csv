@@ -1,0 +1,15 @@
+arm,phase,samples,minimum_ns,median_ns,maximum_ns,scope
+forward,before-native,4,13480,15880.5,19391,Synchronous selection API only; not ordinary-call price or machine-wide pause
+forward,keep,2,14900,15720.0,16540,Synchronous selection API only; not ordinary-call price or machine-wide pause
+forward,local-after,3,14360,15141,15860,Synchronous selection API only; not ordinary-call price or machine-wide pause
+forward,local-before,3,1570,16080,16220,Synchronous selection API only; not ordinary-call price or machine-wide pause
+forward,local-proposal,3,14680,14971,16120,Synchronous selection API only; not ordinary-call price or machine-wide pause
+forward,restore-native,5,14281,15030,21171,Synchronous selection API only; not ordinary-call price or machine-wide pause
+forward,rollback,1,15040,15040,15040,Synchronous selection API only; not ordinary-call price or machine-wide pause
+reverse,before-native,4,14180,15705.5,18140,Synchronous selection API only; not ordinary-call price or machine-wide pause
+reverse,keep,2,13780,14650.0,15520,Synchronous selection API only; not ordinary-call price or machine-wide pause
+reverse,local-after,3,11540,12321,14881,Synchronous selection API only; not ordinary-call price or machine-wide pause
+reverse,local-before,3,3570,177743,283257,Synchronous selection API only; not ordinary-call price or machine-wide pause
+reverse,local-proposal,3,12721,13760,16170,Synchronous selection API only; not ordinary-call price or machine-wide pause
+reverse,restore-native,5,11981,17251,318807,Synchronous selection API only; not ordinary-call price or machine-wide pause
+reverse,rollback,1,17491,17491,17491,Synchronous selection API only; not ordinary-call price or machine-wide pause

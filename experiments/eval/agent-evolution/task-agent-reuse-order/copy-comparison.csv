@@ -1,0 +1,4 @@
+copy,forward_position,reverse_position,forward_keep,reverse_keep,forward_signed_saving_ns,reverse_signed_saving_ns,keep_changes,benefit_sign_changes,scope
+0,0,2,False,True,-1029363246,1567729983,True,True,Descriptive copy-index comparison; different boots/addresses/histories prevent causal copy or ordering attribution
+1,1,1,True,True,1104819711,1120613609,False,False,Descriptive copy-index comparison; different boots/addresses/histories prevent causal copy or ordering attribution
+2,2,0,True,False,1308969200,-941402083,True,True,Descriptive copy-index comparison; different boots/addresses/histories prevent causal copy or ordering attribution

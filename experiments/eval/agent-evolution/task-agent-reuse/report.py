@@ -8,10 +8,10 @@ def write(p,data):
  with p.open('w',newline='')as f:
   w=csv.DictWriter(f,fieldnames=list(dict.fromkeys(k for r in data for k in r)),lineterminator='\n');w.writeheader();w.writerows(data)
  assert p.stat().st_size<=1000000,p
-def extract(raw,out):
- out.mkdir(parents=True,exist_ok=True);f=raw/'reuse';s=json.loads(gzip.decompress((f/'summary.json.gz').read_bytes()));assert s['errors']==int(gzip.decompress((f/'controller.rc.gz').read_bytes()))==0 and s['selected_pid']!=s['control_pid']and s['clock']=='CLOCK_MONOTONIC'
+def extract(raw,out,arm="reuse",emit_analysis=True):
+ out.mkdir(parents=True,exist_ok=True);f=raw/arm;s=json.loads(gzip.decompress((f/'summary.json.gz').read_bytes()));assert s['errors']==int(gzip.decompress((f/'controller.rc.gz').read_bytes()))==0 and s['selected_pid']!=s['control_pid']and s['clock']=='CLOCK_MONOTONIC'
  for phase in ['before','after']:assert gzip.decompress((f/f'clock-{phase}.gz').read_bytes()).strip()==b'tsc'
- cmd=json.loads(gzip.decompress((raw/'reuse-command.json.gz').read_bytes()));assert cmd['image_sha256']=='4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c'
+ cmd=json.loads(gzip.decompress((raw/(arm+'-command.json.gz')).read_bytes()));assert cmd['image_sha256']=='4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c'
  checks=rows(f/'checks.csv.gz');assert all(r['passed']=='1'and r['actual']==r['expected']for r in checks)
  samples=rows(f/'samples.csv.gz');windows=rows(f/'windows.csv.gz');requests=rows(f/'requests.csv.gz');admissions=rows(f/'admissions.csv.gz');episodes=rows(f/'episodes.csv.gz');releases=rows(f/'releases.csv.gz')
  assert len(samples)==54 and len(windows)==27 and len(episodes)==6 and len(admissions)==len(releases)==6 and len(requests)==21
@@ -25,12 +25,14 @@ def extract(raw,out):
   selected=[x for x in samples if x['case']==r['case']and x['copy']==r['copy']and x['phase']==r['phase']and x['actor']=='0'];assert len(selected)==1 and selected[0]['units']==r['units']and selected[0]['version']==r['version']and int(selected[0]['duration_ns'])<int(r['wall_ns'])
  for r in requests:assert r['rc']=='0'and int(r['wall_ns'])==int(r['end_ns'])-int(r['begin_ns'])>0
  calibration=json.loads(gzip.decompress((raw/'calibration.json.gz').read_bytes()));assert calibration['failed_copy_excluded']and calibration['positive_timing_copies']==2
+ order=[2,1,0]if s.get("reverse",False)else[0,1,2]
+ assert [int(r["copy"])for r in episodes if r["case"]=="long"]==order
  results=[]
  for e in episodes:
   name=e['case'];copy=e['copy'];units=int(e['units']);short=name!='long';assert units==(65536 if short else 1048576)
   ww={r['phase']:r for r in windows if r['case']==name and r['copy']==copy};rr=[r for r in requests if r['case']==name and r['copy']==copy];ss={r['phase']:r for r in samples if r['case']==name and r['copy']==copy and r['actor']=='0'}
   assert int(e['prior_saving_ns'])==calibration['saving_ns']and int(e['prior_units'])==32768
-  cost=calibration['estimated_refresh_ns']+(calibration['estimated_cold_ns']if name=='cold-short'or(name=='long'and copy=='0')else 0);assert int(e['prior_cost_ns'])==cost
+  cost=calibration['estimated_refresh_ns']+(calibration['estimated_cold_ns']if name=='cold-short'or(name=='long'and int(copy)==order[0])else 0);assert int(e['prior_cost_ns'])==cost
   attempt=calibration['saving_ns']*units>cost*32768;assert bool(int(e['prefilter_attempt']))==attempt==(not short)
   before=int(ww['before-native']['wall_ns']);after=int(ww['after-native']['wall_ns']);assert int(e['before_wall_ns'])==before and int(e['after_wall_ns'])==after
   begin=int(e['episode_begin_ns']);end=int(e['episode_end_ns']);wall=int(e['episode_wall_ns']);assert wall==end-begin>0 and int(ww['before-native']['end_ns'])<begin and int(ww['after-native']['begin_ns'])>end
@@ -42,7 +44,7 @@ def extract(raw,out):
    decision=begin+qualified;publish=next(r for r in rr if r['phase']in ['keep','rollback']);assert int(ww['local-after']['end_ns'])<decision<int(publish['begin_ns'])
    keep=p*100<min(b,a)*95 and int(ss['local-proposal']['mmap_calls'])<int(ss['local-before']['mmap_calls'])and int(ss['local-proposal']['mmap_calls'])<int(ss['local-after']['mmap_calls'])and gain*units>qualified*4096
    assert int(publish['version'])==int(keep)
-   if copy=='0':assert begin<int(e['cohort_load_begin_ns'])<int(e['cohort_load_end_ns'])<int(ww['local-before']['begin_ns'])
+   if int(copy)==order[0]:assert begin<int(e['cohort_load_begin_ns'])<int(e['cohort_load_end_ns'])<int(ww['local-before']['begin_ns'])
   else:
    assert len(ww)==3 and int(e['qualification_ns'])==int(e['minimum_local_saving_ns'])==0
    assert not any(r['phase'].startswith('local')or r['phase']in ['keep','rollback']for r in rr)
@@ -66,6 +68,7 @@ def extract(raw,out):
  attempts.extend([dict(stage='corrected-host-build',rc=0,KVM=False,note='Explicit controller library mode'),dict(stage='reuse-KVM',rc=0,KVM=True,note='One actual four-CPU/2GiB run')])
  assert sum(r['cohort_load_charged_ns']for r in results)==results[-1]['cohort_observed_load_ns']>0
  for name,data in [('checks',checks),('samples',samples),('windows',windows),('requests',requests),('admissions',admissions),('exports',exports),('episodes',episodes),('episode-comparison',results),('releases',releases),('selection-latency',latency),('attempts',attempts),('counts',[dict(metric=k,value=v)for k,v in counts.items()])]:write(out/(name+'.csv'),data)
+ if not emit_analysis:return counts
  table='\n'.join(f"| {r['case']} | {r['copy']} | {r['prefilter_attempt']} | {r['local_keep']} | {r['episode_ns']/1e9:.3f} | {r['native_before_ns']/1e9:.3f}/{r['native_after_ns']/1e9:.3f} | {r['saving_against_min_native_ns']/1e6:.3f} |"for r in results)
  (out/'analysis.md').write_text(f'''# Reusing calibration before paying qualification
 
@@ -77,7 +80,7 @@ Prior calibration is deliberately imperfect:it takes the smaller positive rate f
 |---|---|---|---|---:|---:|---:|
 {table}
 
-The [episode comparison](episode-comparison.csv) retains every signed result;{counts['long_local_keeps']} of three longer tasks keep the proposal,and{counts['long_episodes_faster_than_both_native_neighbors']} episodes are shorter than both adjacent native baselines. {counts['long_episodes_slower_than_native_mean']} exceed their native-bracket mean. This is a finite matched observation,not causal compiler speedup or guaranteed future profitability. The optimistic prior fails the first long task:its fresh sample refuses the proposal and its complete episode loses311ms against the faster native neighbor. The three skipped short episodes also exceed their faster native neighbors by96.9/6.6/2.7ms;the cold short native-before window is unusually slow,and its favorable bracket mean is not a speedup claim. Zero local qualification is directly observed;the foregone qualification is not re-executed on those same short tasks. The same selected PID/backing/input/address/content/VMA checks hold across native-before,complete-agent-episode,native-after. Order stays fixed;shared-host interference,cache history and future drift remain. Rejected proposals and adverse episode tails are not dropped.
+The [episode comparison](episode-comparison.csv) retains every signed result;{counts['long_local_keeps']} of three longer tasks keep the proposal,and{counts['long_episodes_faster_than_both_native_neighbors']} episodes are shorter than both adjacent native baselines. {counts['long_episodes_slower_than_native_mean']} exceed their native-bracket mean. This is a finite matched observation,not causal compiler speedup or guaranteed future profitability. The first consumed long task keeps={long[0]['local_keep']} and has signed saving{long[0]['saving_against_min_native_ns']/1e6:.3f}ms against its faster native neighbor. Skipped short episodes retain signed savings{','.join(format(r['saving_against_min_native_ns']/1e6,'.3f')for r in short)}ms;native-bracket variation and favorable means do not establish a policy speedup when all those short windows stay native. Zero local qualification is directly observed;the foregone qualification is not re-executed on those same short tasks. The same selected PID/backing/input/address/content/VMA checks hold across native-before,complete-agent-episode,native-after. Order stays fixed;shared-host interference,cache history and future drift remain. Rejected proposals and adverse episode tails are not dropped.
 
 Complete episode timing uses checked CLOCK_MONOTONIC and includes pre-screening,actual local qualification,selection,full client work/checks/output and native restoration. Loading the entire six-body cohort is inside the first long episode;closing all views/manager and observing graph release is inside the last. Intermediate tasks reuse those resident objects,so one cold charge and one teardown charge are retained rather than omitted or multiplied per task. Native baseline windows include the same complete client work/check/output and one64-unit held native-control probe;local refresh also includes its native-control probes. [All windows](windows.csv), [all workload samples](samples.csv), [selections](requests.csv). The old calibration's creation/composition/native profiling,KVM startup and shared backing/process setup before the first baseline remain excluded;this is a reuse scenario,not full agent-lifetime net profit. The pre-screen can miss useful tasks and relies on a planned horizon;only the measured horizons are executed here.
 
