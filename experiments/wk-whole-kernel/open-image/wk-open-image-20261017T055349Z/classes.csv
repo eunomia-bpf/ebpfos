@@ -1,19 +1,19 @@
 cause,functions,owner
-native-boundary,1675,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1512,P
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1293,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1152,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,787,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,768,V
-ownership: # must be referenced or trusted,722,U
-pointer_provenance: # invalid mem access 'scalar',352,V
+native-boundary,1683,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1519,P
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1304,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1159,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,792,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,773,V
+ownership: # must be referenced or trusted,723,U
+pointer_provenance: # invalid mem access 'scalar',353,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),250,V
 other: pointer store: destination is not writable,183,V
 codegen: unsupported argument ABI,153,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",144,V
 unresolved_symbol: unresolved extern or call binding,117,P
-other: # type=scalar expected=fp,112,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",110,V
+other: # type=scalar expected=fp,113,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",111,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,98,U
 memory_bounds: access beyond BTF type bounds,95,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",94,V
@@ -22,7 +22,7 @@ btf_prototype: arg## fixed memory cannot erase typed write authority,80,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",79,V
 other: # cannot write into rdonly_untrusted_mem,77,V
 ownership: Unreleased reference id=# alloc_insn=#,64,U
-btf_metadata: pointer store: stored value is not a BTF pointer,54,V
+btf_metadata: pointer store: stored value is not a BTF pointer,55,V
 other: # is ptr_<type> invalid negative access: off=-#,52,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,52,V
 "other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",51,V
@@ -42,7 +42,7 @@ lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",24,V
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,21,V
 other: # is not a scalar,19,V
-other: kernel function kfree args## pointer type UNKNOWN  is not supported,18,V
+other: kernel function kfree args## pointer type UNKNOWN  is not supported,19,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,17,V
 pointer_provenance: # bitwise operator &= on pointer prohibited,17,V
 btf_metadata: pointer store: incompatible BTF pointee,16,V
@@ -81,6 +81,7 @@ assembly: typed CPU/context storage binding required,6,U
 "offset_bounds: # unbounded memory access, make sure to bounds check any such access",5,V
 other: cannot access ptr member d_revalidate with moff # in struct dentry_operations with off # s,5,V
 other: kernel function kvfree args## pointer type UNKNOWN  is not supported,5,V
+other: kernel function sized_strscpy args## pointer type INT char is not supported,5,V
 "pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",5,V
 return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),5,V
 verifier_limit: BPF program is too large. Processed # insn,5,U
@@ -91,7 +92,6 @@ other: # cannot write into rdonly_mem,4,V
 "other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",4,V
 other: cannot access ptr member module with moff # in struct (anon) with off # size #,4,V
 other: kernel function notifier_chain_register args## pointer type PTR  is not supported,4,V
-other: kernel function sized_strscpy args## pointer type INT char is not supported,4,V
 other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,4,V
 assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 btf_prototype: arg## has invalid combination of tags,3,V
