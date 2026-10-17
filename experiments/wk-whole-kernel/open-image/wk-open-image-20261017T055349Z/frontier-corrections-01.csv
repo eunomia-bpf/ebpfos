@@ -4185,3 +4185,8 @@ acpi_rs_get_address_common,16947,native-boundary,native-boundary: outside origin
 acpi_rs_set_address_common,16948,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_rs_convert_resource_to_aml
 acpi_rs_set_resource_header,16964,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_rs_set_resource_length
 acpi_rs_set_resource_source,16966,native-boundary,native-boundary: outside original function lacks a checked native binding,strcpy
+acpi_get_vendor_resource,16978,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_rs_match_vendor_resource;acpi_walk_resources
+acpi_tb_parse_fadt,17006,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,acpi_tb_create_local_fadt;acpi_tb_put_table
+acpi_tb_override_table,17010,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_info
+acpi_tb_print_table_header,17013,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_info

@@ -238,6 +238,7 @@ acpi_ec_transaction,4,P
 acpi_get_table,4,P
 acpi_put_table,4,P
 acpi_table_parse_entries_array,4,P
+acpi_walk_resources,4,P
 acquire_reference_state,4,P
 apic_update_irq_cfg,4,P
 arch_stack_walk,4,P
@@ -389,7 +390,6 @@ acpi_power_get_state,3,P
 acpi_table_print_madt_entry,3,P
 acpi_ut_execute_CID,3,P
 acpi_ut_execute_HID,3,P
-acpi_walk_resources,3,P
 alloc_buffer,3,P
 alloc_bulk,3,P
 alloc_empty_file_noaccount,3,P
@@ -730,6 +730,7 @@ acpi_get_devices,2,P
 acpi_get_object_info,2,P
 acpi_get_phys_id,2,P
 acpi_hotplug_schedule,2,P
+acpi_info,2,P
 acpi_install_address_space_handler_internal,2,P
 acpi_irq,2,P
 acpi_locate_initial_tables,2,P
@@ -1738,6 +1739,7 @@ acpi_reserve_resources,1,P
 acpi_resource_to_address64,1,P
 acpi_rs_convert_aml_to_resource,1,P
 acpi_rs_convert_resource_to_aml,1,P
+acpi_rs_match_vendor_resource,1,P
 acpi_rs_set_resource_length,1,P
 acpi_run_osc,1,P
 acpi_sb_notify,1,P
@@ -1750,6 +1752,8 @@ acpi_scan_match_handler,1,P
 acpi_scan_table_notify,1,P
 acpi_sysfs_table_handler,1,P
 acpi_table_events_fn,1,P
+acpi_tb_create_local_fadt,1,P
+acpi_tb_put_table,1,P
 acpi_tie_acpi_dev,1,P
 acpi_untie_nondev_subnodes,1,P
 acpi_ut_evaluate_numeric_object,1,P
