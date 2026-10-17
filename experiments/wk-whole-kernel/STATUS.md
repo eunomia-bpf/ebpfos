@@ -20,7 +20,7 @@ Per-process: **11-export derived view /two process groups** ([RT](../rt-live/tas
 
 [Application baseline](../eval/task-applications/analysis.md):native90/90 jobs;resident boot faults in native-phase sort before compiled selection. Matched cost withheld;20 graph admissions,0 new names. Attempt stopped.
 
-Open-boundary whole image: **3,658 own admitted /8,907 compiled /15,744 completed of20,965**;5,221 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **3,668 own admitted /8,941 compiled /15,808 completed of20,965**;5,157 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
@@ -46,4 +46,4 @@ Target **kernel/sched**: strict827-function cut **814 compiled /366 own /82 clos
 
 BusyBox scoped cut: **931 compiled /185 own /19 closure-complete of1,012**, declared native calls satisfied; goal810 closed. First stops:13 newly admitted,2 advanced(kernel-globals),16 regressed. Overlapping blockers:do_no_restart_syscall975;console/semaphore965. [Complete cut](../../docs/history/wk-runs/wk-busybox-open-scope-20261017T030348Z-result/analysis.md). Latest [1-member entry cut](ready-entry-round5/busybox-first-stop-delta.csv):0 new links;0 causal source-stop gains/advances/regressions,1 source-versus-entry comparison not comparable. VFS one-shot: **1,518 compiled /258 own /94 closed of1,684** ([classes](../../docs/history/wk-runs/wk-vfs-core-once-20261016T063735Z/joined-readback.md)).
 
-Cache bound:**190/200GB**,collector active. Pushed entry build,duplicate artifacts and older scheduler/entry raw retired after readback(661,876,736 allocated file bytes). Latest two full scoped raws:entry-round5/round4,plus active census/minimal frozen replay inputs. Only census build active;the pushed failed application build is retired. No canonical copies. [Coverage cadence: twice daily](../eval/agent-evolution/cadence.md). Inherited subprogram cap2048 versus upstream256 unchanged.
+Cache bound:**190/200GB**,collector active. Latest two full scoped raws:entry-round7/round5,plus active census/minimal frozen replay inputs. Owned pushed entry build/artifact duplicates and older round4 raw retired after readback ([receipt](ready-entry-round7/retirement.csv));no canonical copies. Only census build remains active. [Coverage cadence:twice daily](../eval/agent-evolution/cadence.md). Inherited subprogram cap2048 versus upstream256 unchanged.
