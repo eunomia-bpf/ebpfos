@@ -1,0 +1,2 @@
+arm,group,pid,phase,selected_copy,kind,repeat,result,output_equal,diagnostic,before_first_compiled_selection,compiler_rejection,matched_pricing
+compiled-forward,1,60,0,-1,pipe,0,1,False,BusyBox sort user segfault at 0; root cause unknown,True,False,False

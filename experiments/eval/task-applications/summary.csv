@@ -1,0 +1,12 @@
+metric,value
+planned_boots,5
+actual_boots,2
+initial_setup_failed_boots,1
+native_complete_jobs,90
+resident_boot_saved_jobs,89
+failed_jobs,1
+admitted_graphs,20
+entry_witnesses,unmeasured
+new_linked_names,0
+matched_cost_comparisons,0
+acceptance,failed; native-path workload fault

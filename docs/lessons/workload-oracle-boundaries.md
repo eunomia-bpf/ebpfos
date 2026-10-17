@@ -52,3 +52,7 @@ convention does not specify a byte-difference magnitude. Final negative
 compiler controls separately expose 2,558 wrong signed widenings through
 full-width observations. The source returns only -1/0/1 here; these finite
 inputs are not evidence for every libc or kernel implementation.
+
+## Native-phase application fault before compiled selection (October17)
+
+The [WK natural-application baseline](../../experiments/eval/task-applications/analysis.md) passes90 jobs in its native boot, then the resident-copy boot records a BusyBox `sort` user segfault and a failed pipeline while both groups are still selected to native code. The failed span ends before either first compiled selection. Its underlying cause remains unknown; do not call it a compiler rejection or use the later successful cells to price the failed boot. The parent abort also leaves one job and target-release receipts incomplete. [Actual failure](../../experiments/eval/task-applications/failures.csv),[all saved jobs](../../experiments/eval/task-applications/jobs.csv); raw `results/wk-task-applications-20261017T211819Z/kvm/`. All20 real graph loads admitted, but no counted boot ran. Stop this baseline, retain the failure and withhold matched cost and execution claims rather than retrying until successful.

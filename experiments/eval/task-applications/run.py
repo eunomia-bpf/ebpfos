@@ -47,6 +47,7 @@ This is the native/unchanged application baseline for the new usefulness directi
 
 def run():
  s=json.loads(STATE.read_text());w=Path(s['build']);raw=Path(s['raw']);sys.path.insert(0,str(ROOT/'experiments/rt-live'));from component_run import guest
+ if (raw/'kvm').exists():raise RuntimeError('Actual arm receipts already exist; preserve the stopped attempt instead of overwriting or selecting a retry')
  files={p.name:p for p in(w/'users').iterdir()if p.is_file()and p.suffix in ['.o','.fields']};files.update({'task-components.json':w/'users/task-components.json','controller':w/'controller'})
  for label,mode,order in ARMS:
   launch=f'/bin/busybox --install -s /bin\n/controller {mode} {order} > /output/controller.log 2>&1\necho $? > /output/controller.rc\n'
