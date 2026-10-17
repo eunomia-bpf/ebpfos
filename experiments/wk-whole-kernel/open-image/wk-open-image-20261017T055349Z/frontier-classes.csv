@@ -1,9 +1,9 @@
 cause,functions,owner,verdict_scope
 native-boundary: outside original function lacks a checked native binding,3408,P,"{""not_compiled"": 3408}"
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1397,P,"{""not_compiled"": 1397}"
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1399,P,"{""not_compiled"": 1399}"
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1074,U,"{""not_compiled"": 1074}"
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,699,V,"{""not_checked"": 699}"
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,675,V,"{""rejected"": 675}"
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,703,V,"{""not_checked"": 703}"
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,702,V,"{""rejected"": 702}"
 ownership: # must be referenced or trusted,622,U,"{""rejected"": 622}"
 pointer_provenance: # invalid mem access 'scalar',301,V,"{""rejected"": 301}"
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),203,V,"{""not_checked"": 203}"

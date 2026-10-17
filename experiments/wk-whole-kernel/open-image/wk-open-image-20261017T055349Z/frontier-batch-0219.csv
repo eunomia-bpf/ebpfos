@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+14025,trace_event_raw_event_bdi_dirty_ratelimit,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+14026,perf_trace_bdi_dirty_ratelimit,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+14027,trace_event_raw_event_balance_dirty_pages,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+14028,perf_trace_balance_dirty_pages,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+14029,trace_raw_output_bdi_dirty_ratelimit,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+14030,trace_raw_output_balance_dirty_pages,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+14031,__traceiter_writeback_written,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+14032,__probestub_writeback_written,1,admitted,0,,,,
+14033,__traceiter_writeback_write_inode_start,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,53,53,V
+14034,__probestub_writeback_write_inode_start,1,admitted,0,,,,
+14035,__traceiter_writeback_write_inode,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,53,53,V
+14036,__probestub_writeback_write_inode,1,admitted,0,,,,
+14037,__traceiter_writeback_wake_background,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+14038,__probestub_writeback_wake_background,1,admitted,0,,,,
+14039,__traceiter_writeback_wait,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+14040,__probestub_writeback_wait,1,admitted,0,,,,
+14041,__traceiter_writeback_start,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+14042,__probestub_writeback_start,1,admitted,0,,,,
+14043,__traceiter_writeback_single_inode_start,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,58,58,V
+14044,__probestub_writeback_single_inode_start,1,admitted,0,,,,
+14045,__traceiter_writeback_single_inode,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,58,58,V
+14046,__probestub_writeback_single_inode,1,admitted,0,,,,
+14047,__traceiter_writeback_sb_inodes_requeue,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,47,47,V
+14048,__probestub_writeback_sb_inodes_requeue,1,admitted,0,,,,
+14049,__traceiter_writeback_queue_io,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,43,43,V
+14050,__probestub_writeback_queue_io,1,admitted,0,,,,
+14051,__traceiter_writeback_queue,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+14052,__probestub_writeback_queue,1,admitted,0,,,,
+14053,__traceiter_writeback_pages_written,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+14054,__probestub_writeback_pages_written,1,admitted,0,,,,
+14055,__traceiter_writeback_mark_inode_dirty,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,52,52,V
+14056,__probestub_writeback_mark_inode_dirty,1,admitted,0,,,,
+14057,__traceiter_writeback_lazytime,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,47,47,V
+14058,__probestub_writeback_lazytime,1,admitted,0,,,,
+14059,__traceiter_writeback_exec,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+14060,__probestub_writeback_exec,1,admitted,0,,,,
+14061,__traceiter_writeback_dirty_inode_start,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,52,52,V
+14062,__probestub_writeback_dirty_inode_start,1,admitted,0,,,,
+14063,__traceiter_writeback_dirty_inode_enqueue,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,47,47,V
+14064,__probestub_writeback_dirty_inode_enqueue,1,admitted,0,,,,
+14065,__traceiter_writeback_dirty_inode,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,52,52,V
+14066,__probestub_writeback_dirty_inode,1,admitted,0,,,,
+14067,__traceiter_writeback_dirty_folio,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,54,54,V
+14068,__probestub_writeback_dirty_folio,1,admitted,0,,,,
+14069,__traceiter_writeback_bdi_register,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+14070,__probestub_writeback_bdi_register,1,admitted,0,,,,
+14071,__traceiter_wbc_writepage,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+14072,__probestub_wbc_writepage,1,admitted,0,,,,
+14073,__traceiter_sb_mark_inode_writeback,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,47,47,V
+14074,__probestub_sb_mark_inode_writeback,1,admitted,0,,,,
+14075,__traceiter_sb_clear_inode_writeback,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,47,47,V
+14076,__probestub_sb_clear_inode_writeback,1,admitted,0,,,,
+14077,__traceiter_global_dirty_state,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,30,30,V
+14078,__probestub_global_dirty_state,1,admitted,0,,,,
+14079,__traceiter_folio_wait_writeback,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,54,54,V
+14080,__probestub_folio_wait_writeback,1,admitted,0,,,,
+14081,__traceiter_bdi_dirty_ratelimit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,36,V
+14082,__probestub_bdi_dirty_ratelimit,1,admitted,0,,,,
+14083,__traceiter_balance_dirty_pages,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,92,92,V
+14084,__probestub_balance_dirty_pages,1,admitted,0,,,,
+14085,__bpf_trace_writeback_work_class,1,admitted,0,,,,
+14086,__bpf_trace_writeback_write_inode_template,1,admitted,0,,,,
+14087,__bpf_trace_writeback_class,1,admitted,0,,,,
+14088,__bpf_trace_writeback_single_inode_template,1,admitted,0,,,,
