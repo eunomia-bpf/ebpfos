@@ -577,3 +577,6 @@ bad_area_access_error,2438,"native-boundary: native inline get_current in bad_ar
 kernelmode_fixup_or_oops,2439,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,is_prefetch;page_fault_oops
 do_sigbus,2440,"native-boundary: native inline get_current in do_sigbus: refused frame: non-scalar, computational or multi-",native-boundary: outside original function lacks a checked native binding,fixup_vdso_exception;is_prefetch;kernelmode_fixup_or_oops
 __bad_area,2442,"native-boundary: native inline arch_atomic_fetch_add in __bad_area: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,__bad_area_nosemaphore
+spurious_kernel_fault,2446,native-boundary,native-boundary: outside original function lacks a checked native binding,spurious_kernel_fault_check
+unxlate_dev_mem_ptr,2464,native-boundary,native-boundary: outside original function lacks a checked native binding,memunmap
+__early_set_fixmap,2468,native-boundary,native-boundary: outside original function lacks a checked native binding,flush_tlb_one_user
