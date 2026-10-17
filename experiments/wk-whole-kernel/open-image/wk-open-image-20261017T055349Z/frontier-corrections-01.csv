@@ -336,3 +336,21 @@ __UNIQUE_ID_nvidia_force_enable_hpet_383,1154,native-boundary,native-boundary: o
 __UNIQUE_ID_nvidia_force_enable_hpet_381,1155,native-boundary,native-boundary: outside original function lacks a checked native binding,nvidia_force_enable_hpet
 __UNIQUE_ID_nvidia_force_enable_hpet_379,1156,native-boundary,native-boundary: outside original function lacks a checked native binding,nvidia_force_enable_hpet
 __UNIQUE_ID_ich_force_enable_hpet_355,1157,native-boundary,native-boundary: outside original function lacks a checked native binding,_dev_printk
+__UNIQUE_ID_ich_force_enable_hpet_353,1158,native-boundary,native-boundary: outside original function lacks a checked native binding,_dev_printk
+__UNIQUE_ID_ich_force_enable_hpet_351,1159,native-boundary,native-boundary: outside original function lacks a checked native binding,_dev_printk
+__UNIQUE_ID_ich_force_enable_hpet_349,1160,native-boundary,native-boundary: outside original function lacks a checked native binding,_dev_printk
+__UNIQUE_ID_ich_force_enable_hpet_347,1161,native-boundary,native-boundary: outside original function lacks a checked native binding,_dev_printk
+__UNIQUE_ID_ich_force_enable_hpet_345,1162,native-boundary,native-boundary: outside original function lacks a checked native binding,_dev_printk
+__UNIQUE_ID_ich_force_enable_hpet_343,1163,native-boundary,native-boundary: outside original function lacks a checked native binding,_dev_printk
+__UNIQUE_ID_ich_force_enable_hpet_341,1164,native-boundary,native-boundary: outside original function lacks a checked native binding,_dev_printk
+__UNIQUE_ID_ich_force_enable_hpet_339,1165,native-boundary,native-boundary: outside original function lacks a checked native binding,_dev_printk
+__UNIQUE_ID_ich_force_enable_hpet_337,1166,native-boundary,native-boundary: outside original function lacks a checked native binding,_dev_printk
+__UNIQUE_ID_e6xx_force_enable_hpet_401,1168,native-boundary,native-boundary: outside original function lacks a checked native binding,_dev_printk
+__apply_relocation,1178,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,insn_rip_relative
+apply_seal_endbr,1187,native-boundary,native-boundary: outside original function lacks a checked native binding,poison_endbr
+text_poke,1204,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__text_poke
+text_poke_kgdb,1205,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__text_poke
+text_poke_copy_locked,1206,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__text_poke
+text_poke_set,1208,"native-boundary: native inline get_current in text_poke_set: refused frame: non-scalar, computational or mu",native-boundary: outside original function lacks a checked native binding,__text_poke;text_poke_memset
+smp_text_poke_sync_each_cpu,1209,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,do_sync_core;on_each_cpu_cond_mask
+pit_timer_init,1215,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,apic_needs_pit;clockevent_i8253_init

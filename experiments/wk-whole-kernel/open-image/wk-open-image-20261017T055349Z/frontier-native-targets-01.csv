@@ -1,6 +1,7 @@
 callee,measured_roots_refused,owner
 irqentry_enter,13,P
 irqentry_exit,13,P
+_dev_printk,12,P
 nvidia_force_enable_hpet,11,P
 atomic_notifier_call_chain,7,P
 do_error_trap,7,P
@@ -15,9 +16,11 @@ cpupri_set,5,P
 vruntime_eligible,5,P
 __accumulate_pelt_segments,4,P
 __intel_pmu_enable_all,4,P
+__text_poke,4,P
 do_trap,4,P
 intel_pmu_disable_bts,4,P
 memunmap,4,P
+on_each_cpu_cond_mask,4,P
 perf_aux_output_begin,4,P
 __die_body,3,P
 __die_header,3,P
@@ -33,7 +36,6 @@ get_branch_type,3,P
 get_push_task,3,P
 init_dl_rq_bw_ratio,3,P
 intel_pmu_hw_config,3,P
-on_each_cpu_cond_mask,3,P
 pt_config_start,3,P
 pt_config_stop,3,P
 pt_read_offset,3,P
@@ -54,7 +56,6 @@ __intel_pmu_snapshot_branch_stack,2,P
 __migrate_task,2,P
 __sched_setaffinity,2,P
 __wait_on_bit,2,P
-_dev_printk,2,P
 _e820__mapped_any,2,P
 amd_pmu_check_overflow,2,P
 arch_exit_to_user_mode_prepare.842,2,P
@@ -141,6 +142,7 @@ amd_ibs_init,1,P
 amd_pmu_lbr_disable_all,1,P
 amd_pmu_lbr_enable_all,1,P
 amd_pmu_lbr_reset,1,P
+apic_needs_pit,1,P
 append_e820_table,1,P
 apply_alternatives,1,P
 arch_cpu_idle_prepare,1,P
@@ -151,6 +153,7 @@ bts_event_stop,1,P
 bts_init,1,P
 calc_global_load_tick,1,P
 clear_ti_thread_flag,1,P
+clockevent_i8253_init,1,P
 cmt_latency_data,1,P
 collect_events,1,P
 cond_local_irq_disable,1,P
@@ -170,6 +173,7 @@ dl_task_check_affinity,1,P
 do_initcalls,1,P
 do_int3,1,P
 do_int3_user,1,P
+do_sync_core,1,P
 driver_init,1,P
 e820__range_remove,1,P
 e820__register_nvs_regions,1,P
@@ -211,6 +215,7 @@ init_stat,1,P
 init_unlink,1,P
 init_vdso_image,1,P
 initcall_blacklisted,1,P
+insn_rip_relative,1,P
 intel_cpuc_finish,1,P
 intel_cpuc_prepare,1,P
 intel_perf_event_update_pmc,1,P
@@ -269,6 +274,7 @@ pick_earliest_pushable_dl_task,1,P
 pick_next_task_fair,1,P
 pit_timer_init,1,P
 pnc_latency_data,1,P
+poison_endbr,1,P
 populate_rootfs,1,P
 preempt_schedule_common,1,P
 prepare_to_wait_exclusive,1,P
@@ -308,6 +314,7 @@ syscall_get_nr,1,P
 syscall_user_dispatch,1,P
 task_contending,1,P
 tell_cpu_to_push,1,P
+text_poke_memset,1,P
 tick_nohz_user_enter_prepare,1,P
 tnt_get_event_constraints,1,P
 trace_initcall_finish_cb,1,P
