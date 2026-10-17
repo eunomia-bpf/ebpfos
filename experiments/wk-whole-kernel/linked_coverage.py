@@ -296,6 +296,14 @@ def scheduler_source():
     current=ROOT/'experiments/wk-whole-kernel/scheduler-bulk-bindings/gap'
     return current if (current/'functions.csv').is_file() else SCHEDULER
 
+def scheduler_status_line(counts):
+    source=scheduler_source()
+    if source==SCHEDULER:return None
+    context=rows(source/'source-context.csv')[0]
+    return(f"Target **kernel/sched**: strict827-function cut **{context['compiled']} compiled /{context['own_body_admitted']} own /{context['closure_complete']} closure-complete**,declared native boundary satisfied. "
+           f"[Actual counts/kinds/delta](scheduler-bulk-bindings/analysis.md). **{counts['compiled_unlinked']} compiled/unlinked:{counts['named_refusals_unlinked']} rejected /{counts['unchecked_unlinked']} not checked /{counts['admitted_unlinked']} admitted.** "
+           "[Current source/entry causes](scheduler-bulk-bindings/gap/analysis.md).")
+
 def latest_runtime_refusals(paths=None):
     """Use the measured run's order, not the study directory's spelling."""
     if paths is None:
@@ -438,6 +446,8 @@ Source evidence:{', '.join('['+r['source_id']+'](../../../'+r['analysis']+')'for
     cause_table='| Normalized compiled-gap cause | Functions | Owner |\n|---|---:|---|\n'+'\n'.join(f"| {labels.get(r['cause'],r['cause'])} | {r['functions']} | {r['owner']} |"for r in visible)
     revised=re.sub(r'\| Normalized compiled-gap cause \| Functions \| Owner \|\n.*?(?=\n\n)',lambda _:cause_table,revised,flags=re.S)
     revised=revised.replace('[Route admitted86]','[Prior route admitted86]')
+    if current_target:=scheduler_status_line(gap_counts):
+        revised=re.sub(r'^Target \*\*kernel/sched\*\*:.*$',lambda _:current_target,revised,flags=re.M)
     revised=re.sub(r'Latest (?:cross-lane )?links:\+\d+ logic/\d+ (?:trace )?wrappers\.',f'Latest cross-lane links:+{logic} logic/{wrappers} trace wrappers.',revised)
     if revised!=body:status.write_text(revised)
     paths.append(status)
