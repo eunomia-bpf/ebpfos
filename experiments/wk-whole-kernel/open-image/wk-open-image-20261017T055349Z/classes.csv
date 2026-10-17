@@ -1,7 +1,7 @@
 cause,functions,owner
-native-boundary,1184,V
+native-boundary,1185,V
 native-boundary: source ABI differs from matching-image FUNC_PROTO,1119,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,788,U
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,805,U
 "native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",777,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,425,V
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,418,V
@@ -18,14 +18,14 @@ other: # type=scalar expected=fp,68,V
 other: # cannot write into rdonly_untrusted_mem,54,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,42,U
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",42,V
-ownership: Unreleased reference id=# alloc_insn=#,41,U
+ownership: Unreleased reference id=# alloc_insn=#,42,U
 btf_metadata: pointer store: stored value is not a BTF pointer,39,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",39,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,36,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg0,31,V
 other: # is ptr_<type> invalid negative access: off=-#,29,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",28,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,28,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg0,26,V
 assembly: pointer exchange requires source alignment and typed pointer storage,23,V
 other: pointer store: stored value is untrusted or expired,23,V
 pointer_provenance: # invalid mem access '<symbol>',22,V

@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+10248,ebpfos_restricted_completion,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10249,__initstub__kmod_restricted_completion__548_241_restricted_completion_init6,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10250,completion_ioctl,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10251,ebpfos_restricted_work_unregister,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10252,ebpfos_restricted_work_register,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10253,ebpfos_restricted_work,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10254,ebpfos_restricted_pm_work,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10255,__initstub__kmod_restricted_work__550_286_restricted_work_init6,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10256,work_ioctl,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10257,bpf_ebpfos_kop_atomic32,1,admitted,0,,,
+10258,bpf_ebpfos_kop_atomic64,1,admitted,0,,,
+10259,bpf_ebpfos_kop_bit64,1,admitted,0,,,
+10260,bpf_ebpfos_kop_clflush,1,admitted,0,,,
+10261,bpf_ebpfos_kop_clflushopt,1,admitted,0,,,
+10262,bpf_ebpfos_kop_cli_save,1,admitted,0,,,
+10263,bpf_ebpfos_kop_clwb,1,admitted,0,,,
+10264,bpf_ebpfos_kop_cmp_mask,1,admitted,0,,,
+10265,bpf_ebpfos_kop_compiler_barrier,1,admitted,0,,,
+10266,bpf_ebpfos_kop_cpuid,1,admitted,0,,,
+10267,bpf_ebpfos_kop_current_task,1,admitted,0,,,
+10268,bpf_ebpfos_kop_invlpg,1,admitted,0,,,
+10269,bpf_ebpfos_kop_load32,1,admitted,0,,,
+10270,bpf_ebpfos_kop_popf64_restore,1,admitted,0,,,
+10271,bpf_ebpfos_kop_prefetcht0,1,admitted,0,,,
+10272,bpf_ebpfos_kop_prefetchw,1,admitted,0,,,
+10273,bpf_ebpfos_kop_pushf64,1,admitted,0,,,
+10274,bpf_ebpfos_kop_rdseed64,1,admitted,0,,,
+10275,bpf_ebpfos_kop_rdtsc,1,admitted,0,,,
+10276,bpf_ebpfos_kop_rdtscp,1,admitted,0,,,
+10277,bpf_ebpfos_kop_read_cr0,1,admitted,0,,,
+10278,bpf_ebpfos_kop_read_cr2,1,admitted,0,,,
+10279,bpf_ebpfos_kop_read_cr3,1,admitted,0,,,
+10280,bpf_ebpfos_kop_read_cr4,1,admitted,0,,,
+10281,bpf_ebpfos_kop_reload_cr3,1,admitted,0,,,
+10282,bpf_ebpfos_kop_sti_restore,1,admitted,0,,,
+10283,bpf_ebpfos_kop_tzcnt64,1,admitted,0,,,
+10284,bpf_ebpfos_kop_xadd64,1,admitted,0,,,
+10285,bpf_ebpfos_kprog_terminal_effect,1,admitted,0,,,
+10286,bpf_ebpfos_x86_clflush,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,9,V
+10287,bpf_ebpfos_x86_clflushopt,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,11,V
+10288,bpf_ebpfos_x86_clwb,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,11,V
+10289,bpf_ebpfos_x86_cpuid,1,admitted,0,,,
+10290,bpf_ebpfos_x86_invlpg,1,admitted,0,,,
+10291,bpf_ebpfos_x86_prefetcht0,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,4,V
+10292,bpf_ebpfos_x86_prefetchw,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,9,V
+10293,bpf_ebpfos_x86_pushf64,1,admitted,0,,,
+10294,bpf_ebpfos_x86_rdseed64,1,admitted,0,,,
+10295,bpf_ebpfos_x86_rdtsc,1,admitted,0,,,
+10296,bpf_ebpfos_x86_rdtscp,1,admitted,0,,,
+10297,bpf_ebpfos_x86_read_cr0,1,admitted,0,,,
+10298,bpf_ebpfos_x86_read_cr2,1,admitted,0,,,
+10299,bpf_ebpfos_x86_read_cr3,1,admitted,0,,,
+10300,bpf_ebpfos_x86_read_cr4,1,admitted,0,,,
+10301,bpf_ebpfos_x86_reload_cr3,1,admitted,0,,,
+10302,__initstub__kmod_koperation__581_1791_ebpfos_kprog_register7,0,not_compiled,,native-boundary,,V
+10303,ebpfos_kprog_register,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10304,ebpfos_kprog_component_filter,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,481,U
+10305,ebpfos_kop_cmp_mask_requirements,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10306,ebpfos_kop_cmp_mask_instantiate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10307,ebpfos_kop_cmp_mask_emit_x86,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10308,ebpfos_kop_current_task_requirements,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10309,ebpfos_kop_current_task_instantiate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10310,ebpfos_kop_current_task_emit_x86,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10311,ebpfos_kop_load32_requirements,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
