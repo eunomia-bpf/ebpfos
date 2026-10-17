@@ -1,0 +1,4 @@
+path,regular_files,allocated_regular_file_bytes,evidence_pushed_before_removal,removed
+.build/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3,1158,143642624,fa2094410,True
+.build/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries,49,11112448,fa2094410,True
+results/wk-ready-entry-round2-20261017T180225Z,1526,17408000,fa2094410,True

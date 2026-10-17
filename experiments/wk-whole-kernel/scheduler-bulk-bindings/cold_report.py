@@ -41,7 +41,7 @@ def collect(raw,plans):
  return result,checks,bodies
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw',type=Path,required=True);p.add_argument('--plans',type=Path,required=True);p.add_argument('--out',type=Path,default=HERE);a=p.parse_args();plans=json.loads(a.plans.read_text());result,checks,bodies=collect(a.raw.resolve(),plans);a.out.mkdir(parents=True,exist_ok=True)
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw',type=Path,required=True);p.add_argument('--plans',type=Path,required=True);p.add_argument('--out',type=Path,default=HERE);a=p.parse_args();data=a.plans.read_bytes();plans=json.loads(gzip.decompress(data)if a.plans.suffix=='.gz'else data);result,checks,bodies=collect(a.raw.resolve(),plans);a.out.mkdir(parents=True,exist_ok=True)
  write(a.out,'cold-functions',result);write(a.out,'cold-checks',checks);write(a.out,'cold-per-subprogram',bodies)
  classes=Counter(r['cause']for r in result if not r['eligible'])
  ranked=[dict(cause=c,functions=n,owner='P/RT')for c,n in sorted(classes.items(),key=lambda x:(-x[1],x[0]))]
