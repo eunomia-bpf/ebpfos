@@ -1,0 +1,7 @@
+path,bytes,sha256,borrowed
+/workspaces/repository/results/rt-cpu-arrivals-20261017-01/execution-image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0,1
+/workspaces/repository/results/rt-cpu-arrivals-20261017-01/execution-image/bzImage,3445760,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83,1
+/workspaces/repository/.build/u-scheduler-ownership-20261017/runtime-tools/publication-current.so,2368568,31f1bfb3286258badc19a36b675f5427f6a6d33b8241ef646a0273121b1e2f10,0
+/workspaces/repository/.build/u-scheduler-ownership-20261017/runtime-tools/component-driver-current,2615296,6b2a40159488b9a667ad98e745aa75e4a3988e30eb9b3c619e0fa5727d618b80,0
+/workspaces/repository/.build/u-scheduler-ownership-20261017/runtime-tools/publication-current.so.before,2162800,eb4787f7bd6c84718877dd4ea98f49ddbf1306c11ea55153dd835f9ed6762daf,0
+/workspaces/repository/.build/u-scheduler-ownership-20261017/runtime-tools/component-driver-current.before,692408,be7f5269b56e5dff7b2a59ca64b85a289c1b113c2f29bf67bb020add4981d18d,0

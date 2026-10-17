@@ -20,6 +20,6 @@ last_metadata_hints_inference,0
 last_metadata_hints_linux,213
 last_metadata_hints_proposals,1
 scheduler_linked_in_place_reference,271
-scheduler_linked_in_place_new,0
-replaceable_in_place_new,0
+scheduler_linked_in_place_new,3
+replaceable_in_place_new,3
 cost_samples,0

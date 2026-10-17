@@ -1,0 +1,4 @@
+module,function,load_first,load_second,cold_link,eligible,linked,per_call_median_ns,per_call_tail_ns,retained_first,offered_cold_link,retained_second,first_only_cold_link,second_only_cold_link
+kernel/sched,enqueue_task,0,0,0,1,0,,,0,0,0,,
+kernel/sched,activate_task,0,0,0,1,0,,,0,0,0,,
+kernel/sched,deactivate_task,0,0,0,1,0,,,0,0,0,,

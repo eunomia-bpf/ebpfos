@@ -1,0 +1,17 @@
+measure,value
+new_linked_in_place,3
+scheduler_new_linked_in_place,3
+common_scoped_resident,3
+entry_byte_checks,30
+normal_rollback_entries,3
+forced_rollback_entries,3
+activate_task_compiled_observed_calls,979
+enqueue_task_compiled_observed_calls,0
+deactivate_task_compiled_observed_calls,0
+per_call_cost_samples,0
+new_field_read_promotions,0
+runtime_hints_inferred,0
+runtime_hints_linux,0
+runtime_hints_proposed,0
+native_field_authority_changes,0
+linked_names_overlapping_baseline,0

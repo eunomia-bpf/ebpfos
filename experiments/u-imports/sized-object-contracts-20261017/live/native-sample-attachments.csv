@@ -1,0 +1,4 @@
+function,version,slot,rc
+activate_task,0,0,0
+deactivate_task,0,1,0
+enqueue_task,0,2,0

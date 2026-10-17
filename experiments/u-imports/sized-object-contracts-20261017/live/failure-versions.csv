@@ -1,0 +1,4 @@
+module,function,first_object,second_object,first_fields,second_fields,first_btf_id,second_btf_id,distinct_objects
+kernel/sched,enqueue_task,/0.o,/0.o,/1.tsv,/1.tsv,390,390,0
+kernel/sched,activate_task,/2.o,/2.o,/3.tsv,/3.tsv,390,390,0
+kernel/sched,deactivate_task,/4.o,/4.o,/5.tsv,/5.tsv,390,390,0
