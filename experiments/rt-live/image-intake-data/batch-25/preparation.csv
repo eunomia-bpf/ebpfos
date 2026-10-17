@@ -1,0 +1,13 @@
+function,module,status,stage,reason,diagnostic
+do_sched_yield,kernel/sched,emitted,,,{}
+hw_breakpoint_is_used,kernel/events,emitted,,,{}
+context_equiv,kernel/events,emitted,,,{}
+perf_get_event,kernel/events,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""perf_get_event"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""perf_get_event"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""perf_get_event"", ""native_arguments"": 1, ""prototype_layout_index"": 1, ""status"": ""source_prototype_layout""}], ""source"": ""closure-selection""}"
+perf_get_aux_event,kernel/events,emitted,,,{}
+perf_sample_event_took,kernel/events,emitted,,,{}
+unregister_hw_breakpoint,kernel/events,emitted,,,{}
+uprobe_get_trampoline_vaddr,kernel/events,emitted,,,{}
+uprobe_get_trap_addr,kernel/events,emitted,,,{}
+uprobe_pre_sstep_notifier,kernel/events,emitted,,,{}
+uprobe_unregister_sync,kernel/events,emitted,,,{}
+uprobes_init,kernel/events,native,emit,native-entry: outside_live_core_text,{}

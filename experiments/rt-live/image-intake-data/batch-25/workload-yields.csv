@@ -1,0 +1,4 @@
+arm,complete_blocks,checked_yields_per_complete_block,checked_yields_in_complete_blocks,meaning
+native,3,384,1152,userspace syscall returns checked;not a function-effect proof
+compiled,326,384,125184,userspace syscall returns checked;not a function-effect proof
+failure,325,384,124800,userspace syscall returns checked;not a function-effect proof

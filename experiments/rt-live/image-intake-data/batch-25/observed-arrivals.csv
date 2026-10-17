@@ -1,0 +1,10 @@
+function,module,normal_compiled_calls,per_call_cost,differential
+context_equiv,kernel/events,0,not measured,not measured
+do_sched_yield,kernel/sched,1152,not measured,not measured
+hw_breakpoint_is_used,kernel/events,0,not measured,not measured
+perf_get_aux_event,kernel/events,0,not measured,not measured
+unregister_hw_breakpoint,kernel/events,0,not measured,not measured
+uprobe_get_trampoline_vaddr,kernel/events,0,not measured,not measured
+uprobe_get_trap_addr,kernel/events,0,not measured,not measured
+uprobe_pre_sstep_notifier,kernel/events,0,not measured,not measured
+uprobe_unregister_sync,kernel/events,0,not measured,not measured

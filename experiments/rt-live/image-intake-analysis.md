@@ -1440,3 +1440,120 @@ and build leaves retire after its analysis/CSV push; at most two RT build
 roots remain, each below3GiB.
 
 After `47b358f22` was pushed, [retirement](image-intake-data/batch-24/retirement.csv) removed 38,933 completed files/227,135,488 allocated bytes across 11 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,149 canonical cohort-plus-one-repair object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,both execution-image pairs,source/executable/refusal/rollback archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-24/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
+
+### Batch25: join a newly verified scheduler body and exercise real yields
+
+**2,391 entries linked together (+9); kernel/sched 272 (+1),
+canonical BusyBox 146/1,012.** The count outside project `kernel/ebpfos` is
+2,346 (+9); its 45 L1 entries are
+reported separately and receive no original-Linux credit. All 2,382 residents
+retain. `do_sched_yield`, already checked separately by U, joins the common
+cohort through the existing source-cohort importer and ordinary preparation;
+its real entry records **1,152 compiled calls** during the
+normal BusyBox workload. This is joint-residence growth, not another newly
+verified name for U's compiler result.
+[Counting scopes](image-intake-data/batch-25/coverage-scopes.csv),
+[functions](image-intake-data/batch-25/functions.csv),
+[modules](image-intake-data/batch-25/modules.csv),
+[actual arrival calls](image-intake-data/batch-25/observed-arrivals.csv).
+
+The bounded source cut contains one retained scheduler original plus eleven
+fresh completed WK offers, frozen through batch168. Ten emit. Exact source,
+producer authority and eighteen published preparation tools are retained from
+U's checked compiler archive; other unchanged tools retain their actual hashes.
+No new authority, contract, ABI adapter or admission is inferred by intake.
+Distinct local unit indices from the two source selections are not used to
+join their diagnostics. Both independent copies of every eligible function
+face the ordinary replacement-entry checks again in KVM.
+[Every preparation](image-intake-data/batch-25/preparation.csv),
+[runtime outcomes](image-intake-data/batch-25/candidates.csv).
+
+Two host refusals remain: `perf_get_event` needs register-ABI lowering, and
+`uprobes_init` lies outside live core text. In each switched arm, both copies
+of `perf_sample_event_took` refuse at zero processed instructions: BTF ID 41180
+resolves in the actual execution image to
+`bpf_ebpfos_kop_percpu_area_regstore64`, which is not registered as a KOperation
+for this load. The existing operation is unavailable to this replacement; no
+new KOperation, registration bypass or guessed contract is added. The original
+function stays native. These are admission/entry barriers, not executed
+differential failures. [Actual verifier stops](image-intake-data/batch-25/load-refusals.csv),
+[BTF resolution](image-intake-data/batch-25/refusal-target-resolution.csv).
+
+The shared [scheduler workload](scheduler_load.c) now checks 128 ordinary
+`sched_yield()` calls in its parent and 32 in each of eight RR workers, alongside
+the existing affinity, RR interval, pipe coordination and checksum checks.
+Every complete block therefore checks 384 zero syscall returns. The BusyBox
+workload runs this same binary in all three guests; no source-function address,
+BPF test entry or function-specific runtime routing invokes the new body.
+Native 3 complete blocks establish the matched
+oracle. This broadens the exercised scheduler APIs; it is not a comparison with
+old workload timings or a proof of every runqueue/task invariant.
+[Checked workload calls](image-intake-data/batch-25/workload-yields.csv).
+
+Separate native, normal switched and injected-failure four-vCPU/2GiB KVM boots
+pass the shared controller checks. Both switched arms restore 2,391 entries
+through 20 quiescent journals;**169,530
+entry-byte checks match**, including decoded jumps to the actual JIT exports.
+Normal/forced load failures are 1/1; cold failures and controller errors are zero.
+Clean individual refusals leave their functions native while eligible arrivals
+join the resident set. Normal 326 and forced
+325 complete BusyBox bodies match native;
+normal includes 2 full-cohort blocks.
+The forced 205-byte partial tail is excluded.
+Binding rollback does not reverse prior state/effects.
+[Arms](image-intake-data/batch-25/arms.csv),
+[workload](image-intake-data/batch-25/workload.csv),
+[journals](image-intake-data/batch-25/journals-parts.csv),
+[entry checks](image-intake-data/batch-25/entry-byte-parts.csv).
+
+The existing removable entry-only sampler observes 9 successful new
+bindings. Positive normal counts are 1,152 for `do_sched_yield`;
+8 selected bindings have observed zero hits,
+and 2,382 resident bindings are unsampled in this run. All
+46 actual attachment attempts pass. Failed replacements receive
+no compiled-execution credit. **Zero new timing samples or eligible scalar
+differential comparisons:** all 2,391 individual source/effect differentials and
+all arrival per-call costs remain unknown. Successful syscall returns and
+complete-workload equality are narrower observations. Last lock-span timing
+remains Batch22; it does not isolate binding overhead. Ordinary runtime binding
+code is unchanged; observer counters are removable instrumentation.
+[Counters](image-intake-data/batch-25/sampled-entry-counts.csv),
+[attachments](image-intake-data/batch-25/sampled-attachments.csv),
+[differential scope](image-intake-data/batch-25/sampled-differentials.csv).
+
+Static dumps retain 9 roots, 5,189 instruction rows across 113 machine-body
+records, and 8 aligned native caller edges. No hot
+instruction is removed; these are not complete transitive call-path proofs.
+The historical named union is 2,394 (+8) across
+separate checked cohorts. The frozen prior 2,386-name union already includes
+U's scheduler function, so joint growth of 9 must not be presented as
+9 newly unique names.
+[Code](image-intake-data/batch-25/code-counts.csv),
+[instructions](image-intake-data/batch-25/instructions.csv),
+[caller edges](image-intake-data/batch-25/native-callers.csv).
+
+PoCs5/6 remain **not accepted** in the [route review](poc-route-review.csv), before
+21:26UTC. Further fixture/hint-policy variants remain stopped. This step uses
+retained compiler/runtime mechanisms to grow a common executing scheduler cut;
+it supplies no new per-process or agent-evolution demonstration. Joint automatic
+inverse/lifetime closure over queued descendants and sleeping selected frames,
+two stateful scheduler algorithms, and compositional worker/IRQ compatibility
+remain open. Source layouts and state stay in place; no layout migration is
+claimed.
+
+Raw: `results/rt-image-intake-20261017-01/batch-25/`, plus `application-25/` and
+`open-next29-prepare/` under that parent. All three arms use the retained
+runtime358 image with TSC before/after readbacks. Its exact identity is distinct
+from the later kernel gitlink and P's later sleepability/RCU contract images;
+these results do not establish admission or bare-entry compatibility on those
+newer images. LLVM 18.1.3, existing L1 extensions and inherited 2,048-subprogram/
+1,000,000-instruction ceilings remain. No kernel,verifier,JIT,budget,KOperation,
+program flag or ordinary dispatcher change; no whole-image compiler/admission
+batch. Exact inputs,commands,tools,objects,authorities,refusals and all guest
+outputs are archived and CRC-read; canonical triples remain outside prunable
+leaves. [Images](image-intake-data/batch-25/images.csv),
+[archives](image-intake-data/batch-25/input-archives.csv).
+
+Previous cleanup `f6abfb49c` removed 38,933 pushed files/227,135,488 allocated bytes
+while preserving 7,149 canonical references. This step's duplicate raw and build
+leaves retire after its evidence push; two RT roots remain below 3GiB each.

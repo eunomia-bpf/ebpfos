@@ -1,0 +1,9 @@
+function,caller,address,bytes,instruction
+context_equiv,__perf_event_task_sched_out,0xffffffff81222a1f,e82c3d0200,call   ffffffff81246750 <context_equiv>
+perf_get_aux_event,inherit_task_group,0xffffffff8131a0fa,e8e1030000,call   ffffffff8131a4e0 <perf_get_aux_event>
+do_sched_yield,x64_sys_call,0xffffffff813c2484,e887d92400,call   ffffffff8160fe10 <do_sched_yield>
+uprobe_pre_sstep_notifier,arch_uprobe_exception_notify,0xffffffff813e60f8,e863960a00,call   ffffffff8148f760 <uprobe_pre_sstep_notifier>
+perf_get_aux_event,__x64_sys_perf_event_open,0xffffffff8148ba73,e868eae8ff,call   ffffffff8131a4e0 <perf_get_aux_event>
+do_sched_yield,__x64_sys_sched_yield,0xffffffff81624f59,e8b2aefeff,call   ffffffff8160fe10 <do_sched_yield>
+uprobe_get_trap_addr,exc_divide_error,0xffffffff8162a163,e8084ee6ff,call   ffffffff8148ef70 <uprobe_get_trap_addr>
+do_sched_yield,yield,0xffffffff81631b60,e9abe2fdff,jmp    ffffffff8160fe10 <do_sched_yield>

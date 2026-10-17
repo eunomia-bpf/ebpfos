@@ -1,0 +1,2 @@
+function,btf_id,actual_BTF_symbol,kind,prototype_BTF_id,actual_image_sha256,actual_rc,processed_instructions,failed_copies,decision
+perf_sample_event_took,41180,bpf_ebpfos_kop_percpu_area_regstore64,12,17176,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0,-2,0,4,keep native;no new KOperation or registry/contract bypass
