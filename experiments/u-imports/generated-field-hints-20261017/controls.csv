@@ -1,0 +1,12 @@
+case,inferred,linux_source,proposals,read_promotions,unchanged_tables
+closed,1,1,0,0,5
+slice,0,1,0,0,5
+null,0,1,0,0,5
+mixed,0,1,0,0,5
+integer,0,1,0,0,5
+opaque,0,1,0,0,5
+scalar-mask,1,1,0,0,5
+scalar-unknown,0,1,0,0,5
+scalar-assume,0,1,0,0,5
+scalar-partial,0,1,0,0,5
+scalar-atomic-add,0,1,0,0,5

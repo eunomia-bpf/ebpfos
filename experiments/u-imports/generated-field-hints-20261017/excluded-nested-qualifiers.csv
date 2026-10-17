@@ -1,0 +1,6 @@
+btf_id,type,field,offset,property,reason,read_promotion
+58145,fdtable,fd,8,rcu,qualifier beyond another pointer indirection; not a property of the outer field,0
+58210,fib_nh_common,nhc_pcpu_rth_output,48,rcu,qualifier beyond another pointer indirection; not a property of the outer field,0
+63441,ma_wr_state,slots,56,rcu,qualifier beyond another pointer indirection; not a property of the outer field,0
+64593,neigh_table,phash_buckets,608,rcu,qualifier beyond another pointer indirection; not a property of the outer field,0
+77388,workqueue_struct,cpu_pwq,264,rcu,qualifier beyond another pointer indirection; not a property of the outer field,0

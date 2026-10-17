@@ -12,6 +12,7 @@
 #include "bitfield_writes.h"
 #include "pointer_field_postconditions.h"
 #include "image_field_construction.h"
+#include "generated_field_hints.h"
 #include "image_nonnull_arguments.h"
 #include "image_nonnull_assembly.h"
 #include "image_global_pointer_cells.h"
@@ -48,6 +49,8 @@ static cl::opt<std::string> Input("input", cl::Required), Image("btf", cl::Requi
 static cl::opt<std::string> PointerTable("pointer-table", cl::init("")),
     Nullability("nullability", cl::init("")), LoadTable("load-table", cl::init(""));
 static cl::opt<std::string> Postconditions("postconditions", cl::init(""));
+static cl::opt<std::string> FieldHints("field-hints", cl::init(""),
+    cl::desc("generated field obligations; never unchecked read capabilities"));
 static cl::opt<std::string> ConstructionCalls("construction-calls", cl::init(""));
 static cl::opt<bool> CompleteImage("complete-image", cl::init(false),
     cl::desc("close argument caller graphs only within this complete source image"));
@@ -1027,21 +1030,22 @@ struct PointerField {
   uint64_t offset;
   std::string name;
 };
-static std::optional<PointerField> pointerField(const ebpfos::BTF &image,
-    unsigned id,uint64_t offset,unsigned bytes,std::set<unsigned> &active) {
+static std::optional<PointerField> storedField(const ebpfos::BTF &image,
+    unsigned id,uint64_t offset,unsigned bytes,std::set<unsigned> &active,bool pointer) {
   id=image.strip(id);
   const auto *type=image.type(id);
   int64_t size=type?btf__resolve_size(image.data,id):-1;
   if (!type || size<=0 || offset>=uint64_t(size) || bytes>uint64_t(size)-offset ||
       !active.insert(id).second)return {};
   std::optional<PointerField> result;
-  if (btf_is_ptr(type)) {
+  if ((pointer && btf_is_ptr(type)) || (!pointer &&
+      (btf_is_int(type) || btf_is_enum(type) || btf_is_enum64(type)))) {
     if (!offset && bytes==unsigned(size))result=PointerField{id,0,""};
   } else if (btf_is_array(type)) {
     const auto *array=btf_array(type);
     int64_t width=btf__resolve_size(image.data,array->type);
     if (width>0 && offset/width<array->nelems && bytes<=uint64_t(width)-offset%width) {
-      result=pointerField(image,array->type,offset%width,bytes,active);
+      result=storedField(image,array->type,offset%width,bytes,active,pointer);
       // A pointer array at the root has no struct member. Preserve the
       // array's type identity rather than one fact per numbered element.
       if (result && btf_is_ptr(image.type(result->root)))
@@ -1054,10 +1058,11 @@ static std::optional<PointerField> pointerField(const ebpfos::BTF &image,
       int64_t width=btf__resolve_size(image.data,member.type);
       if (width<=0 || offset<start || offset-start>=uint64_t(width))continue;
       if (btf_member_bitfield_size(type,i) || bits%8 || bytes>uint64_t(width)-(offset-start))break;
-      result=pointerField(image,member.type,offset-start,bytes,active);
+      result=storedField(image,member.type,offset-start,bytes,active,pointer);
       if (result) {
         const auto *child=image.type(result->root);
-        if (btf_is_ptr(child) || btf_is_array(child)) {
+        if (btf_is_ptr(child) || btf_is_array(child) || (!pointer &&
+            (btf_is_int(child) || btf_is_enum(child) || btf_is_enum64(child)))) {
           std::string name=btf__name_by_offset(image.data,member.name_off);
           result=PointerField{id,start,name+result->name};
         }
@@ -1068,11 +1073,58 @@ static std::optional<PointerField> pointerField(const ebpfos::BTF &image,
   active.erase(id);
   return result;
 }
+static std::optional<PointerField> pointerField(const ebpfos::BTF &image,
+    unsigned root,uint64_t offset,unsigned bytes,std::set<unsigned> &active) {
+  return storedField(image,root,offset,bytes,active,true);
+}
+struct ScalarHintFact { uint64_t maximum=0,writes=0;bool unproved=false; };
+// Bounds from actual integer representations, not optimizer promises. This
+// deliberately excludes incoming range/assume metadata and unknown cycles.
+static std::optional<uint64_t> storedUnsignedMaximum(Value *value,
+    SmallPtrSetImpl<Value *> &active) {
+  if (!value || !value->getType()->isIntegerTy() ||
+      value->getType()->getIntegerBitWidth()>64)return {};
+  if (auto *constant=dyn_cast<ConstantInt>(value))return constant->getZExtValue();
+  unsigned width=value->getType()->getIntegerBitWidth();
+  if (width<64)return (uint64_t(1)<<width)-1;
+  if (!active.insert(value).second)return {};
+  auto done=make_scope_exit([&]{active.erase(value);});
+  if (auto *cast=dyn_cast<ZExtInst>(value)) {
+    auto input=cast->getOperand(0)->getType()->getIntegerBitWidth();
+    if (input<64)return (uint64_t(1)<<input)-1;
+  }
+  if (auto *binary=dyn_cast<BinaryOperator>(value)) {
+    if (binary->getOpcode()==Instruction::And)
+      for (Value *operand:binary->operands())
+        if (auto *mask=dyn_cast<ConstantInt>(operand))return mask->getZExtValue();
+    if (auto *constant=dyn_cast<ConstantInt>(binary->getOperand(1))) {
+      uint64_t count=constant->getZExtValue();
+      if (binary->getOpcode()==Instruction::URem && count)return count-1;
+      if (binary->getOpcode()==Instruction::LShr && count<64 && count)return UINT64_MAX>>count;
+    }
+  }
+  SmallVector<Value *,8> inputs;
+  if (auto *join=dyn_cast<PHINode>(value))
+    for (Value *incoming:join->incoming_values())inputs.push_back(incoming);
+  else if (auto *select=dyn_cast<SelectInst>(value)) {
+    inputs.push_back(select->getTrueValue());inputs.push_back(select->getFalseValue());
+  }
+  if (inputs.empty())return {};
+  uint64_t maximum=0;
+  for (Value *input:inputs) {
+    auto bound=storedUnsignedMaximum(input,active);if (!bound)return {};
+    maximum=std::max(maximum,*bound);
+  }
+  return maximum;
+}
 static int pointerFacts(Module &module,const ebpfos::BTF &image) {
-  if (PointerTable.empty() && Nullability.empty() && Postconditions.empty() && ConstructionCalls.empty()) return 0;
+  if (PointerTable.empty() && Nullability.empty() && Postconditions.empty() && ConstructionCalls.empty() && FieldHints.empty()) return 0;
   if (PointerTable.empty() || Nullability.empty()) {
     errs()<<"--pointer-table and --nullability must be supplied together\n";return 1;
   }
+  // Every writer census produces its hint metadata. An explicit path only
+  // relocates the output; no hand-maintained catalogue is consulted.
+  if (FieldHints.empty())FieldHints=Nullability+".hints.tsv";
   ebpfos::ImageNonnullOptions nonnullOptions;
   nonnullOptions.completeImage=CompleteImage;
   auto assembly=ebpfos::collectImageNonnullAssembly(module);
@@ -1110,6 +1162,8 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
   // unresolved just like an opaque assembly call; no field can acquire an
   // all-writer non-null candidate while those effects remain unaccounted for.
   unsigned unknown=module.getModuleInlineAsm().empty()?0:1;
+  unsigned unknownScalar=0;
+  std::map<std::pair<unsigned,uint64_t>,ScalarHintFact> scalarHints;
   const auto &layout=module.getDataLayout();
   auto registerSlot=[&](unsigned root,uint64_t offset,unsigned bytes) -> PointerFact * {
     std::set<unsigned> active;
@@ -1170,6 +1224,19 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
           // partial/overlapping pointer writes, still taint nullability.
           std::set<unsigned> active;
           if (!scalarLeaf(image,binding.root,binding.offset,bytes,active).reason.empty()) unknownSpan=true;
+          if (!FieldHints.empty()) {
+            active.clear();
+            auto field=storedField(image,binding.root,binding.offset,bytes,active,false);
+            if (!field)++unknownScalar;
+            else {
+              auto &hint=scalarHints[{field->root,field->offset}];++hint.writes;
+              SmallPtrSet<Value *,16> visited;
+              auto maximum=(isa<StoreInst>(instruction) || isa<AtomicCmpXchgInst>(instruction)) ?
+                  storedUnsignedMaximum(value,visited):std::optional<uint64_t>{};
+              if (!maximum)hint.unproved=true;
+              else hint.maximum=std::max(hint.maximum,*maximum);
+            }
+          }
           continue;
         }
         // Arithmetic supplies an amount, not a typed new pointer value.
@@ -1348,6 +1415,44 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
          <<fact.writes<<'\t'<<fact.nulls<<'\t'<<fact.maybe<<'\t'<<fact.candidates<<'\t'
          <<fact.initializers<<'\t'<<unknown<<'\t'<<candidate
          <<"\t1\tverify_all_writers_and_construction_publication\t"<<fact.integerAddresses<<'\n';
+  }
+  if (!FieldHints.empty()) {
+    raw_fd_ostream output(FieldHints,ec);
+    if (ec) {errs()<<ec.message()<<'\n';return 1;}
+    ebpfos::GeneratedFieldHints hints;
+    for (const auto &[key,fact]:fields) {
+      auto [root,offset]=key;
+      // A scoped slice cannot close a whole-image field writer graph. Even a
+      // closed nonzero-address candidate still needs pointee/lifetime and
+      // phase checks; the generated record never promotes a read itself.
+      if (CompleteImage && fact.writes && !fact.nulls && !fact.maybe && !unknown)
+        hints.add(root,offset,"nonnull",1,fact.writes,unknown,true,
+            "all_source_writers_nonzero_address_pending_typed_store_and_phase_checks");
+    }
+    // Record source qualifiers on all fields, including scalar-qualified
+    // storage not selected by the pointer-writer census. Do not walk through
+    // nested records here: their own field identities are emitted separately.
+    for (unsigned id=1;id<btf__type_cnt(image.data);++id) {
+      const auto *record=image.type(id);
+      if (!btf_is_struct(record))continue;
+      for (unsigned i=0;i<btf_vlen(record);++i) {
+        if (btf_member_bitfield_size(record,i) || btf_member_bit_offset(record,i)%8)continue;
+        auto offset=btf_member_bit_offset(record,i)/8;
+        auto fact=fields.find({id,offset});
+        hints.annotations(image,id,offset,btf_members(record)[i].type,
+            fact==fields.end()?0:fact->second.writes,unknown);
+      }
+    }
+    if (CompleteImage && !unknown && !unknownScalar)
+      for (const auto &[key,fact]:scalarHints) {
+        if (fact.unproved || !fact.writes)continue;
+        auto [root,offset]=key;
+        // Initializers and phase transitions remain explicit obligations:
+        // this is a proposed bound on every observed post-init source write.
+        hints.add(root,offset,"unsigned_max="+std::to_string(fact.maximum),1,
+            fact.writes,0,true,"all_source_integer_writers_pending_initialization_and_store_checks");
+      }
+    hints.write(output,image);
   }
   outs()<<"POINTER_FIELD_FACTS fields="<<fields.size()<<" unknown_writers="<<unknown
         <<" read_promotions=0\n";

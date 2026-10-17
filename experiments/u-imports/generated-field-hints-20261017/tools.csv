@@ -1,0 +1,4 @@
+role,path,bytes,sha256
+hint-before-field-tool,.build/u-memory-contracts-20261017/hint-before-field-tool,790312,b9ea04dfd22963d37870e8ca4760c0d70a5cf4da2120253b83b3c7ff6dade053
+hint-field-tool,.build/u-hints-20261017/field-tool,809096,753cb202769a2c3424d3edfdab9baade67790b36afd5759c8bb17a4cd3c45a8d
+test-generated-hints,.build/u-hints-20261017/test-generated-hints,45048,82d8e78e9aba02a528b65b03106a39994834fe62890685aba66bda2eacaf7c0b

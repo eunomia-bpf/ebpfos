@@ -82,15 +82,16 @@ links. Stronger linked/mutation-phase facts require checked obligations, not
 blanket list annotations. Switches preserve those facts or quiesce, migrate
 and reverify all affected users.
 
-Last-resort annotations live in one separate file, with a justification each,
-at type/field level only. They add obligations checked at every store, never
-unchecked assumptions or per-function exceptions. [SSA origin accounting](../../experiments/u-imports/pointer-origins-20261010.md)
+Field invariants follow the [generated hint rules](hints.md): whole-image
+writer inference, existing Linux annotations/conditions, then proposals. They
+add obligations checked at every store, never unchecked read assumptions or
+per-function exceptions. [SSA origin accounting](../../experiments/u-imports/pointer-origins-20261010.md)
 excludes integer addresses and unproved loads/calls. Effective facts stay
 nullable. [Store-site source checks](../../experiments/u-imports/guarded-writer-facts-20261012.md)
 use dominating NULL comparisons, including address-zero-permitted Linux IR,
 only as nonzero-address evidence; they grant no pointee, lifetime or field
 read contract. **Annotations added: 1**, in
-[kernel's field file](../../kernel/tools/bpf/resolve_btfids/field-obligations.tsv):
+[legacy image-contract proposal](../../kernel/tools/bpf/resolve_btfids/field-obligations.tsv):
 `__percpu_layout.current_task: nonnull`. It protects an existing stock helper
 promise, is checked at every typed store/KOperation proof, and requires a
 matching static initializer in compiler bindings. No read promotion or general

@@ -701,3 +701,12 @@ preserves every source load, store, branch and loop; helper clones drop
 context-dependent poison flags and metadata. The ten-node threshold measures
 compiler profitability. No pointer, bound, nullability or lifetime fact is
 added. The normal subprogram finalizer supplies the physical BTF contract.
+
+`field_write_table --field-hints OUTPUT` emits generated field obligations
+alongside `--pointer-table` and `--nullability`. It orders closed source-writer
+inference before Linux qualifier annotations and existing image proposals.
+A scoped slice cannot close image-wide writers. Every output records
+`read_promotion=0`; no executable instruction, authority row or accepted reader
+fact follows from the metadata. The [schema and pending writer checks](../../../docs/idioms/hints.md)
+and [matched scheduler group](../../../experiments/u-imports/generated-field-hints-20261017/analysis.md)
+record supported bounds/qualifiers and remaining phase obligations.

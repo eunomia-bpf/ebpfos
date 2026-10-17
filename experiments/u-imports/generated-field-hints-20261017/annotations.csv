@@ -1,0 +1,4 @@
+scope,added,total,note
+production,0,1,existing current-task image proposal; no new hand-written field/type annotations
+test-only C,1,1,synthetic Linux percpu type-tag fixture
+test-only BTF,3,3,synthetic RCU/percpu/nonnull tags for priority and indirection controls

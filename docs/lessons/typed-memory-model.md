@@ -719,3 +719,11 @@ bodies are later inlined. A cloned failure edge must also invalidate obsolete
 caller effect promises. The final34-root KVM pair retains all8 admissions and
 advances5; a direct invalid caller now rejects unless an explicit matching-image
 failure edge is present. No stronger field read or lifetime is inferred.
+
+The [generated field-hint batch/CSVs](../../experiments/u-imports/generated-field-hints-20261017/analysis.md)
+keeps source-writer inference, Linux qualifiers and image proposals distinct.
+A closed source census is not a checked writer or phase contract. Metadata
+records keep read promotion disabled until those obligations are discharged.
+A qualifier two pointer indirections away must not become a property of the
+outer field; harvesting stops at that boundary. Existing exact source write
+sets remain independent of the proposed field invariant.
