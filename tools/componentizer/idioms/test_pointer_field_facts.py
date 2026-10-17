@@ -291,7 +291,7 @@ for name, source in cohorts.items():
                              'guarded-null-join', 'guarded-null-phi',
                              'selected-source-fallback', 'selected-source-null-edge',
                              'selected-source-conjunction')
-    candidate = (name in ('nonnull', 'checked-btf', 'private-callers', 'guarded-select', 'module-asm-empty')
+    candidate = (name in ('nonnull', 'checked-btf', 'private-callers', 'guarded-select', 'module-asm-empty', 'asm')
                  or guarded_source) and name != 'guarded-call'
     assert f['candidate_nonnull'] == str(int(candidate)), (name, f)
     if name == 'optimizer-only':
@@ -321,7 +321,13 @@ for name, source in cohorts.items():
         assert f['integer_addresses'] == '1', f
     if name == 'initializer':
         assert f['initializers'] == '1' and f['nulls'] == '1', f
-    if name in ('unknown-alias', 'partial', 'bulk', 'asm', 'module-asm-writer', 'external-initializer'):
+    if name == 'bulk':
+        # The complete constant-zero memset is already an exact NULL writer,
+        # not an omitted/opaque effect. It still prevents a nonnull field fact.
+        assert f['writes'] == '2' and f['nulls'] == '1' and f['unknown_writers'] == '0', f
+    if name == 'asm':
+        assert f['writes'] == '1' and f['unknown_writers'] == '0', f
+    if name in ('unknown-alias', 'partial', 'module-asm-writer', 'external-initializer'):
         assert int(f['unknown_writers']) > 0, (name, f)
     expected = (out / (name + '-facts.tsv')).read_bytes()
     command(name + '-repeat', args)
