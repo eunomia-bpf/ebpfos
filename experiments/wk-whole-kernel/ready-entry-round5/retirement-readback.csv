@@ -1,0 +1,13 @@
+check,name,passed,new_KVM_calls
+actual runtime table reproduces after retirement,busybox-first-stop-delta.csv,True,0
+actual runtime table reproduces after retirement,per-subprogram.csv,True,0
+actual runtime table reproduces after retirement,headline-delta.csv,True,0
+actual runtime table reproduces after retirement,runtime-loads.csv,True,0
+actual runtime table reproduces after retirement,first-stops.csv,True,0
+actual runtime table reproduces after retirement,blocking-callees.csv,True,0
+actual runtime table reproduces after retirement,classes.csv,True,0
+actual runtime table reproduces after retirement,per-function.csv,True,0
+actual runtime table reproduces after retirement,runtime-refusals.csv,True,0
+compressed replay members intact,435,True,0
+actual checked object/field/IR files materialize exactly,6,True,0
+compressed per-function table matches committed extract,per-function.csv.gz,True,0

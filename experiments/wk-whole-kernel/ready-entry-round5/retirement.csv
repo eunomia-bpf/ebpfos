@@ -1,0 +1,4 @@
+path,regular_files,allocated_regular_file_bytes,evidence_pushed_before_removal,removed
+.build/wk-ready-entry-round5-20261017T205536Z,1279,86786048,0dc2c29d5,True
+results/wk-ready-entry-round5-20261017T205536Z/artifacts,10,765952,0dc2c29d5,True
+results/wk-scheduler-bulk-bindings-20261017T184208Z,30039,574324736,0dc2c29d5,True
