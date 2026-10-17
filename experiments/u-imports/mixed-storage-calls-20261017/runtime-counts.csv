@@ -1,0 +1,15 @@
+measure,value
+new_linked_in_place,1
+scheduler_new_linked_in_place,1
+common_scoped_resident,1
+entry_byte_checks,10
+normal_rollback_entries,1
+forced_rollback_entries,1
+do_sched_yield_compiled_observed_calls,768
+per_call_cost_samples,0
+new_field_read_promotions,0
+new_inferred_hints,0
+new_linux_hints,0
+new_proposed_hints,0
+native_field_authority_changes,0
+linked_names_overlapping_baseline,0

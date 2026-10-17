@@ -1,0 +1,2 @@
+module,function,linked,first_target,second_target,trace_address
+kernel/sched,do_sched_yield,1,18446744072098939800,18446744072098940556,18446744071585201680

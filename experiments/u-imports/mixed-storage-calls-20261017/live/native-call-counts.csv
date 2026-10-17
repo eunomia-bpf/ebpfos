@@ -1,0 +1,5 @@
+function,version,cpu,calls
+do_sched_yield,0,0,512
+do_sched_yield,0,1,0
+do_sched_yield,0,2,0
+do_sched_yield,0,3,0

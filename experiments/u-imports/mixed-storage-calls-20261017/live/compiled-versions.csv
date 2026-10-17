@@ -1,0 +1,2 @@
+module,function,first_object,second_object,first_fields,second_fields,first_btf_id,second_btf_id,distinct_objects
+kernel/sched,do_sched_yield,/0.o,/0.o,/1.tsv,/1.tsv,2,2,0

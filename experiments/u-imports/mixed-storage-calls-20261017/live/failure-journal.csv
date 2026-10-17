@@ -1,0 +1,15 @@
+step,transport_rc,result,active_version,descriptor,recovery
+resolve-do_sched_yield,0,0,0,9,0
+release-cold-do_sched_yield,0,0,-1,-1,0
+wave0-invalid,0,-91,-1,-1,0
+wave0-open,0,0,0,26,0
+wave0-native-do_sched_yield,0,0,0,26,0
+wave0-publish,0,0,1,26,0
+wave0-first-do_sched_yield,0,0,1,26,0
+wave0-all-active-do_sched_yield,0,0,1,26,0
+wave0-update,0,0,2,26,0
+wave0-second-do_sched_yield,0,0,2,26,0
+all-updated-do_sched_yield,0,0,2,26,0
+wave0-workload-failure-rollback,0,0,0,26,0
+wave0-restored-do_sched_yield,0,0,0,26,0
+wave0-close,0,0,-1,-1,0
