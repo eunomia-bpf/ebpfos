@@ -389,3 +389,24 @@ copy_xstate_to_uabi_buf,1409,native-boundary,native-boundary: outside original f
 copy_uabi_from_kernel_to_xstate,1410,native-boundary,native-boundary: outside original function lacks a checked native binding,copy_uabi_to_xstate
 copy_uabi_to_xstate,1411,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__raw_xsave_addr
 copy_sigframe_from_user_to_xstate,1412,native-boundary,native-boundary: outside original function lacks a checked native binding,copy_uabi_to_xstate
+xfd_enable_feature,1418,native-boundary,native-boundary: outside original function lacks a checked native binding,__xfd_enable_feature
+fpu_xstate_prctl,1420,"native-boundary: native inline get_current in fpu_xstate_prctl: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,xstate_calculate_size
+ptrace_set_debugreg,1429,native-boundary,native-boundary: outside original function lacks a checked native binding,modify_user_hw_breakpoint;ptrace_fill_bp_fields;ptrace_register_breakpoint
+genregs_get,1430,native-boundary,native-boundary: outside original function lacks a checked native binding,getreg
+ptrace_register_breakpoint,1434,native-boundary,native-boundary: outside original function lacks a checked native binding,perf_event_create_kernel_counter;ptrace_fill_bp_fields;ptrace_triggered
+ptrace_fill_bp_fields,1435,native-boundary,native-boundary: outside original function lacks a checked native binding,arch_bp_generic_fields
+user_enable_single_step,1443,native-boundary,native-boundary: outside original function lacks a checked native binding,enable_step
+enable_step,1444,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,access_process_vm
+user_enable_block_step,1445,native-boundary,native-boundary: outside original function lacks a checked native binding,enable_step
+__initstub__kmod_i8237__162_80_i8237A_init_ops6,1447,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,register_syscore
+__initstub__kmod_cacheinfo__337_820_cache_ap_registerearly,1452,native-boundary,native-boundary: outside original function lacks a checked native binding,cache_ap_register
+cache_ap_register,1453,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,cache_ap_offline;cache_ap_online
+cache_ap_online,1454,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,cache_rendezvous_handler;stop_machine_from_inactive_cpu
+cacheinfo_amd_init_llc_id,1460,native-boundary: native inline native_cpuid in cacheinfo_amd_init_llc_id: refused frame: inline frame is in,native-boundary: outside original function lacks a checked native binding,amd_fill_cpuid4_info
+populate_cache_leaves,1467,native-boundary: native inline native_cpuid in populate_cache_leaves: refused frame: inline frame is incomp,native-boundary: outside original function lacks a checked native binding,amd_fill_cpuid4_info
+cache_bp_init,1470,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,pat_bp_init
+cache_aps_init,1472,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,cache_rendezvous_handler;stop_machine_cpuslocked
+get_topology_cpu_type_name,1476,native-boundary,native-boundary: outside original function lacks a checked native binding,get_topology_cpu_type
+parse_topology,1478,native-boundary: native inline native_cpuid in parse_topology: refused frame: inline frame is incomplete or,native-boundary: outside original function lacks a checked native binding,parse_legacy
+topo_set_ids,1479,native-boundary,native-boundary: outside original function lacks a checked native binding,topology_get_logical_id

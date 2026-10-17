@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+1416,__xfd_enable_feature,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1417,__do_trace_x86_fpu_regs_activated.1438,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+1418,xfd_enable_feature,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1419,xstate_get_guest_group_perm,1,admitted,0,,,,
+1420,fpu_xstate_prctl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1421,proc_pid_arch_status,1,admitted,0,,,,
+1422,regs_query_register_offset,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",13,13,V
+1423,regs_query_register_name,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,88,88,U
+1424,ptrace_disable,1,admitted,0,,,,
+1425,arch_ptrace,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1426,getreg,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1427,ptrace_get_debugreg,1,admitted,0,,,,
+1428,putreg,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,75,75,V
+1429,ptrace_set_debugreg,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1430,genregs_get,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1431,genregs_set,0,not_compiled,,codegen: only small returns supported,,,V
+1432,ioperm_get,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+1433,ioperm_active,1,admitted,0,,,,
+1434,ptrace_register_breakpoint,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1435,ptrace_fill_bp_fields,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1436,ptrace_triggered,1,admitted,0,,,,
+1437,update_regset_xstate_info,1,admitted,0,,,,
+1438,task_user_regset_view,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),7,7,V
+1439,send_sigtrap,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,39,39,V
+1440,user_single_step_report,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,29,29,V
+1441,convert_ip_to_linear,1,admitted,0,,,,
+1442,set_task_blockstep,1,admitted,0,,,,
+1443,user_enable_single_step,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1444,enable_step,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1445,user_enable_block_step,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1446,user_disable_single_step,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,39,39,V
+1447,__initstub__kmod_i8237__162_80_i8237A_init_ops6,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1448,i8237A_resume,1,rejected,-22,ownership: # must be referenced or trusted,8,8,U
+1449,arch_stack_walk,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,9,V
+1450,arch_stack_walk_reliable,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+1451,arch_stack_walk_user,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1452,__initstub__kmod_cacheinfo__337_820_cache_ap_registerearly,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1453,cache_ap_register,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1454,cache_ap_online,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1455,cache_ap_offline,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",16,16,V
+1456,cache_rendezvous_handler,1,admitted,0,,,,
+1457,cache_cpu_init,1,admitted,0,,,,
+1458,cache_disable,1,admitted,0,,,,
+1459,cache_enable,1,admitted,0,,,,
+1460,cacheinfo_amd_init_llc_id,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1461,amd_fill_cpuid4_info,1,admitted,0,,,,
+1462,cacheinfo_hygon_init_llc_id,1,admitted,0,,,,
+1463,init_amd_cacheinfo,1,admitted,0,,,,
+1464,init_hygon_cacheinfo,1,admitted,0,,,,
+1465,init_intel_cacheinfo,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1466,init_cache_level,1,admitted,0,,,,
+1467,populate_cache_leaves,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1468,set_cache_aps_delayed_init,1,admitted,0,,,,
+1469,get_cache_aps_delayed_init,1,admitted,0,,,,
+1470,cache_bp_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1471,cache_bp_restore,1,admitted,0,,,,
+1472,cache_aps_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1473,init_scattered_cpuid_features,1,admitted,0,,,,
+1474,topology_set_dom,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",19,19,V
+1475,get_topology_cpu_type,1,admitted,0,,,,
+1476,get_topology_cpu_type_name,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1477,cpu_parse_topology,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1478,parse_topology,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1479,topo_set_ids,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
