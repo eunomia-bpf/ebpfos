@@ -56,7 +56,7 @@ class NativeUnits:
     def capture_graph(self, runner, build, work, logdir):
         index = int(logdir.name)
         def completed(stage, output):
-            if stage not in ('native-boundary', 'native-reconcile', 'native-register-arguments'):
+            if stage not in ('native-boundary', 'native-reconcile'):
                 return
             directory = work/'native-inventory'
             rc, text = runner.inventory_table(build, output, directory,

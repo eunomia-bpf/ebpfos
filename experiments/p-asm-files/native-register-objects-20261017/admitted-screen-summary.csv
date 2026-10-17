@@ -1,0 +1,10 @@
+status,functions
+no_packet,3098
+registers_restored,509
+native_register_limit,77
+source_prototype_layout,59
+native_entry_identity,12
+result_register_type,5
+argument_register_type,3
+register_type,2
+opaque_address_access,2

@@ -1,0 +1,16 @@
+metric,value
+screened,1682
+restorable,122
+changed_functions,69
+new_object_formals,77
+advanced,34
+body_reached,32
+later_argument,2
+admitted,0
+lost,0
+before_checked,12
+after_checked,44
+executable_sections_unchanged,122
+executable_bytes,143080
+linked_in_place,0
+headline_change,0

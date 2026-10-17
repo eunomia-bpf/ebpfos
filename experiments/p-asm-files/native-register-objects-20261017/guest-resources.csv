@@ -1,0 +1,3 @@
+isolated,functions,guest_memory_mb,verifier_budgets_changed
+False,500,8192,False
+True,9,8192,False

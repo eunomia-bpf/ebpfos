@@ -1,0 +1,510 @@
+id,function,before_own,before_rc,candidate_own,candidate_rc,candidate_stop,candidate_lost,c3b_source_exact,retained_own,retained_rc
+24,__bpf_trace_initcall_start,admitted,0,admitted,0,,False,False,admitted,0
+25,__bpf_trace_initcall_level,admitted,0,rejected,-22,R2 is not a scalar,True,True,admitted,0
+26,__bpf_trace_initcall_finish,admitted,0,admitted,0,,False,False,admitted,0
+309,perf_ibs_check_period,admitted,0,admitted,0,,False,False,admitted,0
+359,glc_limit_period,admitted,0,admitted,0,,False,False,admitted,0
+366,hsw_limit_period,admitted,0,admitted,0,,False,False,admitted,0
+367,bdw_limit_period,admitted,0,admitted,0,,False,False,admitted,0
+376,intel_pmu_filter,admitted,0,admitted,0,,False,False,admitted,0
+422,hybrid_format_is_visible,admitted,0,admitted,0,,False,False,admitted,0
+423,hybrid_tsx_is_visible,admitted,0,admitted,0,,False,False,admitted,0
+424,hybrid_events_is_visible,admitted,0,admitted,0,,False,False,admitted,0
+425,hybrid_td_is_visible,admitted,0,admitted,0,,False,False,admitted,0
+525,ds_clear_cea,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+571,knc_pmu_enable_event,admitted,0,admitted,0,,False,False,admitted,0
+572,knc_pmu_disable_event,admitted,0,admitted,0,,False,False,admitted,0
+624,p4_pmu_disable_event,admitted,0,admitted,0,,False,False,admitted,0
+637,p6_pmu_enable_event,admitted,0,admitted,0,,False,False,admitted,0
+638,p6_pmu_disable_event,admitted,0,admitted,0,,False,False,admitted,0
+660,pt_buffer_fini_topa,admitted,0,admitted,0,,False,False,admitted,0
+689,intel_pt_validate_cap,admitted,0,rejected,-22,math between mem pointer and register with unbounded min value is not allowed,True,True,admitted,0
+710,zhaoxin_pmu_disable_fixed,admitted,0,admitted,0,,False,False,admitted,0
+711,zhaoxin_pmu_enable_fixed,admitted,0,admitted,0,,False,False,admitted,0
+736,x86_fsgsbase_read_task,admitted,0,admitted,0,,False,False,admitted,0
+740,x86_fsbase_read_task,admitted,0,admitted,0,,False,False,admitted,0
+741,x86_gsbase_read_task,admitted,0,admitted,0,,False,False,admitted,0
+978,__bpf_trace_nmi_handler,admitted,0,not_checked,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+1065,match_id,admitted,0,admitted,0,,False,False,admitted,0
+1097,_e820__mapped_any,admitted,0,admitted,0,,False,True,admitted,0
+1291,arch_dup_task_struct,admitted,-22,admitted,-22,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,False,False,admitted,-22
+1346,__bpf_trace_x86_fpu,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+1427,ptrace_get_debugreg,admitted,0,admitted,0,,False,False,admitted,0
+1712,cpu_detect_tlb_amd,admitted,0,admitted,0,,False,True,admitted,0
+1746,intel_find_matching_signature,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+1774,verify_equivalence_table,admitted,0,admitted,0,,False,True,admitted,0
+1839,acpi_check_lapic,admitted,0,admitted,0,,False,True,admitted,0
+2101,irqd_cfg,admitted,0,not_checked,-22,Global function __wk_btf_697271645f636667() return value not void or scalar. Only those are supported.,True,False,admitted,0
+2215,ioapic_irq_get_chip_state,admitted,0,admitted,0,,False,False,admitted,0
+2247,mp_irqdomain_ioapic_idx,admitted,0,admitted,0,,False,False,admitted,0
+2250,mp_irqdomain_deactivate,admitted,0,admitted,0,,False,False,admitted,0
+2330,perf_reg_value,admitted,0,not_checked,-22,arg#0 fixed memory cannot erase typed write authority,True,True,admitted,0
+2332,perf_reg_abi,admitted,0,admitted,0,,False,False,admitted,0
+2372,free_kernel_image_pages,admitted,0,not_checked,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+2427,__bpf_trace_exceptions,admitted,0,not_checked,-22,arg#2 fixed memory cannot erase typed write authority,True,True,admitted,0
+2465,is_early_ioremap_ptep,admitted,0,not_checked,-22,arg#0 fixed memory cannot erase typed write authority,True,True,admitted,0
+2487,pgd_page_get_mm,admitted,0,not_checked,-22,Global function __wk_btf_7067645f706167655f6765745f6d6d() return value not void or scalar. Only those are supported.,True,False,admitted,0
+2526,should_flush_tlb,admitted,0,admitted,0,,False,True,admitted,0
+2547,copy_from_kernel_nofault_allowed,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+2551,lookup_address_in_pgd_attr,admitted,0,not_checked,-22,Global function __wk_btf_6c6f6f6b75705f616464726573735f696e5f7067645f61747472() return value not void or scalar. Only those are supported.,True,True,admitted,0
+2559,__cpa_addr,admitted,0,admitted,0,,False,False,admitted,0
+2642,__arch_override_mprotect_pkey,admitted,0,admitted,0,,False,False,admitted,0
+2673,detect_insn_reg_usage,admitted,0,admitted,0,,False,True,admitted,0
+2711,__bpf_trace_task_rename,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+2713,__bpf_trace_task_newtask,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+2841,__bpf_trace_cpuhp_enter,admitted,0,admitted,0,,False,False,admitted,0
+2943,pid_child_should_wake,admitted,0,admitted,0,,False,False,admitted,0
+2983,__bpf_trace_tasklet,admitted,0,not_checked,-22,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,True,False,admitted,0
+2985,__bpf_trace_irq_handler_exit,admitted,0,rejected,-22,R3 is not a scalar,True,False,admitted,0
+2986,__bpf_trace_irq_handler_entry,admitted,0,rejected,-22,R3 is not a scalar,True,False,admitted,0
+3049,devm_resource_match,admitted,0,not_checked,-22,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+3062,r_next,admitted,0,not_checked,-22,Global function __wk_btf_725f6e657874() return value not void or scalar. Only those are supported.,True,True,admitted,0
+3067,devm_region_match,admitted,0,not_checked,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+3075,lookup_resource,admitted,0,not_checked,-22,Global function __wk_btf_6c6f6f6b75705f7265736f75726365() return value not void or scalar. Only those are supported.,True,False,admitted,0
+3121,capable_wrt_inode_uidgid,admitted,0,admitted,0,,False,True,admitted,0
+3122,privileged_wrt_inode_uidgid,admitted,0,not_checked,-22,arg#0 fixed memory cannot erase typed write authority,True,True,admitted,0
+3164,__bpf_trace_signal_deliver,admitted,0,rejected,-22,R3 is not a scalar,True,False,admitted,0
+3209,unhandled_signal,admitted,0,admitted,0,,False,False,admitted,0
+3389,jhash,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+3433,__bpf_trace_workqueue_queue_work,admitted,0,rejected,-22,R3 is not a scalar,True,False,admitted,0
+3434,__bpf_trace_workqueue_execute_start,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+3435,__bpf_trace_workqueue_execute_end,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+3436,__bpf_trace_workqueue_activate_work,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+3486,wq_sysfs_is_visible,admitted,0,admitted,0,,False,False,admitted,0
+3512,wq_worker_last_func,admitted,0,not_checked,-22,Global function __wk_btf_77715f776f726b65725f6c6173745f66756e63() return value not void or scalar. Only those are supported.,True,False,admitted,0
+3547,task_active_pid_ns,admitted,0,not_checked,-22,Global function __wk_btf_7461736b5f6163746976655f7069645f6e73() return value not void or scalar. Only those are supported.,True,False,admitted,0
+3550,pid_task,admitted,0,not_checked,-22,Global function __wk_btf_7069645f7461736b() return value not void or scalar. Only those are supported.,True,False,admitted,0
+3590,task_work_func_match,admitted,0,not_checked,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+3592,task_work_match,admitted,0,not_checked,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+3600,func_ptr_is_kernel_text,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+3653,parameqn,admitted,0,admitted,0,,False,True,admitted,0
+3680,kthread_func,admitted,0,not_checked,-22,Global function __wk_btf_6b7468726561645f66756e63() return value not void or scalar. Only those are supported.,True,False,admitted,0
+3687,kthread_data,admitted,0,not_checked,-22,Global function __wk_btf_6b7468726561645f64617461() return value not void or scalar. Only those are supported.,True,False,admitted,0
+3699,kthread_fetch_affinity,admitted,0,admitted,0,,False,False,admitted,0
+3713,kthread_is_per_cpu,admitted,0,admitted,0,,False,False,admitted,0
+3923,ns_tree_node_empty,admitted,0,admitted,0,,False,True,admitted,0
+3927,ns_cmp,admitted,0,not_checked,-22,arg#1 fixed memory cannot erase typed write authority,True,False,admitted,0
+3928,ns_cmp_unified,admitted,0,not_checked,-22,arg#1 fixed memory cannot erase typed write authority,True,False,admitted,0
+3929,ns_cmp_owner,admitted,0,not_checked,-22,arg#1 fixed memory cannot erase typed write authority,True,False,admitted,0
+3932,__ns_tree_adjoined_rcu,admitted,0,not_checked,-22,Global function __wk_btf_5f5f6e735f747265655f61646a6f696e65645f726375() return value not void or scalar. Only those are supported.,True,False,admitted,0
+3950,__bpf_trace_notifier_info,admitted,0,not_checked,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+3997,cred_fscmp,admitted,0,not_checked,-22,arg#0 fixed memory cannot erase typed write authority,True,True,admitted,0
+4266,__bpf_trace_sched_wakeup_template,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4268,__bpf_trace_sched_process_template,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4269,__bpf_trace_sched_util_est_se_tp,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4270,__bpf_trace_sched_util_est_cfs_tp,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4271,__bpf_trace_sched_update_nr_running_tp,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4272,__bpf_trace_sched_switch,admitted,0,rejected,-22,R3 is not a scalar,True,False,admitted,0
+4273,__bpf_trace_sched_stat_runtime,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4274,__bpf_trace_sched_set_need_resched_tp,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4275,__bpf_trace_sched_process_wait,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4276,__bpf_trace_sched_process_fork,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4277,__bpf_trace_sched_process_exit,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4278,__bpf_trace_sched_process_exec,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4279,__bpf_trace_sched_prepare_exec,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4280,__bpf_trace_sched_pi_setprio,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4281,__bpf_trace_sched_overutilized_tp,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4282,__bpf_trace_sched_migrate_task,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4283,__bpf_trace_sched_kthread_work_queue_work,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4284,__bpf_trace_sched_kthread_work_execute_start,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4285,__bpf_trace_sched_kthread_work_execute_end,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4287,__bpf_trace_sched_kthread_stop,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4290,__bpf_trace_sched_dl_update_tp,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4291,__bpf_trace_sched_dl_throttle_tp,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4292,__bpf_trace_sched_dl_server_stop_tp,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4293,__bpf_trace_sched_dl_server_start_tp,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4294,__bpf_trace_sched_dl_replenish_tp,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4295,__bpf_trace_sched_cpu_capacity_tp,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4297,__bpf_trace_pelt_se_tp,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4298,__bpf_trace_pelt_rt_tp,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4299,__bpf_trace_pelt_irq_tp,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4300,__bpf_trace_pelt_hw_tp,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4301,__bpf_trace_pelt_dl_tp,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4302,__bpf_trace_pelt_cfs_tp,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+4303,__bpf_trace_ipi_send_cpumask,admitted,0,not_checked,-22,arg#3 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+4304,__bpf_trace_ipi_send_cpu,admitted,0,not_checked,-22,arg#3 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+4458,__pick_root_entity,admitted,0,not_checked,-22,Global function __wk_btf_5f5f7069636b5f726f6f745f656e74697479() return value not void or scalar. Only those are supported.,True,False,admitted,0
+4459,__pick_first_entity,admitted,0,not_checked,-22,Global function __wk_btf_5f5f7069636b5f66697273745f656e74697479() return value not void or scalar. Only those are supported.,True,False,admitted,0
+4460,__pick_last_entity,admitted,0,not_checked,-22,Global function __wk_btf_5f5f7069636b5f6c6173745f656e74697479() return value not void or scalar. Only those are supported.,True,False,admitted,0
+4487,update_curr_fair,admitted,0,admitted,0,,False,False,admitted,0
+4548,check_same_owner,admitted,0,admitted,0,,False,False,admitted,0
+4588,pick_next_pushable_task,admitted,0,not_checked,-22,Global function __wk_btf_7069636b5f6e6578745f7075736861626c655f7461736b() return value not void or scalar. Only those are supported.,True,False,admitted,0
+4598,pick_task_rt,admitted,0,not_checked,-22,Global function __wk_btf_7069636b5f7461736b5f7274() return value not void or scalar. Only those are supported.,True,False,admitted,0
+4673,pick_earliest_pushable_dl_task,admitted,0,not_checked,-22,Global function __wk_btf_7069636b5f6561726c696573745f7075736861626c655f646c5f7461736b() return value not void or scalar. Only those are supported.,True,False,admitted,0
+4676,pick_next_pushable_dl_task,admitted,0,not_checked,-22,Global function __wk_btf_7069636b5f6e6578745f7075736861626c655f646c5f7461736b() return value not void or scalar. Only those are supported.,True,False,admitted,0
+4875,cpufreq_this_cpu_can_update,admitted,0,admitted,0,,False,False,admitted,0
+4911,group_balance_cpu,admitted,0,admitted,0,,False,False,admitted,0
+4940,pick_task_stop,admitted,0,not_checked,-22,Global function __wk_btf_7069636b5f7461736b5f73746f70() return value not void or scalar. Only those are supported.,True,False,admitted,0
+4958,__bpf_trace_contention_end,admitted,0,not_checked,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+4959,__bpf_trace_contention_begin,admitted,0,not_checked,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+4972,mutex_spin_on_owner,admitted,0,admitted,0,,False,False,admitted,0
+5023,percpu_is_read_locked,admitted,0,admitted,0,,False,False,admitted,0
+5133,freq_qos_read_value,admitted,0,admitted,0,,False,False,admitted,0
+5151,__bpf_trace_console,admitted,0,rejected,-22,R2 is not a scalar,True,True,admitted,0
+5387,irq_finalize_oneshot,admitted,0,admitted,0,,False,False,admitted,0
+5522,devm_irq_match,admitted,0,not_checked,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+5524,devm_irq_desc_release,admitted,0,not_checked,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+5530,irqchip_fwnode_get_name,admitted,0,not_checked,-22,Global function __wk_btf_697271636869705f66776e6f64655f6765745f6e616d65() return value not void or scalar. Only those are supported.,True,True,admitted,0
+5531,irqchip_fwnode_get_parent,admitted,0,not_checked,-22,Global function __wk_btf_697271636869705f66776e6f64655f6765745f706172656e74() return value not void or scalar. Only those are supported.,True,True,admitted,0
+5540,irq_domain_translate_twothreecell,admitted,0,admitted,0,,False,False,admitted,0
+5610,irq_can_move_in_process_context,admitted,0,admitted,0,,False,False,admitted,0
+5647,__bpf_trace_irq_matrix_cpu,admitted,0,rejected,-22,R4 is not a scalar,True,False,admitted,0
+5648,__bpf_trace_irq_matrix_global,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+5649,__bpf_trace_irq_matrix_global_update,admitted,0,rejected,-22,R3 is not a scalar,True,False,admitted,0
+5674,irq_matrix_available,admitted,0,admitted,0,,False,False,admitted,0
+5676,irq_matrix_allocated,admitted,0,admitted,0,,False,False,admitted,0
+5687,__bpf_trace_rcu_utilization,admitted,0,rejected,-22,R2 is not a scalar,True,True,admitted,0
+5688,__bpf_trace_rcu_stall_warning,admitted,0,rejected,-22,R2 is not a scalar,True,True,admitted,0
+5788,srcu_readers_active,admitted,0,admitted,0,,False,False,admitted,0
+5811,wait_rcu_exp_gp,admitted,0,admitted,0,,False,False,admitted,0
+5938,rcu_segcblist_get_seglen,admitted,0,rejected,-22,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,True,False,admitted,0
+5939,rcu_segcblist_n_segment_cbs,admitted,0,admitted,0,,False,False,admitted,0
+5944,rcu_segcblist_ready_cbs,admitted,0,admitted,0,,False,False,admitted,0
+5945,rcu_segcblist_pend_cbs,admitted,0,admitted,0,,False,False,admitted,0
+5946,rcu_segcblist_first_cb,admitted,0,not_checked,-22,Global function __wk_btf_7263755f73656763626c6973745f66697273745f6362() return value not void or scalar. Only those are supported.,True,False,admitted,0
+5947,rcu_segcblist_first_pend_cb,admitted,0,not_checked,-22,Global function __wk_btf_7263755f73656763626c6973745f66697273745f70656e645f6362() return value not void or scalar. Only those are supported.,True,False,admitted,0
+5948,rcu_segcblist_nextgp,admitted,0,admitted,0,,False,False,admitted,0
+6026,__bpf_trace_dma_sync_single,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+6027,__bpf_trace_dma_sync_sg,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+6031,__bpf_trace_dma_free_sgt,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+6037,dmam_match,admitted,0,not_checked,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+6055,dma_need_unmap,admitted,0,admitted,0,,False,False,admitted,0
+6121,__bpf_trace_swiotlb_bounced,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+6169,__bpf_trace_sys_exit,admitted,0,not_checked,-22,arg#1 fixed memory cannot erase typed write authority,True,True,admitted,0
+6170,__bpf_trace_sys_enter,admitted,0,not_checked,-22,arg#1 fixed memory cannot erase typed write authority,True,True,admitted,0
+6200,filter_irq_stacks,admitted,0,admitted,0,,False,True,admitted,0
+6296,__bpf_trace_timer_start,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+6297,__bpf_trace_timer_class,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+6298,__bpf_trace_timer_expire_entry,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+6300,__bpf_trace_itimer_state,admitted,0,rejected,-22,R3 is not a scalar,True,True,admitted,0
+6301,__bpf_trace_itimer_expire,admitted,0,rejected,-22,R3 is not a scalar,True,False,admitted,0
+6302,__bpf_trace_hrtimer_start,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+6303,__bpf_trace_hrtimer_setup,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+6305,__bpf_trace_hrtimer_class,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+6306,__bpf_trace_hrtimer_expire_entry,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+6354,hrtimer_bases_first,admitted,0,admitted,0,,False,False,admitted,0
+6544,__bpf_trace_alarm_class,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+6644,futex_ref_is_dead,admitted,0,admitted,0,,False,False,admitted,0
+6729,__bpf_trace_csd_queue_cpu,admitted,0,rejected,-22,R5 is not a scalar,True,False,admitted,0
+6730,__bpf_trace_csd_function,admitted,0,rejected,-22,R3 is not a scalar,True,False,admitted,0
+6841,ftrace_lookup_ip,admitted,0,not_checked,-22,Global function __wk_btf_6674726163655f6c6f6f6b75705f6970() return value not void or scalar. Only those are supported.,True,False,admitted,0
+6847,hash_contains_ip,admitted,0,admitted,0,,False,False,admitted,0
+6898,arch_ftrace_match_adjust,admitted,0,not_checked,-22,Global function __wk_btf_617263685f6674726163655f6d617463685f61646a757374() return value not void or scalar. Only those are supported.,True,True,admitted,0
+6914,ftrace_pids_enabled,admitted,0,admitted,0,,False,False,admitted,0
+6931,ftrace_rec_iter_record,admitted,0,not_checked,-22,Global function __wk_btf_6674726163655f7265635f697465725f7265636f7264() return value not void or scalar. Only those are supported.,True,False,admitted,0
+7048,ring_buffer_size,admitted,0,admitted,0,,False,False,admitted,0
+7068,rb_event_length,admitted,0,admitted,0,,False,True,admitted,0
+7071,ring_buffer_read_events_cpu,admitted,0,admitted,0,,False,False,admitted,0
+7074,ring_buffer_overruns,admitted,0,admitted,0,,False,False,admitted,0
+7075,ring_buffer_overrun_cpu,admitted,0,admitted,0,,False,False,admitted,0
+7093,ring_buffer_entries_cpu,admitted,0,admitted,0,,False,False,admitted,0
+7094,ring_buffer_entries,admitted,0,admitted,0,,False,False,admitted,0
+7097,ring_buffer_dropped_events_cpu,admitted,0,admitted,0,,False,False,admitted,0
+7100,ring_buffer_commit_overrun_cpu,admitted,0,admitted,0,,False,False,admitted,0
+7102,ring_buffer_bytes_cpu,admitted,0,admitted,0,,False,False,admitted,0
+7113,ring_buffer_event_time_stamp,admitted,0,admitted,0,,False,False,admitted,0
+7114,ring_buffer_nr_dirty_pages,admitted,0,admitted,0,,False,False,admitted,0
+7117,rb_wait_once,admitted,0,admitted,0,,False,True,admitted,0
+7121,rbm_start,admitted,0,not_checked,-22,Global function __wk_btf_72626d5f7374617274() return value not void or scalar. Only those are supported.,True,False,admitted,0
+7123,rbm_next,admitted,0,not_checked,-22,Global function __wk_btf_72626d5f6e657874() return value not void or scalar. Only those are supported.,True,False,admitted,0
+7127,ring_buffer_meta_scratch,admitted,0,not_checked,-22,Global function __wk_btf_72696e675f6275666665725f6d6574615f73637261746368() return value not void or scalar. Only those are supported.,True,False,admitted,0
+7135,ring_buffer_record_is_on_cpu,admitted,0,admitted,0,,False,False,admitted,0
+7199,tracing_err_log_seq_next,admitted,0,not_checked,-22,Global function __wk_btf_74726163696e675f6572725f6c6f675f7365715f6e657874() return value not void or scalar. Only those are supported.,True,False,admitted,0
+7239,wait_pipe_cond,admitted,0,admitted,0,,False,True,admitted,0
+7254,l_next,admitted,0,not_checked,-22,Global function __wk_btf_6c5f6e657874() return value not void or scalar. Only those are supported.,True,False,admitted,0
+7303,get_total_entries_cpu,admitted,0,admitted,0,,False,False,admitted,0
+7360,tracer_tracing_is_on,admitted,0,admitted,0,,False,False,admitted,0
+7501,stat_seq_next,admitted,0,not_checked,-22,Global function __wk_btf_737461745f7365715f6e657874() return value not void or scalar. Only those are supported.,True,False,admitted,0
+7536,trace_pid_next,admitted,0,not_checked,-22,Global function __wk_btf_74726163655f7069645f6e657874() return value not void or scalar. Only those are supported.,True,True,admitted,0
+7540,trace_pid_list_is_set,admitted,0,admitted,0,,False,False,admitted,0
+7871,event_trigger_empty_param,admitted,0,admitted,0,,False,True,admitted,0
+7918,trigger_next,admitted,0,not_checked,-22,Global function __wk_btf_747269676765725f6e657874() return value not void or scalar. Only those are supported.,True,False,admitted,0
+7924,eprobe_dyn_event_is_busy,admitted,0,admitted,0,,False,False,admitted,0
+7960,__bpf_trace_bpf_trace_printk,admitted,0,rejected,-22,R2 is not a scalar,True,True,admitted,0
+8047,uprobe_multi_link_filter,admitted,0,admitted,0,,False,False,admitted,0
+8136,__bpf_trace_wakeup_source,admitted,0,rejected,-22,R2 is not a scalar,True,True,admitted,0
+8137,__bpf_trace_suspend_resume,admitted,0,rejected,-22,R2 is not a scalar,True,True,admitted,0
+8142,__bpf_trace_dev_pm_qos_request,admitted,0,rejected,-22,R2 is not a scalar,True,True,admitted,0
+8145,__bpf_trace_cpu_frequency_limits,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+8154,dyn_event_seq_next,admitted,0,not_checked,-22,Global function __wk_btf_64796e5f6576656e745f7365715f6e657874() return value not void or scalar. Only those are supported.,True,True,admitted,0
+8190,traceprobe_get_entry_data_size,admitted,0,admitted,0,,False,False,admitted,0
+8228,trace_uprobe_is_busy,admitted,0,admitted,0,,False,False,admitted,0
+8320,__bpf_trace_mem_disconnect,admitted,0,rejected,-22,R2 is not a scalar,True,True,admitted,0
+8321,__bpf_trace_mem_connect,admitted,0,rejected,-22,R2 is not a scalar,True,True,admitted,0
+8322,__bpf_trace_bpf_xdp_link_attach_failed,admitted,0,rejected,-22,R2 is not a scalar,True,True,admitted,0
+8344,bpf_internal_load_pointer_neg_helper,admitted,0,not_checked,-22,Global function __wk_btf_6270665f696e7465726e616c5f6c6f61645f706f696e7465725f6e65675f68656c706572() return value not void or scalar. Only those are supported.,True,True,admitted,0
+8556,bpf_map_init_from_attr,admitted,0,admitted,0,,False,True,admitted,0
+8595,bpf_is_may_goto_insn,admitted,0,admitted,0,,False,True,admitted,0
+8608,kfunc_desc_cmp_by_id_off,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+8829,cmp_subprogs,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+8858,map_seq_start,admitted,0,not_checked,-22,Global function __wk_btf_6d61705f7365715f7374617274() return value not void or scalar. Only those are supported.,True,False,admitted,0
+8864,bpf_cast_to_kern_ctx,admitted,0,not_checked,-22,Global function __wk_btf_6270665f636173745f746f5f6b65726e5f637478() return value not void or scalar. Only those are supported.,True,True,admitted,0
+8873,bpf_dynptr_is_rdonly,admitted,0,not_checked,-22,arg#0 has invalid combination of tags,True,True,admitted,0
+8875,bpf_dynptr_size,admitted,0,not_checked,-22,arg#0 has invalid combination of tags,True,True,admitted,0
+8881,bpf_list_back,admitted,0,not_checked,-22,Global function __wk_btf_6270665f6c6973745f6261636b() return value not void or scalar. Only those are supported.,True,True,admitted,0
+8882,bpf_list_front,admitted,0,not_checked,-22,Global function __wk_btf_6270665f6c6973745f66726f6e74() return value not void or scalar. Only those are supported.,True,True,admitted,0
+8903,bpf_rbtree_first,admitted,0,not_checked,-22,Global function __wk_btf_6270665f7262747265655f6669727374() return value not void or scalar. Only those are supported.,True,True,admitted,0
+8904,bpf_rbtree_left,admitted,0,not_checked,-22,Global function __wk_btf_6270665f7262747265655f6c656674() return value not void or scalar. Only those are supported.,True,True,admitted,0
+8906,bpf_rbtree_right,admitted,0,not_checked,-22,Global function __wk_btf_6270665f7262747265655f7269676874() return value not void or scalar. Only those are supported.,True,True,admitted,0
+8907,bpf_rbtree_root,admitted,0,not_checked,-22,Global function __wk_btf_6270665f7262747265655f726f6f74() return value not void or scalar. Only those are supported.,True,True,admitted,0
+8910,bpf_rdonly_cast,admitted,0,not_checked,-22,Global function __wk_btf_6270665f72646f6e6c795f63617374() return value not void or scalar. Only those are supported.,True,True,admitted,0
+9020,__bpf_dynptr_size,admitted,0,admitted,0,,False,True,admitted,0
+9286,array_map_alloc_check,admitted,0,admitted,0,,False,True,admitted,0
+9295,array_map_lookup_elem,admitted,0,not_checked,-22,Global function __wk_btf_61727261795f6d61705f6c6f6f6b75705f656c656d() return value not void or scalar. Only those are supported.,True,False,admitted,0
+9299,array_map_gen_lookup,admitted,0,admitted,0,,False,False,admitted,0
+9302,array_map_direct_value_addr,admitted,0,admitted,0,,False,True,admitted,0
+9303,array_map_direct_value_meta,admitted,0,admitted,0,,False,True,admitted,0
+9307,array_map_mem_usage,admitted,0,admitted,0,,False,True,admitted,0
+9310,bpf_array_map_seq_start,admitted,0,not_checked,-22,Global function __wk_btf_6270665f61727261795f6d61705f7365715f7374617274() return value not void or scalar. Only those are supported.,True,False,admitted,0
+9315,percpu_array_map_lookup_elem,admitted,0,not_checked,-22,Global function __wk_btf_7065726370755f61727261795f6d61705f6c6f6f6b75705f656c656d() return value not void or scalar. Only those are supported.,True,False,admitted,0
+9317,percpu_array_map_gen_lookup,admitted,0,admitted,0,,False,False,admitted,0
+9327,prog_fd_array_sys_lookup_elem,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+9343,array_of_map_lookup_elem,admitted,0,not_checked,-22,Global function __wk_btf_61727261795f6f665f6d61705f6c6f6f6b75705f656c656d() return value not void or scalar. Only those are supported.,True,False,admitted,0
+9344,array_of_map_gen_lookup,admitted,0,admitted,0,,False,False,admitted,0
+9364,trie_lookup_elem,admitted,0,not_checked,-22,Global function __wk_btf_747269655f6c6f6f6b75705f656c656d() return value not void or scalar. Only those are supported.,True,False,admitted,0
+9368,trie_mem_usage,admitted,0,admitted,0,,False,True,admitted,0
+9376,bpf_map_fd_sys_lookup_elem,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+9377,bloom_map_alloc_check,admitted,0,admitted,0,,False,True,admitted,0
+9388,bloom_map_mem_usage,admitted,0,admitted,0,,False,True,admitted,0
+9391,queue_stack_map_alloc_check,admitted,0,admitted,0,,False,True,admitted,0
+9425,ringbuf_map_mem_usage,admitted,0,admitted,0,,False,True,admitted,0
+9431,bpf_insn_array_ready,admitted,0,admitted,0,,False,False,admitted,0
+9436,insn_array_alloc_check,admitted,0,admitted,0,,False,True,admitted,0
+9439,insn_array_lookup_elem,admitted,0,not_checked,-22,Global function __wk_btf_696e736e5f61727261795f6c6f6f6b75705f656c656d() return value not void or scalar. Only those are supported.,True,False,admitted,0
+9443,insn_array_map_direct_value_addr,admitted,0,admitted,0,,False,True,admitted,0
+9458,bpf_local_storage_map_alloc_check,admitted,0,admitted,0,,False,True,admitted,0
+9462,bpf_local_storage_map_mem_usage,admitted,0,admitted,0,,False,True,admitted,0
+9478,kfunc_desc_cmp_by_imm_off,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+9484,insn_def_regno,admitted,0,admitted,0,,False,True,admitted,0
+9738,btf_sec_info_cmp,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+9871,arena_map_direct_value_addr,admitted,0,admitted,0,,False,True,admitted,0
+9883,range_tree_find,admitted,0,admitted,0,,False,False,admitted,0
+9887,is_range_tree_set,admitted,0,admitted,0,,False,False,admitted,0
+9913,stack_map_mem_usage,admitted,0,admitted,0,,False,True,admitted,0
+9919,bpf_struct_ops_id,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+9924,bpf_struct_ops_supported,admitted,0,admitted,0,,False,True,admitted,0
+9937,bpf_map_struct_ops_info_fill,admitted,0,admitted,0,,False,False,admitted,0
+9940,bpf_struct_ops_map_alloc_check,admitted,0,admitted,0,,False,True,admitted,0
+9948,bpf_struct_ops_map_mem_usage,admitted,0,admitted,0,,False,True,admitted,0
+9969,bpf_cpumask_full,admitted,0,not_checked,-22,arg#0 fixed memory cannot erase typed write authority,True,True,admitted,0
+9972,bpf_cpumask_populate,admitted,-13,not_checked,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,-13
+9980,bpf_cpumask_test_cpu,admitted,0,not_checked,-22,arg#1 fixed memory cannot erase typed write authority,True,True,admitted,0
+10030,ebpfos_binding_descriptor,admitted,0,not_checked,-22,Global function __wk_btf_656270666f735f62696e64696e675f64657363726970746f72() return value not void or scalar. Only those are supported.,True,True,admitted,0
+10032,ebpfos_binding_map,admitted,0,not_checked,-22,Global function __wk_btf_656270666f735f62696e64696e675f6d6170() return value not void or scalar. Only those are supported.,True,True,admitted,0
+10403,static_call_site_cmp,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+10413,perf_event_groups_next,admitted,0,not_checked,-22,Global function __wk_btf_706572665f6576656e745f67726f7570735f6e657874() return value not void or scalar. Only those are supported.,True,False,admitted,0
+10493,calc_timer_values,admitted,0,admitted,0,,False,False,admitted,0
+10512,pmu_dev_is_visible,admitted,0,admitted,0,,False,False,admitted,0
+10523,exclusive_event_installable,admitted,0,admitted,0,,False,False,admitted,0
+10597,perf_addr_filter_vma_adjust,admitted,0,admitted,0,,False,False,admitted,0
+10626,perf_exclude_event,admitted,0,admitted,0,,False,False,admitted,0
+10672,perf_event_attrs,admitted,0,not_checked,-22,Global function __wk_btf_706572665f6576656e745f6174747273() return value not void or scalar. Only those are supported.,True,False,admitted,0
+10709,perf_get_aux,admitted,0,not_checked,-22,Global function __wk_btf_706572665f6765745f617578() return value not void or scalar. Only those are supported.,True,False,admitted,0
+10784,valid_ref_ctr_vma,admitted,0,admitted,0,,False,False,admitted,0
+10797,uprobe_get_trap_addr,admitted,0,not_checked,-22,arg#0 fixed memory cannot erase typed write authority,True,True,admitted,0
+10840,devm_memremap_match,admitted,0,not_checked,-22,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+10871,__bpf_trace_mm_filemap_op_page_cache_range,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+10872,__bpf_trace_mm_filemap_fault,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+10873,__bpf_trace_mm_filemap_op_page_cache,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+10874,__bpf_trace_filemap_set_wb_err,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+10981,mempool_free_pages,admitted,0,not_checked,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+11031,__bpf_trace_oom_score_adj_update,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+11032,__bpf_trace_mark_victim,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+11042,process_shares_mm,admitted,0,admitted,0,,False,True,admitted,0
+11099,node_dirty_ok,admitted,0,admitted,0,,False,False,admitted,0
+11154,__bpf_trace_page_cache_ra_op,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+11155,__bpf_trace_page_cache_ra_unbounded,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+11156,__bpf_trace_page_cache_ra_order,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+11182,__bpf_trace_mm_lru_insertion,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+11183,__bpf_trace_mm_lru_activate,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+11320,__bpf_trace_mm_vmscan_write_folio,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+11323,__bpf_trace_mm_vmscan_reclaim_pages,admitted,0,rejected,-22,R5 is not a scalar,True,True,admitted,0
+11346,zone_reclaimable_pages,admitted,0,admitted,0,,False,False,admitted,0
+11361,lruvec_lru_size,admitted,0,rejected,-7,The sequence of 8193 jumps is too complex.,True,False,admitted,0
+11466,shmem_match,admitted,0,not_checked,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+11497,folio_mapping,admitted,0,not_checked,-22,Global function __wk_btf_666f6c696f5f6d617070696e67() return value not void or scalar. Only those are supported.,True,True,admitted,0
+11516,folio_anon_vma,admitted,0,not_checked,-22,Global function __wk_btf_666f6c696f5f616e6f6e5f766d61() return value not void or scalar. Only those are supported.,True,True,admitted,0
+11528,next_zone,admitted,0,not_checked,-22,Global function __wk_btf_6e6578745f7a6f6e65() return value not void or scalar. Only those are supported.,True,False,admitted,0
+11579,vmstat_next,admitted,0,not_checked,-22,Global function __wk_btf_766d737461745f6e657874() return value not void or scalar. Only those are supported.,True,False,admitted,0
+11691,__bpf_trace_percpu_destroy_chunk,admitted,0,not_checked,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+11692,__bpf_trace_percpu_create_chunk,admitted,0,not_checked,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+11707,pcpu_next_md_free_region,admitted,0,admitted,0,,False,False,admitted,0
+11721,pcpu_next_fit_region,admitted,0,admitted,0,,False,False,admitted,0
+11810,__bpf_trace_rss_stat,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+11811,__bpf_trace_mm_setup_per_zone_wmarks,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+11812,__bpf_trace_mm_setup_per_zone_lowmem_reserve,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+11813,__bpf_trace_mm_page_pcpu_drain,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+11814,__bpf_trace_mm_page_free_batched,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+11815,__bpf_trace_mm_page_free,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+11816,__bpf_trace_mm_page,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+11818,__bpf_trace_mm_page_alloc,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+11820,__bpf_trace_kmem_cache_free,admitted,0,not_checked,-22,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+11823,__bpf_trace_kfree,admitted,0,not_checked,-22,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+11850,vma_interval_tree_subtree_search,admitted,0,not_checked,-22,Global function __wk_btf_766d615f696e74657276616c5f747265655f737562747265655f736561726368() return value not void or scalar. Only those are supported.,True,False,admitted,0
+11851,vma_interval_tree_iter_first,admitted,0,not_checked,-22,Global function __wk_btf_766d615f696e74657276616c5f747265655f697465725f6669727374() return value not void or scalar. Only those are supported.,True,False,admitted,0
+11857,anon_vma_interval_tree_iter_first,admitted,0,not_checked,-22,Global function __wk_btf_616e6f6e5f766d615f696e74657276616c5f747265655f697465725f6669727374() return value not void or scalar. Only those are supported.,True,False,admitted,0
+11903,is_valid_gup_args,admitted,0,admitted,0,,False,True,admitted,0
+11938,__bpf_trace_mmap_lock,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+11939,__bpf_trace_mmap_lock_acquire_returned,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+11984,validate_page_before_insert,admitted,0,rejected,-22,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,True,False,admitted,0
+12038,remap_pfn_range_complete,admitted,0,admitted,0,,False,False,admitted,0
+12084,__bpf_trace_vm_unmapped_area,admitted,0,rejected,-22,R3 is not a scalar,True,True,admitted,0
+12085,__bpf_trace_exit_mmap,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+12127,special_mapping_name,admitted,0,not_checked,-22,Global function __wk_btf_7370656369616c5f6d617070696e675f6e616d65() return value not void or scalar. Only those are supported.,True,False,admitted,0
+12227,invalid_mkclean_vma,admitted,0,not_checked,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,True,False,admitted,0
+12247,page_address_in_vma,admitted,0,not_checked,-22,arg#2 fixed memory cannot erase typed write authority,True,True,admitted,0
+12248,mm_find_pmd,admitted,0,not_checked,-22,Global function __wk_btf_6d6d5f66696e645f706d64() return value not void or scalar. Only those are supported.,True,False,admitted,0
+12251,invalid_folio_referenced_vma,admitted,0,not_checked,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,True,False,admitted,0
+12267,should_defer_flush,admitted,0,admitted,0,,False,False,admitted,0
+12271,invalid_migration_vma,admitted,0,not_checked,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,True,False,admitted,0
+12354,is_vmalloc_or_module_addr,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+12355,is_vmalloc_addr,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+12399,is_mergeable_anon_vma,admitted,0,admitted,0,,False,False,admitted,0
+12422,reusable_anon_vma,admitted,0,not_checked,-22,Global function __wk_btf_7265757361626c655f616e6f6e5f766d61() return value not void or scalar. Only those are supported.,True,False,admitted,0
+12424,vma_fs_can_writeback,admitted,0,admitted,0,,False,False,admitted,0
+12446,is_free_buddy_page,admitted,0,admitted,0,,False,True,admitted,0
+12490,free_pages_exact,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+12518,find_suitable_fallback,admitted,0,admitted,0,,False,False,admitted,0
+12584,memblock_overlaps_region,admitted,0,admitted,0,,False,False,admitted,0
+12684,fixup_red_left,admitted,0,not_checked,-22,Global function __wk_btf_66697875705f7265645f6c656674() return value not void or scalar. Only those are supported.,True,True,admitted,0
+12705,__kmem_cache_empty,admitted,0,admitted,0,,False,False,admitted,0
+12719,dmam_pool_match,admitted,0,not_checked,-22,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+12871,generic_atomic_write_valid,admitted,0,admitted,0,,False,False,admitted,0
+12949,super_s_dev_test,admitted,0,admitted,0,,False,False,admitted,0
+12950,super_s_dev_set,admitted,0,admitted,0,,False,False,admitted,0
+12998,exact_match,admitted,0,not_checked,-22,Global function __wk_btf_65786163745f6d61746368() return value not void or scalar. Only those are supported.,True,True,admitted,0
+13013,generic_fillattr,admitted,0,admitted,0,,False,True,admitted,0
+13423,umount_check,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,False,admitted,0
+13449,__bpf_trace_ctime,admitted,0,not_checked,-22,arg#2 fixed memory cannot erase typed write authority,True,False,admitted,0
+13450,__bpf_trace_fill_mg_cmtime,admitted,0,not_checked,-22,arg#2 fixed memory cannot erase typed write authority,True,False,admitted,0
+13451,__bpf_trace_ctime_ns_xchg,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+13499,inode_init_owner,admitted,0,admitted,0,,False,True,admitted,0
+13637,vfsmount_to_propagation_flags,admitted,0,admitted,0,,False,False,admitted,0
+13659,mnt_get_count,admitted,0,admitted,0,,False,False,admitted,0
+13662,mnt_get_writers,admitted,0,admitted,0,,False,False,admitted,0
+13669,mntns_owner,admitted,0,not_checked,-22,Global function __wk_btf_6d6e746e735f6f776e6572() return value not void or scalar. Only those are supported.,True,False,admitted,0
+13691,mnt_ns_loop,admitted,0,admitted,0,,False,False,admitted,0
+13714,mnt_ns_from_dentry,admitted,0,not_checked,-22,Global function __wk_btf_6d6e745f6e735f66726f6d5f64656e747279() return value not void or scalar. Only those are supported.,True,False,admitted,0
+13720,count_mounts,admitted,0,admitted,0,,False,False,admitted,0
+13745,may_use_mount,admitted,0,admitted,0,,False,False,admitted,0
+13747,tree_contains_unbindable,admitted,0,admitted,0,,False,False,admitted,0
+13773,our_mnt,admitted,0,admitted,0,,False,False,admitted,0
+13775,mnt_may_suid,admitted,0,admitted,0,,False,False,admitted,0
+13776,m_start,admitted,0,not_checked,-22,Global function __wk_btf_6d5f7374617274() return value not void or scalar. Only those are supported.,True,False,admitted,0
+13778,m_next,admitted,0,not_checked,-22,Global function __wk_btf_6d5f6e657874() return value not void or scalar. Only those are supported.,True,True,admitted,0
+13809,seq_list_next_rcu,admitted,0,not_checked,-22,Global function __wk_btf_7365715f6c6973745f6e6578745f726375() return value not void or scalar. Only those are supported.,True,True,admitted,0
+13810,seq_list_next,admitted,0,not_checked,-22,Global function __wk_btf_7365715f6c6973745f6e657874() return value not void or scalar. Only those are supported.,True,True,admitted,0
+13816,seq_hlist_next_rcu,admitted,0,not_checked,-22,Global function __wk_btf_7365715f686c6973745f6e6578745f726375() return value not void or scalar. Only those are supported.,True,False,admitted,0
+13818,seq_hlist_next,admitted,0,not_checked,-22,Global function __wk_btf_7365715f686c6973745f6e657874() return value not void or scalar. Only those are supported.,True,False,admitted,0
+13836,may_write_xattr,admitted,0,admitted,0,,False,True,admitted,0
+13906,simple_get_link,admitted,0,not_checked,-22,Global function __wk_btf_73696d706c655f6765745f6c696e6b() return value not void or scalar. Only those are supported.,True,False,admitted,0
+13976,is_empty_dir_inode,admitted,0,admitted,0,,False,False,admitted,0
+14085,__bpf_trace_writeback_work_class,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+14086,__bpf_trace_writeback_write_inode_template,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+14087,__bpf_trace_writeback_class,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+14088,__bpf_trace_writeback_single_inode_template,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+14089,__bpf_trace_writeback_sb_inodes_requeue,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+14090,__bpf_trace_writeback_queue_io,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+14092,__bpf_trace_writeback_dirty_inode_template,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+14093,__bpf_trace_writeback_inode_template,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+14094,__bpf_trace_writeback_folio_template,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+14095,__bpf_trace_writeback_bdi_register,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+14096,__bpf_trace_wbc_class,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+14098,__bpf_trace_bdi_dirty_ratelimit,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+14165,propagation_would_overmount,admitted,0,admitted,0,,False,True,admitted,0
+14282,nsfs_encode_fh,admitted,0,admitted,0,,False,False,admitted,0
+14402,pidfs_encode_fh,admitted,0,not_checked,-22,arg#3 fixed memory cannot erase typed write authority,True,False,admitted,0
+14459,total_mapping_size,admitted,0,admitted,0,,False,True,admitted,0
+14500,clear_refs_test_walk,admitted,0,admitted,0,,False,False,admitted,0
+14557,pid_delete_dentry,admitted,0,admitted,0,,False,True,admitted,0
+14648,proc_misc_d_revalidate,admitted,0,not_checked,-22,arg#0 fixed memory cannot erase typed write authority,True,False,admitted,0
+14649,proc_misc_d_delete,admitted,0,admitted,0,,False,True,admitted,0
+14655,proc_get_parent_data,admitted,0,not_checked,-22,Global function __wk_btf_70726f635f6765745f706172656e745f64617461() return value not void or scalar. Only those are supported.,True,True,admitted,0
+14731,name_to_int,admitted,0,admitted,0,,False,True,admitted,0
+14766,retire_sysctl_set,admitted,0,admitted,0,,False,False,admitted,0
+14775,proc_sys_revalidate,admitted,0,not_checked,-22,arg#0 fixed memory cannot erase typed write authority,True,False,admitted,0
+14777,proc_sys_delete,admitted,0,admitted,0,,False,True,admitted,0
+14803,kernfs_root_from_sb,admitted,0,not_checked,-22,Global function __wk_btf_6b65726e66735f726f6f745f66726f6d5f7362() return value not void or scalar. Only those are supported.,True,False,admitted,0
+14804,kernfs_statfs,admitted,0,admitted,0,,False,False,admitted,0
+14809,kernfs_super_ns,admitted,0,not_checked,-22,Global function __wk_btf_6b65726e66735f73757065725f6e73() return value not void or scalar. Only those are supported.,True,False,admitted,0
+14811,kernfs_test_super,admitted,0,admitted,0,,False,False,admitted,0
+14813,kernfs_encode_fh,admitted,0,not_checked,-22,arg#3 fixed memory cannot erase typed write authority,True,False,admitted,0
+14853,kernfs_node_from_dentry,admitted,0,not_checked,-22,Global function __wk_btf_6b65726e66735f6e6f64655f66726f6d5f64656e747279() return value not void or scalar. Only those are supported.,True,False,admitted,0
+14860,kernfs_next_descendant_post,admitted,0,not_checked,-22,Global function __wk_btf_6b65726e66735f6e6578745f64657363656e64616e745f706f7374() return value not void or scalar. Only those are supported.,True,False,admitted,0
+14864,kernfs_root_flags,admitted,0,admitted,0,,False,False,admitted,0
+14890,kernfs_should_drain_open_files,admitted,0,admitted,0,,False,False,admitted,0
+14925,sysfs_file_ops,admitted,0,not_checked,-22,Global function __wk_btf_73797366735f66696c655f6f7073() return value not void or scalar. Only those are supported.,True,False,admitted,0
+14994,devpts_get_priv,admitted,0,not_checked,-22,Global function __wk_btf_6465767074735f6765745f70726976() return value not void or scalar. Only those are supported.,True,False,admitted,0
+15012,utf8_to_utf32,admitted,0,rejected,-13,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first",True,True,admitted,0
+15037,tracefs_d_revalidate,admitted,0,not_checked,-22,arg#0 fixed memory cannot erase typed write authority,True,False,admitted,0
+15085,cap_capget,admitted,0,admitted,0,,False,True,admitted,0
+15120,match_uint,admitted,0,admitted,0,,False,True,admitted,0
+15121,match_u64,admitted,0,admitted,0,,False,True,admitted,0
+15142,bitmap_to_arr32,admitted,-13,admitted,-13,"invalid access to memory, mem_size=4 off=536870908 size=4",False,True,admitted,-13
+15144,__bitmap_weight,admitted,0,admitted,0,,False,True,admitted,0
+15145,bitmap_from_arr32,admitted,-13,admitted,-13,"invalid access to memory, mem_size=8 off=536870904 size=8",False,True,admitted,-13
+15152,__bitmap_xor,admitted,0,admitted,0,,False,True,admitted,0
+15153,__bitmap_weighted_xor,admitted,0,admitted,0,,False,True,admitted,0
+15154,__bitmap_weighted_or,admitted,0,admitted,0,,False,True,admitted,0
+15155,__bitmap_weight_andnot,admitted,0,admitted,0,,False,True,admitted,0
+15156,__bitmap_weight_and,admitted,0,admitted,0,,False,True,admitted,0
+15157,__bitmap_subset,admitted,0,admitted,0,,False,True,admitted,0
+15158,__bitmap_shift_right,admitted,-22,admitted,-22,math between mem pointer and register with unbounded min value is not allowed,False,True,admitted,-22
+15159,__bitmap_shift_left,admitted,-22,admitted,-22,math between mem pointer and register with unbounded min value is not allowed,False,True,admitted,-22
+15161,__bitmap_replace,admitted,0,admitted,0,,False,True,admitted,0
+15162,__bitmap_or_equal,admitted,0,admitted,0,,False,True,admitted,0
+15163,__bitmap_or,admitted,0,admitted,0,,False,True,admitted,0
+15164,__bitmap_intersects,admitted,0,admitted,0,,False,True,admitted,0
+15165,__bitmap_equal,admitted,0,admitted,0,,False,True,admitted,0
+15166,__bitmap_complement,admitted,0,admitted,0,,False,True,admitted,0
+15168,__bitmap_andnot,admitted,0,admitted,0,,False,True,admitted,0
+15169,__bitmap_and,admitted,0,admitted,0,,False,True,admitted,0
+15180,sg_nents_for_dma,admitted,0,rejected,-7,The sequence of 8193 jumps is too complex.,True,True,admitted,0
+15201,__uuid_parse,admitted,0,admitted,0,,False,True,admitted,0
+15202,uuid_is_valid,admitted,0,admitted,0,,False,True,admitted,0
+15211,iov_iter_single_seg_count,admitted,0,admitted,0,,False,True,admitted,0
+15220,first_iovec_segment,admitted,0,admitted,0,,False,True,admitted,0
+15269,_find_next_bit,admitted,0,rejected,-7,The sequence of 8193 jumps is too complex.,True,True,admitted,0
+15270,_find_next_zero_bit,admitted,0,rejected,-7,The sequence of 8193 jumps is too complex.,True,True,admitted,0
+15271,_find_next_or_bit,admitted,0,rejected,-7,The sequence of 8193 jumps is too complex.,True,True,admitted,0
+15272,_find_next_andnot_bit,admitted,0,rejected,-7,The sequence of 8193 jumps is too complex.,True,True,admitted,0
+15273,_find_next_and_bit,admitted,0,rejected,-7,The sequence of 8193 jumps is too complex.,True,True,admitted,0
+15274,_find_last_bit,admitted,0,admitted,0,,False,True,admitted,0
+15275,_find_first_zero_bit,admitted,0,rejected,-13,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first",True,True,admitted,0
+15276,_find_first_bit,admitted,0,rejected,-13,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first",True,True,admitted,0
+15277,_find_first_andnot_bit,admitted,0,rejected,-7,The sequence of 8193 jumps is too complex.,True,True,admitted,0
+15278,_find_first_and_bit,admitted,0,rejected,-7,The sequence of 8193 jumps is too complex.,True,True,admitted,0
+15279,_find_first_and_and_bit,admitted,0,rejected,-7,The sequence of 8193 jumps is too complex.,True,True,admitted,0
+15296,__kfifo_out_linear_r,admitted,0,admitted,0,,False,False,admitted,0
+15300,__kfifo_len_r,admitted,0,admitted,0,,False,False,admitted,0
+15350,rhashtable_jhash2,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+15422,_parse_integer_fixup_radix,admitted,0,not_checked,-22,Global function __wk_btf_5f70617273655f696e74656765725f66697875705f7261646978() return value not void or scalar. Only those are supported.,True,True,admitted,0
+15424,_parse_integer_limit,admitted,0,admitted,0,,False,True,admitted,0
+15455,crc32c,admitted,-13,not_checked,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,-13
+15456,crc32_le,admitted,-13,not_checked,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,-13
+15457,crc32_be,admitted,-13,not_checked,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,-13
+15517,ioread8,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+15518,ioread32be,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+15520,ioread32,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+15521,ioread16be,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+15523,ioread16,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+15530,__ioread64be_lo_hi,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+15531,__ioread64be_hi_lo,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+15532,__ioread64_lo_hi,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+15533,__ioread64_hi_lo,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+15539,devm_ioremap_match,admitted,0,not_checked,-22,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+15549,devm_ioport_map_match,admitted,0,not_checked,-22,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+15572,LZ4_setStreamDecode,admitted,0,rejected,-22,value -2147483648 makes mem pointer be out of bounds,True,True,admitted,0
+15646,ZSTD_frameHeaderSize_internal,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+15673,ZSTD_getDictID_fromDict,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+15705,ZSTD_getcBlockSize,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+15753,index_update,admitted,-13,admitted,-13,"R3 is ptr___btf_global_storage_13680 invalid variable offset: off=0, var_off=(0x0; 0x3fc)",False,True,admitted,-13
+15791,ncpus_cmp_func,admitted,0,not_checked,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,True,True,admitted,0
+15799,__wrmsr_on_cpu,admitted,0,admitted,0,,False,True,admitted,0
+15860,__bpf_trace_pcie_ltssm_state_transition,admitted,0,rejected,-22,R2 is not a scalar,True,True,admitted,0
+15861,__bpf_trace_pcie_link_event,admitted,0,rejected,-22,R2 is not a scalar,True,False,admitted,0
+15862,__bpf_trace_pci_hp_event,admitted,0,rejected,-22,R2 is not a scalar,True,True,admitted,0
+15892,vga_set_palette,admitted,0,rejected,-13,"R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",True,False,admitted,0
+16152,acpi_dev_ready_for_enumeration,admitted,0,admitted,0,,False,True,admitted,0
+16208,acpi_device_is_present,admitted,0,admitted,0,,False,True,admitted,0
+16209,acpi_device_is_enabled,admitted,0,admitted,0,,False,True,admitted,0

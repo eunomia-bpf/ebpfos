@@ -1,0 +1,22 @@
+own,stop,functions
+rejected,R1 type=scalar expected=fp,18
+rejected,kernel function strlen args#0 pointer type INT char is not supported,14
+not_checked,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,5
+rejected,"arg#0 pointer type STRUCT xa_state must point to scalar, or struct with scalar",5
+not_checked,arg#3 fixed memory cannot erase typed write authority,4
+rejected,"arg#0 pointer type STRUCT dirty_throttle_control must point to scalar, or struct with scalar",4
+not_checked,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,2
+not_checked,libbpf: failed to find BTF for extern 'return_to_handler': -2,2
+not_checked,arg#1 fixed memory cannot erase typed write authority,2
+not_checked,arg#2 fixed memory cannot erase typed write authority,2
+not_checked,Global function __wk_btf_6972715f646f6d61696e5f6372656174655f73696d706c65() return value not void or scalar. Only those are supported.,1
+not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,1
+rejected,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar",1
+not_checked,Global function __wk_btf_6c6f6f6b75705f6e756c6c735f656c656d5f726177() return value not void or scalar. Only those are supported.,1
+not_checked,Global function __wk_btf_6c6f6f6b75705f656c656d5f726177() return value not void or scalar. Only those are supported.,1
+not_checked,libbpf: failed to alloc map '.bss.wkarg2' content buffer: -EINVAL,1
+not_checked,Global function __wk_btf_66696c656d61705f6765745f656e747279() return value not void or scalar. Only those are supported.,1
+rejected,"arg#0 pointer type STRUCT vma_exclude_readers_state must point to scalar, or struct with scalar",1
+rejected,"arg#3 pointer type PTR  must point to scalar, or struct with scalar",1
+not_checked,Global function __wk_btf_66696e645f696e6f64655f726375() return value not void or scalar. Only those are supported.,1
+not_checked,Global function __wk_btf_66696e645f696e6f64655f6e6f77616974() return value not void or scalar. Only those are supported.,1

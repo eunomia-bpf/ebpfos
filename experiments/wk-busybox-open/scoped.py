@@ -151,8 +151,9 @@ def definition(data, path, excluded=(), allowed=None):
     selected={r['arguments'][1] for r in entries}
     primary={r['arguments'][0] for r in entries}
     rows=list(entries)
+    omitted_sources=primary|excluded
     rows.extend(dict(macro='NATIVE_ALIAS',arguments=[r['source'],r['native']])
-        for r in data['sources'] if r['native'] in selected and r['source'] not in primary|excluded)
+        for r in data['sources'] if r['native'] in selected and r['source'] not in omitted_sources)
     rows.extend(r for r in data['contracts'] if r['arguments'][0] in selected)
     text=['/* Generated subset of matching-image registrations; no changed contracts. */']
     for row in rows:

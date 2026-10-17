@@ -1,0 +1,14 @@
+metric,value
+saved_admissions_screened,3767
+affected_saved_admissions,509
+rejected_candidate_admissions,206
+rejected_candidate_losses,303
+c3b_exact_candidate_units,209
+c3b_exact_lost_units,128
+retained_own_admissions,509
+published_advanced,0
+published_new_admissions,0
+published_losses,0
+whole_image_headline_change,0
+scheduler_headline_change,0
+BusyBox_headline_change,0

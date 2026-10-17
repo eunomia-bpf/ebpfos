@@ -99,3 +99,6 @@ The [October17 native reference generator/diagnostics](../../experiments/p-asm-f
 
 
 The [October17 source-scope generator/CSVs](../../experiments/p-asm-files/stock-source-scopes-20261017/analysis.md) repeats explicit ownership for arrays:an lvalue json::Array does not construct the json::Value used by a retained output Object. Construct a temporary json::Array copy for the first output,then move the original into the report. The initial tool build fails before execution;the repaired generator emits two identical real alias inventories through both direct and integrated image paths. Raw build-scope-tools and build-scope-tools-final logs retain the failure and correction.
+
+
+The same [October17 register-object attempt/CSVs](../../experiments/p-asm-files/native-register-objects-20261017/analysis.md) borrowed a StringRef from ImageTypes.name(),which returns a temporary std::string. Clang18's dangling-gsl warning and the ordinary-record control's0 rather than1 typed formals caught it before source admission loads. Keep an owned string for the entire comparison. The repaired candidate later failed the broad admission audit and was discarded;this host repair establishes no product admission. Its warning,failed control and source variant remain compressed in the cited raw.

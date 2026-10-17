@@ -1,0 +1,106 @@
+stop,functions
+R2 is not a scalar,101
+arg#0 reference type('UNKNOWN ') size cannot be determined: -22,31
+arg#1 reference type('UNKNOWN ') size cannot be determined: -22,22
+R3 is not a scalar,10
+The sequence of 8193 jumps is too complex.,10
+arg#0 fixed memory cannot erase typed write authority,9
+arg#2 reference type('UNKNOWN ') size cannot be determined: -22,8
+arg#1 fixed memory cannot erase typed write authority,6
+arg#2 fixed memory cannot erase typed write authority,4
+arg#3 reference type('UNKNOWN ') size cannot be determined: -22,2
+math between trusted_ptr_ pointer and register with unbounded min value is not allowed,2
+R5 is not a scalar,2
+arg#0 has invalid combination of tags,2
+arg#3 fixed memory cannot erase typed write authority,2
+"R8 pointer arithmetic on mem_or_null prohibited, null-check it first",2
+math between mem pointer and register with unbounded min value is not allowed,1
+Global function __wk_btf_697271645f636667() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_7067645f706167655f6765745f6d6d() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6c6f6f6b75705f616464726573735f696e5f7067645f61747472() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_725f6e657874() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6c6f6f6b75705f7265736f75726365() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_77715f776f726b65725f6c6173745f66756e63() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_7461736b5f6163746976655f7069645f6e73() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_7069645f7461736b() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6b7468726561645f66756e63() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6b7468726561645f64617461() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_5f5f6e735f747265655f61646a6f696e65645f726375() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_5f5f7069636b5f726f6f745f656e74697479() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_5f5f7069636b5f66697273745f656e74697479() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_5f5f7069636b5f6c6173745f656e74697479() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_7069636b5f6e6578745f7075736861626c655f7461736b() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_7069636b5f7461736b5f7274() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_7069636b5f6561726c696573745f7075736861626c655f646c5f7461736b() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_7069636b5f6e6578745f7075736861626c655f646c5f7461736b() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_7069636b5f7461736b5f73746f70() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_697271636869705f66776e6f64655f6765745f6e616d65() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_697271636869705f66776e6f64655f6765745f706172656e74() return value not void or scalar. Only those are supported.,1
+R4 is not a scalar,1
+Global function __wk_btf_7263755f73656763626c6973745f66697273745f6362() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_7263755f73656763626c6973745f66697273745f70656e645f6362() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6674726163655f6c6f6f6b75705f6970() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_617263685f6674726163655f6d617463685f61646a757374() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6674726163655f7265635f697465725f7265636f7264() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_72626d5f7374617274() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_72626d5f6e657874() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_72696e675f6275666665725f6d6574615f73637261746368() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_74726163696e675f6572725f6c6f675f7365715f6e657874() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6c5f6e657874() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_737461745f7365715f6e657874() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_74726163655f7069645f6e657874() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_747269676765725f6e657874() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_64796e5f6576656e745f7365715f6e657874() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6270665f696e7465726e616c5f6c6f61645f706f696e7465725f6e65675f68656c706572() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6d61705f7365715f7374617274() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6270665f636173745f746f5f6b65726e5f637478() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6270665f6c6973745f6261636b() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6270665f6c6973745f66726f6e74() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6270665f7262747265655f6669727374() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6270665f7262747265655f6c656674() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6270665f7262747265655f7269676874() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6270665f7262747265655f726f6f74() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6270665f72646f6e6c795f63617374() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_61727261795f6d61705f6c6f6f6b75705f656c656d() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6270665f61727261795f6d61705f7365715f7374617274() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_7065726370755f61727261795f6d61705f6c6f6f6b75705f656c656d() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_61727261795f6f665f6d61705f6c6f6f6b75705f656c656d() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_747269655f6c6f6f6b75705f656c656d() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_696e736e5f61727261795f6c6f6f6b75705f656c656d() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_656270666f735f62696e64696e675f64657363726970746f72() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_656270666f735f62696e64696e675f6d6170() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_706572665f6576656e745f67726f7570735f6e657874() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_706572665f6576656e745f6174747273() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_706572665f6765745f617578() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_666f6c696f5f6d617070696e67() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_666f6c696f5f616e6f6e5f766d61() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6e6578745f7a6f6e65() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_766d737461745f6e657874() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_766d615f696e74657276616c5f747265655f737562747265655f736561726368() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_766d615f696e74657276616c5f747265655f697465725f6669727374() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_616e6f6e5f766d615f696e74657276616c5f747265655f697465725f6669727374() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_7370656369616c5f6d617070696e675f6e616d65() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6d6d5f66696e645f706d64() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_7265757361626c655f616e6f6e5f766d61() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_66697875705f7265645f6c656674() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_65786163745f6d61746368() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6d6e746e735f6f776e6572() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6d6e745f6e735f66726f6d5f64656e747279() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6d5f7374617274() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6d5f6e657874() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_7365715f6c6973745f6e6578745f726375() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_7365715f6c6973745f6e657874() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_7365715f686c6973745f6e6578745f726375() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_7365715f686c6973745f6e657874() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_73696d706c655f6765745f6c696e6b() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_70726f635f6765745f706172656e745f64617461() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6b65726e66735f726f6f745f66726f6d5f7362() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6b65726e66735f73757065725f6e73() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6b65726e66735f6e6f64655f66726f6d5f64656e747279() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6b65726e66735f6e6578745f64657363656e64616e745f706f7374() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_73797366735f66696c655f6f7073() return value not void or scalar. Only those are supported.,1
+Global function __wk_btf_6465767074735f6765745f70726976() return value not void or scalar. Only those are supported.,1
+"R2 pointer arithmetic on mem_or_null prohibited, null-check it first",1
+Global function __wk_btf_5f70617273655f696e74656765725f66697875705f7261646978() return value not void or scalar. Only those are supported.,1
+value -2147483648 makes mem pointer be out of bounds,1
+"R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1

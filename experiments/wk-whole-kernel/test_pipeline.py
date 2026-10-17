@@ -16,8 +16,11 @@ class PipelineRecovery(unittest.TestCase):
         # NativeUnits. The registered native set still needs the late retry.
         with patch.object(run,'FROZEN_STAGES',None),patch.object(run,'NATIVE_SET',Path('/set.def')),patch.object(run,'NATIVE_UNITS',None):
             stages=run.stages(None,None,None)
-        self.assertEqual(stages[-2],('native-reconcile',['types'],'ebpfos-native-reconcile,verify'))
-        self.assertEqual(stages[-1],('native-register-arguments',['native-register-arguments','types'],'ebpfos-native-register-arguments,ebpfos-btf-native-object-arguments,verify'))
+        self.assertEqual(stages[-1],('native-reconcile',['types'],'ebpfos-native-reconcile,verify'))
+        # Native entry restoration can change a body's public verifier
+        # contract (including its result), even if its machine ABI matches.
+        # Keep that explicit entry-link operation out of own-body admission.
+        self.assertNotIn('native-register-arguments',[s[0] for s in stages])
         self.assertLess([s[0] for s in stages].index('kernel-globals'),len(stages)-1)
         with patch.object(run,'FROZEN_STAGES',None),patch.object(run,'NATIVE_SET',None),patch.object(run,'NATIVE_UNITS',None):
             self.assertNotIn('native-reconcile',[s[0] for s in run.stages(None,None,None)])
@@ -30,7 +33,7 @@ class PipelineRecovery(unittest.TestCase):
             root=Path(tmp)
             def inventory(build,output,directory,log,kind):
                 directory.mkdir(exist_ok=True)
-                callee={'early.bc':'bound','late.bc':'registered','restored.bc':'restored'}[output.name]
+                callee={'early.bc':'bound','late.bc':'registered'}[output.name]
                 native='' if callee=='bound' else callee
                 (directory/'functions-0.tsv').write_text(
                     'function\tcallees\tnative_callees\tnative_entry\n'+
@@ -43,8 +46,6 @@ class PipelineRecovery(unittest.TestCase):
             completed('native-reconcile',root/'late.bc')
             self.assertEqual(boundary.local.graph['native_callees'],'registered')
             self.assertEqual(boundary.local.graph['id'],'7')
-            completed('native-register-arguments',root/'restored.bc')
-            self.assertEqual(boundary.local.graph['native_callees'],'restored')
 
     def test_module_catalog_reconciliation_does_not_replace_strict_unit_imports(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -69,7 +70,7 @@ class PipelineRecovery(unittest.TestCase):
                 self.assertEqual(passes.split(',')[0],expected)
                 self.assertEqual(passes.split(',')[-2:], [expected,'verify'])
         with patch.object(run,'FROZEN_STAGES',None),patch.object(run,'NATIVE_SET',Path('/native')):
-            self.assertEqual(run.stages(None,None,None)[-2][2],'ebpfos-native-reconcile,verify')
+            self.assertEqual(run.stages(None,None,None)[-1][2],'ebpfos-native-reconcile,verify')
 
     def test_kernel_storage_follows_assembly_and_precedes_optimization(self):
         with patch.object(run,'FROZEN_STAGES',None):

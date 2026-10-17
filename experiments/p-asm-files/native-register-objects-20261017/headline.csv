@@ -1,0 +1,4 @@
+scope,change,evidence
+whole image linked union,0,ABI-changing candidate withdrawn;prior checked source objects retained;no activation run
+scheduler linked in place,0,ABI-changing candidate withdrawn;prior checked source objects retained;no activation run
+BusyBox linked in place,0,ABI-changing candidate withdrawn;prior checked source objects retained;no activation run

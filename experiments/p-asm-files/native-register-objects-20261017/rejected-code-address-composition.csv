@@ -1,0 +1,10 @@
+id,function,cohort,code_address_formals,kvm_measured
+13519,find_inode_rcu,failed,1,False
+13520,find_inode_nowait,failed,1,False
+24,__bpf_trace_initcall_start,admitted,1,True
+26,__bpf_trace_initcall_finish,admitted,1,True
+2841,__bpf_trace_cpuhp_enter,admitted,1,True
+3435,__bpf_trace_workqueue_execute_end,admitted,1,True
+4285,__bpf_trace_sched_kthread_work_execute_end,admitted,1,True
+6729,__bpf_trace_csd_queue_cpu,admitted,1,True
+6730,__bpf_trace_csd_function,admitted,1,True
