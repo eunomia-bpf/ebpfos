@@ -8,7 +8,7 @@ def table(name,data):
  if not data:return
  with(HERE/(name+'.csv')).open('w')as f:w=csv.DictWriter(f,fieldnames=list(data[0]),lineterminator='\n');w.writeheader();w.writerows(data)
 def report(raw):
- allrows={n:[]for n in ['runs','requests','calls','checks','jobs','admission','released','observed']};joined=[];prices=[];rounds=[]
+ allrows={n:[]for n in ['runs','requests','calls','checks','jobs','admission','released','observed','open']};joined=[];prices=[];rounds=[];subprograms=[]
  for arm in ['native','native-util','forward','reverse','counted']:
   base=raw/'kvm'/arm
   if not(base/'controller.rc.gz').exists():continue
@@ -29,6 +29,10 @@ def report(raw):
   assert all(r['checksum']=='0'and r['units']=='100000'for r in local['calls'])
   assert all(r['load_rc']=='0'for r in local['admission'])
   assert all(r['live']=='0'for r in local['released'])
+  for r in local['admission']:
+   log=gzip.decompress((base/('v'+r['version']+'-f0.verifier.gz')).read_bytes()).decode()
+   assert "('"+r['function']+"') is safe for any args that match its prototype"in log
+   subprograms.append(dict(arm=arm,version=r['version'],function=r['function'],compiled=1,own_body_admitted=1,complete_load_admitted=1,all_eBPF_closure='not measured',attribution='named global prototype-safe marker and complete load',raw=str((base/('v'+r['version']+'-f0.verifier.gz')).relative_to(raw))))
   if local['observed']:
    assert arm=='counted';pids={r['pid']for r in local['calls']if r['group']=='0'}
    # The child ledger deliberately has no header in the controller.
@@ -40,6 +44,10 @@ def report(raw):
     assert scope and ('-g1'not in scope)and ('-p1-'in scope or '-p3-'in scope or scope=='worker'),(r,scope)
     if scope!='worker':assert r['slot']==('0'if '-p1-'in scope else'16'),(r,scope)
     joined.append(dict(arm=arm,pid=r['pid'],slot=r['slot'],calls=r['calls'],scope=scope))
+   for slot in ['0','16']:
+    entries=[r for r in joined if r['slot']==slot];workers=[r for r in entries if r['scope']=='worker'];apps=[r for r in entries if r['scope']!='worker']
+    assert len(workers)==1 and int(workers[0]['calls'])==500014
+    assert len(apps)==150 and all(r['calls']=='6'for r in apps)
   if arm in ['forward','reverse','native-util']:
    for metric,name in [('syscall','calls'),('application','jobs')]:
     for group in ['0','1']:
@@ -51,7 +59,8 @@ def report(raw):
       prices.append(dict(arm=arm,metric=metric,group=group,phase=phase,version=row['version'],windows=len(values),median_ns_per_unit=statistics.median(values),min_ns_per_unit=min(values),max_ns_per_unit=max(values)))
  for name,data in allrows.items():
   table(name,data)
- table('round-costs',rounds);table('pricing',prices);table('execution-join',joined)
+ table('round-costs',rounds);table('pricing',prices);table('execution-join',joined);table('per-subprogram',subprograms)
+ if joined:table('execution-summary',[dict(function='__x64_sys_sched_get_priority_max',original_worker_hits=500014,specialized_worker_hits=500014,original_application_hits=900,specialized_application_hits=900,application_children=300,peer_hits=0,native_phase_child_hits=0,total_hits=sum(int(r['calls'])for r in joined),new_unique_names=0)])
  comparisons=[]
  for arm in ['forward','reverse']:
   for metric in ['syscall','application']:
@@ -61,6 +70,14 @@ def report(raw):
    before=next(r for r in selected if r['phase']==p-1);after=next(r for r in selected if r['phase']==p+1)
    q=proposed['median_ns_per_unit'];comparisons.append(dict(arm=arm,metric=metric,original_ns=original['median_ns_per_unit'],specialized_ns=q,native_before_ns=before['median_ns_per_unit'],native_after_ns=after['median_ns_per_unit'],specialized_over_original=q/original['median_ns_per_unit'],specialized_over_native_before=q/before['median_ns_per_unit'],specialized_over_native_after=q/after['median_ns_per_unit']))
  table('comparisons',comparisons)
+ overhead=[]
+ for arm in ['forward','reverse']:
+  selected=[r for r in prices if r['arm']==arm and r['metric']=='syscall'and r['group']=='0']
+  if not selected:continue
+  original=next(r for r in selected if r['version']=='0');p=original['phase']
+  for direction,phase in [('before',p-1),('after',p+1)]:
+   native=next(r for r in selected if r['phase']==phase);a=original['median_ns_per_unit'];b=native['median_ns_per_unit'];overhead.append(dict(arm=arm,baseline=direction,original_ns=a,native_ns=b,ratio=a/b,delta_ns=a-b,scope='whole syscall; unstable across copies and windows'))
+ table('unchanged-overhead',overhead)
  print(json.dumps(dict(runs=len(allrows['runs']),successful_runs=sum(r['controller_rc']==0 for r in allrows['runs']),checks=len(allrows['checks']),application_invocations=sum(int(r['units'])for r in allrows['jobs']),syscalls=sum(int(r['units'])for r in allrows['calls']),admissions=len(allrows['admission']),execution_witnesses=sum(int(r['calls'])for r in joined))),flush=True)
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path);report(p.parse_args().raw)

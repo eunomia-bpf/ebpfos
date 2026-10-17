@@ -1,0 +1,3 @@
+version,function,root_BPF_instructions,policy0_nonnul_frame_path_instructions,interpretation
+0,__x64_sys_sched_get_priority_max,18,11,"disassembly path, not a hardware instruction counter"
+1,__x64_sys_sched_get_priority_max,20,5,"disassembly path, not a hardware instruction counter"

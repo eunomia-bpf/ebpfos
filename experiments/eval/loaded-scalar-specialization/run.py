@@ -20,7 +20,7 @@ def archive(raw):
  with zipfile.ZipFile(raw/'replay-inputs.zip','w',zipfile.ZIP_DEFLATED,compresslevel=9)as z:
   for p in sorted(BUILD.rglob('*')):
    if p.is_file()and 'guests'not in p.relative_to(BUILD).parts:z.write(p,str(p.relative_to(BUILD)))
-  for p in [HERE/'run.py',HERE/'controller.cpp',ROOT/'experiments/rt-live/component_run.py',ROOT/'tools/kvm_guest.py',ROOT/'tools/componentizer/component_link/test_guarded_specialize.py']:
+  for p in [HERE/'run.py',HERE/'controller.cpp',HERE/'report.py',ROOT/'experiments/rt-live/component_run.py',ROOT/'tools/kvm_guest.py',ROOT/'tools/componentizer/component_link/test_guarded_specialize.py']:
    z.write(p,'published-source/'+str(p.relative_to(ROOT)))
 def prepare():
  if STATE.exists()or BUILD.exists():raise RuntimeError('Preserve existing attempt')

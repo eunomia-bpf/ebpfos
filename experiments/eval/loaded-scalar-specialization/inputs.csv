@@ -1,7 +1,11 @@
-role,path,sha256,bytes
-image,results/rt-task-sleeping-20261017-01/execution-image/bzImage,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f,3453952
-source,results/rt-catalog8459-20261016-01/artifacts/__x64_sys_sched_get_priority_max/component-final.bc,46580fc2959a23d0b52fb81245bac51072dbe4b908cd9171c7f93f32b09768f3,14876
-controller,.build/wk-loaded-scalar-current/controller,2521b07959b0fe54fce4c4fda08560296c9b5b930d82672e06562ca8bec0b6ab,6972128
-original,.build/wk-loaded-scalar-current/v0.o,4d85fd70ef71b48fd788e5c0200495819bd2db1233885dca8d1af9d16f961f13,9416
-specialized,.build/wk-loaded-scalar-current/v1.o,8a522bcacd001e1b783f1155d804ba03994e919b894d7b4fd8e415245704a0fc,9520
-compiler,.build/wk-loaded-scalar-current/specialize,48fea71d33b0f24facd56b963bbe7c3f96b5d0f36ef61220cf40c0a36b7f6ead,75496
+role,path,sha256,bytes,phase
+image,results/rt-task-sleeping-20261017-01/execution-image/bzImage,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f,3453952,all source versions
+source,results/rt-catalog8459-20261016-01/artifacts/__x64_sys_sched_get_priority_max/component-final.bc,46580fc2959a23d0b52fb81245bac51072dbe4b908cd9171c7f93f32b09768f3,14876,all source versions
+controller,.build/wk-loaded-scalar-current/controller,2521b07959b0fe54fce4c4fda08560296c9b5b930d82672e06562ca8bec0b6ab,6972128,initial absent-applet calibration
+original,.build/wk-loaded-scalar-current/v0.o,4d85fd70ef71b48fd788e5c0200495819bd2db1233885dca8d1af9d16f961f13,9416,all source versions
+specialized,.build/wk-loaded-scalar-current/v1.o,8a522bcacd001e1b783f1155d804ba03994e919b894d7b4fd8e415245704a0fc,9520,all source versions
+compiler,.build/wk-loaded-scalar-current/specialize,48fea71d33b0f24facd56b963bbe7c3f96b5d0f36ef61220cf40c0a36b7f6ead,75496,all source versions
+pricing controller,.build/wk-loaded-scalar-current/controller,dc2c7c0c273b7642db565ec7e056912d12d8fec4dd2a3af4f7784f26c5fff870,6972128,native-util/forward/reverse/counted
+application,.build/wk-loaded-scalar-current/chrt,5cbe41cbed9c890392ffc2a0798e87bb00a612a061975e594a1fc5bb399a043e,31104,native-util/forward/reverse/counted
+C library,.build/wk-loaded-scalar-current/libc.so.6,511f825ee075610ac9c0f7f91e2c13de2000d0f7b859f6461137e809a0a009d0,2125328,native-util/forward/reverse/counted
+dynamic loader,.build/wk-loaded-scalar-current/ld-linux-x86-64.so.2,6222a16be7f2d458d6870efe6e715fc0c8d45766fb79cf7dcc3125538d703e28,236616,native-util/forward/reverse/counted

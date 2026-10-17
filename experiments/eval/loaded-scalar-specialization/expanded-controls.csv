@@ -1,0 +1,2 @@
+tests,native_effect_pairs,partial_continuation,rc,scope
+10,82020,refused,0,host native and LLVM diagnostics only

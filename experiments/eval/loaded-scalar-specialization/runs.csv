@@ -2,3 +2,5 @@ arm,controller_rc,errors,compiled,counted,reverse,graphs,round_wall_ns
 native,6,,,,,,
 native-util,0,0,0,0,0,0,1142013241
 forward,0,0,1,0,0,2,6838606399
+reverse,0,0,1,0,1,2,5412429679
+counted,0,0,1,1,0,2,6519314104

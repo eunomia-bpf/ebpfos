@@ -1,3 +1,7 @@
 arm,version,function,slot,load_rc,compiled_id,native_id,target
 forward,0,__x64_sys_sched_get_priority_max,0,0,17,36811,18446744072098939664
 forward,1,__x64_sys_sched_get_priority_max,16,0,17,36811,18446744072098940008
+reverse,0,__x64_sys_sched_get_priority_max,0,0,17,36811,18446744072098939888
+reverse,1,__x64_sys_sched_get_priority_max,16,0,17,36811,18446744072098940056
+counted,0,__x64_sys_sched_get_priority_max,0,0,17,36811,18446744072098939888
+counted,1,__x64_sys_sched_get_priority_max,16,0,17,36811,18446744072098940392

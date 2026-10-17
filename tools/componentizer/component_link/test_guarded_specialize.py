@@ -5,6 +5,7 @@ from pathlib import Path
 TOOL=os.environ.get('GUARDED_SPECIALIZE_TOOL')
 SOURCE='''unsigned fixture(unsigned mode,unsigned *state){unsigned value=*state;for(unsigned i=0;i<(mode&31);++i)value=(value^i)*1664525u+1013904223u;*state=value;return value+(mode^0xabcdef);} unsigned recursive(unsigned n){return n?recursive(n-1)+1:0;}
 unsigned loaded(volatile unsigned *source,unsigned *state){unsigned mode=*source;unsigned value=*state;for(unsigned i=0;i<(mode&31);++i)value=(value^i)*1664525u+1013904223u;*state=value;return value+(mode^0xabcdef);}
+unsigned external_exit(unsigned choose,volatile unsigned *source){if(!choose)return 0;return *source;}
 '''
 class Specialization(unittest.TestCase):
  @classmethod
@@ -69,4 +70,6 @@ class Specialization(unittest.TestCase):
   q,r=self.compose(index='load:99',root='loaded');self.assertNotEqual(q.returncode,0);self.assertEqual(r['refusal'],'integer load not found')
  def test_loaded_out_of_width_constant_refuses(self):
   q,r=self.compose(index='load:0',value=1<<32,root='loaded');self.assertNotEqual(q.returncode,0);self.assertEqual(r['refusal'],'constant outside argument width')
+ def test_partial_continuation_refuses(self):
+  q,r=self.compose(index='load:0',root='external_exit');self.assertNotEqual(q.returncode,0);self.assertEqual(r['refusal'],'load continuation has an external exit')
 if __name__=='__main__':unittest.main()

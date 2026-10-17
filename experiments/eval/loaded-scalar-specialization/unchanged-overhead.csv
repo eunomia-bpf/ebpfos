@@ -1,0 +1,5 @@
+arm,baseline,original_ns,native_ns,ratio,delta_ns,scope
+forward,before,52.92131,53.54813,0.9882942690995932,-0.6268200000000022,whole syscall; unstable across copies and windows
+forward,after,52.92131,51.76528,1.0223321500434268,1.1560300000000012,whole syscall; unstable across copies and windows
+reverse,before,88.41135,51.89839,1.7035470657182237,36.51296,whole syscall; unstable across copies and windows
+reverse,after,88.41135,52.4565,1.6854222069714906,35.95485,whole syscall; unstable across copies and windows
