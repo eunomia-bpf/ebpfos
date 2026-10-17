@@ -18,7 +18,7 @@ Per-process plus agent evolution: **2 bounded no-hook loops; memory component 2 
 
 [Matched scheduler calls](sched-call-cost/analysis.md):5 KVM;two unchanged copies,267–271ns/syscall versus native117–123ns;**+148–151ns (2.21–2.26×)**. Shams−0.86..+3.26ns;512,000 separate compiled witnesses. Switch-request walls1.32–130.26ms include transport/quiescence,not a global pause bound. PoC8 remains unaccepted;24 charged agent episodes/144 contrasts retained.
 
-Open-boundary whole image: **3,081 own admitted /6,853 compiled /12,352 completed of20,965**;8,613 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **3,090 own admitted /6,890 compiled /12,416 completed of20,965**;8,549 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
