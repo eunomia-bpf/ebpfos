@@ -123,7 +123,6 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4308,__do_trace_sched_wakeup,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
 4309,___task_rq_lock,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),52,52,V
 4311,wakeup_preempt,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',25,25,V
-4315,ttwu_do_activate,1,admitted,0,,,,
 4316,activate_task,1,rejected,-22,ownership: # must be referenced or trusted,28,28,U
 4317,__do_trace_sched_migrate_task,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,V
 4319,set_cpus_allowed_force,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
@@ -159,7 +158,6 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4376,enqueue_task,1,rejected,-22,ownership: # must be referenced or trusted,21,21,U
 4377,dequeue_task,1,rejected,-22,ownership: # must be referenced or trusted,20,20,U
 4378,deactivate_task,1,rejected,-22,ownership: # must be referenced or trusted,25,25,U
-4380,wait_task_inactive,1,admitted,0,,,,
 4381,__do_trace_sched_wait_task,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
 4383,dup_user_cpus_ptr,1,rejected,-22,ownership: # must be referenced or trusted,25,25,U
 4384,release_user_cpus_ptr,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,12,12,V
@@ -168,8 +166,6 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4396,cpu_curr_snapshot,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),56,56,V
 4398,sched_fork,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,9,9,V
 4399,__sched_fork,1,not_checked,-22,other: # is not a scalar,,2,V
-4400,sched_cgroup_fork,1,admitted,0,,,,
-4404,wake_up_new_task,1,admitted,0,,,,
 4405,__do_trace_sched_wakeup_new,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
 4406,splice_balance_callbacks,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),16,16,V
 4407,balance_push,1,rejected,-13,other: pointer store: destination is not writable,88,88,V
@@ -178,7 +174,6 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4411,_raw_spin_rq_lock_irqsave,1,admitted,0,,,,
 4412,schedule_tail,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,39,39,V
 4418,sched_exec,1,rejected,-22,other: arg1 expected pointer to func,69,69,V
-4419,task_sched_runtime,1,admitted,0,,,,
 4421,do_task_dead,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,60,60,V
 4425,__setscheduler_class,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),17,17,V
 4429,rt_mutex_setprio,1,rejected,-13,other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,114,114,V

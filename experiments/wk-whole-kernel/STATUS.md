@@ -4,25 +4,25 @@
 
 | Scope | Linked in place | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Target kernel/sched | **263/827** | 4 sampled (any wave) | Unmeasured |
-| VFS core fs/*.c | **97/1,684** | 0 sampled (any wave) | Unmeasured |
-| Whole image | **2,140/20,965** | 15 sampled (any wave) | Unmeasured |
-| BusyBox paths | **139/1,012** | 14 sampled (any wave) | Unmeasured |
+| Target kernel/sched | **268/827** | 4 observed (any wave) | Unmeasured |
+| VFS core fs/*.c | **97/1,684** | 0 observed (any wave) | Unmeasured |
+| Whole image | **2,145/20,965** | 16 observed (any wave) | Unmeasured |
+| BusyBox paths | **142/1,012** | 15 observed (any wave) | Unmeasured |
 
-[RT2140 three-arm switch](../rt-live/image-intake-analysis.md): both switched guests restore all entries,0 errors;2 normal final-cohort workload blocks match native. Samples are lower bounds;11,568 recursion misses. Instrumented body/callee Δ0..+890ns does not isolate binding cost. [Scope readback](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
+[RT2145 three-arm switch](../rt-live/image-intake-analysis.md):both guests restore all entries,0 errors;2 normal final-cohort blocks match native. Observed entries are lower bounds;9,060 recursion misses. Instrumented body/callee Δ0..+1,360ns does not isolate binding cost. [Scope readback](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
 <!-- END WK REAL ENTRY -->
 
 Open-boundary whole image: **370 own admitted /735 compiled /1,088 completed of20,965**;19,877 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 Open-boundary first stops: [Cause-only frontier, body/load PCs and missing native targets](open-image/wk-open-image-20261017T055349Z/frontier-analysis.md); actual scope refusals preserved, measured flags unchanged.
 
-Target **kernel/sched**: all827 measured independently; **646 compiled /323 own /323 complete objects admitted**. Own admissions:235 logic/42 trace-forwarders/44 tracing/2 initstubs. [Complete scope/CSVs](open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md). Last closed cut **814/346/82**; boundary/compiler changed, so Δ−168/−23 is unisolated.
+Target **kernel/sched**: all827 measured independently; **646 compiled /323 own /323 complete objects admitted**. Own admissions:235 logic/42 trace-forwarders/44 tracing/2 initstubs;new links:+5 logic/0 wrappers. [Complete scope/CSVs](open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md). Last closed cut **814/346/82**; boundary/compiler changed, so Δ−168/−23 is unisolated.
 
-**395 currently compiled but unlinked:229 named refusals /75 not checked /91 admitted without a current link receipt.** Twelve of263 resident scheduler names use previously verified artifacts that do not compile in this stricter context.
+**390 currently compiled but unlinked:229 named refusals /75 not checked /86 admitted without a current link receipt.** Twelve of268 resident scheduler names use previously verified artifacts that do not compile in this stricter context.
 
 | Normalized cause (current compiled gap) | Functions | Owner |
 |---|---:|---|
-| Admitted; current link receipt absent | 91 | RT |
+| Admitted; current link receipt absent | 86 | RT |
 | Native argument pointee restriction | 81 | V |
 | Reference type size unknown | 54 | V |
 | Must be referenced or trusted | 39 | U/V |

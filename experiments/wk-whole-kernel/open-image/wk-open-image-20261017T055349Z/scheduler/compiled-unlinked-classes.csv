@@ -1,5 +1,5 @@
 cause,functions,owner,verdict_scope
-runtime: admitted body; no current coherent link receipt,91,RT,"{""admitted"": 91}"
+runtime: admitted body; no current coherent link receipt,86,RT,"{""admitted"": 86}"
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,81,V,"{""rejected"": 81}"
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,54,V,"{""not_checked"": 54}"
 ownership: # must be referenced or trusted,39,U,"{""rejected"": 39}"
@@ -43,6 +43,6 @@ return_abi: At subprogram exit the register # is not a scalar value (scalar_or_n
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),1,V,"{""rejected"": 1}"
 verifier_limit: BPF program is too large. Processed # insn,1,U,"{""rejected"": 1}"
 verifier_limit: The sequence of # jumps is too complex.,1,U,"{""rejected"": 1}"
-dependency not compiled,0,P/U/V/SC,{}
 assembly: inline asm,0,P,{}
 codegen: unimplemented opcode,0,U,{}
+dependency not compiled,0,P/U/V/SC,{}
