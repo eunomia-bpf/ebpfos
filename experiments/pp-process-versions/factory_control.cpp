@@ -156,5 +156,11 @@ int pp_factory_main(bool compiled)
   close(pipes[group][0][1]);close(pipes[group][1][0]);
  }
  CHECK(!compiled||!lifetime(5,ids,false));close(file);close(device);btf__free(types);alarm(0);
- printf("factory-summary,%s,2,8,96,48,48,1572864,0\n",compiled?"compiled":"native");return 0;
+ printf("factory-summary,%s,2,8,96,48,48,%u,0\n",compiled?"compiled":"native",
+#ifdef PP_FUNCTIONAL_ONLY
+  0U
+#else
+  1572864U
+#endif
+ );return 0;
 }

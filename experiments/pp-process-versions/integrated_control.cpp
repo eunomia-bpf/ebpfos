@@ -61,7 +61,10 @@ int main(int argc,char **argv)
   if(bpf_obj_get_info_by_fd(bpf_program__fd(bpf_object__next_program(pp_rt_manager,nullptr)),&info,&size))return 5;
   printf("integrated-manager,%u,%u,%u\n",info.id,info.verified_insns,info.nr_func_info);
  }
- int result=pp_aligned_control_main(argc,argv);
+ int result=0;
+#ifndef PP_FACTORY_ONLY
+ result=pp_aligned_control_main(argc,argv);
+#endif
 #ifdef PP_PROCESS_LAUNCH
  if(!result)result=pp_process_launch_main(compiled);
 #endif

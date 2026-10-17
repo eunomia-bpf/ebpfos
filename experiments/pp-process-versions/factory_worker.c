@@ -12,6 +12,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdatomic.h>
 #include "abi.h"
 #include "aligned.h"
 #include "../rt-live/function_view_process.h"
@@ -109,12 +110,14 @@ static unsigned char *remap_call(unsigned object,unsigned char *p,unsigned versi
  unsigned byte=8192+256*group+8*object+kind;
  CHECK(p!=MAP_FAILED&&p[0]=='Z'&&!p[byte]);p[byte]=0xc0+group;
  int wanted=version==2&&!shared?-EINVAL:0;
+#ifndef PP_FUNCTIONAL_ONLY
  for(unsigned window=0;window<16;window++){
   struct pp_file_measure sample={.address=(unsigned long)p};CHECK(!ioctl(device,PP_FILE_REMAP_MEASURE,&sample));
   CHECK(sample.result.calls==1024&&sample.result.sum==1024*wanted);
   printf("%s,%u,%u,%u,%u,%u,%u,%u,%u,%llu,%llu,%lld,%llu\n",keeping?"factory-retained-remap-cost":"factory-remap-cost",group,phase,object,version,programs[object],shared,kind,window,
    (unsigned long long)sample.result.calls,(unsigned long long)sample.result.cycles,(long long)sample.result.sum,(unsigned long long)sample.result.tsc_khz);
  }
+#endif
  void *target=mmap(NULL,length,PROT_NONE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);CHECK(target!=MAP_FAILED);
  errno=0;unsigned char *moved=mremap(p,length,length,MREMAP_MAYMOVE|MREMAP_FIXED,target);int error=errno;
  int actual=moved==target?0:moved==MAP_FAILED?-error:1;CHECK(actual==wanted);
@@ -142,6 +145,51 @@ static void selector_snapshot(char *buffer,unsigned size)
  char path[80];snprintf(path,sizeof(path),"/proc/thread-self/fdinfo/%d",PP_PROCESS_VIEW_FD);
  int fd=open(path,O_RDONLY);CHECK(fd>=0);int length=read(fd,buffer,size-1);
  CHECK(length>0&&(unsigned)length<size-1&&!close(fd));buffer[length]=0;
+}
+/* The updater holds owner.update_lock across the real incomplete constructor
+ * and the rendezvous. The cooperating constructor first observes contention,
+ * then uses the public API. Its callback must see the restored selector. */
+struct rollback_waiter {
+ pthread_mutex_t lock;
+ pthread_cond_t ready;
+ pthread_t thread;
+ unsigned flags;
+ int started,file;
+ atomic_int entered;
+ char restored[2048];
+};
+static int capture_restored(void *argument)
+{
+ struct rollback_waiter *waiter=argument;char snapshot[2048];
+ atomic_store(&waiter->entered,1);
+ selector_snapshot(snapshot,sizeof(snapshot));
+ CHECK(!strcmp(snapshot,waiter->restored));
+ CHECK(fcntl(PP_PROCESS_VIEW_FD,F_GETFD)==(int)waiter->flags);
+ return construct(&source);
+}
+static void *waiting_constructor(void *argument)
+{
+ struct rollback_waiter *waiter=argument;
+ CHECK(pthread_mutex_trylock(&owner.update_lock)==EBUSY);
+ CHECK(!pthread_mutex_lock(&waiter->lock));
+ waiter->started=1;
+ printf("factory-waiter-contended,%u,%u,%u,1\n",group,phase,waiter->flags);
+ CHECK(!pthread_cond_signal(&waiter->ready)&&!pthread_mutex_unlock(&waiter->lock));
+ waiter->file=rt_function_view_create(&owner,capture_restored,waiter);
+ CHECK(waiter->file>=0);return NULL;
+}
+static int refuse_with_waiter(void *argument)
+{
+ struct rollback_waiter *waiter=argument;
+ errno=0;int result=construct(&source),error=errno;
+ CHECK(result==-1&&error==ENOENT);
+ printf("factory-waiter-partial-refusal,%u,%u,%u,%d,%d\n",group,phase,waiter->flags,result,error);
+ CHECK(!pthread_create(&waiter->thread,NULL,waiting_constructor,waiter));
+ CHECK(!pthread_mutex_lock(&waiter->lock));
+ while(!waiter->started)CHECK(!pthread_cond_wait(&waiter->ready,&waiter->lock));
+ CHECK(!atomic_load(&waiter->entered));
+ CHECK(!pthread_mutex_unlock(&waiter->lock));
+ errno=error;return result;
 }
 static void rollback_policy(int file,unsigned version,unsigned program,unsigned flags,unsigned role)
 {
@@ -188,15 +236,18 @@ static void rollback_updates(int existing,unsigned version,unsigned program)
  for(unsigned flags=0;flags<2;flags++){
   CHECK(!fcntl(PP_PROCESS_VIEW_FD,F_SETFD,flags));unsigned count=fd_count();char before[2048],after[2048];
   selector_snapshot(before,sizeof(before));
-  /* The update owns the writer lock; call the constructor directly inside
-   * apply rather than recursively entering rt_function_view_create. */
-  errno=0;int result=rt_function_view_update(&owner,missing_view,construct,&source),error=errno;
+  struct rollback_waiter waiter={.lock=PTHREAD_MUTEX_INITIALIZER,.ready=PTHREAD_COND_INITIALIZER,.flags=flags,.file=-1};
+  atomic_init(&waiter.entered,0);strcpy(waiter.restored,before);
+  errno=0;int result=rt_function_view_update(&owner,missing_view,refuse_with_waiter,&waiter),error=errno;
   CHECK(result==-1&&error==ENOENT);
+  CHECK(!pthread_join(waiter.thread,NULL)&&atomic_load(&waiter.entered));
   selector_snapshot(after,sizeof(after));CHECK(!strcmp(before,after));
-  CHECK(fcntl(PP_PROCESS_VIEW_FD,F_GETFD)==(int)flags&&fd_count()==count);
-  int fresh=rt_function_view_create(&owner,construct,&source);CHECK(fresh>=0);
+  CHECK(fcntl(PP_PROCESS_VIEW_FD,F_GETFD)==(int)flags&&fd_count()==count+1);
+  int fresh=waiter.file;
   rollback_policy(existing,version,program,flags,0);rollback_policy(fresh,version,program,flags,1);
   CHECK(!close(fresh)&&fd_count()==count);
+  CHECK(!pthread_cond_destroy(&waiter.ready)&&!pthread_mutex_destroy(&waiter.lock));
+  printf("factory-waiter-restored,%u,%u,%u,%u,%u,1,1,1\n",group,phase,flags,version,program);
   printf("factory-rollback-update,%u,%u,%u,%u,%u,%d,%d,1,1,1\n",group,phase,flags,version,program,result,error);
  }
  CHECK(!fcntl(PP_PROCESS_VIEW_FD,F_SETFD,original_flags));
@@ -232,12 +283,14 @@ static void observe(unsigned count)
  for(unsigned object=0;object<count;object++)for(unsigned shared=0;shared<2;shared++)for(unsigned kind=0;kind<2;kind++){
   unsigned char *p=maps[object][shared][kind];unsigned long address=(unsigned long)p+4096+phase*131072;
   int wanted=expected(versions[object],shared,address);
+#ifndef PP_FUNCTIONAL_ONLY
   for(unsigned window=0;window<16;window++){
    struct pp_file_measure sample={.address=(unsigned long)p};CHECK(!ioctl(device,PP_FILE_MEASURE,&sample));
    CHECK(sample.result.calls==1024&&sample.result.sum==1024*wanted);
    printf("factory-cost,%u,%u,%u,%u,%u,%u,%u,%u,%llu,%llu,%lld,%llu\n",group,phase,object,versions[object],programs[object],shared,kind,window,
     (unsigned long long)sample.result.calls,(unsigned long long)sample.result.cycles,(long long)sample.result.sum,(unsigned long long)sample.result.tsc_khz);
   }
+#endif
   errno=0;int rc=mprotect((void*)address,65536,PROT_READ),error=errno;
   int actual=rc==0?0:rc==-1&&error==EINVAL?-EINVAL:1;CHECK(actual==wanted);
   if(!actual)CHECK(!mprotect((void*)address,65536,PROT_READ|PROT_WRITE));

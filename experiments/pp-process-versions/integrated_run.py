@@ -32,7 +32,16 @@ def main():
     p.add_argument('--resolve-views', action='store_true', help='resolve and verify component versions on request from a privileged peer')
     p.add_argument('--factory-views', action='store_true', help='install file-owned policy operations automatically during mmap')
     p.add_argument('--memory-component', action='store_true', help='exercise split/remap component versions')
+    p.add_argument('--vma-types', type=Path, help='retained VMA type header (gzip) for the selected image')
+    p.add_argument('--factory-only', action='store_true', help='run only the file-owned component workload')
+    p.add_argument('--functional-only', action='store_true', help='omit callback timing loops')
     a = p.parse_args()
+    if a.factory_only and not a.factory_views:
+        p.error('--factory-only requires --factory-views')
+    if a.functional_only and not a.factory_only:
+        p.error('--functional-only requires --factory-only')
+    if a.memory_component and not a.vma_types:
+        p.error('--memory-component requires --vma-types')
     work, out = a.work.resolve(), a.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
@@ -150,6 +159,10 @@ def main():
         includes = ['-I', ROOT/'kernel/include/uapi', '-I', ROOT/'kernel/tools/lib',
                     '-I', ROOT/'kernel/tools/include', '-I', '/usr/include/x86_64-linux-gnu']
         flags = ['-DPP_RT_MANAGER', '-DPP_PIPE_CHANNELS', '-DPP_LATE_VIEWS', '-DPP_DELEGATED_VIEWS', '-DPP_THREE_VIEWS']
+        if a.factory_only:
+            flags.append('-DPP_FACTORY_ONLY')
+        if a.functional_only:
+            flags.append('-DPP_FUNCTIONAL_ONLY')
         if a.field_policy:
             flags.append('-DPP_FIELD_POLICY')
         if a.fork_views:
@@ -229,10 +242,12 @@ def main():
             files['resolve-rejected.o'] = work/'resolve-rejected.o'
         if a.factory_views:
             run('factory-worker-build', ['gcc', '-O2', '-static', '-pthread',
-                *(['-DPP_MEMORY_COMPONENT'] if a.memory_component else []),HERE/'factory_worker.c', '-o', work/'factory-worker'])
+                *(['-DPP_MEMORY_COMPONENT'] if a.memory_component else []),
+                *(['-DPP_FUNCTIONAL_ONLY'] if a.functional_only else []),
+                HERE/'factory_worker.c', '-o', work/'factory-worker'])
             files['factory-worker'] = work/'factory-worker'
         if a.memory_component:
-            (work/'vma-types.h').write_bytes(gzip.decompress((ROOT/'results/pp-field-admission-20261016-01/vma-types.h.gz').read_bytes()))
+            (work/'vma-types.h').write_bytes(gzip.decompress(a.vma_types.read_bytes()))
             pack('vma-types.h',(work/'vma-types.h').read_bytes())
             for label,defines in [('component-allow',[]),('component-restrict',['-DCOMPONENT_RESTRICT'])]:
                 run(label+'-build',['clang-18','-target','bpf','-mcpu=v4','-O2','-g','-I',work,
