@@ -2964,3 +2964,21 @@ fault_in_safe_writeable,11920,"native-boundary: native inline get_current in fau
 kref_put,11964,"native-boundary: native inline arch_atomic_fetch_add in kref_put: refused frame: non-scalar, computational ",native-boundary: outside original function lacks a checked native binding,pat_pagerange_is_ram
 zap_special_vma_range,11966,native-boundary,native-boundary: outside original function lacks a checked native binding,zap_vma_range
 vmf_insert_pfn_prot,11972,"native-boundary: native inline __preempt_count_add in vmf_insert_pfn_prot: refused frame: non-scalar, compu",native-boundary: outside original function lacks a checked native binding,insert_pfn;pfn_modify_allowed
+vmf_insert_pfn,11981,native-boundary,native-boundary: outside original function lacks a checked native binding,vmf_insert_pfn_prot
+vmf_insert_page_mkwrite,11982,native-boundary,native-boundary: outside original function lacks a checked native binding,insert_page
+insert_page,11983,native-boundary: native inline __preempt_count_dec_and_test in insert_page: refused frame: inline frame is ,native-boundary: outside original function lacks a checked native binding,insert_page_into_pte_locked;validate_page_before_insert
+vmf_insert_mixed,11987,native-boundary,native-boundary: outside original function lacks a checked native binding,__vm_insert_mixed
+__vm_insert_mixed,11988,native-boundary,native-boundary: outside original function lacks a checked native binding,insert_pfn;pfn_modify_allowed
+vm_map_pages_zero,11989,native-boundary,native-boundary: outside original function lacks a checked native binding,__vm_map_pages
+__vm_map_pages,11990,native-boundary,native-boundary: outside original function lacks a checked native binding,vm_insert_pages
+insert_pages,11992,native-boundary: native inline __preempt_count_dec_and_test in insert_pages: refused frame: inline frame is,native-boundary: outside original function lacks a checked native binding,insert_page_into_pte_locked;validate_page_before_insert
+vm_map_pages,11993,native-boundary,native-boundary: outside original function lacks a checked native binding,__vm_map_pages
+vm_iomap_memory,11994,native-boundary,native-boundary: outside original function lacks a checked native binding,remap_pfn_range
+do_remap_pfn_range,11996,native-boundary: native inline __preempt_count_dec_and_test in do_remap_pfn_range: refused frame: inline fr,native-boundary: outside original function lacks a checked native binding,pat_pagerange_is_ram;pfn_modify_allowed;pfnmap_track;zap_vma_range
+pfnmap_track_ctx_release,11997,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,pat_pagerange_is_ram
+vm_insert_page,11998,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,insert_page
+do_swap_page,12012,native-boundary: native inline __preempt_count_dec_and_test in do_swap_page: refused frame: inline frame is,native-boundary: outside original function lacks a checked native binding,handle_pte_marker
+generic_access_phys,12019,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,follow_pfnmap_end;follow_pfnmap_start;ioremap_prot;memcpy_fromio;memcpy_toio
+apply_to_page_range,12023,native-boundary,native-boundary: outside original function lacks a checked native binding,__apply_to_page_range
+vmf_insert_mixed_mkwrite,12036,native-boundary,native-boundary: outside original function lacks a checked native binding,__vm_insert_mixed
+apply_to_existing_page_range,12040,native-boundary,native-boundary: outside original function lacks a checked native binding,__apply_to_page_range

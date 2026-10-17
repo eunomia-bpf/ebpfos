@@ -61,6 +61,7 @@ perf_event_pid,8,P
 perf_event_tid,8,P
 rb_event_length,8,P
 tnum_strn,8,P
+__apply_to_page_range,7,P
 __nbcon_atomic_flush_pending,7,P
 __trace_array_vprintk,7,P
 __wake_up_klogd,7,P
@@ -96,6 +97,7 @@ die,6,P
 double_rq_lock,6,P
 ebpfos_component_gate_enter,6,P
 intel_get_event_constraints,6,P
+pat_pagerange_is_ram,6,P
 perf_aux_output_end,6,P
 pidfd_get_pid,6,P
 print_verifier_state,6,P
@@ -107,7 +109,6 @@ trace_ignore_this_task,6,P
 unit_alloc,6,P
 update_cond_flag,6,P
 update_curr_dl,6,P
-__apply_to_page_range,5,P
 __bdi_set_max_ratio,5,P
 __check_reg_arg,5,P
 __flush_tlb_all,5,P
@@ -218,7 +219,6 @@ is_swbp_insn,4,P
 mark_ptr_not_null_reg,4,P
 mark_reg_invalid,4,P
 nbcon_kthreads_wake,4,P
-pat_pagerange_is_ram,4,P
 pcpu_block_update,4,P
 perf_aux_output_begin,4,P
 perf_event_output,4,P
@@ -232,6 +232,7 @@ range_tree_clear,4,P
 range_tree_set,4,P
 rcu_segcblist_accelerate,4,P
 rcu_segcblist_advance,4,P
+remap_pfn_range,4,P
 remove_proc_subtree,4,P
 ring_buffer_nest_end,4,P
 scc_visit_lookup,4,P
@@ -245,6 +246,7 @@ unlock_device_hotplug,4,P
 update_last_data_if_empty,4,P
 verifier_remove_insns,4,P
 walk_res_desc,4,P
+zap_vma_range,4,P
 __add_hash_entry,3,P
 __arg_track_join,3,P
 __bpf_core_types_match,3,P
@@ -368,6 +370,7 @@ perf_event_read,3,P
 perf_exclude_event,3,P
 perf_output_sample,3,P
 perf_pmu_register,3,P
+pfn_modify_allowed,3,P
 print_graph_duration,3,P
 print_graph_irq,3,P
 printk_get_console_flush_type.5635,3,P
@@ -389,7 +392,6 @@ reg_bounds_sanity_check,3,P
 register_event_command,3,P
 register_ftrace_command,3,P
 register_ftrace_direct_cb,3,P
-remap_pfn_range,3,P
 remap_vmalloc_range_partial,3,P
 remove_waiter,3,P
 requeue_task_rt,3,P
@@ -426,7 +428,6 @@ x86_match_cpu,3,P
 x86_perf_event_update,3,P
 xas_pause,3,P
 xstate_calculate_size,3,P
-zap_vma_range,3,P
 ___bpf_copy_key,2,P
 __alloc,2,P
 __anon_inode_getfile,2,P
@@ -511,6 +512,8 @@ __task_vma_seq_show,2,P
 __trace_array_puts,2,P
 __update_reg32_bounds,2,P
 __update_reg_bounds,2,P
+__vm_insert_mixed,2,P
+__vm_map_pages,2,P
 __vunmap_range_noflush,2,P
 __wait_on_bit,2,P
 __ww_mutex_die,2,P
@@ -767,6 +770,9 @@ incomplete_read_marks,2,P
 init_func_state,2,P
 init_refill_work,2,P
 init_tracer_tracefs,2,P
+insert_page,2,P
+insert_page_into_pte_locked,2,P
+insert_pfn,2,P
 insn_def_regno,2,P
 insn_rip_relative,2,P
 instance_hash,2,P
@@ -975,6 +981,7 @@ user_buffer_init,2,P
 user_buffer_put,2,P
 user_single_step_report,2,P
 uts_proc_notify,2,P
+validate_page_before_insert,2,P
 verbose_invalid_scalar,2,P
 visit_groups_merge,2,P
 wait_for_common_io,2,P
@@ -1763,6 +1770,8 @@ folio_redirty_for_writepage,1,P
 folio_rotate_reclaimable,1,P
 folio_unmap_invalidate,1,P
 follow_pfn_pte,1,P
+follow_pfnmap_end,1,P
+follow_pfnmap_start,1,P
 force_exit_sig,1,P
 fprop_new_period,1,P
 fpu__exception_code,1,P
@@ -1844,6 +1853,7 @@ group_cpus_evenly,1,P
 handle_bug,1,P
 handle_fasteoi_irq,1,P
 handle_invalid_op,1,P
+handle_pte_marker,1,P
 handle_xfd_event,1,P
 handler_chain,1,P
 has_ns_capability_noaudit,1,P
@@ -1917,7 +1927,6 @@ init_uprobe_trace,1,P
 init_vdso_image,1,P
 initcall_blacklisted,1,P
 inode_add_bytes,1,P
-insert_pfn,1,P
 insert_resource,1,P
 insert_stat,1,P
 insn_has_def32,1,P
@@ -1949,6 +1958,7 @@ invalidate_non_owning_refs,1,P
 io_check_error,1,P
 io_schedule_timeout,1,P
 iomem_init_inode,1,P
+ioremap_prot,1,P
 ioresources_init,1,P
 irq_affinity_list_proc_show,1,P
 irq_affinity_proc_show,1,P
@@ -2057,6 +2067,8 @@ memblock_alloc_try_nid_raw,1,P
 memblock_discard,1,P
 memblock_is_region_memory,1,P
 memcmp,1,P
+memcpy_fromio,1,P
+memcpy_toio,1,P
 memmap_init_range,1,P
 mempool_free_bulk,1,P
 microcode_bsp_resume,1,P
@@ -2169,7 +2181,7 @@ perf_swevent_hrtimer,1,P
 perf_try_init_event,1,P
 perf_unwind_deferred_callback,1,P
 perf_uprobe_destroy,1,P
-pfn_modify_allowed,1,P
+pfnmap_track,1,P
 pgdat_init_internals,1,P
 pgtable_bad,1,P
 pi_state_update_owner,1,P
@@ -2558,10 +2570,12 @@ version_sysfs_builtin,1,P
 vfs_fsync_range,1,P
 vfs_parse_monolithic_sep,1,P
 vm_flags_set,1,P
+vm_insert_pages,1,P
 vma_end_read,1,P
 vma_needs_dirty_tracking,1,P
 vmemmap_populate_address,1,P
 vmemmap_populate_hugepages,1,P
+vmf_insert_pfn_prot,1,P
 vmstat_update,1,P
 vrealloc_node_align_noprof,1,P
 wait_on_pipe,1,P
