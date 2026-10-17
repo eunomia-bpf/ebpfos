@@ -90,3 +90,5 @@ BPF executables, generated migration, commands and compact observations; both ZI
 pass full CRC. The835-member historical PP replay bundle remains a dependency.
 Owned completed scratch/raw retire after this analysis and extracts push; two RT
 build roots remain below3GiB each.
+
+After `0440b5070` was pushed, [retirement](effect-commit-data/retirement.csv) removed 3,700 completed files/417,132,544 allocated bytes across two owned build/raw paths. The inventory was persisted before deletion and each completion retained. Raw directory citations above are historical. All 7,005 canonical cohort/repair object-authority-final-IR references, both manifests, runtime quarantine, both image pairs, the shared PP input bundle and preceding PP/shared-memory archives remain hash-identical. Compact observations reproduce 38 effect-result and retained regression CSVs byte-for-byte, preserving earlier subset scopes. Both exact new archives pass CRC and SHA256. [Readback](effect-commit-data/retirement-checks.csv). No live reader or foreign path was removed; two reusable RT roots remain below3GiB.
