@@ -2809,3 +2809,17 @@ folio_clear_dirty_for_io,11070,"native-boundary: native inline fls in folio_clea
 wb_writeout_inc,11074,"native-boundary: native inline fls in wb_writeout_inc: refused frame: non-scalar, computational or multi-bl",native-boundary: outside original function lacks a checked native binding,__fprop_add_percpu_max
 folio_redirty_for_writepage,11078,"native-boundary: native inline get_current in folio_redirty_for_writepage: refused frame: non-scalar, compu",native-boundary: outside original function lacks a checked native binding,filemap_dirty_folio
 filemap_dirty_folio,11079,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__folio_mark_dirty
+__folio_mark_dirty,11080,"native-boundary: native inline fls in __folio_mark_dirty: refused frame: non-scalar, computational or multi",native-boundary: outside original function lacks a checked native binding,__do_trace_writeback_dirty_folio;__mod_node_page_state;__xa_set_mark
+bdi_set_max_ratio,11083,native-boundary,native-boundary: outside original function lacks a checked native binding,__bdi_set_max_ratio
+__folio_start_writeback,11095,"native-boundary: native inline fls in __folio_start_writeback: refused frame: non-scalar, computational or ",native-boundary: outside original function lacks a checked native binding,sb_mark_inode_writeback;xas_clear_mark
+wb_domain_init,11100,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,writeout_period
+writeout_period,11101,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,fprop_new_period
+bdi_set_max_ratio_no_scale,11104,native-boundary,native-boundary: outside original function lacks a checked native binding,__bdi_set_max_ratio
+bdi_set_max_bytes,11109,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__bdi_set_max_ratio
+page_writeback_init,11116,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,page_writeback_cpu_online;writeout_period
+__folio_end_writeback,11125,"native-boundary: native inline fls in __folio_end_writeback: refused frame: non-scalar, computational or mu",native-boundary: outside original function lacks a checked native binding,__fprop_add_percpu_max;__xa_clear_mark;sb_clear_inode_writeback
+set_page_writeback,11128,native-boundary,native-boundary: outside original function lacks a checked native binding,__folio_start_writeback
+redirty_page_for_writepage,11131,native-boundary,native-boundary: outside original function lacks a checked native binding,folio_redirty_for_writepage
+end_page_writeback,11134,native-boundary,native-boundary: outside original function lacks a checked native binding,folio_end_writeback
+clear_page_dirty_for_io,11135,native-boundary,native-boundary: outside original function lacks a checked native binding,folio_clear_dirty_for_io

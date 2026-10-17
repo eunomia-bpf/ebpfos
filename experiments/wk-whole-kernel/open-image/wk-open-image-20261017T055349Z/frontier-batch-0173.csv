@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+11080,__folio_mark_dirty,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11081,__do_trace_writeback_dirty_folio,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+11082,folio_mark_dirty_lock,1,rejected,-13,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",9,9,V
+11083,bdi_set_max_ratio,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11084,__bdi_set_max_ratio,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U
+11085,balance_dirty_pages_ratelimited_flags,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,10,V
+11086,balance_dirty_pages,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,108,108,V
+11087,domain_dirty_limits,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,2,V
+11088,wb_dirty_limits,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,2,V
+11089,__wb_calc_thresh,1,rejected,-22,ownership: # must be referenced or trusted,24,24,U
+11090,__wb_update_bandwidth,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,5,V
+11091,__do_trace_balance_dirty_pages,0,not_compiled,,native-reconcile: unresolved compiler packet ABI at native boundary,,,V
+11092,__do_trace_bdi_dirty_ratelimit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,55,55,V
+11093,__do_trace_global_dirty_state,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,50,V
+11094,balance_dirty_pages_ratelimited,1,admitted,0,,,,
+11095,__folio_start_writeback,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11096,__folio_cancel_dirty,1,rejected,-13,pointer_provenance: # bitwise operator &= on pointer prohibited,14,14,V
+11097,folio_account_cleaned,1,rejected,-22,ownership: # must be referenced or trusted,32,32,U
+11098,global_dirty_limits,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,50,V
+11099,node_dirty_ok,1,admitted,0,,,,
+11100,wb_domain_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11101,writeout_period,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11102,bdi_set_min_ratio_no_scale,1,admitted,0,,,,
+11103,__bdi_set_min_ratio,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U
+11104,bdi_set_max_ratio_no_scale,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11105,bdi_set_min_ratio,1,admitted,0,,,,
+11106,bdi_get_min_bytes,1,admitted,0,,,,
+11107,bdi_set_min_bytes,1,admitted,0,,,,
+11108,bdi_get_max_bytes,1,admitted,0,,,,
+11109,bdi_set_max_bytes,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11110,bdi_set_strict_limit,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U
+11111,wb_calc_thresh,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,69,69,V
+11112,cgwb_calc_thresh,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,61,61,V
+11113,wb_update_bandwidth,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,30,30,V
+11114,wb_over_bg_thresh,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,60,60,V
+11115,writeback_set_ratelimit,1,admitted,0,,,,
+11116,page_writeback_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11117,page_writeback_cpu_online,1,admitted,0,,,,
+11118,dirty_background_ratio_handler,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11119,dirty_background_bytes_handler,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+11120,dirty_ratio_handler,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11121,dirty_bytes_handler,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+11122,dirty_writeback_centisecs_handler,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11123,laptop_mode_handler,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11124,do_writepages,1,rejected,-22,ownership: # must be referenced or trusted,59,59,U
+11125,__folio_end_writeback,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11126,wait_on_page_writeback,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,15,15,V
+11127,unlock_page,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',18,18,V
+11128,set_page_writeback,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11129,set_page_dirty_lock,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,14,V
+11130,set_page_dirty,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,14,V
+11131,redirty_page_for_writepage,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11132,pagecache_get_page,1,admitted,0,,,,
+11133,mark_page_accessed,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,15,15,V
+11134,end_page_writeback,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11135,clear_page_dirty_for_io,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11136,add_to_page_cache_lru,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,V
+11137,trace_raw_output_page_cache_ra_op,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11138,trace_raw_output_page_cache_ra_unbounded,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11139,trace_raw_output_page_cache_ra_order,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11140,trace_event_raw_event_page_cache_ra_unbounded,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,31,V
+11141,perf_trace_page_cache_ra_unbounded,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,31,V
+11142,trace_event_raw_event_page_cache_ra_order,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,27,V
+11143,perf_trace_page_cache_ra_order,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,27,V
