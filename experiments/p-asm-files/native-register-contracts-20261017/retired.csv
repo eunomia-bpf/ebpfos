@@ -1,0 +1,3 @@
+root,files,allocated_bytes,archive,archive_bytes
+results/p-native-register-contracts-20261017,2380,91348992,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/register-contracts-output.tar.gz,79248484
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/register-contracts,1118,336318464,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/register-contracts-replay.tar.gz,155271729
