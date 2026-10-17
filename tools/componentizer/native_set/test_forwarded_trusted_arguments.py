@@ -138,6 +138,18 @@ long erased_inner(void *p);
 long erased_outer(void *p) { return erased_inner(p); }
 __attribute__((noinline)) long erased_inner(void *p) { return consume(p); }
 long erased_read(void *p) { return *(volatile long *)p + consume(p); }
+static __attribute__((always_inline)) inline long cast_inline(void *p) { struct item *object=p; return object->value+consume(object); }
+long erased_cast_inline(void *p) { return cast_inline(p); }
+long erased_cast_read(void *p) { struct item *object=p; return object->value+consume(object); }
+long erased_cast_guarded(void *p) { struct item *object=p; return p ? object->value+consume(object) : 7; }
+struct wrong_item { long value; struct item *next; };
+long erased_cast_wrong(void *p) { struct wrong_item *object=p; return object->value+consume((struct item *)object); }
+long erased_cast_qualified(void *p) { const struct item *object=p; return object->value+consume((struct item *)object); }
+long erased_cast_loaded(void **p) { struct item *object=*p; return object->value+consume(object); }
+long erased_cast_interior(void *p) { struct item *object=(struct item *)p+1; return object->value+consume(object); }
+long erased_cast_explicit(void *p __attribute__((btf_decl_tag("arg:untrusted")))) { struct item *object=p; return object->value+consume(object); }
+long erased_cast_conflicting(void *p) { struct item *object=p; struct wrong_item *other=p; return object->value+other->value+consume(object); }
+
 long erased_shift(void *p) { return consume((char *)p+1); }
 long erased_conditional(void *p,int flag) { return flag ? consume(p) : 7; }
 long erased_spill(void *p) { void *volatile saved=p; return consume(saved); }
@@ -229,10 +241,13 @@ def main():
  aliases={i for i,t in native_types.items()if t['kind']==8 and t['target']==record}
  pointers={i for i,t in native_types.items()if t['kind']==2 and t['target']in({record}|aliases)}
  assert aliases and len(pointers)>=2,(aliases,pointers)
+ positive.update({'erased_cast_read','erased_cast_guarded','erased_cast_inline'})
+ negative.update({'erased_cast_wrong','erased_cast_qualified','erased_cast_loaded','erased_cast_interior','erased_cast_explicit','erased_cast_conflicting'})
  for name in positive|negative:assert ((name,'arg:trusted',0) in tags)==(name in positive),(name,tags)
  for name in {'nonnull_scalar','nonnull_untrusted','nonnull_reload'}:
   assert (name,'arg:nonnull',0) in tags,(name,tags)
  nullable={'source_guarded_caller','conditional','nullable_inner','nullable_outer','contextual','guarded_read_conditional','guarded_write_conditional','guarded_member_read','guarded_member_write','try_contextual','guarded_void_input','guarded_zero'}
+ nullable.update({'erased_cast_read','erased_cast_guarded','erased_cast_inline'})
  nullable.update({'erased_direct','erased_guarded','erased_inner','erased_outer'})
  nullable.update({'direct','inner','outer','guard_too_late','member_and_enclosing','member_only','nested_member','read_then_conditional','enclosing_read_then_conditional','displaced_member','shifted_member'})
  nullable.update({'scalar_union_forward','scalar_union_alias_forward','delayed_read','delayed_inferred','late_write_conditional'})

@@ -219,3 +219,6 @@ The typed-PMU read counterexample still rejects its unproved enclosing-object
 cast. A separate private replay compares256 complete8-KiB buffers with the
 original native Linux period body. Runtime image identity and real-entry load
 refusals remain separate from the causal same-image compiler comparison.
+
+
+The [October17 boundary class/CSVs](../../experiments/p-asm-files/typed-boundary-20261017/analysis.md) distinguishes792 compiled-global entry stops from745 native calls and114 missing bindings. Image BTF identifies458 native UNKNOWN pointees as actual void*,while256 already have complete structs;none of seven matched FWD arguments has a complete image definition. Completing a prototype cannot turn byte/stack storage into a typed kernel object. A real whole-value local/inline source cast,complete matching layout and native consumer can instead impose a checked object requirement at every compiled caller. Conflicting layouts/qualifiers and unknown source casts still refuse;nullable inputs retain their checked uses. This advances193 and admits2 on unchanged KVM,without changing source instructions or proving native-entry compatibility.

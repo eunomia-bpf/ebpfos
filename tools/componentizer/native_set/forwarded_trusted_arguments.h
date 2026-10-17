@@ -27,6 +27,46 @@ inline bool erasedObjectPointer(llvm::DIType *source) {
       pointer->getSizeInBits()==64 && !pointer->getBaseType() &&
       !pointer->getDWARFAddressSpace() && pointer->getAnnotations().empty();
 }
+// A void source formal can be cast to a complete object inside its body.
+// Keep an actual, whole-value source debug assignment as the layout witness;
+// neither a GEP spelling nor the native consumer's demand supplies that layout.
+// This only narrows the checked global-call interface. It grants no capability
+// to an incoming value and leaves every load/store and native call unchanged.
+inline llvm::DIType *erasedObjectSourceLayout(llvm::Argument &argument,
+                                             ImageTypes &types,unsigned native) {
+  using namespace llvm;
+  auto *scope=argument.getParent()->getSubprogram();
+  DIType *result=nullptr;bool conflict=false;
+  auto observe=[&](Value *value,DILocalVariable *variable,DIExpression *expression,
+                    DILocation *location) {
+    if(value!=&argument || variable->getArg() || expression->getNumElements())return;
+    auto *sourceScope=variable->getScope()->getSubprogram();
+    if(sourceScope!=scope) {
+      // An inline cast is a witness only at its actual source scope and with
+      // a complete inline-location chain back to this executable body.
+      if(!location || location->getScope()->getSubprogram()!=sourceScope)return;
+      auto *outer=location;
+      while(outer->getInlinedAt())outer=outer->getInlinedAt();
+      if(outer->getScope()->getSubprogram()!=scope)return;
+    }
+    auto *source=variable->getType();
+    if(erasedObjectPointer(source))return;
+    // All other same-value source descriptions must agree. Unrelated inline
+    // scopes, fragments and loaded aliases cannot establish this layout.
+    if(!variable->getAnnotations().empty() ||
+        !objectParameterLayout(types,native,source)) {conflict=true;return;}
+    if(!result)result=source;
+  };
+  for(Instruction &instruction:instructions(*argument.getParent())) {
+    if(auto *value=dyn_cast<DbgValueInst>(&instruction);
+        value && value->getNumVariableLocationOps()==1)
+      observe(value->getValue(),value->getVariable(),value->getExpression(),value->getDebugLoc().get());
+    for(DPValue &value:instruction.getDbgValueRange())
+      if(value.isDbgValue() && value.getNumVariableLocationOps()==1)
+        observe(value.getValue(),value.getVariable(),value.getExpression(),value.getDebugLoc().get());
+  }
+  return conflict ? nullptr : result;
+}
 // A pointer-bearing record cannot use the native scalar-memory alternative.
 // Retaining a source non-null fact must not force a plain scalar buffer into
 // a trusted-object interface that its native consumer did not require.
@@ -518,8 +558,10 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
           }
           return observed;
         });
+        DIType *erasedLayout=erasedObjectPointer(source) ?
+            erasedObjectSourceLayout(*function.getArg(index),types,id) : nullptr;
         if(!object || !btf_is_struct(object) || !object->size || !source ||
-            !(objectParameterLayout(types,id,source) ||
+            !(objectParameterLayout(types,id,source) || erasedLayout ||
               (addressOnly && (types.describesParameter(id,source) ||
                (erasedObjectPointer(source) && nativeRecordHasPointer(types,id))))))continue;
         SmallVector<DILocalVariable *,4> variables;
@@ -549,7 +591,9 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
         // Address-only opaque arguments need the complete matching-image
         // record in BTF: a FWD cannot satisfy the stock trusted resolver.
         // No source field access is retargeted by this description.
-        if(addressOnly && !objectParameterLayout(types,id,source)) {
+        if(erasedLayout) {
+          source=erasedLayout;described[index+1]=source;
+        } else if(addressOnly && !objectParameterLayout(types,id,source)) {
           auto *complete=completePointer(id);
           if(!complete)continue;
           source=complete;described[index+1]=source;

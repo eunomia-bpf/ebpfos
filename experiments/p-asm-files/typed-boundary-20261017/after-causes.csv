@@ -1,0 +1,14 @@
+own,stop,functions
+rejected,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar",126
+rejected,R1 type=scalar expected=fp,23
+not_checked,arg#1 fixed memory cannot erase typed write authority,14
+not_checked,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,10
+not_checked,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,6
+rejected,"invalid access to memory, mem_size=0 off=0 size=1",5
+not_checked,arg#2 fixed memory cannot erase typed write authority,2
+admitted,,2
+rejected,kernel function strlen args#0 pointer type INT char is not supported,1
+not_checked,arg#3 reference type('UNKNOWN ') size cannot be determined: -22,1
+rejected,R6 is ptr_list_head invalid negative access: off=-152,1
+rejected,R1 must be referenced or trusted,1
+rejected,pointer store: field authority missing for func#2 type=61031 off=304 size=8,1

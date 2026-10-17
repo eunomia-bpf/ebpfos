@@ -1,0 +1,194 @@
+id,function,before_own,before_rc,after_own,after_rc,advanced,after_stop
+4140,trace_event_raw_event_sched_wakeup_template,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+4142,trace_event_raw_event_sched_wake_idle_without_ipi,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+4144,trace_event_raw_event_sched_switch,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+4146,trace_event_raw_event_sched_stat_runtime,not_checked,-22,rejected,-13,True,R1 type=scalar expected=fp
+4148,trace_event_raw_event_sched_process_wait,not_checked,-22,rejected,-22,True,kernel function strlen args#0 pointer type INT char is not supported
+4150,trace_event_raw_event_sched_process_template,not_checked,-22,rejected,-13,True,R1 type=scalar expected=fp
+4152,trace_event_raw_event_sched_process_fork,not_checked,-22,rejected,-13,True,R1 type=scalar expected=fp
+4154,trace_event_raw_event_sched_process_exit,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+4156,trace_event_raw_event_sched_process_exec,not_checked,-22,rejected,-13,True,R1 type=scalar expected=fp
+4158,trace_event_raw_event_sched_prepare_exec,not_checked,-22,rejected,-13,True,R1 type=scalar expected=fp
+4160,trace_event_raw_event_sched_pi_setprio,not_checked,-22,rejected,-13,True,R1 type=scalar expected=fp
+4162,trace_event_raw_event_sched_migrate_task,not_checked,-22,rejected,-13,True,R1 type=scalar expected=fp
+4164,trace_event_raw_event_sched_kthread_work_queue_work,not_checked,-22,not_checked,-22,True,arg#2 fixed memory cannot erase typed write authority
+4166,trace_event_raw_event_sched_kthread_work_execute_start,not_checked,-22,not_checked,-22,True,arg#1 fixed memory cannot erase typed write authority
+4168,trace_event_raw_event_sched_kthread_work_execute_end,not_checked,-22,not_checked,-22,True,arg#1 fixed memory cannot erase typed write authority
+4170,trace_event_raw_event_sched_kthread_stop_ret,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+4172,trace_event_raw_event_sched_kthread_stop,not_checked,-22,rejected,-13,True,R1 type=scalar expected=fp
+4174,trace_event_raw_event_ipi_send_cpumask,not_checked,-22,not_checked,-22,True,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+4176,trace_event_raw_event_ipi_send_cpu,not_checked,-22,not_checked,-22,True,arg#3 reference type('UNKNOWN ') size cannot be determined: -22
+3,trace_event_raw_event_initcall_start,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+5,trace_event_raw_event_initcall_level,not_checked,-22,rejected,-13,True,"invalid access to memory, mem_size=0 off=0 size=1"
+7,trace_event_raw_event_initcall_finish,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+136,trace_event_raw_event_emulate_vsyscall,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+831,trace_event_raw_event_x86_irq_vector,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+833,trace_event_raw_event_vector_teardown,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+835,trace_event_raw_event_vector_setup,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+837,trace_event_raw_event_vector_reserve,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+839,trace_event_raw_event_vector_mod,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+841,trace_event_raw_event_vector_free_moved,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+843,trace_event_raw_event_vector_config,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+845,trace_event_raw_event_vector_alloc_managed,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+847,trace_event_raw_event_vector_alloc,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+849,trace_event_raw_event_vector_activate,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+973,trace_event_raw_event_nmi_handler,not_checked,-22,not_checked,-22,True,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+1330,trace_event_raw_event_x86_fpu,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+2347,trace_event_raw_event_tlb_flush,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+2421,trace_event_raw_event_exceptions,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+2698,trace_event_raw_event_task_rename,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+2700,trace_event_raw_event_task_prctl_unknown,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+2702,trace_event_raw_event_task_newtask,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+2824,trace_event_raw_event_cpuhp_multi_enter,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+2826,trace_event_raw_event_cpuhp_exit,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+2828,trace_event_raw_event_cpuhp_enter,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+2961,trace_event_raw_event_tasklet,not_checked,-22,not_checked,-22,True,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+2963,trace_event_raw_event_softirq,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+2965,trace_event_raw_event_irq_handler_exit,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+2967,trace_event_raw_event_irq_handler_entry,not_checked,-22,rejected,-13,True,R1 type=scalar expected=fp
+3154,trace_event_raw_event_signal_generate,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+3156,trace_event_raw_event_signal_deliver,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+3364,trace_event_raw_event_workqueue_queue_work,not_checked,-22,rejected,-13,True,R1 type=scalar expected=fp
+3366,trace_event_raw_event_workqueue_execute_start,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+3368,trace_event_raw_event_workqueue_execute_end,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+3370,trace_event_raw_event_workqueue_activate_work,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+3490,rescuer_thread,not_checked,-22,rejected,-13,True,R6 is ptr_list_head invalid negative access: off=-152
+3942,trace_event_raw_event_notifier_info,not_checked,-22,not_checked,-22,True,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+4950,trace_event_raw_event_contention_end,not_checked,-22,not_checked,-22,True,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+4952,trace_event_raw_event_contention_begin,not_checked,-22,not_checked,-22,True,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+5619,trace_event_raw_event_irq_matrix_global_update,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+5621,trace_event_raw_event_irq_matrix_global,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+5623,trace_event_raw_event_irq_matrix_cpu,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+5679,trace_event_raw_event_rcu_utilization,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+5681,trace_event_raw_event_rcu_stall_warning,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+5970,trace_event_raw_event_dma_unmap_sg,not_checked,-22,rejected,-13,True,R1 type=scalar expected=fp
+5972,trace_event_raw_event_dma_unmap,not_checked,-22,rejected,-13,True,R1 type=scalar expected=fp
+5974,trace_event_raw_event_dma_sync_single,not_checked,-22,rejected,-13,True,R1 type=scalar expected=fp
+5976,trace_event_raw_event_dma_sync_sg,not_checked,-22,rejected,-13,True,R1 type=scalar expected=fp
+5978,trace_event_raw_event_dma_map_sg_err,not_checked,-22,rejected,-13,True,R1 type=scalar expected=fp
+5980,trace_event_raw_event_dma_map_sg,not_checked,-22,rejected,-13,True,R1 type=scalar expected=fp
+5982,trace_event_raw_event_dma_map,not_checked,-22,rejected,-13,True,R1 type=scalar expected=fp
+5984,trace_event_raw_event_dma_free_sgt,not_checked,-22,rejected,-13,True,R1 type=scalar expected=fp
+5986,trace_event_raw_event_dma_free_class,not_checked,-22,not_checked,-22,True,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+5988,trace_event_raw_event_dma_alloc_sgt,not_checked,-22,rejected,-13,True,R1 type=scalar expected=fp
+5990,trace_event_raw_event_dma_alloc_class,not_checked,-22,not_checked,-22,True,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+6114,trace_event_raw_event_swiotlb_bounced,not_checked,-22,rejected,-13,True,R1 type=scalar expected=fp
+6161,trace_event_raw_event_sys_exit,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+6163,trace_event_raw_event_sys_enter,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+6246,trace_event_raw_event_timer_start,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+6248,trace_event_raw_event_timer_expire_entry,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+6250,trace_event_raw_event_timer_class,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+6252,trace_event_raw_event_timer_base_idle,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+6254,trace_event_raw_event_itimer_state,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+6256,trace_event_raw_event_itimer_expire,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+6258,trace_event_raw_event_hrtimer_start,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+6260,trace_event_raw_event_hrtimer_setup,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+6262,trace_event_raw_event_hrtimer_rearm,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+6264,trace_event_raw_event_hrtimer_expire_entry,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+6266,trace_event_raw_event_hrtimer_class,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+6535,trace_event_raw_event_alarm_class,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+6716,trace_event_raw_event_csd_queue_cpu,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+6718,trace_event_raw_event_csd_function,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+7955,trace_event_raw_event_bpf_trace_printk,not_checked,-22,rejected,-13,True,"invalid access to memory, mem_size=0 off=0 size=1"
+8066,trace_event_raw_event_error_report_template,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+8082,trace_event_raw_event_wakeup_source,not_checked,-22,rejected,-13,True,"invalid access to memory, mem_size=0 off=0 size=1"
+8084,trace_event_raw_event_suspend_resume,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+8086,trace_event_raw_event_pstate_sample,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+8088,trace_event_raw_event_pm_qos_update,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+8090,trace_event_raw_event_guest_halt_poll_ns,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+8092,trace_event_raw_event_dev_pm_qos_request,not_checked,-22,rejected,-13,True,"invalid access to memory, mem_size=0 off=0 size=1"
+8094,trace_event_raw_event_cpu_latency_qos_request,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+8096,trace_event_raw_event_cpu_idle_miss,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+8098,trace_event_raw_event_cpu_frequency_limits,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+8100,trace_event_raw_event_cpu,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+8155,dyn_event_seq_show,not_checked,-22,admitted,0,True,
+8275,trace_event_raw_event_xdp_redirect_template,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+8277,trace_event_raw_event_xdp_exception,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+8279,trace_event_raw_event_xdp_devmap_xmit,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+8281,trace_event_raw_event_xdp_cpumap_kthread,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+8283,trace_event_raw_event_xdp_cpumap_enqueue,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+8285,trace_event_raw_event_xdp_bulk_tx,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+8287,trace_event_raw_event_mem_disconnect,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+8289,trace_event_raw_event_mem_connect,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+8291,trace_event_raw_event_bpf_xdp_link_attach_failed,not_checked,-22,rejected,-13,True,"invalid access to memory, mem_size=0 off=0 size=1"
+10525,__perf_install_in_context,not_checked,-22,rejected,-22,True,R1 must be referenced or trusted
+10847,trace_event_raw_event_mm_filemap_op_page_cache_range,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+10849,trace_event_raw_event_mm_filemap_op_page_cache,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+10851,trace_event_raw_event_mm_filemap_fault,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+10853,trace_event_raw_event_filemap_set_wb_err,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+10855,trace_event_raw_event_file_check_and_advance_wb_err,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+10999,trace_event_raw_event_wake_reaper,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11001,trace_event_raw_event_start_task_reaping,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11003,trace_event_raw_event_skip_task_reaping,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11005,trace_event_raw_event_reclaim_retry_zone,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11007,trace_event_raw_event_oom_score_adj_update,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11009,trace_event_raw_event_mark_victim,not_checked,-22,rejected,-13,True,R1 type=scalar expected=fp
+11011,trace_event_raw_event_finish_task_reaping,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11140,trace_event_raw_event_page_cache_ra_unbounded,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11142,trace_event_raw_event_page_cache_ra_order,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11144,trace_event_raw_event_page_cache_ra_op,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11174,trace_event_raw_event_mm_lru_insertion,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11176,trace_event_raw_event_mm_lru_activate,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11254,trace_event_raw_event_mm_vmscan_write_folio,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11256,trace_event_raw_event_mm_vmscan_wakeup_kswapd,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11258,trace_event_raw_event_mm_vmscan_throttled,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11260,trace_event_raw_event_mm_vmscan_reclaim_pages,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11262,trace_event_raw_event_mm_vmscan_node_reclaim_begin,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11264,trace_event_raw_event_mm_vmscan_lru_shrink_inactive,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11266,trace_event_raw_event_mm_vmscan_lru_shrink_active,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11268,trace_event_raw_event_mm_vmscan_lru_isolate,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11270,trace_event_raw_event_mm_vmscan_kswapd_wake,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11272,trace_event_raw_event_mm_vmscan_kswapd_sleep,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11274,trace_event_raw_event_mm_vmscan_kswapd_reclaim_fail,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11276,trace_event_raw_event_mm_vmscan_kswapd_clear_hopeless,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11278,trace_event_raw_event_mm_vmscan_direct_reclaim_end_template,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11280,trace_event_raw_event_mm_vmscan_direct_reclaim_begin_template,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11282,trace_event_raw_event_mm_shrink_slab_start,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11284,trace_event_raw_event_mm_shrink_slab_end,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11669,trace_event_raw_event_percpu_free_percpu,not_checked,-22,not_checked,-22,True,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+11671,trace_event_raw_event_percpu_destroy_chunk,not_checked,-22,not_checked,-22,True,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+11673,trace_event_raw_event_percpu_create_chunk,not_checked,-22,not_checked,-22,True,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+11675,trace_event_raw_event_percpu_alloc_percpu_fail,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11677,trace_event_raw_event_percpu_alloc_percpu,not_checked,-22,not_checked,-22,True,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+11754,trace_event_raw_event_mm_setup_per_zone_wmarks,not_checked,-22,rejected,-13,True,R1 type=scalar expected=fp
+11756,trace_event_raw_event_mm_setup_per_zone_lowmem_reserve,not_checked,-22,rejected,-13,True,R1 type=scalar expected=fp
+11758,trace_event_raw_event_mm_page_pcpu_drain,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11760,trace_event_raw_event_mm_page_free_batched,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11762,trace_event_raw_event_mm_page_free,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11766,trace_event_raw_event_mm_page_alloc,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11768,trace_event_raw_event_mm_page,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11770,trace_event_raw_event_mm_calculate_totalreserve_pages,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+11772,trace_event_raw_event_kmem_cache_free,not_checked,-22,not_checked,-22,True,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+11774,trace_event_raw_event_kmem_cache_alloc,not_checked,-22,not_checked,-22,True,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+11776,trace_event_raw_event_kmalloc,not_checked,-22,not_checked,-22,True,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+11778,trace_event_raw_event_kfree,not_checked,-22,not_checked,-22,True,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+11928,trace_event_raw_event_mmap_lock_acquire_returned,not_checked,-22,not_checked,-22,True,arg#1 fixed memory cannot erase typed write authority
+11930,trace_event_raw_event_mmap_lock,not_checked,-22,not_checked,-22,True,arg#1 fixed memory cannot erase typed write authority
+12075,trace_event_raw_event_vm_unmapped_area,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+12077,trace_event_raw_event_exit_mmap,not_checked,-22,not_checked,-22,True,arg#1 fixed memory cannot erase typed write authority
+12208,trace_event_raw_event_mm_migrate_pages_start,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+12210,trace_event_raw_event_mm_migrate_pages,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+12212,trace_event_raw_event_migration_pte,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+12275,trace_event_raw_event_purge_vmap_area_lazy,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+12277,trace_event_raw_event_free_vmap_area_noflush,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+12279,trace_event_raw_event_alloc_vmap_area,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+13434,trace_event_raw_event_fill_mg_cmtime,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+13436,trace_event_raw_event_ctime_ns_xchg,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+13438,trace_event_raw_event_ctime,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+13999,trace_event_raw_event_writeback_write_inode_template,not_checked,-22,not_checked,-22,True,arg#1 fixed memory cannot erase typed write authority
+14001,trace_event_raw_event_writeback_work_class,not_checked,-22,not_checked,-22,True,arg#1 fixed memory cannot erase typed write authority
+14003,trace_event_raw_event_writeback_single_inode_template,not_checked,-22,not_checked,-22,True,arg#1 fixed memory cannot erase typed write authority
+14005,trace_event_raw_event_writeback_sb_inodes_requeue,not_checked,-22,not_checked,-22,True,arg#1 fixed memory cannot erase typed write authority
+14007,trace_event_raw_event_writeback_queue_io,not_checked,-22,not_checked,-22,True,arg#1 fixed memory cannot erase typed write authority
+14009,trace_event_raw_event_writeback_pages_written,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+14011,trace_event_raw_event_writeback_inode_template,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+14013,trace_event_raw_event_writeback_folio_template,not_checked,-22,not_checked,-22,True,arg#2 fixed memory cannot erase typed write authority
+14015,trace_event_raw_event_writeback_dirty_inode_template,not_checked,-22,not_checked,-22,True,arg#1 fixed memory cannot erase typed write authority
+14017,trace_event_raw_event_writeback_class,not_checked,-22,not_checked,-22,True,arg#1 fixed memory cannot erase typed write authority
+14019,trace_event_raw_event_writeback_bdi_register,not_checked,-22,not_checked,-22,True,arg#1 fixed memory cannot erase typed write authority
+14021,trace_event_raw_event_wbc_class,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+14023,trace_event_raw_event_global_dirty_state,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+14025,trace_event_raw_event_bdi_dirty_ratelimit,not_checked,-22,not_checked,-22,True,arg#1 fixed memory cannot erase typed write authority
+14027,trace_event_raw_event_balance_dirty_pages,not_checked,-22,rejected,-22,True,"arg#0 pointer type STRUCT trace_event_buffer must point to scalar, or struct with scalar"
+14279,nsfs_put_data,not_checked,-22,admitted,0,True,
+14280,nsfs_init_inode,not_checked,-22,rejected,-13,True,pointer store: field authority missing for func#2 type=61031 off=304 size=8
