@@ -37,3 +37,16 @@ identity, `ldd` readback and the successful registration boot are compressed
 under `results/p-native-objects-20261013/`; configuration matches the prior
 image. This is a dependency-retention recurrence, not a compiler or verifier
 failure or a per-entry differential.
+
+The October17 [task-entry run/CSVs](../../experiments/rt-live/task-views-analysis.md)
+repeats the retired-encoder trap: system v1.25 rejects the configured BTF
+features, while the rebuilt pinned v1.31/static-storage encoder works. Fresh
+encoding still cannot recreate an optimized `__mmput` prototype retained by
+the actual registration image. Preserve that image's existing function/type
+contracts and append only the new substrate interfaces from real compiler
+metadata; check actual ELF storage coordinates separately. This run adds16
+types without renumbering the prior78,216, then relocates existing per-CPU
+fields against exact symbols/extents and passes the unchanged strict finalizer.
+The five final KVM boots validate the scoped task-entry path, not arbitrary
+old objects against the relinked image or live-state migration. Exact native
+IR/machine/BTF and the encoder are retained in the run's checked replay ZIP.

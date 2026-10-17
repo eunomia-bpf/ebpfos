@@ -1,0 +1,6 @@
+arm,errors,groups,exports,versions,observed
+original-cost,0,2,0,0,0
+native-cost,0,2,3,2,0
+compiled-cost,0,2,3,2,0
+native-observed,0,2,3,2,1
+compiled-observed,0,2,3,2,1

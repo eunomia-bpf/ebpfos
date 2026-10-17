@@ -366,3 +366,21 @@ closed linkonce-ODR helpers, preserving pointer parameters, source contracts,
 selected exports and the helper instructions. Actual JIT dumps show140 static
 register clears removed; per-call nanoseconds remain unmeasured. The common
 native-entry switch and rollback journal are unchanged.
+
+Per-process task entries are implemented by `task_views.bpf.c` and
+`task_views_client.h` on a kernel with the task-view substrate. Publication
+accepts ordinary verified program/global/native BTF identities and resolves
+syscall slots once. Selection applies to the current task at its native bpf
+control entry; fork inherits, exec preserves, and file/task leases retain the
+code. Requests to one manager must be serialized; independent tasks can use
+independent managers. Component calls enter resolved JIT code directly. The
+syscall boundary uses a task-table load/indirect call, whose cost is included
+in the [KVM demonstration and limits](task-views-analysis.md).
+
+`task_views_run.py --help` builds the scoped scheduler-query/mmap demonstration
+from a canonical emitted-function manifest, both actual kernel images, the
+SDK/libbpf/field-authority inputs and explicit work/output/CSV directories. It
+runs five serial KVM guests, automatically checks routing/differentials/graph
+release and exports sampled costs. It does not supply arbitrary interior
+caller cloning, shared-state semantic proofs or live migration. Whole-image
+on-demand linking remains independent of this three-export demonstration.

@@ -1,0 +1,15 @@
+stage,arm,errors,groups,exports,versions,observed
+kvm,compiled-cost,0,2,3,2,0
+kvm,compiled-observed,0,2,3,2,1
+kvm,native-cost,0,2,3,2,0
+kvm,native-observed,0,2,3,2,1
+kvm-final,compiled-cost,0,2,3,2,0
+kvm-final,compiled-observed,0,2,3,2,1
+kvm-final,native-cost,0,2,3,2,0
+kvm-final,native-observed,0,2,3,2,1
+kvm-final,original-cost,0,2,0,0,0
+guard/kvm,compiled-cost,0,2,3,2,0
+guard/kvm,compiled-observed,0,2,3,2,1
+guard/kvm,native-cost,0,2,3,2,0
+guard/kvm,native-observed,0,2,3,2,1
+guard/kvm,original-cost,0,2,0,0,0

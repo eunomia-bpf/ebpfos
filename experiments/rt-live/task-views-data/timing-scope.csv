@@ -1,0 +1,6 @@
+arm,batches,calls,probes_attached
+original-cost,1536,24576,False
+native-cost,1536,24576,False
+compiled-cost,1536,24576,False
+native-observed,0,0,True
+compiled-observed,0,0,True

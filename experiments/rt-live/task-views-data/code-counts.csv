@@ -1,0 +1,17 @@
+form,function,instructions,instruction_bytes
+jit-v0,__x64_sys_sched_get_priority_max,49,166
+jit-v0,__x64_sys_sched_get_priority_min,49,166
+jit-v0,__x64_sys_mmap,90,374
+jit-v1,__x64_sys_sched_get_priority_max,37,124
+jit-v1,__x64_sys_sched_get_priority_min,37,124
+jit-v1,__x64_sys_mmap,84,348
+original,do_syscall_64,152,613
+original,x64_sys_call,2345,11182
+original,__x64_sys_sched_get_priority_max,16,53
+original,__x64_sys_sched_get_priority_min,16,53
+original,__x64_sys_mmap,14,59
+view-image,do_syscall_64,152,616
+view-image,x64_sys_call,2345,11182
+view-image,__x64_sys_sched_get_priority_max,16,53
+view-image,__x64_sys_sched_get_priority_min,16,53
+view-image,__x64_sys_mmap,14,59

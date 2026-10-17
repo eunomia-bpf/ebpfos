@@ -1,0 +1,16 @@
+arm,version,function,batches,calls,median_ns,p99_ns,original_median_ns,median_delta_ns,scope
+compiled-cost,0,__x64_sys_mmap,128,2048,53.75,57.5,53.75,0.0,16-call real syscall batches; libc/check/loop/entry costs included; no body probe; serial guest boots; shared host
+compiled-cost,0,__x64_sys_sched_get_priority_max,128,2048,51.875,63.75,51.875,0.0,16-call real syscall batches; libc/check/loop/entry costs included; no body probe; serial guest boots; shared host
+compiled-cost,0,__x64_sys_sched_get_priority_min,128,2048,51.875,53.75,51.875,0.0,16-call real syscall batches; libc/check/loop/entry costs included; no body probe; serial guest boots; shared host
+compiled-cost,1,__x64_sys_mmap,192,3072,54.375,57.5,53.75,0.625,16-call real syscall batches; libc/check/loop/entry costs included; no body probe; serial guest boots; shared host
+compiled-cost,1,__x64_sys_sched_get_priority_max,192,3072,52.5,68.75,51.875,0.625,16-call real syscall batches; libc/check/loop/entry costs included; no body probe; serial guest boots; shared host
+compiled-cost,1,__x64_sys_sched_get_priority_min,192,3072,51.875,53.75,51.875,0.0,16-call real syscall batches; libc/check/loop/entry costs included; no body probe; serial guest boots; shared host
+compiled-cost,native,__x64_sys_mmap,192,3072,52.5,58.125,53.75,-1.25,16-call real syscall batches; libc/check/loop/entry costs included; no body probe; serial guest boots; shared host
+compiled-cost,native,__x64_sys_sched_get_priority_max,192,3072,51.875,231.875,51.875,0.0,16-call real syscall batches; libc/check/loop/entry costs included; no body probe; serial guest boots; shared host
+compiled-cost,native,__x64_sys_sched_get_priority_min,192,3072,51.25,65.0,51.875,-0.625,16-call real syscall batches; libc/check/loop/entry costs included; no body probe; serial guest boots; shared host
+native-cost,native,__x64_sys_mmap,512,8192,52.5,65.625,53.75,-1.25,16-call real syscall batches; libc/check/loop/entry costs included; no body probe; serial guest boots; shared host
+native-cost,native,__x64_sys_sched_get_priority_max,512,8192,51.25,69.4375,51.875,-0.625,16-call real syscall batches; libc/check/loop/entry costs included; no body probe; serial guest boots; shared host
+native-cost,native,__x64_sys_sched_get_priority_min,512,8192,51.25,64.375,51.875,-0.625,16-call real syscall batches; libc/check/loop/entry costs included; no body probe; serial guest boots; shared host
+original-cost,native,__x64_sys_mmap,512,8192,53.75,56.3125,53.75,0.0,16-call real syscall batches; libc/check/loop/entry costs included; no body probe; serial guest boots; shared host
+original-cost,native,__x64_sys_sched_get_priority_max,512,8192,51.875,63.75,51.875,0.0,16-call real syscall batches; libc/check/loop/entry costs included; no body probe; serial guest boots; shared host
+original-cost,native,__x64_sys_sched_get_priority_min,512,8192,51.875,54.375,51.875,0.0,16-call real syscall batches; libc/check/loop/entry costs included; no body probe; serial guest boots; shared host
