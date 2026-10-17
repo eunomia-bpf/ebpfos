@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+7367,apply_trace_boot_options,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+7368,tracing_reset_all_online_cpus_unlocked,0,not_compiled,,native-boundary,,V
+7369,tracing_reset_all_online_cpus,0,not_compiled,,"native-boundary: native inline get_current in tracing_reset_all_online_cpus: refused frame: non-scalar, com",,V
+7370,is_tracing_stopped,1,admitted,0,,,
+7371,tracing_start,1,admitted,0,,,
+7372,tracing_stop,1,admitted,0,,,
+7373,trace_buffer_lock_reserve,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,36,U
+7374,trace_buffered_event_enable,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+7375,trace_buffered_event_disable,0,not_compiled,,"native-boundary: native inline variable__ffs in trace_buffered_event_disable: refused frame: non-scalar, co",,V
+7376,disable_trace_buffered_event,1,admitted,0,,,
+7377,enable_trace_buffered_event,1,admitted,0,,,
+7378,trace_buffer_unlock_commit_nostack,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,33,V
+7379,trace_function,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,V
+7380,__trace_stack,1,rejected,-22,ownership: # must be referenced or trusted,26,U
+7381,trace_last_func_repeats,0,not_compiled,,"native-boundary: native inline get_current in trace_last_func_repeats: refused frame: non-scalar, computati",,V
+7382,trace_iter_expand_format,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,21,V
+7383,ignore_event,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+7384,trace_event_format,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,77,V
+7385,trace_find_next_entry,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,41,V
+7386,trace_total_entries_cpu,0,not_compiled,,native-boundary,,V
+7387,trace_total_entries,0,not_compiled,,native-boundary,,V
+7388,trace_latency_header,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+7389,tracing_open_file_tr,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,40,V
+7390,tracing_release_file_tr,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,V
+7391,tracing_single_release_file_tr,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,V
+7392,trace_keep_overwrite,1,admitted,0,,,
+7393,tracer_init,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+7394,trace_adjust_address,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+7395,tracing_update_buffers,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+7396,tracing_nsecs_write,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+7397,trace_user_fault_init,0,not_compiled,,"native-boundary: native inline get_current in trace_user_fault_init: refused frame: non-scalar, computation",,V
+7398,trace_user_fault_get,1,admitted,0,,,
+7399,trace_user_fault_put,1,admitted,0,,,
+7400,tracing_event_time_stamp,0,not_compiled,,"native-boundary: native inline __preempt_count_add in tracing_event_time_stamp: refused frame: non-scalar, ",,V
+7401,err_pos,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",15,V
+7402,tracing_log_err,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+7403,trace_create_cpu_file,0,not_compiled,,native-boundary,,V
+7404,trace_array_find_get,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",22,V
+7405,tracing_init_dentry,1,rejected,-13,other: pointer store: immediate is not a nullable null pointer,14,V
+7406,trace_init_global_iter,1,rejected,-22,ownership: # must be referenced or trusted,9,U
+7407,trace_parse_run_command,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+7408,trace_get_global_array,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),4,V
+7409,early_trace_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+7410,tracer_alloc_buffers,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+7411,trace_die_panic_handler,1,admitted,0,,,
+7412,trace_init,0,not_compiled,,native-boundary,,V
+7413,enable_instances,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+7414,backup_instance_area,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+7415,trace_min_max_read,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+7416,trace_min_max_write,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+7417,unregister_trace_event,1,admitted,0,,,
+7418,__unregister_trace_event,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,10,V
+7419,trace_raw_output_prep,0,not_compiled,,native-boundary,,V
+7420,trace_print_symbols_seq,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+7421,trace_print_hex_seq,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+7422,trace_print_hex_dump_seq,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+7423,trace_print_flags_seq,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+7424,trace_print_bitmask_seq,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+7425,trace_print_array_seq,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+7426,trace_output_call,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+7427,trace_event_printf,1,rejected,-13,other: # cannot write into rdonly_mem,55,V
+7428,register_trace_event,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+7429,trace_nop_print,0,not_compiled,,native-boundary,,V
+7430,trace_print_bputs_msg_only,1,rejected,-13,memory_bounds: access beyond BTF type bounds,10,V
