@@ -66,6 +66,7 @@ perf_event_pid,8,P
 perf_event_tid,8,P
 rb_event_length,8,P
 rcu_barrier,8,P
+rw_verify_area,8,P
 tnum_strn,8,P
 __apply_to_page_range,7,P
 __nbcon_atomic_flush_pending,7,P
@@ -112,7 +113,6 @@ print_verifier_state,6,P
 put_mnt_ns,6,P
 register_syscore,6,P
 ring_buffer_record_on,6,P
-rw_verify_area,6,P
 simple_strtoull,6,P
 stack_slot_obj_get_spi,6,P
 sx_hashfn,6,P
@@ -186,6 +186,7 @@ __e820__range_add,4,P
 __file_ref_put,4,P
 __htab_map_lookup_and_delete_elem,4,P
 __intel_pmu_enable_all,4,P
+__iterate_supers,4,P
 __pcpu_freelist_pop,4,P
 __range_it_augment_rotate,4,P
 __text_poke,4,P
@@ -293,7 +294,6 @@ __early_ioremap,3,P
 __fd_array_map_delete_elem,3,P
 __ftrace_hash_move,3,P
 __graph_entry,3,P
-__iterate_supers,3,P
 __kernel_physical_mapping_init,3,P
 __nbcon_atomic_flush_pending_con,3,P
 __pcpu_freelist_push,3,P
@@ -480,6 +480,7 @@ trace_pid_start,3,P
 trace_user_fault_destroy,3,P
 unpin_uptr_kaddr,3,P
 unregister_ftrace_function_probe_func,3,P
+vfs_fsync_range,3,P
 vma_interval_tree_augment_rotate,3,P
 vt8237_force_enable_hpet,3,P
 walk_system_ram_range,3,P
@@ -889,6 +890,7 @@ intel_collect_cpu_info,2,P
 intel_pmu_lbr_disable_all,2,P
 intel_set_tfa,2,P
 invalid_mkclean_vma,2,P
+ipipe_prep,2,P
 irq_domain_fix_revmap,2,P
 irq_domain_free_irqs,2,P
 irq_matrix_remove_managed,2,P
@@ -948,6 +950,7 @@ notifier_call_chain_robust,2,P
 notify_die,2,P
 oops_begin,2,P
 oops_end,2,P
+opipe_prep,2,P
 out_of_line_wait_on_bit,2,P
 page_cache_async_ra,2,P
 page_cache_sync_ra,2,P
@@ -982,6 +985,7 @@ pick_next_pushable_dl_task,2,P
 pick_next_pushable_task,2,P
 pid_open,2,P
 pid_write,2,P
+pipe_double_lock,2,P
 place_entity,2,P
 poll_select_finish,2,P
 populate_extra_pmd,2,P
@@ -1343,6 +1347,7 @@ __setparam_dl,1,P
 __setup_pebs_counter_group,1,P
 __sha256_final,1,P
 __simple_rmdir,1,P
+__splice_from_pipe,1,P
 __start_renaming,1,P
 __sys_setfsgid,1,P
 __sys_setfsuid,1,P
@@ -1797,6 +1802,7 @@ devm_resource_release,1,P
 devm_unregister_reboot_notifier,1,P
 devm_unregister_sys_off_handler,1,P
 devm_workqueue_release,1,P
+direct_file_splice_eof,1,P
 direct_write_fallback,1,P
 disable_8259A_irq,1,P
 disable_TSC,1,P
@@ -1824,6 +1830,7 @@ do_bpf_send_signal,1,P
 do_check,1,P
 do_check_common,1,P
 do_emergency_remount,1,P
+do_fsync,1,P
 do_ftruncate,1,P
 do_futex,1,P
 do_initcalls,1,P
@@ -1841,7 +1848,9 @@ do_statx,1,P
 do_statx_fd,1,P
 do_sync_core,1,P
 do_sync_mmap_readahead,1,P
+do_sync_work,1,P
 do_syslog,1,P
+do_tee,1,P
 do_thaw_all,1,P
 do_user_addr_fault,1,P
 dontunmap_complete,1,P
@@ -2243,6 +2252,7 @@ ksys_pwrite64,1,P
 ksys_read,1,P
 ksys_readahead,1,P
 ksys_setsid,1,P
+ksys_sync,1,P
 ksys_truncate,1,P
 ksys_write,1,P
 ksysfs_init,1,P
@@ -2746,6 +2756,8 @@ sw_perf_event_destroy,1,P
 swevent_hlist_get,1,P
 swiotlb_adjust_nareas,1,P
 swiotlb_tbl_map_single,1,P
+sync_fs_one_sb,1,P
+sync_inodes_one_sb,1,P
 sync_timer_callback,1,P
 synchronous_wake_function,1,P
 sys_info_parse_param,1,P
@@ -2881,7 +2893,6 @@ verify_patch,1,P
 version_sysfs_builtin,1,P
 vfs_clone_file_range,1,P
 vfs_fchown,1,P
-vfs_fsync_range,1,P
 vfs_link,1,P
 vfs_move_mount,1,P
 vfs_parse_monolithic_sep,1,P
@@ -2917,6 +2928,7 @@ wake_oom_reaper,1,P
 wake_page_function,1,P
 wake_up_all_idle_cpus,1,P
 wake_up_if_idle,1,P
+wakeup_flusher_threads,1,P
 walk_page_range_vma_unsafe,1,P
 wb_update_bandwidth_workfn,1,P
 wb_workfn,1,P
