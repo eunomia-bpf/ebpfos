@@ -351,8 +351,16 @@ def scheduler_status_line(counts):
     source=scheduler_source()
     if source==SCHEDULER:return None
     context=rows(source/'source-context.csv')[0]
+    delta=''
+    kinds=source.parent/'admission-gains-by-kind.csv'
+    if kinds.is_file():
+        by_kind={r['kind']:r for r in rows(kinds)}
+        logic=by_kind.get('scheduler logic and initialization');wrappers=by_kind.get('trace-forwarding wrappers')
+        if logic and wrappers:
+            delta=(f" Own gain/loss:{logic['admitted_gains']}/{logic['admitted_losses']} logic,"
+                   f"{wrappers['admitted_gains']}/{wrappers['admitted_losses']} trace wrappers (compiler/image changed).")
     return(f"Target **kernel/sched**: strict827-function cut **{context['compiled']} compiled /{context['own_body_admitted']} own /{context['closure_complete']} closure-complete**,declared native boundary satisfied. "
-           f"[Actual counts/kinds/delta](scheduler-bulk-bindings/analysis.md). **{counts['compiled_unlinked']} compiled/unlinked:{counts['named_refusals_unlinked']} rejected /{counts['unchecked_unlinked']} not checked /{counts['admitted_unlinked']} admitted.** "
+           f"[Actual counts/kinds/delta](scheduler-bulk-bindings/analysis.md).{delta} **{counts['compiled_unlinked']} compiled/unlinked:{counts['named_refusals_unlinked']} rejected /{counts['unchecked_unlinked']} not checked /{counts['admitted_unlinked']} admitted.** "
            "[Current source/entry causes](scheduler-bulk-bindings/gap/analysis.md).")
 
 def latest_runtime_refusals(paths=None):

@@ -5,6 +5,22 @@ from report import owner, cause, failure_clusters
 import run
 
 class UnreachableDiagnostics(unittest.TestCase):
+    def test_real_rcu_requirement_keeps_its_call_pc_and_distinct_context(self):
+        for name in ['find_task_by_vpid','another_native']:
+            diagnostic=f'kernel func {name} requires RCU critical section protection'
+            text='22: (85) call '+name+'#58645\n'+diagnostic+'\nprocessed 21 insns (limit 1000000)\n'
+            self.assertEqual(verifier_failure(text),(diagnostic,22))
+            self.assertEqual(classify(diagnostic),'program_context')
+            row=dict(compiled=True,verification='verifier_failure',verifier_class=classify(diagnostic),verifier_message=diagnostic)
+            self.assertEqual(cause(row),'program_context: native call requires RCU critical section protection')
+            later=text+'23: (79) r0 = *(u64 *)(r1 +0)\nR1 invalid mem access \'scalar\'\n'
+            self.assertEqual(verifier_failure(later),("R1 invalid mem access 'scalar'",23))
+
+    def test_scalar_minus_pointer_is_an_explicit_operation_refusal(self):
+        diagnostic='R2 tried to subtract pointer from scalar'
+        self.assertEqual(verifier_failure('8: (1f) r2 -= r1\n'+diagnostic+'\nprocessed 8 insns (limit 1000000)\n'),(diagnostic,8))
+        self.assertEqual(classify(diagnostic),'pointer_provenance')
+
     def test_both_measured_layouts_keep_the_structural_diagnostic(self):
         for functions in ['func#0 @0\nfunc#1 @4\n','func#0 @0\nfunc#1 @6\nfunc#2 @25\nfunc#3 @27\n']:
             error='last insn is not an exit or jmp'

@@ -47,6 +47,8 @@ def mechanism(cause):
         return 'ABI adapters / source-call type transport','P / SC','retain original caller/callee source prototypes and checked argument transport when joining real compiled units; no placeholders'
     if 'switch_to' in lower or 'context-switch' in lower:
         return 'native context-switch assembly','P / SC','register the smallest original assembly primitive with its actual ABI; keep scheduler logic eBPF'
+    if lower.startswith('program_context:'):
+        return 'execution-context / RCU boundary','P / RT / U','preserve the source critical-section protocol and checked native context; do not relax the native entry requirement'
     if 'indirect' in lower or 'function address' in lower:
         return 'checked indirect dispatch','SC','check actual callback/ops target BTF and native C ABI at the open boundary; preserve source receiver types'
     if lower.startswith('return_abi:'):

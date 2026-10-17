@@ -2,6 +2,7 @@
 """Read the full strict scheduler cut; keep boundary changes noncausal."""
 from pathlib import Path
 from collections import Counter
+from copy import deepcopy
 import argparse,csv,gzip,io,json,sys
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
@@ -22,6 +23,15 @@ def report(raw,out,publish_raw=True):
  roots={r['function']:r for r in result['root_rows']};assert roots.keys()==expected
  allrows=[json.loads(x)for x in gzip.decompress((arm/'per-function.jsonl.gz').read_bytes()).decode().splitlines()]
  assert len({r['id']for r in allrows})==len(allrows)
+ diagnostics={}
+ if any((arm/'kvm').glob('*.tar.gz')):
+  import report as whole_report
+  refreshed=deepcopy(allrows)
+  whole_report.refresh_failure_diagnostics(arm,[r for r in refreshed if r.get('compilation_attempted',True)])
+  diagnostics={r['function']:r for r in refreshed}
+  for row in allrows:
+   fresh=diagnostics[row['function']]
+   assert (fresh['admitted'],fresh['own_body_verdict'])==(row['admitted'],row['own_body_verdict'])
  named=[]
  for load in allrows:
   for verdict in load.get('subprogram_verdicts',[]):
@@ -30,7 +40,10 @@ def report(raw,out,publish_raw=True):
  for n,r in sorted(roots.items()):
   assert bool(r['admitted'])==(r['own_body_verdict']=='admitted')
   if r['admitted']:assert any(v['body']==n and v['verdict']=='admitted'for v in named),n
-  functions.append(dict(function=n,kind=kind(n),compiled=bool(r['compiled']),own_body_admitted=bool(r['admitted']),complete_load_admitted=r.get('rc')==0,closure_complete=bool(r['closure_complete']),own_body_verdict=r['own_body_verdict'],cause=r.get('normalized_cause')or'',own_instruction=r.get('verifier_instruction',''),load_instruction=r.get('load_verifier_instruction',''),failed_subprogram=r.get('failed_subprogram',''),blocking_callees=';'.join(r.get('blocking_callees',[])),real_entry_execution_measured=False,new_link_credit=0))
+  label=r.get('normalized_cause')or'';fresh=diagnostics.get(n,{})
+  if label=='no_diagnostic'and fresh.get('verifier_message'):
+   label=whole_report.cause(fresh)
+  functions.append(dict(function=n,kind=kind(n),compiled=bool(r['compiled']),own_body_admitted=bool(r['admitted']),complete_load_admitted=r.get('rc')==0,closure_complete=bool(r['closure_complete']),own_body_verdict=r['own_body_verdict'],cause=label,own_instruction=r.get('verifier_instruction',''),load_instruction=r.get('load_verifier_instruction',''),failed_subprogram=r.get('failed_subprogram',''),blocking_callees=';'.join(r.get('blocking_callees',[])),real_entry_execution_measured=False,new_link_credit=0))
  assert sum(r['compiled']for r in functions)==result['compiled']and sum(r['own_body_admitted']for r in functions)==result['admitted']and sum(r['closure_complete']for r in functions)==result['closure_complete']
  table_parts(out,'per-function',functions)
  # Use the existing byte-bounded partitioner; retain every dependency and body.

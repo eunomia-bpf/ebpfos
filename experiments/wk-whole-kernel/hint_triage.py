@@ -56,7 +56,7 @@ def decision(message,category=''):
   return N('RT'if category=='attachment'else'P','Missing native entry/binding or object/map setup')
  if category in {'verifier_limit','loop_bound','call_structure','instruction','register_initialization'}:
   return N('SC'if category=='call_structure'else'U','Code shape, control flow, initialization or verifier work limit')
- if category in {'program_context','lock_state'}and re.search(r'lock-ed region|sleepable|non-sleepable|terminal effect|unmatched unlock|lock balance',s):
+ if category in {'program_context','lock_state'}and re.search(r'lock-ed region|sleepable|non-sleepable|terminal effect|unmatched unlock|lock balance|requires rcu critical section protection',s):
   return N('P','Execution-context/locking/lifetime protocol requires compositional boundary work')
  if category=='stack'and not'unbounded'in s:return N('U','Stack representation/initialization requires code shape or ABI repair')
  if 'invalid variable offset'in s or 'invalid negative access'in s or re.search(r'variable \S+ access .*disallowed|negative offset .*disallowed',s):
@@ -64,7 +64,7 @@ def decision(message,category=''):
  if 'cannot access ptr member'in s:return N('U','Partial/interior typed-pointer member access needs a legal representation/operation')
  if 'access beyond struct 'in s:return N('U','A fixed BTF subobject cannot be enlarged by a hint; recover the real containing-object representation')
  if 'immediate is not a nullable null pointer'in s:return N('U','A non-NULL immediate cannot become a valid typed pointer by a hint')
- if re.search(r'bitwise operator|pointer \|= pointer|pointer arithmetic with|same insn cannot be used with different pointers|invalid size of register spill',s):
+ if re.search(r'bitwise operator|pointer \|= pointer|pointer arithmetic with|tried to subtract pointer from scalar|same insn cannot be used with different pointers|invalid size of register spill',s):
   return N('U','Unsupported pointer operation or merged instruction representation')
  if 'must be referenced or trusted'in s:return H('U','trust/lifetime','A proved live trusted/referenced object can discharge this check')
  if 'field authority'in s:return H('U','write authority','Needs proved writer/field ownership; a declaration alone grants no authority')

@@ -1,0 +1,5 @@
+function,previous_cause,cause,saved_stop,instruction,owner,flags_and_PC_unchanged
+sched_init_dl_servers,no_diagnostic,pointer_provenance: # tried to subtract pointer from scalar,R2 tried to subtract pointer from scalar,8,U / V,True
+find_get_task,no_diagnostic,program_context: native call requires RCU critical section protection,kernel func find_task_by_vpid requires RCU critical section protection,19,P / RT / U,True
+__x64_sys_sched_getscheduler,no_diagnostic,program_context: native call requires RCU critical section protection,kernel func find_task_by_vpid requires RCU critical section protection,22,P / RT / U,True
+__x64_sys_sched_rr_get_interval,no_diagnostic,program_context: native call requires RCU critical section protection,kernel func find_task_by_vpid requires RCU critical section protection,23,P / RT / U,True

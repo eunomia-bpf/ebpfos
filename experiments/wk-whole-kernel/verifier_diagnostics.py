@@ -27,6 +27,10 @@ def classify(text):
         return 'attachment'
     if re.search(r'^sleepable global function .* called in non-sleepable prog\b', text):
         return 'program_context'
+    if re.search(r'^kernel func \S+ requires RCU critical section protection\b',text):
+        return 'program_context'
+    if re.search(r'^R\d+ tried to subtract pointer from scalar\b',text):
+        return 'pointer_provenance'
     if re.search(r'^kernel btf_id\s*\d+ is not a function\b', text):
         return 'native_catalog'
     if work:=re.search(r'^processed (\d+) insns \(limit (\d+)\)',text,re.I):
@@ -85,6 +89,8 @@ def verifier_failure(text):
         r"bad relo|undefined symbol|failed to (?:resolve|find BTF)|not supported|do not support|"
         r"^Attaching tracing programs to function '.*' is rejected\.|"
         r"^sleepable global function .* called in non-sleepable prog\b|"
+        r"^kernel func \S+ requires RCU critical section protection\b|"
+        r"^R\d+ tried to subtract pointer from scalar\b|"
         r"^kernel btf_id\s*\d+ is not a function\b|"
         r"return value not void or scalar|\bR\d+ !read_ok\b|invalid|cannot", re.I)
     for line in lines[last_instruction_line + 1:]:

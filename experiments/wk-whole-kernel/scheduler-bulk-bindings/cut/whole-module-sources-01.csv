@@ -222,8 +222,8 @@ __x64_sys_sched_get_priority_min,4165,units/4165.bc.gz,True,True,False,retained,
 __x64_sys_sched_getaffinity,4162,units/4162.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
 __x64_sys_sched_getattr,4156,units/4156.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
 __x64_sys_sched_getparam,4155,units/4155.bc.gz,False,False,False,not_compiled,,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
-__x64_sys_sched_getscheduler,4154,units/4154.bc.gz,True,False,False,retained,022fa5056451611c8dd18c6c34979b904f4e6cf1e0c92895566c018ada74cefe,210414,no_diagnostic
-__x64_sys_sched_rr_get_interval,4166,units/4166.bc.gz,True,False,False,retained,54736fb32544d1c961cbe0815e2b0e7dd2efc15924e04dd4d04c199e436e48a6,313429,no_diagnostic
+__x64_sys_sched_getscheduler,4154,units/4154.bc.gz,True,False,False,retained,022fa5056451611c8dd18c6c34979b904f4e6cf1e0c92895566c018ada74cefe,210414,program_context: native call requires RCU critical section protection
+__x64_sys_sched_rr_get_interval,4166,units/4166.bc.gz,True,False,False,retained,54736fb32544d1c961cbe0815e2b0e7dd2efc15924e04dd4d04c199e436e48a6,313429,program_context: native call requires RCU critical section protection
 __x64_sys_sched_setaffinity,4160,units/4160.bc.gz,True,True,False,retained,86c7fcecf8d7c92584ba018cb3778889d7cdc37f5f6df021eb7c5ad335c1ad1e,11057,admitted
 __x64_sys_sched_setattr,4152,units/4152.bc.gz,True,False,False,retained,e1e5d8aa34e460f78a3fa8437609bb840293af61354680b3e4f12a343f19d1a7,228867,btf_prototype: Caller passes invalid args into func## ('<symbol>')
 __x64_sys_sched_setparam,4151,units/4151.bc.gz,True,True,False,retained,9cbb7d4dc003b65c6a275db7364527a68d66db7ea845131cd15442dcc1d2ae6c,9253,admitted
@@ -384,7 +384,7 @@ entity_eligible,3872,units/3872.bc.gz,True,True,False,retained,01756fcc9c00320a5
 entity_lag,3908,units/3908.bc.gz,True,True,False,retained,02c8bad515ddd72f697916af625c9cebca023169831b826d902bcfe294055bea,13205,admitted
 fair_server_init,3947,units/3947.bc.gz,True,False,False,retained,2a7411c7717c7f474c5dca15e5babef0203c352da945c042b710dd26ff891a11,571967,btf_metadata: pointer store: stored value is not a BTF pointer
 fair_server_pick_task,3948,units/3948.bc.gz,True,True,False,retained,5bd39f6ac7bb56fd3e358db71f12f3998170b1f79e43b2b30212d02c67cf83f7,214226,admitted
-find_get_task,4150,units/4150.bc.gz,True,False,False,retained,96182e3dfada58891361ad8762effbaab1bc3f644ace7be34e1b068ea76dfeff,294644,no_diagnostic
+find_get_task,4150,units/4150.bc.gz,True,False,False,retained,96182e3dfada58891361ad8762effbaab1bc3f644ace7be34e1b068ea76dfeff,294644,program_context: native call requires RCU critical section protection
 find_later_rq,4093,units/4093.bc.gz,True,False,False,retained,0d131409115084141cefa2b527c3bf8c3b38b2aee2d8ae5dc586c7d5f55147d2,331699,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)"
 find_lock_later_rq,4070,units/4070.bc.gz,True,False,False,retained,f407c28a523e6712b4fc95047734f06d9bc34248d01470cf981ee7e79afe9e83,610898,btf_prototype: arg## fixed memory cannot erase typed write authority
 find_lock_lowest_rq,4007,units/4007.bc.gz,True,False,False,retained,11c8060058674c7747ed232c91ea9331a3d02f39c3303f709ccd13d061407de3,609982,btf_prototype: arg## fixed memory cannot erase typed write authority
@@ -596,7 +596,7 @@ sched_getaffinity,4161,units/4161.bc.gz,True,False,False,retained,c626bc028eaafa
 sched_idle_set_state,3991,units/3991.bc.gz,True,False,False,retained,83a2de5a6b8fae909342a2eb943afd4bbbe700f4690b091208003c5c9df78caa,219408,btf_prototype: arg## fixed memory cannot erase typed write authority
 sched_init,3864,units/3864.bc.gz,True,False,False,retained,28dbfd65cb1b5a5ebc1cae9d7e6a6437ebc9a7755104af7af86dd375ad579182,1036996,memory_bounds: access beyond the end of member inv_weight (mend:#) in struct load_weight with off # size
 sched_init_debug,4258,units/4258.bc.gz,True,False,False,retained,873632fcb7e6368bebbad21c03a434632aeeb56062a419717b2cab86a1de725a,274886,other: pointer store: immediate is not a nullable null pointer
-sched_init_dl_servers,4119,units/4119.bc.gz,True,False,False,retained,2a441cddd8fe7c6a0451648f1d6be379b27321878950dacfc9e2163108a1af47,610169,no_diagnostic
+sched_init_dl_servers,4119,units/4119.bc.gz,True,False,False,retained,2a441cddd8fe7c6a0451648f1d6be379b27321878950dacfc9e2163108a1af47,610169,pointer_provenance: # tried to subtract pointer from scalar
 sched_init_domains,4339,units/4339.bc.gz,True,False,False,retained,90a108db5ea681ca224c5db88a26f7b0743a1b47e44c86171ba1a8dee6afcd9a,89935,ownership: # must be referenced or trusted
 sched_init_granularity,3870,units/3870.bc.gz,True,True,True,retained,73fdf8d0b2338bd9587eb0781a8c389c7baeaddad1d1dcfaf27185de1036ce73,8234,admitted
 sched_init_smp,3862,units/3862.bc.gz,True,False,False,retained,0b9bab1cfcb7bc59b621bbe924fe3c3d5dfacc25e2cd309dbf909767ef8e2634,513554,other: kernel function __do_once_start args## pointer type INT _Bool is not supported

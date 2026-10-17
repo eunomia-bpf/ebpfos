@@ -192,7 +192,10 @@ def cause(row):
     elif stage == 'unresolved_symbol': text = 'unresolved extern or call binding'
     elif stage == 'call_structure' and text.startswith('recursive call from '): text = 'recursive call'
     elif stage == 'attachment': text = 'native function rejects tracing attachment'
-    elif stage == 'program_context': text = 'sleepable global called from non-sleepable program'
+    elif stage == 'program_context':
+        text = ('native call requires RCU critical section protection'
+                if 'requires RCU critical section protection' in text else
+                'sleepable global called from non-sleepable program')
     elif stage == 'native_catalog': text = 'referenced kernel BTF ID is not a function'
     elif stage == 'btf_prototype' and 'must point to scalar, or struct with scalar' in text:
         text = 'native argument pointee must be scalar or a scalar-only struct'
