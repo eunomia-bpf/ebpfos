@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+7816,perf_trace_event_unreg,1,rejected,-13,other: cannot access ptr member prev with moff # in struct list_head with off # size #,7,7,V
+7817,perf_trace_destroy,1,rejected,-22,ownership: # must be referenced or trusted,35,35,U
+7818,perf_uprobe_init,1,rejected,-13,other: # type=scalar expected=fp,20,20,V
+7819,perf_uprobe_destroy,1,rejected,-22,ownership: # must be referenced or trusted,35,35,U
+7820,perf_trace_add,1,rejected,-22,ownership: # must be referenced or trusted,33,33,U
+7821,perf_trace_del,1,rejected,-22,ownership: # must be referenced or trusted,24,24,U
+7822,perf_trace_buf_update,1,admitted,0,,,,
+7823,perf_ftrace_event_register,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7824,perf_ftrace_function_call,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,11,V
+7825,filter_match_preds,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+7826,filter_parse_regex,1,admitted,-22,,,96,
+7827,print_event_filter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7828,print_subsystem_event_filter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7829,free_event_filter,1,admitted,0,,,,
+7830,__free_filter,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+7831,free_predicate,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,10,10,V
+7832,filter_assign_type,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",10,10,V
+7833,create_event_filter,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,22,22,V
+7834,create_filter,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,30,30,V
+7835,create_filter_start,1,rejected,-22,ownership: # must be referenced or trusted,29,29,U
+7836,process_preds,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7837,append_filter_err,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7838,select_comparison_fn,1,admitted,0,,,,
+7839,filter_build_regex,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7840,regex_match_glob,1,rejected,-22,offset_bounds: value -# makes mem pointer be out of bounds,17,17,V
+7841,regex_match_end,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+7842,regex_match_middle,1,rejected,-22,other: kernel function strstr args## pointer type INT char is not supported,22,22,V
+7843,regex_match_front,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",18,18,V
+7844,regex_match_full,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",21,21,V
+7845,apply_event_filter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7846,free_filter_list_tasks,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7847,free_filter_list_work,1,rejected,-22,ownership: # must be referenced or trusted,24,24,U
+7848,free_filter_list,1,rejected,-13,memory_bounds: access beyond BTF type bounds,13,13,V
+7849,apply_subsystem_event_filter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7850,ftrace_profile_free_filter,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+7851,ftrace_profile_set_filter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7852,event_triggers_post_call,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',15,15,V
+7853,event_triggers_call,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+7854,__trace_trigger_soft_disabled,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,14,14,V
+7855,__initstub__kmod_trace_events_trigger__434_141_trigger_data_free_init7,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7856,trigger_data_free_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7857,trigger_create_kthread_locked,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7858,trigger_data_free_queued_locked,1,rejected,-13,other: pointer store: immediate is not a nullable null pointer,6,6,V
+7859,trigger_kthread_fn,1,rejected,-13,other: pointer store: immediate is not a nullable null pointer,48,48,V
+7860,trigger_data_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7861,llist_add,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,2,V
+7862,trigger_process_regex,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+7863,register_event_command,1,rejected,-13,memory_bounds: access beyond BTF type bounds,36,36,V
+7864,unregister_event_command,1,rejected,-13,memory_bounds: access beyond BTF type bounds,32,32,V
+7865,event_trigger_count,1,admitted,0,,,,
+7866,event_trigger_init,1,admitted,0,,,,
+7867,trace_event_trigger_enable_disable,1,admitted,0,,,,
+7868,clear_event_triggers,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7869,update_cond_flag,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',14,14,V
+7870,event_trigger_check_remove,1,admitted,0,,,,
+7871,event_trigger_empty_param,1,admitted,0,,,,
+7872,event_trigger_separate_filter,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+7873,trigger_data_alloc,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,9,V
+7874,event_trigger_parse_num,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,14,V
+7875,event_trigger_set_filter,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,8,V
+7876,event_trigger_reset_filter,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,18,18,V
+7877,event_trigger_register,1,rejected,-22,ownership: # must be referenced or trusted,27,27,U
+7878,event_trigger_unregister,1,rejected,-22,ownership: # must be referenced or trusted,28,28,U
+7879,set_trigger_filter,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,19,19,V

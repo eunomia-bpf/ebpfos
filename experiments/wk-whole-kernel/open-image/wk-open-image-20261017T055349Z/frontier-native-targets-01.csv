@@ -1,5 +1,5 @@
 callee,measured_roots_refused,owner
-trace_seq_printf,40,P
+trace_seq_printf,43,P
 irqentry_enter,16,P
 irqentry_exit,16,P
 on_each_cpu_cond_mask,16,P
@@ -326,6 +326,7 @@ find_later_rq,2,P
 find_lock_later_rq,2,P
 find_user,2,P
 fpstate_reset,2,P
+free_filter_list_tasks,2,P
 free_trace_iter_content,2,P
 freq_invariance_enable,2,P
 ftrace_filter_pid_sched_switch_probe,2,P
@@ -493,6 +494,8 @@ tracefs_remove,2,P
 tracing_iter_reset,2,P
 tracing_open_generic_tr,2,P
 tracing_resize_ring_buffer,2,P
+trigger_create_kthread_locked,2,P
+trigger_data_free_queued_locked,2,P
 try_one_irq,2,P
 tsc_enable_sched_clock,2,P
 uid_hash_find,2,P
@@ -856,6 +859,7 @@ ffh_cstate_init,1,P
 fgraph_pid_func,1,P
 fgraph_reserve_data,1,P
 fgraph_update_pid_func,1,P
+filter_parse_regex,1,P
 find_blobs_in_containers,1,P
 find_event_field,1,P
 find_first_fitting_seq,1,P
@@ -874,6 +878,7 @@ fpu__init_system_generic,1,P
 fpu__init_system_xstate,1,P
 free_equiv_cpu_table,1,P
 free_excl_cntrs,1,P
+free_filter_list_work,1,P
 free_ftrace_func_mapper,1,P
 free_ftrace_mod,1,P
 free_kthread_struct,1,P
@@ -895,6 +900,8 @@ ftrace_pid_follow_sched_process_fork,1,P
 ftrace_process_regex,1,P
 ftrace_run_modify_code,1,P
 ftrace_set_clr_event,1,P
+ftrace_set_filter,1,P
+ftrace_set_notrace,1,P
 ftrace_shutdown_subops,1,P
 function_trace_probe_call,1,P
 futex_do_wait,1,P
@@ -1040,6 +1047,7 @@ kernel_add_sysfs_param,1,P
 kernel_halt,1,P
 knc_pmu_disable_all,1,P
 knc_pmu_enable_all,1,P
+kstrndup,1,P
 kstrtoint_from_user,1,P
 kstrtos16,1,P
 kstrtou16,1,P
@@ -1058,6 +1066,7 @@ lapic_next_deadline,1,P
 lapic_update_legacy_vectors,1,P
 late_trace_init,1,P
 legacy_pm_power_off,1,P
+llist_add,1,P
 lnl_latency_data,1,P
 load_builtin_intel_microcode,1,P
 load_ucode_amd_bsp,1,P
@@ -1121,6 +1130,7 @@ perf_aux_output_skip,1,P
 perf_event_addr_filters_sync,1,P
 perf_event_create_kernel_counter,1,P
 perf_event_print_debug,1,P
+perf_ftrace_function_call,1,P
 perf_ibs_event_update,1,P
 perf_ibs_handle_irq,1,P
 perf_ibs_set_period,1,P
@@ -1204,6 +1214,11 @@ read_cr0,1,P
 reboot_ksysfs_init,1,P
 rebuild_hashes,1,P
 receive_fd,1,P
+regex_match_end,1,P
+regex_match_front,1,P
+regex_match_full,1,P
+regex_match_glob,1,P
+regex_match_middle,1,P
 register_pidns_sysctls,1,P
 register_tracer,1,P
 release_probe,1,P
@@ -1254,6 +1269,7 @@ sched_init_domains,1,P
 sched_init_granularity,1,P
 sched_set_stop_task,1,P
 sched_setaffinity,1,P
+select_comparison_fn,1,P
 send_sigtrap,1,P
 seq_buf_hex_dump,1,P
 seq_buf_path,1,P
@@ -1352,6 +1368,7 @@ trace_event_enable_cmd_record,1,P
 trace_event_enable_tgid_record,1,P
 trace_event_follow_fork,1,P
 trace_event_init,1,P
+trace_event_trigger_enable_disable,1,P
 trace_graph_thresh_return,1,P
 trace_initcall_finish_cb,1,P
 trace_initcall_level_cb,1,P
@@ -1386,6 +1403,7 @@ tracing_set_tracer,1,P
 tracing_time_stamp_mode_show,1,P
 tracing_trace_options_show,1,P
 tracing_wait_pipe,1,P
+trigger_data_free_init,1,P
 try_wait_for_completion,1,P
 tsc_sync_check_timer_fn,1,P
 uid_cache_init,1,P
