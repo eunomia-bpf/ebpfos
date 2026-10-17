@@ -1,0 +1,16 @@
+path,bytes,sha256,role
+/workspaces/repository/.build/u-memory-profiles-20261017/before.so,723320,9d1b5fbcfc3fcc41c125672347f07699bf880f984b46b13efc467354ccca02dc,tool
+/workspaces/repository/.build/u-memory-profiles-20261017/after.so,723320,49225373c110b8fd5d78650a220e59a40ac0e8c9b3c65298d65152bf211c562a,tool
+/workspaces/repository/.build/u-memory-profiles-20261017/driver,2177368,ae883223c2aed7e80f5b1eb7129cd83998459c534ce2757ba1b4898037f41dde,tool
+/workspaces/repository/.build/u-memory-profiles-20261017/bpf-codegen,65112,fcd76c796bdabb44aeb782a75afb73703f2613afcdd8858768ce8dbeb577ef27,tool
+/workspaces/repository/.build/u-memory-profiles-20261017/field-tool,2312344,4e4907ead93d213b0ad1f9dbbd281936231738693081af647b4a3001a6cfe0c5,tool
+/workspaces/repository/.build/u-memory-profiles-20261017/hint-tool,809096,753cb202769a2c3424d3edfdab9baade67790b36afd5759c8bb17a4cd3c45a8d,tool
+/workspaces/repository/.build/u-memory-profiles-20261017/loader,3614512,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294,tool
+/usr/bin/clang-18,140592,8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45,tool
+/usr/bin/opt-18,251368,67ebe8635087b5ebe22d8f085d5e5857e431f86be9ed76576e59b86b9743c0fb,tool
+/usr/bin/llvm-diff-18,60152,cf21da7d01e2ae59ff47082f5fcde6fe259c2faa9f4671327b5513e78bfa97c1,tool
+/usr/bin/llc-18,164560,1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181,tool
+/workspaces/canonical/wk-live-20261017/admission/image/vmlinux,77205144,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd,borrowed_image_or_BTF
+/workspaces/canonical/wk-live-20261017/admission/image/arch/x86/boot/bzImage,3437568,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced,borrowed_image_or_BTF
+/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2573062,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,borrowed_image_or_BTF
+/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,2978816,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,borrowed_image_or_BTF

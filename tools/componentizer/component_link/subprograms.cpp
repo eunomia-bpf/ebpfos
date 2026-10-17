@@ -41,7 +41,12 @@ struct Subprograms : llvm::PassInfoMixin<Subprograms> {
     }
     // First retain checked object inputs. Inlining must not remove the only
     // consumer from which a caller's existing input requirement is composed.
-    if(component_link::inlineTypedMemoryWriters(module,true)) {
+    // Exposing a helper can reveal another memory call on the caller's
+    // typed object. Close those calls after argument composition, rather
+    // than requiring another invocation of this pass. Each selected callee
+    // has an acyclic call graph; explicit contracts and original writes are
+    // checked again at every newly exposed call.
+    while(component_link::inlineTypedMemoryWriters(module,true)) {
       changed=true;
       if(image) {
         unsigned arguments=component_link::reconcileObjectArguments(module,image);

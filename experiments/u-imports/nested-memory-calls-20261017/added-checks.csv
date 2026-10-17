@@ -1,0 +1,7 @@
+function,check,added,per_call_cost,execution
+__getparam_dl,TYPED_MEMORY_NONNULL_CHECK update_se argument=1,1,unmeasured,not exercised in rejected scheduler bodies
+__schedule,TYPED_MEMORY_NONNULL_CHECK sched_change_end argument=0,1,unmeasured,not exercised in rejected scheduler bodies
+dequeue_task_dl,TYPED_MEMORY_NONNULL_CHECK update_se argument=1,1,unmeasured,not exercised in rejected scheduler bodies
+get_params,TYPED_MEMORY_NONNULL_CHECK update_se argument=1,1,unmeasured,not exercised in rejected scheduler bodies
+put_prev_task_dl,TYPED_MEMORY_NONNULL_CHECK update_se argument=1,1,unmeasured,not exercised in rejected scheduler bodies
+task_tick_dl,TYPED_MEMORY_NONNULL_CHECK update_se argument=1,1,unmeasured,not exercised in rejected scheduler bodies

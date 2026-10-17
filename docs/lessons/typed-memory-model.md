@@ -727,3 +727,14 @@ records keep read promotion disabled until those obligations are discharged.
 A qualifier two pointer indirections away must not become a property of the
 outer field; harvesting stops at that boundary. Existing exact source write
 sets remain independent of the proposed field invariant.
+
+The [nested memory-call comparison/CSVs](../../experiments/u-imports/nested-memory-calls-20261017/analysis.md)
+shows that one ordinary inlining round can leave an eligible helper hidden
+behind another helper. Close newly exposed calls after input composition,
+checking explicit contracts and source writes at every round; do not repeat
+the early phase that would erase the native consumer evidence. Repeated
+final passes must be stable. A resulting scalar-store rejection through an
+untrusted destination is still a real lifetime/authority obligation.
+Separately, a refusal at the diagnostic entry's call to an original root
+does not check that root's body; inlining the root into that driver supplies
+no independently checked original-entry contract.

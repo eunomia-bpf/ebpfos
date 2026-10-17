@@ -6,6 +6,7 @@ import argparse,gzip,json,re,subprocess
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  for key in ['before','after','out']:p.add_argument('--'+key,type=Path,required=True)
+ p.add_argument('--before-existing-rule',action='store_true',help='baseline already preserves explicit inlining contracts')
  a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
  def run(label,args):
   args=list(map(str,args));q=subprocess.run(args,capture_output=True);commands.append(dict(label=label,argv=args,rc=q.returncode));(a.out/(label+'.log.gz')).write_bytes(gzip.compress(q.stdout+q.stderr));(a.out/'commands.json').write_text(json.dumps(commands));q.check_returncode();return q.stdout.decode()
@@ -53,7 +54,7 @@ unsigned scope_contract(struct cell *p T) { return contextual(p); }
  for arm,plugin in [('before',a.before),('after',a.after)]:
   out=a.out/(arm+'.ll');run(arm,['opt-18','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-component-subprograms,verify',a.out/'input.ll','-S','-o',out]);v=out.read_text()
   for n,(target,yes,old)in cases.items():
-   inline='@'+target+'('not in body(v,n);assert inline==(yes if arm=='after'else old),(arm,n,body(v,n));rows.append(dict(arm=arm,case=n,inlined=inline))
+   inline='@'+target+'('not in body(v,n);assert inline==(yes if arm=='after'or a.before_existing_rule else old),(arm,n,body(v,n));rows.append(dict(arm=arm,case=n,inlined=inline))
    # Inlining never removes or adds source comparisons; the callee's own
    # optional NULL check may be cloned, so retain the caller's exact predicate.
    oldtests=re.findall(r'icmp (?:eq|ne) ptr ([^\n]+)',body(s,n));newtests=re.findall(r'icmp (?:eq|ne) ptr ([^\n]+)',body(v,n))
