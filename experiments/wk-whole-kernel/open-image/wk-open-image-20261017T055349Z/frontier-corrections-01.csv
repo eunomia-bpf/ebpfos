@@ -426,3 +426,14 @@ __initstub__kmod_umwait__425_246_umwait_init6,1665,native-boundary,native-bounda
 umwait_init,1666,native-boundary: native inline __rdmsr in umwait_init: refused frame: intermediate inline value escapes the,native-boundary: outside original function lacks a checked native binding,register_syscore;umwait_cpu_offline;umwait_cpu_online
 umwait_cpu_online,1667,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,umwait_update_control_msr
 max_time_store,1670,"native-boundary: native inline get_current in max_time_store: refused frame: non-scalar, computational or m",native-boundary: outside original function lacks a checked native binding,on_each_cpu_cond_mask;umwait_update_control_msr
+enable_c02_store,1673,"native-boundary: native inline get_current in enable_c02_store: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,kstrtobool;on_each_cpu_cond_mask;umwait_update_control_msr
+umwait_syscore_resume,1674,native-boundary,native-boundary: outside original function lacks a checked native binding,umwait_update_control_msr
+topology_get_logical_id,1676,native-boundary,native-boundary: outside original function lacks a checked native binding,__bitmap_weight
+topology_unit_count,1682,"native-boundary: native inline __arch_hweight64 in topology_unit_count: refused frame: non-scalar, computat",native-boundary: outside original function lacks a checked native binding,__bitmap_weight
+c_next,1691,native-boundary,native-boundary: outside original function lacks a checked native binding,c_start
+init_intel,1698,native-boundary: native inline native_cpuid in init_intel: refused frame: inline frame is incomplete or has,native-boundary: outside original function lacks a checked native binding,early_init_intel;init_ia32_feat_ctl;init_intel_cacheinfo;intel_init_thermal;x86_match_cpu
+tsx_init,1702,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,x86_read_arch_cap_msr
+__initstub__kmod_amd__389_1391_print_s5_reset_status_mmio7,1717,native-boundary,native-boundary: outside original function lacks a checked native binding,print_s5_reset_status_mmio
+amd_check_microcode,1722,native-boundary,native-boundary: outside original function lacks a checked native binding,on_each_cpu_cond_mask;zenbleed_check_cpu
+zenbleed_check_cpu,1723,native-boundary,native-boundary: outside original function lacks a checked native binding,zen2_zenbleed_check
+__initstub__kmod_microcode__356_932_microcode_init7,1732,native-boundary,native-boundary: outside original function lacks a checked native binding,microcode_init
