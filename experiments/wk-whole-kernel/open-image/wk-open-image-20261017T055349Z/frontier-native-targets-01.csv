@@ -345,6 +345,7 @@ kvrealloc_node_align_noprof,3,P
 longest_prefix_match,3,P
 lookup_nulls_elem_raw,3,P
 mark_wakeup_next_waiter,3,P
+mempool_alloc_from_pool,3,P
 microcode_loader_disabled,3,P
 pat_pagerange_is_ram,3,P
 pcpu_copy_value,3,P
@@ -405,6 +406,7 @@ unpin_uptr_kaddr,3,P
 unregister_ftrace_function_probe_func,3,P
 vt8237_force_enable_hpet,3,P
 walk_system_ram_range,3,P
+workingset_update_node,3,P
 x86_event_sysfs_show,3,P
 x86_match_cpu,3,P
 x86_perf_event_update,3,P
@@ -770,6 +772,7 @@ matrix_alloc_area,2,P
 maybe_free_verifier_state,2,P
 mayday_cursor_func,2,P
 memblock_free,2,P
+mempool_exit,2,P
 mmdrop_async_fn,2,P
 mmput_async,2,P
 modify_user_hw_breakpoint_check,2,P
@@ -1011,6 +1014,8 @@ __do_trace_dma_sync_single_for_device,1,P
 __do_trace_dma_unmap_phys,1,P
 __do_trace_dma_unmap_sg,1,P
 __do_trace_emulate_vsyscall,1,P
+__do_trace_file_check_and_advance_wb_err,1,P
+__do_trace_filemap_set_wb_err,1,P
 __do_trace_ipi_send_cpu.7212,1,P
 __do_trace_irq_handler_entry.5838,1,P
 __do_trace_irq_handler_exit.5839,1,P
@@ -1609,6 +1614,7 @@ enable_percpu_irq,1,P
 enable_trace_buffered_event,1,P
 enable_trigger_private_data_free,1,P
 enqueue_pushable_dl_task,1,P
+errseq_set,1,P
 event_filter_pid_sched_process_exit,1,P
 event_filter_pid_sched_process_fork,1,P
 event_function.11313,1,P
@@ -1833,6 +1839,7 @@ intel_set_max_freq_ratio,1,P
 invalidate_dynptr,1,P
 invalidate_non_owning_refs,1,P
 io_check_error,1,P
+io_schedule_timeout,1,P
 iomem_init_inode,1,P
 ioresources_init,1,P
 irq_affinity_list_proc_show,1,P
@@ -1933,6 +1940,7 @@ maybe_kfree_parameter,1,P
 maybe_widen_reg,1,P
 memblock_alloc_try_nid,1,P
 memblock_is_region_memory,1,P
+mempool_free_bulk,1,P
 microcode_bsp_resume,1,P
 microcode_init,1,P
 mm_free_global_asid,1,P
@@ -1962,6 +1970,7 @@ ntp_clear,1,P
 oops_enter,1,P
 ops_equal,1,P
 page_cache_ra_order,1,P
+page_writeback_init,1,P
 pagefault_out_of_memory,1,P
 pagerange_is_ram_callback,1,P
 param_attr_show,1,P
@@ -2408,7 +2417,6 @@ wake_up_if_idle,1,P
 work_for_cpu_fn,1,P
 work_on_cpu_key,1,P
 worker_for_call_rcu,1,P
-workingset_update_node,1,P
 workqueue_softirq_dead,1,P
 wq_barrier_func,1,P
 wq_cpu_intensive_thresh_init,1,P
@@ -2431,6 +2439,7 @@ xa_destroy,1,P
 xa_insert,1,P
 xas_find_marked,1,P
 xas_nomem,1,P
+xas_pause,1,P
 yield_task_fair,1,P
 zap_pages,1,P
 zen2_zenbleed_check,1,P
