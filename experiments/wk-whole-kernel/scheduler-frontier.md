@@ -1,6 +1,6 @@
 # Scheduler verification/link frontier — immediate route review
 
-**Linked in place:255/827 scheduler;358 whole-image.** The last complete813/323/81 census leaves **558 compiled but unlinked:353 named rejects/94 unchecked/111 runtime obligations**. Named leaders are77 pointee(P/V),31 trust(U/V),23 variable offset(U/V),22 scalar access(U/V),18 map write(U/V),16 nonwritable pointer store(U/V). Extent67 comprises4 named/63 unchecked;entry42 is linking. [Every actual named stop/PC/owner](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-234507-linked255-cause-only/verifier-stops.md). Six newly linked logic functions remove2 map-write rejects and4 ABI obligations;zero wrapper gains. Current aa83/8518-image hits and per-call prices remain unmeasured. [Exact runtime and gap join](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-234507-linked255/analysis.md).
+**Linked in place:255/827 scheduler;358 whole-image.** Current complete **814 compiled/310 own/82 closed** leaves **559 compiled but unlinked:353 named rejects/92 unchecked/114 runtime obligations**. Own gains21 logic/0 wrappers versus34 losses(32 CPU-offset/2 scalar);closure+1. [Every current named stop/PC/owner](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-022753-linked255/verifier-stops.md). The one new closed body hasno native symbol in either ELF,so0 links;runtime remainsseparately measured. [Exact gap/callee rank](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-022753-linked255/analysis.md). Current aa83 coverage66 scheduler/154 whole-image;per-call cost unmeasured.
 
 ## One generic class per lane
 
@@ -44,72 +44,69 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block543 potenti
 
 | Normalized cause | Count | R/U/A | Owners |
 |---|---:|---:|---|
-| `btf_prototype: native argument pointee must be scalar or a scalar-only struct` | 77 | 77/0/0 | P / V |
-| `btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#` | 67 | 4/63/0 | P / V |
-| `link: native entry argument contract` | 42 | 0/0/42 | P / SC / RT; U / V |
-| `ownership: # must be referenced or trusted` | 32 | 31/0/1 | U / V |
-| `btf_prototype: arg## fixed memory cannot erase typed write authority` | 26 | 11/10/5 | U / V |
-| `other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)` | 23 | 23/0/0 | U / V |
+| `btf_prototype: native argument pointee must be scalar or a scalar-only struct` | 82 | 77/0/5 | P / V |
+| `offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed` | 67 | 67/0/0 | U / V |
+| `btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#` | 63 | 0/63/0 | P / V |
+| `link: native entry argument contract` | 41 | 0/0/41 | P / SC / RT; U / V |
+| `ownership: # must be referenced or trusted` | 23 | 18/0/5 | U / V |
 | `pointer_provenance: # invalid mem access 'scalar'` | 22 | 22/0/0 | U / V |
-| `memory_write_authority: write into map forbidden, value_size=# off=# size=#` | 18 | 18/0/0 | U / V |
-| `other: pointer store: destination is not writable` | 16 | 16/0/0 | U / V |
-| `other: # is ptr_<type> invalid negative access: off=-#` | 15 | 14/0/1 | U / V |
-| `other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_` | 15 | 15/0/0 | U / V |
-| `btf_prototype: Caller passes invalid args into func## ('<symbol>')` | 13 | 3/10/0 | P / V |
-| `memory_bounds: access beyond BTF type bounds` | 13 | 12/0/1 | SC / V; U / V |
-| `link: native entry ABI selection refused` | 12 | 0/0/12 | P / V; SCH / RT / P |
+| `btf_prototype: arg## fixed memory cannot erase typed write authority` | 18 | 6/7/5 | U / V |
+| `memory_write_authority: write into map forbidden, value_size=# off=# size=#` | 17 | 17/0/0 | U / V |
+| `other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)` | 17 | 17/0/0 | U / V |
+| `other: # is ptr_<type> invalid negative access: off=-#` | 16 | 15/0/1 | U / V |
+| `btf_prototype: Caller passes invalid args into func## ('<symbol>')` | 15 | 4/11/0 | P / V |
+| `other: pointer store: destination is not writable` | 12 | 12/0/0 | U / V |
+| `link: native entry ABI selection refused` | 11 | 0/0/11 | P / V; SCH / RT / P |
+| `memory_bounds: access beyond BTF type bounds` | 11 | 10/0/1 | SC / V; U / V |
 | `btf_metadata: pointer store: stored value is not a BTF pointer` | 10 | 8/0/2 | U / V |
-| `link: outside live core text` | 10 | 0/0/10 | RT |
-| `global_linkage: callback function not static` | 9 | 9/0/0 | U / V |
 | `link: no native entry trace site` | 9 | 0/0/9 | RT; SCH / RT |
+| `link: outside live core text` | 9 | 0/0/9 | RT |
 | `link: CPU root requires symbolic source emission` | 8 | 0/0/8 | P / U |
 | `link: replacement result requires scalar or void` | 8 | 0/0/8 | P / V / RT |
 | `other: # type=scalar expected=fp` | 8 | 8/0/0 | U / V |
-| `pointer_provenance: Possibly NULL pointer passed to trusted arg2` | 7 | 7/0/0 | V |
+| `pointer_provenance: Possibly NULL pointer passed to trusted arg2` | 8 | 8/0/0 | V |
+| `other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_` | 7 | 7/0/0 | U / V |
 | `dependency not compiled` | 6 | 0/6/0 | P / U / V / SC |
-| `link: dependency not compiled in runtime offer` | 6 | 0/0/6 | SCH / RT |
 | `lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region` | 6 | 6/0/0 | WK |
-| `return_abi: At subprogram exit the register # is not a scalar value (ptr_)` | 6 | 6/0/0 | P / V |
-| `other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_` | 5 | 4/0/1 | U / V |
-| `memory_alignment: misaligned access off (#; #)+# size #` | 4 | 4/0/0 | U / V |
+| `other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_` | 4 | 3/0/1 | U / V |
+| `other: arg1 expected pointer to func` | 4 | 3/0/1 | U / V |
+| `field_authority: pointer store: field authority missing for func## type=# off=# size=#` | 3 | 3/0/0 | U / V |
+| `memory_alignment: misaligned access off (#; #)+# size #` | 3 | 3/0/0 | U / V |
 | `memory_bounds: invalid access to memory, mem_size=# off=# size=#` | 3 | 3/0/0 | U / V |
-| `offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed` | 3 | 3/0/0 | U / V |
-| `offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed` | 3 | 3/0/0 | U / V |
 | `offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed` | 3 | 3/0/0 | U / V |
-| `other: # cannot write into rdonly_untrusted_mem` | 3 | 3/0/0 | U / V |
 | `other: # type=fp expected=ptr_, trusted_ptr_, rcu_ptr_` | 3 | 3/0/0 | U / V |
 | `other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_` | 3 | 0/3/0 | U / V |
 | `other: # type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_` | 3 | 3/0/0 | U / V |
-| `other: arg1 expected pointer to func` | 3 | 3/0/0 | U / V |
 | `other: pointer store: stored value is untrusted or expired` | 3 | 3/0/0 | U / V |
-| `return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_)` | 3 | 3/0/0 | P / V |
-| `return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_)` | 3 | 3/0/0 | P / V |
-| `field_authority: pointer store: field authority missing for func## type=# off=# size=#` | 2 | 2/0/0 | U / V |
+| `return_abi: At subprogram exit the register # is not a scalar value (ptr_)` | 3 | 3/0/0 | P / V |
 | `global_linkage: load succeeded without independent global-root prototype verification` | 2 | 0/2/0 | P / V |
-| `link: runtime dispatch target set unestablished` | 2 | 0/0/2 | SC |
+| `link: dependency not compiled in runtime offer` | 2 | 0/0/2 | SCH / RT |
 | `memory_bounds: invalid access to memory, mem_size=# off=-# size=#` | 2 | 2/0/0 | U / V |
-| `no_diagnostic` | 2 | 2/0/0 | WK |
+| `other: # cannot write into rdonly_untrusted_mem` | 2 | 2/0/0 | U / V |
 | `other: kernel function kfree args## pointer type UNKNOWN  is not supported` | 2 | 2/0/0 | U / V |
 | `other: pointer store: immediate is not a nullable null pointer` | 2 | 2/0/0 | U / V |
 | `btf_metadata: pointer store: incompatible BTF pointee` | 1 | 1/0/0 | U / V |
 | `link: compiled call source ABI mismatch` | 1 | 0/0/1 | SCH / P / V |
 | `link: emit refused (rc 1; retained detail unavailable)` | 1 | 0/0/1 | WK / RT |
+| `link: runtime dispatch target set unestablished` | 1 | 0/0/1 | SC |
 | `link: tracing attach policy refusal` | 1 | 0/0/1 | RT / P |
+| `link: verified body has no native symbol` | 1 | 0/0/1 | RT / SCH |
 | `memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #` | 1 | 1/0/0 | U / V |
-| `offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed` | 1 | 1/0/0 | U / V |
-| `other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_` | 1 | 1/0/0 | V |
+| `no_diagnostic` | 1 | 1/0/0 | WK |
+| `other: # type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_` | 1 | 1/0/0 | V |
 | `other: arg2 expected pointer to func` | 1 | 1/0/0 | U / V |
-| `other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #` | 1 | 1/0/0 | WK |
 | `other: kernel function __do_once_start args## pointer type INT _Bool is not supported` | 1 | 1/0/0 | U / V |
 | `other: kernel function trace_print_bitmask_seq args## pointer type UNKNOWN  is not supported` | 1 | 1/0/0 | U / V |
 | `pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first` | 1 | 1/0/0 | V |
 | `pointer_provenance: # pointer arithmetic with <<= operator prohibited` | 1 | 1/0/0 | U / V |
 | `return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null)` | 1 | 1/0/0 | P / V |
+| `return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_)` | 1 | 1/0/0 | P / V |
 | `return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_)` | 1 | 1/0/0 | P / V |
+| `return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_)` | 1 | 1/0/0 | P / V |
 | `inline assembly` | 0 | 0/0/0 | P |
 | `unimplemented opcode` | 0 | 0/0/0 | U |
 
-The current full table sums558;it does not count unchecked bodies as named verifier rejections. “No diagnostic” rows remain visible rather than invented causes. Source compilation and image identities,actual global callee bodies,raw receipts and unchanged budget caveat remain in the [completed census](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T221501Z/joined-readback.md). Historical2048 subprograms differs from upstream256. Raw `results/wk-sched-compiler-refresh-20261016T211428Z/sched/` is cited by the completed analysis/CSVs;this route review only reaggregates those committed rows and adds0 compiler/KVM/link/timing calls or new raw run. Scheduler per-call prices remain unmeasured;the separate filesystem/UART measurements keep their own scopes.
+The current full table sums559;it does not count unchecked bodies as named verifier rejections. “No diagnostic” rows remain visible rather than invented causes. Source compilation and image identities,actual global callee bodies,raw receipts and unchanged budget caveat remain in the [completed census](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T221501Z/joined-readback.md). Historical2048 subprograms differs from upstream256. Raw `results/wk-sched-compiler-refresh-20261016T211428Z/sched/` is cited by the completed analysis/CSVs;this route review only reaggregates those committed rows and adds0 compiler/KVM/link/timing calls or new raw run. Scheduler per-call prices remain unmeasured;the separate filesystem/UART measurements keep their own scopes.
 
 211428 removes the duplicate-storage helper link stop for force_compatible_cpus_allowed_ptr;guest libbpf now refuses its missing compiled __schedule binding before named checking. Dependency37→38,duplicate-symbol1→0;0 own/closure/link gains. [Current exact gap/counts](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/analysis.md).
 

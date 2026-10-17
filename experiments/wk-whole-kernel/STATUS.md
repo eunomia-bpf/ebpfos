@@ -11,23 +11,23 @@
 Current aa83/8518 image: 716 healthy loads, 716 matching entry-byte checks, 1,203 passing checks and32 completed jobs. All6 newly selected functions havezero observed entries; 70 spinlock observer recursion misses make counts lower bounds. No native timing arm. [Actual execution/20 CSVs](../eval/linked358/analysis.md). RT adds4 scheduler logic/0 trace-forwarding wrappers; all358 restore under one journal. [Linked cohort and physical readback](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-234507-linked255/analysis.md).
 <!-- END WK REAL ENTRY -->
 
-Target **kernel/sched (827 originals)**: **814 compiled / 310 own-body admitted / 82 closure-complete**; compiler `f976c2d8d`, image `aeda2428a840`; VFS core is measured separately. [Counts/classes/mechanisms](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261017T022753Z/analysis.md). Delta compiled/own-body/closure: +1/-13/+1. First stops: 21 newly admitted /6 advanced phase /35 regressed. Own gains/losses: trace-forwarding wrappers 0/0; tracepoint/perf instrumentation 0/0; boot initstub wrappers 0/1; scheduler logic and initialization 21/33.
+Target **kernel/sched (827 originals)**: **814 compiled / 310 own-body admitted / 82 closure-complete**; compiler `f976c2d8d`, image `aeda2428a840`; VFS core is measured separately. [Counts/classes/mechanisms](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261017T022753Z/analysis.md). Delta compiled/own-body/closure: +1/-13/+1. First stops: 21 newly admitted /6 advanced phase /35 regressed. Own gains/losses: trace-forwarding wrappers 0/0; tracepoint/perf instrumentation 0/0; boot initstub wrappers 0/1; scheduler logic and initialization 21/33. Incremental compiler refresh `b5d7582f5` is pending: [setup](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261017T035501Z/setup.md).
 
-**558 compiled but unlinked:**353 named verifier rejects /94 unchecked bodies /111 own-admitted runtime obligations. Named leaders:
+**559 compiled but unlinked:**353 named rejects /92 unchecked /114 runtime obligations. Own-body **21 gains/34 losses**(32 per-CPU offset,2 scalar);21 logic gains/0 trace-forwarders,33 logic/1 initstub losses. Runtime remains255 linked.
 
 | Normalized cause | Named rejects | Owners |
 |---|---:|---|
-| Native pointee must be scalar/scalar-only struct | 77 | P/V |
-| Must be referenced or trusted | 31 | U/V |
-| BTF pointer has a variable offset | 23 | U/V |
-| Invalid scalar memory access | 22 | U/V |
-| Map write forbidden | 18 | U/V |
-| Pointer-store destination not writable | 16 | U/V |
+| `btf_prototype: native argument pointee must be scalar or a scalar-only struct` | 77 | P / V |
+| `offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed` | 67 | U / V |
+| `pointer_provenance: # invalid mem access 'scalar'` | 22 | U / V |
+| `ownership: # must be referenced or trusted` | 18 | U / V |
+| `memory_write_authority: write into map forbidden, value_size=# off=# size=#` | 17 | U / V |
+| `other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)` | 17 | U / V |
 | Dependency not compiled | 0 | P/U/V/SC |
 | Inline assembly | 0 | P |
 | Unimplemented opcode | 0 | U |
 
-[Every stop/PC/subprogram/owner](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-234507-linked255-cause-only/verifier-stops.md). Pointee77 splits8 logic/69 instrumentation; trust31 is logic. Variable-offset23 merges9 record-name keys;verdicts/PCs unchanged. Extent67 means4 named/63 unchecked; entry42 is linking. The [complete cause-first frontier](scheduler-frontier.md) retains dependency6, assembly0, opcode0. Uncompiled `wake_q_add` blocks530/558 overlapping source closures(U/V). Six new links remove2 old map-write stops and4 ABI obligations; no duplicate source-admission credit.
+[Every current stop/PC/owner](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-022753-linked255/verifier-stops.md). Full [cause-first frontier](scheduler-frontier.md) retains dependency/assembly/opcode rows andtype breakdown. Uncompiled `wake_q_add` blocks528/559 overlapping roots. New closed __accumulate_pelt_segments hasno native symbol in either actualELF,0 link credit;[new offers/callee ranking](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-022753-linked255/analysis.md).
 
 Active BusyBox `20261017T030348Z`: compiler6790/aeda; compilation/admission/closure pending. [Setup](../../docs/history/wk-runs/wk-busybox-open-scope-20261017T030348Z.md). Serial queue: aa83/8518 with committed compiler changes; [plan/CSV](../../docs/history/wk-runs/wk-busybox-030348-8518-queue.md). Last complete **929 compiled /188 own /18 closed of1,012 (1.78%)**, delta **+1/+1/0**,0 admission losses. First stops: **1 newly admitted;6 advanced(3 typed-write/2 entry-trust/1 stack);4 phase regressions**;9 cause/3 PC changes unordered. Four caller-contract refusals mask older body stops. 16 reuses/911 fresh graphs; all927 receipts audited. Console/semaphore/storage blockers each reach964 overlapping paths;80% needs792 more closed. The new VMA own admission refuses native-entry argument0 on its then-current352 image(P/U/V),0 new links. [Flags/stops/blockers/closure](../../docs/history/wk-runs/wk-busybox-open-scope-20261016T235158Z-result/joined-readback.md).
 

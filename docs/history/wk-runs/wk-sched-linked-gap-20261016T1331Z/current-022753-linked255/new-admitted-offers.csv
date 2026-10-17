@@ -1,0 +1,12 @@
+function,closure_complete,actual_next_cause,failed_subprogram,owner,new_link_credit
+__accumulate_pelt_segments,True,link: verified body has no native symbol,,RT / SCH,0
+__sched_fork,False,other: arg1 expected pointer to func,init_dl_entity,U / V,0
+__update_load_avg_blocked_se,False,btf_prototype: native argument pointee must be scalar or a scalar-only struct,__do_trace_pelt_se_tp,P / V,0
+__update_load_avg_cfs_rq,False,btf_prototype: native argument pointee must be scalar or a scalar-only struct,__do_trace_pelt_cfs_tp.4967,P / V,0
+__update_load_avg_se,False,btf_prototype: native argument pointee must be scalar or a scalar-only struct,__do_trace_pelt_se_tp,P / V,0
+_sched_setscheduler,False,ownership: # must be referenced or trusted,__sched_setscheduler,U / V,0
+sched_set_normal,False,ownership: # must be referenced or trusted,__sched_setscheduler,U / V,0
+sched_setattr,False,ownership: # must be referenced or trusted,__sched_setscheduler,U / V,0
+sched_setattr_nocheck,False,ownership: # must be referenced or trusted,__sched_setscheduler,U / V,0
+update_dl_rq_load_avg,False,btf_prototype: native argument pointee must be scalar or a scalar-only struct,__do_trace_pelt_dl_tp,P / V,0
+update_rt_rq_load_avg,False,btf_prototype: native argument pointee must be scalar or a scalar-only struct,__do_trace_pelt_rt_tp,P / V,0
