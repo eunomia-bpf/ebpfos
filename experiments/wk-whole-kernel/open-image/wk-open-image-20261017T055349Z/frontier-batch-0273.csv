@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+17488,card_probe,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17489,pnp_alloc_card,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17490,pnp_add_card,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17491,pnp_release_card,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+17492,card_id_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17493,name_show.21263,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17494,pnp_add_card_device,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17495,pnp_unregister_driver,1,admitted,0,,,,
+17496,pnp_register_driver,1,rejected,-13,other: cannot access ptr member name with moff # in struct bus_type with off # size #,8,8,V
+17497,pnp_bus_match,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17498,pnp_uevent,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17499,pnp_device_probe,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17500,pnp_device_remove,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17501,pnp_device_shutdown,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+17502,pnp_bus_suspend,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17503,pnp_bus_resume,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17504,pnp_bus_freeze,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17505,pnp_bus_poweroff,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17506,__pnp_bus_suspend,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+17507,pnp_device_detach,1,admitted,0,,,,
+17508,pnp_device_attach,1,admitted,0,,,,
+17509,match_device,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17510,compare_pnp_id,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",20,20,V
+17511,dev_is_pnp,1,admitted,0,,,,
+17512,pnp_add_id,1,rejected,-22,ownership: # must be referenced or trusted,23,23,U
+17513,pnp_setup_reserve_mem,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17514,pnp_setup_reserve_irq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17515,pnp_setup_reserve_io,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17516,pnp_setup_reserve_dma,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17517,pnp_range_reserved,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,201,201,U
+17518,pnp_possible_config,1,admitted,0,,,,
+17519,pnp_get_resource,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,217,217,U
+17520,pnp_register_irq_resource,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17521,pnp_build_option,1,rejected,-22,ownership: # must be referenced or trusted,19,19,U
+17522,pnp_register_dma_resource,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17523,pnp_register_port_resource,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17524,pnp_register_mem_resource,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17525,pnp_free_options,1,rejected,-13,other: pointer store: destination is not writable,20,20,V
+17526,pnp_check_port,1,rejected,-22,ownership: # must be referenced or trusted,46,46,U
+17527,pnp_check_mem,1,rejected,-22,ownership: # must be referenced or trusted,46,46,U
+17528,pnp_check_irq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17529,pnp_test_handler,1,admitted,0,,,,
+17530,pnp_check_dma,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17531,pnp_resource_type,1,admitted,0,,,,
+17532,pnp_add_resource,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17533,pnp_new_resource,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+17534,pnp_add_irq_resource,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17535,pnp_add_dma_resource,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17536,pnp_add_io_resource,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17537,pnp_add_mem_resource,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17538,pnp_add_bus_resource,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17539,pnp_stop_dev,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17540,pnp_start_dev,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17541,pnp_disable_dev,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17542,pnp_clean_resource_table,1,rejected,-13,memory_bounds: access beyond BTF type bounds,17,17,V
+17543,pnp_activate_dev,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17544,pnp_auto_config_dev,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17545,pnp_assign_resources,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17546,pnp_init_resources,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17547,pnp_is_active,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,711,711,U
+17548,pnp_eisa_id_to_string,1,admitted,0,,,,
+17549,pnp_resource_type_name,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17550,dbg_pnp_show_resources,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17551,pnp_option_priority_name,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (map_value),21,21,V

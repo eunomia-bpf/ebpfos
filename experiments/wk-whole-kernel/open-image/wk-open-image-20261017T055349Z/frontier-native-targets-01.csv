@@ -27,6 +27,7 @@ irqentry_enter,16,P
 irqentry_exit,16,P
 perf_output_begin,16,P
 __htab_map_lookup_elem,15,P
+_dev_printk,14,P
 acpi_debug_print,14,P
 acpi_ns_validate_handle,14,P
 acpi_handle_printk,13,P
@@ -34,7 +35,6 @@ btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
 kstrtobool,13,P
 simple_read_from_buffer,13,P
-_dev_printk,12,P
 btf_type_id_size,12,P
 perf_event_ctx_lock_nested,12,P
 xa_load,12,P
@@ -44,6 +44,7 @@ acpi_dev_for_one_check,11,P
 acpi_trip_temp,11,P
 bpf_iter_run_prog,11,P
 bpf_map_init_from_attr,11,P
+get_option,11,P
 nvidia_force_enable_hpet,11,P
 prb_next_reserve_seq,11,P
 ring_buffer_record_off,11,P
@@ -74,6 +75,7 @@ bpf_obj_free_fields,8,P
 bpf_token_capable,8,P
 btf_name_valid_identifier,8,P
 call_rcu_tasks_generic,8,P
+dev_set_name,8,P
 device_for_each_child,8,P
 device_initialize,8,P
 devres_remove,8,P
@@ -102,7 +104,6 @@ check_and_cancel_fields,7,P
 do_error_trap,7,P
 ebpfos_component_gate_exit,7,P
 env_type_is_resolve_sink,7,P
-get_option,7,P
 lookup_elem_raw,7,P
 lru_add,7,P
 memunmap,7,P
@@ -130,7 +131,6 @@ bpf_link_free,6,P
 btf_type_id_resolve,6,P
 console_trylock,6,P
 copy_map_value_locked,6,P
-dev_set_name,6,P
 die,6,P
 double_rq_lock,6,P
 ebpfos_component_gate_enter,6,P
@@ -280,6 +280,7 @@ compute_scc_callchain,4,P
 cpc_read,4,P
 cpuidle_get_driver,4,P
 d_walk,4,P
+dbg_pnp_show_option,4,P
 desc_read,4,P
 desc_update_last_finalized,4,P
 do_trap,4,P
@@ -318,6 +319,7 @@ perf_output_wakeup,4,P
 perf_swevent_cancel_hrtimer,4,P
 perf_swevent_start_hrtimer,4,P
 pgdat_balanced,4,P
+pnp_build_option,4,P
 ramfs_get_inode,4,P
 range_tree_clear,4,P
 range_tree_set,4,P
@@ -374,6 +376,7 @@ __kernel_physical_mapping_init,3,P
 __kernfs_remove,3,P
 __nbcon_atomic_flush_pending_con,3,P
 __pcpu_freelist_push,3,P
+__pnp_bus_suspend,3,P
 __purge_vmap_area_lazy,3,P
 __raw_xsave_addr,3,P
 __rb_inc_dec_mapped,3,P
@@ -442,11 +445,14 @@ bpf_vlog_reset,3,P
 btf_type_nosize_or_null,3,P
 build_open_flags,3,P
 bus_find_device,3,P
+card_remove,3,P
+card_remove_first,3,P
 check_mem_region_access,3,P
 chown_common,3,P
 cleanup_mnt,3,P
 clear_irq_vector,3,P
 clockevents_handle_noop,3,P
+compare_pnp_id,3,P
 copy_from_user_nofault,3,P
 copy_uabi_to_xstate,3,P
 cp_old_stat,3,P
@@ -892,8 +898,6 @@ calc_wheel_index,2,P
 call_direct_funcs,2,P
 can_vma_merge_left,2,P
 can_vma_merge_right,2,P
-card_remove,2,P
-card_remove_first,2,P
 cdev_purge,2,P
 cea_map_percpu_pages,2,P
 chacha_permute,2,P
@@ -1171,6 +1175,7 @@ lru_deactivate_file,2,P
 lru_lazyfree,2,P
 lru_move_tail,2,P
 make_file_dynptr,2,P
+match_device,2,P
 match_records,2,P
 math_error,2,P
 matrix_alloc_area,2,P
@@ -1238,6 +1243,11 @@ pid_open,2,P
 pid_write,2,P
 pipe_double_lock,2,P
 place_entity,2,P
+pnp_clean_resource_table,2,P
+pnp_device_detach,2,P
+pnp_disable_dev,2,P
+pnp_free_resources,2,P
+pnp_start_dev,2,P
 poll_select_finish,2,P
 populate_extra_pmd,2,P
 post_copy_siginfo_from_user,2,P
@@ -1883,6 +1893,7 @@ add_scc_backedge,1,P
 add_subprog,1,P
 add_sysfs_param,1,P
 add_tracer,1,P
+add_uevent_var,1,P
 adjust_historical_crosststamp,1,P
 adjust_jmp_off,1,P
 adjust_ptr_min_max_vals,1,P
@@ -2217,7 +2228,6 @@ cmt_latency_data,1,P
 coerce_reg_to_size,1,P
 collect_events,1,P
 comm_show,1,P
-compare_pnp_id,1,P
 compound_section_tail_page,1,P
 compute_batch_value,1,P
 cond_local_irq_disable,1,P
@@ -2297,6 +2307,7 @@ d_dispose_if_unused,1,P
 d_hash_and_lookup,1,P
 data_alloc,1,P
 dattrs_equal,1,P
+dbg_pnp_show_resources,1,P
 dcache_init,1,P
 dcache_init_early,1,P
 debug_locks_off,1,P
@@ -2561,6 +2572,7 @@ freader_cleanup,1,P
 free_area_init,1,P
 free_cpc_rcu,1,P
 free_ctx,1,P
+free_dma,1,P
 free_epc_rcu,1,P
 free_equiv_cpu_table,1,P
 free_excl_cntrs,1,P
@@ -3112,12 +3124,24 @@ platform_profile_remove,1,P
 pmd_set_huge,1,P
 pmu_dev_release,1,P
 pnc_latency_data,1,P
+pnp_activate_dev,1,P
+pnp_add_dma_resource,1,P
 pnp_add_id,1,P
+pnp_add_io_resource,1,P
+pnp_add_irq_resource,1,P
+pnp_add_mem_resource,1,P
+pnp_auto_config_dev,1,P
+pnp_check_dma,1,P
+pnp_check_irq,1,P
+pnp_check_mem,1,P
+pnp_check_port,1,P
+pnp_device_attach,1,P
 pnp_device_probe,1,P
 pnp_fixup_device,1,P
 pnp_free_options,1,P
-pnp_free_resources,1,P
 pnp_release_device,1,P
+pnp_stop_dev,1,P
+pnp_test_handler,1,P
 poison_endbr,1,P
 pollwake,1,P
 pool_mayday_timeout,1,P
