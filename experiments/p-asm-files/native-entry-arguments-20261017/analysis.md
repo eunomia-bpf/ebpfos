@@ -13,3 +13,5 @@ Both BPF executable sections are byte-identical and every loaded JIT size retain
 Raw: `results/p-native-entry-arguments-20261017/`; [inventory](raw.csv), [identities](identities.csv), [source replay](source-freeze.csv), [toolchains](toolchains.csv). The native image borrows the retained aggregate and complete BTF; canonical IR/BTF/images were not copied.
 
 Retired the superseded pushed native view, machine object and component checkpoint; all41 current thin members remain. [Removals](retirement.csv).
+
+After `3f432a8b9d` pushed the analysis and CSVs, retired **624,717,824 allocated bytes** of owned raw/scratch and the older pushed JIT aggregate. All41 live thin members, one boot view and one P build root retain. [Retirement](post-push-retirement.csv), [live inputs](live-inputs.csv).
