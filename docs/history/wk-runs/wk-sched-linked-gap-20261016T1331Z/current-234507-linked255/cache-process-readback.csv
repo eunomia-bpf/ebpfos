@@ -1,0 +1,13 @@
+metric,value
+saved_pid,3642207
+saved_pid_exists,False
+actual_collector_pid,2073956
+actual_collector_running,True
+last_report_utc,2026-10-17T03:28:46.903601+00:00
+before_allocated_bytes,193821941760
+after_allocated_bytes,189945196544
+bound_bytes,200000000000
+target_bytes,190000000000
+released_allocated_bytes,3876745216
+removed_blobs,9436
+new_collectors_started,0
