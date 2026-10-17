@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+5574,irq_domain_alloc_irqs_locked,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5575,irq_create_mapping_affinity_locked,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+5576,irq_domain_alloc_descs,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,57,V
+5577,irq_create_mapping_affinity,0,not_compiled,,"native-boundary: native inline get_current in irq_create_mapping_affinity: refused frame: non-scalar, compu",,V
+5578,__irq_domain_alloc_irqs,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+5579,__irq_domain_alloc_fwnode,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5580,irq_populate_fwspec_info,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5581,irq_domain_activate_irq,1,rejected,-13,other: pointer store: destination is not writable,25,V
+5582,__irq_domain_activate_irq,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,SC
+5583,irq_domain_deactivate_irq,1,rejected,-22,ownership: # must be referenced or trusted,28,U
+5584,register_handler_proc,1,rejected,-22,ownership: # must be referenced or trusted,13,U
+5585,register_irq_proc,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5586,irq_affinity_hint_proc_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5587,irq_node_proc_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5588,irq_effective_aff_proc_show,1,admitted,0,,,
+5589,irq_effective_aff_list_proc_show,1,admitted,0,,,
+5590,irq_spurious_proc_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5591,show_irq_affinity,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5592,irq_affinity_list_proc_open,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5593,irq_affinity_list_proc_write,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+5594,write_irq_affinity,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+5595,irq_affinity_list_proc_show,1,admitted,0,,,
+5596,irq_affinity_proc_open,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5597,irq_affinity_proc_write,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+5598,irq_affinity_proc_show,1,admitted,0,,,
+5599,unregister_irq_proc,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5600,unregister_handler_proc,0,not_compiled,,native-boundary,,V
+5601,init_irq_proc,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+5602,default_affinity_open,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5603,default_affinity_write,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+5604,default_affinity_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5605,show_interrupts,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5606,irq_fixup_move_pending,1,rejected,-13,other: pointer store: destination is not writable,27,V
+5607,irq_force_complete_move,1,rejected,-22,ownership: # must be referenced or trusted,19,U
+5608,irq_move_masked_irq,1,rejected,-13,memory_bounds: access beyond BTF type bounds,9,V
+5609,__irq_move_irq,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,V
+5610,irq_can_move_in_process_context,1,admitted,0,,,
+5611,irq_migrate_all_off_this_cpu,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5612,irq_affinity_online_cpu,1,rejected,-22,ownership: # must be referenced or trusted,28,U
+5613,irq_create_affinity_masks,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5614,default_calc_sets,1,admitted,0,,,
+5615,irq_calc_affinity_vectors,1,admitted,0,,,
+5616,trace_raw_output_irq_matrix_cpu,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5617,trace_raw_output_irq_matrix_global,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5618,trace_raw_output_irq_matrix_global_update,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5619,trace_event_raw_event_irq_matrix_global_update,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+5620,perf_trace_irq_matrix_global_update,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+5621,trace_event_raw_event_irq_matrix_global,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+5622,perf_trace_irq_matrix_global,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+5623,trace_event_raw_event_irq_matrix_cpu,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+5624,perf_trace_irq_matrix_cpu,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+5625,__traceiter_irq_matrix_reserve_managed,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,V
+5626,__probestub_irq_matrix_reserve_managed,1,admitted,0,,,
+5627,__traceiter_irq_matrix_reserve,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,V
+5628,__probestub_irq_matrix_reserve,1,admitted,0,,,
+5629,__traceiter_irq_matrix_remove_reserved,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,V
+5630,__probestub_irq_matrix_remove_reserved,1,admitted,0,,,
+5631,__traceiter_irq_matrix_remove_managed,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,V
+5632,__probestub_irq_matrix_remove_managed,1,admitted,0,,,
+5633,__traceiter_irq_matrix_online,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,V
+5634,__probestub_irq_matrix_online,1,admitted,0,,,
+5635,__traceiter_irq_matrix_offline,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,V
+5636,__probestub_irq_matrix_offline,1,admitted,0,,,
+5637,__traceiter_irq_matrix_free,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,V

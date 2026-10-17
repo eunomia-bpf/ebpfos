@@ -1,15 +1,15 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,775,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,500,U
-native-boundary,434,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",310,V
-ownership: # must be referenced or trusted,244,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,224,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,221,V
-other: pointer store: destination is not writable,85,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,789,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,501,U
+native-boundary,435,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",315,V
+ownership: # must be referenced or trusted,248,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,231,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,228,V
+other: pointer store: destination is not writable,87,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",79,V
-pointer_provenance: # invalid mem access 'scalar',78,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),57,V
+pointer_provenance: # invalid mem access 'scalar',79,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),60,V
 unresolved_symbol: unresolved extern or call binding,55,P
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,29,U
 other: # type=scalar expected=fp,28,V
@@ -18,12 +18,12 @@ codegen: unsupported argument ABI,27,V
 other: # cannot write into rdonly_untrusted_mem,26,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,25,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",24,V
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",23,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,22,V
-"memory_bounds: invalid access to map value, value_size=# off=# size=#",22,V
-memory_bounds: access beyond BTF type bounds,19,V
+memory_bounds: access beyond BTF type bounds,20,V
 other: # is ptr_<type> invalid negative access: off=-#,19,V
-"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",18,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg0,18,V
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",19,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg0,19,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
 btf_metadata: pointer store: stored value is not a BTF pointer,16,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),16,V
@@ -48,6 +48,7 @@ offset_bounds: math between untrusted_ptr_ pointer and register with unbounded m
 "other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",4,V
 other: kernel function notifier_chain_register args## pointer type PTR  is not supported,4,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),4,V
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,4,SC
 assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 btf_prototype: arg## scalar exceeds declared maximum #,3,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,3,V
@@ -57,7 +58,6 @@ other: pointer store: immediate is not a nullable null pointer,3,V
 pointer_provenance: # bitwise operator |= on pointer prohibited,3,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,3,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V
-types: LLVM ERROR: unresolved indirect call target set before BPF code generation,3,SC
 verifier_limit: The sequence of # jumps is too complex.,3,U
 assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,2,P
 assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
@@ -233,6 +233,7 @@ native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user
 "native-boundary: native inline get_current in gp_user_force_sig_segv: refused frame: non-scalar, computatio",1,V
 "native-boundary: native inline get_current in handle_invalid_op: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline get_current in hw_protection_store: refused frame: non-scalar, computational",1,V
+"native-boundary: native inline get_current in irq_create_mapping_affinity: refused frame: non-scalar, compu",1,V
 "native-boundary: native inline get_current in irq_dispose_mapping: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline get_current in irq_exit: refused frame: non-scalar, computational or multi-b",1,V
 "native-boundary: native inline get_current in kernel_waitid_prepare: refused frame: non-scalar, computation",1,V
