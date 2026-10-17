@@ -1,44 +1,44 @@
 cause,functions,owner
-native-boundary,1259,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1201,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,908,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",896,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,530,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,511,V
-ownership: # must be referenced or trusted,447,U
+native-boundary,1262,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1210,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,910,U
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",901,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,531,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,513,V
+ownership: # must be referenced or trusted,452,U
 pointer_provenance: # invalid mem access 'scalar',224,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),149,V
 other: pointer store: destination is not writable,130,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",121,V
-unresolved_symbol: unresolved extern or call binding,107,P
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",123,V
+unresolved_symbol: unresolved extern or call binding,108,P
 codegen: unsupported argument ABI,94,V
 memory_bounds: access beyond BTF type bounds,78,V
 other: # type=scalar expected=fp,71,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",64,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",65,V
 other: # cannot write into rdonly_untrusted_mem,56,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",51,V
-field_authority: pointer store: field authority missing for func## type=# off=# size=#,47,U
-"memory_write_authority: write into map forbidden, value_size=# off=# size=#",44,V
-btf_prototype: arg## fixed memory cannot erase typed write authority,43,V
-ownership: Unreleased reference id=# alloc_insn=#,43,U
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,48,U
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",45,V
+btf_prototype: arg## fixed memory cannot erase typed write authority,44,V
+ownership: Unreleased reference id=# alloc_insn=#,44,U
 btf_metadata: pointer store: stored value is not a BTF pointer,41,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",36,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,35,V
 other: # is ptr_<type> invalid negative access: off=-#,33,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,31,V
 assembly: pointer exchange requires source alignment and typed pointer storage,25,V
+return_abi: At subprogram exit the register # is not a scalar value (ptr_),25,V
+pointer_provenance: # invalid mem access '<symbol>',24,V
 other: pointer store: stored value is untrusted or expired,23,V
-pointer_provenance: # invalid mem access '<symbol>',23,V
-return_abi: At subprogram exit the register # is not a scalar value (ptr_),23,V
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,23,SC
 codegen: BPF stack limit exceeded,20,U
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,20,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),20,V
 memory_alignment: misaligned access off (#; #)+# size #,18,V
+offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,16,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,16,V
 btf_metadata: pointer store: incompatible BTF pointee,15,V
-offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,15,V
 verifier_limit: The sequence of # jumps is too complex.,15,U
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,14,U
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
@@ -49,6 +49,7 @@ pointer_provenance: Possibly NULL pointer passed to trusted arg4,11,V
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",10,V
 pointer_provenance: # bitwise operator &= on pointer prohibited,10,V
 "pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",10,V
+"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",9,V
 return_abi: At subprogram exit the register # is not a scalar value (map_value),9,V
 "other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",8,V
 native-reconcile: unresolved compiler packet ABI at native boundary,7,V
@@ -105,7 +106,6 @@ instruction: last insn is not an exit or jmp,2,U
 offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,2,V
 "other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",2,V
 "other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",2,V
-"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",2,V
 other: arg2 expected pointer to func,2,V
 other: kernel function __ebpfos_native_unit_ae18ef8158aa___do_trace_contention_begin args## point,2,V
 other: kernel function bcmp args## pointer type UNKNOWN  is not supported,2,V
@@ -117,6 +117,7 @@ other: kernel function trace_seq_putmem args## pointer type UNKNOWN  is not supp
 other: kernel function vfree args## pointer type UNKNOWN  is not supported,2,V
 other: negative offset trusted_ptr_ ptr # off=-# disallowed,2,V
 other: type_id=# offset=# size=#,2,V
+other: variable percpu_ptr_ access var_off=(#; #) disallowed,2,V
 return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),2,V
 stack: invalid write to stack # off=# size=#,2,U
 assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,1,P
@@ -833,6 +834,7 @@ native-boundary: native inline variable__ffs in intel_pmu_pebs_event_update_no_d
 "native-boundary: native inline variable__ffs in set_cpu_sibling_map: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline variable__ffs in setup_cpu_entry_areas: refused frame: non-scalar, computati",1,V
 "native-boundary: native inline variable__ffs in softirq_init: refused frame: non-scalar, computational or m",1,V
+"native-boundary: native inline variable__ffs in start_shepherd_timer: refused frame: non-scalar, computatio",1,V
 "native-boundary: native inline variable__ffs in sugov_update_shared: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline variable__ffs in sync_rcu_exp_select_node_cpus: refused frame: non-scalar, c",1,V
 "native-boundary: native inline variable__ffs in tag_pages_for_writeback: refused frame: non-scalar, computa",1,V

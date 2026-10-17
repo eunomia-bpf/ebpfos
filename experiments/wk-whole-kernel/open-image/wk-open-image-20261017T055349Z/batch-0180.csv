@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+11529,__next_zones_zonelist,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,193,U
+11530,lruvec_init,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',6,V
+11531,mod_zone_page_state,1,rejected,-13,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",21,V
+11532,mod_node_page_state,1,rejected,-13,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",27,V
+11533,inc_zone_page_state,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",16,V
+11534,inc_node_page_state,1,rejected,-13,other: variable percpu_ptr_ access var_off=(#; #) disallowed,25,V
+11535,dec_zone_page_state,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",16,V
+11536,dec_node_page_state,1,rejected,-13,other: variable percpu_ptr_ access var_off=(#; #) disallowed,20,V
+11537,__mod_zone_page_state,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+11538,__mod_node_page_state,1,rejected,-13,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",27,V
+11539,__initstub__kmod_vmstat__471_2231_vmstat_late_init7,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+11540,refresh_zone_stat_thresholds,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,186,U
+11541,__inc_zone_page_state,0,not_compiled,,native-boundary,,V
+11542,__inc_zone_state,1,rejected,-13,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",19,V
+11543,__inc_node_page_state,1,admitted,0,,,
+11544,__inc_node_state,1,rejected,-13,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",19,V
+11545,__dec_zone_page_state,0,not_compiled,,native-boundary,,V
+11546,__dec_zone_state,1,rejected,-13,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",18,V
+11547,__dec_node_page_state,1,admitted,0,,,
+11548,__dec_node_state,1,rejected,-13,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",20,V
+11549,calculate_pressure_threshold,1,admitted,0,,,
+11550,calculate_normal_threshold,1,admitted,0,,,
+11551,set_pgdat_percpu_threshold,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,V
+11552,cpu_vm_stats_fold,0,not_compiled,,native-boundary,,V
+11553,fold_diff,1,admitted,0,,,
+11554,drain_zonestat,1,admitted,0,,,
+11555,memmap_boot_pages_add,1,admitted,0,,,
+11556,memmap_pages_add,1,admitted,0,,,
+11557,quiet_vmstat,1,admitted,0,,,
+11558,need_update,1,rejected,-22,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,65,V
+11559,refresh_cpu_vm_stats,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+11560,vmstat_flush_workqueue,1,rejected,-22,ownership: # must be referenced or trusted,8,U
+11561,init_mm_internals,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+11562,vmstat_cpu_dead,1,admitted,0,,,
+11563,vmstat_cpu_online,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+11564,vmstat_cpu_down_prep,1,admitted,0,,,
+11565,start_shepherd_timer,0,not_compiled,,"native-boundary: native inline variable__ffs in start_shepherd_timer: refused frame: non-scalar, computatio",,V
+11566,vmstat_refresh,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+11567,refresh_vm_stats,1,admitted,0,,,
+11568,frag_start,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),18,V
+11569,frag_stop,1,admitted,0,,,
+11570,frag_next,1,admitted,0,,,
+11571,zoneinfo_show,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+11572,zoneinfo_show_print,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+11573,walk_zones_in_node,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+11574,frag_show_print,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+11575,pagetypeinfo_showblockcount_print,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+11576,pagetypeinfo_showfree_print,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+11577,vmstat_start,1,rejected,-22,ownership: # must be referenced or trusted,22,U
+11578,vmstat_stop,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,V
+11579,vmstat_next,1,admitted,0,,,
+11580,vmstat_show,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",446,V
+11581,pagetypeinfo_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+11582,frag_show,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+11583,vmstat_update,1,rejected,-22,ownership: # must be referenced or trusted,62,U
+11584,vmstat_shepherd,1,rejected,-22,ownership: # must be referenced or trusted,150,U
+11585,inode_to_bdi,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),33,V
+11586,bdi_unregister,1,rejected,-22,ownership: # must be referenced or trusted,8,U
+11587,bdi_register,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",45,V
+11588,bdi_register_va,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+11589,__do_trace_writeback_bdi_register,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+11590,strict_limit_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+11591,strict_limit_store,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+11592,stable_pages_required_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
