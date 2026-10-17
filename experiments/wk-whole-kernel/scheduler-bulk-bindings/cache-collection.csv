@@ -1,0 +1,2 @@
+before_allocated_bytes,after_allocated_bytes,removed_blobs,released_allocated_bytes,protected_blobs,protected_bytes_at_inventory,elapsed_seconds,max_bytes,target_bytes,bounded,scope,new_KVM_calls
+190532055040,189995163648,788,536891392,17976,2904268800,211.80468940734863,200000000000,190000000000,True,Completed collection after obsolete legacy guard removal;no causal timing claim,0
