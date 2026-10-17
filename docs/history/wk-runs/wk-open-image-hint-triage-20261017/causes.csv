@@ -42,8 +42,8 @@ hint-able,40,offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,
 hint-able,41,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,U,1,0
 hint-able,42,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1,V,1,0
 not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],736,P,0,736
-not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],501,P,501,0
-not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",148,U,148,0
+not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],502,P,502,0
+not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",149,U,149,0
 not hint-able,4,other: # type=scalar expected=fp,121,SC,81,40
 not hint-able,5,unresolved_symbol: unresolved extern or call binding,117,P,0,117
 not hint-able,6,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],102,P,102,0
@@ -59,7 +59,7 @@ not hint-able,15,verifier_limit: The sequence of # jumps is too complex.,32,U,32
 not hint-able,16,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),31,V,31,0
 not hint-able,17,return_abi: At subprogram exit the register # is not a scalar value (ptr_),26,V,26,0
 not hint-able,18,return_abi: At subprogram exit the register # is not a scalar value (map_value),23,V,23,0
-not hint-able,19,pointer_member_access: cannot access ptr member <field> with moff # in struct <type> with off # size #,20,U,20,0
+not hint-able,19,pointer_member_access: cannot access ptr member <field> with moff # in struct <type> with off # size #,22,U,22,0
 not hint-able,20,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FWD],17,P,0,17
 not hint-able,21,pointer_provenance: # bitwise operator &= on pointer prohibited,17,U,17,0
 not hint-able,22,lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,16,P,16,0

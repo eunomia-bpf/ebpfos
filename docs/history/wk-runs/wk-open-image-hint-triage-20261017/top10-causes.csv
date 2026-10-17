@@ -10,8 +10,8 @@ hint-able,8,"memory_write_authority: write into map forbidden, value_size=# off=
 hint-able,9,"memory_bounds: invalid access to map value, value_size=# off=# size=#",79,V,0,79
 hint-able,10,other: # cannot write into rdonly_untrusted_mem,77,U,77,0
 not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],736,P,0,736
-not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],501,P,501,0
-not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",148,U,148,0
+not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],502,P,502,0
+not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",149,U,149,0
 not hint-able,4,other: # type=scalar expected=fp,121,SC,81,40
 not hint-able,5,unresolved_symbol: unresolved extern or call binding,117,P,0,117
 not hint-able,6,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],102,P,102,0
