@@ -11,7 +11,7 @@
  * uses implicit RCU; only the selected native export's reachable graph counts.
  * No control body is installed over a native function or executed bare.
  */
-#if RT_CONTEXT_CASE >= 7
+#if RT_CONTEXT_CASE >= 7 && RT_CONTEXT_CASE <= 11
 struct task_struct { int pid; };
 extern struct task_struct *find_task_by_vpid(int pid) __ksym;
 extern struct task_struct *bpf_task_acquire(struct task_struct *task) __ksym;
@@ -53,7 +53,21 @@ static long callback(__u32 index, void *context)
 }
 #endif
 
-__noinline unsigned long randomize_page(unsigned long start, unsigned long range)
+#if RT_CONTEXT_CASE == 12
+#define START_CONTRACT __attribute__((btf_decl_tag("arg:max:63")))
+#else
+#define START_CONTRACT
+#endif
+#if RT_CONTEXT_CASE == 13
+#define RANGE_CONTRACT __attribute__((btf_decl_tag("arg:max:63")))
+#else
+#define RANGE_CONTRACT
+#endif
+/* A native scalar ABI alone supplies neither maximum. The diagnostic caller
+ * satisfies both; cold binding must separately check each native generation.
+ */
+__noinline unsigned long randomize_page(unsigned long start START_CONTRACT,
+                                       unsigned long range RANGE_CONTRACT)
 {
 #if RT_CONTEXT_CASE == 7
  return (find_task_by_vpid(start) != 0) + range;
@@ -95,7 +109,7 @@ SEC("syscall") int context_fixture(void *context)
 {
  /* Every object contains the same disallowed helper in its diagnostic entry.
   * Cases 1, 2, 4 and 6 also reach it from the selected native export. */
-#if RT_CONTEXT_CASE >= 7
+#if RT_CONTEXT_CASE >= 7 && RT_CONTEXT_CASE <= 11
  return randomize_page(1, 1) + implicit_rcu(1);
 #else
  return randomize_page(0, 1) + restricted_helper();

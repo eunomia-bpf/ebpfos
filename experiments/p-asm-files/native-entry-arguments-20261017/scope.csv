@@ -1,0 +1,13 @@
+metric,value
+advanced,0
+newly_admitted,0
+lost,0
+scheduler_linked_together,9
+scheduler_exports_verified,10
+prior_rcu_export_withheld,1
+invalid_cold_shapes_now_refused,4
+valid_cold_shapes_retained,1
+new_call_path_instructions,0
+timing_studies,0
+mixed_context_acceptance_complete,0
+ops_family_acceptance_complete,0

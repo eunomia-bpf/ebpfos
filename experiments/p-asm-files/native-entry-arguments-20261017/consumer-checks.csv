@@ -1,0 +1,4 @@
+consumer,result,executed_current_consumer
+function_entries,compiled,True
+function_views,compiled,False
+task_views,compiled,False

@@ -1,0 +1,11 @@
+arm,case,load_rc,second_load_rc,manager_load_rc,cold_rc,expected_cold_rc,state,descriptor,closed,matched
+before,plain--plain,0,0,0,0,0,0,5,0,1
+before,start-max--plain,0,0,0,0,0,0,5,0,1
+before,plain--start-max,0,0,0,0,0,0,5,0,1
+before,range-max--plain,0,0,0,0,0,0,5,0,1
+before,plain--range-max,0,0,0,0,0,0,5,0,1
+after,plain--plain,0,0,0,0,0,0,5,0,1
+after,start-max--plain,0,0,0,-91,-91,-1,-1,-1,1
+after,plain--start-max,0,0,0,-91,-91,-1,-1,-1,1
+after,range-max--plain,0,0,0,-91,-91,-1,-1,-1,1
+after,plain--range-max,0,0,0,-91,-91,-1,-1,-1,1
