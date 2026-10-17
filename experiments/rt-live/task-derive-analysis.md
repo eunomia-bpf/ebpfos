@@ -129,3 +129,5 @@ KVM outputs and code dumps. [Executed source equality](task-derive-data/source-c
 The pinned task image is unchanged from the sleeping-frame experiment (kernel
 B63, Linux7.1.8/Clang18.1.3); all costs and common-cohort scopes stay separate.
 Build/raw duplicates retire only after the analysis and extracts are pushed.
+
+After `16dbf159c` and the runtime step were pushed, [retirement](task-derive-data/retirement.csv) removed 458 completed owned files/55,554,048 allocated bytes across 3 build/raw/dump paths. This inventories owned allocated blocks, not net filesystem recovery (some tools were hardlinked). Every expanded raw file was byte-checked against `outputs.zip` before deletion. All 7,412 canonical common/repair/prior-task/new-task references and 7,460 retained paths, including four execution-image pairs and native/replay archives, remain hash-identical. All retained ZIP CRC readbacks pass. [Checks](task-derive-data/retirement-checks.csv). No live reader or foreign path was removed. Two reusable RT build roots remain, each below3GiB. Raw directory citations above are historical; exact execution output is retained in the archives.

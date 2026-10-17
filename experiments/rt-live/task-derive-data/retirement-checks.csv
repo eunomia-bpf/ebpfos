@@ -1,0 +1,4 @@
+check,count,result
+canonical common plus scoped repair plus prior/new task object/authority/IR references,7412,present and hash-identical
+retained images/manifests/replay paths,7460,hash-identical;all retained ZIP CRC readbacks passed
+RT build roots,2,retained;each below3GiB
