@@ -1,0 +1,19 @@
+function,controller_rc,first_complete_real_body_load_admitted,second_complete_real_body_load_admitted,cold_journal_rc,eligible,journal_closed,entries_published,entries_executed,new_link_credit,cause,owner,source_scope
+__getparam_dl,8,True,True,-95,False,False,0,0,0,entry_context: bare native entry closure unsupported,P/RT,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-0
+balance_dl,8,True,True,-95,False,False,0,0,0,entry_context: bare native entry closure unsupported,P/RT,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-1
+balance_rt,8,True,True,-95,False,False,0,0,0,entry_context: bare native entry closure unsupported,P/RT,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-2
+cpuset_cpumask_can_shrink,0,True,True,0,True,True,0,0,0,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-3
+dequeue_task_dl,0,True,True,0,True,True,0,0,0,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-4
+entity_eligible,0,True,True,0,True,True,0,0,0,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-5
+get_params,8,True,True,-95,False,False,0,0,0,entry_context: bare native entry closure unsupported,P/RT,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-6
+get_prio_dl,8,True,True,-95,False,False,0,0,0,entry_context: bare native entry closure unsupported,P/RT,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-7
+init_dl_rq,0,True,True,0,True,True,0,0,0,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-8
+place_entity,8,True,True,-95,False,False,0,0,0,entry_context: bare native entry closure unsupported,P/RT,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-9
+set_cpus_allowed_fair,0,True,True,0,True,True,0,0,0,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-10
+sugov_get_util,0,True,True,0,True,True,0,0,0,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-11
+task_tick_dl,0,True,True,0,True,True,0,0,0,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-12
+update_cfs_rq_load_avg,0,True,True,0,True,True,0,0,0,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-13
+update_deadline,0,True,True,0,True,True,0,0,0,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-14
+wait_for_completion_io,0,True,True,0,True,True,0,0,0,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-15
+wait_for_completion_io_timeout,0,True,True,0,True,True,0,0,0,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-16
+yield,0,True,True,0,True,True,0,0,0,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/cold-entries/entry-17
