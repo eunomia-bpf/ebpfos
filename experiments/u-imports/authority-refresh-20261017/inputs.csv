@@ -1,0 +1,8 @@
+path,bytes,sha256
+/workspaces/repository/.build/u-authority-refresh-20261017/current-fields,2851704,d7853ceb15bfe395551bdcac0add98ee179564d3f7c7340031715f971aa7b5e9
+/workspaces/repository/.build/u-authority-refresh-20261017/driver,2215144,71c1d72e3098abf2466a6c2a1ef3056c2badab1c777e9f0a3b40ab11b92bf448
+/workspaces/repository/.build/u-authority-refresh-20261017/loader,3614512,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+/workspaces/repository/.build/u-authority-refresh-20261017/result-codec,1765816,1a0ddf89047813e7cf769be7ed0e79dc48fbd2f83fdcb22e887489c5e83cc7ea
+/workspaces/canonical/wk-live-20261017/admission/image/vmlinux,77205144,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd
+/workspaces/canonical/wk-live-20261017/admission/image/arch/x86/boot/bzImage,3437568,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced
+/workspaces/repository/results/u-authority-refresh-20261017/input-snapshot.jsonl.gz,1795602,d735f87718df52db6e4036563d29a700b1b10c886f6fcf1c8e601933a737bf7f

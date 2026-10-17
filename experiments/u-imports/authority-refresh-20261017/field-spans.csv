@@ -1,0 +1,12 @@
+id,root,change,function,btf_id,offset,size
+12256,folio_add_new_anon_rmap,added,folio_add_new_anon_rmap,58580,32,8
+12256,folio_add_new_anon_rmap,added,folio_add_new_anon_rmap,58580,80,4
+12256,folio_add_new_anon_rmap,added,folio_add_new_anon_rmap,58580,84,4
+12488,add_page_to_zone_llist,added,add_page_to_zone_llist,65164,40,8
+12517,post_alloc_hook,added,post_alloc_hook,65164,40,8
+12693,__prefill_sheaf_pfmemalloc,added,__prefill_sheaf_pfmemalloc,71725,4,1
+12916,init_file,added,init_file,54169,0,8
+12916,init_file,added,init_file,54169,120,4
+12916,init_file,added,init_file,58225,88,4
+12916,init_file,added,init_file,58225,92,4
+13649,mnt_add_to_ns,added,mnt_add_to_ns,64178,64,8
