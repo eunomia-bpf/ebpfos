@@ -1,0 +1,6 @@
+metric,value
+compiled_originals,0
+kvm_original_loads,0
+admitted_originals,not measured
+reason,host control demonstrates source ABI preparation inlines another original before checked native marking
+scope,superseded setup only; no census verdict

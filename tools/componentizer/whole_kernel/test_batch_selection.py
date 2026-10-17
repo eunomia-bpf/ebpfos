@@ -9,6 +9,42 @@ import unittest
 UNITS=Path(os.environ['WK_UNITS']).resolve()
 
 class Selection(unittest.TestCase):
+    def test_independent_body_preparation_keeps_outside_aggregate_call(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work=Path(directory);source=work/'input.ll'
+            source.write_text('''target triple="x86_64-pc-linux-gnu"
+define internal { i64, i64 } @outside(i64 %x) {
+ %a = add i64 %x, 3
+ %p = insertvalue {i64,i64} poison, i64 %a, 0
+ %q = insertvalue {i64,i64} %p, i64 %x, 1
+ ret {i64,i64} %q
+}
+define i64 @root(i64 %x) {
+ %p = call {i64,i64} @outside(i64 %x)
+ %a = extractvalue {i64,i64} %p, 0
+ ret i64 %a
+}
+''')
+            driver=work/'driver.c'
+            driver.write_text('extern long root(long);int main(void){for(long x=-100;x<=100;x++)if(root(x)!=x+3)return 1;return 0;}')
+            for label,options in [('ordinary',[]),('independent',['--preserve-source-bodies'])]:
+                output=work/label
+                subprocess.run([UNITS,'--input',source,'--out',output,'--prepare',*options],check=True,capture_output=True)
+                unit=output/'linked.bc'
+                text=subprocess.check_output(['llvm-dis-18',unit,'-o','-'],text=True)
+                body=text.split('define i64 @root(',1)[1]
+                self.assertEqual('@outside(' in body,label=='independent')
+                executable=work/(label+'-native')
+                subprocess.run(['clang-18',unit,driver,'-o',executable],check=True,capture_output=True)
+                subprocess.run([executable],check=True)
+                if label=='independent':
+                    extracted=work/'root-unit'
+                    subprocess.run([UNITS,'--input',unit,'--out',extracted,'--select-function','root'],check=True,capture_output=True)
+                    selected=next(extracted.glob('*.bc'))
+                    isolated=subprocess.check_output(['llvm-dis-18',selected,'-o','-'],text=True)
+                    self.assertEqual(isolated.count('define '),1)
+                    self.assertRegex(isolated,r'declare (?:dso_local )?\{ i64, i64 \} @outside\(')
+
     def test_preparation_does_not_ignore_extraction_scope(self):
         with tempfile.TemporaryDirectory() as directory:
             work=Path(directory)

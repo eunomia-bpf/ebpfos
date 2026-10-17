@@ -13,3 +13,5 @@ Per-batch actual KVM receipts and audit/CSV are published here as they complete.
 RT consumes the `rt-admitted-NNNN.csv` files immediately; no other lane's result is a prerequisite.
 The watcher refreshes against newly committed compiler rules, reusing identical unit and verdict cache entries.
 The prior closed-callee full batch022937 is superseded, with its partial evidence retained.
+
+Superseded before any root compilation or KVM: a real host control (`body-scope-control/`) demonstrates default whole-source preparation inlining outside's aggregate-return body into root before per-root checked imports. No body verdict is credited. The corrected successor disables interprocedural source-body inlining/specialization during preparation, retaining ordinary checked imports per root. The terminated setup retains commands, controls and compressed source receipts.

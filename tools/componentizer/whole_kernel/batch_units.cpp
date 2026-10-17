@@ -65,6 +65,8 @@ static cl::list<std::string> SelectFunctions("select-function", cl::CommaSeparat
     cl::desc("Extract only these function names from this input module"));
 static cl::opt<bool> Inventory("inventory", cl::init(false));
 static cl::opt<bool> Prepare("prepare", cl::init(false));
+static cl::opt<bool> PreserveSourceBodies("preserve-source-bodies", cl::init(false),
+    cl::desc("Prepare metadata without interprocedural ABI inlining/specialization; import outside calls per root"));
 static cl::opt<bool> LazyInput("lazy-input", cl::init(true),
     cl::desc("Read only selected extraction bodies; preparation stays eager"));
 static cl::opt<bool> UnitContext("unit-context", cl::init(true),
@@ -244,7 +246,7 @@ int main(int argc, char **argv) {
   // while private linkage and complete parameter identities still exist:
   // per-function extraction exports roots and removes the private debug flag.
   // This changes debug descriptions only, not executable values or contracts.
-  if (Prepare) {
+  if (Prepare && !PreserveSourceBodies) {
     unsigned implicitResults=ebpfos::lowerIntegerSRetABI(*source,true);
     errs() << "IMPLICIT_INTEGER_RESULT_ABI functions=" << implicitResults << '\n';
     // Preserve ordinary calls, effects and source scopes while removing

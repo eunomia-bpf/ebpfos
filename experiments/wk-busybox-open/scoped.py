@@ -258,7 +258,7 @@ def outside_bpf_unit(records, members, originals):
     return sorted(outside)
 
 
-def prepare(runner, build, raw, *, module_mode=False):
+def prepare(runner, build, raw, *, module_mode=False, preserve_source_bodies=False):
     """Same full-source preparation inputs as WK, without a full compile batch."""
     rc,text=runner.invoke(['python3',runner.ROOT/'experiments/p-asm-files/prepare-batch.py',
         '--out',build/'assembly-catalog.json'],raw/'assembly-catalog.gz')
@@ -280,12 +280,15 @@ def prepare(runner, build, raw, *, module_mode=False):
     del image
     if rc:raise RuntimeError('assembly preparation: '+text[-2000:])
     packed(raw/'assembly-report.json.gz',(build/'assembly-report.json').read_bytes())
-    bound=runner.prepare_call_bindings(build,raw,**({'catalog': True} if module_mode else {}))
+    bound=runner.prepare_call_bindings(build,raw,
+        **({'catalog': True} if module_mode else {}),
+        **({'preserve_source_bodies': True} if preserve_source_bodies else {}))
     output=build/'prepared/linked.bc'
     native_forwarding = runner.NATIVE_SET if (runner.NATIVE_SET and
         (runner.TOOLS/'native_set/forward_varargs.h').is_file()) else None
     rc,text=runner.cached_command('image/prepare',[
         build/'units','--input',bound,'--out',build/'prepared','--prepare',
+        *(['--preserve-source-bodies'] if preserve_source_bodies else []),
         '--linker-map',runner.CANONICAL/'linker.map',
         *(['--native-set',native_forwarding] if native_forwarding else [])],raw/'prepare.gz',
         {'unit':bound,'linker_map':runner.CANONICAL/'linker.map',
@@ -415,7 +418,8 @@ def measure(args):
     try:
         build_all(runner,captured,ROOT,build,raw,args.jobs);runner.TOOLS=captured.root/'tools/componentizer'
         runner.ROOT=captured.root
-        prepared=prepare(runner,build,raw,module_mode=module_mode or whole_open)
+        prepared=prepare(runner,build,raw,module_mode=module_mode or whole_open,
+                         preserve_source_bodies=whole_open)
         runner.ROOT=ROOT
         rc,text=runner.inventory_table(build,prepared,build/'inventory',raw/'inventory.gz','busybox/prepared-inventory')
         if rc:raise RuntimeError(text[-2000:])

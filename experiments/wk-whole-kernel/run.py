@@ -522,7 +522,7 @@ def reuse_prepared_snapshot(snapshot, compare_stock=None):
     return reuse
 
 
-def prepare_call_bindings(build, run, *, catalog=False):
+def prepare_call_bindings(build, run, *, catalog=False, preserve_source_bodies=False):
     prepared = build/'bindings.bc'
     reports = {'static-bindings': build/'static-bindings.json',
                'field-bindings': build/'field-bindings.json',
@@ -534,6 +534,11 @@ def prepare_call_bindings(build, run, *, catalog=False):
     inputs = {'unit': build/'assembly.bc', 'source_elf': CANONICAL/'vmlinux'}
     plugins = ['-load-pass-plugin='+str(build/'bindings.so'), '-load-pass-plugin='+str(build/'loop-counts.so')]
     passes = 'ebpfos-static-call-lower,ebpfos-indirect-lower,ebpfos-finite-loop-calls,verify'
+    if preserve_source_bodies:
+        # Keep the source callee boundary intact until each independent root
+        # selects its checked imports. Native checking remains unchanged.
+        env['EBPFOS_PRESERVE_SOURCE_CALLS'] = '1'
+        passes = 'ebpfos-static-call-lower,ebpfos-indirect-lower,verify'
     if NATIVE_SET:
         # Lifting can expose another source alias. Retain the same checked
         # native boundary before the static pass considers its trampoline.

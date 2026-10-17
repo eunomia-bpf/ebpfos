@@ -10,8 +10,11 @@ namespace ebpfos::native_set {
 // image prototype, argument contracts and actual import still need checking.
 class SourceCallBoundaries {
   std::set<std::string> names;
+  bool preserveAll = false;
 public:
   SourceCallBoundaries() {
+    if(const char *value=std::getenv("EBPFOS_PRESERVE_SOURCE_CALLS"))
+      preserveAll=llvm::StringRef(value)=="1";
     if(const char *path=std::getenv("EBPFOS_NATIVE_SET")) {
       auto list=read(path);
       for(auto &[source,target]:list.sources)names.insert(source);
@@ -19,7 +22,7 @@ public:
     }
   }
   bool contains(const llvm::Function &function) const {
-    return names.count(function.getName().str());
+    return preserveAll || names.count(function.getName().str());
   }
 };
 } // namespace ebpfos::native_set

@@ -1,0 +1,10 @@
+metric,value
+ordinary_prepare_outside_calls_in_root,0
+preserved_prepare_outside_calls_in_root,1
+isolated_real_definitions,1
+native_input_comparisons,402
+host_unit_tests,4
+source_boundary_flag_controls,3
+existing_boundary_and_preparation_controls,47
+new_kvm_loads,0
+new_admissions,unmeasured
