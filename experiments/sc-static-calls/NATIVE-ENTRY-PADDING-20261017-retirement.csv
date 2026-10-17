@@ -1,0 +1,2 @@
+path,files,allocated_bytes,archive,archive_bytes,archive_sha256,feature_commit,protected_records,all_hashes_preserved
+.build/sc-l1-refresh-20261016/entry-slots-20261017,29,166666240,results/sc-entry-slots-20261017/diagnostics.tar.gz,78220202,054a2bba543377af62f20b15b6a35027747823682c614d93e3733254cccedd25,f356affed94705b502a93fcbe7716fc224e2febc,28,1
