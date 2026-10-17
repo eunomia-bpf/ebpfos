@@ -1,0 +1,5 @@
+function,evidence,stop,rerun
+pcpu_next_md_free_region,older saved U/WK report retained by the previous field-writer step,own body admitted; incomplete callee closure,False
+pcpu_chunk_refresh_hint,older saved U/WK report retained by the previous field-writer step,unbounded offset at instruction 345,False
+__mod_zone_page_state,previous step saved no completed row; this scheduler scope does not include it,not remeasured,False
+_prb_read_valid,previous step saved WK row 5307,native-boundary; own body not_compiled,False
