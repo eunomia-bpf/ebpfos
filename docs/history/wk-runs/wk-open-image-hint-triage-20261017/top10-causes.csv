@@ -1,18 +1,18 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,744,U,744,0
+hint-able,1,ownership: # must be referenced or trusted,746,U,746,0
 hint-able,2,pointer_provenance: # invalid mem access 'scalar',363,U,363,0
 hint-able,3,other: pointer store: destination is not writable,186,U,186,0
 hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,150,V,150,0
 hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",117,V,117,0
-hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,99,U,99,0
+hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,100,U,100,0
 hint-able,7,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",82,U,82,0
 hint-able,8,"memory_bounds: invalid access to map value, value_size=# off=# size=#",79,V,0,79
 hint-able,9,btf_metadata: pointer store: stored value is not a BTF pointer,78,U,78,0
 hint-able,10,other: # cannot write into rdonly_untrusted_mem,77,U,77,0
-not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],729,P,0,729
+not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],731,P,0,731
 not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],493,P,493,0
-not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",146,U,146,0
-not hint-able,4,other: # type=scalar expected=fp,120,SC,80,40
+not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",148,U,148,0
+not hint-able,4,other: # type=scalar expected=fp,121,SC,81,40
 not hint-able,5,unresolved_symbol: unresolved extern or call binding,117,P,0,117
 not hint-able,6,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],102,P,102,0
 not hint-able,7,memory_bounds: access beyond BTF type bounds,101,U,101,0
