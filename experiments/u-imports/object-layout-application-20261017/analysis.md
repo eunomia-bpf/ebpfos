@@ -1,0 +1,15 @@
+# Applying typed object contracts to scalar-load failures
+
+Regressions first:all8 saved scheduler originals retain admission in16 fresh paired real KVM loads,with the global root checked in both arms. The117 forwarding,11 mixed object/buffer and11 generated-hint controls pass;all55 hint-control tables remain unchanged. [Regressions](regressions.csv),[host controls](host-controls.csv),[actual inputs](inputs.csv).
+
+The next complete frozen group is363 originals whose own-body first stop is invalid mem access scalar. It contains5 scheduler functions;core is prepared first. None of the363 names appears in the frozen committed live-link ledger. One extra hub,__mod_zone_page_state,is kept separate from the group and the8 regression controls. The larger ownership group was already applied in the prior740-body run;its field-lifetime obligations remain unresolved. This is the largest remaining unapplied data-representation group,not another whole-image batch.
+
+The current compiler already gives the selected core input parameters matching checked nominal object contracts. The original source/native pointer layouts match;the saved WK entries used byte-memory inputs and their loaded pointers became scalars. A host-only diagnostic traces the source use walk's refusals and makes no product transformation. No speculative input/field trust rule is added. This batch applies the already landed generic object-input,storage and writer rules to all363 bodies with one frozen compiler stack;it does not isolate a new compiler change.
+
+The exact previously verified compiler stack is restored from the pushed612MB ownership-extension archive;the normal subprograms pass includes0d1a9602d. All1638 restored tracked componentizer paths are compared with committed HEAD:only the separate guarded_specialize tool and its test differ;neither is consumed by this compiler pipeline. Both older files and the comparison remain raw. LLVM18.1.3 emits BPFv4. L1 retains its approved typed-store/global-argument checks,the inherited2048-subprogram cap(upstream256),and the1000000 processed-instruction limit.
+
+Fresh source compilation is in progress. After44 completed bodies,the exact input/compiler cohort resumes with4 host workers instead of2;two interrupted partial builds and all completed results are retained. No guest is interrupted and no incomplete body is called a compiler failure. The scope remains363 class members+1 separate hub+8 regressions. Own-body verification,complete-load admission and live-entry delivery will be reported separately.
+
+Newly verified0/new live links0 at this checkpoint. Hints added inference0/Linux0/proposals0;read promotions0. Initialization,every-writer and publication/lifetime obligations remain open,so acceptance PoCs#1/#3 stay unaccepted. No new native registration,verifier change,budget,KOperation or runtime check. Cleanup:removed0 files;one owned U build remains for this scoped application.
+
+Raw: `results/u-object-layout-20261017/`. Exact source/binaries,original IR hashes,matched saved ELF/write tables,source-layout diagnostics,commands and regression guest outputs remain retained. No foreign tree is touched.
