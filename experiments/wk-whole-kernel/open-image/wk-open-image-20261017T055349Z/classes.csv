@@ -1,35 +1,35 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,964,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,584,U
-native-boundary,579,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",453,V
-ownership: # must be referenced or trusted,326,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,318,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,317,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,979,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,588,U
+native-boundary,586,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",459,V
+ownership: # must be referenced or trusted,327,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,320,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,318,V
 other: pointer store: destination is not writable,107,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",102,V
 pointer_provenance: # invalid mem access 'scalar',94,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),89,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),91,V
 unresolved_symbol: unresolved extern or call binding,88,P
 other: # cannot write into rdonly_untrusted_mem,38,V
 other: # type=scalar expected=fp,38,V
-memory_bounds: access beyond BTF type bounds,36,V
+memory_bounds: access beyond BTF type bounds,37,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",36,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,35,U
 codegen: unsupported argument ABI,33,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",33,V
-"memory_write_authority: write into map forbidden, value_size=# off=# size=#",31,V
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",32,V
 btf_metadata: pointer store: stored value is not a BTF pointer,29,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",26,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,26,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,25,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,24,V
 other: # is ptr_<type> invalid negative access: off=-#,22,V
+other: pointer store: stored value is untrusted or expired,19,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),19,V
-other: pointer store: stored value is untrusted or expired,18,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,15,V
-pointer_provenance: # invalid mem access '<symbol>',14,V
+pointer_provenance: # invalid mem access '<symbol>',15,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,13,U
 assembly: pointer exchange requires source alignment and typed pointer storage,11,V
@@ -44,6 +44,7 @@ other: arg1 expected pointer to func,8,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,6,V
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,6,SC
 verifier_limit: The sequence of # jumps is too complex.,6,U
+memory_alignment: misaligned access off (#; #)+# size #,5,V
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,5,V
 return_abi: At subprogram exit the register # is not a scalar value (map_value),5,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),5,V
@@ -66,13 +67,13 @@ other: math between trusted_ptr_ pointer and # is not allowed,3,V
 other: pointer store: immediate is not a nullable null pointer,3,V
 pointer_provenance: # bitwise operator |= on pointer prohibited,3,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,3,V
+assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,P
 assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,2,P
 assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
 assembly: typed CPU/context storage binding required,2,U
 call_structure: recursive call,2,SC
 codegen: only small returns supported,2,V
 instruction: last insn is not an exit or jmp,2,U
-memory_alignment: misaligned access off (#; #)+# size #,2,V
 "native-boundary: {""native_entries"":#,""stock_helper_reads"":#,""native_deferred_initializers"":#}",2,V
 native-reconcile: unresolved compiler packet ABI at native boundary,2,V
 "other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",2,V
@@ -97,7 +98,6 @@ verifier_limit: BPF program is too large. Processed # insn,2,U
 assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,1,P
 assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,1,P
 assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,P
-assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,1,P
 assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,V
 assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,1,P
 "assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,P
@@ -107,6 +107,7 @@ codegen: aggregate returns are not supported,1,V
 global_linkage: callback function not static,1,V
 lock_state: kernel function __wake_up_common_lock args## pointer type UNKNOWN  is not supported,1,U
 lock_state: kernel function rcu_poll_gp_seq_start_unlocked args## pointer type INT unsigned long is no,1,U
+loop_bound: infinite loop detected at insn #,1,U
 memory_bounds: access beyond the end of member flags (mend:#) in struct kthread_worker with off # size #,1,V
 memory_bounds: access beyond the end of member microcode (mend:#) in struct cpuinfo_x86 with off # size #,1,V
 memory_bounds: access beyond the end of member poll_event (mend:#) in struct seq_file with off # size #,1,V
@@ -305,6 +306,8 @@ native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user
 "native-boundary: native inline get_current in hrtimer_setup_sleeper_on_stack: refused frame: non-scalar, co",1,U
 "native-boundary: native inline get_current in hw_protection_store: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline get_current in ignore_task_cpu: refused frame: non-scalar, computational or ",1,V
+"native-boundary: native inline get_current in instance_mkdir: refused frame: non-scalar, computational or m",1,V
+"native-boundary: native inline get_current in instance_rmdir: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in irq_create_mapping_affinity: refused frame: non-scalar, compu",1,V
 "native-boundary: native inline get_current in irq_dispose_mapping: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline get_current in irq_exit: refused frame: non-scalar, computational or multi-b",1,V
@@ -379,9 +382,11 @@ native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user
 "native-boundary: native inline get_current in target_store: refused frame: non-scalar, computational or mul",1,V
 "native-boundary: native inline get_current in task_join_group_stop: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline get_current in text_poke_set: refused frame: non-scalar, computational or mu",1,V
+"native-boundary: native inline get_current in trace_array_destroy: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline get_current in trace_array_get_by_name: refused frame: non-scalar, computati",1,V
 "native-boundary: native inline get_current in trace_options_core_write: refused frame: non-scalar, computat",1,V
 "native-boundary: native inline get_current in trace_options_write: refused frame: non-scalar, computational",1,V
+"native-boundary: native inline get_current in trace_set_options: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline get_current in trace_syscall_enter: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline get_current in tracing_buffers_ioctl: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline get_current in tracing_buffers_release: refused frame: non-scalar, computati",1,V
@@ -399,6 +404,7 @@ native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user
 "native-boundary: native inline get_current in unwind_deferred_task_exit: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline get_current in update_ftrace_direct_add: refused frame: non-scalar, computat",1,V
 "native-boundary: native inline get_current in update_ftrace_direct_del: refused frame: non-scalar, computat",1,V
+"native-boundary: native inline get_current in update_tracer_options: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline get_current in user_buffer_put: refused frame: non-scalar, computational or ",1,V
 "native-boundary: native inline get_current in vprintk_store: refused frame: non-scalar, computational or mu",1,V
 "native-boundary: native inline get_current in workqueue_init: refused frame: non-scalar, computational or m",1,V
@@ -500,6 +506,7 @@ other: kernel function tlb_remove_table args## pointer type UNKNOWN  is not supp
 other: kernel function trace_seq_putmem_hex args## pointer type UNKNOWN  is not supported,1,V
 other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,1,V
 other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,V
+other: same insn cannot be used with different pointers,1,V
 other: variable ? access var_off=(#; #) disallowed,1,V
 pointer_provenance: # bitwise operator &= on pointer prohibited,1,V
 pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,V
