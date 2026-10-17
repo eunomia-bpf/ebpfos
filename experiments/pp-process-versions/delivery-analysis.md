@@ -126,3 +126,5 @@ and all 816 byte-identical original object/authority/final-IR files.
 [Replay](delivery-data/archive.csv). Completed raw and rebuildable scratch retire
 only after this analysis and its small CSVs are pushed. Two reusable RT build
 roots remain below 3 GiB each.
+
+After `a8f861f32` was pushed, [retirement](delivery-data/retirement.csv) removed 8,760 completed files / 941,731,840 allocated file bytes across three owned build/raw paths. The raw directories cited above are now historical. [Compact execution receipts](delivery-data/retained-observations.csv), exact source/executable replay, the shared PP bundle and all 6,630 current whole-image artifact references remain hash-identical. [Readback](delivery-data/retirement-checks.csv). No live process referenced a removed path; no foreign path was removed. Two reusable RT build roots remain, with the bounded arrival batch still active.

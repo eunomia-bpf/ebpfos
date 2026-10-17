@@ -1,0 +1,4 @@
+check,count,result
+current 2210 object/authority/final-IR references,6630,present and hash-identical
+retained unique artifact/archive paths,6634,hash-identical
+RT build roots,2,retained; each under 3 GiB
