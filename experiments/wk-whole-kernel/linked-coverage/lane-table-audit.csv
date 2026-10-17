@@ -8,6 +8,7 @@ experiments/p-asm-files/macro-source-scopes-20261017/scheduler-links.csv,linked_
 experiments/p-asm-files/native-context-contracts-20261017/entries.csv,linked_in_place,10,10,,
 experiments/p-asm-files/native-entry-coalesce-20261017/functions.csv,scoped_linked,8,8,,
 experiments/p-asm-files/native-rcu-contracts-20261017/entries.csv,linked_in_place,10,10,,
+experiments/p-asm-files/rcu-call-composition-20261017/scheduler-links.csv,linked_together,9,9,,
 experiments/p-asm-files/scheduler-native-entry-20261017/functions.csv,linked,2,2,,
 experiments/p-asm-files/scope-dependency-safety-20261017/scheduler-links.csv,linked_together,9,9,,
 experiments/p-asm-files/semantic-source-scopes-20261017/scheduler-links.csv,linked_together,9,9,,
