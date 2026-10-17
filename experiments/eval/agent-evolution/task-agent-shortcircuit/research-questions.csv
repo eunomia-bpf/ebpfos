@@ -1,0 +1,6 @@
+question,result,evidence,limit
+coverage,Same six real bodies re-admit per boot; no new canonical name,admissions.csv;exports.csv,No new whole-image credit
+overhead,Failing qualification short-circuits; every successful candidate still runs three trials,qualification-cost.csv;publication-cost.csv;legacy-comparisons.csv,No net lifetime-profit or isolated dispatch price
+switching,Held task keeps its view across input change and freshly chooses rollback,requests.csv;models.csv;releases.csv,API wall is not machine pause
+safety,"Complete work, actual calls, data, addresses and resource restoration checked",checks.csv;samples.csv;useful-work.csv,Finite executions; unchanged kernel verifier
+usefulness,Measure and reduce an agent monitoring cost exposed in the previous run,qualification-totals.csv;trials.csv,Same bounded no-hook mmap component; no universal optimizer

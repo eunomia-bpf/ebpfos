@@ -1,0 +1,9 @@
+arm,client,decisions,trial_rounds,selected_trial_units,selected_trial_mmap_calls,qualification_without_cold_ns,cold_charge_ns,keeps
+full-forward,L,3,9,110592,184320,890172184,499765937,3
+full-forward,N,3,9,110592,110592,773085282,0,0
+early-forward,L,3,9,110592,184320,883457301,153824873,3
+early-forward,N,3,3,36864,36864,256741508,0,0
+early-reverse,L,3,9,110592,184320,887089190,209751383,3
+early-reverse,N,3,3,36864,36864,252412227,0,0
+full-reverse,L,3,9,110592,184320,902057060,359348345,2
+full-reverse,N,3,9,110592,110592,775526016,0,0

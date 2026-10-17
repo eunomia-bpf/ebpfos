@@ -1,0 +1,6 @@
+stage,arm,rc,new_KVM_calls,image_sha256,clock,actual_before,actual_after
+host-controller-build,all,0,0,,,,
+KVM,full-forward,0,1,4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c,CLOCK_MONOTONIC,tsc,tsc
+KVM,early-forward,0,1,4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c,CLOCK_MONOTONIC,tsc,tsc
+KVM,early-reverse,0,1,4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c,CLOCK_MONOTONIC,tsc,tsc
+KVM,full-reverse,0,1,4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c,CLOCK_MONOTONIC,tsc,tsc

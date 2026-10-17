@@ -1,0 +1,14 @@
+arm,phase,samples,minimum_ns,median_ns,maximum_ns,scope
+full-forward,initial-keep,3,11670,13621,15700,Synchronous selection API; no machine-wide pause or ordinary-call cost attribution
+full-forward,monitor-rollback,3,12550,13280,13441,Synchronous selection API; no machine-wide pause or ordinary-call cost attribution
+full-forward,restore-native,3,11830,12071,12690,Synchronous selection API; no machine-wide pause or ordinary-call cost attribution
+early-forward,initial-keep,3,12651,13921,14940,Synchronous selection API; no machine-wide pause or ordinary-call cost attribution
+early-forward,monitor-rollback,3,12551,13400,13550,Synchronous selection API; no machine-wide pause or ordinary-call cost attribution
+early-forward,restore-native,3,15090,15430,15561,Synchronous selection API; no machine-wide pause or ordinary-call cost attribution
+early-reverse,initial-keep,3,12561,12860,13790,Synchronous selection API; no machine-wide pause or ordinary-call cost attribution
+early-reverse,monitor-rollback,3,12480,12541,13240,Synchronous selection API; no machine-wide pause or ordinary-call cost attribution
+early-reverse,restore-native,3,13250,14890,38051,Synchronous selection API; no machine-wide pause or ordinary-call cost attribution
+full-reverse,initial-keep,2,11840,13685.0,15530,Synchronous selection API; no machine-wide pause or ordinary-call cost attribution
+full-reverse,initial-rollback,1,12140,12140,12140,Synchronous selection API; no machine-wide pause or ordinary-call cost attribution
+full-reverse,monitor-rollback,3,13730,14560,15040,Synchronous selection API; no machine-wide pause or ordinary-call cost attribution
+full-reverse,restore-native,3,14280,15340,16050,Synchronous selection API; no machine-wide pause or ordinary-call cost attribution

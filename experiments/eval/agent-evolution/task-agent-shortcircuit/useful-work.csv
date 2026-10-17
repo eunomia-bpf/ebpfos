@@ -1,0 +1,13 @@
+arm,copy,unchanged_useful_windows,unchanged_useful_units,useful_units_equal,scope
+full-forward,0,8,3407936,True,Same client modes and complete allocation work; separately loaded copies/boots are not identical physical histories
+full-forward,1,8,3407936,True,Same client modes and complete allocation work; separately loaded copies/boots are not identical physical histories
+full-forward,2,8,3407936,True,Same client modes and complete allocation work; separately loaded copies/boots are not identical physical histories
+early-forward,0,8,3407936,True,Same client modes and complete allocation work; separately loaded copies/boots are not identical physical histories
+early-forward,1,8,3407936,True,Same client modes and complete allocation work; separately loaded copies/boots are not identical physical histories
+early-forward,2,8,3407936,True,Same client modes and complete allocation work; separately loaded copies/boots are not identical physical histories
+early-reverse,0,8,3407936,True,Same client modes and complete allocation work; separately loaded copies/boots are not identical physical histories
+early-reverse,1,8,3407936,True,Same client modes and complete allocation work; separately loaded copies/boots are not identical physical histories
+early-reverse,2,8,3407936,True,Same client modes and complete allocation work; separately loaded copies/boots are not identical physical histories
+full-reverse,0,8,3407936,True,Same client modes and complete allocation work; separately loaded copies/boots are not identical physical histories
+full-reverse,1,8,3407936,True,Same client modes and complete allocation work; separately loaded copies/boots are not identical physical histories
+full-reverse,2,8,3407936,True,Same client modes and complete allocation work; separately loaded copies/boots are not identical physical histories

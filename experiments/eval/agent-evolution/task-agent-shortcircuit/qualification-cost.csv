@@ -1,0 +1,25 @@
+arm,copy,client,rounds,early_stop,keep,post_deployment_rollback,selected_trial_units,selected_trial_mmap_calls,held_control_units,qualification_ns,cold_charge_ns,qualification_without_cold_ns,scope
+full-forward,0,L,3,False,True,False,36864,61440,576,786789658,499765937,287023721,Guest wall includes selection/control/checks; successful keep still requires three trials
+full-forward,0,N,3,False,False,True,36864,36864,576,260329923,0,260329923,Guest wall includes selection/control/checks; successful keep still requires three trials
+full-forward,1,L,3,False,True,False,36864,61440,576,303188640,0,303188640,Guest wall includes selection/control/checks; successful keep still requires three trials
+full-forward,1,N,3,False,False,True,36864,36864,576,261098709,0,261098709,Guest wall includes selection/control/checks; successful keep still requires three trials
+full-forward,2,L,3,False,True,False,36864,61440,576,299959823,0,299959823,Guest wall includes selection/control/checks; successful keep still requires three trials
+full-forward,2,N,3,False,False,True,36864,36864,576,251656650,0,251656650,Guest wall includes selection/control/checks; successful keep still requires three trials
+early-forward,0,L,3,False,True,False,36864,61440,576,446628661,153824873,292803788,Guest wall includes selection/control/checks; successful keep still requires three trials
+early-forward,0,N,1,True,False,True,12288,12288,192,87886125,0,87886125,Guest wall includes selection/control/checks; successful keep still requires three trials
+early-forward,1,L,3,False,True,False,36864,61440,576,303248141,0,303248141,Guest wall includes selection/control/checks; successful keep still requires three trials
+early-forward,1,N,1,True,False,True,12288,12288,192,86253461,0,86253461,Guest wall includes selection/control/checks; successful keep still requires three trials
+early-forward,2,L,3,False,True,False,36864,61440,576,287405372,0,287405372,Guest wall includes selection/control/checks; successful keep still requires three trials
+early-forward,2,N,1,True,False,True,12288,12288,192,82601922,0,82601922,Guest wall includes selection/control/checks; successful keep still requires three trials
+early-reverse,0,L,3,False,True,False,36864,61440,576,299873991,0,299873991,Guest wall includes selection/control/checks; successful keep still requires three trials
+early-reverse,0,N,1,True,False,True,12288,12288,192,87362450,0,87362450,Guest wall includes selection/control/checks; successful keep still requires three trials
+early-reverse,1,L,3,False,True,False,36864,61440,576,305482778,0,305482778,Guest wall includes selection/control/checks; successful keep still requires three trials
+early-reverse,1,N,1,True,False,True,12288,12288,192,84756795,0,84756795,Guest wall includes selection/control/checks; successful keep still requires three trials
+early-reverse,2,L,3,False,True,False,36864,61440,576,491483804,209751383,281732421,Guest wall includes selection/control/checks; successful keep still requires three trials
+early-reverse,2,N,1,True,False,True,12288,12288,192,80292982,0,80292982,Guest wall includes selection/control/checks; successful keep still requires three trials
+full-reverse,0,L,3,False,True,False,36864,61440,576,286814139,0,286814139,Guest wall includes selection/control/checks; successful keep still requires three trials
+full-reverse,0,N,3,False,False,True,36864,36864,576,257445369,0,257445369,Guest wall includes selection/control/checks; successful keep still requires three trials
+full-reverse,1,L,3,False,True,False,36864,61440,576,305534960,0,305534960,Guest wall includes selection/control/checks; successful keep still requires three trials
+full-reverse,1,N,3,False,False,True,36864,36864,576,254087105,0,254087105,Guest wall includes selection/control/checks; successful keep still requires three trials
+full-reverse,2,L,3,False,False,False,36864,61440,576,669056306,359348345,309707961,Guest wall includes selection/control/checks; successful keep still requires three trials
+full-reverse,2,N,3,False,False,False,36864,36864,576,263993542,0,263993542,Guest wall includes selection/control/checks; successful keep still requires three trials
