@@ -1,0 +1,13 @@
+metric,value
+new_linked_in_place,7
+new_scheduler,1
+new_BusyBox,0
+resident_functions,7
+entry_byte_checks,70
+decoded_targets,56
+compiled_calls,16
+per_call_cost,unmeasured
+hint_inferred,0
+hint_Linux,0
+hint_proposed,0
+new_read_promotions,0

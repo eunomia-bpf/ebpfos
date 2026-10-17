@@ -1,0 +1,8 @@
+module,function,first_object,second_object,first_fields,second_fields,first_btf_id,second_btf_id,distinct_objects
+arch/x86/kernel,arch_uprobe_abort_xol,/0.o,/0.o,/1.tsv,/1.tsv,32,32,0
+kernel/sched,switching_from_fair,/2.o,/2.o,/3.tsv,/3.tsv,393,393,0
+mm,folio_invalidate,/4.o,/4.o,/5.tsv,/5.tsv,65,65,0
+mm,vma_mmu_pagesize,/6.o,/6.o,/7.tsv,/7.tsv,38,38,0
+fs,vfs_listxattr,/8.o,/8.o,/9.tsv,/9.tsv,80,80,0
+fs,sync_fs_one_sb,/10.o,/10.o,/11.tsv,/11.tsv,193,193,0
+fs,vfs_fileattr_get,/12.o,/12.o,/13.tsv,/13.tsv,75,75,0

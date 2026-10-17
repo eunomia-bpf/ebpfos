@@ -1,0 +1,15 @@
+function,version,slot,rc
+arch_uprobe_abort_xol,1,0,0
+arch_uprobe_abort_xol,2,16,0
+switching_from_fair,1,4,0
+switching_from_fair,2,20,0
+folio_invalidate,1,5,0
+folio_invalidate,2,21,0
+vma_mmu_pagesize,1,6,0
+vma_mmu_pagesize,2,22,0
+vfs_listxattr,1,3,0
+vfs_listxattr,2,19,0
+sync_fs_one_sb,1,1,0
+sync_fs_one_sb,2,17,0
+vfs_fileattr_get,1,2,0
+vfs_fileattr_get,2,18,0

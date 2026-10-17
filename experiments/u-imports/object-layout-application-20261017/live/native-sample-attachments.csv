@@ -1,0 +1,8 @@
+function,version,slot,rc
+arch_uprobe_abort_xol,0,0,0
+sync_fs_one_sb,0,1,0
+vfs_fileattr_get,0,2,0
+vfs_listxattr,0,3,0
+switching_from_fair,0,4,0
+folio_invalidate,0,5,0
+vma_mmu_pagesize,0,6,0

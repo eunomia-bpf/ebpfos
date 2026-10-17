@@ -1,0 +1,8 @@
+module,function,load_first,load_second,cold_link,eligible,linked,per_call_median_ns,per_call_tail_ns,retained_first,offered_cold_link,retained_second,first_only_cold_link,second_only_cold_link
+arch/x86/kernel,arch_uprobe_abort_xol,0,0,0,1,0,,,0,0,0,,
+kernel/sched,switching_from_fair,0,0,0,1,0,,,0,0,0,,
+mm,folio_invalidate,0,0,0,1,0,,,0,0,0,,
+mm,vma_mmu_pagesize,0,0,0,1,0,,,0,0,0,,
+fs,vfs_listxattr,0,0,0,1,0,,,0,0,0,,
+fs,sync_fs_one_sb,0,0,0,1,0,,,0,0,0,,
+fs,vfs_fileattr_get,0,0,0,1,0,,,0,0,0,,

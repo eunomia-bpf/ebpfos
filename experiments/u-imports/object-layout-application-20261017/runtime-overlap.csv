@@ -1,0 +1,8 @@
+function,in_frozen_ledger,newly_linked,BusyBox
+arch_uprobe_abort_xol,False,True,False
+switching_from_fair,False,True,False
+folio_invalidate,False,True,False
+vma_mmu_pagesize,False,True,False
+vfs_listxattr,False,True,False
+sync_fs_one_sb,False,True,False
+vfs_fileattr_get,False,True,False
