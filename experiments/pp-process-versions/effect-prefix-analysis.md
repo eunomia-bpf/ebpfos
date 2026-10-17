@@ -97,3 +97,5 @@ executables, generated migration, recipes and compact observations; both ZIPs
 pass full CRC and the835-member historical PP bundle remains a dependency.
 Owned completed scratch/raw retire after analysis/extract publication; two RT
 build roots remain below3GiB each.
+
+After `4d02167a0` was pushed, [retirement](effect-prefix-data/retirement.csv) removed 3,705 completed files/417,202,176 allocated bytes across two owned build/raw paths. The inventory was persisted before deletion and each completion retained. Raw directory citations above are historical. All 7,011 canonical cohort/repair object-authority-final-IR references, both manifests, runtime quarantine, both image pairs, the shared PP input bundle and preceding PP/shared-memory archives remain hash-identical. Compact observations reproduce 43 effect-prefix and retained regression CSVs byte-for-byte, preserving earlier subset scopes. Both exact new archives pass CRC and SHA256. [Readback](effect-prefix-data/retirement-checks.csv). No live reader or foreign path was removed; two reusable RT roots remain below3GiB.
