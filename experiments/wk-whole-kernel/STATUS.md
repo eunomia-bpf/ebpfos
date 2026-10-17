@@ -20,6 +20,8 @@ Per-process plus agent evolution: **1 bounded no-hook loop /2 processes /1 selec
 
 Open-boundary whole image: **1,108 own admitted /2,000 compiled /3,712 completed of20,965**;17,253 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
+All-eBPF closure-complete: **unmeasured** in this open-boundary census.
+
 Target **kernel/sched**: frozen scope **646 compiled /323 own /323 complete objects admitted**,235 logic/42 trace-forwarders/44 tracing/2 initstubs. Latest links:+0 logic/0 wrappers. **390 compiled/unlinked:229 rejected /75 not checked /86 admitted.** [Names,contexts,PCs](open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md).
 
 | Normalized compiled-gap cause | Functions | Owner |
