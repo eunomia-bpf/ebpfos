@@ -1,16 +1,16 @@
 cause,functions,owner
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,275,U
-native-boundary: source ABI differs from matching-image FUNC_PROTO,194,P
-native-boundary,132,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,280,U
+native-boundary: source ABI differs from matching-image FUNC_PROTO,208,P
+native-boundary,135,V
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,119,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,90,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",75,V
-ownership: # must be referenced or trusted,49,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,91,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",88,V
+ownership: # must be referenced or trusted,50,U
 other: pointer store: destination is not writable,22,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",19,V
+unresolved_symbol: unresolved extern or call binding,13,P
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,12,U
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,12,U
-unresolved_symbol: unresolved extern or call binding,11,P
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),10,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",10,V
 other: # is ptr_<type> invalid negative access: off=-#,10,V
@@ -26,9 +26,9 @@ btf_prototype: arg## fixed memory cannot erase typed write authority,5,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",5,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,5,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V
+assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,4,P
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",4,V
 other: # is not a scalar,4,V
-assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,3,P
 other: arg1 expected pointer to func,3,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,3,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V
@@ -37,18 +37,20 @@ assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
 assembly: pointer exchange requires source alignment and typed pointer storage,2,V
 assembly: typed CPU/context storage binding required,2,U
 btf_metadata: pointer store: incompatible BTF pointee,2,V
+codegen: unsupported argument ABI,2,V
 offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,2,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,2,V
 return_abi: At subprogram exit the register # is not a scalar value (map_value),2,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),2,V
+verifier_limit: The sequence of # jumps is too complex.,2,U
 btf_prototype: arg## scalar exceeds declared maximum #,1,V
 codegen: BPF stack limit exceeded,1,U
-codegen: unsupported argument ABI,1,V
 memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",1,V
 "native-boundary: native inline __arch_hweight32 in setup_arch_pebs_sample_data: refused frame: non-scalar, ",1,V
 "native-boundary: native inline __arch_hweight64 in set_cpus_allowed_dl: refused frame: non-scalar, computat",1,V
+native-boundary: native inline __outb in init_8259A: refused frame: inline frame is incomplete or has extra,1,V
 "native-boundary: native inline __preempt_count_add in __balance_push_cpu_stop: refused frame: non-scalar, c",1,V
 "native-boundary: native inline __preempt_count_add in __schedule: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline __preempt_count_add in dl_task_timer: refused frame: non-scalar, computation",1,V
@@ -137,4 +139,3 @@ pointer_provenance: Possibly NULL pointer passed to trusted arg1,1,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),1,V
 stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U
 verifier_limit: BPF program is too large. Processed # insn,1,U
-verifier_limit: The sequence of # jumps is too complex.,1,U

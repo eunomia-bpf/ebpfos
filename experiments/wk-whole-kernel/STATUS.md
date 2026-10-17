@@ -1,20 +1,20 @@
-# Whole-image batch
+# In-place coverage, call cost and agent evolution
 
 <!-- WK REAL ENTRY -->
 
 | Scope | Linked in place | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
+| Whole image | **2,145/20,965** | 16 observed (any wave) | Unmeasured |
 | Target kernel/sched | **268/827** | 4 observed (any wave) | Unmeasured |
 | VFS core fs/*.c | **97/1,684** | 0 observed (any wave) | Unmeasured |
-| Whole image | **2,145/20,965** | 16 observed (any wave) | Unmeasured |
 | BusyBox paths | **142/1,012** | 15 observed (any wave) | Unmeasured |
 
 [RT2145 three-arm switch](../rt-live/image-intake-analysis.md):both guests restore all entries,0 errors;2 normal final-cohort blocks match native. Observed entries are lower bounds;9,060 recursion misses. Instrumented body/callee Δ0..+1,360ns does not isolate binding cost. [Scope readback](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
 <!-- END WK REAL ENTRY -->
 
-Per-process plus agent evolution on code without a hook: **combined demonstration pending**. Earlier global memory-policy evolution and per-process VMA-callback studies are separate. [Coverage cadence: twice daily](../eval/agent-evolution/cadence.md).
+Per-process plus agent evolution: **1 bounded no-hook loop /2 processes /1 selected**;measured keep and resource-budget rollback. [Five questions and KVM data](../eval/agent-evolution/analysis.md). Typed TGID routing adds hot-path work;general routing and per-call selector price remain open. [Coverage twice daily](../eval/agent-evolution/cadence.md).
 
-Open-boundary whole image: **603 own admitted /1,094 compiled /1,856 completed of20,965**;19,109 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **624 own admitted /1,120 compiled /1,920 completed of20,965**;19,045 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 Open-boundary first stops: [Cause-only frontier, body/load PCs and missing native targets](open-image/wk-open-image-20261017T055349Z/frontier-analysis.md); actual scope refusals preserved, measured flags unchanged.
 
