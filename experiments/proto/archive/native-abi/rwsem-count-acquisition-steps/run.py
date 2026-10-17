@@ -12,7 +12,7 @@ def command(out,args,name,**kwargs):
 def main():
  resource.setrlimit(resource.RLIMIT_CORE,(0,0));p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--source',type=Path,default=ROOT/'results/proto-down-read-trylock-20261014-preflight/source.bc.gz');a=p.parse_args();out=a.out.resolve();out.mkdir();w=out/'work';w.mkdir();frozen=w/'sources';source=frozen / HERE.relative_to(ROOT);source.mkdir(parents=True)
  for name in ('run.py','shape.cpp','control.cpp','reader.bpf.c','fixture.h'):shutil.copyfile(HERE/name,source/name);packed(out/(name+'.gz'),(source/name).read_bytes())
- generic=frozen / 'experiments/proto/integer-parser-verified-steps';generic.mkdir();shutil.copyfile(HERE / '../../../integer-parser-verified-steps/shape.cpp',generic/'shape.cpp');packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes())
+ generic=frozen / 'experiments/proto/integer-parser-verified-steps';generic.mkdir();shutil.copyfile(HERE / '../../loops/integer-parser-verified-steps/shape.cpp',generic/'shape.cpp');packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes())
  try:
   import csv
   rows=list(csv.DictReader((ROOT/'docs/history/wk-runs/wk-busybox-open-scope-20261014T163005Z-result/functions.csv').open()))

@@ -23,7 +23,7 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--reuse-native',type=Path);p.add_argument('--source',type=Path,default=ROOT/'results/proto-hrtimer-jit-20261013-preflight/source.bc.gz');p.add_argument('--wk-archive',type=Path,default=ROOT/'results/wk-history/wk-20261012T212637Z.tar.gz');a=p.parse_args();out=a.out.resolve();out.mkdir(exist_ok=True);w=out/'work';w.mkdir(exist_ok=True)
  frozen=w/'sources';source=frozen / HERE.relative_to(ROOT);source.mkdir(parents=True)
  for name in ('run.py','shape.cpp','control.cpp','reader.bpf.c','fixture.h'):shutil.copyfile(HERE/name,source/name);packed(out/(name+'.gz'),(source/name).read_bytes())
- generic=frozen/'hrtimer-compiled-steps';generic.mkdir();shutil.copyfile(HERE / '../../../hrtimer-compiled-steps/shape.cpp',generic/'shape.cpp');packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes())
+ generic=frozen/'hrtimer-compiled-steps';generic.mkdir();shutil.copyfile(HERE / '../../loops/hrtimer-compiled-steps/shape.cpp',generic/'shape.cpp');packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes())
  try:
   selection(out,a.wk_archive)
   (w/'source.bc').write_bytes(gzip.decompress(a.source.read_bytes()))

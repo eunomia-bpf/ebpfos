@@ -21,7 +21,7 @@ def main():
    else:
     command('source-extract',['llvm-extract-18','--rfunc=^('+'|'.join(NAMES)+')$','--keep-const-init',CANON/'linked-ir.bc','-o',w/'selected.bc'])
     command('source-prune',['opt-18','--strip-debug','-passes=internalize,globaldce','--internalize-public-api-list='+','.join(NAMES),w/'selected.bc','-o',w/'source.bc']);(w/'selected.bc').unlink();packed(out/'source.bc.gz',(w/'source.bc').read_bytes())
-   packed(out/'cut.cpp.gz',(HERE / '../../../integer-parser-verified-steps/shape.cpp').read_bytes())
+   packed(out/'cut.cpp.gz',(HERE / '../../loops/integer-parser-verified-steps/shape.cpp').read_bytes())
    command('compiler',['clang-18','--version']);flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','bitwriter','transformutils','analysis','linker'],text=True))
    command('shape-build',['clang++-18','-O2',*flags,'-std=c++17',HERE/'shape.cpp','-o',w/'shape'])
    inc=['-I',HERE,'-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include/uapi','-I','/usr/include/x86_64-linux-gnu']

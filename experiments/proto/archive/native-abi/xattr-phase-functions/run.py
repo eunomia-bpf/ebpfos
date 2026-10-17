@@ -14,7 +14,7 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--source',type=Path,default=ROOT/'results/proto-xattr-resolve-20261014-01/source.bc.gz');p.add_argument('--prepare-only',action='store_true');p.add_argument('--assembly',type=Path,default=ROOT/'.build/wk-whole-kernel/20261013T221458Z/assembly.so');p.add_argument('--cttz',type=Path,default=ROOT/'.build/wk-whole-kernel/20261013T221458Z/cttz.so');p.add_argument('--linker',type=Path,default=ROOT/'.build/wk-whole-kernel/20261013T221458Z/linker');a=p.parse_args();out=a.out.resolve();out.mkdir(exist_ok=True);w=out/'work';w.mkdir(exist_ok=True)
  frozen=w/'sources';source=frozen / HERE.relative_to(ROOT);source.mkdir(parents=True)
  for name in ('run.py','shape.cpp','control.cpp','reader.bpf.c','fixture.h'):shutil.copyfile(HERE/name,source/name);packed(out/(name+'.gz'),(source/name).read_bytes())
- generic=frozen / 'experiments/proto/integer-parser-verified-steps';generic.mkdir();shutil.copyfile(HERE / '../../../integer-parser-verified-steps/shape.cpp',generic/'shape.cpp');packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes())
+ generic=frozen / 'experiments/proto/integer-parser-verified-steps';generic.mkdir();shutil.copyfile(HERE / '../../loops/integer-parser-verified-steps/shape.cpp',generic/'shape.cpp');packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes())
  try:
   import csv
   history=ROOT/'docs/history/wk-runs/wk-busybox-open-scope-20261014T181433Z-result'

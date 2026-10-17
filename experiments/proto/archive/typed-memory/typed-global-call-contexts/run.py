@@ -46,7 +46,7 @@ def main():
   packed(out/'control.gz',(w/'control').read_bytes());packed(out/'oracle.ko.gz',(module/'oracle.ko').read_bytes())
   packed(out/'context.json.gz',json.dumps(dict(selected=SELECTED,prefixes={id:prefixes[id] for id,_ in SELECTED},image=str(IMAGE),image_sha256=hashlib.sha256((IMAGE/'arch/x86/boot/bzImage').read_bytes()).hexdigest(),native_image=str(NATIVE),native_sha256=hashlib.sha256((NATIVE/'arch/x86/boot/bzImage').read_bytes()).hexdigest(),limits='unchanged',new_operations=0)).encode())
  if a.build_only:return
- path=HERE / '../../../keyboard-selective-loop-cut/transport.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);t=importlib.util.module_from_spec(spec);spec.loader.exec_module(t)
+ path=HERE / '../../loops/keyboard-selective-loop-cut/transport.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);t=importlib.util.module_from_spec(spec);spec.loader.exec_module(t)
  files={'control':w/'control'};commands=[]
  for id,name in SELECTED:
   files[id+'.fields']=w/(id+'.fields')
