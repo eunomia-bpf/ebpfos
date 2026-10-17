@@ -1,0 +1,6 @@
+function,object_member,fields_member,ir_member
+__x64_sys_mmap_pgoff,build/prepare-retry1/0/component/component.o,build/prepare-retry1/0/component/fields.tsv,build/prepare-retry1/0/component/component-final.bc
+gup_fast_folio_allowed,build/prepare-retry1/6/component/component.o,build/prepare-retry1/6/component/fields.tsv,build/prepare-retry1/6/component/component-final.bc
+gup_signal_pending,build/prepare-retry1/7/component/component.o,build/prepare-retry1/7/component/fields.tsv,build/prepare-retry1/7/component/component-final.bc
+mlock_drain_remote,build/prepare-retry1/16/component/component.o,build/prepare-retry1/16/component/fields.tsv,build/prepare-retry1/16/component/component-final.bc
+need_mlock_drain,build/prepare-retry1/18/component/component.o,build/prepare-retry1/18/component/fields.tsv,build/prepare-retry1/18/component/component-final.bc

@@ -1,0 +1,6 @@
+function,new_vs_captured_union,scheduler,canonical_BusyBox_member,source_run
+__x64_sys_mmap_pgoff,True,False,False,results/wk-ready-entry-round2-20261017T180225Z
+gup_fast_folio_allowed,True,False,False,results/wk-ready-entry-round2-20261017T180225Z
+gup_signal_pending,True,False,False,results/wk-ready-entry-round2-20261017T180225Z
+mlock_drain_remote,True,False,False,results/wk-ready-entry-round2-20261017T180225Z
+need_mlock_drain,True,False,False,results/wk-ready-entry-round2-20261017T180225Z

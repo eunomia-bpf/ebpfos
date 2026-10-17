@@ -1,0 +1,24 @@
+function,stage,cause,owner,instruction,processed,stop_subprogram,source_scope
+migrate_disable,actual entry load,attachment: native function refuses tracing replacement,RT/P,,0,,results/wk-ready-entry-round2-20261017T180225Z/runtime/compiled
+migrate_enable,actual entry load,attachment: native function refuses tracing replacement,RT/P,,0,,results/wk-ready-entry-round2-20261017T180225Z/runtime/compiled
+remap_pfn_range_complete,actual entry load,btf_prototype: native argument pointee restriction,V,32,31,remap_pfn_range_complete,results/wk-ready-entry-round2-20261017T180225Z/runtime/compiled
+shmem_match,actual entry load,btf_prototype: reference size unknown,V,4,3,,results/wk-ready-entry-round2-20261017T180225Z/runtime/compiled
+validate_page_before_insert,actual entry load,pointer_provenance: memory pointer minus unbounded scalar,V,37,102,validate_page_before_insert,results/wk-ready-entry-round2-20261017T180225Z/runtime/compiled
+_raw_spin_rq_lock_irqsave,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-ready-entry-round2-20261017T180225Z/prepare
+count_shadow_nodes,cold preparation,native_entry: poison_control,U,,,,results/wk-ready-entry-round2-20261017T180225Z/prepare
+cpu_idle_poll,cold preparation,native_entry: physical_result_register,P/RT,,,,results/wk-ready-entry-round2-20261017T180225Z/prepare
+folio_pte_batch,cold preparation,native_entry: needs_register_abi_lowering,P/RT,,,,results/wk-ready-entry-round2-20261017T180225Z/prepare
+get_avenrun,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-ready-entry-round2-20261017T180225Z/prepare
+handle_pte_marker,cold preparation,native_entry: poison_control,U,,,,results/wk-ready-entry-round2-20261017T180225Z/prepare
+list_lru_add_obj,cold preparation,native_entry: poison_control,U,,,,results/wk-ready-entry-round2-20261017T180225Z/prepare
+idle_inject_timer_fn,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-ready-entry-round2-20261017T180225Z/prepare
+list_lru_del_obj,cold preparation,native_entry: poison_control,U,,,,results/wk-ready-entry-round2-20261017T180225Z/prepare
+local_clock_noinstr,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-ready-entry-round2-20261017T180225Z/prepare
+min_vruntime_cb_rotate,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-ready-entry-round2-20261017T180225Z/prepare
+mprotect_folio_pte_batch,cold preparation,native_entry: needs_register_abi_lowering,P/RT,,,,results/wk-ready-entry-round2-20261017T180225Z/prepare
+preempt_schedule_common,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-ready-entry-round2-20261017T180225Z/prepare
+preempt_schedule_notrace,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-ready-entry-round2-20261017T180225Z/prepare
+replenish_dl_new_period,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-ready-entry-round2-20261017T180225Z/prepare
+upgrade_mmap_lock_carefully,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-ready-entry-round2-20261017T180225Z/prepare
+workingset_update_node,cold preparation,native_entry: poison_control,U,,,,results/wk-ready-entry-round2-20261017T180225Z/prepare
+vma_interval_tree_augment_rotate,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-ready-entry-round2-20261017T180225Z/prepare

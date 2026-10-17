@@ -1,0 +1,17 @@
+arm,function,version,scalar_eligible,native_inputs,compiled_inputs,common_inputs,deterministic_native_inputs,mismatching_inputs,scope
+compiled,migrate_disable,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,migrate_disable,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,migrate_disable,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,migrate_disable,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,__x64_sys_mmap_pgoff,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,__x64_sys_mmap_pgoff,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,__x64_sys_mmap_pgoff,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,__x64_sys_mmap_pgoff,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,migrate_enable,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,migrate_enable,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,migrate_enable,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,migrate_enable,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,gup_fast_folio_allowed,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,gup_fast_folio_allowed,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,gup_fast_folio_allowed,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,gup_fast_folio_allowed,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof

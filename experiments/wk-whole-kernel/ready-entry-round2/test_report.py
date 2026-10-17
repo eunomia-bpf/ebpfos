@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Controls for observed pre-body refusals, not synthetic kernel admissions."""
+import importlib.util,unittest
+from pathlib import Path
+s=importlib.util.spec_from_file_location('entry_report',Path(__file__).with_name('report.py'));m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+class Attribution(unittest.TestCase):
+ def test_attachment_before_zero_is_not_a_rejected_body(self):
+  r,_=m.load_stop('f',"Attaching tracing programs to function 'f' is rejected.\nprocessed 0 insns (limit 1000000)\n",False);self.assertEqual(r['own'],'not checked');self.assertEqual(r['instruction'],'')
+ def test_invalid_caller_does_not_check_the_callee(self):
+  r,_=m.load_stop('f',"0: (85) call pc+2\narg#1 reference type('UNKNOWN ') size cannot be determined: -22\nCaller passes invalid args into func#1 ('f')\nprocessed 1 insns (limit 1000000)\n",False);self.assertEqual(r['own'],'not checked')
+ def test_explicit_root_failure_has_a_body_and_pc(self):
+  r,_=m.load_stop('f','Validating f() func#1...\n37: (1f) r2 -= r1\nmath between mem pointer and register with unbounded min value is not allowed\nprocessed 102 insns (limit 1000000)\n',False);self.assertEqual((r['own'],r['instruction']),('rejected','37'))
+ def test_complete_real_load_implies_root_admission(self):
+  r,_=m.load_stop('f',"Func#2 ('callee') is safe for any args that match its prototype\nprocessed 9 insns (limit 1000000)\n",True);self.assertEqual(r['own'],'admitted')
+if __name__=='__main__':unittest.main()

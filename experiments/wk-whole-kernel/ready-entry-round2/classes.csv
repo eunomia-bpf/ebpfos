@@ -1,0 +1,13 @@
+cause,functions,owner
+native_entry: no entry trace site,6,RT
+native_entry: poison_control,5,U
+native_entry: argument contract unavailable,4,P/V
+attachment: native function refuses tracing replacement,2,RT/P
+native_entry: needs_register_abi_lowering,2,P/RT
+btf_prototype: native argument pointee restriction,1,V
+btf_prototype: reference size unknown,1,V
+native_entry: physical_result_register,1,P/RT
+pointer_provenance: memory pointer minus unbounded scalar,1,V
+assembly: inline asm,0,P
+codegen: unimplemented opcode,0,U
+dependency not compiled,0,P/U/V/SC

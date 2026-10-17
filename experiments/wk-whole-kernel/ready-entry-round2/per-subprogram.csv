@@ -1,0 +1,12 @@
+function,body,verdict,basis,instruction
+__x64_sys_mmap_pgoff,__x64_sys_mmap_pgoff,admitted,complete real-body load admitted,
+gup_fast_folio_allowed,gup_fast_folio_allowed,admitted,complete real-body load admitted,
+gup_fast_folio_allowed,__ebpfos_read_64_a8,admitted,explicit safe-body verifier message,
+gup_signal_pending,gup_signal_pending,admitted,complete real-body load admitted,
+migrate_disable,migrate_disable,not checked,no independent root check before load refusal,
+migrate_enable,migrate_enable,not checked,no independent root check before load refusal,
+mlock_drain_remote,mlock_drain_remote,admitted,complete real-body load admitted,
+need_mlock_drain,need_mlock_drain,admitted,complete real-body load admitted,
+remap_pfn_range_complete,remap_pfn_range_complete,rejected,explicit rejected root check,32
+shmem_match,shmem_match,not checked,no independent root check before load refusal,
+validate_page_before_insert,validate_page_before_insert,rejected,explicit rejected root check,37
