@@ -268,3 +268,4 @@ acpi_power_on_resources,16353,255,unknown,unknown,"arg#0 pointer type STRUCT lis
 acpi_ns_build_prefixed_pathname,16842,262,unknown,unknown,"arg#0 pointer type STRUCT acpi_namespace_node must point to scalar, or struct with scalar",,,,,results/wk-open-image-20261017T055349Z/batches/0262/kvm/0.tar.gz::./16842.verifier
 container_device_detach,17328,270,unknown,unknown,"arg#0 pointer type STRUCT device must point to scalar, or struct with scalar",,,,,results/wk-open-image-20261017T055349Z/batches/0270/kvm/0.tar.gz::./17328.verifier
 container_device_online,17329,270,unknown,unknown,"arg#0 pointer type STRUCT kobject must point to scalar, or struct with scalar",,,,,results/wk-open-image-20261017T055349Z/batches/0270/kvm/0.tar.gz::./17329.verifier
+tty_write,17604,274,unknown,unknown,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",,,,,results/wk-open-image-20261017T055349Z/batches/0274/kvm/0.tar.gz::./17604.verifier
