@@ -110,7 +110,7 @@ addition,perf_events_lapic_init,False,False,False,RT-batch-25;U-field-storage-la
 addition,perf_get_aux_event,False,False,False,RT-batch-25,former RT2230 headline
 addition,perf_get_hw_event_config,False,False,False,RT-batch-25;U-field-storage-layout-20261017,former RT2230 headline
 addition,perf_get_x86_pmu_capability,False,False,False,RT-batch-25;U-field-storage-layout-20261017,former RT2230 headline
-addition,perf_sched_delayed,False,False,False,RT-batch-25;WK-callee-closure,former RT2230 headline
+addition,perf_sched_delayed,False,False,False,RT-batch-25;WK-callee-closure;WK-image-registration,former RT2230 headline
 addition,poll_state_synchronize_rcu,False,False,False,RT-batch-25,former RT2230 headline
 addition,poll_state_synchronize_rcu_full,False,False,False,RT-batch-25,former RT2230 headline
 addition,rcu_barrier_callback,False,False,False,RT-batch-25,former RT2230 headline

@@ -29,6 +29,12 @@ WK-callee-closure,decoded_nonzero_targets,8
 WK-callee-closure,controller_errors,0
 WK-callee-closure,normal_restored,1
 WK-callee-closure,failure_restored,1
+WK-image-registration,functions,1
+WK-image-registration,entry_byte_checks,10
+WK-image-registration,decoded_nonzero_targets,8
+WK-image-registration,controller_errors,0
+WK-image-registration,normal_restored,1
+WK-image-registration,failure_restored,1
 WK-ready-scheduler,functions,1
 WK-ready-scheduler,entry_byte_checks,10
 WK-ready-scheduler,decoded_nonzero_targets,8
