@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+3339,prctl_set_mm,0,not_compiled,,codegen: BPF stack limit exceeded,,U
+3340,propagate_has_child_subreaper,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",23,V
+3341,prctl_set_thp_disable,1,rejected,-22,ownership: # must be referenced or trusted,47,U
+3342,prctl_set_mdwe,1,rejected,-13,other: pointer store: destination is not writable,46,V
+3343,prctl_get_auxv,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+3344,__do_trace_task_prctl_unknown,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+3345,__x64_sys_getcpu,1,admitted,0,,,
+3346,__x64_sys_sysinfo,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+3347,usermodehelper_read_unlock,1,admitted,0,,,
+3348,usermodehelper_read_trylock,1,rejected,-22,ownership: # must be referenced or trusted,19,U
+3349,usermodehelper_read_lock_wait,1,rejected,-22,ownership: # must be referenced or trusted,28,U
+3350,call_usermodehelper_setup,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+3351,call_usermodehelper_exec_work,0,not_compiled,,"native-boundary: native inline get_current in call_usermodehelper_exec_work: refused frame: non-scalar, com",,V
+3352,call_usermodehelper_exec_async,1,not_checked,-22,instruction: last insn is not an exit or jmp,,U
+3353,umh_complete,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,V
+3354,call_usermodehelper_exec,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,61,V
+3355,call_usermodehelper,0,not_compiled,,codegen: unsupported argument ABI,,V
+3356,__initstub__kmod_umh__455_569_init_umh_sysctlsearly,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,V
+3357,proc_cap_handler,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3358,__usermodehelper_set_disable_depth,1,rejected,-22,ownership: # must be referenced or trusted,19,U
+3359,__usermodehelper_disable,1,rejected,-22,ownership: # must be referenced or trusted,37,U
+3360,trace_raw_output_workqueue_queue_work,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+3361,trace_raw_output_workqueue_execute_start,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+3362,trace_raw_output_workqueue_execute_end,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+3363,trace_raw_output_workqueue_activate_work,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+3364,trace_event_raw_event_workqueue_queue_work,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3365,perf_trace_workqueue_queue_work,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3366,trace_event_raw_event_workqueue_execute_start,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3367,perf_trace_workqueue_execute_start,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3368,trace_event_raw_event_workqueue_execute_end,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3369,perf_trace_workqueue_execute_end,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3370,trace_event_raw_event_workqueue_activate_work,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3371,perf_trace_workqueue_activate_work,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3372,__traceiter_workqueue_queue_work,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,55,V
+3373,__probestub_workqueue_queue_work,1,admitted,0,,,
+3374,__traceiter_workqueue_execute_start,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,43,V
+3375,__probestub_workqueue_execute_start,1,admitted,0,,,
+3376,__traceiter_workqueue_execute_end,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3377,__probestub_workqueue_execute_end,1,admitted,0,,,
+3378,__traceiter_workqueue_activate_work,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,43,V
+3379,__probestub_workqueue_activate_work,1,admitted,0,,,
+3380,workqueue_unbound_cpus_setup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+3381,wq_affn_dfl_set,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",40,V
+3382,wq_affn_dfl_get,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+3383,unbound_wq_update_pwq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+3384,wq_calc_pod_cpumask,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",63,V
+3385,wqattrs_equal,1,admitted,0,,,
+3386,alloc_unbound_pwq,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+3387,install_unbound_pwq,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",16,V
+3388,put_pwq_unlocked,1,rejected,-22,ownership: # must be referenced or trusted,9,U
+3389,jhash,1,admitted,0,,,
+3390,init_worker_pool,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+3391,create_worker,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+3392,put_unbound_pool,0,not_compiled,,"native-boundary: native inline get_current in put_unbound_pool: refused frame: non-scalar, computational or",,V
+3393,init_pwq,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+3394,pwq_release_workfn,0,not_compiled,,"native-boundary: native inline get_current in pwq_release_workfn: refused frame: non-scalar, computational ",,V
+3395,mayday_cursor_func,1,admitted,0,,,
+3396,pwq_activate_first_inactive,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+3397,kick_pool,1,rejected,-22,ownership: # must be referenced or trusted,161,U
+3398,rcu_free_wq,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+3399,pwq_tryinc_nr_active,1,rejected,-22,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,26,V
+3400,__pwq_activate_work,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+3401,__do_trace_workqueue_activate_work,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,60,V
+3402,set_worker_dying,1,rejected,-13,other: pointer store: destination is not writable,23,V
