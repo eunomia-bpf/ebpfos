@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Reparse only published open-image batches; do not run a compiler or guest."""
+import argparse
+from collections import Counter,defaultdict
+import gzip
+import json
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from report import cause,enrich_compiler_failures
+from whole_open import class_rows,csv_bytes,verdict_record
+from module_readiness import table_parts
+
+ROOT=Path(__file__).resolve().parents[2]
+
+
+def read(path):
+    return json.loads(gzip.decompress(path.read_bytes()))
+
+
+def parts(out,prefix,fields,records):
+    if records:table_parts(out,prefix,records)
+    else:(out/(prefix+'-01.csv')).write_bytes(csv_bytes(fields,[]))
+    return sorted(out.glob(prefix+'-[0-9][0-9].csv'))
+
+
+def render(raw):
+    published=read(raw/'stream-publication.json.gz')
+    number=published['batch']
+    out=ROOT/'experiments/wk-whole-kernel/open-image'/raw.name
+    rows=[];changed=[];paths=[];positions=0
+    for index in range(number+1):
+        arm=raw/'batches'/f'{index:04d}'
+        audit=read(arm/'audit.json.gz')
+        if not audit['own_body_evidence_matches']:
+            raise ValueError('published named-body audit disagrees')
+        with gzip.open(arm/'per-function.jsonl.gz','rt') as stream:
+            batch=[json.loads(line) for line in stream]
+        before={r['id']:(r.get('compiled'),r.get('admitted'),r.get('rc'),
+                         r.get('own_body_verdict'),cause(r) if not r.get('admitted') else '')
+                for r in batch}
+        enrich_compiler_failures(raw,batch)
+        for row in batch:
+            flags=before[row['id']]
+            if flags[:4]!=(row.get('compiled'),row.get('admitted'),row.get('rc'),row.get('own_body_verdict')):
+                raise ValueError('report reparse changed a measured flag')
+            label=cause(row) if not row.get('admitted') else ''
+            if label!=flags[4]:
+                changed.append(dict(function=row['function'],id=row['id'],
+                    previous_cause=flags[4],current_cause=label,
+                    recorded_boundary_targets=';'.join(row.get('native_boundary_unavailable',[]))))
+            if row.get('own_body_verdict')=='not_checked' and row.get('load_verifier_instruction') is not None:
+                positions+=1
+        table=out/f'frontier-batch-{index:04d}.csv'
+        fields=['id','function','compiled','own_body_verdict','load_rc','cause',
+                'instruction','load_instruction','owner']
+        table.write_bytes(csv_bytes(fields,[verdict_record(r) for r in batch]))
+        paths.append(table);rows.extend(batch)
+    counts=dict(total=20965,completed=len(rows),pending=20965-len(rows),
+        compiled=sum(bool(r['compiled'])for r in rows),
+        own_body_admitted=sum(r.get('own_body_verdict')=='admitted'for r in rows),
+        complete_load_admitted=sum(r.get('rc')==0 and r.get('admitted',False)for r in rows),
+        corrected_cause_rows=len(changed),unchecked_with_load_instruction=positions,
+        compiler_calls=0,kvm_calls=0)
+    for key in ['completed','pending','compiled','own_body_admitted','complete_load_admitted']:
+        if counts[key]!=published['counts'][key]:raise ValueError('published batch count mismatch: '+key)
+    groups=class_rows(rows)
+    for group in groups:
+        group['verdict_scope']=json.dumps(dict(Counter(r.get('own_body_verdict','not_compiled')
+            for r in rows if not r.get('admitted') and cause(r)==group['cause'])),sort_keys=True)
+    table=out/'frontier-classes.csv'
+    table.write_bytes(csv_bytes(['cause','functions','owner','verdict_scope'],groups));paths.append(table)
+    targets=defaultdict(set)
+    for row in rows:
+        for callee in row.get('native_boundary_unavailable',[]):targets[callee].add(row['function'])
+    paths+=parts(out,'frontier-native-targets',['callee','measured_roots_refused','owner'],[
+        dict(callee=n,measured_roots_refused=len(v),owner='P')
+        for n,v in sorted(targets.items(),key=lambda p:(-len(p[1]),p[0]))])
+    paths+=parts(out,'frontier-corrections',
+        ['function','id','previous_cause','current_cause','recorded_boundary_targets'],changed)
+    table=out/'frontier-counts.csv'
+    table.write_bytes(csv_bytes(['metric','value'],[dict(metric=k,value=v)for k,v in counts.items()]));paths.append(table)
+    analysis=out/'frontier-analysis.md'
+    analysis.write_text(f'''# Published own-body first stops
+
+**{counts['completed']:,} measured /{counts['compiled']:,} compiled /{counts['own_body_admitted']:,} own-body admitted /{counts['complete_load_admitted']:,} complete loads admitted;{counts['pending']:,} pending of20,965.**
+[Counts](frontier-counts.csv), [cause-only ranking and owners](frontier-classes.csv).
+Closure of a compiled image, entry execution and per-call cost are not measured by this open-boundary census.
+The real-callee closed cuts remain separate. No placeholder body or verifier-budget change is introduced.
+
+The frozen census reporter misses the newer outside-original scope-guard spelling.
+Its earlier successful import pass's empty output, JSON progress or nonterminal inline warnings
+replaced {len(changed)} actual post-lowering boundary refusals. The saved structured list of
+outside original BPF bodies restores the actual cause; [every correction](frontier-corrections-01.csv), continued in numbered parts.
+[Missing checked native targets](frontier-native-targets-01.csv) ranks these observed refusals by
+measured roots, not predicted admission gains or a claim that the native callee itself failed compilation.
+Dependency-not-compiled, inline assembly and unimplemented opcode remain explicit, including zero rows.
+
+Every `frontier-batch-NNNN.csv` retains the original named body instruction separately from
+`load_instruction`. {positions} unchecked bodies have a real load/driver stop position;
+those positions are not instructions verified in that body's own code.
+All compiled/admitted/whole-load flags are identical to the immutable published batch receipts.
+The original `batch-NNNN.csv` and frozen compiler/load artifacts are not rewritten.
+
+Raw: `{raw.relative_to(ROOT)}/batches/NNNN/per-function.jsonl.gz`, each independently replayed
+`audit.json.gz`, compiler receipts under `compile/`, and actual KVM archives under each batch's `kvm/`.
+`frontier-readback.json.gz` records this reporting projection. This reparse performs0 compiler
+and0 KVM calls. Its existing real KVM verdicts were published before this projection.
+The [RT offer lists](analysis.md) remain immediately consumable and unchanged.
+[Reporting repair and host controls](frontier-reporting-fix.md) retain the initial saved-log comparison.
+''')
+    paths.append(analysis)
+    (raw/'frontier-readback.json.gz').write_bytes(gzip.compress(json.dumps(dict(
+        source_publication=published,counts=counts,corrected=changed),sort_keys=True).encode(),mtime=0))
+    return number,paths
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--raw',type=Path,required=True)
+    parser.add_argument('--watch',action='store_true')
+    parser.add_argument('--commit',action='store_true')
+    args=parser.parse_args();last=None
+    while True:
+        number=read(args.raw/'stream-publication.json.gz')['batch']
+        if number!=last:
+            number,paths=render(args.raw)
+            relative=[str(p.relative_to(ROOT))for p in paths]
+            if args.commit and subprocess.check_output(['git','status','--porcelain','--',*relative],cwd=ROOT):
+                subprocess.run([sys.executable,'-P','/tmp/wk-commit-explicit-step.py',
+                    f'WK: published open-image frontier through batch{number}; preserve actual scope refusals and separate body/load PCs',
+                    *relative],cwd=ROOT,check=True)
+            print(f'frontier through batch{number}; compiler calls0 KVM calls0',flush=True)
+            last=number
+        if not args.watch:return
+        time.sleep(30)
+
+
+if __name__=='__main__':main()

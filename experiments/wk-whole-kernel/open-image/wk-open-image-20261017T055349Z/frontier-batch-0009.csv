@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+4697,init_dl_rq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4698,dl_server_update_idle,1,rejected,-22,ownership: # must be referenced or trusted,24,24,U
+4699,dl_server_update,1,rejected,-22,ownership: # must be referenced or trusted,21,21,U
+4700,dl_server_start,1,rejected,-22,ownership: # must be referenced or trusted,33,33,U
+4701,__do_trace_sched_dl_server_start_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,57,57,V
+4702,dl_server_init,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,18,18,V
+4703,sched_init_dl_servers,1,rejected,-13,no_diagnostic,8,8,V
+4704,dl_server_apply_params,1,rejected,-22,ownership: # must be referenced or trusted,59,59,U
+4705,__dl_server_attach_root,1,rejected,-22,ownership: # must be referenced or trusted,27,27,U
+4706,dl_task_needs_bw_move,1,admitted,0,,,,
+4707,init_sched_dl_class,1,admitted,0,,,,
+4708,dl_add_task_root_domain,1,rejected,-22,ownership: # must be referenced or trusted,125,125,U
+4709,dl_clear_root_domain,1,admitted,0,,,,
+4710,dl_clear_root_domain_cpu,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4711,__getparam_dl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4712,init_dl_entity,1,rejected,-22,other: arg1 expected pointer to func,18,18,V
+4713,dl_task_timer,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4714,inactive_task_timer,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,10,10,V
+4715,dl_task_offline_migration,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4716,dl_param_changed,1,admitted,0,,,,
+4717,dl_cpuset_cpumask_can_shrink,1,rejected,-22,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,92,92,V
+4718,dl_bw_deactivate,1,admitted,0,,,,
+4719,dl_bw_manage,1,rejected,-22,ownership: # must be referenced or trusted,36,36,U
+4720,dl_bw_alloc,1,admitted,0,,,,
+4721,dl_bw_free,1,admitted,0,,,,
+4722,print_dl_stats,1,admitted,0,,,,
+4723,can_nice,1,rejected,-22,ownership: # must be referenced or trusted,29,29,U
+4724,__x64_sys_nice,1,rejected,-22,ownership: # must be referenced or trusted,45,45,U
+4725,task_prio,1,admitted,0,,,,
+4726,idle_cpu,1,admitted,0,,,,
+4727,idle_task,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),9,9,V
+4728,sched_setscheduler,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4729,sched_setattr,1,admitted,0,,,,
+4730,sched_setscheduler_nocheck,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4731,sched_set_fifo_secondary,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4732,__x64_sys_sched_setscheduler,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4733,do_sched_setscheduler,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4734,find_get_task,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),54,54,V
+4735,__x64_sys_sched_setparam,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4736,__x64_sys_sched_setattr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4737,get_params,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4738,__x64_sys_sched_getscheduler,1,admitted,0,,,,
+4739,__x64_sys_sched_getparam,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+4740,__x64_sys_sched_getattr,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+4741,dl_task_check_affinity,1,admitted,0,,,,
+4742,__sched_setaffinity,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4743,sched_setaffinity,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4744,__x64_sys_sched_setaffinity,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4745,sched_getaffinity,1,admitted,0,,,,
+4746,__x64_sys_sched_getaffinity,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+4747,__x64_sys_sched_yield,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4748,__x64_sys_sched_get_priority_max,1,admitted,0,,,,
+4749,__x64_sys_sched_get_priority_min,1,admitted,0,,,,
+4750,__x64_sys_sched_rr_get_interval,1,rejected,-13,other: # type=scalar expected=fp,100,100,V
+4751,dequeue_task_idle,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4752,wakeup_preempt_idle,1,admitted,0,,,,
+4753,balance_idle,1,admitted,0,,,,
+4754,put_prev_task_idle,1,rejected,-13,other: pointer store: destination is not writable,24,24,V
+4755,set_next_task_idle,1,admitted,0,,,,
+4756,select_task_rq_idle,1,admitted,0,,,,
+4757,task_tick_idle,1,rejected,-13,other: pointer store: destination is not writable,23,23,V
+4758,switching_to_idle,1,admitted,0,,,,
+4759,prio_changed_idle,1,admitted,0,,,,
+4760,update_curr_idle,1,rejected,-13,other: pointer store: destination is not writable,17,17,V

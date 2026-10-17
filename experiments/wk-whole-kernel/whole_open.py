@@ -23,6 +23,24 @@ def csv_bytes(fields, rows):
     return data
 
 
+def verdict_record(row):
+    from report import cause, owner
+    label='' if row.get('admitted') else cause(row)
+    return dict(id=row['id'],function=row['function'],compiled=int(row['compiled']),
+        own_body_verdict=row.get('own_body_verdict','not_compiled'),load_rc=row.get('rc',''),
+        cause=label,instruction=row.get('verifier_instruction',''),
+        load_instruction=row.get('load_verifier_instruction',''),
+        owner=owner(label,[]) if label else '')
+
+
+def class_rows(rows):
+    from report import cause, owner, page_clusters
+    classes=Counter(cause(r) for r in rows if not r.get('admitted'))
+    ranked=[dict(cause=c,functions=n,owner=owner(c,[]))
+        for c,n in sorted(classes.items(),key=lambda p:(-p[1],p[0]))]
+    return page_clusters(ranked,max_rows=len(ranked)+3)
+
+
 def publish(runner, args, raw, identity, rows, roots, number, batch, audit):
     from report import cause, owner
     root=runner.ROOT
@@ -34,13 +52,8 @@ def publish(runner, args, raw, identity, rows, roots, number, batch, audit):
         own_body_admitted=sum(r.get('own_body_verdict')=='admitted' for r in selected),
         complete_load_admitted=sum(r.get('rc')==0 and r.get('admitted',False) for r in selected),
         entries_executed=0,closed_compiled_image='not measured in open-boundary mode')
-    fields=['id','function','compiled','own_body_verdict','load_rc','cause','instruction','owner']
-    data=[]
-    for row in batch:
-        label='' if row.get('admitted') else cause(row)
-        data.append(dict(id=row['id'],function=row['function'],compiled=int(row['compiled']),
-            own_body_verdict=row.get('own_body_verdict','not_compiled'),load_rc=row.get('rc',''),
-            cause=label,instruction=row.get('verifier_instruction',''),owner=owner(label,[]) if label else ''))
+    fields=['id','function','compiled','own_body_verdict','load_rc','cause','instruction','load_instruction','owner']
+    data=[verdict_record(row) for row in batch]
     table=out/f'batch-{number:04d}.csv';table.write_bytes(csv_bytes(fields,data))
     admitted=[dict(id=r['id'],function=r['function'],complete_load_admitted=int(r.get('rc')==0),
         unit=f"{raw.relative_to(root)}/units/{r['id']}.bc.gz",
@@ -51,8 +64,7 @@ def publish(runner, args, raw, identity, rows, roots, number, batch, audit):
     offers=out/f'rt-admitted-{number:04d}.csv'
     offers.write_bytes(csv_bytes(['id','function','complete_load_admitted','unit','object','load_object','fields'],admitted))
     totals=out/'counts.csv';totals.write_bytes(csv_bytes(['metric','value'],[dict(metric=k,value=v) for k,v in counts.items()]))
-    classes=Counter(cause(r) for r in selected if not r.get('admitted'))
-    classrows=[dict(cause=c,functions=n,owner=owner(c,[])) for c,n in sorted(classes.items(),key=lambda p:(-p[1],p[0]))]
+    classrows=class_rows(selected)
     causes=out/'classes.csv';causes.write_bytes(csv_bytes(['cause','functions','owner'],classrows))
     analysis=out/'analysis.md'
     analysis.write_text(f'''# Whole-image independent-body open boundary

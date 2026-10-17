@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+4569,__initstub__kmod_build_policy__858_65_sched_rt_sysctl_init7,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,9,V
+4570,sched_rt_handler,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4571,sched_rr_handler,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+4572,sched_dl_global_validate,1,rejected,-13,other: pointer store: destination is not writable,105,105,V
+4573,sched_dl_do_global,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4574,init_dl_rq_bw_ratio,1,admitted,0,,,,
+4575,sched_idle_set_state,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,3,V
+4576,cpu_idle_poll_ctrl,1,admitted,0,,,,
+4577,arch_cpu_idle_prepare,1,admitted,0,,,,
+4578,cpu_in_idle,1,admitted,0,,,,
+4579,cpu_startup_entry,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4580,pick_task_idle,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),12,12,V
+4581,init_rt_rq,1,admitted,0,,,,
+4582,unregister_rt_sched_group,1,admitted,0,,,,
+4583,free_rt_sched_group,1,admitted,0,,,,
+4584,alloc_rt_sched_group,1,admitted,0,,,,
+4585,rto_push_irq_work_func,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4586,push_rt_task,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4587,rto_next_cpu,1,admitted,0,,,,
+4588,pick_next_pushable_task,1,admitted,0,,,,
+4589,find_lowest_rq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4590,get_push_task,1,rejected,-13,other: pointer store: destination is not writable,20,20,V
+4591,find_lock_lowest_rq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4592,rt_task_fits_capacity,1,admitted,0,,,,
+4593,enqueue_task_rt,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4594,dequeue_task_rt,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4595,yield_task_rt,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4596,wakeup_preempt_rt,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4597,balance_rt,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4598,pick_task_rt,1,admitted,0,,,,
+4599,put_prev_task_rt,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4600,set_next_task_rt,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4601,select_task_rq_rt,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4602,task_woken_rt,1,admitted,0,,,,
+4603,rq_online_rt,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4604,rq_offline_rt,1,rejected,-13,other: pointer store: destination is not writable,21,21,V
+4605,task_tick_rt,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4606,switched_from_rt,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4607,switched_to_rt,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4608,prio_changed_rt,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4609,get_rr_interval_rt,1,admitted,0,,,,
+4610,update_curr_rt,1,rejected,-22,ownership: # must be referenced or trusted,17,17,U
+4611,pull_rt_task,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4612,tell_cpu_to_push,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4613,move_queued_task_locked,1,admitted,0,,,,
+4614,update_rt_rq_load_avg,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4615,push_rt_tasks,1,admitted,0,,,,
+4616,__accumulate_pelt_segments,1,admitted,0,,,,
+4617,__do_trace_pelt_rt_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,46,46,V
+4618,requeue_task_rt,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,5,V
+4619,dequeue_pushable_task,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,25,25,V
+4620,enqueue_pushable_task,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",64,64,V
+4621,dequeue_rt_stack,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4622,enqueue_top_rt_rq,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+4623,init_sched_rt_class,1,admitted,0,,,,
+4624,print_rt_stats,1,admitted,0,,,,
+4625,cpudl_find,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",178,178,V
+4626,cpudl_clear,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4627,cpudl_heapify,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4628,cpudl_heapify_up,1,rejected,-22,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,18,18,V
+4629,cpudl_set,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+4630,cpudl_init,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,16,16,V
+4631,cpudl_cleanup,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,10,10,V
+4632,__update_load_avg_blocked_se,1,admitted,0,,,,

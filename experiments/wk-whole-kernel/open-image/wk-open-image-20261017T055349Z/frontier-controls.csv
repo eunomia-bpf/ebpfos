@@ -1,0 +1,15 @@
+metric,value
+initial_measured,576
+initial_compiled,452
+initial_own_body_admitted,231
+initial_complete_load_admitted,231
+initial_corrected_scope_labels,82
+initial_unchecked_with_load_position,58
+source_batches_audited,9
+cause_reporting_tests_passed,24
+hub_board_tests_passed,10
+initial_safe_path_import_returncode,1
+compiler_calls,0
+kvm_calls,0
+changed_compiled_flags,0
+changed_admission_flags,0

@@ -140,6 +140,23 @@ class LinkedCompilerCauses(unittest.TestCase):
             self.assertEqual(row['compiler_cause'],'native-boundary: outside module function lacks a checked native binding')
             self.assertEqual(row['compiler_diagnostic'],'outside module functions cannot become BPF support: helper')
 
+    def test_original_body_scope_refusal_recovers_from_older_progress_relabel(self):
+        for prior in ['', '{"native_entries":4}',
+                      'native inline helper in caller: refused frame; uses existing lowering']:
+            row=dict(id=1,function='caller',compiled=False,compiler_stage='native-boundary',
+                compiler_message=prior,native_boundary_scope='post-lowering unit including generated helpers',
+                native_boundary_unavailable=['real_original'])
+            with tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp);logs=root/'compile/1';logs.mkdir(parents=True)
+                (logs/'native-boundary.gz').write_bytes(gzip.compress(
+                    (json.dumps(dict(rc=0))+'\n'+prior+'\n').encode()))
+                report.enrich_compiler_failures(root,[row])
+            self.assertEqual(cause(row),'native-boundary: outside original function lacks a checked native binding')
+            self.assertEqual(row['compiler_diagnostic'],
+                'outside original functions cannot become BPF support: real_original')
+            self.assertEqual(owner(cause(row),[]),'P')
+            self.assertFalse(row['compiled'])
+
     def row(self, stage, text, **fields):
         row = dict(id=1, compiled=True, admitted=False, verification='link_failure',
                     verifier_class='linked_'+stage, verifier_message=text,

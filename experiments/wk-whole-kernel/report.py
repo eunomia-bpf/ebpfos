@@ -236,6 +236,7 @@ def owner(cause, candidates):
     if category == 'unresolved_symbol': return 'P'
     if cause == 'native-boundary: source ABI differs from matching-image FUNC_PROTO': return 'P'
     if cause == 'native-boundary: outside module function lacks a checked native binding': return 'P'
+    if cause == 'native-boundary: outside original function lacks a checked native binding': return 'P'
     if category in {'no_diagnostic_store', 'field_authority'}: return 'U'
     if category == 'koperation_registration': return 'U'
     if category == 'instruction' and 'last insn is not an exit or jmp' in cause: return 'U'
@@ -327,11 +328,23 @@ def enrich_compiler_failures(run, rows):
     with RawDirectory(run/'compile') as raw:
         for row in rows:
             if row['compiled'] or row.get('native_entry'): continue
+            if row.get('native_boundary_unavailable'):
+                # This post-lowering scope refusal follows successful import
+                # and codegen. The saved structured guard is authoritative
+                # even if an older reporter replaced its message with a
+                # successful pass's progress/warnings.
+                diagnostic = ('outside original functions cannot become BPF support: '+
+                              ', '.join(row['native_boundary_unavailable']))
+                row['compiler_cause'] = 'native-boundary: outside original function lacks a checked native binding'
+                row['compiler_message'] = message(diagnostic)
+                row['compiler_diagnostic'] = diagnostic
+                continue
             # The module-cut guard runs after a successful lowering pass. Its
             # refusal is the failure; that pass's JSON progress or nonterminal
             # inline warning must not replace it.
             if row.get('compiler_message', '').startswith((
                     'outside module functions cannot become BPF support:',
+                    'outside original functions cannot become BPF support:',
                     'lowering-introduced outside body requires a native binding:')):
                 row['compiler_cause'] = 'native-boundary: outside module function lacks a checked native binding'
                 row['compiler_diagnostic'] = row['compiler_message']
