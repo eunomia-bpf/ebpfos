@@ -1,0 +1,2 @@
+closed_UTC,status,reason,compiled_guest_executed,component_calls_established,next_step
+2026-10-17T23:49:53.912238+00:00,unaccepted setup;attempt closed,actual socketpair returns ENOSYS on retained CONFIG_NET=n image,False,0,bounded14 completed offers;10 emitted;native/normal/forced runtime application

@@ -1,0 +1,3 @@
+role,application_rc,stage,component_calls_established
+native-final,34,socketpair before child launch or policy selection,0
+socket-probe,0,interface diagnostic only;-1/ENOSYS,0

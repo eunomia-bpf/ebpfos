@@ -149,3 +149,5 @@ compiled guests pass114 functional rows/eight BusyBox blocks/125 graph checks;
 one derived eleven-export view reuses resident graphs. This is shared-file-table
 ownership, not evidence of SCM_RIGHTS or arbitrary queued callback transfer.
 No kernel configuration, verifier budget or target call-path instruction changes.
+
+RT's [queued task-view attempt](../../experiments/rt-live/policy-conflict/queue-attempt-analysis.md) repeats the recorded socketpair setup trap:the native workload returns34 before forking/selecting,and a separate same-image KVM probe records−1/ENOSYS38. The attempt closes unaccepted at2026-10-17T23:49:53.912238+00:00;no compiled guest or queued graph survival is claimed. Its unaccepted source/binary and base CONFIG_NET=n configuration remain in replay. Existing pipe/pidfd or shared-file-table successes do not fill this missing SCM_RIGHTS result. No configuration change or new runtime transport is landed.
