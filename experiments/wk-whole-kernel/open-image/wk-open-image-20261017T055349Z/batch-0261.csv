@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+16720,acpi_ex_read_serial_bus,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16721,acpi_ex_write_serial_bus,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16722,acpi_ex_store,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16723,acpi_ex_store_object_to_node,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16724,acpi_ex_store_object_to_index,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16725,acpi_ex_store_direct_to_node,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16726,acpi_ex_resolve_object,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16727,acpi_ex_store_object_to_object,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16728,acpi_ex_store_buffer_to_buffer,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16729,acpi_ex_store_string_to_string,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16730,acpi_ex_system_wait_semaphore,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16731,acpi_ex_system_wait_mutex,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16732,acpi_ex_system_do_stall,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16733,acpi_ex_system_do_sleep,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,13,V
+16734,acpi_ex_system_signal_event,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16735,acpi_ex_system_wait_event,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16736,acpi_ex_system_reset_event,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,13,V
+16737,acpi_ex_trace_point,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16738,acpi_ex_trace_args,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16739,acpi_ex_start_trace_method,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",32,V
+16740,acpi_ex_stop_trace_method,1,rejected,-13,other: # type=scalar expected=fp,43,V
+16741,acpi_ex_start_trace_opcode,1,rejected,-13,other: # type=scalar expected=fp,43,V
+16742,acpi_ex_stop_trace_opcode,1,rejected,-13,other: # type=scalar expected=fp,43,V
+16743,acpi_ex_enter_interpreter,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16744,acpi_ex_exit_interpreter,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16745,acpi_ex_truncate_for32bit_table,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,12,V
+16746,acpi_ex_acquire_global_lock,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16747,acpi_ex_release_global_lock,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16748,acpi_ex_eisa_id_to_string,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16749,acpi_ex_integer_to_string,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16750,acpi_ex_pci_cls_to_string,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,25,V
+16751,acpi_is_valid_space_id,1,admitted,0,,,
+16752,acpi_hw_set_mode,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16753,acpi_hw_get_mode,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16754,acpi_hw_execute_sleep_method,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16755,acpi_hw_extended_sleep,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16756,acpi_hw_extended_wake_prep,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16757,acpi_hw_extended_wake,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16758,acpi_hw_gpe_read,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16759,acpi_hw_gpe_write,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16760,acpi_hw_get_gpe_register_bit,1,admitted,0,,,
+16761,acpi_hw_low_set_gpe,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16762,acpi_hw_clear_gpe,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,12,V
+16763,acpi_hw_get_gpe_status,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,15,V
+16764,acpi_hw_disable_gpe_block,1,admitted,-13,,,
+16765,acpi_hw_clear_gpe_block,1,admitted,-13,,,
+16766,acpi_hw_enable_runtime_gpe_block,1,admitted,-13,,,
+16767,acpi_hw_disable_all_gpes,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16768,acpi_hw_enable_all_runtime_gpes,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16769,acpi_hw_enable_all_wakeup_gpes,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16770,acpi_hw_enable_wakeup_gpe_block,1,admitted,-13,,,
+16771,acpi_hw_check_all_gpes,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16772,acpi_hw_get_gpe_block_status,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+16773,acpi_hw_validate_register,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16774,acpi_hw_get_access_bit_width,1,admitted,0,,,
+16775,acpi_hw_read,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16776,acpi_hw_write,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16777,acpi_hw_clear_acpi_status,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16778,acpi_hw_register_write,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16779,acpi_hw_write_multiple,1,admitted,0,,,
+16780,acpi_hw_read_multiple,1,admitted,0,,,
+16781,acpi_hw_get_bit_register_info,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16782,acpi_hw_write_pm1_control,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16783,acpi_hw_register_read,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
