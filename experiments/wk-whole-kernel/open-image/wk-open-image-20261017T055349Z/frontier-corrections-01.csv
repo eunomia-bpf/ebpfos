@@ -662,3 +662,25 @@ takeover_tasklets,3004,"native-boundary: {""native_entries"":#,""native_bodies""
 irq_enter,3011,"native-boundary: native inline __preempt_count_add in irq_enter: refused frame: non-scalar, computational o",native-boundary: outside original function lacks a checked native binding,ct_irq_enter
 irq_exit,3013,"native-boundary: native inline get_current in irq_exit: refused frame: non-scalar, computational or multi-b",native-boundary: outside original function lacks a checked native binding,ct_irq_exit
 softirq_init,3018,"native-boundary: native inline variable__ffs in softirq_init: refused frame: non-scalar, computational or m",native-boundary: outside original function lacks a checked native binding,tasklet_action;tasklet_hi_action
+tasklet_action,3019,native-boundary,native-boundary: outside original function lacks a checked native binding,tasklet_action_common;workqueue_softirq_action
+tasklet_hi_action,3020,native-boundary,native-boundary: outside original function lacks a checked native binding,tasklet_action_common;workqueue_softirq_action
+tasklet_action_common,3021,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__do_trace_tasklet_entry;__do_trace_tasklet_exit
+reserve_setup,3026,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,get_option
+walk_soft_reserve_res,3029,native-boundary,native-boundary: outside original function lacks a checked native binding,walk_res_desc
+walk_iomem_res_desc,3032,native-boundary,native-boundary: outside original function lacks a checked native binding,walk_res_desc
+insert_resource,3043,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__insert_resource
+find_resource_space,3044,native-boundary,native-boundary: outside original function lacks a checked native binding,__find_resource_space
+devm_resource_release,3047,native-boundary,native-boundary: outside original function lacks a checked native binding,release_resource
+devm_release_resource,3048,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,devm_resource_match;devm_resource_release;devres_remove;release_resource
+allocate_resource,3050,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__find_resource_space
+__initstub__kmod_resource__451_2204_iomem_init_inode5,3055,native-boundary,native-boundary: outside original function lacks a checked native binding,iomem_init_inode
+__initstub__kmod_resource__413_167_ioresources_init6,3058,native-boundary,native-boundary: outside original function lacks a checked native binding,ioresources_init
+__devm_request_region,3064,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,devm_region_release
+__devm_release_region,3066,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,devm_region_match;devm_region_release;devres_remove
+release_child_resources,3068,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__release_child_resources
+walk_system_ram_res,3071,native-boundary,native-boundary: outside original function lacks a checked native binding,walk_res_desc
+walk_system_ram_res_rev,3072,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,kvrealloc_node_align_noprof
+walk_mem_res,3073,native-boundary,native-boundary: outside original function lacks a checked native binding,walk_res_desc
+insert_resource_conflict,3076,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__insert_resource
+__reserve_region_with_split,3078,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,free_resource
