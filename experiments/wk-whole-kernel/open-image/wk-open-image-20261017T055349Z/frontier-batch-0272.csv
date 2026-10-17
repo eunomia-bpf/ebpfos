@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+17424,cppc_set_auto_sel,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17425,cppc_set_auto_act_window,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17426,cppc_perf_to_khz,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17427,cppc_perf_ctrs_in_pcc_cpu,1,admitted,0,,,,
+17428,cppc_perf_ctrs_in_pcc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17429,cppc_khz_to_perf,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17430,cppc_get_transition_latency,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",36,36,V
+17431,cppc_get_perf_limited,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17432,cppc_get_perf_ctrs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17433,cppc_get_perf_caps,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17434,cppc_get_perf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17435,cppc_get_highest_perf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17436,cppc_get_epp_perf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17437,cppc_get_dmi_max_khz,1,admitted,0,,,,
+17438,cppc_get_desired_perf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17439,cppc_get_auto_sel,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17440,cppc_get_auto_act_window,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17441,cppc_allow_fast_switch,1,admitted,0,,,,
+17442,acpi_get_psd_map,1,rejected,-13,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",43,43,V
+17443,acpi_cppc_processor_probe,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17444,pcc_data_alloc,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",10,10,V
+17445,acpi_get_psd,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17446,register_pcc_channel,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17447,show_lowest_freq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17448,show_nominal_freq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17449,show_nominal_perf,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17450,show_guaranteed_perf,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17451,show_lowest_nonlinear_perf,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17452,show_lowest_perf,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17453,show_highest_perf,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17454,show_wraparound_time,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17455,show_reference_perf,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17456,show_feedback_ctrs,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17457,cppc_chan_tx_done,1,admitted,0,,,,
+17458,acpi_cppc_processor_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17459,acpi_cpc_valid,1,admitted,0,,,,
+17460,cppc_get_nominal_perf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17461,acpi_parse_spcr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17462,acpi_extract_apple_properties,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17463,acpi_cmos_rtc_init,1,admitted,0,,,,
+17464,acpi_cmos_rtc_attach,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17465,acpi_cmos_rtc_space_handler,1,admitted,-22,,,180,
+17466,acpi_quirk_skip_serdev_enumeration,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17467,acpi_quirk_skip_acpi_ac_and_battery,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17468,acpi_device_override_status,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17469,force_storage_d3,1,admitted,0,,,,
+17470,acpi_proc_quirk_mwait_check,1,admitted,0,,,,
+17471,acpi_blacklisted,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17472,__initstub__kmod_pnp__339_218_pnp_init4,1,rejected,-22,ownership: # must be referenced or trusted,4,4,U
+17473,pnp_register_protocol,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17474,pnp_free_resource,1,rejected,-13,other: pointer store: destination is not writable,10,10,V
+17475,pnp_free_resources,1,rejected,-13,other: pointer store: destination is not writable,20,20,V
+17476,pnp_alloc_dev,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17477,pnp_release_device,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17478,__pnp_add_device,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17479,pnp_add_device,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17480,pnp_unregister_card_driver,1,rejected,-13,other: pointer store: destination is not writable,25,25,V
+17481,pnp_request_card_device,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17482,pnp_release_card_device,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17483,card_remove,1,admitted,0,,,,
+17484,card_remove_first,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17485,pnp_register_card_driver,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17486,card_suspend,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+17487,card_resume,1,rejected,-13,other: pointer store: destination is not writable,10,10,V

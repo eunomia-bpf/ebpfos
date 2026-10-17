@@ -4340,3 +4340,26 @@ cppc_set_perf,17420,"native-boundary: native inline get_current in cppc_set_perf
 cppc_set_epp_perf,17421,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,cpc_write;send_pcc_cmd
 cppc_set_epp,17422,native-boundary,native-boundary: outside original function lacks a checked native binding,cppc_set_reg_val
 cppc_set_enable,17423,native-boundary,native-boundary: outside original function lacks a checked native binding,cppc_set_reg_val
+cppc_set_auto_sel,17424,native-boundary,native-boundary: outside original function lacks a checked native binding,cppc_set_reg_val
+cppc_set_auto_act_window,17425,native-boundary,native-boundary: outside original function lacks a checked native binding,cppc_set_reg_val
+cppc_perf_ctrs_in_pcc,17428,"native-boundary: native inline variable__ffs in cppc_perf_ctrs_in_pcc: refused frame: non-scalar, computati",native-boundary: outside original function lacks a checked native binding,cppc_perf_ctrs_in_pcc_cpu
+cppc_get_perf_limited,17431,native-boundary,native-boundary: outside original function lacks a checked native binding,cppc_get_reg_val
+cppc_get_perf_ctrs,17432,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,cpc_read;send_pcc_cmd
+cppc_get_perf_caps,17433,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,cpc_read;send_pcc_cmd
+cppc_get_perf,17434,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,cpc_read;send_pcc_cmd
+cppc_get_highest_perf,17435,native-boundary,native-boundary: outside original function lacks a checked native binding,cppc_get_reg_val
+cppc_get_epp_perf,17436,native-boundary,native-boundary: outside original function lacks a checked native binding,cppc_get_reg_val
+cppc_get_desired_perf,17438,native-boundary,native-boundary: outside original function lacks a checked native binding,cppc_get_reg_val
+cppc_get_auto_sel,17439,native-boundary,native-boundary: outside original function lacks a checked native binding,cppc_get_reg_val
+cppc_get_auto_act_window,17440,native-boundary,native-boundary: outside original function lacks a checked native binding,cppc_get_reg_val
+acpi_cppc_processor_exit,17458,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,pcc_mbox_free_channel
+cppc_get_nominal_perf,17460,native-boundary,native-boundary: outside original function lacks a checked native binding,cppc_get_reg_val
+acpi_extract_apple_properties,17462,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__bitmap_weight;acpi_data_add_props;acpi_evaluate_dsm;acpi_handle_printk
+pnp_register_protocol,17473,"native-boundary: native inline get_current in pnp_register_protocol: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,dev_set_name;device_initialize
+pnp_alloc_dev,17476,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,dev_set_name;pnp_add_id;pnp_release_device
+pnp_release_device,17477,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,pnp_free_options;pnp_free_resources
+__pnp_add_device,17478,"native-boundary: native inline get_current in __pnp_add_device: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,device_initialize;pnp_fixup_device
+pnp_request_card_device,17481,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,compare_pnp_id;pnp_device_probe
+pnp_release_card_device,17482,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,card_remove;card_remove_first
+card_remove_first,17484,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,card_remove
+pnp_register_card_driver,17485,"native-boundary: native inline get_current in pnp_register_card_driver: refused frame: non-scalar, computat",native-boundary: outside original function lacks a checked native binding,card_probe;card_remove_first;card_resume;card_suspend
