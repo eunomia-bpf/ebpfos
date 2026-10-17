@@ -1,0 +1,101 @@
+function,module,status,stage,reason,diagnostic
+__file_ref_put_badval,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__file_ref_put_badval"", ""reason"": ""native_entry_abi"", ""status"": ""physical_result_register""}], ""function"": ""__file_ref_put_badval"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+__inode_add_bytes,fs,emitted,,,{}
+__inode_lru_list_add,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": ""__inode_lru_list_add"", ""function"": ""__inode_lru_list_add"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""__inode_lru_list_add"", ""function"": ""__inode_lru_list_add"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""__inode_lru_list_add"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+__inode_sub_bytes,fs,emitted,,,{}
+__mnt_is_readonly,fs,emitted,,,{}
+account_pipe_buffers,fs,emitted,,,{}
+auxv_open,fs/proc,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""auxv_open"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""auxv_open"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+bad_file_open,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""bad_file_open"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""bad_file_open"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+bad_inode_tmpfile,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""bad_inode_tmpfile"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""bad_inode_tmpfile"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+c_stop.15804,fs/proc,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""c_stop.15804"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""c_stop.15804"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+cdev_put,fs,emitted,,,{}
+count_strings_kernel,fs,native,emit,native-entry: emitted_native_contract_argument_0,{}
+d_lru_add,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": ""d_lru_add"", ""function"": ""d_lru_add"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""d_lru_add"", ""function"": ""d_lru_add"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""d_lru_add"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+d_lru_del,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": ""d_lru_del"", ""function"": ""d_lru_del"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""d_lru_del"", ""function"": ""d_lru_del"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""d_lru_del"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+environ_open,fs/proc,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""environ_open"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""environ_open"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+exact_lock,fs,native,emit,native-entry: emitted_native_contract_argument_1,{}
+file_seek_cur_needs_f_lock,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""file_seek_cur_needs_f_lock"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""file_seek_cur_needs_f_lock"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""file_seek_cur_needs_f_lock"", ""native_arguments"": 1, ""prototype_layout_index"": 1, ""status"": ""source_prototype_layout""}], ""source"": ""closure-selection""}"
+fileattr_fill_flags,fs,emitted,,,{}
+fileattr_fill_xflags,fs,emitted,,,{}
+freeze_inc,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""freeze_inc"", ""reason"": ""native_entry_abi"", ""status"": ""physical_result_register""}], ""function"": ""freeze_inc"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+free_anon_bdev,fs,emitted,,,{}
+from_vfsgid,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""from_vfsgid"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""from_vfsgid"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""from_vfsgid"", ""native_arguments"": 3, ""status"": ""result_register_type""}], ""source"": ""closure-selection""}"
+from_vfsuid,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""from_vfsuid"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""from_vfsuid"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""from_vfsuid"", ""native_arguments"": 3, ""status"": ""result_register_type""}], ""source"": ""closure-selection""}"
+fsstack_copy_inode_size,fs,emitted,,,{}
+fserror_mount,fs,emitted,,,{}
+generic_fill_statx_atomic_writes,fs,emitted,,,{}
+generic_fill_statx_attr,fs,emitted,,,{}
+generic_permission,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""generic_permission"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""generic_permission"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+ihold,fs,emitted,,,{}
+in_group_or_capable,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""in_group_or_capable"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""in_group_or_capable"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+inode_add_bytes,fs,emitted,,,{}
+inode_dio_finished,fs,emitted,,,{}
+inode_get_bytes,fs,emitted,,,{}
+inode_maybe_inc_iversion,fs,emitted,,,{}
+inode_needs_sync,fs,emitted,,,{}
+inode_query_iversion,fs,emitted,,,{}
+inode_set_bytes,fs,emitted,,,{}
+inode_set_ctime_to_ts,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""inode_set_ctime_to_ts"", ""reason"": ""native_entry_abi"", ""status"": ""native_omits_used_formal""}], ""function"": ""inode_set_ctime_to_ts"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+inode_set_flags,fs,emitted,,,{}
+inode_sub_bytes,fs,emitted,,,{}
+iput,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": ""iput"", ""function"": ""iput"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""iput"", ""function"": ""iput"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""iput"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+iput_not_last,fs,emitted,,,{}
+is_current_namespace,fs,emitted,,,{}
+is_empty_dir_inode,fs,emitted,,,{}
+kernfs_get,fs/kernfs,emitted,,,{}
+kernfs_test_super,fs/kernfs,emitted,,,{}
+kmsg_release,fs/proc,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""kmsg_release"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""kmsg_release"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+make_vfsgid,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""make_vfsgid"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""make_vfsgid"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""make_vfsgid"", ""native_arguments"": 3, ""status"": ""result_register_type""}], ""source"": ""closure-selection""}"
+m_stop,fs,emitted,,,{}
+make_vfsuid,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""make_vfsuid"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""make_vfsuid"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""make_vfsuid"", ""native_arguments"": 3, ""status"": ""result_register_type""}], ""source"": ""closure-selection""}"
+maximum_alignment,fs,native,emit,native-entry: emitted_native_contract_argument_0,{}
+may_open_dev,fs,emitted,,,{}
+may_use_mount,fs,native,emit,native-entry: no_entry_trace_site,{}
+mem_lseek,fs/proc,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""mem_lseek"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""mem_lseek"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+may_write_xattr,fs,emitted,,,{}
+mem_open,fs/proc,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""mem_open"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""mem_open"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+mnt_get_count,fs,emitted,,,{}
+mnt_get_writers,fs,emitted,,,{}
+mnt_may_suid,fs,emitted,,,{}
+mnt_ns_loop,fs,emitted,,,{}
+mnt_release_group_id,fs,emitted,,,{}
+mode_strip_sgid,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""mode_strip_sgid"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""mode_strip_sgid"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+no_open,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""no_open"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""no_open"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+noop_fsync,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""noop_fsync"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""noop_fsync"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+ns_match,fs,emitted,,,{}
+offset_dir_llseek,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""offset_dir_llseek"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""offset_dir_llseek"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+pagemap_open,fs/proc,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""pagemap_open"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""pagemap_open"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+our_mnt,fs,emitted,,,{}
+pde_put,fs/proc,emitted,,,{}
+path_noexec,fs,emitted,,,{}
+pid_update_inode,fs/proc,emitted,,,{}
+pidfs_prepare_pid,fs,emitted,,,{}
+pipe_clear_nowait,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""pipe_clear_nowait"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""pipe_clear_nowait"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+pidfs_put_data,fs,native,emit,native-entry: emitted_native_contract_argument_0,{}
+proc_alloc_inum,fs/proc,emitted,,,{}
+proc_flush_pid,fs/proc,emitted,,,{}
+proc_ns_file,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""proc_ns_file"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""proc_ns_file"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""proc_ns_file"", ""native_arguments"": 1, ""prototype_layout_index"": 1, ""status"": ""source_prototype_layout""}], ""source"": ""closure-selection""}"
+proc_set_user,fs/proc,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""proc_set_user"", ""reason"": ""native_entry_abi"", ""status"": ""nonregister_argument""}], ""function"": ""proc_set_user"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+remap_verify_area,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""remap_verify_area"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""remap_verify_area"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+seq_put_decimal_ull,fs,emitted,,,{}
+setattr_should_drop_sgid,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""setattr_should_drop_sgid"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""setattr_should_drop_sgid"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+show_map,fs/proc,native,emit,native-entry: emitted_native_contract_argument_1,{}
+simple_inode_init_ts,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""simple_inode_init_ts"", ""reason"": ""native_entry_abi"", ""status"": ""native_omits_used_formal""}], ""function"": ""simple_inode_init_ts"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+simple_offset_destroy,fs,emitted,,,{}
+simple_offset_init,fs,emitted,,,{}
+simple_open,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""simple_open"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""simple_open"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""simple_open"", ""native_arguments"": 2, ""prototype_layout_index"": 2, ""status"": ""source_prototype_layout""}], ""source"": ""closure-selection""}"
+simple_statfs,fs,emitted,,,{}
+simple_transaction_release,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""simple_transaction_release"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""simple_transaction_release"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""simple_transaction_release"", ""native_arguments"": 2, ""prototype_layout_index"": 2, ""status"": ""source_prototype_layout""}], ""source"": ""closure-selection""}"
+super_trylock_shared,fs,emitted,,,{}
+sync_filesystem,fs,emitted,,,{}
+sync_lazytime,fs,emitted,,,{}
+t_stop.15771,fs/proc,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""t_stop.15771"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""t_stop.15771"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+test_keyed_super,fs,emitted,,,{}
+tid_fd_update_inode,fs/proc,emitted,,,{}
+total_mapping_size,fs,emitted,,,{}
+tree_contains_unbindable,fs,native,emit,native-entry: no_entry_trace_site,{}
+umount_check,fs,emitted,,,{}
+user_page_pipe_buf_try_steal,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": ""user_page_pipe_buf_try_steal"", ""function"": ""user_page_pipe_buf_try_steal"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""user_page_pipe_buf_try_steal"", ""function"": ""user_page_pipe_buf_try_steal"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""user_page_pipe_buf_try_steal"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+vfsgid_in_group_p,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""vfsgid_in_group_p"", ""reason"": ""native_entry_abi"", ""status"": ""nonregister_argument""}], ""function"": ""vfsgid_in_group_p"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+vfsmount_to_propagation_flags,fs,emitted,,,{}

@@ -1,0 +1,17 @@
+arm,function,version,scalar_eligible,native_inputs,compiled_inputs,common_inputs,deterministic_native_inputs,mismatching_inputs,scope
+compiled,__inode_add_bytes,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,__inode_add_bytes,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,__inode_add_bytes,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,__inode_add_bytes,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,kernfs_get,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,kernfs_get,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,kernfs_get,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,kernfs_get,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,pde_put,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,pde_put,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,pde_put,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,pde_put,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,__inode_sub_bytes,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,__inode_sub_bytes,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,__inode_sub_bytes,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,__inode_sub_bytes,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof

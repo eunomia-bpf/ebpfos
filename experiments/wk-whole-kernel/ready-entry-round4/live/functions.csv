@@ -1,0 +1,55 @@
+module,function,linked,first_target,second_target,trace_address,newly_linked,updated,retained_first,retained_second,jit_version,canonical_BusyBox_member,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns,binding_jump_instructions,observed_scalar_input_comparisons,sampled_program_copy,per_call_scope
+fs,__inode_add_bytes,1,18446744072098940168,18446744072098940688,18446744071583782596,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+fs,__inode_sub_bytes,1,18446744072098942044,18446744072098942552,18446744071583782532,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+fs,__mnt_is_readonly,1,18446744072098943520,18446744072098943768,18446744071581775460,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,account_pipe_buffers,1,18446744072098944140,18446744072098944396,18446744071583788948,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,cdev_put,1,18446744072098944584,18446744072098944712,18446744071581258692,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,fileattr_fill_flags,1,18446744072098944976,18446744072098945364,18446744071583895988,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,fileattr_fill_xflags,1,18446744072098945744,18446744072098946192,18446744071583895876,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,free_anon_bdev,1,18446744072098946576,18446744072098946852,18446744071583779140,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,fserror_mount,1,18446744072098948304,18446744072098948436,18446744071583898900,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,fsstack_copy_inode_size,1,18446744072098947400,18446744072098948060,18446744071583878068,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,generic_fill_statx_atomic_writes,1,18446744072098948632,18446744072098948884,18446744071583782468,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,generic_fill_statx_attr,1,18446744072098949420,18446744072098950056,18446744071583782420,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,ihold,1,18446744072098950356,18446744072098950552,18446744071582691220,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,inode_add_bytes,1,18446744072098951064,18446744072098951640,18446744071581168564,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,inode_dio_finished,1,18446744072098952140,18446744072098952584,18446744071583818836,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,inode_get_bytes,1,18446744072098953056,18446744072098953500,18446744071583782356,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,inode_maybe_inc_iversion,1,18446744072098953996,18446744072098954772,18446744071581324420,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,inode_needs_sync,1,18446744072098955448,18446744072098956184,18446744071583818132,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,inode_query_iversion,1,18446744072098956880,18446744072098957476,18446744071581719636,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,inode_set_bytes,1,18446744072098958096,18446744072098958628,18446744071583782324,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,inode_set_flags,1,18446744072098959140,18446744072098959800,18446744071583817988,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,inode_sub_bytes,1,18446744072098960416,18446744072098960988,18446744071581167716,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,iput_not_last,1,18446744072098961160,18446744072098961312,18446744071583817028,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,is_current_namespace,1,18446744072098961444,18446744072098961872,18446744071583882564,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,is_empty_dir_inode,1,18446744072098962248,18446744072098962568,18446744071582729588,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs/kernfs,kernfs_get,1,18446744072098962892,18446744072098963016,18446744071581318276,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+fs/kernfs,kernfs_test_super,1,18446744072098964152,18446744072098964756,18446744071583920532,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,m_stop,1,18446744072098965384,18446744072098965644,18446744071581772260,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,may_open_dev,1,18446744072098965788,18446744072098966232,18446744071583797940,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,may_write_xattr,1,18446744072098966880,18446744072098967204,18446744071583840100,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,mnt_get_count,1,18446744072098967416,18446744072098968028,18446744071581259988,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,mnt_get_writers,1,18446744072098968756,18446744072098969444,18446744071581260932,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,mnt_may_suid,1,18446744072098970232,18446744072098970740,18446744071583837828,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,mnt_ns_loop,1,18446744072098971220,18446744072098971924,18446744071584849396,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,mnt_release_group_id,1,18446744072098972624,18446744072098972920,18446744071581307108,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,ns_match,1,18446744072098973200,18446744072098973712,18446744071583882516,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,our_mnt,1,18446744072098974152,18446744072098974424,18446744071583837572,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,path_noexec,1,18446744072098976080,18446744072098976524,18446744071582158052,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs/proc,pde_put,1,18446744072098974684,18446744072098974996,18446744071581725316,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+fs/proc,pid_update_inode,1,18446744072098977240,18446744072098977692,18446744071581824276,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,pidfs_prepare_pid,1,18446744072098977896,18446744072098978132,18446744071582074932,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs/proc,proc_alloc_inum,1,18446744072098978276,18446744072098978536,18446744071582082900,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs/proc,proc_flush_pid,1,18446744072098978808,18446744072098978952,18446744071582038468,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,seq_put_decimal_ull,1,18446744072098979240,18446744072098979552,18446744071581762996,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,simple_offset_destroy,1,18446744072098979732,18446744072098979928,18446744071583852420,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,simple_offset_init,1,18446744072098980048,18446744072098980232,18446744071582704980,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,simple_statfs,1,18446744072098980528,18446744072098981104,18446744071583848740,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,super_trylock_shared,1,18446744072098981456,18446744072098981712,18446744071582733268,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,sync_filesystem,1,18446744072098981924,18446744072098982520,18446744071583875748,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,sync_lazytime,1,18446744072098983328,18446744072098984240,18446744071581265476,True,False,False,False,2,True,not measured,not measured,,,1,0,,not measured
+fs,test_keyed_super,1,18446744072098984976,18446744072098985288,18446744071583778116,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs/proc,tid_fd_update_inode,1,18446744072098985960,18446744072098986548,18446744071581827572,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,total_mapping_size,1,18446744072098986840,18446744072098988376,18446744071584829424,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs,vfsmount_to_propagation_flags,1,18446744072098989820,18446744072098990316,18446744071583824020,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured

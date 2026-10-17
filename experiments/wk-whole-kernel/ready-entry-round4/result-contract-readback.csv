@@ -1,0 +1,2 @@
+function,native_argument_compatibility,prepared_result_bits,actual_processed,actual_stop,own_body_verdict,owner,new_KVM_calls
+umount_check,compatible,32,0,replacement requires a scalar or void result,not checked,P/RT,0

@@ -1,0 +1,5 @@
+arm,function,copy,load_rc,log,checked_function,instruction,operation,call_target,diagnostic,processed,instruction_limit
+compiled,umount_check,first,-22,/workspaces/repository/results/wk-ready-entry-round4-20261017T204249Z/kvm/compiled/umount_check-first.verifier.gz,,,,,replacement requires a scalar or void result,0,1000000
+compiled,umount_check,second,-22,/workspaces/repository/results/wk-ready-entry-round4-20261017T204249Z/kvm/compiled/umount_check-second.verifier.gz,,,,,replacement requires a scalar or void result,0,1000000
+failure,umount_check,first,-22,/workspaces/repository/results/wk-ready-entry-round4-20261017T204249Z/kvm/failure/umount_check-first.verifier.gz,,,,,replacement requires a scalar or void result,0,1000000
+failure,umount_check,second,-22,/workspaces/repository/results/wk-ready-entry-round4-20261017T204249Z/kvm/failure/umount_check-second.verifier.gz,,,,,replacement requires a scalar or void result,0,1000000

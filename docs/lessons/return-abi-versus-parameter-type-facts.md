@@ -37,3 +37,5 @@ The shared C++ analysis retained matching definition arguments across return pac
 ## Notice it early
 
 Change only a return representation in a fixture, then separately change argument width/count/layout. Inspect late parameter facts and keep result-contract validation independent. [Whole definition-parameter report](https://github.com/eunomia-bpf/ebpfos/blob/f630da71/experiments/v-verifier/BTF-DEFINITION-PARAMETERS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/7895b485).
+
+The [fourth cached-entry intake/readback](../../experiments/wk-whole-kernel/ready-entry-round4/result-contract-readback.csv) retains `umount_check` as argument-compatible with a prepared32-bit result,yet allfour actual entry loads refuse `replacement requires a scalar or void result` at0 processed instructions. The preserved compatibility and entry-site metadata do not establish the separate replacement-result contract. Attribute this to P/RT's entry ABI,with the root **not checked**,rather than a rejected own body. A host parser control covers the exact saved stop;no native ABI or verifier rule is weakened.

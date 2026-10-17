@@ -1,0 +1,9 @@
+function,previous_cause,previous_instruction,current_entry_cause,current_entry_instruction,newly_admitted,advanced,regressed,comparable_verifier_stages,scope
+exact_lock,admitted,,native_entry: argument contract unavailable,,0,0,0,False,source verifier and cold entry stages differ; no full BusyBox remeasurement
+d_lru_add,admitted,,native_entry: poison_control,,0,0,0,False,source verifier and cold entry stages differ; no full BusyBox remeasurement
+d_lru_del,admitted,,native_entry: poison_control,,0,0,0,False,source verifier and cold entry stages differ; no full BusyBox remeasurement
+sync_lazytime,admitted,,admitted,,0,0,0,False,source verifier and cold entry stages differ; no full BusyBox remeasurement
+iput,admitted,,native_entry: poison_control,,0,0,0,False,source verifier and cold entry stages differ; no full BusyBox remeasurement
+setattr_should_drop_sgid,admitted,,native_entry: logical_argument_layout,,0,0,0,False,source verifier and cold entry stages differ; no full BusyBox remeasurement
+inode_set_ctime_to_ts,admitted,,native_entry: native_omits_used_formal,,0,0,0,False,source verifier and cold entry stages differ; no full BusyBox remeasurement
+generic_permission,admitted,,native_entry: logical_argument_layout,,0,0,0,False,source verifier and cold entry stages differ; no full BusyBox remeasurement

@@ -27,7 +27,8 @@ def load_stop(name,text,accepted):
  own='admitted'if accepted or name in [x[1]for x in safe]else'rejected'if body==name else'not checked'
  cause=owner=''
  if not accepted:
-  if 'Attaching tracing programs to function'in text:cause,owner='attachment: native function refuses tracing replacement','RT/P';pc=''
+  if 'replacement requires a scalar or void result'in text:cause,owner='native_entry: replacement result ABI is not scalar or void','P/RT';pc=''
+  elif 'Attaching tracing programs to function'in text:cause,owner='attachment: native function refuses tracing replacement','RT/P';pc=''
   elif 'reference type('in text and 'size cannot be determined'in text:cause,owner='btf_prototype: reference size unknown','V'
   elif 'must point to scalar, or struct with scalar'in text:cause,owner='btf_prototype: native argument pointee restriction','V'
   elif 'math between mem pointer and register with unbounded min value is not allowed'in text:cause,owner='pointer_provenance: memory pointer minus unbounded scalar','V'
@@ -65,10 +66,12 @@ def report(raw,out):
  counts=Counter(r['cause']for r in first);owners={r['cause']:r['owner']for r in first};classes=[dict(cause=c,functions=n,owner=owners[c])for c,n in sorted(counts.items(),key=lambda x:(-x[1],x[0]))];classes.extend(dict(cause=c,functions=0,owner=o)for c,o in [('assembly: inline asm','P'),('codegen: unimplemented opcode','U'),('dependency not compiled','P/U/V/SC')])
  old={r['function']for r in rows(raw/'prior-linked-functions.csv.gz')}
  prior={r['function']:r for r in rows(ROOT/'docs/history/wk-runs/wk-busybox-open-scope-20261017T030348Z-result/first-stop-functions.csv')};bb=[]
- for r in first:
-  if candidates[r['function']]['BusyBox']=='True':
-   prev=prior.get(r['function'],{});bb.append(dict(function=r['function'],previous_cause=prev.get('current_cause',''),previous_instruction=prev.get('current_instruction',''),current_entry_cause=r['cause'],current_entry_instruction=r['instruction'],newly_admitted=0,advanced=0,regressed=0,comparable_verifier_stages=False,scope='source verifier and cold entry stages differ; no full BusyBox remeasurement'))
- tables={'runtime-loads':loads,'per-subprogram':subprograms,'per-function':per_function,'first-stops':first,'classes':classes,'runtime-refusals':refusals,'busybox-first-stop-delta':bb,'headline-delta':[dict(function=n,new_vs_captured_union=n not in old,scheduler=False,canonical_BusyBox_member=False,source_run=str(scope))for n in sorted(linked)],'blocking-callees':[dict(callee='<none observed uncompiled>',functions_blocked=0,scope='actual source-admitted cold/load cut; native/ABI/attachment obligations are separate')]}
+ for n,p in candidates.items():
+  if p['BusyBox']=='True':
+   r=next((r for r in first if r['function']==n),None)
+   current=r['cause']if r else'admitted'if n in byname and byname[n]['complete_entry_load_admitted']else'not measured'
+   prev=prior.get(n,{});bb.append(dict(function=n,previous_cause=prev.get('current_cause',''),previous_instruction=prev.get('current_instruction',''),current_entry_cause=current,current_entry_instruction=r['instruction']if r else'',newly_admitted=0,advanced=0,regressed=0,comparable_verifier_stages=False,scope='source verifier and cold entry stages differ; no full BusyBox remeasurement'))
+ tables={'runtime-loads':loads,'per-subprogram':subprograms,'per-function':per_function,'first-stops':first,'classes':classes,'runtime-refusals':refusals,'busybox-first-stop-delta':bb,'headline-delta':[dict(function=n,new_vs_captured_union=n not in old,scheduler=candidates[n]['source'].startswith('kernel-src/kernel/sched/'),canonical_BusyBox_member=candidates[n]['BusyBox']=='True',source_run=str(scope))for n in sorted(linked)],'blocking-callees':[dict(callee='<none observed uncompiled>',functions_blocked=0,scope='actual source-admitted cold/load cut; native/ABI/attachment obligations are separate')]}
  for n,data in tables.items():write(out,n,data)
  (raw/'per-function.csv.gz').write_bytes(gzip.compress((out/'per-function.csv').read_bytes(),mtime=0))
  return dict(selected=len(prepared),offered=len(offered),entry_own=Counter(r['entry_own_verdict']for r in byname.values()),complete_entry_loads=sum(r['complete_entry_load_admitted']for r in byname.values()),linked=len(linked),new_vs_captured_union=len(linked-old),KVM_boots=3,load_logs=len(loads),all_eBPF_closure_complete='unestablished')

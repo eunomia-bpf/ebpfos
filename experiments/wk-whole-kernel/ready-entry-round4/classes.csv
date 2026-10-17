@@ -1,0 +1,14 @@
+cause,functions,owner
+native_entry: logical_argument_layout,17,P/RT
+native_entry: needs_register_abi_lowering,8,P/RT
+native_entry: argument contract unavailable,5,P/V
+native_entry: poison_control,5,U
+native_entry: missing_source_or_native_entry,2,P/RT
+native_entry: native_omits_used_formal,2,P/RT
+native_entry: no entry trace site,2,RT
+native_entry: nonregister_argument,2,P/RT
+native_entry: physical_result_register,2,P/RT
+native_entry: replacement result ABI is not scalar or void,1,P/RT
+assembly: inline asm,0,P
+codegen: unimplemented opcode,0,U
+dependency not compiled,0,P/U/V/SC

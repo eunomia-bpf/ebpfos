@@ -1,0 +1,47 @@
+function,stage,cause,owner,instruction,processed,stop_subprogram,source_scope
+umount_check,actual entry load,native_entry: replacement result ABI is not scalar or void,P/RT,,0,,results/wk-ready-entry-round4-20261017T204249Z/runtime/compiled
+__file_ref_put_badval,cold preparation,native_entry: physical_result_register,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+__inode_lru_list_add,cold preparation,native_entry: poison_control,U,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+auxv_open,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+bad_file_open,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+bad_inode_tmpfile,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+c_stop.15804,cold preparation,native_entry: missing_source_or_native_entry,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+count_strings_kernel,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+d_lru_add,cold preparation,native_entry: poison_control,U,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+d_lru_del,cold preparation,native_entry: poison_control,U,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+environ_open,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+exact_lock,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+file_seek_cur_needs_f_lock,cold preparation,native_entry: needs_register_abi_lowering,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+freeze_inc,cold preparation,native_entry: physical_result_register,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+from_vfsgid,cold preparation,native_entry: needs_register_abi_lowering,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+from_vfsuid,cold preparation,native_entry: needs_register_abi_lowering,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+generic_permission,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+in_group_or_capable,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+inode_set_ctime_to_ts,cold preparation,native_entry: native_omits_used_formal,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+iput,cold preparation,native_entry: poison_control,U,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+kmsg_release,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+make_vfsgid,cold preparation,native_entry: needs_register_abi_lowering,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+make_vfsuid,cold preparation,native_entry: needs_register_abi_lowering,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+maximum_alignment,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+may_use_mount,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+mem_lseek,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+mem_open,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+mode_strip_sgid,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+no_open,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+noop_fsync,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+offset_dir_llseek,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+pagemap_open,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+pipe_clear_nowait,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+pidfs_put_data,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+proc_ns_file,cold preparation,native_entry: needs_register_abi_lowering,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+proc_set_user,cold preparation,native_entry: nonregister_argument,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+remap_verify_area,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+setattr_should_drop_sgid,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+show_map,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+simple_inode_init_ts,cold preparation,native_entry: native_omits_used_formal,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+simple_open,cold preparation,native_entry: needs_register_abi_lowering,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+simple_transaction_release,cold preparation,native_entry: needs_register_abi_lowering,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+t_stop.15771,cold preparation,native_entry: missing_source_or_native_entry,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+tree_contains_unbindable,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+user_page_pipe_buf_try_steal,cold preparation,native_entry: poison_control,U,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare
+vfsgid_in_group_p,cold preparation,native_entry: nonregister_argument,P/RT,,,,results/wk-ready-entry-round4-20261017T204249Z/prepare

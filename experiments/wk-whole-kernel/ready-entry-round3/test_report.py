@@ -4,6 +4,8 @@ import importlib.util,unittest
 from pathlib import Path
 s=importlib.util.spec_from_file_location('entry_report',Path(__file__).with_name('report.py'));m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
 class Attribution(unittest.TestCase):
+ def test_replacement_result_refusal_does_not_check_the_root(self):
+  r,_=m.load_stop('umount_check','replacement requires a scalar or void result\nprocessed 0 insns (limit 1000000)\n',False);self.assertEqual((r['own'],r['instruction'],r['owner']),('not checked','','P/RT'))
  def test_attachment_before_zero_is_not_a_rejected_body(self):
   r,_=m.load_stop('f',"Attaching tracing programs to function 'f' is rejected.\nprocessed 0 insns (limit 1000000)\n",False);self.assertEqual(r['own'],'not checked');self.assertEqual(r['instruction'],'')
  def test_invalid_caller_does_not_check_the_callee(self):
