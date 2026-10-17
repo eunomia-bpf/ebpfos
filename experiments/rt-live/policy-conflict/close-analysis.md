@@ -98,3 +98,5 @@ KVM rerun or result reclassification followed that destination repair. Raw:
 [Replay archives](close-data/archives.csv) retain exact source closures,
 controllers, inputs, commands and all observations. Expanded owned raw/build
 files retire after this evidence is pushed; two reusable RT roots remain.
+
+After `d78071ae1` was pushed,[retirement](close-data/retirement.csv) removed 246 completed raw/build files and 122,068,992 allocated bytes. Inventory and retained hashes were persisted before deletion and after each removal. No active reader or foreign path was removed. All12 retained paths remain SHA256-identical,including four canonical component artifacts,two image files and six CRC-checked replay archives. [Readback checks](close-data/retirement-checks.csv). Raw directory citations above are now historical;the complete policy-close subtree is gone and two reusable RT roots remain below3GiB.

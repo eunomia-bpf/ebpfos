@@ -1,0 +1,5 @@
+check,count,result
+canonical component object/second-object/authority/IR and execution image pair,6,present and SHA256 unchanged
+exact replay archives,6,full CRC before retirement;SHA256 unchanged after
+retained paths,12,all before/after SHA256 equal
+reusable RT build roots,2,each below3GiB;policy-close subtree fully retired
