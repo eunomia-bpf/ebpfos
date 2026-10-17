@@ -1,0 +1,4 @@
+source,canonical,sha256,bytes,copies
+results/rt-native-arrivals-20261017-01/execution-image/vmlinux,/workspaces/canonical/wk-live-20261017/runtime354/image/vmlinux,7f4a329e2243b98daf7c5d6032ad0aeae879b6c83af92780991c95f44ed58c81,77517040,0
+results/rt-native-arrivals-20261017-01/execution-image/bzImage,/workspaces/canonical/wk-live-20261017/runtime354/image/arch/x86/boot/bzImage,744cbbde93f4aa23e68960e77de5e4b9da82794db8e2233d842b375da2724942,3445760,0
+results/rt-native-arrivals-20261017-01/arrival-inputs.zip:compiler_definition/compiler.def,/workspaces/canonical/wk-live-20261017/runtime354/compiler.def,2f4c2dea90659fa44f734104298dde41d1f10251d13ffddab5a0358d94cba7f1,766615,1

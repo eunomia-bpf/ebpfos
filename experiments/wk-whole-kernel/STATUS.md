@@ -1,22 +1,21 @@
 # Whole-image batch
 
 <!-- WK REAL ENTRY -->
+| Scope | Linked in place | Running at real entry | Per-call cost against native |
+|---|---:|---|---|
+| kernel/sched | **251/827** | Unmeasured on current image | Unmeasured |
+| VFS core fs/*.c | **13/1,684** | Unmeasured on current image | Unmeasured |
+| Whole image | **354/20,965** | Unmeasured on current image | Unmeasured |
+| BusyBox paths | **134/1,012** | Unmeasured on current image | Unmeasured |
 
-| Scope | Linked in place (largest coherent switch) | Running at real entry | Per-call cost against native |
-|---|---|---|---|
-| Target kernel/sched | **249/827**;204 logic/42 instrumentation/3 forwarders | 65 fixed / 65 any phase | Unmeasured |
-| VFS core fs/*.c | **13/1,684** | 12 fixed / 12 any phase | Unmeasured |
-| Whole image (same scoped switch) | **352/20,965**;249 scheduler/103 others | 154 fixed / 160 any phase | Unmeasured |
-| BusyBox paths | **134/1,012** | 119 fixed / 125 any phase | Unmeasured |
-
-Actual current8fea KVM replay;32 fixed jobs;126 observer recursion misses across3 spinlock bodies;no native timing comparison or new links. [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
+RT integrates2 scheduler logic/0 wrappers on new8517 image744c;all354 restore,5,226 bytes match.352 prior object/field pairs exact;24 IR inputs differ. Older8fea replay measured65 scheduler/12 VFS/154 whole/119 BusyBox fixed-window entries;those hits do not transfer. [Current coherent cohort/physical readback](../../docs/history/wk-runs/wk-runtime-progress-20261015/linked354-readback.md);[prior actual entry counters](../eval/linked352/analysis.md).
 <!-- END WK REAL ENTRY -->
 
 <!-- WK HUB BOARD -->
 Six scoped native hub bodies in image `fb4facfe88af` retain a fixed compiled/own-body/closure delta +0/+0/+0. [Scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T230151772514Z.md). Caller admission and full-run totals are reported separately below.
 <!-- END WK HUB BOARD -->
 
-Target **kernel/sched:** **813 compiled /323 own-body admitted /81 closure-complete** of827;delta **+1/+17/0** (`4dd5ebe17`,aeda image). Own gains17 logic/0 wrappers/0 losses. First stops17 newly admitted/20 advanced(19 dependency,1 stack)/0 regressed.518 verdict reuses/293 fresh;115.71min misses the one-hour target. [All flags/deltas/closure](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/joined-readback.md). Incremental827-only refresh `f976c2d8d` is active: [setup](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261017T022753Z/setup.md).
+Target **kernel/sched:** **813 compiled /323 own-body admitted /81 closure-complete** of827;delta **+1/+17/0** (`4dd5ebe17`,aeda image). Own gains17 logic/0 wrappers/0 losses. First stops17 newly admitted/20 advanced(19 dependency,1 stack)/0 regressed.518 verdict reuses/293 fresh;115.71min misses the one-hour target. [All flags/deltas/closure](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/joined-readback.md). Incremental827-only refresh `f976c2d8d` is active: [setup](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261017T022753Z/setup.md). Compiler-only checkpoint: **814/827** (1 gains/0 losses); own-body/closure pending. [CSV](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261017T022753Z/sched-compile/analysis.md).
 
 **564 compiled-but-unlinked:**355 named rejects/94 unchecked/115 own-admitted runtime obligations. Actual named verifier leaders:
 

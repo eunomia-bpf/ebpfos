@@ -1,0 +1,13 @@
+metric,value
+linked,354
+scheduler,251
+BusyBox_members,134
+VFS_core,13
+new_links,2
+retained_names,352
+unchanged_object_field_pairs,352
+unchanged_full_triplets,328
+changed_prior_IR_inputs,24
+unchanged_prior_sites,231
+current_image_entry_hits,unmeasured
+per_call_cost,unmeasured

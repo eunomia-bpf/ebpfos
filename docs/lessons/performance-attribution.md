@@ -434,3 +434,6 @@ The [completed EV42/WK continuation/CSVs](../../experiments/eval/crypto-continua
 
 
 The [current352-image entry replay/CSVs](../../experiments/eval/linked352/analysis.md) retains legacy summary `observed:0` whilethe actual phase counters show154 fixed-window functions(65 scheduler). That field is not an aggregate ofthe entry-counter tables;derive execution coverage from the actual attached observers/hits and check their losses. The replay has126 recursion misses onthree already-observed spinlock bodies,so counts are lower bounds andzero hits do not establish unreachable functions.704 healthy loads/byte checks and32 completed jobs support coverage/switching checks,not a native per-call price ornew linking/admission gain.
+
+
+The [354-image physical readback/CSVs](../history/wk-runs/wk-runtime-progress-20261015/linked354-readback.md) distinguishes all352 unchanged object/authority pairs from24 changed prior IR inputs(328 unchanged full triplets). A changed typed-IR input orre-emission doesnot itself establish changed emitted code. The image/registration stillchanges to8517,so old8fea entry-hit counts do not transfer evenwhen those prior emitted pairs areidentical. Freshly resolved site records andactual native registration remain separate facts.
