@@ -6,6 +6,11 @@ it does not suppress the other object requirements. Source-derived forwarding
 keeps the buffer's memory role and checks each separate object's contract at
 every caller. It grants no field-read or loaded-pointer lifetime fact.
 [Scheduler class comparison and controls](../../experiments/u-imports/sized-object-contracts-20261017/analysis.md).
+A compiled storage-call forwarder may capture a positive constant native
+byte count and give its packet an exact writable span, independently of the
+object requirement. Caller checks still reject NULL, short, read-only and
+typed-object buffers; the native call checks the captured count again.
+[Mixed-call comparison and controls](../../experiments/u-imports/mixed-storage-calls-20261017/analysis.md).
 
 The [original-caller retention check/CSV](../../experiments/u-imports/boundary-nullability-20261014/analysis.md)
 computes all-caller nullability before native bodies are replaced. A compiler

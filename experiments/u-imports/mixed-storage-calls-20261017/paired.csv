@@ -1,0 +1,43 @@
+id,function,before_rc,after_rc,changed,advanced,admitted,lost,authority_unchanged,before_cause,after_cause
+4179,__probestub_sched_waking,0,0,False,0,0,0,True,accepted,accepted
+4181,__probestub_sched_wakeup_new,0,0,False,0,0,0,True,accepted,accepted
+4183,__probestub_sched_wakeup,0,0,False,0,0,0,True,accepted,accepted
+4316,activate_task,0,0,False,0,0,0,True,accepted,accepted
+4322,__resched_curr,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4339,do_set_cpus_allowed,-13,-13,False,0,0,0,True,Caller passes invalid args into func#1 ('__wk_btf_646f5f7365745f637075735f616c6c6f776564'),Caller passes invalid args into func#1 ('__wk_btf_646f5f7365745f637075735f616c6c6f776564')
+4342,finish_task_switch,-22,-22,True,1,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4376,enqueue_task,0,0,False,0,0,0,True,accepted,accepted
+4377,dequeue_task,0,0,False,0,0,0,True,accepted,accepted
+4378,deactivate_task,0,0,False,0,0,0,True,accepted,accepted
+4383,dup_user_cpus_ptr,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4410,balance_callbacks,-13,-13,False,0,0,0,True,pointer store: destination is not writable,pointer store: destination is not writable
+4449,dump_cpu_task,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4471,put_prev_task_fair,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4472,set_next_task_fair,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4478,task_tick_fair,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4482,switched_from_fair,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4509,__sched_balance_update_blocked_averages,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4514,detach_task,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4524,update_curr_common,-22,-22,False,0,0,0,True,R2 must be referenced or trusted,R2 must be referenced or trusted
+4541,do_sched_yield,-22,0,True,1,1,0,True,R1 must be referenced or trusted,accepted
+4550,sched_dl_overflow,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4552,dl_rq_change_utilization,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4610,update_curr_rt,-22,-22,False,0,0,0,True,R2 must be referenced or trusted,R2 must be referenced or trusted
+4649,migrate_task_rq_dl,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4661,update_curr_dl,-22,-22,False,0,0,0,True,R2 must be referenced or trusted,R2 must be referenced or trusted
+4671,task_non_contending,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4694,thread_group_cputime_adjusted,-22,-22,False,0,0,0,True,R2 must be referenced or trusted,R2 must be referenced or trusted
+4698,dl_server_update_idle,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4699,dl_server_update,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4700,dl_server_start,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4704,dl_server_apply_params,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4705,__dl_server_attach_root,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4708,dl_add_task_root_domain,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4719,dl_bw_manage,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4723,can_nice,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4724,__x64_sys_nice,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4857,get_next_freq,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4858,sugov_kthread_stop,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4923,sched_init_domains,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4933,housekeeping_update,-22,-22,False,0,0,0,True,R1 must be referenced or trusted,R1 must be referenced or trusted
+4941,put_prev_task_stop,-22,-22,False,0,0,0,True,R2 must be referenced or trusted,R2 must be referenced or trusted

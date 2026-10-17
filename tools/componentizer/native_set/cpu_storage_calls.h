@@ -117,13 +117,13 @@ inline unsigned outlineStorageCalls(llvm::Module &module) {
     if(function.getName().starts_with("__ebpfos_cpu_native_") ||
         function.getName().starts_with("__ebpfos_storage_native_"))continue;
     for(Instruction &instruction:instructions(function))if(auto *call=dyn_cast<CallInst>(&instruction)) {
-      bool pointer=false,storage=true;
+      bool pointer=false;
       for(Value *argument:call->args())if(argument->getType()->isPointerTy()) {
         bool object=directCpuStorage(argument,module.getDataLayout()) ||
             directGlobalStorage(argument,module.getDataLayout()).has_value();
-        pointer |= object;storage &= object || readonlyLiteral(argument);
+        pointer |= object;
       }
-      if(pointer && storage && call->getCalledFunction() && existingKoperationMetadata(*call,"ebpfos.native.entry"))
+      if(pointer && call->getCalledFunction() && existingKoperationMetadata(*call,"ebpfos.native.entry"))
         calls.push_back(call);
     }
   }
@@ -166,11 +166,13 @@ inline unsigned outlineStorageCalls(llvm::Module &module) {
     StringRef flags=entry->second.arguments.back();uint64_t bits=0;
     if(flags!="KF_DESTRUCTIVE" && (flags.getAsInteger(0,bits) || (bits!=0 && bits!=64)))continue;
     bool valid=true;SmallVector<Value *,5> captures(call->arg_size(),nullptr);
+    SmallVector<uint64_t,5> buffers(call->arg_size(),0);
     for(auto [flag,index,name]:types.image.storageDeclTags[ids[0]])
       valid &= !flag && index==-1 && name=="bpf_kfunc";
     for(unsigned i=0;i<call->arg_size();++i) {
       StringRef formal=btf__name_by_offset(types.image.data,btf_params(proto)[i].name_off);
-      if(formal.contains("__")){valid=false;break;}
+      if(formal.contains("__") &&
+          !(i && buffers[i-1] && formal.ends_with("__sz"))) {valid=false;break;}
       unsigned id=btf_params(proto)[i].type;
       while(id && btf_is_typedef(types.image.type(id)))id=types.image.type(id)->type;
       auto *type=types.image.type(id);Type *physical=call->getArgOperand(i)->getType();
@@ -181,6 +183,22 @@ inline unsigned outlineStorageCalls(llvm::Module &module) {
         unsigned target=type && btf_is_ptr(type) ? type->type:0;
         while(target && btf_is_typedef(types.image.type(target)))target=types.image.type(target)->type;
         auto *record=types.image.type(target);
+        // A native sized byte buffer is independent of a neighbouring kernel
+        // object. Capture an exact positive count and describe that span on
+        // the compiled forwarder; every caller must supply writable memory.
+        // Keep qualified pointers, dynamic counts and other native contracts
+        // outside this rule. No field pointer becomes a storage capability.
+        if(i+1<call->arg_size() && StringRef(btf__name_by_offset(types.image.data,
+              btf_params(proto)[i+1].name_off)).ends_with("__sz")) {
+          auto *count=dyn_cast<ConstantInt>(call->getArgOperand(i+1));
+          auto *countType=types.image.type(types.image.strip(btf_params(proto)[i+1].type,false));
+          valid &= physical->isPointerTy() && !physical->getPointerAddressSpace() &&
+              type && btf_is_ptr(type) && (!target || (record && btf_is_int(record))) &&
+              count && !count->isZero() && count->getValue().ule(INT32_MAX) &&
+              countType && btf_is_int(countType) && countType->size*8==count->getBitWidth();
+          if(!valid)break;
+          buffers[i]=count->getZExtValue();captures[i+1]=count;continue;
+        }
         if(readonlyLiteral(call->getArgOperand(i))) {
           auto *scalar=record && btf_is_const(record) ? types.image.type(record->type):nullptr;
           valid &= physical->isPointerTy() && !physical->getPointerAddressSpace() &&
@@ -219,7 +237,14 @@ inline unsigned outlineStorageCalls(llvm::Module &module) {
       SmallVector<Type *,5> parameters;SmallVector<Metadata *,6> parameterDescriptions{signature->getTypeArray()[0]};
       for(unsigned i=0;i<call->arg_size();++i)if(!captures[i]) {
         parameters.push_back(call->getArgOperand(i)->getType());
-        parameterDescriptions.push_back(signature->getTypeArray()[i+1]);
+        DIType *parameter=cast<DIType>(signature->getTypeArray()[i+1]);
+        if(buffers[i]) {
+          auto *byte=debug.createBasicType("unsigned char",8,dwarf::DW_ATE_unsigned_char);
+          auto *array=debug.createArrayType(buffers[i]*8,8,byte,
+              debug.getOrCreateArray({debug.getOrCreateSubrange(0,buffers[i])}));
+          parameter=debug.createPointerType(array,64);
+        }
+        parameterDescriptions.push_back(parameter);
       }
       bool captured=llvm::any_of(captures,[](Value *value){return value;});
       if(captured)signature=debug.createSubroutineType(debug.getOrCreateTypeArray(parameterDescriptions));
@@ -232,10 +257,14 @@ inline unsigned outlineStorageCalls(llvm::Module &module) {
       scope->replaceUnit(unit);forward->setSubprogram(scope);
       auto tags=debug.getOrCreateArray({MDTuple::get(module.getContext(),{
           MDString::get(module.getContext(),"btf_decl_tag"),MDString::get(module.getContext(),"arg:trusted")})});
-      for(unsigned i=0;i<parameters.size();++i)
-        debug.createParameterVariable(scope,"argument_"+std::to_string(i),i+1,file,1,
-            cast<DIType>(signature->getTypeArray()[i+1]),true,DINode::FlagZero,
-            parameters[i]->isPointerTy() ? tags:nullptr);
+      auto bufferTags=debug.getOrCreateArray({MDTuple::get(module.getContext(),{
+          MDString::get(module.getContext(),"btf_decl_tag"),MDString::get(module.getContext(),"arg:nonnull")})});
+      for(unsigned i=0,argument=0;i<call->arg_size();++i)if(!captures[i]) {
+        debug.createParameterVariable(scope,"argument_"+std::to_string(argument),argument+1,file,1,
+            cast<DIType>(signature->getTypeArray()[argument+1]),true,DINode::FlagZero,
+            buffers[i] ? bufferTags:(parameters[argument]->isPointerTy() ? tags:nullptr));
+        ++argument;
+      }
       IRBuilder<> builder(BasicBlock::Create(module.getContext(),"entry",forward));
       builder.SetCurrentDebugLocation(DILocation::get(module.getContext(),1,0,scope));
       SmallVector<Value *,5> arguments;unsigned argument=0;

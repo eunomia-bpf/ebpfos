@@ -1,0 +1,10 @@
+role,path,bytes,sha256
+native BTF,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+admission image,/workspaces/canonical/wk-live-20261017/admission/image/vmlinux,77205144,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd
+admission boot,/workspaces/canonical/wk-live-20261017/admission/image/arch/x86/boot/bzImage,3437568,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced
+native catalog,/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def,846100,0269a316ca96e63d39773747a767b3d498dd03322e7fe807caff7a5ec0aed562
+before compiler,/workspaces/repository/.build/u-mixed-storage-calls-20261017/before-wk-subprograms.so,715328,6875c17c71b9c1afd402e4e52cc912a04e696475050f356aef3d94dadda455b2
+after compiler,/workspaces/repository/.build/u-mixed-storage-calls-20261017/after-wk-subprograms.so,715400,969e6c2ad6a4f7c12cf00810c563ba17505f44db86d29e98ebdda7ff64757b85
+type compiler,/workspaces/repository/.build/u-mixed-storage-calls-20261017/prior-after-types.so,2368568,31f1bfb3286258badc19a36b675f5427f6a6d33b8241ef646a0273121b1e2f10
+caller compiler,/workspaces/repository/.build/u-mixed-storage-calls-20261017/prior-after-driver,2615296,6b2a40159488b9a667ad98e745aa75e4a3988e30eb9b3c619e0fa5727d618b80
+authority compiler,/workspaces/repository/.build/u-mixed-storage-calls-20261017/prior-field-tool,2851688,f97f55efeacaeee2428f55fde22c4f5762ad2c14d80916b30ae23fbb509eea0e
