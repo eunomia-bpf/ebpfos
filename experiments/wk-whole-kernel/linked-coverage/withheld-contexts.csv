@@ -1,0 +1,3 @@
+function,source,reason
+__x64_sys_sched_rr_get_interval,experiments/p-asm-files/native-context-contracts-20261017/analysis.md,Earlier P11 binding withdrawn: put_timespec64 may sleep; no current checked native-entry admission
+print_dl_rq,experiments/p-asm-files/native-entry-context-20261017/analysis.md,Withheld from P9 by stronger RCU contract; existing RT frozen-image evidence remains separately scoped

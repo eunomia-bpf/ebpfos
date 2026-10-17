@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""Union checked real-entry cohorts by canonical function; never add cohort totals."""
+import argparse
+from collections import Counter,defaultdict
+import csv,gzip,io,json
+from pathlib import Path
+import re,subprocess,sys,time,traceback
+
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from publication import git,locked,save
+from scheduler_kinds import kind
+
+OUT=ROOT/'experiments/wk-whole-kernel/linked-coverage'
+RAW=ROOT/'results/wk-open-image-20261017T055349Z'
+INVENTORY=Path('/workspaces/canonical/20261006-2d3e88d9f/inventory/functions.tsv')
+TRUE={'1','True','true'}
+
+def raw_directory():
+    state=json.loads((ROOT/'.build/wk-whole-kernel/open-image-current.json').read_text())
+    path=Path(state['raw']);path=path if path.is_absolute()else ROOT/path
+    if not path.is_dir():raise RuntimeError('current census raw is unavailable; do not recreate retired evidence')
+    return path
+
+def rows(path,delimiter=','):
+    with path.open()as f:return list(csv.DictReader(f,delimiter=delimiter))
+
+def write(path,data):
+    stream=io.StringIO();writer=csv.DictWriter(stream,fieldnames=list(dict.fromkeys(k for r in data for k in r)),lineterminator='\n');writer.writeheader();writer.writerows(data)
+    body=stream.getvalue().encode();assert len(body)<=1000000,path
+    if not path.exists()or path.read_bytes()!=body:path.write_bytes(body)
+
+def checked_cohort(path):
+    """Common runtime collector schema: full activation, checked bytes and rollback."""
+    functions=rows(path/'functions.csv');names={r['function']for r in functions if r['linked']in TRUE}
+    assert len(names)==len(functions)>0
+    arms={r['arm']:r for r in rows(path/'arms.csv')}
+    assert int(arms['native']['errors'])==0
+    for arm in ['compiled','failure']:
+        r=arms[arm];assert int(r['errors'])==0 and int(r['linked_in_place'])==int(r['rolled_back'])==len(names)
+    assert arms['compiled']['workload_ok']in TRUE and arms['failure']['injected_failure']in TRUE
+    workload={r['arm']:r for r in rows(path/'workload.csv')}
+    assert all(r['complete_bodies_equal_native']in TRUE for r in workload.values())
+    assert int(workload['native']['complete_blocks'])>0 and int(workload['compiled']['final_cohort_blocks'])>0
+    parts=rows(path/'entry-byte-parts.csv')if(path/'entry-byte-parts.csv').exists()else[dict(file='entry-bytes.csv')]
+    checks=direct=0;seen=defaultdict(set)
+    for part in parts:
+        data=rows(path/part['file'])
+        if 'checks'in part:assert len(data)==int(part['checks'])
+        for r in data:
+            assert r['matched']in TRUE
+            assert r['function']in names
+            checks+=1
+            if int(r.get('target')or 0):
+                assert int(r['decoded_target'])==int(r['target']);direct+=1;seen[r['arm']].add(r['function'])
+    assert seen['compiled']==seen['failure']==names
+    return functions,dict(functions=len(names),entry_byte_checks=checks,decoded_nonzero_targets=direct,controller_errors=0,normal_restored=len(names),failure_restored=len(names))
+
+def collect():
+    inventory={r['function']:r for r in rows(INVENTORY,'\t')};assert len(inventory)==20965
+    cuts=rows(ROOT/'experiments/wk-module-cut/large-members.csv')
+    sched={r['function']for r in cuts if r['module']=='kernel/sched'};vfs={r['function']for r in cuts if r['module']=='fs/*.c'}
+    bb={r['function']for r in rows(ROOT/'experiments/m2-busybox-set/canonical-executed.tsv','\t')}
+    assert(len(sched),len(vfs),len(bb))==(827,1684,1012)
+    evidence=defaultdict(set);modules={};observed=set();sources=[];checks=[];pending=[];snapshot={}
+    def add(source,lane,path,analysis,run,functions,metrics,observations=()):
+        names={r['function']for r in functions};assert names<=inventory.keys()
+        prior=set(evidence)
+        for r in functions:evidence[r['function']].add(source);modules.setdefault(r['function'],r.get('module')or str(Path(inventory[r['function']]['source'].removeprefix('kernel-src/')).parent))
+        observed.update(set(observations)&names)
+        sources.append(dict(source_id=source,lane=lane,source_run=run,function_table=str(path.relative_to(ROOT)),analysis=str(analysis.relative_to(ROOT)),linked_functions=len(names),overlap_prior=len(names&prior),added_to_union=len(names-prior),scheduler_functions=len(names&sched),VFS_functions=len(names&vfs),BusyBox_functions=len(names&bb),new_KVM_calls=0))
+        checks.extend(dict(source_id=source,metric=k,value=v)for k,v in metrics.items())
+        snapshot[source]=dict(sources=sources[-1],functions=functions,checks=metrics)
+    # A partial or failed next batch cannot replace the last complete RT cohort.
+    accepted=None
+    for path in sorted((ROOT/'experiments/rt-live/image-intake-data').glob('batch-*'),reverse=True):
+        try:functions,metrics=checked_cohort(path)
+        except (OSError,ValueError,KeyError,AssertionError)as e:
+            pending.append(dict(source=str(path.relative_to(ROOT)),status='incomplete/refused; no replacement of last complete cohort',detail=type(e).__name__));continue
+        accepted=path;break
+    assert accepted is not None
+    rt_names={r['function']for r in functions}
+    add('RT-'+accepted.name,'RT',accepted/'functions.csv',ROOT/'experiments/rt-live/image-intake-analysis.md','results/rt-image-intake-20261017-01/'+accepted.name,functions,metrics,[r['function']for r in functions if r['execution_hits'].isdigit()and int(r['execution_hits'])>0])
+    for path in sorted((ROOT/'experiments/u-imports').glob('*/live/functions.csv')):
+        try:ff,mm=checked_cohort(path.parent)
+        except (OSError,ValueError,KeyError,AssertionError)as e:
+            pending.append(dict(source=str(path.relative_to(ROOT)),status='not a complete checked real-entry cohort',detail=type(e).__name__));continue
+        parent=path.parent.parent;analysis=parent/'analysis.md';body=analysis.read_text();run=re.search(r'Raw:\s*`([^`]+)`',body)[1].rstrip('/')
+        add('U-'+parent.name,'U',path,analysis,run,ff,mm)
+    # Latest P catalog contract family supersedes its earlier 11/10-entry sets.
+    p=ROOT/'experiments/p-asm-files/boundary-contract-composition-20261017';pp=rows(p/'scheduler-links.csv');assert all(r['linked_together']=='1'and r['individually_observed']=='0'for r in pp)
+    pc={r['metric']:int(r['value'])for r in rows(p/'counts.csv')};assert pc['scheduler_linked_in_place_together']==len(pp)==9 and pc['retained_scheduler_bindings_lost']==0
+    add('P-boundary-composition','P',p/'scheduler-links.csv',p/'analysis.md','results/p-boundary-contract-composition-20261017',pp,dict(linked_together=9,retained_lost=0,original_admission_gains=0,individual_hits=0))
+    # SCH's latest completed scoped cohort is checked through the same collector.
+    sch=ROOT/'experiments/sch-file-link/cpu-offset-joins-20261017/entry-data';ff,mm=checked_cohort(sch)
+    add('SCH-cpu-offset-joins','SCH',sch/'functions.csv',sch.parent/'analysis.md','results/sch-cpu-offset-joins-20261017-14',ff,mm)
+    # Earlier EV real-entry observations are compiled-only counters, never native counts.
+    ev=ROOT/'experiments/eval/linked364/coverage/linked-coverage-functions.csv';ee=rows(ev)
+    hits={r['function']for r in ee if sum(int(r[k]or 0)for k in ['first_all_calls','second_all_calls'])>0}
+    assert len(ee)==364 and len(hits)==160
+    add('WK-EV364','WK/EV',ev,ROOT/'experiments/eval/linked364/analysis.md','results/wk-linked364-20261017T050549Z',ee,dict(linked=364,compiled_any_phase_observed=160),hits)
+    # Audit all explicit source-entry flags in lane tables. Mere ELF linkage is excluded.
+    audit=[];unaccounted=set()
+    for lane in ['p-asm-files','u-imports','v-verifier','sch-file-link']:
+        for path in sorted((ROOT/'experiments'/lane).rglob('*.csv')):
+            if path.stat().st_size>1000000:continue
+            try:rr=rows(path)
+            except (OSError,UnicodeError,csv.Error):continue
+            if not rr or 'function'not in rr[0]:continue
+            flag=next((k for k in ['linked','linked_together','linked_in_place','source_linked','scoped_linked']if k in rr[0]),None)
+            if flag is None:continue
+            nn={r['function']for r in rr if r[flag]in TRUE and r['function']in inventory}
+            outside=nn-set(evidence)
+            # The real may-sleep refusal withdrew this old unchecked P binding.
+            remaining=outside-{'__x64_sys_sched_rr_get_interval'};unaccounted|=remaining
+            if nn:audit.append(dict(function_table=str(path.relative_to(ROOT)),flag=flag,linked_names=len(nn),already_in_union=len(nn&set(evidence)),withheld_earlier_P_contexts=';'.join(sorted(outside)),unaccounted=';'.join(sorted(remaining))))
+    assert not unaccounted,sorted(unaccounted)
+    ledger=[]
+    for name in sorted(evidence):
+        r=inventory[name];ledger.append(dict(id=r['id'],function=name,module=modules[name],source=r['source'],scheduler=name in sched,VFS_core=name in vfs,BusyBox=name in bb,observed_compiled_entry=name in observed,evidence_sources=';'.join(sorted(evidence[name]))))
+    baseline=rt_names;added=set(evidence)-baseline
+    scopes=[]
+    for label,nn in [('Whole image',set(inventory)),('Target kernel/sched',sched),('VFS core fs/*.c',vfs),('BusyBox paths',bb)]:
+        scopes.append(dict(scope=label,denominator=len(nn),linked_in_place=len(set(evidence)&nn),RT_cohort=len(baseline&nn),other_lane_unique_additions=len(added&nn),observed_compiled_entries=len(observed&nn),per_call_cost_against_native='Unmeasured',scope_note='Union of named scoped KVM cohorts; not one jointly resident cohort'))
+    delta=[dict(function=n,id=inventory[n]['id'],source=inventory[n]['source'],scheduler=n in sched,VFS_core=n in vfs,BusyBox=n in bb,kind=kind(n)if n in sched else'other module',source_ids=';'.join(sorted(evidence[n])))for n in sorted(added)]
+    old={r['function']for r in rows(ROOT/'experiments/rt-live/image-intake-data/batch-14/functions.csv')}
+    headline_delta=[dict(change='addition'if n in evidence else'withdrawal',function=n,scheduler=n in sched,VFS_core=n in vfs,BusyBox=n in bb,source_ids=';'.join(sorted(evidence.get(n,()))),baseline='former RT2230 headline')for n in sorted(set(evidence)^old)]
+    withheld=[dict(function='__x64_sys_sched_rr_get_interval',source='experiments/p-asm-files/native-context-contracts-20261017/analysis.md',reason='Earlier P11 binding withdrawn: put_timespec64 may sleep; no current checked native-entry admission'),dict(function='print_dl_rq',source='experiments/p-asm-files/native-entry-context-20261017/analysis.md',reason='Withheld from P9 by stronger RCU contract; existing RT frozen-image evidence remains separately scoped')]
+    return dict(ledger=ledger,sources=sources,checks=checks,scopes=scopes,delta=delta,headline_delta=headline_delta,audit=audit,withheld=withheld,pending=pending,RT=str(accepted.relative_to(ROOT)),snapshot=snapshot)
+
+def render(data):
+    OUT.mkdir(exist_ok=True);paths=[]
+    for name,key in [('functions','ledger'),('sources','sources'),('readback','checks'),('scopes','scopes'),('additions-outside-RT','delta'),('delta-from-RT2230','headline_delta'),('lane-table-audit','audit'),('withheld-contexts','withheld')]:
+        p=OUT/(name+'.csv');write(p,data[key]);paths.append(p)
+    total,scheduler,vfs,busybox=data['scopes'];rt=data['sources'][0];added=total['other_lane_unique_additions'];kinds=Counter(r['kind']for r in data['delta']if r['scheduler'])
+    logic=kinds['scheduler logic and initialization'];wrappers=kinds['trace-forwarding wrappers']
+    raw=raw_directory()
+    analysis=f'''# One canonical count across checked lane cohorts
+
+**{total['linked_in_place']:,}/20,965 distinct functions linked in place in scoped real KVM runs**;{scheduler['linked_in_place']}/827 scheduler,{vfs['linked_in_place']}/1,684 VFS core and{busybox['linked_in_place']}/1,012 BusyBox-path members. The [canonical ledger](functions.csv) joins the named [module cuts](../../wk-module-cut/large-members.csv) and BusyBox trace,not function spelling or a producer's module label. Every name carries its [source run](sources.csv). This is a union across recorded images/contexts,not evidence that this union was active together in one kernel. The largest retained common cohort is RT's{rt['linked_functions']:,};U's32 and P's9 are separate. No new KVM,compiler,admission or switching experiment ran for this reconciliation.
+
+Relative to the latest complete RT table,{added} names add:{'; '.join(r['source_id']+' '+str(r['added_to_union'])for r in data['sources'][1:]if r['added_to_union'])}. Source-level overlaps are explicit,never added twice. Scheduler additions:{logic} logic/{wrappers} trace-forwarders;BusyBox additions{busybox['other_lane_unique_additions']}. [Every addition](additions-outside-RT.csv). The older U prose says RT2210/batch14;the actual latest table has{rt['linked_functions']:,}. No total is copied from that stale sentence. [All explicit lane entry tables](lane-table-audit.csv) have no unaccounted linked original;ELF linkage,private replay,load-only admission and native-set helper compilation do not add originals.
+
+Compared with the former RT-only2,230 headline,[named changes](delta-from-RT2230.csv) retain{sum(r['change']=='addition'for r in data['headline_delta'])} additions and{sum(r['change']=='withdrawal'for r in data['headline_delta'])} withdrawals. This historical baseline stays fixed;it is not a claim of new links on every bookkeeping refresh.
+
+The [readback](readback.csv) checks both normal/forced-failure activation and full restoration,successful native-equal workload blocks,and every matched runtime entry-byte record/decoded nonzero target for common-collector cohorts. U contributes320 checked patches and32 native restorations per switched arm. Its [three actual serial exports](raw-serial-checks.csv) independently match the archived results and named bindings. The initial [raw-table assumptions](raw-table-scopes.csv) failed before publication:raw functions.csv has38 preparation candidates with zero linked flags;linked.csv has32 actual bindings. Independent boots also have different JIT targets;compare each arm's patches with its own targets. P's latest pushed scheduler-links/counts retain9 together and0 lost under BusyBox/hotplug/workers. SCH's scoped members all overlap RT. Original functions are deduplicated across versions,copies,images and lanes. [Scoped withdrawals](withheld-contexts.csv) retain the earlier may-sleep rejection and the stronger P RCU refusal;an old P11 table cannot resurrect a withheld entry. RT's older checked-image evidence is not promoted into P's stronger context.
+
+Running-at-entry is also a name union:{total['observed_compiled_entries']} accepted names have positive compiled observations across RT and earlier WK/EV364 windows. Native counters are excluded. This is a historical lower bound across waves,not concurrent execution or a hit for every linked name. U/P individual hits stay unmeasured. The [scope table](scopes.csv) retains scheduler,VFS and BusyBox intersections. No isolated per-call binding price follows from these counts or instrumented spans;the separate matched whole-syscall studies remain in STATUS.
+
+Source evidence:{', '.join('['+r['source_id']+'](../../../'+r['analysis']+')'for r in data['sources'])}. P/RT historical raw may be retired after pushed extraction;the committed tables remain the execution records. Source rows/check summaries are frozen in this ledger;U's initial unpublished tables also receive the serial readback above. Readback snapshot:`{raw.relative_to(ROOT)}/linked-coverage-readback.json.gz`;0 new compiler/KVM calls. Canonical IR/BTF/images are not copied. The inherited L1 2048-subprogram cap versus upstream256 remains unchanged.
+
+`linked_coverage.py --watch --commit` re-reads lane rounds and replaces only the marked STATUS headline under the existing publication lock. An incomplete/faulted next RT batch cannot replace the last complete cohort. Coverage compiler epochs retain their twice-daily cadence;this is receipt bookkeeping. The watch also repairs a later single-cohort headline overwrite. New schemas without checked source-entry evidence require an explicit reader;the lane audit refuses an unaccounted positive name rather than silently dropping it.
+
+[Host regression controls](controls.csv) preserve the frozen RT2230/U32/P9 union and canonical scheduler ownership,then refuse duplicate names,partial rollback and a changed decoded target. These perform no KVM execution.
+'''
+    p=OUT/'analysis.md'
+    if not p.exists()or p.read_text()!=analysis:p.write_text(analysis)
+    paths.append(p)
+    marker='<!-- WK REAL ENTRY -->';end='<!-- END WK REAL ENTRY -->';status=ROOT/'experiments/wk-whole-kernel/STATUS.md';body=status.read_text();a=body.index(marker);b=body.index(end)+len(end)
+    table=marker+'\n\n| Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |\n|---|---:|---|---|\n'
+    for r in data['scopes']:table+=f'| {r["scope"]} | **{r["linked_in_place"]:,}/{r["denominator"]:,}** | ≥{r["observed_compiled_entries"]} witnessed (any wave) | Unmeasured |\n'
+    table+=f'\n[One named union](linked-coverage/analysis.md):RT{rt["linked_functions"]:,} +{added} distinct scoped lane names;scheduler +{logic} logic/{wrappers} trace wrappers. Sources/images remain scoped;largest common cohort RT{rt["linked_functions"]:,},not the union. U/P individual hits unmeasured;instrumented spans are not binding cost.\n'+end
+    revised=body[:a]+table+body[b:];revised=re.sub(r'Latest (?:cross-lane )?links:\+\d+ logic/\d+ (?:trace )?wrappers\.',f'Latest cross-lane links:+{logic} logic/{wrappers} trace wrappers.',revised)
+    if revised!=body:status.write_text(revised)
+    paths.append(status)
+    (raw/'linked-coverage-readback.json.gz').write_bytes(gzip.compress(json.dumps(data,sort_keys=True).encode(),mtime=0))
+    (raw/'linked-coverage-reader.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes(),mtime=0))
+    return paths
+
+def refresh(commit=False):
+    with locked(ROOT)as phase:
+        data=collect();paths=render(data);relative=[str(p.relative_to(ROOT))for p in paths]
+        if commit and git(ROOT,'status','--porcelain','--',*relative):
+            git(ROOT,'add','--',*relative);git(ROOT,'diff','--cached','--check','--',*relative)
+            output=git(ROOT,'commit','--only','-m',f'WK: reconcile all checked lanes: {len(data["ledger"])} distinct linked functions; preserve cohort scope','--',*relative)
+            commit_id=re.search(rb'\[main ([0-9a-f]+)\]',output)[1].decode()
+            git(ROOT,'push','origin','main');git(ROOT,'merge-base','--is-ancestor',commit_id,'origin/main')
+            state=json.loads(phase.read_text());state['last']=time.time()
+            for name in relative:state.get('paths',{}).pop(name,None)
+            save(phase,state)
+        return data
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--watch',action='store_true');p.add_argument('--commit',action='store_true');a=p.parse_args()
+    while True:
+        try:
+            data=refresh(a.commit);report=dict(linked=len(data['ledger']),scopes=data['scopes'],pending=data['pending'],updated_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),pid=__import__('os').getpid())
+            (raw_directory()/'linked-coverage-watch.json.gz').write_bytes(gzip.compress(json.dumps(report).encode()))
+            if not a.watch:print(json.dumps(report));return
+        except Exception:
+            if not a.watch:raise
+            (ROOT/'.build/wk-whole-kernel/linked-coverage-watch-error.txt.gz').write_bytes(gzip.compress(traceback.format_exc().encode()))
+        time.sleep(30)
+
+if __name__=='__main__':main()

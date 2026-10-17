@@ -1,0 +1,6 @@
+control,passed,new_KVM_calls
+frozen RT2230 plus U32 plus P9 canonical union; duplicate P counted once,True,0
+P three clock/idle names join scheduler cut,True,0
+duplicate function row refuses cohort,True,0
+partial failure rollback refuses cohort,True,0
+wrong decoded target refuses cohort,True,0

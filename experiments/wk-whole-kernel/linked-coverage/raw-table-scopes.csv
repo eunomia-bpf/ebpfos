@@ -1,0 +1,4 @@
+arm,raw_functions_candidate_rows,raw_functions_linked_flags,raw_linked_rows,targets_different_from_compiled_table,earlier_functions_rowcount_assumption_passes,scope
+native,0,0,0,0,True,Raw functions.csv is candidate preparation; raw linked.csv records actual bindings
+compiled,38,0,32,0,False,Raw functions.csv is candidate preparation; raw linked.csv records actual bindings
+failure,38,0,32,28,False,Raw functions.csv is candidate preparation; raw linked.csv records actual bindings
