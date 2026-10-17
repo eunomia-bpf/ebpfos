@@ -1,13 +1,13 @@
 cause,functions,owner
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,203,U
-native-boundary: source ABI differs from matching-image FUNC_PROTO,138,P
-native-boundary,98,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,235,U
+native-boundary: source ABI differs from matching-image FUNC_PROTO,143,P
+native-boundary,100,V
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,86,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,67,V
 "native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",64,V
 ownership: # must be referenced or trusted,44,U
 other: pointer store: destination is not writable,22,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",16,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",18,V
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,12,U
 other: # is ptr_<type> invalid negative access: off=-#,10,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),10,V
@@ -19,9 +19,9 @@ memory_bounds: access beyond BTF type bounds,6,V
 other: # type=scalar expected=fp,6,V
 other: pointer store: stored value is untrusted or expired,6,V
 btf_metadata: pointer store: stored value is not a BTF pointer,5,V
+offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,5,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,4,V
-offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,4,V
 other: # cannot write into rdonly_untrusted_mem,4,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",4,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,4,V
@@ -48,6 +48,7 @@ memory_bounds: access beyond the end of member util_est (mend:#) in struct sched
 "native-boundary: native inline __preempt_count_add in find_later_rq: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline __preempt_count_add in find_lowest_rq: refused frame: non-scalar, computatio",1,V
 "native-boundary: native inline __preempt_count_add in migration_cpu_stop: refused frame: non-scalar, comput",1,V
+"native-boundary: native inline __preempt_count_add in p4_hw_config: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline __preempt_count_add in push_rt_task: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline __preempt_count_add in rto_push_irq_work_func: refused frame: non-scalar, co",1,V
 "native-boundary: native inline __preempt_count_add in sched_setaffinity: refused frame: non-scalar, computa",1,V
@@ -91,6 +92,7 @@ native-boundary: native inline __wrmsrq in intel_pmu_snapshot_branch_stack: refu
 "native-boundary: native inline variable__ffs in dl_task_offline_migration: refused frame: non-scalar, compu",1,V
 "native-boundary: native inline variable__ffs in housekeeping_init: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline variable__ffs in intel_pmu_late_setup: refused frame: non-scalar, computatio",1,V
+"native-boundary: native inline variable__ffs in intel_pmu_lbr_filter: refused frame: non-scalar, computatio",1,V
 native-boundary: native inline variable__ffs in intel_pmu_pebs_event_update_no_drain: refused frame: non-sc,1,V
 "native-boundary: native inline variable__ffs in knc_pmu_handle_irq: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline variable__ffs in pull_dl_task: refused frame: non-scalar, computational or m",1,V
@@ -103,6 +105,7 @@ native-boundary: native inline variable__ffs in intel_pmu_pebs_event_update_no_d
 {""native_null_formals"":#}
 {""native_entries"":#,""native_bodies",1,V
 no_diagnostic,1,V
+offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1,V
 other: # is not a scalar,1,V
 other: arg2 expected pointer to func,1,V
