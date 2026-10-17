@@ -1,11 +1,11 @@
 cause,functions,owner
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,266,U
-native-boundary: source ABI differs from matching-image FUNC_PROTO,169,P
-native-boundary,127,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,115,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,270,U
+native-boundary: source ABI differs from matching-image FUNC_PROTO,181,P
+native-boundary,128,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,119,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,87,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",71,V
-ownership: # must be referenced or trusted,46,U
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",74,V
+ownership: # must be referenced or trusted,47,U
 other: pointer store: destination is not writable,22,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",18,V
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,12,U
@@ -14,31 +14,34 @@ btf_prototype: Caller passes invalid args into func## ('<symbol>'),10,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",10,V
 other: # is ptr_<type> invalid negative access: off=-#,10,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),10,V
+unresolved_symbol: unresolved extern or call binding,10,P
 other: # type=scalar expected=fp,9,V
 pointer_provenance: # invalid mem access 'scalar',8,V
 memory_bounds: access beyond BTF type bounds,7,V
+btf_metadata: pointer store: stored value is not a BTF pointer,6,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,6,V
 other: # cannot write into rdonly_untrusted_mem,6,V
 other: pointer store: stored value is untrusted or expired,6,V
-unresolved_symbol: unresolved extern or call binding,6,P
-btf_metadata: pointer store: stored value is not a BTF pointer,5,V
+btf_prototype: arg## fixed memory cannot erase typed write authority,5,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",5,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg0,5,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V
-btf_prototype: arg## fixed memory cannot erase typed write authority,4,V
 other: # is not a scalar,4,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg0,4,V
+assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,3,P
 other: arg1 expected pointer to func,3,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg2,3,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V
 assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,2,P
 assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
 assembly: pointer exchange requires source alignment and typed pointer storage,2,V
+assembly: typed CPU/context storage binding required,2,U
+btf_metadata: pointer store: incompatible BTF pointee,2,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",2,V
 offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,2,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,2,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg2,2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,2,V
+return_abi: At subprogram exit the register # is not a scalar value (map_value),2,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),2,V
-btf_metadata: pointer store: incompatible BTF pointee,1,V
 btf_prototype: arg## scalar exceeds declared maximum #,1,V
 codegen: BPF stack limit exceeded,1,U
 codegen: unsupported argument ABI,1,V
@@ -84,6 +87,7 @@ native-boundary: native inline __wrmsrq in intel_pmu_snapshot_branch_stack: refu
 "native-boundary: native inline get_current in exc_debug_user: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in exc_int3: refused frame: non-scalar, computational or multi-b",1,V
 "native-boundary: native inline get_current in get_branch_type: refused frame: non-scalar, computational or ",1,V
+"native-boundary: native inline get_current in get_stack_info_noinstr: refused frame: non-scalar, computatio",1,U
 "native-boundary: native inline get_current in gp_try_fixup_and_notify: refused frame: non-scalar, computati",1,V
 "native-boundary: native inline get_current in gp_user_force_sig_segv: refused frame: non-scalar, computatio",1,V
 "native-boundary: native inline get_current in handle_invalid_op: refused frame: non-scalar, computational o",1,V
@@ -123,12 +127,12 @@ offset_bounds: math between percpu_ptr_ pointer and register with unbounded min 
 other: arg2 expected pointer to func,1,V
 other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
 other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,1,V
+other: kernel function per_cpu_ptr_to_phys args## pointer type UNKNOWN  is not supported,1,V
 other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,V
 ownership: Unreleased reference id=# alloc_insn=#,1,U
 "pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,V
 pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,1,V
-return_abi: At subprogram exit the register # is not a scalar value (map_value),1,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),1,V
 stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U
 verifier_limit: BPF program is too large. Processed # insn,1,U
