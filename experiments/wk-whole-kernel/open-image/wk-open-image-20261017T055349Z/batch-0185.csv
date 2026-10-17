@@ -1,0 +1,67 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+11849,vma_interval_tree_remove,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+11850,vma_interval_tree_subtree_search,1,admitted,0,,,
+11851,vma_interval_tree_iter_first,1,admitted,0,,,
+11852,vma_interval_tree_iter_next,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,245,U
+11853,vma_interval_tree_insert_after,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+11854,anon_vma_interval_tree_insert,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+11855,__anon_vma_interval_tree_augment_rotate,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+11856,anon_vma_interval_tree_remove,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+11857,anon_vma_interval_tree_iter_first,1,admitted,0,,,
+11858,anon_vma_interval_tree_iter_next,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,263,U
+11859,list_lru_walk_one,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+11860,__list_lru_walk_one,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+11861,list_lru_walk_node,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+11862,list_lru_isolate_move,1,rejected,-13,other: pointer store: destination is not writable,14,V
+11863,list_lru_isolate,1,rejected,-13,other: pointer store: destination is not writable,13,V
+11864,list_lru_destroy,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,10,V
+11865,list_lru_del_obj,1,admitted,0,,,
+11866,list_lru_del,1,rejected,-22,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,24,V
+11867,list_lru_count_one,1,admitted,0,,,
+11868,list_lru_count_node,1,admitted,0,,,
+11869,list_lru_add_obj,1,admitted,0,,,
+11870,list_lru_add,1,rejected,-22,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,24,V
+11871,__list_lru_init,1,rejected,-22,ownership: # must be referenced or trusted,18,U
+11872,list_lru_walk_one_irq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+11873,__initstub__kmod_workingset__513_845_workingset_init6,0,not_compiled,,native-boundary,,V
+11874,workingset_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+11875,count_shadow_nodes,1,admitted,0,,,
+11876,scan_shadow_nodes,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+11877,shadow_lru_isolate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+11878,workingset_update_node,1,admitted,0,,,
+11879,workingset_age_nonresident,1,admitted,0,,,
+11880,workingset_eviction,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",21,V
+11881,workingset_test_recent,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",45,V
+11882,workingset_refault,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+11883,workingset_activation,1,admitted,0,,,
+11884,dump_page,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+11885,unpin_user_pages_dirty_lock,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+11886,unpin_user_pages,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',23,V
+11887,gup_put_folio,1,rejected,-22,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,20,V
+11888,unpin_user_page_range_dirty_lock,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',35,V
+11889,unpin_user_page,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,17,V
+11890,unpin_user_folio,1,admitted,0,,,
+11891,unpin_folios,1,rejected,-13,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",15,V
+11892,unpin_folio,1,admitted,0,,,
+11893,pin_user_pages_unlocked,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,41,V
+11894,__gup_longterm_locked,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,518,V
+11895,__get_user_pages,0,not_compiled,,native-boundary: native inline __preempt_count_dec_and_test in __get_user_pages: refused frame: inline fram,,V
+11896,gup_signal_pending,1,admitted,0,,,
+11897,check_vma_flags,0,not_compiled,,"native-boundary: native inline get_current in check_vma_flags: refused frame: non-scalar, computational or ",,V
+11898,gup_vma_lookup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+11899,try_grab_folio,1,rejected,-22,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,28,V
+11900,pmd_lock,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+11901,follow_pfn_pte,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+11902,pin_user_pages_remote,0,not_compiled,,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",,V
+11903,is_valid_gup_args,1,admitted,0,,,
+11904,pin_user_pages_fast,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,V
+11905,gup_fast_fallback,1,rejected,-13,other: pointer store: destination is not writable,39,V
+11906,gup_fast_pud_leaf,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,70,V
+11907,try_grab_folio_fast,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',51,V
+11908,gup_fast_folio_allowed,1,admitted,0,,,
+11909,pin_user_pages,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,41,V
+11910,memfd_pin_folios,0,not_compiled,,"native-boundary: native inline get_current in memfd_pin_folios: refused frame: non-scalar, computational or",,V
+11911,get_user_pages_unlocked,1,rejected,-22,ownership: # must be referenced or trusted,44,U
+11912,get_user_pages_remote,0,not_compiled,,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",,V
