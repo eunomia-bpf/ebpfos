@@ -10,6 +10,7 @@
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
+#include "source_memory_effects.h"
 #include <limits>
 #include <functional>
 #include <optional>
@@ -127,7 +128,8 @@ inline bool sourcePrivateObjectBeforeCall(llvm::CallBase &object,
   }
   for (CallBase *call:helpers) {
     Function *callee=call->getCalledFunction();
-    if (!callee || callee->isDeclaration() || callee->isInterposable() || callee->isVarArg() ||
+    if (!callee || callee->isDeclaration() || callee->isDeclarationForLinker() ||
+        callee->isInterposable() || callee->isVarArg() ||
         call->getFunctionType()!=callee->getFunctionType() ||
         call->getCallingConv()!=callee->getCallingConv() || !callee->getReturnType()->isVoidTy())return false;
     // Inspect source bodies rather than trusting formal nocapture: reloading
@@ -258,8 +260,11 @@ inline bool sourceCallMayWriteFieldMapped(llvm::CallBase &site,
   };
   std::function<bool(CallBase &,const Arguments &,bool)> inspect;
   inspect=[&](CallBase &call,const Arguments &parent,bool outer)->bool {
+    if(call.hasOperandBundles())return true;
+    if(call.isInlineAsm())
+      return includeReads || !sourceAssemblyPreservesValues(call);
     Function *callee=call.getCalledFunction();
-    if (!callee || call.isInlineAsm() || call.hasOperandBundles() ||
+    if (!callee ||
         callee->isInterposable() || callee->isVarArg() ||
         call.getFunctionType()!=callee->getFunctionType() ||
         call.getCallingConv()!=callee->getCallingConv())return true;
@@ -273,7 +278,14 @@ inline bool sourceCallMayWriteFieldMapped(llvm::CallBase &site,
       return !length || !length->getValue().isIntN(64) ||
           overlaps(object,length->getZExtValue());
     }
-    if (callee->isDeclaration())return includeReads ? !call.doesNotAccessMemory() : !call.onlyReadsMemory();
+    // A declaration's memory attributes cannot prove a source field effect.
+    // Only LLVM's immutable intrinsic definition supplies an external effect.
+    // Available-externally bodies are not the definition that will execute.
+    if(callee->isIntrinsic()) {
+      auto effects=Intrinsic::getAttributes(call.getContext(),callee->getIntrinsicID()).getMemoryEffects();
+      return includeReads ? !effects.doesNotAccessMemory() : !effects.onlyReadsMemory();
+    }
+    if(callee->isDeclaration() || callee->isDeclarationForLinker())return true;
     if (!active.insert(callee).second)return true; // No recursive effect assumption.
     auto finish=make_scope_exit([&]{active.erase(callee);});
     Arguments arguments;
@@ -348,6 +360,19 @@ inline bool sourceCallMayWriteField(llvm::CallBase &site,
       if (!writer || writer->isAtomic() || writer->isVolatile() ||
           !writer->getValueOperand()->getType()->isPointerTy() ||
           !aliases.isMustAlias(MemoryLocation::get(writer),location))break;
+      // MemorySSA can skip a source call through mutable read-only attributes.
+      // Validate every intervening call from source before forwarding this
+      // cell. The mapped query deliberately has no forwarded cell assumption.
+      bool concealedWriter=false;
+      for(Instruction &instruction:instructions(owner)) {
+        auto *call=dyn_cast<CallBase>(&instruction);
+        if(!call || call==&site || isa<DbgInfoIntrinsic>(call))continue;
+        if(isPotentiallyReachable(writer,call,nullptr,dominance.get(),loops.get()) &&
+            isPotentiallyReachable(call,&site,nullptr,dominance.get(),loops.get()) &&
+            sourceCallMayWriteFieldMapped(*call,slot,layout.getPointerSize(0),
+                owner,aliases,layout,actual)) {concealedWriter=true;break;}
+      }
+      if(concealedWriter)break;
       value=actual(writer->getValueOperand());
       if (!value.root || isa<ConstantPointerNull>(value.root) ||
           isa<UndefValue>(value.root) || isa<PoisonValue>(value.root)) {value={};break;}

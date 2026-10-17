@@ -81,6 +81,18 @@ and grants no initialization, lifetime, CPU-state or publication fact. It remove
 10,290 false value-writer obligations across3,881 bodies, including793 in265
 scheduler functions; all3,812 field graphs remain open and no reads strengthen.
 
+Sequential constructor summaries use the same source-effect discipline.
+Every call is inspected even when alias analysis or MemorySSA describes it as
+read-only. External declarations and available-externally bodies cannot preserve
+a field merely through memory attributes. Before forwarding a saved pointer
+cell, intervening calls are rechecked from source; an attributed hidden writer
+invalidates that value. LLVM's fixed intrinsic semantics and complete assembly
+value-effect proofs remain usable. These summaries describe only the value on
+normal source returns, not an initialized/published phase or permission to read.
+The [constructor correction](../../experiments/u-imports/construction-source-effects-20261017/analysis.md)
+withdraws63 unsupported real summaries and recovers3, retaining all actual writer
+observations and write authority. No read is promoted.
+
 Executable source branches can bound the exact stored SSA value on a
 dominating edge. Signed and unsigned comparisons, conjunctions that are true,
 disjunctions that are false and BPF identity intrinsics retain their actual

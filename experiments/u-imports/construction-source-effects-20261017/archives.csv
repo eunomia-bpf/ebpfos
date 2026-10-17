@@ -1,0 +1,2 @@
+path,bytes,sha256,regular_members,symlinks,logical_bytes,verification
+results/u-construction-effects-20261017/build.tar.gz,34617146,b75999b18b6ccea5c64ec53face92568cab784801d93648fe7bc9485bfe22dc3,3805,0,198685683,every regular and symlink member matches;canonical IR/BTF/images absent

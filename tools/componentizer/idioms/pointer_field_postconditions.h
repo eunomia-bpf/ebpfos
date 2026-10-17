@@ -68,13 +68,13 @@ inline PointerFieldResult pointerFieldResult(llvm::StoreInst &representative,
             aliases.isMustAlias(write,field))state.value=store->getValueOperand();
         else state.value=nullptr; // Partial, integer or uncertain write.
       } else if (auto *call=dyn_cast<CallBase>(&instruction);
-                 call && call->isInlineAsm()) {
-        // An opaque instruction can write without an LLVM memory clobber.
-        state.value=nullptr;
+                 call) {
+        // Inspect every source call, even when MemorySSA/AA or call attributes
+        // describe it as read-only. Those attributes cannot close a writer.
+        if(sourceCallMayWriteField(*call,field,aliases,layout))state.value=nullptr;
       } else if (instruction.mayWriteToMemory() &&
                  isModSet(aliases.getModRefInfo(&instruction,field))) {
-        auto *call=dyn_cast<CallBase>(&instruction);
-        if (!call || sourceCallMayWriteField(*call,field,aliases,layout))state.value=nullptr;
+        state.value=nullptr;
       }
     }
     return state;

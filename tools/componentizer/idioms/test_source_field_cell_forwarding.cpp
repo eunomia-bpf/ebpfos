@@ -21,6 +21,7 @@ static bool query(Function &function,Value *field,CallBase &call) {
   return ebpfos::sourceCallMayWriteField(call,MemoryLocation(field,LocationSize::precise(8)),aliases,layout);
 }
 int main(int argc,char **argv) {
+  bool previous=argc==2 && StringRef(argv[1])=="--before";
   if(argc==4) {
     LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,context);
     if(!module){diagnostic.print(argv[1],errs());return 2;}
@@ -56,6 +57,9 @@ int main(int argc,char **argv) {
     {"slot_partial","store i32 0,ptr %slot\nstore i64 7,ptr %p\nret void",true},
     {"parent_target","%q=getelementptr i8,ptr %object,i64 8\nstore i64 0,ptr %q\nret void",true},
     {"opaque_after_store","store i64 7,ptr %p\nret void",true,"call void @opaque(ptr %object)\n"},
+    {"readnone_after_store","store i64 7,ptr %p\nret void",true,"call void @readnone_writer(ptr %object)\n"},
+    {"readonly_after_store","store i64 7,ptr %p\nret void",true,"call void @readonly_writer(ptr %object)\n"},
+    {"defined_readnone_after_store","store i64 7,ptr %p\nret void",true,"call void @defined_writer(ptr %object)\n"},
     {"partial_before_call","store i64 7,ptr %p\nret void",true,"store i32 0,ptr %slot\n"},
     {"lifetime_before_call","store i64 7,ptr %p\nret void",true,"call void @llvm.lifetime.end.p0(i64 8,ptr %slot)\n"},
     {"volatile_before_call","store i64 7,ptr %p\nret void",true,"store volatile ptr %child,ptr %slot\n"},
@@ -77,6 +81,8 @@ int main(int argc,char **argv) {
     std::string ir="target datalayout=\"e-m:e-p:64:64-i64:64-n8:16:32:64-S128\"\n";
     ir+="declare ";if(test.alias)ir+="noalias ";if(test.nonnull)ir+="nonnull ";
     ir+="ptr @allocate()\ndeclare void @opaque(ptr)\ndeclare void @llvm.lifetime.end.p0(i64,ptr)\n";
+    ir+="declare void @readnone_writer(ptr) memory(none)\ndeclare void @readonly_writer(ptr) memory(read)\n"
+      "define internal void @defined_writer(ptr %p) memory(none) {store ptr null,ptr %p\nret void}\n";
     ir+="define internal void @callee(ptr %object,i64 %n) null_pointer_is_valid {\nentry:\n";
     std::string prefix=load;
     if(StringRef(test.name)=="volatile_child_load")prefix.replace(prefix.find("load ptr"),8,"load volatile ptr");
@@ -99,7 +105,12 @@ int main(int argc,char **argv) {
     }
     std::string before,after;raw_string_ostream original(before),current(after);
     module->print(original,nullptr);original.flush();bool modifies=query(caller,field,*call);
-    module->print(current,nullptr);current.flush();bool pass=modifies==test.modifies && before==after;
+    module->print(current,nullptr);current.flush();
+    bool expected=test.modifies;
+    if(previous && (StringRef(test.name)=="readnone_after_store" ||
+        StringRef(test.name)=="readonly_after_store" ||
+        StringRef(test.name)=="defined_readnone_after_store"))expected=false;
+    bool pass=modifies==expected && before==after;
     std::cout<<test.name<<','<<modifies<<','<<pass<<'\n';errors+=!pass;
   }
   std::cout<<"COMPLETED,"<<cases.size()<<",errors,"<<errors<<'\n';return errors ? 1 : 0;

@@ -20,6 +20,17 @@ clobbers and read-only call attributes are not effect proofs. Unknown bundles,
 frame changes and unresolved machine effects still refuse. The source and all
 write permissions remain unchanged; this supplies no phase or read capability.
 
+The [constructor-effect correction/CSVs](../../experiments/u-imports/construction-source-effects-20261017/analysis.md)
+finds the same shortcut in sequential field summaries: an early read-only AA
+filter skipped source calls, and MemorySSA could forward a saved cell past an
+attributed writer. Check those calls from source before accepting either result.
+Opaque declarations and unretained definitions stay open; intrinsic semantics
+and actual instruction effects remain evidence. The complete-source comparison
+withdraws63 summaries and recovers3 across19 real functions, without promoting
+reads. Three saved-cell counterexamples reject the old forwarding; separate
+native/eBPF KVM guests retain2,048 private-construction records. That fixture
+does not establish a live kernel field invariant or complete either acceptance PoC.
+
 The [original-caller retention control/CSV](../../experiments/u-imports/boundary-nullability-20261014/analysis.md)
 finds two source-proof losses: aggregate call-return pointer members were
 ineligible even under an exact source guard, and the native boundary erased

@@ -1,0 +1,8 @@
+suite,cases,passed
+source_call_field_writes,36,1
+image_field_construction,67,1
+returned_field_postconditions,26,1
+source_private_object,34,1
+saved_cell_before_after,25,1
+constructor_before_after,15,1
+field_table_postconditions,25,1

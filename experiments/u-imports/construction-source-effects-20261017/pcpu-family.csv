@@ -1,0 +1,8 @@
+function,object,object_argument,btf_id,offset,field_btf_id,field_offset,field,normal_returns,return_value,value_argument,nonzero_address,read_promotion,proof_obligation
+pcpu_create_chunk,returned_object,,65550,0,63173,0,next,2,source,,1,0,verify_exclusive_object_pointee_lifetime_all_writers_and_publication
+pcpu_create_chunk,returned_object,,65550,8,63173,8,prev,2,source,,1,0,verify_exclusive_object_pointee_lifetime_all_writers_and_publication
+pcpu_create_chunk,returned_object,,65550,72,65550,72,alloc_map,2,source,,1,0,verify_exclusive_object_pointee_lifetime_all_writers_and_publication
+pcpu_create_chunk,returned_object,,65550,56,65550,56,bound_map,2,source,,1,0,verify_exclusive_object_pointee_lifetime_all_writers_and_publication
+pcpu_create_chunk,returned_object,,65550,80,65550,80,md_blocks,2,source,,1,0,verify_exclusive_object_pointee_lifetime_all_writers_and_publication
+pcpu_create_chunk,returned_object,,65550,88,65550,88,data,2,source,,1,0,verify_exclusive_object_pointee_lifetime_all_writers_and_publication
+pcpu_create_chunk,returned_object,,65550,64,65550,64,base_addr,2,source,,0,0,verify_exclusive_object_pointee_lifetime_all_writers_and_publication

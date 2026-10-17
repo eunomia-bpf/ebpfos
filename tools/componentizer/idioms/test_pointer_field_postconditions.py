@@ -49,7 +49,7 @@ def main():
  run('facts',args)
  rows=list(csv.DictReader((a.out/'postconditions.tsv').open(),delimiter='\t'))
  head={r['function']:r for r in rows if r['field']=='head'};assert set(head)==set(bodies),(set(head),set(bodies))
- positive={'initialize','same_branches','other_field','disjoint','readonly_call','atomic_store','loop_same','unreachable','two_returns','guarded_return'}
+ positive={'initialize','same_branches','other_field','disjoint','readnone_asm','atomic_store','loop_same','unreachable','two_returns','guarded_return'}
  for name,row in head.items():
   assert row['read_promotion']=='0',row
   # The ordinary LLVM nonnull attribute on %v is not a checked caller

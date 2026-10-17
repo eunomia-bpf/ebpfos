@@ -19,7 +19,7 @@ int main() {
     {"null_success","store ptr null,ptr %p\nret ptr %p","null",1,false},
     {"partial_success","store ptr %v,ptr %p\nstore i8 0,ptr %p\nret ptr %p","",1,false},
     {"opaque_success","store ptr %v,ptr %p\ncall void @mutate(ptr %p)\nret ptr %p","",1,false},
-    {"readonly_success","store ptr %v,ptr %p\ncall void @observe(ptr %p)\nret ptr %p","v",1,false},
+    {"readonly_success","store ptr %v,ptr %p\ncall void @observe(ptr %p)\nret ptr %p","",1,false},
     {"alias_success","store ptr %v,ptr %p\nstore ptr null,ptr %a\nret ptr %p","",1,false},
     {"postjoin_overwrite","store ptr %v,ptr %p\nbr i1 %c,label %yes,label %no\nyes:\nbr label %exit\nno:\nbr label %exit\nexit:\n%r=phi ptr [%p,%yes],[null,%no]\nstore ptr null,ptr %p\nret ptr %r","null",1,false},
     {"postjoin_call","store ptr %v,ptr %p\nbr i1 %c,label %yes,label %no\nyes:\nbr label %exit\nno:\nbr label %exit\nexit:\n%r=phi ptr [%p,%yes],[null,%no]\ncall void @mutate(ptr %p)\nret ptr %r","",1,false},
