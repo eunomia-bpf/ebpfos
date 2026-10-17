@@ -1,10 +1,10 @@
 cause,functions,owner
-native-boundary,1275,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1234,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,926,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",912,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,549,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,518,V
+native-boundary,1278,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1252,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,931,U
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",913,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,574,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,521,V
 ownership: # must be referenced or trusted,454,U
 pointer_provenance: # invalid mem access 'scalar',225,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),149,V
@@ -248,6 +248,8 @@ native-boundary: native inline __preempt_count_add in perf_event_output_backward
 "native-boundary: native inline __preempt_count_add in perf_output_begin: refused frame: non-scalar, computa",1,V
 native-boundary: native inline __preempt_count_add in perf_output_begin_backward: refused frame: non-scalar,1,V
 "native-boundary: native inline __preempt_count_add in perf_output_begin_forward: refused frame: non-scalar,",1,V
+native-boundary: native inline __preempt_count_add in perf_trace_mm_page_alloc_extfrag: refused frame: non-,1,V
+"native-boundary: native inline __preempt_count_add in perf_trace_rss_stat: refused frame: non-scalar, compu",1,V
 "native-boundary: native inline __preempt_count_add in print_local_APICs: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline __preempt_count_add in push_rt_task: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline __preempt_count_add in queue_stack_map_push_elem: refused frame: non-scalar,",1,U
@@ -272,6 +274,8 @@ native-boundary: native inline __preempt_count_add in speculation_ctrl_update_cu
 "native-boundary: native inline __preempt_count_add in sysvec_reschedule_ipi: refused frame: non-scalar, com",1,V
 "native-boundary: native inline __preempt_count_add in timers_dead_cpu: refused frame: non-scalar, computati",1,V
 "native-boundary: native inline __preempt_count_add in toggle_bp_slot: refused frame: non-scalar, computatio",1,V
+native-boundary: native inline __preempt_count_add in trace_event_raw_event_mm_page_alloc_extfrag: refused ,1,V
+native-boundary: native inline __preempt_count_add in trace_event_raw_event_rss_stat: refused frame: non-sc,1,V
 "native-boundary: native inline __preempt_count_add in trace_user_stack_print: refused frame: non-scalar, co",1,U
 "native-boundary: native inline __preempt_count_add in tracing_event_time_stamp: refused frame: non-scalar, ",1,V
 "native-boundary: native inline __preempt_count_add in tracing_mark_raw_write: refused frame: non-scalar, co",1,V
