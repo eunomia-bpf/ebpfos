@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+16208,acpi_device_is_present,1,admitted,0,,,
+16209,acpi_device_is_enabled,1,admitted,0,,,
+16210,acpi_scan_hotplug_enabled,1,admitted,0,,,
+16211,acpi_scan_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16212,acpi_get_spcr_uart_addr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16213,acpi_bus_add_fixed_device_object,0,not_compiled,,native-boundary,,V
+16214,acpi_generic_device_attach,0,not_compiled,,native-boundary,,V
+16215,arch_sort_irqchip_probe,1,admitted,0,,,
+16216,__acpi_probe_device_table,0,not_compiled,,"native-boundary: native inline get_current in __acpi_probe_device_table: refused frame: non-scalar, computa",,V
+16217,acpi_match_madt,1,rejected,-22,ownership: # must be referenced or trusted,24,U
+16218,acpi_scan_table_notify,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16219,acpi_table_events_fn,0,not_compiled,,"native-boundary: native inline get_current in acpi_table_events_fn: refused frame: non-scalar, computationa",,V
+16220,acpi_mipi_check_crs_csi2,0,not_compiled,,native-boundary,,V
+16221,parse_csi2_resource,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+16222,acpi_mipi_add_crs_csi2,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16223,csi_csr2_release_connections,1,rejected,-13,other: pointer store: destination is not writable,21,V
+16224,acpi_mipi_data_tag,1,admitted,0,,,
+16225,acpi_mipi_scan_crs_csi2,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16226,acpi_mipi_init_crs_csi2_swnodes,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16227,acpi_mipi_crs_csi2_cleanup,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16228,acpi_graph_ignore_port,1,admitted,0,,,
+16229,acpi_dev_resource_memory,1,admitted,0,,,
+16230,acpi_dev_resource_io,0,not_compiled,,native-boundary,,V
+16231,acpi_dev_ioresource_flags,1,admitted,0,,,
+16232,acpi_dev_resource_interrupt,0,not_compiled,,native-boundary,,V
+16233,acpi_dev_get_irqresource,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16234,acpi_dev_resource_ext_address_space,0,not_compiled,,native-boundary,,V
+16235,acpi_decode_space,0,not_compiled,,native-boundary,,V
+16236,acpi_dev_resource_address_space,0,not_compiled,,native-boundary,,V
+16237,acpi_dev_irq_flags,1,admitted,0,,,
+16238,acpi_dev_get_resources,0,not_compiled,,native-boundary,,V
+16239,__acpi_dev_get_resources,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16240,acpi_dev_process_resource,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16241,acpi_dev_new_resource_entry,1,rejected,-13,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",14,V
+16242,acpi_dev_get_memory_resources,0,not_compiled,,native-boundary,,V
+16243,is_memory,0,not_compiled,,native-boundary,,V
+16244,acpi_dev_filter_resource_type,1,admitted,0,,,
+16245,acpi_dev_get_irq_type,1,admitted,0,,,
+16246,acpi_dev_get_dma_resources,0,not_compiled,,native-boundary,,V
+16247,acpi_dev_free_resource_list,0,not_compiled,,native-boundary,,V
+16248,acpi_resource_consumer,0,not_compiled,,native-boundary,,V
+16249,acpi_res_consumer_cb,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16250,acpi_processor_evaluate_cst,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16251,acpi_processor_claim_cst_control,1,admitted,0,,,
+16252,acpi_get_processor_handle,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),17,V
+16253,processor_physically_present,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16254,acpi_early_processor_control_setup,0,not_compiled,,native-boundary,,V
+16255,acpi_early_processor_osc,0,not_compiled,,codegen: unsupported argument ABI,,V
+16256,acpi_processor_osc,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16257,acpi_duplicate_processor_id,1,admitted,0,,,
+16258,acpi_processor_init,0,not_compiled,,native-boundary,,V
+16259,acpi_processor_check_duplicates,0,not_compiled,,codegen: unsupported argument ABI,,V
+16260,acpi_pcc_cpufreq_init,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16261,cpufreq_add_device,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16262,acpi_processor_container_attach,1,admitted,0,,,
+16263,acpi_processor_add,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16264,acpi_processor_post_eject,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16265,acpi_processor_set_per_cpu,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16266,acpi_processor_ids_walk,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16267,processor_validated_ids_update,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16268,acpi_get_phys_id,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16269,map_lsapic_id,1,admitted,0,,,
+16270,map_madt_entry,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,49,U
+16271,acpi_get_cpuid,0,not_compiled,,native-boundary,,V
