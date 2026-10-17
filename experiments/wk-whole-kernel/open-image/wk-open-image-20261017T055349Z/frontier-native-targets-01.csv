@@ -14,6 +14,7 @@ perf_aux_output_end,6,P
 update_curr_dl,6,P
 avg_vruntime,5,P
 cpupri_set,5,P
+ftrace_call_replace,5,P
 vruntime_eligible,5,P
 __accumulate_pelt_segments,4,P
 __e820__range_add,4,P
@@ -91,6 +92,7 @@ cache_rendezvous_handler,2,P
 chip_data_update,2,P
 cleanup,2,P
 clear_local_APIC,2,P
+clockevents_config,2,P
 cmt_get_event_constraints,2,P
 cpudl_heapify,2,P
 cpudl_heapify_up,2,P
@@ -112,15 +114,20 @@ find_lock_later_rq,2,P
 fixup_vdso_exception,2,P
 fpstate_reset,2,P
 freq_invariance_enable,2,P
+ftrace_modify_code_direct,2,P
+function_graph_enter_regs,2,P
 get_microcode_blob,2,P
 get_next_freq,2,P
 glc_get_event_constraints,2,P
 handle_level_irq,2,P
 handle_spurious_interrupt,2,P
+hpet_enable,2,P
+insn_rip_relative,2,P
 intel_collect_cpu_info,2,P
 intel_pmu_lbr_disable_all,2,P
 intel_set_tfa,2,P
 irqchip_fwnode_get_name,2,P
+is_swbp_insn,2,P
 math_error,2,P
 memblock_free,2,P
 mp_map_gsi_to_irq,2,P
@@ -246,7 +253,6 @@ check_xstate_against_struct,1,P
 check_xtile_data_against_struct,1,P
 clear_ti_thread_flag,1,P
 clockevent_i8253_init,1,P
-clockevents_config,1,P
 clockevents_update_freq,1,P
 cmt_latency_data,1,P
 collect_events,1,P
@@ -312,6 +318,8 @@ fpu__init_system_generic,1,P
 fpu__init_system_xstate,1,P
 free_equiv_cpu_table,1,P
 free_excl_cntrs,1,P
+ftrace_check_record,1,P
+ftrace_ops_assist_func,1,P
 get_cpu_address_sizes,1,P
 get_data_src,1,P
 get_mpc_size,1,P
@@ -328,8 +336,13 @@ handle_fasteoi_irq,1,P
 handle_invalid_op,1,P
 handle_xfd_event,1,P
 housekeeping_setup,1,P
+hpet_clkevt_legacy_resume,1,P
+hpet_clkevt_set_next_event,1,P
+hpet_clkevt_set_state_oneshot,1,P
+hpet_clkevt_set_state_periodic,1,P
+hpet_clkevt_set_state_shutdown,1,P
 hpet_disable,1,P
-hpet_enable,1,P
+hpet_late_init,1,P
 hsw_hw_config,1,P
 icl_get_event_constraints,1,P
 in_task_stack,1,P
@@ -351,7 +364,6 @@ init_unlink,1,P
 init_vdso_image,1,P
 initcall_blacklisted,1,P
 insert_resource,1,P
-insn_rip_relative,1,P
 intel_cpuc_finish,1,P
 intel_cpuc_prepare,1,P
 intel_find_matching_signature,1,P
