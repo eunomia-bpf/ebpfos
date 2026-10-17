@@ -3454,3 +3454,17 @@ __x64_sys_sync,14211,native-boundary,native-boundary: outside original function 
 emergency_sync,14212,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,do_sync_work
 __x64_sys_fsync,14215,native-boundary,native-boundary: outside original function lacks a checked native binding,do_fsync
 do_fsync,14216,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,vfs_fsync_range
+__x64_sys_fdatasync,14217,native-boundary,native-boundary: outside original function lacks a checked native binding,do_fsync
+ksys_sync_file_range,14219,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,sync_file_range
+__x64_sys_sync_file_range,14220,native-boundary,native-boundary: outside original function lacks a checked native binding,ksys_sync_file_range
+__x64_sys_sync_file_range2,14221,native-boundary,native-boundary: outside original function lacks a checked native binding,ksys_sync_file_range
+do_utimes,14223,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,vfs_utimes
+__x64_sys_utimensat,14224,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,do_utimes
+__x64_sys_futimesat,14225,native-boundary,native-boundary: outside original function lacks a checked native binding,do_futimesat
+do_futimesat,14226,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,do_utimes
+__x64_sys_utimes,14227,native-boundary,native-boundary: outside original function lacks a checked native binding,do_futimesat
+__x64_sys_utime,14228,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,do_utimes
+vfs_statfs,14250,native-boundary,native-boundary: outside original function lacks a checked native binding,statfs_by_dentry
+vfs_get_fsid,14252,native-boundary,native-boundary: outside original function lacks a checked native binding,statfs_by_dentry
+user_statfs,14253,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,vfs_statfs
+fd_statfs,14254,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,vfs_statfs

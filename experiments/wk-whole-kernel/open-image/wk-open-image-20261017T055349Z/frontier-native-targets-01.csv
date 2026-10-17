@@ -371,6 +371,7 @@ do_getxattr,3,P
 do_no_restart_syscall,3,P
 do_page_cache_ra,3,P
 do_sys_poll,3,P
+do_utimes,3,P
 drain_pages_zone,3,P
 dynptr_type_str,3,P
 early_iounmap,3,P
@@ -745,6 +746,8 @@ dma_unmap_phys,2,P
 dmam_pool_release,2,P
 dmam_release,2,P
 do_call_rcu_ttrace,2,P
+do_fsync,2,P
+do_futimesat,2,P
 do_getpgid,2,P
 do_idle,2,P
 do_iter_readv_writev,2,P
@@ -907,6 +910,7 @@ kernelmode_fixup_or_oops,2,P
 kill_proc_info,2,P
 kmem_cache_destroy,2,P
 ksym_prog_seq_show,2,P
+ksys_sync_file_range,2,P
 ksys_umount,2,P
 kthread_cancel_delayed_work_timer,2,P
 kthread_create_worker_on_node,2,P
@@ -1067,6 +1071,7 @@ smp_call_function,2,P
 sparse_index_alloc,2,P
 speculation_ctrl_update_tif,2,P
 stack_map_get_build_id_offset,2,P
+statfs_by_dentry,2,P
 swevent_hlist_put_cpu,2,P
 swiotlb_init_remap,2,P
 swiotlb_map,2,P
@@ -1127,6 +1132,7 @@ vfs_fallocate,2,P
 vfs_open_tree,2,P
 vfs_path_lookup,2,P
 vfs_readv,2,P
+vfs_statfs,2,P
 vfs_writev,2,P
 visit_groups_merge,2,P
 vma_fs_can_writeback,2,P
@@ -1830,7 +1836,6 @@ do_bpf_send_signal,1,P
 do_check,1,P
 do_check_common,1,P
 do_emergency_remount,1,P
-do_fsync,1,P
 do_ftruncate,1,P
 do_futex,1,P
 do_initcalls,1,P
@@ -2756,6 +2761,7 @@ sw_perf_event_destroy,1,P
 swevent_hlist_get,1,P
 swiotlb_adjust_nareas,1,P
 swiotlb_tbl_map_single,1,P
+sync_file_range,1,P
 sync_fs_one_sb,1,P
 sync_inodes_one_sb,1,P
 sync_timer_callback,1,P
@@ -2899,6 +2905,7 @@ vfs_parse_monolithic_sep,1,P
 vfs_removexattr,1,P
 vfs_setxattr,1,P
 vfs_truncate,1,P
+vfs_utimes,1,P
 vm_flags_set,1,P
 vm_flags_set.13568,1,P
 vm_insert_page,1,P
