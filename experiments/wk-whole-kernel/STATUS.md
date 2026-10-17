@@ -33,7 +33,7 @@ Target **kernel/sched**: all827 measured independently; **646 compiled /323 own 
 | Inline assembly | 0 | P |
 | Unimplemented opcode | 0 | U |
 
-[Every cause/PC/owner](open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md). Uncompiled:113 missing native bindings/59 source ABI/7 storage/2 typed atomic-assembly. [Native targets by measured callers](open-image/wk-open-image-20261017T055349Z/scheduler/native-targets.csv); closure still needs real compiled callees, no placeholders.
+[Every cause/PC/owner](open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md). [Pointee producers](open-image/wk-open-image-20261017T055349Z/scheduler/native-arguments/analysis.md):73 zero-extent/4 stack/3 scalar/1 bounded. Uncompiled:113 missing native bindings/59 source ABI/7 storage/2 typed atomic-assembly. [Native targets by measured callers](open-image/wk-open-image-20261017T055349Z/scheduler/native-targets.csv); closure still needs real compiled callees, no placeholders.
 
 Scoped open boundary BusyBox: **931 compiled /185 own /19 closed of1,012 (1.88%)**;Δ+2/−3/+1. First stops:13 newly admitted,2 advanced(kernel-globals),16 regressed. Overlapping blockers: do_no_restart_syscall975; console/semaphore965. Goal810 closed,791 short. [All flags/stops](../../docs/history/wk-runs/wk-busybox-open-scope-20261017T030348Z-result/analysis.md).
 

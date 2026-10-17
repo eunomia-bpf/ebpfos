@@ -1,0 +1,7 @@
+metric,value
+selected_functions,81
+matched_real_verifier_logs,81
+matched_terminal_call_positions,81
+compiler_calls,0
+kvm_calls,0
+admission_changes,0
