@@ -25,5 +25,26 @@ def prepare():
  print(json.dumps(state))
 def run():
  s=json.loads(STATE.read_text());w=Path(s['build']);raw=Path(s['raw']);q=subprocess.run(s['argv'],cwd=ROOT,stdout=(w/'module-controller.log').open('ab'),stderr=subprocess.STDOUT);packed(raw/'exit.json.gz',dict(rc=q.returncode));s.update(phase='scoped runner complete'if q.returncode==0 else'scoped runner failed; no pending verdict credit',rc=q.returncode);STATE.write_text(json.dumps(s));raise SystemExit(q.returncode)
+def recover_inline(source):
+ s=json.loads(STATE.read_text());w=Path(s['build']);raw=Path(s['raw'])
+ assert s['phase']=='scoped runner failed; no pending verdict credit'
+ old=raw/'sched';message=gzip.decompress((old/'native-set.gz').read_bytes()).decode()
+ assert 'native inline frames require EBPFOS_NATIVE_INLINE_IR'in message
+ assert not list((old/'rows').glob('*')) and not(old/'kvm').exists()
+ saved=raw/'host-attempt-0';old.rename(saved)
+ packed(saved/'controller.log.gz',(w/'sched/controller.log').read_text());packed(saved/'module-controller.log.gz',(w/'module-controller.log').read_text())
+ (raw/'exit.json.gz').rename(saved/'exit.json.gz')
+ # This small derived native-inline input is not a canonical kernel IR/image.
+ # Read it through a symlink; existing NativeSet checks still validate targets.
+ dest=w/'sched/inputs/native-inline.bc';dest.parent.mkdir(parents=True,exist_ok=True);dest.symlink_to(source.resolve(strict=True))
+ row=dict(stage='host global native preparation',diagnostic='native inline frames require EBPFOS_NATIVE_INLINE_IR',unit_compiles=0,KVM_loads=0,source=str(source.relative_to(ROOT)),bytes=source.stat().st_size,sha256=hashlib.sha256(source.read_bytes()).hexdigest())
+ with(HERE/'host-setup-failure.csv').open('w')as f:
+  q=csv.DictWriter(f,fieldnames=list(row),lineterminator='\n');q.writeheader();q.writerow(row)
+ packed(raw/'inline-input-recovery.json.gz',row)
+ with(HERE/'analysis.md').open('a')as f:f.write('\nThe first host preparation stops before any unit compile or KVM load because this derived image omits `kernel/ebpfos/native_inline.o`. [Failure and actual derived input](host-setup-failure.csv) retain the0-verdict attempt under `host-attempt-0/`. Recovery reads the existing232,828-byte P native-inline input in place through a symlink,without copying canonical IR/BTF/images. Existing source-target/ABI checks remain;no native body or verifier check is substituted. The same built compiler tools and stage caches are reused.\n')
+ s.update(phase='inline input recovered; retry pending');STATE.write_text(json.dumps(s))
 if __name__=='__main__':
- p=argparse.ArgumentParser(description=__doc__);g=p.add_mutually_exclusive_group(required=True);g.add_argument('--prepare',action='store_true');g.add_argument('--run',action='store_true');a=p.parse_args();prepare()if a.prepare else run()
+ p=argparse.ArgumentParser(description=__doc__);g=p.add_mutually_exclusive_group(required=True);g.add_argument('--prepare',action='store_true');g.add_argument('--run',action='store_true');g.add_argument('--recover-inline',type=Path);a=p.parse_args()
+ if a.prepare:prepare()
+ elif a.recover_inline:recover_inline(a.recover_inline.resolve())
+ else:run()

@@ -1,0 +1,2 @@
+stage,diagnostic,unit_compiles,KVM_loads,source,bytes,sha256
+host global native preparation,native inline frames require EBPFOS_NATIVE_INLINE_IR,0,0,.build/p-native-binding-bulk-20261014/cpu-instances/image-02/kernel/ebpfos/native_inline.o,232828,2e9cc789a9e63b9adda19780bae244bbfeafefe0f6959e415af38af55c0d3400
