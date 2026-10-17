@@ -1,7 +1,7 @@
 cause,functions,owner
 native-boundary,1185,V
 native-boundary: source ABI differs from matching-image FUNC_PROTO,1119,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,805,U
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,869,U
 "native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",777,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,425,V
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,418,V
