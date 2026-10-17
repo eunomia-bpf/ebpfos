@@ -355,6 +355,7 @@ do_fchmodat,3,P
 do_fchownat,3,P
 do_no_restart_syscall,3,P
 do_page_cache_ra,3,P
+do_sys_poll,3,P
 drain_pages_zone,3,P
 dynptr_type_str,3,P
 early_iounmap,3,P
@@ -411,6 +412,7 @@ perf_event_read,3,P
 perf_exclude_event,3,P
 perf_output_sample,3,P
 perf_pmu_register,3,P
+poll_select_set_timeout,3,P
 print_graph_duration,3,P
 print_graph_irq,3,P
 printk_get_console_flush_type.5635,3,P
@@ -694,6 +696,7 @@ cr4_update_pce,2,P
 create_percpu_irqaction,2,P
 ct_kernel_enter_state,2,P
 ct_kernel_exit_state,2,P
+d_walk,2,P
 data_push_tail,2,P
 dec_elem_count,2,P
 decay_va_pool_node,2,P
@@ -952,6 +955,7 @@ pick_next_pushable_task,2,P
 pid_open,2,P
 pid_write,2,P
 place_entity,2,P
+poll_select_finish,2,P
 populate_extra_pmd,2,P
 post_copy_siginfo_from_user,2,P
 prb_commit,2,P
@@ -1009,6 +1013,7 @@ rt_mutex_schedule,2,P
 rt_mutex_slowlock_block,2,P
 rto_next_cpu,2,P
 save_aux_ptr_type,2,P
+select_collect,2,P
 select_fallback_rq,2,P
 set_cpus_allowed_common,2,P
 set_fs_root,2,P
@@ -1156,6 +1161,9 @@ __cpuhp_remove_state_cpuslocked,1,P
 __cpuhp_state_add_instance_cpuslocked,1,P
 __cpuhp_state_remove_instance,1,P
 __create_dir,1,P
+__d_free,1,P
+__d_free_external,1,P
+__d_obtain_alias,1,P
 __dec_zone_state,1,P
 __do_trace_alarmtimer_cancel,1,P
 __do_trace_alarmtimer_fired,1,P
@@ -1674,6 +1682,7 @@ copy_map_value,1,P
 copy_siginfo_from_user,1,P
 copy_to_user_nofault,1,P
 copy_vma,1,P
+core_sys_select,1,P
 cppc_get_reg_val,1,P
 cpu_detect,1,P
 cpu_detect_cache_sizes,1,P
@@ -1714,6 +1723,7 @@ ctx_event_to_rotate,1,P
 cyc2ns_init_boot_cpu,1,P
 cyc2ns_init_secondary_cpus,1,P
 cycles_to_nsec_safe,1,P
+d_dispose_if_unused,1,P
 data_alloc,1,P
 dattrs_equal,1,P
 debug_locks_off,1,P
@@ -1777,6 +1787,8 @@ do_kern_addr_fault,1,P
 do_nothing,1,P
 do_oops_enter_exit,1,P
 do_pidfd_send_signal,1,P
+do_restart_poll,1,P
+do_select,1,P
 do_settimeofday64,1,P
 do_sigbus,1,P
 do_statx,1,P
@@ -2310,6 +2322,7 @@ paranoid_xstate_size_valid,1,P
 parse_legacy,1,P
 parse_memmap_one,1,P
 pat_bp_init,1,P
+path_check_mount,1,P
 pci_iommu_alloc,1,P
 pci_iommu_init,1,P
 pci_serr_error,1,P
@@ -2558,6 +2571,8 @@ sched_setaffinity,1,P
 schedule_timeout_killable,1,P
 scrub_special_slot,1,P
 search_extable,1,P
+select_collect2,1,P
+select_collect_umount,1,P
 select_comparison_fn,1,P
 send_sig_perf,1,P
 send_sigio_to_task,1,P

@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+13321,select_estimate_accuracy,1,admitted,0,,,,
+13322,poll_select_set_timeout,1,admitted,0,,,,
+13323,core_sys_select,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13324,do_select,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+13325,poll_schedule_timeout,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,7,V
+13326,__x64_sys_select,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13327,poll_select_finish,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+13328,__x64_sys_pselect6,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+13329,__x64_sys_poll,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13330,do_sys_poll,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+13331,do_restart_poll,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13332,__x64_sys_ppoll,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13333,set_dhash_entries,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+13334,vfs_pressure_ratio,1,admitted,0,,,,
+13335,take_dentry_name_snapshot,1,rejected,-13,btf_metadata: pointer store: incompatible BTF pointee,40,40,V
+13336,release_dentry_name_snapshot,1,rejected,-13,memory_alignment: misaligned access off (#; #)+# size #,16,16,V
+13337,shrink_dentry_list,1,rejected,-22,ownership: # must be referenced or trusted,18,18,U
+13338,lock_for_kill,1,rejected,-22,lock_state: kernel function _raw_spin_unlock args## expected pointer to STRUCT raw_spinlock but # has ,19,19,U
+13339,dentry_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13340,__dentry_kill,1,rejected,-22,ownership: # must be referenced or trusted,82,82,U
+13341,d_lru_del,1,admitted,0,,,,
+13342,___d_drop,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+13343,dentry_unlink_inode,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,32,32,V
+13344,__d_free_external,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,9,9,V
+13345,__d_free,1,rejected,-22,ownership: # must be referenced or trusted,15,15,U
+13346,shrink_dcache_sb,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+13347,dentry_lru_isolate_shrink,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+13348,shrink_dcache_parent,1,admitted,0,,,,
+13349,shrink_dcache_tree,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13350,select_collect_umount,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13351,select_collect,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,3,V
+13352,d_walk,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+13353,select_collect2,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,3,V
+13354,to_shrink_list,1,rejected,-13,other: pointer store: destination is not writable,26,26,V
+13355,set_default_d_op,1,admitted,0,,,,
+13356,d_op_flags,1,admitted,0,,,,
+13357,path_has_submounts,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13358,path_check_mount,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,3,V
+13359,is_subdir,1,rejected,-22,ownership: # must be referenced or trusted,70,70,U
+13360,dput,1,admitted,0,,,,
+13361,fast_dput,1,rejected,-22,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,12,12,U
+13362,finish_dput,1,rejected,-22,lock_state: kernel function _raw_spin_unlock args## expected pointer to STRUCT raw_spinlock but # has ,115,115,U
+13363,d_lru_add,1,admitted,0,,,,
+13364,dget_parent,1,rejected,-22,ownership: # must be referenced or trusted,25,25,U
+13365,d_tmpfile,1,rejected,-13,other: pointer store: destination is not writable,43,43,V
+13366,d_mark_tmpfile,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+13367,d_instantiate,1,rejected,-22,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,41,41,U
+13368,__d_instantiate,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,52,52,U
+13369,d_flags_for_inode,1,admitted,0,,,,
+13370,d_splice_alias,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,31,31,V
+13371,d_splice_alias_ops,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+13372,__d_unalias,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,3,V
+13373,__d_move,1,rejected,-22,ownership: # must be referenced or trusted,104,104,U
+13374,__d_add,1,rejected,-22,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,36,36,U
+13375,__d_lookup_unhash,1,rejected,-13,pointer_provenance: # pointer arithmetic with >>= operator prohibited,23,23,V
+13376,__d_rehash,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+13377,d_same_name,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',25,25,V
+13378,d_rehash,1,rejected,-22,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,10,10,U
+13379,d_prune_aliases,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13380,d_dispose_if_unused,1,rejected,-22,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,14,14,U
+13381,d_parent_ino,1,rejected,-22,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,61,61,U
+13382,d_obtain_root,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13383,__d_obtain_alias,1,rejected,-22,ownership: # must be referenced or trusted,43,43,U
+13384,d_find_any_alias,1,rejected,-22,ownership: # must be referenced or trusted,37,37,U
