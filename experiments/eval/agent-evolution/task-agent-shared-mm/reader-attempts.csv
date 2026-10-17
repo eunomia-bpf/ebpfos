@@ -1,0 +1,3 @@
+stage,rc,guest_failure,note
+initial-host-extraction,1,False,Plain output episode-totals.csv passed to gzip-only raw rows helper; BadGzipFile; raw KVM unchanged
+corrected-host-extraction,0,False,Reader selects plain CSV versus compressed raw; complete data assertions pass

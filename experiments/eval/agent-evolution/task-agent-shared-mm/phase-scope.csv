@@ -1,0 +1,7 @@
+phase,clock,wall_ns,charged_to_agent,note
+controller-build,host monotonic,4968860310,False,Diagnostic harness build; not component source composition
+native-oracle-episodes,guest CLOCK_MONOTONIC,123374981219,False,Measurement controls; actual complete work remains in the raw counts
+cold-graph-load,guest CLOCK_MONOTONIC,1107324425,True,"Once per boot, allocated to first consumed copy"
+final-graph-retirement,guest CLOCK_MONOTONIC,5415500,True,"Once per boot, allocated to last consumed copy"
+component-source-composition,,,False,Retained original/proposal; not rerun or priced by this experiment
+KVM-startup-and-common-backing-clone-setup,,,False,Outside measured episode; shared address-space setup is not priced; no lifetime-profit claim

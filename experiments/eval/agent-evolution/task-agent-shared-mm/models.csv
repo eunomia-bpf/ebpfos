@@ -1,0 +1,13 @@
+arm,position,copy,client,was_kept,timing_pass,fewer_calls,cost_fits,keep,post_deployment_rollback,minimum_saving_per4096_ns,qualification_ns,cold_charge_ns,remaining_units
+forward,0,0,L,False,False,True,False,False,False,406307,686153252,576280455,1048576
+forward,0,0,N,False,False,False,False,False,False,844964,89339212,0,65536
+forward,1,1,L,False,True,True,True,True,False,7080906,298491081,0,1048576
+forward,1,1,N,True,False,False,False,False,True,312606,84423911,0,65536
+forward,2,2,L,False,True,True,True,True,False,4695907,302299224,0,1048576
+forward,2,2,N,True,False,False,False,False,True,0,84212337,0,65536
+reverse,0,2,L,False,True,True,True,True,False,3832052,839046642,531043970,1048576
+reverse,0,2,N,True,False,False,False,False,True,943860,81200242,0,65536
+reverse,1,1,L,False,True,True,True,True,False,6712664,285286987,0,1048576
+reverse,1,1,N,True,False,False,False,False,True,0,85359832,0,65536
+reverse,2,0,L,False,True,True,True,True,False,6932517,285484182,0,1048576
+reverse,2,0,N,True,False,False,False,False,True,0,343679613,0,65536
