@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+14153,inode_sleep_on_writeback,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+14154,move_expired_inodes,1,rejected,-22,ownership: # must be referenced or trusted,43,U
+14155,__do_trace_writeback_queue_io,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14156,__do_trace_writeback_start,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14157,__do_trace_writeback_written,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14158,__do_trace_writeback_wait,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14159,wakeup_flusher_threads,1,rejected,-22,ownership: # must be referenced or trusted,28,U
+14160,get_dominating_id,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,95,V
+14161,change_mnt_propagation,1,rejected,-22,ownership: # must be referenced or trusted,56,U
+14162,transfer_propagation,1,rejected,-13,other: pointer store: destination is not writable,24,V
+14163,bulk_make_private,1,rejected,-13,memory_bounds: access beyond BTF type bounds,13,V
+14164,propagate_mnt,1,rejected,-13,other: pointer store: destination is not writable,34,V
+14165,propagation_would_overmount,1,admitted,0,,,
+14166,propagate_mount_busy,1,rejected,-22,ownership: # must be referenced or trusted,53,U
+14167,propagate_mount_unlock,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',11,V
+14168,propagate_umount,1,rejected,-13,memory_bounds: access beyond BTF type bounds,21,V
+14169,umount_one,1,rejected,-13,other: pointer store: destination is not writable,18,V
+14170,vfs_splice_read,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14171,do_splice_read,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',37,V
+14172,copy_splice_read,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14173,splice_to_pipe,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14174,splice_file_range,0,not_compiled,,codegen: unsupported argument ABI,,V
+14175,splice_file_range_actor,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,V
+14176,do_splice_direct_actor,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14177,direct_file_splice_eof,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,V
+14178,splice_direct_to_actor,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,51,V
+14179,iter_file_splice_write,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14180,splice_from_pipe_next,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14181,wakeup_pipe_writers,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14182,do_splice_direct,0,not_compiled,,codegen: unsupported argument ABI,,V
+14183,direct_splice_actor,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',12,V
+14184,add_to_pipe,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14185,__splice_from_pipe,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14186,splice_grow_spd,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,18,V
+14187,splice_shrink_spd,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,V
+14188,splice_from_pipe,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14189,splice_file_to_pipe,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14190,wait_for_space,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14191,wakeup_pipe_readers,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14192,do_splice,0,not_compiled,,"native-boundary: native inline get_current in do_splice: refused frame: non-scalar, computational or multi-",,V
+14193,ipipe_prep,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14194,opipe_prep,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14195,__x64_sys_vmsplice,0,not_compiled,,codegen: unsupported argument ABI,,V
+14196,pipe_clear_nowait,1,admitted,0,,,
+14197,pipe_to_user,1,rejected,-22,ownership: # must be referenced or trusted,20,U
+14198,page_cache_pipe_buf_release,1,rejected,-13,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",15,V
+14199,user_page_pipe_buf_try_steal,1,admitted,0,,,
+14200,__x64_sys_splice,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+14201,do_tee,0,not_compiled,,"native-boundary: native inline get_current in do_tee: refused frame: non-scalar, computational or multi-blo",,V
+14202,__x64_sys_tee,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14203,page_cache_pipe_buf_confirm,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,V
+14204,page_cache_pipe_buf_try_steal,1,rejected,-13,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",14,V
+14205,vfs_fsync_range,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',24,V
+14206,vfs_fsync,0,not_compiled,,native-boundary,,V
+14207,sync_filesystem,1,admitted,0,,,
+14208,ksys_sync,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14209,sync_inodes_one_sb,1,admitted,0,,,
+14210,sync_fs_one_sb,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',17,V
+14211,__x64_sys_sync,0,not_compiled,,native-boundary,,V
+14212,emergency_sync,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14213,do_sync_work,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14214,__x64_sys_syncfs,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',15,V
+14215,__x64_sys_fsync,0,not_compiled,,native-boundary,,V
+14216,do_fsync,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V

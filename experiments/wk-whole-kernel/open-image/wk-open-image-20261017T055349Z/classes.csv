@@ -1,32 +1,32 @@
 cause,functions,owner
-native-boundary,1432,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1401,P
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1103,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1074,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,710,V
+native-boundary,1435,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1403,P
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1110,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1075,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,713,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,703,V
-ownership: # must be referenced or trusted,629,U
-pointer_provenance: # invalid mem access 'scalar',302,V
+ownership: # must be referenced or trusted,634,U
+pointer_provenance: # invalid mem access 'scalar',311,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),203,V
-other: pointer store: destination is not writable,171,V
+other: pointer store: destination is not writable,174,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",139,V
-codegen: unsupported argument ABI,118,V
+codegen: unsupported argument ABI,121,V
 unresolved_symbol: unresolved extern or call binding,114,P
 other: # type=scalar expected=fp,102,V
-memory_bounds: access beyond BTF type bounds,88,V
+memory_bounds: access beyond BTF type bounds,90,V
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",87,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",85,V
-"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",83,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,77,U
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",71,V
 other: # cannot write into rdonly_untrusted_mem,66,V
-btf_prototype: arg## fixed memory cannot erase typed write authority,60,V
+btf_prototype: arg## fixed memory cannot erase typed write authority,61,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",59,V
+"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",51,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,49,V
 ownership: Unreleased reference id=# alloc_insn=#,48,U
-btf_metadata: pointer store: stored value is not a BTF pointer,46,V
+btf_metadata: pointer store: stored value is not a BTF pointer,47,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,44,V
 other: # is ptr_<type> invalid negative access: off=-#,40,V
-"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",40,V
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,31,SC
 pointer_provenance: # invalid mem access '<symbol>',30,V
 assembly: pointer exchange requires source alignment and typed pointer storage,28,V
@@ -71,6 +71,7 @@ pointer_provenance: Possibly NULL pointer passed to trusted arg3,8,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),8,V
 other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,7,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),7,V
+"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",6,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),6,V
 "pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",5,V
 assembly: typed CPU/context storage binding required,4,U
@@ -81,7 +82,6 @@ offset_bounds: value -# makes mem pointer be out of bounds,4,V
 other: cannot access ptr member module with moff # in struct (anon) with off # size #,4,V
 other: kernel function notifier_chain_register args## pointer type PTR  is not supported,4,V
 other: kernel function sized_strscpy args## pointer type INT char is not supported,4,V
-"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",4,V
 return_abi: At subprogram exit the register # is not a scalar value (mem),4,V
 return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),4,V
 assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
@@ -616,8 +616,10 @@ native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user
 "native-boundary: native inline get_current in do_sigaction: refused frame: non-scalar, computational or mul",1,V
 "native-boundary: native inline get_current in do_sigbus: refused frame: non-scalar, computational or multi-",1,V
 "native-boundary: native inline get_current in do_signal_stop: refused frame: non-scalar, computational or m",1,V
+"native-boundary: native inline get_current in do_splice: refused frame: non-scalar, computational or multi-",1,V
 "native-boundary: native inline get_current in do_sys_openat2: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in do_syscall_64: refused frame: non-scalar, computational or mu",1,V
+"native-boundary: native inline get_current in do_tee: refused frame: non-scalar, computational or multi-blo",1,V
 "native-boundary: native inline get_current in do_tkill: refused frame: non-scalar, computational or multi-b",1,V
 "native-boundary: native inline get_current in do_trap: refused frame: non-scalar, computational or multi-bl",1,V
 "native-boundary: native inline get_current in do_user_addr_fault: refused frame: non-scalar, computational ",1,V
