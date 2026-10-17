@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-reservation-refusal-cle
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-reservation-refusal-cleanup/README.md](../../../experiments/proto/migration-access-reservation-refusal-cleanup/README.md):
+From [experiments/proto/archive/runtime/migration-access-reservation-refusal-cleanup/README.md](../../../experiments/proto/archive/runtime/migration-access-reservation-refusal-cleanup/README.md):
 
 > Analysis, cases, stages,
 > reports, summary, attempts,
@@ -21,7 +21,7 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `proto-migration-access-reservation-refusal-cleanup-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/migration-access-reservation-refusal-cleanup/summary.csv
+- `proto-migration-access-reservation-refusal-cleanup-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-reservation-refusal-cleanup/summary.csv
 - `proto-migration-access-reservation-refusal-cleanup-20261011-01/native-serial.log.gz`: PROTO_RESULTS_BEGIN
 - `proto-migration-access-reservation-refusal-cleanup-20261011-01/native-serial.log.gz`: PROTO_RESULTS_END
 - `proto-migration-access-reservation-refusal-cleanup-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.min=0.0
@@ -50,10 +50,10 @@ Extraction limitations (current raw availability is recorded in the inventory):
 - proto-migration-access-reservation-refusal-cleanup-20261011-01/publication-bases.json.gz: scalar bases.docs/implementation.md too large for a key-data record
 - proto-migration-access-reservation-refusal-cleanup-20261011-01/publication-bases.json.gz: scalar oldrow too large for a key-data record
 - proto-migration-access-reservation-refusal-cleanup-20261011-01/publication-bases.json.gz: scalar newrow too large for a key-data record
-- proto-migration-access-reservation-refusal-cleanup-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-reservation-refusal-cleanup/cases.csv too large for a key-data record
-- proto-migration-access-reservation-refusal-cleanup-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-reservation-refusal-cleanup/maps.csv too large for a key-data record
-- proto-migration-access-reservation-refusal-cleanup-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-reservation-refusal-cleanup/reports.csv too large for a key-data record
-- proto-migration-access-reservation-refusal-cleanup-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-reservation-refusal-cleanup/stages.csv too large for a key-data record
+- proto-migration-access-reservation-refusal-cleanup-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-reservation-refusal-cleanup/cases.csv too large for a key-data record
+- proto-migration-access-reservation-refusal-cleanup-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-reservation-refusal-cleanup/maps.csv too large for a key-data record
+- proto-migration-access-reservation-refusal-cleanup-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-reservation-refusal-cleanup/reports.csv too large for a key-data record
+- proto-migration-access-reservation-refusal-cleanup-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-reservation-refusal-cleanup/stages.csv too large for a key-data record
 
 108 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
 

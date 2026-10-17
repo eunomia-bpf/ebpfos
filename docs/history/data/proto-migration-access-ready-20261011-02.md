@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-ready-20261011-02`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-ready/README.md](../../../experiments/proto/migration-access-ready/README.md):
+From [experiments/proto/archive/runtime/migration-access-ready/README.md](../../../experiments/proto/archive/runtime/migration-access-ready/README.md):
 
 > Analysis, cases, states,
 > actor reports, summary, attempts,

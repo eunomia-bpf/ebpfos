@@ -4,9 +4,9 @@ Removing a timer's present expiry does not prevent an already active callback fr
 
 ## What happened
 
-On 2026-10-10 [740315bd](https://github.com/eunomia-bpf/ebpfos/commit/740315bd), the [native KVM prototype](../../experiments/proto/posix-timer-rearm-stop/README.md),
-[analysis](../../experiments/proto/posix-timer-rearm-stop/analysis.md) and adjacent
-[30-row CSV](../../experiments/proto/posix-timer-rearm-stop/measurements.csv)
+On 2026-10-10 [740315bd](https://github.com/eunomia-bpf/ebpfos/commit/740315bd), the [native KVM prototype](../../experiments/proto/archive/runtime/posix-timer-rearm-stop/README.md),
+[analysis](../../experiments/proto/archive/runtime/posix-timer-rearm-stop/analysis.md) and adjacent
+[30-row CSV](../../experiments/proto/archive/runtime/posix-timer-rearm-stop/measurements.csv)
 cite [retained compressed raw evidence](../../results/px1-posix-timer-rearm-stop-20261010a/).
 Four-vCPU Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63 and static glibc 2.39
 ran the C++17 diagnostic. This is a user-space POSIX timer observation,

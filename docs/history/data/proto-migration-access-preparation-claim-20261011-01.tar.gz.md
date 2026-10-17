@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-preparation-claim-20261
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-preparation-claim/README.md](../../../experiments/proto/migration-access-preparation-claim/README.md):
+From [experiments/proto/archive/runtime/migration-access-preparation-claim/README.md](../../../experiments/proto/archive/runtime/migration-access-preparation-claim/README.md):
 
 > Analysis, summary, cases,
 > stages, reports, attempts,
@@ -23,7 +23,7 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `proto-migration-access-preparation-claim-20261011-01/verification.json.gz`: actual_failed_binding_insertions=96
-- `proto-migration-access-preparation-claim-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/migration-access-preparation-claim/summary.csv
+- `proto-migration-access-preparation-claim-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-preparation-claim/summary.csv
 - `proto-migration-access-preparation-claim-20261011-01/compiled/base-1-14-verifier.log.gz`: processed 1745 insns (limit 1000000) max_states_per_insn 31 total_states 118 peak_states 172 mark_read 0
 - `proto-migration-access-preparation-claim-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.min=0.0
 - `proto-migration-access-preparation-claim-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.max=5.0

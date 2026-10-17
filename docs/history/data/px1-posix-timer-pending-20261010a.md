@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-posix-timer-pending-20261010a`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/posix-timer-pending/README.md](../../../experiments/proto/posix-timer-pending/README.md):
+From [experiments/proto/archive/runtime/posix-timer-pending/README.md](../../../experiments/proto/archive/runtime/posix-timer-pending/README.md):
 
 > Committed analysis cites
 > the compressed raw run

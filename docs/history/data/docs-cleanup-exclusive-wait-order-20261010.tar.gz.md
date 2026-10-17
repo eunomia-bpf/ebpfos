@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-exclusive-wait-order-20261010.tar
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/exclusive-wait-order/README.md](../../../experiments/proto/exclusive-wait-order/README.md):
+From [experiments/proto/archive/runtime/exclusive-wait-order/README.md](../../../experiments/proto/archive/runtime/exclusive-wait-order/README.md):
 
 > Raw console/build/identity logs, commands and analysis.
 > Image read in place; temporary module/initramfs removed; no whole-image batch.

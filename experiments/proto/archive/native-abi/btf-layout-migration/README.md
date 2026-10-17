@@ -31,7 +31,7 @@ eBPF kernel result.
 command list and summary. Existing kernel image was read in place.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
   --probe experiments/proto/archive/native-abi/btf-layout-migration --native --btf \
   --out results/px1-btf-migration-new
 ```

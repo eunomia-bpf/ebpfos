@@ -2,7 +2,7 @@
 // Apply the already checked arithmetic recognizer to the actual linked component.
 // No source-call fixture, relocation, new contract or body substitution is added.
 #define EBPFOS_DIVIDE_TEST
-#include "../../proto/sched-cputime-body-cost/shape.cpp"
+#include "../../proto/archive/performance/sched-cputime-body-cost/shape.cpp"
 int main(int argc,char **argv) {
  if(argc!=4&&argc!=5)return 2;LLVMContext context;SMDiagnostic diagnostic;
  auto module=parseIRFile(argv[1],diagnostic,context);

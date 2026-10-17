@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-undo-attempt-20261011-01.tar.g
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-undo-attempt/README.md](../../../experiments/proto/migration-undo-attempt/README.md):
+From [experiments/proto/archive/runtime/migration-undo-attempt/README.md](../../../experiments/proto/archive/runtime/migration-undo-attempt/README.md):
 
 > Analysis, summary, cases,
 > states, actor reports, admission,
@@ -21,7 +21,7 @@ Observed results (source statements, including failed attempts):
 
 - `proto-migration-undo-attempt-20261011-01/README.md.gz`: update. All **16 saved-attempt claims** fail the compare-and-exchange and
 - `proto-migration-undo-attempt-20261011-01/component-btf.log.gz`: 'prefix_failures' type_id=12 bits_offset=576
-- `proto-migration-undo-attempt-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/migration-undo-attempt/summary.csv
+- `proto-migration-undo-attempt-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-undo-attempt/summary.csv
 - `proto-migration-undo-attempt-20261011-01/README.md.gz`: **Result.** Per guest, all **16 current-phase claims** reserve the second
 - `proto-migration-undo-attempt-20261011-01/analysis.md.gz`: initializes state and ownership only before entry; admitted code performs
 - `proto-migration-undo-attempt-20261011-01/analysis.md.gz`: establishes no production wait or whole-image result.

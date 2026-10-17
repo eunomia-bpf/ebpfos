@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-store-ownership-20261011-01.ta
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-store-ownership/README.md](../../../experiments/proto/migration-store-ownership/README.md):
+From [experiments/proto/archive/runtime/migration-store-ownership/README.md](../../../experiments/proto/archive/runtime/migration-store-ownership/README.md):
 
 > Analysis, summary, cases,
 > states, actor reports, admission,
@@ -21,7 +21,7 @@ Observed results (source statements, including failed attempts):
 
 - `proto-migration-store-ownership-20261011-01/README.md.gz`: inherited map-count constants was corrected; its failed log is retained.
 - `proto-migration-store-ownership-20261011-01/component-btf.log.gz`: 'prefix_failures' type_id=12 bits_offset=576
-- `proto-migration-store-ownership-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/migration-store-ownership/summary.csv
+- `proto-migration-store-ownership-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-store-ownership/summary.csv
 - `proto-migration-store-ownership-20261011-01/publication-final-status.log.gz`: M tools/componentizer/btf_type_pass.cpp
 - `proto-migration-store-ownership-20261011-01/publication-final-status.log.gz`: M tools/componentizer/idioms/integer_result_abi.h
 - `proto-migration-store-ownership-20261011-01/analysis.md.gz`: return and the test-run syscall result.

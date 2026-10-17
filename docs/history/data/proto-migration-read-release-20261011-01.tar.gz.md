@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-read-release-20261011-01.tar.g
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-read-release/README.md](../../../experiments/proto/migration-read-release/README.md):
+From [experiments/proto/archive/runtime/migration-read-release/README.md](../../../experiments/proto/archive/runtime/migration-read-release/README.md):
 
 > Analysis, summary, cases,
 > states, actor reports, admission,
@@ -24,7 +24,7 @@ Observed results (source statements, including failed attempts):
 - `proto-migration-read-release-20261011-01/push-0.log.gz`: error: failed to push some refs to 'https://github.com/eunomia-bpf/ebpfos.git'
 - `proto-migration-read-release-20261011-01/row-prepublication-status.log.gz`: M tools/componentizer/static_calls/pass.cpp
 - `proto-migration-read-release-20261011-01/prepublication-status.log.gz`: M tools/componentizer/static_calls/pass.cpp
-- `proto-migration-read-release-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/migration-read-release/summary.csv
+- `proto-migration-read-release-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-read-release/summary.csv
 - `proto-migration-read-release-20261011-01/native/reports.csv.gz`: numeric.pair_counter.max=314.0
 - `proto-migration-read-release-20261011-01/native/reports.csv.gz`: numeric.pair_counter.sum=25760.0
 - `proto-migration-read-release-20261011-01/native/reports.csv.gz`: numeric.release_calls.count=128

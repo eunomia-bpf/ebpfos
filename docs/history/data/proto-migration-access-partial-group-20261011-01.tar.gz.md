@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-partial-group-20261011-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-partial-group/README.md](../../../experiments/proto/migration-access-partial-group/README.md):
+From [experiments/proto/archive/runtime/migration-access-partial-group/README.md](../../../experiments/proto/archive/runtime/migration-access-partial-group/README.md):
 
 > Analysis, cases, events,
 > summary, admission, attempts,
@@ -22,7 +22,7 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `proto-migration-access-partial-group-20261011-01/first-extraction.log.gz`: 128 trials / 768 entries match; per guest 48 real sibling publications fail -7, 16 retained failed-child contributions block copying, 16 whole-group releases cause wrong-field updates, and 16 failed-child-only cleanups preserve the first child; 64 stock loads admit.
-- `proto-migration-access-partial-group-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/migration-access-partial-group/summary.csv
+- `proto-migration-access-partial-group-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-partial-group/summary.csv
 - `proto-migration-access-partial-group-20261011-01/compiled/base-1-14-verifier.log.gz`: processed 412 insns (limit 1000000) max_states_per_insn 1 total_states 26 peak_states 26 mark_read 0
 - `proto-migration-access-partial-group-20261011-01/native/events.csv.gz`: numeric.count_release_previous.min=0.0
 - `proto-migration-access-partial-group-20261011-01/native/events.csv.gz`: numeric.count_release_previous.max=5.0

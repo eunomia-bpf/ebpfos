@@ -5,9 +5,9 @@ A running Linux work body and its pending successor are different holders of the
 ## What happened
 
 On 2026-10-10 [e013ed7f](https://github.com/eunomia-bpf/ebpfos/commit/e013ed7f) published
-The [native KVM prototype](../../experiments/proto/running-work-successor/README.md),
-[analysis](../../experiments/proto/running-work-successor/analysis.md) and adjacent
-[36-row CSV](../../experiments/proto/running-work-successor/measurements.csv)
+The [native KVM prototype](../../experiments/proto/archive/runtime/running-work-successor/README.md),
+[analysis](../../experiments/proto/archive/runtime/running-work-successor/analysis.md) and adjacent
+[36-row CSV](../../experiments/proto/archive/runtime/running-work-successor/measurements.csv)
 cite retained compressed raw output under
 `results/px1-running-work-successor-20261010a/`. Four-vCPU KVM Linux
 `7.1.8-00269-gb809cfaaf37b-dirty` #63 ran a native module; no compiled eBPF

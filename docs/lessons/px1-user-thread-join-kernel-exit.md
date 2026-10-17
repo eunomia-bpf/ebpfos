@@ -81,7 +81,7 @@ to a proof of stack quiescence. [Complete measured cases](../../experiments/prot
 
 ## Controlled exit release and ordinary RCU
 
-The [exit-release follow-up](../../experiments/proto/user-join-exit-release/analysis.md)
+The [exit-release follow-up](../../experiments/proto/archive/runtime/user-join-exit-release/analysis.md)
 makes the remaining execution concrete. A worker unshares its file table,
 opens a native test file and returns without closing it. Its actual final
 file-release callback either returns immediately or sleeps on a private
@@ -113,7 +113,7 @@ the original diagnostic alongside the corrected execution.
 Raw `results/px1-user-join-exit-release-20261010a/` and
 `results/px1-user-join-exit-release-20261010b/` retain both consoles,
 first source and scope withdrawal. The adjacent
-[57-record CSV](../../experiments/proto/user-join-exit-release/measurements.csv)
+[57-record CSV](../../experiments/proto/archive/runtime/user-join-exit-release/measurements.csv)
 covers all 48 cases, both grace periods, exact console repairs and the
 withdrawn observation order. Actual native Linux/toolchain identities and
 clock notices remain in the analysis. Paused join-to-return-marker samples
@@ -123,7 +123,7 @@ admission claim: [Design Safety](../design.md#safety) still owns retirement.
 
 ## A kernel drain-thread join has its own function boundary
 
-The [timer/work drain control](../../experiments/proto/timer-queued-work-drain/analysis.md)
+The [timer/work drain control](../../experiments/proto/archive/runtime/timer-queued-work-drain/analysis.md)
 joins a real kernel thread with `kthread_stop` after its `cancel_work_sync`
 or `flush_work` call completes. All 16 drains pass; the function and API
 completion contracts are retained independently of subsequent task exit.
@@ -137,11 +137,11 @@ uses `vfork_done`, which the earlier exit-mm path can signal before final
 switch-out. A join's useful function contract must not be promoted to a
 retirement boundary for every component in later kernel exit. Raw
 `results/px1-timer-queued-work-drain-20261010a/` and the
-[24-record CSV](../../experiments/proto/timer-queued-work-drain/measurements.csv)
+[24-record CSV](../../experiments/proto/archive/runtime/timer-queued-work-drain/measurements.csv)
 preserve all observations alongside successful timer/work shutdown. Code
 is native and resident; no retired callback or general exit proof is claimed.
 
-The [2026-10-11 consumed-prefix control](../../experiments/proto/work-prefix-cancel/analysis.md)
+The [2026-10-11 consumed-prefix control](../../experiments/proto/archive/runtime/work-prefix-cancel/analysis.md)
 adds 24 referenced native drain-thread observations. Immediately after
 `kthread_stop`, separate state/CPU samples are `(0,1)` in fourteen cases,
 `(128,0)` in eight and `(128,1)` in two. After a 3/20 ms window, all are

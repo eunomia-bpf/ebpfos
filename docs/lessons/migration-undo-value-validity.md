@@ -1,6 +1,6 @@
 # A reserved migration did not establish a usable undo value
 
-[Migration undo validity](../../experiments/proto/migration-undo-validity/README.md)
+[Migration undo validity](../../experiments/proto/archive/runtime/migration-undo-validity/README.md)
 reserved copying=3 before saving the old counter. An injected returning
 source error left that reservation held at each of three boundaries: before
 the save, after the save and validity flag, or after the source overwrite.
@@ -39,7 +39,7 @@ reservation was cleared or that the undo returned successfully.
 
 ## Undo while the reserved owner remained active
 
-[Active-owner abort](../../experiments/proto/migration-abort-active-owner/README.md)
+[Active-owner abort](../../experiments/proto/archive/runtime/migration-abort-active-owner/README.md)
 held the prefix after saving a valid counter but before changing its source
 word. All 16 early undos per separate native/stock-JIT KVM guest restored that
 valid value and cleared the tag and phase while the owner was still running.
@@ -66,7 +66,7 @@ safety and AGENTS.md remain the rule locations; no product rule is added.
 
 ## A fresh cancellation check still preceded the store
 
-[Cancellation check window](../../experiments/proto/migration-cancel-check-window/README.md)
+[Cancellation check window](../../experiments/proto/archive/runtime/migration-cancel-check-window/README.md)
 adds a generation comparison inside the original live prefix. All 16 checks
 before the hold per native/stock-JIT KVM guest matched owned generation 1.
 Abort then advanced the generation to 2, restored the counter and reopened
@@ -92,7 +92,7 @@ eight bytes and source atomic operations/branch; no performance was measured.
 
 ## Object stores ended before invocation return
 
-[Migration store ownership](../../experiments/proto/migration-store-ownership/README.md)
+[Migration store ownership](../../experiments/proto/archive/runtime/migration-store-ownership/README.md)
 reserves writing=4 before the pending field store and permits abort only from
 stores-done=6. All 32 aborts at the owned-store hold per separate native/stock-JIT
 KVM guest return EBUSY=16 without undo or reopening access. The associated
@@ -123,7 +123,7 @@ replacement safety and AGENTS.md retain the rules.
 
 ## Two recovery calls consumed the same valid journal
 
-[Migration undo ownership](../../experiments/proto/migration-undo-ownership/README.md)
+[Migration undo ownership](../../experiments/proto/archive/runtime/migration-undo-ownership/README.md)
 starts recovery only after the forward migrator returns. The first undo reads
 a valid saved counter and holds before applying it. Without reserving recovery
 ownership, a second undo reads the same counter, restores it and reopens normal
@@ -153,7 +153,7 @@ safety and AGENTS.md retain the requirements.
 
 ## Old cleanup cleared a reused journal's new validity flag
 
-[Migration journal reuse](../../experiments/proto/migration-journal-reuse/README.md)
+[Migration journal reuse](../../experiments/proto/archive/runtime/migration-journal-reuse/README.md)
 reserves exclusive undo ownership and restores the counter before its hold.
 The failing policy reopens original-layout access with its last journal-validity
 clear still pending. A normal write finishes and a second migration saves the
@@ -183,7 +183,7 @@ design replacement safety and AGENTS.md retain the rules.
 
 ## A current recovery claim applied an earlier attempt's data
 
-[Migration undo attempt](../../experiments/proto/migration-undo-attempt/README.md)
+[Migration undo attempt](../../experiments/proto/archive/runtime/migration-undo-attempt/README.md)
 holds an undo after recording the first attempt's valid counter but before
 its atomic ownership claim. Another recovery finishes that attempt, a normal
 write completes, and a second migration saves the updated counter in the same
@@ -213,7 +213,7 @@ safety and AGENTS.md retain the requirements.
 
 ## The saved counter and ownership word came from different attempts
 
-[Migration journal sampling](../../experiments/proto/migration-journal-sampling/README.md)
+[Migration journal sampling](../../experiments/proto/archive/runtime/migration-journal-sampling/README.md)
 holds recovery between reading the saved validity/counter and reading the
 ownership word. Both read orders retain their sampled word for the final
 compare-and-exchange; neither replaces it at the claim. Another recovery,

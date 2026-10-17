@@ -6,9 +6,9 @@ Removing a timer registration does not finish a callback that has already entere
 
 On 2026-10-10 [69010580](https://github.com/eunomia-bpf/ebpfos/commit/69010580) recorded this one-shot `SIGEV_THREAD` control. Its version/tag observations describe captured diagnostic state, rather than a proved product whole-call switching protocol.
 
-The [native KVM prototype](../../experiments/proto/posix-timer-running-callback/README.md),
-[analysis](../../experiments/proto/posix-timer-running-callback/analysis.md)
-and adjacent [32-row CSV](../../experiments/proto/posix-timer-running-callback/measurements.csv)
+The [native KVM prototype](../../experiments/proto/archive/runtime/posix-timer-running-callback/README.md),
+[analysis](../../experiments/proto/archive/runtime/posix-timer-running-callback/analysis.md)
+and adjacent [32-row CSV](../../experiments/proto/archive/runtime/posix-timer-running-callback/measurements.csv)
 cite the retained [compressed raw run](../../results/px1-posix-timer-running-callback-20261010a/).
 Four-vCPU Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63 ran a native C++17
 probe linked with glibc 2.39. This is a user callback observation, not a

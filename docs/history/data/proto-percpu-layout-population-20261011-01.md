@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-percpu-layout-population-20261011-01`. R
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/percpu-layout-population/README.md](../../../experiments/proto/percpu-layout-population/README.md):
+From [experiments/proto/archive/runtime/percpu-layout-population/README.md](../../../experiments/proto/archive/runtime/percpu-layout-population/README.md):
 
 > Analysis, summary, cases,
 > stages, CPU transitions, bindings,
@@ -49,10 +49,10 @@ Extraction limitations (current raw availability is recorded in the inventory):
 - proto-percpu-layout-population-20261011-01/publication-todo-base.json.gz: scalar base too large for a key-data record
 - proto-percpu-layout-population-20261011-01/publication-todo-base.json.gz: scalar expected too large for a key-data record
 - proto-percpu-layout-population-20261011-01/publication-base.json.gz: scalar docs/lessons.md too large for a key-data record
-- proto-percpu-layout-population-20261011-01/publication-expected.json.gz: scalar experiments/proto/percpu-layout-population/cases.csv too large for a key-data record
-- proto-percpu-layout-population-20261011-01/publication-expected.json.gz: scalar experiments/proto/percpu-layout-population/hotplug.csv too large for a key-data record
-- proto-percpu-layout-population-20261011-01/publication-expected.json.gz: scalar experiments/proto/percpu-layout-population/layouts.csv too large for a key-data record
-- proto-percpu-layout-population-20261011-01/publication-expected.json.gz: scalar experiments/proto/percpu-layout-population/stages.csv too large for a key-data record
+- proto-percpu-layout-population-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/percpu-layout-population/cases.csv too large for a key-data record
+- proto-percpu-layout-population-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/percpu-layout-population/hotplug.csv too large for a key-data record
+- proto-percpu-layout-population-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/percpu-layout-population/layouts.csv too large for a key-data record
+- proto-percpu-layout-population-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/percpu-layout-population/stages.csv too large for a key-data record
 - proto-percpu-layout-population-20261011-01/publication-expected.json.gz: scalar docs/lessons.md too large for a key-data record
 
 140 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.

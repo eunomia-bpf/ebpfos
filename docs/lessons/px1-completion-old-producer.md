@@ -8,7 +8,7 @@ the notification.
 ## What happened
 
 On 2026-10-10, [a37f1817](https://github.com/eunomia-bpf/ebpfos/commit/a37f18174ee0dbcc13aaf5d61494865f97d90cbd)
-published the [native prototype](../../experiments/proto/completion-old-producer/README.md), which
+published the [native prototype](../../experiments/proto/archive/runtime/completion-old-producer/README.md), which
 lets a producer capture the original completion before publication, then
 copies its count into an independently initialized replacement. A consumer
 uses the selected object, consumes an optional initial token and parks in a
@@ -22,7 +22,7 @@ while `complete_all` left old `UINT_MAX`; the replacement stayed zero. Each
 old signal completed 40.264320–105.159300 ms before the new wait's timeout
 return. Unchanged and explicitly reloaded-pointer controls delivered all
 32 signals. Initial-token consumption agreed in all 48 cases and both queues
-were empty after all joins. [Analysis and adjacent CSV](../../experiments/proto/completion-old-producer/analysis.md)
+were empty after all joins. [Analysis and adjacent CSV](../../experiments/proto/archive/runtime/completion-old-producer/analysis.md)
 retain 50 records, 11,907 bytes. Locked copy/publication measured 90–1,020 ns,
 with no ordinary-call or general switching-performance claim.
 

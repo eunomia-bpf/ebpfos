@@ -34,7 +34,7 @@ The adjacent 31,916-byte CSV includes every case, result totals and one exact
 serial reassembly; the raw console remains unchanged. No whole-image batch ran.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py --probe experiments/proto/archive/performance/work-cancel-pipe-history --out results/px1-work-cancel-pipe-history-new
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py --probe experiments/proto/archive/performance/work-cancel-pipe-history --out results/px1-work-cancel-pipe-history-new
 python3 experiments/proto/archive/performance/work-cancel-pipe-history/extract.py --run results/px1-work-cancel-pipe-history-new --out /tmp/work-cancel-pipe-history.csv
 ```
 

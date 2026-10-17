@@ -6,7 +6,7 @@ reproduce that sequence on the chosen `pcpu_block_update` component. The old
 program remains loaded, so it can actually run: its two original Linux calls
 change the inactive 32-byte object while the published 40-byte object remains
 unchanged. The inventory incorrectly names the new code version. This extends
-the [entry-state sampling prototype](../proto/entry-state-order/README.md) to an
+the [entry-state sampling prototype](../proto/archive/runtime/entry-state-order/README.md) to an
 actual registered target, loaded descriptors and BTF-generated migration.
 
 ## Product boundary operation

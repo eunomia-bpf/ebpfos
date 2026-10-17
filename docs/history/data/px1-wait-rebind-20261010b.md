@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-wait-rebind-20261010b`. Run date 2026-10-1
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/wait-entry-rebind/README.md](../../../experiments/proto/wait-entry-rebind/README.md):
+From [experiments/proto/archive/runtime/wait-entry-rebind/README.md](../../../experiments/proto/archive/runtime/wait-entry-rebind/README.md):
 
 > Passing console/build/identity logs, commands and analysis;
 > failed setup logs and failure record.

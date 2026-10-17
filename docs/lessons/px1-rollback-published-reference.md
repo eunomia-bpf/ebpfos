@@ -11,7 +11,7 @@ On 2026-10-10,
 [commit 31454a24](https://github.com/eunomia-bpf/ebpfos/commit/31454a244db59811d4fff36fd8502b808ad95eff)
 published this deliberately ordered native experiment.
 
-In the [native KVM prototype](../../experiments/proto/rollback-published-reference/README.md),
+In the [native KVM prototype](../../experiments/proto/archive/runtime/rollback-published-reference/README.md),
 a controller copied a retained scalar into a replacement and published an RCU
 owner pointer. A reader acquired a reference while the replacement was
 published, then left its RCU read-side scope. Failure restored the owner to
@@ -49,8 +49,8 @@ demonstrates a different object selection rule, not a semantics-preserving
 repair for Linux source that retains a reference. These finite checks do not
 establish general concurrent migration, alias discovery or code retirement.
 
-[Analysis and raw path](../../experiments/proto/rollback-published-reference/analysis.md)
-and the adjacent [50-record CSV](../../experiments/proto/rollback-published-reference/measurements.csv)
+[Analysis and raw path](../../experiments/proto/archive/runtime/rollback-published-reference/analysis.md)
+and the adjacent [50-record CSV](../../experiments/proto/archive/runtime/rollback-published-reference/measurements.csv)
 document generations, values, reference counts and intervals. Raw remains
 under `results/px1-rollback-published-reference-20261010a/`. The stronger
 replacement contract lives in [design](../design.md); no runtime fix is claimed.
@@ -71,7 +71,7 @@ restoration obligations.
 
 ## Completed compiled exports across successful publication, 2026-10-11
 
-The [exported-object write control](../../experiments/proto/exported-object-write/README.md)
+The [exported-object write control](../../experiments/proto/archive/runtime/exported-object-write/README.md)
 transfers an owning reference into a second typed owning slot and fully joins
 the exporting entry before publication. After the current slot is replaced
 and its old owner dropped, a later entry consumes the export and writes the
@@ -89,7 +89,7 @@ control pays for completion of a known later user before copying; it supplies
 no general alias enumeration or quiescence protocol. Native and stock TC RCU
 scopes end between invocations; reference ownership retains the object. No
 physical destruction/reuse or arbitrary concurrent migration claim follows.
-[Analysis and raw path](../../experiments/proto/exported-object-write/analysis.md)
-and its [summary](../../experiments/proto/exported-object-write/summary.csv)
+[Analysis and raw path](../../experiments/proto/archive/runtime/exported-object-write/analysis.md)
+and its [summary](../../experiments/proto/archive/runtime/exported-object-write/summary.csv)
 retain the measured scope. The design switching contract remains the rule
 location; no product check or verifier change is added.

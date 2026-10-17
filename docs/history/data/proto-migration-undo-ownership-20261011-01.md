@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-undo-ownership-20261011-01`. R
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-undo-ownership/README.md](../../../experiments/proto/migration-undo-ownership/README.md):
+From [experiments/proto/archive/runtime/migration-undo-ownership/README.md](../../../experiments/proto/archive/runtime/migration-undo-ownership/README.md):
 
 > Analysis, summary, cases,
 > states, actor reports, admission,
@@ -21,7 +21,7 @@ Observed results (source statements, including failed attempts):
 
 - `proto-migration-undo-ownership-20261011-01/README.md.gz`: **Question.** After a failed migrator has returned and saved a valid counter,
 - `proto-migration-undo-ownership-20261011-01/component-btf.log.gz`: 'prefix_failures' type_id=12 bits_offset=576
-- `proto-migration-undo-ownership-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/migration-undo-ownership/summary.csv
+- `proto-migration-undo-ownership-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-undo-ownership/summary.csv
 - `proto-migration-undo-ownership-20261011-01/publication-final-status.log.gz`: M tools/componentizer/btf_type_pass.cpp
 - `proto-migration-undo-ownership-20261011-01/publication-final-status.log.gz`: M tools/componentizer/idioms/integer_result_abi.h
 - `proto-migration-undo-ownership-20261011-01/native/reports.csv.gz`: numeric.prefix_calls.count=128
@@ -47,10 +47,10 @@ Table format revision: 2.
 Extraction limitations (current raw availability is recorded in the inventory):
 
 - proto-migration-undo-ownership-20261011-01/publication-initial-bases.json.gz: scalar files.docs/implementation.md too large for a key-data record
-- proto-migration-undo-ownership-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-undo-ownership/cases.csv too large for a key-data record
-- proto-migration-undo-ownership-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-undo-ownership/maps.csv too large for a key-data record
-- proto-migration-undo-ownership-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-undo-ownership/reports.csv too large for a key-data record
-- proto-migration-undo-ownership-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-undo-ownership/stages.csv too large for a key-data record
+- proto-migration-undo-ownership-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-undo-ownership/cases.csv too large for a key-data record
+- proto-migration-undo-ownership-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-undo-ownership/maps.csv too large for a key-data record
+- proto-migration-undo-ownership-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-undo-ownership/reports.csv too large for a key-data record
+- proto-migration-undo-ownership-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-undo-ownership/stages.csv too large for a key-data record
 - proto-migration-undo-ownership-20261011-01/publication-expected.json.gz: scalar docs/implementation.md too large for a key-data record
 - proto-migration-undo-ownership-20261011-01/compiled/base-1-7-program.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
 - proto-migration-undo-ownership-20261011-01/compiled/base-0-15-program.csv.gz: no unambiguous named header; cells retained by position, column meanings need review

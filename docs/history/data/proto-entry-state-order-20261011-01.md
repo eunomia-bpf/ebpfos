@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-entry-state-order-20261011-01`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/entry-state-order/README.md](../../../experiments/proto/entry-state-order/README.md):
+From [experiments/proto/archive/runtime/entry-state-order/README.md](../../../experiments/proto/archive/runtime/entry-state-order/README.md):
 
 > Analysis, summary, cases,
 > stages, bindings, admission,
@@ -22,7 +22,7 @@ Observed results (source statements, including failed attempts):
 
 - `proto-entry-state-order-20261011-01/native-disassembly.log.gz`: 44a: R_X86_64_PLT32	__stack_chk_fail-0x4
 - `proto-entry-state-order-20261011-01/native-disassembly.log.gz`: 738: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `proto-entry-state-order-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/entry-state-order/summary.csv
+- `proto-entry-state-order-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/entry-state-order/summary.csv
 - `proto-entry-state-order-20261011-01/native/kernel.log.gz`: [    1.525019] busybox (68) used greatest stack depth: 13840 bytes left
 - `proto-entry-state-order-20261011-01/native/kernel.log.gz`: [    1.556169] busybox (72) used greatest stack depth: 13800 bytes left
 - `proto-entry-state-order-20261011-01/native/kernel.log.gz`: [    1.593638] control (73) used greatest stack depth: 13688 bytes left

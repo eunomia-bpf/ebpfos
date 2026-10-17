@@ -4,7 +4,7 @@ Position, callback and task identity do not fully specify a wait registration. R
 
 ## What happened
 
-On 2026-10-10 [187c9bf2](https://github.com/eunomia-bpf/ebpfos/commit/187c9bf2) replaced the first of three sleeping native KVM tasks’ entries at the same position. Default flags woke tasks 0 and 1 in all eight cases despite `wake_up` returning 1. Unchanged and flags-preserving replacements woke only task 0 in eight cases each. All 72 tasks eventually resumed once and queues emptied. See [the report](../../experiments/proto/exclusive-wait-flags/README.md), `results/px1-exclusive-wait-flags-20261010a/console.log.gz`. Readiness stayed true; no contested resource, code unloading, frame migration or eBPF admission was tested.
+On 2026-10-10 [187c9bf2](https://github.com/eunomia-bpf/ebpfos/commit/187c9bf2) replaced the first of three sleeping native KVM tasks’ entries at the same position. Default flags woke tasks 0 and 1 in all eight cases despite `wake_up` returning 1. Unchanged and flags-preserving replacements woke only task 0 in eight cases each. All 72 tasks eventually resumed once and queues emptied. See [the report](../../experiments/proto/archive/runtime/exclusive-wait-flags/README.md), `results/px1-exclusive-wait-flags-20261010a/console.log.gz`. Readiness stayed true; no contested resource, code unloading, frame migration or eBPF admission was tested.
 
 ## Root cause
 

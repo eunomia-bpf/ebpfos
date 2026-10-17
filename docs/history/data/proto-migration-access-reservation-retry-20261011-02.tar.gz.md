@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-reservation-retry-20261
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-reservation-retry/analysis.md](../../../experiments/proto/migration-access-reservation-retry/analysis.md):
+From [experiments/proto/archive/runtime/migration-access-reservation-retry/analysis.md](../../../experiments/proto/archive/runtime/migration-access-reservation-retry/analysis.md):
 
 > The completed pair is `results/proto-migration-access-reservation-retry-20261011-02/`.
 > Both corrected guests pass. Each executes 48 trials / 672 entries: 48 parents,
@@ -27,7 +27,7 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `proto-migration-access-reservation-retry-20261011-02/verify-reservation-retry.log.gz`: Verified archived executed sources, completed/failed attempt distinction, KVM commands, image identity, clean boot logs, exact transport change, CSV sizes and local links.
-- `proto-migration-access-reservation-retry-20261011-02/commit.log.gz`: create mode 100644 experiments/proto/migration-access-reservation-retry/summary.csv
+- `proto-migration-access-reservation-retry-20261011-02/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-reservation-retry/summary.csv
 - `proto-migration-access-reservation-retry-20261011-02/compiled/base-1-14-verifier.log.gz`: processed 2821 insns (limit 1000000) max_states_per_insn 31 total_states 181 peak_states 237 mark_read 0
 - `proto-migration-access-reservation-retry-20261011-02/native/reports.csv.gz`: numeric.count_release_previous.min=0.0
 - `proto-migration-access-reservation-retry-20261011-02/native/reports.csv.gz`: numeric.count_release_previous.max=0.0

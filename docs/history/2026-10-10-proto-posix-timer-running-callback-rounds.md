@@ -12,7 +12,7 @@ Its `console.log.gz` contains the actual boot, 32 case records and successful
 terminal counts; `build.log.gz` and `commands.json` record compilation and
 the invocation. `compiler-qemu-libc.txt.gz` records host tool versions;
 `analysis.json` contains extracted statistics. The adjacent committed
-[`measurements.csv`](../../experiments/proto/posix-timer-running-callback/measurements.csv) contains all 32 cases, 30 columns,
+[`measurements.csv`](../../experiments/proto/archive/runtime/posix-timer-running-callback/measurements.csv) contains all 32 cases, 30 columns,
 3,783 bytes, with timings in nanoseconds and flags/counts as integers.
 
 This was one real KVM run using the existing
@@ -98,7 +98,7 @@ accessed its original payload. Therefore an inverse that only deletes the
 timer cannot establish that the old function and payload have no active
 users. A replacement callback can finish while the old callback still
 needs both. This extends the earlier
-[pending signal test](../../experiments/proto/posix-timer-pending/analysis.md): invalidating a
+[pending signal test](../../experiments/proto/archive/runtime/posix-timer-pending/analysis.md): invalidating a
 pending notification and draining an entered invocation are separate cases.
 
 As source context, the old implementation displayed in the glibc developer's

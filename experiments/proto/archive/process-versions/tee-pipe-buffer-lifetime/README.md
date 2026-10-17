@@ -41,7 +41,7 @@ old-code unloading is demonstrated. No whole-image batch ran.
 Reproduce from the repository root:
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
   --probe experiments/proto/archive/process-versions/tee-pipe-buffer-lifetime \
   --out results/px1-tee-pipe-buffer-lifetime-new-run
 python3 experiments/proto/archive/process-versions/tee-pipe-buffer-lifetime/extract.py \

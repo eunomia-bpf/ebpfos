@@ -31,7 +31,7 @@ runtime work, but matches Linux's callback semantics and
 [Design Safety](../design.md#safety) without adding a counter to ordinary calls.
 These alternatives explain the bounded native result; none was measured as a
 compiled runtime or a stock-verifier gain.
-[2026-10-10 source and measurements](../../experiments/proto/exit-rcu-descendants/analysis.md).
+[2026-10-10 source and measurements](../../experiments/proto/archive/runtime/exit-rcu-descendants/analysis.md).
 
 The 2026-10-10 timer control distinguishes consumer drain from producer
 shutdown. `timer_delete_sync` stops the current timer while requiring the
@@ -47,7 +47,7 @@ actual registration and lifetime contracts under
 measures no actively rearming cycle, runtime speedup or verifier gain.
 [Protocol comparison and source contracts](../../experiments/proto/archive/native-abi/rcu-work-timer-shutdown/analysis.md).
 
-The [actual timer-requeue control](../../experiments/proto/timer-queued-work-drain/analysis.md),
+The [actual timer-requeue control](../../experiments/proto/archive/runtime/timer-queued-work-drain/analysis.md),
 published on 2026-10-10 in [6dbaf7bc](https://github.com/eunomia-bpf/ebpfos/commit/6dbaf7bc7867770f0514a705b6eef8e30ccfcfb0),
 makes another trade-off explicit. Inference: cancellation removes a pending
 successor and may finish a finite drain sooner, but drops that successor's
@@ -96,7 +96,7 @@ return from a completed callback frame. The recorded 36-case chain does both,
 with an extra final barrier and resident code; these observations expose the
 obligation but do not prove general drain liveness.
 [Published in a554703c, 2026-10-10](https://github.com/eunomia-bpf/ebpfos/commit/a554703cc2537ca1b2fb656feb131436ade5ada2),
-[full analysis and CSV](../../experiments/proto/exit-rcu-descendants/analysis.md).
+[full analysis and CSV](../../experiments/proto/archive/runtime/exit-rcu-descendants/analysis.md).
 
 Notice rearm hazards by retaining one actual work invocation at its source
 wait immediately before the timer operation, then checking pending state and
@@ -119,7 +119,7 @@ that split source keys in this run.
 
 ## Exit callbacks can produce work after task death and a callback barrier
 
-The [native exit-RCU prototype](../../experiments/proto/exit-rcu-descendants/analysis.md)
+The [native exit-RCU prototype](../../experiments/proto/archive/runtime/exit-rcu-descendants/analysis.md)
 queues a finite chain of 1/2/4 ordinary RCU callbacks from the actual final
 file release of an exiting user thread. The corrected four-vCPU KVM guest
 passes 36 cases and 84 callbacks. Every root was queued before, but began
@@ -145,7 +145,7 @@ in the analysis. The first host build collided with Linux's `barrier()`
 macro and ran no guest; the private helper was renamed before the KVM run.
 Raw `results/px1-exit-rcu-descendants-20261010a/` and
 `results/px1-exit-rcu-descendants-20261010b/`, with their
-[50-record CSV](../../experiments/proto/exit-rcu-descendants/measurements.csv),
+[50-record CSV](../../experiments/proto/archive/runtime/exit-rcu-descendants/measurements.csv),
 retain both attempts and the complete callback/barrier history. This is a
 measured recurrence of the existing producer/drain obligation in
 [Design Safety](../design.md#safety), not a new admission or runtime gate.
@@ -182,7 +182,7 @@ without adding a rule, gate or general shutdown proof.
 
 ## An actual timer queue can be cancelled or completed, with different effects
 
-The [timer-queued work control](../../experiments/proto/timer-queued-work-drain/analysis.md)
+The [timer-queued work control](../../experiments/proto/archive/runtime/timer-queued-work-drain/analysis.md)
 passes 16 native KVM cases. An RCU callback starts work that sleeps; a real
 timer then successfully queues the same work again in every case. The work
 mask is 3: running plus pending, with one actual wait entry. After shutting
@@ -206,7 +206,7 @@ retirement claim. `kthread_stop` joins the drain function, yet 13 immediate
 task snapshots still read `(state=0,on_cpu=1)` in later exit; those samples
 do not show the returned drain function executing. Raw
 `results/px1-timer-queued-work-drain-20261010a/`, the analysis and its
-[24-record CSV](../../experiments/proto/timer-queued-work-drain/measurements.csv)
+[24-record CSV](../../experiments/proto/archive/runtime/timer-queued-work-drain/measurements.csv)
 retain all timer firings, waits, drain effects, task observations and exact
 clock notices. This recurrence adds no new gate or general liveness proof.
 

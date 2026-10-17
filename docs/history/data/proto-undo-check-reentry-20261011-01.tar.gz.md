@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-undo-check-reentry-20261011-01.tar.gz`. 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/undo-check-reentry/README.md](../../../experiments/proto/undo-check-reentry/README.md):
+From [experiments/proto/archive/runtime/undo-check-reentry/README.md](../../../experiments/proto/archive/runtime/undo-check-reentry/README.md):
 
 > Analysis, summary, cases,
 > stages, maps, layouts,

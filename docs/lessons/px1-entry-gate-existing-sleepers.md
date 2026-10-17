@@ -16,7 +16,7 @@ need a quiescent point. This native condition-variable gate uses per-batch
 accounting and does not establish the zero-cost ordinary-call requirement
 in `docs/design.md` Performance, nor a wall-time scheduling bound.
 
-The [compiled entry/drain prototype](../../experiments/proto/compiled-entry-drain/README.md)
+The [compiled entry/drain prototype](../../experiments/proto/archive/runtime/compiled-entry-drain/README.md)
 on 2026-10-11 adds actual stock-JIT entry exclusion around two helper bindings.
 Its atomic closed bit and active count denied all 1,536 late attempts per
 separate native/compiled guest. Closing alone left one held caller active:
@@ -99,7 +99,7 @@ constitute switch latency.
 
 ## A pre-permit owner can write after a zero-count copy, October 11
 
-The [owned-counter write control](../../experiments/proto/entry-object-write/analysis.md)
+The [owned-counter write control](../../experiments/proto/archive/runtime/entry-object-write/analysis.md)
 adds a write consequence to the existing entry-accounting gap. In
 `results/proto-entry-object-write-20261011-01/`, all 16 closed, zero-permit
 copies per guest occur while a caller still owns an old reference before its
@@ -118,7 +118,7 @@ These are legitimate separate object histories, not a compiler bug. A permit
 count does not cover the reference-acquisition prelude. Arbitrary acquisition
 races, references exported after return, migration and physical reclamation
 remain unmeasured. This recurrence adds no product gate or epoch rule; the
-[reference](../../experiments/proto/entry-object-reference/README.md) and
+[reference](../../experiments/proto/archive/runtime/entry-object-reference/README.md) and
 [field-read](../../experiments/proto/archive/typed-memory/entry-object-fields/README.md) controls
 retain the corresponding lifetime and consistency observations.
 

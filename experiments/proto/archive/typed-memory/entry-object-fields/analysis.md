@@ -1,10 +1,10 @@
 # An owned object can yield fields from two different states
 
-The [reference control](../../../entry-object-reference/README.md) measured lifetime
+The [reference control](../../runtime/entry-object-reference/README.md) measured lifetime
 and object selection with immutable payloads. This experiment changes the
 removed object's fields while the waiting caller owns another reference.
 It asks about read consistency, not reference acquisition or reclamation.
-The [native rollback control](../../../rollback-published-reference/README.md)
+The [native rollback control](../../runtime/rollback-published-reference/README.md)
 already measured writes through escaped references after rollback; it did not
 measure two field reads around an update in admitted compiled code.
 

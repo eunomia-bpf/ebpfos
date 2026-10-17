@@ -4,7 +4,7 @@ A timer’s live state includes its outstanding deadline, not just callback type
 
 ## What happened
 
-On 2026-10-10 [a8b6af07](https://github.com/eunomia-bpf/ebpfos/commit/a8b6af07) ran a four-vCPU native KVM hrtimer control with a 200 ms monotonic one-shot. Canceling pending work, manually moving payload fields and restarting the full relative timeout shifted expiry 51.21–52.17 ms in eight cases. Saving/rearming the absolute future expiry preserved it in eight cases. The forty-case report includes separate overdue/skip controls; all eventual callbacks and payload/default checks passed. Evidence: [the report](../../experiments/proto/timer-deadline-migration/README.md), `results/px1-timer-deadline-20261010a/console.log.gz`. Both native bodies stayed mapped; no concurrent producer or active old callback existed.
+On 2026-10-10 [a8b6af07](https://github.com/eunomia-bpf/ebpfos/commit/a8b6af07) ran a four-vCPU native KVM hrtimer control with a 200 ms monotonic one-shot. Canceling pending work, manually moving payload fields and restarting the full relative timeout shifted expiry 51.21–52.17 ms in eight cases. Saving/rearming the absolute future expiry preserved it in eight cases. The forty-case report includes separate overdue/skip controls; all eventual callbacks and payload/default checks passed. Evidence: [the report](../../experiments/proto/archive/runtime/timer-deadline-migration/README.md), `results/px1-timer-deadline-20261010a/console.log.gz`. Both native bodies stayed mapped; no concurrent producer or active old callback existed.
 
 ## Root cause
 

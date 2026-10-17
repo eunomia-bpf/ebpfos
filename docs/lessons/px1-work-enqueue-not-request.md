@@ -4,7 +4,7 @@ The return value of queue_work describes whether an invocation was scheduled, no
 
 ## What happened
 
-On 2026-10-10 [d8e8334f](https://github.com/eunomia-bpf/ebpfos/commit/d8e8334f) submitted 4,096 distinct native requests while a work item was pending and another 4,096 while disabled. Every enqueue returned false. A policy storing only requests whose enqueue succeeded lost all 8,192; four cases retaining requests in an independent FIFO delivered all 32,768 IDs/payloads exactly once after pending-item cancellation and callback rebinding. See [the report](../../experiments/proto/work-request-coalescing/README.md) and `results/px1-work-requests-20261010a/console.log.gz`.
+On 2026-10-10 [d8e8334f](https://github.com/eunomia-bpf/ebpfos/commit/d8e8334f) submitted 4,096 distinct native requests while a work item was pending and another 4,096 while disabled. Every enqueue returned false. A policy storing only requests whose enqueue succeeded lost all 8,192; four cases retaining requests in an independent FIFO delivered all 32,768 IDs/payloads exactly once after pending-item cancellation and callback rebinding. See [the report](../../experiments/proto/archive/runtime/work-request-coalescing/README.md) and `results/px1-work-requests-20261010a/console.log.gz`.
 
 All producers joined before reopening; the diagnostic explicitly supplied its request registry and retained both code bodies. Concurrent reopening, overflow/backpressure, layout migration and BPF admission were not tested. Single-run times describe this setup, not ordinary call cost or latency bounds. This lane did not repeat it.
 

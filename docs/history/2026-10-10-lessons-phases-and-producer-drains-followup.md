@@ -23,7 +23,7 @@ Four existing lessons gain trade-offs or early detection guidance:
 | Byte offsets mistaken for BTF member numbers | [Field identity](../lessons/llvm-btf-member-index-mismatch.md); [saved hub correction](data/sc-hub-binding-effects-20261009.tar.gz.md) | Historical diagnostic correction; product analysis unchanged, no admission gain |
 | LLVM inspection ranges used as mutation APIs | [Explicit mutation](../lessons/llvm-metadata-operands-are-not-mutable-range.md); [list/tree host failures](data/proto-list-tree-writer-phases-20261010.host-failures.csv) | Public per-node alias erasure preserves uses; host failure and later native execution stay separate |
 | A normal linked state mistaken for a universal field invariant | [Memory model](../lessons/typed-memory-model.md); [native phase analysis](data/proto-list-tree-writer-phases-20261010.md) | NULL/poison/integer encodings remain real Linux states; inferred phase labels and unresolved writers do not close a proof |
-| A callback barrier mistaken for producer closure | [Effect retirement](../lessons/effect-ledger-retirement.md); [native chain](../../experiments/proto/exit-rcu-descendants/analysis.md) | 36 cases/84 callbacks; first barrier leaves 16 cases incomplete and 30 later invocations; no compiled runtime or retirement |
+| A callback barrier mistaken for producer closure | [Effect retirement](../lessons/effect-ledger-retirement.md); [native chain](../../experiments/proto/archive/runtime/exit-rcu-descendants/analysis.md) | 36 cases/84 callbacks; first barrier leaves 16 cases incomplete and 30 later invocations; no compiled runtime or retirement |
 
 Each edited lesson retains all original non-heading text and has the six
 requested sections. All 88 local links in those four files exist; local
@@ -44,8 +44,8 @@ before a grace period and observes them starting afterward, then uses 2–5
 barriers for finite chains, including an extra barrier after the last marker.
 Selected native source checks confirm the read order, successor registration
 and marker-before-return; no general synchronization proof is claimed.
-[Exit-release source assessment](../../experiments/proto/user-join-exit-release/analysis.md),
-[descendant source assessment](../../experiments/proto/exit-rcu-descendants/analysis.md).
+[Exit-release source assessment](../../experiments/proto/archive/runtime/user-join-exit-release/analysis.md),
+[descendant source assessment](../../experiments/proto/archive/runtime/exit-rcu-descendants/analysis.md).
 
 The virtual-alias control has 384 native pairs/768 saves. One page frame and
 equal bytes still produce different standard-history save effects through

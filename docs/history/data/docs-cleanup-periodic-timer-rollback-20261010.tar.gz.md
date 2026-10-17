@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-periodic-timer-rollback-20261010.
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/periodic-timer-rollback/README.md](../../../experiments/proto/periodic-timer-rollback/README.md):
+From [experiments/proto/archive/runtime/periodic-timer-rollback/README.md](../../../experiments/proto/archive/runtime/periodic-timer-rollback/README.md):
 
 > Raw console/build/identity logs, commands and analysis.
 > Image read in place; temporary executable/initramfs removed; no whole-image batch.

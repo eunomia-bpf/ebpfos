@@ -6,11 +6,11 @@ Registration count and active invocation count are different lifetime facts. A p
 
 On 2026-10-10 [eaf442fc](https://github.com/eunomia-bpf/ebpfos/commit/eaf442fc) recorded the periodic overlap and staged-release control below. This lane did not rerun it.
 
-The [native KVM prototype](../../experiments/proto/posix-timer-periodic-callbacks/README.md)
-and [analysis](../../experiments/proto/posix-timer-periodic-callbacks/analysis.md)
+The [native KVM prototype](../../experiments/proto/archive/runtime/posix-timer-periodic-callbacks/README.md)
+and [analysis](../../experiments/proto/archive/runtime/posix-timer-periodic-callbacks/analysis.md)
 cite [retained raw output](../../results/px1-posix-timer-periodic-callbacks-20261010a/)
-and adjacent extracts for [24 cases](../../experiments/proto/posix-timer-periodic-callbacks/measurements.csv)
-and [60 callbacks](../../experiments/proto/posix-timer-periodic-callbacks/callbacks.csv).
+and adjacent extracts for [24 cases](../../experiments/proto/archive/runtime/posix-timer-periodic-callbacks/measurements.csv)
+and [60 callbacks](../../experiments/proto/archive/runtime/posix-timer-periodic-callbacks/callbacks.csv).
 Four-vCPU Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63 and static glibc 2.39
 ran this C++17 diagnostic; there is no eBPF execution claim.
 

@@ -10,7 +10,7 @@ The [complete retirement test patch](https://github.com/eunomia-bpf/ebpfos/commi
 
 The [kernel retirement patch](https://github.com/eunomia-bpf/ebpfos-linux/commit/158f71e2b25abdc795b6ea66cef698392249984a) separately closes call admission, waits for acquired calls to drain, validates the complete reader/writer state, copies the reply, and detaches the old binding and map lease. It releases those detached references outside the locks. Its `wait_event` has no timeout; inference from that source: the guest's later bounded ID polling supplies no bound on the earlier call drain. The [contemporary retirement report](https://github.com/eunomia-bpf/ebpfos/blob/be0703037/docs/tmp/provider-split-20260818/split-lineage-retirement-result.md) explicitly excludes a nonreturning acquired call and independently retained userspace descriptors. [Retained authority versus execution](effect-ledger-retirement.md) and physical object destruction are separate observations.
 
-The [active replacement closure prototype](../../experiments/proto/active-helper-close/analysis.md)
+The [active replacement closure prototype](../../experiments/proto/archive/runtime/active-helper-close/analysis.md)
 on 2026-10-11 observes the other side of this lifetime distinction. In all
 16 stock `freplace` cases closed while a replacement helper was paused,
 link destruction and closure of its last user-space program object return
@@ -25,7 +25,7 @@ No code-page freeing event is observed. ID absence is therefore not a witness
 that old code has stopped executing, just as ID presence alone need not
 establish a leaked holder.
 
-The [stock JIT retirement observation](../../experiments/proto/jit-helper-retirement/analysis.md)
+The [stock JIT retirement observation](../../experiments/proto/archive/runtime/jit-helper-retirement/analysis.md)
 adds the missing allocation-release boundary. In 32 compiled cases, a stock
 return probe matching the actual helper's JIT address observes exactly one
 `bpf_prog_pack_free` entry and return, both after the carrier's caller-return

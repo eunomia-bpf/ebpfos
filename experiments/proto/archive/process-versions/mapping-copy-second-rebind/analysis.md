@@ -184,7 +184,7 @@ The guest identifies Linux `7.1.8-00269-gb809cfaaf37b-dirty #63 SMP
 PREEMPT_DYNAMIC`, built October 3 with GCC `13.3.0` (Ubuntu
 `13.3.0-6ubuntu2~24.04.1`) and GNU ld `2.42`. Host GCC/G++ are the same
 version; QEMU is `8.2.2` (Debian `1:8.2.2+ds-0ubuntu1.18`). The unchanged
-[small prototype runner](../../../rcu-function-switch/run.py) used KVM, host CPU,
+[small prototype runner](../../runtime/rcu-function-switch/run.py) used KVM, host CPU,
 four CPUs and 512 MiB; the static C++17 client used O2, pthread and
 Wall/Wextra/Werror. Every row reports ERMS/FSRM absent. Existing image/object
 files were read in place; no canonical IR, BTF or image was copied, and no

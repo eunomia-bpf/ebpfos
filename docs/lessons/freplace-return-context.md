@@ -2,13 +2,13 @@
 
 ## What happened
 
-The [active helper prototype](../../experiments/proto/active-helper-rebind/README.md)
+The [active helper prototype](../../experiments/proto/archive/runtime/active-helper-rebind/README.md)
 on Linux 7.1.8 #63 admitted a global BPF helper returning a nonzero 64-bit
 scalar but refused its `freplace` extension with `-22`. The extension processed
 six instructions; at EXIT its R0 range was 8589934592–12884901887, while the
 verifier required `[0, 0]`. Raw:
 `results/proto-active-helper-rebind-20261011-01/compiled/extension-verifier.log.gz`;
-[admission extract](../../experiments/proto/active-helper-rebind/admission.csv).
+[admission extract](../../experiments/proto/archive/runtime/active-helper-rebind/admission.csv).
 The extension never executed in that attempt.
 
 ## Root cause

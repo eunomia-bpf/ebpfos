@@ -1,6 +1,6 @@
 # px1-work-prefix-cancel-20261010a: cancellation preserves completed pipe effects
 
-Raw `results/px1-work-prefix-cancel-20261010a/` is analyzed in the [producer report](../../../experiments/proto/work-prefix-cancel/analysis.md). The [native history](px1-work-prefix-cancel-20261010a.native-history.csv) preserves this attempt's observations. The host attempt was interrupted before retained guest evidence. A native module binary survives, but there is no client binary, console or exit record. The cause is unknown; no compiler rejection or KVM success is inferred.
+Raw `results/px1-work-prefix-cancel-20261010a/` is analyzed in the [producer report](../../../experiments/proto/archive/runtime/work-prefix-cancel/analysis.md). The [native history](px1-work-prefix-cancel-20261010a.native-history.csv) preserves this attempt's observations. The host attempt was interrupted before retained guest evidence. A native module binary survives, but there is no client binary, console or exit record. The cause is unknown; no compiler rejection or KVM success is inferred.
 
 The extractor was read and replayed to a temporary CSV, with its full result compared to the producer's published measurements. Its exact console-insertion repairs apply only to the parsing copy; original serial bytes stay unchanged. The failed first extraction, interrupted first attempt and completed guest remain separate outcomes. The existing [serial-record lesson](../../lessons/interleaved-serial-records.md) owns this recurring report trap.
 

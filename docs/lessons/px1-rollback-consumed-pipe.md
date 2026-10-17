@@ -6,9 +6,9 @@ Restoring a producer's local state after failure does not erase bytes already de
 
 The experiment was published in [f1ea32595](https://github.com/eunomia-bpf/ebpfos/commit/f1ea325957d1d46d892cd8c44ab72a4720bff822).
 
-On 2026-10-10 the [native KVM prototype](../../experiments/proto/rollback-consumed-pipe/README.md)
-ran 72 pipe cases. Its [analysis](../../experiments/proto/rollback-consumed-pipe/analysis.md)
-and adjacent [CSV](../../experiments/proto/rollback-consumed-pipe/measurements.csv)
+On 2026-10-10 the [native KVM prototype](../../experiments/proto/archive/runtime/rollback-consumed-pipe/README.md)
+ran 72 pipe cases. Its [analysis](../../experiments/proto/archive/runtime/rollback-consumed-pipe/analysis.md)
+and adjacent [CSV](../../experiments/proto/archive/runtime/rollback-consumed-pipe/measurements.csv)
 cite retained compressed raw under
 `results/px1-rollback-consumed-pipe-20261010a/` (failed host build) and
 `results/px1-rollback-consumed-pipe-20261010b/` (passing KVM run).

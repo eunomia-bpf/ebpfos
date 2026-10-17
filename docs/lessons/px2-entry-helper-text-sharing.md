@@ -6,12 +6,12 @@ while callers within one loaded program used one copy.
 
 ## What happened
 
-The 2026-10-10 [8d096c0b](https://github.com/eunomia-bpf/ebpfos/commit/8d096c0b) [prototype and analysis](../../experiments/proto/entry-helper-text-sharing/README.md),
-[program results](../../experiments/proto/entry-helper-text-sharing/results.csv),
-[totals](../../experiments/proto/entry-helper-text-sharing/totals.csv),
-[72 checks](../../experiments/proto/entry-helper-text-sharing/checks.csv),
-[eight aggregate checks](../../experiments/proto/entry-helper-text-sharing/aggregates.csv)
-and [34 loaded functions](../../experiments/proto/entry-helper-text-sharing/functions.csv)
+The 2026-10-10 [8d096c0b](https://github.com/eunomia-bpf/ebpfos/commit/8d096c0b) [prototype and analysis](../../experiments/proto/archive/runtime/entry-helper-text-sharing/README.md),
+[program results](../../experiments/proto/archive/runtime/entry-helper-text-sharing/results.csv),
+[totals](../../experiments/proto/archive/runtime/entry-helper-text-sharing/totals.csv),
+[72 checks](../../experiments/proto/archive/runtime/entry-helper-text-sharing/checks.csv),
+[eight aggregate checks](../../experiments/proto/archive/runtime/entry-helper-text-sharing/aggregates.csv)
+and [34 loaded functions](../../experiments/proto/archive/runtime/entry-helper-text-sharing/functions.csv)
 record one-vCPU/4-GiB KVM on unchanged stock Linux 7.1.8 #10, with
 Clang/LLVM 18.1.3 O2 native x86/BPF v3. Raw:
 `results/proto-entry-helper-text-sharing-20261010/`.
@@ -80,7 +80,7 @@ Keep programs alive together, read actual function addresses/lengths, compare
 helper bytes directly, and report per-entry text with all reachable callees.
 Do not infer executable sharing from one ELF symbol or a shared map.
 
-Separate successful return codes from stale saved errno: the [load report](../../experiments/proto/entry-helper-text-sharing/README.md) records `rc=0` with saved errno 22, which is not rejection. Sum processed work across eight loads only as work, never as one stock budget or concurrent state allocation. Keep input/final-value checks separate from source store order and intermediate observers. Zero ELF BPF stack sizes do not eliminate the observed machine frames.
+Separate successful return codes from stale saved errno: the [load report](../../experiments/proto/archive/runtime/entry-helper-text-sharing/README.md) records `rc=0` with saved errno 22, which is not rejection. Sum processed work across eight loads only as work, never as one stock budget or concurrent state allocation. Keep input/final-value checks separate from source store order and intermediate observers. Zero ELF BPF stack sizes do not eliminate the observed machine frames.
 
 ## Related lessons
 

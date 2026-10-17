@@ -97,7 +97,7 @@ table('code',code)
 
 
 
-previous=list(csv.DictReader((HERE / '../../../sched-record-word-cost/prior-check-costs.csv').open()))
+previous=list(csv.DictReader((HERE / '../../performance/sched-record-word-cost/prior-check-costs.csv').open()))
 table('prior-check-costs',previous)
 root_names={int(r['id']):r['function'] for r in rows}
 by_code={(r['arm'],r['function']):r['elf_bpf_slots'] for r in code if root_names[r['load_id']]==r['function']}

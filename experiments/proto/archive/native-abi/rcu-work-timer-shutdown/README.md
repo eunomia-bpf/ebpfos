@@ -33,7 +33,7 @@ Raw `results/px1-rcu-work-timer-shutdown-20261010a/` retains six gzip files,
 Run only this prototype from the repository root:
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
   --probe experiments/proto/archive/native-abi/rcu-work-timer-shutdown \
   --out results/px1-rcu-work-timer-shutdown-<unique-run>
 ```

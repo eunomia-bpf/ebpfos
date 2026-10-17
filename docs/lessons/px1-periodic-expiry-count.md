@@ -4,7 +4,7 @@ Periodic timer readiness is not a count of elapsed periods. A replacement can re
 
 ## What happened
 
-On 2026-10-10 [eab7c143](https://github.com/eunomia-bpf/ebpfos/commit/eab7c143) compared recreated timerfds with a separate unread native Linux reference in four-vCPU KVM. After retaining one expiry and pausing 350 ms over three 100 ms deadlines, phase-preserving reads returned three. Adding all three matched reference total four in eight cases; treating readiness as one reported two and lost two expiries in eight controls. Restarting from now separately reported two versus reference five and shifted phase. All 32 expected cases passed; reads were bracketed within the same original period. Evidence: [the report](../../experiments/proto/periodic-timer-count/README.md), `results/px1-periodic-timer-count-20261010a/console.log.gz`.
+On 2026-10-10 [eab7c143](https://github.com/eunomia-bpf/ebpfos/commit/eab7c143) compared recreated timerfds with a separate unread native Linux reference in four-vCPU KVM. After retaining one expiry and pausing 350 ms over three 100 ms deadlines, phase-preserving reads returned three. Adding all three matched reference total four in eight cases; treating readiness as one reported two and lost two expiries in eight controls. Restarting from now separately reported two versus reference five and shifted phase. All 32 expected cases passed; reads were bracketed within the same original period. Evidence: [the report](../../experiments/proto/archive/runtime/periodic-timer-count/README.md), `results/px1-periodic-timer-count-20261010a/console.log.gz`.
 
 ## Root cause
 

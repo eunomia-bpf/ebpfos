@@ -7,7 +7,7 @@ result ownership are separate parts of that operation's behavior.
 ## What happened
 
 On 2026-10-10, [af87cb3f](https://github.com/eunomia-bpf/ebpfos/commit/af87cb3ff66d2b3e357c64a40a751d1ba344453d)
-published the [native request prototype](../../experiments/proto/completion-result-owner/README.md), which
+published the [native request prototype](../../experiments/proto/archive/runtime/completion-result-owner/README.md), which
 gates a producer that captured the original request before publication. The
 request carries a native completion, result, sequence and status. After copying
 semantic state, one method leaves producer stores on the original but reloads
@@ -22,7 +22,7 @@ All three selected fields were stale in every such case. Unchanged objects
 and whole-request reloads returned all 32 expected field sets. Persistent
 `complete_all` state and ordinary token consumption behaved correctly in all
 cases, including stale-data cases; both queues were empty after every join.
-[Analysis and adjacent CSV](../../experiments/proto/completion-result-owner/analysis.md)
+[Analysis and adjacent CSV](../../experiments/proto/archive/runtime/completion-result-owner/analysis.md)
 retain 50 records, 15,582 bytes. Locked copy/publication measured 80–500 ns;
 this is not an ordinary-call benchmark or general switching bound.
 

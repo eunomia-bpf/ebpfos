@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-reuse-20261011-01`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-reuse/README.md](../../../experiments/proto/migration-access-reuse/README.md):
+From [experiments/proto/archive/runtime/migration-access-reuse/README.md](../../../experiments/proto/archive/runtime/migration-access-reuse/README.md):
 
 > Analysis, cases, stages,
 > reports, summary, admission,
@@ -50,8 +50,8 @@ Extraction limitations (current raw availability is recorded in the inventory):
 - proto-migration-access-reuse-20261011-01/publication-bases.json.gz: scalar bases.docs/implementation.md too large for a key-data record
 - proto-migration-access-reuse-20261011-01/publication-bases.json.gz: scalar oldrow too large for a key-data record
 - proto-migration-access-reuse-20261011-01/publication-bases.json.gz: scalar newrow too large for a key-data record
-- proto-migration-access-reuse-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-reuse/reports.csv too large for a key-data record
-- proto-migration-access-reuse-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-reuse/stages.csv too large for a key-data record
+- proto-migration-access-reuse-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-reuse/reports.csv too large for a key-data record
+- proto-migration-access-reuse-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-reuse/stages.csv too large for a key-data record
 - proto-migration-access-reuse-20261011-01/publication-expected.json.gz: scalar docs/lessons/migration-claim-versus-ready.md too large for a key-data record
 - proto-migration-access-reuse-20261011-01/publication-expected.json.gz: scalar docs/implementation.md too large for a key-data record
 

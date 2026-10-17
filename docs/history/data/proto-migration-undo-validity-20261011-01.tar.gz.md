@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-undo-validity-20261011-01.tar.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-undo-validity/README.md](../../../experiments/proto/migration-undo-validity/README.md):
+From [experiments/proto/archive/runtime/migration-undo-validity/README.md](../../../experiments/proto/archive/runtime/migration-undo-validity/README.md):
 
 > **What it teaches.** Ownership of an unfinished migration does not establish
 > which undo values exist. A returning failure can precede the save itself.
@@ -17,8 +17,8 @@ From [experiments/proto/migration-undo-validity/README.md](../../../experiments/
 > Raw: `results/proto-migration-undo-validity-20261011-01/`, compressed and retained.
 >
 > ```sh
-> python3 experiments/proto/migration-undo-validity/run.py --out results/NEW-RUN
-> python3 experiments/proto/migration-undo-validity/extract.py --run results/NEW-RUN
+> python3 experiments/proto/archive/runtime/migration-undo-validity/run.py --out results/NEW-RUN
+> python3 experiments/proto/archive/runtime/migration-undo-validity/extract.py --run results/NEW-RUN
 > ```
 
 Recorded command/input/tool observations:
@@ -31,8 +31,8 @@ Observed results (source statements, including failed attempts):
 
 - `proto-migration-undo-validity-20261011-01/README.md.gz`: reads deferred, and all 96 deliberately failed prefixes returned 5.
 - `proto-migration-undo-validity-20261011-01/compiled/cases.csv.gz`: numeric.failed_saved_counter.count=112
-- `proto-migration-undo-validity-20261011-01/publication-commit.log.gz`: {"argv": ["git", "commit", "--only", "-m", "proto: measure undo validity after reserved migration errors", "--", "docs/implementation.md", "docs/lessons.md", "docs/lessons/migration-undo-value-validity.md", "experiments/proto/migration-undo-validity/README.md", "experiments/proto/migration-undo-validity/abi.h", "experiments/proto/migration-undo-validity/admission.csv", "experiments/proto/migration-undo-validity/analysis.md", "experiments/proto/migration-undo-validity/attempts.csv", "experiments/proto/migration-undo-validity/cases.csv", "experiments/proto/migration-undo-validity/component.c", "experiments/proto/migration-undo-validit
-- `proto-migration-undo-validity-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/migration-undo-validity/summary.csv
+- `proto-migration-undo-validity-20261011-01/publication-commit.log.gz`: {"argv": ["git", "commit", "--only", "-m", "proto: measure undo validity after reserved migration errors", "--", "docs/implementation.md", "docs/lessons.md", "docs/lessons/migration-undo-value-validity.md", "experiments/proto/archive/runtime/migration-undo-validity/README.md", "experiments/proto/archive/runtime/migration-undo-validity/abi.h", "experiments/proto/archive/runtime/migration-undo-validity/admission.csv", "experiments/proto/archive/runtime/migration-undo-validity/analysis.md", "experiments/proto/archive/runtime/migration-undo-validity/attempts.csv", "experiments/proto/archive/runtime/migration-undo-validity/cases.csv", "experiments/proto/archive/runtime/migration-undo-validity/component.c", "experiments/proto/migration-undo-validit
+- `proto-migration-undo-validity-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-undo-validity/summary.csv
 - `proto-migration-undo-validity-20261011-01/README.md.gz`: # Undo after a reserved migration returns an error
 - `proto-migration-undo-validity-20261011-01/analysis.md.gz`: returning error, 96 aborts, 80 applied undos and 16 skipped undos. Both report
 - `proto-migration-undo-validity-20261011-01/analysis.md.gz`: function lengths agree with kernel queries. Stock verification processed

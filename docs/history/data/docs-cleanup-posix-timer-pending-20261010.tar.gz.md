@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-posix-timer-pending-20261010.tar.
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/posix-timer-pending/analysis.md](../../../experiments/proto/posix-timer-pending/analysis.md):
+From [experiments/proto/archive/runtime/posix-timer-pending/analysis.md](../../../experiments/proto/archive/runtime/posix-timer-pending/analysis.md):
 
 > Raw build/console/commands;
 > measurements.csv: 36 cases, 3,224 bytes, integer nanoseconds.

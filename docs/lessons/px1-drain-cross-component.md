@@ -7,7 +7,7 @@ dependencies and the set that must quiesce are separate switching obligations.
 ## What happened
 
 On 2026-10-10, [dc248ac2](https://github.com/eunomia-bpf/ebpfos/commit/dc248ac294188c9bf25e73211d79886b02224e23)
-published the [native KVM prototype](../../experiments/proto/drain-cross-component/README.md). It
+published the [native KVM prototype](../../experiments/proto/archive/runtime/drain-cross-component/README.md). It
 admitted one parent into each of two components, closed both gates and let each
 parent make a local descendant call followed by a cross-call to the other.
 Permissions limited to the originating component stalled both drains in all
@@ -53,8 +53,8 @@ controls, with paired draining only for this known two-component relation.
 old code/data must not retire while a live old call can still reach them.
 Generation tags and resident native code do not prove reclamation.
 
-[Analysis and raw path](../../experiments/proto/drain-cross-component/analysis.md)
-and the adjacent [98-record CSV](../../experiments/proto/drain-cross-component/measurements.csv)
+[Analysis and raw path](../../experiments/proto/archive/runtime/drain-cross-component/analysis.md)
+and the adjacent [98-record CSV](../../experiments/proto/archive/runtime/drain-cross-component/measurements.csv)
 retain the 96 component records from 48 cases. Raw remains under
 `results/px1-drain-cross-component-20261010a/`. The guest retains a watchdog
 remote-CPU read timeout with no diagnosed cause; instrumented intervals include

@@ -70,8 +70,8 @@ requests, clears both callback containers and the entry, and destroys the queue.
 and initramfs files were removed.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
-  --probe experiments/proto/work-reopen-race \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
+  --probe experiments/proto/archive/runtime/work-reopen-race \
   --out results/px1-work-reopen-new
 ```
 

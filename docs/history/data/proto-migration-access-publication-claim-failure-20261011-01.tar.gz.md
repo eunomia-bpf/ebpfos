@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-publication-claim-failu
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-publication-claim-failure/README.md](../../../experiments/proto/migration-access-publication-claim-failure/README.md):
+From [experiments/proto/archive/runtime/migration-access-publication-claim-failure/README.md](../../../experiments/proto/archive/runtime/migration-access-publication-claim-failure/README.md):
 
 > Analysis, cases, stages,
 > reports, summary, attempts,
@@ -23,7 +23,7 @@ Observed results (source statements, including failed attempts):
 
 - `proto-migration-access-publication-claim-failure-20261011-01/first-extraction.log.gz`: 96 trials / 1344 snapshots / 192 reports / 1152 actual entries match; all 48 second publications per guest fail -7 after a successful publication claim; all 16 old-state cleanup claims fail and retain phantom work, while all 16 owned-state cleanups and 16 failure-before-completion controls release access and preserve updates; 48 stock loads admit.
 - `proto-migration-access-publication-claim-failure-20261011-01/commit.log.gz`: [main b36aeeefe] proto: measure failed publication cleanup after ownership claim
-- `proto-migration-access-publication-claim-failure-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/migration-access-publication-claim-failure/summary.csv
+- `proto-migration-access-publication-claim-failure-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-publication-claim-failure/summary.csv
 - `proto-migration-access-publication-claim-failure-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.min=0.0
 - `proto-migration-access-publication-claim-failure-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.max=5.0
 - `proto-migration-access-publication-claim-failure-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.sum=80.0

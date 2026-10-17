@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-key-reuse-20261011-01`. Run da
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-key-reuse/README.md](../../../experiments/proto/migration-key-reuse/README.md):
+From [experiments/proto/archive/runtime/migration-key-reuse/README.md](../../../experiments/proto/archive/runtime/migration-key-reuse/README.md):
 
 > Analysis, summary, cases,
 > stages, maps, layouts,
@@ -51,9 +51,9 @@ Extraction limitations (current raw availability is recorded in the inventory):
 
 - proto-migration-key-reuse-20261011-01/publication-base.json.gz: scalar docs/implementation.md too large for a key-data record
 - proto-migration-key-reuse-20261011-01/publication-base.json.gz: scalar docs/lessons.md too large for a key-data record
-- proto-migration-key-reuse-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-key-reuse/cases.csv too large for a key-data record
-- proto-migration-key-reuse-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-key-reuse/layouts.csv too large for a key-data record
-- proto-migration-key-reuse-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-key-reuse/stages.csv too large for a key-data record
+- proto-migration-key-reuse-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-key-reuse/cases.csv too large for a key-data record
+- proto-migration-key-reuse-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-key-reuse/layouts.csv too large for a key-data record
+- proto-migration-key-reuse-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-key-reuse/stages.csv too large for a key-data record
 - proto-migration-key-reuse-20261011-01/publication-expected.json.gz: scalar docs/lessons.md too large for a key-data record
 - proto-migration-key-reuse-20261011-01/publication-expected.json.gz: scalar docs/implementation.md too large for a key-data record
 - proto-migration-key-reuse-20261011-01/compiled/base-1-7-program.csv.gz: no unambiguous named header; cells retained by position, column meanings need review

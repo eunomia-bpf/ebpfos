@@ -9,7 +9,7 @@ first KVM execution and first extraction passed. Both raw paths are retained.
 
 ## Native setup and identities
 
-The unchanged [small runner](../../../rcu-function-switch/run.py) uses Kbuild `-j2`
+The unchanged [small runner](../../runtime/rcu-function-switch/run.py) uses Kbuild `-j2`
 to build [probe.c](probe.c) against `.build/kvm-test-kernel-x86_64` and GCC to
 compile [client.cpp](client.cpp) as a static C++17 executable. The successful
 run boots the existing `arch/x86/boot/bzImage` directly with QEMU

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-capacity-20261011-01`. 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-capacity/README.md](../../../experiments/proto/migration-access-capacity/README.md):
+From [experiments/proto/archive/runtime/migration-access-capacity/README.md](../../../experiments/proto/archive/runtime/migration-access-capacity/README.md):
 
 > Analysis, cases, events,
 > summary, admission, attempts,
@@ -21,7 +21,7 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `proto-migration-access-capacity-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/migration-access-capacity/summary.csv
+- `proto-migration-access-capacity-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-capacity/summary.csv
 - `proto-migration-access-capacity-20261011-01/native-serial.log.gz`: PROTO_RESULTS_BEGIN
 - `proto-migration-access-capacity-20261011-01/native-serial.log.gz`: PROTO_RESULTS_END
 - `proto-migration-access-capacity-20261011-01/native/kernel.log.gz`: [    1.845235] x86/mm: Checked W+X mappings: passed, no W+X pages found.
@@ -50,7 +50,7 @@ Extraction limitations (current raw availability is recorded in the inventory):
 - proto-migration-access-capacity-20261011-01/publication-bases.json.gz: scalar bases.docs/implementation.md too large for a key-data record
 - proto-migration-access-capacity-20261011-01/publication-bases.json.gz: scalar oldrow too large for a key-data record
 - proto-migration-access-capacity-20261011-01/publication-bases.json.gz: scalar newrow too large for a key-data record
-- proto-migration-access-capacity-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-capacity/events.csv too large for a key-data record
+- proto-migration-access-capacity-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-capacity/events.csv too large for a key-data record
 - proto-migration-access-capacity-20261011-01/publication-expected.json.gz: scalar docs/lessons/migration-claim-versus-ready.md too large for a key-data record
 - proto-migration-access-capacity-20261011-01/publication-expected.json.gz: scalar docs/implementation.md too large for a key-data record
 - proto-migration-access-capacity-20261011-01/compiled/base-0-0-program.csv.gz: no unambiguous named header; cells retained by position, column meanings need review

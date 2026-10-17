@@ -35,7 +35,7 @@ Raw `results/px1-pipe-poll-merge-wait-20261010a/` retains six gzip files
 Run only this small prototype from the repository root:
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
   --probe experiments/proto/archive/process-versions/pipe-poll-merge-wait \
   --out results/px1-pipe-poll-merge-wait-<unique-run>
 ```

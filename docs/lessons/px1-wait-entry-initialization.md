@@ -4,7 +4,7 @@ A helper that initializes a callback may leave the containing list node uninitia
 
 ## What happened
 
-On 2026-10-10 [b28d53b1](https://github.com/eunomia-bpf/ebpfos/commit/b28d53b1) retained the failed first KVM setup: `init_waitqueue_func_entry` followed by `prepare_to_wait` on a zero-initialized global entry left NULL links; later `list_del_init` faulted and the run ended `PX1_EXIT=137`, with no switch result. Explicit `INIT_LIST_HEAD` before preparation corrected construction; all 17 corrected cases passed. See [the report](../../experiments/proto/wait-entry-rebind/README.md), failed `results/px1-wait-rebind-20261010a/console.log.gz` and passing `results/px1-wait-rebind-20261010b/console.log.gz`.
+On 2026-10-10 [b28d53b1](https://github.com/eunomia-bpf/ebpfos/commit/b28d53b1) retained the failed first KVM setup: `init_waitqueue_func_entry` followed by `prepare_to_wait` on a zero-initialized global entry left NULL links; later `list_del_init` faulted and the run ended `PX1_EXIT=137`, with no switch result. Explicit `INIT_LIST_HEAD` before preparation corrected construction; all 17 corrected cases passed. See [the report](../../experiments/proto/archive/runtime/wait-entry-rebind/README.md), failed `results/px1-wait-rebind-20261010a/console.log.gz` and passing `results/px1-wait-rebind-20261010b/console.log.gz`.
 
 ## Root cause
 
@@ -16,7 +16,7 @@ Using `init_wait_func`, which initializes the list too, or explicitly initializi
 
 ## Decision and rule location
 
-[AGENTS.md](../../AGENTS.md) owns faithful failed-run reporting. Construction is corrected in the [probe](../../experiments/proto/wait-entry-rebind/probe.c); this is a diagnostic setup fact, not a new product policy.
+[AGENTS.md](../../AGENTS.md) owns faithful failed-run reporting. Construction is corrected in the [probe](../../experiments/proto/archive/runtime/wait-entry-rebind/probe.c); this is a diagnostic setup fact, not a new product policy.
 
 ## Notice it early
 

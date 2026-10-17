@@ -1,6 +1,6 @@
 # Actual timer requeue: cancel and flush preserve different histories
 
-Raw: `results/px1-timer-queued-work-drain-20261010a/`. The [producer analysis](../../../experiments/proto/timer-queued-work-drain/analysis.md) records one native four-vCPU, 512 MiB KVM guest using QEMU 8.2.2 and existing Linux #63, GCC/G++ 13.3 and ld 2.42. [Commands](px1-timer-queued-work-drain-20261010a.commands.csv) retain native Kbuild, the C++ client and guest invocation. No eBPF load, compiler rule, replacement or code retirement runs.
+Raw: `results/px1-timer-queued-work-drain-20261010a/`. The [producer analysis](../../../experiments/proto/archive/runtime/timer-queued-work-drain/analysis.md) records one native four-vCPU, 512 MiB KVM guest using QEMU 8.2.2 and existing Linux #63, GCC/G++ 13.3 and ld 2.42. [Commands](px1-timer-queued-work-drain-20261010a.commands.csv) retain native Kbuild, the C++ client and guest invocation. No eBPF load, compiler rule, replacement or code retirement runs.
 
 One RCU root queues ordinary work, then the root is drained. The actual worker sleeps on a private gate. Unlike the [preceding shutdown control](px1-rcu-work-timer-shutdown-20261010a.md), this timer really expires while the first invocation sleeps and queues the same work again. Running-plus-pending state is observed before synchronous timer shutdown closes that known producer. A separate kernel thread calls cancellation or flushing and remains blocked until the gate opens.
 

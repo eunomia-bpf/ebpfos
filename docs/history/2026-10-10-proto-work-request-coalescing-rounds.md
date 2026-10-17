@@ -67,8 +67,8 @@ destroyed and request storage freed.
 and initramfs files were removed.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
-  --probe experiments/proto/work-request-coalescing \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
+  --probe experiments/proto/archive/runtime/work-request-coalescing \
   --out results/px1-work-requests-new
 ```
 

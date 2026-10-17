@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-cancel-check-window-20261011-0
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-cancel-check-window/README.md](../../../experiments/proto/migration-cancel-check-window/README.md):
+From [experiments/proto/archive/runtime/migration-cancel-check-window/README.md](../../../experiments/proto/archive/runtime/migration-cancel-check-window/README.md):
 
 > Analysis, summary, cases,
 > states, actor reports, admission,
@@ -21,8 +21,8 @@ Observed results (source statements, including failed attempts):
 
 - `proto-migration-cancel-check-window-20261011-01/component-btf.log.gz`: 'prefix_failures' type_id=12 bits_offset=576
 - `proto-migration-cancel-check-window-20261011-01/analysis.md.gz`: release reaches the mismatch and skips that store: counter=104 and read=118.
-- `proto-migration-cancel-check-window-20261011-01/publication-commit.log.gz`: {"argv": ["git", "commit", "--only", "-m", "proto: measure cancellation between generation check and field store", "--", "docs/implementation.md", "docs/lessons/migration-undo-value-validity.md", "experiments/proto/migration-cancel-check-window/README.md", "experiments/proto/migration-cancel-check-window/abi.h", "experiments/proto/migration-cancel-check-window/admission.csv", "experiments/proto/migration-cancel-check-window/analysis.md", "experiments/proto/migration-cancel-check-window/attempts.csv", "experiments/proto/migration-cancel-check-window/cases.csv", "experiments/proto/migration-cancel-check-window/component.c", "experimen
-- `proto-migration-cancel-check-window-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/migration-cancel-check-window/summary.csv
+- `proto-migration-cancel-check-window-20261011-01/publication-commit.log.gz`: {"argv": ["git", "commit", "--only", "-m", "proto: measure cancellation between generation check and field store", "--", "docs/implementation.md", "docs/lessons/migration-undo-value-validity.md", "experiments/proto/archive/runtime/migration-cancel-check-window/README.md", "experiments/proto/archive/runtime/migration-cancel-check-window/abi.h", "experiments/proto/archive/runtime/migration-cancel-check-window/admission.csv", "experiments/proto/archive/runtime/migration-cancel-check-window/analysis.md", "experiments/proto/archive/runtime/migration-cancel-check-window/attempts.csv", "experiments/proto/archive/runtime/migration-cancel-check-window/cases.csv", "experiments/proto/archive/runtime/migration-cancel-check-window/component.c", "experimen
+- `proto-migration-cancel-check-window-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-cancel-check-window/summary.csv
 - `proto-migration-cancel-check-window-20261011-01/README.md.gz`: after the matching branch has passed. While it holds, CPU 1 aborts, advances
 - `proto-migration-cancel-check-window-20261011-01/analysis.md.gz`: returns 115; write +3 returns 104. With the comparison already passed,
 - `proto-migration-cancel-check-window-20261011-01/analysis.md.gz`: unchanged cohort. Per guest, [summary](summary.csv) counts 16 matching checks

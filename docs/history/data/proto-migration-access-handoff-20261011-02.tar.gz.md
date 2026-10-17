@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-handoff-20261011-02.tar
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-handoff/analysis.md](../../../experiments/proto/migration-access-handoff/analysis.md):
+From [experiments/proto/archive/runtime/migration-access-handoff/analysis.md](../../../experiments/proto/archive/runtime/migration-access-handoff/analysis.md):
 
 > Final raw is `results/proto-migration-access-handoff-20261011-02/`.
 > The C body is compiled by Ubuntu Clang 18.1.3 at O2, with BPF `-mcpu=v3`;
@@ -30,7 +30,7 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `proto-migration-access-handoff-20261011-02/extraction-observation.txt.gz`: First extractor invocation returned exit status 0; 128 final trials / 1536 stage rows match; first native count-check error retained.
-- `proto-migration-access-handoff-20261011-02/commit.log.gz`: create mode 100644 experiments/proto/migration-access-handoff/summary.csv
+- `proto-migration-access-handoff-20261011-02/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-handoff/summary.csv
 - `proto-migration-access-handoff-20261011-02/compiled/base-1-14-verifier.log.gz`: processed 348 insns (limit 1000000) max_states_per_insn 2 total_states 23 peak_states 23 mark_read 0
 - `proto-migration-access-handoff-20261011-02/native/kernel.log.gz`: [    1.511413] x86/mm: Checked W+X mappings: passed, no W+X pages found.
 - `proto-migration-access-handoff-20261011-02/native/kernel.log.gz`: [    1.533785] busybox (67) used greatest stack depth: 13848 bytes left

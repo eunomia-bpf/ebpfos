@@ -37,7 +37,7 @@ stock-verifier admission. No whole-image batch ran.
 Reproduce from the repository root:
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
   --probe experiments/proto/archive/process-versions/packet-mode-existing-buffer \
   --out results/px1-packet-mode-existing-buffer-new-run
 python3 experiments/proto/archive/process-versions/packet-mode-existing-buffer/extract.py \

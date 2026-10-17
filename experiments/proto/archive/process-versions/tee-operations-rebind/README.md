@@ -36,7 +36,7 @@ build, KVM execution and extraction passed. No whole-image batch ran.
 Reproduce from the repository root:
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
   --probe experiments/proto/archive/process-versions/tee-operations-rebind \
   --out results/px1-tee-operations-rebind-new-run
 python3 experiments/proto/archive/process-versions/tee-operations-rebind/extract.py \

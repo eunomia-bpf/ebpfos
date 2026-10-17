@@ -1,6 +1,6 @@
 # One migration claimant did not ensure one copy
 
-[Migration copy replay](../../experiments/proto/migration-copy-replay/README.md)
+[Migration copy replay](../../experiments/proto/archive/runtime/migration-copy-replay/README.md)
 selected exactly one claimant, copied its counter/marker record, published
 ready and completed a new-layout write. Re-entering the copy with the saved
 claim-won observation swapped the fields a second time while leaving ready
@@ -24,7 +24,7 @@ access before the first copy instead.
 
 ## Re-entry while the migration remained busy
 
-[Migration prefix re-entry](../../experiments/proto/migration-prefix-reentry/README.md)
+[Migration prefix re-entry](../../experiments/proto/archive/runtime/migration-prefix-reentry/README.md)
 split the field swap into two returning steps. The prefix saved the original
 counter in a journal, overwrote its source word and recorded phase 1. All
 16 restarted-prefix trials per native/stock-JIT guest passed a current
@@ -47,7 +47,7 @@ rollback and general recovery remain unmeasured.
 
 ## Re-entry before progress was published
 
-[Migration progress window](../../experiments/proto/migration-progress-window/README.md)
+[Migration progress window](../../experiments/proto/archive/runtime/migration-progress-window/README.md)
 held the original CPU-2 prefix after it saved the counter and overwrote its
 source word, but before it published phase 1. All 16 CPU-1 reentries per
 native/stock-JIT guest saw phase 0 and repeated that work while the original

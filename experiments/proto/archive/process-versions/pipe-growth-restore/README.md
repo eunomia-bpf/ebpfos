@@ -36,7 +36,7 @@ and failures are retained. The third attempt passes. TSC instability notices
 remain in both guest consoles; no measured row needs reconstruction.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
   --probe experiments/proto/archive/process-versions/pipe-growth-restore \
   --out results/px1-pipe-growth-restore-new-run
 python3 experiments/proto/archive/process-versions/pipe-growth-restore/extract.py \

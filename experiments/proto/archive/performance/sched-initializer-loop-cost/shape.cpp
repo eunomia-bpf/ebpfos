@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #define main earlier_link_main
-#include "../../../sched-typed-set-binding/link.cpp"
+#include "../../native-abi/sched-typed-set-binding/link.cpp"
 #undef main
 #include <llvm/Analysis/ScalarEvolution.h>
 #include <llvm/Analysis/LoopInfo.h>

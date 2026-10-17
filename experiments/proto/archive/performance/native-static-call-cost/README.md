@@ -34,7 +34,7 @@ implementation or admission result.
 compiler versions, commands, summary and `analysis.json` (every sample).
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
   --probe experiments/proto/archive/performance/native-static-call-cost --out results/px1-static-call-new
 python3 experiments/proto/archive/performance/native-static-call-cost/analyze.py results/px1-static-call-new
 ```

@@ -132,6 +132,6 @@ costs=[dict(check='checked typed formal',min_added_ns='',max_added_ns='',timed_c
 for r in csv.DictReader((HERE / '../sched-memory-use-null-checks/prior-check-costs.csv').open()):
  if r['check']=='iteration budget':continue
  costs.append(dict(check=r['check'],min_added_ns=r['paired_median_min_ns'],max_added_ns=r['paired_median_max_ns'],timed_calls='',extra_root_elf_bpf_slots='',source=r['source'],scope=r['scope']+'; prior window averages, not additive whole-body prices'))
-for r in csv.DictReader((HERE / '../../../sched-budget-cold-remainder/costs.csv').open()):
+for r in csv.DictReader((HERE / '../../performance/sched-budget-cold-remainder/costs.csv').open()):
  costs.append(dict(check='stock iteration budget n='+r['iterations'],min_added_ns=r['checked_minus_proof_copy_min_ns'],max_added_ns=r['checked_minus_proof_copy_max_ns'],timed_calls='',extra_root_elf_bpf_slots='',source='sched-budget-cold-remainder/costs.csv',scope='same-image register fixture; 256-call averages; identical-code variation retained; not scheduler-body timing'))
 table('cost-scope',costs)

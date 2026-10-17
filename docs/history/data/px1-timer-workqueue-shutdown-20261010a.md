@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-timer-workqueue-shutdown-20261010a`. Run d
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/timer-workqueue-shutdown/README.md](../../../experiments/proto/timer-workqueue-shutdown/README.md):
+From [experiments/proto/archive/runtime/timer-workqueue-shutdown/README.md](../../../experiments/proto/archive/runtime/timer-workqueue-shutdown/README.md):
 
 > Analysis, 24-row key data,
 > lesson.

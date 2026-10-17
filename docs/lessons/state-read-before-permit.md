@@ -1,7 +1,7 @@
 # New code can receive state read before its entry permit
 
 Reopening an entry gate does not refresh state that a caller already read.
-The [state sampling prototype](../../experiments/proto/entry-state-order/README.md)
+The [state sampling prototype](../../experiments/proto/archive/runtime/entry-state-order/README.md)
 measures this separately from the earlier gate comparison result.
 
 In `results/proto-entry-state-order-20261011-01/`, CPU 0 paused before acquiring
@@ -13,7 +13,7 @@ that read it after acquisition used the new value. Thirty-two unchanged
 controls and all 64 fresh calls used current state. Separate native Linux
 and stock-JIT KVM runs matched all 128 completed calls / 256 helper calls per
 guest; 129 stock loads passed, with zero execution/local/count/timeout errors.
-[Analysis and CSVs](../../experiments/proto/entry-state-order/analysis.md).
+[Analysis and CSVs](../../experiments/proto/archive/runtime/entry-state-order/analysis.md).
 
 The active count excludes the early read and its live sample. A successful
 permit after reopening supplies permission for the current interval; it
@@ -37,7 +37,7 @@ prototype scope belongs to [AGENTS.md](../../AGENTS.md). Related:
 
 ## Owning-reference control, October 11
 
-The [object-reference control](../../experiments/proto/entry-object-reference/analysis.md)
+The [object-reference control](../../experiments/proto/archive/runtime/entry-object-reference/analysis.md)
 reads through an owning pointer after permit acquisition. In final
 `results/proto-entry-object-reference-20261011-08/`, all 16 references obtained
 before the permit retain the old object across slot-owner removal: count two

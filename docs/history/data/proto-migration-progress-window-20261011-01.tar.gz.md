@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-progress-window-20261011-01.ta
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-progress-window/README.md](../../../experiments/proto/migration-progress-window/README.md):
+From [experiments/proto/archive/runtime/migration-progress-window/README.md](../../../experiments/proto/archive/runtime/migration-progress-window/README.md):
 
 > Analysis, summary, cases,
 > states, maps, layouts,

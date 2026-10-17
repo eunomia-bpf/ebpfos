@@ -10,7 +10,7 @@ all 336 emitted integers, plus derived intervals and wait observations.
 
 ## Setup and identities
 
-The unchanged [native runner](../../../rcu-function-switch/run.py) builds the module
+The unchanged [native runner](../../runtime/rcu-function-switch/run.py) builds the module
 with native Kbuild and the static C++17 client with GCC/G++ 13.3.0
 (`Ubuntu 13.3.0-6ubuntu2~24.04.1`). QEMU 8.2.2
 (`Debian 1:8.2.2+ds-0ubuntu1.18`) uses `-enable-kvm -cpu host -smp 4 -m 512`,

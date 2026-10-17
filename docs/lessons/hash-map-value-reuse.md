@@ -10,7 +10,7 @@ work payload. Independent native record snapshots can hide that mutation too.
 
 ## Measured evidence
 
-[Two replacements during an old claim](../../experiments/proto/migration-access-map-storage-reuse/README.md)
+[Two replacements during an old claim](../../experiments/proto/archive/runtime/migration-access-map-storage-reuse/README.md)
 holds an admitted entry on CPU 2 after its successful claim and before its
 field reads. CPU 1 publishes and completes a successor at the same HASH key,
 then publishes another. Both contributions remain correctly counted. In each
@@ -63,7 +63,7 @@ verifier extension, budget increase or product implementation.
 
 ## Separate binding and payload slots (2026-10-11)
 
-[Separate payload storage](../../experiments/proto/migration-access-payload-slots/README.md)
+[Separate payload storage](../../experiments/proto/archive/runtime/migration-access-payload-slots/README.md)
 replaces only a scalar HASH binding while entries retain ARRAY payload pointers.
 CPU 2 claims slot 0 and holds before its reads; CPU 1 publishes and completes
 slot 1, then publishes to slot 0, completed slot 1, or distinct slot 2. All
@@ -91,7 +91,7 @@ open; the existing architecture and rules are unchanged.
 
 ## Payload write before failed binding publication (2026-10-11)
 
-[Binding failure after preparation](../../experiments/proto/migration-access-binding-failure/README.md)
+[Binding failure after preparation](../../experiments/proto/archive/runtime/migration-access-binding-failure/README.md)
 keeps accepted slot 1 pending while another submission writes a payload and
 then really fails insertion of key 1 into a full capacity-one binding HASH.
 All 48 failures per guest return -E2BIG (-7); key 0 still selects slot 1.
@@ -117,7 +117,7 @@ and later reuse open. The earlier allocation and lifetime limits still apply.
 
 ## Restoring saved claim state after consumption (2026-10-11)
 
-[Payload rollback across consumption](../../experiments/proto/migration-access-payload-rollback/README.md)
+[Payload rollback across consumption](../../experiments/proto/archive/runtime/migration-access-payload-rollback/README.md)
 holds a failed producer before restoration/cleanup while the accepted entry
 claims and completes the overwritten payload. All 48 failures per guest are
 actual -E2BIG binding insertions. In all sixteen late-restoration trials per
@@ -145,7 +145,7 @@ General concurrent rollback, reclamation and source synchronization remain open.
 
 ## Ownership before payload preparation (2026-10-11)
 
-[Preparation claim](../../experiments/proto/migration-access-preparation-claim/README.md)
+[Preparation claim](../../experiments/proto/archive/runtime/migration-access-preparation-claim/README.md)
 claims a bound record active 1→2 before writing prepared fields. In all sixteen
 early-claim trials per guest, a held-stage consumer observes two and refuses;
 after the real binding insertion fails, restoration and own-count cleanup let
@@ -174,7 +174,7 @@ protocols remain open. Existing architecture and safety rules are unchanged.
 
 ## Payload ownership after count refusal (2026-10-11)
 
-[Claim reservation failure](../../experiments/proto/migration-access-claim-reservation-failure/README.md)
+[Claim reservation failure](../../experiments/proto/archive/runtime/migration-access-claim-reservation-failure/README.md)
 holds a producer after payload active 1→2 ownership and before pending-count
 comparison. A competitor reserves and publishes a distinct accepted continuation,
 raising pending one to two. The held producer really loses its comparison,
@@ -201,7 +201,7 @@ restoration failure and arbitrary producer/cancellation protocols remain open.
 
 ## Successful publication from an owned payload (2026-10-11)
 
-[Publication handoff](../../experiments/proto/migration-access-publication-handoff/README.md)
+[Publication handoff](../../experiments/proto/archive/runtime/migration-access-publication-handoff/README.md)
 claims the original payload active 1→2, reserves pending one to two and really
 publishes a new continuation through a distinct slot/binding. It holds before
 original-claim release. Both policies release that claim 2→1 successfully.
@@ -228,7 +228,7 @@ producer/cancellation schedules and generated ownership protocols remain open.
 
 ## Claim release after a real restoration failure (2026-10-11)
 
-[Restoration failure](../../experiments/proto/migration-access-restoration-failure/README.md)
+[Restoration failure](../../experiments/proto/archive/runtime/migration-access-restoration-failure/README.md)
 claims the original payload active 1→2, prepares fields in its bound slot and
 really fails binding insertion (-E2BIG). Rollback using BPF_NOEXIST on the
 existing ARRAY slot then really fails -EEXIST; no saved fields are restored.
@@ -256,7 +256,7 @@ classes, retained recovery state and concurrent ownership protocols remain open.
 
 ## Later recovery from retained payload fields (2026-10-11)
 
-[Restoration recovery](../../experiments/proto/migration-access-restoration-recovery/README.md)
+[Restoration recovery](../../experiments/proto/archive/runtime/migration-access-restoration-recovery/README.md)
 retains original offset/increment and validity in three shared words before
 failed preparation. Publication and initial restoration really fail -E2BIG and
 -EEXIST. The producer removes only its failed count contribution, keeps active
@@ -284,7 +284,7 @@ interrupted journal publication and another recovery failure remain open.
 
 ## Returning failed recovery ownership for retry (2026-10-11)
 
-[Recovery retry](../../experiments/proto/migration-access-recovery-retry/README.md)
+[Recovery retry](../../experiments/proto/archive/runtime/migration-access-recovery-retry/README.md)
 starts with accepted work claimed and original fields retained after real
 publication/initial-restoration failures. Recovery claims active 2→3 and its
 store really fails -EEXIST. Both policies preserve journal validity and pending
@@ -314,7 +314,7 @@ recovery, owner death or call-frame/code retirement.
 ## Series summary and closure (coordinator, 2026-10-11)
 
 The payload-ownership/recovery series is stopped. The current
-[recovery retry](../../experiments/proto/migration-access-recovery-retry/README.md)
+[recovery retry](../../experiments/proto/archive/runtime/migration-access-recovery-retry/README.md)
 is already published as `bda67f52b`; no further replacement-protocol variants
 will run before the core compiler/verifier blockers are covered.
 [Series evidence](hash-map-value-reuse-series.csv) links the ten related

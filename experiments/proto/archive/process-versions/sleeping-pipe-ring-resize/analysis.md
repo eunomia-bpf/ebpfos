@@ -40,7 +40,7 @@ All twelve compressed raw files are retained, totaling 42,758 bytes.
 Uncompressed command/summary duplicates are removed only after this analysis
 and CSV are pushed and equality with the compressed versions is checked.
 
-The unchanged [small runner](../../../rcu-function-switch/run.py) uses configured
+The unchanged [small runner](../../runtime/rcu-function-switch/run.py) uses configured
 Kbuild for the native module and a static C++17 client, then directly boots
 the existing `.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage` with
 QEMU `-enable-kvm -cpu host -smp 4 -m 512`. The temporary small initramfs

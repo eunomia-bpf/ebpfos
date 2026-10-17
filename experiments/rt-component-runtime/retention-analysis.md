@@ -14,7 +14,7 @@ command. The primary and actual manager-replacement pairs pass.
 
 This follows [generated copy ownership](copy-command-analysis.md) and extends
 the cleanup boundary demonstrated by the
-[journal-reuse prototype](../proto/migration-journal-reuse/README.md). The component
+[journal-reuse prototype](../proto/archive/runtime/migration-journal-reuse/README.md). The component
 still has two entries per separately loaded object and four explicitly owned
 CPU cells. BTF-generated migration changes each cell from 32 to 40 bytes, with
 an eight-byte reserved prefix and all eight original integer fields retained.

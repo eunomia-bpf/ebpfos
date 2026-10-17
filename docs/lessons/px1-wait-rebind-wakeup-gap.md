@@ -4,7 +4,7 @@ A sleeping task does not reevaluate readiness just because its wait entry is re-
 
 ## What happened
 
-On 2026-10-10 [b28d53b1](https://github.com/eunomia-bpf/ebpfos/commit/b28d53b1) detached the entry of a confirmed sleeping native task, published persistent readiness, woke the empty queue, and re-added the entry with new code. The task remained asleep for the 20.23 ms observation window; an explicit repair wake released it. Eight detach/recheck and eight linked-entry rebinding cases woke once through the new callback, with no old callbacks and an empty queue after `finish_wait`. See [the four-vCPU KVM report](../../experiments/proto/wait-entry-rebind/README.md), `results/px1-wait-rebind-20261010b/console.log.gz`. Both native bodies stayed mapped; no sleeping frame was restarted and no eBPF admission was tested. Positive join latencies include scheduling and establish no bound.
+On 2026-10-10 [b28d53b1](https://github.com/eunomia-bpf/ebpfos/commit/b28d53b1) detached the entry of a confirmed sleeping native task, published persistent readiness, woke the empty queue, and re-added the entry with new code. The task remained asleep for the 20.23 ms observation window; an explicit repair wake released it. Eight detach/recheck and eight linked-entry rebinding cases woke once through the new callback, with no old callbacks and an empty queue after `finish_wait`. See [the four-vCPU KVM report](../../experiments/proto/archive/runtime/wait-entry-rebind/README.md), `results/px1-wait-rebind-20261010b/console.log.gz`. Both native bodies stayed mapped; no sleeping frame was restarted and no eBPF admission was tested. Positive join latencies include scheduling and establish no bound.
 
 ## Root cause
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-posix-timer-periodic-callbacks-20261010a`.
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/posix-timer-periodic-callbacks/README.md](../../../experiments/proto/posix-timer-periodic-callbacks/README.md):
+From [experiments/proto/archive/runtime/posix-timer-periodic-callbacks/README.md](../../../experiments/proto/archive/runtime/posix-timer-periodic-callbacks/README.md):
 
 > Analysis cites
 > the compressed raw run.

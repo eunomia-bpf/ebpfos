@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-publication-collision-2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-publication-collision/README.md](../../../experiments/proto/migration-access-publication-collision/README.md):
+From [experiments/proto/archive/runtime/migration-access-publication-collision/README.md](../../../experiments/proto/archive/runtime/migration-access-publication-collision/README.md):
 
 > Analysis, cases, stages,
 > reports, summary, attempts,
@@ -22,7 +22,7 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `proto-migration-access-publication-collision-20261011-01/prepublication-status.log.gz`: M tools/componentizer/whole_kernel/test_scalar_result_driver.py
-- `proto-migration-access-publication-collision-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/migration-access-publication-collision/summary.csv
+- `proto-migration-access-publication-collision-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-publication-collision/summary.csv
 - `proto-migration-access-publication-collision-20261011-01/deferred-px2-row.json.gz`: reason=foreign edits in shared TODO; live file preserved
 - `proto-migration-access-publication-collision-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.min=0.0
 - `proto-migration-access-publication-collision-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.max=0.0

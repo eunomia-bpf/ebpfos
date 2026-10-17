@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-timer-rebind-20261010d`. Run date 2026-10-
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/timer-callback-rebind/README.md](../../../experiments/proto/timer-callback-rebind/README.md):
+From [experiments/proto/archive/runtime/timer-callback-rebind/README.md](../../../experiments/proto/archive/runtime/timer-callback-rebind/README.md):
 
 > **Raw.** `results/px1-timer-rebind-20261010d/`: `console.log.gz`,
 > `build.log.gz`, `compiler-qemu.txt.gz`, `commands.json`, `summary.txt` and

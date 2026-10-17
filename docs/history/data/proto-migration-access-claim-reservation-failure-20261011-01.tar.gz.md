@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-claim-reservation-failu
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-claim-reservation-failure/README.md](../../../experiments/proto/migration-access-claim-reservation-failure/README.md):
+From [experiments/proto/archive/runtime/migration-access-claim-reservation-failure/README.md](../../../experiments/proto/archive/runtime/migration-access-claim-reservation-failure/README.md):
 
 > Analysis, summary, cases,
 > stages, reports, attempts,
@@ -21,7 +21,7 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `proto-migration-access-claim-reservation-failure-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/migration-access-claim-reservation-failure/summary.csv
+- `proto-migration-access-claim-reservation-failure-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-claim-reservation-failure/summary.csv
 - `proto-migration-access-claim-reservation-failure-20261011-01/verification.json.gz`: initial_extraction_failure_retained=true
 - `proto-migration-access-claim-reservation-failure-20261011-01/verification.json.gz`: actual_count_reservations_refused=64
 - `proto-migration-access-claim-reservation-failure-20261011-01/verification.json.gz`: refused_producer_count_subtractions=0

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-exported-object-write-20261011-01.tar.gz
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/exported-object-write/README.md](../../../experiments/proto/exported-object-write/README.md):
+From [experiments/proto/archive/runtime/exported-object-write/README.md](../../../experiments/proto/archive/runtime/exported-object-write/README.md):
 
 > Analysis, summary, cases,
 > stages, bindings, admission
@@ -22,7 +22,7 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `proto-exported-object-write-20261011-01/native-disassembly.log.gz`: 820: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `proto-exported-object-write-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/exported-object-write/summary.csv
+- `proto-exported-object-write-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/exported-object-write/summary.csv
 - `proto-exported-object-write-20261011-01/compiled/a-2-14-verifier.log.gz`: processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 - `proto-exported-object-write-20261011-01/native/kernel.log.gz`: [    1.544568] x86/mm: Checked W+X mappings: passed, no W+X pages found.
 - `proto-exported-object-write-20261011-01/native/kernel.log.gz`: [    1.562119] busybox (69) used greatest stack depth: 13848 bytes left

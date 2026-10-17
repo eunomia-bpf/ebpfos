@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-delayed-work-disable-20261010a`. Run date 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/delayed-work-disable/README.md](../../../experiments/proto/delayed-work-disable/README.md):
+From [experiments/proto/archive/runtime/delayed-work-disable/README.md](../../../experiments/proto/archive/runtime/delayed-work-disable/README.md):
 
 > Analysis, 36-row CSV,
 > lesson.

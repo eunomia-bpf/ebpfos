@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-posix-timer-rearm-stop-20261010a`. Run dat
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/posix-timer-rearm-stop/README.md](../../../experiments/proto/posix-timer-rearm-stop/README.md):
+From [experiments/proto/archive/runtime/posix-timer-rearm-stop/README.md](../../../experiments/proto/archive/runtime/posix-timer-rearm-stop/README.md):
 
 > Analysis cites
 > the compressed raw run.

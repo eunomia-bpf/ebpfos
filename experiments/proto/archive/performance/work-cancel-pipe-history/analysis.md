@@ -2,7 +2,7 @@
 
 On 2026-10-10 the first build and four-vCPU KVM run completed 128 cases using
 the existing test kernel and the unchanged
-[small native runner](../../../rcu-function-switch/run.py). Raw output is retained
+[small native runner](../../runtime/rcu-function-switch/run.py). Raw output is retained
 under `results/px1-work-cancel-pipe-history-20261010a/`. The adjacent
 [measurements.csv](measurements.csv), 31,916 bytes, contains 128 case records,
 the client and module verdicts, independently extracted totals and one
@@ -129,7 +129,7 @@ The [native workqueue implementation](../../../../../kernel/kernel/workqueue.c)
 separates grabbing/removing pending work from joining an execution. Its
 documented Boolean describes pending work, not all past invocations or pipe
 history. This extends [pending/running cancellation](../../process-versions/mapping-running-work/README.md)
-and [completion-triggered duplicate output](../../../completion-retry-pipe-effect/README.md)
+and [completion-triggered duplicate output](../../runtime/completion-retry-pipe-effect/README.md)
 by exercising actual cancellation after an OS effect and after a prior fully
 joined invocation. The fixture's intentionally chosen retry rule is not Linux
 automatic retry. Retained progress is sufficient only for these full-write,

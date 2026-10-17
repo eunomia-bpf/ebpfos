@@ -14,6 +14,6 @@ Earlier observation extracts: [px1-rollback-counter-copyback-20261010a.001.csv](
 
 Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
 
-Published related evidence: [analysis.md](../../../experiments/proto/rollback-counter-copyback/analysis.md).
+Published related evidence: [analysis.md](../../../experiments/proto/archive/runtime/rollback-counter-copyback/analysis.md).
 
-Published related evidence: [measurements.csv](../../../experiments/proto/rollback-counter-copyback/measurements.csv).
+Published related evidence: [measurements.csv](../../../experiments/proto/archive/runtime/rollback-counter-copyback/measurements.csv).

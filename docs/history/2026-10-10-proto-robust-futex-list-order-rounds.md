@@ -68,7 +68,7 @@ No whole-image batch, BTF migration, PI lock, compiled component, concurrent
 owner mutation or memory reclamation.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py --native \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py --native \
   --probe experiments/proto/archive/process-versions/robust-futex-list-order \
   --out results/px1-robust-futex-list-order-REPEAT
 ```

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-claim-ready-20261011-01`. Run 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-claim-ready/README.md](../../../experiments/proto/migration-claim-ready/README.md):
+From [experiments/proto/archive/runtime/migration-claim-ready/README.md](../../../experiments/proto/archive/runtime/migration-claim-ready/README.md):
 
 > Analysis, summary, cases,
 > states, maps, layouts,
@@ -24,9 +24,9 @@ Observed results (source statements, including failed attempts):
 
 - `proto-migration-claim-ready-20261011-01/analysis.md.gz`: complete successfully; no rejected load or failed attempt precedes them.
 - `proto-migration-claim-ready-20261011-01/analysis.md.gz`: memory ordering, exclusion, cancellation, recovery after a failed copy,
-- `proto-migration-claim-ready-20261011-01/publication-commit.log.gz`: {"argv": ["git", "commit", "--only", "-m", "proto: distinguish migration claims from completed layouts", "--", "experiments/proto/migration-claim-ready/README.md", "experiments/proto/migration-claim-ready/abi.h", "experiments/proto/migration-claim-ready/admission.csv", "experiments/proto/migration-claim-ready/analysis.md", "experiments/proto/migration-claim-ready/attempts.csv", "experiments/proto/migration-claim-ready/cases.csv", "experiments/proto/migration-claim-ready/component.c", "experiments/proto/migration-claim-ready/control.cpp", "experiments/proto/migration-claim-ready/extract.py", "experiments/proto/migration-claim-ready/l
-- `proto-migration-claim-ready-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/migration-claim-ready/summary.csv
-- `proto-migration-claim-ready-20261011-01/publication-staged-check.log.gz`: {"argv": ["git", "diff", "--cached", "--check", "--", "experiments/proto/migration-claim-ready/README.md", "experiments/proto/migration-claim-ready/abi.h", "experiments/proto/migration-claim-ready/admission.csv", "experiments/proto/migration-claim-ready/analysis.md", "experiments/proto/migration-claim-ready/attempts.csv", "experiments/proto/migration-claim-ready/cases.csv", "experiments/proto/migration-claim-ready/component.c", "experiments/proto/migration-claim-ready/control.cpp", "experiments/proto/migration-claim-ready/extract.py", "experiments/proto/migration-claim-ready/layouts.csv", "experiments/proto/migration-claim-ready/map
+- `proto-migration-claim-ready-20261011-01/publication-commit.log.gz`: {"argv": ["git", "commit", "--only", "-m", "proto: distinguish migration claims from completed layouts", "--", "experiments/proto/archive/runtime/migration-claim-ready/README.md", "experiments/proto/archive/runtime/migration-claim-ready/abi.h", "experiments/proto/archive/runtime/migration-claim-ready/admission.csv", "experiments/proto/archive/runtime/migration-claim-ready/analysis.md", "experiments/proto/archive/runtime/migration-claim-ready/attempts.csv", "experiments/proto/archive/runtime/migration-claim-ready/cases.csv", "experiments/proto/archive/runtime/migration-claim-ready/component.c", "experiments/proto/archive/runtime/migration-claim-ready/control.cpp", "experiments/proto/archive/runtime/migration-claim-ready/extract.py", "experiments/proto/archive/runtime/migration-claim-ready/l
+- `proto-migration-claim-ready-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-claim-ready/summary.csv
+- `proto-migration-claim-ready-20261011-01/publication-staged-check.log.gz`: {"argv": ["git", "diff", "--cached", "--check", "--", "experiments/proto/archive/runtime/migration-claim-ready/README.md", "experiments/proto/archive/runtime/migration-claim-ready/abi.h", "experiments/proto/archive/runtime/migration-claim-ready/admission.csv", "experiments/proto/archive/runtime/migration-claim-ready/analysis.md", "experiments/proto/archive/runtime/migration-claim-ready/attempts.csv", "experiments/proto/archive/runtime/migration-claim-ready/cases.csv", "experiments/proto/archive/runtime/migration-claim-ready/component.c", "experiments/proto/archive/runtime/migration-claim-ready/control.cpp", "experiments/proto/archive/runtime/migration-claim-ready/extract.py", "experiments/proto/archive/runtime/migration-claim-ready/layouts.csv", "experiments/proto/archive/runtime/migration-claim-ready/map
 - `proto-migration-claim-ready-20261011-01/native/kernel.log.gz`: [    1.663587] busybox (69) used greatest stack depth: 13848 bytes left
 - `proto-migration-claim-ready-20261011-01/native/kernel.log.gz`: [    1.667868] busybox (70) used greatest stack depth: 13808 bytes left
 - `proto-migration-claim-ready-20261011-01/native/kernel.log.gz`: [    1.747569] control (74) used greatest stack depth: 13688 bytes left
@@ -51,8 +51,8 @@ Extraction limitations (current raw availability is recorded in the inventory):
 
 - proto-migration-claim-ready-20261011-01/publication-bases.json.gz: scalar index_base too large for a key-data record
 - proto-migration-claim-ready-20261011-01/publication-bases.json.gz: scalar todo_base too large for a key-data record
-- proto-migration-claim-ready-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-claim-ready/cases.csv too large for a key-data record
-- proto-migration-claim-ready-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-claim-ready/stages.csv too large for a key-data record
+- proto-migration-claim-ready-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-claim-ready/cases.csv too large for a key-data record
+- proto-migration-claim-ready-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-claim-ready/stages.csv too large for a key-data record
 - proto-migration-claim-ready-20261011-01/publication-expected.json.gz: scalar docs/implementation.md too large for a key-data record
 - proto-migration-claim-ready-20261011-01/publication-expected.json.gz: scalar docs/lessons.md too large for a key-data record
 - proto-migration-claim-ready-20261011-01/compiled/base-1-7-program.csv.gz: no unambiguous named header; cells retained by position, column meanings need review

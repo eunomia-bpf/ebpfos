@@ -134,7 +134,7 @@ the real image identity. Avoid treating initcall order as a proven dependency.
 
 ## Existing-image hook filter, October 11
 
-The [reference prototype](../../experiments/proto/entry-object-reference/analysis.md)
+The [reference prototype](../../experiments/proto/archive/runtime/entry-object-reference/analysis.md)
 rejected `bpf_obj_new_impl` in raw and typed tracepoint attempts `-02`/`-03`.
 The old #63 image's project component filter ignored the function ID and
 rejected unrelated generic services in the shared tracing hook. The source

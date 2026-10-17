@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-wait-entry-rebind-20261010.tar.gz
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/wait-entry-rebind/README.md](../../../experiments/proto/wait-entry-rebind/README.md):
+From [experiments/proto/archive/runtime/wait-entry-rebind/README.md](../../../experiments/proto/archive/runtime/wait-entry-rebind/README.md):
 
 > Passing console/build/identity logs, commands and analysis;
 > failed setup logs and failure record.
@@ -20,7 +20,7 @@ Observed results (source statements, including failed attempts):
 - `original-report.md`: The first setup run failed before measurements: `init_waitqueue_func_entry`
 - `original-report.md`: setup. Its compressed crash log is retained as a failed run, not a switch result.
 - `original-report.md`: **Result.** The corrected run completed all 17 cases and unloaded without
-- `references.txt`: docs/lessons/px1-wait-entry-initialization.md:19:[AGENTS.md](../../AGENTS.md) owns faithful failed-run reporting. Construction is corrected in the [probe](../../experiments/proto/wait-entry-rebind/probe.c); this is a diagnostic setup fact, not a new product policy.
+- `references.txt`: docs/lessons/px1-wait-entry-initialization.md:19:[AGENTS.md](../../AGENTS.md) owns faithful failed-run reporting. Construction is corrected in the [probe](../../experiments/proto/archive/runtime/wait-entry-rebind/probe.c); this is a diagnostic setup fact, not a new product policy.
 - `docs-cleanup-wait-entry-rebind-20261010.tar.gz:artifact-counts`: regular_files=4
 - `docs-cleanup-wait-entry-rebind-20261010.tar.gz:artifact-counts`: member_bytes=8849
 

@@ -7,7 +7,7 @@ Commands retain their original repository working-directory context.
 # KVM analysis: pending POSIX timer notifications
 
 Run: [results/px1-posix-timer-pending-20261010a/](../../results/px1-posix-timer-pending-20261010a).
-Key data: adjacent [measurements.csv](../../experiments/proto/posix-timer-pending/measurements.csv), 36 case rows plus
+Key data: adjacent [measurements.csv](../../experiments/proto/archive/runtime/posix-timer-pending/measurements.csv), 36 case rows plus
 header, 3,224 bytes. Counts and timings below come from that extract; nanosecond
 columns are integer durations measured with `CLOCK_MONOTONIC`.
 
@@ -64,7 +64,7 @@ references are a source explanation, not measured allocation lifetimes;
 the image is not claimed identical to every file in the current checkout.
 
 Three exact printk insertions split record 4 (mouse input notice) and record
-33 (ACPI S5 and reboot notices). [extract.py](../../experiments/proto/posix-timer-pending/extract.py) removes only those
+33 (ACPI S5 and reboot notices). [extract.py](../../experiments/proto/archive/runtime/posix-timer-pending/extract.py) removes only those
 exact strings in its parsing view, then checks all 36 complete records and
 the success terminal record. Raw console and runner summary remain unchanged;
 `analysis.json` records the full removed strings. No records were dropped.

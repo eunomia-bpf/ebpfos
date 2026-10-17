@@ -68,8 +68,8 @@ The existing image was read in place; temporary module and initramfs files
 were removed. No whole-image batch ran.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
-  --probe experiments/proto/exclusive-wait-flags \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
+  --probe experiments/proto/archive/runtime/exclusive-wait-flags \
   --out results/px1-exclusive-wait-flags-new
 ```
 

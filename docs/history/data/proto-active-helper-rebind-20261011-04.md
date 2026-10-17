@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-active-helper-rebind-20261011-04`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/active-helper-rebind/analysis.md](../../../experiments/proto/active-helper-rebind/analysis.md):
+From [experiments/proto/archive/runtime/active-helper-rebind/analysis.md](../../../experiments/proto/archive/runtime/active-helper-rebind/analysis.md):
 
 > The final run is `results/proto-active-helper-rebind-20261011-04/`. Native
 > Linux and compiled BPF ran in separate KVM boots, with four CPUs and 1 GiB

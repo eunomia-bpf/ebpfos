@@ -71,8 +71,8 @@ The existing image was read in place; temporary module/initramfs files were
 removed. No whole-image batch ran.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
-  --probe experiments/proto/timer-deadline-migration \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
+  --probe experiments/proto/archive/runtime/timer-deadline-migration \
   --out results/px1-timer-deadline-new
 ```
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-publication-success-202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-publication-success/README.md](../../../experiments/proto/migration-access-publication-success/README.md):
+From [experiments/proto/archive/runtime/migration-access-publication-success/README.md](../../../experiments/proto/archive/runtime/migration-access-publication-success/README.md):
 
 > Analysis, cases, stages,
 > reports, summary, attempts,
@@ -22,7 +22,7 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `proto-migration-access-publication-success-20261011-01/first-extraction.log.gz`: 96 trials / 1248 snapshots / 192 reports / 1152 actual entries match; all 16 publication-after-cancellation cases per guest publish real records but lose their updates, all 16 failed claims skip publication and preserve admitted updates, and all 16 publication-first claims reject cancellation and preserve both stored updates; 48 stock loads admit.
-- `proto-migration-access-publication-success-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/migration-access-publication-success/summary.csv
+- `proto-migration-access-publication-success-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-publication-success/summary.csv
 - `proto-migration-access-publication-success-20261011-01/native-serial.log.gz`: PROTO_RESULTS_BEGIN
 - `proto-migration-access-publication-success-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.min=0.0
 - `proto-migration-access-publication-success-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.max=0.0
@@ -50,10 +50,10 @@ Extraction limitations (current raw availability is recorded in the inventory):
 - proto-migration-access-publication-success-20261011-01/publication-bases.json.gz: scalar bases.docs/implementation.md too large for a key-data record
 - proto-migration-access-publication-success-20261011-01/publication-bases.json.gz: scalar oldrow too large for a key-data record
 - proto-migration-access-publication-success-20261011-01/publication-bases.json.gz: scalar newrow too large for a key-data record
-- proto-migration-access-publication-success-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-publication-success/cases.csv too large for a key-data record
-- proto-migration-access-publication-success-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-publication-success/maps.csv too large for a key-data record
-- proto-migration-access-publication-success-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-publication-success/reports.csv too large for a key-data record
-- proto-migration-access-publication-success-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-publication-success/stages.csv too large for a key-data record
+- proto-migration-access-publication-success-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-publication-success/cases.csv too large for a key-data record
+- proto-migration-access-publication-success-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-publication-success/maps.csv too large for a key-data record
+- proto-migration-access-publication-success-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-publication-success/reports.csv too large for a key-data record
+- proto-migration-access-publication-success-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-publication-success/stages.csv too large for a key-data record
 
 108 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
 

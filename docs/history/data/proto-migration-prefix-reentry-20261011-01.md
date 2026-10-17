@@ -8,8 +8,8 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `proto-migration-prefix-reentry-20261011-01/component-build.log.gz`: /workspaces/repository/experiments/proto/migration-prefix-reentry/component.c:3:10: fatal error: 'bpf/bpf_helpers.h' file not found
-- `proto-migration-prefix-reentry-20261011-01/failure.log.gz`: RuntimeError: component-build: /workspaces/repository/experiments/proto/migration-prefix-reentry/component.c:3:10: fatal error: 'bpf/bpf_helpers.h' file not found
+- `proto-migration-prefix-reentry-20261011-01/component-build.log.gz`: /workspaces/repository/experiments/proto/archive/runtime/migration-prefix-reentry/component.c:3:10: fatal error: 'bpf/bpf_helpers.h' file not found
+- `proto-migration-prefix-reentry-20261011-01/failure.log.gz`: RuntimeError: component-build: /workspaces/repository/experiments/proto/archive/runtime/migration-prefix-reentry/component.c:3:10: fatal error: 'bpf/bpf_helpers.h' file not found
 - `proto-migration-prefix-reentry-20261011-01/component-build.log.gz`: 1 error generated.
 - `proto-migration-prefix-reentry-20261011-01/failure.log.gz`: raise RuntimeError(name + ': ' + result.stderr.decode(errors='replace')[-3000:])
 - `proto-migration-prefix-reentry-20261011-01/failure.log.gz`: 1 error generated.

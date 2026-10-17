@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-group-reuse-20261011-01
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-group-reuse/README.md](../../../experiments/proto/migration-access-group-reuse/README.md):
+From [experiments/proto/archive/runtime/migration-access-group-reuse/README.md](../../../experiments/proto/archive/runtime/migration-access-group-reuse/README.md):
 
 > Analysis, cases, stages,
 > reports, summary, attempts,
@@ -22,7 +22,7 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `proto-migration-access-group-reuse-20261011-01/prepublication-status.log.gz`: M tools/componentizer/whole_kernel/test_scalar_result_driver.py
-- `proto-migration-access-group-reuse-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/migration-access-group-reuse/summary.csv
+- `proto-migration-access-group-reuse-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-group-reuse/summary.csv
 - `proto-migration-access-group-reuse-20261011-01/compiled/base-1-14-verifier.log.gz`: processed 1649 insns (limit 1000000) max_states_per_insn 31 total_states 107 peak_states 165 mark_read 0
 - `proto-migration-access-group-reuse-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.min=0.0
 - `proto-migration-access-group-reuse-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.max=0.0

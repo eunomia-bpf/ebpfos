@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-cancel-check-window-20261011-0
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-cancel-check-window/README.md](../../../experiments/proto/migration-cancel-check-window/README.md):
+From [experiments/proto/archive/runtime/migration-cancel-check-window/README.md](../../../experiments/proto/archive/runtime/migration-cancel-check-window/README.md):
 
 > Analysis, summary, cases,
 > states, actor reports, admission,
@@ -21,8 +21,8 @@ Observed results (source statements, including failed attempts):
 
 - `proto-migration-cancel-check-window-20261011-01/component-btf.log.gz`: 'prefix_failures' type_id=12 bits_offset=576
 - `proto-migration-cancel-check-window-20261011-01/analysis.md.gz`: release reaches the mismatch and skips that store: counter=104 and read=118.
-- `proto-migration-cancel-check-window-20261011-01/publication-commit.log.gz`: {"argv": ["git", "commit", "--only", "-m", "proto: measure cancellation between generation check and field store", "--", "docs/implementation.md", "docs/lessons/migration-undo-value-validity.md", "experiments/proto/migration-cancel-check-window/README.md", "experiments/proto/migration-cancel-check-window/abi.h", "experiments/proto/migration-cancel-check-window/admission.csv", "experiments/proto/migration-cancel-check-window/analysis.md", "experiments/proto/migration-cancel-check-window/attempts.csv", "experiments/proto/migration-cancel-check-window/cases.csv", "experiments/proto/migration-cancel-check-window/component.c", "experimen
-- `proto-migration-cancel-check-window-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/migration-cancel-check-window/summary.csv
+- `proto-migration-cancel-check-window-20261011-01/publication-commit.log.gz`: {"argv": ["git", "commit", "--only", "-m", "proto: measure cancellation between generation check and field store", "--", "docs/implementation.md", "docs/lessons/migration-undo-value-validity.md", "experiments/proto/archive/runtime/migration-cancel-check-window/README.md", "experiments/proto/archive/runtime/migration-cancel-check-window/abi.h", "experiments/proto/archive/runtime/migration-cancel-check-window/admission.csv", "experiments/proto/archive/runtime/migration-cancel-check-window/analysis.md", "experiments/proto/archive/runtime/migration-cancel-check-window/attempts.csv", "experiments/proto/archive/runtime/migration-cancel-check-window/cases.csv", "experiments/proto/archive/runtime/migration-cancel-check-window/component.c", "experimen
+- `proto-migration-cancel-check-window-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-cancel-check-window/summary.csv
 - `proto-migration-cancel-check-window-20261011-01/README.md.gz`: after the matching branch has passed. While it holds, CPU 1 aborts, advances
 - `proto-migration-cancel-check-window-20261011-01/native/reports.csv.gz`: numeric.prefix_calls.count=128
 - `proto-migration-cancel-check-window-20261011-01/native/reports.csv.gz`: numeric.abort_calls.count=128
@@ -49,10 +49,10 @@ Extraction limitations (current raw availability is recorded in the inventory):
 - proto-migration-cancel-check-window-20261011-01/publication-initial-bases.json.gz: scalar docs/implementation.md too large for a key-data record
 - proto-migration-cancel-check-window-20261011-01/publication-bases.json.gz: scalar base.docs/implementation.md too large for a key-data record
 - proto-migration-cancel-check-window-20261011-01/publication-expected.json.gz: scalar docs/implementation.md too large for a key-data record
-- proto-migration-cancel-check-window-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-cancel-check-window/cases.csv too large for a key-data record
-- proto-migration-cancel-check-window-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-cancel-check-window/maps.csv too large for a key-data record
-- proto-migration-cancel-check-window-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-cancel-check-window/reports.csv too large for a key-data record
-- proto-migration-cancel-check-window-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-cancel-check-window/stages.csv too large for a key-data record
+- proto-migration-cancel-check-window-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-cancel-check-window/cases.csv too large for a key-data record
+- proto-migration-cancel-check-window-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-cancel-check-window/maps.csv too large for a key-data record
+- proto-migration-cancel-check-window-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-cancel-check-window/reports.csv too large for a key-data record
+- proto-migration-cancel-check-window-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-cancel-check-window/stages.csv too large for a key-data record
 - proto-migration-cancel-check-window-20261011-01/compiled/base-1-7-program.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
 
 137 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-collision-cleanup-20261
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-collision-cleanup/README.md](../../../experiments/proto/migration-access-collision-cleanup/README.md):
+From [experiments/proto/archive/runtime/migration-access-collision-cleanup/README.md](../../../experiments/proto/archive/runtime/migration-access-collision-cleanup/README.md):
 
 > Analysis, cases, stages,
 > reports, summary, attempts,
@@ -22,7 +22,7 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `proto-migration-access-collision-cleanup-20261011-01/extract.log.gz`: 96 native/JIT trials / 1440 snapshots / 192 reports / 1344 actual entries match; 16 failed insertions per guest delete another producer's accepted work and retain phantom pending one; 16 count-only refusal cleanups and 16 distinct-key controls preserve accepted updates; 48 stock loads admit.
-- `proto-migration-access-collision-cleanup-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/migration-access-collision-cleanup/summary.csv
+- `proto-migration-access-collision-cleanup-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-collision-cleanup/summary.csv
 - `proto-migration-access-collision-cleanup-20261011-01/verification.log.gz`: Executed archived sources agree; first builds/guests/extraction pass; KVM commands, image identity, boot notices (both TSC unstable, no WARNING/BUG/Oops), exact transport change, CSV sizes and local links checked.
 - `proto-migration-access-collision-cleanup-20261011-01/compiled/base-1-14-verifier.log.gz`: processed 1659 insns (limit 1000000) max_states_per_insn 31 total_states 112 peak_states 168 mark_read 0
 - `proto-migration-access-collision-cleanup-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.min=0.0

@@ -2,12 +2,12 @@
 
 ## What happened
 
-In the [active helper prototype](../../experiments/proto/active-helper-rebind/analysis.md),
+In the [active helper prototype](../../experiments/proto/archive/runtime/active-helper-rebind/analysis.md),
 `bpf_program__attach_freplace(ext, 0, nullptr)` attached once and detached
 successfully, then refused the same program's next attachment with `-EINVAL`.
 Two compiled mixed-version cases ran before controller exit 14. Raw:
 `results/proto-active-helper-rebind-20261011-02/compiled/control.log.gz` and
-`cases.csv.gz`; the [attempt/case extracts](../../experiments/proto/active-helper-rebind/analysis.md)
+`cases.csv.gz`; the [attempt/case extracts](../../experiments/proto/archive/runtime/active-helper-rebind/analysis.md)
 retain the partial run.
 
 ## Root cause

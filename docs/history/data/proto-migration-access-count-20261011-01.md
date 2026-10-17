@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-count-20261011-01`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-count/README.md](../../../experiments/proto/migration-access-count/README.md):
+From [experiments/proto/archive/runtime/migration-access-count/README.md](../../../experiments/proto/archive/runtime/migration-access-count/README.md):
 
 > Analysis, summary, cases,
 > states, actor reports, admission,
@@ -20,8 +20,8 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `proto-migration-access-count-20261011-01/publication-expected.json.gz`: experiments/proto/migration-access-count/analysis.md=# One release erased another writer's reservation  [Active-access migration](../migration-active-access/README.md) and [access retries](../migration-access-retry/README.md) measured one accessor. This next question measures two successful overlapping reservations and the release boundary between their field updates. The held writer already owns access and has selected the original field; no reservation retry is involved.  `results/proto-migration-access-count-20261011-01/` is the only execution attempt. Builds and separate native/JIT KVM guests succeed first time. [Attempts](attem
-- `proto-migration-access-count-20261011-01/publication-expected.json.gz`: experiments/proto/migration-access-count/control.cpp=// SPDX-License-Identifier: GPL-2.0-only #include <bpf/libbpf.h> #include <bpf/bpf.h> #include <bpf/btf.h> #include <sys/ioctl.h> #include <sched.h> #include <fcntl.h> #include <unistd.h> #include <cstdio> #include <cstring> #include <fstream> #include <vector> #include <string> #include <thread> #include <chrono> #include <atomic> #include <cerrno> #include "abi.h"  extern "C" __u64 native_step(shared_state *, hold_control *, observations *, unsigned, __u64, __u64); static std::ofstream layouts; static bool layout(bpf_object *o,const std::string &name) {  auto *b=bpf_object__btf(
+- `proto-migration-access-count-20261011-01/publication-expected.json.gz`: experiments/proto/archive/runtime/migration-access-count/analysis.md=# One release erased another writer's reservation  [Active-access migration](../migration-active-access/README.md) and [access retries](../migration-access-retry/README.md) measured one accessor. This next question measures two successful overlapping reservations and the release boundary between their field updates. The held writer already owns access and has selected the original field; no reservation retry is involved.  `results/proto-migration-access-count-20261011-01/` is the only execution attempt. Builds and separate native/JIT KVM guests succeed first time. [Attempts](attem
+- `proto-migration-access-count-20261011-01/publication-expected.json.gz`: experiments/proto/archive/runtime/migration-access-count/control.cpp=// SPDX-License-Identifier: GPL-2.0-only #include <bpf/libbpf.h> #include <bpf/bpf.h> #include <bpf/btf.h> #include <sys/ioctl.h> #include <sched.h> #include <fcntl.h> #include <unistd.h> #include <cstdio> #include <cstring> #include <fstream> #include <vector> #include <string> #include <thread> #include <chrono> #include <atomic> #include <cerrno> #include "abi.h"  extern "C" __u64 native_step(shared_state *, hold_control *, observations *, unsigned, __u64, __u64); static std::ofstream layouts; static bool layout(bpf_object *o,const std::string &name) {  auto *b=bpf_object__btf(
 - `proto-migration-access-count-20261011-01/prepublication-status.log.gz`: M experiments/wk-whole-kernel/test_preparation_results.py
 - `proto-migration-access-count-20261011-01/prepublication-status.log.gz`: ?? tools/componentizer/idioms/finite_symbol_results.h
 - `proto-migration-access-count-20261011-01/prepublication-status.log.gz`: ?? tools/componentizer/idioms/test_finite_symbol_results.cpp
@@ -50,9 +50,9 @@ Extraction limitations (current raw availability is recorded in the inventory):
 - proto-migration-access-count-20261011-01/publication-bases.json.gz: scalar bases.docs/implementation.md too large for a key-data record
 - proto-migration-access-count-20261011-01/publication-bases.json.gz: scalar oldrow too large for a key-data record
 - proto-migration-access-count-20261011-01/publication-bases.json.gz: scalar newrow too large for a key-data record
-- proto-migration-access-count-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-count/cases.csv too large for a key-data record
-- proto-migration-access-count-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-count/reports.csv too large for a key-data record
-- proto-migration-access-count-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-count/stages.csv too large for a key-data record
+- proto-migration-access-count-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-count/cases.csv too large for a key-data record
+- proto-migration-access-count-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-count/reports.csv too large for a key-data record
+- proto-migration-access-count-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-count/stages.csv too large for a key-data record
 - proto-migration-access-count-20261011-01/publication-expected.json.gz: scalar docs/implementation.md too large for a key-data record
 - proto-migration-access-count-20261011-01/compiled/base-1-7-program.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
 

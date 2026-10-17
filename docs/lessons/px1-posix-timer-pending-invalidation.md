@@ -6,8 +6,8 @@ Successful removal of a Linux timer registration need not immediately erase queu
 
 On 2026-10-10 [47979988](https://github.com/eunomia-bpf/ebpfos/commit/47979988) recorded this completed control; this lane did not rerun it.
 
-The [native KVM analysis](../../experiments/proto/posix-timer-pending/analysis.md)
-and adjacent [36-row CSV](../../experiments/proto/posix-timer-pending/measurements.csv)
+The [native KVM analysis](../../experiments/proto/archive/runtime/posix-timer-pending/analysis.md)
+and adjacent [36-row CSV](../../experiments/proto/archive/runtime/posix-timer-pending/measurements.csv)
 record [the retained raw run](../../results/px1-posix-timer-pending-20261010a/).
 Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63 ran four vCPUs; GCC 13.3.0
 compiled the C++ diagnostic. These are POSIX timer signal observations,

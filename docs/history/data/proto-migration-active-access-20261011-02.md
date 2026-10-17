@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-active-access-20261011-02`. Ru
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-active-access/README.md](../../../experiments/proto/migration-active-access/README.md):
+From [experiments/proto/archive/runtime/migration-active-access/README.md](../../../experiments/proto/archive/runtime/migration-active-access/README.md):
 
 > Analysis, summary, cases,
 > states, actor reports, admission,
@@ -24,7 +24,7 @@ Observed results (source statements, including failed attempts):
 
 - `proto-migration-active-access-20261011-02/committed-diff.log.gz`: +retains the same capacity failure at 6,305 processed instructions. Run
 - `proto-migration-active-access-20261011-02/committed-diff.log.gz`: +keeps the failed load, actual errno and both native executions.
-- `proto-migration-active-access-20261011-02/commit.log.gz`: create mode 100644 experiments/proto/migration-active-access/summary.csv
+- `proto-migration-active-access-20261011-02/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-active-access/summary.csv
 - `proto-migration-active-access-20261011-02/committed-diff.log.gz`: @@ -161,3 +161,28 @@ the missing named starts, independent admissions or any execution result.
 - `proto-migration-active-access-20261011-02/committed-diff.log.gz`: compact diagnostics answered this particular missing-result question without
 - `proto-migration-active-access-20261011-02/native/kernel.log.gz`: [    2.431286] busybox (70) used greatest stack depth: 13848 bytes left
@@ -54,9 +54,9 @@ Extraction limitations (current raw availability is recorded in the inventory):
 - proto-migration-active-access-20261011-02/shared-doc-bases.json.gz: scalar oldrow too large for a key-data record
 - proto-migration-active-access-20261011-02/shared-doc-bases.json.gz: scalar newrow too large for a key-data record
 - proto-migration-active-access-20261011-02/committed-diff.log.gz: text exceeded the reader limit; its size is recorded in the CSV
-- proto-migration-active-access-20261011-02/publication-expected.json.gz: scalar experiments/proto/migration-active-access/cases.csv too large for a key-data record
-- proto-migration-active-access-20261011-02/publication-expected.json.gz: scalar experiments/proto/migration-active-access/reports.csv too large for a key-data record
-- proto-migration-active-access-20261011-02/publication-expected.json.gz: scalar experiments/proto/migration-active-access/stages.csv too large for a key-data record
+- proto-migration-active-access-20261011-02/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-active-access/cases.csv too large for a key-data record
+- proto-migration-active-access-20261011-02/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-active-access/reports.csv too large for a key-data record
+- proto-migration-active-access-20261011-02/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-active-access/stages.csv too large for a key-data record
 
 140 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
 

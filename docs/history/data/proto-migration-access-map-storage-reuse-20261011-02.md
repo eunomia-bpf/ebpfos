@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-map-storage-reuse-20261
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-map-storage-reuse/analysis.md](../../../experiments/proto/migration-access-map-storage-reuse/analysis.md):
+From [experiments/proto/archive/runtime/migration-access-map-storage-reuse/analysis.md](../../../experiments/proto/archive/runtime/migration-access-map-storage-reuse/analysis.md):
 
 > There are two retained attempts:
 > `results/proto-migration-access-map-storage-reuse-20261011-01/` and
@@ -28,7 +28,7 @@ Observed results (source statements, including failed attempts):
 
 - `proto-migration-access-map-storage-reuse-20261011-02/allocator-source-excerpts.txt.gz`: /* unit_free() cannot fail. Therefore add an object to atomic
 - `proto-migration-access-map-storage-reuse-20261011-02/extract-final.log.gz`: 2 attempts: 192 execution cases / 2880 snapshots / 384 reports; 96 stock admissions. Each attempt has 32 unlike late-read native/JIT pairs, 16 matching saved-field pairs. Initial rc10/16 expectation failures retained when --first-run is supplied; corrected guests pass.
-- `proto-migration-access-map-storage-reuse-20261011-02/commit.log.gz`: create mode 100644 experiments/proto/migration-access-map-storage-reuse/summary.csv
+- `proto-migration-access-map-storage-reuse-20261011-02/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-map-storage-reuse/summary.csv
 - `proto-migration-access-map-storage-reuse-20261011-02/native-serial.log.gz`: PROTO_RESULTS_BEGIN
 - `proto-migration-access-map-storage-reuse-20261011-02/native-serial.log.gz`: PROTO_RESULTS_END
 - `proto-migration-access-map-storage-reuse-20261011-02/native/reports.csv.gz`: numeric.count_release_previous.min=0.0
@@ -57,10 +57,10 @@ Extraction limitations (current raw availability is recorded in the inventory):
 - proto-migration-access-map-storage-reuse-20261011-02/publication-bases.json.gz: scalar bases.docs/implementation.md too large for a key-data record
 - proto-migration-access-map-storage-reuse-20261011-02/publication-bases.json.gz: scalar oldrow too large for a key-data record
 - proto-migration-access-map-storage-reuse-20261011-02/publication-bases.json.gz: scalar newrow too large for a key-data record
-- proto-migration-access-map-storage-reuse-20261011-02/publication-expected.json.gz: scalar experiments/proto/migration-access-map-storage-reuse/cases.csv too large for a key-data record
-- proto-migration-access-map-storage-reuse-20261011-02/publication-expected.json.gz: scalar experiments/proto/migration-access-map-storage-reuse/maps.csv too large for a key-data record
-- proto-migration-access-map-storage-reuse-20261011-02/publication-expected.json.gz: scalar experiments/proto/migration-access-map-storage-reuse/reports.csv too large for a key-data record
-- proto-migration-access-map-storage-reuse-20261011-02/publication-expected.json.gz: scalar experiments/proto/migration-access-map-storage-reuse/stages.csv too large for a key-data record
+- proto-migration-access-map-storage-reuse-20261011-02/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-map-storage-reuse/cases.csv too large for a key-data record
+- proto-migration-access-map-storage-reuse-20261011-02/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-map-storage-reuse/maps.csv too large for a key-data record
+- proto-migration-access-map-storage-reuse-20261011-02/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-map-storage-reuse/reports.csv too large for a key-data record
+- proto-migration-access-map-storage-reuse-20261011-02/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-map-storage-reuse/stages.csv too large for a key-data record
 
 108 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-nested-access-20261011-02.tar.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-nested-access/README.md](../../../experiments/proto/migration-nested-access/README.md):
+From [experiments/proto/archive/runtime/migration-nested-access/README.md](../../../experiments/proto/archive/runtime/migration-nested-access/README.md):
 
 > Analysis, summary, cases,
 > states, actor reports, admission,
@@ -22,7 +22,7 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `proto-migration-nested-access-20261011-02/commit.log.gz`: create mode 100644 experiments/proto/migration-nested-access/summary.csv
+- `proto-migration-nested-access-20261011-02/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-nested-access/summary.csv
 - `proto-migration-nested-access-20261011-02/compiled/base-1-14-verifier.log.gz`: processed 2814 insns (limit 1000000) max_states_per_insn 31 total_states 183 peak_states 241 mark_read 0
 - `proto-migration-nested-access-20261011-02/compiled/base-2-0-verifier.log.gz`: processed 2814 insns (limit 1000000) max_states_per_insn 31 total_states 183 peak_states 241 mark_read 0
 - `proto-migration-nested-access-20261011-02/native/kernel.log.gz`: [    2.285198] control (76) used greatest stack depth: 13656 bytes left

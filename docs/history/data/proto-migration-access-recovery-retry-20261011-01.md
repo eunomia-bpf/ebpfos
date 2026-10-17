@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-recovery-retry-20261011
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-recovery-retry/README.md](../../../experiments/proto/migration-access-recovery-retry/README.md):
+From [experiments/proto/archive/runtime/migration-access-recovery-retry/README.md](../../../experiments/proto/archive/runtime/migration-access-recovery-retry/README.md):
 
 > Analysis, summary, cases,
 > stages, reports, attempts,
@@ -50,10 +50,10 @@ Extraction limitations (current raw availability is recorded in the inventory):
 - proto-migration-access-recovery-retry-20261011-01/publication-bases.json.gz: scalar bases.docs/implementation.md too large for a key-data record
 - proto-migration-access-recovery-retry-20261011-01/publication-bases.json.gz: scalar oldrow too large for a key-data record
 - proto-migration-access-recovery-retry-20261011-01/publication-bases.json.gz: scalar newrow too large for a key-data record
-- proto-migration-access-recovery-retry-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-recovery-retry/control.cpp too large for a key-data record
-- proto-migration-access-recovery-retry-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-recovery-retry/maps.csv too large for a key-data record
-- proto-migration-access-recovery-retry-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-recovery-retry/reports.csv too large for a key-data record
-- proto-migration-access-recovery-retry-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-recovery-retry/stages.csv too large for a key-data record
+- proto-migration-access-recovery-retry-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-recovery-retry/control.cpp too large for a key-data record
+- proto-migration-access-recovery-retry-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-recovery-retry/maps.csv too large for a key-data record
+- proto-migration-access-recovery-retry-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-recovery-retry/reports.csv too large for a key-data record
+- proto-migration-access-recovery-retry-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-recovery-retry/stages.csv too large for a key-data record
 
 76 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-kernel-timer-shutdown-20261010a`. Run date
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/kernel-timer-shutdown/README.md](../../../experiments/proto/kernel-timer-shutdown/README.md):
+From [experiments/proto/archive/runtime/kernel-timer-shutdown/README.md](../../../experiments/proto/archive/runtime/kernel-timer-shutdown/README.md):
 
 > Analysis cites
 > the retained compressed raw run.

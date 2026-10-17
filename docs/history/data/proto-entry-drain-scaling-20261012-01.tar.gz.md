@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-entry-drain-scaling-20261012-01.tar.gz`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/entry-drain-scaling/README.md](../../../experiments/proto/entry-drain-scaling/README.md):
+From [experiments/proto/archive/runtime/entry-drain-scaling/README.md](../../../experiments/proto/archive/runtime/entry-drain-scaling/README.md):
 
 > Analysis, summary, per-copy timings,
 > admission, attempts.

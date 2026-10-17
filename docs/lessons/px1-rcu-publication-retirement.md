@@ -17,7 +17,7 @@ binding; it cannot substantiate the zero-per-call-cost direct binding in
 a precise overhead estimate. The experiment distinguishes publication from
 retirement, and bounded observations from a protocol proof.
 
-The [compiled helper replacement prototype](../../experiments/proto/active-helper-rebind/analysis.md)
+The [compiled helper replacement prototype](../../experiments/proto/archive/runtime/active-helper-rebind/analysis.md)
 on 2026-10-11 distinguishes a live caller from its mutable callee entry.
 All 16 stock `freplace` changes between two helper calls produce mixed versions,
 matching 16 native Linux static-call cases. All 16 changes after caller return

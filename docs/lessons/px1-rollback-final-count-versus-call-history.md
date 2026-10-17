@@ -8,8 +8,8 @@ does not establish rollback equivalence.
 ## What happened
 
 On 2026-10-10, [52a6782b](https://github.com/eunomia-bpf/ebpfos/commit/52a6782b9b314458834f2f8fd4e0fbb7d6052585)
-published [96 native KVM cases](../../experiments/proto/rollback-counter-copyback/analysis.md)
-and a [98-record CSV](../../experiments/proto/rollback-counter-copyback/measurements.csv)
+published [96 native KVM cases](../../experiments/proto/archive/runtime/rollback-counter-copyback/analysis.md)
+and a [98-record CSV](../../experiments/proto/archive/runtime/rollback-counter-copyback/measurements.csv)
 under `results/px1-rollback-counter-copyback-20261010a/`. Atomic delta merging
 matches the separately executed single-counter replay's final total in 24/24
 cases, but the old caller's return matches in only eight. Across all policies,

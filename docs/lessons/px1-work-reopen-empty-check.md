@@ -4,7 +4,7 @@ A switch can retain every request yet leave the replacement idle forever. A fina
 
 ## What happened
 
-On 2026-10-10 [9de2c9cb](https://github.com/eunomia-bpf/ebpfos/commit/9de2c9cb) forced 64 distinct requests between the empty check and enabling one disabled native work item. After flushing, all 64 remained retained and stranded with enabled idle work. Four enable-first cases and eight shared-producer-lock cases delivered all 768 positive requests exactly once through the new callback. See [the four-vCPU KVM report](../../experiments/proto/work-reopen-race/README.md) and `results/px1-work-reopen-20261010a/console.log.gz`. Both code bodies stayed mapped and callbacks were blocked until producers finished; this was no arbitrary-interleaving proof or eBPF test. Shared-lock sections measured 0.17–1.71 μs including timer overhead; other policies timed different fragments, so their `reopen_ns` values are not comparable costs.
+On 2026-10-10 [9de2c9cb](https://github.com/eunomia-bpf/ebpfos/commit/9de2c9cb) forced 64 distinct requests between the empty check and enabling one disabled native work item. After flushing, all 64 remained retained and stranded with enabled idle work. Four enable-first cases and eight shared-producer-lock cases delivered all 768 positive requests exactly once through the new callback. See [the four-vCPU KVM report](../../experiments/proto/archive/runtime/work-reopen-race/README.md) and `results/px1-work-reopen-20261010a/console.log.gz`. Both code bodies stayed mapped and callbacks were blocked until producers finished; this was no arbitrary-interleaving proof or eBPF test. Shared-lock sections measured 0.17–1.71 μs including timer overhead; other policies timed different fragments, so their `reopen_ns` values are not comparable costs.
 
 ## Root cause
 
@@ -16,7 +16,7 @@ Check-then-enable is cheap but loses this progress obligation. Enable-before-che
 
 ## Decision and rule location
 
-[Design Safety](../design.md) owns abstract-state preservation and coordinated effect rebinding; the [request report](../../experiments/proto/work-request-coalescing/README.md) distinguishes requests from scheduling invocations. This evidence adds no native product runtime or new admission rule.
+[Design Safety](../design.md) owns abstract-state preservation and coordinated effect rebinding; the [request report](../../experiments/proto/archive/runtime/work-request-coalescing/README.md) distinguishes requests from scheduling invocations. This evidence adds no native product runtime or new admission rule.
 
 ## Notice it early
 

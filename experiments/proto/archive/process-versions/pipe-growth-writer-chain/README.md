@@ -34,7 +34,7 @@ untracked. [Analysis](analysis.md) and [29-record CSV](measurements.csv) retain
 all observations and the two exact messages inserted into serial rows.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
   --probe experiments/proto/archive/process-versions/pipe-growth-writer-chain \
   --out results/px1-pipe-growth-writer-chain-<fresh-run>
 python3 experiments/proto/archive/process-versions/pipe-growth-writer-chain/extract.py \

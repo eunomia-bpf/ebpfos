@@ -66,8 +66,8 @@ The existing kernel image was read in place. Temporary module and initramfs
 files were removed; no whole-image batch ran.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
-  --probe experiments/proto/exclusive-wait-order \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
+  --probe experiments/proto/archive/runtime/exclusive-wait-order \
   --out results/px1-exclusive-wait-order-new
 ```
 

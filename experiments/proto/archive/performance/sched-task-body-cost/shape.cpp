@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Specialize a checked task input; preserve the general body as a control.
 #define main earlier_link_main
-#include "../../../sched-typed-set-binding/link.cpp"
+#include "../../native-abi/sched-typed-set-binding/link.cpp"
 #undef main
 #include <llvm/IR/IntrinsicInst.h>
 #include <llvm/Analysis/ValueTracking.h>

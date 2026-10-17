@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-entry-object-reference-20261011-06.tar.g
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/entry-object-reference/analysis.md](../../../experiments/proto/entry-object-reference/analysis.md):
+From [experiments/proto/archive/runtime/entry-object-reference/analysis.md](../../../experiments/proto/archive/runtime/entry-object-reference/analysis.md):
 
 > | Raw directory | What was measured |
 > |---|---|

@@ -86,7 +86,7 @@ final result does not establish that the request executed only once.
 
 ## Running prefix and timer-created successor, 2026-10-11
 
-The [consumed-prefix control](../../experiments/proto/work-prefix-cancel/README.md)
+The [consumed-prefix control](../../experiments/proto/archive/runtime/work-prefix-cancel/README.md)
 adds 24 native KVM cases with a still-running invocation. A real pipe holds
 A/B/C/D chunks of 1/7/64 bytes. Work reads A, sleeps, and a timer queues
 its successor. Cancelling that successor removes twelve pending invocations
@@ -95,8 +95,8 @@ through EOF. Flush executes twelve successors and consumes C/D instead.
 Both drain APIs return true; neither restores the consumed A. All 2,304 input
 bytes are accounted for by 1,728 native-consumed and 576 residual bytes.
 
-The [analysis](../../experiments/proto/work-prefix-cancel/analysis.md) and
-[35-record CSV](../../experiments/proto/work-prefix-cancel/measurements.csv)
+The [analysis](../../experiments/proto/archive/runtime/work-prefix-cancel/analysis.md) and
+[35-record CSV](../../experiments/proto/archive/runtime/work-prefix-cancel/measurements.csv)
 cover `results/px1-work-prefix-cancel-20261010a/` (interrupted host attempt)
 and `results/px1-work-prefix-cancel-20261011b/` (successful KVM and parsing
 repair). Native drain intervals 3.285–20.749 ms include deliberate holds.

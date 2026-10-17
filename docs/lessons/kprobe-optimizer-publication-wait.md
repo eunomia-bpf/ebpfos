@@ -1,6 +1,6 @@
 # A diagnostic probe's optimization wait can hold publication
 
-The [reference prototype](../../experiments/proto/entry-object-reference/analysis.md)
+The [reference prototype](../../experiments/proto/archive/runtime/entry-object-reference/analysis.md)
 paused a task while another CPU changed Linux static calls. Its first
 publication hit the test pause timeout in two native runs: ten seconds in
 `results/proto-entry-object-reference-20261011-04/` and sixty seconds in
@@ -19,7 +19,7 @@ before registering its three observers. Native runs `-06`, `-07` and `-08`
 then complete all 128 calls without timeouts; final `-08` also matches stock
 JIT execution and every lifetime observation. The raw sysctl readback is zero.
 This changes the diagnostic probes, not verifier semantics, budgets or kernel
-code. [Attempt counts](../../experiments/proto/entry-object-reference/attempts.csv).
+code. [Attempt counts](../../experiments/proto/archive/runtime/entry-object-reference/attempts.csv).
 
 An observer can add its own grace-period and instruction-patching dependency.
 Disabling its optional optimization costs probe overhead but removes that

@@ -66,7 +66,7 @@ All 30 records parsed without repair. Results untracked; existing kernel image
 read in place, temporary executable/initramfs removed. No whole-image batch.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py --native \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py --native \
   --probe experiments/proto/archive/process-versions/robust-futex-mixed-layouts \
   --out results/px1-robust-futex-mixed-layouts-REPEAT
 ```

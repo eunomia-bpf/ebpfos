@@ -8,7 +8,7 @@ All newly created raw output is covered by this analysis and CSV.
 
 ## What ran
 
-The unchanged [small KVM runner](../../../rcu-function-switch/run.py) built
+The unchanged [small KVM runner](../../runtime/rcu-function-switch/run.py) built
 [probe.c](probe.c) as a native module against
 `.build/kvm-test-kernel-x86_64` and [client.cpp](client.cpp) as a static C++17
 program. It booted the existing `arch/x86/boot/bzImage` directly with

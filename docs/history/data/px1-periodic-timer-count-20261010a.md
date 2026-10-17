@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-periodic-timer-count-20261010a`. Run date 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/periodic-timer-count/README.md](../../../experiments/proto/periodic-timer-count/README.md):
+From [experiments/proto/archive/runtime/periodic-timer-count/README.md](../../../experiments/proto/archive/runtime/periodic-timer-count/README.md):
 
 > Raw console/build/identity logs, commands and analysis.
 > Analysis joins a final record split by an exact kernel stack-depth notice;

@@ -10,7 +10,7 @@ On 2026-10-10,
 [commit b77cf819](https://github.com/eunomia-bpf/ebpfos/commit/b77cf819736dce9fd9d7dd2c59c4185aeb021506)
 published the native counterexample.
 
-The [native KVM prototype](../../experiments/proto/notifier-dependent-inverses/README.md)
+The [native KVM prototype](../../experiments/proto/archive/runtime/notifier-dependent-inverses/README.md)
 puts two successful notifier effects on one word: add `delta`, then multiply
 by `factor`. A third callback vetoes without changing state. Linux robust
 notifier compensation visits the successful callbacks in forward order,
@@ -49,8 +49,8 @@ effects depend on each other's changes. The two-callback reverse-order
 control demonstrates this fixture's arithmetic; it supplies no general
 ledger, concurrency protocol or rollback implementation.
 
-[Analysis and raw path](../../experiments/proto/notifier-dependent-inverses/analysis.md)
-and [64 cases plus two summary records](../../experiments/proto/notifier-dependent-inverses/measurements.csv)
+[Analysis and raw path](../../experiments/proto/archive/runtime/notifier-dependent-inverses/analysis.md)
+and [64 cases plus two summary records](../../experiments/proto/archive/runtime/notifier-dependent-inverses/measurements.csv)
 document the measured transitions and timings. Raw is retained under
 `results/px1-notifier-dependent-inverses-20261010a/`.
 

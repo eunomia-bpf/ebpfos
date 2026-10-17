@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-rollback-20261010a.tar.gz`. Run date 2026-
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/migration-rollback/README.md](../../../experiments/proto/migration-rollback/README.md):
+From [experiments/proto/archive/runtime/migration-rollback/README.md](../../../experiments/proto/archive/runtime/migration-rollback/README.md):
 
 > **What it teaches.** Failure before publication can be harmless if migration
 > only changes unpublished state. In-place writes need an undo mechanism.
@@ -17,8 +17,8 @@ From [experiments/proto/migration-rollback/README.md](../../../experiments/proto
 > commands and summary.
 >
 > ```sh
-> python3 experiments/proto/rcu-function-switch/run.py \
->   --probe experiments/proto/migration-rollback --native --btf \
+> python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
+>   --probe experiments/proto/archive/runtime/migration-rollback --native --btf \
 >   --out results/px1-rollback-new
 > ```
 

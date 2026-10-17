@@ -5,9 +5,9 @@ Changing a callback address while its old body is running can change Linux's exe
 ## What happened
 
 On 2026-10-10 [93d1df35](https://github.com/eunomia-bpf/ebpfos/commit/93d1df35) published
-the [native KVM prototype](../../experiments/proto/work-callback-identity/README.md),
-[analysis](../../experiments/proto/work-callback-identity/analysis.md) and adjacent
-[18-row CSV](../../experiments/proto/work-callback-identity/measurements.csv)
+the [native KVM prototype](../../experiments/proto/archive/runtime/work-callback-identity/README.md),
+[analysis](../../experiments/proto/archive/runtime/work-callback-identity/analysis.md) and adjacent
+[18-row CSV](../../experiments/proto/archive/runtime/work-callback-identity/measurements.csv)
 cite retained compressed raw at `results/px1-work-callback-identity-20261010a/`.
 Four-vCPU KVM Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63 ran the native
 module; no compiled eBPF admission or execution was attempted.

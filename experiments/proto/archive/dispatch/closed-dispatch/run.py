@@ -6,7 +6,7 @@ ROOT=next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_fi
 sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
 import run as wk
 HERE=Path(__file__).resolve().parent
-CONTROL=HERE / '../../../code-quality'
+CONTROL=HERE / '../../performance/code-quality'
 def main():
  p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);a=p.parse_args()
  a.out.mkdir(parents=True,exist_ok=True);results=[]

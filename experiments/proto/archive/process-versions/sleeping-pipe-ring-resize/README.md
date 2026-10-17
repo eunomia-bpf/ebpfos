@@ -36,7 +36,7 @@ persistent private completion. Four exact console insertions, including TSC
 instability notices, are retained as reversible JSON strings.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
   --probe experiments/proto/archive/process-versions/sleeping-pipe-ring-resize \
   --out results/px1-sleeping-pipe-ring-resize-new-run
 python3 experiments/proto/archive/process-versions/sleeping-pipe-ring-resize/extract.py \

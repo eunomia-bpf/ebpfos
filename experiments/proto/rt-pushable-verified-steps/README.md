@@ -52,7 +52,7 @@ LLVM transformations and the libbpf controller are C++.
 
 The requested scheduler/timekeeping/allocator/list-tree results are joined in
 the existing [core handoff](../core-verifier-loop-cuts/handoff.md).
-RT's completed [8/32/128-entry measurement](../entry-drain-scaling/README.md)
+RT's completed [8/32/128-entry measurement](../archive/runtime/entry-drain-scaling/README.md)
 reports close/idle scan/reopen totals of **510/1,740/6,620 ns**, with 13,635
 matching observations. Waiting for actual callers, contention, rebinding and
 retirement are excluded; this already measured question is not rerun.

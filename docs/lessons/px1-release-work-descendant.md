@@ -2,14 +2,14 @@
 
 Joining a producer does not join work it already registered on another queue.
 That descendant can retain a real reference and callback address after its
-producer has finished. [Evidence](../../experiments/proto/release-work-descendant/analysis.md).
+producer has finished. [Evidence](../../experiments/proto/archive/runtime/release-work-descendant/analysis.md).
 
 ## What happened
 
 On 2026-10-10, [a5ac96e8](https://github.com/eunomia-bpf/ebpfos/commit/a5ac96e8f7b9ab14203fab92a2137a563af16ce1)
 published the experiment below.
 
-In the [64-case native KVM prototype](../../experiments/proto/release-work-descendant/README.md),
+In the [64-case native KVM prototype](../../experiments/proto/archive/runtime/release-work-descendant/README.md),
 a final file release queued a parent work item. During its join the parent
 queued a distinct child item on a separate queue. Both `flush_work(parent)`
 and `flush_workqueue(parent_queue)` returned while the child still owned a
@@ -18,8 +18,8 @@ real object reference, pending or sleeping. Parent joins took
 child execution. This extends the previous final-release experiment to a
 registration made by its resulting work, and tests whole-parent-queue scope.
 
-The [analysis](../../experiments/proto/release-work-descendant/analysis.md) and
-[CSV](../../experiments/proto/release-work-descendant/measurements.csv) cite
+The [analysis](../../experiments/proto/archive/runtime/release-work-descendant/analysis.md) and
+[CSV](../../experiments/proto/archive/runtime/release-work-descendant/measurements.csv) cite
 `results/px1-release-work-descendant-20261010a/`. Separate child cleanup ran
 48 bodies and cancelled 16 pending ones, then left only the control reference.
 Both callback fields still held native addresses until storage was freed;
@@ -30,7 +30,7 @@ all 64 objects were freed and the module unloaded.
 Native work joins cover the named work instance or queue, rather than its
 causal descendants on another queue. The source explanation is
 `kernel/kernel/workqueue.c`; each middle snapshot retains an actual child
-reference. [Analysis](../../experiments/proto/release-work-descendant/analysis.md).
+reference. [Analysis](../../experiments/proto/archive/runtime/release-work-descendant/analysis.md).
 
 Finishing a producer establishes that it can no longer emit registrations
 in this fixture; it does not settle registrations it already emitted into
@@ -51,19 +51,19 @@ and the [design's effect ledger](../design.md). Cancel can skip a pending child,
 while running cancel must join its body; the fixture's 16 pending cancellations
 and 48 executions retain that distinction. Arbitrary cancellation would lose
 effects. These timings include coordination and holds, not product costs.
-[Measured alternatives](../../experiments/proto/release-work-descendant/analysis.md).
+[Measured alternatives](../../experiments/proto/archive/runtime/release-work-descendant/analysis.md).
 
 ## Decision and rule location
 
 [Design Runtime/effects](../design.md) owns the compiled ledger and lifetime
-obligation; the [prototype](../../experiments/proto/release-work-descendant/README.md)
+obligation; the [prototype](../../experiments/proto/archive/runtime/release-work-descendant/README.md)
 supplies evidence, with no verifier change or implemented runtime fix.
 
 ## Notice it early
 
 Observe registrations, real references and stored callbacks after each join,
 including work on another queue. Separate body markers from the native join
-that establishes return. The [CSV](../../experiments/proto/release-work-descendant/measurements.csv)
+that establishes return. The [CSV](../../experiments/proto/archive/runtime/release-work-descendant/measurements.csv)
 retains both and all 64 final object frees.
 
 ## Related lessons

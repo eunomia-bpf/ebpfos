@@ -35,6 +35,6 @@ warnings and unload Oops; `20261010a` preserves a build failure using removed
 `no_llseek` (correct source calls `nonseekable_open`).
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
   --probe experiments/proto/archive/process-versions/object-pipe-views --out results/px1-pipe-views-new
 ```

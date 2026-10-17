@@ -8,9 +8,9 @@ The [case CSV](px1-rollback-published-reference-20261010a.cases.csv) shows that 
 
 Recorded grace and replacement-retention intervals include controlled gate handoff and imposed reader sleep; destruction timestamps precede native `kfree` and do not time completion of that call. Current assessment: RCU completion does not revoke escaped owning references or reverse their writes. The [rollback lesson](../../lessons/px1-rollback-published-reference.md) applies this result to publication. The reload control intentionally changes object selection and is not an automatic semantics-preserving Linux rewrite. No code replacement, changed layout, automatic alias revocation, general switch latency or eBPF kernel result follows.
 
-Published related evidence: [analysis.md](../../../experiments/proto/rollback-published-reference/analysis.md).
+Published related evidence: [analysis.md](../../../experiments/proto/archive/runtime/rollback-published-reference/analysis.md).
 
-Published related evidence: [measurements.csv](../../../experiments/proto/rollback-published-reference/measurements.csv).
+Published related evidence: [measurements.csv](../../../experiments/proto/archive/runtime/rollback-published-reference/measurements.csv).
 
 Earlier observation extracts: [px1-rollback-published-reference-20261010a.001.csv](px1-rollback-published-reference-20261010a.001.csv).
 

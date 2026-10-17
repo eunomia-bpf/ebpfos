@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-nested-access-20261011-02`. Ru
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-nested-access/README.md](../../../experiments/proto/migration-nested-access/README.md):
+From [experiments/proto/archive/runtime/migration-nested-access/README.md](../../../experiments/proto/archive/runtime/migration-nested-access/README.md):
 
 > Analysis, summary, cases,
 > states, actor reports, admission,
@@ -22,7 +22,7 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `proto-migration-nested-access-20261011-02/commit.log.gz`: create mode 100644 experiments/proto/migration-nested-access/summary.csv
+- `proto-migration-nested-access-20261011-02/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-nested-access/summary.csv
 - `proto-migration-nested-access-20261011-02/native-serial.log.gz`: PROTO_RESULTS_BEGIN
 - `proto-migration-nested-access-20261011-02/native-serial.log.gz`: PROTO_RESULTS_END
 - `proto-migration-nested-access-20261011-02/native/kernel.log.gz`: [    2.285198] control (76) used greatest stack depth: 13656 bytes left
@@ -50,9 +50,9 @@ Extraction limitations (current raw availability is recorded in the inventory):
 - proto-migration-nested-access-20261011-02/publication-bases.json.gz: scalar bases.docs/implementation.md too large for a key-data record
 - proto-migration-nested-access-20261011-02/publication-bases.json.gz: scalar oldrow too large for a key-data record
 - proto-migration-nested-access-20261011-02/publication-bases.json.gz: scalar newrow too large for a key-data record
-- proto-migration-nested-access-20261011-02/publication-expected.json.gz: scalar experiments/proto/migration-nested-access/cases.csv too large for a key-data record
-- proto-migration-nested-access-20261011-02/publication-expected.json.gz: scalar experiments/proto/migration-nested-access/reports.csv too large for a key-data record
-- proto-migration-nested-access-20261011-02/publication-expected.json.gz: scalar experiments/proto/migration-nested-access/stages.csv too large for a key-data record
+- proto-migration-nested-access-20261011-02/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-nested-access/cases.csv too large for a key-data record
+- proto-migration-nested-access-20261011-02/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-nested-access/reports.csv too large for a key-data record
+- proto-migration-nested-access-20261011-02/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-nested-access/stages.csv too large for a key-data record
 - proto-migration-nested-access-20261011-02/publication-expected.json.gz: scalar docs/implementation.md too large for a key-data record
 - proto-migration-nested-access-20261011-02/compiled/base-1-7-program.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
 

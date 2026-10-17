@@ -54,7 +54,7 @@ watermark/allocation controls; those failures remain in [analysis.md](analysis.m
 
 ## RT answer
 
-The [entry-count prototype](../entry-drain-scaling/README.md) measures actual
+The [entry-count prototype](../archive/runtime/entry-drain-scaling/README.md) measures actual
 compiled close, execution-record inspection and reopen functions:
 
 | Entries / records | Close ns | Idle inspection ns | Reopen ns | Total ns | Total after held records complete ns |

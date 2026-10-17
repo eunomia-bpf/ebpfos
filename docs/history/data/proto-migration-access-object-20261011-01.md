@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-object-20261011-01`. Ru
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-object/README.md](../../../experiments/proto/migration-access-object/README.md):
+From [experiments/proto/archive/runtime/migration-access-object/README.md](../../../experiments/proto/archive/runtime/migration-access-object/README.md):
 
 > Analysis, summary, cases,
 > object states, actor reports, admission,
@@ -22,7 +22,7 @@ Observed results (source statements, including failed attempts):
 
 - `proto-migration-access-object-20261011-01/extract.log.gz`: 128 trials / 3072 shared object snapshots / 256 reports match native/JIT; per guest 16 reservations on A fail to protect B and the helper increments B marker; 16 B reservations defer early copying and 16 return-first controls preserve original history; all 48 late writers reject; 64 stock admissions.
 - `proto-migration-access-object-20261011-01/prepublication-status.log.gz`: M tools/componentizer/static_calls/pass.cpp
-- `proto-migration-access-object-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/migration-access-object/summary.csv
+- `proto-migration-access-object-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-object/summary.csv
 - `proto-migration-access-object-20261011-01/final-status.log.gz`: M tools/componentizer/static_calls/pass.cpp
 - `proto-migration-access-object-20261011-01/native/kernel.log.gz`: [    1.657471] control (74) used greatest stack depth: 13656 bytes left
 - `proto-migration-access-object-20261011-01/native/reports.csv.gz`: numeric.nested_calls.count=128
@@ -49,9 +49,9 @@ Extraction limitations (current raw availability is recorded in the inventory):
 - proto-migration-access-object-20261011-01/publication-bases.json.gz: scalar bases.docs/implementation.md too large for a key-data record
 - proto-migration-access-object-20261011-01/publication-bases.json.gz: scalar oldrow too large for a key-data record
 - proto-migration-access-object-20261011-01/publication-bases.json.gz: scalar newrow too large for a key-data record
-- proto-migration-access-object-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-object/cases.csv too large for a key-data record
-- proto-migration-access-object-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-object/reports.csv too large for a key-data record
-- proto-migration-access-object-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-object/stages.csv too large for a key-data record
+- proto-migration-access-object-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-object/cases.csv too large for a key-data record
+- proto-migration-access-object-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-object/reports.csv too large for a key-data record
+- proto-migration-access-object-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-object/stages.csv too large for a key-data record
 - proto-migration-access-object-20261011-01/publication-expected.json.gz: scalar docs/implementation.md too large for a key-data record
 - proto-migration-access-object-20261011-01/compiled/base-1-7-program.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
 

@@ -103,8 +103,8 @@ chain, field authority, arbitrary Linux annotation rule or WK gain follows.
 These are native KVM controls with separate
 [multiply](../../experiments/proto/archive/native-abi/multiply-full-product-sign/README.md),
 [MULX](../../experiments/proto/archive/native-abi/mulx-overlapping-registers/README.md),
-[drain](../../experiments/proto/drain-cross-component/analysis.md) and
-[wake-transfer](../../experiments/proto/wait-transfer-pending-wake/analysis.md)
+[drain](../../experiments/proto/archive/runtime/drain-cross-component/analysis.md) and
+[wake-transfer](../../experiments/proto/archive/runtime/wait-transfer-pending-wake/analysis.md)
 analyses and adjacent CSVs. They run no compiled replacement or BPF protocol.
 Undefined arithmetic flags remain unasserted. Instrumented medians do not rank
 lowerings. Drain stalls use bounded observation and diagnostic rescue; all old

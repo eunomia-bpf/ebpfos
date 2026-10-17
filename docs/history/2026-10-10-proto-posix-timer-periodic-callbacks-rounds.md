@@ -12,8 +12,8 @@ Raw evidence is retained under
 `commands.json` record compilation and the KVM invocation.
 `compiler-qemu-libc.txt.gz` contains host tool versions, and `analysis.json`
 contains extracted statistics. Adjacent committed extracts are
-[`measurements.csv`](../../experiments/proto/posix-timer-periodic-callbacks/measurements.csv), 24 cases / 20 columns / 1,852 bytes,
-and [`callbacks.csv`](../../experiments/proto/posix-timer-periodic-callbacks/callbacks.csv), 60 invocations / 13 columns / 3,998
+[`measurements.csv`](../../experiments/proto/archive/runtime/posix-timer-periodic-callbacks/measurements.csv), 24 cases / 20 columns / 1,852 bytes,
+and [`callbacks.csv`](../../experiments/proto/archive/runtime/posix-timer-periodic-callbacks/callbacks.csv), 60 invocations / 13 columns / 3,998
 bytes. Counts and flags are integers; all time columns are nanoseconds.
 The callback entry offset is signed because each measured entry preceded
 the action return. Both CSV files use LF line endings.
@@ -111,7 +111,7 @@ already-entered calls. Finishing one callback leaves the other invocations
 with the same old payload and executable entry. An effect ledger's count
 of registered timers therefore cannot substitute for accounting for all
 active users of old code and data. This adds multiplicity to the earlier
-[one-shot lifetime observation](../../experiments/proto/posix-timer-running-callback/analysis.md).
+[one-shot lifetime observation](../../experiments/proto/archive/runtime/posix-timer-running-callback/analysis.md).
 Waiting for all entered calls preserves the observed behavior but still
 allows sleeping calls to delay retirement. Forcing a restart or cancellation
 needs separate Linux behavior reasoning under

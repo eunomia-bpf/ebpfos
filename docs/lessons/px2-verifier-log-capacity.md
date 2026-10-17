@@ -59,7 +59,7 @@ in the retry. The already complete step/group successes and 11,232 separate
 native/JIT comparisons remain in `-02/`. No verifier budget, image or program
 is changed to address log capacity.
 
-The [RT entry-count prototype/CSVs](../../experiments/proto/entry-drain-scaling/README.md)
+The [RT entry-count prototype/CSVs](../../experiments/proto/archive/runtime/entry-drain-scaling/README.md)
 repeats both logging traps. Attempts `-04/` and `-05/` execute successfully
 at level one, but preserve only the last named global success; extraction
 does not infer the other seven. Attempt `-06/` retains all eight successes
@@ -255,7 +255,7 @@ changing verifier acceptance.
 
 ## A small active-access fixture filled its two-MiB log
 
-[Migration active access](../../experiments/proto/migration-active-access/analysis.md)
+[Migration active access](../../experiments/proto/archive/runtime/migration-active-access/analysis.md)
 retains the same capacity failure at 6,305 processed instructions. Run
 `results/proto-migration-active-access-20261011-01/` completes 64 native trials,
 then its first BPF load returns -28 / ENOSPC and the controller exits 3 before
@@ -269,7 +269,7 @@ BPF object on all 64 loads, retaining 3,061,254 bytes per log with the same
 processed count, 304 total states and 358 peak states. Separate native/JIT
 execution matches all 128 final trials; the earlier complete native records
 also match the final native records exactly and remain separately accounted.
-[Attempts CSV](../../experiments/proto/migration-active-access/attempts.csv)
+[Attempts CSV](../../experiments/proto/archive/runtime/migration-active-access/attempts.csv)
 keeps the failed load, actual errno and both native executions.
 
 This is a recurrence of diagnostic saturation, not exhausted proof budgets.

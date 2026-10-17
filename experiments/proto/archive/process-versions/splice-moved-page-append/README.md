@@ -33,7 +33,7 @@ gzip files, 22,901 bytes), retained. The CSV has 54 records, 41,074 bytes,
 including the build failure and two exact console reassemblies.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
   --probe experiments/proto/archive/process-versions/splice-moved-page-append \
   --out results/px1-splice-moved-page-append-new-run
 python3 experiments/proto/archive/process-versions/splice-moved-page-append/extract.py \

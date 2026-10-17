@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-compiled-entry-drain-20261011-01`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/compiled-entry-drain/analysis.md](../../../experiments/proto/compiled-entry-drain/analysis.md):
+From [experiments/proto/archive/runtime/compiled-entry-drain/analysis.md](../../../experiments/proto/archive/runtime/compiled-entry-drain/analysis.md):
 
 > Earlier raw `results/proto-compiled-entry-drain-20261011-01/` stopped at a
 > carrier build error: `GATE_CALL` already names an x86 descriptor enumerator.

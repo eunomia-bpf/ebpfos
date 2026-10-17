@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-journal-sampling-20261011-01`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-journal-sampling/README.md](../../../experiments/proto/migration-journal-sampling/README.md):
+From [experiments/proto/archive/runtime/migration-journal-sampling/README.md](../../../experiments/proto/archive/runtime/migration-journal-sampling/README.md):
 
 > Analysis, summary, cases,
 > states, actor reports, admission,
@@ -22,7 +22,7 @@ Observed results (source statements, including failed attempts):
 
 - `proto-migration-journal-sampling-20261011-01/committed-diff.log.gz`: -| PX2 | assistant (assistant model) | The one prototype lane: real watermark/GCD/XArray steps and list/tree phases measured. Machine state and entry: typed PTE preservation, cross-CPU NMI frames, read-fault recovery and nonblocking NMI acquisition execute; admitted stack transfer, U’s per-CPU producer integration, compiled replacement/invalidation and general compiled NMI entry remain open. Run-time replacement: stock compiled helper rebinding, active-helper closure, JIT block release, two-export publication failure, compiled entry closure/draining, the read-before-permit closure/reopening race, scalar state-read ordering and owned-referen
 - `proto-migration-journal-sampling-20261011-01/committed-diff.log.gz`: +claims fail against the second ownership word and return ECANCELED=125 without
-- `proto-migration-journal-sampling-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/migration-journal-sampling/summary.csv
+- `proto-migration-journal-sampling-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-journal-sampling/summary.csv
 - `proto-migration-journal-sampling-20261011-01/native/reports.csv.gz`: numeric.prefix_calls.count=128
 - `proto-migration-journal-sampling-20261011-01/native/reports.csv.gz`: numeric.abort_calls.count=128
 - `proto-migration-journal-sampling-20261011-01/native/reports.csv.gz`: numeric.release_calls.count=128
@@ -48,11 +48,11 @@ Extraction limitations (current raw availability is recorded in the inventory):
 - proto-migration-journal-sampling-20261011-01/shared-doc-bases.json.gz: scalar bases.docs/implementation.md too large for a key-data record
 - proto-migration-journal-sampling-20261011-01/shared-doc-bases.json.gz: scalar newrow too large for a key-data record
 - proto-migration-journal-sampling-20261011-01/committed-diff.log.gz: text exceeded the reader limit; its size is recorded in the CSV
-- proto-migration-journal-sampling-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-journal-sampling/cases.csv too large for a key-data record
-- proto-migration-journal-sampling-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-journal-sampling/control.cpp too large for a key-data record
-- proto-migration-journal-sampling-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-journal-sampling/maps.csv too large for a key-data record
-- proto-migration-journal-sampling-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-journal-sampling/reports.csv too large for a key-data record
-- proto-migration-journal-sampling-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-journal-sampling/stages.csv too large for a key-data record
+- proto-migration-journal-sampling-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-journal-sampling/cases.csv too large for a key-data record
+- proto-migration-journal-sampling-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-journal-sampling/control.cpp too large for a key-data record
+- proto-migration-journal-sampling-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-journal-sampling/maps.csv too large for a key-data record
+- proto-migration-journal-sampling-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-journal-sampling/reports.csv too large for a key-data record
+- proto-migration-journal-sampling-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-journal-sampling/stages.csv too large for a key-data record
 
 139 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
 

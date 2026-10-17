@@ -28,7 +28,7 @@ The large ioctl input is static and serialized, preserving native frame limits.
 ## What ran
 
 Only `results/px1-pipe-merge-poll-readiness-20261010a/` was created. Its
-`commands.json.gz` records the unchanged [small native runner](../../../rcu-function-switch/run.py):
+`commands.json.gz` records the unchanged [small native runner](../../runtime/rcu-function-switch/run.py):
 module Kbuild against `.build/kvm-test-kernel-x86_64`, static C++17 client,
 and QEMU `-enable-kvm -cpu host -smp 4 -m 512` with the existing image read
 in place. No canonical image, IR or BTF was copied; no full-image batch ran.

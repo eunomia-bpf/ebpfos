@@ -8,7 +8,7 @@ progress of that producer.
 ## What happened
 
 On 2026-10-10, [0021234d](https://github.com/eunomia-bpf/ebpfos/commit/0021234d8c9955b31cc07bc953d62e3d81c6021a)
-published the [native prototype](../../experiments/proto/completion-retry-pipe-effect/README.md), which
+published the [native prototype](../../experiments/proto/archive/runtime/completion-retry-pipe-effect/README.md), which
 lets an admitted producer write one or seven bytes to a real Linux pipe,
 then report success through its saved old request while signaling the selected
 replacement completion. A consumer explicitly retries the same native pipe
@@ -21,7 +21,7 @@ observed two complete identical byte strings. All 32 controls observed one.
 The original writes contributed 192 bytes and retries added 64; receivers
 read all 256 bytes to EOF. Every selected final status was 0 and final result
 was the expected single-write length, including all duplicate cases. Both
-completion queues were empty after joins. [Analysis and adjacent CSV](../../experiments/proto/completion-retry-pipe-effect/analysis.md)
+completion queues were empty after joins. [Analysis and adjacent CSV](../../experiments/proto/archive/runtime/completion-retry-pipe-effect/analysis.md)
 retain complete received histories, matched unchanged histories and two exact
 serial-message reassemblies: 53 records, 15,852 bytes. Locked copy/publication
 measured 80–540 ns, without an ordinary-call or general switching-cost claim.

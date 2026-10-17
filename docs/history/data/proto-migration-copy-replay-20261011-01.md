@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-copy-replay-20261011-01`. Run 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-copy-replay/README.md](../../../experiments/proto/migration-copy-replay/README.md):
+From [experiments/proto/archive/runtime/migration-copy-replay/README.md](../../../experiments/proto/archive/runtime/migration-copy-replay/README.md):
 
 > Analysis, summary, cases,
 > states, maps, layouts,
@@ -23,9 +23,9 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `proto-migration-copy-replay-20261011-01/analysis.md.gz`: no failed attempt or rejected load precedes them. No guest module or native
-- `proto-migration-copy-replay-20261011-01/publication-commit.log.gz`: {"argv": ["git", "commit", "--only", "-m", "proto: measure completed migration copy replay", "--", "experiments/proto/migration-copy-replay/README.md", "experiments/proto/migration-copy-replay/abi.h", "experiments/proto/migration-copy-replay/admission.csv", "experiments/proto/migration-copy-replay/analysis.md", "experiments/proto/migration-copy-replay/attempts.csv", "experiments/proto/migration-copy-replay/cases.csv", "experiments/proto/migration-copy-replay/component.c", "experiments/proto/migration-copy-replay/control.cpp", "experiments/proto/migration-copy-replay/extract.py", "experiments/proto/migration-copy-replay/layouts.csv",
-- `proto-migration-copy-replay-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/migration-copy-replay/summary.csv
-- `proto-migration-copy-replay-20261011-01/publication-staged-check.log.gz`: {"argv": ["git", "diff", "--cached", "--check", "--", "experiments/proto/migration-copy-replay/README.md", "experiments/proto/migration-copy-replay/abi.h", "experiments/proto/migration-copy-replay/admission.csv", "experiments/proto/migration-copy-replay/analysis.md", "experiments/proto/migration-copy-replay/attempts.csv", "experiments/proto/migration-copy-replay/cases.csv", "experiments/proto/migration-copy-replay/component.c", "experiments/proto/migration-copy-replay/control.cpp", "experiments/proto/migration-copy-replay/extract.py", "experiments/proto/migration-copy-replay/layouts.csv", "experiments/proto/migration-copy-replay/map
+- `proto-migration-copy-replay-20261011-01/publication-commit.log.gz`: {"argv": ["git", "commit", "--only", "-m", "proto: measure completed migration copy replay", "--", "experiments/proto/archive/runtime/migration-copy-replay/README.md", "experiments/proto/archive/runtime/migration-copy-replay/abi.h", "experiments/proto/archive/runtime/migration-copy-replay/admission.csv", "experiments/proto/archive/runtime/migration-copy-replay/analysis.md", "experiments/proto/archive/runtime/migration-copy-replay/attempts.csv", "experiments/proto/archive/runtime/migration-copy-replay/cases.csv", "experiments/proto/archive/runtime/migration-copy-replay/component.c", "experiments/proto/archive/runtime/migration-copy-replay/control.cpp", "experiments/proto/archive/runtime/migration-copy-replay/extract.py", "experiments/proto/archive/runtime/migration-copy-replay/layouts.csv",
+- `proto-migration-copy-replay-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-copy-replay/summary.csv
+- `proto-migration-copy-replay-20261011-01/publication-staged-check.log.gz`: {"argv": ["git", "diff", "--cached", "--check", "--", "experiments/proto/archive/runtime/migration-copy-replay/README.md", "experiments/proto/archive/runtime/migration-copy-replay/abi.h", "experiments/proto/archive/runtime/migration-copy-replay/admission.csv", "experiments/proto/archive/runtime/migration-copy-replay/analysis.md", "experiments/proto/archive/runtime/migration-copy-replay/attempts.csv", "experiments/proto/archive/runtime/migration-copy-replay/cases.csv", "experiments/proto/archive/runtime/migration-copy-replay/component.c", "experiments/proto/archive/runtime/migration-copy-replay/control.cpp", "experiments/proto/archive/runtime/migration-copy-replay/extract.py", "experiments/proto/archive/runtime/migration-copy-replay/layouts.csv", "experiments/proto/archive/runtime/migration-copy-replay/map
 - `proto-migration-copy-replay-20261011-01/native/kernel.log.gz`: [    1.491815] x86/mm: Checked W+X mappings: passed, no W+X pages found.
 - `proto-migration-copy-replay-20261011-01/native/kernel.log.gz`: [    1.506142] busybox (68) used greatest stack depth: 13848 bytes left
 - `proto-migration-copy-replay-20261011-01/native/kernel.log.gz`: [    1.601452] control (73) used greatest stack depth: 13688 bytes left
@@ -50,9 +50,9 @@ Extraction limitations (current raw availability is recorded in the inventory):
 
 - proto-migration-copy-replay-20261011-01/publication-bases.json.gz: scalar index_base too large for a key-data record
 - proto-migration-copy-replay-20261011-01/publication-bases.json.gz: scalar todo_base too large for a key-data record
-- proto-migration-copy-replay-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-copy-replay/cases.csv too large for a key-data record
-- proto-migration-copy-replay-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-copy-replay/layouts.csv too large for a key-data record
-- proto-migration-copy-replay-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-copy-replay/stages.csv too large for a key-data record
+- proto-migration-copy-replay-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-copy-replay/cases.csv too large for a key-data record
+- proto-migration-copy-replay-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-copy-replay/layouts.csv too large for a key-data record
+- proto-migration-copy-replay-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-copy-replay/stages.csv too large for a key-data record
 - proto-migration-copy-replay-20261011-01/publication-expected.json.gz: scalar docs/implementation.md too large for a key-data record
 - proto-migration-copy-replay-20261011-01/publication-expected.json.gz: scalar docs/lessons.md too large for a key-data record
 - proto-migration-copy-replay-20261011-01/compiled/base-1-7-program.csv.gz: no unambiguous named header; cells retained by position, column meanings need review

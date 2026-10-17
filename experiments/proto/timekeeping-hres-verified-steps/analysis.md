@@ -65,7 +65,7 @@ These are medians across three loaded-copy medians, 101 trials each.
 Closing/reopening takes one inventory transaction per binding. Independent
 outlining admits the existing runtime functions at 53,431 processed
 instructions after inlining hit 1,000,001; ordinary caller-checked non-NULL
-contracts retain argument safety. The [RT prototype](../entry-drain-scaling/README.md)
+contracts retain argument safety. The [RT prototype](../archive/runtime/entry-drain-scaling/README.md)
 measures private binding/pending records, with entry and record counts equal.
 It excludes waiting for real callers, contention, publication and retirement;
 it does not contain 128 independently loaded source functions. Original

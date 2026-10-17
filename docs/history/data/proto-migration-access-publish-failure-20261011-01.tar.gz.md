@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-publish-failure-2026101
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-publish-failure/README.md](../../../experiments/proto/migration-access-publish-failure/README.md):
+From [experiments/proto/archive/runtime/migration-access-publish-failure/README.md](../../../experiments/proto/archive/runtime/migration-access-publish-failure/README.md):
 
 > Analysis, cases, events,
 > summary, admission, attempts,
@@ -22,7 +22,7 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `proto-migration-access-publish-failure-20261011-01/first-extraction.log.gz`: 96 trials / 640 entries match; per guest 32 real map publications fail -7, 16 missing cleanups leave access count after all registered work completes, and 16 own-reservation cleanups preserve existing work and allow copying; 48 loads admit.
-- `proto-migration-access-publish-failure-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/migration-access-publish-failure/summary.csv
+- `proto-migration-access-publish-failure-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-publish-failure/summary.csv
 - `proto-migration-access-publish-failure-20261011-01/prepublication-status.log.gz`: M tools/componentizer/idioms/finite_symbol_results.h
 - `proto-migration-access-publish-failure-20261011-01/prepublication-status.log.gz`: M tools/componentizer/idioms/test_finite_symbol_results.py
 - `proto-migration-access-publish-failure-20261011-01/native/kernel.log.gz`: [    1.483386] x86/mm: Checked W+X mappings: passed, no W+X pages found.

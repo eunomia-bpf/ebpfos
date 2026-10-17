@@ -2,7 +2,7 @@
 
 ## What happened
 
-The [migration-key reuse prototype](../../experiments/proto/migration-key-reuse/README.md)
+The [migration-key reuse prototype](../../experiments/proto/archive/runtime/migration-key-reuse/README.md)
 migrates one hash-map record, deletes it and constructs another at the same
 key, then aborts after an actual stock map-capacity error. Undo by key alone
 swaps the fresh record's fields in all 16 trials per separate native/stock-JIT
@@ -11,8 +11,8 @@ the unrelated record and preserve its counter/return history. All 16 controls
 delaying reuse until undo finishes restore the original record and preserve
 the new record's history. Native/JIT match 128 combined cases and 1,152 phase
 rows; 64 loads admit, with zero unexpected errors.
-[Analysis and raw path](../../experiments/proto/migration-key-reuse/analysis.md)
-and [summary](../../experiments/proto/migration-key-reuse/summary.csv) retain
+[Analysis and raw path](../../experiments/proto/archive/runtime/migration-key-reuse/analysis.md)
+and [summary](../../experiments/proto/archive/runtime/migration-key-reuse/summary.csv) retain
 the real -7 insertion errors and bounded native allocation model.
 
 ## Cause and choices
@@ -47,7 +47,7 @@ after that population changes.
 
 ## A successful comparison saved across re-entry, 2026-10-11
 
-The [undo-check re-entry prototype](../../experiments/proto/undo-check-reentry/README.md)
+The [undo-check re-entry prototype](../../experiments/proto/archive/runtime/undo-check-reentry/README.md)
 separates comparison and application into two invocations of an admitted
 program. All 16 saved-comparison trials per separate native/stock-JIT KVM
 guest first match original identity A, then apply the inverse to new object
@@ -58,8 +58,8 @@ no-migration history of the fresh record. Native/JIT match 128 combined
 trials and 1,280 phase rows; each guest executes 624 source entries, 128
 counter calls and 48 successful comparisons. All 64 loads admit and the 64
 expected insertion failures per guest remain in the extract; unexpected
-errors are zero. [Analysis and raw path](../../experiments/proto/undo-check-reentry/analysis.md)
-and [summary](../../experiments/proto/undo-check-reentry/summary.csv) retain
+errors are zero. [Analysis and raw path](../../experiments/proto/archive/runtime/undo-check-reentry/analysis.md)
+and [summary](../../experiments/proto/archive/runtime/undo-check-reentry/summary.csv) retain
 the check identity, applying identity, permit and bounded native allocation model.
 
 An earlier comparison supplies no continuing object ownership. A scalar

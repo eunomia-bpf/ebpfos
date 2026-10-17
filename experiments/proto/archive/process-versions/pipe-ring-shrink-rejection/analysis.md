@@ -40,7 +40,7 @@ All thirteen compressed raw files are retained, totaling 58,991 bytes.
 Uncompressed command/summary duplicates are removed only after this analysis
 and CSV are pushed and equality with their gzip versions is checked.
 
-The unchanged [small KVM runner](../../../rcu-function-switch/run.py) builds the
+The unchanged [small KVM runner](../../runtime/rcu-function-switch/run.py) builds the
 small native observer with configured Kbuild and a static C++17 client, then
 boots the existing `.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage`
 directly with `-enable-kvm -cpu host -smp 4 -m 512`. BusyBox, module and client

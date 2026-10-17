@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-group-reuse-20261011-01
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-group-reuse/README.md](../../../experiments/proto/migration-access-group-reuse/README.md):
+From [experiments/proto/archive/runtime/migration-access-group-reuse/README.md](../../../experiments/proto/archive/runtime/migration-access-group-reuse/README.md):
 
 > Analysis, cases, stages,
 > reports, summary, attempts,
@@ -22,7 +22,7 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `proto-migration-access-group-reuse-20261011-01/prepublication-status.log.gz`: M tools/componentizer/whole_kernel/test_scalar_result_driver.py
-- `proto-migration-access-group-reuse-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/migration-access-group-reuse/summary.csv
+- `proto-migration-access-group-reuse-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-group-reuse/summary.csv
 - `proto-migration-access-group-reuse-20261011-01/verify-group-reuse.log.gz`: Executed archived sources agree; first builds/guests/extraction pass; KVM commands, image identity, clean boot logs, exact transport change, CSV sizes and local links checked.
 - `proto-migration-access-group-reuse-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.min=0.0
 - `proto-migration-access-group-reuse-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.max=0.0
@@ -50,10 +50,10 @@ Extraction limitations (current raw availability is recorded in the inventory):
 - proto-migration-access-group-reuse-20261011-01/publication-bases.json.gz: scalar bases.docs/implementation.md too large for a key-data record
 - proto-migration-access-group-reuse-20261011-01/publication-bases.json.gz: scalar oldrow too large for a key-data record
 - proto-migration-access-group-reuse-20261011-01/publication-bases.json.gz: scalar newrow too large for a key-data record
-- proto-migration-access-group-reuse-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-group-reuse/cases.csv too large for a key-data record
-- proto-migration-access-group-reuse-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-group-reuse/maps.csv too large for a key-data record
-- proto-migration-access-group-reuse-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-group-reuse/reports.csv too large for a key-data record
-- proto-migration-access-group-reuse-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-group-reuse/stages.csv too large for a key-data record
+- proto-migration-access-group-reuse-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-group-reuse/cases.csv too large for a key-data record
+- proto-migration-access-group-reuse-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-group-reuse/maps.csv too large for a key-data record
+- proto-migration-access-group-reuse-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-group-reuse/reports.csv too large for a key-data record
+- proto-migration-access-group-reuse-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-group-reuse/stages.csv too large for a key-data record
 
 108 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
 

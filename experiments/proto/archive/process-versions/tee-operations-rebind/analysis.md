@@ -8,7 +8,7 @@ There was no guest rerun or failed build. Raw output remains compressed.
 
 ## What ran
 
-The unchanged [small runner](../../../rcu-function-switch/run.py) built
+The unchanged [small runner](../../runtime/rcu-function-switch/run.py) built
 [probe.c](probe.c) against `.build/kvm-test-kernel-x86_64` with Kbuild `-j2`,
 compiled [client.cpp](client.cpp) with static GCC C++17, and booted the existing
 `arch/x86/boot/bzImage` using QEMU `-enable-kvm -cpu host -smp 4 -m 512`.

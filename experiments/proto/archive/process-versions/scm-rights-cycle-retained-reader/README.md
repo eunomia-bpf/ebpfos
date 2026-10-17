@@ -35,7 +35,7 @@ retained compressed and untracked. The existing image was read in place;
 temporary builds were removed. No whole-image batch ran.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
   --probe experiments/proto/archive/process-versions/scm-rights-cycle-retained-reader --out results/NEW-RUN
 python3 experiments/proto/archive/process-versions/scm-rights-cycle-retained-reader/extract.py \
   results/NEW-RUN experiments/proto/archive/process-versions/scm-rights-cycle-retained-reader/measurements.csv

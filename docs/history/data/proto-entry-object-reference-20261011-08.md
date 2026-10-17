@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-entry-object-reference-20261011-08`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/entry-object-reference/README.md](../../../experiments/proto/entry-object-reference/README.md):
+From [experiments/proto/archive/runtime/entry-object-reference/README.md](../../../experiments/proto/archive/runtime/entry-object-reference/README.md):
 
 > Analysis, summary, cases,
 > lifetimes, stages, bindings,
@@ -26,7 +26,7 @@ Observed results (source statements, including failed attempts):
 - `proto-entry-object-reference-20261011-08/native-disassembly.log.gz`: 972: R_X86_64_PLT32	__stack_chk_fail-0x4
 - `proto-entry-object-reference-20261011-08/native-disassembly.log.gz`: da7: R_X86_64_PLT32	__stack_chk_fail-0x4
 - `proto-entry-object-reference-20261011-08/commit-audit.json.gz`: path_count=33
-- `proto-entry-object-reference-20261011-08/commit.log.gz`: create mode 100644 experiments/proto/entry-object-reference/summary.csv
+- `proto-entry-object-reference-20261011-08/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/entry-object-reference/summary.csv
 - `proto-entry-object-reference-20261011-08/native/kernel.log.gz`: [    0.495339] busybox (72) used greatest stack depth: 13848 bytes left
 - `proto-entry-object-reference-20261011-08/native/kernel.log.gz`: [    0.518274] busybox (78) used greatest stack depth: 13800 bytes left
 - `proto-entry-object-reference-20261011-08/native/kernel.log.gz`: [    0.548525] control (79) used greatest stack depth: 13688 bytes left
@@ -51,11 +51,11 @@ Extraction limitations (current raw availability is recorded in the inventory):
 
 - proto-entry-object-reference-20261011-08/publication-expected.json.gz: scalar docs/implementation.md too large for a key-data record
 - proto-entry-object-reference-20261011-08/publication-expected.json.gz: scalar docs/lessons.md too large for a key-data record
-- proto-entry-object-reference-20261011-08/publication-expected.json.gz: scalar experiments/proto/entry-object-reference/cases.csv too large for a key-data record
-- proto-entry-object-reference-20261011-08/publication-expected.json.gz: scalar experiments/proto/entry-object-reference/control.cpp too large for a key-data record
-- proto-entry-object-reference-20261011-08/publication-expected.json.gz: scalar experiments/proto/entry-object-reference/extract.py too large for a key-data record
-- proto-entry-object-reference-20261011-08/publication-expected.json.gz: scalar experiments/proto/entry-object-reference/lifetimes.csv too large for a key-data record
-- proto-entry-object-reference-20261011-08/publication-expected.json.gz: scalar experiments/proto/entry-object-reference/stages.csv too large for a key-data record
+- proto-entry-object-reference-20261011-08/publication-expected.json.gz: scalar experiments/proto/archive/runtime/entry-object-reference/cases.csv too large for a key-data record
+- proto-entry-object-reference-20261011-08/publication-expected.json.gz: scalar experiments/proto/archive/runtime/entry-object-reference/control.cpp too large for a key-data record
+- proto-entry-object-reference-20261011-08/publication-expected.json.gz: scalar experiments/proto/archive/runtime/entry-object-reference/extract.py too large for a key-data record
+- proto-entry-object-reference-20261011-08/publication-expected.json.gz: scalar experiments/proto/archive/runtime/entry-object-reference/lifetimes.csv too large for a key-data record
+- proto-entry-object-reference-20261011-08/publication-expected.json.gz: scalar experiments/proto/archive/runtime/entry-object-reference/stages.csv too large for a key-data record
 - proto-entry-object-reference-20261011-08/compiled/b-0-0-4-program.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
 
 270 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.

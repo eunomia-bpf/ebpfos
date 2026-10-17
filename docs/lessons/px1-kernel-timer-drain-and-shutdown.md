@@ -4,9 +4,9 @@ Draining current execution and disabling future timer arms are separate Linux op
 
 ## What happened
 
-On 2026-10-10 [e997c38e](https://github.com/eunomia-bpf/ebpfos/commit/e997c38e), the [native KVM prototype](../../experiments/proto/kernel-timer-shutdown/README.md),
-[analysis](../../experiments/proto/kernel-timer-shutdown/analysis.md) and adjacent
-[24-row CSV](../../experiments/proto/kernel-timer-shutdown/measurements.csv)
+On 2026-10-10 [e997c38e](https://github.com/eunomia-bpf/ebpfos/commit/e997c38e), the [native KVM prototype](../../experiments/proto/archive/runtime/kernel-timer-shutdown/README.md),
+[analysis](../../experiments/proto/archive/runtime/kernel-timer-shutdown/analysis.md) and adjacent
+[24-row CSV](../../experiments/proto/archive/runtime/kernel-timer-shutdown/measurements.csv)
 cite [retained compressed raw output](../../results/px1-kernel-timer-shutdown-20261010a/).
 Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63 ran the native diagnostic module
 on four vCPUs. There is no eBPF admission or execution claim.

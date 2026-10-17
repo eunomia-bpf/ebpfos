@@ -68,7 +68,7 @@ Results untracked; existing image read in place; temporary executable/initramfs
 removed. No whole-image batch ran.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py --native \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py --native \
   --probe experiments/proto/archive/process-versions/futex-requeue-bitset \
   --out results/px1-futex-requeue-bitset-REPEAT
 ```

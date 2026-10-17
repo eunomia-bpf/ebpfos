@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-delayed-work-retirement-20261010b`. Run da
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/delayed-work-retirement/README.md](../../../experiments/proto/delayed-work-retirement/README.md):
+From [experiments/proto/archive/runtime/delayed-work-retirement/README.md](../../../experiments/proto/archive/runtime/delayed-work-retirement/README.md):
 
 > Analysis of both runs, final CSV,
 > initial CSV,

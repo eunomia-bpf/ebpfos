@@ -2,7 +2,7 @@
 
 Verification of every candidate does not make separate export attachments a
 transaction. Restoring a binding also does not reverse state changes made
-through it. The [two-helper prototype](../../experiments/proto/two-helper-publication/README.md)
+through it. The [two-helper prototype](../../experiments/proto/archive/runtime/two-helper-publication/README.md)
 measured both limits with actual stock compiled execution.
 
 In `results/proto-two-helper-publication-20261011-01/`, all 32 second
@@ -14,7 +14,7 @@ case. Sixteen controls withholding entries kept both counters at zero through
 rollback. Subsequent successful two-helper publication worked in all trials.
 Separate native static-call runs matched the 144 functional calls per guest;
 they did not measure the BPF attachment failure. All 97 loads admitted with
-unchanged verifier budgets. [Analysis and CSVs](../../experiments/proto/two-helper-publication/analysis.md).
+unchanged verifier budgets. [Analysis and CSVs](../../experiments/proto/archive/runtime/two-helper-publication/analysis.md).
 
 The stock attachment operation acts on one target and rejects an already
 occupied target. It does not unwind a previously attached different target.

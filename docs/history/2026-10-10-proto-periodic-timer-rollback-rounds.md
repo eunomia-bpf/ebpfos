@@ -75,8 +75,8 @@ The existing image was read in place; temporary executable/initramfs files
 were removed. No whole-image batch ran.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py --native \
-  --probe experiments/proto/periodic-timer-rollback \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py --native \
+  --probe experiments/proto/archive/runtime/periodic-timer-rollback \
   --out results/px1-periodic-timer-rollback-new
 ```
 

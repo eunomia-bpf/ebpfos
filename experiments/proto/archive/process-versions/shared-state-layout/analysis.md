@@ -1,6 +1,6 @@
 # Scalar call compatibility leaves a state-layout obligation
 
-The preceding [exported-reference control](../../../exported-object-write/README.md)
+The preceding [exported-reference control](../../runtime/exported-object-write/README.md)
 kept one object layout throughout publication. This experiment measures the
 next layout obligation: a scalar export can access state whose layout is not
 represented by its callable arguments. The earlier

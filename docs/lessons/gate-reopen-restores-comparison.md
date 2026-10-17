@@ -2,7 +2,7 @@
 
 A closed bit and active-call count record the current entry condition, not
 the publication generation at which a caller read them. The
-[entry closure race](../../experiments/proto/entry-close-race/README.md)
+[entry closure race](../../experiments/proto/archive/runtime/entry-close-race/README.md)
 measured this distinction with actual compiled helpers and the stock JIT.
 
 In `results/proto-entry-close-race-20261011-01/`, a caller read zero and paused
@@ -13,7 +13,7 @@ compare/exchanges then succeeded and executed new/new helpers. Sixteen
 unchanged-open controls executed original/original. Separate native Linux
 static-call runs matched all 48 cases and 80 completed bodies per guest.
 Locals, counts and gate checks had zero errors; 97 stock loads admitted with
-unchanged budgets. [Analysis and CSVs](../../experiments/proto/entry-close-race/analysis.md).
+unchanged budgets. [Analysis and CSVs](../../experiments/proto/archive/runtime/entry-close-race/analysis.md).
 
 This is not an observed corruption: admission after reopening uses the new
 helpers, and the fixture caches no old state before acquiring its permit.

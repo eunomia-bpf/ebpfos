@@ -39,7 +39,7 @@ The second build, first guest execution and first extraction passed.
 Reproduce from the repository root:
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
   --probe experiments/proto/archive/process-versions/splice-operations-transfer \
   --out results/px1-splice-operations-transfer-new-run
 python3 experiments/proto/archive/process-versions/splice-operations-transfer/extract.py \

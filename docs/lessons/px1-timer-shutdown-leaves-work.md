@@ -4,9 +4,9 @@ A timer can be shut down while work it previously queued still owns the old call
 
 ## What happened
 
-On 2026-10-10 [2dc0a16e](https://github.com/eunomia-bpf/ebpfos/commit/2dc0a16e), the [native KVM prototype](../../experiments/proto/timer-workqueue-shutdown/README.md),
-[analysis](../../experiments/proto/timer-workqueue-shutdown/analysis.md) and adjacent
-[24-row CSV](../../experiments/proto/timer-workqueue-shutdown/measurements.csv)
+On 2026-10-10 [2dc0a16e](https://github.com/eunomia-bpf/ebpfos/commit/2dc0a16e), the [native KVM prototype](../../experiments/proto/archive/runtime/timer-workqueue-shutdown/README.md),
+[analysis](../../experiments/proto/archive/runtime/timer-workqueue-shutdown/analysis.md) and adjacent
+[24-row CSV](../../experiments/proto/archive/runtime/timer-workqueue-shutdown/measurements.csv)
 cite retained compressed raw output under
 `results/px1-timer-workqueue-shutdown-20261010a/`. Linux
 `7.1.8-00269-gb809cfaaf37b-dirty` #63 ran a native module on four vCPUs;

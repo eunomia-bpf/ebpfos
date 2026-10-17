@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-two-helper-publication-20261011-01.tar.g
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/two-helper-publication/README.md](../../../experiments/proto/two-helper-publication/README.md):
+From [experiments/proto/archive/runtime/two-helper-publication/README.md](../../../experiments/proto/archive/runtime/two-helper-publication/README.md):
 
 > Analysis, summary CSV, per-call CSV,
 > attachment CSV, admission CSV,
@@ -21,7 +21,7 @@ Observed results (source statements, including failed attempts):
 
 - `proto-two-helper-publication-20261011-01/commit.log.gz`: [main 860672d4f] proto: measure failed publication across two compiled helpers
 - `proto-two-helper-publication-20261011-01/native-disassembly.log.gz`: 254: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `proto-two-helper-publication-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/two-helper-publication/summary.csv
+- `proto-two-helper-publication-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/two-helper-publication/summary.csv
 - `proto-two-helper-publication-20261011-01/native/kernel.log.gz`: [    1.622107] busybox (68) used greatest stack depth: 13848 bytes left
 - `proto-two-helper-publication-20261011-01/native/kernel.log.gz`: [    1.626005] busybox (69) used greatest stack depth: 13808 bytes left
 - `proto-two-helper-publication-20261011-01/native/kernel.log.gz`: [    1.722450] busybox (73) used greatest stack depth: 13800 bytes left

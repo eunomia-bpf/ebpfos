@@ -35,7 +35,7 @@ No raw result is removed. There are no failed attempts or console row
 reassemblies in this run. Every long client row is intact; the extractor
 does not remove kernel notices or supply missing fields.
 
-The unchanged [small KVM runner](../../../rcu-function-switch/run.py) builds the
+The unchanged [small KVM runner](../../runtime/rcu-function-switch/run.py) builds the
 native observer through the configured kernel's actual Kbuild and the C++
 client with GCC/G++ 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1). GNU ld is 2.42;
 QEMU is 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18). The command uses

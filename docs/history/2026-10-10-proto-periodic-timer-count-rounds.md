@@ -75,8 +75,8 @@ view. The raw console is unchanged. The existing image was read in place,
 temporary executable/initramfs files were removed, and no whole-image batch ran.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py --native \
-  --probe experiments/proto/periodic-timer-count \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py --native \
+  --probe experiments/proto/archive/runtime/periodic-timer-count \
   --out results/px1-periodic-timer-count-new
 ```
 

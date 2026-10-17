@@ -56,7 +56,7 @@ source fact. The original `hrtimer_active` and marked XArray outlining
 controls also remain rejected. These are measured limitations, not remaining
 reasons to rerun those same questions.
 
-RT's [entry-count scaling](../entry-drain-scaling/README.md) is measured:
+RT's [entry-count scaling](../archive/runtime/entry-drain-scaling/README.md) is measured:
 compiled idle close/inspection/reopen totals are 510/1,740/6,620 ns for
 8/32/128 bindings. The [later handoff](handoff.md) reproduces these timings
 from retained compressed KVM output and distinguishes later WK blockers

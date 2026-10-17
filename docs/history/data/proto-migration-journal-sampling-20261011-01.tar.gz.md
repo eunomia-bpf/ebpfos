@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-journal-sampling-20261011-01.t
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-journal-sampling/README.md](../../../experiments/proto/migration-journal-sampling/README.md):
+From [experiments/proto/archive/runtime/migration-journal-sampling/README.md](../../../experiments/proto/archive/runtime/migration-journal-sampling/README.md):
 
 > Analysis, summary, cases,
 > states, actor reports, admission,
@@ -22,7 +22,7 @@ Observed results (source statements, including failed attempts):
 
 - `proto-migration-journal-sampling-20261011-01/committed-diff.log.gz`: -| PX2 | assistant (assistant model) | The one prototype lane: real watermark/GCD/XArray steps and list/tree phases measured. Machine state and entry: typed PTE preservation, cross-CPU NMI frames, read-fault recovery and nonblocking NMI acquisition execute; admitted stack transfer, U’s per-CPU producer integration, compiled replacement/invalidation and general compiled NMI entry remain open. Run-time replacement: stock compiled helper rebinding, active-helper closure, JIT block release, two-export publication failure, compiled entry closure/draining, the read-before-permit closure/reopening race, scalar state-read ordering and owned-referen
 - `proto-migration-journal-sampling-20261011-01/committed-diff.log.gz`: +claims fail against the second ownership word and return ECANCELED=125 without
-- `proto-migration-journal-sampling-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/migration-journal-sampling/summary.csv
+- `proto-migration-journal-sampling-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-journal-sampling/summary.csv
 - `proto-migration-journal-sampling-20261011-01/analysis.md.gz`: original-access cohort. Per guest, [summary](summary.csv) records 16 wrong
 - `proto-migration-journal-sampling-20261011-01/analysis.md.gz`: final reads for data-first sampling, 16 mixed observations rejected for
 - `proto-migration-journal-sampling-20261011-01/analysis.md.gz`: undos, 16 rejected claims and 32 original-tag no-ops. All 48 held undos finish;

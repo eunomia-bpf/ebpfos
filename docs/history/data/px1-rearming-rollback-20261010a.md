@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-rearming-rollback-20261010a`. Run date 202
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/rearming-work-rollback/README.md](../../../experiments/proto/rearming-work-rollback/README.md):
+From [experiments/proto/archive/runtime/rearming-work-rollback/README.md](../../../experiments/proto/archive/runtime/rearming-work-rollback/README.md):
 
 > Raw console/build logs, identities, commands and analysis.
 > Existing kernel image read in place; temporary module/initramfs removed.

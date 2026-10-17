@@ -56,7 +56,7 @@ nullable global prototype instead reach the call and reject at its nonnull
 argument check. Raw `results/v-nonnull-call-proof-20261011/` retains all three
 controls. No pointer-mask repair or changed verifier policy is introduced.
 
-[Migration nested access](../../experiments/proto/migration-nested-access/README.md)
+[Migration nested access](../../experiments/proto/archive/runtime/migration-nested-access/README.md)
 recurs at the same pointer/NULL selection boundary. The first native KVM run
 completes, but the compiled fixture rejects with `R5 bitwise operator &= on
 pointer prohibited`, EACCES=-13, after 314 processed instructions at the

@@ -36,7 +36,7 @@ pipe/wait fields written. The ioctl input is static and serialized.
 ## What ran
 
 Only `results/px1-pipe-poll-merge-wait-20261010a/` was created. The unchanged
-[small native runner](../../../rcu-function-switch/run.py) built the C module with
+[small native runner](../../runtime/rcu-function-switch/run.py) built the C module with
 native Kbuild and the client with static C++17, then ran QEMU
 `-enable-kvm -cpu host -smp 4 -m 512`. It read the existing
 `.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage` in place; its temporary

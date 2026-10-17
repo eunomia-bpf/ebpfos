@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-abort-active-owner-20261011-01
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-abort-active-owner/README.md](../../../experiments/proto/migration-abort-active-owner/README.md):
+From [experiments/proto/archive/runtime/migration-abort-active-owner/README.md](../../../experiments/proto/archive/runtime/migration-abort-active-owner/README.md):
 
 > Analysis, summary, cases,
 > states, actor reports, admission,
@@ -21,8 +21,8 @@ Observed results (source statements, including failed attempts):
 
 - `proto-migration-abort-active-owner-20261011-01/extraction-initial.log.gz`: AssertionError: ({'mode': 'native', 'policy': 'abort_while_held', 'trial': '0', 'phase': 'initialized', 'word0': '100', 'word1': '1000', 'sum': '0', 'calls': '0', 'version': '0', 'saved_counter': '0', 'saved_valid': '0', 'progress_phase': '0', 'reached': '0', 'release': '0', 'done': '0', 'timeouts': '0', 'caller_done': '1'}, {'mode': 'native', 'policy': 'abort_while_held', 'trial': 0, 'phase': 'initialized', 'word0': 100, 'word1': 1000, 'sum': 0, 'calls': 0, 'version': 0, 'saved_counter': 0, 'saved_valid': 0, 'progress_phase': 0, 'reached': 0, 'release': 0, 'done': 0, 'timeouts': 0, 'caller_done': 0})
 - `proto-migration-abort-active-owner-20261011-01/component-btf.log.gz`: 'prefix_failures' type_id=12 bits_offset=576
-- `proto-migration-abort-active-owner-20261011-01/publication-commit.log.gz`: {"argv": ["git", "commit", "--only", "-m", "proto: measure undo while a reserved migrator remains active", "--", "docs/implementation.md", "docs/lessons/migration-undo-value-validity.md", "experiments/proto/migration-abort-active-owner/README.md", "experiments/proto/migration-abort-active-owner/abi.h", "experiments/proto/migration-abort-active-owner/admission.csv", "experiments/proto/migration-abort-active-owner/analysis.md", "experiments/proto/migration-abort-active-owner/attempts.csv", "experiments/proto/migration-abort-active-owner/cases.csv", "experiments/proto/migration-abort-active-owner/component.c", "experiments/proto/migrat
-- `proto-migration-abort-active-owner-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/migration-abort-active-owner/summary.csv
+- `proto-migration-abort-active-owner-20261011-01/publication-commit.log.gz`: {"argv": ["git", "commit", "--only", "-m", "proto: measure undo while a reserved migrator remains active", "--", "docs/implementation.md", "docs/lessons/migration-undo-value-validity.md", "experiments/proto/archive/runtime/migration-abort-active-owner/README.md", "experiments/proto/archive/runtime/migration-abort-active-owner/abi.h", "experiments/proto/archive/runtime/migration-abort-active-owner/admission.csv", "experiments/proto/archive/runtime/migration-abort-active-owner/analysis.md", "experiments/proto/archive/runtime/migration-abort-active-owner/attempts.csv", "experiments/proto/archive/runtime/migration-abort-active-owner/cases.csv", "experiments/proto/archive/runtime/migration-abort-active-owner/component.c", "experiments/proto/migrat
+- `proto-migration-abort-active-owner-20261011-01/publication-commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-abort-active-owner/summary.csv
 - `proto-migration-abort-active-owner-20261011-01/analysis.md.gz`: and recursion misses. All [48 loads](admission.csv) admitted: 252 loaded BPF
 - `proto-migration-abort-active-owner-20261011-01/analysis.md.gz`: instructions, 1,485 JIT bytes in two functions, 1,593 processed verifier
 - `proto-migration-abort-active-owner-20261011-01/analysis.md.gz`: remain open. The explicit diagnostic hold and fixture error establish no

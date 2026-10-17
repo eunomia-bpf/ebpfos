@@ -8,7 +8,7 @@ host build and the first KVM execution passed; there is no omitted attempt.
 
 ## What ran
 
-The unchanged [small runner](../../../rcu-function-switch/run.py) built
+The unchanged [small runner](../../runtime/rcu-function-switch/run.py) built
 [probe.c](probe.c) against `.build/kvm-test-kernel-x86_64`, built
 [client.cpp](client.cpp) as a static C++17 program, and booted the existing
 `arch/x86/boot/bzImage` directly with QEMU `-enable-kvm -cpu host -smp 4 -m 512`.

@@ -6,10 +6,10 @@ Unread shared output is not private state of the producer that failed. Draining 
 
 On 2026-10-10 [23b75dd7f](https://github.com/eunomia-bpf/ebpfos/commit/23b75dd7f93001e388a7b72373367d1f8abd3043) published the GCC/G++ 13.3.0 native control using Linux `b809cfaaf37b` #63 and QEMU 8.2.2.
 
-The [native prototype](../../experiments/proto/rollback-shared-pipe-drain/README.md)
+The [native prototype](../../experiments/proto/archive/runtime/rollback-shared-pipe-drain/README.md)
 ran 96 KVM cases on 2026-10-10. Its
-[analysis](../../experiments/proto/rollback-shared-pipe-drain/analysis.md) and
-adjacent [CSV](../../experiments/proto/rollback-shared-pipe-drain/measurements.csv)
+[analysis](../../experiments/proto/archive/runtime/rollback-shared-pipe-drain/analysis.md) and
+adjacent [CSV](../../experiments/proto/archive/runtime/rollback-shared-pipe-drain/measurements.csv)
 cite retained compressed raw under
 `results/px1-rollback-shared-pipe-drain-20261010a/`.
 

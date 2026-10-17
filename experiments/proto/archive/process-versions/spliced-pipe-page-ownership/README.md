@@ -39,7 +39,7 @@ batch ran.
 Reproduce from the repository root:
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
   --probe experiments/proto/archive/process-versions/spliced-pipe-page-ownership \
   --out results/px1-spliced-pipe-page-ownership-new-run
 python3 experiments/proto/archive/process-versions/spliced-pipe-page-ownership/extract.py \

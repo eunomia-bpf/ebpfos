@@ -1,6 +1,6 @@
 # An atomic migration claim did not make the new fields ready
 
-In [migration-claim-ready](../../experiments/proto/migration-claim-ready/README.md),
+In [migration-claim-ready](../../experiments/proto/archive/runtime/migration-claim-ready/README.md),
 a compare/exchange changed a record's tag from original to ready before its
 counter and marker fields were swapped. It selected exactly one migrator,
 but all 16 intervening reads per native/stock-JIT guest interpreted the
@@ -24,7 +24,7 @@ premature ready value supplies the wrong interpretation.
 
 ## A writer had selected the old layout before busy was claimed
 
-[Migration active access](../../experiments/proto/migration-active-access/README.md)
+[Migration active access](../../experiments/proto/archive/runtime/migration-active-access/README.md)
 holds a normal writer after it checks original=0 and selects its field offset,
 but before its atomic increment. Claiming busy selects a migrator, which swaps
 the fields and publishes ready=2 while that writer remains active. All 16
@@ -60,7 +60,7 @@ product or verifier rule is added.
 
 ## A successful access retry retained an earlier field selection
 
-[Migration access retry](../../experiments/proto/migration-access-retry/README.md)
+[Migration access retry](../../experiments/proto/archive/runtime/migration-access-retry/README.md)
 holds an ordinary writer after it reads original=0 and selects counter offset
 0, but before reserving access. Migration claims busy, swaps the two words
 and publishes ready=2. The writer's first CAS expecting 0 fails against 2;
@@ -90,7 +90,7 @@ the requirements, with no new product or verifier rule.
 
 ## Releasing one writer erased another active reservation
 
-[Migration access count](../../experiments/proto/migration-access-count/README.md)
+[Migration access count](../../experiments/proto/archive/runtime/migration-access-count/README.md)
 measures two successful overlapping reservations. CPU 2 reserves access and
 holds before its field increment. CPU 1 reserves a second access, updates the
 counter and returns. All 16 releases clearing the shared count per separate
@@ -121,7 +121,7 @@ requirements; no new product or verifier rule is added.
 
 ## Releasing a read between field loads changed its result
 
-[Migration read release](../../experiments/proto/migration-read-release/README.md)
+[Migration read release](../../experiments/proto/archive/runtime/migration-read-release/README.md)
 reserves original-layout access and reads the counter, then holds before
 loading the marker through its already selected field address. All 16 releases
 before the second load per separate native/stock-JIT KVM guest permit migration
@@ -151,7 +151,7 @@ verifier rule is added.
 
 ## Nested access during closure changed an admitted outer call
 
-[Migration nested access](../../experiments/proto/migration-nested-access/README.md)
+[Migration nested access](../../experiments/proto/archive/runtime/migration-nested-access/README.md)
 holds an outer call after it reserves access and updates the counter, but
 before its direct helper's second update. Migration closes new admission while
 retaining that reservation. All 16 fresh helper reacquisitions per final
@@ -187,7 +187,7 @@ requirements; no product or verifier rule is added.
 
 ## A reservation on one object did not protect its helper's other object
 
-[Migration access object](../../experiments/proto/migration-access-object/README.md)
+[Migration access object](../../experiments/proto/archive/runtime/migration-access-object/README.md)
 separates the object reserved by the outer call, A, from the object updated by
 its direct helper, B. Both have the same type and remain allocated. The outer
 call holds A's reservation after updating A and selecting B's counter address.
@@ -218,7 +218,7 @@ retain the requirements; no product or verifier rule is added.
 
 ## Transferred access outlived its parent entry
 
-[Migration access handoff](../../experiments/proto/migration-access-handoff/README.md)
+[Migration access handoff](../../experiments/proto/archive/runtime/migration-access-handoff/README.md)
 measures a parent that returns after its first counter update, leaving a second
 update in a continuation record. Releasing the reservation on return and
 attempting ordinary admission in the later continuation makes all 16
@@ -249,7 +249,7 @@ open. Replacement safety stays in design.md; no product or verifier rule changes
 
 ## Cancellation released access after its continuation had started
 
-[Migration access cancel](../../experiments/proto/migration-access-cancel/README.md)
+[Migration access cancel](../../experiments/proto/archive/runtime/migration-access-cancel/README.md)
 continues the transferred-reservation measurement. A parent returns with a
 reservation and pending continuation. CPU 2 starts that continuation and holds
 a selected counter address. All 16 policies per separate native/stock-JIT KVM
@@ -281,7 +281,7 @@ safety retains the requirement; no product or verifier rule changes.
 
 ## A cancelled entry claimed the next continuation's reservation
 
-[Migration access reuse](../../experiments/proto/migration-access-reuse/README.md)
+[Migration access reuse](../../experiments/proto/archive/runtime/migration-access-reuse/README.md)
 holds an old continuation before its running claim, after it saves pending,
 increment and field offset. Cancellation releases the old reservation; copying
 moves the counter; a second parent reuses the record with a new reservation.
@@ -315,7 +315,7 @@ Replacement safety remains in design.md; no product or verifier rule changes.
 
 ## Packed count overflow admitted copying with pending work
 
-[Migration access capacity](../../experiments/proto/migration-access-capacity/README.md)
+[Migration access capacity](../../experiments/proto/archive/runtime/migration-access-capacity/README.md)
 measures a previously untested count boundary. The fixture deliberately assigns
 eight bits to two phase bits and six reservation-count bits. Sixty-four actual
 parent entries retain reservations in distinct continuation records; no count
@@ -351,7 +351,7 @@ replacement safety remains in design.md.
 
 ## Failed continuation publication leaked an access reservation
 
-[Migration access publish failure](../../experiments/proto/migration-access-publish-failure/README.md)
+[Migration access publish failure](../../experiments/proto/archive/runtime/migration-access-publish-failure/README.md)
 measures a real kernel HASH map at capacity one. The first parent publishes a
 pending continuation and returns with its reservation retained. The second
 parent reserves access, but publishing a different key fails with raw -E2BIG=-7.
@@ -385,7 +385,7 @@ is added; replacement safety remains in design.md.
 
 ## A continuation finished before its publisher's last access
 
-[Migration access ready](../../experiments/proto/migration-access-ready/README.md)
+[Migration access ready](../../experiments/proto/archive/runtime/migration-access-ready/README.md)
 measures a successful publication while the parent remains held before its
 last counter write. A continuation claims the visible record, performs its
 increment and releases transferred access. All 16 early publications per
@@ -416,7 +416,7 @@ rule; replacement safety remains in design.md.
 
 ## First completion released a pending sibling's access
 
-[Migration access siblings](../../experiments/proto/migration-access-siblings/README.md)
+[Migration access siblings](../../experiments/proto/archive/runtime/migration-access-siblings/README.md)
 measures one parent returning with two continuation records protected by one
 transferred reservation. All 16 first-completion releases per separate native
 and stock-JIT KVM guest allow copying while the second record remains pending.
@@ -448,7 +448,7 @@ compiler/verifier rule; replacement safety remains in design.md.
 
 ## Partial group submission retained nonexistent completion work
 
-[Migration access partial group](../../experiments/proto/migration-access-partial-group/README.md)
+[Migration access partial group](../../experiments/proto/archive/runtime/migration-access-partial-group/README.md)
 measures one parent taking one shared reservation for two planned continuations.
 The first publication into a real capacity-one HASH map succeeds; the second
 fails -E2BIG=-7. Both separate native/stock-JIT KVM guests use actual kernel maps.
@@ -486,7 +486,7 @@ kernel or verifier rule changes; replacement safety remains in design.md.
 
 ## A descendant joined after the group's last reservation was released
 
-[Migration access descendant](../../experiments/proto/migration-access-descendant/README.md)
+[Migration access descendant](../../experiments/proto/archive/runtime/migration-access-descendant/README.md)
 starts with one parent reservation and one pending continuation. After the
 parent returns and admission closes, that continuation creates a descendant.
 All 16 late enrollments per separate native/stock-JIT KVM guest subtract the
@@ -524,7 +524,7 @@ kernel or verifier rule changes; replacement safety remains in design.md.
 
 ## Zero pending work was revived before a selected release
 
-[Migration access zero enrollment](../../experiments/proto/migration-access-zero-enrollment/README.md)
+[Migration access zero enrollment](../../experiments/proto/archive/runtime/migration-access-zero-enrollment/README.md)
 measures a group still holding access after its last completion has reduced
 pending work to zero. CPU 2 performs its field update, subtracts completion and
 holds before releasing the reservation. CPU 1 sees group ownership=1 and
@@ -562,7 +562,7 @@ changes; replacement safety remains in design.md.
 
 ## A positive pending count changed before enrollment
 
-[Migration access enrollment compare](../../experiments/proto/migration-access-enrollment-compare/README.md)
+[Migration access enrollment compare](../../experiments/proto/archive/runtime/migration-access-enrollment-compare/README.md)
 measures producers that all initially observe group ownership=1 and pending=1.
 CPU 2 saves that count and the descendant's offset, then holds before enrollment.
 CPU 1 completes the last continuation, decrements pending 1→0, releases access
@@ -599,7 +599,7 @@ compiler, kernel or verifier rule changes; safety remains in design.md.
 
 ## Failed-publication cleanup restored a count across completion
 
-[Migration access failure rollback](../../experiments/proto/migration-access-failure-rollback/README.md)
+[Migration access failure rollback](../../experiments/proto/archive/runtime/migration-access-failure-rollback/README.md)
 measures one stored continuation finishing while another publication is held.
 CPU 2 successfully reserves the second pending contribution (1→2) and holds
 before publishing key 1. CPU 1 completes key 0 and decrements pending 2→1,
@@ -639,7 +639,7 @@ verifier rule changes; safety remains in design.md.
 
 ## Cancellation and failure cleanup removed one contribution twice
 
-[Migration access publication cancellation](../../experiments/proto/migration-access-publication-cancel/README.md)
+[Migration access publication cancellation](../../experiments/proto/archive/runtime/migration-access-publication-cancel/README.md)
 measures cancellation while a new publication is held, followed by actual
 publication failure. A parent takes one reservation, publishes key 0 in a
 capacity-one kernel HASH map, increments the counter and returns. CPU 2 adds
@@ -679,7 +679,7 @@ no compiler, kernel or verifier rule changes. Safety remains in design.md.
 
 ## Successful publication after cancellation escaped pending accounting
 
-[Migration access publication ownership](../../experiments/proto/migration-access-publication-success/README.md)
+[Migration access publication ownership](../../experiments/proto/archive/runtime/migration-access-publication-success/README.md)
 measures real successful publication after cancellation while submission is
 held. A parent takes one reservation, publishes key 0 in a capacity-two kernel
 HASH map, increments the counter and returns. CPU 2 adds another pending
@@ -723,7 +723,7 @@ Safety remains in design.md.
 
 ## Failed publication cleanup checked the state from before its claim
 
-[Migration access publication-claim failure](../../experiments/proto/migration-access-publication-claim-failure/README.md)
+[Migration access publication-claim failure](../../experiments/proto/archive/runtime/migration-access-publication-claim-failure/README.md)
 measures failure after a producer claims publication ownership. A parent takes
 one reservation, publishes key 0 in a capacity-one kernel HASH map, increments
 the counter and returns. CPU 2 reserves another pending contribution 1→2,
@@ -766,7 +766,7 @@ no compiler, kernel or verifier rule changes. Safety remains in design.md.
 
 ## One overlapping submission cleared another's cleanup ownership
 
-[Migration access overlapping submissions](../../experiments/proto/migration-access-overlapping-submissions/README.md)
+[Migration access overlapping submissions](../../experiments/proto/archive/runtime/migration-access-overlapping-submissions/README.md)
 measures two overlapping source submissions sharing one pending-work group.
 A parent takes one reservation, publishes key 0 in a capacity-two kernel HASH
 map, increments the counter and returns. CPU 2 adds a contribution 1→2, claims
@@ -811,7 +811,7 @@ no compiler, kernel or verifier rule changes. Safety remains in design.md.
 
 ## Refused count reservation cleanup removed another producer's contribution
 
-[Migration access reservation-refusal cleanup](../../experiments/proto/migration-access-reservation-refusal-cleanup/README.md)
+[Migration access reservation-refusal cleanup](../../experiments/proto/archive/runtime/migration-access-reservation-refusal-cleanup/README.md)
 measures a count comparison losing to a competing producer while pending stays
 positive. A parent takes one reservation, publishes key 0 in a capacity-three
 kernel HASH map, increments the counter and returns. Admission closes. CPU 2
@@ -856,7 +856,7 @@ Safety remains in design.md.
 
 ## A count-reservation retry accepted work after the group finished
 
-[Migration access reservation retry](../../experiments/proto/migration-access-reservation-retry/README.md)
+[Migration access reservation retry](../../experiments/proto/archive/runtime/migration-access-reservation-retry/README.md)
 executes one retry after a real count comparison loses to another producer.
 CPU 2 observes pending one and holds. CPU 1 reserves 1→2 and publishes key 2;
 CPU 2's first comparison expects one, receives two and adds nothing. It holds
@@ -902,7 +902,7 @@ no compiler, kernel or verifier rule changes. Safety remains in design.md.
 
 ## A saved enrollment count matched a different access group
 
-[Migration access group reuse](../../experiments/proto/migration-access-group-reuse/README.md)
+[Migration access group reuse](../../experiments/proto/archive/runtime/migration-access-group-reuse/README.md)
 measures a producer held before adding a pending contribution, while its
 original group completes and a new parent starts another group after migration.
 The original parent takes access, publishes key 0 and returns. CPU 2 saves
@@ -948,7 +948,7 @@ Safety remains in design.md.
 
 ## Successful publication replaced pending work without removing its contribution
 
-[Migration access publication collision](../../experiments/proto/migration-access-publication-collision/README.md)
+[Migration access publication collision](../../experiments/proto/archive/runtime/migration-access-publication-collision/README.md)
 measures two producers targeting one still-pending kernel HASH key. The returned
 parent holds one access reservation and publishes key 0. CPU 2 reserves pending
 1→2 and holds before publication. CPU 1 reserves 2→3 and really publishes its
@@ -994,7 +994,7 @@ kernel or verifier rule changes. Safety remains in design.md.
 
 ## Refused insertion cleanup deleted another producer's pending record
 
-[Migration access collision cleanup](../../experiments/proto/migration-access-collision-cleanup/README.md)
+[Migration access collision cleanup](../../experiments/proto/archive/runtime/migration-access-collision-cleanup/README.md)
 extends the occupied-key publication result with actual record deletion after
 insert-only refusal. A returned parent owns one access reservation and publishes
 key 0. CPU 2 reserves pending 1→2 and holds before inserting key 1. CPU 1 reserves
@@ -1036,7 +1036,7 @@ trap; no compiler, kernel or verifier rule changes. Safety remains in design.md.
 
 ## Replacing a HASH binding did not stop its already-claimed entry
 
-[Migration access running replacement](../../experiments/proto/migration-access-running-replacement/README.md)
+[Migration access running replacement](../../experiments/proto/archive/runtime/migration-access-running-replacement/README.md)
 measures successful replacement while an old admitted entry still holds the
 original kernel map value pointer. A returned parent holds one access reservation
 and publishes key 0. Admission closes. CPU 2 claims active 1→0 and holds before

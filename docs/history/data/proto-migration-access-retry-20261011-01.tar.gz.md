@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-retry-20261011-01.tar.g
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-retry/README.md](../../../experiments/proto/migration-access-retry/README.md):
+From [experiments/proto/archive/runtime/migration-access-retry/README.md](../../../experiments/proto/archive/runtime/migration-access-retry/README.md):
 
 > Analysis, summary, cases,
 > states, actor reports, admission,
@@ -22,7 +22,7 @@ Observed results (source statements, including failed attempts):
 
 - `proto-migration-access-retry-20261011-01/committed-diff.log.gz`: +96 ordinary writes make 96 first access claims, 32 fail, and all 32 retries
 - `proto-migration-access-retry-20261011-01/committed-diff.log.gz`: +**Question.** After migration makes an accessor's first reservation fail,
-- `proto-migration-access-retry-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/migration-access-retry/summary.csv
+- `proto-migration-access-retry-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-retry/summary.csv
 - `proto-migration-access-retry-20261011-01/analysis.md.gz`: actual unchanged cohort. [Summary](summary.csv) records 16 wrong first-write
 - `proto-migration-access-retry-20261011-01/analysis.md.gz`: 48 releases. Normal writes make 96 first access claims (32 fail), 32 retries,
 - `proto-migration-access-retry-20261011-01/analysis.md.gz`: EAGAIN=11 or EBUSY=16 path is exercised; a failed CAS is an internal observation

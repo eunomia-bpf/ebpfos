@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-percpu-layout-population-20261011-01.tar
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/percpu-layout-population/README.md](../../../experiments/proto/percpu-layout-population/README.md):
+From [experiments/proto/archive/runtime/percpu-layout-population/README.md](../../../experiments/proto/archive/runtime/percpu-layout-population/README.md):
 
 > Analysis, summary, cases,
 > stages, CPU transitions, bindings,

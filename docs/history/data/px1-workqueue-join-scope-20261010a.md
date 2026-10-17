@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-workqueue-join-scope-20261010a`. Run date 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/workqueue-join-scope/README.md](../../../experiments/proto/workqueue-join-scope/README.md):
+From [experiments/proto/archive/runtime/workqueue-join-scope/README.md](../../../experiments/proto/archive/runtime/workqueue-join-scope/README.md):
 
 > Analysis, 18-row CSV,
 > lesson.

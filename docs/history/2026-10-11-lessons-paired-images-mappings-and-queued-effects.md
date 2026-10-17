@@ -73,7 +73,7 @@ page lifetime and shootdown, without proposing another verifier extension.
 Native window timings include restoration and calls; no compiled MM,
 remote reclamation or invalidation cost is established.
 
-The [actual timer-requeue pilot](../../experiments/proto/timer-queued-work-drain/analysis.md)
+The [actual timer-requeue pilot](../../experiments/proto/archive/runtime/timer-queued-work-drain/analysis.md)
 passes 16 native cases after a real timer queues a sleeping work item again.
 Eight cancellation cases remove the successor; eight flush cases execute
 both invocations. All 24 executed work rearms are suppressed after shutdown.

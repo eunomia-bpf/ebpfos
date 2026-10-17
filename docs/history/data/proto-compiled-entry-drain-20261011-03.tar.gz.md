@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-compiled-entry-drain-20261011-03.tar.gz`
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/compiled-entry-drain/README.md](../../../experiments/proto/compiled-entry-drain/README.md):
+From [experiments/proto/archive/runtime/compiled-entry-drain/README.md](../../../experiments/proto/archive/runtime/compiled-entry-drain/README.md):
 
 > Analysis, summary, cases,
 > stages, admission, attempts and
@@ -23,7 +23,7 @@ Observed results (source statements, including failed attempts):
 
 - `proto-compiled-entry-drain-20261011-03/native-disassembly.log.gz`: 3c3: R_X86_64_PLT32	__stack_chk_fail-0x4
 - `proto-compiled-entry-drain-20261011-03/native-disassembly.log.gz`: 75b: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `proto-compiled-entry-drain-20261011-03/commit.log.gz`: create mode 100644 experiments/proto/compiled-entry-drain/summary.csv
+- `proto-compiled-entry-drain-20261011-03/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/compiled-entry-drain/summary.csv
 - `proto-compiled-entry-drain-20261011-03/native/kernel.log.gz`: [    1.105498] busybox (70) used greatest stack depth: 13808 bytes left
 - `proto-compiled-entry-drain-20261011-03/native/kernel.log.gz`: [    1.201544] busybox (73) used greatest stack depth: 13800 bytes left
 - `proto-compiled-entry-drain-20261011-03/native/kernel.log.gz`: [    1.265036] control (75) used greatest stack depth: 13688 bytes left

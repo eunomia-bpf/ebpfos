@@ -63,7 +63,7 @@ Results untracked; image read in place; temporary executable/initramfs removed.
 No whole-image batch ran.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py --native \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py --native \
   --probe experiments/proto/archive/process-versions/futex-unmapped-waiter \
   --out results/px1-futex-unmapped-waiter-REPEAT
 ```

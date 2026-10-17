@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-interior-pointers-20261010a.tar.gz`. Run d
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/migration-interior-pointers/README.md](../../../experiments/proto/migration-interior-pointers/README.md):
+From [experiments/proto/archive/runtime/migration-interior-pointers/README.md](../../../experiments/proto/archive/runtime/migration-interior-pointers/README.md):
 
 > **What it teaches.** Field-value preservation is insufficient when object
 > addresses change. Alias enumeration, pointer translation, pointee type and
@@ -19,8 +19,8 @@ From [experiments/proto/migration-interior-pointers/README.md](../../../experime
 > logs, commands and summary.
 >
 > ```sh
-> python3 experiments/proto/rcu-function-switch/run.py \
->   --probe experiments/proto/migration-interior-pointers --native --btf \
+> python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
+>   --probe experiments/proto/archive/runtime/migration-interior-pointers --native --btf \
 >   --out results/px1-interior-pointers-new
 > ```
 

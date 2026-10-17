@@ -7,7 +7,7 @@ first KVM execution and first extraction passed. No guest rerun was needed.
 
 ## What ran
 
-The unchanged [small runner](../../../rcu-function-switch/run.py) built
+The unchanged [small runner](../../runtime/rcu-function-switch/run.py) built
 [probe.c](probe.c) against `.build/kvm-test-kernel-x86_64` with Kbuild `-j2`,
 compiled [client.cpp](client.cpp) as a static C++17 program, and booted the
 existing `arch/x86/boot/bzImage` directly with QEMU

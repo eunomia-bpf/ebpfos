@@ -1,6 +1,6 @@
 # Packet-pipe rollback removes bytes a short read never returns
 
-Recorded from `results/px1-rollback-packet-pipe-drain-20261010a/`. A native C module and C++ client built with GCC/G++ 13.3.0 run in four-vCPU KVM on Linux 7.1.8-00269-gb809cfaaf37b-dirty #63; GNU ld 2.42 and QEMU 8.2.2 are retained. This is a native pipe experiment, with no eBPF admission or compiler change. The [owner analysis](../../../experiments/proto/rollback-packet-pipe-drain/analysis.md) describes the executed fixture.
+Recorded from `results/px1-rollback-packet-pipe-drain-20261010a/`. A native C module and C++ client built with GCC/G++ 13.3.0 run in four-vCPU KVM on Linux 7.1.8-00269-gb809cfaaf37b-dirty #63; GNU ld 2.42 and QEMU 8.2.2 are retained. This is a native pipe experiment, with no eBPF admission or compiler change. The [owner analysis](../../../experiments/proto/archive/runtime/rollback-packet-pipe-drain/analysis.md) describes the executed fixture.
 
 Fresh nonblocking ordinary and packet (`O_DIRECT`) pipes receive module-owned uppercase bytes and another process's lowercase bytes. Socket handshakes fix writer order; both writers finish before rollback, and the receiver starts afterward. Full writes fit the pipe. The fixture injects EIO and restores local generation, counter, status and result fields. It compares draining everything, reading once with capacity equal to the module's write, and a separately executed matched failure before that write.
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-publication-cancel-2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-publication-cancel/README.md](../../../experiments/proto/migration-access-publication-cancel/README.md):
+From [experiments/proto/archive/runtime/migration-access-publication-cancel/README.md](../../../experiments/proto/archive/runtime/migration-access-publication-cancel/README.md):
 
 > Analysis, cases, stages,
 > reports, summary, attempts,
@@ -23,7 +23,7 @@ Observed results (source statements, including failed attempts):
 
 - `proto-migration-access-publication-cancel-20261011-01/first-extraction.log.gz`: 96 trials / 1248 snapshots / 192 reports / 1056 actual entries match; all 48 second publications per guest really fail -7, all 16 unconditional cleanups remove a cancelled contribution twice and allow a wrong-field update before pending-count underflow, while all 16 owned cleanups and 16 failure-first controls preserve updates; 48 stock loads admit.
 - `proto-migration-access-publication-cancel-20261011-01/commit.log.gz`: [main 0428351fe] proto: measure cancellation ownership during failed publication
-- `proto-migration-access-publication-cancel-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/migration-access-publication-cancel/summary.csv
+- `proto-migration-access-publication-cancel-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-publication-cancel/summary.csv
 - `proto-migration-access-publication-cancel-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.min=0.0
 - `proto-migration-access-publication-cancel-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.max=5.0
 - `proto-migration-access-publication-cancel-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.sum=80.0

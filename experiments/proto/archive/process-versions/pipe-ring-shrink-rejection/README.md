@@ -37,7 +37,7 @@ corrected run needs no label repair. One exact console insertion in the
 first run is retained as a reversible JSON string.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
   --probe experiments/proto/archive/process-versions/pipe-ring-shrink-rejection \
   --out results/px1-pipe-ring-shrink-rejection-new-run
 python3 experiments/proto/archive/process-versions/pipe-ring-shrink-rejection/extract.py \

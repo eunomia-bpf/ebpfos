@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-overlapping-submissions
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-overlapping-submissions/README.md](../../../experiments/proto/migration-access-overlapping-submissions/README.md):
+From [experiments/proto/archive/runtime/migration-access-overlapping-submissions/README.md](../../../experiments/proto/archive/runtime/migration-access-overlapping-submissions/README.md):
 
 > Analysis, cases, stages,
 > reports, summary, attempts,
@@ -24,7 +24,7 @@ Observed results (source statements, including failed attempts):
 - `proto-migration-access-overlapping-submissions-20261011-01/first-extraction.log.gz`: 96 trials / 1440 snapshots / 192 reports / 1152 actual entries match; all 48 overlapping second submissions per guest publish and all 48 held first publications really fail -7; all 16 shared-word cases lose cleanup ownership and retain phantom work, while all 16 separate-word cases and 16 cleanup-before-other-completion controls release access and preserve updates; 48 stock loads admit.
 - `proto-migration-access-overlapping-submissions-20261011-01/publication-scope-failure.json.gz`: failing_path=docs/implementation.md
 - `proto-migration-access-overlapping-submissions-20261011-01/prepublication-status.log.gz`: M tools/componentizer/static_calls/pass.cpp
-- `proto-migration-access-overlapping-submissions-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/migration-access-overlapping-submissions/summary.csv
+- `proto-migration-access-overlapping-submissions-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-overlapping-submissions/summary.csv
 - `proto-migration-access-overlapping-submissions-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.min=0.0
 - `proto-migration-access-overlapping-submissions-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.max=5.0
 - `proto-migration-access-overlapping-submissions-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.sum=80.0
@@ -47,10 +47,10 @@ Table format revision: 2.
 
 Extraction limitations (current raw availability is recorded in the inventory):
 
-- proto-migration-access-overlapping-submissions-20261011-01/initial-publication-expected.json.gz: scalar experiments/proto/migration-access-overlapping-submissions/cases.csv too large for a key-data record
-- proto-migration-access-overlapping-submissions-20261011-01/initial-publication-expected.json.gz: scalar experiments/proto/migration-access-overlapping-submissions/maps.csv too large for a key-data record
-- proto-migration-access-overlapping-submissions-20261011-01/initial-publication-expected.json.gz: scalar experiments/proto/migration-access-overlapping-submissions/reports.csv too large for a key-data record
-- proto-migration-access-overlapping-submissions-20261011-01/initial-publication-expected.json.gz: scalar experiments/proto/migration-access-overlapping-submissions/stages.csv too large for a key-data record
+- proto-migration-access-overlapping-submissions-20261011-01/initial-publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-overlapping-submissions/cases.csv too large for a key-data record
+- proto-migration-access-overlapping-submissions-20261011-01/initial-publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-overlapping-submissions/maps.csv too large for a key-data record
+- proto-migration-access-overlapping-submissions-20261011-01/initial-publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-overlapping-submissions/reports.csv too large for a key-data record
+- proto-migration-access-overlapping-submissions-20261011-01/initial-publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-overlapping-submissions/stages.csv too large for a key-data record
 - proto-migration-access-overlapping-submissions-20261011-01/initial-publication-expected.json.gz: scalar docs/lessons/migration-claim-versus-ready.md too large for a key-data record
 - proto-migration-access-overlapping-submissions-20261011-01/initial-publication-expected.json.gz: scalar docs/implementation.md too large for a key-data record
 - proto-migration-access-overlapping-submissions-20261011-01/publication-bases.json.gz: scalar bases.docs/lessons/migration-claim-versus-ready.md too large for a key-data record

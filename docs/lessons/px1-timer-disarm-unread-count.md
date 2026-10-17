@@ -4,7 +4,7 @@ A timer's interval and next deadline do not describe all outstanding progress. D
 
 ## What happened
 
-On 2026-10-10 [84564c7d](https://github.com/eunomia-bpf/ebpfos/commit/84564c7d), the native KVM [periodic-timer-rollback prototype](../../experiments/proto/periodic-timer-rollback/README.md)
+On 2026-10-10 [84564c7d](https://github.com/eunomia-bpf/ebpfos/commit/84564c7d), the native KVM [periodic-timer-rollback prototype](../../experiments/proto/archive/runtime/periodic-timer-rollback/README.md)
 accumulated three unread expiries, queried the timer's schedule, disarmed it,
 and injected failure after one, two or three candidate-field writes. Restoring
 the old absolute phase and interval on the same descriptor reported two

@@ -35,7 +35,7 @@ Uncompressed command/summary duplicates are removed only after this analysis
 and CSV are pushed and equality with their gzip versions is checked. No
 compressed raw result is removed.
 
-The unchanged [small runner](../../../rcu-function-switch/run.py) uses the existing
+The unchanged [small runner](../../runtime/rcu-function-switch/run.py) uses the existing
 `.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage` directly with QEMU
 `-enable-kvm -cpu host -smp 4 -m 512`. The temporary small initramfs contains
 BusyBox, the native observer and static client. Canonical IR, BTF and images

@@ -5,9 +5,9 @@ A delay modification can create new work after cancellation, and its Boolean rep
 ## What happened
 
 On 2026-10-10 [132d3cb5](https://github.com/eunomia-bpf/ebpfos/commit/132d3cb5) published
-the [native KVM prototype](../../experiments/proto/delayed-work-modify/README.md),
-[analysis](../../experiments/proto/delayed-work-modify/analysis.md) and adjacent
-[48-row CSV](../../experiments/proto/delayed-work-modify/measurements.csv)
+the [native KVM prototype](../../experiments/proto/archive/runtime/delayed-work-modify/README.md),
+[analysis](../../experiments/proto/archive/runtime/delayed-work-modify/analysis.md) and adjacent
+[48-row CSV](../../experiments/proto/archive/runtime/delayed-work-modify/measurements.csv)
 cite retained compressed raw output under
 `results/px1-delayed-work-modify-20261010a/`. Four-vCPU KVM Linux
 `7.1.8-00269-gb809cfaaf37b-dirty` #63 ran a native module; no compiled eBPF

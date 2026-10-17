@@ -41,10 +41,10 @@ Extraction limitations (current raw availability is recorded in the inventory):
 - proto-migration-access-overlapping-submissions-20261011-01/publication-bases.json.gz: scalar bases.docs/implementation.md too large for a key-data record
 - proto-migration-access-overlapping-submissions-20261011-01/publication-bases.json.gz: scalar oldrow too large for a key-data record
 - proto-migration-access-overlapping-submissions-20261011-01/publication-bases.json.gz: scalar newrow too large for a key-data record
-- proto-migration-access-overlapping-submissions-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-overlapping-submissions/cases.csv too large for a key-data record
-- proto-migration-access-overlapping-submissions-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-overlapping-submissions/maps.csv too large for a key-data record
-- proto-migration-access-overlapping-submissions-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-overlapping-submissions/reports.csv too large for a key-data record
-- proto-migration-access-overlapping-submissions-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-overlapping-submissions/stages.csv too large for a key-data record
+- proto-migration-access-overlapping-submissions-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-overlapping-submissions/cases.csv too large for a key-data record
+- proto-migration-access-overlapping-submissions-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-overlapping-submissions/maps.csv too large for a key-data record
+- proto-migration-access-overlapping-submissions-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-overlapping-submissions/reports.csv too large for a key-data record
+- proto-migration-access-overlapping-submissions-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-overlapping-submissions/stages.csv too large for a key-data record
 
 108 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
 

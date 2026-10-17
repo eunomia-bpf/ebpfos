@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Direct BTF diagnostics retain the cause of optional libbpf fallback.
 #define main load_program
-#include "../memcmp-length-proof/load.cpp"
+#include "../archive/native-abi/memcmp-length-proof/load.cpp"
 #undef main
 #include <unistd.h>
 int main(int argc,char **argv) {

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-siblings-20261011-01.ta
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-siblings/README.md](../../../experiments/proto/migration-access-siblings/README.md):
+From [experiments/proto/archive/runtime/migration-access-siblings/README.md](../../../experiments/proto/archive/runtime/migration-access-siblings/README.md):
 
 > Analysis, cases, events,
 > summary, admission, attempts,
@@ -22,7 +22,7 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `proto-migration-access-siblings-20261011-01/prepublication-status.log.gz`: M tools/componentizer/static_calls/pass.cpp
-- `proto-migration-access-siblings-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/migration-access-siblings/summary.csv
+- `proto-migration-access-siblings-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-siblings/summary.csv
 - `proto-migration-access-siblings-20261011-01/final-status.log.gz`: M tools/componentizer/static_calls/pass.cpp
 - `proto-migration-access-siblings-20261011-01/native/events.csv.gz`: numeric.count_release_previous.min=0.0
 - `proto-migration-access-siblings-20261011-01/native/events.csv.gz`: numeric.count_release_previous.max=6.0

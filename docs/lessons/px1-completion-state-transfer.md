@@ -8,12 +8,12 @@ that distinction even when the first readiness check agrees.
 ## What happened
 
 On 2026-10-10, [e2f9629b](https://github.com/eunomia-bpf/ebpfos/commit/e2f9629bba67a7cb48e8578784732aca82ddcddf)
-published the [native prototype](../../experiments/proto/completion-state-transfer/README.md), which
+published the [native prototype](../../experiments/proto/archive/runtime/completion-state-transfer/README.md), which
 creates zero, one or three tokens or calls `complete_all`, optionally consumes
 one token, selects unchanged/exact/Boolean/cleared state and executes four
 native timed waits. Its first KVM run,
 `results/px1-completion-state-transfer-20261010a/`, completed all 128 cases and
-512 waits. [Analysis and adjacent CSV](../../experiments/proto/completion-state-transfer/analysis.md)
+512 waits. [Analysis and adjacent CSV](../../experiments/proto/archive/runtime/completion-state-transfer/analysis.md)
 retain 514 records, 102,372 bytes, including separately executed unchanged
 controls and derived totals.
 

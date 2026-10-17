@@ -5,7 +5,7 @@ When one work item has outstanding executions on different worker pools, a synch
 ## What happened
 
 On 2026-10-10 [ce472051](https://github.com/eunomia-bpf/ebpfos/commit/ce472051) published
-the [native KVM prototype](../../experiments/proto/workqueue-join-scope/README.md), which
+the [native KVM prototype](../../experiments/proto/archive/runtime/workqueue-join-scope/README.md), which
 held both executions of one unchanged work item and callback on separate
 normal/high-priority unbound queues. Both enqueues finished before any join;
 no enqueue raced with synchronization. Independent gates released destination
@@ -21,7 +21,7 @@ following destination completion, then returned only after source release.
 All 36 entries retained their tags; final flushing of both queues left no
 active or pending work.
 
-The [analysis](../../experiments/proto/workqueue-join-scope/analysis.md) and [18-row CSV](../../experiments/proto/workqueue-join-scope/measurements.csv) record four-vCPU/512-MB KVM, Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63, GCC 13.3.0 and QEMU 8.2.2. Raw: `results/px1-workqueue-join-scope-20261010a/`. All callback code, queues and state remained allocated until final joins; there was no eBPF admission, product runtime or actual reclamation.
+The [analysis](../../experiments/proto/archive/runtime/workqueue-join-scope/analysis.md) and [18-row CSV](../../experiments/proto/archive/runtime/workqueue-join-scope/measurements.csv) record four-vCPU/512-MB KVM, Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63, GCC 13.3.0 and QEMU 8.2.2. Raw: `results/px1-workqueue-join-scope-20261010a/`. All callback code, queues and state remained allocated until final joins; there was no eBPF admission, product runtime or actual reclamation.
 
 ## Root cause
 
@@ -38,7 +38,7 @@ Draining before a queue move avoids this simultaneous-execution setup but delays
 
 ## Decision and rule location
 
-[Design Safety](../design.md) owns execution lifetime and effect-ledger rebinding. The prototype's [API discussion](../../experiments/proto/workqueue-join-scope/analysis.md) retains both inspected source behavior and the following contract ambiguity:
+[Design Safety](../design.md) owns execution lifetime and effect-ledger rebinding. The prototype's [API discussion](../../experiments/proto/archive/runtime/workqueue-join-scope/analysis.md) retains both inspected source behavior and the following contract ambiguity:
 
 The cancellation API comment says migration is supported and no execution
 remains on return without racing enqueues. That broad wording does not describe

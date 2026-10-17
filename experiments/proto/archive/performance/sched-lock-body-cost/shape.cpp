@@ -2,7 +2,7 @@
 // Ordinary LLVM IR: resolve parallel pointer selections before calls;
 // use an existing [0,2) call-result range to return its low bit.
 #define main earlier_link_main
-#include "../../../sched-typed-set-binding/link.cpp"
+#include "../../native-abi/sched-typed-set-binding/link.cpp"
 #undef main
 static unsigned selections(Function &f){
  SmallVector<SelectInst*,4> group;Value *condition=nullptr;

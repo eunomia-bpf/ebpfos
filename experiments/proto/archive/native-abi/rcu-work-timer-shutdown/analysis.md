@@ -2,7 +2,7 @@
 
 ## Question and native setup
 
-The [preceding RCU control](../../../exit-rcu-descendants/README.md) left callbacks
+The [preceding RCU control](../../runtime/exit-rcu-descendants/README.md) left callbacks
 pending after final task exit, a grace period and a first callback barrier.
 This follow-up crosses callback classes: an RCU callback queues sleeping
 work, which can rearm a timer whose handler can queue work again.
@@ -52,7 +52,7 @@ is changed. All callbacks stay native and resident until ordinary unload.
 ## What ran
 
 Only `results/px1-rcu-work-timer-shutdown-20261010a/` was created. The
-unchanged [focused runner](../../../rcu-function-switch/run.py) builds the module
+unchanged [focused runner](../../runtime/rcu-function-switch/run.py) builds the module
 with native Kbuild and the client with static C++17, then runs QEMU
 `-enable-kvm -cpu host -smp 4 -m 512`. It reads the existing canonical
 `.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage` in place. The temporary

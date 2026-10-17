@@ -162,7 +162,7 @@ The guest reports Linux `7.1.8-00269-gb809cfaaf37b-dirty #63 SMP
 PREEMPT_DYNAMIC`, built October 3 with GCC `13.3.0` (Ubuntu
 `13.3.0-6ubuntu2~24.04.1`) and GNU ld `2.42`. Host GCC/G++ are that same
 version; QEMU is `8.2.2` (Debian `1:8.2.2+ds-0ubuntu1.18`). The unchanged
-[small prototype runner](../../../rcu-function-switch/run.py) uses `-enable-kvm`,
+[small prototype runner](../../runtime/rcu-function-switch/run.py) uses `-enable-kvm`,
 `-cpu host`, four CPUs and 512 MiB. The static C++17 client uses O2, pthread,
 Wall/Wextra/Werror. ERMS and FSRM were absent in all measured rows. The
 existing kernel image and copy object were read in place; no canonical IR,

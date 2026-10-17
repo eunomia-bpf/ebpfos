@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-reservation-retry-20261
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-reservation-retry/README.md](../../../experiments/proto/migration-access-reservation-retry/README.md):
+From [experiments/proto/archive/runtime/migration-access-reservation-retry/README.md](../../../experiments/proto/archive/runtime/migration-access-reservation-retry/README.md):
 
 > Analysis, cases, stages,
 > reports, summary, attempts,

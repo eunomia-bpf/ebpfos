@@ -17,9 +17,9 @@ two entries per separately loaded object and four explicitly owned CPU cells.
 Their layout changes from 32 to 40 bytes, adding an eight-byte reserved prefix;
 the BTF-generated forward and inverse migrations preserve all eight original
 integer fields. The source objects and direct calls remain unchanged. The
-[active-migrator prototype](../proto/migration-abort-active-owner/README.md)
+[active-migrator prototype](../proto/archive/runtime/migration-abort-active-owner/README.md)
 exposed the same recovery boundary, and the
-[store-ownership prototype](../proto/migration-store-ownership/README.md)
+[store-ownership prototype](../proto/archive/runtime/migration-store-ownership/README.md)
 distinguishes the final store from actual code return. This step integrates
 that distinction into the compiled runtime and generated migration path.
 

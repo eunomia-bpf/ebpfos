@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-map-storage-reuse-20261
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-map-storage-reuse/analysis.md](../../../experiments/proto/migration-access-map-storage-reuse/analysis.md):
+From [experiments/proto/archive/runtime/migration-access-map-storage-reuse/analysis.md](../../../experiments/proto/archive/runtime/migration-access-map-storage-reuse/analysis.md):
 
 > There are two retained attempts:
 > `results/proto-migration-access-map-storage-reuse-20261011-01/` and
@@ -28,7 +28,7 @@ Observed results (source statements, including failed attempts):
 
 - `proto-migration-access-map-storage-reuse-20261011-02/allocator-source-excerpts.txt.gz`: /* unit_free() cannot fail. Therefore add an object to atomic
 - `proto-migration-access-map-storage-reuse-20261011-02/extract-final.log.gz`: 2 attempts: 192 execution cases / 2880 snapshots / 384 reports; 96 stock admissions. Each attempt has 32 unlike late-read native/JIT pairs, 16 matching saved-field pairs. Initial rc10/16 expectation failures retained when --first-run is supplied; corrected guests pass.
-- `proto-migration-access-map-storage-reuse-20261011-02/commit.log.gz`: create mode 100644 experiments/proto/migration-access-map-storage-reuse/summary.csv
+- `proto-migration-access-map-storage-reuse-20261011-02/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-map-storage-reuse/summary.csv
 - `proto-migration-access-map-storage-reuse-20261011-02/compiled/base-1-14-verifier.log.gz`: processed 2438 insns (limit 1000000) max_states_per_insn 31 total_states 178 peak_states 223 mark_read 0
 - `proto-migration-access-map-storage-reuse-20261011-02/compiled/base-2-0-verifier.log.gz`: processed 2438 insns (limit 1000000) max_states_per_insn 31 total_states 178 peak_states 223 mark_read 0
 - `proto-migration-access-map-storage-reuse-20261011-02/native/reports.csv.gz`: numeric.count_release_previous.min=0.0

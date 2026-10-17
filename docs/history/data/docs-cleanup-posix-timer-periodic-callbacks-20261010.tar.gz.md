@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-posix-timer-periodic-callbacks-20
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/posix-timer-periodic-callbacks/analysis.md](../../../experiments/proto/posix-timer-periodic-callbacks/analysis.md):
+From [experiments/proto/archive/runtime/posix-timer-periodic-callbacks/analysis.md](../../../experiments/proto/archive/runtime/posix-timer-periodic-callbacks/analysis.md):
 
 > Full report/reproduction.
 > Cleanup audit; CSV.

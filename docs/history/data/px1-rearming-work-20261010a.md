@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-rearming-work-20261010a`. Run date 2026-10
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/rearming-work-migration/README.md](../../../experiments/proto/rearming-work-migration/README.md):
+From [experiments/proto/archive/runtime/rearming-work-migration/README.md](../../../experiments/proto/archive/runtime/rearming-work-migration/README.md):
 
 > Raw console/build logs, identities, commands and analysis.
 > The existing kernel image was read in place; temporary module/initramfs files

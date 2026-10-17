@@ -10,7 +10,7 @@ On 2026-10-10,
 [52a6782b](https://github.com/eunomia-bpf/ebpfos/commit/52a6782b9b314458834f2f8fd4e0fbb7d6052585)
 published 96 deliberately ordered native KVM cases.
 
-The [native KVM prototype](../../experiments/proto/rollback-counter-copyback/README.md)
+The [native KVM prototype](../../experiments/proto/archive/runtime/rollback-counter-copyback/README.md)
 gave two kernel threads owning references to old and replacement counters.
 The replacement increment completed first. The old increment was placed before
 a reconciliation snapshot, between snapshot and store, or after the merge.
@@ -49,8 +49,8 @@ the experiment identifies obligations in the stronger rollback contract.
 The successful atomic merge is limited to additive final state with a known
 base. It supplies no general migration inverse, alias rebinding or field merge.
 
-[Analysis and raw path](../../experiments/proto/rollback-counter-copyback/analysis.md)
-and the adjacent [98-record CSV](../../experiments/proto/rollback-counter-copyback/measurements.csv)
+[Analysis and raw path](../../experiments/proto/archive/runtime/rollback-counter-copyback/analysis.md)
+and the adjacent [98-record CSV](../../experiments/proto/archive/runtime/rollback-counter-copyback/measurements.csv)
 retain all 96 cases, returned values, final values, references and intervals.
 Raw remains under `results/px1-rollback-counter-copyback-20261010a/`.
 The replacement contract remains in [design](../design.md); no generic runtime

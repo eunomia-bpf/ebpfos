@@ -2,7 +2,7 @@
 
 **Question:** How do eight-step and sixteen-step shared loop bodies with
 inline remainders trade cycles, JIT text and verifier work on identical inputs?
-This follows [entry/helper sharing](../entry-helper-text-sharing/README.md).
+This follows [entry/helper sharing](../archive/runtime/entry-helper-text-sharing/README.md).
 
 **Setup:** Three placements of the same C recurrence: fully inline sixteen-step
 loop plus inline 8/4/2/1 tails; global noinline eight-step body plus inline

@@ -32,7 +32,7 @@ retained compressed and untracked. Existing image read in place; temporary
 builds removed. No whole-image batch ran.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
   --probe experiments/proto/archive/process-versions/mapping-split-owners --out results/NEW-RUN
 python3 experiments/proto/archive/process-versions/mapping-split-owners/extract.py \
   results/NEW-RUN experiments/proto/archive/process-versions/mapping-split-owners/measurements.csv

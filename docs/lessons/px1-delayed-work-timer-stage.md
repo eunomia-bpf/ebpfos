@@ -4,12 +4,12 @@ Delayed work can retain a callback and destination queue while still waiting on 
 
 ## What happened
 
-On 2026-10-10 [4b08de37](https://github.com/eunomia-bpf/ebpfos/commit/4b08de37), the [native KVM prototype](../../experiments/proto/delayed-work-retirement/README.md)
-and [analysis](../../experiments/proto/delayed-work-retirement/analysis.md)
+On 2026-10-10 [4b08de37](https://github.com/eunomia-bpf/ebpfos/commit/4b08de37), the [native KVM prototype](../../experiments/proto/archive/runtime/delayed-work-retirement/README.md)
+and [analysis](../../experiments/proto/archive/runtime/delayed-work-retirement/analysis.md)
 cite `results/px1-delayed-work-retirement-20261010a/` and
 `results/px1-delayed-work-retirement-20261010b/`, with adjacent committed
-[initial](../../experiments/proto/delayed-work-retirement/measurements-a.csv)
-and [final](../../experiments/proto/delayed-work-retirement/measurements.csv)
+[initial](../../experiments/proto/archive/runtime/delayed-work-retirement/measurements-a.csv)
+and [final](../../experiments/proto/archive/runtime/delayed-work-retirement/measurements.csv)
 24-row CSVs. Raw is retained compressed. Both four-vCPU KVM native module
 runs passed; neither supplies compiled eBPF admission or execution evidence.
 

@@ -20,7 +20,7 @@ Valid CSV formatting can still conflict with repository publication checks. Open
 
 On 2026-10-10 [47979988](https://github.com/eunomia-bpf/ebpfos/commit/47979988) recorded the failure and preserved-value correction below.
 
-While publishing the [POSIX timer prototype](../../experiments/proto/posix-timer-pending/analysis.md),
+While publishing the [POSIX timer prototype](../../experiments/proto/archive/runtime/posix-timer-pending/analysis.md),
 Python's `csv.DictWriter` used its default CRLF record terminator even though
 the file was opened with `newline=''`. `git diff --cached --check` flagged
 all 37 lines as trailing whitespace. The failed check is retained in

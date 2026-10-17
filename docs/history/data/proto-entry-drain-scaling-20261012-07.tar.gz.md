@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-entry-drain-scaling-20261012-07.tar.gz`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/entry-drain-scaling/analysis.md](../../../experiments/proto/entry-drain-scaling/analysis.md):
+From [experiments/proto/archive/runtime/entry-drain-scaling/analysis.md](../../../experiments/proto/archive/runtime/entry-drain-scaling/analysis.md):
 
 > The completed separate native/eBPF KVM executions in
 > `results/proto-entry-drain-scaling-20261012-07/` match all 13,635 observations.

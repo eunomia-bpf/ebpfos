@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-active-helper-rebind-20261011-01.tar.gz`
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/active-helper-rebind/analysis.md](../../../experiments/proto/active-helper-rebind/analysis.md):
+From [experiments/proto/archive/runtime/active-helper-rebind/analysis.md](../../../experiments/proto/archive/runtime/active-helper-rebind/analysis.md):
 
 > - `results/proto-active-helper-rebind-20261011-01/`: native completes 32 cases.
 >   The original global BPF helper returning a nonzero 64-bit scalar admits;

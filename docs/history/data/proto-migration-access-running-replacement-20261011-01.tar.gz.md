@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-running-replacement-202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-running-replacement/README.md](../../../experiments/proto/migration-access-running-replacement/README.md):
+From [experiments/proto/archive/runtime/migration-access-running-replacement/README.md](../../../experiments/proto/archive/runtime/migration-access-running-replacement/README.md):
 
 > Analysis, cases, stages,
 > reports, summary, attempts,
@@ -22,7 +22,7 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `proto-migration-access-running-replacement-20261011-01/prepublication-status.log.gz`: M tools/componentizer/plan/x86_ir_pass.cpp
-- `proto-migration-access-running-replacement-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/migration-access-running-replacement/summary.csv
+- `proto-migration-access-running-replacement-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-running-replacement/summary.csv
 - `proto-migration-access-running-replacement-20261011-01/verification.log.gz`: Executed archives agree; first builds/guests/extraction pass; actual KVM commands and image SHA, clean boot logs, exact transport change, 48 uniform admission records, CSV sizes and local links checked.
 - `proto-migration-access-running-replacement-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.min=0.0
 - `proto-migration-access-running-replacement-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.max=5.0

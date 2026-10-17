@@ -31,7 +31,7 @@ mechanism and its partial-return behavior is explicitly observed.
 commands and summary.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
   --probe experiments/proto/archive/native-abi/sleeping-call-restart --native \
   --out results/px1-sleep-restart-new
 ```

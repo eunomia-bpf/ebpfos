@@ -1,6 +1,6 @@
 # Queued-layout prototype — retained report
 
-Archived on 2026-10-10. The [current report](../../experiments/proto/queued-work-layout/README.md) remains one page. Original technical content below is preserved verbatim; commands retain repository working-directory context.
+Archived on 2026-10-10. The [current report](../../experiments/proto/archive/runtime/queued-work-layout/README.md) remains one page. Original technical content below is preserved verbatim; commands retain repository working-directory context.
 
 ## Original README
 
@@ -63,8 +63,8 @@ or establish eBPF admission. Both implementations remain allocated throughout.
 module/initramfs files were removed.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
-  --probe experiments/proto/queued-work-layout \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
+  --probe experiments/proto/archive/runtime/queued-work-layout \
   --out results/px1-queued-layout-new
 ```
 

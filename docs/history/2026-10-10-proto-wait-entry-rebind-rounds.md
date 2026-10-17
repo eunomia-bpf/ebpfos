@@ -68,8 +68,8 @@ and `failure.json`. The existing image was read in place; temporary module and
 initramfs files were removed.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
-  --probe experiments/proto/wait-entry-rebind \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
+  --probe experiments/proto/archive/runtime/wait-entry-rebind \
   --out results/px1-wait-rebind-new
 ```
 

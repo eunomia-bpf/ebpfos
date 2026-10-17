@@ -9,7 +9,7 @@ its source and failure log are retained, and no guest rerun was needed.
 
 ## What ran
 
-The unchanged [small KVM runner](../../../rcu-function-switch/run.py) built
+The unchanged [small KVM runner](../../runtime/rcu-function-switch/run.py) built
 [probe.c](probe.c) against `.build/kvm-test-kernel-x86_64`, compiled
 [client.cpp](client.cpp) as a static C++17 program, and booted the existing
 `arch/x86/boot/bzImage` directly with QEMU

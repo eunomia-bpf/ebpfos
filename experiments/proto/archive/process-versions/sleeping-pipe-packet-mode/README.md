@@ -41,7 +41,7 @@ replacement, migration or stock-verifier admission. No whole-image batch ran.
 Reproduce from the repository root:
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
   --probe experiments/proto/archive/process-versions/sleeping-pipe-packet-mode \
   --out results/px1-sleeping-pipe-packet-mode-new-run
 python3 experiments/proto/archive/process-versions/sleeping-pipe-packet-mode/extract.py \

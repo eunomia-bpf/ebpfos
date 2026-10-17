@@ -33,7 +33,7 @@ and [61-record CSV](measurements.csv) retain both guests, exact serial
 interruptions and the host failures. Compressed raw remains untracked.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
   --probe experiments/proto/archive/process-versions/pipe-fresh-writer-merge \
   --out results/px1-pipe-fresh-writer-merge-<fresh-run>
 python3 experiments/proto/archive/process-versions/pipe-fresh-writer-merge/extract.py \

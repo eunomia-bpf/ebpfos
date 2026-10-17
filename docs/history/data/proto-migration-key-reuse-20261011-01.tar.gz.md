@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-key-reuse-20261011-01.tar.gz`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-key-reuse/README.md](../../../experiments/proto/migration-key-reuse/README.md):
+From [experiments/proto/archive/runtime/migration-key-reuse/README.md](../../../experiments/proto/archive/runtime/migration-key-reuse/README.md):
 
 > Analysis, summary, cases,
 > stages, maps, layouts,

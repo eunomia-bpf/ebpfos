@@ -10,7 +10,7 @@ On 2026-10-10,
 [cf0f569c](https://github.com/eunomia-bpf/ebpfos/commit/cf0f569c980da86b1f950f2b2cef784d94c5f83e)
 published the native gate control.
 
-The [native KVM prototype](../../experiments/proto/drain-nested-admission/README.md)
+The [native KVM prototype](../../experiments/proto/archive/runtime/drain-nested-admission/README.md)
 closed an entry gate while an admitted parent needed a descendant before
 returning. A manager waited for active=0 before publication and ordinary
 reopening. Closing every entry stalled both direct and delegated paths in all
@@ -49,8 +49,8 @@ describe delegation. The explicit permission is a narrow control with a
 parent-held lifetime; arbitrary propagation, detached work, multi-component
 cycles and safe code retirement remain outside this experiment.
 
-[Analysis and raw path](../../experiments/proto/drain-nested-admission/analysis.md)
-and the adjacent [50-record CSV](../../experiments/proto/drain-nested-admission/measurements.csv)
+[Analysis and raw path](../../experiments/proto/archive/runtime/drain-nested-admission/analysis.md)
+and the adjacent [50-record CSV](../../experiments/proto/archive/runtime/drain-nested-admission/measurements.csv)
 retain queue/count states, tags and intervals for all 48 cases. Raw remains
 under `results/px1-drain-nested-admission-20261010a/`. The stronger compiled
 switching protocol remains an obligation in [design](../design.md).
@@ -64,6 +64,6 @@ successful cleanup after an override does not prove unaided progress.
 
 ## Related lessons
 
-[Entry-gate prototype](../../experiments/proto/quiescent-entry-gate/README.md),
+[Entry-gate prototype](../../experiments/proto/archive/runtime/quiescent-entry-gate/README.md),
 [release-work descendants](px1-release-work-descendant.md) and
 [producer removal order](px1-effect-removal-order.md).

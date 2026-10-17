@@ -69,7 +69,7 @@ Raw results are untracked; existing image read in place; temporary executable
 and initramfs removed. No whole-image batch ran.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py --native \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py --native \
   --probe experiments/proto/archive/process-versions/epoll-oneshot-state \
   --out results/px1-epoll-oneshot-state-REPEAT
 ```

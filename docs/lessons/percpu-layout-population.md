@@ -2,7 +2,7 @@
 
 ## What happened
 
-The [per-CPU population prototype](../../experiments/proto/percpu-layout-population/README.md)
+The [per-CPU population prototype](../../experiments/proto/archive/runtime/percpu-layout-population/README.md)
 takes CPU 3 offline after an original call, migrates a record whose counter
 and marker offsets swap, and publishes both new accessors before CPU 3
 returns. All 16 online-only trials per separate native/stock-JIT KVM guest
@@ -12,8 +12,8 @@ through admitted code and preserve every CPU's state and helper returns.
 Native/JIT match 384 combined CPU records and 2,688 stages; each guest runs
 384 source calls, 768 helper calls, 112 migrations and 48 hotplug cycles.
 All 65 stock loads admit and 64 links attach/close with zero unexpected
-errors. [Analysis and raw path](../../experiments/proto/percpu-layout-population/analysis.md)
-and [summary](../../experiments/proto/percpu-layout-population/summary.csv)
+errors. [Analysis and raw path](../../experiments/proto/archive/runtime/percpu-layout-population/analysis.md)
+and [summary](../../experiments/proto/archive/runtime/percpu-layout-population/summary.csv)
 retain the measured bounds and native oracle's explicit array representation.
 
 ## Cause and choices

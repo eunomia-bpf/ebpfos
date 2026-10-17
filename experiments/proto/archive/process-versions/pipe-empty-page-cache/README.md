@@ -30,7 +30,7 @@ Raw: `results/px1-pipe-empty-page-cache-20261010a/`, five retained gzip files,
 build, KVM execution and extraction passed; all rows are intact.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
   --probe experiments/proto/archive/process-versions/pipe-empty-page-cache \
   --out results/px1-pipe-empty-page-cache-new-run
 python3 experiments/proto/archive/process-versions/pipe-empty-page-cache/extract.py \

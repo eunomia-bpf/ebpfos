@@ -102,8 +102,8 @@ separate traps instead of keeping multi-problem appendices.
 These are native KVM controls, with separate
 [ADX](../../experiments/proto/archive/native-abi/adx-independent-carry-flags/README.md),
 [INC/DEC](../../experiments/proto/archive/native-abi/inc-dec-carry-consumer/README.md),
-[nested-drain](../../experiments/proto/drain-nested-admission/analysis.md) and
-[copyback](../../experiments/proto/rollback-counter-copyback/analysis.md) analyses
+[nested-drain](../../experiments/proto/archive/runtime/drain-nested-admission/analysis.md) and
+[copyback](../../experiments/proto/archive/runtime/rollback-counter-copyback/analysis.md) analyses
 and adjacent CSVs. They execute no compiled replacement and measure no stock
 BPF implementation. Native timing includes instrumentation. Both instruction
 controls retain a watchdog notice with untraced cause; no compiler fact is

@@ -10,7 +10,7 @@ that pending notification.
 On 2026-10-10, [c323d955](https://github.com/eunomia-bpf/ebpfos/commit/c323d9559f0b67e12d2a6ec3792d44b1881aae24)
 published the corrected native control and retained the failed first attempt.
 
-The [prototype](../../experiments/proto/wait-transfer-pending-wake/README.md)
+The [prototype](../../experiments/proto/archive/runtime/wait-transfer-pending-wake/README.md)
 parks a kernel thread on an unrelated uninterruptible completion before it
 enters `wait_woken`. An interruptible-mode notification reaches the original
 wait entry without waking that unrelated sleep. All 24 actual native callback
@@ -22,7 +22,7 @@ clear-flags transfers lost the recorded event and expired after
 20.582570–20.940780 or 60.627780–60.750350 ms. Eight unchanged entries and eight
 flag-preserving transfers returned the full original timeout without sleeping.
 All 24 no-event controls expired; all 48 waits cleared their active flags and
-both queues were empty after joins. [Analysis and adjacent CSV](../../experiments/proto/wait-transfer-pending-wake/analysis.md)
+both queues were empty after joins. [Analysis and adjacent CSV](../../experiments/proto/archive/runtime/wait-transfer-pending-wake/analysis.md)
 retain all 48 cases and the failed first run's verdict (51 records, 9,688 bytes).
 Locked transfers measured 70–260 ns excluding initialization and handoffs;
 this is no ordinary-call performance claim.

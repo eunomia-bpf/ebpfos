@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-progress-window-20261011-02`. 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-progress-window/README.md](../../../experiments/proto/migration-progress-window/README.md):
+From [experiments/proto/archive/runtime/migration-progress-window/README.md](../../../experiments/proto/archive/runtime/migration-progress-window/README.md):
 
 > Analysis, summary, cases,
 > states, maps, layouts,
@@ -27,9 +27,9 @@ Observed results (source statements, including failed attempts):
 
 - `proto-migration-progress-window-20261011-02/README.md.gz`: `--rejected-run results/proto-migration-progress-window-20261011-01`.
 - `proto-migration-progress-window-20261011-02/analysis.md.gz`: data race as an explanation of the mismatch. Atomicity of individual words
-- `proto-migration-progress-window-20261011-02/publication-commit.log.gz`: {"argv": ["git", "commit", "--only", "-m", "proto: measure re-entry before migration progress publication", "--", "experiments/proto/migration-progress-window/README.md", "experiments/proto/migration-progress-window/abi.h", "experiments/proto/migration-progress-window/admission.csv", "experiments/proto/migration-progress-window/analysis.md", "experiments/proto/migration-progress-window/attempts.csv", "experiments/proto/migration-progress-window/cases.csv", "experiments/proto/migration-progress-window/component.c", "experiments/proto/migration-progress-window/control.cpp", "experiments/proto/migration-progress-window/extract.py", "ex
-- `proto-migration-progress-window-20261011-02/publication-commit.log.gz`: create mode 100644 experiments/proto/migration-progress-window/summary.csv
-- `proto-migration-progress-window-20261011-02/publication-staged-check.log.gz`: {"argv": ["git", "diff", "--cached", "--check", "--", "experiments/proto/migration-progress-window/README.md", "experiments/proto/migration-progress-window/abi.h", "experiments/proto/migration-progress-window/admission.csv", "experiments/proto/migration-progress-window/analysis.md", "experiments/proto/migration-progress-window/attempts.csv", "experiments/proto/migration-progress-window/cases.csv", "experiments/proto/migration-progress-window/component.c", "experiments/proto/migration-progress-window/control.cpp", "experiments/proto/migration-progress-window/extract.py", "experiments/proto/migration-progress-window/hold.h", "experime
+- `proto-migration-progress-window-20261011-02/publication-commit.log.gz`: {"argv": ["git", "commit", "--only", "-m", "proto: measure re-entry before migration progress publication", "--", "experiments/proto/archive/runtime/migration-progress-window/README.md", "experiments/proto/archive/runtime/migration-progress-window/abi.h", "experiments/proto/archive/runtime/migration-progress-window/admission.csv", "experiments/proto/archive/runtime/migration-progress-window/analysis.md", "experiments/proto/archive/runtime/migration-progress-window/attempts.csv", "experiments/proto/archive/runtime/migration-progress-window/cases.csv", "experiments/proto/archive/runtime/migration-progress-window/component.c", "experiments/proto/archive/runtime/migration-progress-window/control.cpp", "experiments/proto/archive/runtime/migration-progress-window/extract.py", "ex
+- `proto-migration-progress-window-20261011-02/publication-commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-progress-window/summary.csv
+- `proto-migration-progress-window-20261011-02/publication-staged-check.log.gz`: {"argv": ["git", "diff", "--cached", "--check", "--", "experiments/proto/archive/runtime/migration-progress-window/README.md", "experiments/proto/archive/runtime/migration-progress-window/abi.h", "experiments/proto/archive/runtime/migration-progress-window/admission.csv", "experiments/proto/archive/runtime/migration-progress-window/analysis.md", "experiments/proto/archive/runtime/migration-progress-window/attempts.csv", "experiments/proto/archive/runtime/migration-progress-window/cases.csv", "experiments/proto/archive/runtime/migration-progress-window/component.c", "experiments/proto/archive/runtime/migration-progress-window/control.cpp", "experiments/proto/archive/runtime/migration-progress-window/extract.py", "experiments/proto/archive/runtime/migration-progress-window/hold.h", "experime
 - `proto-migration-progress-window-20261011-02/native/kernel.log.gz`: [    1.606316] x86/mm: Checked W+X mappings: passed, no W+X pages found.
 - `proto-migration-progress-window-20261011-02/native/kernel.log.gz`: [    1.620944] busybox (68) used greatest stack depth: 13848 bytes left
 - `proto-migration-progress-window-20261011-02/native/kernel.log.gz`: [    1.665917] control (106) used greatest stack depth: 13656 bytes left
@@ -54,10 +54,10 @@ Extraction limitations (current raw availability is recorded in the inventory):
 
 - proto-migration-progress-window-20261011-02/publication-initial-bases.json.gz: scalar docs/implementation.md too large for a key-data record
 - proto-migration-progress-window-20261011-02/publication-bases.json.gz: scalar todo_base too large for a key-data record
-- proto-migration-progress-window-20261011-02/publication-expected.json.gz: scalar experiments/proto/migration-progress-window/cases.csv too large for a key-data record
-- proto-migration-progress-window-20261011-02/publication-expected.json.gz: scalar experiments/proto/migration-progress-window/layouts.csv too large for a key-data record
-- proto-migration-progress-window-20261011-02/publication-expected.json.gz: scalar experiments/proto/migration-progress-window/maps.csv too large for a key-data record
-- proto-migration-progress-window-20261011-02/publication-expected.json.gz: scalar experiments/proto/migration-progress-window/stages.csv too large for a key-data record
+- proto-migration-progress-window-20261011-02/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-progress-window/cases.csv too large for a key-data record
+- proto-migration-progress-window-20261011-02/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-progress-window/layouts.csv too large for a key-data record
+- proto-migration-progress-window-20261011-02/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-progress-window/maps.csv too large for a key-data record
+- proto-migration-progress-window-20261011-02/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-progress-window/stages.csv too large for a key-data record
 - proto-migration-progress-window-20261011-02/publication-expected.json.gz: scalar docs/implementation.md too large for a key-data record
 - proto-migration-progress-window-20261011-02/compiled/base-1-7-program.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
 

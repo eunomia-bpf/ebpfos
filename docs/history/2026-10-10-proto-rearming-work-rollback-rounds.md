@@ -1,6 +1,6 @@
 # Self-rearming rollback — retained report
 
-Archived on 2026-10-10. The [current report](../../experiments/proto/rearming-work-rollback/README.md) remains one page. Original technical content below is preserved verbatim; commands retain repository working-directory context.
+Archived on 2026-10-10. The [current report](../../experiments/proto/archive/runtime/rearming-work-rollback/README.md) remains one page. Original technical content below is preserved verbatim; commands retain repository working-directory context.
 
 ## Original README
 
@@ -73,8 +73,8 @@ admission. The old code remains mapped until the module unloads.
 module and initramfs files were removed.
 
 ```sh
-python3 experiments/proto/rcu-function-switch/run.py \
-  --probe experiments/proto/rearming-work-rollback \
+python3 experiments/proto/archive/runtime/rcu-function-switch/run.py \
+  --probe experiments/proto/archive/runtime/rearming-work-rollback \
   --out results/px1-rearming-rollback-new
 ```
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-reservation-retry-20261
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-reservation-retry/analysis.md](../../../experiments/proto/migration-access-reservation-retry/analysis.md):
+From [experiments/proto/archive/runtime/migration-access-reservation-retry/analysis.md](../../../experiments/proto/archive/runtime/migration-access-reservation-retry/analysis.md):
 
 > The completed pair is `results/proto-migration-access-reservation-retry-20261011-02/`.
 > Both corrected guests pass. Each executes 48 trials / 672 entries: 48 parents,
@@ -27,7 +27,7 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `proto-migration-access-reservation-retry-20261011-02/verify-reservation-retry.log.gz`: Verified archived executed sources, completed/failed attempt distinction, KVM commands, image identity, clean boot logs, exact transport change, CSV sizes and local links.
-- `proto-migration-access-reservation-retry-20261011-02/commit.log.gz`: create mode 100644 experiments/proto/migration-access-reservation-retry/summary.csv
+- `proto-migration-access-reservation-retry-20261011-02/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-reservation-retry/summary.csv
 - `proto-migration-access-reservation-retry-20261011-02/native-serial.log.gz`: PROTO_RESULTS_BEGIN
 - `proto-migration-access-reservation-retry-20261011-02/native/reports.csv.gz`: numeric.count_release_previous.min=0.0
 - `proto-migration-access-reservation-retry-20261011-02/native/reports.csv.gz`: numeric.count_release_previous.max=0.0
@@ -55,10 +55,10 @@ Extraction limitations (current raw availability is recorded in the inventory):
 - proto-migration-access-reservation-retry-20261011-02/publication-bases.json.gz: scalar bases.docs/implementation.md too large for a key-data record
 - proto-migration-access-reservation-retry-20261011-02/publication-bases.json.gz: scalar oldrow too large for a key-data record
 - proto-migration-access-reservation-retry-20261011-02/publication-bases.json.gz: scalar newrow too large for a key-data record
-- proto-migration-access-reservation-retry-20261011-02/publication-expected.json.gz: scalar experiments/proto/migration-access-reservation-retry/cases.csv too large for a key-data record
-- proto-migration-access-reservation-retry-20261011-02/publication-expected.json.gz: scalar experiments/proto/migration-access-reservation-retry/maps.csv too large for a key-data record
-- proto-migration-access-reservation-retry-20261011-02/publication-expected.json.gz: scalar experiments/proto/migration-access-reservation-retry/reports.csv too large for a key-data record
-- proto-migration-access-reservation-retry-20261011-02/publication-expected.json.gz: scalar experiments/proto/migration-access-reservation-retry/stages.csv too large for a key-data record
+- proto-migration-access-reservation-retry-20261011-02/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-reservation-retry/cases.csv too large for a key-data record
+- proto-migration-access-reservation-retry-20261011-02/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-reservation-retry/maps.csv too large for a key-data record
+- proto-migration-access-reservation-retry-20261011-02/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-reservation-retry/reports.csv too large for a key-data record
+- proto-migration-access-reservation-retry-20261011-02/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-reservation-retry/stages.csv too large for a key-data record
 
 108 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
 

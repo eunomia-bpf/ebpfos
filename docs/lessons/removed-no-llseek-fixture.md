@@ -10,7 +10,7 @@ On 2026-10-10, [efc6267c](https://github.com/eunomia-bpf/ebpfos/commit/efc6267c6
 retained the `no_llseek` undeclared failure under
 `results/px1-deferred-release-work-20261010a/`. Removing the unused `.llseek`
 initializer allowed the next native KVM run's 64 cases. Seeking was never
-exercised. [Analysis and CSV](../../experiments/proto/deferred-release-work/analysis.md)
+exercised. [Analysis and CSV](../../experiments/proto/archive/runtime/deferred-release-work/analysis.md)
 keep the failed build separate from `...20261010b/` execution.
 
 ## Root cause

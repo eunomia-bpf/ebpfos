@@ -33,7 +33,7 @@ include; warnings were kept enabled. The corrected build, first guest run
 and first extraction passed. This extends the
 [existing declaration/header lesson](../../../../../docs/lessons/freestanding-link-dependencies.md).
 
-The unchanged [small runner](../../../rcu-function-switch/run.py) uses
+The unchanged [small runner](../../runtime/rcu-function-switch/run.py) uses
 `qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 512`, the existing
 `.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage`, and a temporary small
 initramfs containing BusyBox, the observer module and static C++ client.

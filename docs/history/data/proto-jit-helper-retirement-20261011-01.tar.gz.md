@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-jit-helper-retirement-20261011-01.tar.gz
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/jit-helper-retirement/README.md](../../../experiments/proto/jit-helper-retirement/README.md):
+From [experiments/proto/archive/runtime/jit-helper-retirement/README.md](../../../experiments/proto/archive/runtime/jit-helper-retirement/README.md):
 
 > Analysis, summary, release observations,
 > functional cases, admission, guest status

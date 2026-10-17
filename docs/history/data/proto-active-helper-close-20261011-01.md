@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-active-helper-close-20261011-01`. Run da
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/active-helper-close/README.md](../../../experiments/proto/active-helper-close/README.md):
+From [experiments/proto/archive/runtime/active-helper-close/README.md](../../../experiments/proto/archive/runtime/active-helper-close/README.md):
 
 > Analysis, summary, cases,
 > stock admission, guest status, and the

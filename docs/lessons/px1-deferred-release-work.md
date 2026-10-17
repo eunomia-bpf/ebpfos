@@ -8,14 +8,14 @@ does not clear callback addresses in surviving storage.
 
 On 2026-10-10, [efc6267c](https://github.com/eunomia-bpf/ebpfos/commit/efc6267c64eb823d73f82edcf1e246010a70eae0)
 published these native results and the adjacent 66-record CSV.
-The [native KVM prototype](../../experiments/proto/deferred-release-work/README.md)
+The [native KVM prototype](../../experiments/proto/archive/runtime/deferred-release-work/README.md)
 completed 64 final file releases while work created by those releases still
 owned an object reference. Ordinary user-task `fput` deferred release until
 return processing. Returning from the dropping ioctl completed release, but
 its new work was either pending behind an ordered queue's blocker or already
 sleeping. Waiting for final release therefore did not settle all of its
-effects. See the [analysis](../../experiments/proto/deferred-release-work/analysis.md)
-and [CSV](../../experiments/proto/deferred-release-work/measurements.csv), covering
+effects. See the [analysis](../../experiments/proto/archive/runtime/deferred-release-work/analysis.md)
+and [CSV](../../experiments/proto/archive/runtime/deferred-release-work/measurements.csv), covering
 `results/px1-deferred-release-work-20261010a/` (build failure) and
 `results/px1-deferred-release-work-20261010b/` (execution).
 
@@ -31,7 +31,7 @@ cost. All 64 work references were released and objects freed on close.
 The release method explicitly acquired a work-owned reference and queued
 another callback. Finishing its own frame did not discharge that reference.
 Cancellation and joining also did not erase the stored address.
-[Observed transitions](../../experiments/proto/deferred-release-work/analysis.md).
+[Observed transitions](../../experiments/proto/archive/runtime/deferred-release-work/analysis.md).
 
 ## Options and trade-offs
 

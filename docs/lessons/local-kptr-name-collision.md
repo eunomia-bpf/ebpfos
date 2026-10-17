@@ -4,7 +4,7 @@ A stock owning-pointer map can resolve its pointee against kernel/module BTF
 by name before treating it as a program-allocated object. Reusing a native
 observer's type name therefore changes the object contract.
 
-The [object-reference prototype](../../experiments/proto/entry-object-reference/analysis.md)
+The [object-reference prototype](../../experiments/proto/archive/runtime/entry-object-reference/analysis.md)
 used `referenced_state` for both the BPF allocation and the native module
 comparison. In `results/proto-entry-object-reference-20261011-05/`, BTF load
 returned `-ENOENT`. Stock `btf_parse_kptr` finds the module type and then
@@ -17,7 +17,7 @@ Renaming only the native observer's struct made the program object private
 again. In run `-06`, BTF loading passed and the stock unreleased-reference
 negative rejected for its actual ownership violation. A separate pointer-join
 failure remained. Final run `-08` admits both fixed-order fixtures and 128
-helpers, with matching separate-native executions. [Counts and attempts](../../experiments/proto/entry-object-reference/attempts.csv).
+helpers, with matching separate-native executions. [Counts and attempts](../../experiments/proto/archive/runtime/entry-object-reference/attempts.csv).
 
 Use the BTF type actually selected by the stock loader when interpreting an
 owning slot. Giving a private test type a distinct name costs no runtime check

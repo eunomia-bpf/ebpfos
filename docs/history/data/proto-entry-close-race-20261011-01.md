@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-entry-close-race-20261011-01`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/entry-close-race/README.md](../../../experiments/proto/entry-close-race/README.md):
+From [experiments/proto/archive/runtime/entry-close-race/README.md](../../../experiments/proto/archive/runtime/entry-close-race/README.md):
 
 > Analysis, summary, cases,
 > stages, bindings, admission,
@@ -22,7 +22,7 @@ Observed results (source statements, including failed attempts):
 
 - `proto-entry-close-race-20261011-01/native-disassembly.log.gz`: 3e7: R_X86_64_PLT32	__stack_chk_fail-0x4
 - `proto-entry-close-race-20261011-01/native-disassembly.log.gz`: 6cd: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `proto-entry-close-race-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/entry-close-race/summary.csv
+- `proto-entry-close-race-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/entry-close-race/summary.csv
 - `proto-entry-close-race-20261011-01/native/kernel.log.gz`: [    1.496521] x86/mm: Checked W+X mappings: passed, no W+X pages found.
 - `proto-entry-close-race-20261011-01/native/kernel.log.gz`: [    1.508950] busybox (69) used greatest stack depth: 13848 bytes left
 - `proto-entry-close-race-20261011-01/native/kernel.log.gz`: [    1.529710] busybox (73) used greatest stack depth: 13352 bytes left

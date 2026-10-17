@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-posix-timer-running-callback-20261010a`. R
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/posix-timer-running-callback/README.md](../../../experiments/proto/posix-timer-running-callback/README.md):
+From [experiments/proto/archive/runtime/posix-timer-running-callback/README.md](../../../experiments/proto/archive/runtime/posix-timer-running-callback/README.md):
 
 > Analysis and adjacent 32-row CSV (3,783
 > bytes) cite the compressed raw run.

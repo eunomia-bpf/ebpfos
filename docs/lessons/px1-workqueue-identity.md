@@ -6,7 +6,7 @@ conditions require the item to remain on the same workqueue.
 
 ## What happened
 
-On 2026-10-10 [fc2ef6cc](https://github.com/eunomia-bpf/ebpfos/commit/fc2ef6cc) published [this native KVM prototype](../../experiments/proto/workqueue-identity/README.md),
+On 2026-10-10 [fc2ef6cc](https://github.com/eunomia-bpf/ebpfos/commit/fc2ef6cc) published [this native KVM prototype](../../experiments/proto/archive/runtime/workqueue-identity/README.md),
 the same initialized work item and unchanged callback moved from a normal
 unbound queue to a high-priority unbound queue while its first body slept on a
 closed gate. In all six migration cases the successor ran on a different
@@ -16,7 +16,7 @@ successor finished, synchronous item cancellation returned false in
 Six same-queue controls serialized; six drain-before-move controls prevented
 overlap. Every object's before/after tag was retained across all 36 entries.
 
-The [analysis](../../experiments/proto/workqueue-identity/analysis.md) records four-vCPU/512-MB KVM, native Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63, GCC 13.3.0 and QEMU 8.2.2. Raw: `results/px1-workqueue-identity-20261010a/`; the adjacent [18-row CSV](../../experiments/proto/workqueue-identity/measurements.csv) retains all cases. No compiled eBPF was attempted.
+The [analysis](../../experiments/proto/archive/runtime/workqueue-identity/analysis.md) records four-vCPU/512-MB KVM, native Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63, GCC 13.3.0 and QEMU 8.2.2. Raw: `results/px1-workqueue-identity-20261010a/`; the adjacent [18-row CSV](../../experiments/proto/archive/runtime/workqueue-identity/measurements.csv) retains all cases. No compiled eBPF was attempted.
 
 ## Root cause
 

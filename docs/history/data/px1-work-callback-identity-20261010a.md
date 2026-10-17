@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-work-callback-identity-20261010a`. Run dat
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/work-callback-identity/README.md](../../../experiments/proto/work-callback-identity/README.md):
+From [experiments/proto/archive/runtime/work-callback-identity/README.md](../../../experiments/proto/archive/runtime/work-callback-identity/README.md):
 
 > Analysis, 18-row CSV,
 > lesson.

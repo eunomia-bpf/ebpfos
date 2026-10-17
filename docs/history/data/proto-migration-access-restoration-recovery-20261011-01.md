@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-migration-access-restoration-recovery-20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/migration-access-restoration-recovery/README.md](../../../experiments/proto/migration-access-restoration-recovery/README.md):
+From [experiments/proto/archive/runtime/migration-access-restoration-recovery/README.md](../../../experiments/proto/archive/runtime/migration-access-restoration-recovery/README.md):
 
 > Analysis, summary, cases,
 > stages, reports, attempts,
@@ -23,7 +23,7 @@ Observed results (source statements, including failed attempts):
 
 - `proto-migration-access-restoration-recovery-20261011-01/verification.json.gz`: actual_failed_initial_restorations=64
 - `proto-migration-access-restoration-recovery-20261011-01/verification.json.gz`: actual_failed_binding_publications=64
-- `proto-migration-access-restoration-recovery-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/migration-access-restoration-recovery/summary.csv
+- `proto-migration-access-restoration-recovery-20261011-01/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-restoration-recovery/summary.csv
 - `proto-migration-access-restoration-recovery-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.min=0.0
 - `proto-migration-access-restoration-recovery-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.max=0.0
 - `proto-migration-access-restoration-recovery-20261011-01/native/reports.csv.gz`: numeric.count_release_previous.sum=0.0
@@ -50,10 +50,10 @@ Extraction limitations (current raw availability is recorded in the inventory):
 - proto-migration-access-restoration-recovery-20261011-01/publication-bases.json.gz: scalar bases.docs/implementation.md too large for a key-data record
 - proto-migration-access-restoration-recovery-20261011-01/publication-bases.json.gz: scalar oldrow too large for a key-data record
 - proto-migration-access-restoration-recovery-20261011-01/publication-bases.json.gz: scalar newrow too large for a key-data record
-- proto-migration-access-restoration-recovery-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-restoration-recovery/control.cpp too large for a key-data record
-- proto-migration-access-restoration-recovery-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-restoration-recovery/maps.csv too large for a key-data record
-- proto-migration-access-restoration-recovery-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-restoration-recovery/reports.csv too large for a key-data record
-- proto-migration-access-restoration-recovery-20261011-01/publication-expected.json.gz: scalar experiments/proto/migration-access-restoration-recovery/stages.csv too large for a key-data record
+- proto-migration-access-restoration-recovery-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-restoration-recovery/control.cpp too large for a key-data record
+- proto-migration-access-restoration-recovery-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-restoration-recovery/maps.csv too large for a key-data record
+- proto-migration-access-restoration-recovery-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-restoration-recovery/reports.csv too large for a key-data record
+- proto-migration-access-restoration-recovery-20261011-01/publication-expected.json.gz: scalar experiments/proto/archive/runtime/migration-access-restoration-recovery/stages.csv too large for a key-data record
 
 76 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
 

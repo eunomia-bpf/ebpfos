@@ -9,7 +9,7 @@ results and independently derived totals. Every emitted integer survives
 in its case row: 267 source fields plus derived intervals/counts. No failed
 or interrupted attempt, missing field or discarded timing is concealed.
 
-The unchanged [runner](../../../rcu-function-switch/run.py) builds this small native
+The unchanged [runner](../../runtime/rcu-function-switch/run.py) builds this small native
 module and a static C++17 client, then boots the existing image in place with
 QEMU `-enable-kvm -cpu host -smp 4 -m 512`. The guest identifies Linux
 `7.1.8-00269-gb809cfaaf37b-dirty`, #63, SMP PREEMPT_DYNAMIC, built October 3
