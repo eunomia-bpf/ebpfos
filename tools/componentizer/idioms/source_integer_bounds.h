@@ -92,7 +92,7 @@ inline std::optional<SourceIntegerBound> sourceIntegerBound(llvm::Value *value,
       if(found!=context->arguments.end())inherit(found->second);
     } else if(auto *call=dyn_cast<CallBase>(value)) {
       auto *callee=dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
-      if(callee && !callee->isDeclaration() && !callee->isInterposable() &&
+      if(callee && !callee->isDeclarationForLinker() && !callee->isInterposable() &&
           !callee->isVarArg() && call->getFunctionType()==callee->getFunctionType() &&
           call->getCallingConv()==callee->getCallingConv()) {
         auto found=context->returns.find(callee);

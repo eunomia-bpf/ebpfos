@@ -21,7 +21,7 @@ inline ImageFieldConstruction imageFieldConstructionAtCall(
   Function *callee=call.getCalledFunction();
   Function *caller=call.getFunction();
   if (!callee || callee!=representative.getFunction() || callee==caller ||
-      callee->isDeclaration() || callee->isInterposable() || callee->isVarArg() ||
+      !sourceNormalReturnsClosed(*callee) || callee->isVarArg() ||
       call.getFunctionType()!=callee->getFunctionType() || call.hasOperandBundles() ||
       call.getCallingConv()!=callee->getCallingConv() ||
       !representative.getValueOperand()->getType()->isPointerTy())return {};

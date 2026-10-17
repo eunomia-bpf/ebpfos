@@ -769,3 +769,14 @@ untrusted destination is still a real lifetime/authority obligation.
 Separately, a refusal at the diagnostic entry's call to an original root
 does not check that root's body; inlining the root into that driver supplies
 no independently checked original-entry contract.
+
+The [normal-return control batch/CSVs](../../experiments/u-imports/field-return-control-20261017/analysis.md)
+shows a further constructor trap: an opaque assembly transfer can bypass a
+later store, so killing a memory fact and then recovering that store does not
+prove a value at every return. A native KVM control returns before that store
+on all1,024 calls. Check retained definitions and the complete machine-control
+obligation before enumerating source returns. A decoded store is insufficient
+for control closure: it can overwrite a return slot through a derived stack
+address without defining RSP. The final conservative proof refuses that case;
+no stack-corrupting control executes. This changes source evidence, not typed
+store semantics or lifetime/publication obligations.

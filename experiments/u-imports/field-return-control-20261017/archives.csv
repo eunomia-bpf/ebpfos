@@ -1,0 +1,2 @@
+path,bytes,sha256,regular_members,symlinks,logical_bytes,verification
+results/u-field-return-control-20261017/build.tar.gz,25856290,f2a29834545b0886f0f1d5e31fb8dc46a57161fef4987c05026eb996931df08b,3777,0,183037213,every regular and symlink member matches;canonical IR/BTF/images absent

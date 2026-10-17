@@ -2,6 +2,7 @@
 #pragma once
 #include "image_nonnull_arguments.h"
 #include "source_integer_bounds.h"
+#include "source_normal_returns.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/Support/raw_ostream.h"
 #include <functional>
@@ -90,21 +91,21 @@ inline ImageIntegerResult inferImageIntegerBounds(llvm::Module &module,
     SmallPtrSet<Value *,16> uses;
     bool closed=image_nonnull_detail::closedCalls(function,function,uses,definition.calls);
     if(options.openCallers && options.openCallers(function))definition.callerState="open_assembly_callers";
-    else if(function.isVarArg() || function.isInterposable())definition.callerState="open_definition";
+    else if(function.isVarArg() || !sourceRetainedDefinition(function))definition.callerState="open_definition";
     else if(!closed)definition.callerState="open_address_or_call_type";
     else if(!function.hasLocalLinkage() && !options.completeImage)definition.callerState="open_image";
     else if(definition.calls.empty())definition.callerState="no_callers";
     for(BasicBlock &block:function)
       if(auto *ret=dyn_cast<ReturnInst>(block.getTerminator());ret && tree(function).isReachableFromEntry(&block))
         definition.returns.push_back(ret);
-    if(function.isVarArg() || function.isInterposable() || function.hasFnAttribute(Attribute::Naked))
+    if(function.isVarArg() || !sourceRetainedDefinition(function))
       definition.resultState="open_definition";
     else if(definition.returns.empty())definition.resultState="no_normal_return";
-    // Source assembly can hide a return or a transfer outside the LLVM CFG.
-    // Without its complete control effect, enumerating LLVM returns is not a
-    // complete result proof, even if they all happen to return a constant.
+    // Enumerate source returns only after the same control proof used for
+    // field constructors. Memory effects are checked separately for fields.
     for(Instruction &instruction:instructions(function))
-      if(auto *call=dyn_cast<CallBase>(&instruction);call && call->isInlineAsm())
+      if(auto *call=dyn_cast<CallBase>(&instruction);call && call->isInlineAsm() &&
+          !sourceAssemblyPreservesValues(*call))
         definition.resultState="open_assembly_control";
     result.definitions.push_back(std::move(definition));
   }

@@ -13,6 +13,7 @@
 #include "llvm/IR/Module.h"
 #include "llvm/TargetParser/Triple.h"
 #include "source_call_field_writes.h"
+#include "source_normal_returns.h"
 
 namespace ebpfos {
 // A sequential normal-return value is only one construction obligation.
@@ -28,6 +29,7 @@ inline PointerFieldResult pointerFieldResult(llvm::StoreInst &representative,
     llvm::DominatorTree &dominance, llvm::Value *returnedObject = nullptr) {
   using namespace llvm;
   auto &function = *representative.getFunction();
+  if(!sourceNormalReturnsClosed(function))return {};
   const auto &layout = function.getParent()->getDataLayout();
   TargetLibraryInfoImpl libraryImpl(Triple(function.getParent()->getTargetTriple()));
   TargetLibraryInfo library(libraryImpl);

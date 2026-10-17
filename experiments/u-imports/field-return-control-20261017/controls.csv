@@ -1,0 +1,12 @@
+suite,cases,passed
+source_call_field_writes,36,1
+image_field_construction,67,1
+returned_field_postconditions,26,1
+source_field_cell_forwarding,25,1
+source_private_object,34,1
+source_assembly_value_effects,50,1
+source_integer_bounds,9,1
+image_integer_bounds,31,1
+constructor_source_effects,15,1
+normal_returns_paired,19,1
+field_tool_postconditions,25,1

@@ -192,3 +192,14 @@ and actual call ABIs remain complete checks. This [storage batch](../../experime
 removes181 layout stops and links32 new names through the common framework.
 It derives no field invariant: every writer, initializer and phase must still
 satisfy the property before a read can assume it.
+
+Constructor evidence now requires a retained definition and a closed source
+normal-return graph before a last-store value is retained. An assembly return,
+jump or unknown stack/control effect cannot be repaired by a later LLVM store.
+The common proof conservatively rejects unbounded assembly writes too: they
+may alter a return slot without changing RSP. Numeric producer summaries use
+the same assembly requirement, retaining proved barriers/register instructions.
+The [control-flow batch](../../experiments/u-imports/field-return-control-20261017/analysis.md)
+withdraws52 unsupported field values and3 mapped values, recovers173 numeric
+results/2 formals, and promotes no reads. Every writer and phase obligation
+remains; an enumerated normal return is not object initialization or stability.
