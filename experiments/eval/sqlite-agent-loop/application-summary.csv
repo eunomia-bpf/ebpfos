@@ -1,0 +1,5 @@
+arm,group,role,stage,version,batches,queries,median_batch_ns,minor_faults
+scan-native,0,0,trial,-1,160,1280,40525749,1315850
+scan-native,0,0,future,-1,256,2048,41617135,2105345
+scan-native,1,1,trial,-1,160,16000,9139921,47050
+scan-native,1,1,future,-1,256,25600,9114522,75264

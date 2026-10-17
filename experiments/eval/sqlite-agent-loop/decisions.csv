@@ -1,0 +1,2 @@
+arm,subject,compiled,counted,blocks,wins,median_proposal_ns,median_reference_ns,median_saving_ns,remaining_batches,guest_qualification_ns,faster,projected_cost_fits,keep,graph_setup_ns
+scan-native,0,0,0,32,0,40531039,40226702,0,256,7126915663,0,0,0,0
