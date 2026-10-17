@@ -1,0 +1,21 @@
+metric,value
+guests,1
+jobs,32
+installed,352
+modules,20
+installed_canonical,134
+compiled_fixed_observed,154
+compiled_fixed_canonical,119
+compiled_fixed_ordinary,89
+compiled_any_observed,160
+newly_evaluated_installed,13
+newly_evaluated_observed,7
+entry_checks,704
+admissions,704
+checks,1185
+recursion_misses,126
+extra_log_attempts,2
+image,8fea9a7618d1d4931b916468fb4d7ab09afbafcfa2c66c210f668c65067f60bd
+new_links,0
+native_counter_arm,not selected
+per_call_cost,unmeasured

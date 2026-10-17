@@ -1,0 +1,14 @@
+function,module,canonical_BusyBox_member,new_to_eval_cohort,native_fixed_calls,first_fixed_calls,second_fixed_calls,native_all_calls,first_all_calls,second_all_calls,native_busybox_calls,first_busybox_calls,second_busybox_calls,native_recursion_misses,first_recursion_misses,second_recursion_misses
+name_to_int,fs/proc,1,1,,480,480,,532,647,,468,468,,0,0
+pcpu_next_fit_region,mm,1,1,,1528,1528,,1672,2039,,1460,1460,,0,0
+pcpu_next_md_free_region,mm,1,1,,4,2,,4,2,,4,2,,0,0
+update_rq_clock,kernel/sched,1,1,,411597,411427,,413237,415638,,10396,10232,,0,0
+default_idle_call,kernel/sched,0,1,,2257,2203,,3467,3695,,1941,1888,,0,0
+rt_task_fits_capacity,kernel/sched,0,1,,0,0,,0,0,,0,0,,0,0
+sched_clock_cpu,kernel/sched,0,1,,785,763,,931,1018,,589,582,,0,0
+sched_clock_idle_sleep_event,kernel/sched,0,1,,0,0,,0,0,,0,0,,0,0
+sched_clock_idle_wakeup_event,kernel/sched,0,1,,0,0,,0,0,,0,0,,0,0
+sched_clock_stable,kernel/sched,0,1,,0,0,,0,0,,0,0,,0,0
+sched_clock_tick,kernel/sched,0,1,,2620,2576,,3088,3519,,2288,2236,,0,0
+sched_clock_tick_stable,kernel/sched,0,1,,0,0,,0,0,,0,0,,0,0
+task_curr,kernel/sched,0,1,,0,0,,0,0,,0,0,,0,0

@@ -38,11 +38,14 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--raw', type=Path, required=True)
     p.add_argument('--output-root', type=Path, help='write a separate cohort without replacing historical tables')
+    p.add_argument('--previous-functions', type=Path,
+                   help='earlier function-name table for new-member labels, not transferred execution evidence')
     p.add_argument('--arm', action='append', choices=['native-counted', 'compiled-counted'])
     a = p.parse_args()
     OUTPUT = a.output_root or HERE
     labels = {r['function']: r for r in rows(a.raw, 'cohort-labels.csv')}
-    prior = {r['function'] for r in csv.DictReader((HERE / 'coverage/catalog-cohort-entries.csv').open())}
+    prior = {r['function'] for r in csv.DictReader(
+        (a.previous_functions or HERE / 'coverage/catalog-cohort-entries.csv').open())}
     entries = {name: dict(function=name, module=r['module'],
                          canonical_BusyBox_member=int(r['canonical_BusyBox_member']),
                          new_to_eval_cohort=int(name not in prior), native_fixed_calls=0,

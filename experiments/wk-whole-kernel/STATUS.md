@@ -3,13 +3,12 @@
 <!-- WK REAL ENTRY -->
 | Scope | Linked in place | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| kernel/sched | **249/827** | Unmeasured on current image | Unmeasured |
-| VFS core fs/*.c | **13/1,684** | Unmeasured on current image | Unmeasured |
-| Whole image | **352/20,965** | Unmeasured on current image | Unmeasured |
-| BusyBox paths | **134/1,012** | Unmeasured on current image | Unmeasured |
+| kernel/sched | **249/827** | **65** fixed | Unmeasured |
+| VFS core fs/*.c | **13/1,684** | **12** fixed | Unmeasured |
+| Whole image | **352/20,965** | **154** fixed /160 any phase | Unmeasured |
+| BusyBox paths | **134/1,012** | **119** fixed /125 any phase | Unmeasured |
 
-RT adds9 scheduler logic/0 wrappers;all352 restore and5,206 byte checks match. Scheduler split204 logic/42 instrumentation/3 forwarders. Current8fea image differs from EV339's9fee;older hits/prices do not transfer. P's separate2-function pair is not added. [Actual linked cohort](../../docs/history/wk-runs/wk-runtime-progress-20261015/linked352-readback.md).
-Current-image entry-counter replay is active on all352 linked bodies;hits remain pending. [Executed setup/builds](../../docs/history/wk-runs/wk-linked352-20261017T023757Z/analysis.md).
+RT adds9 scheduler logic/0 wrappers;all352 restore. Current8fea KVM replay:32 jobs,704 healthy loads/entry-byte matches,1,185 passed checks;126 spinlock observer recursion misses retained. Counters establish positive entries,not native timing ornew links. Historical339-image hits stay separate. [Actual current execution/CSV](../eval/linked352/analysis.md);[linked cohort](../../docs/history/wk-runs/wk-runtime-progress-20261015/linked352-readback.md).
 <!-- END WK REAL ENTRY -->
 
 Target **kernel/sched:** **813 compiled /323 own-body admitted /81 closure-complete** of827;delta **+1/+17/0** (`4dd5ebe17`,aeda image). Own gains17 logic/0 wrappers/0 losses. First stops17 newly admitted/20 advanced(19 dependency,1 stack)/0 regressed.518 verdict reuses/293 fresh;115.71min misses the one-hour target. [All flags/deltas/closure](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/joined-readback.md). Incremental827-only refresh `f976c2d8d` is active: [setup](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261017T022753Z/setup.md).
