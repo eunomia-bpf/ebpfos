@@ -1,6 +1,6 @@
 # Scheduler verification/link frontier — immediate route review
 
-**Linked in place:255/827 scheduler;358 whole-image.** Current complete **814 compiled/310 own/82 closed** leaves **559 compiled but unlinked:353 named rejects/92 unchecked/114 runtime obligations**. Own gains21 logic/0 wrappers versus34 losses(32 CPU-offset/2 scalar);closure+1. [Every current named stop/PC/owner](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-022753-linked255/verifier-stops.md). The one new closed body hasno native symbol in either ELF,so0 links;runtime remainsseparately measured. [Exact gap/callee rank](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-022753-linked255/analysis.md). Current aa83 coverage66 scheduler/154 whole-image;per-call cost unmeasured.
+**Linked in place:261/827 scheduler;364 whole-image.** Complete source814 compiled/310 own/82 closed leaves **553 compiled but unlinked:351 named rejects/92 unchecked/110 runtime obligations** after six additional logic links/zero trace-forwarders. The frozen source flags stay unchanged. [Current stops/PC/owners](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-022753-linked261/verifier-stops.md),[exact name join and uncompiled rank](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-022753-linked261/analysis.md). Individual current-cohort hits and per-call costs are unmeasured;older358-cohort observations remain separate.
 
 ## One generic class per lane
 
@@ -45,7 +45,7 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block543 potenti
 | Normalized cause | Count | R/U/A | Owners |
 |---|---:|---:|---|
 | `btf_prototype: native argument pointee must be scalar or a scalar-only struct` | 82 | 77/0/5 | P / V |
-| `offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed` | 67 | 67/0/0 | U / V |
+| `offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed` | 65 | 65/0/0 | U / V |
 | `btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#` | 63 | 0/63/0 | P / V |
 | `link: native entry argument contract` | 41 | 0/0/41 | P / SC / RT; U / V |
 | `ownership: # must be referenced or trusted` | 23 | 18/0/5 | U / V |
@@ -56,12 +56,12 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block543 potenti
 | `other: # is ptr_<type> invalid negative access: off=-#` | 16 | 15/0/1 | U / V |
 | `btf_prototype: Caller passes invalid args into func## ('<symbol>')` | 15 | 4/11/0 | P / V |
 | `other: pointer store: destination is not writable` | 12 | 12/0/0 | U / V |
-| `link: native entry ABI selection refused` | 11 | 0/0/11 | P / V; SCH / RT / P |
 | `memory_bounds: access beyond BTF type bounds` | 11 | 10/0/1 | SC / V; U / V |
 | `btf_metadata: pointer store: stored value is not a BTF pointer` | 10 | 8/0/2 | U / V |
 | `link: no native entry trace site` | 9 | 0/0/9 | RT; SCH / RT |
 | `link: outside live core text` | 9 | 0/0/9 | RT |
 | `link: CPU root requires symbolic source emission` | 8 | 0/0/8 | P / U |
+| `link: native entry ABI selection refused` | 8 | 0/0/8 | P / V; SCH / RT / P |
 | `link: replacement result requires scalar or void` | 8 | 0/0/8 | P / V / RT |
 | `other: # type=scalar expected=fp` | 8 | 8/0/0 | U / V |
 | `pointer_provenance: Possibly NULL pointer passed to trusted arg2` | 8 | 8/0/0 | V |
@@ -87,7 +87,6 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block543 potenti
 | `other: pointer store: immediate is not a nullable null pointer` | 2 | 2/0/0 | U / V |
 | `btf_metadata: pointer store: incompatible BTF pointee` | 1 | 1/0/0 | U / V |
 | `link: compiled call source ABI mismatch` | 1 | 0/0/1 | SCH / P / V |
-| `link: emit refused (rc 1; retained detail unavailable)` | 1 | 0/0/1 | WK / RT |
 | `link: runtime dispatch target set unestablished` | 1 | 0/0/1 | SC |
 | `link: tracing attach policy refusal` | 1 | 0/0/1 | RT / P |
 | `link: verified body has no native symbol` | 1 | 0/0/1 | RT / SCH |
@@ -106,7 +105,7 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block543 potenti
 | `inline assembly` | 0 | 0/0/0 | P |
 | `unimplemented opcode` | 0 | 0/0/0 | U |
 
-The current full table sums559;it does not count unchecked bodies as named verifier rejections. “No diagnostic” rows remain visible rather than invented causes. Source compilation and image identities,actual global callee bodies,raw receipts and unchanged budget caveat remain in the [completed census](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T221501Z/joined-readback.md). Historical2048 subprograms differs from upstream256. Raw `results/wk-sched-compiler-refresh-20261016T211428Z/sched/` is cited by the completed analysis/CSVs;this route review only reaggregates those committed rows and adds0 compiler/KVM/link/timing calls or new raw run. Scheduler per-call prices remain unmeasured;the separate filesystem/UART measurements keep their own scopes.
+The current full table sums553;it does not count unchecked bodies as named verifier rejections. “No diagnostic” rows remain visible rather than invented causes. Source compilation and image identities,actual global callee bodies,raw receipts and unchanged budget caveat remain in the [completed census](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T221501Z/joined-readback.md). Historical2048 subprograms differs from upstream256. Raw `results/wk-sched-compiler-refresh-20261016T211428Z/sched/` is cited by the completed analysis/CSVs;this route review only reaggregates those committed rows and adds0 compiler/KVM/link/timing calls or new raw run. Scheduler per-call prices remain unmeasured;the separate filesystem/UART measurements keep their own scopes.
 
 211428 removes the duplicate-storage helper link stop for force_compatible_cpus_allowed_ptr;guest libbpf now refuses its missing compiled __schedule binding before named checking. Dependency37→38,duplicate-symbol1→0;0 own/closure/link gains. [Current exact gap/counts](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/analysis.md).
 

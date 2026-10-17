@@ -1,0 +1,61 @@
+normalized_cause,functions,WK_named_rejected,WK_unchecked,WK_own_admitted_runtime_obligation,scheduler_logic,trace_forwarders,instrumentation,init_wrappers,owners,examples
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,82,77,0,5,13,0,69,0,P / V,"__do_trace_cpu_idle, __do_trace_ipi_send_cpu, __do_trace_pelt_cfs_tp"
+offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,65,65,0,0,64,0,0,1,U / V,"___task_rq_lock, __dl_server_attach_root, __getparam_dl"
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,63,0,63,0,22,0,41,0,P / V,"__balance_push_cpu_stop, __traceiter_ipi_send_cpu, __traceiter_ipi_send_cpumask"
+link: native entry argument contract,41,0,0,41,3,38,0,0,P / SC / RT; U / V,"__bpf_trace_ipi_send_cpu, __bpf_trace_ipi_send_cpumask, __bpf_trace_pelt_cfs_tp"
+ownership: # must be referenced or trusted,23,18,0,5,23,0,0,0,U / V,"__sched_setscheduler, __wake_up_bit, __wake_up_pollfree"
+pointer_provenance: # invalid mem access 'scalar',22,22,0,0,22,0,0,0,U / V,"balance_dl, dequeue_rt_stack, dequeue_task_rt"
+btf_prototype: arg## fixed memory cannot erase typed write authority,18,6,7,5,18,0,0,0,U / V,"__migrate_task, __sched_balance_update_blocked_averages, dequeue_task_dl"
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",17,17,0,0,2,0,13,2,U / V,"__initstub__kmod_build_policy__858_65_sched_rt_sysctl_init7, __initstub__kmod_build_policy__875_58_sched_dl_sysctl_init7, proc_sched_show_task"
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",17,17,0,0,17,0,0,0,U / V,"__resched_curr, cpudl_heapify, cpupri_set"
+other: # is ptr_<type> invalid negative access: off=-#,16,15,0,1,16,0,0,0,U / V,"__wake_up_locked, balance_rt, dequeue_dl_entity"
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),15,4,11,0,15,0,0,0,P / V,"__x64_sys_sched_setattr, do_sched_setscheduler, enqueue_top_rt_rq"
+other: pointer store: destination is not writable,12,12,0,0,12,0,0,0,U / V,"__balance_callbacks, balance_push, dequeue_pushable_dl_task"
+memory_bounds: access beyond BTF type bounds,11,10,0,1,7,0,4,0,SC / V; U / V,"attach_entity_load_avg, cpu_attach_domain, cpuset_cpumask_can_shrink"
+btf_metadata: pointer store: stored value is not a BTF pointer,10,8,0,2,10,0,0,0,U / V,"__sched_setaffinity, cpudl_init, dl_server_init"
+link: no native entry trace site,9,0,0,9,9,0,0,0,RT; SCH / RT,"__sched_clock_gtod_offset, _raw_spin_rq_lock_irqsave, cond_tick_broadcast_enter"
+link: outside live core text,9,0,0,9,8,0,0,1,RT,"__initstub__kmod_build_utility__840_950_schedutil_gov_init1, init_defrootdomain, init_sched_dl_class"
+link: CPU root requires symbolic source emission,8,0,0,8,8,0,0,0,P / U,"__x64_sys_sched_setaffinity, __x64_sys_sched_yield, migrate_enable"
+link: native entry ABI selection refused,8,0,0,8,5,1,2,0,P / V; SCH / RT / P,"__bpf_trace_sched_compute_energy_tp, __probestub_sched_compute_energy_tp, cpu_idle_poll"
+link: replacement result requires scalar or void,8,0,0,8,8,0,0,0,P / V / RT,"__pick_first_entity, __pick_last_entity, __pick_root_entity"
+other: # type=scalar expected=fp,8,8,0,0,8,0,0,0,U / V,"dl_server_update, dl_server_update_idle, force_compatible_cpus_allowed_ptr"
+pointer_provenance: Possibly NULL pointer passed to trusted arg2,8,8,0,0,8,0,0,0,V,"__sched_clock_work, __schedule_bug, dequeue_task_idle"
+"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",7,7,0,0,7,0,0,0,U / V,"activate_task, balance_callbacks, deactivate_task"
+dependency not compiled,6,0,6,0,5,0,0,1,P / U / V / SC,"__initstub__kmod_build_utility__808_247_sched_clock_init_late7, cpu_startup_entry, housekeeping_isolcpus_setup"
+lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,6,6,0,0,6,0,0,0,WK,"add_wait_queue, add_wait_queue_priority, prepare_to_wait"
+"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",4,3,0,1,4,0,0,0,U / V,"get_prio_dl, put_prev_task_stop, update_curr_common"
+other: arg1 expected pointer to func,4,3,0,1,4,0,0,0,U / V,"__sched_fork, init_dl_entity, sched_exec"
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,3,3,0,0,3,0,0,0,U / V,"asym_cpu_capacity_scan, build_sched_domains, sched_init"
+memory_alignment: misaligned access off (#; #)+# size #,3,3,0,0,3,0,0,0,U / V,"rq_offline_dl, rq_online_dl, rq_online_rt"
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",3,3,0,0,2,0,1,0,U / V,"cpudl_find, set_preempt_buddy, trace_raw_output_sched_switch"
+offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,3,3,0,0,3,0,0,0,U / V,"cpudl_clear, cpudl_heapify_up, cpudl_set"
+"other: # type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",3,3,0,0,3,0,0,0,U / V,"___migrate_enable, relax_compatible_cpus_allowed_ptr, set_cpus_allowed_ptr"
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",3,0,3,0,3,0,0,0,U / V,"can_migrate_task, destroy_sched_domain, sched_balance_rq"
+"other: # type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",3,3,0,0,3,0,0,0,U / V,"autoremove_wake_function, default_wake_function, woken_wake_function"
+other: pointer store: stored value is untrusted or expired,3,3,0,0,3,0,0,0,U / V,"__dequeue_entity, __set_cpus_allowed_ptr_locked, put_prev_set_next_task"
+return_abi: At subprogram exit the register # is not a scalar value (ptr_),3,3,0,0,3,0,0,0,P / V,"__setscheduler_class, __var_waitqueue, bit_waitqueue"
+global_linkage: load succeeded without independent global-root prototype verification,2,0,2,0,2,0,0,0,P / V,"cpufreq_default_governor, tl_pkg_mask"
+link: dependency not compiled in runtime offer,2,0,0,2,2,0,0,0,SCH / RT,"__x64_sys_sched_setparam, __x64_sys_sched_setscheduler"
+"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",2,2,0,0,2,0,0,0,U / V,"remove_entity_load_avg, setup_new_dl_entity"
+other: # cannot write into rdonly_untrusted_mem,2,2,0,0,2,0,0,0,U / V,"sugov_limits, sugov_start"
+other: kernel function kfree args## pointer type UNKNOWN  is not supported,2,2,0,0,2,0,0,0,U / V,"cpudl_cleanup, release_user_cpus_ptr"
+other: pointer store: immediate is not a nullable null pointer,2,2,0,0,2,0,0,0,U / V,"sched_init_debug, update_sched_domain_debugfs"
+btf_metadata: pointer store: incompatible BTF pointee,1,1,0,0,1,0,0,0,U / V,init_wait_entry
+link: compiled call source ABI mismatch,1,0,0,1,0,0,0,1,SCH / P / V,__initstub__kmod_build_utility__844_641_sched_init_debug7
+link: runtime dispatch target set unestablished,1,0,0,1,1,0,0,0,SC,sched_cgroup_fork
+link: tracing attach policy refusal,1,0,0,1,1,0,0,0,RT / P,migrate_disable
+link: verified body has no native symbol,1,0,0,1,1,0,0,0,RT / SCH,__accumulate_pelt_segments
+memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,1,0,0,1,0,0,0,U / V,init_entity_runnable_average
+no_diagnostic,1,1,0,0,1,0,0,0,WK,sched_init_dl_servers
+"other: # type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",1,1,0,0,1,0,0,0,V,sched_fork
+other: arg2 expected pointer to func,1,1,0,0,1,0,0,0,U / V,__enqueue_entity
+other: kernel function __do_once_start args## pointer type INT _Bool is not supported,1,1,0,0,1,0,0,0,U / V,sched_init_smp
+other: kernel function trace_print_bitmask_seq args## pointer type UNKNOWN  is not supported,1,1,0,0,0,0,1,0,U / V,trace_raw_output_ipi_send_cpumask
+"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,1,0,0,1,0,0,0,V,cpupri_init
+pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,1,0,0,1,0,0,0,U / V,wake_up_bit
+return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),1,1,0,0,1,0,0,0,P / V,alloc_sched_domains
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),1,1,0,0,1,0,0,0,P / V,find_get_task
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),1,1,0,0,1,0,0,0,P / V,splice_balance_callbacks
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),1,1,0,0,1,0,0,0,P / V,pick_task_idle
+inline assembly,0,0,0,0,0,0,0,0,P,
+unimplemented opcode,0,0,0,0,0,0,0,0,U,

@@ -1,6 +1,6 @@
 rank,normalized_cause,functions,WK_named_rejected,WK_unchecked,WK_own_admitted_runtime_obligation,scheduler_logic,trace_forwarders,instrumentation,init_wrappers,owners,examples
 1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,82,77,0,5,13,0,69,0,P / V,"__do_trace_cpu_idle, __do_trace_ipi_send_cpu, __do_trace_pelt_cfs_tp"
-2,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,67,67,0,0,66,0,0,1,U / V,"___task_rq_lock, __dl_server_attach_root, __getparam_dl"
+2,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,65,65,0,0,64,0,0,1,U / V,"___task_rq_lock, __dl_server_attach_root, __getparam_dl"
 3,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,63,0,63,0,22,0,41,0,P / V,"__balance_push_cpu_stop, __traceiter_ipi_send_cpu, __traceiter_ipi_send_cpumask"
 4,link: native entry argument contract,41,0,0,41,3,38,0,0,P / SC / RT; U / V,"__bpf_trace_ipi_send_cpu, __bpf_trace_ipi_send_cpumask, __bpf_trace_pelt_cfs_tp"
 5,ownership: # must be referenced or trusted,23,18,0,5,23,0,0,0,U / V,"__sched_setscheduler, __wake_up_bit, __wake_up_pollfree"
@@ -11,12 +11,12 @@ rank,normalized_cause,functions,WK_named_rejected,WK_unchecked,WK_own_admitted_r
 10,other: # is ptr_<type> invalid negative access: off=-#,16,15,0,1,16,0,0,0,U / V,"__wake_up_locked, balance_rt, dequeue_dl_entity"
 11,btf_prototype: Caller passes invalid args into func## ('<symbol>'),15,4,11,0,15,0,0,0,P / V,"__x64_sys_sched_setattr, do_sched_setscheduler, enqueue_top_rt_rq"
 12,other: pointer store: destination is not writable,12,12,0,0,12,0,0,0,U / V,"__balance_callbacks, balance_push, dequeue_pushable_dl_task"
-13,link: native entry ABI selection refused,11,0,0,11,8,1,2,0,P / V; SCH / RT / P,"__bpf_trace_sched_compute_energy_tp, __probestub_sched_compute_energy_tp, alloc_rt_sched_group"
-14,memory_bounds: access beyond BTF type bounds,11,10,0,1,7,0,4,0,SC / V; U / V,"attach_entity_load_avg, cpu_attach_domain, cpuset_cpumask_can_shrink"
-15,btf_metadata: pointer store: stored value is not a BTF pointer,10,8,0,2,10,0,0,0,U / V,"__sched_setaffinity, cpudl_init, dl_server_init"
-16,link: no native entry trace site,9,0,0,9,9,0,0,0,RT; SCH / RT,"__sched_clock_gtod_offset, _raw_spin_rq_lock_irqsave, cond_tick_broadcast_enter"
-17,link: outside live core text,9,0,0,9,8,0,0,1,RT,"__initstub__kmod_build_utility__840_950_schedutil_gov_init1, init_defrootdomain, init_sched_dl_class"
-18,link: CPU root requires symbolic source emission,8,0,0,8,8,0,0,0,P / U,"__x64_sys_sched_setaffinity, __x64_sys_sched_yield, migrate_enable"
+13,memory_bounds: access beyond BTF type bounds,11,10,0,1,7,0,4,0,SC / V; U / V,"attach_entity_load_avg, cpu_attach_domain, cpuset_cpumask_can_shrink"
+14,btf_metadata: pointer store: stored value is not a BTF pointer,10,8,0,2,10,0,0,0,U / V,"__sched_setaffinity, cpudl_init, dl_server_init"
+15,link: no native entry trace site,9,0,0,9,9,0,0,0,RT; SCH / RT,"__sched_clock_gtod_offset, _raw_spin_rq_lock_irqsave, cond_tick_broadcast_enter"
+16,link: outside live core text,9,0,0,9,8,0,0,1,RT,"__initstub__kmod_build_utility__840_950_schedutil_gov_init1, init_defrootdomain, init_sched_dl_class"
+17,link: CPU root requires symbolic source emission,8,0,0,8,8,0,0,0,P / U,"__x64_sys_sched_setaffinity, __x64_sys_sched_yield, migrate_enable"
+18,link: native entry ABI selection refused,8,0,0,8,5,1,2,0,P / V; SCH / RT / P,"__bpf_trace_sched_compute_energy_tp, __probestub_sched_compute_energy_tp, cpu_idle_poll"
 19,link: replacement result requires scalar or void,8,0,0,8,8,0,0,0,P / V / RT,"__pick_first_entity, __pick_last_entity, __pick_root_entity"
 20,other: # type=scalar expected=fp,8,8,0,0,8,0,0,0,U / V,"dl_server_update, dl_server_update_idle, force_compatible_cpus_allowed_ptr"
 21,pointer_provenance: Possibly NULL pointer passed to trusted arg2,8,8,0,0,8,0,0,0,V,"__sched_clock_work, __schedule_bug, dequeue_task_idle"
@@ -42,21 +42,20 @@ rank,normalized_cause,functions,WK_named_rejected,WK_unchecked,WK_own_admitted_r
 41,other: pointer store: immediate is not a nullable null pointer,2,2,0,0,2,0,0,0,U / V,"sched_init_debug, update_sched_domain_debugfs"
 42,btf_metadata: pointer store: incompatible BTF pointee,1,1,0,0,1,0,0,0,U / V,init_wait_entry
 43,link: compiled call source ABI mismatch,1,0,0,1,0,0,0,1,SCH / P / V,__initstub__kmod_build_utility__844_641_sched_init_debug7
-44,link: emit refused (rc 1; retained detail unavailable),1,0,0,1,1,0,0,0,WK / RT,cpupri_find
-45,link: runtime dispatch target set unestablished,1,0,0,1,1,0,0,0,SC,sched_cgroup_fork
-46,link: tracing attach policy refusal,1,0,0,1,1,0,0,0,RT / P,migrate_disable
-47,link: verified body has no native symbol,1,0,0,1,1,0,0,0,RT / SCH,__accumulate_pelt_segments
-48,memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,1,0,0,1,0,0,0,U / V,init_entity_runnable_average
-49,no_diagnostic,1,1,0,0,1,0,0,0,WK,sched_init_dl_servers
-50,"other: # type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",1,1,0,0,1,0,0,0,V,sched_fork
-51,other: arg2 expected pointer to func,1,1,0,0,1,0,0,0,U / V,__enqueue_entity
-52,other: kernel function __do_once_start args## pointer type INT _Bool is not supported,1,1,0,0,1,0,0,0,U / V,sched_init_smp
-53,other: kernel function trace_print_bitmask_seq args## pointer type UNKNOWN  is not supported,1,1,0,0,0,0,1,0,U / V,trace_raw_output_ipi_send_cpumask
-54,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,1,0,0,1,0,0,0,V,cpupri_init
-55,pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,1,0,0,1,0,0,0,U / V,wake_up_bit
-56,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),1,1,0,0,1,0,0,0,P / V,alloc_sched_domains
-57,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),1,1,0,0,1,0,0,0,P / V,find_get_task
-58,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),1,1,0,0,1,0,0,0,P / V,splice_balance_callbacks
-59,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),1,1,0,0,1,0,0,0,P / V,pick_task_idle
-60,inline assembly,0,0,0,0,0,0,0,0,P,
-61,unimplemented opcode,0,0,0,0,0,0,0,0,U,
+44,link: runtime dispatch target set unestablished,1,0,0,1,1,0,0,0,SC,sched_cgroup_fork
+45,link: tracing attach policy refusal,1,0,0,1,1,0,0,0,RT / P,migrate_disable
+46,link: verified body has no native symbol,1,0,0,1,1,0,0,0,RT / SCH,__accumulate_pelt_segments
+47,memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,1,0,0,1,0,0,0,U / V,init_entity_runnable_average
+48,no_diagnostic,1,1,0,0,1,0,0,0,WK,sched_init_dl_servers
+49,"other: # type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",1,1,0,0,1,0,0,0,V,sched_fork
+50,other: arg2 expected pointer to func,1,1,0,0,1,0,0,0,U / V,__enqueue_entity
+51,other: kernel function __do_once_start args## pointer type INT _Bool is not supported,1,1,0,0,1,0,0,0,U / V,sched_init_smp
+52,other: kernel function trace_print_bitmask_seq args## pointer type UNKNOWN  is not supported,1,1,0,0,0,0,1,0,U / V,trace_raw_output_ipi_send_cpumask
+53,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,1,0,0,1,0,0,0,V,cpupri_init
+54,pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,1,0,0,1,0,0,0,U / V,wake_up_bit
+55,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),1,1,0,0,1,0,0,0,P / V,alloc_sched_domains
+56,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),1,1,0,0,1,0,0,0,P / V,find_get_task
+57,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),1,1,0,0,1,0,0,0,P / V,splice_balance_callbacks
+58,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),1,1,0,0,1,0,0,0,P / V,pick_task_idle
+59,inline assembly,0,0,0,0,0,0,0,0,P,
+60,unimplemented opcode,0,0,0,0,0,0,0,0,U,

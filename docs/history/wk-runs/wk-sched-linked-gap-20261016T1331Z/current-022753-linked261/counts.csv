@@ -1,0 +1,15 @@
+metric,value
+compiled,814
+own_body_admitted,310
+closure_complete,82
+linked_scheduler,261
+linked_total,364
+canonical_BusyBox_linked,134
+compiled_not_linked,553
+named_rejected,351
+unchecked,92
+runtime_obligations,110
+removed_linked_logic,6
+removed_linked_trace_forwarders,0
+new_readback_KVM_calls,0
+new_timing_samples,0
