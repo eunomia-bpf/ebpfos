@@ -984,3 +984,12 @@ __irq_do_set_handler,5456,"native-boundary: {""native_entries"":#,""native_bodie
 irq_can_handle_pm,5486,"native-boundary: native inline variable__ffs in irq_can_handle_pm: refused frame: non-scalar, computational",native-boundary: outside original function lacks a checked native binding,handle_edge_irq
 handle_fasteoi_nmi,5491,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__do_trace_irq_handler_entry.5838;__do_trace_irq_handler_exit.5839
 irq_set_msi_desc,5496,native-boundary,native-boundary: outside original function lacks a checked native binding,irq_set_msi_desc_off
+devm_irq_domain_instantiate,5519,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,devm_irq_domain_remove
+devm_irq_domain_remove,5520,native-boundary,native-boundary: outside original function lacks a checked native binding,irq_domain_remove
+devm_free_irq,5521,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,devm_irq_match;devm_irq_release;devres_remove
+__devm_irq_alloc_descs,5523,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,devm_irq_desc_release
+irq_domain_push_irq,5548,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,irq_domain_fix_revmap
+irq_domain_pop_irq,5550,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,irq_domain_fix_revmap
+irq_dispose_mapping,5569,"native-boundary: native inline get_current in irq_dispose_mapping: refused frame: non-scalar, computational",native-boundary: outside original function lacks a checked native binding,irq_domain_free_irqs
+irq_create_of_mapping,5570,native-boundary,native-boundary: outside original function lacks a checked native binding,irq_create_fwspec_mapping
