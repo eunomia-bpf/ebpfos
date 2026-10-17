@@ -1,0 +1,4 @@
+path,regular_files,allocated_file_bytes
+.build/wk-whole-kernel/wk-busybox-open-scope-20261017T062801Z,2275,1448484864
+results/wk-busybox-open-scope-20261017T062801Z/units,467,133476352
+results/wk-busybox-open-scope-20261017T062801Z/objects,467,46604288
