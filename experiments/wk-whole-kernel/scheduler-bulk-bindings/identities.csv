@@ -1,0 +1,5 @@
+role,path,bytes,sha256
+execution-image,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/c-abi/image/arch/x86/boot/bzImage,3453952,8d4d72fceb7a7513304ffbf6582bb8781b7c008289518b5f41fd6ae06581dad0
+native-BTF,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/c-abi/image/vmlinux,77825000,1012fe6c712a99ae0f4e37d1b8598b6803dbb8b6944c9216f5d47fb0393517ef
+native-set,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/c-abi/compiler-after.def,858877,0927abb6e1ec199697f1907fac27ec691ae4886997aaa314aa3eb68d9e348d73
+definition,.build/wk-scheduler-bulk-bindings-20261017T184208Z/definition.json.gz,171782,3e6d433945ffa5fca48d5df83c191937aa62f5c804f5cc5b99683a0c9704d794
