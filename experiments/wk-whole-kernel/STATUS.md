@@ -26,7 +26,7 @@ Open-boundary whole image: **3,791 own admitted /9,231 compiled /16,768 complete
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
-unverified: hint-able 2,238 / not hint-able 2,642 / unknown 549; hint ceiling 2,238 additional (conditional upper bound; later stops censored). [Classification](../../docs/history/wk-runs/wk-open-image-hint-triage-20261017/analysis.md).
+unverified: hint-able 2,245 / not hint-able 2,646 / unknown 549; hint ceiling 2,245 additional (conditional upper bound; later stops censored). [Classification](../../docs/history/wk-runs/wk-open-image-hint-triage-20261017/analysis.md).
 
 Target **kernel/sched**: strict827-function cut **814 compiled /366 own /82 closure-complete**,declared native boundary satisfied. [Actual counts/kinds/delta](scheduler-bulk-bindings/analysis.md). Own gain/loss:21/1 logic,0/0 trace wrappers (compiler/image changed). **528 compiled/unlinked:330 rejected /87 not checked /111 admitted.** [Current source/entry causes](scheduler-bulk-bindings/gap/analysis.md).
 
@@ -48,4 +48,4 @@ Target **kernel/sched**: strict827-function cut **814 compiled /366 own /82 clos
 
 BusyBox scoped cut: **931 compiled /185 own /19 closure-complete of1,012**, declared native calls satisfied; goal810 closed. First stops:13 newly admitted,2 advanced(kernel-globals),16 regressed. Overlapping blockers:do_no_restart_syscall975;console/semaphore965. [Complete cut](../../docs/history/wk-runs/wk-busybox-open-scope-20261017T030348Z-result/analysis.md). Latest [1-member entry cut](ready-entry-round5/busybox-first-stop-delta.csv):0 new links;0 causal source-stop gains/advances/regressions,1 source-versus-entry comparison not comparable. VFS one-shot: **1,518 compiled /258 own /94 closed of1,684** ([classes](../../docs/history/wk-runs/wk-vfs-core-once-20261016T063735Z/joined-readback.md)).
 
-Cache bound:**190/200GB**,collector active. Latest two full scoped raws:application-evolution/entry-round7,plus active census/minimal borrowed replay inputs. [Published app build and older round5 raw removed](../eval/application-evolution/retirement.csv):42,606,592 allocated regular-file bytes;16 result tables/6 compiler controls pass after retirement. Only census build active;no canonical copies. [Coverage cadence:twice daily](../eval/agent-evolution/cadence.md). Inherited subprogram cap2048 versus upstream256 unchanged.
+Cache bound:**190/200GB**,collector active. Latest two full scoped raws:loaded-scalar/application-evolution,plus active census/minimal borrowed replay inputs. [Published scalar build and older round7 raw removed](../eval/loaded-scalar-specialization/retirement.csv):42,008,576 allocated regular-file bytes;16 tables and archived/default10-method compiler controls pass after retirement. Only census build active;no canonical copies. [Coverage cadence:twice daily](../eval/agent-evolution/cadence.md). Inherited subprogram cap2048 versus upstream256 unchanged.
