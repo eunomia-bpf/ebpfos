@@ -90,7 +90,9 @@ All boots use the same CLOCK_MONOTONIC reader, actual TSC before/after, 4 CPUs/2
    if name=='reader-controls':assert all(r['rejected']for r in data);records=data
    else:records=data['removed']
    base.reuse.write(out/(name+'.csv'),records)
-   with(out/'analysis.md').open('a')as f:f.write(f'\n[{name} readback]({name}.csv) retains the host-only checks or post-push allocated-file retirement; neither adds KVM execution.\n')
+   with(out/'analysis.md').open('a')as f:
+    if name=='reader-controls':f.write('\n[Host reader controls](reader-controls.csv) refuse a forged monitor keep and an omitted executed trial; neither adds KVM execution.\n')
+    else:f.write('\nAfter result commit `'+data['result_commit']+'` was pushed, all '+str(data['archives_compared'])+' archived build members matched. The owned build and older identical-entry full raw were then removed after confirming their analysis/CSV were pushed. [Retired allocated-file counts](retirement.csv) are not a claim of exclusive physical space freed. The latest regime/shortcircuit full raws, six frozen replay inputs and active census remain.\n')
  return counts
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();print(json.dumps(extract(a.raw.resolve(),a.out.resolve()),indent=2))

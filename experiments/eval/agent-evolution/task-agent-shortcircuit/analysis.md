@@ -26,4 +26,6 @@ All 5,268 checks pass over 41,650,176 allocation units and 68,170,240 mmap calls
 
 All boots use the same CLOCK_MONOTONIC reader, actual TSC before/after, 4 CPUs/2 GiB and retained 4ef3acb80f74 image. The inherited 2048-subprogram ceiling versus upstream 256 and million-instruction limit are unchanged. The host build is diagnostic; the four guest runs supply execution evidence. Raw:`results/wk-task-agent-shortcircuit-20261017T120155Z/` contains compressed tables/serial, commands, real verifier/JIT exports, prepared-input/source archives and all four guest launch inputs. No canonical IR/BTF/image is copied. Replay:`run.py --prepare`, then`--state STATE --arm ARM` for each declared arm; extract with`report.py --raw RAW --out OUT`.
 
-[reader-controls readback](reader-controls.csv) retains the host-only checks or post-push allocated-file retirement; neither adds KVM execution.
+[Host reader controls](reader-controls.csv) refuse a forged monitor keep and an omitted executed trial; neither adds KVM execution.
+
+After result commit `5a0be93cd` was pushed, all 60 archived build members matched. The owned build and older identical-entry full raw were then removed after confirming their analysis/CSV were pushed. [Retired allocated-file counts](retirement.csv) are not a claim of exclusive physical space freed. The latest regime/shortcircuit full raws, six frozen replay inputs and active census remain.

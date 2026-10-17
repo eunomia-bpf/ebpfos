@@ -1,0 +1,3 @@
+path,regular_files,allocated_bytes,pushed_analysis
+.build/wk-whole-kernel/wk-task-agent-shortcircuit-20261017T120155Z,64,59809792,experiments/eval/agent-evolution/task-agent-shortcircuit/analysis.md
+results/wk-task-entry-identical-20261017T112311Z,185,35721216,experiments/eval/agent-evolution/task-entry-identical/analysis.md
