@@ -1,0 +1,2 @@
+id,function,source,kind,before_own,after_own,before_rc,after_rc,before_cause,after_cause,before_message,after_message,before_instruction,after_instruction,advanced,newly_own_verified,complete_admission,lost
+11537,__mod_zone_page_state,kernel-src/mm/vmstat.c,hub,not_checked,not_checked,-22,-22,load_entry,load_entry,arg#0 fixed memory cannot erase typed write authority,arg#0 fixed memory cannot erase typed write authority,,,False,False,False,False

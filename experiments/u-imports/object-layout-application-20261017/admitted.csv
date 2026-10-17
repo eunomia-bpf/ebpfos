@@ -1,0 +1,9 @@
+id,function,source,kind,before_own,after_own,before_rc,after_rc,before_cause,after_cause,before_message,after_message,before_instruction,after_instruction,advanced,newly_own_verified,complete_admission,lost
+4481,switching_from_fair,kernel-src/kernel/sched/fair.c,class,rejected,admitted,-13,0,pointer_provenance,,R3 invalid mem access 'scalar',,14,,True,True,True,False
+2325,arch_uprobe_abort_xol,kernel-src/arch/x86/kernel/uprobes.c,class,rejected,admitted,-13,0,pointer_provenance,,R1 invalid mem access 'scalar',,17,,True,True,True,False
+7744,trace_event_get_offsets,kernel-src/kernel/trace/trace_events.c,class,rejected,admitted,-13,0,pointer_provenance,,R0 invalid mem access 'scalar',,7,,True,True,True,False
+11236,folio_invalidate,kernel-src/mm/truncate.c,class,rejected,admitted,-13,0,pointer_provenance,,R4 invalid mem access 'scalar',,14,,True,True,True,False
+12437,vma_mmu_pagesize,kernel-src/mm/vma.c,class,rejected,admitted,-13,0,pointer_provenance,,R2 invalid mem access 'scalar',,7,,True,True,True,False
+13840,vfs_listxattr,kernel-src/fs/xattr.c,class,rejected,admitted,-13,0,pointer_provenance,,R4 invalid mem access 'scalar',,12,,True,True,True,False
+14210,sync_fs_one_sb,kernel-src/fs/sync.c,class,rejected,admitted,-13,0,pointer_provenance,,R1 invalid mem access 'scalar',,17,,True,True,True,False
+14408,vfs_fileattr_get,kernel-src/fs/file_attr.c,class,rejected,admitted,-13,0,pointer_provenance,,R3 invalid mem access 'scalar',,9,,True,True,True,False

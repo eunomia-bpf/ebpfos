@@ -1,0 +1,10 @@
+own_verdict,cause,functions
+rejected,pointer_provenance,307
+not_checked,load_entry,25
+rejected,other,9
+admitted,,8
+rejected,ownership,5
+rejected,btf_prototype,4
+rejected,return_abi,2
+rejected,memory_bounds,2
+rejected,no_diagnostic_store,1

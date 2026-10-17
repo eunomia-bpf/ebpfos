@@ -1,0 +1,6 @@
+id,function,source,kind,before_own,after_own,before_rc,after_rc,before_cause,after_cause,before_message,after_message,before_instruction,after_instruction,advanced,newly_own_verified,complete_admission,lost
+4311,wakeup_preempt,kernel-src/kernel/sched/core.c,class,rejected,rejected,-13,-13,pointer_provenance,other,R2 invalid mem access 'scalar',pointer store: stored value is untrusted or expired,25,60,True,False,False,False
+4320,sched_change_begin,kernel-src/kernel/sched/core.c,class,rejected,rejected,-13,-13,pointer_provenance,other,R1 invalid mem access 'scalar',pointer store: stored value is untrusted or expired,34,68,True,False,False,False
+4321,sched_change_end,kernel-src/kernel/sched/core.c,class,rejected,rejected,-13,-13,pointer_provenance,pointer_provenance,R7 invalid mem access 'scalar',R7 invalid mem access 'scalar',9,9,False,False,False,False
+4481,switching_from_fair,kernel-src/kernel/sched/fair.c,class,rejected,admitted,-13,0,pointer_provenance,,R3 invalid mem access 'scalar',,14,,True,True,True,False
+4691,thread_group_cputime,kernel-src/kernel/sched/cputime.c,class,rejected,rejected,-13,-13,pointer_provenance,pointer_provenance,R7 invalid mem access 'scalar',R7 invalid mem access 'scalar',29,29,False,False,False,False

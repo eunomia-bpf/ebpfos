@@ -1,0 +1,17 @@
+metric,value
+group,363
+extra_hub,1
+regression_controls,8
+regression_loads,16
+class_and_hub_loads,728
+compiled_class,363
+advanced,33
+own_body_admissions,8
+complete_admissions,8
+earlier_body_not_checked,25
+retained_scalar_stops,305
+lost,0
+new_hints_inferred,0
+new_hints_Linux,0
+new_hints_proposed,0
+new_read_promotions,0
