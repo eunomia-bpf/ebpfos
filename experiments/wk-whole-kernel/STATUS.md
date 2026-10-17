@@ -4,12 +4,12 @@
 
 | Scope | Linked in place | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,155/20,965** | 16 observed (any wave) | Unmeasured |
+| Whole image | **2,177/20,965** | 16 observed (any wave) | Unmeasured |
 | Target kernel/sched | **268/827** | 4 observed (any wave) | Unmeasured |
 | VFS core fs/*.c | **97/1,684** | 0 observed (any wave) | Unmeasured |
 | BusyBox paths | **142/1,012** | 15 observed (any wave) | Unmeasured |
 
-[RT2155 accepted cohort](../rt-live/image-intake-analysis.md):18 additions/8 withdrawals since2145;both arms restore all,0 errors. Earlier2164 is diagnostic after native-text refusals.16 observed names;10,488 recursion misses. Instrumented Δ0..45,210.5ns includes a2/2-sample upper row,not binding cost. [Scope readback](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
+[RT2177 accepted cohort](../rt-live/image-intake-analysis.md):+22/0 withdrawals;both arms restore all,0 errors.16 observed names;11,390 recursion misses. Instrumented Δ0..995ns includes a3/2-sample upper row,not binding cost. New22 individually unobserved. [Scope readback](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
 <!-- END WK REAL ENTRY -->
 
 Per-process plus agent evolution: **1 bounded no-hook loop /2 processes /1 selected**. [Agent data](../eval/agent-evolution/analysis.md):4-VMA budget keeps,2 rolls back. [Pressure control](../eval/agent-evolution/pressure/analysis.md):extra8 VMAs triggers rollback. The9fee agent uses a typed TGID selector. [RT task views](../rt-live/task-views-analysis.md):2 groups/3 ordinary exports use per-task tables without in-body selectors;arbitrary interior routing remains open.
