@@ -1,0 +1,19 @@
+metric,value
+whole_run,wk-20261017T022937Z
+whole_controller,2279451
+whole_source_key,94c46473c1ff
+whole_phase,host compiler build; no completed census
+scheduler_run,wk-sched-compiler-refresh-20261017T022753Z
+scheduler_compiler,f976c2d8dccaac3adc54e618cbe1f067ce44f319
+scheduler_controller,2278135
+scheduler_functions,827
+full_compile_workers,2
+full_preparation_workers,2
+scoped_compile_workers,4
+scoped_preparation_workers,4
+cache_allocated_bytes,189999763456
+cache_bound_bytes,200000000000
+cache_bounded,True
+new_links,0
+admission_image,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced
+canonical_asset_copies,0
