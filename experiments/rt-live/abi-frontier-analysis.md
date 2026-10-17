@@ -129,3 +129,14 @@ hash. Canonical current-functions.json.gz plus artifacts/cpupri_find/ export the
 accepted next intake; unchanged residents keep their preceding canonical paths.
 Own raw/build retirement follows the evidence/CSV push, retaining canonical
 inputs and the small extracted evidence.
+
+After `7697695e2` and its28 CSVs were pushed, RT removed only its completed
+ABI-frontier build leaf and published preparation/guest/code trees: 8 paths,
+10338 regular files, 648208384 unique allocated file bytes.
+No live process referenced those paths. Deep raw citations above now identify
+retired output; committed extracts retain observations. All1079 current359
+artifact/image references and its manifest remain hash-identical. All6 retained
+source/runtime/SDK dependency archives pass CRC; inputs.zip also retains the
+actual JIT/native assembly/binary readback. Canonical359 triples, current image,
+manifest and all input archives remain, with two reusable RT build roots.
+[Removal inventory](abi-frontier-data/retirement.csv).
