@@ -1859,3 +1859,48 @@ mark_ptr_or_null_reg,8702,native-boundary,native-boundary: outside original func
 reg_btf_record,8703,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_find_struct_meta
 verbose_invalid_scalar,8709,native-boundary,native-boundary: outside original function lacks a checked native binding,verbose
 check_func_arg_reg_off,8711,native-boundary,native-boundary: outside original function lacks a checked native binding,__check_ptr_off_reg;verbose
+stack_slot_obj_get_spi,8712,native-boundary,native-boundary: outside original function lacks a checked native binding,verbose
+get_constant_map_key,8714,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_mark_chain_precision
+in_rbtree_lock_required_cb,8715,native-boundary,native-boundary: outside original function lacks a checked native binding,is_bpf_rbtree_api_kfunc
+process_spin_lock,8716,native-boundary,native-boundary: outside original function lacks a checked native binding,acquire_reference_state;find_lock_state;invalidate_non_owning_refs;reg_btf_record;release_lock_state;verbose
+check_map_field_pointer,8717,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_log;verbose
+check_ptr_alignment,8718,native-boundary,native-boundary: outside original function lacks a checked native binding,tnum_strn;verbose
+check_mem_size_reg,8719,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_mark_chain_precision;check_helper_mem_access;verbose
+process_dynptr_func,8720,native-boundary,native-boundary: outside original function lacks a checked native binding,acquire_reference_state;arg_to_dynptr_type;bpf_log;check_mem_access;destroy_if_dynptr_stack_slot;dynptr_type_str;stack_slot_obj_get_spi;verbose
+check_reg_const_str,8721,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,check_map_access;verbose
+process_kptr_func,8722,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_record_find;reg_btf_record;verbose
+record_func_map,8723,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_log;verbose
+record_func_key,8724,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_mark_chain_precision;verbose
+unmark_stack_slots_dynptr,8725,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_log;invalidate_dynptr;release_reference;stack_slot_obj_get_spi
+release_reference,8727,native-boundary,native-boundary: outside original function lacks a checked native binding,mark_reg_invalid;release_reference_nomark
+set_map_elem_callback_state,8728,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,verbose
+check_bpf_snprintf_call,8732,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_bprintf_prepare;verbose
+update_loop_inline_state,8733,native-boundary,native-boundary: outside original function lacks a checked native binding,loop_flag_is_zero
+get_dynptr_arg_reg,8735,native-boundary,native-boundary: outside original function lacks a checked native binding,verbose
+dynptr_id,8736,native-boundary,native-boundary: outside original function lacks a checked native binding,stack_slot_obj_get_spi
+dynptr_ref_obj_id,8737,native-boundary,native-boundary: outside original function lacks a checked native binding,stack_slot_obj_get_spi
+dynptr_get_type,8738,native-boundary,native-boundary: outside original function lacks a checked native binding,verbose
+helper_multiple_ref_obj_use,8740,native-boundary,native-boundary: outside original function lacks a checked native binding,is_acquire_function;is_ptr_cast_function
+do_refine_retval_range,8743,native-boundary,native-boundary: outside original function lacks a checked native binding,reg_bounds_sanity_check;reg_bounds_sync
+check_map_func_compatibility,8744,native-boundary,native-boundary: outside original function lacks a checked native binding,may_update_sockmap;verbose
+check_get_func_ip,8745,native-boundary,native-boundary: outside original function lacks a checked native binding,verbose
+clear_all_pkt_pointers,8746,native-boundary,native-boundary: outside original function lacks a checked native binding,mark_reg_invalid
+may_update_sockmap,8747,native-boundary,native-boundary: outside original function lacks a checked native binding,verbose
+loop_flag_is_zero,8748,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_mark_chain_precision
+setup_func_entry,8750,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_log;init_func_state;verbose
+check_mem_reg,8751,native-boundary,native-boundary: outside original function lacks a checked native binding,check_helper_mem_access;mark_ptr_not_null_reg
+check_map_access,8753,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_field_type_name;check_mem_region_access;verbose
+check_mem_region_access,8754,native-boundary,native-boundary: outside original function lacks a checked native binding,__check_mem_access;verbose
+__check_mem_access,8756,native-boundary,native-boundary: outside original function lacks a checked native binding,verbose
+destroy_if_dynptr_stack_slot,8757,native-boundary,native-boundary: outside original function lacks a checked native binding,mark_reg_invalid;verbose
+release_lock_state,8760,native-boundary,native-boundary: outside original function lacks a checked native binding,release_reference_state
+invalidate_non_owning_refs,8761,native-boundary,native-boundary: outside original function lacks a checked native binding,mark_reg_invalid
+check_packet_access,8763,native-boundary,native-boundary: outside original function lacks a checked native binding,check_mem_region_access;verbose
+check_map_access_type,8764,native-boundary,native-boundary: outside original function lacks a checked native binding,verbose
+check_buffer_access,8765,native-boundary,native-boundary: outside original function lacks a checked native binding,__check_buffer_access
+check_stack_range_initialized,8766,native-boundary,native-boundary: outside original function lacks a checked native binding,check_stack_access_within_bounds;tnum_strn;verbose
+check_ebpfos_component_ctx_range,8768,native-boundary,native-boundary: outside original function lacks a checked native binding,verbose
+mark_btf_ld_reg,8770,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_log;mark_reg_unknown
+check_stack_access_within_bounds,8771,native-boundary,native-boundary: outside original function lacks a checked native binding,realloc_array;tnum_strn;verbose
+__check_buffer_access,8773,native-boundary,native-boundary: outside original function lacks a checked native binding,tnum_strn;verbose
+map_kptr_match_type,8774,native-boundary,native-boundary: outside original function lacks a checked native binding,__check_ptr_off_reg;btf_struct_ids_match;reg_type_str;verbose
