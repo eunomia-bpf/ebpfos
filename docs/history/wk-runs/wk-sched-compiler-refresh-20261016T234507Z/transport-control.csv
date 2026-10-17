@@ -1,0 +1,16 @@
+metric,value
+complete,True
+guest_cpus,4
+guest_memory_mb,4096
+new_BPF_loads,0
+new_links,0
+payload_bytes,262144
+returncode,0
+ring_bytes,262144
+ring_equal,True
+ring_observed_transport_seconds,6.286338156089187
+stock_equal,True
+stock_observed_transport_seconds,9.442322708666325
+stock_serial_bytes,358730
+last_ring_drain_after_console_end_seconds,-0.010769646614789963
+production_transport_changed,False

@@ -33,3 +33,8 @@ Measure time and byte volume through loading, transfer, decode and audit separat
 ## Related lessons
 
 [UART clock control](uart-clock-transport-control.md), [serial interleaving](interleaved-serial-records.md), [saved-load audit fields](wk-audit-used-nonexistent-admission-field.md), [unchanged-unit cache identity](context-metadata-kind-cache-invalidation.md).
+
+
+## Compressed serial output still dominates a scoped cycle,October17
+
+The [234507 transport control/CSVs](../history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/transport-control.md) finds the real scheduler guest already streaming compressed WK_RESULTS output after preparation,buttens ofMB still cross the emulated UART via per-byte host writes. The unchanged image has no block/network/virtio-console support,so those routes cannot be assumed. A single4CPU/4GiB control retains byte-exact262144-byte console andbinary second-UART/ringbuf output,with9.442/6.286-second marker intervals. Backend andencoded volume both change;this is not an isolated speedup orcompleted whole-cycle result. QMP drain timestamps can precede the console begin orfollow its end;future adoption needs exact binary length andcodec completion rather than treating the serial marker as a drain acknowledgement. The production route is unchanged at this checkpoint;no verifier orbudget alteration is involved.
