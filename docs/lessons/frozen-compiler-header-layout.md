@@ -1008,3 +1008,6 @@ missing typed `seq_vprintf` call. Rebuilding with the matching registration,
 inline and machine object set restores both admissions without relaxing
 checks; all 352 previous entries remain in the resulting 354-entry cohort.
 [Actual mismatch and corrected KVM evidence](../../experiments/rt-live/native-arrivals-analysis.md).
+
+
+The [October17 cpu_util replay/CSVs](../../experiments/p-asm-files/cpu-util-physical-abi-20261017/analysis.md) loses a borrowed WK tool tree during a scoped extraction. Preserve the exact small compiler binaries under the owned replay view before continuing; do not copy canonical IR/BTF/images. The retained Linux SDK predates `BPF_TRACE_REPLACE`: current registration source needs the matching UAPI after the ordinary Kconfig includes. Pre-including that UAPI before Kconfig instead breaks atomic64 type selection. Rebuild only registration metadata with the matching header order and preserve the failed commands. Retained initcall order must include the already-published RT entry object's initcall before refreshing actual archive symbols; an older initcall script alone correctly refuses that added ordinary initcall.

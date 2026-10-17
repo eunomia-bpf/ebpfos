@@ -1,0 +1,16 @@
+form,function,instructions,scope
+jit,__wk_load_component,32,static disassembly; not dynamic cost
+jit,cpu_util_cfs,11,static disassembly; not dynamic cost
+jit,cpu_util_cfs_boost,11,static disassembly; not dynamic cost
+jit,effective_cpu_util,114,static disassembly; not dynamic cost
+jit,sched_cpu_util,76,static disassembly; not dynamic cost
+jit,sugov_get_util,47,static disassembly; not dynamic cost
+native,__ebpfos_cpu_instance_72756e717565756573,10,static disassembly; not dynamic cost
+native,__ebpfos_native_null_2_cpu_util,29,static disassembly; not dynamic cost
+native,bpf_per_cpu_ptr,10,static disassembly; not dynamic cost
+native,cpu_util,78,static disassembly; not dynamic cost
+native,cpu_util_cfs,6,static disassembly; not dynamic cost
+native,cpu_util_cfs_boost,6,static disassembly; not dynamic cost
+native,effective_cpu_util,44,static disassembly; not dynamic cost
+native,sched_cpu_util,25,static disassembly; not dynamic cost
+native,sugov_get_util,42,static disassembly; not dynamic cost

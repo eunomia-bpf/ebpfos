@@ -1,0 +1,3 @@
+path,files,allocated_bytes,reason
+.build/p-native-binding-bulk-20261014/string-contracts/image-null-compose,44,333123584,pushed original pre-runtime view; common runtime image retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/contextual,1565,27914240,checkpoint 68fce2cc5 analysis and CSV pushed; no active consumer

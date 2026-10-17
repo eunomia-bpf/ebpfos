@@ -1,0 +1,13 @@
+function,address,bytes,instruction,origin
+cpu_util_cfs,0xffffffffa0000121,0f1f00,nopl   (%rax),extra JIT landing padding
+cpu_util_cfs,0xffffffffa0000124,55,push   %rbp,JIT frame push
+cpu_util_cfs,0xffffffffa0000125,4889e5,"mov    %rsp,%rbp",JIT frame setup
+cpu_util_cfs,0xffffffffa0000128,f30f1efa,endbr64,extra JIT landing instruction
+cpu_util_cfs,0xffffffffa0000138,c9,leave,frame teardown after direct call
+cpu_util_cfs,0xffffffffa0000139,c3,ret,return after direct call
+cpu_util_cfs_boost,0xffffffffa0000155,0f1f00,nopl   (%rax),extra JIT landing padding
+cpu_util_cfs_boost,0xffffffffa0000158,55,push   %rbp,JIT frame push
+cpu_util_cfs_boost,0xffffffffa0000159,4889e5,"mov    %rsp,%rbp",JIT frame setup
+cpu_util_cfs_boost,0xffffffffa000015c,f30f1efa,endbr64,extra JIT landing instruction
+cpu_util_cfs_boost,0xffffffffa000016f,c9,leave,frame teardown after direct call
+cpu_util_cfs_boost,0xffffffffa0000170,c3,ret,return after direct call

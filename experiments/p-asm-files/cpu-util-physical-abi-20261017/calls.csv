@@ -1,0 +1,35 @@
+form,caller,address,instruction,target
+jit,__wk_load_component,0xffffffffa0000049,call   0xffffffffa0000118,cpu_util_cfs
+jit,__wk_load_component,0xffffffffa000005b,call   0xffffffffa000014c,cpu_util_cfs_boost
+jit,__wk_load_component,0xffffffffa000006d,call   0xffffffffa00001b8,sched_cpu_util
+jit,__wk_load_component,0xffffffffa0000096,call   0xffffffffa000030c,sugov_get_util
+jit,__wk_load_component,0xffffffffa00000ca,call   0xffffffffa00003f0,effective_cpu_util
+jit,cpu_util_cfs,0xffffffffa0000133,call   0xffffffff813a1dee,__ebpfos_native_null_2_cpu_util
+jit,cpu_util_cfs_boost,0xffffffffa000016a,call   0xffffffff813a1dee,__ebpfos_native_null_2_cpu_util
+jit,effective_cpu_util,0xffffffffa000041f,call   0xffffffff8137e2a0,__ebpfos_cpu_instance_72756e717565756573
+jit,effective_cpu_util,0xffffffffa000044c,jmp    0xffffffffa0000451,effective_cpu_util+0x61
+jit,effective_cpu_util,0xffffffffa0000463,jmp    0xffffffffa00004fc,effective_cpu_util+0x10c
+jit,effective_cpu_util,0xffffffffa000048d,jmp    0xffffffffa0000493,effective_cpu_util+0xa3
+jit,effective_cpu_util,0xffffffffa000049d,call   0xffffffff8144ddf0,bpf_per_cpu_ptr
+jit,effective_cpu_util,0xffffffffa00004c7,jmp    0xffffffffa00004cd,effective_cpu_util+0xdd
+jit,effective_cpu_util,0xffffffffa00004f2,jmp    0xffffffffa0000582,effective_cpu_util+0x192
+jit,sched_cpu_util,0xffffffffa00001db,call   0xffffffff813a1dee,__ebpfos_native_null_2_cpu_util
+jit,sched_cpu_util,0xffffffffa000020e,jmp    0xffffffffa0000213,sched_cpu_util+0x5b
+jit,sched_cpu_util,0xffffffffa000023d,jmp    0xffffffffa0000243,sched_cpu_util+0x8b
+jit,sched_cpu_util,0xffffffffa000024d,call   0xffffffff8144ddf0,bpf_per_cpu_ptr
+jit,sched_cpu_util,0xffffffffa000027d,jmp    0xffffffffa0000283,sched_cpu_util+0xcb
+jit,sched_cpu_util,0xffffffffa000028b,call   0xffffffff8137e2a0,__ebpfos_cpu_instance_72756e717565756573
+jit,sugov_get_util,0xffffffffa0000354,call   0xffffffff813a1dee,__ebpfos_native_null_2_cpu_util
+jit,sugov_get_util,0xffffffffa000036d,call   0xffffffffa00003f0,effective_cpu_util
+native,__ebpfos_native_null_2_cpu_util,0xffffffff813a1e67,jmp    ffffffff813a1e54 <__ebpfos_native_null_2_cpu_util+0x66>,__ebpfos_native_null_2_cpu_util+0x66
+native,cpu_util,0xffffffff8133e411,jmp    ffffffff8133e46e <cpu_util+0xae>,cpu_util+0xae
+native,cpu_util,0xffffffff8133e437,jmp    ffffffff8133e46e <cpu_util+0xae>,cpu_util+0xae
+native,cpu_util,0xffffffff8133e497,jmp    ffffffff8133e4b4 <cpu_util+0xf4>,cpu_util+0xf4
+native,cpu_util,0xffffffff8133e4dc,jmp    ffffffff8133e4c9 <cpu_util+0x109>,cpu_util+0x109
+native,cpu_util,0xffffffff8133e4f3,jmp    ffffffff8133e4b4 <cpu_util+0xf4>,cpu_util+0xf4
+native,cpu_util_cfs,0xffffffff81401772,jmp    ffffffff8133e3c0 <cpu_util>,cpu_util
+native,cpu_util_cfs_boost,0xffffffff813bef15,jmp    ffffffff8133e3c0 <cpu_util>,cpu_util
+native,sched_cpu_util,0xffffffff81401795,call   ffffffff8133e3c0 <cpu_util>,cpu_util
+native,sched_cpu_util,0xffffffff814017dc,jmp    ffffffff814017c8 <sched_cpu_util+0x48>,sched_cpu_util+0x48
+native,sugov_get_util,0xffffffff813bee86,call   ffffffff8133e3c0 <cpu_util>,cpu_util
+native,sugov_get_util,0xffffffff813bee97,call   ffffffff813bef20 <effective_cpu_util>,effective_cpu_util

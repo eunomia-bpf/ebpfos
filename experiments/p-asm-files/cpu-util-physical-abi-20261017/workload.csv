@@ -1,0 +1,7 @@
+protocol,arm,complete_blocks,native_equal_blocks,tail_bytes,all_active_at_block_start,source_hits
+shared_object,native,48,48,0,unmeasured,unmeasured
+shared_object,compiled,49,49,0,unmeasured,unmeasured
+shared_object,failure,16,16,157,unmeasured,unmeasured
+independent_objects,compiled,7,7,0,2,unmeasured
+independent_objects,native,2,2,0,0,unmeasured
+independent_objects,failure,3,3,340,0,unmeasured

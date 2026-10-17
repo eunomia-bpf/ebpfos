@@ -1,0 +1,4 @@
+arm,controller_rc,native,injected_failure,cells,observers,errors,active_together,component_loads,rollback_set,unexpected_controller_errors,timing_samples
+native,0,True,False,5,0,0,0,0,0,0,0
+compiled,0,False,False,5,0,0,5,2,5,0,0
+failure,1,False,True,5,0,2,5,2,5,0,0

@@ -1,0 +1,6 @@
+function,reference_commit,reference_csv,reference_cohort,already_linked_in_reference,currently_scoped_linked,combined_total_claim
+cpu_util_cfs,16ad4c4cd,experiments/rt-live/entry-slots-data/functions.csv,352,False,True,False
+cpu_util_cfs_boost,16ad4c4cd,experiments/rt-live/entry-slots-data/functions.csv,352,False,True,False
+sched_cpu_util,16ad4c4cd,experiments/rt-live/entry-slots-data/functions.csv,352,False,True,False
+sugov_get_util,16ad4c4cd,experiments/rt-live/entry-slots-data/functions.csv,352,False,True,False
+effective_cpu_util,16ad4c4cd,experiments/rt-live/entry-slots-data/functions.csv,352,True,True,False

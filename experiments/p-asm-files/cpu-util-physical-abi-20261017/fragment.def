@@ -1,0 +1,1 @@
+NATIVE_FUNCTION("__ebpfos_native_null_2_cpu_util.source-null-formals", __ebpfos_native_null_2_cpu_util, KF_DESTRUCTIVE)
