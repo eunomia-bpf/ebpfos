@@ -47,6 +47,7 @@ def main():
         commands.append(dict(label=label,argv=argv,rc=r.returncode))
         (out/'commands.json').write_text(json.dumps(commands,indent=2));r.check_returncode();return r.stdout.decode()
     run('caller-controls',[a.tool,out])
+    run('composed-body-identical',['llvm-diff-18',out/'plain-after.bc',out/'compose-after.bc','after_lowered'])
     (out/'family.c').write_text(SOURCE);(out/'driver.c').write_text(DRIVER)
     (out/'family.def').write_text('NATIVE_FUNCTION(operation, operation, KF_DESTRUCTIVE)\n')
     (out/'requests').write_text('operation 128\n');(out/'names').write_text('operation\n')
@@ -63,6 +64,20 @@ def main():
             assert (out/(label+'.def')).read_text().strip().endswith('KF_DESTRUCTIVE)')
         return result
     export('valid')
+    run('native-object',['llc-18','-filetype=obj',out/'source.bc','-o',out/'source.o'])
+    run('native-btf',['pahole','-j1','--btf_encode_detached='+str(out/'source.btf'),out/'source.o'])
+    result=json.loads(run('retained-btf',[a.exporter,out/'source.bc',out/'family.def',out/'requests',out/'retained.bc',out/'retained.def',out/'source.btf',out/'retained.btf']))
+    assert result['exported']==1,result
+    assert '.source-null-formals\"' in (out/'retained.def').read_text()
+    run('retained-original-unchanged',['llvm-diff-18',out/'source.bc',out/'retained.bc','operation'])
+    run('retained-projection-identical',['llvm-diff-18',out/'valid.bc',out/'retained.bc','__ebpfos_native_null_128_operation'])
+    named=SOURCE.replace('word*t)', 'word*t__sz)').replace('if(t)', 'if(t__sz)').replace('*t;', '*t__sz;').replace('*t+=', '*t__sz+=')
+    (out/'named.c').write_text(named)
+    run('named-source',['clang-18','-O1','-g','-emit-llvm','-c',out/'named.c','-o',out/'named.bc'])
+    run('named-object',['llc-18','-filetype=obj',out/'named.bc','-o',out/'named.o'])
+    run('named-btf',['pahole','-j1','--btf_encode_detached='+str(out/'named.btf'),out/'named.o'])
+    result=json.loads(run('dependent-name-refuses',[a.exporter,out/'named.bc',out/'family.def',out/'requests',out/'named-output.bc',out/'named.def',out/'named.btf',out/'named-output.btf']))
+    assert result['exported']==0 and 'explicit contract projection' in result['entries'][0]['reason'],result
     export('contract',definition=(out/'family.def').read_text()+'NATIVE_ARG(operation, 7, "arg:nullable")\n',expected=False)
     export('live-contract',definition=(out/'family.def').read_text()+'NATIVE_ARG(operation, 0, "arg:trusted")\n',expected=False)
     export('scalar',mask=2,expected=False);export('outside',mask=256,expected=False);export('empty',mask=0,expected=False)
@@ -79,6 +94,6 @@ def main():
     run('build',['clang-18','-O2','-static',out/'native.bc',out/'plain-before.bc',out/'plain-after.bc',out/'driver.c','-o',out/'family'])
     text=run('host-differential',[out/'family'])
     assert 'result_store_pairs,8192\n' in text and text.endswith('differences,0\n'),text
-    summary=dict(caller_controls=22,export_controls=8,host_pairs=8192,original_body_unchanged=True,forwarders=0,kvm_claim=False)
+    summary=dict(caller_controls=29,export_controls=8,btf_controls=2,host_pairs=8192,original_body_unchanged=True,forwarders=0,kvm_claim=False)
     (out/'summary.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary))
 if __name__=='__main__':main()

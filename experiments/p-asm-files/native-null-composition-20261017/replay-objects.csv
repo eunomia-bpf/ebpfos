@@ -1,0 +1,9 @@
+arm,id,object_same_as_read_fact_refusal
+before,4301,True
+before,4302,True
+before,4303,True
+before,4305,True
+after,4301,True
+after,4302,True
+after,4303,True
+after,4305,False

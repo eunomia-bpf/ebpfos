@@ -1,0 +1,4 @@
+root,function,physical_bytes,safe_message,object_sha256
+print_rt_rq,print_rt_rq,256,Func#1 ('__wk_btf_7072696e745f72745f7271') is safe for any args that match its prototype,8ac047e3745d395361542ef2e663d7d852e1f6c33acc43b017850efeb79f4057
+print_dl_rq,print_dl_rq,800,Func#1 ('__wk_btf_7072696e745f646c5f7271') is safe for any args that match its prototype,8d9968e1584ba71a1cfd5fb478205652a21d42ac48d6a1ad04cae421c164f594
+print_dl_rq,__ebpfos_read_64_a8,40,Func#2 ('__wk_btf_5f5f656270666f735f726561645f36345f6138') is safe for any args that match its prototype,8d9968e1584ba71a1cfd5fb478205652a21d42ac48d6a1ad04cae421c164f594

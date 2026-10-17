@@ -21,7 +21,17 @@ inline unsigned bindNullFormalCalls(llvm::Module &module,List &list,
     if(auto *existing=module.getFunction(name);existing && !existing->isDeclaration())continue;
     list.sources.emplace(name,target);
   }
+  // Compose with earlier ABI adapters without remapping their existing
+  // registration/source aliases. Both native entries retain their identity.
+  SmallVector<std::pair<std::string,std::string>,16> candidates;
+  for(auto &[name,target]:list.sources)candidates.emplace_back(name,target);
   for(auto &[name,target]:list.sources) {
+    StringRef original(target);original.consume_front("__ebpfos_native_packet_");unsigned mask=0;
+    if(!nullFormalName(original,mask))continue;
+    for(auto &[source,native]:list.sources)
+      if(native==original)candidates.emplace_back(source,target);
+  }
+  for(auto &[name,target]:candidates) {
     auto *source=module.getFunction(name);StringRef projected(target);
     projected.consume_front("__ebpfos_native_packet_");
     StringRef original(projected);unsigned mask=0;
@@ -29,6 +39,14 @@ inline unsigned bindNullFormalCalls(llvm::Module &module,List &list,
         source->isVarArg() || source->arg_size()>16 || (mask>>source->arg_size()) ||
         source->getAddressSpace() || (source->getCallingConv()!=CallingConv::C && source->getCallingConv()!=CallingConv::Fast) ||
         source->hasFnAttribute(Attribute::Naked) || source->hasFnAttribute(Attribute::AllocSize))continue;
+    auto oldRegistration=list.entries.find(original.str()),newRegistration=list.entries.find(target);
+    // Historical source projections retain the old prototype only. A
+    // composed interface has both registrations and must keep their flags.
+    if(oldRegistration!=list.entries.end() && (newRegistration==list.entries.end() ||
+        oldRegistration->second.arguments.back()!=newRegistration->second.arguments.back()))continue;
+    bool contracts=false;for(auto &contract:list.contracts)
+      if(contract.arguments[0]==original || contract.arguments[0]==target)contracts=true;
+    if(contracts)continue;
     auto oldIds=types.image.find(BTF_KIND_FUNC,original),newIds=types.image.find(BTF_KIND_FUNC,projected);
     if(oldIds.size()!=1 || newIds.size()!=1)continue;
     auto *before=types.image.type(types.image.type(oldIds[0])->type);
@@ -43,9 +61,17 @@ inline unsigned bindNullFormalCalls(llvm::Module &module,List &list,
     SmallVector<unsigned,16> retained;bool valid=true;
     for(unsigned i=0;i<source->arg_size();++i) {
       auto *arg=source->getArg(i);auto attrs=source->getAttributes().getParamAttrs(i);
-      for(Attribute a:attrs)if(a.isTypeAttribute() || a.isStringAttribute() ||
-          a.hasAttribute(Attribute::InReg) || a.hasAttribute(Attribute::Nest) ||
-          a.hasAttribute(Attribute::SwiftSelf) || a.hasAttribute(Attribute::SwiftError))valid=false;
+      for(Attribute a:attrs) {
+        // These compiler facts describe only reads of this pointer's graph.
+        // They grant no authority and impose no other argument's contract.
+        // A proved literal NULL has no graph to transport. Unknown facts and
+        // every retained parameter annotation keep the existing refusal.
+        bool nullRead=(mask&(1u<<i)) && a.isStringAttribute() && a.getValueAsString()=="read" &&
+            (a.getKindAsString()=="ebpfos.address.value" || a.getKindAsString()=="ebpfos.read.graph");
+        if(a.isTypeAttribute() || (a.isStringAttribute() && !nullRead) ||
+            a.hasAttribute(Attribute::InReg) || a.hasAttribute(Attribute::Nest) ||
+            a.hasAttribute(Attribute::SwiftSelf) || a.hasAttribute(Attribute::SwiftError))valid=false;
+      }
       if(mask&(1u<<i)) {
         auto *t=types.image.type(types.image.strip(btf_params(before)[i].type));
         valid &= arg->getType()->isPointerTy() && !arg->getType()->getPointerAddressSpace() &&

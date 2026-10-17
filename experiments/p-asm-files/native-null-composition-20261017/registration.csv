@@ -1,0 +1,2 @@
+count,registration,replacement,prior_bindings,prior_nodes,prior_changes,cpus,memory_mib,raw
+8517,0,0,8501,20452,0,4,4096,results/p-native-null-compose-20261017/null-scoped/kernel.log.gz

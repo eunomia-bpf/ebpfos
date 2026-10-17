@@ -1,0 +1,15 @@
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| Compose literal-NULL projection with existing typed native adapters | `print_rt_rq`, `print_dl_rq`; advanced2/admitted2/lost0 in four scoped bodies | KVM8,192 complete return/store pairs,0 differences;29 caller/8 exporter/2 BTF cases on host |
+
+**Scheduler linked in place:+0;RT activation and WK's module census remain pending.** Both newly admitted graphs retain nonempty real globals and complete verifier safe messages. CFS retains `avg_vruntime`'s pointer-trust stop;proc retains its earlier va_list/string obligation. [Paired stops](stops.csv),[actual globals](admitted-globals.csv),[receipts](receipts.csv).
+
+Grouped all80 saved native-pointee failures:69 trace/perf and11 logic/init. Actual reconciled interfaces expose55 literal-NULL calls across four bodies;16 bulk exports handle all55. [Saved class](saved-class.csv),[sites](sites.csv),[selections](selections.csv),[exports](exports.csv). Original registrations,other calls,parameter names,flags and argument contracts remain. Only the two known read facts on a proved NULL parameter can disappear;unknown annotations and dependent BTF names refuse. Historical prototype-only adapters still work. The existing L1 verifier and its budgets are unchanged;no new KOperation or kernel change.
+
+One4CPU/4GiB KVM guest checks eight before/after objects and the userspace C family;no original scheduler body executes. The retained L1 keeps its historical2048-versus-upstream256 subprogram scope;all limits stay unchanged. All8,501 prior function IDs and20,452 reachable prototype nodes retain their semantics;8,517 IDs register with registration/replacement0. [Registration](registration.csv),[prior bindings](prior-bindings.csv),[family](differential.csv). The four objects lose55 static BPF instructions;the16 native entries lose48 instructions with0 forwarding calls/SIMD. [Counts](counts.csv),[native code](machine.csv). No complete caller-path or timing claim.
+
+WK/RT:inventory the actual reconciled boundary using `export-null-formals inventory UNITS DEF [SITES_JSON]`;run the same exporter with trailing `BTF OUTPUT_BTF` to append exact types and [this alias fragment](fragment.def). Append to both catalogs,refresh retained initcalls from actual archive symbols,and coalesce on current coherent L1. Diagnostic inputs remain under `.build/p-native-binding-bulk-20261014/string-contracts/null-compose/`,matched `image-null-compose/`;keep active pins.
+
+Raw `results/p-native-null-compose-20261017/` retains complete final outputs,sources and commands. The two earlier54-call guests and pre-boot harness/output-directory failures are separate diagnostics. [Attempts](diagnostics.csv),[identities](identities.csv),[compressed inventory](archives.csv). Canonical IR/BTF/images were borrowed in place;WK alone runs the full cut.
+
+The final stricter producer replays all16 exports with byte-identical native IR,BTF and alias fragment;its family binary exactly matches the one executed in the final guest. `final-checked-producer.tar.gz` captures those final sources/tools and the dependent-name control. [Replay](producer-replay.csv).

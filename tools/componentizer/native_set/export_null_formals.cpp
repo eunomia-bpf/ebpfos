@@ -4,6 +4,9 @@
 #include "declarations.h"
 #include "inline_packet_body.h"
 #include "../native_constant_formals.h"
+#include "../btf_image_types.h"
+#include "../btf_object_layout.h"
+#include <filesystem>
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
@@ -16,15 +19,40 @@
 #include <fstream>
 using namespace llvm;
 int main(int argc,char **argv) {
-  if(argc!=6){errs()<<"usage: export-null-formals NATIVE_IR BASE_DEF REQUESTS OUTPUT_IR FRAGMENT\n";return 2;}
+  if((argc==4 || argc==5) && StringRef(argv[1])=="inventory") {
+    auto list=ebpfos::native_set::read(argv[3]);std::set<std::pair<std::string,unsigned>> requests;json::Array sites;
+    for(auto &file:std::filesystem::directory_iterator(argv[2]))if(file.path().extension()==".bc") {
+      LLVMContext c;SMDiagnostic error;auto m=parseIRFile(file.path().string(),error,c);
+      if(!m){error.print(argv[0],errs());return 1;}
+      for(auto &f:*m)for(auto &i:instructions(f))if(auto *call=dyn_cast<CallInst>(&i))
+        if(auto *callee=call->getCalledFunction();callee && !callee->isVarArg() && callee->arg_size()<=16) {
+          auto found=list.sources.find(callee->getName().str());
+          std::string native=found==list.sources.end()?callee->getName().str():found->second;
+          if(!list.entries.count(native))continue;unsigned mask=0;
+          for(unsigned n=0;n<call->arg_size();++n)if(isa<ConstantPointerNull>(call->getArgOperand(n)))mask|=1u<<n;
+          if(mask) {
+            requests.emplace(native,mask);
+            sites.push_back(json::Object{{"unit",file.path().filename().string()},{"caller",f.getName().str()},{"callee",callee->getName().str()},{"native",native},{"null_mask",mask}});
+          }
+        }
+    }
+    for(auto &[name,mask]:requests)outs()<<name<<' '<<mask<<'\n';
+    if(argc==5){std::error_code ec;raw_fd_ostream out(argv[4],ec);if(ec)return 1;out<<json::Value(std::move(sites))<<'\n';}
+    return 0;
+  }
+  if(argc!=6 && argc!=8){errs()<<"usage: export-null-formals NATIVE_IR BASE_DEF REQUESTS OUTPUT_IR FRAGMENT [BTF OUTPUT_BTF]\n";return 2;}
   LLVMContext c;SMDiagnostic error;auto m=parseIRFile(argv[1],error,c);
   if(!m){error.print(argv[0],errs());return 1;}
   auto list=ebpfos::native_set::read(argv[2]);std::ifstream requests(argv[3]);std::ofstream fragment(argv[5]);
   if(!requests || !fragment)return 1;
+  std::unique_ptr<ebpfos::ImageTypes> image;
+  if(argc==8)image=std::make_unique<ebpfos::ImageTypes>(argv[6],m->getDataLayout());
   DIBuilder d(*m,true);json::Array rows;unsigned exported=0;std::string name;unsigned mask;
   while(requests>>name>>mask) {
     json::Object row{{"function",name},{"null_mask",mask}};std::string reason;
-    auto found=list.sources.find(name);auto *body=found==list.sources.end()?nullptr:m->getFunction(found->second);
+    auto found=list.sources.find(name);
+    std::string native=found==list.sources.end()?name:found->second;
+    auto *body=list.entries.count(native)?m->getFunction(native):nullptr;
     auto *scope=body?body->getSubprogram():nullptr;
     auto sig=scope&&scope->getType()?scope->getType()->getTypeArray():DITypeRefArray();
     unsigned count=body?body->arg_size():0;
@@ -34,6 +62,23 @@ int main(int argc,char **argv) {
         sig.size()!=count+1 || !scope->getAnnotations().empty() ||
         body->hasFnAttribute(Attribute::Naked) || body->hasFnAttribute(Attribute::AllocSize) ||
         (body->getCallingConv()!=CallingConv::C && body->getCallingConv()!=CallingConv::Fast))reason="unsupported complete native ABI";
+    const btf_type *prototype=nullptr;
+    if(reason.empty() && image) {
+      auto ids=image->image.find(BTF_KIND_FUNC,body->getName());
+      prototype=ids.size()==1?image->image.type(image->image.type(ids[0])->type):nullptr;
+      if(!prototype || !btf_is_func_proto(prototype) || btf_vlen(prototype)!=count ||
+          image->functionSignatureTags.count(ids[0]) ||
+          !image->describesParameter(prototype->type,dyn_cast_or_null<DIType>(sig[0])))reason="missing or contracted complete native BTF";
+      for(unsigned i=0;reason.empty() && i<count;++i) {
+        if(!ebpfos::objectParameterLayout(*image,btf_params(prototype)[i].type,dyn_cast_or_null<DIType>(sig[i+1])))reason="native BTF/source parameter mismatch";
+        StringRef parameter=btf__name_by_offset(image->image.data,btf_params(prototype)[i].name_off);
+        // Reserved names can couple adjacent arguments (for example __sz).
+        // Only the retained, index-independent stock string contract has an
+        // established projection here. Never drop or retarget another one.
+        if(parameter.contains("__") && ((mask&(1u<<i)) || !parameter.ends_with("__str") ||
+            parameter.drop_back(5).contains("__")))reason="native parameter name requires an explicit contract projection";
+      }
+    }
     if(reason.empty()) {
       for(auto &instruction:instructions(body))if(auto *dbg=dyn_cast<DbgValueInst>(&instruction)) {
         auto *v=dbg->getVariable();auto *arg=dbg->getNumVariableLocationOps()==1?dyn_cast_or_null<Argument>(dbg->getValue()):nullptr;
@@ -62,10 +107,11 @@ int main(int argc,char **argv) {
       }
       // Parameter-dependent tags require an explicit projection, never an
       // implicit loss/reindexing, including contracts on other parameters.
-      for(auto &contract:list.contracts)if(contract.arguments[0]==found->second)reason="native contracts require an explicit projection";
+      for(auto &contract:list.contracts)if(contract.arguments[0]==native)reason="native contracts require an explicit projection";
     }
     std::string symbol=body?"__ebpfos_native_null_"+std::to_string(mask)+"_"+body->getName().str():"";
-    if(reason.empty() && m->getNamedValue(symbol))reason="native NULL export collision";
+    if(reason.empty() && (m->getNamedValue(symbol) || symbol.size()>=512 ||
+        (image && !image->image.find(BTF_KIND_FUNC,symbol).empty())))reason="native NULL export collision or overlong name";
     if(!reason.empty()){row["status"]="refused";row["reason"]=reason;rows.push_back(std::move(row));continue;}
     SmallVector<Type *,16> parameters;SmallVector<Metadata *,17> types{sig[0]};SmallVector<AttributeSet,16> attrs;
     for(unsigned i=0;i<count;++i)if(!(mask&(1u<<i))){parameters.push_back(body->getArg(i)->getType());types.push_back(sig[i+1]);attrs.push_back(body->getAttributes().getParamAttrs(i));}
@@ -91,11 +137,28 @@ int main(int argc,char **argv) {
     auto result=ebpfos::native_set::inlinePacketBody(*call);
     if(!result.isSuccess()){entry->eraseFromParent();row["status"]="refused";row["reason"]=result.getFailureReason();rows.push_back(std::move(row));continue;}
     appendToCompilerUsed(*m,{entry});
-    fragment<<"NATIVE_FUNCTION("<<name<<", "<<symbol<<", "<<list.entries.at(found->second).arguments.back()<<")\n";
+    if(image) {
+      // Append exact existing types; prepared numeric descriptors keep IDs.
+      int proto=btf__add_func_proto(image->image.data,prototype->type);
+      if(proto<0)report_fatal_error("cannot append NULL projection prototype");
+      // libbpf additions may invalidate pointers into the original blob.
+      auto ids=image->image.find(BTF_KIND_FUNC,body->getName());
+      auto *old=image->image.type(image->image.type(ids[0])->type);
+      SmallVector<std::pair<std::string,unsigned>,16> formals;
+      for(unsigned i=0;i<count;++i)if(!(mask&(1u<<i)))formals.emplace_back(btf__name_by_offset(image->image.data,btf_params(old)[i].name_off),btf_params(old)[i].type);
+      for(auto &[parameter,type]:formals)if(btf__add_func_param(image->image.data,parameter.c_str(),type)<0)report_fatal_error("cannot append NULL projection formal");
+      int id=btf__add_func(image->image.data,symbol.c_str(),BTF_FUNC_GLOBAL,proto);
+      if(id<0 || btf__add_decl_tag(image->image.data,"bpf_kfunc",id,-1)<0)report_fatal_error("cannot append NULL projection function");
+      fragment<<"NATIVE_FUNCTION(\""<<symbol<<".source-null-formals\", "<<symbol<<", "<<list.entries.at(native).arguments.back()<<")\n";
+    } else fragment<<"NATIVE_FUNCTION("<<name<<", "<<symbol<<", "<<list.entries.at(native).arguments.back()<<")\n";
     row["status"]="exported";row["native_symbol"]=symbol;row["remaining_formals"]=parameters.size();rows.push_back(std::move(row));++exported;
   }
   if(!requests.eof()){errs()<<"invalid NULL-formal request\n";return 1;}
   d.finalize();if(verifyModule(*m,&errs()))return 1;
   if(exported){std::error_code ec;raw_fd_ostream out(argv[4],ec);if(ec)return 1;WriteBitcodeToFile(*m,out);}
+  if(image && exported) {
+    unsigned size=0;auto *data=btf__raw_data(image->image.data,&size);std::error_code ec;
+    raw_fd_ostream output(argv[7],ec);if(ec || !data)return 1;output.write(static_cast<const char *>(data),size);
+  }
   outs()<<formatv("{0:2}\n",json::Value(json::Object{{"exported",exported},{"entries",std::move(rows)}}));
 }

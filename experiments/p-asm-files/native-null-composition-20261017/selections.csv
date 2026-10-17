@@ -1,0 +1,5 @@
+function,id,selected_calls,raw
+print_cfs_rq,4301,23,results/p-native-null-compose-20261017/sc-after-4301-types.log.gz
+print_rt_rq,4302,3,results/p-native-null-compose-20261017/sc-after-4302-types.log.gz
+print_dl_rq,4303,5,results/p-native-null-compose-20261017/sc-after-4303-types.log.gz
+proc_sched_show_task,4305,24,results/p-native-null-compose-20261017/sc-after-4305-types.log.gz

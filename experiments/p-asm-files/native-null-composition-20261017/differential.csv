@@ -1,0 +1,2 @@
+family,pairs,aliased_pairs,differences,scope,binary_sha256,raw
+NULL projection with pointer-first scalar packet,8192,7424,0,KVM userspace C complete return and four-word state; no original scheduler execution,659ab6efbac5c59f4c8f7fe4a69c4d3d6337aadc446565a1c06fb755bced6947,results/p-native-null-compose-20261017/null-scoped/family.txt.gz

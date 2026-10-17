@@ -11,7 +11,7 @@
 using namespace llvm;
 int main(int argc,char **argv) {
  if(argc!=2)return 2;
- for(StringRef mode:{"plain","repeat","partial","shortened","collision","direct","nonnull_value","poison","undef",
+ for(StringRef mode:{"plain","null_transport","wrong_transport","unknown_transport","retained_prototype","compose","compose_flags","compose_contract","repeat","partial","shortened","collision","direct","nonnull_value","poison","undef",
      "missing_original","missing_projection","wrong_result","wrong_pointee","wrong_name",
      "contract","projected_contract","nonnull_attr","nonnull_call_attr","address","musttail","bundle","bad_mask"}) {
   LLVMContext c;Module m("null-formals",c);m.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");m.setTargetTriple("x86_64-unknown-linux-gnu");
@@ -30,6 +30,12 @@ int main(int argc,char **argv) {
    }
    source->setMetadata(ebpfos::nativeConstantFormals,MDNode::get(c,{d.createSubroutineType(d.getOrCreateTypeArray(logical)),MDNode::get(c,bindings)}));d.finalize();
   }
+  if(mode=="null_transport") {
+   source->addParamAttr(7,Attribute::get(c,"ebpfos.address.value","read"));
+   source->addParamAttr(7,Attribute::get(c,"ebpfos.read.graph","read"));
+  }
+  if(mode=="wrong_transport")source->addParamAttr(7,Attribute::get(c,"ebpfos.read.graph","write"));
+  if(mode=="unknown_transport")source->addParamAttr(7,Attribute::get(c,"custom-contract","read"));
   if(mode=="nonnull_attr")source->addParamAttr(7,Attribute::NonNull);
   auto *caller=Function::Create(FunctionType::get(word,ArrayRef<Type *>(args).drop_back(),false),GlobalValue::ExternalLinkage,"before_lowered",m);
   IRBuilder<> b(BasicBlock::Create(c,"entry",caller));SmallVector<Value *,8> values;
@@ -70,6 +76,14 @@ int main(int argc,char **argv) {
   unsigned bytes;const void *data=btf__raw_data(image,&bytes);std::string path=std::string(argv[1])+"/"+mode.str()+".btf";std::ofstream out(path,std::ios::binary);out.write(static_cast<const char *>(data),bytes);out.close();btf__free(image);
   ebpfos::ImageTypes types(path.c_str(),m.getDataLayout());ebpfos::native_set::List list;
   list.sources["operation"]=mode=="direct"?"operation":mode=="bad_mask"?"__ebpfos_native_packet___ebpfos_native_null_256_operation":"__ebpfos_native_packet___ebpfos_native_null_128_operation";
+  if(mode=="retained_prototype")list.entries["__ebpfos_native_packet___ebpfos_native_null_128_operation"]={"NATIVE_FUNCTION",{"operation","projection","KF_DESTRUCTIVE"}};
+  if(mode.starts_with("compose")) {
+    list.sources.clear();list.sources["operation"]="operation";
+    list.sources["__ebpfos_native_packet___ebpfos_native_null_128_operation.source-null-formals"]="__ebpfos_native_packet___ebpfos_native_null_128_operation";
+    list.entries["operation"]={"NATIVE_FUNCTION",{"operation","operation","KF_DESTRUCTIVE"}};
+    list.entries["__ebpfos_native_packet___ebpfos_native_null_128_operation"]={"NATIVE_FUNCTION",{"projection","projection",mode=="compose_flags"?"0":"KF_DESTRUCTIVE"}};
+    if(mode=="compose_contract")list.contracts.push_back({"NATIVE_ARG",{"operation","0","arg:trusted"}});
+  }
   auto match=[](ebpfos::ImageTypes &t,Function &f,const btf_type *proto) {
    auto physical=[&](Type *a,unsigned id){auto *v=t.image.type(t.image.strip(id));return v&&((a->isPointerTy()&&btf_is_ptr(v))||(a->isIntegerTy(64)&&btf_is_int(v)&&v->size==8));};
    if(btf_vlen(proto)!=f.arg_size()||!physical(f.getReturnType(),proto->type))return false;for(auto &arg:f.args())if(!physical(arg.getType(),btf_params(proto)[arg.getArgNo()].type))return false;return true;
@@ -78,7 +92,7 @@ int main(int argc,char **argv) {
   if(restored!=unsigned(mode=="shortened"))return 1;
   unsigned reduced=ebpfos::native_set::bindNullFormalCalls(m,list,types,match);
   unsigned bound=ebpfos::native_set::bindScalarPacketCalls(m,list,types,match);
-  bool ok=mode=="plain"||mode=="repeat"||mode=="partial"||mode=="shortened"||mode=="address";
+  bool ok=mode=="null_transport"||mode=="retained_prototype"||mode=="compose"||mode=="plain"||mode=="repeat"||mode=="partial"||mode=="shortened"||mode=="address";
   if(reduced!=unsigned(ok)||bound!=unsigned(ok)){errs()<<mode<<" reduced="<<reduced<<" packed="<<bound<<'\n';return 1;}
   // musttail deliberately has an invalid source signature; refusals retain it.
   if(mode!="musttail"&&verifyModule(m,&errs()))return 1;
@@ -87,7 +101,7 @@ int main(int argc,char **argv) {
   if(unchanged && (unchanged->getCalledFunction()!=source || source->getName()!="operation" ||
       unchanged->getArgOperand(7)!=unchanged->getFunction()->getArg(0)))return 1;
   if(mode=="repeat"&&ebpfos::native_set::bindNullFormalCalls(m,list,types,match))return 1;
-  if(mode=="plain") {
+  if(mode=="plain" || mode=="compose") {
    auto *entry=m.getFunction("__ebpfos_native_packet___ebpfos_native_null_128_operation.source-null-formals");if(!entry||!entry->isDeclaration()||entry->arg_size()!=5)return 1;
    entry->setName("__ebpfos_native_packet___ebpfos_native_null_128_operation");caller->setName("after_lowered");if(!save("-after.bc"))return 2;
   }
