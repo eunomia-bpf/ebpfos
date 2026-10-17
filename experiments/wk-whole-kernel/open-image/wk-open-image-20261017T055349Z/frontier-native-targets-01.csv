@@ -10,6 +10,7 @@ btf_verifier_log,19,P
 logfc,19,P
 smp_call_function_single,19,P
 bpf_verifier_log_write,18,P
+do_getname_kernel,18,P
 perf_event__output_id_sample,18,P
 perf_output_end,18,P
 __bpf_prog_get,17,P
@@ -23,7 +24,6 @@ __htab_map_lookup_elem,15,P
 __anon_inode_getfd,14,P
 btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
-do_getname_kernel,13,P
 _dev_printk,12,P
 btf_type_id_size,12,P
 kstrtobool,12,P
@@ -241,6 +241,8 @@ intel_pmu_disable_bts,4,P
 is_swbp_insn,4,P
 mark_ptr_not_null_reg,4,P
 mark_reg_invalid,4,P
+mnt_drop_write_file,4,P
+mnt_want_write_file,4,P
 nbcon_kthreads_wake,4,P
 path_getxattrat,4,P
 path_listxattrat,4,P
@@ -386,7 +388,9 @@ fasync_helper,3,P
 fd_array_map_free,3,P
 fgraph_retrieve_parent_data,3,P
 filename_linkat,3,P
+filename_mkdirat,3,P
 filename_renameat2,3,P
+filename_rmdir,3,P
 find_lowest_rq,3,P
 fixup_vdso_exception,3,P
 flag_nproc_exceeded,3,P
@@ -413,6 +417,7 @@ intel_pmu_hw_config,3,P
 internal_add_timer,3,P
 invalidate_inode_pages2_range,3,P
 iterate_dir,3,P
+kernel_read_file,3,P
 ksize,3,P
 kstrndup,3,P
 kvrealloc_node_align_noprof,3,P
@@ -423,8 +428,6 @@ mas_prev_range,3,P
 memblock_free,3,P
 mempool_alloc_from_pool,3,P
 microcode_loader_disabled,3,P
-mnt_drop_write_file,3,P
-mnt_want_write_file,3,P
 page_cache_ra_order,3,P
 page_vma_mkclean_one,3,P
 pcpu_copy_value,3,P
@@ -462,6 +465,7 @@ scalar32_min_max_add,3,P
 scalar_min_max_add,3,P
 set_user,3,P
 show_rcu_tasks_generic_gp_kthread,3,P
+simple_xattr_rcu_free,3,P
 smp_call_function_many_cond,3,P
 srcu_barrier,3,P
 stop_machine_cpuslocked,3,P
@@ -803,8 +807,6 @@ fasync_remove_entry,2,P
 filemap_end_dropbehind,2,P
 filemap_get_pages,2,P
 filemap_invalidate_pages,2,P
-filename_mkdirat,2,P
-filename_rmdir,2,P
 find_canonical_prog_ctx_type,2,P
 find_get_task,2,P
 find_inode_fast,2,P
@@ -1068,7 +1070,6 @@ shrink_node,2,P
 shrink_vma,2,P
 simple_attr_write_xsigned,2,P
 simple_strtol,2,P
-simple_xattr_rcu_free,2,P
 simple_xattrs_lazy_alloc,2,P
 siphash_1u64,2,P
 smp_call_function,2,P
@@ -1138,6 +1139,7 @@ vfs_parse_monolithic_sep,2,P
 vfs_path_lookup,2,P
 vfs_readv,2,P
 vfs_statfs,2,P
+vfs_utimes,2,P
 vfs_writev,2,P
 visit_groups_merge,2,P
 vma_fs_can_writeback,2,P
@@ -1320,6 +1322,7 @@ __free_by_rcu,1,P
 __free_perf_ctx_data_rcu,1,P
 __free_rcu,1,P
 __generic_file_write_iter,1,P
+__generic_remap_file_range_prep,1,P
 __get_type_size,1,P
 __getparam_dl,1,P
 __hrtimer_get_remaining,1,P
@@ -1736,6 +1739,7 @@ copy_array,1,P
 copy_bootdata,1,P
 copy_from_bpfptr.9709,1,P
 copy_map_value,1,P
+copy_mnt_idmap,1,P
 copy_siginfo_from_user,1,P
 copy_to_user_nofault,1,P
 copy_vma,1,P
@@ -2070,6 +2074,8 @@ futex_wake_op,1,P
 fwspec_to_domain,1,P
 generic_file_direct_write,1,P
 generic_file_mmap_prepare,1,P
+generic_file_rw_checks,1,P
+generic_remap_check_len,1,P
 get_boottime_timespec,1,P
 get_cpu_address_sizes,1,P
 get_data,1,P
@@ -2170,6 +2176,7 @@ init_uprobe_trace,1,P
 init_vdso_image,1,P
 initcall_blacklisted,1,P
 inode_add_bytes,1,P
+inode_dio_wait,1,P
 inode_init_early,1,P
 inode_set_ctime_deleg,1,P
 insert_resource,1,P
@@ -2291,6 +2298,7 @@ link_detach,1,P
 link_update,1,P
 listxattr,1,P
 llist_add,1,P
+llist_add.15339,1,P
 lnl_latency_data,1,P
 load_builtin_intel_microcode,1,P
 load_ucode_amd_bsp,1,P
@@ -2483,6 +2491,7 @@ pid_child_should_wake,1,P
 pid_list_refill_irq,1,P
 pidfd_get_task,1,P
 pidfs_alloc_file,1,P
+pidfs_register_pid,1,P
 pipe_resize_ring,1,P
 pit_hpet_ptimer_calibrate_cpu,1,P
 pit_timer_init,1,P
@@ -2907,6 +2916,8 @@ version_sysfs_builtin,1,P
 vfs_clean_context,1,P
 vfs_clone_file_range,1,P
 vfs_cmd_create,1,P
+vfs_dedupe_file_range_compare,1,P
+vfs_dedupe_file_range_one,1,P
 vfs_fchown,1,P
 vfs_fsconfig_locked,1,P
 vfs_link,1,P
@@ -2915,7 +2926,6 @@ vfs_parse_comma_sep,1,P
 vfs_removexattr,1,P
 vfs_setxattr,1,P
 vfs_truncate,1,P
-vfs_utimes,1,P
 vm_flags_set,1,P
 vm_flags_set.13568,1,P
 vm_insert_page,1,P

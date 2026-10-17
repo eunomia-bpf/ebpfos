@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+14345,init_symlink,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14346,init_unlink,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14347,init_mkdir,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14348,init_rmdir,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14349,init_utimes,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14350,init_dup,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+14351,kernel_read_file_from_path_initns,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14352,kernel_read_file,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',56,56,V
+14353,kernel_read_file_from_path,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14354,kernel_read_file_from_fd,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14355,vfsgid_in_group_p,1,admitted,0,,,,
+14356,mnt_idmap_put,1,admitted,0,,,,
+14357,free_mnt_idmap,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,11,11,V
+14358,mnt_idmap_get,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),27,27,V
+14359,make_vfsuid,1,admitted,0,,,,
+14360,make_vfsgid,1,admitted,0,,,,
+14361,from_vfsuid,1,admitted,0,,,,
+14362,from_vfsgid,1,admitted,0,,,,
+14363,alloc_mnt_idmap,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14364,copy_mnt_idmap,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',66,66,V
+14365,statmount_mnt_idmap,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+14366,vfs_dedupe_file_range_one,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14367,vfs_dedupe_file_range,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14368,vfs_clone_file_range,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14369,remap_verify_area,1,admitted,0,,,,
+14370,generic_remap_file_range_prep,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14371,__generic_remap_file_range_prep,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14372,vfs_dedupe_file_range_compare,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',66,66,V
+14373,generic_remap_check_len,1,not_checked,-22,other: # type=scalar expected=fp,,14,V
+14374,pidfs_get_root,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',9,9,V
+14375,pidfs_prepare_pid,1,admitted,0,,,,
+14376,pidfs_add_pid,1,rejected,-22,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,27,27,V
+14377,rht_unlock.15334,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,5,V
+14378,pidfs_remove_pid,1,rejected,-13,no_diagnostic,35,35,V
+14379,pidfs_free_pid,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14380,llist_add.15339,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,2,V
+14381,pidfs_free_attr_work,1,rejected,-13,other: pointer store: immediate is not a nullable null pointer,9,9,V
+14382,pidfd_pid,1,admitted,0,,,,
+14383,pidfd_poll,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+14384,pidfd_ioctl,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+14385,pidfs_file_release,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,22,V
+14386,pidfd_show_fdinfo,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",118,118,V
+14387,refcount_inc_not_zero.15343,1,admitted,0,,,,
+14388,pidfs_exit,1,rejected,-22,ownership: # must be referenced or trusted,14,14,U
+14389,pidfs_register_pid,1,rejected,-22,ownership: # must be referenced or trusted,19,19,U
+14390,pidfs_alloc_file,1,rejected,-22,other: kernel function path_from_stashed args## pointer type PTR  is not supported,36,36,V
+14391,pidfs_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+14392,pidfs_init_fs_context,1,rejected,-13,other: cannot access ptr member d_revalidate with moff # in struct dentry_operations with off # s,16,16,V
+14393,pidfs_stash_dentry,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14394,pidfs_put_data,1,admitted,0,,,,
+14395,pidfs_init_inode,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,22,V
+14396,pidfs_setattr,1,admitted,0,,,,
+14397,pidfs_getattr,1,rejected,-22,ownership: # must be referenced or trusted,29,29,U
+14398,pidfs_listxattr,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',14,14,V
+14399,pidfs_xattr_get,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+14400,pidfs_xattr_set,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14401,pidfs_dname,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+14402,pidfs_encode_fh,1,admitted,0,,,,
+14403,pidfs_fh_to_dentry,1,rejected,-22,ownership: # must be referenced or trusted,117,117,U
+14404,pidfs_export_permission,1,admitted,0,,,,
+14405,pidfs_export_open,1,rejected,-22,ownership: # must be referenced or trusted,22,22,U
+14406,pidfs_evict_inode,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+14407,vfs_fileattr_set,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',18,18,V
+14408,vfs_fileattr_get,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',9,9,V
