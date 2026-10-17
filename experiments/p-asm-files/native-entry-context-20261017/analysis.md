@@ -13,3 +13,5 @@ Both executable BPF sections are byte-identical; every loaded function retains i
 Diagnostics caught a moved bitfield, deleted thin-archive members, stale initcall selection and fresh DWARF losing full `fown_struct` descriptions. Rebuild exact owning units, refresh all283 initcall selectors, retain the complete ABI and rebind storage coordinates. [Diagnostics](diagnostics.csv), [initcalls](initcalls.csv).
 
 Raw: `results/p-native-entry-context-20261017/`; [inventory](raw.csv), [identities](identities.csv), [toolchains](toolchains.csv). The two older pushed image views were retired ([removals](retirement.csv)). Full locking/reference inference, mixed task/hardirq/NMI composition and real mutable ops-family acceptance remain open. No new timing study.
+
+After `fcb5f8be0f` pushed the analysis and CSVs, removed **992,858,112 allocated bytes** of owned raw/scratch. The checkpoint keeps all41 live thin members, one native view and frozen sources in one P build root. [Retirement](post-push-retirement.csv), [live inputs](live-inputs.csv).
