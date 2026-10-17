@@ -1,0 +1,7 @@
+metric,value
+minimum_epoch_interval_seconds,43200
+maximum_scheduled_epochs_per_day,2
+host_controls,5
+new_compiler_calls,0
+new_kvm_calls,0
+new_admissions,0

@@ -12,6 +12,8 @@
 [RT2145 three-arm switch](../rt-live/image-intake-analysis.md):both guests restore all entries,0 errors;2 normal final-cohort blocks match native. Observed entries are lower bounds;9,060 recursion misses. Instrumented body/callee Δ0..+1,360ns does not isolate binding cost. [Scope readback](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
 <!-- END WK REAL ENTRY -->
 
+Per-process plus agent evolution on code without a hook: **combined demonstration pending**. Earlier global memory-policy evolution and per-process VMA-callback studies are separate. [Coverage cadence: twice daily](../eval/agent-evolution/cadence.md).
+
 Open-boundary whole image: **456 own admitted /841 compiled /1,408 completed of20,965**;19,557 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 Open-boundary first stops: [Cause-only frontier, body/load PCs and missing native targets](open-image/wk-open-image-20261017T055349Z/frontier-analysis.md); actual scope refusals preserved, measured flags unchanged.

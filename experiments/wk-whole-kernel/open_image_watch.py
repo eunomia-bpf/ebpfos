@@ -27,13 +27,49 @@ def compiler_key(revision):
             relevant.append(row)
     return hashlib.sha256(b'\0'.join(relevant)).hexdigest()
 
+def refresh_ready(started, now, interval, previous_key, current_key):
+    return now >= started + interval and current_key != previous_key
+
+
+def wait_for_refresh(revision, key, started, interval):
+    while True:
+        current=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+        if refresh_ready(started,time.time(),interval,key,compiler_key(current)):
+            return
+        time.sleep(30)
+
+
+def adopted_alive(record):
+    process=Path('/proc')/str(record['pid'])
+    try:
+        command=(process/'cmdline').read_bytes().split(b'\0')
+        state=(process/'stat').read_text().split(') ',1)[1].split()[0]
+    except FileNotFoundError:
+        return False
+    # The same live compiler survives supervisor replacement. Never adopt an
+    # unrelated reused PID or create a second image census beside it.
+    return state!='Z' and str((ROOT/record['raw']).resolve()).encode() in command
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for key in ['kernel-build','native-set','definition-json','inventory-reader','original-inventory']:
         p.add_argument('--'+key,type=Path,required=True)
     p.add_argument('--jobs',type=int,default=8);p.add_argument('--load-jobs',type=int,default=4)
     p.add_argument('--batch-size',type=int,default=64);p.add_argument('--watch',action='store_true')
+    p.add_argument('--refresh-seconds',type=float,default=43200,
+                   help='minimum interval between coverage epochs; default twice daily')
+    p.add_argument('--adopt-current',type=Path,
+                   help='adopt the existing census after replacing only its supervisor')
     a=p.parse_args()
+    if a.refresh_seconds < 0:p.error('--refresh-seconds must be nonnegative')
+    if a.adopt_current:
+        record=json.loads(a.adopt_current.read_text())
+        launch=ROOT/record['raw']/'launch.json.gz'
+        started=record.get('started_at',launch.stat().st_mtime)
+        while adopted_alive(record):time.sleep(30)
+        if not a.watch:return 0
+        wait_for_refresh(record['revision'],record['compiler_key'],started,a.refresh_seconds)
     while True:
         revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
         key=compiler_key(revision)
@@ -47,7 +83,7 @@ def main():
             '--revision',revision,'--jobs',str(a.jobs),'--load-jobs',str(a.load_jobs),'--open-batch-size',str(a.batch_size)]
         for flag in ['kernel-build','native-set','definition-json','inventory-reader','original-inventory']:
             argv.extend(['--'+flag,str(getattr(a,flag.replace('-','_')).resolve())])
-        record=dict(revision=revision,compiler_key=key,argv=argv,raw=str(raw.relative_to(ROOT)),
+        record=dict(revision=revision,compiler_key=key,started_at=time.time(),argv=argv,raw=str(raw.relative_to(ROOT)),
             build=str(build),phase='launched; compilation and admission pending',canonical_inputs_copied=0,
             cpus=4,memory_mb=4096,total_originals=20965)
         write_packed(raw/'launch.json.gz',record)
@@ -95,9 +131,6 @@ The prior closed-callee full batch022937 is superseded, with its partial evidenc
             subprocess.run([sys.executable,'-P','/tmp/wk-commit-explicit-step.py',
                 'WK: retain interrupted open-image measurement without admission credit',str(analysis.relative_to(ROOT))],cwd=ROOT,check=True)
         if not a.watch:return rc
-        while True:
-            current=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
-            if compiler_key(current)!=key:break
-            time.sleep(30)
+        wait_for_refresh(revision,key,record['started_at'],a.refresh_seconds)
 
 if __name__=='__main__':sys.exit(main())
