@@ -1,31 +1,31 @@
 cause,functions,owner
+native-boundary: source ABI differs from matching-image FUNC_PROTO,98,P
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,83,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,83,P
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,64,V
 "native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",45,V
-ownership: # must be referenced or trusted,39,U
-native-boundary,28,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,44,U
+ownership: # must be referenced or trusted,43,U
+native-boundary,33,V
 other: pointer store: destination is not writable,20,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,18,U
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",16,V
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,12,U
 other: # is ptr_<type> invalid negative access: off=-#,10,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),8,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),9,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),8,V
 memory_bounds: access beyond BTF type bounds,6,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",6,V
+other: # type=scalar expected=fp,6,V
 other: pointer store: stored value is untrusted or expired,6,V
 btf_metadata: pointer store: stored value is not a BTF pointer,5,V
 pointer_provenance: # invalid mem access 'scalar',5,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V
-other: # type=scalar expected=fp,4,V
+other: # cannot write into rdonly_untrusted_mem,3,V
 other: arg1 expected pointer to func,3,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V
 assembly: pointer exchange requires source alignment and typed pointer storage,2,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,2,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,2,U
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",2,V
-other: # cannot write into rdonly_untrusted_mem,2,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",2,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,2,V
@@ -59,11 +59,13 @@ memory_bounds: access beyond the end of member util_est (mend:#) in struct sched
 "native-boundary: native inline get_current in __set_cpus_allowed_ptr_locked: refused frame: non-scalar, com",1,V
 "native-boundary: native inline get_current in cpu_startup_entry: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline get_current in default_idle_call: refused frame: non-scalar, computational o",1,V
+"native-boundary: native inline get_current in do_syscall_64: refused frame: non-scalar, computational or mu",1,V
 "native-boundary: native inline get_current in out_of_line_wait_on_bit: refused frame: non-scalar, computati",1,V
 "native-boundary: native inline get_current in out_of_line_wait_on_bit_lock: refused frame: non-scalar, comp",1,V
 "native-boundary: native inline get_current in out_of_line_wait_on_bit_timeout: refused frame: non-scalar, c",1,V
 "native-boundary: native inline get_current in partition_sched_domains: refused frame: non-scalar, computati",1,V
 "native-boundary: native inline get_current in play_idle_precise: refused frame: non-scalar, computational o",1,V
+"native-boundary: native inline get_current in ptrace_report_syscall_exit: refused frame: non-scalar, comput",1,V
 "native-boundary: native inline get_current in sched_init_smp: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in sugov_exit: refused frame: non-scalar, computational or multi",1,V
 "native-boundary: native inline get_current in yield: refused frame: non-scalar, computational or multi-bloc",1,V
@@ -86,10 +88,12 @@ offset_bounds: math between untrusted_ptr_ pointer and register with unbounded m
 other: # is not a scalar,1,V
 other: arg2 expected pointer to func,1,V
 other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
+other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,1,V
 other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,V
 "pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,V
 pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,1,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,1,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),1,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),1,V
 verifier_limit: BPF program is too large. Processed # insn,1,U
