@@ -20,7 +20,7 @@ Per-process: **11-export derived view /two process groups** ([RT](../rt-live/tas
 
 [Application baseline](../eval/task-applications/analysis.md):native90/90 jobs;resident boot faults in native-phase sort before compiled selection. Matched cost withheld;20 graph admissions,0 new names. Attempt stopped.
 
-Open-boundary whole image: **3,616 own admitted /8,828 compiled /15,552 completed of20,965**;5,413 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **3,624 own admitted /8,854 compiled /15,616 completed of20,965**;5,349 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 

@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+15568,zlib_inflateIncomp,0,not_compiled,,native-boundary,,V
+15569,zlib_inflate_blob,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+15570,zlib_inflate_table,1,rejected,-22,stack: invalid variable-offset write to stack # var_off=(#; #) off=# size=#,118,U
+15571,lzo1x_decompress_safe,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",38,V
+15572,LZ4_setStreamDecode,1,admitted,0,,,
+15573,LZ4_decompress_safe_usingDict,0,not_compiled,,native-boundary,,V
+15574,LZ4_decompress_safe,1,rejected,-22,offset_bounds: value -# makes mem pointer be out of bounds,53,V
+15575,LZ4_decompress_safe_withPrefix64k,1,rejected,-22,offset_bounds: value -# makes mem pointer be out of bounds,52,V
+15576,LZ4_decompress_safe_withSmallPrefix,1,rejected,-22,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,52,V
+15577,LZ4_decompress_safe_forceExtDict,1,rejected,-22,offset_bounds: value -# makes mem pointer be out of bounds,68,V
+15578,LZ4_decompress_safe_partial,1,rejected,-22,offset_bounds: value -# makes mem pointer be out of bounds,57,V
+15579,LZ4_decompress_safe_continue,0,not_compiled,,native-boundary,,V
+15580,LZ4_decompress_fast_usingDict,0,not_compiled,,native-boundary,,V
+15581,LZ4_decompress_fast,1,rejected,-22,offset_bounds: value -# makes mem pointer be out of bounds,26,V
+15582,LZ4_decompress_fast_extDict,1,rejected,-22,offset_bounds: value -# makes mem pointer be out of bounds,43,V
+15583,LZ4_decompress_fast_continue,0,not_compiled,,native-boundary,,V
+15584,zstd_reset_dstream,1,admitted,0,,,
+15585,zstd_is_error,1,admitted,0,,,
+15586,zstd_init_dstream,0,not_compiled,,native-boundary,,V
+15587,zstd_init_dctx,0,not_compiled,,native-boundary,,V
+15588,zstd_get_frame_header,0,not_compiled,,native-boundary,,V
+15589,zstd_get_error_name,0,not_compiled,,native-boundary,,V
+15590,zstd_get_error_code,1,admitted,0,,,
+15591,zstd_free_ddict,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,19,V
+15592,zstd_free_dctx,0,not_compiled,,native-boundary,,V
+15593,zstd_find_frame_compressed_size,0,not_compiled,,native-boundary,,V
+15594,zstd_dstream_workspace_bound,1,admitted,0,,,
+15595,zstd_decompress_using_ddict,0,not_compiled,,codegen: unsupported argument ABI,,V
+15596,zstd_decompress_stream,0,not_compiled,,native-boundary,,V
+15597,zstd_decompress_dctx,0,not_compiled,,codegen: unsupported argument ABI,,V
+15598,zstd_dctx_workspace_bound,1,admitted,0,,,
+15599,zstd_create_ddict_byreference,0,not_compiled,,native-boundary,,V
+15600,zstd_create_dctx_advanced,0,not_compiled,,native-boundary,,V
+15601,HUF_readDTableX1_wksp,0,not_compiled,,codegen: unsupported argument ABI,,V
+15602,HUF_readDTableX2_wksp,0,not_compiled,,codegen: unsupported argument ABI,,V
+15603,HUF_fillDTableX2ForWeight,1,rejected,-22,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,190,V
+15604,HUF_decompress1X2_DCtx_wksp,0,not_compiled,,native-boundary,,V
+15605,HUF_decompress1X2_usingDTable_internal,0,not_compiled,,native-boundary,,V
+15606,HUF_decompress1X2_usingDTable_internal_bmi2,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15607,HUF_selectDecoder,1,admitted,0,,,
+15608,HUF_decompress1X_DCtx_wksp,0,not_compiled,,native-boundary,,V
+15609,HUF_decompress1X1_DCtx_wksp,0,not_compiled,,native-boundary,,V
+15610,HUF_decompress1X1_usingDTable_internal,0,not_compiled,,native-boundary,,V
+15611,HUF_decompress1X1_usingDTable_internal_bmi2,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15612,HUF_decompress1X_usingDTable,0,not_compiled,,native-boundary,,V
+15613,HUF_decompress4X_usingDTable,0,not_compiled,,native-boundary,,V
+15614,HUF_decompress4X2_usingDTable_internal,0,not_compiled,,native-boundary,,V
+15615,HUF_decompress4X1_usingDTable_internal,0,not_compiled,,native-boundary,,V
+15616,HUF_decompress4X1_usingDTable_internal_bmi2,0,not_compiled,,native-boundary,,V
+15617,BIT_initDStream,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15618,HUF_decompress4X1_usingDTable_internal_fast,0,not_compiled,,native-boundary,,V
+15619,HUF_DecompressFastArgs_init,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15620,HUF_decompress4X2_usingDTable_internal_bmi2,0,not_compiled,,native-boundary,,V
+15621,HUF_decompress4X2_usingDTable_internal_fast,0,not_compiled,,codegen: BPF stack limit exceeded,,U
+15622,HUF_decompress4X_hufOnly_wksp,0,not_compiled,,native-boundary,,V
+15623,ZSTD_DDict_dictContent,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),7,V
+15624,ZSTD_DDict_dictSize,1,admitted,0,,,
+15625,ZSTD_copyDDictParameters,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,11,V
+15626,ZSTD_createDDict_advanced,0,not_compiled,,codegen: unsupported dynamic stack allocation,,U
+15627,ZSTD_initDDict_internal,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+15628,ZSTD_freeDDict,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,19,V
+15629,ZSTD_createDDict,0,not_compiled,,native-boundary,,V
+15630,ZSTD_createDDict_byReference,0,not_compiled,,native-boundary,,V
+15631,ZSTD_initStaticDDict,0,not_compiled,,native-boundary,,V
