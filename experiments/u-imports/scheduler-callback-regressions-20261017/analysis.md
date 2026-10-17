@@ -56,4 +56,4 @@ exact objects and pre-load field-write tables are retained under
 `results/u-scheduler-callback-regressions-20261017/`. The complete reconstructed
 build is archived and every archived file was checked against its live hash;
 [archive identity](archive.csv). The borrowed original SCH archives and canonical
-images are retained. Build retirement follows publication and push.
+images are retained. After commit `0260e23f9` was pushed, the archive SHA and all 3304 live files were checked again against the archive before removing the owned build (854,918,978 logical bytes). Remaining U build directories: 0. Compressed raw evidence and the checked replay remain; no borrowed or foreign output was removed.
