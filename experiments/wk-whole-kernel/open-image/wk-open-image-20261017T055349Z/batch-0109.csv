@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+6983,ftrace_init_global_array_ops,1,rejected,-13,btf_metadata: pointer store: incompatible BTF pointee,12,V
+6984,ftrace_init_array_ops,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6985,ftrace_reset_array_ops,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+6986,arch_ftrace_ops_list_func,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6987,ftrace_ops_get_func,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6988,ftrace_pid_follow_fork,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6989,ftrace_pid_follow_sched_process_fork,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+6990,ftrace_pid_follow_sched_process_exit,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+6991,ftrace_clear_pids,0,not_compiled,,"native-boundary: native inline get_current in ftrace_clear_pids: refused frame: non-scalar, computational o",,V
+6992,clear_ftrace_pids,0,not_compiled,,"native-boundary: native inline variable__ffs in clear_ftrace_pids: refused frame: non-scalar, computational",,V
+6993,ftrace_filter_pid_sched_switch_probe,0,not_compiled,,native-boundary,,V
+6994,ftrace_init_tracefs,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6995,ftrace_no_pid_write,0,not_compiled,,native-boundary,,V
+6996,ftrace_no_pid_open,0,not_compiled,,native-boundary,,V
+6997,ftrace_pid_release,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,33,V
+6998,pid_open,0,not_compiled,,"native-boundary: native inline get_current in pid_open: refused frame: non-scalar, computational or multi-b",,V
+6999,ftrace_update_pid_func,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+7000,fnpid_start,0,not_compiled,,"native-boundary: native inline get_current in fnpid_start: refused frame: non-scalar, computational or mult",,V
+7001,fpid_stop,1,admitted,0,,,
+7002,fnpid_next,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',22,V
+7003,fpid_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+7004,fpid_start,0,not_compiled,,"native-boundary: native inline get_current in fpid_start: refused frame: non-scalar, computational or multi",,V
+7005,fpid_next,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',22,V
+7006,pid_write,0,not_compiled,,"native-boundary: native inline get_current in pid_write: refused frame: non-scalar, computational or multi-",,V
+7007,ignore_task_cpu,0,not_compiled,,"native-boundary: native inline get_current in ignore_task_cpu: refused frame: non-scalar, computational or ",,V
+7008,ftrace_pid_write,0,not_compiled,,native-boundary,,V
+7009,ftrace_pid_open,0,not_compiled,,native-boundary,,V
+7010,ftrace_init_tracefs_toplevel,0,not_compiled,,native-boundary,,V
+7011,ftrace_init_dyn_tracefs,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+7012,ftrace_graph_write,0,not_compiled,,"native-boundary: native inline get_current in ftrace_graph_write: refused frame: non-scalar, computational ",,V
+7013,ftrace_graph_notrace_open,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+7014,ftrace_graph_release,0,not_compiled,,"native-boundary: native inline get_current in ftrace_graph_release: refused frame: non-scalar, computationa",,V
+7015,__ftrace_graph_open,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+7016,g_start,0,not_compiled,,"native-boundary: native inline get_current in g_start: refused frame: non-scalar, computational or multi-bl",,V
+7017,g_stop,1,admitted,0,,,
+7018,g_next,0,not_compiled,,native-boundary,,V
+7019,g_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+7020,__g_next,1,not_checked,-22,other: # type=scalar expected=fp,,V
+7021,ftrace_graph_open,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+7022,ftrace_touched_open,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,V
+7023,ftrace_enabled_open,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,V
+7024,ftrace_avail_addrs_open,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+7025,ftrace_avail_open,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+7026,ftrace_is_dead,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+7027,ftrace_lookup_symbols,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+7028,kallsyms_callback,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+7029,ring_buffer_write,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",46,V
+7030,__rb_reserve_next,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+7031,rb_commit,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,13,U
+7032,rb_irq_work_queue,1,admitted,0,,,
+7033,rb_move_tail,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+7034,rb_add_timestamp,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+7035,ring_buffer_unlock_commit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,21,V
+7036,ring_buffer_time_stamp,1,admitted,0,,,
+7037,ring_buffer_subbuf_size_get,1,admitted,0,,,
+7038,ring_buffer_subbuf_order_set,1,rejected,-13,other: # type=scalar expected=fp,255,V
+7039,__rb_allocate_pages,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+7040,free_buffer_page,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,V
+7041,rb_check_pages,1,rejected,-13,pointer_provenance: # bitwise operator &= on pointer prohibited,18,V
+7042,rb_check_links,1,rejected,-13,memory_alignment: misaligned access off (#; #)+# size #,48,V
+7043,rb_range_meta,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+7044,ring_buffer_desc,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,73,U
+7045,rb_range_buffer,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+7046,alloc_cpu_data,1,not_checked,-22,other: # is not a scalar,,V
