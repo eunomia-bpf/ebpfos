@@ -384,3 +384,12 @@ runs five serial KVM guests, automatically checks routing/differentials/graph
 release and exports sampled costs. It does not supply arbitrary interior
 caller cloning, shared-state semantic proofs or live migration. Whole-image
 on-demand linking remains independent of this three-export demonstration.
+
+
+`task_view_trial.h` provides a cold,native-bootstrap owner for one task's trial
+selection. It privately retains current/previous descriptors,arms recovery before
+dispatch,and requires explicit rollback after an uncertain reply. Commit refuses
+after failed begin/restoration;successful commit drops the backup. Ordinary
+component calls never consult it. See its serialization/lifetime contract and
+[real SQLite rollback and lost-reply controls](policy-conflict/rollback-analysis.md).
+It does not infer shared-state compatibility or undo application effects.

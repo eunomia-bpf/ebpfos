@@ -148,6 +148,7 @@ static int run_child(unsigned g,int backing,Control *s,Channel *channels,bool na
  close(manager);::close(backing);
  ::close(channel.command[0]);::close(channel.start[0]);::close(channel.report[1]);return errors;
 }
+#ifndef RT_SQLITE_CLIENT_LIBRARY
 int main(int argc,char **argv){
  if(argc!=5&&argc!=6)return 2;
  if(argc==6)database_rows=strtoul(argv[5],nullptr,10);
@@ -221,3 +222,4 @@ int main(int argc,char **argv){
  for(auto &p:component.programs){int alive=-1;for(unsigned n=0;n<5000;++n){alive=component.alive(p);if(!alive)break;usleep(1000);}released<<p.id<<','<<(alive==0)<<'\n';errors+=alive!=0;}
  munmap(s,sizeof(*s));std::ofstream("/output/summary.csv")<<"errors,groups,exports,versions,blocks,point_units,scan_units,observed\n"<<errors<<",2,1,"<<(native?0:2)<<','<<blocks<<','<<point_units<<','<<scan_units<<','<<functional<<'\n';return errors?1:0;
 }
+#endif

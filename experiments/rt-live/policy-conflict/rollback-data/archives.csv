@@ -1,0 +1,4 @@
+path,bytes,sha256,CRC_readback
+results/rt-policy-rollback-20261017-01/inputs.zip,20213037,de99bbff4faf579dbd0e1c1bc74f46e69565372bbd0559d8b4f90c8b38c38535,passed
+results/rt-policy-rollback-20261017-01/outputs.zip,188484,7daf24b2d15d5718acfa86a66e1b7cca5e2c5fb1316e88cf95973eacbdbeb832,passed
+results/rt-policy-rollback-20261017-01/initial-protocol.zip,2053786,cf13e14cef779ab67ea40473fa85e215839390ae17e99812ead88e15e1daed26,passed

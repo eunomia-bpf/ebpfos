@@ -1,0 +1,75 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+#ifndef RT_TASK_VIEW_TRIAL_H
+#define RT_TASK_VIEW_TRIAL_H
+#include <fcntl.h>
+#include <unistd.h>
+#include "task_views_client.h"
+/* Cold native bootstrap ownership for the CALLING task's selection. One private
+ * owner per task; never share its bookkeeping across tasks. Initialize
+ * under native selection, then use only this owner to change that task's view.
+ * The caller serializes operations, keeps the manager alive, and excludes
+ * asynchronous cancellation, signal-handler writers, fork/exec and nonlocal
+ * exits during an operation. Ordinary component calls never consult this state.
+ * Owned descriptors must not be closed/replaced outside this API.
+ *
+ * A trial pins the previous graph independently of producer fds and the task's
+ * new selection. Failed restoration keeps BOTH leases and the pending trial;
+ * retry with a usable manager. An error after dispatch can leave the actual
+ * selection uncertain: the journal is armed BEFORE dispatch and commit refuses
+ * until a successful begin. A failed rollback also requires explicit recovery,
+ * even if the request failed before execution. Commit discards the backup. Neither operation
+ * infers compatibility or undoes effects of calls made during the trial. */
+struct rt_task_view_owner {int current,previous,active,initialized,published;};
+#define RT_TASK_VIEW_OWNER_INITIALIZER {-1,-1,0,0,0}
+static inline int rt_task_view_owner_init(struct rt_task_view_owner *owner,
+ struct bpf_object *manager)
+{
+ if(owner->initialized)return -EBUSY;
+ int rc=rt_task_view_select(manager,-1);if(rc)return rc;
+ owner->current=owner->previous=-1;owner->active=owner->published=0;owner->initialized=1;
+ return 0;
+}
+static inline int rt_task_view_trial_begin(struct rt_task_view_owner *owner,
+ struct bpf_object *manager,int candidate)
+{
+ if(!owner->initialized)return -EINVAL;
+ if(owner->active)return -EBUSY;
+ if(candidate < -1)return -EBADF;
+ /* Pin the incoming fd before any other allocation can reuse a closed number.
+  * The previous fd is already privately owned; no backup allocation is needed. */
+ int incoming=candidate<0?-1:fcntl(candidate,F_DUPFD_CLOEXEC,0);
+ if(candidate>=0&&incoming<0)return -errno;
+ owner->previous=owner->current;owner->current=incoming;owner->active=1;owner->published=0;
+ int rc=rt_task_view_select(manager,incoming);if(rc)return rc;
+ owner->published=1;
+ return 0;
+}
+static inline int rt_task_view_trial_finish(struct rt_task_view_owner *owner,
+ struct bpf_object *manager,int keep)
+{
+ if(!owner->initialized||!owner->active)return -EINVAL;
+ if(keep&&!owner->published)return -EOWNERDEAD;
+ if(!keep){
+  owner->published=0;
+  int rc=rt_task_view_select(manager,owner->previous);if(rc)return rc;
+  if(owner->current>=0)close(owner->current);
+  owner->current=owner->previous;
+ }else if(owner->previous>=0)close(owner->previous);
+ owner->previous=-1;owner->active=owner->published=0;return 0;
+}
+static inline int rt_task_view_owner_choose(struct rt_task_view_owner *owner,
+ struct bpf_object *manager,int candidate)
+{
+ int rc=rt_task_view_trial_begin(owner,manager,candidate);
+ return rc?rc:rt_task_view_trial_finish(owner,manager,1);
+}
+static inline int rt_task_view_owner_close(struct rt_task_view_owner *owner,
+ struct bpf_object *manager)
+{
+ if(!owner->initialized)return -EINVAL;
+ if(owner->active)return -EBUSY;
+ int rc=rt_task_view_select(manager,-1);if(rc)return rc;
+ if(owner->current>=0)close(owner->current);
+ owner->current=owner->previous=-1;owner->initialized=0;return 0;
+}
+#endif
