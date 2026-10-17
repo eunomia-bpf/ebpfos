@@ -26,6 +26,12 @@ no scheduler policy, new source change, kernel/product-runtime/verifier/JIT,
 authority/budget change or whole-image batch. The unchanged-current-image
 original/revised/faulty objects come from EV35. [Runner](catalog_call_run.py),
 [reader](catalog_call_report.py). The five RQs remain unchanged.
+
+Result commit `f82166491` is pushed. Cleanup byte-compares all 308 archived
+component/tool files before removing 8 owned guest trees (324 regular files, 177,238,486
+logical bytes). Raw data and borrowed inputs remain. After removal, the reader
+reproduces all 23 result CSVs and the summary exactly. [Cleanup
+extract](catalog-call-cleanup.csv).
 <!-- catalog-call-end -->
 
 <!-- catalog-memory-begin -->
