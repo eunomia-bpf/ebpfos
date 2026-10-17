@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+1352,fpu_reset_from_exception_fixup,1,rejected,-22,ownership: # must be referenced or trusted,6,6,U
+1353,fpu_sync_fpstate,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1354,__do_trace_x86_fpu_before_save,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+1355,__do_trace_x86_fpu_after_save,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+1356,fpstate_init_user,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,10,10,U
+1357,fpstate_reset,1,admitted,0,,,,
+1358,fpu_clone,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1359,__do_trace_x86_fpu_regs_activated,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+1360,__do_trace_x86_fpu_copy_dst,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+1361,fpu_thread_struct_whitelist,1,admitted,0,,,,
+1362,fpu__drop,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1363,__do_trace_x86_fpu_regs_deactivated.1364,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+1364,__do_trace_x86_fpu_dropped,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+1365,fpu__clear_user_states,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1366,fpregs_mark_activate,1,rejected,-13,memory_bounds: access beyond BTF type bounds,15,15,V
+1367,fpu_flush_thread,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1368,switch_fpu_return,1,rejected,-13,memory_bounds: access beyond BTF type bounds,24,24,V
+1369,fpregs_lock_and_load,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1370,fpu__exception_code,1,admitted,0,,,,
+1371,fpu_idle_fpregs,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1372,regset_fpregs_active,1,admitted,0,,,,
+1373,regset_xregset_fpregs_active,1,admitted,0,,,,
+1374,xfpregs_get,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1375,xfpregs_set,0,not_compiled,,codegen: BPF stack limit exceeded,,,U
+1376,xstateregs_get,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1377,xstateregs_set,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1378,copy_fpstate_to_sigframe,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1379,__do_trace_x86_fpu_regs_activated.1377,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+1380,fpu__restore_sig,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1381,__do_trace_x86_fpu_xstate_check_failed,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+1382,fpu__alloc_mathframe,1,rejected,-13,memory_bounds: access beyond BTF type bounds,19,19,V
+1383,fpu__get_fpstate_size,1,admitted,0,,,,
+1384,cpu_has_xfeatures,1,admitted,0,,,,
+1385,__initstub__kmod_xstate__384_1557_xfd_update_static_branch3,1,admitted,0,,,,
+1386,fpu__init_cpu_xstate,1,admitted,0,,,,
+1387,xfeature_size,1,admitted,0,,,,
+1388,fpu__init_system_xstate,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1389,setup_xstate_cache,0,not_compiled,,codegen: unsupported argument ABI,,,V
+1390,init_xstate_size,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1391,setup_init_fpu_buf,0,not_compiled,,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",,,P
+1392,print_xstate_offset_size,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1393,fpu__init_disable_system_xstate,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1394,xfeature_get_offset,1,admitted,0,,,,
+1395,print_xstate_features,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1396,get_xsave_compacted_size,1,admitted,0,,,,
+1397,xstate_calculate_size,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1398,paranoid_xstate_size_valid,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1399,check_xstate_against_struct,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1400,__xstate_dump_leaves,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1401,check_xtile_data_against_struct,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1402,compare_xstate_offsets,1,admitted,0,,,,
+1403,fpu__resume_cpu,1,rejected,-13,memory_bounds: access beyond BTF type bounds,42,42,V
+1404,get_xsave_addr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1405,__raw_xsave_addr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1406,get_xsave_addr_user,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,5,V
+1407,arch_set_user_pkey_access,1,admitted,0,,,,
+1408,__copy_xstate_to_uabi_buf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1409,copy_xstate_to_uabi_buf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1410,copy_uabi_from_kernel_to_xstate,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1411,copy_uabi_to_xstate,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1412,copy_sigframe_from_user_to_xstate,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1413,xsaves,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1414,xrstors,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1415,fpstate_free,1,rejected,-22,other: kernel function vfree args## pointer type UNKNOWN  is not supported,14,14,V
