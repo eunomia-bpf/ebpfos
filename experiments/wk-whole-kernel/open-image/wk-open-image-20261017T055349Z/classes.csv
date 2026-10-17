@@ -1,32 +1,32 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,503,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,389,U
-native-boundary,281,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",150,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,145,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,107,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,517,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,402,U
+native-boundary,288,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",156,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,147,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,109,V
 ownership: # must be referenced or trusted,73,U
 unresolved_symbol: unresolved extern or call binding,46,P
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",41,V
 other: pointer store: destination is not writable,25,V
 pointer_provenance: # invalid mem access 'scalar',22,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,19,U
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",17,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),16,V
 other: # cannot write into rdonly_untrusted_mem,16,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",15,V
 memory_bounds: access beyond BTF type bounds,13,V
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",13,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),13,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,12,P
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,12,U
-"memory_bounds: invalid access to map value, value_size=# off=# size=#",12,V
 other: # is ptr_<type> invalid negative access: off=-#,11,V
 other: # type=scalar expected=fp,11,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,10,V
 btf_metadata: pointer store: stored value is not a BTF pointer,9,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,9,V
+btf_prototype: arg## fixed memory cannot erase typed write authority,8,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",8,V
-btf_prototype: arg## fixed memory cannot erase typed write authority,7,V
 other: pointer store: stored value is untrusted or expired,7,V
 codegen: unsupported argument ABI,6,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,6,V
@@ -46,6 +46,7 @@ assembly: pointer exchange requires source alignment and typed pointer storage,2
 assembly: typed CPU/context storage binding required,2,U
 btf_metadata: pointer store: incompatible BTF pointee,2,V
 codegen: BPF stack limit exceeded,2,U
+"native-boundary: {""native_entries"":#,""stock_helper_reads"":#,""native_deferred_initializers"":#}",2,V
 "native-boundary: {""native_scalar_packets"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",2,V
 offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,2,V
@@ -104,6 +105,7 @@ native-boundary: native inline __wrmsrq in intel_pmu_snapshot_branch_stack: refu
 native-boundary: native inline __wrmsrq in speculation_ctrl_update: refused frame: inline instruction opera,1,P
 "native-boundary: native inline arch_atomic_dec in hw_perf_event_destroy: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline arch_atomic_dec in rq_offline_dl: refused frame: non-scalar, computational o",1,V
+"native-boundary: native inline arch_atomic_fetch_add in __bad_area: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline arch_atomic_fetch_add in __x64_sys_sched_setattr: refused frame: non-scalar,",1,V
 "native-boundary: native inline arch_atomic_fetch_add in push_dl_task: refused frame: non-scalar, computatio",1,V
 "native-boundary: native inline arch_atomic_fetch_add in switched_to_dl: refused frame: non-scalar, computat",1,V
@@ -123,10 +125,13 @@ native-boundary: native inline __wrmsrq in speculation_ctrl_update: refused fram
 "native-boundary: native inline get_current in arch_prctl_spec_ctrl_set: refused frame: non-scalar, computat",1,V
 "native-boundary: native inline get_current in arch_uprobe_exception_notify: refused frame: non-scalar, comp",1,V
 "native-boundary: native inline get_current in arch_uprobe_optimize: refused frame: non-scalar, computationa",1,V
+"native-boundary: native inline get_current in bad_area_access_error: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline get_current in cpu_startup_entry: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline get_current in default_idle_call: refused frame: non-scalar, computational o",1,V
+"native-boundary: native inline get_current in do_sigbus: refused frame: non-scalar, computational or multi-",1,V
 "native-boundary: native inline get_current in do_syscall_64: refused frame: non-scalar, computational or mu",1,V
 "native-boundary: native inline get_current in do_trap: refused frame: non-scalar, computational or multi-bl",1,V
+"native-boundary: native inline get_current in do_user_addr_fault: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline get_current in enable_c02_store: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline get_current in exc_debug_user: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in exc_int3: refused frame: non-scalar, computational or multi-b",1,V
@@ -196,6 +201,7 @@ no_diagnostic,1,V
 offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1,V
 other: # cannot write into rdonly_mem,1,V
+"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",1,V
 other: # pointer |= pointer prohibited,1,V
 other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
 other: invalid size of register spill,1,V
