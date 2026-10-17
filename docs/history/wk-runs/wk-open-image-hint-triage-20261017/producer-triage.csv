@@ -257,3 +257,5 @@ proc_pid_lookup,14624,228,unknown,unknown,"arg#0 pointer type STRUCT qstr must p
 proc_lookup_de,14647,228,unknown,unknown,"arg#0 pointer type STRUCT proc_dir_entry must point to scalar, or struct with scalar",,,,,results/wk-open-image-20261017T055349Z/batches/0228/kvm/0.tar.gz::./14647.verifier
 cpuinfo_open,14710,229,unknown,unknown,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",,,,,results/wk-open-image-20261017T055349Z/batches/0229/kvm/0.tar.gz::./14710.verifier
 erase_header,14750,230,unknown,unknown,"arg#0 pointer type STRUCT rb_node must point to scalar, or struct with scalar",,,,,results/wk-open-image-20261017T055349Z/batches/0230/kvm/0.tar.gz::./14750.verifier
+stable_page_flags,14797,231,unknown,not hint-able,"arg#0 pointer type STRUCT page_snapshot must point to scalar, or struct with scalar",R1,fp-352,51,call snapshot_page#71815,results/wk-open-image-20261017T055349Z/batches/0231/kvm/0.tar.gz::./14797.verifier
+kernfs_kill_sb,14819,231,unknown,unknown,"arg#0 pointer type STRUCT rw_semaphore must point to scalar, or struct with scalar",,,,,results/wk-open-image-20261017T055349Z/batches/0231/kvm/0.tar.gz::./14819.verifier

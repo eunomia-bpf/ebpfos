@@ -1,26 +1,26 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,681,U,681,0
-hint-able,2,pointer_provenance: # invalid mem access 'scalar',333,U,333,0
-hint-able,3,other: pointer store: destination is not writable,178,U,178,0
-hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,140,V,140,0
-hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",91,V,91,0
-hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,82,U,82,0
-hint-able,7,"memory_bounds: invalid access to map value, value_size=# off=# size=#",75,V,0,75
-hint-able,8,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",74,U,74,0
-hint-able,9,other: # cannot write into rdonly_untrusted_mem,68,U,68,0
+hint-able,1,ownership: # must be referenced or trusted,684,U,684,0
+hint-able,2,pointer_provenance: # invalid mem access 'scalar',339,U,339,0
+hint-able,3,other: pointer store: destination is not writable,179,U,179,0
+hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,141,V,141,0
+hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",92,V,92,0
+hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,83,U,83,0
+hint-able,7,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",77,U,77,0
+hint-able,8,"memory_bounds: invalid access to map value, value_size=# off=# size=#",76,V,0,76
+hint-able,9,other: # cannot write into rdonly_untrusted_mem,69,U,69,0
 hint-able,10,btf_metadata: pointer store: stored value is not a BTF pointer,52,U,52,0
-not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],653,P,0,653
-not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],459,P,459,0
+not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],654,P,0,654
+not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],460,P,460,0
 not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",140,U,140,0
 not hint-able,4,unresolved_symbol: unresolved extern or call binding,115,P,0,115
-not hint-able,5,other: # type=scalar expected=fp,106,SC,69,37
-not hint-able,6,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],100,P,100,0
-not hint-able,7,memory_bounds: access beyond BTF type bounds,93,U,93,0
-not hint-able,8,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",93,V,0,93
+not hint-able,5,other: # type=scalar expected=fp,107,SC,70,37
+not hint-able,6,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],101,P,101,0
+not hint-able,7,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",94,V,0,94
+not hint-able,8,memory_bounds: access beyond BTF type bounds,93,U,93,0
 not hint-able,9,btf_prototype: arg## fixed memory cannot erase typed write authority,76,P,1,75
 not hint-able,10,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO],50,P,0,50
 unknown,1,btf_prototype: Caller passes invalid args into func## ('<symbol>'),220,V,0,220
-unknown,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],158,V,158,0
+unknown,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],159,V,159,0
 unknown,3,other: pointer store: stored value is untrusted or expired,28,U,28,0
 unknown,4,native_argument: kernel function <symbol> args## expected pointer to STRUCT raw_spinlock but # has a pointe,23,V,23,0
 unknown,5,other: # is not a scalar,17,V,5,12
