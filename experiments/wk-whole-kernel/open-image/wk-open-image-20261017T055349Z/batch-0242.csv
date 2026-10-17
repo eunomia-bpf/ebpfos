@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+15504,__hmac_sha256_init,1,admitted,0,,,
+15505,vdso_setup_data_pages,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+15506,vdso_install_vvar_mapping,1,rejected,-22,ownership: # must be referenced or trusted,29,U
+15507,vvar_fault,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+15508,iowrite8_rep,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+15509,iowrite8,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15510,iowrite32be,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15511,iowrite32_rep,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+15512,iowrite32,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15513,iowrite16be,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15514,iowrite16_rep,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+15515,iowrite16,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15516,ioread8_rep,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+15517,ioread8,1,admitted,0,,,
+15518,ioread32be,1,admitted,0,,,
+15519,ioread32_rep,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+15520,ioread32,1,admitted,0,,,
+15521,ioread16be,1,admitted,0,,,
+15522,ioread16_rep,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+15523,ioread16,1,admitted,0,,,
+15524,ioport_unmap,1,admitted,0,,,
+15525,ioport_map,1,admitted,0,,,
+15526,__iowrite64be_lo_hi,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15527,__iowrite64be_hi_lo,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15528,__iowrite64_lo_hi,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15529,__iowrite64_hi_lo,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15530,__ioread64be_lo_hi,1,admitted,0,,,
+15531,__ioread64be_hi_lo,1,admitted,0,,,
+15532,__ioread64_lo_hi,1,admitted,0,,,
+15533,__ioread64_hi_lo,1,admitted,0,,,
+15534,__iowrite64_copy,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15535,__ioread32_copy,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+15536,devm_of_iomap,1,admitted,0,,,
+15537,devm_iounmap,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+15538,devm_ioremap_release,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,V
+15539,devm_ioremap_match,1,admitted,0,,,
+15540,devm_ioremap_wc,0,not_compiled,,native-boundary,,V
+15541,__devm_ioremap,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+15542,devm_ioremap_uc,0,not_compiled,,native-boundary,,V
+15543,devm_ioremap_resource_wc,0,not_compiled,,native-boundary,,V
+15544,__devm_ioremap_resource,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+15545,devm_ioremap_resource,0,not_compiled,,native-boundary,,V
+15546,devm_ioremap,0,not_compiled,,native-boundary,,V
+15547,devm_ioport_unmap,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+15548,devm_ioport_map_release,1,admitted,0,,,
+15549,devm_ioport_map_match,1,admitted,0,,,
+15550,devm_ioport_map,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+15551,devm_arch_phys_wc_add,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+15552,devm_arch_phys_ac_add_release,1,admitted,0,,,
+15553,devm_arch_io_reserve_memtype_wc,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+15554,devm_arch_io_free_memtype_wc_release,1,admitted,0,,,
+15555,xxh64_update,1,rejected,-13,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",52,V
+15556,xxh64_reset,1,admitted,0,,,
+15557,xxh64_digest,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,571,U
+15558,xxh64,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,1328,U
+15559,xxh32,1,rejected,-7,verifier_limit: BPF program is too large. Processed # insn,188,U
+15560,inflate_fast,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,485,V
+15561,zlib_inflate_workspacesize,1,admitted,0,,,
+15562,zlib_inflateReset,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,7,V
+15563,zlib_inflateInit2,0,not_compiled,,native-boundary,,V
+15564,zlib_inflate,0,not_compiled,,native-boundary,,V
+15565,zlib_adler32,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,99,U
+15566,zlib_updatewindow,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',119,V
+15567,zlib_inflateEnd,1,admitted,0,,,
