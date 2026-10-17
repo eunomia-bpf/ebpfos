@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+2507,arch_check_zapped_pte,1,admitted,0,,,
+2508,arch_check_zapped_pmd,1,admitted,0,,,
+2509,arch_check_zapped_pud,1,admitted,0,,,
+2510,__virt_addr_valid,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2511,leave_mm,1,admitted,0,,,
+2512,switch_mm_irqs_off,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2513,choose_new_asid,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2514,l1d_flush_evaluate,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+2515,__do_trace_tlb_flush,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,V
+2516,l1d_flush_force_sigbus,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,20,V
+2517,__initstub__kmod_tlb__481_1815_create_tlb_single_page_flush_ceiling7,1,admitted,0,,,
+2518,mm_free_global_asid,1,admitted,0,,,
+2519,switch_mm,1,admitted,0,,,
+2520,cr4_update_pce,1,admitted,0,,,
+2521,use_temporary_mm,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2522,unuse_temporary_mm,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",56,V
+2523,initialize_tlbstate_and_flush,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2524,flush_tlb_multi,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+2525,flush_tlb_func,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2526,should_flush_tlb,1,admitted,0,,,
+2527,flush_tlb_one_user,1,admitted,0,,,
+2528,flush_tlb_mm_range,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2529,flush_tlb_all,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2530,do_flush_tlb_all,0,not_compiled,,native-boundary,,V
+2531,__flush_tlb_all,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2532,flush_tlb_kernel_range,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2533,do_kernel_range_flush,0,not_compiled,,native-boundary,,V
+2534,__get_current_cr3_fast,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2535,flush_tlb_one_kernel,0,not_compiled,,native-boundary,,V
+2536,flush_tlb_local,1,admitted,0,,,
+2537,arch_tlbbatch_flush,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2538,nmi_uaccess_okay,1,admitted,0,,,
+2539,get_cpu_entry_area,1,admitted,0,,,
+2540,cea_set_pte,1,admitted,0,,,
+2541,setup_cpu_entry_areas,0,not_compiled,,"native-boundary: native inline variable__ffs in setup_cpu_entry_areas: refused frame: non-scalar, computati",,V
+2542,init_cea_offsets,1,admitted,0,,,
+2543,setup_cpu_entry_area,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2544,cea_map_percpu_pages,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+2545,percpu_setup_exception_stacks,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+2546,percpu_setup_debug_store,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+2547,copy_from_kernel_nofault_allowed,1,admitted,0,,,
+2548,vm_get_page_prot,1,admitted,0,,,
+2549,add_encrypt_protection_map,1,admitted,0,,,
+2550,slow_virt_to_phys,0,not_compiled,,native-boundary,,V
+2551,lookup_address_in_pgd_attr,1,admitted,0,,,
+2552,set_pages_wb,1,rejected,-22,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,13,V
+2553,set_memory_wb,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,19,V
+2554,change_page_attr_set_clr,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+2555,__change_page_attr_set_clr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2556,cpa_flush_all,0,not_compiled,,native-boundary,,V
+2557,__cpa_flush_tlb,0,not_compiled,,native-boundary,,V
+2558,collapse_large_pages,1,rejected,-22,ownership: # must be referenced or trusted,149,U
+2559,__cpa_addr,1,admitted,0,,,
+2560,__cpa_flush_all,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+2561,__cpa_process_fault,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2562,static_protections,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2563,alloc_pmd_page,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2564,populate_pmd,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+2565,unmap_pmd_range,1,rejected,-13,other: # type=scalar expected=fp,45,V
+2566,__unmap_pmd_range,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2567,try_to_free_pmd_page,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2568,alloc_pte_page,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2569,populate_pte,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',160,V
+2570,set_pages_uc,0,not_compiled,,native-boundary,,V
