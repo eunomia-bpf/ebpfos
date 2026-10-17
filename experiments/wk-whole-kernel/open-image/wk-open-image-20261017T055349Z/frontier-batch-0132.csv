@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+8456,bpf_dummy_write,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,11,V
+8457,bpf_map_poll,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+8458,bpf_map_mmap,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',21,21,V
+8459,bpf_map_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8460,bpf_get_unmapped_area,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+8461,bpf_map_show_fdinfo,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8462,bpf_map_put_with_uref,1,admitted,0,,,,
+8463,bpf_map_mmap_open,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",28,28,V
+8464,bpf_map_mmap_close,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,32,32,V
+8465,bpf_ebpfos_map_prog_get,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,2,V
+8466,bpf_link_get_from_fd,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',13,13,V
+8467,bpf_link_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8468,bpf_link_free_id,1,rejected,-22,ownership: # must be referenced or trusted,10,10,U
+8469,bpf_link_defer_dealloc_rcu_gp,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8470,bpf_link_dealloc,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,8,8,V
+8471,bpf_link_poll,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+8472,bpf_link_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8473,bpf_link_show_fdinfo,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8474,bpf_stats_release,1,admitted,0,,,,
+8475,bpf_link_by_id,1,rejected,-22,ownership: # must be referenced or trusted,10,10,U
+8476,bpf_prog_attach_check_attach_type,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8477,bpf_tracing_prog_attach,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8478,bpf_raw_tp_link_attach,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8479,bpf_perf_link_attach,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8480,bpf_link_prime,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8481,bpf_link_cleanup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8482,bpf_link_settle,1,rejected,-22,ownership: # must be referenced or trusted,6,6,U
+8483,bpf_perf_link_release,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",8,8,V
+8484,bpf_perf_link_dealloc,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,7,7,V
+8485,bpf_perf_link_show_fdinfo,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8486,bpf_perf_link_fill_link_info,0,not_compiled,,codegen: unsupported argument ABI,,,V
+8487,bpf_perf_link_fill_common,0,not_compiled,,codegen: unsupported argument ABI,,,V
+8488,bpf_copy_to_user,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8489,bpf_raw_tp_link_release,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",8,8,V
+8490,bpf_raw_tp_link_dealloc,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,7,7,V
+8491,bpf_raw_tp_link_show_fdinfo,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8492,bpf_raw_tp_link_fill_link_info,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8493,bpf_tracing_link_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8494,bpf_tracing_link_dealloc,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,7,7,V
+8495,bpf_tracing_link_show_fdinfo,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8496,bpf_tracing_link_fill_link_info,1,admitted,0,,,,
+8497,attach_type_to_prog_type,1,admitted,0,,,,
+8498,bpf_disable_instrumentation,1,admitted,0,,,,
+8499,bpf_enable_instrumentation,1,admitted,0,,,,
+8500,bpf_task_fd_query_copy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8501,bpf_prog_get_stats,1,admitted,0,,,,
+8502,bpf_insn_prepare_dump,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8503,token_get_info_by_fd,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8504,bpf_prog_release,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,10,V
+8505,bpf_prog_show_fdinfo,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8506,__bpf_map_inc_not_zero,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),39,39,V
+8507,bpf_prog_by_id,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8508,bpf_prog_inc_not_zero,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',7,7,V
+8509,bpf_mprog_detach_empty,1,not_checked,-22,other: # is not a scalar,,0,V
+8510,bpf_prog_load_check_attach,1,admitted,0,,,,
+8511,kvmemdup_bpfptr_noprof,1,not_checked,-22,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,,8,V
+8512,copy_from_bpfptr,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+8513,strncpy_from_bpfptr,1,not_checked,-22,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,,7,V
+8514,license_is_gpl_compatible,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",10,10,V
+8515,bpf_obj_name_cpy,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",168,168,V
+8516,bpf_prog_mark_insn_arrays_ready,1,admitted,0,,,,
+8517,bpf_prog_alloc_id,1,rejected,-22,ownership: # must be referenced or trusted,27,27,U
+8518,__bpf_prog_put_noref,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,10,V
+8519,__bpf_prog_put_rcu,1,admitted,-13,,,54,
