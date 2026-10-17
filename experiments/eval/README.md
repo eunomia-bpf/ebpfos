@@ -28,6 +28,12 @@ regressions remain. One host filename failure is retained before any guest.
 All 17 CSVs are at most 463,263 bytes. [Runner](cohort_state_run.py),
 [reader](cohort_state_report.py), [C client](safety/cohort_state.c).
 The five RQs remain unchanged; no scheduler policy or whole-image batch.
+
+Result commit `2837c9de4a` is pushed. Cleanup byte-compares all 6,285 archived
+component/tool files before removing 8 owned guest trees (6,301 regular files,
+872,635,204 logical bytes). Raw evidence and borrowed inputs remain. After
+removal, the reader reproduces all 17 result CSVs and the summary exactly.
+[Cleanup extract](cohort-state-cleanup.csv).
 <!-- cohort-state-end -->
 
 <!-- cohort-policy-begin -->
