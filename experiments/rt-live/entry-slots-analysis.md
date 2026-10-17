@@ -156,3 +156,12 @@ Native IR/aggregates,all353 offered triples,48 preparations,50 provider
 triples,complete planner source/373 build dependencies,controls and raw boots
 are retained. No whole-image eBPF batch,new KOperation,verifier/JIT change,
 code cache,budget increase or timing study occurs.
+
+After feature `824f52a3a` and its analysis/extracts reached origin/main,
+removed the owned entry-slots scratch:8,011 files/1,907,203,931
+logical bytes. Inventory precedes deletion;symlink sizes/blocks use lstat.
+All352 canonical triples,actual final image,native IR/aggregates,raw KVM,
+controls and checked archives remain. The reusable planner is
+.build/rt-whole-scheduler-20261016-01/arrivals/entry-slots/entry-points-emitted. Its executable mode is retained. Exactly two RT
+build roots remain;no borrowed or foreign tree was removed.
+[Retirement](entry-slots-data/retirement.csv).

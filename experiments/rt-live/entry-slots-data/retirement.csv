@@ -1,0 +1,2 @@
+path,files,logical_bytes,file_blocks_512,status,canonical_triples_retained,RT_build_roots_remaining,reusable_planner
+.build/rt-whole-scheduler-20261016-01/entry-slots,8011,1907203931,3746568,removed after feature/analysis/CSV push and archive readback,352,2,.build/rt-whole-scheduler-20261016-01/arrivals/entry-slots/entry-points-emitted
