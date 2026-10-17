@@ -118,6 +118,11 @@ inlining keeps the complete helper at the call site, where each store still
 requires the caller's exact source write declaration and the verifier's type,
 bounds and lifetime checks. Existing field/range/global/bitfield declarations
 stay attached to cloned writes; no permission or pointer fact is synthesized.
+After checked input composition, retained pointee descriptions on loaded,
+returned or merged pointers can also select the real helper. Complete ordinary
+C pointees identify the default memory interface when no explicit extent is
+retained; explicit parameter/type/function contracts and invalid/zero extents
+keep their calls. This selection establishes no verifier pointer fact.
 The helper's export and address uses remain. Recursive, weak/interposable,
 unknown, variadic, optnone and incompatible calls keep their existing boundary.
 Nominal typed writer interfaces and ordinary stack/byte-buffer callers stay

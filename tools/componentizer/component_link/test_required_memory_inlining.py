@@ -6,6 +6,7 @@ import argparse,gzip,json,re,subprocess
 def main():
  p=argparse.ArgumentParser(__doc__)
  for key in ['before','after','out']:p.add_argument('--'+key,type=Path,required=True)
+ p.add_argument('--before-existing-rule',action='store_true',help='baseline already retains the previous memory-call inlining rule')
  a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
  def run(label,args):
   args=list(map(str,args));v=subprocess.run(args,capture_output=True);commands.append(dict(label=label,argv=args,rc=v.returncode));(a.out/(label+'.log.gz')).write_bytes(gzip.compress(v.stdout+v.stderr));(a.out/'commands.json').write_text(json.dumps(commands,indent=2));v.check_returncode();return v.stdout.decode()
@@ -61,12 +62,12 @@ void (*exported_address)(struct cell *)=writer;
  (a.out/'input.ll').write_text(text);rows=[]
  def body(text,name):
   m=re.search(r'^define[^\n]*@'+name+r'\([^\n]*\{\n(.*?)^}',text,re.M|re.S);assert m,name;return m[1]
- positive={'embedded':'writer','global':'writer','volatile_case':'volatile_writer','atomic_case':'atomic_writer','bytes':'byte_writer','untrusted':'writer','read_case':'reader'}
- negative={'plain':'writer','stack':'writer','private_global':'writer','nominal':'nominal_writer','weak':'weak_writer','recursive':'recursive_writer','external':'external_writer','zero_case':'zero_writer','invalid_case':'invalid_writer','unbounded_case':'unbounded_writer'}
+ positive={'embedded':'writer','global':'writer','volatile_case':'volatile_writer','atomic_case':'atomic_writer','bytes':'byte_writer','untrusted':'writer','read_case':'reader','unbounded_case':'unbounded_writer'}
+ negative={'plain':'writer','stack':'writer','private_global':'writer','nominal':'nominal_writer','weak':'weak_writer','recursive':'recursive_writer','external':'external_writer','zero_case':'zero_writer','invalid_case':'invalid_writer'}
  for arm,plugin in [('before',a.before),('after',a.after)]:
   output=a.out/(arm+'.ll');run(arm,['opt-18','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-component-subprograms,verify',a.out/'input.ll','-S','-o',output]);result=output.read_text()
   for name,callee in {**positive,**negative}.items():
-   wanted=arm=='after'and name in positive;inline='@'+callee+'('not in body(result,name);assert inline==wanted,(arm,name,body(result,name));rows.append(dict(arm=arm,case=name,inlined=inline,kvm_admission_claim=False))
+   wanted=name in positive and (arm=='after' or (a.before_existing_rule and name!='unbounded_case'));inline='@'+callee+'('not in body(result,name);assert inline==wanted,(arm,name,body(result,name));rows.append(dict(arm=arm,case=name,inlined=inline,kvm_admission_claim=False))
   for callee in extents:
    if callee!='external_writer':run(arm+'-preserves-'+callee,['llvm-diff-18',a.out/'input.ll',output,callee])
   assert '@exported_address = ' in result and 'ptr @writer' in result

@@ -13,10 +13,22 @@ namespace component_link {
 // BPF definitions in the linked object have no dynamic interposition.
 // Place the actual bound writer in the caller instead. This changes no
 // pointer facts: all cloned operations still face ordinary verification.
-inline bool typedStorageArgument(llvm::Value *value) {
+inline bool typedStorageArgument(llvm::Value *value,bool describedValue=false) {
   using namespace llvm;
   value=getUnderlyingObject(value);
   if(auto *global=dyn_cast<GlobalVariable>(value))return global->getSection()==".ksyms";
+  // A loaded/returned pointer can retain an object description even though
+  // it is no longer an entry formal or a global address. This only chooses
+  // ordinary inlining: it establishes no pointer, NULL or lifetime fact.
+  // Inspect these values after input contracts have been composed.
+  if(describedValue)if(auto *operation=dyn_cast<Instruction>(value))
+    if(auto *description=operation->getMetadata("ebpfos.btf.pointee");
+        description && description->getNumOperands()==2) {
+      auto *type=mdconst::dyn_extract_or_null<ConstantInt>(description->getOperand(0));
+      auto *offset=mdconst::dyn_extract_or_null<ConstantInt>(description->getOperand(1));
+      if(type && !type->isZero() && type->getValue().getActiveBits()<=32 &&
+          offset && offset->getBitWidth()<=64)return true;
+    }
   auto *argument=dyn_cast<Argument>(value);
   auto *scope=argument ? argument->getParent()->getSubprogram():nullptr;
   if(!scope)return false;
@@ -34,6 +46,50 @@ inline bool typedStorageArgument(llvm::Value *value) {
     }
   }
   return false;
+}
+// Unannotated complete C pointees also use the ordinary fixed-memory global
+// interface, even when no narrower access extent was retained. Keep explicit
+// argument/type contracts at their calls rather than erasing them by inlining.
+inline llvm::DIType *plainMemoryDebugType(llvm::DIType *type) {
+  using namespace llvm;
+  SmallPtrSet<DIType *,8> seen;
+  while(type && seen.insert(type).second) {
+    auto *derived=dyn_cast<DIDerivedType>(type);
+    if(!derived)break;
+    if(!derived->getAnnotations().empty())return nullptr;
+    unsigned tag=derived->getTag();
+    if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+        tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+    type=derived->getBaseType();
+  }
+  return type;
+}
+inline llvm::DIDerivedType *sourceMemoryPointer(llvm::Argument &argument) {
+  using namespace llvm;
+  auto *scope=argument.getParent()->getSubprogram();
+  if(!scope || !scope->getAnnotations().empty())return nullptr;
+  for(DINode *node:scope->getRetainedNodes()) {
+    auto *variable=dyn_cast<DILocalVariable>(node);
+    if(!variable || variable->getScope()!=scope || variable->getArg()!=argument.getArgNo()+1)continue;
+    if(!variable->getAnnotations().empty())return nullptr;
+    auto *pointer=dyn_cast_or_null<DIDerivedType>(plainMemoryDebugType(variable->getType()));
+    if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+        (pointer->getDWARFAddressSpace() && *pointer->getDWARFAddressSpace()))return nullptr;
+    if(pointer->getBaseType() && !plainMemoryDebugType(pointer->getBaseType()))return nullptr;
+    return pointer;
+  }
+  return nullptr;
+}
+inline bool sourceMemoryPointee(llvm::Argument &argument) {
+  using namespace llvm;
+  auto *pointer=sourceMemoryPointer(argument);
+  auto *type=pointer ? plainMemoryDebugType(pointer->getBaseType()):nullptr;
+  if(!type || !type->getSizeInBits() || type->getSizeInBits()%8)return false;
+  if(isa<DIBasicType>(type))return true;
+  auto *record=dyn_cast<DICompositeType>(type);
+  return record && !record->isForwardDecl() &&
+      (record->getTag()==dwarf::DW_TAG_structure_type || record->getTag()==dwarf::DW_TAG_class_type ||
+       record->getTag()==dwarf::DW_TAG_union_type || record->getTag()==dwarf::DW_TAG_array_type);
 }
 // Minimum-memory contracts are exposed only after checked object inputs have
 // been composed. Early linking retains the ordinary writer behavior.
@@ -66,15 +122,25 @@ inline unsigned inlineTypedMemoryWriters(llvm::Module &module,bool includeMinimu
     for(unsigned i=0;i<call->arg_size();++i) {
       if(!call->getArgOperand(i)->getType()->isPointerTy() ||
           call->getArgOperand(i)->getType()->getPointerAddressSpace() ||
-          !typedStorageArgument(call->getArgOperand(i)) ||
+          !typedStorageArgument(call->getArgOperand(i),includeMinimumMemory) ||
           typedStorageArgument(callee->getArg(i)))continue;
+      if(!typedStorageArgument(call->getArgOperand(i)) &&
+          !sourceMemoryPointer(*callee->getArg(i)))continue;
       // A retained minimum-memory extent uses the same fixed-memory ABI.
       // Inline its real body too, retaining every typed field check.
+      bool suppliedExtent=false,invalidExtent=false,argumentWriter=false;
       for(StringRef name:{"ebpfos.scalar.writer.extent","ebpfos.record.writer.extent","ebpfos.byte.writer.extent",
                           "ebpfos.required.memory.extent"}) {
         if(name=="ebpfos.required.memory.extent" && !includeMinimumMemory)continue;
         auto attr=callee->getAttributes().getParamAttr(i,name);uint64_t bytes=0;
-        writer |= attr.isStringAttribute() && !attr.getValueAsString().getAsInteger(10,bytes) && bytes;
+        if(!attr.isValid())continue;
+        suppliedExtent=true;
+        bool valid=attr.isStringAttribute() && !attr.getValueAsString().getAsInteger(10,bytes) && bytes;
+        argumentWriter |= valid;invalidExtent |= !valid;
+      }
+      if(!invalidExtent) {
+        if(includeMinimumMemory && !suppliedExtent && sourceMemoryPointee(*callee->getArg(i)))argumentWriter=true;
+        writer |= argumentWriter;
       }
     }
     if(writer)selected.push_back(call);

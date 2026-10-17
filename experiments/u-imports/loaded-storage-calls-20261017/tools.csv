@@ -1,0 +1,17 @@
+role,path,sha256,bytes
+baseline source,results/u-loaded-storage-20261017/before-head,8c0416d71f3de218232ea8d0ace9c4ac365d930bcafc8c8c31a0477dfe85d4fe,41
+before.so,.build/u-loaded-storage-20261017/before.so,94f050ea37f527c26667be7ea3878928d39b7711e8e4cf07638d9ea2c24f7619,657256
+after-v3.so,.build/u-loaded-storage-20261017/after-v3.so,3b6f250f5d584065b85a5685a9af3f988eaae42af36294a3ee39c10fdc39d663,657528
+final.so,.build/u-loaded-storage-20261017/final.so,459b51224f56075aa383ccbc8faab083368d7fac04dca546e3ddaa8b74781941,657528
+current-final.so,.build/u-loaded-storage-20261017/current-final.so,459b51224f56075aa383ccbc8faab083368d7fac04dca546e3ddaa8b74781941,657528
+driver,.build/u-loaded-storage-20261017/driver,ae883223c2aed7e80f5b1eb7129cd83998459c534ce2757ba1b4898037f41dde,2177368
+loader,.build/u-loaded-storage-20261017/loader,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294,3614512
+bpf-codegen,.build/u-loaded-storage-20261017/bpf-codegen,fcd76c796bdabb44aeb782a75afb73703f2613afcdd8858768ce8dbeb577ef27,65112
+field-tool,.build/u-loaded-storage-20261017/field-tool,4e4907ead93d213b0ad1f9dbbd281936231738693081af647b4a3001a6cfe0c5,2312344
+result-codec,.build/u-loaded-storage-20261017/result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55,1765760
+linker,.build/u-loaded-storage-20261017/linker,7fda1cca7b28e65622cd32992c0a1b41f27c89d3e8e85332a9b5a08e6d0ce9c6,690992
+BTF image,/workspaces/canonical/wk-live-20261017/admission/image/vmlinux,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd,77205144
+BPF boot,/workspaces/canonical/wk-live-20261017/admission/image/arch/x86/boot/bzImage,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced,3437568
+native boot,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,2978816
+driver type source,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,2573062
+final product header,tools/componentizer/component_link/typed_memory_writers.h,181288eff499dfbfaa1924d69b6dc30bce8b9db22d5d34179972cce4a7eda1f3,9325

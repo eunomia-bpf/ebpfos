@@ -1,0 +1,10 @@
+root,kind,function,btf_type,offset,size,original_function,original_type,original_offset,original_size,embedding_offset
+__schedule,fields,__schedule,26078,0,8,__schedule_bug,26078,0,8,0
+__schedule,fields,__schedule,70230,2456,8,pick_next_task_fair,70230,2456,8,0
+__schedule,fields,__schedule,70230,2600,8,pick_next_task_fair,70230,2600,8,0
+__schedule,fields,__schedule,70230,2816,8,pick_next_task_fair,70230,2816,8,0
+__schedule,fields,__schedule,70230,2832,8,pick_next_task_fair,70230,2832,8,0
+__schedule,scalar,__schedule,70230,2456,8,pick_next_task_fair,70230,2456,8,0
+__schedule,scalar,__schedule,70230,2600,8,pick_next_task_fair,70230,2600,8,0
+__schedule,scalar,__schedule,70230,2816,8,pick_next_task_fair,70230,2816,8,0
+__schedule,scalar,__schedule,70230,2832,8,pick_next_task_fair,70230,2832,8,0
