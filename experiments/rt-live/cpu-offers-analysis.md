@@ -160,3 +160,14 @@ archives by content hash rather than duplicating their providers/producer ELF.
 Canonical364 manifest and the two accepted triples remain in this run; older
 362 triples and actual native images stay at their prior canonical paths.
 Raw/build retirement follows the analysis/CSV push. [Dependencies](cpu-offers-data/dependencies.csv).
+
+After `592e48c47` and its49 CSVs were pushed, RT removed only its completed
+cpu-offers build leaf, six guest outputs, preparation/code trees and raw packages:
+27 paths, 18292 regular files,
+1170763776 unique allocated file bytes. No live process
+referenced those paths. Deep raw citations above now name retired output;
+committed extracts retain observations. All1094 current364 artifact/image
+references, its manifest and5 retained archives remain hash-identical; all5
+archives pass CRC. Canonical364 triples and all older referenced artifacts,
+actual images and archives remain, with two reusable RT build roots.
+[Removal inventory](cpu-offers-data/retirement.csv).
