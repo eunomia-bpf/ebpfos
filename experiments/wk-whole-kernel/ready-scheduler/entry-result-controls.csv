@@ -1,0 +1,26 @@
+function,before_prepared,after_prepared,cause,new_KVM_calls
+__pick_first_entity,1,0,replacement_result_not_scalar_or_void,0
+__pick_last_entity,1,0,replacement_result_not_scalar_or_void,0
+__pick_root_entity,1,0,replacement_result_not_scalar_or_void,0
+pick_earliest_pushable_dl_task,1,0,replacement_result_not_scalar_or_void,0
+pick_next_pushable_dl_task,1,0,replacement_result_not_scalar_or_void,0
+pick_next_pushable_task,1,0,replacement_result_not_scalar_or_void,0
+pick_task_rt,1,0,replacement_result_not_scalar_or_void,0
+pick_task_stop,1,0,replacement_result_not_scalar_or_void,0
+__x64_sys_rt_sigsuspend,1,1,scalar/void result retained,0
+copy_from_kernel_nofault_allowed,1,1,scalar/void result retained,0
+devm_region_match,1,1,scalar/void result retained,0
+devm_resource_match,1,1,scalar/void result retained,0
+flush_tlb_one_user,1,1,scalar/void result retained,0
+kernel_fpu_end,1,1,scalar/void result retained,0
+proc_int_k2u_conv_kop,1,1,scalar/void result retained,0
+proc_int_u2k_conv_uop,1,1,scalar/void result retained,0
+proc_uint_u2k_conv_uop,1,1,scalar/void result retained,0
+run_ktimerd,1,1,scalar/void result retained,0
+__try_to_del_timer_sync,1,1,scalar/void result retained,0
+try_release_thread_stack_to_cache,1,1,scalar/void result retained,0
+will_become_orphaned_pgrp,1,1,scalar/void result retained,0
+__x64_sys_exit,1,1,scalar/void result retained,0
+__x64_sys_exit_group,1,1,scalar/void result retained,0
+__x64_sys_getresgid,1,1,scalar/void result retained,0
+__x64_sys_getresuid,1,1,scalar/void result retained,0

@@ -89,6 +89,13 @@ int main(int argc,char**argv) {
   // status and acceptance decision, but report every cold obligation.
   json::Array obligations;
   auto refuse=[&](std::string reason){obligations.push_back(std::move(reason));};
+  // Mirror the existing native replacement interface before advertising a
+  // cold-link candidate. Matching pointer prototypes alone does not make
+  // pointer results supported by BPF_TRACE_REPLACE.
+  const auto *prototype=image.type(image.type(f[0])->type);
+  auto *result=prototype->type?image.type(image.strip(prototype->type)):nullptr;
+  if(prototype->type && (!result || !btf_is_int(result) || result->size>8))
+   refuse("replacement_result_not_scalar_or_void");
   if(compiled){
    auto functions=compiled->find(BTF_KIND_FUNC,name);
    auto reason=functions.size()==1?ebpfos::component_link::entryTypeRefusal(image.data,f[0],compiled->data,functions[0]):"function";
@@ -110,10 +117,9 @@ int main(int argc,char**argv) {
    row["obligations"]=std::move(obligations);
    refused.push_back(std::move(row));continue;
   }
-  const auto *prototype=image.type(image.type(f[0])->type);bool scalar=true;json::Array widths;
+  bool scalar=true;json::Array widths;
   for(unsigned i=0;i<btf_vlen(prototype);++i){auto *type=image.type(image.strip(btf_params(prototype)[i].type));
    bool numeric=type && (btf_is_int(type)||btf_is_enum(type)||btf_is_enum64(type));widths.push_back(numeric?int(type->size*8):0);scalar&=numeric;}
-  auto *result=prototype->type?image.type(image.strip(prototype->type)):nullptr;
   bool numericResult=result && (btf_is_int(result)||btf_is_enum(result)||btf_is_enum64(result));
   row["argument_bits"]=std::move(widths);row["result_bits"]=numericResult?int(result->size*8):0;
   row["scalar_differential"]=pure[name]&&scalar&&(!prototype->type||numericResult);

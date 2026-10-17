@@ -1,0 +1,2 @@
+function,reason,object_sha256,linked_credit,source_serial
+will_become_orphaned_pgrp,actual JIT execution fault,067e010461e9278e238e0c157403c2df68cda6f7d897d9b1980229942ecaff06,0,/workspaces/repository/results/wk-ready-scheduler-20261017T153719Z/runtime-scalar/compiled-serial.log.gz
