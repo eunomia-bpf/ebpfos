@@ -140,7 +140,8 @@ def publish_delta(previous,rows,out):
                     verifier_instruction=int(row['instruction']) if row['instruction'] else None,
                     load_verifier_instruction=int(load_instruction) if load_instruction else None,
                     failed_subprogram=row['failed_subprogram'],normalized_cause=normalize_cause_label(row['cause']))
-    new={r['function']:r for r in rows}
+    new={r['function']:dict(r,normalized_cause='admitted' if r['admitted'] else
+        normalize_cause_label(r['normalized_cause'])) for r in rows}
     sys.path.insert(0,str(ROOT/'experiments/wk-busybox-open'))
     from first_stop import compare
     pairs,movement,advanced=compare(old,new,lambda row:row['normalized_cause'])
@@ -287,7 +288,18 @@ def publish(args,completed):
     previous=getattr(args,'previous_output',None)
     movement=publish_delta(previous,rows,out) if previous and 'sched' in completed else None
     regression_summary=regression_followup(out) if 'sched' in completed else None
-    setup=read(raw/'launch.json.gz');registry=read(raw/'registry.json.gz')
+    setup=read(raw/'launch.json.gz')
+    if (raw/'registry.json.gz').is_file():
+        registry=read(raw/'registry.json.gz')
+        registration=(f"The recorded registration-only bootstrap booted in real KVM: "
+            f"**{registry['ids']:,} IDs in {len(registry['groups'])} successful groups**.")
+    else:
+        # A borrowed, already running image need not have a separate
+        # registration-only boot in this run. Its actual load receipts still
+        # establish the measured function verdicts; infer no registry count.
+        images={read(raw/label/'result.json.gz')['image'] for label in completed}
+        registry=dict(image_sha256=' / '.join(sorted(images)))
+        registration='A separate registration-only bootstrap was not recorded here; total registration counts are unmeasured.'
     target=('Target: **VFS core (`fs/*.c`)**, measured once as the alternate subsystem. '
             if MODULES==[('vfs','fs/*.c')] else
             'Target: **the entire scheduler (`kernel/sched`)**. '+('VFS core is the alternate subsystem. ' if len(MODULES)>1 else 'This refresh measures scheduler only; VFS continues separately. '))
@@ -299,8 +311,8 @@ def publish(args,completed):
     reused=sum(record['verdict_cached'] for record in objects)
     lines += ['', f"Load receipts in this measurement: **{reused} reused /{len(objects)-reused} fresh KVM checks**. Reused receipts retain the original real KVM evidence; the table does not count them as new guest calls. [Per-object cache keys](object-audit.csv)."]
     lines += ['', '[Every function](functions-01.csv) (continued in the numbered CSV parts), [cause-first mechanisms/owners](failure-classes.csv), [counts](counts.csv) and [physical load receipts](object-audit.csv), [strict-cut readback](module-cut-audit.csv) and [overlapping dependency ranking](blocking-callees.csv) (continued in numbered parts) retain the scoped measurements. Compiler failures, named body refusals and bodies blocked before checking remain distinct in the verdict-scope breakdown. Mechanisms identify the next source obligation, not a promise that one rule supplies full admission. NULL checks must reflect Linux source; iteration work preserves source semantics and unchanged verifier budgets.','',
-        f"Compiler `{setup['revision']}`; image `{registry['image_sha256']}`. The recorded registration-only bootstrap booted in real KVM: **{registry['ids']:,} IDs in {len(registry['groups'])} successful groups**. Existing native flags and contracts are retained. Verification uses four CPUs/4,096 MiB, matching configuration and unchanged limits. Native BTF/prototypes, trust/lifetime/field obligations and existing KOperations remain. No entry is attached or executed by these admission loads.", '',
-        f"Raw: `{raw.relative_to(ROOT)}/`; each module's `result.json.gz`, `audit.json.gz`, compressed per-function table, compiler diagnostics and KVM triplets remain under its labelled subdirectory. Bootstrap: `registry.json.gz` / `registry.serial.log.gz`; real native-body selection: `native-boundary.json.gz`. [Complete member selection](../../../../experiments/wk-module-cut/large-members.csv). No new whole-image batch; existing full/scoped controllers remain independent. Missing real dependencies use the common whole-image graph join; the original loader class remains in every function row. Ranked uncompiled internal callees are in the labelled `*-uncompiled-callees-01.csv` parts; outside functions remain native-boundary obligations, not internal BPF compilation candidates.", '',
+        f"Compiler `{setup['revision']}`; image `{registry['image_sha256']}`. {registration} Existing native flags and contracts are retained. Verification uses four CPUs/4,096 MiB, matching configuration and unchanged limits. Native BTF/prototypes, trust/lifetime/field obligations and existing KOperations remain. No entry is attached or executed by these admission loads.", '',
+        f"Raw: `{raw.relative_to(ROOT)}/`; each module's `result.json.gz`, `audit.json.gz`, compressed per-function table, compiler diagnostics and KVM triplets remain under its labelled subdirectory. When separately recorded, bootstrap evidence is `registry.json.gz` / `registry.serial.log.gz`; native-body selection is `native-boundary.json.gz`. [Complete member selection](../../../../experiments/wk-module-cut/large-members.csv). No new whole-image batch; existing full/scoped controllers remain independent. Missing real dependencies use the common whole-image graph join; the original loader class remains in every function row. Ranked uncompiled internal callees are in the labelled `*-uncompiled-callees-01.csv` parts; outside functions remain native-boundary obligations, not internal BPF compilation candidates.", '',
         'Status: '+ ('all requested subsystem cuts completed; scheduler remains the operator target.' if len(completed)==len(MODULES) else 'partial scoped experiment; remaining subsystem verdicts are pending.')]
     if 'sched' in completed:
         sched_causes=Counter({g['cause']:g['functions'] for g in groups if g['module']=='kernel/sched'})

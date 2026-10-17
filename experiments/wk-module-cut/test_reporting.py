@@ -188,7 +188,11 @@ class ModuleDelta(unittest.TestCase):
     def test_same_published_cohort_has_no_flag_or_first_stop_movement(self):
         with tempfile.TemporaryDirectory() as directory:
             output=Path(directory)
-            movement=module.publish_delta(BASE,baseline_rows(),output)
+            rows=baseline_rows()
+            # Live audited admissions have no failure cause, unlike older CSVs.
+            for row in rows:
+                if row['admitted']:row['normalized_cause']=None
+            movement=module.publish_delta(BASE,rows,output)
             self.assertEqual(movement,{'unchanged first stop':827})
             with (output/'delta.csv').open() as stream:delta=list(csv.DictReader(stream))
             self.assertEqual([int(row['current']) for row in delta],[518,139,92])

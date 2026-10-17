@@ -1,0 +1,13 @@
+metric,value
+roots,827
+compiled,814
+own_body_admitted,346
+closure_complete,82
+exact_kvm_receipts,812
+separate_registry_boot,unmeasured
+recovery_compiler_calls,0
+recovery_kvm_calls,0
+same_cohort_unchanged_stops,827
+reporting_tests_passed,11
+kind_publication_tests_passed,2
+scheduler_followup_watcher,stopped for two-build bound
