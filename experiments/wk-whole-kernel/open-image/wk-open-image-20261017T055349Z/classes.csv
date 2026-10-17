@@ -1,36 +1,36 @@
 cause,functions,owner
 native-boundary,1396,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1371,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1063,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1062,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,658,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,649,V
-ownership: # must be referenced or trusted,566,U
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1373,P
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1066,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1064,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,663,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,652,V
+ownership: # must be referenced or trusted,570,U
 pointer_provenance: # invalid mem access 'scalar',280,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),187,V
-other: pointer store: destination is not writable,151,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",136,V
-codegen: unsupported argument ABI,114,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),188,V
+other: pointer store: destination is not writable,155,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",137,V
+codegen: unsupported argument ABI,115,V
 unresolved_symbol: unresolved extern or call binding,112,P
 other: # type=scalar expected=fp,91,V
-memory_bounds: access beyond BTF type bounds,85,V
+memory_bounds: access beyond BTF type bounds,87,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",70,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,65,U
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",63,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",62,V
 other: # cannot write into rdonly_untrusted_mem,60,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,58,V
-"memory_write_authority: write into map forbidden, value_size=# off=# size=#",56,V
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",57,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,48,V
 ownership: Unreleased reference id=# alloc_insn=#,47,U
-pointer_provenance: Possibly NULL pointer passed to trusted arg1,47,V
 btf_metadata: pointer store: stored value is not a BTF pointer,44,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,43,V
 "other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",40,V
 other: # is ptr_<type> invalid negative access: off=-#,38,V
 pointer_provenance: # invalid mem access '<symbol>',29,V
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),27,V
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,27,SC
 assembly: pointer exchange requires source alignment and typed pointer storage,26,V
-return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),26,V
 other: pointer store: stored value is untrusted or expired,25,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),25,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,23,V
@@ -59,19 +59,19 @@ return_abi: At subprogram exit the register # is not a scalar value (map_value),
 btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,9,V
 "other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",9,V
 "other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",9,V
+other: math between trusted_ptr_ pointer and # is not allowed,9,V
 other: pointer store: immediate is not a nullable null pointer,9,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,8,V
+offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,8,V
 "other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",8,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg3,8,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),8,V
-offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,7,V
+"native-boundary: {""native_scalar_results"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",7,V
 other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,7,V
-other: math between trusted_ptr_ pointer and # is not allowed,7,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),7,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),7,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),6,V
-"native-boundary: {""native_scalar_results"":#}
-{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",5,V
 "pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",5,V
 assembly: typed CPU/context storage binding required,4,U
 codegen: unsupported LLVM opcode,4,U
@@ -990,6 +990,7 @@ other: cannot access ptr member first with moff # in struct hlist_head with off 
 other: cannot access ptr member head with moff # in struct rcu_cblist with off # size #,1,V
 other: cannot access ptr member head with moff # in struct rcu_segcblist with off # size #,1,V
 other: cannot access ptr member heap_default with moff # in struct perf_cpu_context with off # si,1,V
+other: cannot access ptr member lookup with moff # in struct inode_operations with off # size #,1,V
 other: cannot access ptr member next with moff # in struct callback_head with off # size #,1,V
 other: cannot access ptr member open with moff # in struct vm_operations_struct with off # size #,1,V
 other: invalid size of register spill,1,V
