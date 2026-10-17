@@ -28,6 +28,12 @@ program log level 1, with negative-control logs at level 2; no program,
 verifier or budget change. All 26 CSVs are at most 279,834 bytes. No new source
 policy, scheduler usefulness policy or whole-image batch. [Runner](cohort_policy_run.py),
 [reader](cohort_policy_report.py). The five RQs remain unchanged.
+
+Result commit `8ae267eb6f` is pushed. Cleanup byte-compares all 6,436 archived
+component/tool files before removing 8 owned guest trees (6,452 regular files,
+904,012,954 logical bytes). Raw evidence and borrowed inputs remain. After
+removal, the reader reproduces all 26 result CSVs and the summary exactly.
+[Cleanup extract](cohort-policy-cleanup.csv).
 <!-- cohort-policy-end -->
 
 <!-- linked-coverage-begin -->
