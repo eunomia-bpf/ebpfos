@@ -101,12 +101,6 @@ WK-task-agent-transport,graph_instances,12
 WK-task-agent-transport,graph_releases,12
 WK-task-agent-transport,controller_checks,262
 WK-task-agent-transport,native_control_hits,0
-RT-batch-27,functions,2411
-RT-batch-27,entry_byte_checks,169832
-RT-batch-27,decoded_nonzero_targets,165010
-RT-batch-27,controller_errors,0
-RT-batch-27,normal_restored,2411
-RT-batch-27,failure_restored,2411
 RT-batch-26,functions,2399
 RT-batch-26,entry_byte_checks,169664
 RT-batch-26,decoded_nonzero_targets,164866
