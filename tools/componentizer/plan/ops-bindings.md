@@ -96,3 +96,6 @@ binds two different callback prototypes from each verified policy graph:
 `may_split` and `mremap`. A view exporting only the first refuses construction
 without retaining its graph. Both slots use ordinary Linux callers; the
 factory and reference handling remain native diagnostics.
+The [retained-component KVM analysis](../../../experiments/pp-process-versions/retained-analysis.md)
+executes both methods after selector/file closure and after parent VMA release;
+the child relies on inherited VMA references to retain each complete graph.

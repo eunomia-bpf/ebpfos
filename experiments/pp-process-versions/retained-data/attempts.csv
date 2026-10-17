@@ -1,0 +1,6 @@
+raw,kind,result,executed_guest,note
+results/pp-retained-host-20261017-01,host diagnostic,compiler exit 1,0,extra -Werror stops on pre-existing unused header function; no policy execution
+results/pp-retained-host-20261017-02,host builds,2 builds exit 0,0,single-export and component workers; actual runner flags
+results/pp-retained-kvm-20261017-01/native,KVM oracle,pass,1,64 remaps/96 splits; 32 remaps after descriptor closure
+results/pp-retained-kvm-20261017-01/compiled,KVM verified policies,pass,1,same bounded checks; 272 shared RT bindings restored
+results/pp-retained-kvm-20261017-01,report,42 generated tables pass,0,syntax/extraction pass; source snapshots match actual worker/controller/policy

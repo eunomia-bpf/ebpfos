@@ -1,0 +1,9 @@
+arm,group,phase,process,selector_closed,policy_file_descriptors_closed,retained_remap_ranges,parent_remap_ranges_unmapped,remap_requests,ordinary_vma_references_only
+native,0,2,parent,1,1,8,0,8,1
+native,0,3,child,1,1,8,1,8,1
+native,1,2,parent,1,1,8,0,8,1
+native,1,3,child,1,1,8,1,8,1
+compiled,0,2,parent,1,1,8,0,8,1
+compiled,0,3,child,1,1,8,1,8,1
+compiled,1,2,parent,1,1,8,0,8,1
+compiled,1,3,child,1,1,8,1,8,1

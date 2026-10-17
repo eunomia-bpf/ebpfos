@@ -21,6 +21,9 @@ static struct rt_function_view_process owner=RT_FUNCTION_VIEW_PROCESS_INITIALIZE
 static unsigned group,phase,memory_id,versions[4],programs[4];
 static int device,source,missing_view;
 static unsigned char *maps[4][2][2];
+#ifdef PP_MEMORY_COMPONENT
+static unsigned char *retained[4][2];
+#endif
 static void fail(int line){printf("factory-worker-error,%u,%u,%d,%d\n",group,phase,line,errno);_exit(100);}
 #define CHECK(x) do{if(!(x))fail(__LINE__);}while(0)
 static void transfer(int fd,void *data,unsigned size,int writing)
@@ -100,16 +103,16 @@ static void controls(void)
  printf("factory-control,%u,4,-1,%d,1\n",group,EACCES);
 }
 #ifdef PP_MEMORY_COMPONENT
-static void remap_trial(unsigned object,int file,unsigned version,unsigned shared,unsigned kind)
+static unsigned char *remap_call(unsigned object,unsigned char *p,unsigned version,unsigned shared,unsigned kind,int keeping)
 {
- unsigned long length=65536;unsigned char *p=mmap(NULL,length,PROT_READ|PROT_WRITE,shared?MAP_SHARED:MAP_PRIVATE,file,0);
+ unsigned long length=65536;
  unsigned byte=8192+256*group+8*object+kind;
  CHECK(p!=MAP_FAILED&&p[0]=='Z'&&!p[byte]);p[byte]=0xc0+group;
  int wanted=version==2&&!shared?-EINVAL:0;
  for(unsigned window=0;window<16;window++){
   struct pp_file_measure sample={.address=(unsigned long)p};CHECK(!ioctl(device,PP_FILE_REMAP_MEASURE,&sample));
   CHECK(sample.result.calls==1024&&sample.result.sum==1024*wanted);
-  printf("factory-remap-cost,%u,%u,%u,%u,%u,%u,%u,%u,%llu,%llu,%lld,%llu\n",group,phase,object,version,programs[object],shared,kind,window,
+  printf("%s,%u,%u,%u,%u,%u,%u,%u,%u,%llu,%llu,%lld,%llu\n",keeping?"factory-retained-remap-cost":"factory-remap-cost",group,phase,object,version,programs[object],shared,kind,window,
    (unsigned long long)sample.result.calls,(unsigned long long)sample.result.cycles,(long long)sample.result.sum,(unsigned long long)sample.result.tsc_khz);
  }
  void *target=mmap(NULL,length,PROT_NONE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);CHECK(target!=MAP_FAILED);
@@ -117,8 +120,22 @@ static void remap_trial(unsigned object,int file,unsigned version,unsigned share
  int actual=moved==target?0:moved==MAP_FAILED?-error:1;CHECK(actual==wanted);
  unsigned char *live=actual?p:moved;unsigned char present[16];
  errno=0;CHECK(mincore(actual?target:p,length,present)==-1&&errno==ENOMEM);
- CHECK(live[0]=='Z'&&live[byte]==0xc0+group);live[byte]=0;CHECK(!munmap(live,length));
- printf("factory-remap,%u,%u,%u,%u,%u,%u,%u,%d,1\n",group,phase,object,version,programs[object],shared,kind,actual);
+ CHECK(live[0]=='Z'&&live[byte]==0xc0+group);live[byte]=0;
+ if(!keeping)CHECK(!munmap(live,length));
+ printf("%s,%u,%u,%u,%u,%u,%u,%u,%d,1\n",keeping?"factory-retained-remap":"factory-remap",group,phase,object,version,programs[object],shared,kind,actual);
+ return live;
+}
+static void remap_trial(unsigned object,int file,unsigned version,unsigned shared,unsigned kind)
+{
+ unsigned char *p=mmap(NULL,65536,PROT_READ|PROT_WRITE,shared?MAP_SHARED:MAP_PRIVATE,file,0);
+ remap_call(object,p,version,shared,kind,0);
+}
+static void retained_calls(void)
+{
+ errno=0;CHECK(fcntl(PP_PROCESS_VIEW_FD,F_GETFD)==-1&&errno==EBADF);
+ for(unsigned object=0;object<4;object++)for(unsigned shared=0;shared<2;shared++)
+  retained[object][shared]=remap_call(object,retained[object][shared],versions[object],shared,0,1);
+ printf("factory-retained-state,%u,%u,8,1\n",group,phase);
 }
 #endif
 static void mapping(unsigned object,int file,unsigned version)
@@ -136,6 +153,10 @@ static void mapping(unsigned object,int file,unsigned version)
   maps[object][shared][kind]=p;
 #ifdef PP_MEMORY_COMPONENT
   remap_trial(object,file,version,shared,kind);
+  if(!kind){
+   retained[object][shared]=mmap(NULL,65536,PROT_READ|PROT_WRITE,shared?MAP_SHARED:MAP_PRIVATE,file,0);
+   CHECK(retained[object][shared]!=MAP_FAILED);
+  }
 #endif
  }
  printf("factory-created,%u,%u,%u,%u,%u,%lu,4,0\n",group,phase,object,version,programs[object],(unsigned long)actual.st_ino);
@@ -198,11 +219,24 @@ int main(int argc,char **argv)
  struct rt_function_view_offer offer={getpid(),second,0};transfer(output,&offer,sizeof(offer),1);transfer(input,&offer,sizeof(offer),0);
  phase=2;int peer=rt_function_view_pull(&offer);CHECK(peer>=0);mapping(3,peer,group+1);busybox(peer);
  token(output,'r',1);token(input,'g',0);close(first);close(second);close(peer);close(PP_PROCESS_VIEW_FD);
- observe(4);token(output,'r',1);token(input,'g',0);
+ observe(4);
+#ifdef PP_MEMORY_COMPONENT
+ retained_calls();
+#endif
+ token(output,'r',1);token(input,'g',0);
  int release[2];CHECK(!pipe(release));pid_t child=fork();CHECK(child>=0);
- if(!child){close(release[1]);token(release[0],'g',0);phase=3;observe(4);close(release[0]);_exit(0);}
+ if(!child){close(release[1]);token(release[0],'g',0);phase=3;observe(4);
+#ifdef PP_MEMORY_COMPONENT
+  retained_calls();
+  for(unsigned object=0;object<4;object++)for(unsigned shared=0;shared<2;shared++)CHECK(!munmap(retained[object][shared],65536));
+#endif
+  close(release[0]);_exit(0);}
  close(release[0]);
  for(unsigned object=0;object<4;object++)for(unsigned shared=0;shared<2;shared++)for(unsigned kind=0;kind<2;kind++)CHECK(!munmap(maps[object][shared][kind],PP_ALIGNED_LENGTH));
+#ifdef PP_MEMORY_COMPONENT
+ for(unsigned object=0;object<4;object++)for(unsigned shared=0;shared<2;shared++)CHECK(!munmap(retained[object][shared],65536));
+ printf("factory-retained-parent-release,%u,%d,8,1\n",group,child);
+#endif
  printf("factory-child,%u,%d,%d,16\n",group,child,getpid());token(output,'r',1);token(input,'g',0);token(release[1],'g',1);close(release[1]);
  int status;CHECK(waitpid(child,&status,0)==child&&WIFEXITED(status)&&!WEXITSTATUS(status));close(source);close(device);
  CHECK(!pthread_mutex_destroy(&owner.update_lock));printf("factory-worker,%u,%d,0\n",group,getpid());return 0;
