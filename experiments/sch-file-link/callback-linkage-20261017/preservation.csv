@@ -1,0 +1,11 @@
+function,defined_functions,executable_IR_bodies_identical,field_authority_table_identical,field_rows
+fair_server_init,57,True,True,570
+set_next_task_rt,33,True,True,85
+switched_from_rt,20,True,True,45
+switched_to_rt,32,True,True,81
+prio_changed_rt,20,True,True,45
+set_next_task_dl,29,True,True,77
+switched_to_dl,31,True,True,73
+prio_changed_dl,22,True,True,40
+init_rootdomain,34,True,True,304
+find_lowest_rq,6,True,True,5

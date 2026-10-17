@@ -870,6 +870,18 @@ int main(int argc, char **argv) {
   for (Function &function : *module) {
     if (function.isDeclaration()) continue;
     bool local = statics.count(function.getName().str());
+    // Stock BPF function-address loads require a static FUNC. A separately
+    // compiled unit root was made global for independent admission; once it
+    // is a non-entry address target in this closed component, check its real
+    // body in the actual caller/callback context instead. Exported entries
+    // keep their checked public ABI. Ignore retention-only and casted direct
+    // call uses: neither emits a BPF function-address value.
+    if (Triple(module->getTargetTriple()).isBPF() &&
+        !entries.count(function.getName().str()) &&
+        function.hasAddressTaken(nullptr, false, true, true, true)) {
+      local = true;
+      outs() << "static_function_address " << function.getName() << '\n';
+    }
     if (auto effect = effects.function(&function))
       local |= !entries.count(function.getName().str()) && !effect->balanced();
     if (local) statics.insert(function.getName().str());

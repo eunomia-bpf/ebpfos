@@ -1,0 +1,3 @@
+cause,owner,roots
+pointer store: stored value is not a BTF pointer,SC/U/V code-pointer storage,9
+arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22,SC/P/V callback argument,1

@@ -9,6 +9,21 @@ reaches the global call and rejects the actual untrusted pointer at5. The
 initial BTF receipt stays separate from the six final caller controls in
 `results/u-pointer-publication-20261015/`. No invalid caller executes.
 
+## Joined source callbacks, 2026-10-17
+
+The [scheduler linkage check/CSVs](../../experiments/sch-file-link/callback-linkage-20261017/analysis.md)
+finds the same static-FUNC requirement after separately compiled roots are
+joined. Those roots were made global for independent admission. Non-entry
+functions whose addresses are actually used must become internal, with their
+BTF locality normalized by the existing finalizer; explicit entries and direct
+callees retain their interfaces. Seven compiler controls preserve executable
+IR and entry linkage. Twenty paired KVM loads remove all ten selected first
+stops, but admit none: nine immediately reject code-pointer stores and one
+rejects its callee's FUNC_PROTO argument. All source bodies and field-authority
+tables remain exact. Scheduler linked in place stays240/827. A valid function
+address supplies no data-pointer store authority, callback lifetime or global
+argument contract. Raw records are in `results/sch-callback-linkage-20261017-15/`.
+
 ## Synchronous loop callbacks, 2026-10-13
 
 The [bounded-loop rule and CSV](../../experiments/u-imports/bounded-loop-callbacks-20261013.md)

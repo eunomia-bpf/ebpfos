@@ -1,0 +1,14 @@
+function,address_target,rule,public_entry_global
+fair_server_init,fair_server_pick_task,non-entry BPF function-address target,True
+set_next_task_rt,push_rt_tasks,non-entry BPF function-address target,True
+set_next_task_rt,rt_task_fits_capacity,non-entry BPF function-address target,True
+switched_from_rt,pull_rt_task,non-entry BPF function-address target,True
+switched_to_rt,push_rt_tasks,non-entry BPF function-address target,True
+switched_to_rt,rt_task_fits_capacity,non-entry BPF function-address target,True
+prio_changed_rt,pull_rt_task,non-entry BPF function-address target,True
+set_next_task_dl,push_dl_tasks,non-entry BPF function-address target,True
+switched_to_dl,push_dl_tasks,non-entry BPF function-address target,True
+prio_changed_dl,pull_dl_task,non-entry BPF function-address target,True
+init_rootdomain,rt_task_fits_capacity,non-entry BPF function-address target,True
+init_rootdomain,rto_push_irq_work_func,non-entry BPF function-address target,True
+find_lowest_rq,rt_task_fits_capacity,non-entry BPF function-address target,True

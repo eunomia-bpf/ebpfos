@@ -1,0 +1,8 @@
+control,callback_internal,entry_global,executable_IR_unchanged,repeated_linkage_stable
+address,True,True,True,True
+direct-and-address,True,True,True,True
+direct-only,False,True,True,True
+retention-only,False,True,True,True
+public-address-target,False,True,True,True
+native-target,False,True,True,True
+self-address,False,True,True,True

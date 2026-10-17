@@ -1,0 +1,17 @@
+metric,value
+scheduler_linked_in_place,240
+scheduler_total,827
+saved_callback_linkage_roots,9
+additional_after_CPU_rule_root,1
+complete_before_after_graphs,20
+actual_loader_attempts,20
+KVM_boots,2
+KVM_CPUs,4
+KVM_memory_MB,4096
+advanced_roots,10
+new_complete_admissions,0
+newly_linked_in_place,0
+log_retries,0
+linkage_controls,7
+legacy_alias_controls,7
+legacy_host_return_pairs,4
