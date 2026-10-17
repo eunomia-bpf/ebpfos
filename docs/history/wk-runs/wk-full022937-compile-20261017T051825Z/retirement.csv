@@ -1,0 +1,3 @@
+path,files,allocated_file_bytes,action,state
+.build/wk-whole-kernel/20261017T022937Z,81,232869888,delete stopped rebuildable scratch; all40 actual tools retained compressed,planned after analysis and CSV push
+results/wk-20261017T015712Z,108,12496896,compress complete failed raw directory to results/wk-history/wk-20261017T015712Z.tar.gz then delete flat raw,planned after analysis and CSV push
