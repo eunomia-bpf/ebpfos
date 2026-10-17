@@ -26,6 +26,7 @@ _dev_printk,12,P
 btf_type_id_size,12,P
 kstrtobool,12,P
 perf_event_ctx_lock_nested,12,P
+simple_read_from_buffer,12,P
 xa_load,12,P
 __bpf_dynptr_write,11,P
 __flush_work,11,P
@@ -34,7 +35,6 @@ bpf_map_init_from_attr,11,P
 nvidia_force_enable_hpet,11,P
 prb_next_reserve_seq,11,P
 ring_buffer_record_off,11,P
-simple_read_from_buffer,11,P
 __folio_batch_add_and_move,10,P
 atomic_notifier_call_chain,10,P
 bpf_dynptr_slice_rdwr,10,P
@@ -181,6 +181,7 @@ __bpf_prog_exit_sleepable_recur,4,P
 __bpf_strnstr,4,P
 __btf_verifier_log,4,P
 __check_ptr_off_reg,4,P
+__d_obtain_alias,4,P
 __e820__range_add,4,P
 __file_ref_put,4,P
 __htab_map_lookup_and_delete_elem,4,P
@@ -517,7 +518,6 @@ __cleanup_nmi,2,P
 __clockevents_unbind,2,P
 __clockevents_update_freq,2,P
 __copy_siginfo_from_user,2,P
-__d_obtain_alias,2,P
 __devm_add_action,2,P
 __dma_direct_alloc_pages,2,P
 __dma_map_sg_attrs,2,P
@@ -1041,6 +1041,7 @@ rt_mutex_schedule,2,P
 rt_mutex_slowlock_block,2,P
 rto_next_cpu,2,P
 save_aux_ptr_type,2,P
+scan_positives,2,P
 select_collect,2,P
 select_fallback_rq,2,P
 set_cpus_allowed_common,2,P
@@ -1052,6 +1053,7 @@ show_signal,2,P
 shrink_folio_list,2,P
 shrink_node,2,P
 shrink_vma,2,P
+simple_attr_write_xsigned,2,P
 simple_strtol,2,P
 simple_xattr_rcu_free,2,P
 simple_xattrs_lazy_alloc,2,P
@@ -1337,6 +1339,7 @@ __rt_mutex_start_proxy_lock,1,P
 __setparam_dl,1,P
 __setup_pebs_counter_group,1,P
 __sha256_final,1,P
+__simple_rmdir,1,P
 __start_renaming,1,P
 __sys_setfsgid,1,P
 __sys_setfsuid,1,P
@@ -1758,6 +1761,7 @@ ctx_event_to_rotate,1,P
 cyc2ns_init_boot_cpu,1,P
 cyc2ns_init_secondary_cpus,1,P
 cycles_to_nsec_safe,1,P
+d_alloc_cursor,1,P
 d_dispose_if_unused,1,P
 d_hash_and_lookup,1,P
 data_alloc,1,P
@@ -1963,6 +1967,7 @@ find_lock_lowest_rq,1,P
 find_lock_state,1,P
 find_mergeable_anon_vma,1,P
 find_microcode_in_initrd,1,P
+find_next_child,1,P
 find_oprom,1,P
 find_submount,1,P
 find_vmap_area_exceed_addr_lock,1,P
@@ -2269,6 +2274,7 @@ load_ucode_intel_bsp,1,P
 local_clock,1,P
 lock_mm_and_find_vma,1,P
 log_buf_len_update,1,P
+lookup_noperm_positive_unlocked,1,P
 lookup_noperm_unlocked,1,P
 lookup_one_unlocked,1,P
 lookup_or_create_module_kobject,1,P
@@ -2493,6 +2499,7 @@ process_srcu,1,P
 prog_array_map_clear_deferred,1,P
 prog_assoc_struct_ops,1,P
 prog_stream_read,1,P
+pseudo_fs_fill_super,1,P
 pt_buffer_fini_topa,1,P
 pt_cap_show,1,P
 pt_event_start,1,P
@@ -2678,6 +2685,7 @@ shrinker_free_rcu_cb,1,P
 sigaction_compat_abi,1,P
 sighand_ctor,1,P
 siginfo_layout,1,P
+simple_fsync_noflush,1,P
 simple_ioremap_prepare,1,P
 simple_lookup,1,P
 simple_xattr_alloc,1,P
@@ -2921,6 +2929,7 @@ wqattrs_equal,1,P
 write_cr0,1,P
 write_ok_or_segv,1,P
 write_raw_marker_to_buffer,1,P
+writeback_single_inode,1,P
 x64_sys_call,1,P
 x86_early_init_platform_quirks,1,P
 x86_fwspec_is_hpet,1,P
