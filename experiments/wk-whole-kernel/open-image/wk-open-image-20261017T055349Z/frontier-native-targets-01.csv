@@ -150,6 +150,8 @@ __futex_unqueue,5,P
 __trace_stack,5,P
 __update_prog_stats,5,P
 __xas_next,5,P
+acpi_dev_pm_explicit_set,5,P
+acpi_evaluate_integer,5,P
 add_ftrace_hash_entry_direct,5,P
 avg_vruntime,5,P
 bpf_async_refcount_put,5,P
@@ -305,6 +307,7 @@ smp_call_function_many_cond,4,P
 stack_trace_consume_entry,4,P
 subprog_name,4,P
 subprog_returns_void,4,P
+sysfs_emit_at,4,P
 task_seq_get_next,4,P
 timestamp_truncate,4,P
 trigger_data_free,4,P
@@ -359,6 +362,7 @@ __wrmsr_safe_on_cpu,3,P
 __x86_pmu_enable_event,3,P
 __zone_watermark_ok,3,P
 _e820__mapped_any,3,P
+acpi_dev_for_one_check,3,P
 acpi_table_parse_entries_array,3,P
 acpi_table_print_madt_entry,3,P
 alloc_buffer,3,P
@@ -411,6 +415,7 @@ ct_irq_enter,3,P
 ct_irq_exit,3,P
 ct_nmi_enter,3,P
 ct_nmi_exit,3,P
+device_for_each_child,3,P
 dname_to_vma_addr,3,P
 do_faccessat,3,P
 do_fchmodat,3,P
@@ -522,7 +527,6 @@ sugov_iowait_apply,3,P
 sugov_iowait_boost,3,P
 sugov_should_update_freq,3,P
 sysfs_add_file_to_group,3,P
-sysfs_emit_at,3,P
 task_clock_event_update,3,P
 task_storage_lookup,3,P
 test_single_super,3,P
@@ -676,9 +680,13 @@ __xstate_dump_leaves,2,P
 _kstrtoull,2,P
 _parse_integer_fixup_radix,2,P
 _set_pages_array,2,P
-acpi_evaluate_integer,2,P
+acpi_dev_match_cb,2,P
+acpi_device_get_power,2,P
+acpi_device_set_power,2,P
 acpi_irq,2,P
 acpi_locate_initial_tables,2,P
+acpi_object_path,2,P
+acpi_set_gpe_wake_mask,2,P
 acpi_table_initrd_scan,2,P
 add_tracer_options,2,P
 alarmtimer_enqueue,2,P
@@ -774,6 +782,7 @@ bts_buffer_reset,2,P
 bts_update,2,P
 bucket_table_alloc,2,P
 buffer_ref_release,2,P
+bus_find_device,2,P
 cache_mod,2,P
 cache_rendezvous_handler,2,P
 calc_global_load,2,P
@@ -913,6 +922,7 @@ find_prev_entry,2,P
 find_unlink_vmap_area,2,P
 find_user,2,P
 first_iovec_segment,2,P
+fix_up_power_if_applicable,2,P
 fixup_user_fault,2,P
 fold_diff,2,P
 folio_clear_dirty_for_io,2,P
@@ -1562,12 +1572,24 @@ _perf_event_refresh,1,P
 account_event,1,P
 account_guest_time,1,P
 account_system_time,1,P
+acpi_bus_init_power,1,P
 acpi_check_resource_conflict,1,P
-acpi_dev_match_cb,1,P
+acpi_dev_get_next_match_dev,1,P
 acpi_device_hotplug,1,P
+acpi_device_update_power,1,P
+acpi_disable_wakeup_device_power,1,P
+acpi_enable_gpe_cond,1,P
+acpi_enable_wakeup_device_power,1,P
+acpi_enter_sleep_state,1,P
+acpi_evaluate_dsm,1,P
 acpi_evaluate_reference,1,P
+acpi_expose_nondev_subnodes,1,P
+acpi_get_object_info,1,P
+acpi_get_sleep_type_data,1,P
 acpi_get_table_header,1,P
+acpi_get_type,1,P
 acpi_handle_printk,1,P
+acpi_hotplug_schedule,1,P
 acpi_hotplug_work_fn,1,P
 acpi_install_interface_handler,1,P
 acpi_nvs_register,1,P
@@ -1578,6 +1600,8 @@ acpi_osi_dmi_darwin,1,P
 acpi_osi_handler,1,P
 acpi_osi_setup_late,1,P
 acpi_parse_entries_array,1,P
+acpi_power_get_inferred_state,1,P
+acpi_power_up_if_adr_present,1,P
 acpi_processor_ffh_cstate_probe_cpu,1,P
 acpi_request_region,1,P
 acpi_reserve_initial_tables,1,P
@@ -1857,7 +1881,6 @@ btf_vmlinux_init,1,P
 bts_event_start,1,P
 bts_event_stop,1,P
 bts_init,1,P
-bus_find_device,1,P
 bvec_npages,1,P
 c_start,1,P
 cache_ap_offline,1,P
