@@ -1,0 +1,5 @@
+# Profile-size measurement preparation
+
+Raw:`/workspaces/repository/results/wk-task-agent-profile-size-20261017T152707Z/`. The real static controller and ordinary source composer build successfully; no guest has run at this preparation step. The controller accepts a native-profile length with the existing4096 default. A separate caller compares4096 versus64 allocations on the same65536+64 useful-unit jobs. Four aligned primary arms counterbalance profile size and copy order; a native N→L shift control preserves an actual opportunity the profile misses, and one short L-profile probe must still compose,verify and execute the two-export component. Neither profile establishes future workload behavior.
+
+Same existing4ef image read in place,4CPUs/2GiB,guest CLOCK_MONOTONIC,actual TSC before/after,normal verifier and unchanged limits. All actual profile/cold/episode/retirement costs remain charged; tools/startup/common setup stay excluded. No canonical IR/BTF/image copied; only derived objects/tables are extracted. Raw compressed build commands and prepared/source archives are retained. [Preparation key data](preparation.csv). No new coverage or component credit.
