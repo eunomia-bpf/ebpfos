@@ -4,12 +4,12 @@
 
 | Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,375/20,965** | ≥162 witnessed (any wave) | Unmeasured |
+| Whole image | **2,376/20,965** | ≥162 witnessed (any wave) | Unmeasured |
 | Target kernel/sched | **274/827** | ≥67 witnessed (any wave) | Unmeasured |
 | VFS core fs/*.c | **97/1,684** | ≥12 witnessed (any wave) | Unmeasured |
 | BusyBox paths | **145/1,012** | ≥125 witnessed (any wave) | Unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,337 +38 distinct scoped lane names;scheduler +6 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,337,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,338 +38 distinct scoped lane names;scheduler +6 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,338,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
 Per-process plus agent evolution: **2 bounded no-hook loops; memory component 2 exports**. [Profile-size measurement](../eval/agent-evolution/task-agent-profile-size/analysis.md):6 KVM/2,004 checks/12 releases;probe960 mmap+960 munmap compiled hits. Primary64-unit profiles9.9–11.0ms versus4096-unit216–345ms;all charged sums negative:short **−0.324/−0.237s**,full **−0.468/−0.302s**. Actual N→L shift control misses196,800 later retrying units. Profile/optional compose-transfer/admit/episode/retire charged;tools/startup/common setup excluded. [Prior preflight](../eval/agent-evolution/task-agent-preflight/analysis.md) avoids two compilations/24 loads;[cold-inclusive horizons](../eval/agent-evolution/task-agent-cold-horizon/analysis.md):short−2.228/−1.044s,long+7.804/+4.552s;one kept episode loses330ms. No future-profit or causal claim.

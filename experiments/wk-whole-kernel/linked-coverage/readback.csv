@@ -1,10 +1,10 @@
 source_id,metric,value
-RT-batch-21,functions,2337
-RT-batch-21,entry_byte_checks,168714
-RT-batch-21,decoded_nonzero_targets,164040
-RT-batch-21,controller_errors,0
-RT-batch-21,normal_restored,2337
-RT-batch-21,failure_restored,2337
+RT-batch-22,functions,2338
+RT-batch-22,entry_byte_checks,168730
+RT-batch-22,decoded_nonzero_targets,164054
+RT-batch-22,controller_errors,0
+RT-batch-22,normal_restored,2338
+RT-batch-22,failure_restored,2338
 U-field-storage-layout-20261017,functions,32
 U-field-storage-layout-20261017,entry_byte_checks,320
 U-field-storage-layout-20261017,decoded_nonzero_targets,256
