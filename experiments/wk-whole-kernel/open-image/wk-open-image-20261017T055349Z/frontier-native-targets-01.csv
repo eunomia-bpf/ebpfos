@@ -6,17 +6,22 @@ on_each_cpu_cond_mask,12,P
 nvidia_force_enable_hpet,11,P
 atomic_notifier_call_chain,10,P
 kstrtobool,9,P
+console_unlock,8,P
 do_error_trap,7,P
 old_ich_force_enable_hpet,7,P
+printk_get_console_flush_type,7,P
 __flush_work,6,P
 __queue_work,6,P
+__wake_up_klogd,6,P
 die,6,P
 double_rq_lock,6,P
 intel_get_event_constraints,6,P
 perf_aux_output_end,6,P
 update_curr_dl,6,P
 __flush_tlb_all,5,P
+__nbcon_atomic_flush_pending,5,P
 avg_vruntime,5,P
+console_trylock,5,P
 cpupri_set,5,P
 flush_tlb_one_user,5,P
 ftrace_call_replace,5,P
@@ -25,6 +30,8 @@ kill_pid_info_type,5,P
 lookup_address_in_pgd_attr,5,P
 memunmap,5,P
 pm_qos_update_target,5,P
+prb_next_reserve_seq,5,P
+register_syscore,5,P
 smp_call_function_single,5,P
 try_to_take_rt_mutex,5,P
 vruntime_eligible,5,P
@@ -38,7 +45,6 @@ cap_task_fix_setuid,4,P
 do_trap,4,P
 intel_pmu_disable_bts,4,P
 perf_aux_output_begin,4,P
-register_syscore,4,P
 umwait_update_control_msr,4,P
 unlock_device_hotplug,4,P
 walk_res_desc,4,P
@@ -56,7 +62,6 @@ apic_smt_update,3,P
 apic_soft_disable,3,P
 assign_vector_locked,3,P
 clear_irq_vector,3,P
-console_unlock,3,P
 copy_uabi_to_xstate,3,P
 cpu_latency_qos_apply,3,P
 cpudl_clear,3,P
@@ -75,6 +80,7 @@ init_dl_rq_bw_ratio,3,P
 intel_pmu_hw_config,3,P
 mark_wakeup_next_waiter,3,P
 microcode_loader_disabled,3,P
+nbcon_kthreads_wake,3,P
 pat_pagerange_is_ram,3,P
 pt_config_start,3,P
 pt_config_stop,3,P
@@ -155,6 +161,7 @@ cpuhp_smt_enable,2,P
 cr4_update_pce,2,P
 dequeue_pushable_task,2,P
 dequeue_rt_stack,2,P
+desc_update_last_finalized,2,P
 determine_cpu_tsc_frequencies,2,P
 devm_region_release,2,P
 devm_register_sys_off_handler,2,P
@@ -224,6 +231,8 @@ pidfd_get_pid,2,P
 place_entity,2,P
 populate_extra_pmd,2,P
 post_copy_siginfo_from_user,2,P
+prb_next_seq,2,P
+prb_reserve,2,P
 pt_buffer_reset_markers,2,P
 pt_buffer_reset_offsets,2,P
 pt_config_buffer,2,P
@@ -246,6 +255,7 @@ select_fallback_rq,2,P
 set_cpus_allowed_common,2,P
 show_signal,2,P
 simple_strtol,2,P
+simple_strtoull,2,P
 speculation_ctrl_update_tif,2,P
 sysfs_add_file_to_group,2,P
 task_blocks_on_rt_mutex,2,P
@@ -271,11 +281,13 @@ x86_read_arch_cap_msr,2,P
 xfeature_get_offset,2,P
 MP_lintsrc_info,1,P
 MP_processor_info,1,P
+__add_preferred_console,1,P
 __amd_pmu_enable_all,1,P
 __apic_intr_mode_select,1,P
 __bad_area,1,P
 __bpf_arch_ibpb,1,P
 __checkparam_dl,1,P
+__control_devkmsg,1,P
 __cpa_addr,1,P
 __cpa_flush_all,1,P
 __cpa_flush_tlb,1,P
@@ -322,7 +334,6 @@ __early_make_pgtable,1,P
 __emulate_vsyscall,1,P
 __getparam_dl,1,P
 __lapic_update_tsc_freq,1,P
-__nbcon_atomic_flush_pending,1,P
 __p4_pmu_enable_event,1,P
 __ptrace_detach,1,P
 __ptrace_link,1,P
@@ -420,7 +431,6 @@ cond_local_irq_enable,1,P
 cond_tick_broadcast_enter,1,P
 cond_tick_broadcast_exit,1,P
 console_call_setup,1,P
-console_trylock,1,P
 construct_ioapic_table,1,P
 copy_bootdata,1,P
 copy_siginfo_from_user,1,P
@@ -463,10 +473,10 @@ decode_branch_type,1,P
 delay_loop,1,P
 delayed_put_pid,1,P
 delayed_put_task_struct,1,P
-desc_update_last_finalized,1,P
 detect_art,1,P
 dev_set_name,1,P
 device_initialize,1,P
+devkmsg_emit,1,P
 devm_region_match,1,P
 devm_resource_match,1,P
 devm_resource_release,1,P
@@ -486,6 +496,7 @@ do_oops_enter_exit,1,P
 do_pidfd_send_signal,1,P
 do_sigbus,1,P
 do_sync_core,1,P
+do_syslog,1,P
 do_user_addr_fault,1,P
 down_trylock,1,P
 down_write_trylock,1,P
@@ -721,9 +732,6 @@ poison_endbr,1,P
 pool_mayday_timeout,1,P
 populate_rootfs,1,P
 prb_commit,1,P
-prb_next_reserve_seq,1,P
-prb_next_seq,1,P
-prb_reserve,1,P
 prb_reserve_in_last,1,P
 precompute_cache_shard_ids,1,P
 preempt_schedule_common,1,P
@@ -731,7 +739,9 @@ prepare_to_wait_exclusive,1,P
 print_ICs,1,P
 print_local_APIC,1,P
 print_s5_reset_status_mmio,1,P
-printk_get_console_flush_type,1,P
+printk_kthreads_check_locked,1,P
+printk_late_init,1,P
+printk_set_kthreads_ready,1,P
 printk_sprint,1,P
 proc_clear_tty,1,P
 pt_buffer_fini_topa,1,P
@@ -803,7 +813,6 @@ sigaction_compat_abi,1,P
 sighand_ctor,1,P
 siginfo_layout,1,P
 simple_read_from_buffer,1,P
-simple_strtoull,1,P
 smp_scan_config,1,P
 smp_text_poke_int3_handler,1,P
 spawn_ksoftirqd,1,P
