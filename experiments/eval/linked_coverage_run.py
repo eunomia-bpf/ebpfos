@@ -37,7 +37,10 @@ def main():
     rows = json.loads(gzip.decompress((a.handoff / 'current-functions.json.gz').read_bytes()))
     packed(out / 'host-manifest.json.gz', json.dumps(rows, indent=2).encode())
     functions = []
-    with zipfile.ZipFile(a.handoff / 'inputs.zip') as z:
+    archive = a.handoff / 'inputs.zip'
+    if not archive.is_file():
+        archive = a.handoff / 'runtime-inputs.zip'
+    with zipfile.ZipFile(archive) as z:
         for name in ['experiments/rt-live/ondemand_switch.cpp',
                      'experiments/rt-live/function_entries.h',
                      'experiments/rt-live/function_entries.bpf.c',

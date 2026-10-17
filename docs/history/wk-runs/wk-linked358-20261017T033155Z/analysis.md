@@ -1,0 +1,7 @@
+# Current 358-function entry coverage: setup
+
+Select the exact current **358-function cohort /255 scheduler /134 canonical BusyBox**, on its actual aa83/8518 image. One compiled-counted four-CPU/2GiB KVM arm will load two independent copies of the already linked bodies and observe real entry calls during the existing32 fixed jobs. All new load, entry-hit, byte-check and completion counts are **pending**. Native hit counts and per-call cost remain unmeasured; there is no native-counter arm or timing comparison. [Setup CSV](setup.csv).
+
+Raw `results/wk-linked358-20261017T033155Z/` retains launch, executed reader, host builds and eventual compressed KVM logs. The generic runner accepts the current runtime-inputs archive as well as the older inputs archive, preserving the actual manifest's object/field pairs. Original compiled objects are hardlinked into host preparation; canonical IR/BTF/images are borrowed and never copied. Source loader objects use the retained EV39 foundation, as in the prior352 replay; actual dependencies and body hashes will be retained before cleanup. This is observation of existing links, not new source admission or linking.
+
+Earlier image counters stay separate. The full-image, scheduler827 and BusyBox1012 compiler runs continue independently. The completed result will report every function's observed entry, observer loss, load and byte checks; zero hits will not establish unreachable code. No verifier/compiler budget or product call-path change.
