@@ -22,3 +22,5 @@ All2,976 checks pass over20,899,968 allocation units and35,732,864 actual mmap/m
 Raw:`results/wk-task-agent-regime-20261017T114723Z/`:one actual controller/source/object archive,both guest launch inputs,commands/serial,real verifier/JIT exports and full tables. No canonical IR/BTF/image copied. [Attempts](attempts.csv). Replay:`run.py --prepare`,then`--state STATE` and`--state STATE --reverse`;read with`report.py --raw RAW --out OUT`.
 
 Host reader controls falsify a final monitor keep or an actual call count;both refuse extraction. [Controls](reader-controls.csv) add no KVM result.
+
+After result commit`26e50c75b` was pushed,the completed owned build and older reuse-order full raw were retired after archive/readback checks. [Retirements](retirements.csv) retain allocated regular-file counts;latest identical-entry/regime full raws and the active census remain.
