@@ -1,0 +1,8 @@
+path,bytes,sha256,scope
+results/rt-entry-slots-20261017-01/inputs.zip,313090941,d84c9062f8d5baa37a95567a69c069c266df8050b5b6922994ae2e2e24e55e22,all353 offered executable/authority/IR triples;all48 prepared originals;source/controls/new planner;50 rebased provider triples
+results/rt-entry-slots-20261017-01/image-inputs.zip,6286964,3a70df0f68f0d450f5f59902914bdd9405b036b7349da8b8b70353d34b4c8dbb,actual native reservation source/tool;current L1 source over exact prior RT headers;38 original machine inputs;boot scaffolding
+results/rt-entry-slots-20261017-01/reader-build-inputs.zip,2347970,bce7b0ad1bcd19032922bcf6295381138ff923f6753244f979deb9be4084794a,actual C++ planner compilation dependencies and libbpf
+results/rt-native-direct-20261017-01/inputs.zip,86846549,2f5496fb8d0e2e906079259d6e6f955871fcaef58f32178420e93e12e2a97eb2,preceding343 canonical/compiled inputs and generic register selector
+results/rt-catalog8459-20261016-01/inputs.zip,239492061,c082b1059d17e897608cd9a2e9cc31bb574c310d7cded6a08066b4bc279dbb89,all48 unchanged compiler tools and original providers
+results/rt-log-retry8459-20261016-01/inputs.zip,99320232,bdd719289c81c85bde404189c94322c09f562b057d68c008c45c51982911475d,unchanged cold controller/manager source and binaries
+results/sch-callee-closure-20261016-08/image.zip,36263478,2c12b8df825c9fbb83bc362ddd26fa6b500dd6c28805a088c243b8b56b84d894,exact77147199 source-binding ELF retained by SCH

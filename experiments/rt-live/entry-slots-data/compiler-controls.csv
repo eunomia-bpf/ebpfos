@@ -1,0 +1,5 @@
+scope,passed,compiler,differences,Linux_function_execution
+host reader input controls,15,Clang18.1.3,,False
+same15 reader controls with UBSan,15,GCC13.3,,False
+actual legacy ftrace plan,1,Clang18.1.3,0,False
+actual ELF table in mutable data refused,1,Clang18.1.3,,False

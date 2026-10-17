@@ -1,0 +1,7 @@
+stage,outcome,evidence
+planner actual readonly ELF,output .rodata has SHF_WRITE;use actual Linux readonly boundaries;mutable table still refused,sites-readonly-flags-diagnostic.json.gz;mutable-table-control.json.gz
+source binding identity,archive2c41 source image mismatched WK221501;borrow exact77147199 image instead,initial host tool transcript;intake.json.gz;source-producer symlink
+native boot scaffold,borrowed WK source retired;resume from pinned kernel checkout without rebuilding native aggregate,entry-initcall-failure.json.gz;image-resume-commands.json.gz
+host sanitizer,Clang UBSan library absent;GCC13 UBSan passes same15 input controls,tool-commands-clang-controls-failed.json.gz;reader-controls-gcc-build.json.gz
+BTF comparison,two private VAR IDs renumber;exact nominal records/extents preserved and C++ bindings relocate,storage-missing-diagnostic.json.gz;types.json.gz
+code reader,leaf has no decoded direct transfer edges;emit empty calls schema;no guest repeated,code-empty-direct-edges-diagnostic.log.gz;code-focus/rt_task_fits_capacity/calls.csv

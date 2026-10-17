@@ -2,6 +2,7 @@
 // Discover existing native entry trace sites for the register-compatible set.
 #include "../btf_image.h"
 #include "native_entry_abi.h"
+#include "native_entry_slots.h"
 #include <llvm/Support/JSON.h>
 #include <llvm/Support/MemoryBuffer.h>
 #include <llvm/Support/raw_ostream.h>
@@ -45,7 +46,36 @@ int main(int argc,char**argv) {
   auto *data=elf_getdata(scn,nullptr);if(!data || limit-sh.sh_addr>data->d_size)return 5;
   for(uint64_t i=begin-sh.sh_addr;i<limit-sh.sh_addr;i+=8){uint64_t ip;memcpy(&ip,(char*)data->d_buf+i,8);sites.insert(ip);}
  }
- if(sites.empty()){errs()<<"no retained mcount section\n";return 5;}
+ std::map<std::string,std::vector<ebpfos::component_link::NativeEntryGlobal>> globals;
+ for(auto &[name,values]:symbols)
+  for(auto &value:values)globals[name].push_back({value.value.st_value,value.value.st_size});
+ std::set<uint64_t> reserved;
+ uint64_t rodataStart=0,rodataEnd=0;
+ auto roStart=symbols.find("__start_rodata"),roEnd=symbols.find("__end_rodata");
+ if(roStart!=symbols.end() && roEnd!=symbols.end() && roStart->second.size()==1 && roEnd->second.size()==1){
+  rodataStart=roStart->second[0].value.st_value;rodataEnd=roEnd->second[0].value.st_value;
+ }
+ try {
+  reserved=ebpfos::component_link::reservedNativeEntries(globals,
+   [&](uint64_t address,void *destination,uint64_t bytes,ebpfos::component_link::NativeEntryRegion region){
+    Elf_Scn *section=nullptr;
+    while((section=elf_nextscn(elf,section))){GElf_Shdr sh;gelf_getshdr(section,&sh);
+     // Kernel output .rodata can inherit SHF_WRITE from a merged input.
+     // Linux protects this symbol-delimited range in mark_rodata_ro().
+     bool protectedConstant=region==ebpfos::component_link::NativeEntryRegion::Constant &&
+       rodataStart<rodataEnd && address>=rodataStart && address<=rodataEnd && bytes<=rodataEnd-address;
+     if(sh.sh_type!=SHT_PROGBITS || !(sh.sh_flags&SHF_ALLOC) || ((sh.sh_flags&SHF_WRITE) && !protectedConstant) ||
+        (region==ebpfos::component_link::NativeEntryRegion::Text && !(sh.sh_flags&SHF_EXECINSTR)) ||
+        address<sh.sh_addr || address-sh.sh_addr>sh.sh_size || bytes>sh.sh_size-(address-sh.sh_addr))continue;
+     auto *data=elf_getdata(section,nullptr);uint64_t offset=address-sh.sh_addr;
+     if(!data || offset>data->d_size || bytes>data->d_size-offset)return false;
+     if(destination)memcpy(destination,(char*)data->d_buf+offset,bytes);
+     return true;
+    }
+    return false;
+   });
+ }catch(const std::exception &error){errs()<<error.what()<<'\n';return 5;}
+ if(sites.empty() && reserved.empty()){errs()<<"no retained native entry sites\n";return 5;}
  auto textBegin=symbols.find("_stext"),textEnd=symbols.find("_etext");
  if(textBegin==symbols.end() || textEnd==symbols.end() || textBegin->second.size()!=1 || textEnd->second.size()!=1)return 5;
  uint64_t textStart=textBegin->second[0].value.st_value,textLimit=textEnd->second[0].value.st_value;
@@ -67,8 +97,13 @@ int main(int argc,char**argv) {
   const auto &sym=symbol->second[0].value;
   row["entry_address"]=int64_t(sym.st_value);
   auto site=sites.lower_bound(sym.st_value);
+  // L1 resolves an existing ftrace site before consulting reservations.
+  bool hasTrace=site!=sites.end() && *site>=sym.st_value &&
+    *site-sym.st_value<sym.st_size && *site-sym.st_value<=16;
+  bool hasReservation=!hasTrace && reserved.count(sym.st_value+4);
   if(sym.st_value<textStart || sym.st_value>=textLimit)refuse("outside_live_core_text");
-  else if(site==sites.end() || *site>=sym.st_value+sym.st_size || *site-sym.st_value>16)refuse("no_entry_trace_site");
+  else if(hasReservation && sym.st_size>=9){row["trace_address"]=int64_t(sym.st_value+4);row["entry_site_kind"]="reserved_instruction";}
+  else if(!hasTrace)refuse("no_entry_trace_site");
   else row["trace_address"]=int64_t(*site);
   if(!obligations.empty()) {
    row["status"]=obligations.front().getAsString()->str();
@@ -82,7 +117,7 @@ int main(int argc,char**argv) {
   bool numericResult=result && (btf_is_int(result)||btf_is_enum(result)||btf_is_enum64(result));
   row["argument_bits"]=std::move(widths);row["result_bits"]=numericResult?int(result->size*8):0;
   row["scalar_differential"]=pure[name]&&scalar&&(!prototype->type||numericResult);
-  row["native_btf_id"]=int(f[0]);row["entry_address"]=int64_t(sym.st_value);row["trace_address"]=int64_t(*site);row["status"]="prepared";entries.push_back(std::move(row));
+  row["native_btf_id"]=int(f[0]);row["entry_address"]=int64_t(sym.st_value);row["trace_address"]=int64_t(hasReservation?sym.st_value+4:*site);row["status"]="prepared";entries.push_back(std::move(row));
  }
  outs()<<json::Value(json::Object{{"selected",int(selected.size())},{"entries",std::move(entries)},{"refused",std::move(refused)}})<<'\n';elf_end(elf);close(fd);return 0;
 }

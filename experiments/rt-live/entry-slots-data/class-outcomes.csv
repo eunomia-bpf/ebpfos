@@ -1,0 +1,49 @@
+function,trace_callback,emitted,entry_site,stage,reason,load_first,load_second,cold_link,linked,scope
+__bpf_trace_ipi_send_cpu,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_ipi_send_cpumask,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_pelt_cfs_tp,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_pelt_dl_tp,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_pelt_hw_tp,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_pelt_irq_tp,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_pelt_se_tp,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_pelt_rt_tp,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_cpu_capacity_tp,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_dl_replenish_tp,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_dl_server_start_tp,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_dl_server_stop_tp,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_dl_throttle_tp,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_dl_update_tp,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_entry_tp,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_exit_tp,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_kthread_stop_ret,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_kthread_stop,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_kthread_work_execute_end,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_kthread_work_execute_start,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_kthread_work_queue_work,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_migrate_task,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_overutilized_tp,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_pi_setprio,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_prepare_exec,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_process_exec,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_process_exit,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_process_fork,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_process_template,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_process_wait,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_set_need_resched_tp,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_stat_runtime,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_switch,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_update_nr_running_tp,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_util_est_cfs_tp,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_util_est_se_tp,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_wake_idle_without_ipi,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+__bpf_trace_sched_wakeup_template,True,False,,emit,native-entry: emitted_native_contract_argument_0,,,,False,host type/ABI refusal;no replacement load
+default_idle_call,False,True,reserved_instruction,,,0,0,0,True,actual full replacement-context loads
+rt_task_fits_capacity,False,True,reserved_instruction,,,0,0,0,True,actual full replacement-context loads
+sched_clock_cpu,False,True,reserved_instruction,,,0,0,0,True,actual full replacement-context loads
+sched_clock_idle_sleep_event,False,True,reserved_instruction,,,0,0,0,True,actual full replacement-context loads
+sched_clock_idle_wakeup_event,False,True,reserved_instruction,,,0,0,0,True,actual full replacement-context loads
+sched_clock_stable,False,True,reserved_instruction,,,0,0,0,True,actual full replacement-context loads
+sched_clock_tick,False,True,reserved_instruction,,,0,0,0,True,actual full replacement-context loads
+sched_clock_tick_stable,False,True,reserved_instruction,,,0,0,0,True,actual full replacement-context loads
+task_curr,False,True,reserved_instruction,,,0,0,0,True,actual full replacement-context loads
+update_cfs_rq_load_avg,False,True,reserved_instruction,,,-13,-13,-13,False,actual full replacement-context loads

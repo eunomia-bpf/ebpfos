@@ -1,0 +1,5 @@
+role,artifact,path,bytes,sha256
+slot-image,vmlinux,results/rt-entry-slots-20261017-01/execution-image/vmlinux,77402072,434ec05af332bdbbbc1404f5cb4e47b64a89b894794801a282eebb924dadbe00
+slot-image,bzImage,results/rt-entry-slots-20261017-01/execution-image/bzImage,3441664,8fea9a7618d1d4931b916468fb4d7ab09afbafcfa2c66c210f668c65067f60bd
+separate-native-oracle,vmlinux,results/rt-native-direct-20261017-01/execution-image/vmlinux,77396856,e118bae3452e167c46c32a09a3be511e83e83579b34a0cb5dcd0cdd54954b129
+separate-native-oracle,bzImage,results/rt-native-direct-20261017-01/execution-image/bzImage,3437568,f3f8d7f9ad7e8a5fb32f70cc5d7732bb2ce565f3acf798aec9acd516da9c5c3b

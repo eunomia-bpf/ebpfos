@@ -187,11 +187,16 @@ def main():
             (code / ('caller-execution-' + name + '.asm.gz')).write_bytes(gzip.compress(text.encode()))
     for name, data in [('code-counts', counts), ('instructions', rows),
                        ('calls', calls), ('native-callers', callers)]:
-        # Native callers may inline a source body or reach it indirectly.
-        # Zero decoded direct edges is a result, not a missing code dump.
-        assert data or name == 'native-callers', name
+        # A leaf graph can have no direct transfer edges. Native callers may
+        # also inline a source body or reach it indirectly. Preserve either
+        # empty table rather than inventing an edge or rejecting the dump.
+        empty_columns = {
+            'calls': ['root', 'caller', 'form', 'offset', 'target', 'compiled_internal'],
+            'native-callers': ['function', 'caller', 'address', 'bytes', 'instruction'],
+        }
+        assert data or name in empty_columns, name
         columns = (list(data[0]) if data else
-                   ['function', 'caller', 'address', 'bytes', 'instruction'])
+                   empty_columns[name])
         with (args.out / (name + '.csv')).open('w', newline='') as stream:
             writer = csv.DictWriter(stream, fieldnames=columns, lineterminator='\n')
             writer.writeheader()

@@ -1,0 +1,18 @@
+function,caller,address,bytes,instruction
+default_idle_call,do_idle,0xffffffff8127d824,e8c77b3a00,call   ffffffff816253f0 <default_idle_call>
+sched_clock_cpu,update_rq_clock,0xffffffff8120ecae,e82d770c00,call   ffffffff812d63e0 <sched_clock_cpu>
+sched_clock_cpu,ttwu_queue_wakelist,0xffffffff8120ee88,e853750c00,call   ffffffff812d63e0 <sched_clock_cpu>
+sched_clock_cpu,pick_next_task_fair,0xffffffff8120fd05,e8d6660c00,call   ffffffff812d63e0 <sched_clock_cpu>
+sched_clock_cpu,pick_next_task_fair,0xffffffff8120fea1,e83a650c00,call   ffffffff812d63e0 <sched_clock_cpu>
+sched_clock_cpu,proc_sched_show_task,0xffffffff812d6026,e8b5030000,call   ffffffff812d63e0 <sched_clock_cpu>
+sched_clock_cpu,proc_sched_show_task,0xffffffff812d6030,e8ab030000,call   ffffffff812d63e0 <sched_clock_cpu>
+sched_clock_cpu,sched_clock_idle_sleep_event,0xffffffff813fd83b,e9a08bedff,jmp    ffffffff812d63e0 <sched_clock_cpu>
+sched_clock_cpu,trace_clock_global,0xffffffff8141d0b8,e82393ebff,call   ffffffff812d63e0 <sched_clock_cpu>
+sched_clock_cpu,set_cyc2ns_scale,0xffffffff81617379,e862f0cbff,call   ffffffff812d63e0 <sched_clock_cpu>
+sched_clock_idle_wakeup_event,set_cyc2ns_scale,0xffffffff81617390,e89b69c6ff,call   ffffffff8127dd30 <sched_clock_idle_wakeup_event>
+sched_clock_idle_wakeup_event,cpuidle_enter_state,0xffffffff81623737,e8f4a5c5ff,call   ffffffff8127dd30 <sched_clock_idle_wakeup_event>
+sched_clock_tick,sched_clock_idle_wakeup_event,0xffffffff8127dd4a,e861010000,call   ffffffff8127deb0 <sched_clock_tick>
+sched_clock_tick,sched_tick,0xffffffff812b8056,e8555efcff,call   ffffffff8127deb0 <sched_clock_tick>
+sched_clock_tick,dl_task_timer,0xffffffff8131c5aa,e80119f6ff,call   ffffffff8127deb0 <sched_clock_tick>
+sched_clock_tick,dl_task_timer,0xffffffff8131c644,e86718f6ff,call   ffffffff8127deb0 <sched_clock_tick>
+sched_clock_tick,inactive_task_timer,0xffffffff8131c8df,e8cc15f6ff,call   ffffffff8127deb0 <sched_clock_tick>
