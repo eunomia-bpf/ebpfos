@@ -1,0 +1,9 @@
+arm,function,copy,load_rc,log,checked_function,instruction,operation,call_target,diagnostic,processed,instruction_limit
+compiled,should_flush_tlb,first,-22,results/rt-image-intake-20261017-01/batch-12/kvm/compiled/should_flush_tlb-first.verifier.gz,,5,call pc+2,pc+2,Caller passes invalid args into func#1 ('should_flush_tlb'),4,1000000
+compiled,should_flush_tlb,second,-22,results/rt-image-intake-20261017-01/batch-12/kvm/compiled/should_flush_tlb-second.verifier.gz,,5,call pc+2,pc+2,Caller passes invalid args into func#1 ('should_flush_tlb'),4,1000000
+compiled,try_release_thread_stack_to_cache,first,-2,results/rt-image-intake-20261017-01/batch-12/kvm/compiled/try_release_thread_stack_to_cache-first.verifier.gz,,,,,kfunc btf_id 41160 is not registered as a KOperation,0,1000000
+compiled,try_release_thread_stack_to_cache,second,-2,results/rt-image-intake-20261017-01/batch-12/kvm/compiled/try_release_thread_stack_to_cache-second.verifier.gz,,,,,kfunc btf_id 41160 is not registered as a KOperation,0,1000000
+failure,should_flush_tlb,first,-22,results/rt-image-intake-20261017-01/batch-12/kvm/failure/should_flush_tlb-first.verifier.gz,,5,call pc+2,pc+2,Caller passes invalid args into func#1 ('should_flush_tlb'),4,1000000
+failure,should_flush_tlb,second,-22,results/rt-image-intake-20261017-01/batch-12/kvm/failure/should_flush_tlb-second.verifier.gz,,5,call pc+2,pc+2,Caller passes invalid args into func#1 ('should_flush_tlb'),4,1000000
+failure,try_release_thread_stack_to_cache,first,-2,results/rt-image-intake-20261017-01/batch-12/kvm/failure/try_release_thread_stack_to_cache-first.verifier.gz,,,,,kfunc btf_id 41160 is not registered as a KOperation,0,1000000
+failure,try_release_thread_stack_to_cache,second,-2,results/rt-image-intake-20261017-01/batch-12/kvm/failure/try_release_thread_stack_to_cache-second.verifier.gz,,,,,kfunc btf_id 41160 is not registered as a KOperation,0,1000000

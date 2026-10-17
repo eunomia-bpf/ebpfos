@@ -181,3 +181,69 @@ and extracts are pushed. Canonical current2177 triples, exact replay archives
 and active per-process inputs remain.
 
 After `a013cad20` and the clock-interface correction were pushed, [retirement](image-intake-data/batch-11/retirement.csv) removed36589 completed files /252502016 allocated bytes across16 owned paths: arrival preparation/runtime/dump scratch, all three guest exports, paired collector copies, and the completed clock/transport diagnostics. Raw citations above are now historical. All6531 canonical2177 object/authority/final-IR references, current manifest and compact replay archives stayed present and hash-identical before/after. [Readback checks](image-intake-data/batch-11/retirement-checks.csv). No live process referenced a removed path. Two reusable RT build roots remain; no foreign path is removed.
+
+**Arrival batch12: whole image linked in place2,192 together (+15)** across74
+source modules; kernel/sched268 and canonical BusyBox142/1,012. A bounded
+32-row offer cut contains31 complete own-load receipts. The existing intake
+excludes `lapic_update_legacy_vectors` because its complete-load flag is0;
+it is not a new admission or missing-source result. The31 eligible originals
+prepare17 entry objects and actually load/link15. All preceding2,177 accepted
+bindings remain. Fourteen preparation refusals retain six non-live-text
+entries, four register/physical-argument barriers, three emitted native
+contracts and one `poison_control` refusal. [Excluded receipt](image-intake-data/batch-12/not-complete-offers.csv),
+[preparation](image-intake-data/batch-12/preparation.csv),
+[candidates](image-intake-data/batch-12/candidates.csv).
+
+`should_flush_tlb` retains the actual replacement load's invalid-arguments
+refusal at the call into its global body, after4 processed instructions.
+`try_release_thread_stack_to_cache` retains unregistered KOperation BTF41160,
+with0 processed. Both copies fail in both switched arms under the unchanged
+one-million limit. No new KOperation or relaxed argument/context check is
+introduced. [Actual load stops](image-intake-data/batch-12/load-refusals.csv).
+
+A fresh separate-native KVM control and concurrent normal/forced-failure KVM
+boots pass. Both switched arms activate and restore2,192 in19 journals, with
+152,486 matching entry-byte observations and zero errors. Native has two
+complete BusyBox blocks; normal231 and forced234 complete block bodies equal
+the native oracle. Normal has two final-cohort blocks. Forced has none and its
+220-byte partial tail is uncredited. [Arms](image-intake-data/batch-12/arms.csv),
+[journals](image-intake-data/batch-12/journals.csv),
+[workload](image-intake-data/batch-12/workload.csv),
+[current per-function rows](image-intake-data/batch-12/functions.csv).
+
+Automatic observation retains370,480 spans: native52,745, normal168,267,
+forced149,468, across15 timed functions. Normal median deltas are0..1,455ns;
+the upper `update_curr_fair` generation2 row has only two compiled/two native
+samples. These include probes and state-dependent callees, not isolated binding
+cost. There are467 common scalar observations for `fault_in_kernel_space`,
+zero mismatches; individual differentials for the other2,191 functions and
+arbitrary state/effect compatibility remain unmeasured. None of the15 new
+bindings is in the historical sampler's selected set, so their individual
+hits/costs remain unknown. [Costs and tails](image-intake-data/batch-12/sampled-costs.csv),
+[scalar observations](image-intake-data/batch-12/sampled-differentials.csv).
+Actual JIT/native/caller extracts contain3,811 instructions for15 new roots
+and eight aligned callers. [Instruction dump](image-intake-data/batch-12/instructions.csv).
+
+The first collection wrapper correctly targeted the new run but accidentally
+kept `--out` at historical batch09. Before publication, RT saved the misplaced
+outputs, restored all104 tracked historical files byte-for-byte from committed
+content and removed only that invocation's additional part files. Historical
+batch09 is clean. Collection and code extraction then reran with explicit
+batch12 paths. This is an extraction-path error, not a guest or compiler
+failure; no overwritten historical table is published.
+[Restoration inventory](image-intake-data/batch-12/historical-extract-restoration.csv),
+[diagnostic wrapper/receipts](image-intake-data/batch-12/collection-diagnostic-archive.csv).
+
+Current manifest:
+`results/rt-image-intake-20261017-01/batch-12/current-functions.json.gz`.
+Raw: `batch-12/{native,compiled,failure}/`, with its joined `kvm/` view.
+[Exact arrival inputs](image-intake-data/batch-12/input-archive.csv) retain the
+actual31-source preparation and32-row offer cut; the
+[executable replay](image-intake-data/batch-12/executables-archive.csv) retains
+actual transports, sample plans, workload and commands. The original execution
+image and its L1/verifier identity, inherited2,048-subprogram ceiling and
+processed-instruction budget are unchanged. All completed guests retain TSC.
+No whole-image compilation/admission batch or per-call instruction change is
+made. Guest launch staging auto-retires after checked export; completed raw and
+preparation duplicates retire after evidence push. Two RT build roots remain
+below3GiB, alongside the active per-process effect-recovery step.

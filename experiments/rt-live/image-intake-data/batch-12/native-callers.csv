@@ -1,0 +1,9 @@
+function,caller,address,bytes,instruction
+mmap_address_hint_valid,arch_get_unmapped_area_topdown,0xffffffff812bfa7a,e8311b0000,call   ffffffff812c15b0 <mmap_address_hint_valid>
+nr_processes,proc_root_getattr,0xffffffff812da13d,e80e000000,call   ffffffff812da150 <nr_processes>
+mmap_address_hint_valid,__ebpfos_native_packet_arch_get_unmapped_area_topdown,0xffffffff81345cd9,e8d2b8f7ff,call   ffffffff812c15b0 <mmap_address_hint_valid>
+arch_mmap_rnd,load_elf_binary,0xffffffff814d2712,e8394ef1ff,call   ffffffff813e7550 <arch_mmap_rnd>
+sched_set_itmt_support,amd_pstate_register_driver,0xffffffff8156230f,e82c40e8ff,call   ffffffff813e6340 <sched_set_itmt_support>
+sched_set_itmt_support,intel_pstste_sched_itmt_work_fn,0xffffffff81564029,e91223e8ff,jmp    ffffffff813e6340 <sched_set_itmt_support>
+sched_clear_itmt_support,intel_pstate_register_driver,0xffffffff8157a553,e838bee6ff,call   ffffffff813e6390 <sched_clear_itmt_support>
+sched_clear_itmt_support,amd_pstate_driver_cleanup,0xffffffff8157ba8e,e8fda8e6ff,call   ffffffff813e6390 <sched_clear_itmt_support>

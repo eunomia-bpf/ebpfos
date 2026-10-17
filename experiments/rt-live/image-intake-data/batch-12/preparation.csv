@@ -1,0 +1,32 @@
+function,module,status,stage,reason,diagnostic
+__bpf_trace_task_prctl_unknown,kernel,native,emit,emit: 1,"{""source"": ""closure-selection"", ""refused"": [{""function"": ""__bpf_trace_task_prctl_unknown"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""__bpf_trace_task_prctl_unknown"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}]}], ""register_refusals"": [{""function"": ""__bpf_trace_task_prctl_unknown"", ""native_arguments"": 6, ""status"": ""native_register_limit""}]}"
+__initstub__kmod_hw_nmi__368_60_register_nmi_cpu_backtrace_handlerearly,arch/x86/kernel/apic,native,emit,native-entry: outside_live_core_text,
+__native_set_fixmap,arch/x86/mm,native,emit,emit: 1,"{""source"": ""closure-selection"", ""refused"": [{""function"": ""__native_set_fixmap"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""__native_set_fixmap"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""nonregister_argument""}]}]}"
+arch_asym_cpu_priority,arch/x86/kernel,emitted,,,
+arch_early_ioapic_init,arch/x86/kernel/apic,native,emit,native-entry: outside_live_core_text,
+arch_mmap_rnd,arch/x86/mm,emitted,,,
+arch_probe_nr_irqs,arch/x86/kernel/apic,native,emit,native-entry: outside_live_core_text,
+cea_set_pte,arch/x86/mm,native,emit,emit: 1,"{""source"": ""closure-selection"", ""refused"": [{""function"": ""cea_set_pte"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""cea_set_pte"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}]}], ""register_refusals"": [{""function"": ""cea_set_pte"", ""native_arguments"": 3, ""status"": ""argument_register_type""}]}"
+default_abort_op,arch/x86/kernel,emitted,,,
+get_cpu_entry_area,arch/x86/mm,native,emit,native-entry: emitted_native_contract_result,
+get_mmap_base,arch/x86/mm,emitted,,,
+init_cea_offsets,arch/x86/mm,native,emit,native-entry: outside_live_core_text,
+io_apic_level_ack_pending,arch/x86/kernel/apic,native,emit,native-entry: emitted_native_contract_argument_0,
+ioapic_irq_get_chip_state,arch/x86/kernel/apic,emitted,,,
+ioapic_read_entry,arch/x86/kernel/apic,native,emit,native-entry: emitted_native_contract_result,
+leave_mm,arch/x86/mm,native,emit,emit: 1,"{""source"": ""closure-selection"", ""refused"": [{""function"": ""leave_mm"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""leave_mm"", ""function"": ""leave_mm"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""leave_mm"", ""function"": ""leave_mm"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}]}]}"
+memtype_reserve_io,arch/x86/mm/pat,emitted,,,
+mmap_address_hint_valid,arch/x86/mm,emitted,,,
+native_set_fixmap,arch/x86/mm,native,emit,emit: 1,"{""source"": ""closure-selection"", ""refused"": [{""function"": ""native_set_fixmap"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""native_set_fixmap"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""nonregister_argument""}]}]}"
+mmput,kernel,emitted,,,
+nmi_uaccess_okay,arch/x86/mm,emitted,,,
+nr_processes,kernel,emitted,,,
+print_PIC,arch/x86/kernel/apic,native,emit,native-entry: outside_live_core_text,
+restore_boot_irq_mode,arch/x86/kernel/apic,emitted,,,
+sched_set_itmt_core_prio,arch/x86/kernel,emitted,,,
+sched_clear_itmt_support,arch/x86/kernel,emitted,,,
+setup_init_pkru,arch/x86/mm,native,emit,native-entry: outside_live_core_text,
+sched_set_itmt_support,arch/x86/kernel,emitted,,,
+should_flush_tlb,arch/x86/mm,emitted,,,
+task_size_32bit,arch/x86/mm,emitted,,,
+try_release_thread_stack_to_cache,kernel,emitted,,,
