@@ -4,7 +4,7 @@
 
 | Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,366/20,965** | ≥160 witnessed (any wave) | Unmeasured |
+| Whole image | **2,366/20,965** | ≥161 witnessed (any wave) | Unmeasured |
 | Target kernel/sched | **271/827** | ≥66 witnessed (any wave) | Unmeasured |
 | VFS core fs/*.c | **97/1,684** | ≥12 witnessed (any wave) | Unmeasured |
 | BusyBox paths | **144/1,012** | ≥124 witnessed (any wave) | Unmeasured |

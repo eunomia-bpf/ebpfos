@@ -4,3 +4,4 @@ U-field-storage-layout-20261017,U,results/u-field-layout-20261017,experiments/u-
 P-boundary-composition,P,results/p-boundary-contract-composition-20261017,experiments/p-asm-files/boundary-contract-composition-20261017/scheduler-links.csv,experiments/p-asm-files/boundary-contract-composition-20261017/analysis.md,9,6,3,9,0,0,0
 SCH-cpu-offset-joins,SCH,results/sch-cpu-offset-joins-20261017-14,experiments/sch-file-link/cpu-offset-joins-20261017/entry-data/functions.csv,experiments/sch-file-link/cpu-offset-joins-20261017/analysis.md,343,343,0,240,13,134,0
 WK-EV364,WK/EV,results/wk-linked364-20261017T050549Z,experiments/eval/linked364/coverage/linked-coverage-functions.csv,experiments/eval/linked364/analysis.md,364,364,0,261,13,134,0
+WK-task-agent-component,WK/EV,results/wk-task-agent-component-20261017T130126Z,experiments/eval/agent-evolution/task-agent-component/observed-entry.csv,experiments/eval/agent-evolution/task-agent-component/analysis.md,2,2,0,0,0,1,0
