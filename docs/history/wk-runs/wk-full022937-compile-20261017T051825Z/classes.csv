@@ -1,0 +1,23 @@
+normalized_cause,functions,owner,scope
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,614,U,completed original compiler first stops
+native-boundary: source ABI differs from matching-image FUNC_PROTO,42,P,completed original compiler first stops
+assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P,completed original compiler first stops
+codegen: unsupported argument ABI,8,V,completed original compiler first stops
+codegen: BPF stack limit exceeded,7,U,completed original compiler first stops
+assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P,completed original compiler first stops
+assembly: typed CPU/context storage binding required,3,U,completed original compiler first stops
+assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,2,P,completed original compiler first stops
+assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,1,P,completed original compiler first stops
+assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,1,P,completed original compiler first stops
+assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,1,P,completed original compiler first stops
+assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,P,completed original compiler first stops
+assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,V,completed original compiler first stops
+"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,P,completed original compiler first stops
+assembly: pointer exchange requires source alignment and typed pointer storage,1,V,completed original compiler first stops
+codegen: aggregate returns are not supported,1,V,completed original compiler first stops
+codegen: only small returns supported,1,V,completed original compiler first stops
+native-reconcile: LLVM ERROR: native-set __ebpfos_bound_tp_func_cpuhp_multi_enter: unresolved compiler packe,1,V,completed original compiler first stops
+native-reconcile: LLVM ERROR: native-set __ebpfos_bound_tp_func_signal_generate: unresolved compiler packet ,1,V,completed original compiler first stops
+inline assembly,0,P,exact normalized row; specific assembly/opcode causes remain above
+unimplemented opcode,0,U,exact normalized row; specific assembly/opcode causes remain above
+dependency not compiled,pending,P / U / V / SC,load/closure measurement not completed
