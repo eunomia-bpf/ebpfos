@@ -452,3 +452,17 @@ Coordinator: WK classifies every compiled function that does not verify (about 4
 - Failures a hint cannot remove: ABI, indirect calls, code shape, loops, verifier limits, missing bindings.
 - Unknown.
 For each group WK reports the size, the top causes and the owner, plus an estimate of the ceiling: how many functions would verify if every hint-able fact held. The result goes into one short analysis with a CSV.
+
+> 我们怎么体现有效果? 改进应用性能的实验?
+
+Coordinator plan for the usefulness experiments:
+- Existing evidence:
+  - A live kernel accounting change gave 26.1%, 31.6% and 20.2% on three workloads (experiments/eval/usefulness/accounting-analysis.md).
+  - A memory-locking change cut a batch cost by about 60%, under narrow conditions.
+  - No scheduler-policy benefit is established yet.
+- Needed experiments:
+  1. Agent evolution on 3-4 targets with no existing hook: memory allocation paths, file and pipe paths, and process creation/exec. Each runs real local applications (BusyBox scripts, tar, find, sort, a database on tmpfs) and measures the application speedup over native defaults, the time an evolution round takes, and how many bad proposals are rejected.
+  2. Per-process versions: two co-running applications whose best policies conflict. Per-process versions beat any single global choice.
+  3. Per-process specialization of a hot path: fold the configuration and drop unused generality, then measure syscall and application latency.
+  4. Costs alongside: unchanged-code overhead (about 7% on the first matched function), switch pause and rollback.
+- Baselines: native Linux, and sched_ext/struct_ops where a hook exists, to show we match there and also reach code with no hook.
