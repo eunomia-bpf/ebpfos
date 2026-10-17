@@ -1,0 +1,7 @@
+# Shared-mm agent measurement preparation
+
+The diagnostic controller built successfully in `results/wk-task-agent-shared-mm-20261017T125109Z/`; [build receipt](preparation.csv). This commit claims no guest result. Two planned KVM boots retain the existing real mmap original/proposal objects, task-entry manager, 4ef image, 4 CPUs/2 GiB and unchanged verifier limits. No canonical IR, BTF or image is copied.
+
+The chosen process executes the same matched L/N/N/L guest episodes as [the separate-mm experiment](../task-agent-episode/analysis.md). The native control uses CLONE_VM with a distinct stack, descriptor table, PID and process group. A child write to the parent's private stack marker checks actual address-space sharing. The raw-syscall-only control closes all inherited descriptors except its backing/command/report transports, never selects a view, and checks 64 complete native allocations per window. The two tasks perform their mmap work sequentially; this does not test concurrent VMA races or arbitrary shared-state compatibility.
+
+Same CLOCK_MONOTONIC timing, qualification rule, cold/retirement allocation and signed matched native comparisons are retained. Ordinary-call cost and pause bounds remain separate. Exact controller/header/source and prepared inputs are compressed in the raw directory. Completed owned builds and older pushed raw will be retired after the new result is published; the census and its 12-hour coverage cadence continue independently.
