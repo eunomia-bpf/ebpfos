@@ -62,6 +62,10 @@ def main():
         command[-1] = str(args.source.resolve())
     command += ["-fno-lto", "-emit-llvm", "-fno-eliminate-unused-debug-types",
                 "-fpass-plugin=" + str(args.source_plugin.resolve())]
+    if scopes.is_file():
+        context_plugin = args.source_plugin.resolve().with_name("source-context.so")
+        command += ["-Xclang", "-load", "-Xclang", str(context_plugin), "-Xclang", "-add-plugin",
+                    "-Xclang", "ebpfos-source-context-effects"]
     run("preserve-source-calls", command)
     run("import-source-calls", [
         "opt-18", "-load-pass-plugin=" + str(args.native_plugin.resolve()),

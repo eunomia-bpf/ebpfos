@@ -11,9 +11,15 @@ def run(label,args,env=None,ok=(0,)):
 
 def check(name,value):
  assert value,name;checks.append(dict(control=name,passed=True))
-header=w/'scopes.h';header.write_text('''extern void opaque_begin(void);extern void opaque_end(void);
-static __attribute__((always_inline)) inline void source_begin(void){opaque_begin();}
+header=w/'scopes.h';header.write_text('''extern void opaque_begin(void);extern void opaque_end(void);extern void opaque_other(void);extern void observe_state(int *);extern void observe_function(void(*)(void));
+#ifndef SOURCE_BEGIN
+#define SOURCE_BEGIN opaque_begin
+#endif
+static __attribute__((always_inline)) inline void source_dependency(void){SOURCE_BEGIN();}
+static __attribute__((always_inline)) inline void source_begin(void){source_dependency();}
 static __attribute__((always_inline)) inline void source_end(void){opaque_end();}
+static inline void source_state(void){static int state;observe_state(&state);}
+static inline void source_address(void){observe_function(source_dependency);}
 ''')
 source=w/'stock.c';source.write_text('''#include "scopes.h"
 void stock_begin(void){source_begin();}
@@ -21,6 +27,8 @@ void stock_end(void){source_end();}
 void stock_alternate(void){source_begin();}
 void stock_extra(void){opaque_begin();source_end();}
 void stock_argument(int x){source_begin();}
+void stock_state(void){source_state();}
+void stock_address(void){source_address();}
 ''')
 run('native',['clang-18','-O1','-g','-fvisibility=hidden','-emit-llvm','-c',source,'-o',w/'native.bc'])
 run('object',['llc-18','-filetype=obj',w/'native.bc','-o',w/'native.o'])
@@ -38,12 +46,15 @@ def image(label,selected):
  pairs=','.join('{'+str(ids[n])+',0}'for n in selected)
  (w/(label+'.c')).write_text('struct p{unsigned id,flags;};struct s{unsigned count,flags;struct p p['+str(len(selected))+'];};const struct s data __asm__("__BTF_ID__set8__scopes") __attribute__((section(".BTF_ids"),used))={'+str(len(selected))+',1,{'+pairs+'}};')
  run(label+'-metadata',['clang-18','-c',w/(label+'.c'),'-o',w/(label+'-metadata.o')]);run(label+'-types',['llvm-objcopy-18','--add-section','.BTF='+str(w/'native.btf'),w/'native.o',w/(label+'-types.o')]);run(label+'-link',['ld.lld-18','-r',w/(label+'-types.o'),w/(label+'-metadata.o'),'-o',w/(label+'.o')]);return w/(label+'.o')
-base=image('base',['stock_begin','stock_end','stock_extra','stock_argument']);ambiguous=image('ambiguous',['stock_begin','stock_end','stock_alternate'])
+base=image('base',['stock_begin','stock_end','stock_extra','stock_argument','stock_state','stock_address']);ambiguous=image('ambiguous',['stock_begin','stock_end','stock_alternate'])
 (w/'empty.def').write_text('')
 def infer(label,img=base,registry=w/'empty.def',input=w/'source.json'):
  run(label,[a.tools/'stock-scope-aliases',w/'native.bc',img,registry,w/(label+'.json'),w/(label+'-report.json'),input]);return json.loads((w/(label+'.json')).read_text())['aliases']
 aliases=infer('aliases');check('two generic stock aliases without opcode/name cases',{(x['source_function'],x['stock_function'])for x in aliases}=={('source_begin','stock_begin'),('source_end','stock_end')})
 check('unregistered alternative is not a target',all(x['stock_function']!='stock_alternate'for x in aliases))
+check('translation-unit local state and function addresses retain their source identity',not any(x['stock_function']in ['stock_state','stock_address']for x in aliases))
+conflicting=json.loads((w/'source.json').read_text());duplicate=next(dict(x)for x in conflicting if x['function']=='stock_begin');duplicate['forwarding_scope']=dict(duplicate['forwarding_scope']);duplicate['forwarding_scope']['configured_body_sha256']='0'*64;conflicting.append(duplicate);(w/'conflicting.json').write_text(json.dumps(conflicting))
+check('conflicting configured inventories defer instead of first-writer choice',[x['source_function']for x in infer('conflicting-configs',input=w/'conflicting.json')]==['source_end'])
 (w/'bound.def').write_text('NATIVE_FUNCTION(source_begin, stock_begin, 0)\n');check('existing native choice remains authoritative',len(infer('bound',registry=w/'bound.def'))==1)
 check('ambiguous stock wrappers defer',[x['source_function']for x in infer('ambiguous-aliases',img=ambiguous)]==['source_end'])
 wrong=json.loads((w/'source.json').read_text())
@@ -55,8 +66,19 @@ int root(int x){source_begin();source_begin();if(x)middle();source_end();source_
 int untouched(int x){return x*13;}
 ''')
 clean={k:v for k,v in os.environ.items()if not k.startswith('EBPFOS_')};selected={**clean,'EBPFOS_NATIVE_SET':str(w/'empty.def'),'EBPFOS_STOCK_SOURCE_SCOPES':str(w/'aliases.json')}
-def compile(label,env=selected,src=consumer):
- out=w/(label+'.bc');run(label,['clang-18','-O2','-g','-emit-llvm','-c',src,'-fpass-plugin='+str(a.tools/'source-boundaries.so'),'-o',out],env);text=run(label+'-ir',['llvm-dis-18',out,'-o','-']).decode();return out,text
+def compile(label,env=selected,src=consumer,extra=(),identities=True):
+ out=w/(label+'.bc');run(label,['clang-18','-O2','-g','-emit-llvm','-c',src,'-fpass-plugin='+str(a.tools/'source-boundaries.so'),*(['-Xclang','-load','-Xclang',a.tools/'source-context.so','-Xclang','-add-plugin','-Xclang','ebpfos-source-context-effects']if identities else []),*extra,'-o',out],env);text=run(label+'-ir',['llvm-dis-18',out,'-o','-']).decode();return out,text
+_,wrong_config=compile('different-config',extra=['-DSOURCE_BEGIN=opaque_other'])
+check('unchanged header with different expanded inline dependency stays original','@stock_begin'not in wrong_config and 'call void @opaque_other('in wrong_config)
+_,kernel_config=compile('different-kernel-config',extra=['-DCONFIG_OTHER_SCOPE_MODEL=1'])
+check('different kernel configuration defers even if direct body tokens match','@stock_begin'not in kernel_config and '@stock_end'not in kernel_config)
+_,missing_identity=compile('missing-configured-identity',identities=False)
+check('LLVM checksum alone cannot authorize a configured source binding','@stock_begin'not in missing_identity and '@opaque_begin'in missing_identity)
+legacy=json.loads((w/'aliases.json').read_text())
+for row in legacy['aliases']:row.pop('source_body_sha256')
+(w/'legacy-aliases.json').write_text(json.dumps(legacy))
+_,legacy_ir=compile('legacy-inventory',{**selected,'EBPFOS_STOCK_SOURCE_SCOPES':str(w/'legacy-aliases.json')})
+check('legacy inventory remains nonauthorizing until regenerated','@stock_begin'not in legacy_ir)
 out,text=compile('lowered');check('nested source scopes remain explicit stock calls',text.count('call void @stock_begin(')==2 and text.count('call void @stock_end(')==2 and 'call void @opaque_begin('not in text)
 check('ordinary stock kfunc declarations carry their source prototype','section ".ksyms"'in text and '!DISubprogram(name: "stock_begin"'in text)
 _,absent=compile('absent',clean);check('no native preparation selection changes no calls','@stock_begin'not in absent and '@opaque_begin'in absent)

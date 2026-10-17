@@ -20,17 +20,21 @@ inline unsigned lowerStockSourceScopes(llvm::Module &module) {
  auto input=json::parse((*bytes)->getBuffer());auto *object=input?input->getAsObject():nullptr;
  auto *aliases=object?object->getArray("aliases"):nullptr;
  if(!aliases)report_fatal_error("invalid stock source scopes");
- struct Alias {std::string source,target,digest;unsigned line;};SmallVector<Alias,4> rules;
+ struct Alias {std::string source,target,digest,body;unsigned line;};SmallVector<Alias,4> rules;
  for(auto &value:*aliases) {
   auto *a=value.getAsObject();auto source=a?a->getString("source_function"):std::nullopt;
   auto target=a?a->getString("stock_function"):std::nullopt;
   auto digest=a?a->getString("source_md5"):std::nullopt;
+  auto body=a?a->getString("source_body_sha256"):std::nullopt;
   auto line=a?a->getInteger("source_line"):std::nullopt;
   if(!source || !target || !digest || !line || source->empty() || target->empty() ||
      *source==*target || digest->size()!=32 || *line<=0 || *line>UINT32_MAX ||
      digest->find_first_not_of("0123456789abcdef")!=StringRef::npos)
    report_fatal_error("invalid stock source scope identity");
-  rules.push_back({source->str(),target->str(),digest->str(),unsigned(*line)});
+  // Old inventories remain usable for other work but cannot authorize a
+  // configured scope substitution. Regenerate them with the source producer.
+  if(!body || body->size()!=64 || body->find_first_not_of("0123456789abcdef")!=StringRef::npos)continue;
+  rules.push_back({source->str(),target->str(),digest->str(),body->str(),unsigned(*line)});
  }
  unsigned lowered=0;SmallPtrSet<Function *,16> affected;
  for(auto &rule:rules) {
@@ -41,6 +45,13 @@ inline unsigned lowerStockSourceScopes(llvm::Module &module) {
   auto *scope=source->getSubprogram();auto checksum=scope && scope->getFile()?scope->getFile()->getChecksum():std::nullopt;
   if(!scope || scope->getName()!=rule.source || scope->getLine()!=rule.line ||
      !checksum || checksum->Kind!=DIFile::CSK_MD5 || checksum->Value!=rule.digest)continue;
+  bool configured=false;
+  if(auto *annotations=scope->getAnnotations().get())for(auto &annotation:annotations->operands())if(auto *tuple=dyn_cast_or_null<MDTuple>(annotation.get());tuple && tuple->getNumOperands()==2) {
+   auto *kind=dyn_cast<MDString>(tuple->getOperand(0)),*value=dyn_cast<MDString>(tuple->getOperand(1));
+   configured |= kind && value && kind->getString()=="btf_decl_tag" &&
+       value->getString()=="ebpfos.source.body.sha256:"+rule.body;
+  }
+  if(!configured)continue;
   SmallVector<CallInst *,8> calls;bool direct=true;
   for(User *user:source->users()) {
    auto *call=dyn_cast<CallInst>(user);

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Harvest positive source effects even when configured diagnostic macros are
 // compiled out. This plugin changes no Linux declaration or executable body.
+#include "configured_source.h"
 #include "clang/AST/Attr.h"
 #include "clang/AST/RecursiveASTVisitor.h"
 #include "clang/Frontend/CompilerInstance.h"
@@ -11,6 +12,8 @@
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/MD5.h"
+#include "llvm/Support/MemoryBuffer.h"
+#include <cstdlib>
 #include <map>
 #include <set>
 using namespace clang;
@@ -68,6 +71,8 @@ class Consumer:public ASTConsumer,public RecursiveASTVisitor<Consumer> {
   std::set<std::string> calls;
   std::vector<Event> markers;
   std::map<unsigned,std::string> fileHashes;
+  ebpfos::native_set::ConfiguredSource configured;
+  std::set<std::string> configuredNames;
   static std::string symbol(FunctionDecl *f) {
     if(auto *label=f->getAttr<AsmLabelAttr>())return label->getLabel().str();
     return f->getNameAsString();
@@ -97,10 +102,32 @@ class Consumer:public ASTConsumer,public RecursiveASTVisitor<Consumer> {
         !compiler.getASTContext().hasSameType(wrapper->getType(),callee->getType()))return nullptr;
     auto &sm=compiler.getSourceManager();auto where=sm.getExpansionLoc(callee->getLocation());
     return llvm::json::Object{{"function",symbol(callee)},{"file",sm.getFilename(where).str()},
-      {"line",sm.getSpellingLineNumber(where)},{"source_md5",digest(where)}};
+      {"line",sm.getSpellingLineNumber(where)},{"source_md5",digest(where)},
+      {"configured_body_sha256",configured.body(callee)}};
   }
 public:
-  Consumer(std::shared_ptr<State> s,CompilerInstance &c):state(std::move(s)),compiler(c){}
+  Consumer(std::shared_ptr<State> s,CompilerInstance &c):state(std::move(s)),compiler(c),configured(c) {
+    if(const char *path=std::getenv("EBPFOS_STOCK_SOURCE_SCOPES")) {
+      auto bytes=llvm::MemoryBuffer::getFile(path);if(!bytes)llvm::report_fatal_error("missing stock source scopes");
+      auto parsed=llvm::json::parse((*bytes)->getBuffer());auto *object=parsed?parsed->getAsObject():nullptr;
+      auto *aliases=object?object->getArray("aliases"):nullptr;if(!aliases)llvm::report_fatal_error("invalid stock source scopes");
+      for(auto &value:*aliases)if(auto *row=value.getAsObject())if(auto name=row->getString("source_function"))configuredNames.insert(name->str());
+    }
+  }
+  bool HandleTopLevelDecl(DeclGroupRef declarations)override {
+    configured.remember(declarations);
+    struct Identities:RecursiveASTVisitor<Identities> {
+      Consumer &owner;Identities(Consumer &o):owner(o){}
+      bool VisitFunctionDecl(FunctionDecl *function) {
+        if(!function->doesThisDeclarationHaveABody() || !owner.configuredNames.count(function->getNameAsString()))return true;
+        auto digest=owner.configured.body(function);if(!digest.empty())function->addAttr(BTFDeclTagAttr::CreateImplicit(
+            function->getASTContext(),"ebpfos.source.body.sha256:"+digest));
+        return true;
+      }
+    } identities(*this);
+    for(auto *declaration:declarations)identities.TraverseDecl(declaration);
+    return true;
+  }
   bool VisitCallExpr(CallExpr *call) {
     if(auto *callee=call->getDirectCallee()) {
       calls.insert(symbol(callee));
@@ -141,6 +168,7 @@ public:
     return true;
   }
   void HandleTranslationUnit(ASTContext &context)override {
+    if(state->output.empty())return;
     TraverseDecl(context.getTranslationUnitDecl());std::error_code error;
     llvm::raw_fd_ostream out(state->output,error);if(error)llvm::report_fatal_error("cannot write source context effects");
     out<<llvm::json::Value(std::move(functions))<<'\n';
@@ -149,13 +177,13 @@ public:
 class Action:public PluginASTAction {
   std::shared_ptr<State> state=std::make_shared<State>();
   bool ParseArgs(const CompilerInstance &,const std::vector<std::string>&args)override {
-    if(args.size()!=1)return false;state->output=args[0];return true;
+    if(args.size()>1)return false;if(!args.empty())state->output=args[0];return true;
   }
   std::unique_ptr<ASTConsumer>CreateASTConsumer(CompilerInstance &compiler,llvm::StringRef)override {
     compiler.getPreprocessor().addPPCallbacks(std::make_unique<Macros>(state,compiler));
     return std::make_unique<Consumer>(state,compiler);
   }
-  ActionType getActionType()override{return AddBeforeMainAction;}
+  ActionType getActionType()override{return CmdlineBeforeMainAction;}
 };
 }
 static FrontendPluginRegistry::Add<Action> registration("ebpfos-source-context-effects","retain Linux source context obligations");

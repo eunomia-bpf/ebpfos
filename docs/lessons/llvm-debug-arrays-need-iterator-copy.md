@@ -79,3 +79,6 @@ DINode element cast. Both exporters then pass62 host checks and the full13-entry
 class replay. Initial assertion and corrected sources remain compressed under
 results/p-native-live-formal-map-20261015/. This repairs metadata handling,
 not verifier semantics.
+
+
+The [October17 configured source-scope repair/CSVs](../../experiments/p-asm-files/configured-source-scopes-20261017/analysis.md) repeats the DISubprogram annotation trap above:range iteration through DINodeArray asserts when Clang emits BTF declaration tags as MDTuple string pairs. Inspect the underlying tuple operands and validate the key/value strings instead. Raw host-explicit/different-config and build-annotation-consumer records retain the assertion and correction;final source controls and KVM receipts use the repaired consumer.

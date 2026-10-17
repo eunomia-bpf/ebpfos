@@ -1,0 +1,55 @@
+suite,control,passed,controls
+host-single-action,only exact scope source shapes qualify,1,1
+host-single-action,two generic stock aliases without opcode/name cases,1,1
+host-single-action,unregistered alternative is not a target,1,1
+host-single-action,translation-unit local state and function addresses retain their source identity,1,1
+host-single-action,conflicting configured inventories defer instead of first-writer choice,1,1
+host-single-action,existing native choice remains authoritative,1,1
+host-single-action,ambiguous stock wrappers defer,1,1
+host-single-action,native wrapper source mismatch defers,1,1
+host-single-action,unchanged header with different expanded inline dependency stays original,1,1
+host-single-action,different kernel configuration defers even if direct body tokens match,1,1
+host-single-action,LLVM checksum alone cannot authorize a configured source binding,1,1
+host-single-action,legacy inventory remains nonauthorizing until regenerated,1,1
+host-single-action,nested source scopes remain explicit stock calls,1,1
+host-single-action,ordinary stock kfunc declarations carry their source prototype,1,1
+host-single-action,no native preparation selection changes no calls,1,1
+host-single-action,same prototype with a different source definition is not rebound,1,1
+host-single-action,address-taken primitive retains its source identity,1,1
+host-single-action,defined stock symbol cannot turn a wrapper into recursion,1,1
+host-single-action,lowering repeats exactly,1,1
+context-host-final,compiled-out inline fault marker survives,1,1
+context-host-final,compiled-out sleep marker survives,1,1
+context-host-final,conditional diagnostic is not unconditional sleepability,1,1
+context-host-final,exact RCU warning predicate survives configuration,1,1
+context-host-final,conditional RCU predicate stays unresolved,1,1
+context-host-final,inferred,1,1
+context-host-final,source call chain propagates duty,1,1
+context-host-final,source RCU duty propagates without granting pointer kinds,1,1
+context-host-final,locally satisfied RCU obligations do not become entry duties,1,1
+context-host-final,effect selection retains other classes without applying candidates,1,1
+context-host-final,unknown effect selection emits no partial registry,1,1
+context-host-final,pointee tags remain C string literals,1,1
+context-host-final,locking assertion remains an unmodeled obligation,1,1
+context-host-final,repeat,1,1
+context-host-final,registry repeat is exact,1,1
+context-host-final,wrong source,1,1
+context-host-final,only stock sleepability and RCU-protection bits change,1,1
+context-host-final,RCU pointer-kind acceptance is never added,1,1
+context-host-final,relinked old metadata retains every previously required context,1,1
+context-host-final,flag repeat changes nothing,1,1
+context-host-final,unresolved contract writes no partial flags,1,1
+reference-host,only exact forwarding release inherits,1,1
+reference-host,equal pointer types do not merge reference domains,1,1
+reference-host,stock_extra refuses,1,1
+reference-host,stock_shifted refuses,1,1
+reference-host,stock_tagged refuses,1,1
+reference-host,stock_reserved refuses,1,1
+reference-host,stock_effects refuses,1,1
+reference-host,stock_wrongtype refuses,1,1
+reference-host,stock_unregistered refuses,1,1
+reference-host,only release and inherited sleepability bits change,1,1
+reference-host,native release is an ownership requirement,1,1
+reference-host,repeat preserves registry and complete requirements,1,1
+reference-host,repeat changes no image byte,1,1
+source-retention,"O2/Os,LTO,constant-call ABI,absent selection,untouched body,idempotence",1,16

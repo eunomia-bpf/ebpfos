@@ -1,0 +1,116 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "clang/AST/RecursiveASTVisitor.h"
+#include "clang/Basic/TargetInfo.h"
+#include "clang/Frontend/CompilerInstance.h"
+#include "clang/Lex/Lexer.h"
+#include "clang/Lex/PPCallbacks.h"
+#include "clang/Lex/Preprocessor.h"
+#include "llvm/ADT/StringExtras.h"
+#include "llvm/Support/SHA256.h"
+#include <map>
+#include <set>
+namespace ebpfos::native_set {
+// Source identity alone misses conditional compilation in unchanged headers.
+// Keep the final expanded tokens, kernel configuration and defined inline
+// dependencies. These facts only restrict an existing source substitution.
+class ConfiguredSource {
+  clang::CompilerInstance &compiler;
+  struct Spelling {unsigned offset;std::string value;};
+  std::map<unsigned,std::vector<Spelling>> tokens;
+  std::map<const clang::FunctionDecl *,std::string> bodies;
+  std::set<const clang::FunctionDecl *> active;
+  bool configDirty=true;
+  std::string configuration;
+  struct ConfigChanges:clang::PPCallbacks {
+    ConfiguredSource &owner;
+    ConfigChanges(ConfiguredSource &o):owner(o){}
+    void changed(const clang::Token &token) {
+      if(token.getIdentifierInfo() && token.getIdentifierInfo()->getName().starts_with("CONFIG_"))owner.configDirty=true;
+    }
+    void MacroDefined(const clang::Token &token,const clang::MacroDirective *)override{changed(token);}
+    void MacroUndefined(const clang::Token &token,const clang::MacroDefinition &,const clang::MacroDirective *)override{changed(token);}
+  };
+  static void add(llvm::SHA256 &hash,llvm::StringRef value) {
+    hash.update(std::to_string(value.size()));hash.update(":");hash.update(value);
+  }
+  std::string config() {
+    if(!configDirty)return configuration;
+    auto &pp=compiler.getPreprocessor();std::map<std::string,std::string> selected;
+    for(auto &entry:pp.macros()) {
+      auto *identifier=entry.first;if(!identifier->getName().starts_with("CONFIG_"))continue;
+      auto *macro=pp.getMacroDefinition(identifier).getMacroInfo();if(!macro)continue;
+      std::string value;
+      for(auto &token:macro->tokens()) {auto text=pp.getSpelling(token);value+=std::to_string(text.size())+":"+text;}
+      selected.emplace(identifier->getName().str(),std::move(value));
+    }
+    llvm::SHA256 hash;add(hash,compiler.getTarget().getTriple().str());
+    auto &language=compiler.getLangOpts();
+    add(hash,std::to_string(language.CharIsSigned)+":"+std::to_string(language.ShortEnums)+":"+
+        std::to_string(language.GNUMode)+":"+std::to_string(language.MSBitfields));
+    for(auto &[name,value]:selected){add(hash,name);add(hash,value);}
+    configuration=llvm::toHex(hash.final(),true);configDirty=false;return configuration;
+  }
+public:
+  explicit ConfiguredSource(clang::CompilerInstance &c):compiler(c) {
+    auto &pp=compiler.getPreprocessor();pp.addPPCallbacks(std::make_unique<ConfigChanges>(*this));
+    pp.setTokenWatcher([this](const clang::Token &token) {
+      if(token.isAnnotation() || token.is(clang::tok::eof) || token.getLocation().isInvalid())return;
+      auto &sm=compiler.getSourceManager();auto where=sm.getExpansionLoc(token.getLocation());
+      if(where.isInvalid() || !where.isFileID())return;
+      tokens[sm.getFileID(where).getHashValue()].push_back({sm.getFileOffset(where),compiler.getPreprocessor().getSpelling(token)});
+    });
+  }
+  std::string body(clang::FunctionDecl *function) {
+    auto *definition=function->getDefinition();if(!definition)return {};
+    if(auto found=bodies.find(definition);found!=bodies.end())return found->second;
+    if(!active.insert(definition).second)return {};
+    auto &sm=compiler.getSourceManager();auto *statement=definition->getBody();
+    auto begin=sm.getExpansionLoc(definition->getBeginLoc()),end=sm.getExpansionLoc(definition->getEndLoc());
+    std::string result;
+    if(begin.isValid() && end.isValid() && sm.getFileID(begin)==sm.getFileID(end)) {
+      llvm::SHA256 hash;add(hash,"configured-source-v1");add(hash,config());
+      unsigned first=sm.getFileOffset(begin),last=sm.getFileOffset(end),count=0;
+      for(auto &token:tokens[sm.getFileID(begin).getHashValue()])if(token.offset>=first && token.offset<=last){add(hash,token.value);++count;}
+      struct Dependencies:clang::RecursiveASTVisitor<Dependencies> {
+        std::set<clang::FunctionDecl *> calls;
+        std::set<const clang::Expr *> direct;
+        bool indirect=false;
+        bool VisitCallExpr(clang::CallExpr *call) {
+          auto *callee=call->getDirectCallee();if(!callee){indirect=true;return true;}
+          direct.insert(call->getCallee()->IgnoreParenImpCasts());
+          if(callee->getStorageClass()==clang::SC_Static || callee->isInlineSpecified())calls.insert(callee->getCanonicalDecl());
+          return true;
+        }
+        bool VisitVarDecl(clang::VarDecl *variable) {
+          if(variable->isStaticLocal())indirect=true;
+          return true;
+        }
+        bool VisitDeclRefExpr(clang::DeclRefExpr *reference) {
+          if(auto *variable=llvm::dyn_cast<clang::VarDecl>(reference->getDecl()))
+            if(variable->isStaticLocal() || (!variable->hasLocalStorage() && variable->getFormalLinkage()==clang::Linkage::Internal))indirect=true;
+          if(llvm::isa<clang::FunctionDecl>(reference->getDecl()) && !direct.count(reference))indirect=true;
+          return true;
+        }
+      } dependencies;
+      dependencies.TraverseStmt(statement);
+      std::map<std::string,std::string> digests;bool complete=count && !dependencies.indirect;
+      for(auto *callee:dependencies.calls) {
+        auto digest=body(callee);if(digest.empty()){complete=false;break;}
+        digests.emplace(callee->getNameAsString(),std::move(digest));
+      }
+      for(auto &[name,digest]:digests){add(hash,name);add(hash,digest);}
+      if(complete)result=llvm::toHex(hash.final(),true);
+    }
+    active.erase(definition);bodies.emplace(definition,result);return result;
+  }
+  void remember(clang::DeclGroupRef declarations) {
+    struct Definitions:clang::RecursiveASTVisitor<Definitions> {
+      ConfiguredSource &source;
+      Definitions(ConfiguredSource &s):source(s){}
+      bool VisitFunctionDecl(clang::FunctionDecl *f){if(f->doesThisDeclarationHaveABody())source.body(f);return true;}
+    } definitions(*this);
+    for(auto *declaration:declarations)definitions.TraverseDecl(declaration);
+  }
+};
+} // namespace ebpfos::native_set

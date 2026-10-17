@@ -44,7 +44,11 @@ int main(int argc,char **argv) {
    auto name=fact?fact->getString("function"):std::nullopt;if(!forward || !name)continue;
    auto ids=image.find(BTF_KIND_FUNC,*name);if(ids.size()!=1 || !flags.count(ids[0]))continue;
    auto source=forward->getString("function"),digest=forward->getString("source_md5"),path=forward->getString("file");
+   auto configured=forward->getString("configured_body_sha256");
    auto line=forward->getInteger("line");if(!source || !digest || !path || !line)return 3;
+   if(!configured || configured->size()!=64 || configured->find_first_not_of("0123456789abcdef")!=StringRef::npos) {
+    refused.push_back(json::Object{{"source_function",source->str()},{"reason","missing configured source body"}});continue;
+   }
    auto *function=module->getFunction(*name);auto *type=image.type(image.type(ids[0])->type);
    std::string reason;
    if(!function || function->isDeclaration() || function->isInterposable() ||
@@ -56,9 +60,9 @@ int main(int argc,char **argv) {
    if(!reason.empty()) {
     refused.push_back(json::Object{{"stock_function",name->str()},{"source_function",source->str()},{"reason",reason}});continue;
    }
-   candidates[{source->str(),digest->str(),*line}].emplace(name->str(),json::Object{
+   candidates[{source->str(),digest->str(),*line}].emplace(name->str()+":"+configured->str(),json::Object{
     {"source_function",source->str()},{"source_md5",digest->str()},{"source_line",*line},
-    {"source_file",path->str()},{"stock_function",name->str()},{"stock_btf_id",ids[0]},
+    {"source_file",path->str()},{"source_body_sha256",configured->str()},{"stock_function",name->str()},{"stock_btf_id",ids[0]},
     {"stock_flags",flags.at(ids[0])}});
   }
  }

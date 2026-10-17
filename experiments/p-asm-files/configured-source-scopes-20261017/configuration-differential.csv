@@ -1,0 +1,4 @@
+arm,scope,result,counter,oracle_counter,mismatch
+original,userspace C semantic control in KVM,7,220,220,0
+before,userspace C semantic control in KVM,7,202,220,1
+after,userspace C semantic control in KVM,7,220,220,0
