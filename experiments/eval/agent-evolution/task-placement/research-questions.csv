@@ -1,0 +1,6 @@
+question,result,evidence,limit
+coverage,One existing ordinary mmap entry; six resident graphs per guest; zero new names,admissions.csv;exports.csv,Frozen task-entry image; independent whole-image census
+overhead,Matched successful native policy-plus-mmap and compiled policy-plus-mmap; separate prepared-native comparator,windows.csv;contrasts.csv,Common per-task substrate; no isolated framework price
+switching,Actual per-task selection and final native restoration; every graph released,selections.csv;releases.csv,Synchronous caller latency; not machine pause
+safety,Exact adjusted addresses and shared content; every mapping released; real BPF admission,parts.csv;admissions.csv,Finite shared backing; no arbitrary shared-mm proof
+usefulness,Repairs mismatched scope in prior placement sample; earlier agent policy loop remains separate,contrasts.csv;../horizon/decisions.csv,No new application benefit or agent-generated proposal

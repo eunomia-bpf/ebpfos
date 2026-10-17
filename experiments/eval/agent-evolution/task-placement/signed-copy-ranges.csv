@@ -1,0 +1,13 @@
+arm,policy,case,length,minimum_copy_delta_ns,maximum_copy_delta_ns,scope
+forward,0,0,12288,-295.0,350.0,All three signed resident-copy contrasts retained
+forward,0,1,28672,-535.0,90.0,All three signed resident-copy contrasts retained
+forward,0,2,2093056,-530.0,800.0,All three signed resident-copy contrasts retained
+forward,1,0,12288,-590.0,60.0,All three signed resident-copy contrasts retained
+forward,1,1,28672,-250.0,185.0,All three signed resident-copy contrasts retained
+forward,1,2,2093056,45.0,735.0,All three signed resident-copy contrasts retained
+reverse,0,0,12288,35.0,90.0,All three signed resident-copy contrasts retained
+reverse,0,1,28672,-420.0,115.0,All three signed resident-copy contrasts retained
+reverse,0,2,2093056,-190.0,5.0,All three signed resident-copy contrasts retained
+reverse,1,0,12288,-45.0,410.0,All three signed resident-copy contrasts retained
+reverse,1,1,28672,-415.0,105.0,All three signed resident-copy contrasts retained
+reverse,1,2,2093056,70.0,520.0,All three signed resident-copy contrasts retained

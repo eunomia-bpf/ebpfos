@@ -1,0 +1,15 @@
+metric,value
+kvm_boots,2
+copies_per_policy,3
+policies,2
+loads,12
+samples,4464
+successful_mappings,4464
+compiled_policy_mappings,1116
+matched_input_strata,36
+unmatched_calls,0
+checks,35794
+failed_checks,0
+selection_requests,48
+released_graphs,12
+new_whole_image_credit,0

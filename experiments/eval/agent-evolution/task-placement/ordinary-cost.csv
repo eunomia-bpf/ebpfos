@@ -1,0 +1,13 @@
+arm,policy,form,samples,minimum_ns,median_ns,p95_ns,maximum_ns,scope
+forward,0,native-policy,558,1171,1310.0,2350,11780,Pooled three fixed lengths; per-case/per-copy cells remain in windows.csv
+forward,0,compiled-policy,279,1250,1370,2410,9200,Pooled three fixed lengths; per-case/per-copy cells remain in windows.csv
+forward,0,native-prepared,279,1170,1290,2460,9430,Pooled three fixed lengths; per-case/per-copy cells remain in windows.csv
+forward,1,native-policy,558,1180,1295.0,2310,42611,Pooled three fixed lengths; per-case/per-copy cells remain in windows.csv
+forward,1,compiled-policy,279,1230,1370,2320,63161,Pooled three fixed lengths; per-case/per-copy cells remain in windows.csv
+forward,1,native-prepared,279,1170,1280,2070,31951,Pooled three fixed lengths; per-case/per-copy cells remain in windows.csv
+reverse,0,native-policy,558,1180,1280.0,2470,331897,Pooled three fixed lengths; per-case/per-copy cells remain in windows.csv
+reverse,0,compiled-policy,279,1250,1320,2390,356788,Pooled three fixed lengths; per-case/per-copy cells remain in windows.csv
+reverse,0,native-prepared,279,1170,1260,2460,407449,Pooled three fixed lengths; per-case/per-copy cells remain in windows.csv
+reverse,1,native-policy,558,1160,1290.0,2150,305507,Pooled three fixed lengths; per-case/per-copy cells remain in windows.csv
+reverse,1,compiled-policy,279,1240,1340,2360,312656,Pooled three fixed lengths; per-case/per-copy cells remain in windows.csv
+reverse,1,native-prepared,279,1160,1310,2160,30110,Pooled three fixed lengths; per-case/per-copy cells remain in windows.csv
