@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+12297,memalloc_apply_gfp_scope,1,admitted,0,,,,
+12298,__vmap_pages_range_noflush,1,rejected,-13,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",41,41,V
+12299,cleanup_vm_area_work,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12300,free_vm_area,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12301,vfree,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12302,vfree_atomic,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+12303,remove_vm_area,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12304,vm_reset_perms,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',38,38,V
+12305,_vm_unmap_aliases,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12306,purge_fragmented_block,1,rejected,-22,lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,43,43,U
+12307,free_purged_blocks,1,rejected,-13,other: pointer store: destination is not writable,19,19,V
+12308,__purge_vmap_area_lazy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12309,decay_va_pool_node,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12310,purge_vmap_node,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12311,__do_trace_purge_vmap_area_lazy,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,56,56,V
+12312,reclaim_list_global,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12313,free_vmap_area_rb_augment_cb_rotate,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,4,V
+12314,free_vmap_block,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12315,addr_to_vb_xa,1,rejected,-22,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,104,104,V
+12316,free_vmap_area_noflush,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12317,insert_vmap_area,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,23,23,V
+12318,__do_trace_free_vmap_area_noflush,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,56,56,V
+12319,drain_vmap_area_work,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12320,find_unlink_vmap_area,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12321,__vunmap_range_noflush,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12322,vmap_range_noflush,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12323,pfn_valid,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',44,44,V
+12324,alloc_vmap_area,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12325,preload_this_cpu_lock,1,not_checked,-22,other: # type=scalar expected=fp,,6,V
+12326,va_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12327,__do_trace_alloc_vmap_area,0,not_compiled,,native-reconcile: unresolved compiler packet ABI at native boundary,,,V
+12328,reclaim_and_purge_vmap_areas,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12329,free_vmap_area_rb_augment_cb_propagate,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,10,10,V
+12330,insert_vmap_area_augment,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12331,vzalloc_node_noprof,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,18,18,V
+12332,vunmap,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12333,vrealloc_node_align_noprof,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,14,V
+12334,find_vmap_area,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12335,vmalloc_to_page,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+12336,vmap,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,36,V
+12337,get_vm_area_caller,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,8,V
+12338,vmalloc_user_noprof,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,33,33,V
+12339,vmalloc_to_pfn,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+12340,vmalloc_noprof,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,14,V
+12341,vmalloc_node_noprof,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,18,18,V
+12342,vmalloc_huge_node_noprof,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,V
+12343,vmalloc_32_user_noprof,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,33,33,V
+12344,vmalloc_32_noprof,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,14,V
+12345,vm_unmap_ram,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12346,free_unmap_vmap_area,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12347,vm_unmap_aliases,1,admitted,0,,,,
+12348,vm_map_ram,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12349,unregister_vmap_purge_notifier,1,rejected,-22,ownership: # must be referenced or trusted,9,9,U
+12350,remap_vmalloc_range,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12351,remap_vmalloc_range_partial,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12352,vm_flags_set.13568,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,2,V
+12353,register_vmap_purge_notifier,1,rejected,-22,ownership: # must be referenced or trusted,10,10,U
+12354,is_vmalloc_or_module_addr,1,admitted,0,,,,
+12355,is_vmalloc_addr,1,admitted,0,,,,
+12356,__vmalloc_noprof,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,22,22,V
+12357,__initstub__kmod_vmalloc__613_5300_proc_vmalloc_init6,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12358,vmalloc_info_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12359,vmap_page_range,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12360,ioremap_page_range,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
