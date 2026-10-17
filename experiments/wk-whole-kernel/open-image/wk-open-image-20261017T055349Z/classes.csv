@@ -2,12 +2,12 @@ cause,functions,owner
 native-boundary: source ABI differs from matching-image FUNC_PROTO,686,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,479,U
 native-boundary,373,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",238,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",240,V
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,207,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,172,V
-ownership: # must be referenced or trusted,159,U
+ownership: # must be referenced or trusted,160,U
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",67,V
-other: pointer store: destination is not writable,55,V
+other: pointer store: destination is not writable,57,V
 unresolved_symbol: unresolved extern or call binding,50,P
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),47,V
 pointer_provenance: # invalid mem access 'scalar',46,V
@@ -16,10 +16,10 @@ field_authority: pointer store: field authority missing for func## type=# off=# 
 other: # cannot write into rdonly_untrusted_mem,22,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",21,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",21,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg1,20,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,21,V
+btf_prototype: arg## fixed memory cannot erase typed write authority,19,V
 codegen: unsupported argument ABI,19,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",19,V
-btf_prototype: arg## fixed memory cannot erase typed write authority,18,V
 other: # is ptr_<type> invalid negative access: off=-#,16,V
 memory_bounds: access beyond BTF type bounds,15,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,14,V
