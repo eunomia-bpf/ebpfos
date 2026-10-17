@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+9480,bpf_validate_kop_proof_seq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9481,bpf_validate_kop_single_entry,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9482,bpf_patch_insn_data,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9483,insn_has_def32,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9484,insn_def_regno,1,admitted,0,,,,
+9485,bpf_clear_insn_aux_data,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',31,31,V
+9486,bpf_verifier_remove_insns,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9487,verifier_remove_insns,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9488,bpf_insn_is_cond_jump,1,admitted,0,,,,
+9489,bpf_opt_hard_wire_dead_code_branches,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',50,50,V
+9490,bpf_opt_remove_dead_code,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9491,bpf_opt_remove_nops,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9492,bpf_opt_subreg_zext_lo32_rnd_hi32,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9493,bpf_convert_ctx_accesses,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9494,add_kfunc_in_insns,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9495,adjust_jmp_off,1,admitted,-22,,,73,
+9496,bpf_tcp_sock_convert_ctx_access,1,admitted,0,,,,
+9497,bpf_xdp_sock_convert_ctx_access,1,admitted,0,,,,
+9498,bpf_sock_convert_ctx_access,1,admitted,0,,,,
+9499,bpf_dup_insn_aux_data,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+9500,bpf_restore_insn_aux_data,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,20,20,V
+9501,bpf_jit_subprogs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9502,bpf_fixup_call_args,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9503,bpf_do_misc_fixups,0,not_compiled,,codegen: unsupported argument ABI,,,V
+9504,bpf_optimize_bpf_loop,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9505,bpf_remove_fastcall_spills_fills,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',61,61,V
+9506,bpf_iarray_realloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9507,bpf_copy_insn_array_uniq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9508,sort_insn_array_uniq,0,not_compiled,,codegen: unsupported argument ABI,,,V
+9509,cmp_ptr_to_u32,1,admitted,0,,,,
+9510,bpf_check_cfg,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9511,visit_func_call_insn,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9512,visit_abnormal_return_insn,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9513,push_insn,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9514,bpf_compute_postorder,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',80,80,V
+9515,bpf_compute_scc,1,rejected,-13,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",67,67,V
+9516,__initstub__kmod_states__536_667_unbound_reg_init7,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9517,bpf_update_branch_counts,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9518,compute_scc_callchain,1,admitted,-13,,,73,
+9519,scc_visit_lookup,1,rejected,-22,other: kernel function bcmp args## pointer type UNKNOWN  is not supported,51,51,V
+9520,format_callchain,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+9521,propagate_precision,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9522,maybe_free_verifier_state,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9523,incomplete_read_marks,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9524,bpf_is_state_visited,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9525,states_equal,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9526,add_scc_backedge,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9527,check_ids,1,rejected,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,48,48,V
+9528,regsafe,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9529,scalar_reg_for_stack,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9530,regs_exact,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9531,check_scalar_ids,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9532,range_within,1,admitted,0,,,,
+9533,bpf_push_jmp_history,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9534,bpf_fmt_stack_mask,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+9535,bpf_mark_all_scalars_precise,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9536,bpf_mark_chain_precision,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9537,fmt_reg_mask,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+9538,bpf_check_btf_line,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9539,bpf_check_btf_info_early,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9540,check_abnormal_return,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+9541,bpf_check_btf_info,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+9542,func_id_name,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",23,23,V
+9543,print_bpf_insn,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
