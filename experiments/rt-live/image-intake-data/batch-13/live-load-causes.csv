@@ -1,0 +1,5 @@
+function,cause,diagnostic,call_instruction,processed,instruction_limit,owner,linked_in_place
+lookup_resource,replacement pointer result contract,replacement requires a scalar or void result,,0,1000000,RT/P replacement result contract,0
+proc_int_k2u_conv_kop,global function-pointer argument size,arg#3 reference type('FUNC_PROTO ') size cannot be determined: -22,8,5,1000000,P/V typed callback argument contract,0
+proc_int_u2k_conv_uop,global function-pointer argument size,arg#3 reference type('FUNC_PROTO ') size cannot be determined: -22,8,5,1000000,P/V typed callback argument contract,0
+proc_uint_u2k_conv_uop,global function-pointer argument size,arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22,6,4,1000000,P/V typed callback argument contract,0

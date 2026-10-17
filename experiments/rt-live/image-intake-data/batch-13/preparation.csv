@@ -1,0 +1,32 @@
+function,module,status,stage,reason,diagnostic
+__bpf_trace_cpuhp_multi_enter,kernel,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__bpf_trace_cpuhp_multi_enter"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""__bpf_trace_cpuhp_multi_enter"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""__bpf_trace_cpuhp_multi_enter"", ""native_arguments"": 6, ""status"": ""native_register_limit""}], ""source"": ""closure-selection""}"
+__bpf_trace_signal_generate,kernel,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__bpf_trace_signal_generate"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""__bpf_trace_signal_generate"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""__bpf_trace_signal_generate"", ""native_arguments"": 6, ""status"": ""native_register_limit""}], ""source"": ""closure-selection""}"
+__region_intersects,kernel,native,emit,native-entry: emitted_native_contract_argument_0,{}
+__set_task_blocked,kernel,native,emit,native-entry: emitted_native_contract_argument_1,{}
+__x64_sys_personality,kernel,emitted,,,{}
+__x64_sys_restart_syscall,kernel,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__x64_sys_restart_syscall"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""__x64_sys_restart_syscall"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+adjust_resource,kernel,emitted,,,{}
+capable_wrt_inode_uidgid,kernel,emitted,,,{}
+cpu_down,kernel,emitted,,,{}
+cpu_hotplug_disable,kernel,emitted,,,{}
+cpu_hotplug_disable_offlining,kernel,emitted,,,{}
+cpu_hotplug_enable,kernel,emitted,,,{}
+cpu_maps_update_begin,kernel,emitted,,,{}
+cpu_maps_update_done,kernel,emitted,,,{}
+cpuhp_ap_report_dead,kernel,emitted,,,{}
+cpuhp_ap_sync_alive,kernel,emitted,,,{}
+cpuhp_bringup_mask,kernel,native,emit,native-entry: outside_live_core_text,{}
+cpuhp_init_state,kernel,native,emit,native-entry: outside_live_core_text,{}
+cpuhp_rollback_install,kernel,emitted,,,{}
+cpuhp_wait_for_sync_state,kernel,emitted,,,{}
+force_sig_info,kernel,emitted,,,{}
+iomem_fs_init_fs_context,kernel,emitted,,,{}
+proc_int_conv,kernel,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""proc_int_conv"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""proc_int_conv"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""proc_int_conv"", ""native_arguments"": 8, ""status"": ""native_register_limit""}], ""source"": ""closure-selection""}"
+lookup_resource,kernel,emitted,,,{}
+proc_int_k2u_conv_kop,kernel,emitted,,,{}
+proc_int_u2k_conv_uop,kernel,emitted,,,{}
+proc_uint_conv,kernel,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""proc_uint_conv"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""proc_uint_conv"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""proc_uint_conv"", ""native_arguments"": 7, ""status"": ""native_register_limit""}], ""source"": ""closure-selection""}"
+proc_uint_u2k_conv_uop,kernel,emitted,,,{}
+r_stop,kernel,emitted,,,{}
+request_resource,kernel,emitted,,,{}
+set_current_blocked,kernel,emitted,,,{}

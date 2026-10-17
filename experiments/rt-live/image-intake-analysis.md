@@ -249,3 +249,100 @@ preparation duplicates retire after evidence push. Two RT build roots remain
 below3GiB, alongside the active per-process effect-recovery step.
 
 After `bad1cc330` and effect recovery `78660f5aa` were pushed, [retirement](image-intake-data/batch-12/retirement.csv) removed45718 completed files /1215762432 allocated bytes across14 owned paths: arrival preparation/runtime/dump copies, collection-error scratch, the per-process replay build and all seven completed KVM export trees. Raw citations above are now historical. All6576 canonical2192 object/authority/final-IR references, current manifest, original execution images, compact source/executable archives and the reused PP bundle stayed present and hash-identical before/after. [Readback checks](image-intake-data/batch-12/retirement-checks.csv). No process referenced a removed path;no foreign path was removed. Two reusable RT roots remain.
+
+## Batch 13: 2,210 linked together; cancellation recovery remains separate
+
+**Whole image linked in place: 2,210 together (+18)** across 74 modules,
+including 268 scheduler functions and 142/1,012 canonical BusyBox members.
+The [three arms](image-intake-data/batch-13/arms.csv) use the same retained
+execution image. Both switched guests load, link and restore all 2,210 in
+19 switch journals, with 152,756 matching entry-byte checks and zero runtime
+errors. Native has two complete BusyBox blocks; normal switching has 237
+(two at the final cohort), and forced rollback has 232 (none at the final
+cohort). All complete bodies match native. The forced arm's 342-byte partial
+tail receives no complete-block credit.
+[Workload](image-intake-data/batch-13/workload.csv),
+[journals](image-intake-data/batch-13/journals.csv),
+[entry-check parts](image-intake-data/batch-13/entry-byte-parts.csv).
+
+The bounded arrival cut contains 32 offer rows: 31 complete own-load receipts
+and the unchanged `lapic_update_legacy_vectors` row marked incomplete, which
+is excluded rather than credited or reported as missing source. All 31
+complete units are retained. Twenty-two emit for this execution image; nine
+preparation refusals remain: four register-ABI roots (six to eight native
+arguments), two emitted native argument-contract roots, two init-only text
+entries and one unavailable source/native entry.
+[Candidates](image-intake-data/batch-13/candidates.csv),
+[preparation](image-intake-data/batch-13/preparation.csv),
+[incomplete offer](image-intake-data/batch-13/not-complete-offers.csv).
+
+Four emitted roots fail loading in both copies and both switched arms:
+`lookup_resource` hits the replacement interface's scalar/void-result
+restriction before instruction checking; `proc_int_k2u_conv_kop`,
+`proc_int_u2k_conv_uop` and `proc_uint_u2k_conv_uop` fail the independently
+checked global-call arguments because a `FUNC_PROTO` reference size is not
+determined. The latter logs also retain an earlier `UNKNOWN` argument-size
+message; the final wrapper call is at instruction 8/8/6, after 5/5/4 processed
+instructions. These failures differ from WK's own-load context. They receive
+no live-link credit, and no type check, prototype, budget or KOperation is
+changed to bypass them.
+[All sixteen copy/arm refusals](image-intake-data/batch-13/load-refusals.csv),
+[named causes](image-intake-data/batch-13/live-load-causes.csv).
+
+The actual newly linked names are `__x64_sys_personality`, `adjust_resource`,
+`capable_wrt_inode_uidgid`, `cpu_down`, `cpu_hotplug_disable`,
+`cpu_hotplug_disable_offlining`, `cpu_hotplug_enable`, `cpu_maps_update_begin`,
+`cpu_maps_update_done`, `cpuhp_ap_report_dead`, `cpuhp_ap_sync_alive`,
+`cpuhp_rollback_install`, `cpuhp_wait_for_sync_state`, `force_sig_info`,
+`iomem_fs_init_fs_context`, `r_stop`, `request_resource` and
+`set_current_blocked`. The canonical current manifest retains every tested
+object, authority table and final IR; no module-wide completion is awaited.
+[Functions](image-intake-data/batch-13/functions.csv),
+[modules](image-intake-data/batch-13/modules.csv).
+
+Existing automatic sampling records **369,071 instrumented body/callee spans**
+(53,676 native, 168,499 normal, 146,896 forced), with 15 functions timed from
+16 selected rows. Normal-arm median differences range from -10 to +68,646.5
+ns. The upper value is `update_curr_fair` generation 2 with only two compiled
+and two native samples; generation 1 has 177 compiled/two native samples and
++890 ns. These are unpaired, state-dependent spans with removable observers,
+not an isolated direct-binding cost or causal regression. They do not justify
+a near-native whole-kernel claim. The full distributions and tails remain
+visible. The eighteen new names are outside the historical sample selection,
+so their call counts and costs remain unknown.
+[Costs](image-intake-data/batch-13/sampled-costs.csv).
+
+There are 230 common deterministic scalar input observations for
+`fault_in_kernel_space`, with zero mismatches. The other 2,209 members have
+no individual differential or effect-proof credit from this sample; complete
+BusyBox output and installation counts are distinct results.
+[Differentials](image-intake-data/batch-13/sampled-differentials.csv).
+The independent [per-process cancellation step](../pp-process-versions/effect-cancel-analysis.md)
+is pushed as `2707bd9e0`: it adds no source-function coverage and uses its
+retained 272/230-scheduler image, not this 2,210-function cohort.
+
+The static dump covers all 18 new roots, 11,959 instructions across their JIT,
+native and execution-image forms, direct native callees and straight-line
+tail forwarders. It is a one-hop static comparison, not an unbounded native
+closure or evidence that every path executed. The old code collector rejects
+its 1,152,760-byte instruction CSV at the per-file limit. Reusing the existing
+switch collector's record partitioner preserves every instruction, keeps each
+CSV below 1 MB and leaves ordinary-call code unchanged. The failed original
+collection and oversized input remain in the compact postprocessing replay;
+reassembling the two new parts reproduces the original table byte-for-byte,
+and 41 aligned native caller edges are retained.
+[Extents](image-intake-data/batch-13/code-counts.csv),
+[instruction parts](image-intake-data/batch-13/instructions-parts.csv),
+[aligned native callers](image-intake-data/batch-13/native-callers.csv),
+[collection checks](image-intake-data/batch-13/code-partition.csv).
+
+Raw: `results/rt-image-intake-20261017-01/batch-13/{native,compiled,failure}/`.
+[Replay inputs](image-intake-data/batch-13/input-archives.csv) retain the actual
+source/authority, prepared triples, frozen runtime and executed controllers,
+managers, observer and commands. LLVM 18.1.3, the original execution image,
+retained L1 verifier/extensions, inherited 2,048-subprogram ceiling versus
+upstream 256, and 1,000,000 processed-instruction budget remain unchanged;
+all three guests retain TSC. No whole-image compiler/admission batch, kernel
+change or per-call instruction change is made. Completed raw and rebuildable
+scratch retire only after evidence push; two reusable RT roots stay below
+3 GiB each.

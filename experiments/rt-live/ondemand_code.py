@@ -10,6 +10,7 @@ import struct
 import subprocess
 from pathlib import Path
 from machine_code import instructions
+from ondemand_collect import write
 
 
 def main():
@@ -197,11 +198,9 @@ def main():
         assert data or name in empty_columns, name
         columns = (list(data[0]) if data else
                    empty_columns[name])
-        with (args.out / (name + '.csv')).open('w', newline='') as stream:
-            writer = csv.DictWriter(stream, fieldnames=columns, lineterminator='\n')
-            writer.writeheader()
-            writer.writerows(data)
-        assert (args.out / (name + '.csv')).stat().st_size <= 1_000_000
+        # Reuse the switch collector's lossless record partitioning. Larger
+        # linked bodies need more CSV parts, never truncated instructions.
+        write(args.out / (name + '.csv'), data, columns)
     register_mentions(args, roots, rows, observed_prefixes)
     print('Selected roots', len(roots), 'instructions', len(rows), 'aligned callers', len(callers))
 
@@ -277,11 +276,7 @@ def register_mentions(args, roots, machine, observed_prefixes):
     for name, data in [('register-mentions', counts), ('descriptor-encodings', descriptors)]:
         if not data:
             continue
-        with (args.out / (name + '.csv')).open('w', newline='') as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(data[0]), lineterminator='\n')
-            writer.writeheader()
-            writer.writerows(data)
-        assert (args.out / (name + '.csv')).stat().st_size <= 1_000_000
+        write(args.out / (name + '.csv'), data)
 
 
 if __name__ == '__main__':
