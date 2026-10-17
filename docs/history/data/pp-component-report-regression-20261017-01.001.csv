@@ -1,0 +1,8 @@
+member,line_in_preview,record,key,value
+pp-component-report-regression-20261017-01/comparison.json.gz,0,json,tables,36
+pp-component-report-regression-20261017-01/comparison.json.gz,0,json,byte_identical,true
+pp-component-report-regression-20261017-01/report.log.gz,1,observation,text,"{""argv"": [""python3"", ""experiments/pp-process-versions/lease_report.py"", ""--run"", ""results/pp-lease-kvm-20261017-02"", ""--lease-run"", ""results/pp-lease-controls-20261017-01"", ""--regression-run"", ""results/pp-lease-regression-20261017-01"", ""--out"", "".build/pp-component-host-20261017-01/report-regression""], ""rc"": 0}"
+pp-component-report-regression-20261017-01/report.log.gz,1,json_log_field,rc,0
+pp-component-report-regression-20261017-01:artifact-counts,0,json,regular_files,4
+pp-component-report-regression-20261017-01:artifact-counts,0,json,member_bytes,5070
+pp-component-report-regression-20261017-01:artifact-counts,0,json,extensions..gz,4

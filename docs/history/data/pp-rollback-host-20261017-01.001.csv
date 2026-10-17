@@ -1,0 +1,11 @@
+member,line_in_preview,record,key,value
+pp-rollback-host-20261017-01/single-build.log.gz,1,observation,text,"{""argv"": [""gcc"", ""-O2"", ""-static"", ""-pthread"", ""experiments/pp-process-versions/factory_worker.c"", ""-o"", "".build/pp-rollback-host-20261017-01/single""], ""rc"": 0}"
+pp-rollback-host-20261017-01/single-build.log.gz,1,json_log_field,rc,0
+pp-rollback-host-20261017-01/component-build.log.gz,1,observation,text,"{""argv"": [""gcc"", ""-O2"", ""-static"", ""-pthread"", ""-DPP_MEMORY_COMPONENT"", ""experiments/pp-process-versions/factory_worker.c"", ""-o"", "".build/pp-rollback-host-20261017-01/component""], ""rc"": 0}"
+pp-rollback-host-20261017-01/component-build.log.gz,1,json_log_field,rc,0
+pp-rollback-host-20261017-01/control-syntax.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-fsyntax-only"", ""-DPP_MEMORY_COMPONENT"", ""-I"", ""kernel/include/uapi"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", ""-I"", ""/usr/include/x86_64-linux-gnu"", ""experiments/pp-process-versions/factory_control.cpp""], ""rc"": 0}"
+pp-rollback-host-20261017-01/control-syntax.log.gz,1,json_log_field,rc,0
+pp-rollback-host-20261017-01/control-syntax.log.gz,1,field,std,"c++17"","
+pp-rollback-host-20261017-01:artifact-counts,0,json,regular_files,7
+pp-rollback-host-20261017-01:artifact-counts,0,json,member_bytes,815797
+pp-rollback-host-20261017-01:artifact-counts,0,json,extensions..gz,7

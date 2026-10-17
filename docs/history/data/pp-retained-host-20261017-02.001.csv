@@ -1,0 +1,8 @@
+member,line_in_preview,record,key,value
+pp-retained-host-20261017-02/single-build.log.gz,1,observation,text,"{""argv"": [""gcc"", ""-O2"", ""-static"", ""-pthread"", ""experiments/pp-process-versions/factory_worker.c"", ""-o"", "".build/pp-retained-host-20261017-02/single""], ""rc"": 0}"
+pp-retained-host-20261017-02/single-build.log.gz,1,json_log_field,rc,0
+pp-retained-host-20261017-02/component-build.log.gz,1,observation,text,"{""argv"": [""gcc"", ""-O2"", ""-static"", ""-pthread"", ""-DPP_MEMORY_COMPONENT"", ""experiments/pp-process-versions/factory_worker.c"", ""-o"", "".build/pp-retained-host-20261017-02/component""], ""rc"": 0}"
+pp-retained-host-20261017-02/component-build.log.gz,1,json_log_field,rc,0
+pp-retained-host-20261017-02:artifact-counts,0,json,regular_files,5
+pp-retained-host-20261017-02:artifact-counts,0,json,member_bytes,809709
+pp-retained-host-20261017-02:artifact-counts,0,json,extensions..gz,5
