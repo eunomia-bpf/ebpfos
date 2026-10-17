@@ -1,5 +1,15 @@
 # Repeated narrow contracts signaled a memory-model gap
 
+The [mixed packet/object correction](../../experiments/u-imports/sized-object-contracts-20261017/analysis.md)
+finds a prototype-wide inference exclusion behind the scheduler ownership
+class: one sized buffer suppressed requirements for unrelated object inputs.
+Keep each buffer's existing memory contract and compose the other native
+arguments independently. Every global caller still checks the stronger object
+requirement; a missing producer remains a caller refusal, and a field reload
+gets no trust. The complete39-body scope advances5,admits4,loses0 with all
+authority tables unchanged. This closes an argument transport gap, not the
+initialization/writer/lifetime obligations of a field hint.
+
 The [opaque-writer correction/CSVs](../../experiments/u-imports/opaque-writer-closure-20261017/analysis.md)
 finds a closure shortcut in generated field evidence: read-only ordinary call
 attributes could omit an opaque writer, while the pointer-cell analysis already

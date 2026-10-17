@@ -1,5 +1,12 @@
 # Memory model: checked typed pointer stores
 
+Native prototypes may combine independently typed objects and sized packet
+buffers. A `__sz` parameter describes only the immediately preceding buffer;
+it does not suppress the other object requirements. Source-derived forwarding
+keeps the buffer's memory role and checks each separate object's contract at
+every caller. It grants no field-read or loaded-pointer lifetime fact.
+[Scheduler class comparison and controls](../../experiments/u-imports/sized-object-contracts-20261017/analysis.md).
+
 The [original-caller retention check/CSV](../../experiments/u-imports/boundary-nullability-20261014/analysis.md)
 computes all-caller nullability before native bodies are replaced. A compiler
 fact survives subsequent extraction until late BTF emission checks each BPF

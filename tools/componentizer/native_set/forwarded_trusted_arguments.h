@@ -113,12 +113,15 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
     auto *proto=types.image.type(native->type);
     if(protoId->getZExtValue()!=native->type || !btf_is_func_proto(proto) ||
         btf_vlen(proto)!=function.arg_size())continue;
-    bool sized=false;
-    for(unsigned i=0;i<btf_vlen(proto);++i)
-      sized |= StringRef(btf__name_by_offset(types.image.data,btf_params(proto)[i].name_off)).ends_with("__sz");
-    if(sized)continue;
     bool signatureTag=types.hasFunctionArgumentContracts(ids[0]);
     for(unsigned i=0;i<btf_vlen(proto);++i) {
+      // A size contract describes the immediately preceding buffer, not
+      // every pointer in the prototype. Mixed object/packet interfaces still
+      // require the other native objects at each compiled caller. Keep the
+      // sized buffer's ordinary checked memory role, even for record storage.
+      if(i+1<btf_vlen(proto) &&
+          StringRef(btf__name_by_offset(types.image.data,
+              btf_params(proto)[i+1].name_off)).ends_with("__sz"))continue;
       StringRef argumentName=btf__name_by_offset(types.image.data,btf_params(proto)[i].name_off);
       if(argumentName.ends_with("__nullable") || argumentName.ends_with("__opt"))continue;
       auto *pointer=types.image.type(types.image.strip(btf_params(proto)[i].type));

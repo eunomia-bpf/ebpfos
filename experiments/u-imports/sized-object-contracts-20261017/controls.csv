@@ -1,0 +1,7 @@
+suite,arm,controls,status
+existing native forwarding,before,97,pass
+existing native forwarding,after,97,pass
+mixed sized object/buffer,before,10,expected missing-contract failure
+mixed sized object/buffer,after,10,pass
+admitted scheduler logic,paired,3,6 real KVM loads pass
+admitted scheduler trace stubs,paired,3,6 real KVM loads pass

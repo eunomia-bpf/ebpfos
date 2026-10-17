@@ -1,0 +1,12 @@
+path,bytes,sha256,borrowed
+/workspaces/repository/.build/u-scheduler-ownership-20261017/types.so,2368568,0f73a25e97ee55b3b3aea4fd7cf9d8915b24f3ffdce9195217b6c9f72bc0c32b,0
+/workspaces/repository/.build/u-scheduler-ownership-20261017/after-types.so,2368568,31f1bfb3286258badc19a36b675f5427f6a6d33b8241ef646a0273121b1e2f10,0
+/workspaces/repository/.build/u-scheduler-ownership-20261017/driver,2615296,b4f367f32638a2a8e750a4207b318289afe0699b915039e72b13ee570b71e194,0
+/workspaces/repository/.build/u-scheduler-ownership-20261017/after-driver,2615296,6b2a40159488b9a667ad98e745aa75e4a3988e30eb9b3c619e0fa5727d618b80,0
+/workspaces/repository/.build/u-scheduler-ownership-20261017/field-tool,2851688,f97f55efeacaeee2428f55fde22c4f5762ad2c14d80916b30ae23fbb509eea0e,0
+/workspaces/repository/.build/u-scheduler-ownership-20261017/source/tools/componentizer/native_set/forwarded_trusted_arguments.h,37906,2d3dd189fb51aac4730ec88a0d64a5e705dc85f9982376a22b114a554f703baf,0
+/workspaces/repository/.build/u-scheduler-ownership-20261017/source-after/tools/componentizer/native_set/forwarded_trusted_arguments.h,38176,5568efb98afec5fd733e881d1f610a53ea611c5ecdf9aef1d4aef16bb9731a47,0
+/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/prepared/linked.bc,145108612,0fb2aafa416ddc4ef682b708758fac2557074528caf640fa659d41400acaee02,1
+/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0,1
+/workspaces/canonical/wk-live-20261017/admission/image/vmlinux,77205144,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd,1
+/workspaces/canonical/wk-live-20261017/admission/image/arch/x86/boot/bzImage,3437568,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced,1
