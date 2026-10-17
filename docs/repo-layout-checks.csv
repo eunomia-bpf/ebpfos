@@ -1,0 +1,13 @@
+check,count,result,scope
+python_syntax,1411,pass,AST parse; host only
+repository_roots,750,pass,Every evaluated ROOT resolves to repository
+relative_includes,228,pass,Quoted relative prototype includes exist
+dynamic_plugin_sources,87,pass,Enumerated plugin source lists resolve
+copied_source_syntax,3,pass,Clang18 syntax checks in temporary mirrored snapshots
+guest_consumer_host_tests,3,pass,Existing tools/test_guest_consumers.py; mocked host diagnostics
+markdown_links,105050,pass,No new missing local target against initial snapshot
+unchanged_prototype_csv,5388,pass,Git blob equality across relocation
+retained_data_tables,112,pass,Retained SHA256 matches original table
+preserved_raw_copies,28,pass,Moved generated copies remain intact
+protected_documents,3,pass,AGENTS.md/design.md/native-set.md unchanged
+lesson_records_merged,8,pass,Full original prose and unique anchors preserved

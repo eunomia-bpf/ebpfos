@@ -53,8 +53,8 @@ Must read list and the grouped catalog in `docs/lessons.md` as the entry point.
 
 ## Measurement and work record
 
-Host filesystem inspection only: no compiler, verifier or KVM experiment is
-claimed. Raw measurements and work records live in
+Host filesystem and source diagnostics only: no verifier, prototype execution
+or KVM experiment was run. Raw measurements and work records live in
 `results/repo-layout-20261017/`. The adjacent [sizes](repo-layout-sizes.csv),
 [largest paths](repo-layout-largest.csv) and [prototype catalog](repo-layout-prototypes.csv)
 are the small committed extracts. The initial snapshot is
@@ -80,7 +80,7 @@ alone does not make their combined volume small. Existing analyses cite these
 pages, so the cleanup distinguishes navigation/data duplicates from uncited
 bulk rather than inferring that all old data is disposable.
 
-Batches and final before/after counts will be recorded below after validation.
+The completed batches and final before/after measurements follow below.
 
 ## Lesson consolidation
 
@@ -122,3 +122,67 @@ source/regression fixtures and remain. Ignored `.build/`, active raw results
 and the kernel submodule are untouched. The stale October11 rebase metadata
 contained only an `autostash` reference, with no active rebase steps; it was
 preserved at `.git/rebase-residue-20261017/` so required pulls can proceed.
+
+## Completed batches and validation
+
+The seven themed archive commits retain **711 S/N prototypes** (270 loops,
+23 typed-memory, 158 native-ABI, 14 dispatch, 116 runtime, 75 process-version
+and 55 performance). Six A controls remain at the top level. The
+[prototype index](../experiments/proto/INDEX.md) covers all 717 reviewed
+controls; two untracked README-bearing additions were left in place without
+assigning them an adoption status or committing their owners' work.
+
+The [validation extract](repo-layout-checks.csv) retains host check counts:
+1,411 Python files parse; 750 repository roots, 228 relative includes and
+87 enumerated plugin paths resolve; three mirrored-source C++ syntax checks
+and three existing guest-consumer host tests pass. All **5,388 prototype CSV
+blobs** match their original Git objects. All 112 consolidated/moved tables
+match their retained copies; the 28 untracked raw copies remain intact.
+The Markdown pass examines **105,050 links**, with no new missing local target,
+no missing relocated baseline target and no missing prototype-index target.
+It corrects twelve copied historical report links whose relative bases were
+wrong; the initial failure list remains in raw diagnostics. Existing missing
+historical raw output remains missing and is not claimed as rechecked.
+
+`AGENTS.md`, `docs/design.md` and `docs/native-set.md` are **byte-for-byte
+unchanged**. The Must read list is unchanged, and all 1,337 surviving lesson
+Markdown records are indexed. The one-time task is complete; no new product
+behavior, verifier admission or KVM execution is claimed.
+
+## Before / after sizes and counts
+
+The first column is the initial tracked-file filesystem observation; the last
+column is the final observation, including this report and its intended
+extracts. Sizes are logical file bytes, not Git pack size or allocated disk
+space. The submodule, ignored output and directory symlinks are excluded.
+Other lanes committed during organization, so the overall delta includes their
+new files and edits. Renaming prototypes preserves their data; source path and
+navigation repairs add a small amount of text. Git history is retained.
+
+| Scope | Before bytes | After bytes | Before files | After files |
+|---|---:|---:|---:|---:|
+| All tracked regular-file content | 11,403,285,569 | 11,385,212,411 | 60,605 | 60,627 |
+| `docs/` | 10,638,543,198 | 10,581,399,393 | 32,330 | 32,217 |
+| `experiments/` | 750,509,734 | 789,565,283 | 26,375 | 26,508 |
+| `docs/history/data/` | 10,455,990,424 | 10,399,797,770 | — | — |
+| `docs/lessons/` | 8,711,147 | 8,757,804 | — | — |
+| `experiments/proto/` | 211,560,445 | 211,736,696 | — | — |
+
+| Directory / content count | Before | After |
+|---|---:|---:|
+| Reviewed prototypes at the top level | 717 | 6 |
+| Reviewed prototypes in themed archive | 0 | 711 |
+| All reviewed prototype records retained | 717 | 717 |
+| Top-level README-bearing prototype directories, including untracked work | 719 | 8 |
+| Files in `docs/lessons/` | 1,350 | 1,342 |
+| Lesson Markdown records | 1,345 | 1,337 |
+
+The task removes **57,482,030 bytes of redundant tracked table copies**:
+56,287,240 bytes in 84 duplicate historical CSV files, plus 1,194,790 bytes in
+28 uncited generated copies moved out of git. Each still has an identical
+tracked table; the moved copies also remain under the cited untracked results
+path. About **10.4 GB of cited historical data remains**, deliberately retained
+under the evidence rule. No raw result is deleted. Complete top-level counts
+and independently ranked docs/experiment file leaders are in the adjacent
+size and largest-path extracts. Final observation: `2026-10-17T08:09:40.702378+00:00`, after source
+commit `771df893c42b` and before the final documentation publication.

@@ -1278,7 +1278,8 @@ RT native-call preflight: [analysis/CSVs](../experiments/rt-live/native-context-
 
 ## One-time repository organization (2026-10-17)
 
-The organization task owns [repo-layout.md](repo-layout.md): measure tracked
-content, archive reviewed S/N prototypes by theme with citations repaired,
-consolidate duplicate lessons without losing text, and review uncited generated
-data/build artifacts. Product lanes continue; this task runs no KVM batch.
+Completed: [layout, measurements and checks](repo-layout.md). All 711 reviewed
+S/N prototypes are archived by theme, eight duplicate lesson records retain
+full text in their existing topic, and identical/uncited generated table copies
+are consolidated. The protected architecture/rules documents are unchanged;
+no KVM batch or product execution was run. One-time task closed after push.
