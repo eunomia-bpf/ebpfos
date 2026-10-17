@@ -1,11 +1,11 @@
 cause,functions,owner
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,121,U
-native-boundary: source ABI differs from matching-image FUNC_PROTO,121,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,144,U
+native-boundary: source ABI differs from matching-image FUNC_PROTO,129,P
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,86,V
-native-boundary,74,V
+native-boundary,76,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,66,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",55,V
-ownership: # must be referenced or trusted,43,U
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",58,V
+ownership: # must be referenced or trusted,44,U
 other: pointer store: destination is not writable,22,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",16,V
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,12,U
@@ -22,9 +22,9 @@ btf_metadata: pointer store: stored value is not a BTF pointer,5,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,4,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,4,V
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",4,V
 unresolved_symbol: unresolved extern or call binding,4,P
 other: # cannot write into rdonly_untrusted_mem,3,V
-"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",3,V
 other: arg1 expected pointer to func,3,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V
 assembly: pointer exchange requires source alignment and typed pointer storage,2,V
@@ -54,6 +54,7 @@ memory_bounds: access beyond the end of member util_est (mend:#) in struct sched
 native-boundary: native inline __rdmsr in x86_pmu_amd_ibs_dying_cpu: refused frame: intermediate inline val,1,V
 native-boundary: native inline __wrmsrq in amd_pmu_v2_enable_all: refused frame: inline instruction operand,1,P
 native-boundary: native inline __wrmsrq in intel_pmu_nhm_enable_all: refused frame: inline frame is incompl,1,V
+native-boundary: native inline __wrmsrq in intel_pmu_snapshot_branch_stack: refused frame: inline instructi,1,U
 "native-boundary: native inline arch_atomic_dec in hw_perf_event_destroy: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline arch_atomic_dec in rq_offline_dl: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline arch_atomic_fetch_add in __x64_sys_sched_setattr: refused frame: non-scalar,",1,V
