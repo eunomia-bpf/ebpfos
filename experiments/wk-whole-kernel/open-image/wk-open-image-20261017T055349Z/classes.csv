@@ -1,13 +1,13 @@
 cause,functions,owner
-native-boundary,1818,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1677,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1669,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1440,V
+native-boundary,1834,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1692,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1673,U
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1453,V
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,816,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,808,V
 ownership: # must be referenced or trusted,749,U
 pointer_provenance: # invalid mem access 'scalar',365,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),255,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),256,V
 other: pointer store: destination is not writable,186,V
 codegen: unsupported argument ABI,165,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",148,V
@@ -605,6 +605,8 @@ native-boundary: native inline arch_atomic_inc in compat_only_sysfs_link_entry_t
 "native-boundary: native inline get_current in __x64_sys_setpgid: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline get_current in __x64_sys_setpriority: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline get_current in _vm_unmap_aliases: refused frame: non-scalar, computational o",1,V
+"native-boundary: native inline get_current in acpi_battery_notify: refused frame: non-scalar, computational",1,V
+"native-boundary: native inline get_current in acpi_battery_remove: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline get_current in acpi_button_remove: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline get_current in acpi_debug_print: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline get_current in acpi_device_power_add_dependent: refused frame: non-scalar, c",1,V
@@ -638,6 +640,8 @@ native-boundary: native inline get_current in acpi_processor_register_performanc
 "native-boundary: native inline get_current in arch_uprobe_exception_notify: refused frame: non-scalar, comp",1,V
 "native-boundary: native inline get_current in arch_uprobe_optimize: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline get_current in bad_area_access_error: refused frame: non-scalar, computation",1,V
+"native-boundary: native inline get_current in battery_hook_unregister: refused frame: non-scalar, computati",1,V
+"native-boundary: native inline get_current in battery_notify: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in bpf_btf_get_fd_by_id: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline get_current in bpf_dispatcher_change_prog: refused frame: non-scalar, comput",1,V
 "native-boundary: native inline get_current in bpf_ebpfos_effect_lock: refused frame: non-scalar, computatio",1,V
@@ -694,6 +698,7 @@ native-boundary: native inline get_current in acpi_processor_register_performanc
 "native-boundary: native inline get_current in console_resume: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in console_resume_all: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline get_current in copy_from_kernel_nofault: refused frame: non-scalar, computat",1,V
+"native-boundary: native inline get_current in cppc_set_perf: refused frame: non-scalar, computational or mu",1,V
 "native-boundary: native inline get_current in cpu_startup_entry: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline get_current in cpumask_store: refused frame: non-scalar, computational or mu",1,V
 "native-boundary: native inline get_current in create_dyn_event: refused frame: non-scalar, computational or",1,V
@@ -891,6 +896,8 @@ native-boundary: native inline get_current in function_stack_no_repeats_trace_ca
 "native-boundary: native inline get_current in pidfd_prepare: refused frame: non-scalar, computational or mu",1,V
 "native-boundary: native inline get_current in pipe_fasync: refused frame: non-scalar, computational or mult",1,V
 "native-boundary: native inline get_current in pipe_fcntl: refused frame: non-scalar, computational or multi",1,V
+"native-boundary: native inline get_current in platform_profile_notify: refused frame: non-scalar, computati",1,V
+"native-boundary: native inline get_current in platform_profile_remove: refused frame: non-scalar, computati",1,V
 "native-boundary: native inline get_current in play_idle_precise: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline get_current in poll_initwait: refused frame: non-scalar, computational or mu",1,V
 "native-boundary: native inline get_current in prepare_ftrace_return: refused frame: non-scalar, computation",1,V
@@ -898,6 +905,7 @@ native-boundary: native inline get_current in function_stack_no_repeats_trace_ca
 "native-boundary: native inline get_current in printk_kthreads_shutdown: refused frame: non-scalar, computat",1,V
 "native-boundary: native inline get_current in printk_set_kthreads_ready: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline get_current in proc_map_files_get_link: refused frame: non-scalar, computati",1,V
+"native-boundary: native inline get_current in profile_store: refused frame: non-scalar, computational or mu",1,V
 "native-boundary: native inline get_current in prog_fd_array_get_ptr: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline get_current in ptrace_do_notify: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline get_current in ptrace_init_task: refused frame: non-scalar, computational or",1,V
@@ -954,6 +962,7 @@ native-boundary: native inline get_current in function_stack_no_repeats_trace_ca
 "native-boundary: native inline get_current in swevent_hlist_get: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline get_current in synchronize_rcu_expedited: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline get_current in sysctl_perm: refused frame: non-scalar, computational or mult",1,V
+"native-boundary: native inline get_current in sysfs_remove_battery: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline get_current in t_start.#: refused frame: non-scalar, computational or multi-",1,V
 "native-boundary: native inline get_current in target_store: refused frame: non-scalar, computational or mul",1,V
 "native-boundary: native inline get_current in task_join_group_stop: refused frame: non-scalar, computationa",1,V
@@ -1046,6 +1055,7 @@ native-boundary: native inline native_read_msr_safe in lpit_read_residency_count
 "native-boundary: native inline variable__ffs in __pcpu_freelist_pop: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline variable__ffs in __reserve_bp_slot: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline variable__ffs in __setup_pebs_counter_group: refused frame: non-scalar, comp",1,V
+"native-boundary: native inline variable__ffs in _commmon_choices_show: refused frame: non-scalar, computati",1,V
 "native-boundary: native inline variable__ffs in _cpu_down: refused frame: non-scalar, computational or mult",1,V
 native-boundary: native inline variable__ffs in acpi_processor_power_state_has_changed: refused frame: non-,1,V
 "native-boundary: native inline variable__ffs in acpi_processor_ppc_exit: refused frame: non-scalar, computa",1,V
