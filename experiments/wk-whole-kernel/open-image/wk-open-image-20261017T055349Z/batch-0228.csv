@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+14601,auxv_open,1,admitted,0,,,
+14602,environ_read,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+14603,environ_open,1,admitted,0,,,
+14604,proc_map_files_readdir,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14605,mmap_read_unlock.15622,1,admitted,0,,,
+14606,proc_map_files_instantiate,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14607,map_files_get_link,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14608,map_files_d_revalidate,0,not_compiled,,"native-boundary: native inline arch_atomic_fetch_add in map_files_d_revalidate: refused frame: non-scalar, ",,V
+14609,dname_to_vma_addr,0,not_compiled,,native-boundary,,V
+14610,proc_map_files_get_link,0,not_compiled,,"native-boundary: native inline get_current in proc_map_files_get_link: refused frame: non-scalar, computati",,V
+14611,proc_map_files_lookup,0,not_compiled,,"native-boundary: native inline arch_atomic_fetch_add in proc_map_files_lookup: refused frame: non-scalar, c",,V
+14612,proc_dir_llseek,0,not_compiled,,native-boundary,,V
+14613,proc_task_readdir,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14614,proc_task_instantiate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+14615,proc_pid_make_base_inode,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+14616,proc_tid_base_readdir,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,V
+14617,proc_tid_comm_permission,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,35,V
+14618,proc_tid_base_lookup,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+14619,proc_pident_lookup,1,rejected,-22,ownership: # must be referenced or trusted,36,U
+14620,proc_task_lookup,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+14621,proc_pid_permission,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,45,V
+14622,proc_task_getattr,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',19,V
+14623,proc_flush_pid,1,admitted,0,,,
+14624,proc_pid_lookup,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,V
+14625,proc_pid_instantiate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+14626,proc_tgid_base_lookup,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+14627,proc_pid_readdir,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14628,next_tgid,0,not_compiled,,codegen: aggregate returns are not supported,,V
+14629,set_proc_pid_nlink,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+14630,remove_proc_subtree,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+14631,__xlate_proc_name,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',23,V
+14632,pde_subdir_find,0,not_compiled,,native-boundary,,V
+14633,pde_put,1,admitted,0,,,
+14634,pde_free,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,V
+14635,remove_proc_entry,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+14636,proc_symlink,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+14637,__proc_create,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,30,V
+14638,proc_register,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14639,proc_set_user,1,admitted,0,,,
+14640,proc_set_size,1,admitted,0,,,
+14641,proc_remove,0,not_compiled,,native-boundary,,V
+14642,proc_mkdir_mode,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg3,16,V
+14643,_proc_mkdir,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+14644,proc_lookup,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,56,V
+14645,proc_setattr,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,15,V
+14646,proc_getattr,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,25,V
+14647,proc_lookup_de,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,43,V
+14648,proc_misc_d_revalidate,1,admitted,0,,,
+14649,proc_misc_d_delete,1,admitted,0,,,
+14650,proc_net_d_revalidate,1,admitted,0,,,
+14651,proc_readdir,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,V
+14652,proc_readdir_de,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',20,V
+14653,proc_mkdir_data,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+14654,proc_mkdir,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg3,14,V
+14655,proc_get_parent_data,1,admitted,0,,,
+14656,proc_create_single_data,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+14657,proc_create_reg,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+14658,proc_single_open.15657,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",8,V
+14659,proc_create_seq_private,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+14660,proc_seq_open,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+14661,proc_seq_release,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',48,V
+14662,proc_create_mount_point,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,V
+14663,proc_create_data,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+14664,proc_create,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg4,18,V
