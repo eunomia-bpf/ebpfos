@@ -14,6 +14,7 @@
 #include "image_field_construction.h"
 #include "generated_field_hints.h"
 #include "source_integer_bounds.h"
+#include "image_integer_bounds.h"
 #include "written_object_fields.h"
 #include "image_nonnull_arguments.h"
 #include "image_nonnull_assembly.h"
@@ -57,6 +58,8 @@ static cl::opt<std::string> WriterBounds("writer-bounds", cl::init(""),
     cl::desc("per-write bound evidence; unresolved image and phase effects remain explicit"));
 static cl::opt<std::string> WriterEffects("writer-effects", cl::init(""),
     cl::desc("bulk write and lifetime effects; never unchecked read capabilities"));
+static cl::opt<std::string> ArgumentBounds("argument-bounds", cl::init(""),
+    cl::desc("whole-source integer call/return evidence; never unchecked contracts"));
 static cl::opt<std::string> ConstructionCalls("construction-calls", cl::init(""));
 static cl::opt<bool> CompleteImage("complete-image", cl::init(false),
     cl::desc("close argument caller graphs only within this complete source image"));
@@ -1093,7 +1096,7 @@ static void rememberScalarMaximum(ScalarHintFact &fact,uint64_t maximum,bool exa
       exact ? maximum : ebpfos::unsignedByteMaximum(maximum));
 }
 static int pointerFacts(Module &module,const ebpfos::BTF &image) {
-  if (PointerTable.empty() && Nullability.empty() && Postconditions.empty() && ConstructionCalls.empty() && FieldHints.empty() && WriterBounds.empty() && WriterEffects.empty()) return 0;
+  if (PointerTable.empty() && Nullability.empty() && Postconditions.empty() && ConstructionCalls.empty() && FieldHints.empty() && WriterBounds.empty() && WriterEffects.empty() && ArgumentBounds.empty()) return 0;
   if (PointerTable.empty() || Nullability.empty()) {
     errs()<<"--pointer-table and --nullability must be supplied together\n";return 1;
   }
@@ -1102,9 +1105,20 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
   if (FieldHints.empty())FieldHints=Nullability+".hints.tsv";
   if (WriterBounds.empty())WriterBounds=FieldHints+".writers.tsv";
   if (WriterEffects.empty())WriterEffects=WriterBounds+".effects.tsv";
+  if (ArgumentBounds.empty())ArgumentBounds=WriterBounds+".arguments.tsv";
   ebpfos::ImageNonnullOptions nonnullOptions;
   nonnullOptions.completeImage=CompleteImage;
   auto assembly=ebpfos::collectImageNonnullAssembly(module);
+  ebpfos::ImageIntegerOptions integerOptions;
+  integerOptions.completeImage=CompleteImage;
+  integerOptions.openCallers=[&](const Function &function) {return assembly.opens(function);};
+  auto integerBounds=ebpfos::inferImageIntegerBounds(module,integerOptions);
+  outs()<<"FIELD_INTEGER_SOURCE arguments="<<integerBounds.facts.arguments.size()
+        <<" returns="<<integerBounds.facts.returns.size()<<" rounds="<<integerBounds.rounds<<'\n';
+  std::error_code integerError;
+  raw_fd_ostream argumentEvidence(ArgumentBounds,integerError);
+  if(integerError){errs()<<integerError.message()<<'\n';return 1;}
+  integerBounds.write(argumentEvidence);
   nonnullOptions.openCallers=[&](const Function &function) {return assembly.opens(function);};
   ebpfos::ImageGlobalCellOptions cellOptions;cellOptions.completeImage=CompleteImage;
   auto cells=ebpfos::collectImageGlobalPointerCells(module,cellOptions);
@@ -1305,7 +1319,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
               auto &hint=scalarHints[{field->root,field->offset}];++hint.writes;
               SmallPtrSet<Value *,16> visited;
               auto maximum=(isa<StoreInst>(instruction) || isa<AtomicCmpXchgInst>(instruction)) ?
-                  ebpfos::sourceIntegerBound(value,instruction,dominance,visited):
+                  ebpfos::sourceIntegerBound(value,instruction,dominance,visited,&integerBounds.facts):
                   std::optional<ebpfos::SourceIntegerBound>{};
               if (!maximum)hint.unproved=true;
               else {
@@ -1315,7 +1329,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
               writerBounds<<function.getName()<<'\t'<<site<<'\t'<<field->root<<'\t'
                   <<image.name(field->root)<<'\t'<<field->name<<'\t'<<field->offset<<'\t';
               if(maximum)writerBounds<<maximum->maximum;
-              writerBounds<<'\t'<<(maximum ? (maximum->guarded ? "source_branch" : "integer_representation") :
+              writerBounds<<'\t'<<(maximum ? (maximum->interprocedural ? "source_call_graph" : maximum->guarded ? "source_branch" : "integer_representation") :
                   "unproved_new_stored_value")<<"\t0\n";
             }
           }

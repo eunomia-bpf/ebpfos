@@ -1,0 +1,5 @@
+kind,path,bytes,sha256,copied
+source,.build/wk-whole-kernel/wk-open-image-20261017T055349Z/prepared/linked.bc,145108612,0fb2aafa416ddc4ef682b708758fac2557074528caf640fa659d41400acaee02,0
+image_btf,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0,0
+baseline,.build/u-image-value-bounds-20261017/fresh-before-fields,2774720,ae6ae9df7ec9fc11fe423d9a7a1ef8740804ef6123bb70a3bcd2ae001125dd6c,1
+candidate,.build/u-image-value-bounds-20261017/after-fields,2808296,c826ad223b3565e878cd3115c56f228f3d620c67599cd661d4b76d7f24ab6ccd,1

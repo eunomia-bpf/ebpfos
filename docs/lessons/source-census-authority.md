@@ -86,6 +86,15 @@ The [array-join source](https://github.com/eunomia-bpf/ebpfos/commit/a2709c0a) p
 
 The [initial selection source](https://github.com/eunomia-bpf/ebpfos/commit/8fdbf734) had put all table_use records into registrars, allowing a call-argument reference to participate as a registration store. Inference: passing a table to a function was taken as evidence that the function installed it; without the callee's effect and destination that is an unsupported conclusion.
 
+The [whole-source numeric follow-up](../../experiments/u-imports/image-value-bounds-20261017/analysis.md)
+finds another boundary between observations and invariants. All-caller source
+inference bounds the CPU value passed into `init_cpu_worker_pool` by7, but
+another writer stores-1, so `worker_pool.cpu` remains bounded only by its full
+unsigned representation. A return proof must also exclude source assembly
+that can bypass the LLVM return list. Keep every writer and actual derivation
+round; do not let a recursive cycle or a favourable caller certify the field.
+The627 formal/2854 result observations promote no reads and add no replacement.
+
 ## Options and trade-offs
 
 Heuristic censuses are cheap for prioritization but cannot certify completeness. Conservative ambiguity/unknown states reduce apparent coverage but preserve honest proof obligations. Full source/BTF alias and layout-user analysis costs effort and supports source-exact write authority under P3/P4/P5. Runtime checks or copied objects do not recover the missing static ownership proof; no census alone establishes performance.

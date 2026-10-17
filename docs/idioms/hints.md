@@ -52,6 +52,17 @@ assumption supplies no such evidence. The analysis keeps modular arithmetic
 and unknown cycles unresolved. Neither these bounds nor the Linux qualifiers
 authorize a read until every writer and the applicable phases are checked.
 
+Integer writer bounds also follow original source calls and returns. Every
+caller must satisfy the same numeric bound through an exact prototype and
+calling convention; escaped addresses, assembly callers and incomplete graphs
+remain open. Result bounds check every reachable source return and exclude
+source assembly that could hide a return. Each round uses only previously
+grounded facts. No optimizer attribute seeds the inference, and no attribute
+is written back. The call/return witnesses are retained in
+`PATH.arguments.tsv` (or `--argument-bounds OUTPUT`). A bounded caller does not
+remove another writer, initializer or phase obligation from the field graph.
+Normal builds retain this evidence when their frozen compiler supports it.
+
 Fixed-size copies, moves and byte fills now participate in this census.
 The compiler describes the exact typed destination and every overlapped field;
 it records partial fields and rejects ambiguous unions, bitfields, unknown

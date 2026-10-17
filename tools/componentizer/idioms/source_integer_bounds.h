@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "llvm/ADT/SmallPtrSet.h"
+#include "llvm/ADT/DenseMap.h"
 #include "llvm/IR/ConstantRange.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/Dominators.h"
@@ -30,7 +31,13 @@ inline uint64_t bytewiseMaximumJoin(uint64_t first,uint64_t second) {
 // Evidence for an actual new stored value. No optimizer assumptions, range
 // metadata, incoming nonnull contracts or guessed allocation sizes participate.
 // A source branch constrains the exact SSA value on its dominating edge only.
-struct SourceIntegerBound { uint64_t maximum; bool guarded; };
+struct SourceIntegerBound { uint64_t maximum; bool guarded; bool interprocedural=false; };
+// Source evidence only. No attribute is attached to IR and no read permission
+// follows. Each accepted update is grounded in the previous inference round.
+struct SourceIntegerContext {
+  llvm::DenseMap<const llvm::Argument *,SourceIntegerBound> arguments;
+  llvm::DenseMap<const llvm::Function *,SourceIntegerBound> returns;
+};
 inline llvm::ConstantRange sourceGuardRange(llvm::Value *condition,bool taken,
     llvm::Value *value,llvm::ConstantRange range,unsigned depth=0) {
   using namespace llvm;
@@ -62,7 +69,8 @@ inline llvm::ConstantRange sourceGuardRange(llvm::Value *condition,bool taken,
 }
 inline std::optional<SourceIntegerBound> sourceIntegerBound(llvm::Value *value,
     llvm::Instruction &use,llvm::DominatorTree &tree,
-    llvm::SmallPtrSetImpl<llvm::Value *> &active) {
+    llvm::SmallPtrSetImpl<llvm::Value *> &active,
+    const SourceIntegerContext *context=nullptr) {
   using namespace llvm;
   if(!value || !value->getType()->isIntegerTy() ||
       value->getType()->getIntegerBitWidth()>64 || isa<UndefValue>(value) ||
@@ -73,10 +81,28 @@ inline std::optional<SourceIntegerBound> sourceIntegerBound(llvm::Value *value,
   if(!active.insert(value).second)return {};
   auto done=make_scope_exit([&]{active.erase(value);});
   uint64_t maximum=width==64?UINT64_MAX:(uint64_t(1)<<width)-1;
-  bool guarded=false;
+  bool guarded=false,interprocedural=false;
+  auto inherit=[&](const SourceIntegerBound &bound) {
+    maximum=std::min(maximum,bound.maximum);guarded|=bound.guarded;
+    interprocedural|=bound.interprocedural;
+  };
+  if(context) {
+    if(auto *argument=dyn_cast<Argument>(value)) {
+      auto found=context->arguments.find(argument);
+      if(found!=context->arguments.end())inherit(found->second);
+    } else if(auto *call=dyn_cast<CallBase>(value)) {
+      auto *callee=dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
+      if(callee && !callee->isDeclaration() && !callee->isInterposable() &&
+          !callee->isVarArg() && call->getFunctionType()==callee->getFunctionType() &&
+          call->getCallingConv()==callee->getCallingConv()) {
+        auto found=context->returns.find(callee);
+        if(found!=context->returns.end())inherit(found->second);
+      }
+    }
+  }
   if(auto *cast=dyn_cast<ZExtInst>(value)) {
-    auto bound=sourceIntegerBound(cast->getOperand(0),use,tree,active);
-    if(bound){maximum=std::min(maximum,bound->maximum);guarded=bound->guarded;}
+    auto bound=sourceIntegerBound(cast->getOperand(0),use,tree,active,context);
+    if(bound)inherit(*bound);
   }
   if(auto *binary=dyn_cast<BinaryOperator>(value)) {
     if(binary->getOpcode()==Instruction::And)
@@ -90,23 +116,25 @@ inline std::optional<SourceIntegerBound> sourceIntegerBound(llvm::Value *value,
     }
   }
   if(auto *select=dyn_cast<SelectInst>(value)) {
-    auto left=sourceIntegerBound(select->getTrueValue(),use,tree,active);
-    auto right=sourceIntegerBound(select->getFalseValue(),use,tree,active);
+    auto left=sourceIntegerBound(select->getTrueValue(),use,tree,active,context);
+    auto right=sourceIntegerBound(select->getFalseValue(),use,tree,active,context);
     if(left && right) {
       maximum=std::min(maximum,std::max(left->maximum,right->maximum));
-      guarded=left->guarded||right->guarded;
+      guarded|=left->guarded||right->guarded;
+      interprocedural|=left->interprocedural||right->interprocedural;
     }
   } else if(auto *join=dyn_cast<PHINode>(value)) {
-    uint64_t joined=0;bool closed=true,joinGuarded=false;
+    uint64_t joined=0;bool closed=true,joinGuarded=false,joinInterprocedural=false;
     for(unsigned i=0;i<join->getNumIncomingValues();++i) {
       // Each incoming value is observed on its own predecessor, never under
       // a condition that holds only after a different PHI edge was selected.
       auto bound=sourceIntegerBound(join->getIncomingValue(i),
-          *join->getIncomingBlock(i)->getTerminator(),tree,active);
+          *join->getIncomingBlock(i)->getTerminator(),tree,active,context);
       if(!bound){closed=false;break;}
       joined=std::max(joined,bound->maximum);joinGuarded|=bound->guarded;
+      joinInterprocedural|=bound->interprocedural;
     }
-    if(closed){maximum=std::min(maximum,joined);guarded=joinGuarded;}
+    if(closed){maximum=std::min(maximum,joined);guarded|=joinGuarded;interprocedural|=joinInterprocedural;}
   }
   ConstantRange range(width,true);
   if(maximum!=(width==64?UINT64_MAX:(uint64_t(1)<<width)-1))
@@ -124,6 +152,6 @@ inline std::optional<SourceIntegerBound> sourceIntegerBound(llvm::Value *value,
   }
   maximum=range.getUnsignedMax().getZExtValue();
   if(width==64 && maximum==UINT64_MAX)return {};
-  return SourceIntegerBound{maximum,guarded};
+  return SourceIntegerBound{maximum,guarded,interprocedural};
 }
 } // namespace ebpfos

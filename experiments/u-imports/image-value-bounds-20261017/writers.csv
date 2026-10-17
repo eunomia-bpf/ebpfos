@@ -1,0 +1,25 @@
+function,instruction,btf_id,type,field,offset,previous_maximum,maximum,previous_evidence,evidence,read_promotion
+math_error,40,73185,thread_struct,trap_nr,112,4294967295,19,integer_representation,source_call_graph,0
+math_error,69,73185,thread_struct,trap_nr,112,4294967295,19,integer_representation,source_call_graph,0
+tsc_read_refs,40,76157,unsigned long long,,0,4294967295,4294967295,integer_representation,source_call_graph,0
+lapic_cal_handler,35,76155,unsigned int,,0,4294967295,16777215,integer_representation,source_call_graph,0
+lapic_cal_handler,44,76155,unsigned int,,0,4294967295,4294967295,integer_representation,source_call_graph,0
+do_signal_stop,44,71568,signal_struct,group_exit_code,96,4294967295,31,integer_representation,source_call_graph,0
+init_cpu_worker_pool,10,77364,worker_pool,cpu,4,4294967295,7,integer_representation,source_call_graph,0
+srcu_funnel_exp_start,84,72026,srcu_usage,srcu_gp_seq_needed_exp,104,,18446744073709551612,unproved_new_stored_value,source_call_graph,0
+bpf_send_signal_common,145,70647,send_signal_irq_work,type,44,4294967295,1,integer_representation,source_call_graph,0
+__bpf_prog_select_runtime,18,61309,int,,0,4294967295,4294967284,integer_representation,source_call_graph,0
+acct_arg_size,22,63165,linux_binprm,vma_pages,8,,4503599627370495,unproved_new_stored_value,source_call_graph,0
+__proc_create,137,68182,proc_dir_entry,nlink,88,4294967295,2,integer_representation,source_call_graph,0
+xz_dec_bcj_run,74,77855,xz_dec_bcj,ret,4,4294967295,7,integer_representation,source_call_graph,0
+xz_dec_bcj_run,125,77855,xz_dec_bcj,ret,4,4294967295,7,integer_representation,source_call_graph,0
+acpi_ex_resolve_multiple,199,76155,unsigned int,,0,4294967295,255,integer_representation,source_call_graph,0
+acpi_ps_next_parse_state,68,39367,acpi_walk_state,return_used,20,255,1,integer_representation,source_call_graph,0
+pnp_build_option,23,67453,pnp_option,type,24,,2048,unproved_new_stored_value,source_call_graph,0
+thermal_zone_device_set_mode,79,73134,thermal_zone_device,mode,648,4294967295,1,integer_representation,source_call_graph,0
+hid_map_usage_clear,51,60182,hid_usage,type,16,255,3,integer_representation,source_call_graph,0
+hid_map_usage_clear,53,60182,hid_usage,code,14,65535,613,integer_representation,source_call_graph,0
+hid_map_usage,49,60182,hid_usage,type,16,255,17,integer_representation,source_call_graph,0
+mas_wr_preallocate,111,63439,ma_state,store_type,80,4294967295,9,integer_representation,source_call_graph,0
+mas_store,127,63439,ma_state,store_type,80,4294967295,9,integer_representation,source_call_graph,0
+mas_preallocate,115,63439,ma_state,store_type,80,4294967295,9,integer_representation,source_call_graph,0

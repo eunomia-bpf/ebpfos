@@ -25,6 +25,10 @@ def generate(runner, build, raw, prepared, *, complete_image=False,
             bound_writers=writers,bound_fields=build/(writers.name+'.fields.tsv'),
             open_writers=build/(writers.name+'.unknown.tsv'),
             write_effects=effects)
+        if '--argument-bounds' in interface:
+            arguments=build/'field-integer-calls.tsv'
+            command.extend(['--argument-bounds',arguments])
+            outputs.update(integer_calls=arguments)
     rc,text=runner.cached_command('image/field-authority',command,
         raw/'field-authority.gz',{'unit':prepared,'btf':runner.image_btf()},
         outputs,timeout=timeout)

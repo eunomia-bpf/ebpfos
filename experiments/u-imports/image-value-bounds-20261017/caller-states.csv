@@ -1,0 +1,12 @@
+record,state,count
+argument,closed,3753
+argument,no_callers,30
+argument,open_address_or_call_type,3074
+argument,open_assembly_callers,8591
+argument,open_definition,3
+call_witness,previous_round_only,3400
+result,all_reachable_returns,6774
+result,no_normal_return,2
+result,open_assembly_control,3975
+result,open_definition,251
+return_witness,previous_round_only,2870

@@ -1,0 +1,38 @@
+# Whole-source integer bounds across calls, 2026-10-17
+
+**Replaceable-in-place gain0; scheduler linked in place gain0.** This change extends generated field-writer evidence across actual source calls and returns. It adds no accepted read contract, runtime check, annotation, permission or verifier change. The latest committed RT report counts2,148 image functions and268 scheduler functions linked in place; the WK headline still reports2,145/20,965 and268/827. These are separately published running-image measurements, not results of this metadata analysis. Per-call cost and the existing per-process/agent demonstrations receive no new credit.
+
+The C++ analysis starts with no inferred argument or result facts. A formal receives a bound only if every original caller supplies a bounded value through an exact prototype and calling convention. Address escapes, changed call types, interposable/variadic definitions, assembly callers and incomplete external caller graphs keep it open. Local closed definitions can be analysed in scoped builds. A result needs every reachable normal source return; declarations, interposable definitions, naked functions and any source assembly refuse a result proof. A literal assembly return can bypass LLVM's listed returns. Every inference round consumes only the previous round, so an ungrounded caller/result cycle contributes no fact. A new unknown caller invalidates an earlier result on a fresh analysis.
+
+Constants, representation operations and exact executable source guards supply the bounds. LLVM assumptions, incoming optimization attributes and range metadata supply none. The pass adds no attributes and changes no IR. It retains the actual call/return witnesses used for each accepted numeric update, including the derivation round; it does not recompute witnesses using its own final answer. These are source-value observations, not new checked global-function contracts. Existing writer, initializer, partial/bulk-write, byte-intermediate and lifetime obligations still apply.
+
+[Input identities](inputs.csv) describe the same borrowed145,108,612-byte complete source used by the preceding U step and the actual L1 image BTF. Both compiler arms use one frozen compiler/header closure at4fe9d2275, with only the recorded U source changes; the baseline is freshly built from that closure. [Compiler dependencies](source-dependencies.csv) and tool hashes remain available. This is a metadata traversal of21,046 preserved bodies, not a whole-image compilation/admission batch; no new guest ran. All raw commands, successful host diagnostics, preliminary/final tables, immutable sources and tools are retained in `results/u-image-value-bounds-20261017/`, principally its member-checked `build.tar.gz`. Canonical IR, BTF and images were borrowed, never copied. The older preliminary candidate did not yet exclude assembly-containing result bodies: its4813 result observations and632 arguments are diagnostic only. The final result is2854/627 below; the overwritten preliminary binary is not claimed replayable.
+
+[Counts](counts.csv), [every inferred numeric formal/result](inferred-values.csv), [call/result states](caller-states.csv) and every [derivation witness, part1](derivations-01.csv)/[part2](derivations-02.csv) retain the complete generated evidence:
+
+| Measurement | Final |
+|---|---:|
+| Numeric formal bounds, every caller checked in source | 627 |
+| Numeric result bounds, every reachable return checked in source | 2,854 |
+| Inference rounds | 8 |
+| Actual accepted-update call/return witnesses | 3,400 /2,870 |
+| Writer/initializer records retained | 173,418 |
+| Writer records changed | 24 in20 functions |
+| Newly bounded /tighter stored values | 3 /19, in19 functions |
+| Field summaries changed /numeric maxima improved | 9 /7 |
+| Previously unbounded field summaries now bounded | 2 |
+| Unresolved all-field effects /scalar spans | 90,205 /22,592, unchanged |
+| Closed field writer graphs /promoted reads | 0 /0 |
+| Generated field hints: inference /Linux annotations /proposals | 0 /213 /1, unchanged |
+| New /existing manual annotations | 0 /1 |
+| Added runtime checks | 0 |
+
+[Every writer delta](writers.csv) and [field summary delta](fields.csv) include all observations, not just favourable ones. `linux_binprm.vma_pages` and `pnp_option.type` gain observed maxima; source callers also tighten stored enums and masks. The call into `init_cpu_worker_pool` supplies a CPU value at most7, but the **field** `worker_pool.cpu` remains at4294967295 because another original writer stores-1. A bounded caller is not an all-writer invariant. Likewise, every field remains open while the complete [unknown-effect ledger](open-effects.csv) contains unbound destinations, native/assembly effects and lifecycle transitions. No field hint or typed-store obligation has been accepted from these observations.
+
+[108 host controls](controls.csv) pass:31 call/result inference and invalidation cases;6 real field-writer integrations;21 existing source-edge/initializer cases;11 generated-hint cases;16 bulk-effect cases;9 existing source-bound negatives;5 metadata-publication cases and9 pipeline cases. The new controls cover all-caller maxima, an unknown extra caller, actual and wrong source edges, negative signed values, ignored assumptions, poison/undef, escaping addresses, prototype/calling-convention changes, incomplete/closed scopes, assembly callers/returns, local aliases, grounded forwarding and ungrounded recursion. Every inference-only fixture keeps its IR byte-identical.225 paired host tables remain unchanged, as do [all8 full-image authority/pointer/hint/unknown/effect tables](unchanged-tables.csv). Writer-value and field-summary evidence change only as reported.
+
+The normal WK metadata helper now retains `--argument-bounds` output when the frozen C++ tool advertises it. Current tools retain11 outputs; prior effect tools retain10, and older authority-only tools keep their existing profile. A real two-tool helper replay retains10/11 files and identical authority, with the actual source-guarded writer bound in the current output. Field authority is still published last, after its metadata; interrupted publication retains its original refusal. WK compiler-source hashing and source snapshots already include the new C++ header and helper, so no extra hand-maintained registry is added. Containing WK acceptance remains pending its ordinary refresh; U launched no second image batch and made no execution claim.
+
+The [published regression inventory](regressions.csv) is not an isolated causal attribution to U. Its16 current admission losses include pointer and CPU-offset stops; the older U candidate intervals likewise retain explicit uncertainty. [Saved exact outcomes](saved-stops.csv) still show `init_file` refusing field authority at11 (`type=54169,off=120,size=4`) and `pcpu_chunk_refresh_hint` refusing an unbounded offset at345. `pcpu_next_md_free_region` has a saved admitted own body but an incomplete callee closure. Those are readbacks of the earlier WK KVM results, not fresh tests or repairs by this step. The new generated evidence preserves their checks. Whole-writer destination/effect and initialization/publication/deletion closure remain necessary before reads can use a field bound.
+
+[Archive identity](archives.csv) records4,911 matched regular/hard-link members,235,185,460 logical bytes, with no canonical input copies. The owned build is retired after this analysis and its extracts reach origin/main; compressed current replay remains available. Previous pushed cleanup removed4,762 U files/253,596,475 logical bytes and left zero U builds before this step.

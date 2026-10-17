@@ -1,0 +1,32 @@
+function,evidence,original_attribution,current_stop,instruction,repaired_by_this_step
+__note_gp_changes,current_cohort_loss,no isolated U commit established by this comparison,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,98,0
+can_vma_merge_left,current_cohort_loss,no isolated U commit established by this comparison,pointer_provenance: # invalid mem access 'scalar',128,0
+can_vma_merge_right,current_cohort_loss,no isolated U commit established by this comparison,pointer_provenance: # invalid mem access 'scalar',164,0
+check_vma_flags,current_cohort_loss,no isolated U commit established by this comparison,pointer_provenance: # invalid mem access 'scalar',72,0
+choose_idle_cpu,current_cohort_loss,no isolated U commit established by this comparison,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,42,0
+current_time,current_cohort_loss,no isolated U commit established by this comparison,pointer_provenance: # invalid mem access 'scalar',195,0
+default_send_IPI_single_phys,current_cohort_loss,no isolated U commit established by this comparison,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,52,0
+lru_add_drain_cpu,current_cohort_loss,no isolated U commit established by this comparison,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,84,0
+pcpu_chunk_refresh_hint,current_cohort_loss,no isolated U commit established by this comparison,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,345,0
+pcpu_find_block_fit,current_cohort_loss,no isolated U commit established by this comparison,no_diagnostic,593,0
+post_init_entity_util_avg,current_cohort_loss,no isolated U commit established by this comparison,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,38,0
+rcu_watching_snap_save,current_cohort_loss,no isolated U commit established by this comparison,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,43,0
+sane_fdtable_size,current_cohort_loss,no isolated U commit established by this comparison,verifier_limit: The sequence of # jumps is too complex.,21,0
+sched_use_asym_prio,current_cohort_loss,no isolated U commit established by this comparison,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,55,0
+ttwu_do_activate,current_cohort_loss,no isolated U commit established by this comparison,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,73,0
+ttwu_queue_wakelist,current_cohort_loss,no isolated U commit established by this comparison,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,108,0
+___free_pages,original_loss_U_in_candidate_interval,candidate interaction interval only; no isolated causal commit,admitted,,0
+__file_ref_put,original_loss_U_in_candidate_interval,class mechanism/source attribution; per-function causal commit not isolated,btf_prototype: arg## fixed memory cannot erase typed write authority,22,0
+__hrtimer_get_next_event,original_loss_U_in_candidate_interval,class mechanism/source attribution; per-function causal commit not isolated,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",188,0
+_raw_read_lock,original_loss_U_in_candidate_interval,class mechanism/source attribution; per-function causal commit not isolated,admitted,,0
+_raw_read_unlock,original_loss_U_in_candidate_interval,class mechanism/source attribution; per-function causal commit not isolated,admitted,,0
+account_system_time,original_loss_U_in_candidate_interval,class mechanism/source attribution; per-function causal commit not isolated,admitted,,0
+arch_pick_mmap_layout,original_loss_U_in_candidate_interval,class mechanism/source attribution; per-function causal commit not isolated,admitted,,0
+check_vma_flags,original_loss_U_in_candidate_interval,class mechanism/source attribution; per-function causal commit not isolated,pointer_provenance: # invalid mem access 'scalar',72,0
+d_flags_for_inode,original_loss_U_in_candidate_interval,class mechanism/source attribution; per-function causal commit not isolated,admitted,,0
+hrtimer_update_next_event,original_loss_U_in_candidate_interval,class mechanism/source attribution; per-function causal commit not isolated,other: pointer store: stored value is untrusted or expired,25,0
+init_file,original_loss_U_in_candidate_interval,class mechanism/source attribution; per-function causal commit not isolated,field_authority: pointer store: field authority missing for func## type=# off=# size=#,11,0
+inode_init_always_gfp,original_loss_U_in_candidate_interval,class mechanism/source attribution; per-function causal commit not isolated,btf_metadata: pointer store: stored value is not a BTF pointer,34,0
+place_entity,original_loss_U_in_candidate_interval,class mechanism/source attribution; per-function causal commit not isolated,admitted,,0
+sched_balance_trigger,original_loss_U_in_candidate_interval,class mechanism/source attribution; per-function causal commit not isolated,admitted,,0
+vma_set_page_prot,original_loss_U_in_candidate_interval,class mechanism/source attribution; per-function causal commit not isolated,admitted,,0

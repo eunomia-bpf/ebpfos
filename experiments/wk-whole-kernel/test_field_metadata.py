@@ -7,12 +7,13 @@ import unittest
 from field_metadata import generate
 
 class FieldMetadata(unittest.TestCase):
-    def setup_runner(self,modern=True,fail_pack=None):
+    def setup_runner(self,modern=True,fail_pack=None,integer_calls=False):
         commands=[];packed=[]
         def command(kind,argv,log,inputs,outputs,**options):
             commands.append((kind,list(map(str,argv)),outputs))
             if kind=='image/field-interface':
-                return 0,'--writer-bounds --field-hints --writer-effects'if modern else '--writer-bounds --field-hints'
+                profile='--writer-bounds --field-hints --writer-effects'if modern else '--writer-bounds --field-hints'
+                return 0,profile+(' --argument-bounds'if integer_calls else '')
             for key,path in outputs.items():path.write_text(key+'\n')
             return 0,''
         def pack(path,data):
@@ -36,6 +37,15 @@ class FieldMetadata(unittest.TestCase):
             root=Path(tmp);runner,commands,_=self.setup_runner()
             generate(runner,root,root,root/'source.bc')
             self.assertNotIn('--complete-image',commands[1][1])
+
+    def test_integer_evidence_is_optional_for_frozen_effect_tools(self):
+        with TemporaryDirectory()as tmp:
+            root=Path(tmp);runner,commands,packed=self.setup_runner(integer_calls=True)
+            outputs=generate(runner,root,root,root/'source.bc',complete_image=True)
+            self.assertEqual(len(outputs),11)
+            self.assertIn('--argument-bounds',commands[1][1])
+            self.assertIn('field-integer-calls.tsv.gz',packed)
+            self.assertEqual(packed[-1],'field-authority.tsv.gz.tmp')
 
     def test_frozen_prior_interface_keeps_only_measured_authority(self):
         with TemporaryDirectory()as tmp:
