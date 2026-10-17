@@ -389,7 +389,10 @@ on-demand linking remains independent of this three-export demonstration.
 `task_view_trial.h` provides a cold,native-bootstrap owner for one task's trial
 selection. It privately retains current/previous descriptors,arms recovery before
 dispatch,and requires explicit rollback after an uncertain reply. Commit refuses
-after failed begin/restoration;successful commit drops the backup. Ordinary
-component calls never consult it. See its serialization/lifetime contract and
-[real SQLite rollback and lost-reply controls](policy-conflict/rollback-analysis.md).
+after failed begin/restoration;successful commit drops the backup. Close is a
+trial to native too: failed replies retain a pending backup, require explicit
+rollback, and refuse another close until recovery. Ordinary component calls
+never consult this owner. See its serialization/lifetime contract,
+[SQLite rollback controls](policy-conflict/rollback-analysis.md) and the
+[old-header close regression](policy-conflict/close-analysis.md).
 It does not infer shared-state compatibility or undo application effects.

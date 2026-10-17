@@ -1,0 +1,13 @@
+group,phase,property,result,expected,pass
+1,8,close-recovery-pending,0,1,0
+1,8,close-native-candidate,17,-1,0
+1,8,close-backup-retained,-1,17,0
+1,8,close-unknown-not-committable,-22,-130,0
+1,8,close-pending-retry-refused,0,-16,0
+1,8,close-recovery-refused,-22,-1,0
+1,8,close-backup-after-refusal,-1,17,0
+1,8,close-pending-after-refusal,0,1,0
+1,8,close-recovery-retry,-22,0,0
+1,8,close-recovered-owner,-1,17,0
+1,8,close-probe-eager-root-calls,0,1,0
+1,9,close-to-native,-22,0,0

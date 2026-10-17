@@ -33,6 +33,12 @@ static int late_journal_control(rt_task_view_owner &copy,bpf_object *manager,int
  int rc=rt_task_view_select(manager,incoming);if(rc){::close(incoming);return rc;}
  copy.previous=copy.current;copy.current=incoming;copy.active=1;return 0;
 }
+// The preceding close implementation: no pending journal if the reply is lost.
+static int unjournaled_close_control(rt_task_view_owner &copy,bpf_object *manager){
+ int rc=rt_task_view_select(manager,-1);if(rc)return rc;
+ if(copy.current>=0)::close(copy.current);
+ copy.current=copy.previous=-1;copy.initialized=0;return 0;
+}
 static int rollback_child(unsigned g,int backing,RollbackControl *s,Channel *channels,bool native,int *views,Loaded &parent,rt_task_component_views &component){
  for(unsigned i=0;i<2;++i){
   ::close(channels[i].command[1]);::close(channels[i].start[1]);::close(channels[i].report[0]);
@@ -107,8 +113,39 @@ static int rollback_child(unsigned g,int backing,RollbackControl *s,Channel *cha
     case 5:check(p,"begin-native",rt_task_view_trial_begin(&owner,manager.object,-1),0);break;
     case 6:check(p,"rollback-native",rt_task_view_trial_finish(&owner,manager.object,0),0);break;
     case 7:check(p,"second-eager-trial",rt_task_view_trial_begin(&owner,manager.object,eager),0);break;
-    case 8:check(p,"commit-eager",rt_task_view_trial_finish(&owner,manager.object,1),0);break;
-    case 9:check(p,"choose-native",rt_task_view_owner_choose(&owner,manager.object,-1),0);break;
+    case 8:{
+     check(p,"commit-eager",rt_task_view_trial_finish(&owner,manager.object,1),0);
+     auto read_count=[&](unsigned slot){struct Key{unsigned pid,slot;}key{(unsigned)getpid(),slot};unsigned long long value=0;if(component.counts>=0&&bpf_map_lookup_elem(component.counts,&key,&value)&&errno!=ENOENT)++errors;return value;};
+     auto probe=[&](const char *label,int version){unsigned long long before[2]={read_count(0),read_count(RT_TASK_EXPORTS)};auto r=application(1,1,uri);check(p,label,r.errors,0);if(component.counts>=0){check(p,"close-probe-old-root-calls",read_count(0)-before[0],version==0);check(p,"close-probe-eager-root-calls",read_count(RT_TASK_EXPORTS)-before[1],version==1);}};
+     auto late=owner;late.current=fcntl(owner.current,F_DUPFD_CLOEXEC,0);
+     check(p,"legacy-close-private-lease",late.current>=0,1);
+     check(p,"legacy-close-reply-failure",unjournaled_close_control(late,write_only.object),-EPERM);
+     check(p,"legacy-close-reports-idle",late.active,0);
+     check(p,"legacy-close-still-initialized",late.initialized,1);
+     probe("legacy-close-native-query",-1);if(late.current>=0)::close(late.current);
+     check(p,"restore-before-close-trial",rt_task_view_select(manager.object,owner.current),0);
+     int previous=owner.current;
+     check(p,"close-reply-failure",rt_task_view_owner_close(&owner,write_only.object),-EPERM);
+     check(p,"close-recovery-pending",owner.active,1);
+     check(p,"close-still-initialized",owner.initialized,1);
+     check(p,"close-native-candidate",owner.current,-1);
+     check(p,"close-backup-retained",owner.previous,previous);
+     check(p,"close-backup-fd-live",fcntl(previous,F_GETFD)>=0,1);
+     check(p,"close-unknown-not-committable",rt_task_view_trial_finish(&owner,manager.object,1),-EOWNERDEAD);
+     check(p,"close-pending-retry-refused",rt_task_view_owner_close(&owner,manager.object),-EBUSY);
+     probe("pending-close-native-query",-1);
+     check(p,"close-recovery-refused",rt_task_view_trial_finish(&owner,blocked.object,0),-EPERM);
+     check(p,"close-backup-after-refusal",owner.previous,previous);
+     check(p,"close-pending-after-refusal",owner.active,1);
+     probe("refused-recovery-native-query",-1);
+     check(p,"close-recovery-retry",rt_task_view_trial_finish(&owner,manager.object,0),0);
+     check(p,"close-recovered-owner",owner.current,previous);
+     check(p,"close-recovered-idle",owner.active,0);
+     probe("recovered-close-eager-query",1);break;
+    }
+    case 9:check(p,"close-to-native",rt_task_view_owner_close(&owner,manager.object),0);
+     check(p,"closed-owner-uninitialized",owner.initialized,0);
+     check(p,"reinitialize-after-close",rt_task_view_owner_init(&owner,manager.object),0);break;
     }
    }
    s->action_end[p]=app_time();s->version[p]=native?-1:expected_version(p);
@@ -163,7 +200,7 @@ int main(int argc,char **argv){
  std::ofstream history("/output/peer-jobs.csv");history<<"index,begin_ns,end_ns,queries,checksum,errors,cpu_begin,cpu_end\n";
  unsigned n=s->history_size.load();for(unsigned i=0;i<n;++i){auto &r=s->history[i];history<<i<<','<<r.begin<<','<<r.end<<','<<r.queries<<','<<r.checksum<<','<<r.errors<<','<<r.cpu_begin<<','<<r.cpu_end<<'\n';errors+=r.errors;}
  std::ofstream overlap("/output/switch-overlap.csv");overlap<<"phase,peer_jobs_overlapping,required,pass\n";
- for(unsigned p=0;p<phases;++p){unsigned hits=0;for(unsigned i=0;i<n;++i)hits+=s->history[i].begin<s->action_end[p]&&s->history[i].end>s->action_begin[p];bool required=!native&&(p==2||p==4||p==5||p==6||p==7||p==9);overlap<<p<<','<<hits<<','<<required<<','<<(!required||hits>0)<<'\n';errors+=required&&!hits;}
+ for(unsigned p=0;p<phases;++p){unsigned hits=0;for(unsigned i=0;i<n;++i)hits+=s->history[i].begin<s->action_end[p]&&s->history[i].end>s->action_begin[p];bool required=!native&&(p==2||p==4||p==5||p==6||p==7||p==8||p==9);overlap<<p<<','<<hits<<','<<required<<','<<(!required||hits>0)<<'\n';errors+=required&&!hits;}
  if(observed&&!native)for(auto &program:component.programs){auto value=read_count(0,program.slot);counts<<"99,0,"<<program.version<<','<<program.slot<<','<<value<<'\n';errors+=program.version==0?value!=0:value<n;}
  errors+=s->overflow.load()!=0;
  for(unsigned v=0;v<2;++v)component.detach(v);

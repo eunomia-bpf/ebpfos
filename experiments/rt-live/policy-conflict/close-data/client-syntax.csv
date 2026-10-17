@@ -1,0 +1,3 @@
+compiler,language,rc,SDK_includes
+clang-18,-xc,0,True
+clang++-18,-xc++,0,True

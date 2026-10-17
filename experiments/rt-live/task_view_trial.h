@@ -16,7 +16,9 @@
  * new selection. Failed restoration keeps BOTH leases and the pending trial;
  * retry with a usable manager. An error after dispatch can leave the actual
  * selection uncertain: the journal is armed BEFORE dispatch and commit refuses
- * until a successful begin. A failed rollback also requires explicit recovery,
+ * until a successful begin. Close is a trial to native selection too: a failed
+ * close retains the old graph and requires rollback before retrying close.
+ * A failed rollback also requires explicit recovery,
  * even if the request failed before execution. Commit discards the backup. Neither operation
  * infers compatibility or undoes effects of calls made during the trial. */
 struct rt_task_view_owner {int current,previous,active,initialized,published;};
@@ -68,8 +70,10 @@ static inline int rt_task_view_owner_close(struct rt_task_view_owner *owner,
 {
  if(!owner->initialized)return -EINVAL;
  if(owner->active)return -EBUSY;
- int rc=rt_task_view_select(manager,-1);if(rc)return rc;
- if(owner->current>=0)close(owner->current);
- owner->current=owner->previous=-1;owner->initialized=0;return 0;
+ /* A failed reply can follow a successful selection. Keep the old lease and
+  * a pending journal until native selection is acknowledged or rolled back. */
+ int rc=rt_task_view_trial_begin(owner,manager,-1);if(rc)return rc;
+ rc=rt_task_view_trial_finish(owner,manager,1);if(rc)return rc;
+ owner->initialized=0;return 0;
 }
 #endif

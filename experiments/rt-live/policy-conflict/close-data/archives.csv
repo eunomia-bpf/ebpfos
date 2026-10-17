@@ -1,0 +1,4 @@
+path,bytes,sha256,CRC_readback
+results/rt-policy-close-20261017-01/inputs.zip,20056360,dc251132d8299174e0da9973cf41289d2adffe80acfce9fc17c8950ad95f8e63,passed
+results/rt-policy-close-20261017-01/outputs.zip,160425,17dacd668987049c991fe603e4b26b583aa7d20bf571a59f0cfb152a0fb519d0,passed
+results/rt-policy-close-20261017-01/prior-replay.zip,1840997,4d9bebcea0db8a40fd550c0947933528f068181e993f090bcb6ea8284dd1bd0f,passed
