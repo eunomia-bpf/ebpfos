@@ -1,5 +1,5 @@
 check,actual,passed
-compressed replay members equal,356,True
+compressed replay members equal,357,True
 diagnostic runtime CSVs reproduce,9,True
 checked artifact files materialize exactly,15,True
 entry bytes and decoded targets match,50,True

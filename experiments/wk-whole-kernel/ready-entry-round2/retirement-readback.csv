@@ -1,0 +1,6 @@
+check,actual,passed,new_KVM_calls
+runtime CSVs reproduce after retirement,9,True,0
+compressed replay members read back,357,True,0
+verified artifact files restored exactly,15,True,0
+parent replay fallback after older raw retirement,1,True,0
+actual entry-byte records retained,50,True,0

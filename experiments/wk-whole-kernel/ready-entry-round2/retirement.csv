@@ -1,0 +1,4 @@
+path,regular_files,allocated_regular_file_bytes,evidence_pushed_before_removal,removed
+.build/wk-ready-entry-round2-20261017T180225Z,1241,140292096,5c4360e57,True
+results/wk-ready-mm-20261017T172339Z,1063,17637376,5c4360e57,True
+results/wk-ready-entry-round2-20261017T180225Z/artifacts/plain-load-files,25,,5c4360e57,True

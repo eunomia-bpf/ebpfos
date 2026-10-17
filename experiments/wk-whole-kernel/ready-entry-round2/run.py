@@ -11,7 +11,17 @@ def command(raw,label,argv):
  if q.returncode:raise RuntimeError(q.stderr.decode(errors='replace')[-2000:])
  return q
 
+def parent_raw(preferred=BASE):
+ # The preceding full raw may retire;the latest retained replay has the same
+ # small compiler closure and a saved command template for the next cut.
+ if (preferred/'replay-inputs.zip').is_file():return preferred
+ if STATE.exists():
+  prior=Path(json.loads(STATE.read_text())['raw'])
+  if (prior/'replay-inputs.zip').is_file():return prior
+ raise FileNotFoundError('a retained derived-input replay is required')
+
 def prepare(selection):
+ parent=parent_raw()
  name='wk-ready-entry-round2-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ');w=ROOT/'.build'/name;raw=ROOT/'results'/name;w.mkdir();raw.mkdir();HERE.mkdir(exist_ok=True)
  pin=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip();s=dict(build=str(w),raw=str(raw),phase='host preparation',runtime_revision=pin);STATE.write_text(json.dumps(s))
  rows=json.loads(selection.read_text());packed(raw/'selection.json.gz',json.dumps(rows).encode())
@@ -19,7 +29,7 @@ def prepare(selection):
   q=csv.DictWriter(f,fieldnames=['id','function','source','BusyBox','pointer_arguments','prototype'],extrasaction='ignore',lineterminator='\n');q.writeheader();q.writerows(rows)
  with(w/'offers.csv').open('w')as f:
   q=csv.DictWriter(f,fieldnames=['id','function','complete_load_admitted','unit','object','load_object','fields'],extrasaction='ignore',lineterminator='\n');q.writeheader();q.writerows(dict(r,**{k:str((ROOT/r[k]).resolve())for k in ['unit','object','load_object','fields']})for r in rows)
- with zipfile.ZipFile(BASE/'replay-inputs.zip')as z:
+ with zipfile.ZipFile(parent/'replay-inputs.zip')as z:
   for n in z.namelist():
    if n.startswith('build/source/')or n in ['build/compiled-imports','build/providers.json.gz']:
     p=w/n.removeprefix('build/');p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(z.read(n))
@@ -30,6 +40,9 @@ def prepare(selection):
   if Path(path).suffix not in ['.py','.cpp','.h','.c','.sh']:continue
   p=w/'source'/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(subprocess.check_output(['git','show',pin+':'+path],cwd=ROOT))
  p=w/'source'/HERE.relative_to(ROOT)/'run.py';p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(Path(__file__).read_bytes())
+ template=parent/'prepare-template.json.gz'
+ if not template.exists():template=parent/'prepare-command.json.gz'
+ (raw/'prepare-template.json.gz').write_bytes(template.read_bytes())
  finish_preparation(s)
 
 def finish_preparation(s):
@@ -40,7 +53,7 @@ def finish_preparation(s):
  attempt=0;prepare_work=w/'prepare'
  while prepare_work.exists():
   attempt+=1;prepare_work=w/('prepare-retry'+str(attempt))
- cmd=json.loads(gzip.decompress((BASE/'prepare-command.json.gz').read_bytes()));cmd[1]=str(w/'source/experiments/rt-live/ondemand_prepare.py')
+ cmd=json.loads(gzip.decompress((raw/'prepare-template.json.gz').read_bytes()));cmd[1]=str(w/'source/experiments/rt-live/ondemand_prepare.py')
  for k,v in {'--manifest':w/'intake/manifest.json.gz','--units':w/'intake/units','--image':IMAGE/'vmlinux','--compiled-imports':w/'compiled-imports','--provider-manifest':w/'providers.json.gz','--work':prepare_work,'--out':raw/'prepare'}.items():cmd[cmd.index(k)+1]=str(v)
  packed(raw/'prepare-command.json.gz',json.dumps(cmd).encode());command(raw,'prepare-result',cmd)
  prepared=json.loads((prepare_work/'functions.json').read_text())
