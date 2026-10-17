@@ -34,6 +34,19 @@ describe the new stored value prevent a bound. Pointer candidates still need
 independent pointee, lifetime and phase checks. No general after-initialization
 phase proof is implemented by this output.
 
+Value evidence includes decoded memory-destination MOVs and existing direct
+per-CPU stores, using the decoder's actual store width. Constants are truncated
+to those written bits; a bound on a wider unknown value is capped by that
+width. Atomic exchange stores its operand. Atomic AND and unsigned minimum
+bound the new word independently of the old word; their operand is not the
+literal stored result. Other atomic updates need a separate old-value
+invariant and remain unresolved. This preserves bytewise summaries: an atomic
+minimum with256 can store127, so its mask/limit cannot be treated as an exact
+constant with a zero low byte. No atomic ordering, volatility, CPU selection,
+instruction or existing field authority is changed. The [new-value batch](../../experiments/u-imports/stored-value-bounds-20261017/analysis.md)
+resolves125 writer observations and26 field-value obligations, with every
+alias, initialization and phase obligation still open and no stronger reads.
+
 The writer census also emits `HINTS.writers.tsv` (or `--writer-bounds PATH`),
 `PATH.fields.tsv` and `PATH.unknown.tsv`. These record each described integer
 write and initializer, the combination of observed writers of each declaring

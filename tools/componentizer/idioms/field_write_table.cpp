@@ -15,6 +15,7 @@
 #include "generated_field_hints.h"
 #include "source_memory_effects.h"
 #include "source_integer_bounds.h"
+#include "source_stored_integer_bounds.h"
 #include "image_integer_bounds.h"
 #include "written_object_fields.h"
 #include "union_representation_writes.h"
@@ -1189,20 +1190,26 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
       unsigned site=instructionIndex++;
       Value *destination=nullptr,*value=nullptr;
       unsigned bytes=0;
+      std::optional<ebpfos::StoredIntegerOperation> storedOperation;
       // A lowered GS store still writes its original field. Its scalar
       // call result says nothing about the stored value; use the exact
       // footprint and preserved operand, including literal NULL.
       auto cpuWrite=ebpfos::percpuStoreFootprint(instruction,image);
       if (cpuWrite) {
         destination=cpuWrite->first;value=cpuWrite->second;bytes=cpuWrite->bytes;
+        if(value)storedOperation=ebpfos::StoredIntegerOperation::Assign;
       } else if (auto source=sourceMemoryStore(instruction)) {
         destination=source->memory;value=source->value;bytes=source->bytes;
+        storedOperation=ebpfos::StoredIntegerOperation::Assign;
       } else if (auto *store=dyn_cast<StoreInst>(&instruction)) {
         destination=store->getPointerOperand();value=store->getValueOperand();
+        storedOperation=ebpfos::StoredIntegerOperation::Assign;
       } else if (auto *exchange=dyn_cast<AtomicCmpXchgInst>(&instruction)) {
         destination=exchange->getPointerOperand();value=exchange->getNewValOperand();
+        storedOperation=ebpfos::StoredIntegerOperation::Assign;
       } else if (auto *rmw=dyn_cast<AtomicRMWInst>(&instruction)) {
         destination=rmw->getPointerOperand();value=rmw->getValOperand();
+        storedOperation=ebpfos::sourceAtomicStoredOperation(*rmw);
       } else if (auto *call=dyn_cast<CallBase>(&instruction)) {
         if(call->getIntrinsicID()==Intrinsic::assume) {
           // This intrinsic changes the optimizer's domain, not stored bytes.
@@ -1317,19 +1324,20 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
             if (!field)openWriter(true,function.getName(),std::to_string(site),"partial_or_unbound_scalar_field");
             else {
               auto &hint=scalarHints[{field->root,field->offset}];++hint.writes;
-              SmallPtrSet<Value *,16> visited;
-              auto maximum=(isa<StoreInst>(instruction) || isa<AtomicCmpXchgInst>(instruction)) ?
-                  ebpfos::sourceIntegerBound(value,instruction,dominance,visited,&integerBounds.facts):
-                  std::optional<ebpfos::SourceIntegerBound>{};
+              auto maximum=storedOperation ? ebpfos::sourceStoredIntegerBound(value,bytes*8,
+                  *storedOperation,instruction,dominance,&integerBounds.facts) :
+                  std::optional<ebpfos::SourceStoredIntegerBound>{};
               if (!maximum)hint.unproved=true;
               else {
-                rememberScalarMaximum(hint,maximum->maximum,isa<ConstantInt>(value));
+                rememberScalarMaximum(hint,maximum->maximum,maximum->exact);
                 hint.guarded+=maximum->guarded;
               }
               writerBounds<<function.getName()<<'\t'<<site<<'\t'<<field->root<<'\t'
                   <<image.name(field->root)<<'\t'<<field->name<<'\t'<<field->offset<<'\t';
               if(maximum)writerBounds<<maximum->maximum;
-              writerBounds<<'\t'<<(maximum ? (maximum->interprocedural ? "source_call_graph" : maximum->guarded ? "source_branch" : "integer_representation") :
+              writerBounds<<'\t'<<(maximum ? (isa<AtomicRMWInst>(instruction) ? "atomic_new_value" :
+                  isa<CallBase>(instruction) ? "decoded_store_new_value" :
+                  maximum->interprocedural ? "source_call_graph" : maximum->guarded ? "source_branch" : "integer_representation") :
                   "unproved_new_stored_value")<<"\t0\n";
             }
           }

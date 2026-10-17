@@ -1,0 +1,2 @@
+path,bytes,sha256,regular_members,symlinks,logical_bytes,verification
+results/u-stored-bounds-20261017/build.tar.gz,33649607,b8403c62c631d66cf199b3cf9fee3cc6222a3bf737eef738ab170b254511708d,5976,6,211938309,every regular and symlink member matches;canonical IR/BTF/images absent
