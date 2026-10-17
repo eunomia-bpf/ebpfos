@@ -21,6 +21,28 @@ object's existing operations pointer. Its normal lifetime protocol must retain
 both the table and view while any caller can reach the table. The generated
 code does not discover ownership or establish that protocol.
 
+For a declared owner, add `--owner-type owner_record --owner-table operations`
+and `--owner-view view`. Include its complete definition before the generated
+header. The C compiler checks that the operations member has the requested
+record type, the view member is a `struct file *`, and their storage does not
+overlap. These names describe a caller-supplied owner contract.
+
+`ebpfos_prepare_owned_operations(owner, original, descriptor)` acquires the
+immutable view's file reference, resolves every requested slot into a temporary
+table. Success fills the table and view member before the caller may publish
+the owner. Failure leaves the
+entire owner unchanged and drops any acquired reference. The destination must
+be unpublished and carry no previous live lease. The original table may be
+the owner's unpublished operations member. Other owner fields remain untouched.
+
+Once its ordinary object references exclude all operations callers, invoke
+`ebpfos_release_owned_operations(owner)` before freeing it. This clears the
+view member and drops that reference; another release of the same still-valid
+owner does nothing. It does not synchronize callers, make concurrent release
+safe, infer ownership or permit calls after release. Code lifetime still rests
+on the object's existing reference protocol. Neither helper runs on an ordinary
+operations call.
+
 The compiler accepts named, direct function-pointer members of a unique struct.
 Each requested original function must have a unique BTF function identity and
 the same return and parameter type IDs as the slot in that same image.
@@ -64,3 +86,8 @@ earlier slot resolved. These are host diagnostics. The PP
 [KVM analysis](../../../experiments/pp-process-versions/table-analysis.md)
 records execution through an original Linux caller and normal file/VMA
 lifetime handling, while retaining the native diagnostic constructor's scope.
+`test_ops_owned.py` additionally executes ten host reference/table transitions,
+including failure after a first slot resolves, selector closure/reuse and
+unpublished source aliasing. Wrong view/table types and overlapping owner
+storage fail C compilation. The [generated-lease KVM analysis](../../../experiments/pp-process-versions/lease-analysis.md)
+uses these helpers in the native diagnostic factory and release path.

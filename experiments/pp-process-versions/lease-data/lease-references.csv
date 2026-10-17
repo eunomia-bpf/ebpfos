@@ -1,0 +1,11 @@
+case,passed,get_calls,put_calls,old_view_references,new_view_references
+bad-descriptor-all-old,1,1,0,0,0
+missing-second-export-no-leak,1,2,1,1,0
+ambiguous-second-export-no-leak,1,3,2,1,0
+prepare-retains-view-and-table,1,4,2,2,0
+closed-selector-retains-owner,1,4,3,1,0
+reused-selector-captures-new-view,1,5,3,1,2
+release-drops-owner-reference,1,5,4,0,2
+release-twice-does-not-put-twice,1,5,4,0,2
+unpublished-table-source-alias,1,6,5,0,2
+all-references-balanced,1,6,7,0,0

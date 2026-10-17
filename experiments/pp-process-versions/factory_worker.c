@@ -19,7 +19,7 @@
 #include "../rt-live/function_view_resolver.h"
 static struct rt_function_view_process owner=RT_FUNCTION_VIEW_PROCESS_INITIALIZER(PP_PROCESS_VIEW_FD);
 static unsigned group,phase,memory_id,versions[4],programs[4];
-static int device,source;
+static int device,source,missing_view;
 static unsigned char *maps[4][2][2];
 static void fail(int line){printf("factory-worker-error,%u,%u,%d,%d\n",group,phase,line,errno);_exit(100);}
 #define CHECK(x) do{if(!(x))fail(__LINE__);}while(0)
@@ -66,6 +66,13 @@ static void controls(void)
   CHECK(result==-1&&error==(test==0||test==2?EBADF:test==1?EINVAL:EOPNOTSUPP));
   if(test<2)CHECK(dup2(saved,PP_PROCESS_VIEW_FD)==PP_PROCESS_VIEW_FD);
   printf("factory-control,%u,%u,%d,%d,1\n",group,test,result,error);
+ }
+ if(missing_view>=0){
+  CHECK(dup2(missing_view,PP_PROCESS_VIEW_FD)==PP_PROCESS_VIEW_FD);
+  errno=0;int result=rt_function_view_create(&owner,construct,&source),error=errno;
+  CHECK(result==-1&&error==ENOENT);
+  CHECK(dup2(saved,PP_PROCESS_VIEW_FD)==PP_PROCESS_VIEW_FD);
+  printf("factory-lease-refusal,%u,%d,%d,1\n",group,result,error);
  }
  close(saved);close(unrelated);CHECK(fd_count()==count);
  int readonly=open("/file-store/factory-policy",O_RDONLY);CHECK(readonly>=0);
@@ -131,9 +138,10 @@ static void busybox(int file)
 }
 int main(int argc,char **argv)
 {
- if(argc!=7)return 2;
+ if(argc!=8)return 2;
  alarm(90);setvbuf(stdout,NULL,_IOLBF,0);
  group=atoi(argv[1]);device=atoi(argv[2]);int next=atoi(argv[3]),input=atoi(argv[5]),output=atoi(argv[6]);memory_id=atoi(argv[4]);
+ missing_view=atoi(argv[7]);
  CHECK(rt_function_view_enter_private(PP_PROCESS_VIEW_FD,PP_PROCESS_VIEW_FD)==PP_PROCESS_VIEW_FD);
  cpu_set_t mask;CPU_ZERO(&mask);CPU_SET(2+group,&mask);CHECK(!sched_setaffinity(0,sizeof(mask),&mask));
  struct __user_cap_header_struct header={_LINUX_CAPABILITY_VERSION_3,0};struct __user_cap_data_struct caps[2]={};
@@ -141,6 +149,7 @@ int main(int argc,char **argv)
   !caps[0].effective&&!caps[1].effective&&!caps[0].permitted&&!caps[1].permitted&&!caps[0].inheritable&&!caps[1].inheritable);
  printf("factory-identity,%u,%d,%d,%d,1000,0\n",group,getpid(),getppid(),getpgrp());
  source=open("/file-store/factory-policy",O_RDWR);CHECK(source>=0);controls();
+ if(missing_view>=0)CHECK(!close(missing_view));
  int first=rt_function_view_create(&owner,construct,&source);CHECK(first>=0);
  mapping(0,first,group+1);observe(1);token(output,'r',1);token(input,'g',0);
  phase=1;CHECK(rt_function_view_update(&owner,next,unchanged,NULL)==0);close(next);

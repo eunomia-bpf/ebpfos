@@ -1,0 +1,13 @@
+case,rc,accepted,output_emitted,diagnostic
+two-slots,0,1,1,
+wrong-pointee,1,0,0,ops-bindings: function parameter type differs from member
+argument-tag,1,0,0,ops-bindings: argument declaration contract needs caller evidence
+name-contract,1,0,0,ops-bindings: parameter-name argument contract needs caller evidence
+ambiguous-function,1,0,0,ops-bindings: missing or ambiguous native function
+missing-field,1,0,0,ops-bindings: missing or ambiguous direct member
+scalar-field,1,0,0,ops-bindings: member is not a function pointer
+data-pointer,1,0,0,ops-bindings: member is not a function pointer
+duplicate-field,1,0,0,ops-bindings: duplicate member
+overlap,1,0,0,ops-bindings: overlapping binding slots
+bitfield,1,0,0,ops-bindings: member is not a complete pointer slot
+emitted-two-slots-atomic-refusal-preservation-alias,0,1,1,host diagnostic passes

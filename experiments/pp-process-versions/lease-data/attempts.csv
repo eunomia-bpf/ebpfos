@@ -1,0 +1,7 @@
+raw,stage,rc,scope
+results/pp-lease-host-20261017-01,product compiler build,0,C++ LLVM support/libbpf compiler and exact source retained; no execution claim
+results/pp-lease-controls-20261017-01,owned binding host diagnostics,0,8 controls and10 reference transitions; wrong type/overlap C compilation refuses; reference accounting is a host diagnostic
+results/pp-lease-regression-20261017-01,binding compiler regression,0,12 earlier typed binding controls pass
+results/pp-lease-image-20261017-01,focused native image,0,new generated helpers used; projection and constructor bytes match previous output; kernel/compiler inputs retained
+results/pp-lease-kvm-20261017-01,preparation interrupted,137,"explicitly killed after controller/worker compilation, before guest launch, to copy incoming views before FD127 selection;272 functions rebased; initial pre-compilation description corrected by retained logs"
+"results/pp-lease-kvm-20261017-02/{native,compiled}",paired real KVM,0,"corrected incoming descriptor order; two BusyBox groups,96 splits/48 aliases/48 COW per guest; two post-acquisition ENOENT refusals and final program retirement;272 RT bindings restore"

@@ -1,0 +1,9 @@
+case,rc,accepted,diagnostic
+valid,0,1,
+incomplete,1,0,ops-bindings: owner-type/table/view require distinct valid field identifiers
+same-field,1,0,ops-bindings: owner-type/table/view require distinct valid field identifiers
+valid-C-owner,0,1,typed C layout check
+wrong-view-C-owner,1,0,typed C layout check
+wrong-table-C-owner,1,0,typed C layout check
+overlap-C-owner,1,0,typed C layout check
+10 reference/table transitions,0,1,host reference accounting only

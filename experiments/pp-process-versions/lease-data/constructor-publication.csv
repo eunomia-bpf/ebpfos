@@ -1,0 +1,3 @@
+stage,constructor,table,argument,byte_offset,member,record,explicit_constructor_arguments,explicit_table_arguments
+constructor-projection-build,generic_file_mmap_prepare,generic_file_vm_ops,0,64,vm_ops,vm_area_desc,0,0
+constructor-lower,generic_file_mmap_prepare,generic_file_vm_ops,0,64,vm_ops,vm_area_desc,0,0

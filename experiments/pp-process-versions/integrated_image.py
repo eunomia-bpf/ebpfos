@@ -79,6 +79,7 @@ def main():
                                      '-lelf', '-lz', '-lzstd', '-o', native/'ops-bindings'])
             run('ops-compile', [native/'ops-bindings', '--btf', a.rt_image, '--record', 'vm_operations_struct',
                                '--bind', 'may_split=special_mapping_split', '--out', native/'operations_bindings.h',
+                               '--owner-type', 'policy_file', '--owner-table', 'mapping_operations', '--owner-view', 'view',
                                '--report', native/'operations_bindings.json'])
             for name in ['operations_bindings.h', 'operations_bindings.json', 'ops-bindings']:
                 pack(name, (native/name).read_bytes())

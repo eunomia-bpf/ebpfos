@@ -15,6 +15,7 @@
 using namespace llvm;
 static cl::opt<std::string> input("btf", cl::Required), record("record", cl::Required);
 static cl::opt<std::string> output("out", cl::Required), report("report", cl::Required);
+static cl::opt<std::string> ownerType("owner-type"), ownerTable("owner-table"), ownerView("owner-view");
 static cl::list<std::string> requests("bind", cl::OneOrMore, cl::desc("member=native_function"));
 static bool identifier(StringRef text) {
   if (text.empty() || !(std::isalpha((unsigned char)text[0]) || text[0]=='_')) return false;
@@ -55,6 +56,9 @@ int main(int argc, char **argv) {
   cl::ParseCommandLineOptions(argc,argv);
   auto fail=[](const Twine &message) { errs()<<"ops-bindings: "<<message<<'\n'; return 1; };
   if (!identifier(record)) return fail("invalid record identifier");
+  bool owned=!ownerType.empty()||!ownerTable.empty()||!ownerView.empty();
+  if (owned&&(!identifier(ownerType)||!identifier(ownerTable)||!identifier(ownerView)||ownerTable==ownerView))
+    return fail("owner-type/table/view require distinct valid field identifiers");
   btf *types=btf__parse(input.c_str(),nullptr);
   if (libbpf_get_error(types)) return fail("cannot read BTF");
   struct Guard { btf *types; ~Guard(){btf__free(types);} } guard{types};
@@ -147,6 +151,30 @@ int main(int argc, char **argv) {
          " if (IS_ERR(member)) return PTR_ERR(member);\n"
          " next."<<b.member<<" = (__typeof__(next."<<b.member<<"))member->binding.address;\n";
   out<<" memcpy(output, &next, sizeof(next));\n return 0;\n}\n";
+  if (owned) {
+    out<<"/* The owner is unpublished until prepare succeeds. Release only after\n"
+         " * its ordinary object references exclude every operations caller. */\n"
+       <<"static_assert(__builtin_types_compatible_p(__typeof__(((struct "<<ownerType
+       <<" *)0)->"<<ownerTable<<"), struct "<<record<<"));\n"
+       <<"static_assert(__builtin_types_compatible_p(__typeof__(((struct "<<ownerType
+       <<" *)0)->"<<ownerView<<"), struct file *));\n"
+       <<"static_assert(offsetof(struct "<<ownerType<<", "<<ownerView<<") + sizeof(struct file *)\n"
+       <<" <= offsetof(struct "<<ownerType<<", "<<ownerTable<<") ||\n"
+       <<" offsetof(struct "<<ownerType<<", "<<ownerTable<<") + sizeof(struct "<<record<<")\n"
+       <<" <= offsetof(struct "<<ownerType<<", "<<ownerView<<"));\n"
+       <<"static inline int ebpfos_prepare_owned_operations(struct "<<ownerType<<" *owner,\n"
+       <<" const struct "<<record<<" *original, unsigned descriptor)\n{\n"
+       <<" struct file *lease = ebpfos_function_view_get(descriptor);\n"
+       <<" struct "<<record<<" next;\n int error;\n"
+         " if (IS_ERR(lease)) return PTR_ERR(lease);\n"
+         " error = ebpfos_bind_operations(&next, original, ebpfos_function_view_data(lease));\n"
+         " if (error) { fput(lease); return error; }\n"
+       <<" memcpy(&owner->"<<ownerTable<<", &next, sizeof(next));\n"
+       <<" owner->"<<ownerView<<" = lease;\n return 0;\n}\n"
+       <<"static inline void ebpfos_release_owned_operations(struct "<<ownerType<<" *owner)\n{\n"
+       <<" struct file *lease = owner->"<<ownerView<<";\n"
+       <<" owner->"<<ownerView<<" = NULL;\n if (lease) fput(lease);\n}\n";
+  }
   out<<"/* Diagnostic comparison, outside the operations call path. */\n"
        "static inline bool ebpfos_operations_preserved(const struct "<<record<<" *output,\n"
        " const struct "<<record<<" *original)\n{\n struct "<<record<<" expected;\n"

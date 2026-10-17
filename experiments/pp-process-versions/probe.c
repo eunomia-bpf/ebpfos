@@ -41,6 +41,7 @@ static const struct btf_type *pp_skip(const struct btf *b,u32 id,u32 *result)
 #ifdef PP_PROCESS_VIEWS
 #include "function_views.h"
 #ifdef PP_OPERATIONS_BINDINGS
+#include "factory_owner.h"
 #include "operations_bindings.h"
 #endif
 #endif
@@ -200,7 +201,12 @@ static int policy_file_prepare(struct vm_area_desc *description)
 static int policy_file_release(struct inode *inode,struct file *file)
 {
  struct policy_file *owner=file->private_data;
- fput(owner->view);kfree(owner);return 0;
+#ifdef PP_OPERATIONS_BINDINGS
+ ebpfos_release_owned_operations(owner);
+#else
+ fput(owner->view);
+#endif
+ kfree(owner);return 0;
 }
 static void policy_file_fdinfo(struct seq_file *output,struct file *file)
 {
@@ -223,15 +229,11 @@ static int create_policy_file(const struct pp_file_create *request)
  if(source->f_op!=&ramfs_file_operations){fput(source);return -EOPNOTSUPP;}
  owner=kzalloc(sizeof(*owner),GFP_KERNEL);if(!owner){fput(source);return -ENOMEM;}
 #ifdef PP_OPERATIONS_BINDINGS
- owner->view=ebpfos_function_view_get(PP_PROCESS_VIEW_FD);
+ error=ebpfos_prepare_owned_operations(owner,&generic_file_vm_ops,PP_PROCESS_VIEW_FD);
+ if(error)goto free_owner;
 #else
  owner->view=current_view(&binding);
-#endif
  if(IS_ERR(owner->view)){error=PTR_ERR(owner->view);goto free_owner;}
-#ifdef PP_OPERATIONS_BINDINGS
- error=ebpfos_bind_operations(&owner->mapping_operations,&generic_file_vm_ops,ebpfos_function_view_data(owner->view));
- if(error)goto put_view;
-#else
  owner->mapping_operations=generic_file_vm_ops;
  owner->mapping_operations.may_split=(void *)binding->address;
 #endif
@@ -244,7 +246,11 @@ static int create_policy_file(const struct pp_file_create *request)
  if(descriptor<0){fput(file);fput(source);return descriptor;}
  fd_install(descriptor,file);fput(source);return descriptor;
 put_view:
+#ifdef PP_OPERATIONS_BINDINGS
+ ebpfos_release_owned_operations(owner);
+#else
  fput(owner->view);
+#endif
 free_owner:
  kfree(owner);fput(source);return error;
 }

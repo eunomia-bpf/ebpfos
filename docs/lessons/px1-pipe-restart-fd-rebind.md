@@ -78,6 +78,17 @@ update protocol with an experimental native mm owner, not general task-entry
 routing or an atomic transition of arbitrary shared objects. The callback
 must leave old bindings intact on failure; all selector writers use one owner.
 
+The [generated-table lease follow-up](../../experiments/pp-process-versions/lease-analysis.md)
+also copies incoming view descriptors before replacing selector 127. Inspection
+found that copying afterward could use a different object if an incoming
+descriptor aliases the selector. Preparation 01 was interrupted after controller
+and worker compilation but before guest execution; it supplies no reproduced alias failure or KVM
+claim. The corrected fixture uses copies above the selector and retains the
+ordinary UID-1000 process contract. Its missing-export control tests cleanup
+after a generated prepare helper acquires the view, while final program-ID
+retirement detects a retained failed-view reference. This remains an object
+reference protocol, not a general lifetime proof.
+
 ## Deriving outside the writer lock loses unrelated exports, 2026-10-16
 
 The [PP live-evolution run](../../experiments/pp-process-versions/evolve-analysis.md)

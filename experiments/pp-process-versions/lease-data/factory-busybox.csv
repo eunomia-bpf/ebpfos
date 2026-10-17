@@ -1,0 +1,5 @@
+arm,group,pid,applet,inherited_peer_file_bytes,data_passed
+native,0,322,dd,4096,1
+native,1,323,dd,4096,1
+compiled,0,8269,dd,4096,1
+compiled,1,8268,dd,4096,1
