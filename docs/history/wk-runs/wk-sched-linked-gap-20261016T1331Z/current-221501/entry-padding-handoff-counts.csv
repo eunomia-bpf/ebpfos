@@ -1,0 +1,15 @@
+metric,value
+primary_compiled_unlinked,573
+primary_own_admitted_runtime_obligations,116
+source_selected_own_admitted,56
+reserved_native_slots,48
+reserved_trace_forwarders,38
+reserved_scheduler_logic,10
+refused_scheduler_logic,8
+native_prefixes_checked,48
+new_admissions,0
+measured_class_barriers_removed,0
+new_links,0
+current_scheduler_links,239
+current_total_links,339
+new_WK_KVM_calls,0

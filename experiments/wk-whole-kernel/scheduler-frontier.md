@@ -130,3 +130,6 @@ October17 focused handoffs leave the primary573-gap counts unchanged. U's privat
 
 
 RT log-retry339 adds pcpu_block_update outside kernel/sched:339 total/239 scheduler/130 canonical BusyBox/13 VFS. The573 scheduler gap andits primary class counts stay unchanged. Same9fee image;0 new timing samples orindividual-hit claims. Fresh native-site coordinates correct269 stale canonical records despite unchanged compiled triples;all339 exact ELF entry symbols and7104 entry-byte observations match. [Actual switch/controls/receipts](../../docs/history/wk-runs/wk-runtime-progress-20261015/logretry339-readback.md).
+
+
+SC's complete56-function native-slot handoff covers56 ofthe116 own-admitted runtime obligations:48 prepared(38 forwarders/10 logic),8 logic refusals. The38 forwarding argument/context failures remain distinct from18 missing-site failures;the primary42 argument-contract class has4 additional logic functions outside this selection. No class removal,admission,link orentry-hit gain is measured. SC/RT slot consumption andSC/P/RT context transport remain. [Every joined name/cause/owner](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-221501/entry-padding-handoff.md).

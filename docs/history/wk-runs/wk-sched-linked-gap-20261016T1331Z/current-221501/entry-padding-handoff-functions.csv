@@ -1,0 +1,57 @@
+function,kind,own_body_verdict,primary_gap_cause,native_slot_result,native_slot_verified,remaining_owner,new_links
+__bpf_trace_ipi_send_cpu,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_ipi_send_cpumask,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_pelt_cfs_tp,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_pelt_dl_tp,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_pelt_hw_tp,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_pelt_irq_tp,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_pelt_rt_tp,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_pelt_se_tp,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_cpu_capacity_tp,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_dl_replenish_tp,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_dl_server_start_tp,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_dl_server_stop_tp,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_dl_throttle_tp,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_dl_update_tp,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_entry_tp,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_exit_tp,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_kthread_stop,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_kthread_stop_ret,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_kthread_work_execute_end,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_kthread_work_execute_start,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_kthread_work_queue_work,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_migrate_task,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_overutilized_tp,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_pi_setprio,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_prepare_exec,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_process_exec,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_process_exit,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_process_fork,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_process_template,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_process_wait,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_set_need_resched_tp,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_stat_runtime,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_switch,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_update_nr_running_tp,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_util_est_cfs_tp,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_util_est_se_tp,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_wake_idle_without_ipi,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__bpf_trace_sched_wakeup_template,trace-forwarding wrappers,admitted,link: native entry argument contract,reserved,1,SC / P / RT context transport and SC / RT slot consumer,0
+__sched_clock_gtod_offset,scheduler logic and initialization,admitted,link: no native entry trace site,native_calling_convention,0,SC / P / RT native entry ABI/context,0
+_raw_spin_rq_lock_irqsave,scheduler logic and initialization,admitted,link: no native entry trace site,native_calling_convention,0,SC / P / RT native entry ABI/context,0
+cond_tick_broadcast_enter,scheduler logic and initialization,admitted,link: no native entry trace site,native_calling_convention,0,SC / P / RT native entry ABI/context,0
+cond_tick_broadcast_exit,scheduler logic and initialization,admitted,link: no native entry trace site,native_calling_convention,0,SC / P / RT native entry ABI/context,0
+default_idle_call,scheduler logic and initialization,admitted,link: no native entry trace site,reserved,1,SC / RT slot consumer,0
+local_clock_noinstr,scheduler logic and initialization,admitted,link: no native entry trace site,native_entry_context,0,SC / P / RT native entry ABI/context,0
+replenish_dl_new_period,scheduler logic and initialization,admitted,link: no native entry trace site,native_calling_convention,0,SC / P / RT native entry ABI/context,0
+rt_task_fits_capacity,scheduler logic and initialization,admitted,link: no native entry trace site,reserved,1,SC / RT slot consumer,0
+running_clock,scheduler logic and initialization,admitted,link: no native entry trace site,replaceable_definition,0,SC / P / RT native entry ABI/context,0
+sched_clock_cpu,scheduler logic and initialization,admitted,link: no native entry trace site,reserved,1,SC / RT slot consumer,0
+sched_clock_idle_sleep_event,scheduler logic and initialization,admitted,link: no native entry trace site,reserved,1,SC / RT slot consumer,0
+sched_clock_idle_wakeup_event,scheduler logic and initialization,admitted,link: no native entry trace site,reserved,1,SC / RT slot consumer,0
+sched_clock_stable,scheduler logic and initialization,admitted,link: no native entry trace site,reserved,1,SC / RT slot consumer,0
+sched_clock_tick,scheduler logic and initialization,admitted,link: no native entry trace site,reserved,1,SC / RT slot consumer,0
+sched_clock_tick_stable,scheduler logic and initialization,admitted,link: no native entry trace site,reserved,1,SC / RT slot consumer,0
+task_curr,scheduler logic and initialization,admitted,link: no native entry trace site,reserved,1,SC / RT slot consumer,0
+task_rq_unlock,scheduler logic and initialization,admitted,link: no native entry trace site,native_calling_convention,0,SC / P / RT native entry ABI/context,0
+update_cfs_rq_load_avg,scheduler logic and initialization,admitted,link: no native entry trace site,reserved,1,SC / RT slot consumer,0
