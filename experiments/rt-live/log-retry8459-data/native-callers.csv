@@ -1,0 +1,8 @@
+function,caller,address,bytes,instruction
+pcpu_block_update,pcpu_free_area,0xffffffff812239a7,e884b60100,call   ffffffff8123f030 <pcpu_block_update>
+pcpu_block_update,pcpu_free_area,0xffffffff812239dc,e84fb60100,call   ffffffff8123f030 <pcpu_block_update>
+pcpu_block_update,pcpu_free_area,0xffffffff81223a90,e89bb50100,call   ffffffff8123f030 <pcpu_block_update>
+pcpu_block_update,pcpu_chunk_refresh_hint,0xffffffff8123f161,e8cafeffff,call   ffffffff8123f030 <pcpu_block_update>
+pcpu_block_update,pcpu_alloc_area,0xffffffff81276c59,e8d283fcff,call   ffffffff8123f030 <pcpu_block_update>
+pcpu_block_update,pcpu_block_refresh_hint,0xffffffff8127727c,e8af7dfcff,call   ffffffff8123f030 <pcpu_block_update>
+pcpu_block_update,__ebpfos_native_loads_pcpu_block_refresh_hint,0xffffffff8137c6cb,e86029ecff,call   ffffffff8123f030 <pcpu_block_update>

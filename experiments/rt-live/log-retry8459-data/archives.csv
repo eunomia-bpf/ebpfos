@@ -1,0 +1,5 @@
+path,bytes,sha256,scope
+results/rt-log-retry8459-20261016-01/inputs.zip,99320232,bdd719289c81c85bde404189c94322c09f562b057d68c008c45c51982911475d,"all339 final graph/authority/IR triples; exact old/final controller sources, actual five control input sets and probe binaries; original pcpu graph; fresh338 site metadata; manifests and recipes"
+results/rt-catalog8459-20261016-01/inputs.zip,239492061,c082b1059d17e897608cd9a2e9cc31bb574c310d7cded6a08066b4bc279dbb89,"unchanged compiler/SDK binaries, retained complete source/tool closure"
+results/rt-context8459-20261016-01/image-inputs.zip,5599426,e63d70713c4c3414e94aac872337da283c4e6ac4ed761c7fa278f941eeae4848,"unchanged actual RT entry source/object, header closure, BTF and initcall selector"
+results/rt-log-retry8459-20261016-01/controller-build-inputs.zip,3518671,0ca5f382f7bc86404e64385e2c2f6252082fef35b8812ac7417cd2ed274ddd50,409 actual dependency headers/linked authority objects/libbpf/BusyBox inputs

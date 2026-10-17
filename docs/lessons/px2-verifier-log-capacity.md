@@ -359,3 +359,18 @@ the program or relax verification.
 The October15 [complete-object scheduler timing](../../experiments/proto/sched-linked-body-cost/analysis.md) loads the same135-original object successfully at15,517 processed, but level1 success logs retain only the final function's safe message. That log does not enumerate135 named checks. Final runs use normal level2 logging in16MiB, retaining every named independent check without changing any program, check or work budget. Earlier level1 controls remain raw and receive no named-check extract.
 
 The October16 [observer-free scheduler switch/CSVs](../history/wk-runs/wk-runtime-progress-20261015/observer-free-code-readback.md) again returns ENOSPC when both verbose16-MiB component logs fill. Statistics-only level4 admits the same changed historical137-original library in the replacement context and permits the135-entry BusyBox switch without increasing a buffer or verifier budget. Preserve the saturated attempt as a diagnostic capacity failure; the whole-object statistics-only success does not supply WK's required named subprogram attribution. The committed primary extracts remain after PX2's pushed raw retirement.
+
+The [RT cold-loader retry/CSVs](../../experiments/rt-live/log-retry8459-analysis.md)
+recurs on the exact pcpu_block_update graph:level2/16MiB returns ENOSPC with
+16,777,215 bytes;stock level1 loads unchanged executable/authority bytes.
+Six final cold controls retain24 object-load attempts,including18 ENOSPC,
+4 successes and2 actual invalid-call rejections(-22). A64-byte buffer exposes
+stock log rewinds:final text can be169/180 bytes after a larger earlier trace
+already overflowed,so final length alone cannot detect diagnostic shortage.
+An initial shared BTF/program buffer also let optional BTF truncation surface
+later as prepare EINVAL. The runtime now scopes its buffer to program logs,
+leaves BTF logging to libbpf,preserves every failed log,and reopens the object
+and field authority for retry. No verifier/program budget or bytecode changes.
+The invalid source's earlier caller-argument rejection is preserved;its unsafe
+scalar dereference is not claimed reached. Real-entry KVM reaches339/restores339
+with7104 matching byte observations;no new timing samples or per-function proof.

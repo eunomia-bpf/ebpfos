@@ -824,3 +824,17 @@ The October16 [current-image memory evaluation/CSVs](../../experiments/eval/safe
 
 
 P’s [native-string cleanup inventory](../../experiments/p-asm-files/native-string-contracts-20261016/analysis.md) initially hashes its own open publication log at0 bytes before the publisher writes. Freeze and compress that log after its writer exits,then inventory the closed file;the corrected archives.csv records the actual bytes. No execution result or retirement count changes.
+
+The [RT cold-log intake/CSVs](../../experiments/rt-live/log-retry8459-analysis.md)
+finds269 stale canonical entry sites even though all338 retained executable,
+field-authority and IR triples keep exact paths/bytes. Relinking preserved BTF
+IDs and storage coordinates but moved native text. L1 resolved real entries;
+the observer read old addresses,reported538 mismatches and restored281 bindings.
+No source semantic failure or completed339 switch is inferred from that attempt.
+The preceding successful338 run had fresh prepared sites;only its exported
+canonical metadata was stale. Existing C++ tools refresh all338 sites against
+the current ELF,and the collector now carries prepared sites even when artifact
+bytes stay unchanged. Corrected normal/failure KVM reaches339/restores339 with
+7104 matching observations. Its separate native oracle is explicitly reused
+from the immediately preceding boot because that mode consumes no entry metadata;
+it is not counted as an additional boot. No new product identity gate is added.

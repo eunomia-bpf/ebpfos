@@ -1,0 +1,3 @@
+function,bpf_instruction,encoded_dst_nibble,encoded_src_nibble,payload,call_id,bytes
+pcpu_block_update,29,15,3,41263,41263,b73f120a00000000854000002fa10000
+pcpu_block_update,33,15,3,41263,41263,b73f120a00000000854000002fa10000

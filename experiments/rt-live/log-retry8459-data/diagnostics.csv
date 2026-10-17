@@ -1,0 +1,5 @@
+stage,observation,evidence,credit
+first baseline control,expected -13; actual -22 invalid global-call arguments,controls/before-expected-errno/,actual rejection retained; wrong expectation excluded
+first retry control,shared BTF/program buffer: truncated optional BTF later becomes prepare EINVAL,controls/after-shared-BTF-buffer/;first-after-source.cpp.gz,no small-buffer success credit
+second retry control,stock log rewind leaves short text after high-water ENOSPC,controls/after-log-rewind/;second-after-source.cpp.gz,retry corrected; earlier ENOSPC retained
+first runtime switch,269 stale entry sites produce 538 observer mismatches;281 installed entries restored,kvm-stale-sites/compiled/;first-runtime-baseline.json.gz,no completed339 switch or source semantic-failure claim

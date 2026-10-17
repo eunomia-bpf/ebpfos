@@ -18,6 +18,9 @@
 #include <tuple>
 #include <memory>
 #include <cerrno>
+#include <algorithm>
+#include <climits>
+#include <new>
 #include "function_entries.h"
 #include "../../tools/componentizer/idioms/field_authority.h"
 struct Fields {const btf *types;ebpfos_field_authority *authority;};
@@ -26,23 +29,62 @@ static int fields(bpf_program *,bpf_prog_load_opts *opts,long cookie){
  return ebpfos_field_authority_prepare(f.types,opts,f.authority);
 }
 struct Loaded {bpf_object *object=nullptr;int fd=-1,rc=-1;};
-static Loaded load(const char *path,const char *target,const char *table,const std::string &prefix){
- Fields f{};Loaded out;int handler=-1;std::vector<char> log(16<<20);
+static Loaded load_attempt(const char *path,const char *target,const char *table,
+ std::vector<char> &log,unsigned level){
+ Fields f{};Loaded out;int handler=-1;
  if(table){out.rc=ebpfos_field_authority_open(table,&f.authority);if(out.rc)return out;
   LIBBPF_OPTS(libbpf_prog_handler_opts,h,.cookie=reinterpret_cast<long>(&f),.prog_prepare_load_fn=fields);
   handler=libbpf_register_prog_handler("syscall",BPF_PROG_TYPE_TRACING,BPF_TRACE_REPLACE,&h);
   if(handler<0){out.rc=handler;ebpfos_field_authority_close(f.authority);return out;}}
- LIBBPF_OPTS(bpf_object_open_opts,o,.kernel_log_buf=log.data(),.kernel_log_size=log.size(),.kernel_log_level=2);
+ // Leave BTF diagnostics to libbpf's own buffer. A truncated optional BTF
+ // load can otherwise become an unrelated prepare-load EINVAL. The retry
+ // below owns only program logs, whose actual load result it can inspect.
+ LIBBPF_OPTS(bpf_object_open_opts,o);
  out.object=bpf_object__open_file(path,&o);out.rc=libbpf_get_error(out.object);
  if(!out.rc){f.types=bpf_object__btf(out.object);bpf_program *p;bpf_map *m;
   bpf_object__for_each_map(m,out.object)if(bpf_map__is_internal(m))bpf_map__set_map_flags(m,bpf_map__map_flags(m)&~BPF_F_MMAPABLE);
-  bpf_object__for_each_program(p,out.object){if(target)out.rc=bpf_program__set_attach_target(p,0,target);else bpf_program__set_flags(p,BPF_F_SLEEPABLE);if(out.rc)break;}
+  bpf_object__for_each_program(p,out.object){
+   out.rc=bpf_program__set_log_buf(p,log.data(),log.size());if(out.rc)break;
+   out.rc=bpf_program__set_log_level(p,level);if(out.rc)break;
+   if(target)out.rc=bpf_program__set_attach_target(p,0,target);else bpf_program__set_flags(p,BPF_F_SLEEPABLE);if(out.rc)break;
+  }
   if(!out.rc)out.rc=bpf_object__load(out.object);
   if(!out.rc)out.fd=bpf_program__fd(bpf_object__next_program(out.object,nullptr));
  }
- std::ofstream(prefix+".verifier")<<log.data();if(handler>=0)libbpf_unregister_prog_handler(handler);ebpfos_field_authority_close(f.authority);return out;
+ if(handler>=0)libbpf_unregister_prog_handler(handler);ebpfos_field_authority_close(f.authority);return out;
 }
 static void close(Loaded &p){if(p.object&&!libbpf_get_error(p.object))bpf_object__close(p.object);p={};}
+static Loaded load(const char *path,const char *target,const char *table,
+ const std::string &prefix,size_t log_bytes=16<<20){
+ unsigned level=2,attempt=0;std::ofstream attempts(prefix+".load-attempts.csv");
+ attempts<<"attempt,log_level,log_capacity,log_bytes,load_rc,program_fd,retry\n";
+ for(;;){
+  std::vector<char> log;
+  try{log.resize(log_bytes);}catch(const std::bad_alloc &){Loaded out;out.rc=-ENOMEM;return out;}
+  // A retry reopens both the object and its authority binding. Never reuse
+  // partial maps/programs from a failed load or change verifier semantics.
+  Loaded out=load_attempt(path,target,table,log,level);
+  size_t bytes=log.empty()?0:strnlen(log.data(),log.size());
+  // Stock verification can rewind the log after a checked subprogram. Its
+  // final text may be shorter than the earlier high-water mark that caused
+  // ENOSPC. BTF/map failures leave this program-only buffer empty.
+  bool log_shortage=out.rc==-ENOSPC && bytes!=0;
+  // Verbose state dumps can exhaust the user buffer even when verification
+  // finishes. Preserve that failure, then request the stock level-1 log.
+  // If that too fills, grow only the diagnostic buffer up to the syscall's
+  // own size limit. No proof budget, program bytes or admission check changes.
+  size_t maximum=UINT_MAX>>2;
+  bool retry=log_shortage && (level==2 || log.size()<maximum);
+  {std::ofstream output(prefix+".verifier",std::ios::binary);
+   output.write(log.data(),bytes);}
+  if(retry && rename((prefix+".verifier").c_str(),
+      (prefix+".attempt"+std::to_string(attempt)+".verifier").c_str()))retry=false;
+  attempts<<attempt<<','<<level<<','<<log.size()<<','<<bytes<<','<<out.rc<<','<<out.fd<<','<<retry<<'\n';attempts.flush();
+  if(!retry)return out;
+  close(out);++attempt;
+  if(level==2)level=1;else log_bytes=std::min(log_bytes*2,maximum);
+ }
+}
 static int request(Loaded &manager,rt_entry_request &r,std::ofstream &journal,const std::string &step){
  unsigned key=0;int map=bpf_object__find_map_fd_by_name(manager.object,"requests");
  if(bpf_map_update_elem(map,&key,&r,BPF_ANY))return -1;

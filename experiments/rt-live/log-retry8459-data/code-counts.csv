@@ -1,0 +1,4 @@
+root,function,form,symbol_present,instructions,bytes
+pcpu_block_update,pcpu_block_update,jit,True,97,285
+pcpu_block_update,pcpu_block_update,native,True,64,162
+pcpu_block_update,pcpu_block_update,execution-native,True,64,162

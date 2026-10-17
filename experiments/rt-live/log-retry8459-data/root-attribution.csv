@@ -1,0 +1,98 @@
+function,offset,bytes,instruction,group,origin
+pcpu_block_update,0,f30f1efa,endbr64,entry frame and preserved arguments,"stock JIT landing pads/NOPs, frame/local slot, four preserved registers and two live argument copies; native has one entry NOP"
+pcpu_block_update,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",entry frame and preserved arguments,"stock JIT landing pads/NOPs, frame/local slot, four preserved registers and two live argument copies; native has one entry NOP"
+pcpu_block_update,9,0f1f00,nopl   (%rax),entry frame and preserved arguments,"stock JIT landing pads/NOPs, frame/local slot, four preserved registers and two live argument copies; native has one entry NOP"
+pcpu_block_update,12,55,push   %rbp,entry frame and preserved arguments,"stock JIT landing pads/NOPs, frame/local slot, four preserved registers and two live argument copies; native has one entry NOP"
+pcpu_block_update,13,4889e5,"mov    %rsp,%rbp",entry frame and preserved arguments,"stock JIT landing pads/NOPs, frame/local slot, four preserved registers and two live argument copies; native has one entry NOP"
+pcpu_block_update,16,f30f1efa,endbr64,entry frame and preserved arguments,"stock JIT landing pads/NOPs, frame/local slot, four preserved registers and two live argument copies; native has one entry NOP"
+pcpu_block_update,20,4881ec08000000,"sub    $0x8,%rsp",entry frame and preserved arguments,"stock JIT landing pads/NOPs, frame/local slot, four preserved registers and two live argument copies; native has one entry NOP"
+pcpu_block_update,27,53,push   %rbx,entry frame and preserved arguments,"stock JIT landing pads/NOPs, frame/local slot, four preserved registers and two live argument copies; native has one entry NOP"
+pcpu_block_update,28,4155,push   %r13,entry frame and preserved arguments,"stock JIT landing pads/NOPs, frame/local slot, four preserved registers and two live argument copies; native has one entry NOP"
+pcpu_block_update,30,4156,push   %r14,entry frame and preserved arguments,"stock JIT landing pads/NOPs, frame/local slot, four preserved registers and two live argument copies; native has one entry NOP"
+pcpu_block_update,32,4157,push   %r15,entry frame and preserved arguments,"stock JIT landing pads/NOPs, frame/local slot, four preserved registers and two live argument copies; native has one entry NOP"
+pcpu_block_update,34,4189f5,"mov    %esi,%r13d",entry frame and preserved arguments,"stock JIT landing pads/NOPs, frame/local slot, four preserved registers and two live argument copies; native has one entry NOP"
+pcpu_block_update,37,4889fb,"mov    %rdi,%rbx",entry frame and preserved arguments,"stock JIT landing pads/NOPs, frame/local slot, four preserved registers and two live argument copies; native has one entry NOP"
+pcpu_block_update,40,8b7b18,"mov    0x18(%rbx),%edi",first scan bound,branch and copy replace native conditional move
+pcpu_block_update,43,4439ef,"cmp    %r13d,%edi",first scan bound,branch and copy replace native conditional move
+pcpu_block_update,46,7c03,jl     0xffffffffa00430c3,first scan bound,branch and copy replace native conditional move
+pcpu_block_update,48,4489ef,"mov    %r13d,%edi",first scan bound,branch and copy replace native conditional move
+pcpu_block_update,51,897b18,"mov    %edi,0x18(%rbx)",first scan bound,branch and copy replace native conditional move
+pcpu_block_update,54,4189d7,"mov    %edx,%r15d",range length,same subtraction and value copy at different block location
+pcpu_block_update,57,4529ef,"sub    %r13d,%r15d",range length,same subtraction and value copy at different block location
+pcpu_block_update,60,4585ed,"test   %r13d,%r13d",left boundary,"same test, branch and store"
+pcpu_block_update,63,7504,jne    0xffffffffa00430d5,left boundary,"same test, branch and store"
+pcpu_block_update,65,44897b10,"mov    %r15d,0x10(%rbx)",left boundary,"same test, branch and store"
+pcpu_block_update,69,8b7b1c,"mov    0x1c(%rbx),%edi",right boundary,split load/compare versus native memory comparison
+pcpu_block_update,72,39d7,"cmp    %edx,%edi",right boundary,split load/compare versus native memory comparison
+pcpu_block_update,74,7504,jne    0xffffffffa00430e0,right boundary,split load/compare versus native memory comparison
+pcpu_block_update,76,44897b14,"mov    %r15d,0x14(%rbx)",right boundary,split load/compare versus native memory comparison
+pcpu_block_update,80,8b7b08,"mov    0x8(%rbx),%edi",larger contiguous range,split memory comparison plus same source loads/stores and branch transfers
+pcpu_block_update,83,4139ff,"cmp    %edi,%r15d",larger contiguous range,split memory comparison plus same source loads/stores and branch transfers
+pcpu_block_update,86,7e23,jle    0xffffffffa004310b,larger contiguous range,split memory comparison plus same source loads/stores and branch transfers
+pcpu_block_update,88,31f6,"xor    %esi,%esi",larger contiguous range,split memory comparison plus same source loads/stores and branch transfers
+pcpu_block_update,90,8b530c,"mov    0xc(%rbx),%edx",larger contiguous range,split memory comparison plus same source loads/stores and branch transfers
+pcpu_block_update,93,4439ea,"cmp    %r13d,%edx",larger contiguous range,split memory comparison plus same source loads/stores and branch transfers
+pcpu_block_update,96,0f8da3000000,jge    0xffffffffa0043199,larger contiguous range,split memory comparison plus same source loads/stores and branch transfers
+pcpu_block_update,102,8b4b00,"mov    0x0(%rbx),%ecx",larger contiguous range,split memory comparison plus same source loads/stores and branch transfers
+pcpu_block_update,105,39cf,"cmp    %ecx,%edi",larger contiguous range,split memory comparison plus same source loads/stores and branch transfers
+pcpu_block_update,107,0f8e90000000,jle    0xffffffffa0043191,larger contiguous range,split memory comparison plus same source loads/stores and branch transfers
+pcpu_block_update,113,895304,"mov    %edx,0x4(%rbx)",larger contiguous range,split memory comparison plus same source loads/stores and branch transfers
+pcpu_block_update,116,89fe,"mov    %edi,%esi",larger contiguous range,split memory comparison plus same source loads/stores and branch transfers
+pcpu_block_update,118,e98e000000,jmp    0xffffffffa0043199,larger contiguous range,split memory comparison plus same source loads/stores and branch transfers
+pcpu_block_update,123,448b730c,"mov    0xc(%rbx),%r14d",equal-length and scan branches,repeated equal-length comparison; native retains prior flags and combines signed extension with load
+pcpu_block_update,127,4139ff,"cmp    %edi,%r15d",equal-length and scan branches,repeated equal-length comparison; native retains prior flags and combines signed extension with load
+pcpu_block_update,130,7559,jne    0xffffffffa004316d,equal-length and scan branches,repeated equal-length comparison; native retains prior flags and combines signed extension with load
+pcpu_block_update,132,4585f6,"test   %r14d,%r14d",equal-length and scan branches,repeated equal-length comparison; native retains prior flags and combines signed extension with load
+pcpu_block_update,135,7442,je     0xffffffffa004315b,equal-length and scan branches,repeated equal-length comparison; native retains prior flags and combines signed extension with load
+pcpu_block_update,137,4585ed,"test   %r13d,%r13d",equal-length and scan branches,repeated equal-length comparison; native retains prior flags and combines signed extension with load
+pcpu_block_update,140,7420,je     0xffffffffa004313e,equal-length and scan branches,repeated equal-length comparison; native retains prior flags and combines signed extension with load
+pcpu_block_update,142,4489ef,"mov    %r13d,%edi",alignment priority,"argument copy, signed extension and spill/reload around two existing TZCNT operations"
+pcpu_block_update,145,4863ff,"movslq %edi,%rdi",alignment priority,"argument copy, signed extension and spill/reload around two existing TZCNT operations"
+pcpu_block_update,148,f3480fbcc7,"tzcnt  %rdi,%rax",alignment priority,"argument copy, signed extension and spill/reload around two existing TZCNT operations"
+pcpu_block_update,153,488945f8,"mov    %rax,-0x8(%rbp)",alignment priority,"argument copy, signed extension and spill/reload around two existing TZCNT operations"
+pcpu_block_update,157,4963fe,"movslq %r14d,%rdi",alignment priority,"argument copy, signed extension and spill/reload around two existing TZCNT operations"
+pcpu_block_update,160,f3480fbcc7,"tzcnt  %rdi,%rax",alignment priority,"argument copy, signed extension and spill/reload around two existing TZCNT operations"
+pcpu_block_update,165,488b7df8,"mov    -0x8(%rbp),%rdi",alignment priority,"argument copy, signed extension and spill/reload around two existing TZCNT operations"
+pcpu_block_update,169,4839c7,"cmp    %rax,%rdi",alignment priority,"argument copy, signed extension and spill/reload around two existing TZCNT operations"
+pcpu_block_update,172,761d,jbe    0xffffffffa004315b,alignment priority,"argument copy, signed extension and spill/reload around two existing TZCNT operations"
+pcpu_block_update,174,44896b0c,"mov    %r13d,0xc(%rbx)",scan update and zero hint,two split memory comparisons; native early RET becomes shared-epilogue branch
+pcpu_block_update,178,8b7b04,"mov    0x4(%rbx),%edi",scan update and zero hint,two split memory comparisons; native early RET becomes shared-epilogue branch
+pcpu_block_update,181,4439ef,"cmp    %r13d,%edi",scan update and zero hint,two split memory comparisons; native early RET becomes shared-epilogue branch
+pcpu_block_update,184,7e5a,jle    0xffffffffa00431a4,scan update and zero hint,two split memory comparisons; native early RET becomes shared-epilogue branch
+pcpu_block_update,186,8b7b00,"mov    0x0(%rbx),%edi",scan update and zero hint,two split memory comparisons; native early RET becomes shared-epilogue branch
+pcpu_block_update,189,4139ff,"cmp    %edi,%r15d",scan update and zero hint,two split memory comparisons; native early RET becomes shared-epilogue branch
+pcpu_block_update,192,7e52,jle    0xffffffffa00431a4,scan update and zero hint,two split memory comparisons; native early RET becomes shared-epilogue branch
+pcpu_block_update,194,c7430000000000,"movl   $0x0,0x0(%rbx)",scan update and zero hint,two split memory comparisons; native early RET becomes shared-epilogue branch
+pcpu_block_update,201,eb49,jmp    0xffffffffa00431a4,scan update and zero hint,two split memory comparisons; native early RET becomes shared-epilogue branch
+pcpu_block_update,203,8b7b04,"mov    0x4(%rbx),%edi",equal hint branch,two split memory comparisons and separate branch handoff
+pcpu_block_update,206,4439ef,"cmp    %r13d,%edi",equal hint branch,two split memory comparisons and separate branch handoff
+pcpu_block_update,209,7c08,jl     0xffffffffa004316b,equal hint branch,two split memory comparisons and separate branch handoff
+pcpu_block_update,211,8b7b00,"mov    0x0(%rbx),%edi",equal hint branch,two split memory comparisons and separate branch handoff
+pcpu_block_update,214,4139ff,"cmp    %edi,%r15d",equal hint branch,two split memory comparisons and separate branch handoff
+pcpu_block_update,217,7e39,jle    0xffffffffa00431a4,equal hint branch,two split memory comparisons and separate branch handoff
+pcpu_block_update,219,eb1a,jmp    0xffffffffa0043187,equal hint branch,two split memory comparisons and separate branch handoff
+pcpu_block_update,221,4539ee,"cmp    %r13d,%r14d",lower contiguous and tie branches,split memory comparisons and repeated compare instead of native reused flags; branch layout also differs
+pcpu_block_update,224,7e32,jle    0xffffffffa00431a4,lower contiguous and tie branches,split memory comparisons and repeated compare instead of native reused flags; branch layout also differs
+pcpu_block_update,226,8b7b00,"mov    0x0(%rbx),%edi",lower contiguous and tie branches,split memory comparisons and repeated compare instead of native reused flags; branch layout also differs
+pcpu_block_update,229,4139ff,"cmp    %edi,%r15d",lower contiguous and tie branches,split memory comparisons and repeated compare instead of native reused flags; branch layout also differs
+pcpu_block_update,232,7f0d,jg     0xffffffffa0043187,lower contiguous and tie branches,split memory comparisons and repeated compare instead of native reused flags; branch layout also differs
+pcpu_block_update,234,4139ff,"cmp    %edi,%r15d",lower contiguous and tie branches,split memory comparisons and repeated compare instead of native reused flags; branch layout also differs
+pcpu_block_update,237,7525,jne    0xffffffffa00431a4,lower contiguous and tie branches,split memory comparisons and repeated compare instead of native reused flags; branch layout also differs
+pcpu_block_update,239,8b7b04,"mov    0x4(%rbx),%edi",lower contiguous and tie branches,split memory comparisons and repeated compare instead of native reused flags; branch layout also differs
+pcpu_block_update,242,4439ef,"cmp    %r13d,%edi",lower contiguous and tie branches,split memory comparisons and repeated compare instead of native reused flags; branch layout also differs
+pcpu_block_update,245,7d1d,jge    0xffffffffa00431a4,lower contiguous and tie branches,split memory comparisons and repeated compare instead of native reused flags; branch layout also differs
+pcpu_block_update,247,44896b04,"mov    %r13d,0x4(%rbx)",new free hint,same two stores; native early RET becomes shared-epilogue branch
+pcpu_block_update,251,44897b00,"mov    %r15d,0x0(%rbx)",new free hint,same two stores; native early RET becomes shared-epilogue branch
+pcpu_block_update,255,eb13,jmp    0xffffffffa00431a4,new free hint,same two stores; native early RET becomes shared-epilogue branch
+pcpu_block_update,257,8b7b04,"mov    0x4(%rbx),%edi",larger hint update,split memory comparison and same source stores
+pcpu_block_update,260,4439ef,"cmp    %r13d,%edi",larger hint update,split memory comparison and same source stores
+pcpu_block_update,263,7e03,jle    0xffffffffa004319c,larger hint update,split memory comparison and same source stores
+pcpu_block_update,265,897300,"mov    %esi,0x0(%rbx)",larger hint update,split memory comparison and same source stores
+pcpu_block_update,268,44896b0c,"mov    %r13d,0xc(%rbx)",larger hint update,split memory comparison and same source stores
+pcpu_block_update,272,44897b08,"mov    %r15d,0x8(%rbx)",larger hint update,split memory comparison and same source stores
+pcpu_block_update,276,415f,pop    %r15,shared return frame,restore four live registers plus LEAVE before RET; native is frameless
+pcpu_block_update,278,415e,pop    %r14,shared return frame,restore four live registers plus LEAVE before RET; native is frameless
+pcpu_block_update,280,415d,pop    %r13,shared return frame,restore four live registers plus LEAVE before RET; native is frameless
+pcpu_block_update,282,5b,pop    %rbx,shared return frame,restore four live registers plus LEAVE before RET; native is frameless
+pcpu_block_update,283,c9,leave,shared return frame,restore four live registers plus LEAVE before RET; native is frameless
+pcpu_block_update,284,c3,ret,shared return frame,restore four live registers plus LEAVE before RET; native is frameless

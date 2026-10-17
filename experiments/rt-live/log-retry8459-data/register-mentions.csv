@@ -1,0 +1,5 @@
+function,bpf_register,x86_register,raw_mentions,ordinary_instruction_mentions,descriptor_mentions,JIT_register_mentions,JIT_save_restore_only,descriptor_only_save
+pcpu_block_update,6,rbx,25,25,0,27,False,False
+pcpu_block_update,7,r13,16,16,0,18,False,False
+pcpu_block_update,8,r14,4,4,0,6,False,False
+pcpu_block_update,9,r15,12,12,0,14,False,False

@@ -320,6 +320,12 @@ def main():
     current = {r['function']: r for r in baseline}
     for row in selected_rows.values():
         if row['function'] not in new | updated:
+            # Relinking an image can move native entry text without changing
+            # a BPF object's bytes, field table or native type IDs. Preserve
+            # the actual prepared entry coordinates even when its executable
+            # triple remains at the preceding canonical paths.
+            if row['function'] in links and 'site' in row:
+                current[row['function']] = dict(current[row['function']], site=row['site'])
             continue
         source = Path(row.get('next_object', row['object'])).parent
         target = args.run.resolve() / 'artifacts' / row['function']
