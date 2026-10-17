@@ -99,4 +99,6 @@ static int experiment(bool native_only,bool reverse,bool holdout,bool payback){
  for(unsigned id:ids){bool gone=false;for(unsigned n=0;n<200;++n){int fd=bpf_prog_get_fd_by_id(id);if(fd<0){gone=errno==ENOENT;break;}::close(fd);usleep(1000);}releases<<id<<','<<gone<<'\n';check("graph released",gone,1);}
  std::ofstream("/output/summary.json")<<"{\"errors\":"<<errors<<",\"native_only\":"<<native_only<<",\"reverse\":"<<reverse<<",\"holdout\":"<<holdout<<",\"payback\":"<<payback<<",\"selected_pid\":"<<getpid()<<",\"control_pid\":"<<control<<",\"clock\":\"CLOCK_MONOTONIC\"}";return errors?12:0;
 }
+#ifndef WK_AGENT_CONTROLLER_LIBRARY
 int main(int argc,char **argv){if(argc!=2)return 2;bool payback=!strcmp(argv[1],"payback-forward");bool holdout=payback||!strcmp(argv[1],"holdout-forward")||!strcmp(argv[1],"holdout-reverse");if(!holdout&&strcmp(argv[1],"native")&&strcmp(argv[1],"forward")&&strcmp(argv[1],"reverse"))return 2;return experiment(!strcmp(argv[1],"native"),!strcmp(argv[1],"reverse")||!strcmp(argv[1],"holdout-reverse"),holdout,payback);}
+#endif

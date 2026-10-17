@@ -1,0 +1,4 @@
+stage,rc,KVM,note
+initial-host-build,1,False,Nested main macro leaves duplicate entrypoint; no guest execution
+corrected-host-build,0,False,Explicit controller library mode
+reuse-KVM,0,True,One actual four-CPU/2GiB run

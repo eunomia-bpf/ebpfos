@@ -1,0 +1,3 @@
+control,rejected,scope
+wrong-final-keep,True,host-only altered actual receipt; not additional KVM
+omit-cold-load,True,host-only altered actual receipt; not additional KVM

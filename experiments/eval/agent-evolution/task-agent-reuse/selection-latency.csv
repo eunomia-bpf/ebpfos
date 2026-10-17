@@ -1,0 +1,8 @@
+phase,samples,minimum_ns,median_ns,maximum_ns,scope
+before-native,4,13461,14265.0,14871,Synchronous selection API only; not ordinary-call price or machine-wide pause
+keep,2,12490,13300.5,14111,Synchronous selection API only; not ordinary-call price or machine-wide pause
+local-after,3,12590,15200,46911,Synchronous selection API only; not ordinary-call price or machine-wide pause
+local-before,3,1730,13701,381109,Synchronous selection API only; not ordinary-call price or machine-wide pause
+local-proposal,3,13491,14561,15161,Synchronous selection API only; not ordinary-call price or machine-wide pause
+restore-native,5,11580,14730,22571,Synchronous selection API only; not ordinary-call price or machine-wide pause
+rollback,1,12591,12591,12591,Synchronous selection API only; not ordinary-call price or machine-wide pause

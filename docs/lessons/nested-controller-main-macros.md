@@ -1,0 +1,9 @@
+# Nested main-renaming macros left two controller entrypoints
+
+The first cached-calibration controller included the older controller to reuse its native workload helpers. An outer `#define main previous_task_agent_main` did not rename that controller's entrypoint: the included file itself redefined `main` while importing RT, then undefines it. Its own ordinary `main(argc,argv)` remained visible beside the new `main()`.
+
+Clang18 reports a macro redefinition followed by conflicting types for `main`. This is a host fixture failure, not a BPF emission, verifier or execution rejection. Actual evidence is `results/wk-task-agent-reuse-20261017T104325Z/initial-controller-build.json.gz`;the [attempt extract](../../experiments/eval/agent-evolution/task-agent-reuse/attempts.csv) separates it from the corrected build and one real KVM run. That later run passes531 checks and releases six graphs;the failed build supplies no execution evidence.
+
+An explicit `WK_AGENT_CONTROLLER_LIBRARY` mode now omits the included controller's own entrypoint while preserving RT's existing entrypoint import. The corrected controller and complete include closure are frozen in the source archive. This avoids stacking global renaming macros whose lifetime is controlled by an included translation unit. Extracting the workload into a separate library header would also avoid the collision but is a larger fixture refactor;no runtime difference is claimed. Verifier semantics, kernel code and limits stay unchanged.
+
+Build the actual C++ include closure before KVM,and retain the first fatal diagnostic separately. The evidence requirement lives in [AGENTS.md](../../AGENTS.md);this adds no new admission gate. Related:[C++ libbpf host failures](libbpf-options-cxx-initialization.md), [retained macro fragments](macro-edit-retained-obsolete-body.md).

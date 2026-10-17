@@ -1,0 +1,6 @@
+question,result,evidence,limit
+coverage,Same six real bodies re-admit; no new image names,admissions.csv;exports.csv,No whole-module or closed-image claim
+overhead,Complete agent/native episode brackets plus separate selection API,episode-comparison.csv;selection-latency.csv,Prior calibration creation/startup excluded; no isolated call price
+switching,Selected view keeps or rolls back; skipped tasks avoid qualification; all graphs release,episodes.csv;requests.csv;releases.csv,Existing task-entry route; not arbitrary asynchronous propagation
+safety,Exact data/alignment/call/resource checks with actual verifier admission,checks.csv;samples.csv,Native owner remains; no new mixed-state proof
+usefulness,Cached pre-screen precedes cold loading; local refresh and complete longer episodes measured,episode-comparison.csv,Imperfect selected calibration; fixed order/interference/future uncertainty retained

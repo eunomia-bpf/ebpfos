@@ -1,0 +1,532 @@
+check,actual,expected,passed
+pin CPU0,0,0,1
+seed unmap,0,0,1
+held unselected process,1,1,1
+unloaded selection is native,-1,-1,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,65536,65536,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,65536,65536,1
+actual mmap calls,131072,131072,1
+actual munmap calls,131072,131072,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+skipped local qualification,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,65536,65536,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,65536,65536,1
+actual mmap calls,131072,131072,1
+actual munmap calls,131072,131072,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+unloaded selection is native,-1,-1,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,65536,65536,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,65536,65536,1
+actual mmap calls,131072,131072,1
+actual munmap calls,131072,131072,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+no cold body loads for skipped short,0,0,1
+unloaded selection is native,-1,-1,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,1048576,1048576,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,1048576,1048576,1
+actual mmap calls,2097152,2097152,1
+actual munmap calls,2097152,2097152,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+real body admits,0,0,1
+real body admits,0,0,1
+real body admits,0,0,1
+real body admits,0,0,1
+real body admits,0,0,1
+real body admits,0,0,1
+select checked task view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,4096,4096,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,4096,4096,1
+actual mmap calls,8192,8192,1
+actual munmap calls,8192,8192,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+select checked task view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,4096,4096,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,0,0,1
+actual mmap calls,4096,4096,1
+actual munmap calls,4096,4096,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+select checked task view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,4096,4096,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,4096,4096,1
+actual mmap calls,8192,8192,1
+actual munmap calls,8192,8192,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+select checked task view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,1048576,1048576,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,1048576,1048576,1
+actual mmap calls,2097152,2097152,1
+actual munmap calls,2097152,2097152,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+select checked task view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,1048576,1048576,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,1048576,1048576,1
+actual mmap calls,2097152,2097152,1
+actual munmap calls,2097152,2097152,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+select checked task view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,65536,65536,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,65536,65536,1
+actual mmap calls,131072,131072,1
+actual munmap calls,131072,131072,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+skipped local qualification,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,65536,65536,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,65536,65536,1
+actual mmap calls,131072,131072,1
+actual munmap calls,131072,131072,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+select checked task view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,65536,65536,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,65536,65536,1
+actual mmap calls,131072,131072,1
+actual munmap calls,131072,131072,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+select checked task view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,1048576,1048576,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,1048576,1048576,1
+actual mmap calls,2097152,2097152,1
+actual munmap calls,2097152,2097152,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+select checked task view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,4096,4096,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,4096,4096,1
+actual mmap calls,8192,8192,1
+actual munmap calls,8192,8192,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+select checked task view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,4096,4096,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,0,0,1
+actual mmap calls,4096,4096,1
+actual munmap calls,4096,4096,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+select checked task view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,4096,4096,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,4096,4096,1
+actual mmap calls,8192,8192,1
+actual munmap calls,8192,8192,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+select checked task view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,1048576,1048576,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,0,0,1
+actual mmap calls,1048576,1048576,1
+actual munmap calls,1048576,1048576,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+select checked task view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,1048576,1048576,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,1048576,1048576,1
+actual mmap calls,2097152,2097152,1
+actual munmap calls,2097152,2097152,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+select checked task view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,65536,65536,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,65536,65536,1
+actual mmap calls,131072,131072,1
+actual munmap calls,131072,131072,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+skipped local qualification,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,65536,65536,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,65536,65536,1
+actual mmap calls,131072,131072,1
+actual munmap calls,131072,131072,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+select checked task view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,65536,65536,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,65536,65536,1
+actual mmap calls,131072,131072,1
+actual munmap calls,131072,131072,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+select checked task view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,1048576,1048576,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,1048576,1048576,1
+actual mmap calls,2097152,2097152,1
+actual munmap calls,2097152,2097152,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+select checked task view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,4096,4096,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,4096,4096,1
+actual mmap calls,8192,8192,1
+actual munmap calls,8192,8192,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+select checked task view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,4096,4096,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,0,0,1
+actual mmap calls,4096,4096,1
+actual munmap calls,4096,4096,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+select checked task view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,4096,4096,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,4096,4096,1
+actual mmap calls,8192,8192,1
+actual munmap calls,8192,8192,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+select checked task view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,1048576,1048576,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,0,0,1
+actual mmap calls,1048576,1048576,1
+actual munmap calls,1048576,1048576,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+select checked task view,0,0,1
+graph released,1,1,1
+graph released,1,1,1
+graph released,1,1,1
+graph released,1,1,1
+graph released,1,1,1
+graph released,1,1,1
+send held control,8,8,1
+read held control,48,48,1
+held PID,55,55,1
+complete work,1048576,1048576,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,1048576,1048576,1
+actual mmap calls,2097152,2097152,1
+actual munmap calls,2097152,2097152,1
+clock advances,1,1,1
+held PID,56,56,1
+complete work,64,64,1
+alignment and contents,0,0,1
+no retained mappings,12,12,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+wait held process,56,56,1
+held process exit,0,0,1
