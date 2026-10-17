@@ -1,0 +1,2 @@
+function,existing_native_patch_site,native_entry_address,native_trace_address,cold_obligations,owners,new_links
+vma_interval_tree_augment_rotate,True,-2127976032,-2127976028,emitted_native_contract_argument_0,P / U / V,0
