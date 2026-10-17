@@ -1,5 +1,8 @@
 # Scheduler verification/link frontier — immediate route review
 
+**Named verifier stops, ranked separately:**77 pointee(P/V),31 trust(U/V),22 scalar access(U/V),20 map write(U/V),16 nonwritable pointer store(U/V). These355 actual named rejections exclude94 unchecked bodies and115 runtime obligations. Extent67 is4 named/63 unchecked;entry42 isown-admitted linking. [All normalized named classes/owners/logic breakdown](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-234507-linked249/verifier-stops.md).
+
+
 **Linked in place:249/827. Compiled but unlinked:564.** Largest coherent switch:352 total/249 scheduler/134 BusyBox/13 VFS. Latest complete WK234507 remains813 compiled/323 own/81 closed;runtime's9 new links are all logic,0 wrappers. The gap partitions355 named rejects/94 unchecked/115 own-admitted runtime obligations. [Every current class/name/owner](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-234507-linked249/analysis.md). P's2-function switch is separate,not added to352. Current image8fea hasno individual-hit/call-cost measurement;EV339 hits belong to the earlier9fee image.
 
 ## One generic class per lane
