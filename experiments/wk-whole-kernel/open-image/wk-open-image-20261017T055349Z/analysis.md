@@ -1,15 +1,22 @@
 # Whole-image independent-body open boundary
 
-Compilation and own-body admission are **pending** for all20,965 originals.
-Compiler `d3897b148618d797a1f1fd06f23584cb01192fb6`; actual checked boundary `/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def`, image `/workspaces/canonical/wk-live-20261017/runtime358/image`.
-Each root keeps its own source; every other original body requires a checked native import.
-Missing registration/ABI/contracts refuse. No placeholders or unchecked native calls.
-Real compiler-generated outlining remains in its original unit. P9 compilation/preparation/verdict caches are used.
-Four CPUs/4,096MiB and existing limits are unchanged; inherited L1 subprogram cap2048 versus upstream256.
-No execution or compiled-closure result is claimed by this census.
+**3 own-body admitted / 44 compiled / 64 completed of20,965; 20,901 pending.**
+3 complete objects admit. Entry execution and per-call cost are unmeasured in this census.
+Compiler `d3897b148618d797a1f1fd06f23584cb01192fb6`, image `aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83`;4 CPUs,4,096MiB,unchanged limits.
+The inherited L1 subprogram cap is2048 versus upstream256; no budget was changed for this run.
 
-Raw commands: `results/wk-open-image-20261017T055349Z/launch.json.gz`; frozen controller compressed beside it.
-Per-batch actual KVM receipts and audit/CSV are published here as they complete.
-RT consumes the `rt-admitted-NNNN.csv` files immediately; no other lane's result is a prerequisite.
-The watcher refreshes against newly committed compiler rules, reusing identical unit and verdict cache entries.
-The prior closed-callee full batch022937 is superseded, with its partial evidence retained.
+Each original body is tested separately. Every other original Linux body must be an actual checked native import;
+unregistered/unsupported edges refuse. Generated outlining retains real helper code. There are no placeholder bodies.
+Named per-subprogram success markers establish own-body admission; a later helper rejection can still refuse the complete object.
+This open boundary does not establish an all-eBPF closure or admission on an unmodified upstream kernel.
+
+Raw `results/wk-open-image-20261017T055349Z/`: compressed compiler receipts/real final units and objects; each `batches/NNNN/`
+contains actual KVM archives, exact verdict-cache keys and independently replayed receipt audit.
+Latest batch audit: `{'complete_triplets': 44, 'exact_receipts': 44, 'kvm_calls': 0, 'own_body_evidence_matches': True}`. P9 terminal compile, preparation and object/image/protocol verdict caches are used.
+Cached verdicts retain their actual preceding KVM receipts; no host build is counted as verification.
+
+RT: consume every `rt-admitted-NNNN.csv` here immediately, using `complete_load_admitted` to distinguish whole-object readiness.
+The files name the actual compressed final units, objects and linked write authority. These are offers, not new links.
+Per-batch verdicts are `batch-NNNN.csv`; cumulative counts/classes are adjacent CSVs.
+The remaining functions stay pending and are not counted as failures. This list refreshes after each batch;
+committed compiler changes trigger the next content-addressed refresh after the current census.

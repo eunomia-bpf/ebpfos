@@ -1,0 +1,4 @@
+cause,functions,owner
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,37,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,20,P
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,4,V
