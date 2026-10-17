@@ -34,3 +34,5 @@ Raw evidence: `results/u-memory-extents-20261017/`, including commands, before/f
 Initial archive attempts included an active guest log and then a changing build directory; both tar failures remain recorded in archive-retry.txt and are excluded. The final archive starts after build/guest producers finish and is fully read back before retirement; [archive identity](archives.csv). Previous interior-contract scratch was retired after13471310b was pushed. Raw KVM output remains.
 
 Remaining first stops in the class are published per root. Core __schedule still stops on a fixed-memory contract; this rule does not invent the missing consumer interface or source lifetime. pcpu_next_md_free_region and pcpu_chunk_refresh_hint retain their prior scoped admissions; neither is rerun. Zone CPU storage and ring nullability replacements are also outside this step. No source-nullability shortcut is used to turn a lifetime obligation into a non-null fact.
+
+After72a0afe16 was pushed, full archive readback matched all11399 files/2350681833 uncompressed bytes. No active reader remained; the completed tree was retired. Zero U build trees remain. [Retirement](retirement.csv).
