@@ -796,3 +796,17 @@ unregister_pidns_sysctls,3583,"native-boundary: {""native_entries"":#,""native_b
 __x64_sys_pidfd_getfd,3585,"native-boundary: native inline arch_atomic_fetch_add in __x64_sys_pidfd_getfd: refused frame: non-scalar, c",native-boundary: outside original function lacks a checked native binding,receive_fd
 task_work_cancel_func,3589,native-boundary,native-boundary: outside original function lacks a checked native binding,task_work_cancel_match;task_work_func_match
 task_work_cancel,3591,native-boundary,native-boundary: outside original function lacks a checked native binding,task_work_cancel_match;task_work_match
+kernel_text_address,3599,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ct_nmi_enter;ct_nmi_exit
+param_set_ushort,3601,native-boundary,native-boundary: outside original function lacks a checked native binding,kstrtou16
+param_set_short,3606,native-boundary,native-boundary: outside original function lacks a checked native binding,kstrtos16
+param_set_invbool,3608,native-boundary,native-boundary: outside original function lacks a checked native binding,kstrtobool
+param_set_bool_enable_only,3615,native-boundary,native-boundary: outside original function lacks a checked native binding,kstrtobool
+param_set_bool,3616,native-boundary,native-boundary: outside original function lacks a checked native binding,kstrtobool
+param_set_bint,3617,native-boundary,native-boundary: outside original function lacks a checked native binding,kstrtobool
+param_free_charp,3629,native-boundary,native-boundary: outside original function lacks a checked native binding,maybe_kfree_parameter
+__initstub__kmod_params__461_976_param_sysfs_builtin_init7,3637,native-boundary,native-boundary: outside original function lacks a checked native binding,param_sysfs_builtin_init
+param_sysfs_builtin_init,3638,native-boundary,native-boundary: outside original function lacks a checked native binding,param_sysfs_builtin;version_sysfs_builtin
+param_sysfs_builtin,3640,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,kernel_add_sysfs_param
+kernel_add_sysfs_param,3641,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,add_sysfs_param;lookup_or_create_module_kobject
+add_sysfs_param,3643,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,param_attr_show;param_attr_store
+__initstub__kmod_params__459_960_param_sysfs_init4,3650,native-boundary,native-boundary: outside original function lacks a checked native binding,param_sysfs_init

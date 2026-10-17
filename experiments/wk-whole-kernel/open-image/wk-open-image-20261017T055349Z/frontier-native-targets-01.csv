@@ -4,6 +4,7 @@ irqentry_exit,16,P
 _dev_printk,12,P
 on_each_cpu_cond_mask,12,P
 nvidia_force_enable_hpet,11,P
+kstrtobool,8,P
 atomic_notifier_call_chain,7,P
 do_error_trap,7,P
 old_ich_force_enable_hpet,7,P
@@ -33,7 +34,6 @@ cap_task_fix_setuid,4,P
 do_trap,4,P
 intel_pmu_disable_bts,4,P
 kill_pid_info_type,4,P
-kstrtobool,4,P
 perf_aux_output_begin,4,P
 register_syscore,4,P
 umwait_update_control_msr,4,P
@@ -311,6 +311,7 @@ acpi_processor_ffh_cstate_probe_cpu,1,P
 acpi_reserve_initial_tables,1,P
 add_range_with_merge,1,P
 add_rtc_cmos,1,P
+add_sysfs_param,1,P
 adjust_range_page_size_mask,1,P
 adl_hw_config,1,P
 alloc_taint_buf,1,P
@@ -396,6 +397,8 @@ create_setup_data_node,1,P
 create_setup_data_nodes,1,P
 ct_irq_enter,1,P
 ct_irq_exit,1,P
+ct_nmi_enter,1,P
+ct_nmi_exit,1,P
 cyc2ns_init_boot_cpu,1,P
 cyc2ns_init_secondary_cpus,1,P
 dattrs_equal,1,P
@@ -560,8 +563,11 @@ irqentry_nmi_enter,1,P
 irqentry_nmi_exit,1,P
 is_errata93,1,P
 jhash,1,P
+kernel_add_sysfs_param,1,P
 knc_pmu_disable_all,1,P
 knc_pmu_enable_all,1,P
+kstrtos16,1,P
+kstrtou16,1,P
 ksys_setsid,1,P
 ksysfs_init,1,P
 kthread_create_worker_on_node,1,P
@@ -575,8 +581,10 @@ load_ucode_amd_bsp,1,P
 load_ucode_intel_bsp,1,P
 lock_mm_and_find_vma,1,P
 lock_vma_under_rcu,1,P
+lookup_or_create_module_kobject,1,P
 mask_and_ack_8259A,1,P
 match_id,1,P
+maybe_kfree_parameter,1,P
 memblock_alloc_try_nid,1,P
 memblock_is_region_memory,1,P
 microcode_bsp_resume,1,P
@@ -602,6 +610,11 @@ notify_debug,1,P
 oops_enter,1,P
 pagefault_out_of_memory,1,P
 pagerange_is_ram_callback,1,P
+param_attr_show,1,P
+param_attr_store,1,P
+param_sysfs_builtin,1,P
+param_sysfs_builtin_init,1,P
+param_sysfs_init,1,P
 paranoid_xstate_size_valid,1,P
 parse_legacy,1,P
 parse_memmap_one,1,P
@@ -761,6 +774,7 @@ uprobe_pre_sstep_notifier,1,P
 uprobes_init,1,P
 verify_equivalence_table,1,P
 verify_patch,1,P
+version_sysfs_builtin,1,P
 vmemmap_populate_address,1,P
 vmemmap_populate_hugepages,1,P
 walk_system_ram_range,1,P
