@@ -1,6 +1,6 @@
 role,path,bytes,sha256
 execution image,results/rt-task-sleeping-20261017-01/execution-image/bzImage,3453952,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f
-controller source,.build/wk-task-applications-20261017T211819Z/controller.cpp,6158,0c4120f37d33217d086ecd1ed1125a733b2cb9fb0112cb5be3e61ce330525ca1
-controller,.build/wk-task-applications-20261017T211819Z/controller,6971952,861d57e1151e4244c7c6127299693f7be40143722a761705138582b0feb44f99
+controller source,.build/wk-task-applications-20261017T211819Z/controller.cpp,6397,2f3f547b35629854be8f36d01ebc88e566472efececcb47a422bc652ced6003e
+controller,.build/wk-task-applications-20261017T211819Z/controller,6972112,118a2fb2ea1832466555553f15371533b5aaa5387889588deafd2953e2b3c5c3
 manager,.build/wk-task-applications-20261017T211819Z/users/task-manager.o,13104,cdc2ad9e6fb61b232f7aff949a519c07b8776a792845a3e97231dfd28c6184a4
 target manifest,.build/wk-task-applications-20261017T211819Z/users/task-components.json,1680,042458196f9c2625cd7bf82da1b5766131f7ace7bb412832b5c4ab36dc0f659f

@@ -1,0 +1,2 @@
+attempt,mode,controller_rc,jobs,compiled_loads,diagnosis,raw
+first,native,7,0,0,minimal guest lacks /tmp parent before mkdir; fixed before timers,results/wk-task-applications-20261017T211819Z/kvm-missing-tmp/

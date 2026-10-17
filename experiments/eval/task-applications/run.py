@@ -10,7 +10,8 @@ def packed(path,data):path.parent.mkdir(parents=True,exist_ok=True);path.write_b
 def prepare(resume=False):
  if resume:
   s=json.loads(STATE.read_text());w=Path(s['build']);raw=Path(s['raw'])
-  if (raw/'build.json.gz').exists(): (raw/'build-first-attempt.json.gz').write_bytes((raw/'build.json.gz').read_bytes())
+  if (raw/'build.json.gz').exists():
+   saved=raw/('build-before-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'.json.gz');saved.write_bytes((raw/'build.json.gz').read_bytes())
  else:
   name='wk-task-applications-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ');w=ROOT/'.build'/name;raw=ROOT/'results'/name;w.mkdir();raw.mkdir()
   s=dict(build=str(w),raw=str(raw),phase='host preparation',image=str(IMAGE),image_sha256=hashlib.sha256(IMAGE.read_bytes()).hexdigest(),revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip());STATE.write_text(json.dumps(s))

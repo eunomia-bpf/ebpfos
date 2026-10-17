@@ -4,6 +4,7 @@
 #include "task_sleeping_demo.cpp"
 #include <sched.h>
 #include <sys/stat.h>
+#include <sys/vfs.h>
 #include <iomanip>
 
 struct AppShared { std::atomic<unsigned> ready[2]{{0},{0}},done[2]{{0},{0}},go{0},failed{0}; };
@@ -42,6 +43,8 @@ static int worker(unsigned group,bool compiled,bool reverse,AppShared *shared,rt
 }
 int main(int argc,char **argv) {
  if(argc!=3)return 2;bool compiled=strcmp(argv[1],"native")!=0,counted=!strcmp(argv[1],"counted"),reverse=!strcmp(argv[2],"reverse");int errors=0;
+ int made=mkdir("/tmp",0700);if(made&&errno!=EEXIST)return 25;struct statfs fs{};if(statfs("/tmp",&fs))return 26;
+ std::ofstream("/output/setup.csv")<<"tmp_created,filesystem_magic\n"<<(made==0)<<','<<fs.f_type<<'\n';
  std::ofstream input("/input.dat");for(unsigned i=1;i<=32768;++i)input<<i<<'\n';input.close();
  Loaded manager{};rt_task_component_views component;
  if(compiled){manager=load("/task-manager.o",nullptr,nullptr,"/output/manager");if(manager.rc)return 3;int rc=component.open(manager,"/task-components.json",counted,true,0,LoadContext::syscall);if(rc){std::ofstream("/output/open-error")<<rc;return 4;}}

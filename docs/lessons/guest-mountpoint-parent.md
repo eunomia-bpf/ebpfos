@@ -27,3 +27,7 @@ Check parent writability in the actual guest, then verify the filesystem after m
 ## Related lessons
 
 [benchmark storage backing](benchmark-storage-backing.md), [workload oracle boundaries](workload-oracle-boundaries.md).
+
+## Minimal-root application recurrence (October17)
+
+The [WK application baseline](../../experiments/eval/task-applications/analysis.md) starts its native controller but stops before all jobs: both job tables contain only headers and controller status is7. The common initramfs transport creates bin/dev/proc/sys/output/trace, but no `/tmp`; the controller attempted a child directory under that absent parent. Create the parent before timing and record its actual filesystem magic, preserving the failed boot and source/binary. Moving a host recipe to a minimal guest does not provide conventional scratch directories automatically. [Initial refusal CSV](../../experiments/eval/task-applications/initial-refusal.csv); raw `results/wk-task-applications-20261017T211819Z/kvm-missing-tmp/`. This is setup failure, with zero application or compiled-execution credit.
