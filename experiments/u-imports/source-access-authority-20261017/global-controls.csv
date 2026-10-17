@@ -1,0 +1,5 @@
+function,initial_rows,corrected_rows
+constant_global,1,0
+external_global,1,0
+selected_global,1,0
+mutable_global,1,1

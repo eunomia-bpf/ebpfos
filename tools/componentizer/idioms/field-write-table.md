@@ -49,7 +49,9 @@ that aggregate against its complete source debug declaration and the actual
 native physical layout, then describe this store's constant in-object span.
 Conflicting or missing declarations, changed layouts and foreign address spaces
 remain unresolved. The active worker owns the row; no caller permission is
-copied. This supplies no pointer capability, all-writer closure or read fact.
+copied. Known symbols, including symbol arms of joins, retain their independent
+native VAR, allocation and mutability checks. This supplies no pointer capability,
+all-writer closure or read fact.
 [Complete storage-group comparison and controls](../../../experiments/u-imports/source-access-authority-20261017/analysis.md).
 
 Direct argument fields and exact loaded pointer-field chains are supported.

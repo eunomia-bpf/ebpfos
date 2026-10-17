@@ -2,6 +2,7 @@
 #pragma once
 #include "../btf_object_layout.h"
 #include "llvm/ADT/StringMap.h"
+#include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/Operator.h"
 #include <functional>
@@ -57,6 +58,12 @@ public:
     if(!bytes || bytes>8 || !address->getType()->isPointerTy() ||
         address->getType()->getPointerAddressSpace() ||
         types.layout.getIndexSizeInBits(0)!=64)return result;
+    // Symbols keep their independent allocation, mutability and native VAR
+    // binding requirements. An aggregate spelling cannot replace those
+    // checks, including when a PHI/select has another non-symbol arm.
+    SmallVector<const Value *,4> objects;
+    getUnderlyingObjects(address,objects,nullptr,0);
+    if(any_of(objects,[](const Value *value){return isa<GlobalValue>(value);}))return result;
     APInt displacement(64,0);SmallPtrSet<Value *,8> seen;
     while(seen.insert(address).second) {
       if(auto *gep=dyn_cast<GEPOperator>(address)) {

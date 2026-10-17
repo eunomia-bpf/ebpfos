@@ -51,6 +51,17 @@ void negative(void *frame,unsigned long n) {
 unsigned long reader(void *frame) {
   struct record *p=*(struct record **)frame;return p->tail;
 }
+const struct record immutable;
+extern struct record absent;
+__attribute__((optnone,noinline)) void constant_global(unsigned long n) {
+  ((struct record *)&immutable)->tail=n;
+}
+void external_global(unsigned long n) {absent.tail=n;}
+void mutable_global(unsigned long n) {keep.tail=n;}
+void selected_global(void *frame,unsigned long n) {
+  struct record *p=n ? (struct record *)&immutable : *(struct record **)frame;
+  p->tail=n;
+}
 '''
     commands, results = [], []
 
@@ -80,14 +91,15 @@ unsigned long reader(void *frame) {
     after = analyze('after', args.after)
     assert analyze('repeat', args.after) == after
     expected = dict(scalar={(16, 8)}, pointer={(8, 8)}, atomic={(16, 8)},
-                    volatile_store={(16, 8)}, ordinary={(16, 8)})
+                    volatile_store={(16, 8)}, ordinary={(16, 8)}, mutable_global={(16, 8)})
     names = ['scalar', 'pointer', 'atomic', 'volatile_store', 'ordinary',
-             'first_field', 'partial_pointer', 'outside', 'dynamic', 'negative', 'reader']
+             'first_field', 'partial_pointer', 'outside', 'dynamic', 'negative', 'reader',
+             'constant_global', 'external_global', 'mutable_global', 'selected_global']
     for name in names:
         actual = {(int(x['offset']), int(x['size'])) for x in after if x['function'] == name}
         previous = {(int(x['offset']), int(x['size'])) for x in before if x['function'] == name}
         assert actual == expected.get(name, set()), (name, actual)
-        assert previous == (expected[name] if name == 'ordinary' else set()), (name, previous)
+        assert previous == (expected[name] if name in ['ordinary', 'mutable_global'] else set()), (name, previous)
         results.append(dict(case=name, before=len(previous), after=len(actual)))
     for suffix in ['scalar', 'pointers', 'facts', 'facts.hints.tsv',
                    'facts.hints.tsv.writers.tsv', 'facts.hints.tsv.writers.tsv.fields.tsv',

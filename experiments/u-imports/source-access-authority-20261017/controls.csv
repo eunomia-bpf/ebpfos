@@ -10,6 +10,10 @@ outside,0,0
 dynamic,0,0
 negative,0,0
 reader,0,0
+constant_global,0,0
+external_global,0,0
+mutable_global,1,1
+selected_global,0,0
 renamed-member,0,0
 changed-extent,0,0
 different-record,0,0
