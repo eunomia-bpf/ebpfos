@@ -389,3 +389,13 @@ normal stock verification. Export works on a draft module so refusals after
 inlining leave the original body and ABI intact. No pointee extent, pointer
 capability, trust or non-NULL fact is supplied. [Actual BusyBox entries and
 negative controls](../../../experiments/rt-live/busybox-abi-analysis.md).
+
+
+`call_argument_policy.cpp BASE POLICY ROOT BOUNDARY ARG OUTPUT REPORT NAME`
+composes a pure, acyclic scalar policy at one checked native boundary. Its
+optional `--or-mask=MASK` mode requires all return/select/PHI leaves to be
+integer constants contained in MASK, and ORs the accepted payload into ARG.
+Unrelated bits and all other call arguments stay unchanged. Dynamic or
+out-of-mask payloads refuse; existing effect and undefined-operation checks
+still apply. This compiler interface does not replace kernel verification or
+prove a native boundary's semantic domain. [KVM database policy evidence](../../../experiments/rt-live/policy-conflict/analysis.md).

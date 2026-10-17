@@ -36,3 +36,22 @@ define i64 @root(i64 %a, i64 %b) {
    assert '@unrelated'not in ir and '__ebpfos_policy.'not in ir
   else:assert not out.exists(),label
   print(label,'accept'if accepted else'refuse')
+ bounded={
+  'constant-bit':('define i64 @policy(i64 %x) { ret i64 32768 }',True),
+  'select-bit':('define i64 @policy(i64 %x) { %c = icmp eq i64 %x, 1\n %v = select i1 %c, i64 32768, i64 0\n ret i64 %v }',True),
+  'phi-bit':('define i64 @policy(i64 %x) { %c = icmp eq i64 %x, 1\n br i1 %c, label %yes, label %no\nyes: br label %end\nno: br label %end\nend: %v = phi i64 [32768,%yes],[0,%no]\n ret i64 %v }',True),
+  'unrelated-bit':('define i64 @policy(i64 %x) { ret i64 2 }',False),
+  'dynamic-output':('define i64 @policy(i64 %x) { ret i64 %x }',False),
+  'arithmetic-output':('define i64 @policy(i64 %x) { %v = and i64 %x, 32768\n ret i64 %v }',False),
+  'effectful-bit':('@g = global i64 0\ndefine i64 @policy(i64 %x) { store i64 1, ptr @g\n ret i64 32768 }',False),
+ }
+ for label,(text,accepted)in bounded.items():
+  source=d/(label+'.ll');source.write_text(text);out=d/(label+'.bc');report=d/(label+'.json')
+  r=subprocess.run([str(a.tool.resolve()),str(base),str(source),'root','stateful','0',str(out),str(report),'policy','--or-mask=0x8000'],capture_output=True)
+  assert (r.returncode==0)==accepted,(label,r.stderr)
+  row=json.loads(report.read_text());assert row['accepted']==accepted and row['allowed_bits']=='32768'
+  if accepted:
+   ir=subprocess.check_output(['llvm-dis-18',out,'-o','-'],text=True)
+   assert 'or i64 %a,'in ir and ir.count('call i64 @stateful(')==1 and 'i64 %b)'in ir
+  else:assert not out.exists(),label
+  print(label,'accept'if accepted else'refuse')

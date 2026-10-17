@@ -1,0 +1,5 @@
+form,function,instructions,bytes
+unchanged,__x64_sys_mmap,84,348
+eager,__x64_sys_mmap,99,393
+native,__x64_sys_mmap,14,59
+native,do_syscall_64,152,616

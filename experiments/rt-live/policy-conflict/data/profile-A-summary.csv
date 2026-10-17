@@ -1,0 +1,7 @@
+profile,arm,cell,pairs,median_makespan_ns,benefit_accepted
+A-384-byte-records,native-cost,native,10,165976166.5,False
+A-384-byte-records,compiled-cost,eager,10,471943550.0,False
+A-384-byte-records,compiled-cost,native,10,160040604.5,False
+A-384-byte-records,compiled-cost,per-process,10,164814917.0,False
+A-384-byte-records,compiled-cost,reverse,10,479958941.5,False
+A-384-byte-records,compiled-cost,unchanged,10,167973879.0,False

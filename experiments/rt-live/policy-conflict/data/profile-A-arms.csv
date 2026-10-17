@@ -1,0 +1,4 @@
+arm,errors,groups,exports,versions,blocks,point_units,scan_units,observed,application_rows,pairs,cost_credit,database_unchanged
+native-cost,0,2,1,0,10,305,8,0,20,10,True,True
+compiled-cost,0,2,1,2,10,305,8,0,100,50,True,True
+functional-final,0,2,1,2,1,2,8,1,10,5,False,True

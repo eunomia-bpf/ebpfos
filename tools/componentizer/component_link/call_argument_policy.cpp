@@ -19,13 +19,18 @@
 #include "llvm/Transforms/Utils/Cloning.h"
 using namespace llvm;
 int main(int argc,char **argv) {
- if(argc!=9){errs()<<"base.bc policy.bc root boundary argument output.bc report.json policy-name\n";return 2;}
+ if(argc!=9&&argc!=10){errs()<<"base.bc policy.bc root boundary argument output.bc report.json policy-name [--or-mask=MASK]\n";return 2;}
  LLVMContext c;SMDiagnostic diag;
  auto base=parseIRFile(argv[1],diag,c),policy=parseIRFile(argv[2],diag,c);
  if(!base||!policy){diag.print(argv[0],errs());return 1;}
  StripDebugInfo(*policy);
  auto *root=base->getFunction(argv[3]),*p=policy->getFunction(argv[8]);
  std::string refusal;unsigned index=0;StringRef arg(argv[5]);
+ uint64_t allowed=0;bool bounded=argc==10;
+ if(bounded){StringRef option(argv[9]);
+  if(!option.consume_front("--or-mask=")||option.getAsInteger(0,allowed)||!allowed)
+   refusal="invalid bounded bit mask";
+ }
  if(arg.getAsInteger(10,index))refusal="invalid argument";
  if(!root||root->isDeclaration()||!p||p->isDeclaration())refusal="missing body";
  // Permit only total scalar SSA expressions and acyclic control flow. No
@@ -66,6 +71,24 @@ int main(int argc,char **argv) {
      refusal="policy pointer/global/undefined operand";
   }
  }
+ // A bounded-bit policy produces a constant from a declared set, not a
+ // replacement argument. Select/PHI leaves must all fit the bit mask.
+ // No symbolic evaluator or alternate BPF analysis is introduced here.
+ if(bounded&&p&&!p->isDeclaration()){
+  SmallPtrSet<Value*,32> active;
+  std::function<bool(Value*)> fits=[&](Value *v){
+   if(auto *k=dyn_cast<ConstantInt>(v))return k->getBitWidth()<=64&&!(k->getZExtValue()&~allowed);
+   if(!active.insert(v).second)return false;
+   bool okay=false;
+   if(auto *s=dyn_cast<SelectInst>(v))okay=fits(s->getTrueValue())&&fits(s->getFalseValue());
+   else if(auto *phi=dyn_cast<PHINode>(v)){
+    okay=true;for(auto &incoming:phi->incoming_values())okay&=fits(incoming.get());
+   }
+   active.erase(v);return okay;
+  };
+  for(auto &block:*p)if(auto *ret=dyn_cast<ReturnInst>(block.getTerminator()))
+   if(!ret->getReturnValue()||!fits(ret->getReturnValue()))refusal="policy output outside bounded bit mask";
+ }
  CallBase *site=nullptr;unsigned matches=0;
  if(root)for(auto &b:*root)for(auto &i:b)if(auto *call=dyn_cast<CallBase>(&i))
   if(call->getCalledFunction()&&call->getCalledFunction()->getName()==argv[4]){site=call;++matches;}
@@ -79,6 +102,8 @@ int main(int argc,char **argv) {
  std::error_code ec;raw_fd_ostream report(argv[7],ec);if(ec)return 1;
  json::Object row{{"root",argv[3]},{"boundary",argv[4]},{"argument",(int64_t)index},
   {"policy",argv[8]},{"policy_instructions",(int64_t)instructions},
+  {"composition",bounded?"or-bounded-constant-bits":"replace-argument"},
+  {"allowed_bits",std::to_string(allowed)},
   {"accepted",refusal.empty()},{"refusal",refusal},
   {"representation","root signature, types and existing instructions retained"},
   {"synchronization","policy has no state, locks, atomics or calls"},
@@ -99,7 +124,9 @@ int main(int argc,char **argv) {
  copy->setDSOLocal(true);
  IRBuilder<> builder(site);SmallVector<Value*,8> args;
  for(unsigned n=0;n<copy->arg_size();++n)args.push_back(site->getArgOperand(n));
- auto *invoke=builder.CreateCall(copy,args,"component.policy");site->setArgOperand(index,invoke);
+ auto *invoke=builder.CreateCall(copy,args,"component.policy");
+ auto *original=site->getArgOperand(index);
+ site->setArgOperand(index,bounded?builder.CreateOr(original,invoke,"component.policy.bits"):invoke);
  InlineFunctionInfo inlineInfo;auto result=InlineFunction(*invoke,inlineInfo);
  if(!result.isSuccess()||verifyModule(*base,&errs()))return 1;
  copy->eraseFromParent();raw_fd_ostream output(argv[6],ec,sys::fs::OF_None);if(ec)return 1;

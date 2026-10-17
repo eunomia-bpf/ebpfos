@@ -1,0 +1,20 @@
+case,accepted,scope
+scalar,True,host LLVM compiler diagnostic;not KVM admission
+write,False,host LLVM compiler diagnostic;not KVM admission
+read,False,host LLVM compiler diagnostic;not KVM admission
+callback,False,host LLVM compiler diagnostic;not KVM admission
+loop,False,host LLVM compiler diagnostic;not KVM admission
+poison,False,host LLVM compiler diagnostic;not KVM admission
+hidden-global,False,host LLVM compiler diagnostic;not KVM admission
+overflow,False,host LLVM compiler diagnostic;not KVM admission
+shift,False,host LLVM compiler diagnostic;not KVM admission
+declaration,False,host LLVM compiler diagnostic;not KVM admission
+signature,False,host LLVM compiler diagnostic;not KVM admission
+unrelated,True,host LLVM compiler diagnostic;not KVM admission
+constant-bit,True,host LLVM compiler diagnostic;not KVM admission
+select-bit,True,host LLVM compiler diagnostic;not KVM admission
+phi-bit,True,host LLVM compiler diagnostic;not KVM admission
+unrelated-bit,False,host LLVM compiler diagnostic;not KVM admission
+dynamic-output,False,host LLVM compiler diagnostic;not KVM admission
+arithmetic-output,False,host LLVM compiler diagnostic;not KVM admission
+effectful-bit,False,host LLVM compiler diagnostic;not KVM admission
