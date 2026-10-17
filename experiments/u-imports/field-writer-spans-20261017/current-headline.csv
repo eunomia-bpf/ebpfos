@@ -1,0 +1,10 @@
+function,attribution,scheduler,BusyBox,evidence_sources
+__intel_pmu_pebs_enable,this U source-span batch,False,False,U-field-writer-spans-20261017
+__ns_tree_gen_id,this U source-span batch,False,False,U-field-writer-spans-20261017
+fpstate_init_user,this U source-span batch,False,False,U-field-writer-spans-20261017
+intel_pebs_aliases_core2,this U source-span batch,False,False,U-field-writer-spans-20261017
+intel_pebs_aliases_ivb,this U source-span batch,False,False,U-field-writer-spans-20261017
+intel_pebs_aliases_skl,this U source-span batch,False,False,U-field-writer-spans-20261017
+intel_pebs_aliases_snb,this U source-span batch,False,False,U-field-writer-spans-20261017
+perf_event_aux_pause,this U source-span batch,False,False,U-field-writer-spans-20261017
+simple_ioremap_prepare,this U source-span batch,False,False,U-field-writer-spans-20261017
