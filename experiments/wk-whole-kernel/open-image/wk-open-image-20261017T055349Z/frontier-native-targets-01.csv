@@ -235,6 +235,7 @@ acpi_device_set_power,4,P
 acpi_ec_transaction,4,P
 acpi_get_table,4,P
 acpi_ns_validate_handle,4,P
+acpi_os_printf,4,P
 acpi_put_table,4,P
 acpi_table_parse_entries_array,4,P
 acquire_reference_state,4,P
@@ -718,6 +719,7 @@ acpi_ec_handle_interrupt,2,P
 acpi_ec_put_query_handler,2,P
 acpi_ev_execute_reg_methods,2,P
 acpi_evaluate_reference,2,P
+acpi_ex_dump_reference_obj,2,P
 acpi_execute_reg_methods,2,P
 acpi_free_device_properties,2,P
 acpi_free_pnp_ids,2,P
@@ -740,6 +742,7 @@ acpi_sysfs_add_hotplug_profile,2,P
 acpi_table_attr_init,2,P
 acpi_table_initrd_scan,2,P
 acpi_table_parse,2,P
+acpi_ut_print_string,2,P
 acpi_walk_dep_device_list,2,P
 add_tracer_options,2,P
 alarmtimer_enqueue,2,P
@@ -1683,6 +1686,8 @@ acpi_ev_detach_region,1,P
 acpi_ev_finish_gpe,1,P
 acpi_ev_install_space_handler,1,P
 acpi_evaluate_dsm,1,P
+acpi_ex_dump_object,1,P
+acpi_ex_dump_package_obj,1,P
 acpi_expose_nondev_subnodes,1,P
 acpi_free_properties,1,P
 acpi_get_parent,1,P
