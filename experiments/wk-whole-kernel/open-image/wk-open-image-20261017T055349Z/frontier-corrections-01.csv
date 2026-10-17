@@ -94,3 +94,10 @@ __sched_setaffinity,4742,"native-boundary: {""native_entries"":#,""native_bodies
 sched_setaffinity,4743,"native-boundary: native inline __preempt_count_add in sched_setaffinity: refused frame: non-scalar, computa",native-boundary: outside original function lacks a checked native binding,__sched_setaffinity;find_get_task
 __x64_sys_sched_setaffinity,4744,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,sched_setaffinity
 __x64_sys_sched_yield,4747,native-boundary,native-boundary: outside original function lacks a checked native binding,do_sched_yield
+housekeeping_nohz_full_setup,4763,native-boundary,native-boundary: outside original function lacks a checked native binding,housekeeping_setup
+wait_for_completion_io_timeout,4780,native-boundary,native-boundary: outside original function lacks a checked native binding,wait_for_common_io
+wait_for_completion_io,4782,native-boundary,native-boundary: outside original function lacks a checked native binding,wait_for_common_io
+out_of_line_wait_on_bit_timeout,4800,"native-boundary: native inline get_current in out_of_line_wait_on_bit_timeout: refused frame: non-scalar, c",native-boundary: outside original function lacks a checked native binding,__wait_on_bit
+out_of_line_wait_on_bit_lock,4803,"native-boundary: native inline get_current in out_of_line_wait_on_bit_lock: refused frame: non-scalar, comp",native-boundary: outside original function lacks a checked native binding,__wait_on_bit_lock
+__wait_on_bit_lock,4804,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,prepare_to_wait_exclusive
+out_of_line_wait_on_bit,4805,"native-boundary: native inline get_current in out_of_line_wait_on_bit: refused frame: non-scalar, computati",native-boundary: outside original function lacks a checked native binding,__wait_on_bit
