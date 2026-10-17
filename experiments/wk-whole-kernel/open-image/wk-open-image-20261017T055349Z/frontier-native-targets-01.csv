@@ -9,15 +9,15 @@ btf_type_skip_modifiers,20,P
 btf_verifier_log,19,P
 smp_call_function_single,19,P
 bpf_verifier_log_write,18,P
+perf_event__output_id_sample,18,P
+perf_output_end,18,P
 __bpf_prog_get,17,P
-perf_output_end,17,P
 __bpf_map_area_alloc,16,P
 irqentry_enter,16,P
 irqentry_exit,16,P
 on_each_cpu_cond_mask,16,P
+perf_output_begin,16,P
 __htab_map_lookup_elem,15,P
-perf_output_begin,15,P
-perf_event__output_id_sample,14,P
 __anon_inode_getfd,13,P
 btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
@@ -76,6 +76,7 @@ env_type_is_resolve_sink,7,P
 get_option,7,P
 lookup_elem_raw,7,P
 old_ich_force_enable_hpet,7,P
+perf_output_copy,7,P
 printk_get_console_flush_type,7,P
 reg_type_str,7,P
 trace_event_trigger_enable_disable,7,P
@@ -210,6 +211,10 @@ nbcon_kthreads_wake,4,P
 perf_aux_output_begin,4,P
 perf_event_output,4,P
 perf_event_read_local,4,P
+perf_output_put_handle,4,P
+perf_output_wakeup,4,P
+perf_swevent_cancel_hrtimer,4,P
+perf_swevent_start_hrtimer,4,P
 range_tree_clear,4,P
 range_tree_set,4,P
 rcu_segcblist_accelerate,4,P
@@ -292,6 +297,7 @@ clear_irq_vector,3,P
 clockevents_handle_noop,3,P
 copy_from_user_nofault,3,P
 copy_uabi_to_xstate,3,P
+cpu_clock_event_update,3,P
 cpu_latency_qos_apply,3,P
 cpudl_clear,3,P
 cpudl_set,3,P
@@ -336,10 +342,11 @@ mark_wakeup_next_waiter,3,P
 microcode_loader_disabled,3,P
 pat_pagerange_is_ram,3,P
 pcpu_copy_value,3,P
+perf_event_create_kernel_counter,3,P
 perf_event_read,3,P
 perf_exclude_event,3,P
-perf_output_copy,3,P
 perf_output_sample,3,P
+perf_pmu_register,3,P
 print_graph_duration,3,P
 print_graph_irq,3,P
 printk_get_console_flush_type.5635,3,P
@@ -353,6 +360,7 @@ pull_dl_task,3,P
 pull_rt_task,3,P
 put_mnt_ns,3,P
 range_it_remove,3,P
+rb_free_aux,3,P
 rcu_barrier_entrain,3,P
 rcu_gpnum_ovf,3,P
 rcu_segcblist_entrain,3,P
@@ -382,6 +390,7 @@ task_clock_event_update,3,P
 task_storage_lookup,3,P
 tick_handle_periodic,3,P
 timerqueue_del,3,P
+toggle_bp_slot,3,P
 trace_get_user,3,P
 trace_graph_entry,3,P
 trace_pid_start,3,P
@@ -460,6 +469,7 @@ __queue_map_get,2,P
 __register_btf_kfunc_id_set,2,P
 __regset_get,2,P
 __remove_instance,2,P
+__reserve_bp_slot,2,P
 __rt_mutex_slowtrylock,2,P
 __sched_setaffinity,2,P
 __set_cyc2ns_scale,2,P
@@ -495,6 +505,9 @@ async_run_entry_fn,2,P
 bad_area_nosemaphore,2,P
 bh_worker,2,P
 bit_wait,2,P
+bp_constraints_is_locked,2,P
+bp_constraints_lock,2,P
+bp_constraints_unlock,2,P
 bpf_async_cb_rcu_tasks_trace_free,2,P
 bpf_attach_type_to_tramp,2,P
 bpf_btf_printf_prepare,2,P
@@ -751,6 +764,7 @@ mayday_cursor_func,2,P
 memblock_free,2,P
 mmdrop_async_fn,2,P
 mmput_async,2,P
+modify_user_hw_breakpoint_check,2,P
 move_iter,2,P
 mp_map_gsi_to_irq,2,P
 mpparse_get_smp_config,2,P
@@ -772,6 +786,7 @@ percpu_counter_destroy_many,2,P
 perf_addr_filter_vma_adjust,2,P
 perf_allow_kernel,2,P
 perf_event__header_size,2,P
+perf_event_disable_local,2,P
 perf_event_for_each_child,2,P
 perf_event_get,2,P
 perf_event_switch_output,2,P
@@ -780,11 +795,8 @@ perf_event_wakeup,2,P
 perf_ibs_pmu_init,2,P
 perf_mmap_calc_limits,2,P
 perf_output_read,2,P
-perf_pmu_register,2,P
 perf_sample_event_took,2,P
-perf_swevent_cancel_hrtimer,2,P
 perf_swevent_init_hrtimer,2,P
-perf_swevent_start_hrtimer,2,P
 pick_next_pushable_dl_task,2,P
 pick_next_pushable_task,2,P
 pid_open,2,P
@@ -852,9 +864,11 @@ show_signal,2,P
 simple_strtol,2,P
 speculation_ctrl_update_tif,2,P
 stack_map_get_build_id_offset,2,P
+swevent_hlist_put_cpu,2,P
 swiotlb_init_remap,2,P
 swiotlb_map,2,P
 task_blocks_on_rt_mutex,2,P
+task_bp_pinned,2,P
 task_file_seq_get_next,2,P
 task_function_call,2,P
 task_rq_unlock,2,P
@@ -1049,6 +1063,7 @@ __perf_pmu_remove,1,P
 __ptrace_detach,1,P
 __ptrace_link,1,P
 __put_task_struct,1,P
+__rb_free_aux,1,P
 __rb_map_vma,1,P
 __reg_deduce_bounds,1,P
 __release_child_resources,1,P
@@ -1128,6 +1143,7 @@ append_e820_table,1,P
 apply_alternatives,1,P
 apply_range_clear_cb,1,P
 arch_bp_generic_fields,1,P
+arch_check_bp_in_kernelspace,1,P
 arch_cpu_idle_prepare,1,P
 arch_early_ioapic_init,1,P
 arch_exit_to_user_mode_prepare,1,P
@@ -1154,6 +1170,7 @@ async_schedule_node_domain,1,P
 bad_area_access_error,1,P
 boot_params_ksysfs_init,1,P
 bp_init_aperfmperf,1,P
+bp_perf_event_destroy,1,P
 bpf_adj_delta_to_imm,1,P
 bpf_arch_poke_desc_update,1,P
 bpf_async_irq_worker,1,P
@@ -1707,6 +1724,8 @@ htab_map_alloc_check,1,P
 htab_map_free,1,P
 htab_mem_dtor,1,P
 htab_pcpu_mem_dtor,1,P
+hw_breakpoint_arch_parse,1,P
+hw_breakpoint_parse,1,P
 icl_get_event_constraints,1,P
 idle_cull_fn,1,P
 idle_worker_timeout,1,P
@@ -1877,7 +1896,6 @@ mm_free_global_asid,1,P
 mmap_init,1,P
 mmput_async_fn,1,P
 modify_user_hw_breakpoint,1,P
-modify_user_hw_breakpoint_check,1,P
 mp_unmap_irq,1,P
 msr_event_start,1,P
 msr_init,1,P
@@ -1915,6 +1933,7 @@ pci_iommu_alloc,1,P
 pci_iommu_init,1,P
 pci_serr_error,1,P
 pebs_update_adaptive_cfg,1,P
+percpu_is_read_locked,1,P
 percpu_ref_exit,1,P
 percpu_ref_kill_and_confirm,1,P
 percpu_rwsem_wake_function,1,P
@@ -1922,10 +1941,11 @@ perf_aux_output_skip,1,P
 perf_callchain_deferred_output,1,P
 perf_event_addr_filters_sync,1,P
 perf_event_attach_bpf_prog,1,P
+perf_event_aux_event,1,P
 perf_event_bpf_output,1,P
 perf_event_comm_output,1,P
-perf_event_create_kernel_counter,1,P
-perf_event_disable_local,1,P
+perf_event_disable,1,P
+perf_event_enable,1,P
 perf_event_init_all_cpus,1,P
 perf_event_mmap_output,1,P
 perf_event_modify_breakpoint,1,P
@@ -2029,7 +2049,6 @@ rb_alloc,1,P
 rb_alloc_aux,1,P
 rb_allocate_cpu_buffer,1,P
 rb_cpu_sync,1,P
-rb_free_aux,1,P
 rb_free_cpu_buffer,1,P
 rb_free_rcu,1,P
 rb_watermark_hit,1,P
@@ -2063,18 +2082,23 @@ regex_match_front,1,P
 regex_match_full,1,P
 regex_match_glob,1,P
 regex_match_middle,1,P
+register_perf_hw_breakpoint,1,P
 register_pidns_sysctls,1,P
 register_tracer,1,P
 register_trigger_enable_disable_cmds,1,P
 register_trigger_traceon_traceoff_cmds,1,P
 regs_exact,1,P
 regsafe,1,P
+release_bp_slot,1,P
+release_callchain_buffers_rcu,1,P
 release_lock_state,1,P
 release_probe,1,P
 reload_ucode_amd,1,P
+reserve_bp_slot,1,P
 restore_ioapic_entries,1,P
 resume_user_mode_work,1,P
 retrigger_next_event,1,P
+rht_unlock,1,P
 ring_buffer_change_overwrite,1,P
 ring_buffer_free,1,P
 ring_buffer_iter_reset,1,P
@@ -2200,6 +2224,8 @@ strncpy_from_bpfptr,1,P
 subsys_virtual_register,1,P
 sugov_kthread_stop,1,P
 sugov_update_single_freq,1,P
+sw_perf_event_destroy,1,P
+swevent_hlist_get,1,P
 swiotlb_adjust_nareas,1,P
 swiotlb_tbl_map_single,1,P
 sync_timer_callback,1,P
@@ -2297,6 +2323,7 @@ umwait_cpu_online,1,P
 umwait_init,1,P
 unknown_nmi_error,1,P
 unmark_stack_slots_iter,1,P
+unregister_wide_hw_breakpoint,1,P
 unsynchronized_tsc,1,P
 unwind_deferred_init,1,P
 update_event_fields,1,P
