@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+1672,enable_c02_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1673,enable_c02_store,0,not_compiled,,"native-boundary: native inline get_current in enable_c02_store: refused frame: non-scalar, computational or",,V
+1674,umwait_syscore_resume,0,not_compiled,,native-boundary,,V
+1675,setup_possible_cpus,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1676,topology_get_logical_id,0,not_compiled,,native-boundary,,V
+1677,arch_match_cpu_phys_id,1,admitted,0,,,
+1678,topology_register_apic,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1679,check_for_real_bsp,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1680,topo_register_apic,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1681,topology_register_boot_apic,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1682,topology_unit_count,0,not_compiled,,"native-boundary: native inline __arch_hweight64 in topology_unit_count: refused frame: non-scalar, computat",,V
+1683,topology_get_primary_thread,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1684,topology_hotplug_apic,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1685,topology_hotunplug_apic,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",56,V
+1686,topology_apply_cmdline_limits_early,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1687,topology_init_possible_cpus,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1688,topology_reset_possible_cpus_up,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1689,c_start,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),67,V
+1690,c_stop,1,admitted,0,,,
+1691,c_next,0,not_compiled,,native-boundary,,V
+1692,show_cpuinfo,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1693,nosgx,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,7,V
+1694,init_ia32_feat_ctl,1,rejected,-22,ownership: # must be referenced or trusted,30,U
+1695,ring3mwait_disable,1,admitted,0,,,
+1696,early_init_intel,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1697,bsp_init_intel,1,admitted,0,,,
+1698,init_intel,0,not_compiled,,native-boundary: native inline native_cpuid in init_intel: refused frame: inline frame is incomplete or has,,V
+1699,intel_detect_tlb,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1700,intel_unlock_cpuid_leafs,1,admitted,0,,,
+1701,tsx_parse_cmdline,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1702,tsx_init,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+1703,tsx_dev_mode_disable,1,admitted,0,,,
+1704,tsx_clear_cpuid,1,admitted,0,,,
+1705,tsx_disable,1,admitted,0,,,
+1706,tsx_enable,1,admitted,0,,,
+1707,tsx_ap_init,1,admitted,0,,,
+1708,rdrand_cmdline,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",8,V
+1709,early_init_amd,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,225,V
+1710,bsp_init_amd,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1711,init_amd,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1712,cpu_detect_tlb_amd,1,admitted,0,,,
+1715,zen2_zenbleed_check,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1716,__initstub__kmod_amd__391_1439_print_dmi_agesa7,1,admitted,0,,,
+1717,__initstub__kmod_amd__389_1391_print_s5_reset_status_mmio7,0,not_compiled,,native-boundary,,V
+1718,print_s5_reset_status_mmio,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1719,init_spectral_chicken,1,admitted,0,,,
+1720,amd_set_dr_addr_mask,1,admitted,0,,,
+1721,amd_get_dr_addr_mask,1,admitted,0,,,
+1722,amd_check_microcode,0,not_compiled,,native-boundary,,V
+1723,zenbleed_check_cpu,0,not_compiled,,native-boundary,,V
+1724,early_init_hygon,1,admitted,0,,,
+1725,bsp_init_hygon,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1726,init_hygon,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1727,cpu_detect_tlb_hygon,1,admitted,0,,,
+1728,early_init_centaur,1,admitted,0,,,
+1729,init_centaur,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1730,early_init_zhaoxin,1,admitted,0,,,
+1731,init_zhaoxin,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1732,__initstub__kmod_microcode__356_932_microcode_init7,0,not_compiled,,native-boundary,,V
+1733,microcode_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1734,microcode_loader_disabled,1,admitted,0,,,
+1735,mc_cpu_online,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1736,mc_cpu_down_prep,1,rejected,-22,ownership: # must be referenced or trusted,55,U
+1737,processor_flags_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
