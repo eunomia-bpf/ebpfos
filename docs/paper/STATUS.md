@@ -8,6 +8,13 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
+EV handoff to WK (2026-10-17): two corrected crypto controls pass 20 jobs/
+368,640 authenticated-encryption pairs; one cold/six active faulty loads
+reject. The initial native client setup failure is retained. No crypto policy
+benefit or counter result is claimed; six comparison arms remain WK work.
+Five analyses/11 CSVs: `experiments/eval/*/crypto-*`; fixed raw snapshot
+`results/ev-eval-20261017-42/ev-handoff/`. The five RQs stay unchanged.
+
 Latest dynamic-pool control (2026-10-17): a C client of libsodium retains
 its first buffer while growing 1→8→32→64 and shrinking 8→1. Eight KVM boots
 pass 80 jobs/13,565,952 updates/1,656 COW checks/4,140 probes;

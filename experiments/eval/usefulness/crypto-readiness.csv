@@ -1,0 +1,7 @@
+case,mode,message_bytes,native_samples,unchanged_copy_samples,revised_policy_samples,counter_measurement,benefit
+0,default-locked,64,2,2,0,not executed,not established
+1,default-locked,1024,2,2,0,not executed,not established
+2,default-locked,16384,2,2,0,not executed,not established
+3,explicit-unlock,64,2,2,0,not executed,not established
+4,explicit-unlock,1024,2,2,0,not executed,not established
+5,explicit-unlock,16384,2,2,0,not executed,not established

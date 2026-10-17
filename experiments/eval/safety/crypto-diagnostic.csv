@@ -1,0 +1,2 @@
+stage,controller_rc,controller_errors,fixed_jobs,failed_fixed_jobs,client_failure_rc,reason,repair,kernel_change
+initial native diagnostic,1,3,10,2,11,"initialized key before sodium_munlock, which clears the allocation",check clearing then initialize key/nonce/counter,False

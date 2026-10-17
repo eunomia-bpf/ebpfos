@@ -1,5 +1,30 @@
 # Evaluation, 2026-10-17
 
+<!-- crypto-handoff-begin -->
+EV closed; WK owns the continuation (2026-10-17). Two corrected crypto-control
+KVM boots pass 20 fixed jobs/368,640 measured authenticated-encryption pairs,
+180 COW checks, 270 access probes and 90 authentication refusals; all 30
+allocations are freed. The unchanged-copy boot installs 339 functions and
+rejects one cold/six active faulty loads. The earlier native client failure
+(initialization before sodium_munlock clears state) is retained and repaired.
+
+| Question | EV handoff evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage | Two controls; 678 admissions/1,362 matching entry checks; observer only host-built | [Scope](coverage/crypto-analysis.md), [completions](coverage/crypto-completions.csv) |
+| Overhead | 20 fixed jobs/90 crypto cases; no revised-policy comparison | [Costs/limits](overhead/crypto-analysis.md), [jobs](overhead/crypto-workloads.csv), [cases](overhead/crypto-cases.csv) |
+| Switching | 12 loaded requests, median 9.730 ms; crypto after refusals/restoration | [Scope](switching/crypto-analysis.md), [requests](switching/crypto-requests.csv) |
+| Safety | Bounded data/COW/access checks and actual faulty-body refusals; initial failed native diagnostic retained | [Checks](safety/crypto-analysis.md), [refusals](safety/crypto-refusals.csv), [diagnostic](safety/crypto-diagnostic.csv) |
+| Usefulness | Crypto policy benefit unmeasured; prior dynamic-pool result remains | [Handoff](usefulness/crypto-analysis.md), [missing samples](usefulness/crypto-readiness.csv) |
+
+Fixed raw snapshot: `results/ev-eval-20261017-42/ev-handoff/`; replay with
+`python3 experiments/eval/crypto_report.py --raw results/ev-eval-20261017-42/ev-handoff`.
+Eleven CSVs record this partial scope. WK has resumed six remaining policy,
+reversed-order and counter arms under `results/ev-eval-20261017-42/primary/`.
+The shared `.build/ev-eval-20261017-42` is active under WK and is handed over
+for cleanup after its results are published. Earlier EV build trees are
+already retired. No new guest is started by EV during closure.
+<!-- crypto-handoff-end -->
+
 <!-- resize-begin -->
 The ordinary-memory proposal now has a dynamic-pool control: one client keeps
 its first buffer while growing 1→8→32→64 and shrinking 8→1, in locked and

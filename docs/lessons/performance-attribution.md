@@ -116,6 +116,15 @@ costs; do not generalize the earlier gain or infer all-worker-CPU coverage from
 four pinned workers. Raw: `results/ev-eval-20261016-30/`; adjacent case/decision
 CSVs retain the observations.
 
+The crypto follow-up repeats the initialization-order trap: sodium_munlock
+clears the protected allocation, so initializing a key before it corrupts the
+client's own expected state. Preserve the failed native guest (three controller
+errors), check zeroing before initializing key/nonce/counter, then retain both
+corrected controls. This client failure supplies no kernel/verifier failure
+and those controls establish no crypto policy benefit. Raw:
+`results/ev-eval-20261017-42/diagnostic-unlock-order/`; completed-control snapshot
+`results/ev-eval-20261017-42/ev-handoff/`.
+
 ## What happened
 
 The [completed `175901Z` WK named delta/CSV](../history/wk-runs/wk-20261011T175901Z-completed-name-delta.md)
