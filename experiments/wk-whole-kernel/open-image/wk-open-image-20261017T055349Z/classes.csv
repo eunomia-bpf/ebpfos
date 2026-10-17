@@ -1,43 +1,43 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,684,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,686,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,479,U
 native-boundary,373,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",232,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,202,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,169,V
-ownership: # must be referenced or trusted,153,U
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",238,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,207,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,172,V
+ownership: # must be referenced or trusted,159,U
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",67,V
-other: pointer store: destination is not writable,53,V
+other: pointer store: destination is not writable,55,V
 unresolved_symbol: unresolved extern or call binding,50,P
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),47,V
 pointer_provenance: # invalid mem access 'scalar',46,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),45,V
 other: # type=scalar expected=fp,27,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,24,U
+other: # cannot write into rdonly_untrusted_mem,22,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",21,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",21,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,20,V
 codegen: unsupported argument ABI,19,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",19,V
-other: # cannot write into rdonly_untrusted_mem,19,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,18,V
+other: # is ptr_<type> invalid negative access: off=-#,16,V
 memory_bounds: access beyond BTF type bounds,15,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,14,V
-other: # is ptr_<type> invalid negative access: off=-#,14,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,14,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),13,V
+btf_metadata: pointer store: stored value is not a BTF pointer,12,V
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,12,U
-btf_metadata: pointer store: stored value is not a BTF pointer,11,V
-other: pointer store: stored value is untrusted or expired,11,V
+other: pointer store: stored value is untrusted or expired,12,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",10,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,8,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,8,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),7,V
-other: # is not a scalar,6,V
 "native-boundary: {""native_scalar_packets"":#}
-{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",5,V
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",6,V
+other: # is not a scalar,6,V
+other: arg1 expected pointer to func,6,V
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,5,V
-other: arg1 expected pointer to func,5,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,5,V
 pointer_provenance: # invalid mem access '<symbol>',5,V
 assembly: pointer exchange requires source alignment and typed pointer storage,4,V
@@ -83,6 +83,7 @@ call_structure: recursive call,1,SC
 codegen: aggregate returns are not supported,1,V
 codegen: only small returns supported,1,V
 global_linkage: callback function not static,1,V
+memory_bounds: access beyond the end of member flags (mend:#) in struct kthread_worker with off # size #,1,V
 memory_bounds: access beyond the end of member microcode (mend:#) in struct cpuinfo_x86 with off # size #,1,V
 memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,V
 "native-boundary: native inline __arch_hweight32 in __x64_sys_pidfd_send_signal: refused frame: non-scalar, ",1,V
@@ -199,6 +200,7 @@ native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user
 "native-boundary: native inline get_current in irq_exit: refused frame: non-scalar, computational or multi-b",1,V
 "native-boundary: native inline get_current in kernel_waitid_prepare: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline get_current in ksys_setsid: refused frame: non-scalar, computational or mult",1,V
+"native-boundary: native inline get_current in kthreadd: refused frame: non-scalar, computational or multi-b",1,V
 "native-boundary: native inline get_current in math_error: refused frame: non-scalar, computational or multi",1,V
 "native-boundary: native inline get_current in max_time_store: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in mm_init: refused frame: non-scalar, computational or multi-bl",1,V
