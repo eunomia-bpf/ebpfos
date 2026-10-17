@@ -1,0 +1,3 @@
+arm,cases,legacy_disabled_cancel_controls,cancelled_interruptible_applies,explicit_thread_exits,journals_handed_to_survivor_before_inverse,pending_acquisition_refusals,consumer_bytes,all_observed_split_checks,all_observed_remap_checks,failures,new_timing_samples
+native,48,16,16,16,32,96,240,1184,1152,0,0
+compiled,48,16,16,16,32,96,240,1184,1152,0,0

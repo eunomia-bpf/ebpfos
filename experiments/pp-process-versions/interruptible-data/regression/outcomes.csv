@@ -1,0 +1,3 @@
+arm,cases,cancelled_recoveries,return_only_attempts_without_delivery,persistent_error_results,persistent_success_results,all_observed_split_checks,all_observed_remap_checks,consumer_bytes,null_sink_refusals,failures,new_timing_samples
+native,32,160,80,48,32,992,960,160,32,0,0
+compiled,32,160,80,48,32,992,960,160,32,0,0

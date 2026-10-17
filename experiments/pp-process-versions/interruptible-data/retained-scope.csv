@@ -1,0 +1,2 @@
+tables,scope,new_family_excluded_from_retained_counts,split,remap,actual_full_split,actual_full_remap,passed
+27,all prior recovery/update/constructor/effect receipts,factory-interrupt-* only;checked separately from untouched raw,992,960,1184,1152,1

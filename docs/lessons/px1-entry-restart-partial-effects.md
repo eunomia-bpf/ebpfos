@@ -39,3 +39,5 @@ Interrupt after partial publication and compare the complete byte sequence after
 ## Related lessons
 
 [loop caps short io](loop-caps-short-io.md), [switching rollback state](switching-rollback-state.md).
+
+The [RT interruptible-apply step](../../experiments/pp-process-versions/interruptible-analysis.md) arms the existing inverse/argument/old-view journal before enabling deferred cancellation in apply. Two accepted native/compiled KVM boots run96 aliased-graph cases:32 cancelled blocked applies,32 explicit thread exits and32 disabled-cancellation controls. Surviving callers resume cleanup/progress through alias,migration-domain and selector-restoration refusals;all480 consumer bytes remain exact AuvBC,with no apply replay. Borrowed membership,lifetimes and cancellation-safe callback points remain source supplied;the owner is native bootstrap code,not a general sleeping compiled-frame repair. Three failed native diagnostics and a common cold cancellation-mode restoration fix remain separate from accepted execution.

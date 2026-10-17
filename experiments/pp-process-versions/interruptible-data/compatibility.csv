@@ -1,0 +1,8 @@
+obligation,checked_contract,evidence_scope
+representation,owner88/selected40/result8 unchanged;two owned work-record layouts16/24,native layout executable;five C/C++ clients;Linux VMA/file layout unchanged
+synchronization and lock order,publish inverse/argument/backup before enabling deferred apply cancellation,64 interrupted/exited applies leave complete journal and unlocked owner;192 pending acquisition refusals
+ownership and lifetimes,"surviving caller owns sink,argument,code and object leases;interruption retains them",saved descriptor and callbacks remain through failed inverse;candidate and backup retire after their actual recovery;fd balance
+callbacks and effects,apply safe at deferred cancellation points;prepare/inverse non-exiting and disabled;no throw or longjmp,32 cancellation and32 explicit-exit final cases;480 exact AuvBC bytes;source-specific inverse membership supplied
+in-flight calls,native sleeping apply unwinds only after journal published;no general compiled stack cancellation,actual blocked read confirmed;legacy cancellation still needs manual read release;kernel-worker/IRQ propagation remains open
+migration and rollback,inverse resumes cursor;retains layout/old view through EINVAL then ERANGE then EBADF,96 final real aliased-graph scenarios;fresh constructor uses restored operations;no Linux layout migration or global I/O transaction
+ordinary-call cost,cold native completion only;four component executable sections unchanged,zero timing samples;existing binding cost unisolated;new cancel-mode transitions are cold

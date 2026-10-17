@@ -1,0 +1,3 @@
+symbol,observed_unwind_result_store,raw,scope
+__pthread_setcancelstate,absent on pending asynchronous state-enable path,results/rt-pp-interruptible-20261017-01/__pthread_setcancelstate.asm.gz,exact executed join-diagnostic static worker
+__pthread_setcanceltype,movq -1 to TLS offset0x628 before unwind,results/rt-pp-interruptible-20261017-01/__pthread_setcanceltype.asm.gz,same exact worker;no private libc field modified

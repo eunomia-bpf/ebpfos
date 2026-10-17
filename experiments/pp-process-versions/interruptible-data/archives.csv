@@ -1,0 +1,4 @@
+path,bytes,sha256,members,CRC_readback
+results/rt-pp-interruptible-20261017-01/source-inputs.zip,48009536,f16f2c25a850d837330c7c050657bbc615f8661d735702912aeb8940fc75ee3b,1619,passed
+results/rt-pp-interruptible-20261017-01/observations.zip,1887916,d41fb6b1c7bdd9ee8bd78eaf8dc86ed69fd138a0946887ddbd4c7dd59b21df99,1747,passed
+results/rt-pp-waiter-20261017-01/replay-inputs.tar.gz,104339938,0104a437523575f3b1947cf38ef04252fd7cfabb723830b70a21a69d9e456258,835,shared replay retained

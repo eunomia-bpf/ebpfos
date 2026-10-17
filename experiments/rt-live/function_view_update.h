@@ -48,13 +48,24 @@ struct rt_function_view_process {
 #define RT_FUNCTION_VIEW_RECOVERY 1
 #define RT_FUNCTION_VIEW_EFFECT_RECOVERY 1
 #define RT_FUNCTION_VIEW_PROCESS_INITIALIZER(fd) { PTHREAD_MUTEX_INITIALIZER, fd, -1, 0, 0, 0, 0, 0, 0 }
+/* Restore through deferred mode. The measured libc can unwind directly from
+ * setcancelstate with a stale thread result for pending asynchronous cancellation.
+ * The type transition restores the caller's mode and performs that cancellation
+ * through the path which sets its result. */
+static inline void rt_function_view_restore_cancel(int previous_cancel)
+{
+ int previous_type;
+ pthread_setcanceltype(PTHREAD_CANCEL_DEFERRED,&previous_type);
+ pthread_setcancelstate(previous_cancel,0);
+ pthread_setcanceltype(previous_type,0);
+}
 static inline int rt_function_view_lock_owner(struct rt_function_view_process *process,
  int *previous_cancel)
 {
  int error=pthread_setcancelstate(PTHREAD_CANCEL_DISABLE,previous_cancel);
  if(error){errno=error;return -1;}
  error=pthread_mutex_lock(&process->update_lock);
- if(error){pthread_setcancelstate(*previous_cancel,0);errno=error;return -1;}
+ if(error){rt_function_view_restore_cancel(*previous_cancel);errno=error;return -1;}
  return 0;
 }
 static inline void rt_function_view_unlock(struct rt_function_view_process *process,
@@ -62,7 +73,7 @@ static inline void rt_function_view_unlock(struct rt_function_view_process *proc
 {
  int error=errno;
  pthread_mutex_unlock(&process->update_lock);
- pthread_setcancelstate(previous_cancel,0);
+ rt_function_view_restore_cancel(previous_cancel);
  errno=error;
 }
 static inline int rt_function_view_lock(struct rt_function_view_process *process,
@@ -133,10 +144,43 @@ static inline int rt_function_view_recover_delivered(struct rt_function_view_pro
  * the selector or object bindings. The update closes its returned descriptor.
  * Keeping derivation here prevents updates to separate exports from deriving
  * two replacement views from the same stale base. */
-static inline int rt_function_view_update_owned_delivered(struct rt_function_view_process *process,
+struct rt_function_view_interruption {
+ struct rt_function_view_process *process;
+ struct rt_function_view_result *delivery;
+ int previous_type;
+};
+static inline void rt_function_view_interrupted(void *argument)
+{
+ struct rt_function_view_interruption *c=(struct rt_function_view_interruption *)argument;
+ /* The journal already owns the backup and inverse. Defer potentially
+  * sleeping/refusing cleanup to a surviving caller's explicit recovery. */
+ pthread_setcancelstate(PTHREAD_CANCEL_DISABLE,0);
+ c->process->apply_error=ECANCELED;
+ if(c->delivery){c->delivery->value=-1;c->delivery->error=ECANCELED;}
+ pthread_mutex_unlock(&c->process->update_lock);
+ pthread_setcanceltype(c->previous_type,0);
+}
+static inline int rt_function_view_apply_interruptible(struct rt_function_view_process *process,
+ int (*apply)(void *),void *argument,struct rt_function_view_result *delivery,
+ int previous_cancel)
+{
+ struct rt_function_view_interruption c={process,delivery,0};
+ int result,error,rc=pthread_setcanceltype(PTHREAD_CANCEL_DEFERRED,&c.previous_type);
+ if(rc){errno=rc;return -1;}
+ pthread_cleanup_push(rt_function_view_interrupted,&c);
+ pthread_setcancelstate(previous_cancel,0);
+ result=apply(argument);
+ error=errno;
+ pthread_setcancelstate(PTHREAD_CANCEL_DISABLE,0);
+ pthread_cleanup_pop(0);
+ pthread_setcanceltype(c.previous_type,0);
+ errno=error;
+ return result;
+}
+static inline int rt_function_view_update_owned_mode(struct rt_function_view_process *process,
  int (*prepare)(int selected,void *), void *preparation,
  int (*apply)(void *), int (*inverse)(void *), void *argument,
- struct rt_function_view_result *delivery)
+ struct rt_function_view_result *delivery,int interruptible)
 {
  int previous_cancel, error, saved=-1, incoming=-1, flags, result=-1;
  if(rt_function_view_lock_owner(process,&previous_cancel))return -1;
@@ -151,7 +195,22 @@ static inline int rt_function_view_update_owned_delivered(struct rt_function_vie
  saved=fcntl(process->selected,F_DUPFD_CLOEXEC,0);
  if(saved<0)goto done;
  if(syscall(SYS_dup3,incoming,process->selected,(flags&FD_CLOEXEC)?O_CLOEXEC:0)<0)goto done;
- result=apply(argument);
+ if(interruptible){
+  /* Finish publication and transfer every descriptor before apply can unwind.
+   * Its original representation/cursor and argument must survive this thread. */
+  close(incoming);incoming=-1;
+  process->recover_effect=inverse;
+  process->recover_argument=argument;
+  process->recovery_fd=saved;
+  process->recovery_flags=flags;
+  saved=-1;
+  result=rt_function_view_apply_interruptible(process,apply,argument,delivery,previous_cancel);
+  /* A normal return is cancellation-disabled again. The original success or
+   * failure path now owns the backup; no externally visible idle window exists. */
+  saved=process->recovery_fd;
+  process->recovery_fd=-1;process->recovery_flags=0;
+  process->recover_effect=0;process->recover_argument=0;
+ }else result=apply(argument);
  if(result<0){
   error=errno;
   process->apply_error=error;
@@ -181,6 +240,28 @@ done:
  if(delivery){delivery->value=result;delivery->error=result<0?error:0;}
  rt_function_view_unlock(process,previous_cancel);
  return result;
+}
+static inline int rt_function_view_update_owned_delivered(struct rt_function_view_process *process,
+ int (*prepare)(int selected,void *),void *preparation,
+ int (*apply)(void *),int (*inverse)(void *),void *argument,
+ struct rt_function_view_result *delivery)
+{return rt_function_view_update_owned_mode(process,prepare,preparation,apply,inverse,argument,delivery,0);}
+/* Opt-in interruptible apply. Preparation/publication/inverse keep the existing
+ * non-exiting,cancellation-disabled contract. Apply runs with deferred cancellation
+ * when its caller enabled cancellation; it must be safe at its cancellation
+ * points and must not change cancellation mode,throw or longjmp. pthread_exit
+ * and cancellation retain the already-published inverse/argument/old-view journal,
+ * deliver ECANCELED and unlock. They do not run the inverse on the dying thread.
+ * Constructors/updates refuse until explicit recovery. All journal/sink/object
+ * leases belong to a surviving caller. Ordinary calls remain outside this owner. */
+#define RT_FUNCTION_VIEW_INTERRUPTIBLE_APPLY 1
+static inline int rt_function_view_update_effects_interruptible_prepared(struct rt_function_view_process *process,
+ int (*prepare)(int selected,void *),void *preparation,
+ int (*apply)(void *),int (*inverse)(void *),void *argument,
+ struct rt_function_view_result *delivery)
+{
+ if(!inverse || !delivery){errno=EINVAL;return -1;}
+ return rt_function_view_update_owned_mode(process,prepare,preparation,apply,inverse,argument,delivery,1);
 }
 /* Return-only compatibility path:the caller owns cancellation-safe handoff of
  * a successful apply result. Use delivered storage when the caller thread may
@@ -246,5 +327,10 @@ static inline int rt_function_view_update_delivered(struct rt_function_view_proc
 static inline int rt_function_view_update_effects_delivered(struct rt_function_view_process *process,
  int source,int (*apply)(void *),int (*inverse)(void *),void *argument,struct rt_function_view_result *delivery)
 {return rt_function_view_update_effects_prepared_delivered(process,rt_function_view_duplicate_source,
+ &source,apply,inverse,argument,delivery);}
+static inline int rt_function_view_update_effects_interruptible(struct rt_function_view_process *process,
+ int source,int (*apply)(void *),int (*inverse)(void *),void *argument,
+ struct rt_function_view_result *delivery)
+{return rt_function_view_update_effects_interruptible_prepared(process,rt_function_view_duplicate_source,
  &source,apply,inverse,argument,delivery);}
 #endif

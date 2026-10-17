@@ -89,7 +89,8 @@ def main():
         if a.memory_component:
             names += ['memory_component.bpf.c', 'factory_effects.h', 'factory_effect_layout.h',
                       'factory_effect_migration.h', 'factory_effect_schema.c', 'factory_effect_cancel.h',
-                      'factory_delivery.h', 'factory_update_delivery.h', 'factory_recovery_delivery.h']
+                      'factory_delivery.h', 'factory_update_delivery.h', 'factory_recovery_delivery.h',
+                      'factory_interruptible.h']
         for name in names:
             pack(name, (HERE/name).read_bytes())
         for name in ['function_view_process.h', 'function_views.h', 'function_views.bpf.c', 'function_views_client.h']:

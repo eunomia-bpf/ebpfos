@@ -1,0 +1,6 @@
+stage,arm,scope,controller_rc,controller_errors,completed_new_cases,joined_stale_explicit_exit_results,compiled_arm_executed
+checked,native,diagnostic,1,1,6,0,0
+join-diagnostic,native,diagnostic,1,1,6,1,0
+final,native,diagnostic,1,1,6,2,0
+validated,native,accepted,0,0,48,0,0
+validated,compiled,accepted,0,0,48,0,1
