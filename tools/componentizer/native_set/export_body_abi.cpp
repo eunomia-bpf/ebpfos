@@ -605,7 +605,21 @@ int main(int argc, char **argv) {
       if (StringRef(contract.arguments[1]).getAsInteger(10, index) || !live.count(index) ||
           adaptedArguments.count(index)) contracts = false;
     }
-    if (!mapping || !dropped || (!adapted && signature.size() == body->arg_size() + 1))
+    // Even a complete Fast signature needs a real C entry before native BTF
+    // can describe it. Clone the instructions rather than calling Fast code
+    // through a C declaration. Ordinary matching C entries keep their address.
+    bool fullFast = body->getCallingConv() == CallingConv::Fast &&
+        signature.size() == body->arg_size() + 1 && !adapted;
+    if (fullFast) for (unsigned index = 0; index <= body->arg_size(); ++index) {
+      auto attributes = index ? body->getAttributes().getParamAttrs(index - 1) :
+                                body->getAttributes().getRetAttrs();
+      for (auto kind : {Attribute::ByVal, Attribute::ByRef, Attribute::StructRet,
+                       Attribute::InReg, Attribute::InAlloca, Attribute::Preallocated,
+                       Attribute::Nest, Attribute::SwiftSelf, Attribute::SwiftError,
+                       Attribute::SwiftAsync})
+        abi &= !attributes.hasAttribute(kind);
+    }
+    if (!mapping || !dropped || (!adapted && signature.size() == body->arg_size() + 1 && !fullFast))
       refuse("no complete live-formal mapping with supported erased inputs");
     else if (!abi || body->hasFnAttribute(Attribute::Naked)) refuse("unsupported physical C export ABI");
     else if (!contracts) refuse("erased or ambiguous contracted formal");

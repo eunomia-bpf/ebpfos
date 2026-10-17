@@ -1,0 +1,13 @@
+verdict,cause,functions
+admitted,,21
+not_checked,load_entry,38
+not_compiled,,30
+rejected,btf_metadata,2
+rejected,btf_prototype,2
+rejected,memory_alignment,3
+rejected,memory_bounds,1
+rejected,no_diagnostic,2
+rejected,offset_bounds,3
+rejected,other,6
+rejected,ownership,4
+rejected,pointer_provenance,1

@@ -1,0 +1,5 @@
+function,requires_sleepable,requires_rcu
+__ebpfos_native_abi_do_sched_setscheduler,0,1
+__ebpfos_native_abi_find_get_task,0,1
+__sched_setaffinity,1,0
+sched_setaffinity,1,1

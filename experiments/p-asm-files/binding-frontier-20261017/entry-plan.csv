@@ -1,0 +1,19 @@
+function,native_btf_id,status,cold_set_rc
+__getparam_dl,33385,cold set refused; not published,-95
+balance_dl,40691,cold set refused; not published,-95
+balance_rt,40696,cold set refused; not published,-95
+cpuset_cpumask_can_shrink,54304,cold set refused; not published,-95
+dequeue_task_dl,54734,cold set refused; not published,-95
+entity_eligible,57258,cold set refused; not published,-95
+get_params,59957,cold set refused; not published,-95
+get_prio_dl,59965,cold set refused; not published,-95
+init_dl_rq,61097,cold set refused; not published,-95
+place_entity,67458,cold set refused; not published,-95
+set_cpus_allowed_fair,71170,cold set refused; not published,-95
+sugov_get_util,72606,cold set refused; not published,-95
+task_tick_dl,73148,cold set refused; not published,-95
+update_cfs_rq_load_avg,76409,cold set refused; not published,-95
+update_deadline,76419,cold set refused; not published,-95
+wait_for_completion_io,77365,cold set refused; not published,-95
+wait_for_completion_io_timeout,77366,cold set refused; not published,-95
+yield,78082,cold set refused; not published,-95

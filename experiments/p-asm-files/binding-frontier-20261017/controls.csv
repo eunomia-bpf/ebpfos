@@ -1,0 +1,64 @@
+control,passed
+C export of actual optimized one-argument body,1
+bulk aliases select one physical export,1
+bulk matching ABI and original body remain unchanged,1
+bulk declared exports are idempotent,1
+bulk removed-argument contracts still refuse,1
+original native body instructions unchanged,1
+4096 generic host result-and-store comparisons,1
+existing provider name with the same source-formal proof,1
+existing provider name collision refuses,1
+killed erased debug value is not an argument value,1
+killed live debug value cannot establish a formal map,1
+live source argument contract remapped,1
+erased contracted formal refuses,1
+undeclared request refuses,1
+missing member body refuses,1
+missing debug formal refuses,1
+ambiguous formal refuses,1
+C body without optimized signature refuses,1
+retained integer width must match physical return,1
+symbol collision refuses,1
+complete Fast body has a direct C export,1
+4096 complete Fast-to-C host result-and-store comparisons,1
+complete matching C body keeps its existing entry,1
+complete Fast inreg parameter cannot be described as ordinary C,1
+explicit erased uncontracted pointer exports,1
+unknown erased pointer refuses,1
+missing erased pointer witness refuses,1
+late erased pointer witness refuses,1
+erased pointer contract refuses,1
+erased pointer acquire interface refuses,1
+erased pointer release interface refuses,1
+live context expression survives source-formal projection,1
+context expression referring to erased formal refuses,1
+unknown function contract refuses,1
+escaped context identifier refuses,1
+exact Boolean debug value maps beside erased source pointer,1
+different Boolean conversion width refuses,1
+signed Boolean conversion refuses,1
+erased pointer variable annotation refuses,1
+erased pointer type annotation refuses,1
+erased pointer pointee qualifier annotation refuses,1
+complete ordinary C scalar record register ABI,1
+scalar-only record argument and result C registers,1
+"4096 scalar-record argument, result and store host comparisons",1
+scalar record parameter contract refuses,1
+scalar record physical width mismatch refuses,1
+incomplete physical register fragments refuse,1
+shifted physical register fragment refuses,1
+bounded signed/unsigned bitfield result registers,1
+original bitfield bodies and callers remain unchanged,1
+overlapping bitfields refuse,1
+zero-width described bitfield refuses,1
+bitfield exceeds underlying integer width refuses,1
+bitfield result width mismatch refuses,1
+unmoved pointer argument contracts remain,1
+32768 signed/unsigned bitfield results and complete store host pairs,1
+pointer-bearing value record preserves its pointer,1
+complete registration directives survive,1
+lost buffer or lifetime contract refuses,1
+changed parameter contract refuses,1
+changed native flags refuse,1
+undeclared replacement refuses,1
+repeated replacement refuses,1

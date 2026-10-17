@@ -1,0 +1,114 @@
+function,WK_saved_id,scoped_id,before_compiled,after_compiled,after_own_body,load_rc,verifier_class,before_missing,after_missing,diagnostic
+__balance_push_cpu_stop,4408,4408,0,1,not_checked,-22,load_entry,__migrate_task;select_fallback_rq,,kernel btf_id 41167 is not a function
+__getparam_dl,4711,4711,0,1,admitted,0,,update_curr_dl,,
+__initstub__kmod_build_utility__808_247_sched_clock_init_late7,4864,4864,0,0,not_compiled,,,sched_clock_init_late,sched_clock_init_late,outside original functions cannot become BPF support: sched_clock_init_late
+__initstub__kmod_build_utility__844_641_sched_init_debug7,4841,4841,0,0,not_compiled,,,sched_init_debug,sched_init_debug,outside original functions cannot become BPF support: sched_init_debug
+__sched_setaffinity,4742,4742,0,1,rejected,-13,btf_metadata,dl_task_check_affinity,,pointer store: stored value is not a BTF pointer
+__sched_setscheduler,4546,4546,0,1,not_checked,-22,load_entry,__checkparam_dl;__setparam_dl,,kernel btf_id 41167 is not a function
+__schedule,4336,4336,0,1,not_checked,-22,load_entry,pick_next_task_fair;task_rq_unlock,,kernel btf_id 41167 is not a function
+__set_cpus_allowed_ptr_locked,4330,4330,0,1,not_checked,-2,load_entry,task_rq_unlock,,kfunc btf_id 41264 is not registered as a KOperation
+__update_load_avg_cfs_rq,4635,4635,0,0,not_compiled,,,__accumulate_pelt_segments,__accumulate_pelt_segments,outside original functions cannot become BPF support: __accumulate_pelt_segments
+__update_load_avg_se,4634,4634,0,0,not_compiled,,,__accumulate_pelt_segments,__accumulate_pelt_segments,outside original functions cannot become BPF support: __accumulate_pelt_segments
+__wait_on_bit_lock,4804,4804,0,1,not_checked,-2,load_entry,prepare_to_wait_exclusive,,kfunc btf_id 41264 is not registered as a KOperation
+__x64_sys_sched_setaffinity,4744,4744,0,1,rejected,-13,no_diagnostic,sched_setaffinity,,
+__x64_sys_sched_setattr,4736,4736,0,1,rejected,-13,no_diagnostic,find_get_task;get_params,,
+__x64_sys_sched_setparam,4735,4735,0,1,rejected,-13,other,do_sched_setscheduler,,R3 type=scalar expected=fp
+__x64_sys_sched_setscheduler,4732,4732,0,1,rejected,-13,other,do_sched_setscheduler,,R3 type=scalar expected=fp
+__x64_sys_sched_yield,4747,4747,0,1,admitted,0,,do_sched_yield,,
+account_process_tick,4692,4692,0,1,not_checked,-2,load_entry,account_system_time,,kfunc btf_id 41152 is not registered as a KOperation
+account_system_time,4688,4688,0,1,not_checked,-2,load_entry,account_guest_time,,kfunc btf_id 41152 is not registered as a KOperation
+balance_dl,4644,4644,0,1,admitted,0,,pull_dl_task,,
+balance_rt,4597,4597,0,1,admitted,0,,pull_rt_task,,
+can_migrate_task,4513,4513,0,1,not_checked,-13,load_entry,vruntime_eligible,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+cpu_startup_entry,4579,4579,0,1,admitted,0,,arch_cpu_idle_prepare;do_idle,,
+cpudl_clear,4626,4626,0,1,rejected,-22,offset_bounds,cpudl_heapify,,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+cpudl_heapify,4627,4627,0,1,rejected,-13,other,cpudl_heapify_up,,"R5 is ptr_cpudl_item invalid variable offset: off=0, var_off=(0x0; 0x7fffffff0)"
+cpudl_set,4629,4629,0,1,rejected,-22,offset_bounds,cpudl_heapify;cpudl_heapify_up,,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+cpupri_find,4898,4898,0,0,not_compiled,,,cpupri_find_fitness,cpupri_find_fitness,outside original functions cannot become BPF support: cpupri_find_fitness
+cpuset_cpumask_can_shrink,4436,4436,0,1,admitted,0,,dl_cpuset_cpumask_can_shrink,,
+default_idle_call,4560,4560,0,1,not_checked,-2,load_entry,cond_tick_broadcast_enter;cond_tick_broadcast_exit,,kfunc btf_id 41127 is not registered as a KOperation
+dequeue_dl_entity,4667,4667,0,1,not_checked,-2,load_entry,cpudl_clear;cpudl_set;cpupri_set,,kfunc btf_id 41264 is not registered as a KOperation
+dequeue_entities,4503,4503,0,0,not_compiled,,,avg_vruntime;entity_lag;vruntime_eligible,entity_lag,outside original functions cannot become BPF support: entity_lag
+dequeue_rt_stack,4621,4621,0,1,rejected,-13,pointer_provenance,cpupri_set,,R2 invalid mem access 'scalar'
+dequeue_task_dl,4641,4641,0,1,admitted,0,,update_curr_dl,,
+dequeue_task_rt,4594,4594,0,1,rejected,-22,ownership,dequeue_pushable_task;dequeue_rt_stack,,R2 must be referenced or trusted
+dl_clear_root_domain_cpu,4710,4710,0,1,rejected,-22,ownership,dl_clear_root_domain,,R1 must be referenced or trusted
+dl_task_offline_migration,4715,4715,0,1,not_checked,-2,load_entry,double_rq_lock;find_lock_later_rq,,kfunc btf_id 41264 is not registered as a KOperation
+dl_task_timer,4713,4713,0,1,not_checked,-22,load_entry,wakeup_preempt_dl,,kernel btf_id 41167 is not a function
+enqueue_dl_entity,4681,4681,0,0,not_compiled,,,cpudl_set;cpupri_set;setup_new_dl_entity;task_contending,setup_new_dl_entity,outside original functions cannot become BPF support: setup_new_dl_entity
+enqueue_task_fair,4464,4464,0,1,not_checked,-2,load_entry,place_entity,,kfunc btf_id 41264 is not registered as a KOperation
+enqueue_task_rt,4593,4593,0,1,rejected,-22,offset_bounds,cpupri_set;dequeue_rt_stack;enqueue_pushable_task,,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+entity_eligible,4456,4456,0,1,admitted,0,,vruntime_eligible,,
+fair_server_init,4531,4531,0,0,not_compiled,,,fair_server_pick_task,fair_server_pick_task,outside original functions cannot become BPF support: fair_server_pick_task
+find_later_rq,4677,4677,0,1,not_checked,-22,load_entry,cpudl_find,,kernel btf_id 41167 is not a function
+find_lock_later_rq,4654,4654,0,1,not_checked,-22,load_entry,double_rq_lock;find_later_rq;pick_next_pushable_dl_task,,arg#0 fixed memory cannot erase typed write authority
+find_lock_lowest_rq,4591,4591,0,1,not_checked,-22,load_entry,double_rq_lock;find_lowest_rq;pick_next_pushable_task,,arg#0 fixed memory cannot erase typed write authority
+find_lowest_rq,4589,4589,0,0,not_compiled,,,cpupri_find_fitness;rt_task_fits_capacity,cpupri_find_fitness;rt_task_fits_capacity,"outside original functions cannot become BPF support: cpupri_find_fitness, rt_task_fits_capacity"
+get_params,4737,4737,0,1,admitted,0,,__getparam_dl,,
+get_prio_dl,4659,4659,0,1,admitted,0,,update_curr_dl,,
+housekeeping_init,4934,4934,0,0,not_compiled,,,memblock_free,memblock_free,outside original functions cannot become BPF support: memblock_free
+housekeeping_nohz_full_setup,4763,4763,0,0,not_compiled,,,housekeeping_setup,housekeeping_setup,outside original functions cannot become BPF support: housekeeping_setup
+init_dl_rq,4697,4697,0,1,admitted,0,,init_dl_rq_bw_ratio,,
+init_rootdomain,4910,4910,0,0,not_compiled,,,rto_push_irq_work_func,rto_push_irq_work_func,outside original functions cannot become BPF support: rto_push_irq_work_func
+migration_cpu_stop,4332,4332,0,1,not_checked,-22,load_entry,__migrate_task,,kernel btf_id 41167 is not a function
+out_of_line_wait_on_bit,4805,4805,0,1,not_checked,-22,load_entry,__wait_on_bit,,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+out_of_line_wait_on_bit_lock,4803,4803,0,1,not_checked,-22,load_entry,__wait_on_bit_lock,,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+out_of_line_wait_on_bit_timeout,4800,4800,0,1,not_checked,-22,load_entry,__wait_on_bit,,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+partition_sched_domains,4931,4931,0,1,not_checked,-22,load_entry,dattrs_equal,,kernel btf_id 41167 is not a function
+pick_next_entity,4518,4518,0,1,rejected,-13,memory_bounds,vruntime_eligible,,access beyond struct rb_node at off 73 size 1
+place_entity,4523,4523,0,1,admitted,0,,avg_vruntime,,
+play_idle_precise,4557,4557,0,1,not_checked,-22,load_entry,do_idle,,kernel btf_id 41167 is not a function
+preempt_schedule,4347,4347,0,1,admitted,0,,preempt_schedule_common,,
+prio_changed_dl,4660,4660,0,0,not_compiled,,,pull_dl_task,pull_dl_task,outside original functions cannot become BPF support: pull_dl_task
+prio_changed_rt,4608,4608,0,0,not_compiled,,,pull_rt_task,pull_rt_task,outside original functions cannot become BPF support: pull_rt_task
+pull_dl_task,4672,4672,0,1,not_checked,-22,load_entry,double_rq_lock;get_push_task;pick_earliest_pushable_dl_task,,kernel btf_id 41167 is not a function
+pull_rt_task,4611,4611,0,1,not_checked,-22,load_entry,double_rq_lock;get_push_task;tell_cpu_to_push,,kernel btf_id 41167 is not a function
+push_dl_task,4675,4675,0,1,not_checked,-2,load_entry,find_lock_later_rq;pick_next_pushable_dl_task,,kfunc btf_id 41264 is not registered as a KOperation
+push_rt_task,4586,4586,0,1,not_checked,-2,load_entry,find_lock_lowest_rq;find_lowest_rq;get_push_task;pick_next_pushable_task,,kfunc btf_id 41264 is not registered as a KOperation
+put_prev_task_dl,4646,4646,0,1,not_checked,-22,load_entry,enqueue_pushable_dl_task;update_curr_dl,,arg#1 fixed memory cannot erase typed write authority
+put_prev_task_rt,4599,4599,0,1,rejected,-22,ownership,enqueue_pushable_task,,R2 must be referenced or trusted
+relax_compatible_cpus_allowed_ptr,4386,4386,0,1,rejected,-22,btf_prototype,__sched_setaffinity,,"arg#1 pointer type STRUCT affinity_context must point to scalar, or struct with scalar"
+requeue_delayed_entity,4522,4522,0,0,not_compiled,,,avg_vruntime;entity_lag;place_entity,entity_lag,outside original functions cannot become BPF support: entity_lag
+reweight_task_fair,4485,4485,0,0,not_compiled,,,avg_vruntime;entity_lag,entity_lag,outside original functions cannot become BPF support: entity_lag
+rq_offline_dl,4653,4653,0,1,rejected,-13,memory_alignment,cpudl_clear,,misaligned access off (0x0; 0xffffffffffffffff)+0 size 4
+rq_online_dl,4652,4652,0,1,rejected,-13,memory_alignment,cpudl_clear;cpudl_set,,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+rq_online_rt,4603,4603,0,1,rejected,-13,memory_alignment,cpupri_set,,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+rto_push_irq_work_func,4585,4585,0,1,not_checked,-22,load_entry,rto_next_cpu,,kernel btf_id 41167 is not a function
+sched_dl_do_global,4573,4573,0,1,not_checked,-22,load_entry,init_dl_rq_bw_ratio,,kernel btf_id 41167 is not a function
+sched_init,4448,4448,0,0,not_compiled,,,fair_server_pick_task;init_dl_rq_bw_ratio;init_idle;init_rt_rq;init_sched_fair_class,fair_server_pick_task;init_idle;init_sched_fair_class,"outside original functions cannot become BPF support: fair_server_pick_task, init_idle, init_sched_fair_class"
+sched_init_smp,4446,4446,0,0,not_compiled,,,init_sched_dl_class;init_sched_rt_class;sched_init_domains;sched_init_granularity,init_sched_dl_class;init_sched_rt_class;sched_init_domains;sched_init_granularity,"outside original functions cannot become BPF support: init_sched_dl_class, init_sched_rt_class, sched_init_domains, sched_init_granularity"
+sched_setaffinity,4743,4743,0,1,not_checked,-22,load_entry,__sched_setaffinity;find_get_task,,kernel btf_id 41167 is not a function
+sched_tick,4420,4420,0,1,not_checked,-22,load_entry,calc_global_load_tick,,kernel btf_id 41167 is not a function
+select_task_rq,4313,4313,0,1,not_checked,-2,load_entry,select_fallback_rq,,kfunc btf_id 41264 is not registered as a KOperation
+select_task_rq_dl,4648,4648,0,1,not_checked,-22,load_entry,find_later_rq,,kernel btf_id 41167 is not a function
+select_task_rq_rt,4601,4601,0,1,not_checked,-22,load_entry,find_lowest_rq,,kernel btf_id 41167 is not a function
+set_cpus_allowed_dl,4651,4651,0,1,rejected,-22,ownership,set_cpus_allowed_common,,R1 must be referenced or trusted
+set_cpus_allowed_fair,4475,4475,0,1,admitted,0,,set_cpus_allowed_common,,
+set_next_task_dl,4647,4647,0,0,not_compiled,,,push_dl_tasks,push_dl_tasks,outside original functions cannot become BPF support: push_dl_tasks
+set_next_task_rt,4600,4600,0,0,not_compiled,,,dequeue_pushable_task;push_rt_tasks,push_rt_tasks,outside original functions cannot become BPF support: push_rt_tasks
+sugov_exit,4846,4846,0,1,rejected,-22,btf_prototype,sugov_kthread_stop,,"arg#0 pointer type STRUCT gov_attr_set must point to scalar, or struct with scalar"
+sugov_get_util,4856,4856,0,1,admitted,0,,effective_cpu_util,,
+sugov_update_shared,4851,4851,0,1,not_checked,-13,load_entry,get_next_freq;sugov_get_util;sugov_iowait_apply;sugov_iowait_boost;sugov_should_update_freq,,Caller passes invalid args into func#1 ('__wk_btf_7375676f765f7570646174655f736861726564')
+sugov_update_single_freq,4850,4850,0,1,not_checked,-13,load_entry,get_next_freq;sugov_get_util;sugov_iowait_apply;sugov_iowait_boost;sugov_should_update_freq,,Caller passes invalid args into func#1 ('__wk_btf_7375676f765f7570646174655f73696e676c655f66726571')
+sugov_update_single_perf,4852,4852,0,1,not_checked,-2,load_entry,sugov_get_util;sugov_iowait_apply;sugov_iowait_boost;sugov_should_update_freq;sugov_update_single_freq,,kfunc btf_id 41264 is not registered as a KOperation
+switched_from_dl,4657,4657,0,0,not_compiled,,,pull_dl_task,pull_dl_task,outside original functions cannot become BPF support: pull_dl_task
+switched_from_rt,4606,4606,0,0,not_compiled,,,pull_rt_task,pull_rt_task,outside original functions cannot become BPF support: pull_rt_task
+switched_to_dl,4658,4658,0,0,not_compiled,,,push_dl_tasks;wakeup_preempt_dl,push_dl_tasks,outside original functions cannot become BPF support: push_dl_tasks
+switched_to_rt,4607,4607,0,0,not_compiled,,,push_rt_tasks,push_rt_tasks,outside original functions cannot become BPF support: push_rt_tasks
+task_tick_dl,4655,4655,0,1,admitted,0,,update_curr_dl,,
+task_tick_rt,4605,4605,0,0,not_compiled,,,requeue_task_rt,requeue_task_rt,outside original functions cannot become BPF support: requeue_task_rt
+tell_cpu_to_push,4612,4612,0,1,rejected,-13,other,rto_next_cpu,,pointer store: destination is not writable
+update_cfs_rq_load_avg,4500,4500,0,1,admitted,0,,__update_load_avg_cfs_rq,,
+update_deadline,4490,4490,0,1,admitted,0,,avg_vruntime,,
+update_dl_rq_load_avg,4637,4637,0,0,not_compiled,,,__accumulate_pelt_segments,__accumulate_pelt_segments,outside original functions cannot become BPF support: __accumulate_pelt_segments
+update_rt_rq_load_avg,4614,4614,0,0,not_compiled,,,__accumulate_pelt_segments,__accumulate_pelt_segments,outside original functions cannot become BPF support: __accumulate_pelt_segments
+wait_for_completion_io,4782,4782,0,1,admitted,0,,wait_for_common_io,,
+wait_for_completion_io_timeout,4780,4780,0,1,admitted,0,,wait_for_common_io,,
+wakeup_preempt_fair,4468,4468,0,0,not_compiled,,,set_preempt_buddy;update_protect_slice,set_preempt_buddy;update_protect_slice,"outside original functions cannot become BPF support: set_preempt_buddy, update_protect_slice"
+wakeup_preempt_rt,4596,4596,0,0,not_compiled,,,cpupri_find_fitness;requeue_task_rt,cpupri_find_fitness;requeue_task_rt,"outside original functions cannot become BPF support: cpupri_find_fitness, requeue_task_rt"
+yield,4540,4540,0,1,admitted,0,,do_sched_yield,,
+yield_task_dl,4642,4642,0,1,rejected,-13,other,update_curr_dl,,pointer store: destination is not writable
+yield_task_fair,4466,4466,0,1,rejected,-13,other,vruntime_eligible,,pointer store: destination is not writable
+yield_task_rt,4595,4595,0,0,not_compiled,,,requeue_task_rt,requeue_task_rt,outside original functions cannot become BPF support: requeue_task_rt
+yield_to,4539,4539,0,1,not_checked,-2,load_entry,double_rq_lock,,kfunc btf_id 41264 is not registered as a KOperation
+yield_to_task_fair,4467,4467,0,1,rejected,-13,btf_metadata,yield_task_fair,,pointer store: stored value is not a BTF pointer

@@ -1,0 +1,18 @@
+function,reason
+__accumulate_pelt_segments,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+cpupri_find_fitness,no original BTF FUNC prototype (missing or inline-only)
+entity_lag,no original BTF FUNC prototype (missing or inline-only)
+requeue_task_rt,no original BTF FUNC prototype (missing or inline-only)
+housekeeping_setup,"not live executable code (data, zero extent, or init/exit lifetime)"
+init_idle,"not live executable code (data, zero extent, or init/exit lifetime)"
+init_sched_dl_class,"not live executable code (data, zero extent, or init/exit lifetime)"
+init_sched_fair_class,"not live executable code (data, zero extent, or init/exit lifetime)"
+init_sched_rt_class,"not live executable code (data, zero extent, or init/exit lifetime)"
+memblock_free,"not live executable code (data, zero extent, or init/exit lifetime)"
+sched_clock_init_late,"not live executable code (data, zero extent, or init/exit lifetime)"
+sched_init_debug,"not live executable code (data, zero extent, or init/exit lifetime)"
+sched_init_domains,"not live executable code (data, zero extent, or init/exit lifetime)"
+sched_init_granularity,"not live executable code (data, zero extent, or init/exit lifetime)"
+set_preempt_buddy,no original BTF FUNC prototype (missing or inline-only)
+setup_new_dl_entity,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+update_protect_slice,no original BTF FUNC prototype (missing or inline-only)

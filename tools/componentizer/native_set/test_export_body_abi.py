@@ -107,6 +107,7 @@ int main(void) { for (unsigned long i=0;i<4096;i++) { struct box a={i},b={i};
         subprocess.run(['clang-18', work / 'output.bc', work / 'driver.c', '-o', work / 'differential'],
                        check=True, capture_output=True)
         subprocess.run([work / 'differential'], check=True)
+        (work / 'erased-scalar-exported.bc').write_bytes((work / 'output.bc').read_bytes())
         checks.append('4096 generic host result-and-store comparisons')
         check('existing provider name with the same source-formal proof',
               prefix='__ebpfos_native_live_', exported=True)
@@ -131,6 +132,31 @@ int main(void) { for (unsigned long i=0;i<4096;i++) { struct box a={i},b={i};
         check('C body without optimized signature refuses', body=text.replace('fastcc', 'ccc'))
         check('retained integer width must match physical return', body=text.replace('size: 64, encoding: DW_ATE_unsigned', 'size: 32, encoding: DW_ATE_unsigned'))
         check('symbol collision refuses', body=text+'\ndeclare i64 @__ebpfos_native_abi_helper(ptr)\n', fail=True)
+        compile_body('''struct box { unsigned long value; };
+static __attribute__((noinline)) unsigned long helper(unsigned long n, struct box *b) {
+ b->value = b->value * 13 + n; return b->value;
+}
+unsigned long original(unsigned long n, struct box *b) { return helper(n, b); }
+''')
+        complete = subprocess.check_output(['llvm-dis-18', work / 'body.bc', '-o', '-']).decode()
+        check('complete Fast body has a direct C export', body=complete, exported=True)
+        exported_complete = subprocess.check_output(['llvm-dis-18', work / 'output.bc', '-o', '-']).decode()
+        assert re.search(r'^define[^\n]*@__ebpfos_native_abi_helper\(i64[^,]*, ptr', exported_complete, re.M)
+        assert not re.search(r'^define[^\n]*fastcc[^\n]*@__ebpfos_native_abi_helper', exported_complete, re.M)
+        (work / 'complete-exported.bc').write_bytes((work / 'output.bc').read_bytes())
+        (work / 'complete-driver.c').write_text('''struct box { unsigned long value; };
+extern unsigned long original(unsigned long, struct box *);
+extern unsigned long __ebpfos_native_abi_helper(unsigned long, struct box *);
+int main(void) { for (unsigned long i=0;i<4096;i++) { struct box a={i},b={i};
+ if (original(i ^ 0x12345, &a)!=__ebpfos_native_abi_helper(i ^ 0x12345, &b) || a.value!=b.value) return 1; } return 0; }
+''')
+        subprocess.run(['clang-18', work / 'complete-exported.bc', work / 'complete-driver.c',
+                        '-o', work / 'complete-differential'], check=True, capture_output=True)
+        subprocess.run([work / 'complete-differential'], check=True)
+        checks.append('4096 complete Fast-to-C host result-and-store comparisons')
+        check('complete matching C body keeps its existing entry', body=complete.replace('fastcc', 'ccc'))
+        check('complete Fast inreg parameter cannot be described as ordinary C',
+              body=complete.replace('i64 noundef %0, ptr', 'i64 inreg noundef %0, ptr'))
         compile_body(source.replace('unsigned long unused', 'struct box *unused').replace('helper(42, b)', 'helper(0, b)'))
         pointer = subprocess.check_output(['llvm-dis-18', work / 'body.bc', '-o', '-']).decode()
         check('explicit erased uncontracted pointer exports', body=pointer, exported=True)
@@ -371,7 +397,8 @@ unsigned long pointer_original(void *p) { return pointer_helper((struct pointer_
             merge_check('changed native flags refuse',replacement.replace('KF_DESTRUCTIVE','0'),False)
             merge_check('undeclared replacement refuses',replacement.replace('helper, exported','absent, exported'),False)
             merge_check('repeated replacement refuses',replacement,False,[work/'merge-fragment.def'])
-        print(json.dumps({'controls': len(checks), 'host_cases': 4096, 'aggregate_host_cases': 4096,
+        print(json.dumps({'controls': len(checks), 'host_cases': 4096, 'complete_host_cases': 4096,
+                          'aggregate_host_cases': 4096,
                           'status': 'PASS', 'checks': checks}, indent=2))
 
 

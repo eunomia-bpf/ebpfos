@@ -1049,3 +1049,6 @@ The [WK second cached-entry cut](../../experiments/wk-whole-kernel/ready-entry-r
 
 
 RT's [Batch29 load-context diagnostic](../../experiments/rt-live/image-intake-analysis.md#batch29-explicit-cold-load-context-with-four-memory-arrivals-linked) repeats the transitive-header trap: freezing task_views_client.h and task_views.h without sibling function_views.h makes the first host build stop before KVM. Copy that exact snapshot's relative header closure, then rebuild; retain the initial failed argv/output separately as preparation evidence. Raw:results/rt-image-intake-20261017-01/application-29/context/initial-build-missing-header.json.gz;the successful build, frozen source and four-case KVM matrix are in Batch29's inputs.zip. This setup failure is neither a verifier rejection nor execution evidence.
+
+
+The [October17 bulk ABI replay/attempts](../../experiments/p-asm-files/binding-frontier-20261017/analysis.md) finds a relative Python dependency outside WK’s copied compiler folder:NativeUnits hashes the sibling wk-busybox-open/scoped.py policy. Importing the saved runner alone raises FileNotFoundError before compilation. Restore that small sibling from the same git pin alongside the saved Python modules;do not substitute a live policy. The failed traceback and final scoped receipts remain compressed.

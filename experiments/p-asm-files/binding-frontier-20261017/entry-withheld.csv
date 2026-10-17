@@ -1,0 +1,4 @@
+function,reason
+cpu_startup_entry,native_entry_timed_loop
+__x64_sys_sched_yield,native_entry_abi
+preempt_schedule,no_entry_trace_site
