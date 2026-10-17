@@ -1,0 +1,21 @@
+function,arm,phase,load_id,rc,named_verdict,failed_subprogram,instruction,cause,owner,verifier_log_bytes,real_additional_providers,object_sha256,new_link_credit
+fair_server_init,before,first,1,-22,rejected,fair_server_init,13,callback function not static,SCH linkage,560675,50,f43684528ca09bc421b101e106bcda58d6aa62846d228f6fbe76c15881786a38,0
+fair_server_init,after,first,2,-13,rejected,fair_server_init,15,pointer store: stored value is not a BTF pointer,SC/U/V code-pointer storage,560759,50,f9ef3d153fb0d01c65a91a188b07503dbbde56ed56e20a3766d1ee2395d90969,0
+find_lowest_rq,before,first,3,-22,rejected,find_lowest_rq,45,callback function not static,SCH linkage,70785,2,f39ddb7d961de72920575fb486f87f3e50626e62571491953b5b55588a5ca339,0
+find_lowest_rq,after,first,4,-22,rejected,find_lowest_rq,47,arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22,SC/P/V callback argument,70965,2,5deddf96198fb031c8c11de0c557da8aa3bad0b615cbc9608967b5fe913c0bd8,0
+set_next_task_rt,before,rest,1,-22,rejected,set_next_task_rt,52,callback function not static,SCH linkage,246785,23,08aa3b2454b3240bfa16cfdfb8640ab9fb331255db39cd96b0d20a97da936109,0
+set_next_task_rt,after,rest,2,-13,rejected,set_next_task_rt,54,pointer store: stored value is not a BTF pointer,SC/U/V code-pointer storage,246865,23,df5bd13cc1401ae1ffd1ed2fc5ada0ba2d06b362c1983008b7584604ff0cab88,0
+switched_from_rt,before,rest,3,-22,rejected,switched_from_rt,29,callback function not static,SCH linkage,132960,16,a783a85cd3395a7dd93464a91f3473ea373d506429737f56c06925c876cc934e,0
+switched_from_rt,after,rest,4,-13,rejected,switched_from_rt,31,pointer store: stored value is not a BTF pointer,SC/U/V code-pointer storage,133042,16,ce6d116d9fbbf02b80c6f8e2599e8a3e240f0bb8f24c4289ba71be1bca67018b,0
+switched_to_rt,before,rest,5,-22,rejected,switched_to_rt,45,callback function not static,SCH linkage,242354,22,3d93114062bda451b9289c973904437a0cde6a58ed40944721614d22b8fcb15e,0
+switched_to_rt,after,rest,6,-13,rejected,switched_to_rt,47,pointer store: stored value is not a BTF pointer,SC/U/V code-pointer storage,242434,22,12b0b76d5ae3a8424647af16bc26c7230d60c523ef434bdc3196d50226ab18e3,0
+prio_changed_rt,before,rest,7,-22,rejected,prio_changed_rt,39,callback function not static,SCH linkage,136249,16,bdd907f53221a4e039e091f758467df9263d408be6cae0af409b04405d78575b,0
+prio_changed_rt,after,rest,8,-13,rejected,prio_changed_rt,41,pointer store: stored value is not a BTF pointer,SC/U/V code-pointer storage,136331,16,a1b9cfb26a6d5ffa49d61d77dfe53460f406641a42ca29fcd9876d6915490fcc,0
+set_next_task_dl,before,rest,9,-22,rejected,set_next_task_dl,50,callback function not static,SCH linkage,241252,21,d4af25cee6bafc032dacd9370ba16f86255b25acccb7eccef0852c59338f48dd,0
+set_next_task_dl,after,rest,10,-13,rejected,set_next_task_dl,52,pointer store: stored value is not a BTF pointer,SC/U/V code-pointer storage,241332,21,204e1c8338bf5ed7bd1d2db21f3bd912f9bf903dc44c704f63681584614f094d,0
+switched_to_dl,before,rest,11,-22,rejected,switched_to_dl,69,callback function not static,SCH linkage,266821,21,079fcdd19312345595527ece2c7c81f1f754110ee30394eb0606e3ef07eda39e,0
+switched_to_dl,after,rest,12,-13,rejected,switched_to_dl,71,pointer store: stored value is not a BTF pointer,SC/U/V code-pointer storage,266901,21,03d7d550ec2f1a99249c243ee23960b6ce91d02612bd7f8412fee5365d8ca408,0
+prio_changed_dl,before,rest,13,-22,rejected,prio_changed_dl,35,callback function not static,SCH linkage,137894,15,f2d0a684b61055d1f1a7f555d71b549c4264bfaf3819fd980ac6df3b447278dd,0
+prio_changed_dl,after,rest,14,-13,rejected,prio_changed_dl,37,pointer store: stored value is not a BTF pointer,SC/U/V code-pointer storage,137975,15,325780b2cf29d78acbae1c83a2716f9da8500dc892acab5eaaa67fbbabfa8cbd,0
+init_rootdomain,before,rest,15,-22,rejected,init_rootdomain,5,callback function not static,SCH linkage,238945,22,8fe9e23265350227f1dd888e77f9ed94de949e4c30fb6e8b8d145824d5d95ced,0
+init_rootdomain,after,rest,16,-13,rejected,init_rootdomain,7,pointer store: stored value is not a BTF pointer,SC/U/V code-pointer storage,239028,22,6733a6686a4ebf2ffbcd8e9a816f2ca8cbc616494864ee6630b311b104c7880d,0

@@ -1,0 +1,14 @@
+function,address_target,before_binding,after_binding,root_binding
+fair_server_init,fair_server_pick_task,GLOBAL,LOCAL,GLOBAL
+set_next_task_rt,push_rt_tasks,GLOBAL,LOCAL,GLOBAL
+set_next_task_rt,rt_task_fits_capacity,GLOBAL,LOCAL,GLOBAL
+switched_from_rt,pull_rt_task,GLOBAL,LOCAL,GLOBAL
+switched_to_rt,push_rt_tasks,GLOBAL,LOCAL,GLOBAL
+switched_to_rt,rt_task_fits_capacity,GLOBAL,LOCAL,GLOBAL
+prio_changed_rt,pull_rt_task,GLOBAL,LOCAL,GLOBAL
+set_next_task_dl,push_dl_tasks,GLOBAL,LOCAL,GLOBAL
+switched_to_dl,push_dl_tasks,GLOBAL,LOCAL,GLOBAL
+prio_changed_dl,pull_dl_task,GLOBAL,LOCAL,GLOBAL
+init_rootdomain,rt_task_fits_capacity,GLOBAL,LOCAL,GLOBAL
+init_rootdomain,rto_push_irq_work_func,GLOBAL,LOCAL,GLOBAL
+find_lowest_rq,rt_task_fits_capacity,GLOBAL,LOCAL,GLOBAL
