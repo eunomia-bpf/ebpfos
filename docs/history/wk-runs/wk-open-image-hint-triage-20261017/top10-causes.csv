@@ -1,5 +1,5 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,740,U,740,0
+hint-able,1,ownership: # must be referenced or trusted,743,U,743,0
 hint-able,2,pointer_provenance: # invalid mem access 'scalar',357,U,357,0
 hint-able,3,other: pointer store: destination is not writable,186,U,186,0
 hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,150,V,150,0
@@ -13,7 +13,7 @@ not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be d
 not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],493,P,493,0
 not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",145,U,145,0
 not hint-able,4,unresolved_symbol: unresolved extern or call binding,117,P,0,117
-not hint-able,5,other: # type=scalar expected=fp,115,SC,76,39
+not hint-able,5,other: # type=scalar expected=fp,116,SC,76,40
 not hint-able,6,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],102,P,102,0
 not hint-able,7,memory_bounds: access beyond BTF type bounds,101,U,101,0
 not hint-able,8,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",95,V,0,95
