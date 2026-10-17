@@ -1,0 +1,7 @@
+arm,forced,eligible,propose,units,completed,retries,mmap_calls
+full-forward,0,0,0,4096,4096,0,4096
+short-forward,0,0,0,64,64,0,64
+short-reverse,0,0,0,64,64,0,64
+full-reverse,0,0,0,4096,4096,0,4096
+shift-control,0,0,0,64,64,0,64
+observed,0,1,1,64,64,64,128

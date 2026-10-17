@@ -1,0 +1,7 @@
+arm,copy,phase,version,rc,begin_ns,end_ns,wall_ns
+observed,0,observed-entry,0,0,3484339684,3484356224,16540
+observed,0,observed-entry,1,0,3508997986,3509002946,4960
+observed,1,observed-entry,0,0,3532330707,3532335577,4870
+observed,1,observed-entry,1,0,3545504877,3545512508,7631
+observed,2,observed-entry,0,0,3564788627,3564803347,14720
+observed,2,observed-entry,1,0,3580375752,3580379582,3830

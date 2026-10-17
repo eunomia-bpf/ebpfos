@@ -1,0 +1,2005 @@
+arm,check,actual,expected,passed
+full-forward,pin CPU0,0,0,1
+full-forward,seed unmap,0,0,1
+full-forward,profile units,4096,4096,1
+full-forward,profile errors,0,0,1
+full-forward,profile VMA restored,12,12,1
+full-forward,profile retries,0,0,1
+full-forward,profile calls,4096,4096,1
+full-forward,profile unmaps,4096,4096,1
+full-forward,no preloaded proposal,-1,-1,1
+full-forward,selected process group,0,0,1
+full-forward,private address shared,58,58,1
+full-forward,native group established,0,0,1
+full-forward,native group distinct,58,58,1
+full-forward,held native process,1,1,1
+full-forward,declined job stays native,-1,-1,1
+full-forward,send held control,8,8,1
+full-forward,read held control,48,48,1
+full-forward,same PID,57,57,1
+full-forward,complete units,65536,65536,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,13,13,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,65536,65536,1
+full-forward,actual munmap calls,65536,65536,1
+full-forward,clock advances,1,1,1
+full-forward,same PID,58,58,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,1,1,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,send held control,8,8,1
+full-forward,read held control,48,48,1
+full-forward,same PID,57,57,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,13,13,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,same PID,58,58,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,1,1,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,send held control,8,8,1
+full-forward,read held control,48,48,1
+full-forward,same PID,57,57,1
+full-forward,complete units,65536,65536,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,13,13,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,65536,65536,1
+full-forward,actual munmap calls,65536,65536,1
+full-forward,clock advances,1,1,1
+full-forward,same PID,58,58,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,1,1,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,send held control,8,8,1
+full-forward,read held control,48,48,1
+full-forward,same PID,57,57,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,13,13,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,same PID,58,58,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,1,1,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,declined job stays native,-1,-1,1
+full-forward,declined job stays native,-1,-1,1
+full-forward,send held control,8,8,1
+full-forward,read held control,48,48,1
+full-forward,same PID,57,57,1
+full-forward,complete units,65536,65536,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,13,13,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,65536,65536,1
+full-forward,actual munmap calls,65536,65536,1
+full-forward,clock advances,1,1,1
+full-forward,same PID,58,58,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,1,1,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,send held control,8,8,1
+full-forward,read held control,48,48,1
+full-forward,same PID,57,57,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,13,13,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,same PID,58,58,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,1,1,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,declined job stays native,-1,-1,1
+full-forward,send held control,8,8,1
+full-forward,read held control,48,48,1
+full-forward,same PID,57,57,1
+full-forward,complete units,65536,65536,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,13,13,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,65536,65536,1
+full-forward,actual munmap calls,65536,65536,1
+full-forward,clock advances,1,1,1
+full-forward,same PID,58,58,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,1,1,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,send held control,8,8,1
+full-forward,read held control,48,48,1
+full-forward,same PID,57,57,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,13,13,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,same PID,58,58,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,1,1,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,send held control,8,8,1
+full-forward,read held control,48,48,1
+full-forward,same PID,57,57,1
+full-forward,complete units,65536,65536,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,13,13,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,65536,65536,1
+full-forward,actual munmap calls,65536,65536,1
+full-forward,clock advances,1,1,1
+full-forward,same PID,58,58,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,1,1,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,send held control,8,8,1
+full-forward,read held control,48,48,1
+full-forward,same PID,57,57,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,13,13,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,same PID,58,58,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,1,1,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,declined job stays native,-1,-1,1
+full-forward,declined job stays native,-1,-1,1
+full-forward,send held control,8,8,1
+full-forward,read held control,48,48,1
+full-forward,same PID,57,57,1
+full-forward,complete units,65536,65536,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,13,13,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,65536,65536,1
+full-forward,actual munmap calls,65536,65536,1
+full-forward,clock advances,1,1,1
+full-forward,same PID,58,58,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,1,1,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,send held control,8,8,1
+full-forward,read held control,48,48,1
+full-forward,same PID,57,57,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,13,13,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,same PID,58,58,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,1,1,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,declined job stays native,-1,-1,1
+full-forward,send held control,8,8,1
+full-forward,read held control,48,48,1
+full-forward,same PID,57,57,1
+full-forward,complete units,65536,65536,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,13,13,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,65536,65536,1
+full-forward,actual munmap calls,65536,65536,1
+full-forward,clock advances,1,1,1
+full-forward,same PID,58,58,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,1,1,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,send held control,8,8,1
+full-forward,read held control,48,48,1
+full-forward,same PID,57,57,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,13,13,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,same PID,58,58,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,1,1,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,send held control,8,8,1
+full-forward,read held control,48,48,1
+full-forward,same PID,57,57,1
+full-forward,complete units,65536,65536,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,13,13,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,65536,65536,1
+full-forward,actual munmap calls,65536,65536,1
+full-forward,clock advances,1,1,1
+full-forward,same PID,58,58,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,1,1,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,send held control,8,8,1
+full-forward,read held control,48,48,1
+full-forward,same PID,57,57,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,13,13,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,same PID,58,58,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,1,1,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,declined job stays native,-1,-1,1
+full-forward,declined job stays native,-1,-1,1
+full-forward,send held control,8,8,1
+full-forward,read held control,48,48,1
+full-forward,same PID,57,57,1
+full-forward,complete units,65536,65536,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,13,13,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,65536,65536,1
+full-forward,actual munmap calls,65536,65536,1
+full-forward,clock advances,1,1,1
+full-forward,same PID,58,58,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,1,1,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,send held control,8,8,1
+full-forward,read held control,48,48,1
+full-forward,same PID,57,57,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,13,13,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,same PID,58,58,1
+full-forward,complete units,64,64,1
+full-forward,contents and address,0,0,1
+full-forward,VMA restored,1,1,1
+full-forward,actual retries,0,0,1
+full-forward,actual mmap calls,64,64,1
+full-forward,actual munmap calls,64,64,1
+full-forward,clock advances,1,1,1
+full-forward,wait native control,58,58,1
+full-forward,native control exit,0,0,1
+full-forward,stack released,0,0,1
+short-forward,pin CPU0,0,0,1
+short-forward,seed unmap,0,0,1
+short-forward,profile units,64,64,1
+short-forward,profile errors,0,0,1
+short-forward,profile VMA restored,12,12,1
+short-forward,profile retries,0,0,1
+short-forward,profile calls,64,64,1
+short-forward,profile unmaps,64,64,1
+short-forward,no preloaded proposal,-1,-1,1
+short-forward,selected process group,0,0,1
+short-forward,private address shared,58,58,1
+short-forward,native group established,0,0,1
+short-forward,native group distinct,58,58,1
+short-forward,held native process,1,1,1
+short-forward,declined job stays native,-1,-1,1
+short-forward,send held control,8,8,1
+short-forward,read held control,48,48,1
+short-forward,same PID,57,57,1
+short-forward,complete units,65536,65536,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,65536,65536,1
+short-forward,actual munmap calls,65536,65536,1
+short-forward,clock advances,1,1,1
+short-forward,same PID,58,58,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,send held control,8,8,1
+short-forward,read held control,48,48,1
+short-forward,same PID,57,57,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,same PID,58,58,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,send held control,8,8,1
+short-forward,read held control,48,48,1
+short-forward,same PID,57,57,1
+short-forward,complete units,65536,65536,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,65536,65536,1
+short-forward,actual munmap calls,65536,65536,1
+short-forward,clock advances,1,1,1
+short-forward,same PID,58,58,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,send held control,8,8,1
+short-forward,read held control,48,48,1
+short-forward,same PID,57,57,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,same PID,58,58,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,declined job stays native,-1,-1,1
+short-forward,declined job stays native,-1,-1,1
+short-forward,send held control,8,8,1
+short-forward,read held control,48,48,1
+short-forward,same PID,57,57,1
+short-forward,complete units,65536,65536,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,65536,65536,1
+short-forward,actual munmap calls,65536,65536,1
+short-forward,clock advances,1,1,1
+short-forward,same PID,58,58,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,send held control,8,8,1
+short-forward,read held control,48,48,1
+short-forward,same PID,57,57,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,same PID,58,58,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,declined job stays native,-1,-1,1
+short-forward,send held control,8,8,1
+short-forward,read held control,48,48,1
+short-forward,same PID,57,57,1
+short-forward,complete units,65536,65536,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,65536,65536,1
+short-forward,actual munmap calls,65536,65536,1
+short-forward,clock advances,1,1,1
+short-forward,same PID,58,58,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,send held control,8,8,1
+short-forward,read held control,48,48,1
+short-forward,same PID,57,57,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,same PID,58,58,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,send held control,8,8,1
+short-forward,read held control,48,48,1
+short-forward,same PID,57,57,1
+short-forward,complete units,65536,65536,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,65536,65536,1
+short-forward,actual munmap calls,65536,65536,1
+short-forward,clock advances,1,1,1
+short-forward,same PID,58,58,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,send held control,8,8,1
+short-forward,read held control,48,48,1
+short-forward,same PID,57,57,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,same PID,58,58,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,declined job stays native,-1,-1,1
+short-forward,declined job stays native,-1,-1,1
+short-forward,send held control,8,8,1
+short-forward,read held control,48,48,1
+short-forward,same PID,57,57,1
+short-forward,complete units,65536,65536,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,65536,65536,1
+short-forward,actual munmap calls,65536,65536,1
+short-forward,clock advances,1,1,1
+short-forward,same PID,58,58,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,send held control,8,8,1
+short-forward,read held control,48,48,1
+short-forward,same PID,57,57,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,same PID,58,58,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,declined job stays native,-1,-1,1
+short-forward,send held control,8,8,1
+short-forward,read held control,48,48,1
+short-forward,same PID,57,57,1
+short-forward,complete units,65536,65536,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,65536,65536,1
+short-forward,actual munmap calls,65536,65536,1
+short-forward,clock advances,1,1,1
+short-forward,same PID,58,58,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,send held control,8,8,1
+short-forward,read held control,48,48,1
+short-forward,same PID,57,57,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,same PID,58,58,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,send held control,8,8,1
+short-forward,read held control,48,48,1
+short-forward,same PID,57,57,1
+short-forward,complete units,65536,65536,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,65536,65536,1
+short-forward,actual munmap calls,65536,65536,1
+short-forward,clock advances,1,1,1
+short-forward,same PID,58,58,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,send held control,8,8,1
+short-forward,read held control,48,48,1
+short-forward,same PID,57,57,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,same PID,58,58,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,declined job stays native,-1,-1,1
+short-forward,declined job stays native,-1,-1,1
+short-forward,send held control,8,8,1
+short-forward,read held control,48,48,1
+short-forward,same PID,57,57,1
+short-forward,complete units,65536,65536,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,65536,65536,1
+short-forward,actual munmap calls,65536,65536,1
+short-forward,clock advances,1,1,1
+short-forward,same PID,58,58,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,send held control,8,8,1
+short-forward,read held control,48,48,1
+short-forward,same PID,57,57,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,same PID,58,58,1
+short-forward,complete units,64,64,1
+short-forward,contents and address,0,0,1
+short-forward,VMA restored,13,13,1
+short-forward,actual retries,0,0,1
+short-forward,actual mmap calls,64,64,1
+short-forward,actual munmap calls,64,64,1
+short-forward,clock advances,1,1,1
+short-forward,wait native control,58,58,1
+short-forward,native control exit,0,0,1
+short-forward,stack released,0,0,1
+short-reverse,pin CPU0,0,0,1
+short-reverse,seed unmap,0,0,1
+short-reverse,profile units,64,64,1
+short-reverse,profile errors,0,0,1
+short-reverse,profile VMA restored,12,12,1
+short-reverse,profile retries,0,0,1
+short-reverse,profile calls,64,64,1
+short-reverse,profile unmaps,64,64,1
+short-reverse,no preloaded proposal,-1,-1,1
+short-reverse,selected process group,0,0,1
+short-reverse,private address shared,58,58,1
+short-reverse,native group established,0,0,1
+short-reverse,native group distinct,58,58,1
+short-reverse,held native process,1,1,1
+short-reverse,declined job stays native,-1,-1,1
+short-reverse,send held control,8,8,1
+short-reverse,read held control,48,48,1
+short-reverse,same PID,57,57,1
+short-reverse,complete units,65536,65536,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,65536,65536,1
+short-reverse,actual munmap calls,65536,65536,1
+short-reverse,clock advances,1,1,1
+short-reverse,same PID,58,58,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,send held control,8,8,1
+short-reverse,read held control,48,48,1
+short-reverse,same PID,57,57,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,same PID,58,58,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,send held control,8,8,1
+short-reverse,read held control,48,48,1
+short-reverse,same PID,57,57,1
+short-reverse,complete units,65536,65536,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,65536,65536,1
+short-reverse,actual munmap calls,65536,65536,1
+short-reverse,clock advances,1,1,1
+short-reverse,same PID,58,58,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,send held control,8,8,1
+short-reverse,read held control,48,48,1
+short-reverse,same PID,57,57,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,same PID,58,58,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,declined job stays native,-1,-1,1
+short-reverse,declined job stays native,-1,-1,1
+short-reverse,send held control,8,8,1
+short-reverse,read held control,48,48,1
+short-reverse,same PID,57,57,1
+short-reverse,complete units,65536,65536,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,65536,65536,1
+short-reverse,actual munmap calls,65536,65536,1
+short-reverse,clock advances,1,1,1
+short-reverse,same PID,58,58,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,send held control,8,8,1
+short-reverse,read held control,48,48,1
+short-reverse,same PID,57,57,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,same PID,58,58,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,declined job stays native,-1,-1,1
+short-reverse,send held control,8,8,1
+short-reverse,read held control,48,48,1
+short-reverse,same PID,57,57,1
+short-reverse,complete units,65536,65536,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,65536,65536,1
+short-reverse,actual munmap calls,65536,65536,1
+short-reverse,clock advances,1,1,1
+short-reverse,same PID,58,58,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,send held control,8,8,1
+short-reverse,read held control,48,48,1
+short-reverse,same PID,57,57,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,same PID,58,58,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,send held control,8,8,1
+short-reverse,read held control,48,48,1
+short-reverse,same PID,57,57,1
+short-reverse,complete units,65536,65536,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,65536,65536,1
+short-reverse,actual munmap calls,65536,65536,1
+short-reverse,clock advances,1,1,1
+short-reverse,same PID,58,58,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,send held control,8,8,1
+short-reverse,read held control,48,48,1
+short-reverse,same PID,57,57,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,same PID,58,58,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,declined job stays native,-1,-1,1
+short-reverse,declined job stays native,-1,-1,1
+short-reverse,send held control,8,8,1
+short-reverse,read held control,48,48,1
+short-reverse,same PID,57,57,1
+short-reverse,complete units,65536,65536,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,65536,65536,1
+short-reverse,actual munmap calls,65536,65536,1
+short-reverse,clock advances,1,1,1
+short-reverse,same PID,58,58,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,send held control,8,8,1
+short-reverse,read held control,48,48,1
+short-reverse,same PID,57,57,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,same PID,58,58,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,declined job stays native,-1,-1,1
+short-reverse,send held control,8,8,1
+short-reverse,read held control,48,48,1
+short-reverse,same PID,57,57,1
+short-reverse,complete units,65536,65536,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,65536,65536,1
+short-reverse,actual munmap calls,65536,65536,1
+short-reverse,clock advances,1,1,1
+short-reverse,same PID,58,58,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,send held control,8,8,1
+short-reverse,read held control,48,48,1
+short-reverse,same PID,57,57,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,same PID,58,58,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,send held control,8,8,1
+short-reverse,read held control,48,48,1
+short-reverse,same PID,57,57,1
+short-reverse,complete units,65536,65536,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,65536,65536,1
+short-reverse,actual munmap calls,65536,65536,1
+short-reverse,clock advances,1,1,1
+short-reverse,same PID,58,58,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,send held control,8,8,1
+short-reverse,read held control,48,48,1
+short-reverse,same PID,57,57,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,same PID,58,58,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,declined job stays native,-1,-1,1
+short-reverse,declined job stays native,-1,-1,1
+short-reverse,send held control,8,8,1
+short-reverse,read held control,48,48,1
+short-reverse,same PID,57,57,1
+short-reverse,complete units,65536,65536,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,65536,65536,1
+short-reverse,actual munmap calls,65536,65536,1
+short-reverse,clock advances,1,1,1
+short-reverse,same PID,58,58,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,send held control,8,8,1
+short-reverse,read held control,48,48,1
+short-reverse,same PID,57,57,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,same PID,58,58,1
+short-reverse,complete units,64,64,1
+short-reverse,contents and address,0,0,1
+short-reverse,VMA restored,13,13,1
+short-reverse,actual retries,0,0,1
+short-reverse,actual mmap calls,64,64,1
+short-reverse,actual munmap calls,64,64,1
+short-reverse,clock advances,1,1,1
+short-reverse,wait native control,58,58,1
+short-reverse,native control exit,0,0,1
+short-reverse,stack released,0,0,1
+full-reverse,pin CPU0,0,0,1
+full-reverse,seed unmap,0,0,1
+full-reverse,profile units,4096,4096,1
+full-reverse,profile errors,0,0,1
+full-reverse,profile VMA restored,12,12,1
+full-reverse,profile retries,0,0,1
+full-reverse,profile calls,4096,4096,1
+full-reverse,profile unmaps,4096,4096,1
+full-reverse,no preloaded proposal,-1,-1,1
+full-reverse,selected process group,0,0,1
+full-reverse,private address shared,58,58,1
+full-reverse,native group established,0,0,1
+full-reverse,native group distinct,58,58,1
+full-reverse,held native process,1,1,1
+full-reverse,declined job stays native,-1,-1,1
+full-reverse,send held control,8,8,1
+full-reverse,read held control,48,48,1
+full-reverse,same PID,57,57,1
+full-reverse,complete units,65536,65536,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,65536,65536,1
+full-reverse,actual munmap calls,65536,65536,1
+full-reverse,clock advances,1,1,1
+full-reverse,same PID,58,58,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,send held control,8,8,1
+full-reverse,read held control,48,48,1
+full-reverse,same PID,57,57,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,same PID,58,58,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,send held control,8,8,1
+full-reverse,read held control,48,48,1
+full-reverse,same PID,57,57,1
+full-reverse,complete units,65536,65536,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,65536,65536,1
+full-reverse,actual munmap calls,65536,65536,1
+full-reverse,clock advances,1,1,1
+full-reverse,same PID,58,58,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,send held control,8,8,1
+full-reverse,read held control,48,48,1
+full-reverse,same PID,57,57,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,same PID,58,58,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,declined job stays native,-1,-1,1
+full-reverse,declined job stays native,-1,-1,1
+full-reverse,send held control,8,8,1
+full-reverse,read held control,48,48,1
+full-reverse,same PID,57,57,1
+full-reverse,complete units,65536,65536,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,65536,65536,1
+full-reverse,actual munmap calls,65536,65536,1
+full-reverse,clock advances,1,1,1
+full-reverse,same PID,58,58,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,send held control,8,8,1
+full-reverse,read held control,48,48,1
+full-reverse,same PID,57,57,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,same PID,58,58,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,declined job stays native,-1,-1,1
+full-reverse,send held control,8,8,1
+full-reverse,read held control,48,48,1
+full-reverse,same PID,57,57,1
+full-reverse,complete units,65536,65536,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,65536,65536,1
+full-reverse,actual munmap calls,65536,65536,1
+full-reverse,clock advances,1,1,1
+full-reverse,same PID,58,58,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,send held control,8,8,1
+full-reverse,read held control,48,48,1
+full-reverse,same PID,57,57,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,same PID,58,58,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,send held control,8,8,1
+full-reverse,read held control,48,48,1
+full-reverse,same PID,57,57,1
+full-reverse,complete units,65536,65536,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,65536,65536,1
+full-reverse,actual munmap calls,65536,65536,1
+full-reverse,clock advances,1,1,1
+full-reverse,same PID,58,58,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,send held control,8,8,1
+full-reverse,read held control,48,48,1
+full-reverse,same PID,57,57,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,same PID,58,58,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,declined job stays native,-1,-1,1
+full-reverse,declined job stays native,-1,-1,1
+full-reverse,send held control,8,8,1
+full-reverse,read held control,48,48,1
+full-reverse,same PID,57,57,1
+full-reverse,complete units,65536,65536,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,65536,65536,1
+full-reverse,actual munmap calls,65536,65536,1
+full-reverse,clock advances,1,1,1
+full-reverse,same PID,58,58,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,send held control,8,8,1
+full-reverse,read held control,48,48,1
+full-reverse,same PID,57,57,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,same PID,58,58,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,declined job stays native,-1,-1,1
+full-reverse,send held control,8,8,1
+full-reverse,read held control,48,48,1
+full-reverse,same PID,57,57,1
+full-reverse,complete units,65536,65536,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,65536,65536,1
+full-reverse,actual munmap calls,65536,65536,1
+full-reverse,clock advances,1,1,1
+full-reverse,same PID,58,58,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,send held control,8,8,1
+full-reverse,read held control,48,48,1
+full-reverse,same PID,57,57,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,same PID,58,58,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,send held control,8,8,1
+full-reverse,read held control,48,48,1
+full-reverse,same PID,57,57,1
+full-reverse,complete units,65536,65536,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,65536,65536,1
+full-reverse,actual munmap calls,65536,65536,1
+full-reverse,clock advances,1,1,1
+full-reverse,same PID,58,58,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,send held control,8,8,1
+full-reverse,read held control,48,48,1
+full-reverse,same PID,57,57,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,same PID,58,58,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,declined job stays native,-1,-1,1
+full-reverse,declined job stays native,-1,-1,1
+full-reverse,send held control,8,8,1
+full-reverse,read held control,48,48,1
+full-reverse,same PID,57,57,1
+full-reverse,complete units,65536,65536,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,65536,65536,1
+full-reverse,actual munmap calls,65536,65536,1
+full-reverse,clock advances,1,1,1
+full-reverse,same PID,58,58,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,send held control,8,8,1
+full-reverse,read held control,48,48,1
+full-reverse,same PID,57,57,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,same PID,58,58,1
+full-reverse,complete units,64,64,1
+full-reverse,contents and address,0,0,1
+full-reverse,VMA restored,13,13,1
+full-reverse,actual retries,0,0,1
+full-reverse,actual mmap calls,64,64,1
+full-reverse,actual munmap calls,64,64,1
+full-reverse,clock advances,1,1,1
+full-reverse,wait native control,58,58,1
+full-reverse,native control exit,0,0,1
+full-reverse,stack released,0,0,1
+shift-control,pin CPU0,0,0,1
+shift-control,seed unmap,0,0,1
+shift-control,profile units,64,64,1
+shift-control,profile errors,0,0,1
+shift-control,profile VMA restored,12,12,1
+shift-control,profile retries,0,0,1
+shift-control,profile calls,64,64,1
+shift-control,profile unmaps,64,64,1
+shift-control,no preloaded proposal,-1,-1,1
+shift-control,selected process group,0,0,1
+shift-control,private address shared,58,58,1
+shift-control,native group established,0,0,1
+shift-control,native group distinct,58,58,1
+shift-control,held native process,1,1,1
+shift-control,declined job stays native,-1,-1,1
+shift-control,send held control,8,8,1
+shift-control,read held control,48,48,1
+shift-control,same PID,57,57,1
+shift-control,complete units,65536,65536,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,13,13,1
+shift-control,actual retries,65536,65536,1
+shift-control,actual mmap calls,131072,131072,1
+shift-control,actual munmap calls,131072,131072,1
+shift-control,clock advances,1,1,1
+shift-control,same PID,58,58,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,1,1,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,send held control,8,8,1
+shift-control,read held control,48,48,1
+shift-control,same PID,57,57,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,13,13,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,same PID,58,58,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,1,1,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,send held control,8,8,1
+shift-control,read held control,48,48,1
+shift-control,same PID,57,57,1
+shift-control,complete units,65536,65536,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,13,13,1
+shift-control,actual retries,65536,65536,1
+shift-control,actual mmap calls,131072,131072,1
+shift-control,actual munmap calls,131072,131072,1
+shift-control,clock advances,1,1,1
+shift-control,same PID,58,58,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,1,1,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,send held control,8,8,1
+shift-control,read held control,48,48,1
+shift-control,same PID,57,57,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,13,13,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,same PID,58,58,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,1,1,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,declined job stays native,-1,-1,1
+shift-control,declined job stays native,-1,-1,1
+shift-control,send held control,8,8,1
+shift-control,read held control,48,48,1
+shift-control,same PID,57,57,1
+shift-control,complete units,65536,65536,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,13,13,1
+shift-control,actual retries,65536,65536,1
+shift-control,actual mmap calls,131072,131072,1
+shift-control,actual munmap calls,131072,131072,1
+shift-control,clock advances,1,1,1
+shift-control,same PID,58,58,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,1,1,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,send held control,8,8,1
+shift-control,read held control,48,48,1
+shift-control,same PID,57,57,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,13,13,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,same PID,58,58,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,1,1,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,declined job stays native,-1,-1,1
+shift-control,send held control,8,8,1
+shift-control,read held control,48,48,1
+shift-control,same PID,57,57,1
+shift-control,complete units,65536,65536,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,13,13,1
+shift-control,actual retries,65536,65536,1
+shift-control,actual mmap calls,131072,131072,1
+shift-control,actual munmap calls,131072,131072,1
+shift-control,clock advances,1,1,1
+shift-control,same PID,58,58,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,1,1,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,send held control,8,8,1
+shift-control,read held control,48,48,1
+shift-control,same PID,57,57,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,13,13,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,same PID,58,58,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,1,1,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,send held control,8,8,1
+shift-control,read held control,48,48,1
+shift-control,same PID,57,57,1
+shift-control,complete units,65536,65536,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,13,13,1
+shift-control,actual retries,65536,65536,1
+shift-control,actual mmap calls,131072,131072,1
+shift-control,actual munmap calls,131072,131072,1
+shift-control,clock advances,1,1,1
+shift-control,same PID,58,58,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,1,1,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,send held control,8,8,1
+shift-control,read held control,48,48,1
+shift-control,same PID,57,57,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,13,13,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,same PID,58,58,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,1,1,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,declined job stays native,-1,-1,1
+shift-control,declined job stays native,-1,-1,1
+shift-control,send held control,8,8,1
+shift-control,read held control,48,48,1
+shift-control,same PID,57,57,1
+shift-control,complete units,65536,65536,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,13,13,1
+shift-control,actual retries,65536,65536,1
+shift-control,actual mmap calls,131072,131072,1
+shift-control,actual munmap calls,131072,131072,1
+shift-control,clock advances,1,1,1
+shift-control,same PID,58,58,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,1,1,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,send held control,8,8,1
+shift-control,read held control,48,48,1
+shift-control,same PID,57,57,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,13,13,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,same PID,58,58,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,1,1,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,declined job stays native,-1,-1,1
+shift-control,send held control,8,8,1
+shift-control,read held control,48,48,1
+shift-control,same PID,57,57,1
+shift-control,complete units,65536,65536,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,13,13,1
+shift-control,actual retries,65536,65536,1
+shift-control,actual mmap calls,131072,131072,1
+shift-control,actual munmap calls,131072,131072,1
+shift-control,clock advances,1,1,1
+shift-control,same PID,58,58,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,1,1,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,send held control,8,8,1
+shift-control,read held control,48,48,1
+shift-control,same PID,57,57,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,13,13,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,same PID,58,58,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,1,1,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,send held control,8,8,1
+shift-control,read held control,48,48,1
+shift-control,same PID,57,57,1
+shift-control,complete units,65536,65536,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,13,13,1
+shift-control,actual retries,65536,65536,1
+shift-control,actual mmap calls,131072,131072,1
+shift-control,actual munmap calls,131072,131072,1
+shift-control,clock advances,1,1,1
+shift-control,same PID,58,58,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,1,1,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,send held control,8,8,1
+shift-control,read held control,48,48,1
+shift-control,same PID,57,57,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,13,13,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,same PID,58,58,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,1,1,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,declined job stays native,-1,-1,1
+shift-control,declined job stays native,-1,-1,1
+shift-control,send held control,8,8,1
+shift-control,read held control,48,48,1
+shift-control,same PID,57,57,1
+shift-control,complete units,65536,65536,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,13,13,1
+shift-control,actual retries,65536,65536,1
+shift-control,actual mmap calls,131072,131072,1
+shift-control,actual munmap calls,131072,131072,1
+shift-control,clock advances,1,1,1
+shift-control,same PID,58,58,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,1,1,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,send held control,8,8,1
+shift-control,read held control,48,48,1
+shift-control,same PID,57,57,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,13,13,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,same PID,58,58,1
+shift-control,complete units,64,64,1
+shift-control,contents and address,0,0,1
+shift-control,VMA restored,1,1,1
+shift-control,actual retries,64,64,1
+shift-control,actual mmap calls,128,128,1
+shift-control,actual munmap calls,128,128,1
+shift-control,clock advances,1,1,1
+shift-control,wait native control,58,58,1
+shift-control,native control exit,0,0,1
+shift-control,stack released,0,0,1
+observed,pin CPU0,0,0,1
+observed,seed unmap,0,0,1
+observed,profile units,64,64,1
+observed,profile errors,0,0,1
+observed,profile VMA restored,12,12,1
+observed,profile retries,64,64,1
+observed,profile calls,128,128,1
+observed,profile unmaps,128,128,1
+observed,no preloaded proposal,-1,-1,1
+observed,receive proposal,0,0,1
+observed,real component admits,0,0,1
+observed,selected process group,0,0,1
+observed,private address shared,58,58,1
+observed,native group established,0,0,1
+observed,native group distinct,58,58,1
+observed,held native process,1,1,1
+observed,select real verified view,0,0,1
+observed,send held control,8,8,1
+observed,read held control,48,48,1
+observed,same PID,57,57,1
+observed,complete units,64,64,1
+observed,contents and address,0,0,1
+observed,VMA restored,25,25,1
+observed,actual retries,64,64,1
+observed,actual mmap calls,128,128,1
+observed,actual munmap calls,128,128,1
+observed,clock advances,1,1,1
+observed,same PID,58,58,1
+observed,complete units,64,64,1
+observed,contents and address,0,0,1
+observed,VMA restored,1,1,1
+observed,actual retries,64,64,1
+observed,actual mmap calls,128,128,1
+observed,actual munmap calls,128,128,1
+observed,clock advances,1,1,1
+observed,send held control,8,8,1
+observed,read held control,48,48,1
+observed,same PID,57,57,1
+observed,complete units,64,64,1
+observed,contents and address,0,0,1
+observed,VMA restored,25,25,1
+observed,actual retries,0,0,1
+observed,actual mmap calls,64,64,1
+observed,actual munmap calls,64,64,1
+observed,clock advances,1,1,1
+observed,same PID,58,58,1
+observed,complete units,64,64,1
+observed,contents and address,0,0,1
+observed,VMA restored,1,1,1
+observed,actual retries,0,0,1
+observed,actual mmap calls,64,64,1
+observed,actual munmap calls,64,64,1
+observed,clock advances,1,1,1
+observed,select real verified view,0,0,1
+observed,send held control,8,8,1
+observed,read held control,48,48,1
+observed,same PID,57,57,1
+observed,complete units,64,64,1
+observed,contents and address,0,0,1
+observed,VMA restored,25,25,1
+observed,actual retries,0,0,1
+observed,actual mmap calls,64,64,1
+observed,actual munmap calls,64,64,1
+observed,clock advances,1,1,1
+observed,same PID,58,58,1
+observed,complete units,64,64,1
+observed,contents and address,0,0,1
+observed,VMA restored,1,1,1
+observed,actual retries,64,64,1
+observed,actual mmap calls,128,128,1
+observed,actual munmap calls,128,128,1
+observed,clock advances,1,1,1
+observed,send held control,8,8,1
+observed,read held control,48,48,1
+observed,same PID,57,57,1
+observed,complete units,64,64,1
+observed,contents and address,0,0,1
+observed,VMA restored,25,25,1
+observed,actual retries,0,0,1
+observed,actual mmap calls,64,64,1
+observed,actual munmap calls,64,64,1
+observed,clock advances,1,1,1
+observed,same PID,58,58,1
+observed,complete units,64,64,1
+observed,contents and address,0,0,1
+observed,VMA restored,1,1,1
+observed,actual retries,0,0,1
+observed,actual mmap calls,64,64,1
+observed,actual munmap calls,64,64,1
+observed,clock advances,1,1,1
+observed,select real verified view,0,0,1
+observed,send held control,8,8,1
+observed,read held control,48,48,1
+observed,same PID,57,57,1
+observed,complete units,64,64,1
+observed,contents and address,0,0,1
+observed,VMA restored,25,25,1
+observed,actual retries,64,64,1
+observed,actual mmap calls,128,128,1
+observed,actual munmap calls,128,128,1
+observed,clock advances,1,1,1
+observed,same PID,58,58,1
+observed,complete units,64,64,1
+observed,contents and address,0,0,1
+observed,VMA restored,1,1,1
+observed,actual retries,64,64,1
+observed,actual mmap calls,128,128,1
+observed,actual munmap calls,128,128,1
+observed,clock advances,1,1,1
+observed,send held control,8,8,1
+observed,read held control,48,48,1
+observed,same PID,57,57,1
+observed,complete units,64,64,1
+observed,contents and address,0,0,1
+observed,VMA restored,25,25,1
+observed,actual retries,0,0,1
+observed,actual mmap calls,64,64,1
+observed,actual munmap calls,64,64,1
+observed,clock advances,1,1,1
+observed,same PID,58,58,1
+observed,complete units,64,64,1
+observed,contents and address,0,0,1
+observed,VMA restored,1,1,1
+observed,actual retries,0,0,1
+observed,actual mmap calls,64,64,1
+observed,actual munmap calls,64,64,1
+observed,clock advances,1,1,1
+observed,select real verified view,0,0,1
+observed,send held control,8,8,1
+observed,read held control,48,48,1
+observed,same PID,57,57,1
+observed,complete units,64,64,1
+observed,contents and address,0,0,1
+observed,VMA restored,25,25,1
+observed,actual retries,0,0,1
+observed,actual mmap calls,64,64,1
+observed,actual munmap calls,64,64,1
+observed,clock advances,1,1,1
+observed,same PID,58,58,1
+observed,complete units,64,64,1
+observed,contents and address,0,0,1
+observed,VMA restored,1,1,1
+observed,actual retries,64,64,1
+observed,actual mmap calls,128,128,1
+observed,actual munmap calls,128,128,1
+observed,clock advances,1,1,1
+observed,send held control,8,8,1
+observed,read held control,48,48,1
+observed,same PID,57,57,1
+observed,complete units,64,64,1
+observed,contents and address,0,0,1
+observed,VMA restored,25,25,1
+observed,actual retries,0,0,1
+observed,actual mmap calls,64,64,1
+observed,actual munmap calls,64,64,1
+observed,clock advances,1,1,1
+observed,same PID,58,58,1
+observed,complete units,64,64,1
+observed,contents and address,0,0,1
+observed,VMA restored,1,1,1
+observed,actual retries,0,0,1
+observed,actual mmap calls,64,64,1
+observed,actual munmap calls,64,64,1
+observed,clock advances,1,1,1
+observed,select real verified view,0,0,1
+observed,send held control,8,8,1
+observed,read held control,48,48,1
+observed,same PID,57,57,1
+observed,complete units,64,64,1
+observed,contents and address,0,0,1
+observed,VMA restored,25,25,1
+observed,actual retries,64,64,1
+observed,actual mmap calls,128,128,1
+observed,actual munmap calls,128,128,1
+observed,clock advances,1,1,1
+observed,same PID,58,58,1
+observed,complete units,64,64,1
+observed,contents and address,0,0,1
+observed,VMA restored,1,1,1
+observed,actual retries,64,64,1
+observed,actual mmap calls,128,128,1
+observed,actual munmap calls,128,128,1
+observed,clock advances,1,1,1
+observed,send held control,8,8,1
+observed,read held control,48,48,1
+observed,same PID,57,57,1
+observed,complete units,64,64,1
+observed,contents and address,0,0,1
+observed,VMA restored,25,25,1
+observed,actual retries,0,0,1
+observed,actual mmap calls,64,64,1
+observed,actual munmap calls,64,64,1
+observed,clock advances,1,1,1
+observed,same PID,58,58,1
+observed,complete units,64,64,1
+observed,contents and address,0,0,1
+observed,VMA restored,1,1,1
+observed,actual retries,0,0,1
+observed,actual mmap calls,64,64,1
+observed,actual munmap calls,64,64,1
+observed,clock advances,1,1,1
+observed,select real verified view,0,0,1
+observed,send held control,8,8,1
+observed,read held control,48,48,1
+observed,same PID,57,57,1
+observed,complete units,64,64,1
+observed,contents and address,0,0,1
+observed,VMA restored,25,25,1
+observed,actual retries,0,0,1
+observed,actual mmap calls,64,64,1
+observed,actual munmap calls,64,64,1
+observed,clock advances,1,1,1
+observed,same PID,58,58,1
+observed,complete units,64,64,1
+observed,contents and address,0,0,1
+observed,VMA restored,1,1,1
+observed,actual retries,64,64,1
+observed,actual mmap calls,128,128,1
+observed,actual munmap calls,128,128,1
+observed,clock advances,1,1,1
+observed,send held control,8,8,1
+observed,read held control,48,48,1
+observed,same PID,57,57,1
+observed,complete units,64,64,1
+observed,contents and address,0,0,1
+observed,VMA restored,25,25,1
+observed,actual retries,0,0,1
+observed,actual mmap calls,64,64,1
+observed,actual munmap calls,64,64,1
+observed,clock advances,1,1,1
+observed,same PID,58,58,1
+observed,complete units,64,64,1
+observed,contents and address,0,0,1
+observed,VMA restored,1,1,1
+observed,actual retries,0,0,1
+observed,actual mmap calls,64,64,1
+observed,actual munmap calls,64,64,1
+observed,clock advances,1,1,1
+observed,final native selection,0,0,1
+observed,wait native control,58,58,1
+observed,native control exit,0,0,1
+observed,stack released,0,0,1
+observed,graph released,1,1,1
+observed,graph released,1,1,1
+observed,graph released,1,1,1
+observed,graph released,1,1,1
+observed,graph released,1,1,1
+observed,graph released,1,1,1
+observed,graph released,1,1,1
+observed,graph released,1,1,1
+observed,graph released,1,1,1
+observed,graph released,1,1,1
+observed,graph released,1,1,1
+observed,graph released,1,1,1

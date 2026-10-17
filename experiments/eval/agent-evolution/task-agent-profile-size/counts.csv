@@ -1,0 +1,16 @@
+metric,value
+kvm_boots,6
+primary_boots,4
+diagnostic_boots,2
+checks,2004
+failed_checks,0
+completed_allocation_units,2967744
+actual_mmap_calls,3559936
+source_compositions,1
+early_declines,5
+loaded_graphs,12
+released_graphs,12
+observed_compiled_mmap_calls,960
+observed_compiled_munmap_calls,960
+new_whole_image_credit,0
+new_component_demonstrations,0

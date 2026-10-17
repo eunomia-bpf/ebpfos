@@ -1,0 +1,7 @@
+arm,proposed,preparation_and_profile_ns,wait_ns,admission_ns,other_cold_ns,cold_ns,compiled_bytes
+full-forward,False,345466601,0,0,0,345466601,0
+short-forward,False,19256856,0,0,0,19256856,0
+short-reverse,False,9995695,0,0,0,9995695,0
+full-reverse,False,215863416,0,0,0,215863416,0
+shift-control,False,7226911,0,0,0,7226911,0
+observed,True,35531519,986411481,721207029,640,1743150669,11264

@@ -1,0 +1,7 @@
+arm,primary,forced,eligible,proposed,checks,profile_units,loaded_graphs,released_graphs,cold_ns,wait_ns,admission_ns,workload_units,actual_mmap_calls,scope
+full-forward,True,False,False,False,350,4096,0,0,345466601,0,0,591552,591552,"No-proposal arms retain native execution; zero admission credit, no placeholder objects"
+short-forward,True,False,False,False,350,64,0,0,19256856,0,0,591552,591552,"No-proposal arms retain native execution; zero admission credit, no placeholder objects"
+short-reverse,True,False,False,False,350,64,0,0,9995695,0,0,591552,591552,"No-proposal arms retain native execution; zero admission credit, no placeholder objects"
+full-reverse,True,False,False,False,350,4096,0,0,215863416,0,0,591552,591552,"No-proposal arms retain native execution; zero admission credit, no placeholder objects"
+shift-control,False,False,False,False,350,64,0,0,7226911,0,0,591552,1183104,"No-proposal arms retain native execution; zero admission credit, no placeholder objects"
+observed,False,False,True,True,254,64,12,12,1743150669,986411481,721207029,1536,2112,"No-proposal arms retain native execution; zero admission credit, no placeholder objects"

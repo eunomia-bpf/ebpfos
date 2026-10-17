@@ -1,0 +1,13 @@
+copy,version,function,pid,slot,expected,actual,control_hits
+0,0,__x64_sys_mmap,57,0,192,192,0
+0,0,__x64_sys_munmap,57,1,192,192,0
+0,1,__x64_sys_mmap,57,8,128,128,0
+0,1,__x64_sys_munmap,57,9,128,128,0
+1,0,__x64_sys_mmap,57,16,192,192,0
+1,0,__x64_sys_munmap,57,17,192,192,0
+1,1,__x64_sys_mmap,57,24,128,128,0
+1,1,__x64_sys_munmap,57,25,128,128,0
+2,0,__x64_sys_mmap,57,32,192,192,0
+2,0,__x64_sys_munmap,57,33,192,192,0
+2,1,__x64_sys_mmap,57,40,128,128,0
+2,1,__x64_sys_munmap,57,41,128,128,0

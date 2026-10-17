@@ -1,0 +1,7 @@
+arm,primary,profile_units,profile_ns,cold_ns,proposed,graphs,scope
+full-forward,True,4096,345144515,345466601,False,0,Actual profile changes; useful jobs remain65536+64; no future representativeness guarantee
+short-forward,True,64,10964009,19256856,False,0,Actual profile changes; useful jobs remain65536+64; no future representativeness guarantee
+short-reverse,True,64,9915603,9995695,False,0,Actual profile changes; useful jobs remain65536+64; no future representativeness guarantee
+full-reverse,True,4096,215743293,215863416,False,0,Actual profile changes; useful jobs remain65536+64; no future representativeness guarantee
+shift-control,False,64,7147900,7226911,False,0,Actual profile changes; useful jobs remain65536+64; no future representativeness guarantee
+observed,False,64,35388677,1743150669,True,12,Actual profile changes; useful jobs remain65536+64; no future representativeness guarantee

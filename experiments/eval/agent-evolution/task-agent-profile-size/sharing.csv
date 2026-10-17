@@ -1,0 +1,7 @@
+arm,selected_pid,selected_pgid,control_pid,control_pgid,private_marker,clone_vm,worker_uses_libc
+full-forward,57,57,58,58,58,1,0
+short-forward,57,57,58,58,58,1,0
+short-reverse,57,57,58,58,58,1,0
+full-reverse,57,57,58,58,58,1,0
+shift-control,57,57,58,58,58,1,0
+observed,57,57,58,58,58,1,0

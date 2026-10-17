@@ -1,0 +1,255 @@
+check,actual,expected,passed
+pin CPU0,0,0,1
+seed unmap,0,0,1
+profile units,64,64,1
+profile errors,0,0,1
+profile VMA restored,12,12,1
+profile retries,64,64,1
+profile calls,128,128,1
+profile unmaps,128,128,1
+no preloaded proposal,-1,-1,1
+receive proposal,0,0,1
+real component admits,0,0,1
+selected process group,0,0,1
+private address shared,58,58,1
+native group established,0,0,1
+native group distinct,58,58,1
+held native process,1,1,1
+select real verified view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+same PID,57,57,1
+complete units,64,64,1
+contents and address,0,0,1
+VMA restored,25,25,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+same PID,58,58,1
+complete units,64,64,1
+contents and address,0,0,1
+VMA restored,1,1,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+send held control,8,8,1
+read held control,48,48,1
+same PID,57,57,1
+complete units,64,64,1
+contents and address,0,0,1
+VMA restored,25,25,1
+actual retries,0,0,1
+actual mmap calls,64,64,1
+actual munmap calls,64,64,1
+clock advances,1,1,1
+same PID,58,58,1
+complete units,64,64,1
+contents and address,0,0,1
+VMA restored,1,1,1
+actual retries,0,0,1
+actual mmap calls,64,64,1
+actual munmap calls,64,64,1
+clock advances,1,1,1
+select real verified view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+same PID,57,57,1
+complete units,64,64,1
+contents and address,0,0,1
+VMA restored,25,25,1
+actual retries,0,0,1
+actual mmap calls,64,64,1
+actual munmap calls,64,64,1
+clock advances,1,1,1
+same PID,58,58,1
+complete units,64,64,1
+contents and address,0,0,1
+VMA restored,1,1,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+send held control,8,8,1
+read held control,48,48,1
+same PID,57,57,1
+complete units,64,64,1
+contents and address,0,0,1
+VMA restored,25,25,1
+actual retries,0,0,1
+actual mmap calls,64,64,1
+actual munmap calls,64,64,1
+clock advances,1,1,1
+same PID,58,58,1
+complete units,64,64,1
+contents and address,0,0,1
+VMA restored,1,1,1
+actual retries,0,0,1
+actual mmap calls,64,64,1
+actual munmap calls,64,64,1
+clock advances,1,1,1
+select real verified view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+same PID,57,57,1
+complete units,64,64,1
+contents and address,0,0,1
+VMA restored,25,25,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+same PID,58,58,1
+complete units,64,64,1
+contents and address,0,0,1
+VMA restored,1,1,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+send held control,8,8,1
+read held control,48,48,1
+same PID,57,57,1
+complete units,64,64,1
+contents and address,0,0,1
+VMA restored,25,25,1
+actual retries,0,0,1
+actual mmap calls,64,64,1
+actual munmap calls,64,64,1
+clock advances,1,1,1
+same PID,58,58,1
+complete units,64,64,1
+contents and address,0,0,1
+VMA restored,1,1,1
+actual retries,0,0,1
+actual mmap calls,64,64,1
+actual munmap calls,64,64,1
+clock advances,1,1,1
+select real verified view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+same PID,57,57,1
+complete units,64,64,1
+contents and address,0,0,1
+VMA restored,25,25,1
+actual retries,0,0,1
+actual mmap calls,64,64,1
+actual munmap calls,64,64,1
+clock advances,1,1,1
+same PID,58,58,1
+complete units,64,64,1
+contents and address,0,0,1
+VMA restored,1,1,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+send held control,8,8,1
+read held control,48,48,1
+same PID,57,57,1
+complete units,64,64,1
+contents and address,0,0,1
+VMA restored,25,25,1
+actual retries,0,0,1
+actual mmap calls,64,64,1
+actual munmap calls,64,64,1
+clock advances,1,1,1
+same PID,58,58,1
+complete units,64,64,1
+contents and address,0,0,1
+VMA restored,1,1,1
+actual retries,0,0,1
+actual mmap calls,64,64,1
+actual munmap calls,64,64,1
+clock advances,1,1,1
+select real verified view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+same PID,57,57,1
+complete units,64,64,1
+contents and address,0,0,1
+VMA restored,25,25,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+same PID,58,58,1
+complete units,64,64,1
+contents and address,0,0,1
+VMA restored,1,1,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+send held control,8,8,1
+read held control,48,48,1
+same PID,57,57,1
+complete units,64,64,1
+contents and address,0,0,1
+VMA restored,25,25,1
+actual retries,0,0,1
+actual mmap calls,64,64,1
+actual munmap calls,64,64,1
+clock advances,1,1,1
+same PID,58,58,1
+complete units,64,64,1
+contents and address,0,0,1
+VMA restored,1,1,1
+actual retries,0,0,1
+actual mmap calls,64,64,1
+actual munmap calls,64,64,1
+clock advances,1,1,1
+select real verified view,0,0,1
+send held control,8,8,1
+read held control,48,48,1
+same PID,57,57,1
+complete units,64,64,1
+contents and address,0,0,1
+VMA restored,25,25,1
+actual retries,0,0,1
+actual mmap calls,64,64,1
+actual munmap calls,64,64,1
+clock advances,1,1,1
+same PID,58,58,1
+complete units,64,64,1
+contents and address,0,0,1
+VMA restored,1,1,1
+actual retries,64,64,1
+actual mmap calls,128,128,1
+actual munmap calls,128,128,1
+clock advances,1,1,1
+send held control,8,8,1
+read held control,48,48,1
+same PID,57,57,1
+complete units,64,64,1
+contents and address,0,0,1
+VMA restored,25,25,1
+actual retries,0,0,1
+actual mmap calls,64,64,1
+actual munmap calls,64,64,1
+clock advances,1,1,1
+same PID,58,58,1
+complete units,64,64,1
+contents and address,0,0,1
+VMA restored,1,1,1
+actual retries,0,0,1
+actual mmap calls,64,64,1
+actual munmap calls,64,64,1
+clock advances,1,1,1
+final native selection,0,0,1
+wait native control,58,58,1
+native control exit,0,0,1
+stack released,0,0,1
+graph released,1,1,1
+graph released,1,1,1
+graph released,1,1,1
+graph released,1,1,1
+graph released,1,1,1
+graph released,1,1,1
+graph released,1,1,1
+graph released,1,1,1
+graph released,1,1,1
+graph released,1,1,1
+graph released,1,1,1
+graph released,1,1,1

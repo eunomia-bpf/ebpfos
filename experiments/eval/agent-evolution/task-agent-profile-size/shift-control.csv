@@ -1,0 +1,7 @@
+copy,phase,profile_client,profile_units,profile_retries,selected_client,selected_units,selected_retries,mmap_calls,version,proposal,scope
+0,agent-main,N,64,0,L,65536,65536,131072,-1,False,Actual later call-count opportunity missed by native-only profile; no counterfactual speedup claim
+0,agent-probe,N,64,0,L,64,64,128,-1,False,Actual later call-count opportunity missed by native-only profile; no counterfactual speedup claim
+1,agent-main,N,64,0,L,65536,65536,131072,-1,False,Actual later call-count opportunity missed by native-only profile; no counterfactual speedup claim
+1,agent-probe,N,64,0,L,64,64,128,-1,False,Actual later call-count opportunity missed by native-only profile; no counterfactual speedup claim
+2,agent-main,N,64,0,L,65536,65536,131072,-1,False,Actual later call-count opportunity missed by native-only profile; no counterfactual speedup claim
+2,agent-probe,N,64,0,L,64,64,128,-1,False,Actual later call-count opportunity missed by native-only profile; no counterfactual speedup claim

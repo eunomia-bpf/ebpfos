@@ -1,0 +1,16 @@
+arm,position,copy,proposed,rounds,timing_pass,fewer_calls,minimum_saving_per4096_ns,remaining_units,qualification_begin_ns,decision_ns,cold_charge_ns,qualification_ns,cost_fits,keep
+full-forward,0,0,0,0,0,0,0,65536,0,0,0,0,0,0
+full-forward,1,1,0,0,0,0,0,65536,0,0,0,0,0,0
+full-forward,2,2,0,0,0,0,0,65536,0,0,0,0,0,0
+short-forward,0,0,0,0,0,0,0,65536,0,0,0,0,0,0
+short-forward,1,1,0,0,0,0,0,65536,0,0,0,0,0,0
+short-forward,2,2,0,0,0,0,0,65536,0,0,0,0,0,0
+short-reverse,0,2,0,0,0,0,0,65536,0,0,0,0,0,0
+short-reverse,1,1,0,0,0,0,0,65536,0,0,0,0,0,0
+short-reverse,2,0,0,0,0,0,0,65536,0,0,0,0,0,0
+full-reverse,0,2,0,0,0,0,0,65536,0,0,0,0,0,0
+full-reverse,1,1,0,0,0,0,0,65536,0,0,0,0,0,0
+full-reverse,2,0,0,0,0,0,0,65536,0,0,0,0,0,0
+shift-control,0,0,0,0,0,0,0,65536,0,0,0,0,0,0
+shift-control,1,1,0,0,0,0,0,65536,0,0,0,0,0,0
+shift-control,2,2,0,0,0,0,0,65536,0,0,0,0,0,0

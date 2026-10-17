@@ -1,0 +1,2 @@
+old_generated_csvs,all_identical,new_kvm_calls,scope
+32,True,0,Old published preflight raw/extracts unchanged; default CLI host compile only
