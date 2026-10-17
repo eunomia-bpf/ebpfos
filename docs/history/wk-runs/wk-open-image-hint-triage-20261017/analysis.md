@@ -8,7 +8,7 @@ Through published batch **221**: **14,208/20,965 completed;8,048 compiled;3,372 
 | not hint-able | 2,227 | 2,222 | 5 | P:1476;SC:120;U:429;V:202 |
 | unknown | 548 | 547 | 1 | U:44;V:504 |
 
-*“Only observed” is a statement about saved evidence,not proof that this is the function's sole remaining blocker. All functions stop at a first failing obligation;unvisited instructions and unexamined bodies remain censored. Proven exclusive-blocker counts are **unmeasured for all three groups**,not zero. Historical checks use separate compiler/image/entry recipes;they identify observed masking and mixed obligations,not a causal change in the current program. The longitudinal supplement is limited to committed`experiments/proto/archive/typed-memory/*/changed-bodies.csv`tables;it is not an exhaustive search of all past experiments. Every current unverified census function is classified regardless of historical coverage. [Group counts](groups.csv),[lane totals](lanes.csv),[historical changed-stop chains](historical-stop-chains-01.csv),[counted transitions](masking-summary.csv). This selected historical population cannot supply an unbiased success-rate multiplier.
+*“Only observed” is a statement about saved evidence,not proof that this is the function's sole remaining blocker. All functions stop at a first failing obligation;unvisited instructions and unexamined bodies remain censored. Proven exclusive-blocker counts are **unmeasured for all three groups**,not zero. Historical checks use separate compiler/image/entry recipes;they identify observed masking and mixed obligations,not a causal change in the current program. The longitudinal supplement is limited to committed`experiments/proto/archive/typed-memory/*/changed-bodies.csv`tables;it is not an exhaustive search of all past experiments. Every current unverified census function is classified regardless of historical coverage. [Group counts](groups.csv),[lane totals](lanes.csv),[historical changed-stop chains](historical-stop-chains-01.csv),[counted transitions](masking-summary.csv). This selected historical population cannot supply an unbiased success-rate multiplier. [Semantic normalization readback](semantic-normalization-readback.csv) checks the same4676 batch221 originals:316 labels and0 owners change after removing incidental symbol/type-driven lock categories,with0 group or verdict changes. [Every correction](semantic-normalization.csv);the earlier source/tables remain compressed.
 
 ## hint-able: top ten normalized stops
 
@@ -31,14 +31,14 @@ Through published batch **221**: **14,208/20,965 completed;8,048 compiled;3,372 
 |---|---:|---|---|
 | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN] | 637 | P | 0/637 |
 | btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN] | 454 | P | 454/0 |
-| other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #) | 139 | U | 139/0 |
+| typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #) | 140 | U | 140/0 |
 | unresolved_symbol: unresolved extern or call binding | 114 | P | 0/114 |
 | other: # type=scalar expected=fp | 102 | SC | 66/36 |
 | memory_bounds: access beyond BTF type bounds | 90 | U | 90/0 |
 | other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_ | 87 | V | 0/87 |
 | btf_prototype: arg## fixed memory cannot erase typed write authority | 61 | P | 1/60 |
 | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO] | 49 | P | 0/49 |
-| other: kernel function <symbol> args## pointer type UNKNOWN  is not supported | 48 | P | 48/0 |
+| native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported | 49 | P | 49/0 |
 
 ## unknown: top ten normalized stops
 
@@ -47,7 +47,7 @@ Through published batch **221**: **14,208/20,965 completed;8,048 compiled;3,372 
 | btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT] | 231 | V | 231/0 |
 | btf_prototype: Caller passes invalid args into func## ('<symbol>') | 203 | V | 0/203 |
 | other: pointer store: stored value is untrusted or expired | 28 | U | 28/0 |
-| lock_state: kernel function <symbol> args## expected pointer to STRUCT raw_spinlock but # has a pointe | 23 | V | 23/0 |
+| native_argument: kernel function <symbol> args## expected pointer to STRUCT raw_spinlock but # has a pointe | 23 | V | 23/0 |
 | other: # is not a scalar | 17 | V | 5/12 |
 | btf_metadata: pointer store: incompatible BTF pointee | 16 | U | 16/0 |
 | other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p | 10 | V | 10/0 |

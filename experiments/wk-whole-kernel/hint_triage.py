@@ -55,7 +55,7 @@ def decision(message,category=''):
   return N('RT'if category=='attachment'else'P','Missing native entry/binding or object/map setup')
  if category in {'verifier_limit','loop_bound','call_structure','instruction','register_initialization'}:
   return N('SC'if category=='call_structure'else'U','Code shape, control flow, initialization or verifier work limit')
- if category in {'program_context','lock_state'}and ('lock-ed'in s or 'sleep'in s or 'rcu'in s or 'terminal effect'in s):
+ if category in {'program_context','lock_state'}and re.search(r'lock-ed region|sleepable|non-sleepable|terminal effect|unmatched unlock|lock balance',s):
   return N('P','Execution-context/locking/lifetime protocol requires compositional boundary work')
  if category=='stack'and not'unbounded'in s:return N('U','Stack representation/initialization requires code shape or ABI repair')
  if 'invalid variable offset'in s or 'invalid negative access'in s or re.search(r'variable \S+ access .*disallowed|negative offset .*disallowed',s):
@@ -84,6 +84,11 @@ def decision(message,category=''):
 def normalized(message,category):
  message=re.sub(r'kernel function \S+(?= args#)','kernel function <symbol>',message)
  message=re.sub(r'\barg\d+\b','arg#',message)
+ # Old parsers sometimes chose lock_state from a symbol/type's spelling.
+ # Rank the actual operation, not that incidental diagnostic category.
+ if message.startswith('kernel function ')and'args#'in message:category='native_argument'
+ elif 'cannot access ptr member'in message:category='pointer_member_access'
+ elif re.search(r'invalid (?:variable offset|negative access):',message):category='typed_pointer_offset'
  r=dict(compiled=True,compiler_stage='compiled',verifier_class=category,verification='verifier_failure',verifier_message=message)
  label=cause(r)
  # Symbol/type names are breakdowns, not distinct failure mechanisms.
@@ -175,7 +180,7 @@ Through published batch **{last}**: **{counts['completed']:,}/20,965 completed;{
 |---|---:|---:|---:|---|
 '''
  for r in summary:text+=f"| {r['group']} | {r['primary_stop_functions']:,} | {r['observed_only_this_group']:,} | {r['observed_other_group_in_history']:,} | {r['lanes']} |\n"
- text+='''\n*“Only observed” is a statement about saved evidence,not proof that this is the function's sole remaining blocker. All functions stop at a first failing obligation;unvisited instructions and unexamined bodies remain censored. Proven exclusive-blocker counts are **unmeasured for all three groups**,not zero. Historical checks use separate compiler/image/entry recipes;they identify observed masking and mixed obligations,not a causal change in the current program. The longitudinal supplement is limited to committed`experiments/proto/archive/typed-memory/*/changed-bodies.csv`tables;it is not an exhaustive search of all past experiments. Every current unverified census function is classified regardless of historical coverage. [Group counts](groups.csv),[lane totals](lanes.csv),[historical changed-stop chains](historical-stop-chains-01.csv),[counted transitions](masking-summary.csv). This selected historical population cannot supply an unbiased success-rate multiplier.\n'''
+ text+='''\n*“Only observed” is a statement about saved evidence,not proof that this is the function's sole remaining blocker. All functions stop at a first failing obligation;unvisited instructions and unexamined bodies remain censored. Proven exclusive-blocker counts are **unmeasured for all three groups**,not zero. Historical checks use separate compiler/image/entry recipes;they identify observed masking and mixed obligations,not a causal change in the current program. The longitudinal supplement is limited to committed`experiments/proto/archive/typed-memory/*/changed-bodies.csv`tables;it is not an exhaustive search of all past experiments. Every current unverified census function is classified regardless of historical coverage. [Group counts](groups.csv),[lane totals](lanes.csv),[historical changed-stop chains](historical-stop-chains-01.csv),[counted transitions](masking-summary.csv). This selected historical population cannot supply an unbiased success-rate multiplier. [Semantic normalization readback](semantic-normalization-readback.csv) checks the same4676 batch221 originals:316 labels and0 owners change after removing incidental symbol/type-driven lock categories,with0 group or verdict changes. [Every correction](semantic-normalization.csv);the earlier source/tables remain compressed.\n'''
  for g in GROUPS:
   text+=f'\n## {g}: top ten normalized stops\n\n| Cause | Functions | Owner | Own rejected /not checked |\n|---|---:|---|---|\n'
   for r in ranked:

@@ -22,7 +22,8 @@ class HintTriage(unittest.TestCase):
    with self.subTest(message=message):self.assertEqual(triage.decision(message,category)['group'],group)
  def test_symbol_and_argument_positions_do_not_split_one_failure_cause(self):
   self.assertEqual(triage.normalized('Possibly NULL pointer passed to trusted arg1','pointer_provenance'),triage.normalized('Possibly NULL pointer passed to trusted arg4','pointer_provenance'))
-  self.assertEqual(triage.normalized('kernel function short args#0 pointer type UNKNOWN  is not supported','other'),triage.normalized('kernel function __ebpfos_native_unit_aaaaaaaa_an_extremely_long_symbol args#0 pointer type UNKNOWN  is not supported','other'))
+  self.assertEqual(triage.normalized('kernel function short args#0 pointer type UNKNOWN  is not supported','other'),triage.normalized('kernel function __ebpfos_native_unit_aaaaaaaa_an_extremely_long_symbol args#0 pointer type UNKNOWN  is not supported','lock_state'))
+  self.assertEqual(triage.decision('cannot access ptr member head with moff 0 in struct rcu_cblist with off 1 size 1','lock_state')['lane'],'U')
  def test_unchecked_body_keeps_driver_pc_and_real_load_stop(self):
   row=dict(function='root',id=1,own_body_verdict='not_checked',verifier_message='nonterminal prototype warning',verifier_instruction=None,load_verifier_message="arg#0 reference type('UNKNOWN ') size cannot be determined: -22",load_verifier_class='btf_prototype',load_verifier_instruction=2)
   got=triage.record(row,0,triage.ROOT/'results/fixture')
