@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+7944,bpf_copy_from_user_str_dynptr,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+7945,bpf_copy_from_user_task_dynptr,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+7946,bpf_copy_from_user_task_str_dynptr,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+7947,bpf_probe_read_kernel_dynptr,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+7948,bpf_probe_read_kernel_str_dynptr,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+7949,bpf_probe_read_user_dynptr,0,not_compiled,,native-boundary,,V
+7950,bpf_probe_read_user_str_dynptr,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+7951,bpf_send_signal_task,0,not_compiled,,native-boundary,,V
+7952,bpf_session_cookie,1,admitted,0,,,
+7953,bpf_session_is_return,1,admitted,0,,,
+7954,bpf_send_signal_common,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,105,U
+7955,trace_event_raw_event_bpf_trace_printk,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+7956,perf_trace_bpf_trace_printk,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+7957,trace_raw_output_bpf_trace_printk,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+7958,__traceiter_bpf_trace_printk,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,V
+7959,__probestub_bpf_trace_printk,1,admitted,0,,,
+7960,__bpf_trace_bpf_trace_printk,1,admitted,0,,,
+7961,bpf_trace_run1,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',26,V
+7962,bpf_trace_run9,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',100,V
+7963,bpf_trace_run8,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',91,V
+7964,bpf_trace_run7,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',80,V
+7965,bpf_trace_run6,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',70,V
+7966,bpf_trace_run5,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',60,V
+7967,bpf_trace_run4,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',38,V
+7968,bpf_trace_run3,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',34,V
+7969,bpf_trace_run2,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',30,V
+7970,bpf_trace_run12,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',131,V
+7971,bpf_trace_run11,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',121,V
+7972,bpf_trace_run10,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',111,V
+7973,__initstub__kmod_bpf_trace__845_3404_bpf_trace_kfuncs_init7,0,not_compiled,,native-boundary,,V
+7974,bpf_trace_kfuncs_init,0,not_compiled,,native-boundary,,V
+7975,bpf_session_filter,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+7976,__initstub__kmod_bpf_trace__839_2230_send_signal_irq_work_init4,0,not_compiled,,native-boundary,,V
+7977,send_signal_irq_work_init,0,not_compiled,,"native-boundary: native inline variable__ffs in send_signal_irq_work_init: refused frame: non-scalar, compu",,V
+7978,do_bpf_send_signal,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+7979,trace_call_bpf,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+7980,bpf_probe_read_user,0,not_compiled,,native-boundary,,V
+7981,bpf_probe_read_user_str,1,rejected,-13,other: # type=scalar expected=fp,72,V
+7982,bpf_probe_read_kernel,1,rejected,-13,"offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",70,V
+7983,bpf_probe_read_kernel_str,1,rejected,-13,other: # type=scalar expected=fp,72,V
+7984,bpf_probe_read_compat,0,not_compiled,,"native-boundary: native inline get_current in bpf_probe_read_compat: refused frame: non-scalar, computation",,V
+7985,bpf_probe_read_compat_str,1,rejected,-13,other: # type=scalar expected=fp,111,V
+7986,bpf_probe_write_user,0,not_compiled,,"native-boundary: native inline get_current in bpf_probe_write_user: refused frame: non-scalar, computationa",,V
+7987,bpf_trace_printk,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+7988,__do_trace_bpf_trace_printk,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+7989,bpf_get_trace_printk_proto,1,rejected,-22,ownership: # must be referenced or trusted,10,U
+7990,__set_printk_clr_event,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+7991,bpf_trace_vprintk,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+7992,bpf_get_trace_vprintk_proto,1,rejected,-22,ownership: # must be referenced or trusted,10,U
+7993,bpf_seq_printf,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+7994,bpf_seq_write,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',74,V
+7995,bpf_seq_printf_btf,0,not_compiled,,native-boundary,,V
+7996,bpf_btf_printf_prepare,0,not_compiled,,native-boundary,,V
+7997,bpf_perf_event_read,0,not_compiled,,native-boundary,,V
+7998,bpf_perf_event_read_value,0,not_compiled,,native-boundary,,V
+7999,bpf_get_perf_event_read_value_proto,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),4,V
+8000,bpf_perf_event_output,0,not_compiled,,"native-boundary: native inline __preempt_count_add in bpf_perf_event_output: refused frame: non-scalar, com",,V
+8001,bpf_event_output,0,not_compiled,,"native-boundary: native inline __preempt_count_add in bpf_event_output: refused frame: non-scalar, computat",,V
+8002,bpf_get_current_task,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),18,V
+8003,bpf_get_current_task_btf,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),18,V
+8004,bpf_task_pt_regs,1,admitted,0,,,
+8005,bpf_send_signal,0,not_compiled,,native-boundary,,V
+8006,bpf_send_signal_thread,0,not_compiled,,native-boundary,,V
+8007,bpf_d_path,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,V
