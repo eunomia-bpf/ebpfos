@@ -330,7 +330,14 @@ the executable-only archive; see the existing
 
 `entry_abi.cpp LIBRARY.bc IMAGE_BTF MEMBERS REPORT.json` audits logical and
 physical register contracts without changing IR. Unsupported packets, layouts
-and excess used formals remain explicit refusals (exit 6). `entry_points.cpp
+and excess used formals remain explicit refusals (exit 6). An unused address
+already erased to a 64-bit word may retain an incomplete C record declaration:
+the audit checks its nominal name/kind, pointer width and qualifiers without
+requiring object offsets that the function never uses. Any executable use,
+physical pointer formal, sized forward declaration or complete record keeps
+the ordinary incoming-object layout check. `test_entry_unused_opaque.py` checks
+these refusal boundaries against an actual retained source unit.
+`entry_points.cpp
 VMLINUX ABI_REPORT.json [COMPILED_ELF]` discovers existing mcount sites in live core text;
 initialization text and absent sites refuse. Pure scalar-check metadata comes
 from LLVM effects and the native prototype, not per-function configuration.

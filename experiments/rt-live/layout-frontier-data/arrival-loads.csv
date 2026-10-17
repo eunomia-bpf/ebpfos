@@ -1,0 +1,13 @@
+arm,function,copy,processed,instruction_limit,load_rc,linked,config_noop
+compiled,unregister_rt_sched_group,first,6,1000000,0,True,True
+compiled,unregister_rt_sched_group,second,6,1000000,0,True,True
+compiled,alloc_rt_sched_group,first,9,1000000,0,True,True
+compiled,alloc_rt_sched_group,second,9,1000000,0,True,True
+compiled,free_rt_sched_group,first,6,1000000,0,True,True
+compiled,free_rt_sched_group,second,6,1000000,0,True,True
+failure,unregister_rt_sched_group,first,6,1000000,0,True,True
+failure,unregister_rt_sched_group,second,6,1000000,0,True,True
+failure,alloc_rt_sched_group,first,9,1000000,0,True,True
+failure,alloc_rt_sched_group,second,9,1000000,0,True,True
+failure,free_rt_sched_group,first,6,1000000,0,True,True
+failure,free_rt_sched_group,second,6,1000000,0,True,True

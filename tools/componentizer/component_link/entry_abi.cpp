@@ -16,6 +16,32 @@ bool unused(const Argument &argument) {
  for (const User *user:argument.users()) if (!isa<DbgInfoIntrinsic>(user)) return false;
  return true;
 }
+bool unusedOpaqueAddress(ebpfos::ImageTypes &types,unsigned id,DIType *source,
+                         const Argument &argument) {
+ // An unused address was already erased to a machine word. Its original C
+ // forward declaration has no object layout to compare and supplies no memory
+ // capability. Keep nominal identity and qualifiers; any executable use still
+ // requires the ordinary complete incoming-object check.
+ if (!argument.getType()->isIntegerTy(64) || !unused(argument)) return false;
+ auto strip = [](DIType *type) {
+  std::set<DIType *> seen;
+  while (auto *alias=dyn_cast_or_null<DIDerivedType>(type)) {
+   auto tag=alias->getTag();
+   if (tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+       tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type) break;
+   if (!seen.insert(type).second) return static_cast<DIType *>(nullptr);
+   type=alias->getBaseType();
+  }
+  return type;
+ };
+ auto *pointer=dyn_cast_or_null<DIDerivedType>(strip(source));
+ if (!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+     pointer->getDWARFAddressSpace() || !pointer->getAnnotations().empty()) return false;
+ auto *record=dyn_cast_or_null<DICompositeType>(strip(pointer->getBaseType()));
+ return record && record->isForwardDecl() && !record->getName().empty() &&
+     !record->getSizeInBits() && record->getElements().empty() &&
+     ebpfos::objectParameterLayout(types,id,source,true);
+}
 struct Plan {Function *before;unsigned native=0;};
 }
 int main(int argc,char **argv) {
@@ -63,13 +89,19 @@ int main(int argc,char **argv) {
        !physicalResult->isIntegerTy() || (physicalResult->getIntegerBitWidth()!=nativeResult->size*8 &&
        !(btf_is_int(nativeResult) && (btf_int_encoding(nativeResult)&BTF_INT_BOOL) && physicalResult->isIntegerTy(1))))
      reason="physical_result_register";
-    unsigned changed=0,dropped=0;
+    unsigned changed=0,dropped=0,opaque=0;
     for(Argument &argument:source.args()) {
      unsigned index=argument.getArgNo();
      if(index>=count){if(!unused(argument))reason="native_omits_used_formal";else ++dropped;continue;}
      auto nativeId=btf_params(prototype)[index].type;
      auto *native=types.image.type(types.image.strip(nativeId));auto *original=dyn_cast_or_null<DIType>(descriptions[index+1]);
-     if(!native || !ebpfos::objectParameterLayout(types,nativeId,original)){reason="logical_argument_layout";break;}
+     if(!native){reason="logical_argument_layout";break;}
+     if(!ebpfos::objectParameterLayout(types,nativeId,original)){
+      if(!btf_is_ptr(native) || !unusedOpaqueAddress(types,nativeId,original,argument)){
+       reason="logical_argument_layout";break;
+      }
+      ++opaque;
+     }
      Type *physical=argument.getType();
      if(btf_is_ptr(native)) {
       // Preserve the checked physical formal and all original debug contracts.
@@ -83,6 +115,7 @@ int main(int argc,char **argv) {
      if(argument.hasByValAttr()||argument.hasStructRetAttr()||argument.hasInAllocaAttr()||argument.hasPreallocatedAttr())reason="aggregate_argument";
     }
     row["erased_address_formals"]=int(changed);row["erased_trailing_formals"]=int(dropped);
+    row["opaque_unused_address_formals"]=int(opaque);
    }
   }
   if(!reason.empty()){row["status"]=reason;refused=true;}else plans.push_back(std::move(plan));

@@ -1,0 +1,10 @@
+root,function,form,symbol_present,instructions,bytes
+alloc_rt_sched_group,alloc_rt_sched_group,jit,True,9,27
+alloc_rt_sched_group,alloc_rt_sched_group,native,True,4,15
+alloc_rt_sched_group,alloc_rt_sched_group,execution-native,True,4,15
+free_rt_sched_group,free_rt_sched_group,jit,True,8,22
+free_rt_sched_group,free_rt_sched_group,native,True,3,10
+free_rt_sched_group,free_rt_sched_group,execution-native,True,3,10
+unregister_rt_sched_group,unregister_rt_sched_group,jit,True,8,22
+unregister_rt_sched_group,unregister_rt_sched_group,native,True,3,10
+unregister_rt_sched_group,unregister_rt_sched_group,execution-native,True,3,10

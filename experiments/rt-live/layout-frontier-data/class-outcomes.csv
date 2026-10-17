@@ -1,0 +1,5 @@
+function,before,after,reason,diagnostic,new_own_admission_credit,new_link_credit
+cpu_idle_poll,native,native,emit: 1,"{""source"":""closure-selection"",""refused"":[{""function"":""cpu_idle_poll"",""status"":""native_entry_dependency"",""dependencies"":[{""function"":""cpu_idle_poll"",""callee"":"""",""reason"":""native_entry_abi"",""status"":""physical_result_register""}]}]}",0,0
+alloc_rt_sched_group,native,emitted,,{},0,1
+free_rt_sched_group,native,emitted,,{},0,1
+unregister_rt_sched_group,native,emitted,,{},0,1

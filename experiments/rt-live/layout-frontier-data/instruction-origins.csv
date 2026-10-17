@@ -1,0 +1,36 @@
+root,function,form,offset,bytes,instruction,target,origin
+alloc_rt_sched_group,alloc_rt_sched_group,jit,0,f30f1efa,endbr64,,landing/padding
+alloc_rt_sched_group,alloc_rt_sched_group,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,landing/padding
+alloc_rt_sched_group,alloc_rt_sched_group,jit,9,0f1f00,nopl   (%rax),,landing/padding
+alloc_rt_sched_group,alloc_rt_sched_group,jit,12,55,push   %rbp,,frame/save
+alloc_rt_sched_group,alloc_rt_sched_group,jit,13,4889e5,"mov    %rsp,%rbp",,frame/save
+alloc_rt_sched_group,alloc_rt_sched_group,jit,16,f30f1efa,endbr64,,landing/padding
+alloc_rt_sched_group,alloc_rt_sched_group,jit,20,b801000000,"mov    $0x1,%eax",,constant result
+alloc_rt_sched_group,alloc_rt_sched_group,jit,25,c9,leave,,frame/save
+alloc_rt_sched_group,alloc_rt_sched_group,jit,26,c3,ret,,return
+alloc_rt_sched_group,alloc_rt_sched_group,native,0,f30f1efa,endbr64,,landing/padding
+alloc_rt_sched_group,alloc_rt_sched_group,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,landing/padding
+alloc_rt_sched_group,alloc_rt_sched_group,native,9,b801000000,"mov    $0x1,%eax",,constant result
+alloc_rt_sched_group,alloc_rt_sched_group,native,14,c3,ret,,return
+free_rt_sched_group,free_rt_sched_group,jit,0,f30f1efa,endbr64,,landing/padding
+free_rt_sched_group,free_rt_sched_group,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,landing/padding
+free_rt_sched_group,free_rt_sched_group,jit,9,0f1f00,nopl   (%rax),,landing/padding
+free_rt_sched_group,free_rt_sched_group,jit,12,55,push   %rbp,,frame/save
+free_rt_sched_group,free_rt_sched_group,jit,13,4889e5,"mov    %rsp,%rbp",,frame/save
+free_rt_sched_group,free_rt_sched_group,jit,16,f30f1efa,endbr64,,landing/padding
+free_rt_sched_group,free_rt_sched_group,jit,20,c9,leave,,frame/save
+free_rt_sched_group,free_rt_sched_group,jit,21,c3,ret,,return
+free_rt_sched_group,free_rt_sched_group,native,0,f30f1efa,endbr64,,landing/padding
+free_rt_sched_group,free_rt_sched_group,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,landing/padding
+free_rt_sched_group,free_rt_sched_group,native,9,c3,ret,,return
+unregister_rt_sched_group,unregister_rt_sched_group,jit,0,f30f1efa,endbr64,,landing/padding
+unregister_rt_sched_group,unregister_rt_sched_group,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,landing/padding
+unregister_rt_sched_group,unregister_rt_sched_group,jit,9,0f1f00,nopl   (%rax),,landing/padding
+unregister_rt_sched_group,unregister_rt_sched_group,jit,12,55,push   %rbp,,frame/save
+unregister_rt_sched_group,unregister_rt_sched_group,jit,13,4889e5,"mov    %rsp,%rbp",,frame/save
+unregister_rt_sched_group,unregister_rt_sched_group,jit,16,f30f1efa,endbr64,,landing/padding
+unregister_rt_sched_group,unregister_rt_sched_group,jit,20,c9,leave,,frame/save
+unregister_rt_sched_group,unregister_rt_sched_group,jit,21,c3,ret,,return
+unregister_rt_sched_group,unregister_rt_sched_group,native,0,f30f1efa,endbr64,,landing/padding
+unregister_rt_sched_group,unregister_rt_sched_group,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,landing/padding
+unregister_rt_sched_group,unregister_rt_sched_group,native,9,c3,ret,,return

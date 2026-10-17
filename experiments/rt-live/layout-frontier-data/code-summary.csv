@@ -1,0 +1,4 @@
+function,jit_instructions,jit_bytes,native_instructions,native_bytes,hot_instructions_removed,per_call_median_ns,per_call_tail_ns,observed_hit
+alloc_rt_sched_group,9,27,4,15,0,,,not measured
+free_rt_sched_group,8,22,3,10,0,,,not measured
+unregister_rt_sched_group,8,22,3,10,0,,,not measured

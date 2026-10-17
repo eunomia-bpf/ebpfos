@@ -1,0 +1,13 @@
+function,bpf_register,x86_register,raw_mentions,ordinary_instruction_mentions,descriptor_mentions,JIT_register_mentions,JIT_save_restore_only,descriptor_only_save
+alloc_rt_sched_group,6,rbx,0,0,0,0,False,False
+alloc_rt_sched_group,7,r13,0,0,0,0,False,False
+alloc_rt_sched_group,8,r14,0,0,0,0,False,False
+alloc_rt_sched_group,9,r15,0,0,0,0,False,False
+free_rt_sched_group,6,rbx,0,0,0,0,False,False
+free_rt_sched_group,7,r13,0,0,0,0,False,False
+free_rt_sched_group,8,r14,0,0,0,0,False,False
+free_rt_sched_group,9,r15,0,0,0,0,False,False
+unregister_rt_sched_group,6,rbx,0,0,0,0,False,False
+unregister_rt_sched_group,7,r13,0,0,0,0,False,False
+unregister_rt_sched_group,8,r14,0,0,0,0,False,False
+unregister_rt_sched_group,9,r15,0,0,0,0,False,False

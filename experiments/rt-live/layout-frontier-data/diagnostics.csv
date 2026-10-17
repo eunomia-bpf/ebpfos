@@ -1,0 +1,2 @@
+stage,cause,correction,guest_or_verdict_changed
+first paired-control launch,copied baseline checker lacked execute bit,retain host PermissionError; mark owned checker executable and run all13 controls against same-header baseline,False
