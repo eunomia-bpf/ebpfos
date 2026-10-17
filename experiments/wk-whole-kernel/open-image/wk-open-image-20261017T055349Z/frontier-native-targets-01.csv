@@ -268,6 +268,7 @@ perf_output_wakeup,4,P
 perf_swevent_cancel_hrtimer,4,P
 perf_swevent_start_hrtimer,4,P
 pgdat_balanced,4,P
+ramfs_get_inode,4,P
 range_tree_clear,4,P
 range_tree_set,4,P
 rcu_segcblist_accelerate,4,P
@@ -494,6 +495,7 @@ sysfs_add_file_to_group,3,P
 sysfs_emit_at,3,P
 task_clock_event_update,3,P
 task_storage_lookup,3,P
+test_single_super,3,P
 thaw_super_locked,3,P
 tick_handle_periodic,3,P
 timerqueue_del,3,P
@@ -758,6 +760,7 @@ dev_set_name,2,P
 devm_memremap_release,2,P
 devm_region_release,2,P
 devm_register_sys_off_handler,2,P
+devpts_ptmx_path,2,P
 disasm_kfunc_name,2,P
 dma_alloc_attrs,2,P
 dma_direct_get_required_mask,2,P
@@ -1062,6 +1065,7 @@ ptrace_fill_bp_fields,2,P
 push_dl_tasks,2,P
 push_rt_tasks,2,P
 put_pi_state,2,P
+ramfs_mknod,2,P
 range_tree_destroy,2,P
 rcu_is_cpu_rrupt_from_idle,2,P
 rcu_spawn_tasks_kthread_generic,2,P
@@ -1099,6 +1103,7 @@ select_collect,2,P
 select_fallback_rq,2,P
 seq_put_hex_ll,2,P
 set_cpus_allowed_common,2,P
+set_tracefs_inode_owner,2,P
 set_tracer_flag,2,P
 sg_alloc_table,2,P
 sg_free_table,2,P
@@ -1129,7 +1134,6 @@ task_set_jobctl_pending,2,P
 task_storage_delete,2,P
 task_vma_seq_get_next,2,P
 tasklet_action_common,2,P
-test_single_super,2,P
 tick_handle_periodic_broadcast,2,P
 tick_nohz_user_enter_prepare.841,2,P
 topology_register_apic,2,P
@@ -1989,6 +1993,10 @@ event_trace_enable_again,1,P
 event_trace_init,1,P
 event_trace_init_fields,1,P
 event_trace_memsetup,1,P
+eventfs_d_release,1,P
+eventfs_remount,1,P
+eventfs_remount_lock,1,P
+eventfs_remount_unlock,1,P
 exclusive_event_init,1,P
 execdomains_proc_show,1,P
 existing_page_cb,1,P
@@ -2060,6 +2068,7 @@ folio_unmap_invalidate,1,P
 follow_pfn_pte,1,P
 follow_pfnmap_end,1,P
 follow_pfnmap_start,1,P
+follow_up,1,P
 force_exit_sig,1,P
 fprop_new_period,1,P
 fpu__exception_code,1,P
@@ -2206,6 +2215,7 @@ init_ia32_feat_ctl,1,P
 init_idle,1,P
 init_intel_cacheinfo,1,P
 init_once.15498,1,P
+init_once.16116,1,P
 init_per_zone_wmark_min,1,P
 init_pipe_fs,1,P
 init_pod_type,1,P
@@ -2373,6 +2383,7 @@ llist_add,1,P
 llist_add.15339,1,P
 lnl_latency_data,1,P
 load_builtin_intel_microcode,1,P
+load_nls,1,P
 load_ucode_amd_bsp,1,P
 load_ucode_intel_bsp,1,P
 loadavg_proc_show,1,P
@@ -2483,6 +2494,7 @@ page_cache_prev_miss,1,P
 page_cache_ra_unbounded,1,P
 page_mkclean_one,1,P
 page_put_link,1,P
+page_symlink,1,P
 page_writeback_cpu_online,1,P
 page_writeback_init,1,P
 pagefault_out_of_memory,1,P
@@ -2497,6 +2509,7 @@ parse_legacy,1,P
 parse_memmap_one,1,P
 pat_bp_init,1,P
 path_check_mount,1,P
+path_pts,1,P
 pci_iommu_alloc,1,P
 pci_iommu_init,1,P
 pci_serr_error,1,P
@@ -2636,6 +2649,7 @@ purge_vmap_node,1,P
 push_insn,1,P
 pwq_release_workfn,1,P
 pwq_tryinc_nr_active,1,P
+ramfs_fill_super,1,P
 range_it_insert,1,P
 range_within,1,P
 raw_irqentry_exit_cond_resched,1,P
@@ -2960,6 +2974,11 @@ trace_set_options,1,P
 trace_syscall_enter,1,P
 trace_syscall_exit,1,P
 trace_user_fault_read,1,P
+tracefs_fill_super,1,P
+tracefs_get_inode,1,P
+tracefs_init,1,P
+tracefs_reconfigure,1,P
+tracefs_start_creating,1,P
 tracepoint_probe_register_prio_may_exist,1,P
 traceprobe_split_symbol_offset,1,P
 tracer_init_tracefs,1,P
@@ -3011,6 +3030,8 @@ uretprobe_dispatcher,1,P
 user_namespace_sysctl_init,1,P
 user_shm_lock,1,P
 user_shm_unlock,1,P
+utf32_to_utf8,1,P
+utf8_to_utf32,1,P
 vbin_printf,1,P
 verbose_arg_track,1,P
 verify_equivalence_table,1,P

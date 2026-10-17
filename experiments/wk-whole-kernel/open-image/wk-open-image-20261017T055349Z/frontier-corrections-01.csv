@@ -3695,3 +3695,26 @@ compat_only_sysfs_link_entry_to_kobj,14976,native-boundary: native inline arch_a
 __initstub__kmod_devpts__419_572_init_devpts_fs6,14977,native-boundary,native-boundary: outside original function lacks a checked native binding,init_devpts_fs
 devpts_parse_param,14982,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,logfc
 devpts_get_tree,14983,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,devpts_fill_super
+devpts_mntget,14987,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,devpts_ptmx_path;follow_up
+devpts_ptmx_path,14988,native-boundary,native-boundary: outside original function lacks a checked native binding,path_pts
+devpts_acquire,14989,"native-boundary: native inline arch_atomic_inc in devpts_acquire: refused frame: non-scalar, computational ",native-boundary: outside original function lacks a checked native binding,devpts_ptmx_path
+ramfs_get_tree,15001,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ramfs_fill_super
+ramfs_fill_super,15002,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ramfs_get_inode
+ramfs_create,15004,native-boundary,native-boundary: outside original function lacks a checked native binding,ramfs_mknod
+ramfs_symlink,15005,"native-boundary: {""native_scalar_results"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,page_symlink;ramfs_get_inode
+ramfs_mkdir,15006,native-boundary,native-boundary: outside original function lacks a checked native binding,ramfs_mknod
+ramfs_mknod,15007,"native-boundary: {""native_scalar_results"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,ramfs_get_inode
+ramfs_tmpfile,15008,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ramfs_get_inode
+utf8s_to_utf16s,15011,native-boundary,native-boundary: outside original function lacks a checked native binding,utf8_to_utf32
+utf16s_to_utf8s,15014,native-boundary,native-boundary: outside original function lacks a checked native binding,utf32_to_utf8
+load_nls_default,15019,native-boundary,native-boundary: outside original function lacks a checked native binding,load_nls
+tracefs_create_file,15022,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,tracefs_get_inode;tracefs_start_creating
+tracefs_permission,15027,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,set_tracefs_inode_owner
+tracefs_getattr,15029,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,set_tracefs_inode_owner
+tracefs_get_tree,15034,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,test_single_super;tracefs_fill_super;tracefs_reconfigure
+tracefs_reconfigure,15035,"native-boundary: native inline __preempt_count_add in tracefs_reconfigure: refused frame: non-scalar, compu",native-boundary: outside original function lacks a checked native binding,eventfs_remount;eventfs_remount_lock;eventfs_remount_unlock
+tracefs_d_release,15039,native-boundary,native-boundary: outside original function lacks a checked native binding,eventfs_d_release
+__initstub__kmod_tracefs__425_809_tracefs_init1,15045,native-boundary,native-boundary: outside original function lacks a checked native binding,tracefs_init
+tracefs_init,15046,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,init_once.16116

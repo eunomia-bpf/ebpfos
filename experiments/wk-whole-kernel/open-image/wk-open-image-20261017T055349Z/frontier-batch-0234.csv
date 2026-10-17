@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+14985,devpts_fill_super,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+14986,devpts_show_options,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+14987,devpts_mntget,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14988,devpts_ptmx_path,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14989,devpts_acquire,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14990,devpts_release,1,rejected,-22,ownership: # must be referenced or trusted,10,10,U
+14991,devpts_new_index,1,admitted,0,,,,
+14992,devpts_kill_index,1,admitted,0,,,,
+14993,devpts_pty_new,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+14994,devpts_get_priv,1,admitted,0,,,,
+14995,devpts_pty_kill,1,rejected,-13,other: pointer store: destination is not writable,22,22,V
+14996,__initstub__kmod_ramfs__434_329_init_ramfs_fs5,1,admitted,0,,,,
+14997,ramfs_init_fs_context,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+14998,ramfs_kill_sb,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,10,V
+14999,ramfs_free_fc,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,10,V
+15000,ramfs_parse_param,1,rejected,-22,ownership: # must be referenced or trusted,20,20,U
+15001,ramfs_get_tree,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15002,ramfs_fill_super,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15003,ramfs_get_inode,1,rejected,-22,ownership: # must be referenced or trusted,51,51,U
+15004,ramfs_create,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15005,ramfs_symlink,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15006,ramfs_mkdir,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15007,ramfs_mknod,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15008,ramfs_tmpfile,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15009,ramfs_show_options,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+15010,ramfs_mmu_get_unmapped_area,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,21,21,V
+15011,utf8s_to_utf16s,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15012,utf8_to_utf32,1,admitted,0,,,,
+15013,utf32_to_utf8,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",86,86,V
+15014,utf16s_to_utf8s,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15015,unregister_nls,1,rejected,-22,ownership: # must be referenced or trusted,7,7,U
+15016,uni2char,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+15017,char2uni,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",22,22,V
+15018,unload_nls,1,admitted,0,,,,
+15019,load_nls_default,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15020,load_nls,1,rejected,-22,ownership: # must be referenced or trusted,7,7,U
+15021,__register_nls,1,rejected,-22,ownership: # must be referenced or trusted,14,14,U
+15022,tracefs_create_file,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15023,tracefs_start_creating,1,rejected,-22,ownership: # must be referenced or trusted,14,14,U
+15024,tracefs_get_inode,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),24,24,V
+15025,default_read_file,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,11,V
+15026,default_write_file,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,11,V
+15027,tracefs_permission,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15028,tracefs_setattr,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,28,28,U
+15029,tracefs_getattr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15030,set_tracefs_inode_owner,1,admitted,0,,,,
+15031,tracefs_init_fs_context,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+15032,tracefs_free_fc,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,10,V
+15033,tracefs_parse_param,1,rejected,-22,ownership: # must be referenced or trusted,17,17,U
+15034,tracefs_get_tree,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15035,tracefs_reconfigure,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15036,tracefs_fill_super,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U
+15037,tracefs_d_revalidate,1,admitted,0,,,,
+15038,tracefs_d_delete,1,admitted,0,,,,
+15039,tracefs_d_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15040,tracefs_alloc_inode,1,admitted,0,,,,
+15041,tracefs_destroy_inode,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+15042,tracefs_free_inode,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+15043,tracefs_drop_inode,1,admitted,0,,,,
+15044,tracefs_show_options,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+15045,__initstub__kmod_tracefs__425_809_tracefs_init1,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15046,tracefs_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15047,init_once.16116,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+15048,tracefs_failed_creating,1,rejected,-22,other: kernel function simple_release_fs args## pointer type PTR  is not supported,10,10,V
