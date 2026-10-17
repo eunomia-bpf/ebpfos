@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+16144,acpi_initialize_hp_context,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,31,31,V
+16145,acpi_get_acpi_dev,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16146,get_acpi_device,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+16147,acpi_scan_drop_device,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+16148,acpi_device_del_work_fn,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+16149,acpi_fetch_acpi_dev,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+16150,acpi_dma_configure_id,1,admitted,0,,,,
+16151,acpi_device_hid,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (map_value),35,35,V
+16152,acpi_dev_ready_for_enumeration,1,admitted,0,,,,
+16153,acpi_dev_get_next_consumer_dev,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16154,acpi_dev_get_next_consumer_dev_cb,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16155,acpi_walk_dep_device_list,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+16156,acpi_scan_clear_dep,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16157,acpi_scan_clear_dep_fn,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16158,acpi_bus_attach,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16159,acpi_bus_get_ejd,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+16160,acpi_scan_match_handler,1,rejected,-13,memory_bounds: access beyond BTF type bounds,15,15,V
+16161,acpi_default_enumeration,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16162,acpi_video_bus_device_release,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+16163,acpi_dev_clear_dependencies,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16164,acpi_bus_trim,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16165,acpi_scan_check_and_detach,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16166,acpi_bus_scan,0,not_compiled,,codegen: unsupported argument ABI,,,V
+16167,acpi_bus_check_add,0,not_compiled,,codegen: unsupported argument ABI,,,V
+16168,acpi_bus_check_add_1,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16169,acpi_bus_check_add_2,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16170,acpi_get_resource_memory,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16171,acpi_scan_check_dep,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16172,acpi_scan_check_crs_csi2_cb,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16173,acpi_add_single_object,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16174,acpi_bay_match,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16175,acpi_ata_match,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+16176,acpi_device_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16177,acpi_init_device_object,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16178,acpi_tie_acpi_dev,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16179,acpi_device_add,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16180,acpi_device_set_name,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16181,acpi_add_id,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+16182,acpi_object_is_system_bus,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,19,19,V
+16183,acpi_check_serial_bus_slave,1,admitted,0,,,,
+16184,acpi_free_pnp_ids,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+16185,arch_acpi_add_auto_dep,1,admitted,0,,,,
+16186,acpi_scan_add_dep,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16187,acpi_info_matches_ids,1,rejected,-13,other: # type=scalar expected=fp,128,128,V
+16188,acpi_bus_register_early_device,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16189,__initstub__kmod_acpi__363_2705_acpi_reserve_motherboard_resources5,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16190,acpi_reserve_motherboard_resources,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16191,acpi_lock_hp_context,1,admitted,0,,,,
+16192,acpi_unlock_hp_context,1,admitted,0,,,,
+16193,acpi_scan_add_handler,1,admitted,0,,,,
+16194,acpi_scan_add_handler_with_hotplug,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16195,acpi_scan_is_offline,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+16196,acpi_device_hotplug,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16197,acpi_scan_rescan_bus,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16198,acpi_bus_offline,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,9,V
+16199,acpi_bus_online,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+16200,acpi_bus_post_eject,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16201,acpi_device_is_battery,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",39,39,V
+16202,acpi_dock_match,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+16203,acpi_dma_supported,1,admitted,0,,,,
+16204,acpi_get_dma_attr,1,admitted,0,,,,
+16205,acpi_dma_get_range,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16206,acpi_iommu_fwspec_init,1,admitted,0,,,,
+16207,acpi_device_add_finalize,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,12,12,V
