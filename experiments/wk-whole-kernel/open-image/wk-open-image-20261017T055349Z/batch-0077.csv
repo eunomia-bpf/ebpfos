@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+4107,copy_regset_to_user,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+4108,kallsyms_show_value,1,rejected,-22,ownership: # must be referenced or trusted,20,U
+4109,set_groups,1,rejected,-13,other: pointer store: destination is not writable,19,V
+4110,set_current_groups,0,not_compiled,,"native-boundary: native inline get_current in set_current_groups: refused frame: non-scalar, computational ",,V
+4111,in_group_p,1,admitted,0,,,
+4112,in_egroup_p,1,admitted,0,,,
+4113,groups_sort,0,not_compiled,,codegen: unsupported argument ABI,,V
+4114,gid_cmp,1,admitted,0,,,
+4115,groups_free,1,rejected,-22,other: kernel function kvfree args## pointer type UNKNOWN  is not supported,7,V
+4116,groups_alloc,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',25,V
+4117,groups_search,1,admitted,0,,,
+4118,__x64_sys_getgroups,1,admitted,0,,,
+4119,may_setgroups,1,rejected,-22,ownership: # must be referenced or trusted,13,U
+4120,__x64_sys_setgroups,0,not_compiled,,codegen: unsupported argument ABI,,V
+4948,trace_raw_output_contention_end,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+4949,trace_raw_output_contention_begin,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+4950,trace_event_raw_event_contention_end,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+4951,perf_trace_contention_end,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+4952,trace_event_raw_event_contention_begin,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+4953,perf_trace_contention_begin,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+4954,__traceiter_contention_end,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+4955,__probestub_contention_end,1,admitted,0,,,
+4956,__traceiter_contention_begin,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+4957,__probestub_contention_begin,1,admitted,0,,,
+4958,__bpf_trace_contention_end,1,admitted,0,,,
+4959,__bpf_trace_contention_begin,1,admitted,0,,,
+4960,ww_mutex_unlock,1,rejected,-13,other: pointer store: destination is not writable,12,V
+4961,mutex_unlock,1,admitted,0,,,
+4962,__mutex_unlock_slowpath,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+4963,ww_mutex_trylock,0,not_compiled,,"native-boundary: native inline get_current in ww_mutex_trylock: refused frame: non-scalar, computational or",,V
+4964,mutex_trylock,1,rejected,-13,pointer_provenance: # bitwise operator |= on pointer prohibited,21,V
+4965,__ww_mutex_check_waiters,0,not_compiled,,native-boundary,,V
+4966,__ww_mutex_die,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+4967,__ww_mutex_wound,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+4968,ww_mutex_lock_interruptible,0,not_compiled,,"native-boundary: native inline get_current in ww_mutex_lock_interruptible: refused frame: non-scalar, compu",,V
+4969,__ww_mutex_lock_interruptible_slowpath,0,not_compiled,,native-boundary,,V
+4970,__ww_mutex_lock,0,not_compiled,,"native-boundary: native inline __preempt_count_add in __ww_mutex_lock: refused frame: non-scalar, computati",,V
+4971,__do_trace_contention_begin,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+4972,mutex_spin_on_owner,1,admitted,0,,,
+4973,__do_trace_contention_end,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+4974,__mutex_remove_waiter,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+4975,ww_mutex_lock,0,not_compiled,,"native-boundary: native inline get_current in ww_mutex_lock: refused frame: non-scalar, computational or mu",,V
+4976,__ww_mutex_lock_slowpath,0,not_compiled,,native-boundary,,V
+4977,mutex_lock_killable,1,admitted,0,,,
+4978,__mutex_lock_killable_slowpath,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+4979,__mutex_lock,0,not_compiled,,"native-boundary: native inline __preempt_count_add in __mutex_lock: refused frame: non-scalar, computationa",,V
+4980,mutex_lock_io,1,admitted,0,,,
+4981,__mutex_lock_slowpath,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+4982,mutex_lock_interruptible,1,admitted,0,,,
+4983,__mutex_lock_interruptible_slowpath,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+4984,mutex_lock,1,admitted,0,,,
+4985,mutex_is_locked,1,admitted,0,,,
+4986,mutex_init_generic,1,admitted,0,,,
+4987,atomic_dec_and_mutex_lock,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+4988,mutex_get_owner,1,admitted,0,,,
+4989,up,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+4990,__up,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+4991,down_trylock,1,admitted,0,,,
+4992,down_timeout,1,admitted,0,,,
+4993,__down_timeout,1,admitted,0,,,
+4994,__down_common,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,19,V
+4995,__do_trace_contention_begin.5427,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+4996,__do_trace_contention_end.5428,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+4997,down_killable,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
