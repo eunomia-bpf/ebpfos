@@ -38,8 +38,8 @@ def report(root,out):
  native=sorted(functional(r)for r in checks if r['arm']=='native-cost'and r['case']!='retained')
  for label in ['compiled-cost','compiled-observed']:
   assert sorted(functional(r)for r in checks if r['arm']==label and r['case']!='retained')==native,label
- # Demonstrate different behavior at the same inputs, rather than relying on
- # distinct hashes or compiler optimization levels.
+ # Compare placement offsets at matching hint offsets and lengths. Distinct
+ # group/phase high bits keep ranges separate; all alignments divide 4 MiB.
  behavior={}
  for r in checks:
   if r['arm']=='compiled-observed'and r['case']=='placement':behavior.setdefault(int(r['version']),set()).add(int(r['result'])%0x400000)

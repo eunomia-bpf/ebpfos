@@ -1,0 +1,6 @@
+function,source,result
+plain,constant,accept
+variant,constant,refuse
+jump,constant,refuse
+static_call,constant,refuse
+variant,dynamic,accept

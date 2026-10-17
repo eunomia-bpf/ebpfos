@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Emit independent functions from retained WK verdicts; failures stay native."""
-import argparse,csv,gzip,hashlib,io,json,os,re,subprocess
+import argparse,csv,gzip,hashlib,io,json,os,re,shlex,subprocess
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor,as_completed
 
@@ -40,6 +40,16 @@ def main():
  p.add_argument('--body-only',action='store_true',help='emit compiled providers without claiming native-entry eligibility or verification')
  p.add_argument('--discard-intermediates',action='store_true',help='keep final object/authority/IR and entry diagnostics after each completed preparation')
  a=p.parse_args();w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
+ text_tool=a.tools/'constant-text-variants'
+ if not text_tool.is_file():
+  # Build the common source-completion check once; callers need no per-entry
+  # configuration. Do not silently skip it with an older retained tool kit.
+  text_tool=w/'constant-text-variants'
+  flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','object'],text=True))
+  command=['clang++-18','-O1',*flags,'-std=c++17',str(Path(__file__).resolve().parents[2]/'tools/componentizer/component_link/constant_text_variants.cpp'),'-o',str(text_tool)]
+  built=subprocess.run(command,capture_output=True)
+  (o/'native-text-tool.log.gz').write_bytes(gzip.compress(json.dumps(dict(argv=command,rc=built.returncode)).encode()+b'\n'+built.stdout+built.stderr))
+  if built.returncode:raise RuntimeError('native text-variant compiler build failed')
  providers=set()
  if a.provider_manifest:
   payload=a.provider_manifest.read_bytes()
@@ -75,6 +85,7 @@ def main():
     writer=csv.DictWriter(f,fieldnames=['function','btf_id','offset','size'],delimiter='\t',lineterminator='\n');writer.writeheader();writer.writerows(own_authority)
    run(d,stage,[a.tools/'field-relocate-allocated',source_btf,a.image,b/'original-fields.tsv',b/'source-fields.tsv',b/'source-types.csv','--percpu-symbols'])
    stage='image-link';run(d,stage,[a.tools/'image-link-allocated',source,source_btf,a.image,b/'image.bc'])
+   stage='native-text-variants';run(d,stage,[text_tool,b/'image.bc',a.image,name,d/'native-text-variants.json'])
    # Only this original is compiled in this unit. All other registered calls
    # use the normal checked native boundary, whose real entries can be linked
    # independently in a later wave. No function-specific adapters are made.
@@ -108,6 +119,8 @@ def main():
    return dict(function=name,module=row.get('module',a.module),status='emitted',object=str(b/'component/component.o'),fields=str(b/'component/fields.tsv'),site=site)
   except Exception as e:
    result=dict(function=name,module=row.get('module',a.module),status='native',stage=stage,reason=str(e))
+   if stage=='native-text-variants'and(d/'native-text-variants.json').is_file():
+    result['diagnostic']=json.loads((d/'native-text-variants.json').read_text())
    if stage=='emit':
     try:
      detail=refusal_details(d,name,b)
