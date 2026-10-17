@@ -132,3 +132,5 @@ supply the original object/checked-policy provenance and retained images/SDK
 remain dependencies. [Inputs](data/inputs.csv), [archives](data/archives.csv).
 Completed owned scratch and raw copies are eligible for removal only after
 this analysis and its small CSVs are pushed. Two RT build roots remain.
+
+After `2a951eb69` and these CSVs were pushed, RT retired 313 files /22536192 allocated bytes across four owned paths: the shared-mm build leaf and all nine raw guest export trees. Those raw citations are now historical. Compact exact input/controller replays, diagnostic sources, committed extracts, both images and the active bounded arrival run remain. No process referenced a retired path. Two reusable RT build roots remain. [Removal inventory](data/retirement.csv).
