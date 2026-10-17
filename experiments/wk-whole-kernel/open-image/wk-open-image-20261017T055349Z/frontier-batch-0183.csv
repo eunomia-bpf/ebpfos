@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+11721,pcpu_next_fit_region,1,admitted,0,,,,
+11722,free_percpu,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+11723,__do_trace_percpu_free_percpu,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+11724,__initstub__kmod_percpu__565_3388_percpu_enable_async4,1,admitted,0,,,,
+11725,__is_kernel_percpu_address,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+11726,is_kernel_percpu_address,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11727,per_cpu_ptr_to_phys,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+11728,pcpu_alloc_alloc_info,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11729,pcpu_free_alloc_info,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11730,pcpu_setup_first_chunk,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11731,pcpu_dump_alloc_info,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11732,pcpu_alloc_first_chunk,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11733,pcpu_embed_first_chunk,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11734,pcpu_build_alloc_info,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+11735,pcpu_page_first_chunk,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11736,pcpu_nr_pages,1,admitted,0,,,,
+11737,bpf_get_kmem_cache,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+11738,trace_raw_output_rss_stat,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11739,trace_raw_output_mm_setup_per_zone_wmarks,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11740,trace_raw_output_mm_setup_per_zone_lowmem_reserve,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11741,trace_raw_output_mm_page_pcpu_drain,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11742,trace_raw_output_mm_page_free_batched,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11743,trace_raw_output_mm_page_free,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11744,trace_raw_output_mm_page,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11745,trace_raw_output_mm_page_alloc_extfrag,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11746,trace_raw_output_mm_page_alloc,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11747,trace_raw_output_mm_calculate_totalreserve_pages,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11748,trace_raw_output_kmem_cache_free,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11749,trace_raw_output_kmem_cache_alloc,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11750,trace_raw_output_kmalloc,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11751,trace_raw_output_kfree,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11752,trace_event_raw_event_rss_stat,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11753,perf_trace_rss_stat,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11754,trace_event_raw_event_mm_setup_per_zone_wmarks,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+11755,perf_trace_mm_setup_per_zone_wmarks,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+11756,trace_event_raw_event_mm_setup_per_zone_lowmem_reserve,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+11757,perf_trace_mm_setup_per_zone_lowmem_reserve,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+11758,trace_event_raw_event_mm_page_pcpu_drain,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+11759,perf_trace_mm_page_pcpu_drain,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+11760,trace_event_raw_event_mm_page_free_batched,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+11761,perf_trace_mm_page_free_batched,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+11762,trace_event_raw_event_mm_page_free,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+11763,perf_trace_mm_page_free,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+11764,trace_event_raw_event_mm_page_alloc_extfrag,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11765,perf_trace_mm_page_alloc_extfrag,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11766,trace_event_raw_event_mm_page_alloc,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+11767,perf_trace_mm_page_alloc,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+11768,trace_event_raw_event_mm_page,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+11769,perf_trace_mm_page,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+11770,trace_event_raw_event_mm_calculate_totalreserve_pages,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+11771,perf_trace_mm_calculate_totalreserve_pages,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+11772,trace_event_raw_event_kmem_cache_free,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,9,V
+11773,perf_trace_kmem_cache_free,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,9,V
+11774,trace_event_raw_event_kmem_cache_alloc,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+11775,perf_trace_kmem_cache_alloc,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+11776,trace_event_raw_event_kmalloc,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+11777,perf_trace_kmalloc,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+11778,trace_event_raw_event_kfree,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+11779,perf_trace_kfree,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+11780,__traceiter_rss_stat,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,47,47,V
+11781,__probestub_rss_stat,1,admitted,0,,,,
+11782,__traceiter_mm_setup_per_zone_wmarks,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+11783,__probestub_mm_setup_per_zone_wmarks,1,admitted,0,,,,
+11784,__traceiter_mm_setup_per_zone_lowmem_reserve,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,37,37,V
