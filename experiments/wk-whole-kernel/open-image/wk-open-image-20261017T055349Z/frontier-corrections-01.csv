@@ -3092,3 +3092,24 @@ free_pcppages_bulk,12463,"native-boundary: {""native_scalar_packets"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,__get_pfnblock_flags_mask
 __free_frozen_pages,12481,"native-boundary: native inline __preempt_count_add in __free_frozen_pages: refused frame: non-scalar, compu",native-boundary: outside original function lacks a checked native binding,__get_pfnblock_flags_mask
 free_one_page,12487,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,add_page_to_zone_llist;split_large_buddy
+split_large_buddy,12489,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,__get_pfnblock_flags_mask
+alloc_pages_exact_noprof,12494,"native-boundary: native inline fls64 in alloc_pages_exact_noprof: refused frame: non-scalar, computational ",native-boundary: outside original function lacks a checked native binding,make_alloc_exact
+alloc_pages_bulk_noprof,12496,"native-boundary: native inline get_current in alloc_pages_bulk_noprof: refused frame: non-scalar, computati",native-boundary: outside original function lacks a checked native binding,prep_new_page
+__initstub__kmod_page_alloc__733_6511_init_per_zone_wmark_min2,12498,native-boundary,native-boundary: outside original function lacks a checked native binding,init_per_zone_wmark_min
+init_per_zone_wmark_min,12499,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,calculate_min_free_kbytes
+setup_per_zone_wmarks,12501,"native-boundary: native inline get_current in setup_per_zone_wmarks: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,zone_set_pageset_high_and_batch
+get_pfnblock_migratetype,12509,native-boundary,native-boundary: outside original function lacks a checked native binding,__get_pfnblock_flags_mask
+drain_local_pages,12520,native-boundary,native-boundary: outside original function lacks a checked native binding,drain_pages_zone
+drain_all_pages,12521,native-boundary,native-boundary: outside original function lacks a checked native binding,__drain_all_pages
+free_unref_folios,12524,native-boundary: native inline __preempt_count_dec_and_test in free_unref_folios: refused frame: inline fra,native-boundary: outside original function lacks a checked native binding,__get_pfnblock_flags_mask
+__isolate_free_page,12526,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__get_pfnblock_flags_mask;move_freepages_block
+zone_watermark_ok,12527,native-boundary,native-boundary: outside original function lacks a checked native binding,__zone_watermark_ok
+build_all_zonelists_init,12533,"native-boundary: native inline variable__ffs in build_all_zonelists_init: refused frame: non-scalar, comput",native-boundary: outside original function lacks a checked native binding,__build_all_zonelists
+setup_zone_pageset,12535,"native-boundary: native inline variable__ffs in setup_zone_pageset: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,zone_set_pageset_high_and_batch
+setup_per_cpu_pageset,12537,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,setup_zone_pageset
+page_alloc_init_cpuhp,12539,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,page_alloc_cpu_dead;page_alloc_cpu_online
+page_alloc_cpu_online,12540,"native-boundary: native inline get_current in page_alloc_cpu_online: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,zone_set_pageset_high_and_batch
+page_alloc_cpu_dead,12541,"native-boundary: native inline get_current in page_alloc_cpu_dead: refused frame: non-scalar, computational",native-boundary: outside original function lacks a checked native binding,cpu_vm_stats_fold;drain_pages_zone;mlock_drain_remote;zone_set_pageset_high_and_batch
+zone_pcp_disable,12547,"native-boundary: native inline get_current in zone_pcp_disable: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,__drain_all_pages
