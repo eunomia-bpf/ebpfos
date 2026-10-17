@@ -386,3 +386,12 @@ Coordinator: one fast PoC per remaining scheduler class, on representative funct
 - P: the native prototype mismatch.
 - V: the BTF size that cannot be determined.
 - U: unbounded per-CPU offsets and fixed-memory write authority.
+
+> 现在就分析一下路线
+
+> "证明不了就插检查"作为主力：凡是验证器缺少的事实（空指针、边界、调用原生函数时的类型），编译器都插一个显式检查， 不应该这样? 这样会有性能开销? 或者我们手动提供 hint? 这样更快吗?
+
+Coordinator plan: use type- and field-level hints, not per-call checks, as the main lever. Earlier operator rule: "实在不行额外补充一些安全证明 annotation 也行"; annotations are checked, type- or field-level, and kept in one separate file.
+- A hint states an invariant once for a type or field: never NULL after initialization, index below nr_cpu_ids, points to a typed kernel object. It is inferred from the whole image where possible and written by hand where not.
+- Every write to that field is checked against the hint, and reads assume it. Hot read paths therefore pay nothing, and one hint unblocks every function that reads the field.
+- An inserted check is the fallback, only where there is neither a proof nor a hint, and its cost is reported.
