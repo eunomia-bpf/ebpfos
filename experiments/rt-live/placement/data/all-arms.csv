@@ -1,0 +1,10 @@
+scope,arm,credited,errors,groups,exports,versions,observed
+diagnostic-kvm,native-cost,0,2,2,1,2,0
+diagnostic-kvm,compiled-cost,0,0,2,1,2,0
+diagnostic-kvm,compiled-observed,0,0,2,1,2,1
+final/kvm,native-cost,0,0,2,1,2,0
+final/kvm,compiled-cost,0,0,2,1,2,0
+final/kvm,compiled-observed,0,0,2,1,2,1
+validated/kvm,native-cost,1,0,2,1,2,0
+validated/kvm,compiled-cost,1,0,2,1,2,0
+validated/kvm,compiled-observed,1,0,2,1,2,1

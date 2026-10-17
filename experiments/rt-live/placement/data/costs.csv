@@ -1,0 +1,7 @@
+arm,version,batches,calls,median_ns,p99_ns,scope
+compiled-cost,-1,96,384,1412.5,18870.5,mmap plus munmap plus userspace loop;4-call batch averages
+compiled-cost,0,64,256,1546.25,32795.75,mmap plus munmap plus userspace loop;4-call batch averages
+compiled-cost,1,96,384,1335.0,24813.25,mmap plus munmap plus userspace loop;4-call batch averages
+native-cost,-1,96,384,1461.25,24008.0,mmap plus munmap plus userspace loop;4-call batch averages
+native-cost,0,64,256,8063.875,23160.75,mmap plus munmap plus userspace loop;4-call batch averages
+native-cost,1,96,384,1425.0,28390.5,mmap plus munmap plus userspace loop;4-call batch averages

@@ -1,0 +1,13 @@
+control,result
+scalar,accept
+write,refuse
+read,refuse
+callback,refuse
+loop,refuse
+poison,refuse
+hidden-global,refuse
+overflow,refuse
+shift,refuse
+declaration,refuse
+signature,refuse
+unrelated,accept
