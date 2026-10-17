@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-stack-frames-20261010`. Run date 2026-10
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/stack-frames/README.md](../../../experiments/proto/stack-frames/README.md):
+From [experiments/proto/archive/performance/stack-frames/README.md](../../../experiments/proto/archive/performance/stack-frames/README.md):
 
 > Three tiny load-only controls were emitted with the same diagnostic option
 > and offered to the unchanged canonical stock `2d3e88d9f` verifier in KVM:
@@ -21,7 +21,7 @@ From [experiments/proto/stack-frames/README.md](../../../experiments/proto/stack
 > `default-limit512.log.gz`, and `kvm/limits.tar.gz` plus serial and stock verdicts.
 >
 > ```sh
-> python3 experiments/proto/stack-frames/run.py \
+> python3 experiments/proto/archive/performance/stack-frames/run.py \
 >   --compiler .build/wk-whole-kernel/20261010T001808Z \
 >   --inventory results/wk-20261010T001808Z/functions.tsv.gz \
 >   --out results/proto-stack-frames-repeat
@@ -31,8 +31,8 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `proto-stack-frames-20261010/default-limit512.log.gz`: experiments/proto/stack-frames/limit.c:2:50: error: Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.
-- `proto-stack-frames-20261010/default-limit512.log.gz`: experiments/proto/stack-frames/limit.c:4:11: error: Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.
+- `proto-stack-frames-20261010/default-limit512.log.gz`: experiments/proto/archive/performance/stack-frames/limit.c:2:50: error: Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.
+- `proto-stack-frames-20261010/default-limit512.log.gz`: experiments/proto/archive/performance/stack-frames/limit.c:4:11: error: Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.
 - `proto-stack-frames-20261010/wk-overflows.json.gz`: total=20965
 - `proto-stack-frames-20261010/wk-overflows.json.gz`: rows[0].admitted=false
 - `proto-stack-frames-20261010/wk-overflows.json.gz`: rows[0].own_body_admitted=false

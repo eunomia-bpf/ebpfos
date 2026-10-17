@@ -4,7 +4,7 @@ A measured callee's unchanged instructions do not make two timing protocols equi
 
 ## What happened
 
-In [f40cf396](https://github.com/eunomia-bpf/ebpfos/commit/f40cf396), the [direct-history prototype](../../experiments/proto/native-direct-history/README.md)
+In [f40cf396](https://github.com/eunomia-bpf/ebpfos/commit/f40cf396), the [direct-history prototype](../../experiments/proto/archive/performance/native-direct-history/README.md)
 used two native assembly batch loops in one stock KVM guest. Their 107-byte
 bodies matched except relative address operands: one called the measured
 loop directly, the other called a shared native indirect jump. Both reached

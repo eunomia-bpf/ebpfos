@@ -30,7 +30,7 @@ Inference: a slot belonging to each active call preserved the observed state
 across this entry nesting. A per-CPU word is not necessarily per-call storage.
 A dedicated shared dummy word can still implement a barrier when its value is
 unobservable, with the contention measured by the
-[prior prototype](../../experiments/proto/barrier-scratch-contention/README.md).
+[prior prototype](../../experiments/proto/archive/performance/barrier-scratch-contention/README.md).
 Using live source state as scratch adds value-preservation obligations.
 Separate call-local scratch costs stack capacity and initialization; storage
 on adaptive private stacks or under NMI entry needs its own evidence.

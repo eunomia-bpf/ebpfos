@@ -77,7 +77,7 @@ addressed disassembly. `results.json.gz` reports paired spreads, function
 addresses, loop backedges and instruction shapes. Canonical inputs stay in place.
 
 ```sh
-python3 experiments/proto/jit-load-placement/run.py --out results/proto-jit-load-placement-NEW
+python3 experiments/proto/archive/performance/jit-load-placement/run.py --out results/proto-jit-load-placement-NEW
 ```
 
 Next question: can native source-level loop alignment controls separate

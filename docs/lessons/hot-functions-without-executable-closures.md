@@ -4,7 +4,7 @@ A small emitted BPF body is not an executable kernel function when its real call
 
 ## What happened
 
-On 2026-10-10 [f24d234c](https://github.com/eunomia-bpf/ebpfos/commit/f24d234c) ranked twenty functions from the retained native trace, compiled their actual canonical bodies with saved LLVM 18.1.3 passes, and offered the seven emitted objects to canonical stock `2d3e88d9f` in KVM. Twelve failed assembly lowering and one failed LLVM opcode 22. All seven objects stopped at unresolved real callees before verifier invocation: zero complete loads, zero named admissions, zero timing comparisons. See [the report](../../experiments/proto/hot-twenty-admission/README.md) and compressed logs/rows in `results/proto-hot-twenty-admission-20261010/`. The native trace remained at its canonical path; there was no new workload execution or whole-image batch.
+On 2026-10-10 [f24d234c](https://github.com/eunomia-bpf/ebpfos/commit/f24d234c) ranked twenty functions from the retained native trace, compiled their actual canonical bodies with saved LLVM 18.1.3 passes, and offered the seven emitted objects to canonical stock `2d3e88d9f` in KVM. Twelve failed assembly lowering and one failed LLVM opcode 22. All seven objects stopped at unresolved real callees before verifier invocation: zero complete loads, zero named admissions, zero timing comparisons. See [the report](../../experiments/proto/archive/performance/hot-twenty-admission/README.md) and compressed logs/rows in `results/proto-hot-twenty-admission-20261010/`. The native trace remained at its canonical path; there was no new workload execution or whole-image batch.
 
 ## Root cause
 

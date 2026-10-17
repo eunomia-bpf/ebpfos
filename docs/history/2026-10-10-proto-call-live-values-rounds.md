@@ -58,10 +58,10 @@ exact JIT function bytes/disassembly, KVM serial/output, 1,010 timing samples
 and result JSON (about 1.8 MiB). Canonical inputs were read in place.
 `results/proto-call-live-values-20261010/` retains the initial setup failure:
 the harness assumed separate globals' order; emitted ELF placed them differently.
-The final fixture and harness share [one structure](../../experiments/proto/call-live-values/shared.h) instead.
+The final fixture and harness share [one structure](../../experiments/proto/archive/performance/call-live-values/shared.h) instead.
 
 ```sh
-python3 experiments/proto/call-live-values/run.py --out results/proto-call-live-values-NEW
+python3 experiments/proto/archive/performance/call-live-values/run.py --out results/proto-call-live-values-NEW
 ```
 
 Next question: how much call-boundary work can LLVM recover when the same

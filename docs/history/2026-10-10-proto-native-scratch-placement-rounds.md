@@ -67,7 +67,7 @@ prove a universal boundary cost, or justify changing source data layout.
 Host scheduling/frequency and temporal effects remain uncontrolled.
 
 This is static native storage, not the stock JIT's per-CPU private storage.
-The earlier [resident-JIT control](../../experiments/proto/jit-load-placement/README.md) recorded
+The earlier [resident-JIT control](../../experiments/proto/archive/performance/jit-load-placement/README.md) recorded
 8-byte-aligned private-frame address operands; it did not observe the resolved
 per-CPU pointers. No causal explanation of its timing reversal follows here.
 There is no stock-verifier admission claim or product compiler change.

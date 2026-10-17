@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px3-barrier-scratch-20261010-02`. Run date 202
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/barrier-scratch-contention/README.md](../../../experiments/proto/barrier-scratch-contention/README.md):
+From [experiments/proto/archive/performance/barrier-scratch-contention/README.md](../../../experiments/proto/archive/performance/barrier-scratch-contention/README.md):
 
 > First run admitted but stopped before timing: guessed `component.data` differed from libbpf's `componen.data`. ELF-section `.data` lookup repaired setup; existing lesson. Failed raw retained; successful compressed raw includes sources/build, native/BPF/JIT disassembly/bytes, consoles, verifier/kernel archives, samples/summary.
 

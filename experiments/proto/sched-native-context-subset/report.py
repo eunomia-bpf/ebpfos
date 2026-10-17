@@ -9,7 +9,7 @@ def write(name,rows):
 def main():
  p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--full',default='native-context-05');p.add_argument('--subset',default='native-context-06');a=p.parse_args();out=a.out.resolve();w=out/'work'
  members=list(csv.DictReader((HERE/'context-selection.csv').open()));names={x['function'] for x in members if x['selected']=='1'}
- audit=HERE.parent/'sched-linked-body-cost/audit.py';spec=importlib.util.spec_from_file_location('audit',audit);helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper);helper.NAMES=names
+ audit=HERE / '../archive/performance/sched-linked-body-cost/audit.py';spec=importlib.util.spec_from_file_location('audit',audit);helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper);helper.NAMES=names
  before=helper.functions(RT/'final/component.o');after=helper.functions(w/'context-subset.o');assert set(before)==set(after)==names
  code=[]
  for name,data in sorted(before.items()):assert data==after[name],name;code.append(dict(function=name,bpf_bytes=len(data),unchanged_source_bytecode=1,sha256=hashlib.sha256(data).hexdigest()))

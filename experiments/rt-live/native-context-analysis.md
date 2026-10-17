@@ -67,7 +67,7 @@ prove all suspended old frames or copied callbacks have drained. Published code
 must retain references while such aliases remain. Physical retirement remains
 open. Kernel binding and context-filter drafts are not verified by this report.
 
-PX2 separately [measured 63 scalar globals](../proto/sched-linked-body-cost/analysis.md)
+PX2 separately [measured 63 scalar globals](../proto/archive/performance/sched-linked-body-cost/analysis.md)
 from this exact full object. Those diagnostic callers establish body costs,
 not real Linux entry execution or BusyBox call-path costs. This report adds no
 per-call timing claim and does not mix those measurements with native-context

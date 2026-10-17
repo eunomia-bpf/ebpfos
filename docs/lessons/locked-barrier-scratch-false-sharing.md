@@ -4,7 +4,7 @@ A value-preserving locked operation still obtains ownership of the cache line it
 
 ## What happened
 
-[f3c57650](https://github.com/eunomia-bpf/ebpfos/commit/f3c57650), the [barrier-scratch prototype](../../experiments/proto/barrier-scratch-contention/README.md),
+[f3c57650](https://github.com/eunomia-bpf/ebpfos/commit/f3c57650), the [barrier-scratch prototype](../../experiments/proto/archive/performance/barrier-scratch-contention/README.md),
 measured native and stock-JIT locked OR-zero on 2026-10-10, in separate
 four-vCPU KVM guests. All 21 million operations preserved nine initialized
 values. The compiled component had 19 instructions and 98 JIT bytes;

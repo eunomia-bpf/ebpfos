@@ -2,10 +2,10 @@
 
 ## What happened
 
-The [native prototype](../../experiments/proto/work-cancel-pipe-history/README.md)
+The [native prototype](../../experiments/proto/archive/performance/work-cancel-pipe-history/README.md)
 ran 128 KVM cases on 2026-10-10. Its
-[analysis](../../experiments/proto/work-cancel-pipe-history/analysis.md) and
-adjacent [CSV](../../experiments/proto/work-cancel-pipe-history/measurements.csv)
+[analysis](../../experiments/proto/archive/performance/work-cancel-pipe-history/analysis.md) and
+adjacent [CSV](../../experiments/proto/archive/performance/work-cancel-pipe-history/measurements.csv)
 cite retained compressed raw under
 `results/px1-work-cancel-pipe-history-20261010a/`.
 

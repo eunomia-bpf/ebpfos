@@ -53,6 +53,6 @@ Linux `7.1.8-00269-gb809cfaaf37b-dirty`, GCC 13.3/GNU ld 2.42, build #63,
 Component/controller: Clang 18.1.3, BPF target `-mcpu=v3`, existing libbpf
 archive. Raw output compressed; no canonical IR, BTF or image copied.
 
-Reproduce: `python3 experiments/proto/barrier-scratch-contention/run.py --out
+Reproduce: `python3 experiments/proto/archive/performance/barrier-scratch-contention/run.py --out
 results/px3-barrier-scratch-<unique-run>`; optional `--kernel` requires matching
 module build headers, BPF/network support and four CPUs.

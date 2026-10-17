@@ -4,7 +4,7 @@ Counting source inputs does not predict register pressure across a call. Loop-ca
 
 ## What happened
 
-On 2026-10-10 [ed0c0215](https://github.com/eunomia-bpf/ebpfos/commit/ed0c0215) ran ten small called/inline arithmetic controls on canonical stock `2d3e88d9f` in one-vCPU KVM, Clang/LLVM 18.1.3, BPF v3 O2. At 0/2/4/8/16 live inputs, called bodies used 0/0/16/48/120 BPF stack bytes. Four inputs already spilled two values; sixteen inputs used fifteen slots, including the running sum. All 1,010 timed sums matched the native arithmetic oracle. Raw: `results/proto-call-live-values-shared-20261010/`; [the report](../../experiments/proto/call-live-values/README.md) retains exact JIT bytes, stack metadata and paired hardware cycles. The opaque caller knew no callee effects before optimization; this was not a kernel-source component measurement.
+On 2026-10-10 [ed0c0215](https://github.com/eunomia-bpf/ebpfos/commit/ed0c0215) ran ten small called/inline arithmetic controls on canonical stock `2d3e88d9f` in one-vCPU KVM, Clang/LLVM 18.1.3, BPF v3 O2. At 0/2/4/8/16 live inputs, called bodies used 0/0/16/48/120 BPF stack bytes. Four inputs already spilled two values; sixteen inputs used fifteen slots, including the running sum. All 1,010 timed sums matched the native arithmetic oracle. Raw: `results/proto-call-live-values-shared-20261010/`; [the report](../../experiments/proto/archive/performance/call-live-values/README.md) retains exact JIT bytes, stack metadata and paired hardware cycles. The opaque caller knew no callee effects before optimization; this was not a kernel-source component measurement.
 
 ## Root cause
 
@@ -26,7 +26,7 @@ Count every value live across the boundary and inspect generated spills/JIT stac
 
 [px2 jit zero stack frames](px2-jit-zero-stack-frames.md), [assembly stack and vectors](assembly-stack-and-vectors.md), [performance attribution](performance-attribution.md).
 
-The October 16 [scheduler arithmetic composition](../../experiments/proto/sched-composed-word-arithmetic/analysis.md)
+The October 16 [scheduler arithmetic composition](../../experiments/proto/archive/performance/sched-composed-word-arithmetic/analysis.md)
 shows the same allocation issue without a new call: early MOV32 selection
 shrinks cputime's composed body 362→354 instructions but grows nine→ten spill
 slots and 20→23 stack accesses. Selecting only adjacent physical-register pairs

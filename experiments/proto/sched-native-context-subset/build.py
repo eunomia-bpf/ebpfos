@@ -13,7 +13,7 @@ def main():
   for p in HERE.glob('*'):
    if p.is_file():pack(r/(p.name+'.gz'),p.read_bytes())
   rows=json.loads(gzip.decompress((RT/'selection.json.gz').read_bytes()));(w/'all-selection.txt').write_text(''.join(str(x['id'])+' '+x['function']+'\n' for x in rows))
-  scalar=[x for x in csv.DictReader((HERE.parent/'sched-linked-body-cost/selection.csv').open()) if x['status']=='selected'];(w/'selection.txt').write_text(''.join(x['source_id']+' '+x['function']+'\n' for x in scalar))
+  scalar=[x for x in csv.DictReader((HERE / '../archive/performance/sched-linked-body-cost/selection.csv').open()) if x['status']=='selected'];(w/'selection.txt').write_text(''.join(x['source_id']+' '+x['function']+'\n' for x in scalar))
   flags=shlex.split(command('flags',['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','all']).decode())
   for name in ['subset','context_subset']:command(name+'-build',['clang++-18',*flags,'-O2','-std=c++17',HERE/(name+'.cpp'),'-o',w/name])
   command('scalar-selection',[w/'subset',RT/'final/component-final.bc',w/'selection.txt',w/'native-subset.bc'])

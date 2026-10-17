@@ -14,9 +14,9 @@ GCC 13.3/GNU ld 2.42 and QEMU 8.2.2 KVM on AMD EPYC 7R12, task-side owned FPU,
 XCR0=7 and an 832-byte enabled span. Their separate analyses/CSVs retain the
 actual images, contexts and attempts; this lesson introduces no new execution.
 
-The [native prototype](../../experiments/proto/xsaveopt-save-history/README.md)
+The [native prototype](../../experiments/proto/archive/performance/xsaveopt-save-history/README.md)
 ran 288 XSAVE64/XSAVEOPT64 pairs in one four-vCPU AMD/KVM guest: six histories,
-three masks, two fillers and eight trials. Its [analysis and adjacent CSV](../../experiments/proto/xsaveopt-save-history/analysis.md)
+three masks, two fillers and eight trials. Its [analysis and adjacent CSV](../../experiments/proto/archive/performance/xsaveopt-save-history/analysis.md)
 cite `results/px3-xsaveopt-save-history-20261010-01/`. All 576 studied saves
 completed; state/register/flag/context checks had zero failures. The CSV/raw
 retain a post-probe watchdog notice and a corrected audit summary-key error.
@@ -136,7 +136,7 @@ Observe current registers, before/after bytes and XSTATE_BV/XCOMP_BV separately;
 unchanged intact bytes alone cannot distinguish a repeated store from omission.
 Restore only known-valid originals before returning to C. These discriminating
 controls and the corrected audit-key failure are retained in the
-[initial analysis](../../experiments/proto/xsaveopt-save-history/analysis.md)
+[initial analysis](../../experiments/proto/archive/performance/xsaveopt-save-history/analysis.md)
 and [format follow-up](../../experiments/proto/xsaveopt-restore-format/analysis.md).
 
 ## Related lessons

@@ -144,7 +144,7 @@ advance the buffer offset, reduce its length and eventually release the
 buffer. Restoring the producer's request fields does not restore that other
 process's memory or its earlier observation. Draining the queue changes
 only what has not yet been read. This extends
-[cancellation after completed output](../work-cancel-pipe-history/README.md)
+[cancellation after completed output](../archive/performance/work-cancel-pipe-history/README.md)
 and [rollback progress](../rearming-work-rollback/README.md) with actual
 pipe reads by another process and a measured unread-output compensation.
 

@@ -4,7 +4,7 @@ A compiler investigation can fail in command-line setup before it observes any f
 
 ## What happened
 
-On 2026-10-10 [145c193a](https://github.com/eunomia-bpf/ebpfos/commit/145c193a) retains the initial failed metadata-option attempt in `results/proto-call-chain-stack-20261010/`. [The report](../../experiments/proto/call-chain-stack/README.md) records Clang’s `-fstack-size-section` and llc’s `-stack-size-section`, with corrected frame metadata and stock load controls in `results/proto-call-chain-stack-tail-control-20261010/`.
+On 2026-10-10 [145c193a](https://github.com/eunomia-bpf/ebpfos/commit/145c193a) retains the initial failed metadata-option attempt in `results/proto-call-chain-stack-20261010/`. [The report](../../experiments/proto/archive/performance/call-chain-stack/README.md) records Clang’s `-fstack-size-section` and llc’s `-stack-size-section`, with corrected frame metadata and stock load controls in `results/proto-call-chain-stack-tail-control-20261010/`.
 
 The spelling failure is a host tool invocation failure, not a BPF compiler semantic rejection, verifier verdict or execution. This lane did not rerun it.
 

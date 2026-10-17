@@ -9,7 +9,7 @@ Commands retain their original repository working-directory context.
 **Question.** Can native loop placement and branch form produce a substantial
 cycle difference with the same array, arithmetic and iteration count?
 
-**Setup.** A follow-up to [resident JIT loads](../../experiments/proto/jit-load-placement/README.md).
+**Setup.** A follow-up to [resident JIT loads](../../experiments/proto/archive/performance/jit-load-placement/README.md).
 Fixed native assembly fills a 128-byte task-stack array and folds it with
 `sum = sum * 33 ^ word`, 16 iterations each. Its arithmetic/address operations
 follow the earlier synthetic BPF loops. The fold backedge is either `jne`

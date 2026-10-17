@@ -3,7 +3,7 @@
 RT's complete object
 `c88914d1ef381b3154c3c9dc25e90c2b617942f0887058c8e861e24576fbd264`
 already loads in the sleepable syscall context. That is the parent used by
-the [63-body direct-cost measurement](../sched-linked-body-cost/README.md).
+the [63-body direct-cost measurement](../archive/performance/sched-linked-body-cost/README.md).
 This experiment changes the load context, not the original program, for the
 first comparison. It does not attach or execute the load root.
 

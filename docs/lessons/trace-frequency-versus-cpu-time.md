@@ -4,7 +4,7 @@ A frequently entered function may be cheap, while a rare function may dominate t
 
 ## What happened
 
-On 2026-10-10 [f24d234c](https://github.com/eunomia-bpf/ebpfos/commit/f24d234c) retained 107,384 entry events across 1,012 functions, with zero reported drops/overruns. The selected top twenty accounted for 59,219 entries (55.1%). The [report](../../experiments/proto/hot-twenty-admission/README.md) explicitly labels this workload-specific frequency, not measured CPU time. Raw selection and rows: `results/proto-hot-twenty-admission-20261010/`; canonical input: `/workspaces/canonical/20261006-2d3e88d9f/canonical-executed.tsv`. Its requested JIT timing produced no samples because real closures were unavailable.
+On 2026-10-10 [f24d234c](https://github.com/eunomia-bpf/ebpfos/commit/f24d234c) retained 107,384 entry events across 1,012 functions, with zero reported drops/overruns. The selected top twenty accounted for 59,219 entries (55.1%). The [report](../../experiments/proto/archive/performance/hot-twenty-admission/README.md) explicitly labels this workload-specific frequency, not measured CPU time. Raw selection and rows: `results/proto-hot-twenty-admission-20261010/`; canonical input: `/workspaces/canonical/20261006-2d3e88d9f/canonical-executed.tsv`. Its requested JIT timing produced no samples because real closures were unavailable.
 
 ## Root cause
 

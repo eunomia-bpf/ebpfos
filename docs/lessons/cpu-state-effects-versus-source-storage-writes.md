@@ -76,7 +76,7 @@ The [SC group check/CSV](../../experiments/sc-static-calls/LOCAL-CONTROL-EFFECTS
 
 ## A backend move descriptor remained a motion barrier, 2026-10-16
 
-The [scheduler separated-word prototype](../../experiments/proto/sched-separated-word-moves/analysis.md)
+The [scheduler separated-word prototype](../../experiments/proto/archive/performance/sched-separated-word-moves/analysis.md)
 finds a related distinction in LLVM 18's BPF machine descriptions, rather than
 x86 MC storage analysis. A control expected a noninterfering `MOV_rr` to be
 crossed; its target descriptor has unmodeled side effects, so the new pass

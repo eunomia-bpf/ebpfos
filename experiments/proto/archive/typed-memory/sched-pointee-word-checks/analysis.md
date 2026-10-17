@@ -75,7 +75,7 @@ The same actual task-mask fragment's prior paired window differences are
 −0.303..+0.625ns with identical-code variation −0.303..+0.313ns. This is a
 net fragment cost, not the price of the layout lookup (which runs only in
 the compiler), an isolated branch, or any newly changed full scheduler body.
-[Prior fragment measurement](../../../sched-record-word-cost/README.md).
+[Prior fragment measurement](../../performance/sched-record-word-cost/README.md).
 The inherited check-cost table keeps NULL, array, CPU selection, budgets
 and whole PELT measurements separate; no aggregate per-call price follows.
 

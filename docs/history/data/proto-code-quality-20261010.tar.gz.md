@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-code-quality-20261010.tar.gz`. Run date 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/code-quality/README.md](../../../experiments/proto/code-quality/README.md):
+From [experiments/proto/archive/performance/code-quality/README.md](../../../experiments/proto/archive/performance/code-quality/README.md):
 
 > Raw: `results/proto-code-quality-20261010/`: `availability.json.gz`,
 > `timing-summary.txt.gz` (all 31 raw samples), `kvm/timing.tar.gz`, compressed

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-callee-visibility-20261010`. Run date 20
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/callee-visibility/README.md](../../../experiments/proto/callee-visibility/README.md):
+From [experiments/proto/archive/performance/callee-visibility/README.md](../../../experiments/proto/archive/performance/callee-visibility/README.md):
 
 > Raw commands, remarks, IR/stack/BPF/JIT diagnostics, KVM logs and samples
 > (about 1.8 MiB). Image/library read in place; canonical IR/BTF unused.

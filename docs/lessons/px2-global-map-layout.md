@@ -4,7 +4,7 @@ A set of separately declared globals does not promise a userspace aggregate layo
 
 ## What happened
 
-On 2026-10-10 [ed0c0215](https://github.com/eunomia-bpf/ebpfos/commit/ed0c0215) retained the live-value control’s first stock KVM setup: ten entries loaded, then the first result check failed. The harness assumed values/touched/result order; emitted ELF placed touched at 0, values at 8 and result at 136 in the same 144-byte map. Raw failure: `results/proto-call-live-values-20261010/`. A [shared C structure](../../experiments/proto/call-live-values/shared.h) corrected fixture/harness layout; all 1,010 final sums passed in `results/proto-call-live-values-shared-20261010/`. See [the report](../../experiments/proto/call-live-values/README.md). This was no compiler/verifier rejection or completed initial timing run.
+On 2026-10-10 [ed0c0215](https://github.com/eunomia-bpf/ebpfos/commit/ed0c0215) retained the live-value control’s first stock KVM setup: ten entries loaded, then the first result check failed. The harness assumed values/touched/result order; emitted ELF placed touched at 0, values at 8 and result at 136 in the same 144-byte map. Raw failure: `results/proto-call-live-values-20261010/`. A [shared C structure](../../experiments/proto/archive/performance/call-live-values/shared.h) corrected fixture/harness layout; all 1,010 final sums passed in `results/proto-call-live-values-shared-20261010/`. See [the report](../../experiments/proto/archive/performance/call-live-values/README.md). This was no compiler/verifier rejection or completed initial timing run.
 
 ## Root cause
 

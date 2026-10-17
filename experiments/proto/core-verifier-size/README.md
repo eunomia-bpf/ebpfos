@@ -28,7 +28,7 @@ Only the control load reaches the verifier: 172,077 processed instructions of a 
 
 Open: CPU storage, call target/ABI and callee resolution. A block split would move up to 39 live values and 16 pointers; the static edge totals imply 9,534 value stores/loads for slow allocation and 3,670 for `vsnprintf`, not dynamic execution costs. No split is proposed as a verifier fix.
 
-The later [call-chain stack control](../call-chain-stack/README.md) qualifies the historical estimate: stock private stacks can permit a chain above 512 total bytes; combined limits depend on entry type and tail-call presence.
+The later [call-chain stack control](../archive/performance/call-chain-stack/README.md) qualifies the historical estimate: stock private stacks can permit a chain above 512 total bytes; combined limits depend on entry type and tail-call presence.
 
 Raw: [results/proto-core-verifier-size-20261010-matched/](../../../results/proto-core-verifier-size-20261010-matched.tar.gz) (rows, boundaries, compiler logs and KVM load evidence). The earlier [results/proto-core-verifier-size-20261010/](../../../results/proto-core-verifier-size-20261010.tar.gz) is an invalid selection attempt. Full cost qualifications and reproduction commands remain in history.
 

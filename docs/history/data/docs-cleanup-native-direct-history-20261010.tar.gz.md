@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-native-direct-history-20261010.ta
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/native-direct-history/README.md](../../../experiments/proto/native-direct-history/README.md):
+From [experiments/proto/archive/performance/native-direct-history/README.md](../../../experiments/proto/archive/performance/native-direct-history/README.md):
 
 > Compressed raw (~1.7 MiB): frozen sources/builds, object/executable/disassembly, batch-byte comparison, addresses, KVM serial/identity, all samples/groups. Image read in place; no canonical copies/product changes/full batch. Full report/reproduction/next question. Preservation audit.
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-static-call-20261010a.tar.gz`. Run date 20
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/native-static-call-cost/README.md](../../../experiments/proto/native-static-call-cost/README.md):
+From [experiments/proto/archive/performance/native-static-call-cost/README.md](../../../experiments/proto/archive/performance/native-static-call-cost/README.md):
 
 > **What it teaches.** Native patched binding can be close to a direct call
 > on the ordinary path. Read-side accounting adds measurable work; selecting
@@ -20,8 +20,8 @@ From [experiments/proto/native-static-call-cost/README.md](../../../experiments/
 >
 > ```sh
 > python3 experiments/proto/rcu-function-switch/run.py \
->   --probe experiments/proto/native-static-call-cost --out results/px1-static-call-new
-> python3 experiments/proto/native-static-call-cost/analyze.py results/px1-static-call-new
+>   --probe experiments/proto/archive/performance/native-static-call-cost --out results/px1-static-call-new
+> python3 experiments/proto/archive/performance/native-static-call-cost/analyze.py results/px1-static-call-new
 > ```
 
 Recorded command/input/tool observations:

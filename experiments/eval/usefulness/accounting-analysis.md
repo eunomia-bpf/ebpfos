@@ -13,7 +13,7 @@ original restoring loop. Loads, locks, monotonicity handling, stores and
 source NULL checks stay intact. The existing recognizer checks the precise
 quotient/remainder recurrences, 64-round bound, lack of loop effects and sole
 live result before adding the guard. The broad input differential evidence
-belongs to [PX2's earlier study](../../proto/sched-cputime-body-cost/README.md);
+belongs to [PX2's earlier study](../../proto/archive/performance/sched-cputime-body-cost/README.md);
 this evaluation tests the resulting component at its real Linux entry.
 
 Both versions load, preserve the two source writer rows and retain BTF export

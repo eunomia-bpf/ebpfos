@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-call-live-values-20261010.tar.gz`
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/call-live-values/README.md](../../../experiments/proto/call-live-values/README.md):
+From [experiments/proto/archive/performance/call-live-values/README.md](../../../experiments/proto/archive/performance/call-live-values/README.md):
 
 > Passing raw compiler/stack/JIT diagnostics, KVM logs and timing samples
 > (about 1.8 MiB); initial setup failure.

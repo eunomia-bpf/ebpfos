@@ -7,7 +7,7 @@ instead ran the successor and consumed C/D. Neither API restored A.
 
 This extends the [timer-created successor control](../timer-queued-work-drain/README.md)
 with actual Linux pipe consumption, rather than only callback counts.
-[Cancellation of an earlier completed request's retry](../work-cancel-pipe-history/README.md)
+[Cancellation of an earlier completed request's retry](../archive/performance/work-cancel-pipe-history/README.md)
 is a separate earlier control; here the original invocation is still asleep
 with only its prefix complete when cancellation begins.
 

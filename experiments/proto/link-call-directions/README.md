@@ -4,10 +4,10 @@ Question: after resolving a binding once, does a switchable call cost more
 than an already-fixed direct call, for native-to-compiled calls and for a
 compiled function that calls native code?
 
-The preceding [entry-cost study](../bound-entry-cost/README.md) attributed
+The preceding [entry-cost study](../archive/performance/bound-entry-cost/README.md) attributed
 RT's 37.5 us interval primarily to mismatched clocks and instrumentation.
 Its native-to-BPF adapter still constructed an argument frame and cost about
-2.7 ns extra. The earlier [native static-call study](../native-static-call-cost/README.md)
+2.7 ns extra. The earlier [native static-call study](../archive/performance/native-static-call-cost/README.md)
 did not enter JIT code. This prototype tests typed scalar global BPF functions
 directly, without that adapter, and measures a resolved native import.
 
@@ -102,7 +102,7 @@ addresses/opcodes and compressed disassembly remains with the raw evidence.
    `synchronize_rcu_tasks()` after removing old entry paths, then drops the
    old parent-program reference. No reader registration occurs per call.
 
-The [held-call predecessor](../bound-entry-cost/README.md) separately tests
+The [held-call predecessor](../archive/performance/bound-entry-cost/README.md) separately tests
 that its task grace period waits for existing non-sleeping calls, including
 four explicit holds and sixteen concurrent switches. This new cost probe
 does not repeat that measured concurrency question. Both inline sites in the

@@ -8,7 +8,7 @@ Commands retain their original repository working-directory context.
 
 **Question:** How many calls to a fixed loop remove the short-batch timing difference after calls through other targets?
 
-**Setup:** Follow-up to [native call history](../../experiments/proto/native-call-history/README.md), entirely native code. Stock canonical Linux 7.1.8 #10 (`2d3e88d9f`), one-vCPU KVM, host CPU, 2 GiB, AMD EPYC 7R12; Clang/LLVM 18.1.3 static executable. The measured function fills/folds sixteen eight-byte words, `sum = sum * 33 ^ word`. All 65 loop bodies have identical 166-byte instructions, short backward branches and 64-byte-aligned loop heads, at distinct addresses spaced 192 bytes apart. Scratch stays fixed and eight-byte aligned, at offset 1,024 within a page-aligned array. All phases reach one native assembly indirect jump from one C++ batch callsite.
+**Setup:** Follow-up to [native call history](../../experiments/proto/archive/performance/native-call-history/README.md), entirely native code. Stock canonical Linux 7.1.8 #10 (`2d3e88d9f`), one-vCPU KVM, host CPU, 2 GiB, AMD EPYC 7R12; Clang/LLVM 18.1.3 static executable. The measured function fills/folds sixteen eight-byte words, `sum = sum * 33 ^ word`. All 65 loop bodies have identical 166-byte instructions, short backward branches and 64-byte-aligned loop heads, at distinct addresses spaced 192 bytes apart. Scratch stays fixed and eight-byte aligned, at offset 1,024 within a page-aligned array. All phases reach one native assembly indirect jump from one C++ batch callsite.
 
 Each sample first runs 256 calls to the measured function, then 256 either to itself or cyclically to 1/8/64 other functions, then 0/1/2/4/8/16/64/256 calls to the measured function. Those recovery calls are outside timing; the timed batch is always sixteen calls. All targets perform the same arithmetic and scratch accesses. Zero recovery still enters the batch wrapper and returns without calling a target, on both sides of the pair; this differs from the preceding prototype's protocol. Code addresses also differ between executables.
 
@@ -34,7 +34,7 @@ All elapsed samples were multiples of 22 ticks; this does not identify the clock
 **Raw:** [results/proto-native-history-recovery-20261010/](../../results/proto-native-history-recovery-20261010) (~1.7 MiB, compressed): exact measurement sources, compiler/build commands, native object/executable and disassembly, addresses, KVM identity/serial, every sample, pair spreads and trial groups. Canonical image read in place; no IR/BTF/image copy, product change or whole-image batch.
 
 ```sh
-python3 experiments/proto/native-history-recovery/run.py --out results/proto-native-history-recovery-rerun
+python3 experiments/proto/archive/performance/native-history-recovery/run.py --out results/proto-native-history-recovery-rerun
 ```
 
 Next question: does the same history/recovery effect remain when calls to the measured function use a direct callsite instead of the shared indirect jump?

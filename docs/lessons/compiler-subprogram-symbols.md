@@ -257,7 +257,7 @@ The [RT original-member step/CSVs](../../experiments/rt-component-runtime/native
 
 ## Call-cost private helpers, 2026-10-15
 
-The [21-body call-cost study](../../experiments/proto/admitted-call-cost/README.md)
+The [21-body call-cost study](../../experiments/proto/archive/performance/admitted-call-cost/README.md)
 repeats the linkage mismatch: private LLVM helpers without local debug scope
 receive independent global checking with a nullable frame. Attempt 07 admits 15
 forms and rejects 37 at frame access, including the budget error path. Emit

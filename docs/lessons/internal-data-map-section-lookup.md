@@ -4,7 +4,7 @@ Guessing libbpf's generated internal-map name can stop an otherwise admitted con
 
 ## What happened
 
-On 2026-10-10 [f3c57650](https://github.com/eunomia-bpf/ebpfos/commit/f3c57650), the [barrier-scratch prototype](../../experiments/proto/barrier-scratch-contention/README.md)
+On 2026-10-10 [f3c57650](https://github.com/eunomia-bpf/ebpfos/commit/f3c57650), the [barrier-scratch prototype](../../experiments/proto/archive/performance/barrier-scratch-contention/README.md)
 loaded its component successfully in KVM, then stopped before timing because
 its controller requested `component.data`. The retained stock verifier log
 named the internal map `componen.data`: guessing the generated object prefix

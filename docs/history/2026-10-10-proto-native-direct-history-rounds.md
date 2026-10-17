@@ -27,12 +27,12 @@ Each sample warms 256 calls through its selected mode, then makes 256 calls thro
 
 At 16/256 recovery calls, all medians were zero and middle halves included zero. At two or more, all three consecutive trial-group medians were also zero. All elapsed samples were multiples of 22 ticks, with most absolute medians 814 or 836. Every direct paired middle half included zero; smaller effects remain unresolved. Indirect zero-recovery ranges for 1/64 targets were positive, with positive medians in each trial group.
 
-**What it teaches:** The indirect short-batch effect survives removal of the timed C++ target-selection branch. Direct-path evidence is weaker at this granularity. The [earlier negative recovery differences](../../experiments/proto/native-history-recovery/README.md) did not recur even in indirect mode: batch instructions, addresses and execution window changed. Retain the full batch call structure. No isolated predictor/cache cause, individual jump price, universal recovery count or BPF admission/performance result. [Lesson](../lessons/px2-direct-history-batch-context.md).
+**What it teaches:** The indirect short-batch effect survives removal of the timed C++ target-selection branch. Direct-path evidence is weaker at this granularity. The [earlier negative recovery differences](../../experiments/proto/archive/performance/native-history-recovery/README.md) did not recur even in indirect mode: batch instructions, addresses and execution window changed. Retain the full batch call structure. No isolated predictor/cache cause, individual jump price, universal recovery count or BPF admission/performance result. [Lesson](../lessons/px2-direct-history-batch-context.md).
 
 **Raw:** [results/proto-native-direct-history-20261010/](../../results/proto-native-direct-history-20261010) (~1.7 MiB, compressed): frozen sources, builds, object/executable, full disassembly, read-only batch-byte comparison, addresses, KVM serial/identity, every sample and trial groups. Image read in place; no canonical copies, product changes or whole-image batch.
 
 ```sh
-python3 experiments/proto/native-direct-history/run.py --out results/proto-native-direct-history-rerun
+python3 experiments/proto/archive/performance/native-direct-history/run.py --out results/proto-native-direct-history-rerun
 ```
 
 Next: can a caller's scalar bound reduce loop proof work at a BPF global call, or must it appear in the callee's instructions or contract?

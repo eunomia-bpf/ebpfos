@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-call-chain-stack-20261010`. Run date 202
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/call-chain-stack/README.md](../../../experiments/proto/call-chain-stack/README.md):
+From [experiments/proto/archive/performance/call-chain-stack/README.md](../../../experiments/proto/archive/performance/call-chain-stack/README.md):
 
 > Raw: `results/proto-call-chain-stack-tail-control-20261010/`, compressed frame
 > metadata, rows and KVM logs/serial. Initial controls and a failed metadata-option

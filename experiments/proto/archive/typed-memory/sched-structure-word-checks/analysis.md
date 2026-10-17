@@ -75,7 +75,7 @@ An ELF slot delta is not a dynamic instruction count or nanosecond estimate.
 
 The source-layout discovery itself runs during compilation. It selects the
 same `index != 0` guard shape already measured in the
-[task-mask load fragment](../../../sched-record-word-cost/analysis.md): paired
+[task-mask load fragment](../../performance/sched-record-word-cost/analysis.md): paired
 −0.303..+0.625 ns, identical-code variation −0.303..+0.313 ns. We do not repeat
 that measured question or assign this fragment price to the full admitted
 body. Previous NULL, array, per-CPU and budget measurements retain their

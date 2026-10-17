@@ -8,7 +8,7 @@ control before attributing a later instruction change.
 
 ## What happened
 
-The [scheduler word-extraction prototype](../../experiments/proto/sched-word-extraction-width/analysis.md)
+The [scheduler word-extraction prototype](../../experiments/proto/archive/performance/sched-word-extraction-width/analysis.md)
 reads RT's independently prepared `dl_clear_root_domain` bitcode. Normal LLVM18
 BPFv4 emission succeeds. Stopping after instruction selection and restarting
 the unmodified machine file fails before the new pass's output is used:
@@ -41,7 +41,7 @@ completion policy.
 
 ## After-allocation restart permuted spill offsets
 
-The October 16 [composed word-arithmetic prototype](../../experiments/proto/sched-composed-word-arithmetic/analysis.md)
+The October 16 [composed word-arithmetic prototype](../../experiments/proto/archive/performance/sched-composed-word-arithmetic/analysis.md)
 also finds a successful, non-identical restart. Stopping after `virtregrewriter`
 and resuming changes nine cputime and four scalar-fixture spill offsets while
 vruntime remains exact. All other BPF bytes match under a bijective aligned

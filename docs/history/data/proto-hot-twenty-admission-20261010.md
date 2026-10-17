@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-hot-twenty-admission-20261010`. Run date
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/hot-twenty-admission/README.md](../../../experiments/proto/hot-twenty-admission/README.md):
+From [experiments/proto/archive/performance/hot-twenty-admission/README.md](../../../experiments/proto/archive/performance/hot-twenty-admission/README.md):
 
 > What it teaches: the functions covering 59,219 (55.1%) of this trace's entries
 > are memory management, allocation and locking; instruction count alone cannot
@@ -18,7 +18,7 @@ From [experiments/proto/hot-twenty-admission/README.md](../../../experiments/pro
 > native trace remains at its canonical path and was not copied.
 >
 > ```sh
-> python3 experiments/proto/hot-twenty-admission/run.py \
+> python3 experiments/proto/archive/performance/hot-twenty-admission/run.py \
 >   --compiler .build/wk-whole-kernel/20261010T001808Z \
 >   --inventory results/wk-20261010T001808Z/functions.tsv.gz \
 >   --boundaries .build/proto-core-verifier-size/boundaries \

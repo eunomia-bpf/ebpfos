@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-jit-load-placement-20261010.tar.g
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/jit-load-placement/README.md](../../../experiments/proto/jit-load-placement/README.md):
+From [experiments/proto/archive/performance/jit-load-placement/README.md](../../../experiments/proto/archive/performance/jit-load-placement/README.md):
 
 > Raw compressed KVM/verifier logs, samples, IR/stack/object/JIT/address diagnostics
 > (about 2 MiB); `results.json.gz` includes paired spreads/backedges/shapes.

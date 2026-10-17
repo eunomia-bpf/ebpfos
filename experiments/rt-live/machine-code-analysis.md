@@ -45,8 +45,8 @@ either observation into an instruction cost or pool those different cohorts.
 The previously expensive `cpupri_find` and `__pick_last_entity` diagnostic
 bodies are absent from this published 135-entry object. Their retired raw
 JITs are not represented as newly recovered code here; existing
-[priority](../proto/sched-priority-loop-cost/handoff.md) and
-[selector](../proto/sched-selector-body-cost/handoff.md) reports retain their
+[priority](../proto/archive/performance/sched-priority-loop-cost/handoff.md) and
+[selector](../proto/archive/performance/sched-selector-body-cost/handoff.md) reports retain their
 separate comparisons.
 
 The actual stat path is `do_task_stat` → `cputime_adjust` → native

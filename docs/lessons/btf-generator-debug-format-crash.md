@@ -93,7 +93,7 @@ repaired DWARF/BTF and enum control remain in the report's raw archive.
 
 ## Native diagnostic object descriptions, 2026-10-15
 
-The [call-cost study](../../experiments/proto/admitted-call-cost/README.md)
+The [call-cost study](../../experiments/proto/archive/performance/admitted-call-cost/README.md)
 records a module producer failure with mixed native LLVM/GCC debug input:
 KVM rejects `Trial.cell type_id=0` and module loading returns EINVAL before
 any program admission. Removing unnecessary debug information from the

@@ -356,7 +356,7 @@ not an instruction-budget rejection, and reducing verbosity does not change
 the program or relax verification.
 
 
-The October15 [complete-object scheduler timing](../../experiments/proto/sched-linked-body-cost/analysis.md) loads the same135-original object successfully at15,517 processed, but level1 success logs retain only the final function's safe message. That log does not enumerate135 named checks. Final runs use normal level2 logging in16MiB, retaining every named independent check without changing any program, check or work budget. Earlier level1 controls remain raw and receive no named-check extract.
+The October15 [complete-object scheduler timing](../../experiments/proto/archive/performance/sched-linked-body-cost/analysis.md) loads the same135-original object successfully at15,517 processed, but level1 success logs retain only the final function's safe message. That log does not enumerate135 named checks. Final runs use normal level2 logging in16MiB, retaining every named independent check without changing any program, check or work budget. Earlier level1 controls remain raw and receive no named-check extract.
 
 The October16 [observer-free scheduler switch/CSVs](../history/wk-runs/wk-runtime-progress-20261015/observer-free-code-readback.md) again returns ENOSPC when both verbose16-MiB component logs fill. Statistics-only level4 admits the same changed historical137-original library in the replacement context and permits the135-entry BusyBox switch without increasing a buffer or verifier budget. Preserve the saturated attempt as a diagnostic capacity failure; the whole-object statistics-only success does not supply WK's required named subprogram attribution. The committed primary extracts remain after PX2's pushed raw retirement.
 

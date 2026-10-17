@@ -4,7 +4,7 @@ Increasing warmup does not necessarily converge monotonically to history-indepen
 
 ## What happened
 
-In [d6d856c2](https://github.com/eunomia-bpf/ebpfos/commit/d6d856c2), the [native history-recovery prototype](../../experiments/proto/native-history-recovery/README.md)
+In [d6d856c2](https://github.com/eunomia-bpf/ebpfos/commit/d6d856c2), the [native history-recovery prototype](../../experiments/proto/archive/performance/native-history-recovery/README.md)
 kept the measured loop's code and aligned scratch fixed. After 256 calls
 through self or foreign targets, it inserted 0/1/2/4/8/16/64/256 calls to the
 measured function before timing sixteen calls. All targets had identical

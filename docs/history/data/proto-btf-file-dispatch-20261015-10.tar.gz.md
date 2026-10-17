@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-btf-file-dispatch-20261015-10.tar.gz`. R
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/admitted-call-cost/README.md](../../../experiments/proto/admitted-call-cost/README.md):
+From [experiments/proto/archive/performance/admitted-call-cost/README.md](../../../experiments/proto/archive/performance/admitted-call-cost/README.md):
 
 > A fresh build requires the matching existing #63 module-build tree and the
 > original frozen SC guard in `results/proto-btf-file-dispatch-20261015-10/`.

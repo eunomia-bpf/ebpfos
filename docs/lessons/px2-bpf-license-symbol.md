@@ -106,7 +106,7 @@ BPF guest preparation stops on the absent object and executes no program.
 
 ## Bound-entry timing control recurrence, 2026-10-15
 
-The first [bound-entry control](../../experiments/proto/bound-entry-cost/analysis.md) build again names its GPL data symbol `license` in the `license` section, and LLVM reports a duplicate symbol before any load. Rename the data symbol `bench_license` while preserving the section. `results/proto-bound-entry-cost-20261015-01/attempts/01-build/` retains that real failure; no verifier or execution credit is assigned to it.
+The first [bound-entry control](../../experiments/proto/archive/performance/bound-entry-cost/analysis.md) build again names its GPL data symbol `license` in the `license` section, and LLVM reports a duplicate symbol before any load. Rename the data symbol `bench_license` while preserving the section. `results/proto-bound-entry-cost-20261015-01/attempts/01-build/` retains that real failure; no verifier or execution credit is assigned to it.
 
 
 The October15 [erased-input differential](../../experiments/v-verifier/ERASED-OBJECT-INPUTS-20261015.md) again required a unique global name, __v_erased_license, for the license section. This is fixture assembly naming, not a verifier or admission repair; final frozen source records the corrected spelling.

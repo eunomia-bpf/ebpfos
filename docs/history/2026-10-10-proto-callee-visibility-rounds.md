@@ -14,7 +14,7 @@ the call? How much more does ordinary LLVM inlining recover?
 `-cpu host`, canonical stock Linux image
 `/workspaces/canonical/20261006-2d3e88d9f/image.bzImage` (source `2d3e88d9f`,
 guest reports 7.1.8). Clang/LLVM 18.1.3, BPF v3, `-O2`. Reuse the
-[live-value fixture](../../experiments/proto/call-live-values/work.bpf.c) with four and sixteen
+[live-value fixture](../../experiments/proto/archive/performance/call-live-values/work.bpf.c) with four and sixteen
 volatile inputs. The callee writes an observable field and returns `i ^ 1`;
 all inputs contribute to unsigned arithmetic after the return.
 
@@ -65,7 +65,7 @@ bytes/disassembly, KVM serial/output, 606 samples and result JSON (about 1.8 MiB
 The canonical image and library are read in place; no canonical IR/BTF is used.
 
 ```sh
-python3 experiments/proto/callee-visibility/run.py --out results/proto-callee-visibility-NEW
+python3 experiments/proto/archive/performance/callee-visibility/run.py --out results/proto-callee-visibility-NEW
 ```
 
 Next question: how does outlining a cold error path change stock verifier

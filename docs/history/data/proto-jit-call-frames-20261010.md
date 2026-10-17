@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-jit-call-frames-20261010`. Run date 2026
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/jit-call-frames/README.md](../../../experiments/proto/jit-call-frames/README.md):
+From [experiments/proto/archive/performance/jit-call-frames/README.md](../../../experiments/proto/archive/performance/jit-call-frames/README.md):
 
 > **Raw path.** `results/proto-jit-call-frames-20261010/`: compressed KVM serial
 > and output archive, 303 timing samples, result JSON, compiler commands, input

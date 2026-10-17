@@ -60,7 +60,7 @@ on `tsc`; its admission verdicts are retained, with no timings. The final
 ## One boundary on an executable linked subset
 
 C++ `scalars.cpp` statically links the63 source-body adapters and original
-native oracles retained by the [preceding cost study](../sched-body-cost/README.md).
+native oracles retained by the [preceding cost study](../archive/performance/sched-body-cost/README.md).
 These are59 configuration-dependent trivial bodies and four arithmetic
 bodies. They still have the same unrestricted `u64(4×u64)` fixture ABI;
 pointer/object contracts for the other72 are not invented. Version1 and2

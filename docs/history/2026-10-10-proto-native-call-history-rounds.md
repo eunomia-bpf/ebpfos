@@ -35,7 +35,7 @@ The long 64-target result is 0.559 extra ticks/call overall, with a broad spread
 Reproduce from the repository root:
 
 ```sh
-python3 experiments/proto/native-call-history/run.py --out results/proto-native-call-history-rerun
+python3 experiments/proto/archive/performance/native-call-history/run.py --out results/proto-native-call-history-rerun
 ```
 
 Next question: after a foreign-target history, how many calls to the measured function are needed before its short-batch difference disappears?

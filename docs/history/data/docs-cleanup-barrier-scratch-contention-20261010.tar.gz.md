@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-barrier-scratch-contention-202610
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/barrier-scratch-contention/README.md](../../../experiments/proto/barrier-scratch-contention/README.md):
+From [experiments/proto/archive/performance/barrier-scratch-contention/README.md](../../../experiments/proto/archive/performance/barrier-scratch-contention/README.md):
 
 > Image read in place: `.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage`, Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63 (2026-10-03), GCC 13.3/GNU ld 2.42. Module uses matching current headers/configuration. Component/controller Clang 18.1.3, BPF v3, existing libbpf. No canonical copies. Full report/reproduction. Preservation audit.
 

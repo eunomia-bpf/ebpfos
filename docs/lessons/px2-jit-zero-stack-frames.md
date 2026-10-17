@@ -4,7 +4,7 @@ BPF stack-storage metadata does not account for all machine frame traffic. A sta
 
 ## What happened
 
-On 2026-10-10 [30453f15](https://github.com/eunomia-bpf/ebpfos/commit/30453f15) loaded three controls on canonical stock `2d3e88d9f`, one-vCPU KVM, Clang 18.1.3, BPF v3 O2. Exported JIT bytes showed `push rbp; mov rsp,rbp` and `leave; ret` in every function despite zero BPF stack storage. Leaf and dispatcher each occupied 27 bytes, including hardening/NOPs. Adding the dispatcher cost a paired median 6.025 hardware cycles per iteration over 101 rounds of 4,096 calls; all 303 batch sums matched the arithmetic oracle. See [the report](../../experiments/proto/jit-call-frames/README.md), `results/proto-jit-call-frames-20261010/`. Entry RBX/R13 saves occurred once per batch, not on each callee invocation.
+On 2026-10-10 [30453f15](https://github.com/eunomia-bpf/ebpfos/commit/30453f15) loaded three controls on canonical stock `2d3e88d9f`, one-vCPU KVM, Clang 18.1.3, BPF v3 O2. Exported JIT bytes showed `push rbp; mov rsp,rbp` and `leave; ret` in every function despite zero BPF stack storage. Leaf and dispatcher each occupied 27 bytes, including hardening/NOPs. Adding the dispatcher cost a paired median 6.025 hardware cycles per iteration over 101 rounds of 4,096 calls; all 303 batch sums matched the arithmetic oracle. See [the report](../../experiments/proto/archive/performance/jit-call-frames/README.md), `results/proto-jit-call-frames-20261010/`. Entry RBX/R13 saves occurred once per batch, not on each callee invocation.
 
 ## Root cause
 

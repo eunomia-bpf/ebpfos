@@ -167,7 +167,7 @@ The [SC array-bound check/CSVs](../../experiments/sc-static-calls/UNIT-ARRAY-BOU
 
 ## Retained parameter contracts in rebuilt function bodies, 2026-10-16
 
-The [PX2 record-word cost prototype/CSVs](../../experiments/proto/sched-record-word-cost/analysis.md)
+The [PX2 record-word cost prototype/CSVs](../../experiments/proto/archive/performance/sched-record-word-cost/analysis.md)
 first fails LLVM verification because a rebuilt definition lacks its compile
 unit. Restoring the unit fixes IR verification but not binary BTF: the kernel
 rejects `FUNC record_before` with `Invalid arg#1` because its argument names
@@ -186,4 +186,4 @@ function contracts survived emission. No pointer fact comes from the debug
 layout; the positive caller still uses a real task-pointer producer.
 
 
-The October16 [budgeted-remainder prototype/CSVs](../../experiments/proto/sched-budget-cold-remainder/analysis.md) first leaves the original loop debug scope on an extracted helper and fails LLVM verification. Rebuilding its real primitive ABI fixes scope ownership. A later clone incorrectly marks an external worker local in BTF: the64-iteration timed caller refuses at1,000,001 instructions in caller context, then a diagnostic exclusion exposes specialized function-count changes. Preserving actual IR global/static linkage restores all original callers; the final five-form KVM admits153 programs with unchanged limits. Neither failed transport has valid timing or establishes an inherent cost of sinking a store. Inspect consumed binary linkage as well as return/parameter descriptions after extraction; a correct-looking IR call graph does not establish the verifier's checking context. Raw `results/proto-sched-budget-cold-remainder-20261016-01/` retains failed sources, objects and logs. No new pointer authority or verifier rule.
+The October16 [budgeted-remainder prototype/CSVs](../../experiments/proto/archive/performance/sched-budget-cold-remainder/analysis.md) first leaves the original loop debug scope on an extracted helper and fails LLVM verification. Rebuilding its real primitive ABI fixes scope ownership. A later clone incorrectly marks an external worker local in BTF: the64-iteration timed caller refuses at1,000,001 instructions in caller context, then a diagnostic exclusion exposes specialized function-count changes. Preserving actual IR global/static linkage restores all original callers; the final five-form KVM admits153 programs with unchanged limits. Neither failed transport has valid timing or establishes an inherent cost of sinking a store. Inspect consumed binary linkage as well as return/parameter descriptions after extraction; a correct-looking IR call graph does not establish the verifier's checking context. Raw `results/proto-sched-budget-cold-remainder-20261016-01/` retains failed sources, objects and logs. No new pointer authority or verifier rule.

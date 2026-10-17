@@ -4,7 +4,7 @@ A fixed code address and scratch array do not make short-entry timing independen
 
 ## What happened
 
-[f0d4f057](https://github.com/eunomia-bpf/ebpfos/commit/f0d4f057), the [native call-history prototype](../../experiments/proto/native-call-history/README.md),
+[f0d4f057](https://github.com/eunomia-bpf/ebpfos/commit/f0d4f057), the [native call-history prototype](../../experiments/proto/archive/performance/native-call-history/README.md),
 kept the measured loop's instructions, address and aligned scratch fixed.
 Before timing it called either the same function or cyclic sets of 1/2/8/64
 other functions through the same native indirect jump. All other functions
