@@ -1,0 +1,15 @@
+uncompiled_callee,compiled_scheduler_roots_reached,compiler_stage,compiler_message,scope
+wake_q_add,710,assembly-requirements,error: unlowered x86 assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage in wake_q_add at line 2165637458,overlapping source reach; no load or admission gain prediction
+do_idle,2,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,overlapping source reach; no load or admission gain prediction
+housekeeping_setup,2,native-boundary,outside module functions cannot become BPF support: __memblock_alloc_or_panic,overlapping source reach; no load or admission gain prediction
+sched_clock_init_late,1,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,overlapping source reach; no load or admission gain prediction
+sched_show_task,1,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,overlapping source reach; no load or admission gain prediction
+sysrq_sched_debug_show,1,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,overlapping source reach; no load or admission gain prediction
+__initstub__kmod_core__1225_4682_sched_core_sysctl_init7,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,overlapping source reach; no load or admission gain prediction
+__initstub__kmod_fair__823_162_sched_fair_sysctl_init7,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,overlapping source reach; no load or admission gain prediction
+__x64_sys_sched_getaffinity,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,overlapping source reach; no load or admission gain prediction
+__x64_sys_sched_getattr,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,overlapping source reach; no load or admission gain prediction
+__x64_sys_sched_getparam,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,overlapping source reach; no load or admission gain prediction
+clear_sched_clock_stable,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,overlapping source reach; no load or admission gain prediction
+housekeeping_init,0,native-boundary,outside module functions cannot become BPF support: memblock_free,overlapping source reach; no load or admission gain prediction
+wake_q_add_safe,0,assembly-requirements,error: unlowered x86 assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage in wake_q_add_safe at line 2165637458,overlapping source reach; no load or admission gain prediction
