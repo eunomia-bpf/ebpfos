@@ -1,19 +1,31 @@
 cause,functions,owner
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,53,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,42,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,25,P
-ownership: # must be referenced or trusted,5,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,57,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,44,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,29,P
+ownership: # must be referenced or trusted,9,U
+other: pointer store: destination is not writable,4,V
+native-boundary,3,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",3,V
 pointer_provenance: # invalid mem access 'scalar',3,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),3,V
 assembly: pointer exchange requires source alignment and typed pointer storage,2,V
+other: pointer store: stored value is untrusted or expired,2,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg2,2,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,1,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,1,U
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1,U
-native-boundary,1,V
+memory_bounds: access beyond BTF type bounds,1,V
+"native-boundary: native inline __preempt_count_add in __balance_push_cpu_stop: refused frame: non-scalar, c",1,V
 "native-boundary: native inline __preempt_count_add in __schedule: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline __preempt_count_add in migration_cpu_stop: refused frame: non-scalar, comput",1,V
+"native-boundary: native inline __preempt_count_add in sched_tick: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline get_current in __set_cpus_allowed_ptr_locked: refused frame: non-scalar, com",1,V
 "native-boundary: native inline variable__ffs in select_task_rq: refused frame: non-scalar, computational or",1,V
-other: pointer store: destination is not writable,1,V
-other: pointer store: stored value is untrusted or expired,1,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg2,1,V
+other: # is not a scalar,1,V
+other: arg1 expected pointer to func,1,V
+other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
+other: kernel function kfree args## pointer type UNKNOWN  is not supported,1,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg0,1,V
+return_abi: At subprogram exit the register # is not a scalar value (ptr_),1,V
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),1,V
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),1,V
