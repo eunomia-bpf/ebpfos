@@ -55,3 +55,5 @@ inherited2,048-subprogram ceiling and1,000,000 processed-instruction limit
 remain unchanged. [Arrival identity and scope](image-intake-analysis.md).
 The generic source guard-placement repair and a successful differential for
 this function remain open; no all-image or general compatibility proof follows.
+
+After `6a3fde124` was pushed, [retirement](image-intake-data/batch-15/fault-retirement.csv) removed 9,105 completed failed-launch/raw/code-duplicate files / 696,803,328 allocated bytes across four owned paths. The failed1 raw citation is now historical;the full fault archive and all6,690 current canonical artifact references remain hash-identical. The active retry,its28 offered triples,source units and both images remain. No live reader referenced a removed path;two RT build roots remain below3GiB.
