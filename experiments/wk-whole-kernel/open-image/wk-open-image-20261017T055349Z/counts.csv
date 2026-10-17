@@ -1,8 +1,8 @@
 metric,value
 total,20965
-completed,16640
-pending,4325
-compiled,9208
+completed,16704
+pending,4261
+compiled,9211
 own_body_admitted,3782
 complete_load_admitted,3725
 entries_executed,0
