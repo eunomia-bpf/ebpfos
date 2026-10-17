@@ -167,3 +167,5 @@ for the actual image and272 original artifacts instead of duplicating them.
 [Exact replay](effect-recovery-data/archive.csv), [selected inputs](effect-recovery-data/inputs.csv).
 Raw/build copies retire after this analysis and its small CSVs are pushed;
 two RT build roots remain under3GiB.
+
+After `78660f5aa` and arrival `bad1cc330` were pushed, RT retired only the completed effect replay build and its four guest-export trees as part of the [joint cleanup](../rt-live/image-intake-data/batch-12/retirement.csv). These raw citations are now historical. Exact frozen source/controllers/migration replay, the835-member shared PP bundle, all CSVs, both execution-image inputs and canonical2192 references remain checked and hash-identical. Two reusable RT build roots remain.

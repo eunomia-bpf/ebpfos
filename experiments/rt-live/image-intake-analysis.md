@@ -247,3 +247,5 @@ No whole-image compilation/admission batch or per-call instruction change is
 made. Guest launch staging auto-retires after checked export; completed raw and
 preparation duplicates retire after evidence push. Two RT build roots remain
 below3GiB, alongside the active per-process effect-recovery step.
+
+After `bad1cc330` and effect recovery `78660f5aa` were pushed, [retirement](image-intake-data/batch-12/retirement.csv) removed45718 completed files /1215762432 allocated bytes across14 owned paths: arrival preparation/runtime/dump copies, collection-error scratch, the per-process replay build and all seven completed KVM export trees. Raw citations above are now historical. All6576 canonical2192 object/authority/final-IR references, current manifest, original execution images, compact source/executable archives and the reused PP bundle stayed present and hash-identical before/after. [Readback checks](image-intake-data/batch-12/retirement-checks.csv). No process referenced a removed path;no foreign path was removed. Two reusable RT roots remain.
