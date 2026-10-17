@@ -1,0 +1,3 @@
+function,module,status,stage,reason,diagnostic
+nsfs_put_data,fs,native,emit,native-entry: emitted_native_contract_argument_0,{}
+dyn_event_seq_show,kernel/trace,native,emit,native-entry: emitted_native_contract_argument_1,{}

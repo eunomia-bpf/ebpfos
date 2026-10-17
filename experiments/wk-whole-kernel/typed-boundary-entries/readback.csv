@@ -1,0 +1,4 @@
+check,actual,passed,new_KVM_calls
+compressed derived replay members match,180,True,0
+cold refusals attributed before any entry load,2,True,0
+retained-parent host controls,2,True,0
