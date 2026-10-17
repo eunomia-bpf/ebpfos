@@ -1,0 +1,2 @@
+function,id,object_sha256,object_bytes,real_root_symbol_bytes,root_BPF_slots,own_body_admission,closure_complete,new_link_credit
+sched_balance_rq,4497,d3c29b1370a7855e107871b623d5c3f72082ef0d5cad356f942477114f484267,644936,21200,2650,pending,pending,0

@@ -1,0 +1,16 @@
+metric,value
+originals,1012
+compiled,929
+previous_compiled,928
+compile_gains,1
+compile_losses,0
+logic_compile_gains,1
+wrapper_compile_gains,0
+real_gained_ELF_symbols,1
+gain_BPF_slots,2650
+own_body_admission,pending
+closure_complete,pending
+new_link_credit,0
+readback_compiler_calls,0
+readback_KVM_calls,0
+canonical_copies,0

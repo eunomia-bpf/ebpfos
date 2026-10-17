@@ -1,0 +1,7 @@
+# Independent BusyBox compilation join
+
+**929/1,012 originals compiled; one logic gain (`sched_balance_rq`), zero losses and zero wrapper gains** versus the preceding completed 928-function compilation. All canonical trace names and every published compile flag match the frozen root checkpoint. [Counts](joined-counts.csv), [actual gained body](gained-body.csv), [full worklist and compiler causes](analysis.md).
+
+The gained original has a real executable ELF BPF function symbol with 2,650 instruction slots (21,200 bytes); its object hash is in the extract. This BusyBox recipe emits 46 more slots than the separate scheduler checkpoint's 2,604-slot body: compilation credit is per named original and does not transfer a verdict across different objects. The 83 compiler stops reconcile exactly, including two assembly stops, zero unimplemented opcodes and pending dependency load/closure counts. Cause ranking and owner breakdown are retained separately.
+
+Raw checkpoint, identity and compiler diagnostics are `results/wk-busybox-open-scope-20261016T235158Z/{root-compile-checkpoint.json.gz,identity.json.gz,compile/}`; this reader and checks are compressed under that run's `root-checkpoint-readback/`. The saved object supplies a defined function body rather than a placeholder. This readback adds zero compiler/KVM calls, execution observations or linked functions. Own-body admission, closure and changed first verifier stops remain pending; default unchecked checkpoint flags are not admission losses. Active guest and compiler pins remain fixed.
