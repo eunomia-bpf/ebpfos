@@ -97,7 +97,8 @@ All {counts['checks']:,} checks pass;all {counts['released_graphs']} real graph 
  p=raw/'post-retirement-readback.json.gz'
  if p.exists():
   r=json.loads(gzip.decompress(p.read_bytes()));write(out/'retirement-readback.csv',[r])
-  with(out/'analysis.md').open('a')as f:f.write('\n[Post-retirement reader check](retirement-readback.csv):all '+str(r['current_existing_csvs_identical'])+' preexisting current CSVs and '+str(r['retained_transport_generated_csvs_identical'])+' generated retained-transport CSVs reproduce byte-for-byte with the removed paths absent;no new KVM execution.\n')
+  retained=[k for k in r if k.startswith('retained_')and k.endswith('_generated_csvs_identical')];assert len(retained)==1;key=retained[0];study=key.removeprefix('retained_').removesuffix('_generated_csvs_identical')
+  with(out/'analysis.md').open('a')as f:f.write('\n[Post-retirement reader check](retirement-readback.csv):all '+str(r['current_existing_csvs_identical'])+' preexisting current CSVs and '+str(r[key])+' generated retained-'+study+' CSVs reproduce byte-for-byte with the removed paths absent;no new KVM execution.\n')
  return counts
 
 def main():

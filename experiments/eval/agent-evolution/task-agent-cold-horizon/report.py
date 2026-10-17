@@ -76,6 +76,10 @@ The separate demand probe boot observes960 compiled mmap+960 compiled munmap cal
  if p.exists():
   r=json.loads(gzip.decompress(p.read_bytes()));write(out/'retirement-readback.csv',[r])
   with(out/'analysis.md').open('a')as f:f.write('\n[Post-retirement readback](retirement-readback.csv) reproduces both retained CSV sets with deleted paths absent;no new KVM calls.\n')
+ p=raw/'reader-repair.json.gz'
+ if p.exists():
+  r=json.loads(gzip.decompress(p.read_bytes()));write(out/'reader-repair.csv',[r])
+  with(out/'analysis.md').open('a')as f:f.write('\n[Reader/publication repair](reader-repair.csv):a base-reader KeyError in a renamed retained-study field initially stopped final extraction,but dependent publication still ran and cleanup commit'+r['bad_cleanup_commit']+' briefly contained an intermediate analysis. This corrected final horizon analysis restores the verified result;all'+str(r['original_result_CSVs_byte_identical'])+' original result CSVs and'+str(r['retained_demand_CSVs_byte_identical'])+' retained-demand generated CSVs are byte-identical. Raw initial failure and base source remain compressed. No new KVM or changed measurement.\n')
  return counts
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();print(json.dumps(extract(a.raw.resolve(),a.out.resolve()),indent=2))

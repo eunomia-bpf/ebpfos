@@ -1,0 +1,2 @@
+initial_failure,bad_cleanup_commit,original_verified_result,final_analysis_restored,original_result_CSVs_byte_identical,retained_demand_CSVs_byte_identical,new_KVM_calls
+Retirement sidecar retained-study key hardcoded in base reader,1a9901f44,dfd3669ff,True,47,42,0
