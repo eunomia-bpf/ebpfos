@@ -1,24 +1,24 @@
 cause,functions,owner
 native-boundary: source ABI differs from matching-image FUNC_PROTO,1081,P
-native-boundary,815,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,667,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",622,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,389,V
+native-boundary,837,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,673,U
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",625,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,392,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,382,V
-ownership: # must be referenced or trusted,366,U
-pointer_provenance: # invalid mem access 'scalar',155,V
+ownership: # must be referenced or trusted,367,U
+pointer_provenance: # invalid mem access 'scalar',157,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),113,V
 other: pointer store: destination is not writable,111,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",108,V
 unresolved_symbol: unresolved extern or call binding,94,P
 memory_bounds: access beyond BTF type bounds,61,V
-other: # type=scalar expected=fp,53,V
-codegen: unsupported argument ABI,52,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",51,V
+other: # type=scalar expected=fp,58,V
+codegen: unsupported argument ABI,57,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",52,V
 other: # cannot write into rdonly_untrusted_mem,46,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,41,U
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",39,V
-"memory_bounds: invalid access to map value, value_size=# off=# size=#",37,V
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",38,V
 btf_metadata: pointer store: stored value is not a BTF pointer,36,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,32,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,28,V
@@ -88,6 +88,7 @@ instruction: last insn is not an exit or jmp,2,U
 "native-boundary: native inline get_current in s_start.#: refused frame: non-scalar, computational or multi-",2,V
 "native-boundary: {""native_entries"":#,""stock_helper_reads"":#,""native_deferred_initializers"":#}",2,V
 native-reconcile: unresolved compiler packet ABI at native boundary,2,V
+"offset_bounds: # unbounded memory access, make sure to bounds check any such access",2,V
 offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,2,V
 "other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",2,V
 "other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",2,V
@@ -245,6 +246,8 @@ native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user
 "native-boundary: native inline fls in hash_add: refused frame: non-scalar, computational or multi-block bou",1,V
 "native-boundary: native inline fls64 in __dma_direct_alloc_pages: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline fls64 in check_return_code: refused frame: non-scalar, computational or mult",1,V
+"native-boundary: native inline fls64 in check_stack_read: refused frame: non-scalar, computational or multi",1,U
+"native-boundary: native inline fls64 in check_stack_write: refused frame: non-scalar, computational or mult",1,U
 "native-boundary: native inline fls64 in dma_free_noncontiguous: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline fls64 in dma_free_pages: refused frame: non-scalar, computational or multi-b",1,V
 "native-boundary: native inline fls64 in reg_bounds_sync: refused frame: non-scalar, computational or multi-",1,V
@@ -289,6 +292,7 @@ native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user
 "native-boundary: native inline get_current in bad_area_access_error: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline get_current in bpf_btf_get_fd_by_id: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline get_current in bpf_enable_stats: refused frame: non-scalar, computational or",1,V
+"native-boundary: native inline get_current in bpf_fill_super: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in bpf_get_btf_vmlinux: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline get_current in bpf_insn_prepare_dump: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline get_current in bpf_kallsyms_lookup_name: refused frame: non-scalar, computat",1,V
@@ -297,6 +301,7 @@ native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user
 "native-boundary: native inline get_current in bpf_map_copy_value: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline get_current in bpf_map_get_fd_by_id: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline get_current in bpf_map_update_value: refused frame: non-scalar, computationa",1,V
+"native-boundary: native inline get_current in bpf_parse_param: refused frame: non-scalar, computational or ",1,V
 "native-boundary: native inline get_current in bpf_probe_read_compat: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline get_current in bpf_probe_write_user: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline get_current in bpf_prog_bind_map: refused frame: non-scalar, computational o",1,V
@@ -572,7 +577,8 @@ native-boundary: native inline variable__ffs in intel_pmu_pebs_event_update_no_d
 "native-boundary: {""native_constant_formals"":#}
 {""native_null_formals"":#}
 {""native_entries"":#,""native_bodies",1,V
-"offset_bounds: # unbounded memory access, make sure to bounds check any such access",1,V
+"native-boundary: {""native_scalar_results"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",1,V
 "offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",1,V
 offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V
 "other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,V
