@@ -16,7 +16,7 @@ Current aa83 image KVM replay;32 fixed jobs;70 spinlock observer recursion misse
 Six scoped native hub bodies in image `fb4facfe88af` retain a fixed compiled/own-body/closure delta +0/+0/+0. [Scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T230151772514Z.md). Caller admission and full-run totals are reported separately below.
 <!-- END WK HUB BOARD -->
 
-Open-boundary whole image: **86 own admitted /170 compiled /192 completed of20,965**;20,773 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **112 own admitted /223 compiled /256 completed of20,965**;20,709 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 Target **kernel/sched (827 originals)**: last complete **814 compiled /310 own-body admitted /82 closure-complete**,compiler f976/image aeda. Current01061/aa83 refresh finishes **814/827 compilations,0 gains/0 losses**; own/closure joining continues. [Complete census](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261017T022753Z/analysis.md),[current compiler checkpoint](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261017T043830Z/sched-compile/analysis.md).
 

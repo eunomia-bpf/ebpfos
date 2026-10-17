@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+4313,select_task_rq,0,not_compiled,,"native-boundary: native inline variable__ffs in select_task_rq: refused frame: non-scalar, computational or",,V
+4314,set_task_cpu,1,admitted,0,,,
+4315,ttwu_do_activate,1,admitted,0,,,
+4316,activate_task,1,rejected,-22,ownership: # must be referenced or trusted,28,U
+4317,__do_trace_sched_migrate_task,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,V
+4318,select_fallback_rq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+4319,set_cpus_allowed_force,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,V
+4320,sched_change_begin,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',34,V
+4321,sched_change_end,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',9,V
+4322,__resched_curr,1,rejected,-22,ownership: # must be referenced or trusted,37,U
+4323,__do_trace_sched_set_need_resched_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,55,V
+4324,__do_trace_ipi_send_cpu,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+4325,__do_trace_sched_wake_idle_without_ipi,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,V
+4326,single_task_running,1,admitted,0,,,
+4327,set_cpus_allowed_ptr,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,V
+4328,__set_cpus_allowed_ptr,1,admitted,0,,,
+4329,_task_rq_lock,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),59,V
+4330,__set_cpus_allowed_ptr_locked,0,not_compiled,,"native-boundary: native inline get_current in __set_cpus_allowed_ptr_locked: refused frame: non-scalar, com",,V
+4331,push_cpu_stop,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+4332,migration_cpu_stop,0,not_compiled,,"native-boundary: native inline __preempt_count_add in migration_cpu_stop: refused frame: non-scalar, comput",,V
+4333,move_queued_task,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),92,V
+4334,task_rq_unlock,1,admitted,0,,,
+4335,schedule,1,admitted,0,,,
+4336,__schedule,0,not_compiled,,"native-boundary: native inline __preempt_count_add in __schedule: refused frame: non-scalar, computational ",,V
+4337,__do_trace_sched_entry_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,46,V
+4338,__schedule_bug,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+4339,do_set_cpus_allowed,1,rejected,-22,ownership: # must be referenced or trusted,28,U
+4340,put_prev_set_next_task,1,rejected,-13,other: pointer store: stored value is untrusted or expired,21,V
+4341,__do_trace_sched_switch,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,60,V
+4342,finish_task_switch,1,rejected,-22,ownership: # must be referenced or trusted,147,U
+4343,__do_trace_sched_exit_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,46,V
+4344,__migrate_task,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+4345,sched_show_task,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+4346,preempt_schedule_notrace,1,admitted,0,,,
+4347,preempt_schedule,0,not_compiled,,native-boundary,,V
+4348,preempt_schedule_common,1,admitted,0,,,
+4349,migrate_enable,1,admitted,0,,,
+4350,___migrate_enable,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,V
+4351,migrate_disable,1,admitted,0,,,
+4352,kick_process,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,40,V
+4353,io_schedule_timeout,1,admitted,0,,,
+4354,io_schedule,1,admitted,0,,,
+4355,default_wake_function,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,18,V
+4356,__trace_set_need_resched,1,admitted,0,,,
+4357,__trace_set_current_state,1,admitted,0,,,
+4358,__do_trace_sched_set_state_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,61,V
+4359,__initstub__kmod_core__1269_8858_migration_initearly,1,admitted,0,,,
+4360,__initstub__kmod_core__1225_4682_sched_core_sysctl_init7,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+4361,__cond_resched_rwlock_write,1,admitted,0,,,
+4362,__cond_resched_rwlock_read,1,admitted,0,,,
+4363,__cond_resched_lock,1,admitted,0,,,
+4364,raw_spin_rq_lock_nested,1,admitted,0,,,
+4365,raw_spin_rq_trylock,1,admitted,0,,,
+4366,double_rq_lock,1,admitted,0,,,
+4367,wake_q_add,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,V
+4368,wake_q_add_safe,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,V
+4369,wake_up_q,1,rejected,-13,other: pointer store: destination is not writable,11,V
+4370,resched_curr,1,admitted,0,,,
+4371,resched_curr_lazy,1,admitted,0,,,
+4372,resched_cpu,1,admitted,0,,,
+4373,set_load_weight,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,231,U
+4374,sched_task_on_rq,1,admitted,0,,,
+4375,get_wchan,1,admitted,0,,,
+4376,enqueue_task,1,rejected,-22,ownership: # must be referenced or trusted,21,U
