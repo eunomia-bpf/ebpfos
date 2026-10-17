@@ -1,0 +1,3 @@
+arm,metric,original_ns,specialized_ns,native_before_ns,native_after_ns,specialized_over_original,specialized_over_native_before,specialized_over_native_after
+forward,syscall,52.92131,54.07534,51.76528,51.85869,1.021806527465023,1.0446256641517249,1.042744041548292
+forward,application,1489757.8,1311630.48,1357172.22,1235588.88,0.8804320272731581,0.9664436544390806,1.0615428005470557
