@@ -135,3 +135,11 @@ x86_pmu_event_unmapped,176,native-boundary,native-boundary: outside original fun
 x86_pmu_add,177,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,collect_events
 hw_perf_event_destroy,193,"native-boundary: native inline arch_atomic_dec in hw_perf_event_destroy: refused frame: non-scalar, computa",native-boundary: outside original function lacks a checked native binding,x86_release_hardware
 allocate_fake_cpuc,194,"native-boundary: native inline variable__ffs in allocate_fake_cpuc: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,intel_cpuc_finish;intel_cpuc_prepare
+x86_pmu_enable_event,214,native-boundary,native-boundary: outside original function lacks a checked native binding,__x86_pmu_enable_event
+events_ht_sysfs_show,219,native-boundary,native-boundary: outside original function lacks a checked native binding,stpcpy
+perf_msr_probe,231,"native-boundary: native inline native_read_msr_safe in perf_msr_probe: refused frame: non-scalar, computati",native-boundary: outside original function lacks a checked native binding,not_visible
+branch_type,233,native-boundary,native-boundary: outside original function lacks a checked native binding,get_branch_type
+get_branch_type,234,"native-boundary: native inline get_current in get_branch_type: refused frame: non-scalar, computational or ",native-boundary: outside original function lacks a checked native binding,decode_branch_type
+branch_type_fused,236,native-boundary,native-boundary: outside original function lacks a checked native binding,get_branch_type
+amd_pmu_v2_enable_all,241,native-boundary: native inline __wrmsrq in amd_pmu_v2_enable_all: refused frame: inline instruction operand,native-boundary: outside original function lacks a checked native binding,amd_pmu_lbr_enable_all
+amd_pmu_v2_disable_all,242,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,amd_pmu_check_overflow;amd_pmu_lbr_disable_all

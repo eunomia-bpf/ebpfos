@@ -35,6 +35,7 @@ fair_server_pick_task,2,P
 find_get_task,2,P
 find_later_rq,2,P
 find_lock_later_rq,2,P
+get_branch_type,2,P
 get_next_freq,2,P
 on_each_cpu_cond_mask,2,P
 pick_next_pushable_dl_task,2,P
@@ -58,8 +59,12 @@ __update_load_avg_cfs_rq,1,P
 __wait_on_bit_lock,1,P
 __x64_sys_getcpu,1,P
 __x64_sys_gettimeofday,1,P
+__x86_pmu_enable_event,1,P
 account_guest_time,1,P
 account_system_time,1,P
+amd_pmu_check_overflow,1,P
+amd_pmu_lbr_disable_all,1,P
+amd_pmu_lbr_enable_all,1,P
 apply_alternatives,1,P
 arch_cpu_idle_prepare,1,P
 arch_exit_to_user_mode_prepare,1,P
@@ -69,6 +74,7 @@ cond_tick_broadcast_enter,1,P
 cond_tick_broadcast_exit,1,P
 cpudl_find,1,P
 dattrs_equal,1,P
+decode_branch_type,1,P
 dl_clear_root_domain,1,P
 dl_cpuset_cpumask_can_shrink,1,P
 dl_task_check_affinity,1,P
@@ -97,6 +103,7 @@ intel_cpuc_finish,1,P
 intel_cpuc_prepare,1,P
 ksysfs_init,1,P
 memblock_free,1,P
+not_visible,1,P
 perf_sample_event_took,1,P
 pick_earliest_pushable_dl_task,1,P
 pick_next_task_fair,1,P
@@ -115,6 +122,7 @@ sched_setaffinity,1,P
 set_preempt_buddy,1,P
 setup_new_dl_entity,1,P
 simple_strtoull,1,P
+stpcpy,1,P
 sugov_kthread_stop,1,P
 sugov_update_single_freq,1,P
 syscall_get_nr,1,P
