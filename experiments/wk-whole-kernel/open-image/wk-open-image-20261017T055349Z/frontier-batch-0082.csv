@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+5254,printk_force_console_exit,1,admitted,0,,,,
+5255,is_printk_force_console,1,admitted,0,,,,
+5256,__printk_safe_enter,1,admitted,0,,,,
+5257,__printk_safe_exit,1,admitted,0,,,,
+5258,__printk_deferred_enter,1,admitted,0,,,,
+5259,__printk_deferred_exit,1,admitted,0,,,,
+5260,is_printk_legacy_deferred,1,admitted,0,,,,
+5261,nbcon_reacquire_nobuf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5262,nbcon_context_try_acquire,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5263,nbcon_context_try_acquire_requested,1,rejected,-13,memory_alignment: misaligned access off (#; #)+# size #,56,56,V
+5264,nbcon_exit_unsafe,1,admitted,0,,,,
+5265,__nbcon_context_update_unsafe,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5266,nbcon_context_can_proceed,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5267,nbcon_context_release,1,rejected,-13,other: pointer store: destination is not writable,34,34,V
+5268,nbcon_enter_unsafe,1,admitted,0,,,,
+5269,nbcon_device_try_acquire,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5270,nbcon_device_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5271,printk_get_console_flush_type.5635,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5272,__nbcon_atomic_flush_pending_con,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5273,nbcon_get_default_prio,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5274,nbcon_emit_next_record,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5275,nbcon_get_cpu_emergency_nesting,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+5276,nbcon_can_proceed,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5277,nbcon_seq_read,1,admitted,0,,,,
+5278,nbcon_seq_force,1,rejected,-22,ownership: # must be referenced or trusted,20,20,U
+5279,nbcon_write_context_set_buf,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,12,12,V
+5280,nbcon_kthreads_wake,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,47,47,V
+5281,nbcon_kthread_stop,1,rejected,-22,ownership: # must be referenced or trusted,10,10,U
+5282,nbcon_kthread_create,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5283,nbcon_kthread_func,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+5284,nbcon_emit_one,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5285,nbcon_allow_unsafe_takeover,1,admitted,0,,,,
+5286,nbcon_legacy_emit_next_record,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5287,nbcon_atomic_flush_pending,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5288,__nbcon_atomic_flush_pending,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5289,nbcon_atomic_flush_unsafe,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5290,nbcon_cpu_emergency_enter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5291,nbcon_cpu_emergency_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5292,nbcon_alloc,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5293,nbcon_irq_work,1,rejected,-22,ownership: # must be referenced or trusted,8,8,U
+5294,nbcon_free,1,rejected,-22,ownership: # must be referenced or trusted,14,14,U
+5295,nbcon_kdb_try_acquire,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5296,nbcon_kdb_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5297,prb_reserve_in_last,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5298,desc_read,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',32,32,V
+5299,data_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5300,get_data,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (map_value),36,36,V
+5301,data_push_tail,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5302,space_used,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,8,V
+5303,prb_commit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5304,_prb_commit,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',12,12,V
+5305,desc_make_final,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5306,desc_update_last_finalized,1,admitted,0,,,,
+5307,_prb_read_valid,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5308,desc_read_finalized_seq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5309,prb_first_seq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5310,prb_next_reserve_seq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5311,prb_reserve,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5312,prb_final_commit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5313,prb_read_valid,1,rejected,-22,ownership: # must be referenced or trusted,15,15,U
+5314,prb_read_valid_info,1,rejected,-22,ownership: # must be referenced or trusted,21,21,U
+5315,prb_first_valid_seq,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+5316,prb_next_seq,1,rejected,-22,ownership: # must be referenced or trusted,18,18,U
+5317,prb_init,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,92,92,V
