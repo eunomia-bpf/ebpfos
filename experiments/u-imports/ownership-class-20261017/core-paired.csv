@@ -1,14 +1,14 @@
 id,function,control,before_rc,after_rc,before_own,after_own,ownership_first_stop_cleared,admitted,lost,before_message,after_message,before_instruction,after_instruction,before_source,after_source
-4316,activate_task,False,-22,0,rejected,admitted,1,1,0,R1 must be referenced or trusted,,call update_rq_clock#76241,,core.c:2156,core.c:2165
+4316,activate_task,False,-22,0,rejected,admitted,1,1,0,R1 must be referenced or trusted,,call update_rq_clock#76241,,core.c:2156,
 4322,__resched_curr,False,-22,-22,rejected,rejected,0,0,0,R1 must be referenced or trusted,R1 must be referenced or trusted,call __do_trace_sched_set_need_resched_tp#27597,call __do_trace_sched_set_need_resched_tp#27597,sched.h:895,sched.h:895
-4339,do_set_cpus_allowed,False,-22,-13,rejected,not_checked,0,0,0,R2 must be referenced or trusted,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",call __ebpfos_checked_destructive_status_p4985#29248,,core.c:2756,whole-image-load-test:1
+4339,do_set_cpus_allowed,False,-22,-13,rejected,not_checked,0,0,0,R2 must be referenced or trusted,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",call __ebpfos_checked_destructive_status_p4985#29248,,core.c:2756,
 4342,finish_task_switch,False,-22,-22,rejected,rejected,0,0,0,R1 must be referenced or trusted,R1 must be referenced or trusted,call __ebpfos_checked_destructive_status_p4965#29228,call __mmdrop#33793,core.c:5019,mm.h:55
-4376,enqueue_task,False,-22,0,rejected,admitted,1,1,0,R1 must be referenced or trusted,,call update_rq_clock#76241,,core.c:2156,core.c:2165
-4377,dequeue_task,False,-22,0,rejected,admitted,1,1,0,R1 must be referenced or trusted,,call update_rq_clock#76241,,core.c:2185,core.c:2197
-4378,deactivate_task,False,-22,0,rejected,admitted,1,1,0,R1 must be referenced or trusted,,call update_rq_clock#76241,,core.c:2185,core.c:2197
+4376,enqueue_task,False,-22,0,rejected,admitted,1,1,0,R1 must be referenced or trusted,,call update_rq_clock#76241,,core.c:2156,
+4377,dequeue_task,False,-22,0,rejected,admitted,1,1,0,R1 must be referenced or trusted,,call update_rq_clock#76241,,core.c:2185,
+4378,deactivate_task,False,-22,0,rejected,admitted,1,1,0,R1 must be referenced or trusted,,call update_rq_clock#76241,,core.c:2185,
 4383,dup_user_cpus_ptr,False,-22,-22,rejected,rejected,0,0,0,R1 must be referenced or trusted,R1 must be referenced or trusted,call __kmalloc_cache_node_noprof#33728,call __kmalloc_cache_node_noprof#33728,slab.h:1092,slab.h:1092
 4410,balance_callbacks,False,-22,-13,rejected,rejected,1,0,0,R1 must be referenced or trusted,pointer store: destination is not writable,call _raw_spin_rq_lock_irqsave#37074,*(u64 *)(r8 +0) = 0,core.c:5085,core.c:5016
-4413,nr_running,True,0,0,admitted,admitted,0,0,0,,,,,find.h:64,find.h:64
+4413,nr_running,True,0,0,admitted,admitted,0,0,0,,,,,,
 4449,dump_cpu_task,False,-22,-22,rejected,rejected,0,0,0,R1 must be referenced or trusted,R1 must be referenced or trusted,call show_regs#71473,call show_regs#71473,core.c:10550,core.c:10550
 4471,put_prev_task_fair,False,-22,-22,rejected,rejected,0,0,0,R1 must be referenced or trusted,R1 must be referenced or trusted,call __ebpfos_checked_destructive_status_p5186#29272,call __ebpfos_checked_destructive_status_p5186#29272,sched.h:3504,sched.h:3504
 4472,set_next_task_fair,False,-22,-22,rejected,rejected,0,0,0,R1 must be referenced or trusted,R1 must be referenced or trusted,call __ebpfos_checked_destructive_status_p5186#29272,call __ebpfos_checked_destructive_status_p5186#29272,sched.h:3504,sched.h:3504
@@ -17,12 +17,12 @@ id,function,control,before_rc,after_rc,before_own,after_own,ownership_first_stop
 4509,__sched_balance_update_blocked_averages,False,-22,-22,rejected,rejected,0,0,0,R1 must be referenced or trusted,R1 must be referenced or trusted,call __ebpfos_checked_destructive_status_p5186#29272,call __ebpfos_checked_destructive_status_p5186#29272,sched.h:3504,sched.h:3504
 4514,detach_task,False,-22,-22,rejected,rejected,0,0,0,R1 must be referenced or trusted,R1 must be referenced or trusted,call __ebpfos_checked_destructive_status_p4963#29226,call __ebpfos_checked_destructive_status_p4963#29226,core.c:2197,core.c:2197
 4524,update_curr_common,False,-22,-22,rejected,rejected,0,0,0,R2 must be referenced or trusted,R2 must be referenced or trusted,call update_se#76245,call update_se#76245,fair.c:1401,fair.c:1401
-4541,do_sched_yield,False,-22,0,rejected,admitted,1,1,0,R1 must be referenced or trusted,,call __ebpfos_checked_destructive_status_p4965#29228,,syscalls.c:1343,bound-native-object-consumers.c:1
+4541,do_sched_yield,False,-22,0,rejected,admitted,1,1,0,R1 must be referenced or trusted,,call __ebpfos_checked_destructive_status_p4965#29228,,syscalls.c:1343,
 4550,sched_dl_overflow,False,-22,-22,rejected,rejected,0,0,0,R1 must be referenced or trusted,R1 must be referenced or trusted,call _raw_spin_lock#37070,call _raw_spin_lock#37070,deadline.c:3583,deadline.c:3583
 4552,dl_rq_change_utilization,False,-22,-22,rejected,rejected,0,0,0,R1 must be referenced or trusted,R1 must be referenced or trusted,call __ebpfos_checked_destructive_status_p5186#29272,call __ebpfos_checked_destructive_status_p5186#29272,sched.h:3504,sched.h:3504
-4581,init_rt_rq,True,0,0,admitted,admitted,0,0,0,,,,,rt.c:95,rt.c:95
+4581,init_rt_rq,True,0,0,admitted,admitted,0,0,0,,,,,,
 4610,update_curr_rt,False,-22,-22,rejected,rejected,0,0,0,R2 must be referenced or trusted,R2 must be referenced or trusted,call update_se#76245,call update_se#76245,fair.c:1401,fair.c:1401
-4623,init_sched_rt_class,True,0,0,admitted,admitted,0,0,0,,,,,rt.c:2429,rt.c:2429
+4623,init_sched_rt_class,True,0,0,admitted,admitted,0,0,0,,,,,,
 4649,migrate_task_rq_dl,False,-22,-22,rejected,rejected,0,0,0,R1 must be referenced or trusted,R1 must be referenced or trusted,call __ebpfos_checked_destructive_status_p5186#29272,call __ebpfos_checked_destructive_status_p5186#29272,sched.h:3504,sched.h:3504
 4661,update_curr_dl,False,-22,-22,rejected,rejected,0,0,0,R2 must be referenced or trusted,R2 must be referenced or trusted,call update_se#76245,call update_se#76245,fair.c:1401,fair.c:1401
 4671,task_non_contending,False,-22,-22,rejected,rejected,0,0,0,R1 must be referenced or trusted,R1 must be referenced or trusted,call __ebpfos_checked_destructive_status_p5186#29272,call __ebpfos_checked_destructive_status_p5186#29272,sched.h:3504,sched.h:3504

@@ -1,0 +1,14 @@
+metric,value
+group,661
+controls,3
+actual_full_class_loads,1328
+class_first_stops_cleared,20
+own_body_admissions,14
+complete_admissions,14
+previous_U_scheduler_admissions,5
+not_in_frozen_linked_union,10
+lost,0
+controls_retained,3
+earlier_body_not_checked,3
+new_generated_hints,0
+new_read_promotions,0

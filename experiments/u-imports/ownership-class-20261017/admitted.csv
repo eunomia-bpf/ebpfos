@@ -1,0 +1,15 @@
+id,function,source,complete_load_admitted,previous_U_scheduler_admission,in_frozen_linked_union
+4316,activate_task,kernel-src/kernel/sched/core.c,True,True,True
+4376,enqueue_task,kernel-src/kernel/sched/core.c,True,True,True
+4377,dequeue_task,kernel-src/kernel/sched/core.c,True,True,False
+4378,deactivate_task,kernel-src/kernel/sched/core.c,True,True,True
+4541,do_sched_yield,kernel-src/kernel/sched/syscalls.c,True,True,True
+1282,read_persistent_clock64,kernel-src/arch/x86/kernel/rtc.c,True,False,False
+1803,acpi_register_gsi,kernel-src/arch/x86/kernel/acpi/boot.c,True,False,False
+1926,arch_cpuhp_kick_ap_alive,kernel-src/arch/x86/kernel/smpboot.c,True,False,False
+5350,handle_irq_desc,kernel-src/kernel/irq/irqdesc.c,True,False,False
+6455,read_persistent_wall_and_boot_offset,kernel-src/kernel/time/timekeeping.c,True,False,False
+7191,__set_tracer_option,kernel-src/kernel/trace/trace.c,True,False,False
+7877,event_trigger_register,kernel-src/kernel/trace/trace_events_trigger.c,True,False,False
+7878,event_trigger_unregister,kernel-src/kernel/trace/trace_events_trigger.c,True,False,False
+13130,inode_permission,kernel-src/fs/namei.c,True,False,False

@@ -1,0 +1,8 @@
+verdict,cause,functions
+rejected,ownership,638
+admitted,admitted,14
+not_checked,load_entry,3
+rejected,other,2
+rejected,btf_prototype,2
+rejected,memory_write_authority,1
+rejected,return_abi,1
