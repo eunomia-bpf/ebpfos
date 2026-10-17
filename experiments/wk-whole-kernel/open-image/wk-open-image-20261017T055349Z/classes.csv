@@ -1,14 +1,14 @@
 cause,functions,owner
-native-boundary,1163,V
+native-boundary,1173,V
 native-boundary: source ABI differs from matching-image FUNC_PROTO,1119,P
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",759,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,740,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,421,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",771,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,757,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,425,V
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,417,V
 ownership: # must be referenced or trusted,381,U
 pointer_provenance: # invalid mem access 'scalar',196,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),134,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",115,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",116,V
 other: pointer store: destination is not writable,113,V
 unresolved_symbol: unresolved extern or call binding,94,P
 codegen: unsupported argument ABI,87,V
@@ -30,7 +30,7 @@ assembly: pointer exchange requires source alignment and typed pointer storage,2
 other: pointer store: stored value is untrusted or expired,23,V
 pointer_provenance: # invalid mem access '<symbol>',22,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),21,V
-types: LLVM ERROR: unresolved indirect call target set before BPF code generation,19,SC
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,20,SC
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),17,V
 memory_alignment: misaligned access off (#; #)+# size #,16,V
@@ -71,6 +71,7 @@ assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 btf_prototype: arg## has invalid combination of tags,3,V
 btf_prototype: arg## scalar exceeds declared maximum #,3,V
 call_structure: recursive call,3,SC
+codegen: unsupported LLVM opcode,3,U
 "native-boundary: {""native_scalar_results"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",3,V
 no_diagnostic,3,V
@@ -119,6 +120,7 @@ assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,1,P
 assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,P
 assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,V
 assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,1,P
+"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1,P
 "assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,P
 btf_prototype: Arg## type UNION in <function>() is not supported yet.,1,V
 codegen: aggregate returns are not supported,1,V
@@ -390,6 +392,14 @@ native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user
 "native-boundary: native inline get_current in bad_area_access_error: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline get_current in bpf_btf_get_fd_by_id: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline get_current in bpf_dispatcher_change_prog: refused frame: non-scalar, comput",1,V
+"native-boundary: native inline get_current in bpf_ebpfos_effect_lock: refused frame: non-scalar, computatio",1,V
+"native-boundary: native inline get_current in bpf_ebpfos_effect_mutex_unlock: refused frame: non-scalar, co",1,V
+"native-boundary: native inline get_current in bpf_ebpfos_effect_signal: refused frame: non-scalar, computat",1,V
+"native-boundary: native inline get_current in bpf_ebpfos_effect_signal_pending: refused frame: non-scalar, ",1,V
+"native-boundary: native inline get_current in bpf_ebpfos_effect_task_flags: refused frame: non-scalar, comp",1,V
+"native-boundary: native inline get_current in bpf_ebpfos_effect_unlock: refused frame: non-scalar, computat",1,V
+"native-boundary: native inline get_current in bpf_ebpfos_effect_wait: refused frame: non-scalar, computatio",1,V
+"native-boundary: native inline get_current in bpf_ebpfos_effect_wait_locked: refused frame: non-scalar, com",1,V
 "native-boundary: native inline get_current in bpf_enable_stats: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline get_current in bpf_fill_super: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in bpf_get_btf_vmlinux: refused frame: non-scalar, computational",1,V

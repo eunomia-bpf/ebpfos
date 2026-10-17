@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+10120,ebpfos_function_route_pointer_result,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10121,ebpfos_function_route_identity_result,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10122,ebpfos_function_route_writeback_word,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10123,ebpfos_function_route_field_writeback,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10124,ebpfos_function_route_call,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10125,ebpfos_function_route_call_writeback,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10126,ebpfos_function_route_call_inout,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10127,ebpfos_function_route_call_field,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10128,ebpfos_function_route_ioctl,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10129,__initstub__kmod_function_stubs_generated__0_23_register_07,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10130,stub_0,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10131,bpf_ebpfos_effect_access_ok,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10132,bpf_ebpfos_effect_atomic_and8,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+10133,bpf_ebpfos_effect_atomic_fetch_add16,0,not_compiled,,codegen: unsupported LLVM opcode,,U
+10134,bpf_ebpfos_effect_atomic_or16,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+10135,bpf_ebpfos_effect_atomic_or8,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+10136,bpf_ebpfos_effect_atomic_xchg16,0,not_compiled,,codegen: unsupported LLVM opcode,,U
+10137,bpf_ebpfos_effect_atomic_xor8_sign,0,not_compiled,,codegen: unsupported LLVM opcode,,U
+10138,bpf_ebpfos_effect_bio_peek,0,not_compiled,,native-boundary,,V
+10139,bpf_ebpfos_effect_bio_read,0,not_compiled,,native-boundary,,V
+10140,bpf_ebpfos_effect_bio_write,0,not_compiled,,native-boundary,,V
+10141,bpf_ebpfos_effect_block_read,0,not_compiled,,native-boundary,,V
+10142,bpf_ebpfos_effect_block_write,0,not_compiled,,native-boundary,,V
+10143,bpf_ebpfos_effect_clear_user,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10144,bpf_ebpfos_effect_cond_resched,0,not_compiled,,native-boundary,,V
+10145,bpf_ebpfos_effect_copy_from_iter,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+10146,bpf_ebpfos_effect_copy_from_user,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+10147,bpf_ebpfos_effect_copy_to_iter,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+10148,bpf_ebpfos_effect_copy_to_user,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10149,bpf_ebpfos_effect_cpu_feature,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",22,V
+10150,bpf_ebpfos_effect_current_handle,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10151,bpf_ebpfos_effect_fasync,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+10152,bpf_ebpfos_effect_fatal_bug,1,admitted,0,,,
+10153,bpf_ebpfos_effect_file_flags,0,not_compiled,,native-boundary,,V
+10154,bpf_ebpfos_effect_fpu_wait,0,not_compiled,,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",,P
+10155,bpf_ebpfos_effect_io_port_read8,1,admitted,0,,,
+10156,bpf_ebpfos_effect_io_port_write8,1,admitted,0,,,
+10157,bpf_ebpfos_effect_irq_cmpxchg,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+10158,bpf_ebpfos_effect_iter_advance,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+10159,bpf_ebpfos_effect_iter_revert,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+10160,bpf_ebpfos_effect_iter_zero,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+10161,bpf_ebpfos_effect_lock,0,not_compiled,,"native-boundary: native inline get_current in bpf_ebpfos_effect_lock: refused frame: non-scalar, computatio",,V
+10162,bpf_ebpfos_effect_locked_u64_irqsave,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+10163,bpf_ebpfos_effect_mb,1,admitted,0,,,
+10164,bpf_ebpfos_effect_mutex_lock,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+10165,bpf_ebpfos_effect_mutex_new,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+10166,bpf_ebpfos_effect_mutex_unlock,0,not_compiled,,"native-boundary: native inline get_current in bpf_ebpfos_effect_mutex_unlock: refused frame: non-scalar, co",,V
+10167,bpf_ebpfos_effect_pkru_read,1,admitted,0,,,
+10168,bpf_ebpfos_effect_poll,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,SC
+10169,bpf_ebpfos_effect_ref_get,0,not_compiled,,native-boundary,,V
+10170,bpf_ebpfos_effect_ref_put,0,not_compiled,,native-boundary,,V
+10171,bpf_ebpfos_effect_send_ipi,1,admitted,0,,,
+10172,bpf_ebpfos_effect_sequence,0,not_compiled,,native-boundary,,V
+10173,bpf_ebpfos_effect_signal,0,not_compiled,,"native-boundary: native inline get_current in bpf_ebpfos_effect_signal: refused frame: non-scalar, computat",,V
+10174,bpf_ebpfos_effect_signal_pending,0,not_compiled,,"native-boundary: native inline get_current in bpf_ebpfos_effect_signal_pending: refused frame: non-scalar, ",,V
+10175,bpf_ebpfos_effect_task_flags,0,not_compiled,,"native-boundary: native inline get_current in bpf_ebpfos_effect_task_flags: refused frame: non-scalar, comp",,V
+10176,bpf_ebpfos_effect_time_real_ts64,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+10177,bpf_ebpfos_effect_tsc,1,admitted,0,,,
+10178,bpf_ebpfos_effect_tty_emit,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+10179,bpf_ebpfos_effect_unlock,0,not_compiled,,"native-boundary: native inline get_current in bpf_ebpfos_effect_unlock: refused frame: non-scalar, computat",,V
+10180,bpf_ebpfos_effect_wait,0,not_compiled,,"native-boundary: native inline get_current in bpf_ebpfos_effect_wait: refused frame: non-scalar, computatio",,V
+10181,bpf_ebpfos_effect_wait_locked,0,not_compiled,,"native-boundary: native inline get_current in bpf_ebpfos_effect_wait_locked: refused frame: non-scalar, com",,V
+10182,bpf_ebpfos_effect_wake,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+10183,ebpfos_effect_current,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
