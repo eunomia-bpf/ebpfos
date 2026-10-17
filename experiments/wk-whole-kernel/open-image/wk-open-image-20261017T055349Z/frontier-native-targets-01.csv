@@ -44,7 +44,9 @@ trace_create_file,10,P
 bpf_get_btf_vmlinux,9,P
 btf_show,9,P
 console_unlock,9,P
+do_getname_kernel,9,P
 htab_map_hash,9,P
+lookup_one_common,9,P
 perf_iterate_sb,9,P
 swiotlb_bounce,9,P
 __btf_type_int_is_regular,8,P
@@ -216,7 +218,6 @@ clockevents_config,4,P
 compute_scc_callchain,4,P
 desc_read,4,P
 desc_update_last_finalized,4,P
-do_getname_kernel,4,P
 do_trap,4,P
 ebpfos_binding_put,4,P
 ebpfos_component_typed_enter_inner,4,P
@@ -258,6 +259,7 @@ task_seq_get_next,4,P
 trigger_data_free,4,P
 umwait_update_control_msr,4,P
 unlock_device_hotplug,4,P
+unlock_rename,4,P
 update_last_data_if_empty,4,P
 verifier_remove_insns,4,P
 vmemmap_populate_address,4,P
@@ -301,6 +303,7 @@ _e820__mapped_any,3,P
 acpi_table_print_madt_entry,3,P
 alloc_buffer,3,P
 alloc_bulk,3,P
+alloc_empty_file_noaccount,3,P
 apic_smt_update,3,P
 apic_soft_disable,3,P
 apply_range_set_cb,3,P
@@ -529,6 +532,7 @@ __memblock_reserve,2,P
 __migrate_task,2,P
 __mincore_unmapped_range,2,P
 __modify_ftrace_direct,2,P
+__page_get_link,2,P
 __pause_named_trigger,2,P
 __percpu_counter_compare,2,P
 __perf_event_disable,2,P
@@ -564,7 +568,6 @@ __xstate_dump_leaves,2,P
 _set_pages_array,2,P
 add_tracer_options,2,P
 alarmtimer_enqueue,2,P
-alloc_empty_file_noaccount,2,P
 alloc_frame_masks,2,P
 alloc_htab_elem,2,P
 alloc_perf_context,2,P
@@ -873,6 +876,7 @@ kthread_flush_work_fn,2,P
 kvmemdup_bpfptr_noprof,2,P
 lock_device_hotplug,2,P
 lock_rename_child,2,P
+lock_two_directories,2,P
 lock_vma_under_rcu,2,P
 lru_activate,2,P
 lru_deactivate,2,P
@@ -1057,7 +1061,6 @@ try_one_irq,2,P
 try_to_unmap_one,2,P
 tsc_enable_sched_clock,2,P
 uid_hash_find,2,P
-unlock_rename,2,P
 unregister_console_locked,2,P
 unregister_event_command,2,P
 unregister_ftrace_command,2,P
@@ -1285,6 +1288,7 @@ __rt_mutex_start_proxy_lock,1,P
 __setparam_dl,1,P
 __setup_pebs_counter_group,1,P
 __sha256_final,1,P
+__start_renaming,1,P
 __sys_setfsgid,1,P
 __sys_setfsuid,1,P
 __sys_setgid,1,P
@@ -2188,9 +2192,9 @@ load_ucode_amd_bsp,1,P
 load_ucode_intel_bsp,1,P
 local_clock,1,P
 lock_mm_and_find_vma,1,P
-lock_two_directories,1,P
 log_buf_len_update,1,P
-lookup_one_common,1,P
+lookup_noperm_unlocked,1,P
+lookup_one_unlocked,1,P
 lookup_or_create_module_kobject,1,P
 loop_flag_is_zero,1,P
 lru_add_drain_per_cpu,1,P
@@ -2279,6 +2283,7 @@ page_cache_next_miss,1,P
 page_cache_prev_miss,1,P
 page_cache_ra_unbounded,1,P
 page_mkclean_one,1,P
+page_put_link,1,P
 page_writeback_cpu_online,1,P
 page_writeback_init,1,P
 pagefault_out_of_memory,1,P
