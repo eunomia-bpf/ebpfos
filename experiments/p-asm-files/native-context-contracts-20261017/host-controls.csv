@@ -1,0 +1,14 @@
+control,passed
+compiled-out inline fault marker survives,True
+compiled-out sleep marker survives,True
+conditional diagnostic is not unconditional sleepability,True
+inferred,True
+source call chain propagates duty,True
+pointee tags remain C string literals,True
+locking assertion remains an unmodeled obligation,True
+repeat,True
+registry repeat is exact,True
+wrong source,True
+only the three stock sleepability bits change,True
+flag repeat changes nothing,True
+unresolved contract writes no partial flags,True

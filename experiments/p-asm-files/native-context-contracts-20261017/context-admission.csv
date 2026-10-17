@@ -1,0 +1,7 @@
+arm,context,expected_admission,admitted,executed,stop
+before,non_sleepable,1,1,0,admitted
+before,sleepable,1,1,0,admitted
+before,sleepable_in_rcu,1,1,0,admitted
+after,non_sleepable,0,0,0,program must be sleepable to call sleepable kfunc put_timespec64
+after,sleepable,1,1,0,admitted
+after,sleepable_in_rcu,0,0,0,kernel func put_timespec64 is sleepable within rcu_read_lock region

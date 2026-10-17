@@ -183,3 +183,6 @@ WK’s [typed linked-scheduler readback/CSVs](../history/wk-runs/wk-runtime-prog
 The [October15 constant/packet check](../../experiments/p-asm-files/constant-packets-20261015.md) repeats the default CSV CRLF refusal during isolated commit preflight. Six key CSVs are normalized to LF before publication; compilation and guest products stay unchanged. Raw: results/p-constant-packet-20261015/publication-crlf-preflight.log.gz.
 
 SC’s [current-frontier readback](../../experiments/sc-static-calls/CURRENT-FRONTIER-20261016.md) repeated the default CSV terminator on October16. The private-index whitespace check stopped publication before updating HEAD. Explicit LF emission preserves all7 parsed records across both extracts; the actual failed check, initial CSVs and parsed-record comparison remain in `results/sc-current-frontier-20261016/`. No compiler or execution outcome changes.
+
+
+The [October17 native source-context contracts/CSVs](../../experiments/p-asm-files/native-context-contracts-20261017/analysis.md) repeat default CSV CRLF. The private staged whitespace check stops before commit. Normalize the extracts to LF and compare every parsed CSV cell before retrying;the original publication refusal and equality control remain under results/p-native-context-20261017/. Execution verdicts do not change.

@@ -90,3 +90,6 @@ accumulated name with `.str()` while its module is alive. The malformed report
 and producer remain at `results/pp-owner-discovery-20261016-07/`; the corrected
 real-source report and host controls retain the exact allocator name. This
 repairs reporting and does not change the policy's machine code.
+
+
+The [October17 source-context contracts/CSVs](../../experiments/p-asm-files/native-context-contracts-20261017/analysis.md) repeat borrowed JSON storage: retaining a parsed annotation as `StringRef` outlives the per-file input and corrupts the report's UTF-8. Copy the annotation with `.str()` before retaining it. The failed report is excluded; the corrected source inventory,13 host controls and actual KVM context verdicts are retained under `results/p-native-context-20261017/`. This is a reporting repair,not an execution-context proof.

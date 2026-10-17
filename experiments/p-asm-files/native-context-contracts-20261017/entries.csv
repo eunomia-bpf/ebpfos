@@ -1,0 +1,12 @@
+function,id,linked_in_place,reason
+__sched_clock_gtod_offset,0,1,retained; source context work incomplete
+cond_tick_broadcast_enter,1,1,retained; source context work incomplete
+cond_tick_broadcast_exit,2,1,retained; source context work incomplete
+cpu_util_cfs,3,1,retained; source context work incomplete
+cpu_util_cfs_boost,4,1,retained; source context work incomplete
+sched_cpu_util,5,1,retained; source context work incomplete
+sugov_get_util,6,1,retained; source context work incomplete
+effective_cpu_util,7,1,retained; source context work incomplete
+print_rt_rq,4297,1,retained; source context work incomplete
+print_dl_rq,4298,1,retained; source context work incomplete
+__x64_sys_sched_rr_get_interval,8,0,requires sleepable entry: put_timespec64

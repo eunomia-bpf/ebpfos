@@ -99,6 +99,8 @@ def main():
                         help="Original LLVM declarations for sized global scalar objects omitted from native DWARF")
     parser.add_argument("--native-body-ir", type=Path,
                         help="Complete native IR used for the unchanged machine object; infer checked user-address forwarding contracts before resolving IDs")
+    parser.add_argument("--native-context-contracts", type=Path,
+                        help="Generated positive source effects; add stock sleepability checks to registration metadata")
     args = parser.parse_args()
     if args.storage_btf and not args.btf_source:
         parser.error("storage-btf requires retained btf-source")
@@ -349,6 +351,15 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
     run("linux-final-link", [source / "scripts/link-vmlinux.sh", "ld.lld-18 --threads=1",
                             "-m elf_x86_64 -mllvm -import-instr-limit=5 -z noexecstack",
                             "-z max-page-size=0x200000 --build-id=sha1 --orphan-handling=warn", "vmlinux.unstripped"], env=environment)
+    if args.native_context_contracts:
+        context_tool = output / "native-resolver/apply-context-flags"
+        context_flags = shlex.split(subprocess.check_output(
+            ["llvm-config-18", "--cxxflags", "--ldflags", "--system-libs", "--libs", "object"], text=True))
+        run("native-context-tool", ["clang++-18", *context_flags, "-O1", "-std=c++17",
+            "-I" + str(btf_include), Path(__file__).resolve().with_name("apply_context_flags.cpp"),
+            "-l:libbpf.so.1", "-lelf", "-lz", "-o", context_tool])
+        run("native-context-flags", [context_tool, output / "vmlinux.unstripped",
+            args.native_context_contracts, output / "native-context-flags.json"])
     # Kallsyms grows .rodata after the pahole input was linked. Rebind only
     # allocation coordinates against this final ELF; preserve nominal IDs and
     # the allocated .BTF span before compression or symbol stripping.
