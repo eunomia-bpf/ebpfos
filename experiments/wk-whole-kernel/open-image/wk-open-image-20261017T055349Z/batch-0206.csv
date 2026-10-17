@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+13193,lookup_one_common,1,admitted,0,,,
+13194,lookup_one_qstr_excl,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),71,V
+13195,lookup_dcache,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),54,V
+13196,start_renaming,0,not_compiled,,native-boundary,,V
+13197,__start_renaming,0,not_compiled,,"native-boundary: native inline get_current in __start_renaming: refused frame: non-scalar, computational or",,V
+13198,start_removing_user_path_at,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+13199,__start_removing_path,0,not_compiled,,codegen: unsupported argument ABI,,V
+13200,__start_dirop,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),39,V
+13201,start_removing_noperm,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),22,V
+13202,start_removing_killable,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13203,start_removing_dentry,1,rejected,-22,ownership: # must be referenced or trusted,14,U
+13204,start_removing,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13205,start_creating_user_path,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+13206,filename_create,0,not_compiled,,codegen: unsupported argument ABI,,V
+13207,start_creating_path,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13208,start_creating_noperm,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),22,V
+13209,start_creating_killable,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13210,start_creating_dentry,1,rejected,-22,ownership: # must be referenced or trusted,14,U
+13211,start_creating,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13212,page_get_link,0,not_compiled,,native-boundary,,V
+13213,__page_get_link,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13214,page_put_link,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+13215,page_symlink,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,78,V
+13216,page_readlink,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+13217,page_get_link_raw,0,not_compiled,,native-boundary,,V
+13218,lookup_one_unlocked,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13219,lookup_one_positive_unlocked,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13220,lookup_one_positive_killable,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13221,lookup_one,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13222,lookup_noperm_unlocked,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),16,V
+13223,lookup_noperm_positive_unlocked,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13224,lookup_noperm,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),25,V
+13225,kernel_tmpfile_open,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13226,vfs_tmpfile,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',18,V
+13227,may_open,1,rejected,-22,ownership: # must be referenced or trusted,106,U
+13228,kern_path,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13229,hashlen_string,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,25,V
+13230,getname_kernel,0,not_compiled,,native-boundary,,V
+13231,follow_up,1,rejected,-22,ownership: # must be referenced or trusted,15,U
+13232,follow_down_one,1,rejected,-22,ownership: # must be referenced or trusted,16,U
+13233,follow_down,1,rejected,-13,other: pointer store: destination is not writable,39,V
+13234,end_renaming,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13235,end_creating_path,1,rejected,-22,ownership: # must be referenced or trusted,17,U
+13236,dentry_create,1,rejected,-13,other: pointer store: stored value is untrusted or expired,60,V
+13237,may_o_create,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+13238,atomic_open,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',19,V
+13239,__initstub__kmod_namei__483_1249_init_fs_namei_sysctls5,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,V
+13240,filename_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+13241,getname_flags,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+13242,getname_uflags,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+13243,__getname_maybe_null,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+13244,delayed_getname,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+13245,delayed_getname_uflags,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+13246,putname_to_delayed,0,not_compiled,,native-boundary,,V
+13247,dismiss_delayed_filename,1,rejected,-22,ownership: # must be referenced or trusted,11,U
+13248,complete_getname,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),7,V
+13249,nd_jump_link,1,rejected,-22,ownership: # must be referenced or trusted,59,U
+13250,may_linkat,1,rejected,-22,ownership: # must be referenced or trusted,54,U
+13251,start_dirop,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),13,V
+13252,kern_path_parent,0,not_compiled,,codegen: unsupported argument ABI,,V
+13253,start_removing_path,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13254,path_pts,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+13255,may_open_dev,1,admitted,0,,,
+13256,do_file_open,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,75,V
