@@ -12,7 +12,7 @@
 [RT1757 three-arm switch](../rt-live/image-intake-analysis.md): both switched guests restore all entries,0 errors;2 normal final-cohort workload blocks match native. Samples are lower bounds;8,292 recursion misses. Instrumented body/callee Δ−10..+555ns does not isolate binding cost. [Scope readback](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
 <!-- END WK REAL ENTRY -->
 
-Open-boundary whole image: **215 own admitted /415 compiled /512 completed of20,965**;20,453 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **231 own admitted /452 compiled /576 completed of20,965**;20,389 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 Target **kernel/sched**: **814 compiled /346 own /82 closed of827**,Δ0/+36/0. Gains:35 logic/1 initstub;0 trace-forwarders/0 tracing. [812 audited KVM receipts](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261017T043830Z/analysis.md). Compiler/image changed; no single-rule attribution.
 
