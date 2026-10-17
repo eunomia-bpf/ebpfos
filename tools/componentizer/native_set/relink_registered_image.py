@@ -16,7 +16,7 @@ import subprocess
 
 
 def storage_encoder_wrapper(encoder, *, btf_source=None, pahole=None, typed_globals=True, storage_btf=None,
-                            storage_completer=None, storage_source=None):
+                            storage_completer=None, storage_source=None, native_contracts=None):
     """Reuse linked BTF directly; only fresh DWARF encoding needs pahole."""
     prefix = "#!/usr/bin/env python3\nimport subprocess, sys\nargs = sys.argv[1:]\n"
     if btf_source is None:
@@ -33,6 +33,15 @@ def storage_encoder_wrapper(encoder, *, btf_source=None, pahole=None, typed_glob
                    repr(["--typed-storage"] if typed_globals else []))
     if storage_source is not None and storage_completer is None:
         raise ValueError("storage declarations require storage completion")
+    contracts = ""
+    if native_contracts is not None:
+        tool, body, registry, destination = (path.resolve() for path in native_contracts)
+        contracts = ("if target:\n"
+            "    result = subprocess.run(" + repr([str(tool), str(body)]) +
+            " + [target] + " + repr([str(registry), str(destination), str(destination) + '.json']) + ")\n"
+            "    if result.returncode: raise SystemExit(result.returncode)\n"
+            "    from pathlib import Path\n"
+            "    Path(" + repr(str(destination) + '.btf') + ").replace(target)\n")
     if storage_completer is not None:
         if not typed_globals:
             raise ValueError("storage completion requires typed globals")
@@ -46,7 +55,11 @@ def storage_encoder_wrapper(encoder, *, btf_source=None, pahole=None, typed_glob
             " + [args[-1], target, temporary, " + repr(mode) + "] + " +
             repr(["--source-storage=" + str(storage_source.resolve())] if storage_source else []) + ")\n"
             "    if result.returncode: raise SystemExit(result.returncode)\n"
-            "    Path(temporary).replace(target)\n")
+            "    Path(temporary).replace(target)\n") + contracts
+    if contracts:
+        return prefix + ("if target:\n"
+            "    result = subprocess.run(" + command + ")\n"
+            "    if result.returncode: raise SystemExit(result.returncode)\n") + contracts
     return prefix + "if target: raise SystemExit(subprocess.call(" + command + "))\n"
 
 
@@ -84,6 +97,8 @@ def main():
                         help="Fresh native storage descriptions to append to retained BTF using exact ELF/type matches")
     parser.add_argument("--storage-source", type=Path,
                         help="Original LLVM declarations for sized global scalar objects omitted from native DWARF")
+    parser.add_argument("--native-body-ir", type=Path,
+                        help="Complete native IR used for the unchanged machine object; infer checked user-address forwarding contracts before resolving IDs")
     args = parser.parse_args()
     if args.storage_btf and not args.btf_source:
         parser.error("storage-btf requires retained btf-source")
@@ -91,6 +106,8 @@ def main():
         parser.error("storage-source requires typed-globals")
     if args.btf_source and not args.machine_object:
         parser.error("btf-source requires machine-object")
+    if args.native_body_ir and not args.machine_object:
+        parser.error("native-body-ir requires the unchanged machine-object")
     if args.btf_source is None and args.pahole is None:
         parser.error("pahole is required without btf-source")
     if args.machine_object and (args.replacement or args.extra_object or args.prototype_set or args.checked_dispatch):
@@ -295,10 +312,22 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
         run("complete-global-vars-tool", ["clang++-18", *storage_flags, "-O2", "-std=c++17",
             "-I" + str(btf_include), Path(__file__).resolve().with_name("append_static_vars.cpp"),
             "-l:libbpf.so.1", "-lelf", "-lz", "-ldw", "-o", storage_completer])
+    native_contracts = None
+    if args.native_body_ir:
+        contract_tool = output / "native-resolver/infer-user-contracts"
+        contract_flags = shlex.split(subprocess.check_output(
+            ["llvm-config-18", "--cxxflags", "--ldflags", "--system-libs", "--libs", "core", "irreader"],
+            text=True))
+        run("native-user-contracts-tool", ["clang++-18", *contract_flags, "-O1", "-std=c++17",
+            "-I" + str(btf_include), Path(__file__).resolve().with_name("infer_user_contracts.cpp"),
+            "-l:libbpf.so.1", "-lelf", "-lz", "-o", contract_tool])
+        native_contracts = (contract_tool, args.native_body_ir, args.native_set,
+                            output / "native-address-contracts")
     pahole = output / "configured-pahole.py"
     pahole.write_text(storage_encoder_wrapper(global_vars, btf_source=args.btf_source,
         pahole=args.pahole, typed_globals=args.typed_globals, storage_btf=args.storage_btf,
-        storage_completer=storage_completer, storage_source=args.storage_source))
+        storage_completer=storage_completer, storage_source=args.storage_source,
+        native_contracts=native_contracts))
     pahole.chmod(0o755)
     environment = {**os.environ, "srctree": str(source), "objtree": str(output), "SRCARCH": "x86",
                    "MAKE": "true", "CC": str(wrapper), "CONFIG_SHELL": "/bin/sh", "NM": "llvm-nm-18",

@@ -1,0 +1,9 @@
+| Rule | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| Run native user-address inference inside image construction, after storage completion and before BTF ID resolution | New 0; **9 scheduler bodies retained and linked in place together**, lost 0; 29 contracts generated automatically | **4,096** native syscall/direct-kfunc cases, zero differences; kernel-pointer substitution rejects; forced rollback passes |
+
+`relink_registered_image.py --native-body-ir IR` builds and runs the existing generic inference tool using the IR for the unchanged aggregate machine object. It emits the contract fragment/report and embeds the resulting BTF; no manual BTF or declaration-file edit. Missing/invalid input fails the build. All8,518 callable IDs, prototypes and contracts match the prior image; the native copy callee is unchanged. Re-inference adds zero.18 source controls,4 pipeline cases and7 existing encoder checks pass.
+
+The unchanged nine-body object switches through two versions with one common journal;36 actual entry/JIT-byte observations match. Native/compiled BusyBox output matches; source-hit counts are unmeasured. No new admission credit beyond the prior rule, timing study, kernel/verifier change or whole-image BPF batch. [Key counts](counts.csv),[loads](loads.csv),[workload](workload.csv),[bindings](bindings.csv).
+
+Raw: `results/p-image-contracts-20261017/` (compressed commands, KVM verdicts, journals, family rows, initial missing-provider-header diagnostic and exact replay sources). [Identities](identities.csv),[source closure](source-dependencies.csv). Retained image: `.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/image-contracts/image/`; prior component/runtime remain under sibling `user-contracts/`. Canonical IR/BTF/images were borrowed, not copied; one P root build tree holds two native views. Raw and transient guest builds are retired after this analysis and CSVs are pushed.

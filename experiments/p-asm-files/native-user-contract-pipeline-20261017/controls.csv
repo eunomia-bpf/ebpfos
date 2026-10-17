@@ -1,0 +1,30 @@
+kind,case,rc,passed
+pipeline,without-body,0,True
+pipeline,with-body,0,True
+pipeline,repeat,0,True
+pipeline,invalid-body,3,True
+existing encoder,direct-encoder,0,True
+existing encoder,retained-without-dwarf-tool,0,True
+existing encoder,retained-repeat,0,True
+existing encoder,missing-retained-input,3,True
+existing encoder,fresh-dwarf-failure,19,True
+existing encoder,fresh-typed-0,0,True
+existing encoder,fresh-typed-1,0,True
+source,leaf,0,True
+source,direct,0,True
+source,transitive,0,True
+source,checked,0,True
+source,null_checked,0,True
+source,unused,0,True
+source,read,0,True
+source,write,0,True
+source,escape,0,True
+source,integer_escape,0,True
+source,pointer_escape,0,True
+source,missing_user,0,True
+source,wrong_tag,0,True
+source,nonnull,0,True
+source,unknown,0,True
+source,weak_body,0,True
+source,mixed,0,True
+source,merge,0,True

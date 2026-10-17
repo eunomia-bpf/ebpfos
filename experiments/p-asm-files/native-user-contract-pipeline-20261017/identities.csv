@@ -1,0 +1,17 @@
+path,bytes,sha256
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/image-contracts/image/vmlinux,77573784,4a8f1a20daf3a92300619ae03e6ab6c0b1d8c4611397b5ca9f9fc5a28660004f
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/image-contracts/image/arch/x86/boot/bzImage,3449856,0856c63dc9f3963e8292ac2644ace8d6623cbdcd2b1a1e148d30f5a8b32e0b7b
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/image-contracts/image/native-resolver/infer-user-contracts,143408,bfb0dd339127974888f13ef007ed716a6d273aba0e7021e34e458a8ffca78931
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/image-contracts/image/native-address-contracts.def,1398,dca794eb0439acde369a814293a378ffde1a5a7924a071dc5d4ca003af987fe6
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/image-contracts/image/configured-pahole.py,2207,23f5dabe2776d1dd0fe1626a945f7ac69c071977cedefbeb2bd198d9e4f9b8ea
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/image-contracts/seed.btf,3214854,8c371ac561c838450473d48d24c1cedc5de0770254acaefb8427ba1a61c35861
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/user-contracts/component/component.o,1165664,8411c069775805cecb18dde3bd054da3fdf087785a26f7b78af680c58dba8451
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/user-contracts/component/component-final.bc,1638236,00b9eac7ef515f1b1a5c607dc33f14add3fd2c6fbd83b29bb89a03059962321a
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/user-contracts/component/fields.tsv,244,2f61d78e1cd89ed243c51977ed4e19fa3d023242dfea2de33b16bbed4d003523
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/user-contracts/component/entry-sites.json,1962,721dd61359a3911c6a9921b448ad640a678cec230e8af40d64b061ea40ed79c4
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/user-contracts/runtime/controller,6881088,e28fd336f99b1fce8c16caedbf457f0d03a0127b8c31ecbffa51addb27ce85c2
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/user-contracts/runtime/function_entries.bpf.o,13856,29c202b7dff97d9b2859a56329eeae5ac42952978fde44591895ec4fa877756a
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/user-contracts/family,3784136,72c653706a7c27d975abf61e8524a5332573de6f40fa5c650d2542e7bbd59b2c
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/jit-usage/native.bc,138171168,bf35e4462a9d17e11d9aa1da56e0ba19ebfe7f42a20dcc1011154ee05ebfabd4
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/jit-usage/vmlinux.o,125970720,f7a37416ea5f2d80f767fbeb09be6a108b4691853ba3f46d39337ceb39d8f7f8
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/user-contracts/image/vmlinux,77573776,a4810844a9fd6dd7668766974ea67cd524dc8132468110a6033402ffafd529b9
