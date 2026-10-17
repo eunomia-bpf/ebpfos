@@ -34,6 +34,8 @@ def main():
     for name in ['baseline','work','out','staged-units','tables','image']:
         p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--jobs',type=int,default=2)
+    p.add_argument('--baseline-units-only',action='store_true',
+                   help='control arm: link the same retained providers without recompilation')
     a=p.parse_args();B=a.baseline.resolve();W=a.work.resolve();O=a.out.resolve();O.mkdir(parents=True,exist_ok=True)
     identity=read(B/'identity.json.gz');index=read(a.staged_units/'assembly-inputs.json.gz')
     with gzip.open(B/'per-function.jsonl.gz','rt')as f:rows={int(r['id']):r for r in map(json.loads,f)}
@@ -59,7 +61,7 @@ def main():
     runner.CACHE=Cache(ROOT/'results/wk-cache',O)
     runner.CACHE.context=read(a.staged_units/'source-record.json.gz')['record']['recipe']['context']
     runner.ROOT=ROOT
-    measured=copy.deepcopy(identity);measured.update(scope='actual per-CPU arithmetic failure class; compiled provider composition',baseline=str(B),compiler_delta='tables.so only',entries_executed=False)
+    measured=copy.deepcopy(identity);measured.update(scope='actual per-CPU arithmetic failure class; compiled provider composition',baseline=str(B),compiler_delta='none; retained baseline units'if a.baseline_units_only else'tables.so only',entries_executed=False)
     measured['compiler']=dict(identity['compiler'],**{'tables.so':hashlib.sha256(a.tables.read_bytes()).hexdigest()})
     pack(O/'identity.json.gz',measured);pack(O/'controller.json.gz',dict(argv=sys.argv,selected_functions=len(selected),jobs=a.jobs,guest_cpus=4,guest_memory_mb=4096))
     (W/'tables.so').write_bytes(a.tables.read_bytes())if a.tables.resolve()!=W/'tables.so'else None
@@ -82,9 +84,10 @@ def main():
         pack(O/'units'/f'{i}.bc.gz',terminal.read_bytes());pack(O/'objects'/f'{i}.o.gz',obj.read_bytes())
         rows[i].update(compiled=True,compiler_stage='compiled',compiler_message='',verification='pending',input_ir_hash=item['assembly_sha256'])
     try:
-        with ThreadPoolExecutor(a.jobs)as pool:
-            for n,_ in enumerate(pool.map(compile_one,index),1):
-                if n%10==0:print('class compilation',n,'/',len(index),flush=True)
+        if not a.baseline_units_only:
+            with ThreadPoolExecutor(a.jobs)as pool:
+                for n,_ in enumerate(pool.map(compile_one,index),1):
+                    if n%10==0:print('class compilation',n,'/',len(index),flush=True)
         names={r['function']:r for r in rows.values()};required_cache={};lock=threading.Lock()
         def unit(name):
             i=ids[name];path=W/'provider-units'/f'{i}.bc'
