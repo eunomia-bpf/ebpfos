@@ -90,7 +90,13 @@ All{counts['checks']} checks pass across{counts['query_syscalls']} real query sy
 Raw:`{raw.relative_to(ROOT)}/`;compressed controller/source/native policy, exact build commands, real QEMU image commands/serial, actual return/clock diagnostics and every timing/check row. Four CPUs/2GiB in every boot. No canonical IR/BTF/image copies. Reproduce with`run.py --prepare`,then the four labels/images and reversal flags in the frozen plan,then`report.py --raw RAW --out OUT`.
 ''')
  questions=[dict(question=q,result=r,evidence=e,limit=l)for q,r,e,l in [('coverage','Native-only baseline; no compiled-name credit','counts.csv','Separate census continues'),('overhead','Native distributions on preceding/task-entry kernels; query batch controls and successful matched allocations','query-contrasts.csv;allocation-contrasts.csv','Different frozen bundles/boots; no isolated framework instruction price'),('switching','No BPF/task selection; prior task-entry request measurements remain separate','../task-placement/selections.csv','No new publication or pause observation'),('safety','Exact query outputs, successful addresses, backing contents and complete unmap','checks.csv;allocations.csv','Finite original-native workload, not a verifier proof'),('usefulness','Negative control for inherited native-path cost; existing agent objective remains separate','../horizon/paid-calibration.csv','No new policy/application benefit')]]
- write(out/'research-questions.csv',questions);return counts
+ write(out/'research-questions.csv',questions)
+ receipt=raw/'retirement.json.gz'
+ if receipt.exists():
+  retirement=json.loads(gzip.decompress(receipt.read_bytes()));assert retirement['result_commit']=='6c1c28696'and retirement['archives_compared']>0
+  write(out/'retirements.csv',retirement['removed'])
+  with(out/'analysis.md').open('a')as f:f.write('\nAfter result commit`6c1c28696` was pushed, the owned native-entry build and older horizon raw directory were retired. Prepared/guest archive members were byte-compared against the owned build;older analysis and CSVs matched origin/main before removal. [Retirements](retirements.csv) record regular-file allocation, not exclusive filesystem savings. The latest task-placement/native-entry compressed raw runs, required frozen agent inputs, borrowed images/SDK and active census remain.\n')
+ return counts
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();print(json.dumps(extract(a.raw.resolve(),a.out.resolve()),indent=2))
 if __name__=='__main__':main()
