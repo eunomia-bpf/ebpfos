@@ -160,3 +160,5 @@ separate native/eBPF guests match all queue selectors/expiry state through
 eight replacements and rollbacks. Earlier failed loads and the later verbose
 log ENOSPC stay distinct. Both preceding fair component executable sections
 remain unchanged; arbitrary stack-index OR remains a separate obligation.
+
+The [2026-10-17 reader-family attempts/CSVs](../../experiments/p-asm-files/native-readonly-bodies-20261017/analysis.md) recur on LLVM18 BPFv4: masked offsets into an aligned stack buffer emit prohibited pointer OR and execute0 cases. Fixed unaligned buffer addresses isolate the reader family;all ten byte-count/data cases then verify and execute. This changes only the representative layout,not the compiler or any original scheduler pointer operation. The failed object and full diagnostic remain in the cited raw archive until its evidence is pushed.

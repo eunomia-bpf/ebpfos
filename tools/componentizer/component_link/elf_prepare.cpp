@@ -3,6 +3,7 @@
 #include "../debug_linkage.h"
 #include "../native_import_names.h"
 #include "code_address_arguments.h"
+#include "native_readonly_bodies.h"
 #include "../idioms/constant_word_division.h"
 #include "../idioms/parallel_pointer_selects.h"
 #include "../idioms/finite_effect_loops.h"
@@ -94,6 +95,7 @@ static unsigned externalGlobals(llvm::Module &module) {
 struct ElfPrepare : llvm::PassInfoMixin<ElfPrepare> {
  llvm::PreservedAnalyses run(llvm::Module &module, llvm::ModuleAnalysisManager &analyses) {
   bool changed = externalGlobals(module)!=0;
+  changed |= component_link::inlineNativeReadonlyBodies(module)!=0;
   // C-exported libraries can reach ELF emission without the subprogram pass.
   // Retain literal native names through libbpf's ordinary flavor lookup here
   // too, using the previously checked native prototype and call binding.

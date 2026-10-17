@@ -1,0 +1,2 @@
+function,source_before_bytes,source_after_bytes,source_instruction_delta,caller_before_bytes,caller_after_bytes,field_table_equal,field_table_sha256,native_boundary_calls_before,native_boundary_calls_after,boundary
+dattrs_equal,568,648,10,88,88,True,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,1,0,bcmp

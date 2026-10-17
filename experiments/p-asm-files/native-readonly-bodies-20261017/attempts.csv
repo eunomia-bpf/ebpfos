@@ -1,0 +1,11 @@
+command,complete,family_rc,family_summary,original_source_executed,original_source_linked
+results/p-native-readonly-bodies-20261017/paired-command.json.gz,True,5,"libbpf: prog 'compare': BPF program load failed: -EINVAL
+libbpf: prog 'compare': failed to load: -EINVAL
+libbpf: failed to load object '/family.o'
+load_rc=-22",False,False
+results/p-native-readonly-bodies-20261017/syscall/paired-command.json.gz,True,5,"libbpf: prog 'compare': BPF program load failed: -EACCES
+libbpf: prog 'compare': failed to load: -EACCES
+libbpf: failed to load object '/family.o'
+load_rc=-13",False,False
+results/p-native-readonly-bodies-20261017/release/paired-command.json.gz,True,0,pairs=4096 differences=0,False,False
+results/p-native-readonly-bodies-20261017/fixed/paired-command.json.gz,True,0,pairs=4096 differences=0,False,False

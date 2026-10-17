@@ -1,0 +1,9 @@
+test,check,result
+literal-native-imports,controls,11
+literal-native-imports,executable_sections_equal,True
+literal-native-imports,source_bodies_equal,True
+literal-native-imports,idempotent,True
+literal-native-imports,collision_refused,True
+code-address-arguments,controls,16
+code-address-arguments,host_pairs,8192
+code-address-arguments,kvm_claim,False

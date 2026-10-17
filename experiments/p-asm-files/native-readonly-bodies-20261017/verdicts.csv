@@ -1,0 +1,3 @@
+function,arm,rc,admitted,processed,load_instructions,stop,evidence
+dattrs_equal,before,-22,False,89,82,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",results/p-native-readonly-bodies-20261017/release/paired/before.verifier.bz2.gz
+dattrs_equal,after,-13,False,93,92,R5 invalid mem access 'scalar',results/p-native-readonly-bodies-20261017/release/paired/after.verifier.bz2.gz

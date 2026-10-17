@@ -73,3 +73,5 @@ retained in the same raw archive. Inspect emitted dependencies as well as
 emitted reads; a source graph alone misses later ordinary calls.
 
 [Physical void result](physical-void-result-btf.md), [native retargeting](bpf-specific-ir-native-retarget.md), [regressions before new rules](regressions-before-new-rules.md), [source read effects](nofault-reader-effect-order.md).
+
+The [2026-10-17 actual-body import/CSVs](../../experiments/p-asm-files/native-readonly-bodies-20261017/analysis.md) repeats the late-read boundary: `dattrs_equal`'s earlier address-word ABI cannot authorize the now-visible byte loads. Its native-prototype rejection moves to a scalar-memory rejection,with0 admissions. Restrict this new rule to the observed unsized `void *` interface;ordinary scalar-pointer imports stay unchanged,including a dedicated refusal control. Compiling an actual body preserves its operations but does not recover lost pointer capabilities.

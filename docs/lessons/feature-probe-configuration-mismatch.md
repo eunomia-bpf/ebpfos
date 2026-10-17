@@ -130,3 +130,5 @@ All eight requests, two actual verifier refusals and two no-change callback
 refusals per guest retain correct old/new decisions; graph lifetimes also pass.
 No configuration, syscall or verifier change is hidden behind the transport
 repair. The raw failed socket source and the final pipe/pidfd sources remain.
+
+The [2026-10-17 reader family/CSVs](../../experiments/p-asm-files/native-readonly-bodies-20261017/analysis.md) first attempts XDP on the unchanged NET-disabled scheduler image:load−22 before program verification,0 executed cases. The existing syscall test-run instead accepts fixed-offset context access and copies `ctx_in` back;the final run executes4,096 complete native-C/eBPF comparisons on that same image. No configuration change or XDP repair is claimed.

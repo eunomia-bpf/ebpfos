@@ -68,3 +68,5 @@ KVM registration boot. Eleven retained caller bodies gain twelve native call
 sites; original admission remains WK. No kernel argument check, Linux body,
 byte-count contract or verifier budget changes. Raw is compressed under
 `results/p-native-objects-20261013/`.
+
+The [2026-10-17 scheduler class/CSVs](../../experiments/p-asm-files/native-readonly-bodies-20261017/analysis.md) compiles actual closed read-only C bodies instead of inventing an unsized native pointer's extent. All77 class members are screened together;one byte-comparison call matches,76 definitions remain unchanged. The native-interface stop clears but the original still rejects at a scalar dereference. The actual imported C code matches its native-C oracle over4,096 complete eBPF KVM cases;this is not scheduler activation. Explicit contracts,unknown calls,writes and ambient storage remain excluded.
