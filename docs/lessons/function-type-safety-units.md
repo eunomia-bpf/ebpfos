@@ -236,3 +236,15 @@ projection bytes. Selected field offsets are checked against source declarations
 the explicit final `void *` owner bridge still supplies no ownership proof.
 
 The [RT selected-export context class](../../experiments/rt-live/context8459-analysis.md) finds16 whole-graph-admitted exports refused because an unreachable diagnostic entry calls bpf_find_vma. Native context eligibility now starts at the ABI-checked export and follows stock-resolved direct calls and every function-address callback; it keeps all reached helper/private-stack checks and refuses unknown tail/exception closure. Seven paired cold controls distinguish unused diagnostic code from direct/callee/inlined-callback/address-callback helper dependencies;3 safe controls open only inactive journals and4 reachable-helper cases still refuse. The initial map-lookup control had no retained helper after stock inlining and supplies no negative-control evidence. All16 original executable/authority pairs stay exact;normal and failure KVM link338 and restore338. Group membership and diagnostic scaffolding grant no field or execution-context authority.
+
+## PP source discovery, 2026-10-17
+
+The [PP source-allocation follow-up](../../experiments/pp-process-versions/owner-analysis.md)
+finds multiple BTF records named `file` in the actual image. A global name
+lookup refuses the otherwise valid publication. Follow the specific record
+reached by the constructor's real pointer loads, then match the selected source
+member and byte offset; do not merge all equal names into one identity. The
+factory association requires a direct allocation with source `noalias` and
+constant `allocsize`, a typed embedded table address and a publication store
+of that same value. Multiple supported associations refuse. This discovers
+an association, not object ownership or a view-lifetime proof.

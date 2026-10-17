@@ -119,3 +119,18 @@ metadata, runtime check or pointer type is introduced.
 ## Analysis-map lookup recurrence, 2026-10-15
 
 The [boundary readback/CSVs](../../experiments/p-asm-files/native-checked-extension-20261015.md) first reports3001 false description losses because its analysis-only `storageDeclTags[id]` lookup inserts empty tag sets. Later comparisons distinguish absent and present-empty entries. Non-inserting `find`/`at` lookups give0 lost old descriptions,5895 exact graphs and3 completed forwards; loaded BTF and product compatibility rules never change. Both audit attempts remain in `results/p-checked-class-20261015/description-refinement{,-initial}.log.gz`. The separate legacy native-text audit's allocation aggregate also excludes two identical metadata arrays on only one side; its actual function/global change list is empty. Keep diagnostic counters distinct from observed source changes.
+
+## PP source discovery, 2026-10-17
+
+The [factory-source discovery/CSVs](../../experiments/pp-process-versions/owner-analysis.md)
+finds another way to mutate the output context: parsing an analysis-only
+allocation module interns `heapallocsite`. Explicit and discovered projections
+print the same instructions, but the latter serializes 42 metadata kinds
+instead of 41. Parse the analysis-only module in a separate LLVMContext;
+no cross-module IR linking is needed for this source association. Final host
+controls retain both structural IR equality and byte-identical bitcode.
+`results/pp-owner-controls-20261016-01/` retains the first byte-check failure,
+original test, both outputs and bcanalyzer dumps. Attempt02 checks source
+behavior but omits the byte assertion; final03 restores it with the context
+repair. The repaired real Linux projection also matches the preceding explicit
+projection. These host facts supply no extra verifier or runtime credit.

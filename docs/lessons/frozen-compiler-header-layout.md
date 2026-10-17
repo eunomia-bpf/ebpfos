@@ -973,3 +973,11 @@ The corrected script selects the actual line485 record. The report extracts
 both ELF symbol positions and their initialization ranges; this diagnoses the
 missing initialization without adding a runtime identity or publication gate.
 Frozen headers, service objects and old raw output remain unchanged.
+
+The [source-discovery preparation](../../experiments/pp-process-versions/owner-analysis.md)
+also repeats the local-header omission: its first copied include set lacks
+`field_policy.h`, so the retained C invocation stops before producing LLVM.
+Restore that unchanged header from the same prior image, retain the failed
+invocation, and compile the complete unit with its frozen configured headers.
+The integrated image path already copies this dependency and now archives the
+factory bitcode, dependency file and relative C++ projection-reader header.

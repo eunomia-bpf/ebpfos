@@ -23,3 +23,15 @@ include a killed-only location and an irrelevant killed location; 8192 host
 pairs match, and the separate KVM native/native family also matches8192 pairs.
 No type or source-formal fact is inferred from the killed location.
 Raw: results/p-native-common-catalog-20261015/.
+
+## PP source discovery, 2026-10-17
+
+The [factory-source discovery/CSVs](../../experiments/pp-process-versions/owner-analysis.md)
+repeats this on the real native diagnostic owner: two killed locations have
+empty metadata, and the first reader crashes at `getValue()->getType()`.
+A GCC AddressSanitizer diagnostic locates the null read; gdb and Clang's ASAN
+runtime were unavailable. Skip assignment intrinsics and require an ordinary,
+whole, live pointer value before collecting a declaration. The final reader
+handles the same complete source; skipped records establish no allocation or
+owner fact. The crashing binary/source and symbolized diagnostic remain under
+`results/pp-owner-discovery-20261016-{01,02}/`.

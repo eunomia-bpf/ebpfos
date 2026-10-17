@@ -33,6 +33,7 @@ def main():
         operations = (a.base_run/'operations_bindings.h.gz').exists()
         constructor = (a.base_run/'constructor.bc.gz').exists()
         projection = (a.base_run/'projection.json.gz').exists()
+        discovery = (a.base_run/'owner-source-build.log.gz').exists()
         if operations:
             replaced.update({name+'.gz' for name in ['ops_bindings.cpp', 'ops-bindings', 'operations_bindings.h',
                             'operations_bindings.json', 'ops-compiler-build.log', 'ops-compile.log']})
@@ -42,8 +43,10 @@ def main():
                 'constructor.o', 'constructor-compiler-build.log', 'constructor-projection-build.log',
                 'constructor-lower.log', 'constructor-emit.log']})
         if projection:
-            replaced.update({name+'.gz' for name in ['owner.btf', 'owner-btf.log', 'ops_projection.cpp',
+            replaced.update({name+'.gz' for name in ['owner.btf', 'owner-btf.log', 'ops_projection.cpp', 'ops_owner_path.h',
                             'ops-projection', 'projection.json', 'projection-compiler-build.log']})
+        if discovery:
+            replaced.update({name+'.gz' for name in ['probe.bc', 'owner-source.d', 'owner-source-build.log']})
         for path in a.base_run.glob('*.gz'):
             if path.name not in replaced:
                 shutil.copyfile(path, out/path.name)
@@ -59,10 +62,11 @@ def main():
             pack('debug_linkage.h', (HERE.parents[1]/'tools/componentizer/debug_linkage.h').read_bytes())
         if projection:
             pack('ops_projection.cpp', (HERE.parents[1]/'tools/componentizer/plan/ops_projection.cpp').read_bytes())
+            pack('ops_owner_path.h', (HERE.parents[1]/'tools/componentizer/plan/ops_owner_path.h').read_bytes())
         image = work/'image-build'/out.name
         if operations:
             pack('ops_bindings.cpp', (HERE.parents[1]/'tools/componentizer/plan/ops_bindings.cpp').read_bytes())
-        for label in (['ops-compiler-build', 'ops-compile'] if operations else [])+['probe-build']+(
+        for label in (['ops-compiler-build', 'ops-compile'] if operations else [])+['probe-build']+(['owner-source-build'] if discovery else [])+(
                 (['owner-btf', 'projection-compiler-build'] if projection else [])+
                 ['constructor-compiler-build', 'constructor-projection-build', 'constructor-lower', 'constructor-emit']
                 if constructor else [])+['extra-archive', 'extra-initcalls', 'append-machine', 'native-link']:
@@ -89,6 +93,9 @@ def main():
             if label == 'constructor-projection-build':
                 for name in ['ops-constructor', 'factory_projection.bc']+(
                         ['ops-projection', 'projection.json'] if projection else ['factory_projection.d']):
+                    pack(name, (work/'image-build/native'/name).read_bytes())
+            if label == 'owner-source-build':
+                for name in ['probe.bc', 'owner-source.d']:
                     pack(name, (work/'image-build/native'/name).read_bytes())
             if label == 'owner-btf':
                 pack('owner.btf', (work/'image-build/native/owner.btf').read_bytes())

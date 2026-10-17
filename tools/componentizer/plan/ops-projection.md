@@ -8,6 +8,16 @@ match the input BTF. The final owner contains the selected operations record.
 The generated code loads the pointer fields and takes that embedded record's
 address. It contains no function or member cases specific to Linux.
 
+With `--owner-source factory.bc --factory source_factory`, the compiler derives
+the path, owner record and operations member instead of taking `--path`,
+`--owner` and `--member`. It joins a source pointer declaration, a direct
+`noalias` allocation with a constant `allocsize` extent, an embedded table
+address and a pointer publication store in the selected factory. A factory
+inlined into another function is selected through its source debug scope.
+The constructor's actual pointer loads supply the route to the publication
+record. It does not search every possible path through the kernel type graph.
+Multiple associations refuse; the association establishes no lifetime proof.
+
 ```sh
 clang++-18 -O2 ops_projection.cpp -I /path/to/linux/tools/lib \
   $(llvm-config-18 --cxxflags --ldflags --libs core irreader bitwriter) \
@@ -23,7 +33,8 @@ The source bitcode has debug type declarations and a constant record table.
 The source-image BTF describes the same source ABI. Owner BTF comes from the
 object implementing its allocation; the owner member has the source table's
 nominal identity and size, and the projection uses its actual LLVM record type.
-The owner name and field path are an explicit allocation/lifetime contract.
+The owner name and field path are supplied explicitly or derived from that
+source association; allocation and lifetime correctness still follow the owner.
 A final `void *` may bridge to that declared owner; a typed pointer must match
 the owner name and size. This does not infer an owner or establish lifetime,
 nonnullness, or that another source/header combination is safe.
@@ -40,3 +51,7 @@ NULL owner on the source refusal path. These are host diagnostics. The PP
 [KVM analysis](../../../experiments/pp-process-versions/projection-analysis.md)
 reports the native diagnostic constructor with verified per-process policies;
 it gives no eBPF admission credit to the constructor or projection.
+`test_ops_owner.py` additionally checks allocation/publication associations,
+ambiguous table fields, metadata isolation and original constructor effects.
+The [source-discovery KVM analysis](../../../experiments/pp-process-versions/owner-analysis.md)
+retains its failures and results.

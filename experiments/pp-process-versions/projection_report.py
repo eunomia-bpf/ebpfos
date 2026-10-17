@@ -35,7 +35,7 @@ def main():
             lowering['source_blocks'], lowering['result_blocks'], lowering['replaced_stores']) == (22, 27, 5, 5, 5, 1)
     assert lowering['original_calls'] == ['touch_atime']
     lowering['original_calls'] = ';'.join(lowering['original_calls'])
-    lowering.update({k: v for k, v in path.items() if k not in ['function', 'steps']})
+    lowering.update({k: v for k, v in path.items() if k not in ['function', 'steps', 'discovery']})
     initial=Path('results/pp-projection-image-20261016-01')
     lowering['valid_object_identical_after_pointer_depth_repair']=int(
         gzip.decompress((initial/'constructor.o.gz').read_bytes()) == gzip.decompress((image/'constructor.o.gz').read_bytes()))

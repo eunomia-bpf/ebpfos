@@ -34,7 +34,7 @@ def main():
         return r
 
     for name in ['constructor_fixture.h', 'constructor_source_fixture.c', 'constructor_execute_fixture.c',
-                 'ops_projection.cpp', 'test_ops_projection.py']:
+                 'ops_projection.cpp', 'ops_owner_path.h', 'test_ops_projection.py']:
         pack(name, (HERE/name).read_bytes())
         (work/name).write_bytes((HERE/name).read_bytes())
     for name, tool in [('ops-projection', a.tool), ('ops-constructor', a.constructor)]:

@@ -79,3 +79,14 @@ The [October16 source-call diagnostic](../../experiments/sc-static-calls/SCHEDUL
 finds LLVM18 JSON does not implicitly accept a DWARF enum tag: cast the tag
 to an unsigned integer. The failed diagnostic build and corrected reader
 remain under `results/sc-callcast-20261016/`; this changes no product rule.
+
+## PP source discovery, 2026-10-17
+
+The [factory-source discovery/CSVs](../../experiments/pp-process-versions/owner-analysis.md)
+repeats the borrowed-name defect when its analysis-only LLVM module is destroyed
+before the final projection report is written. The allocator name becomes
+corrupted text, while generated projection bytes remain correct. Copy every
+accumulated name with `.str()` while its module is alive. The malformed report
+and producer remain at `results/pp-owner-discovery-20261016-07/`; the corrected
+real-source report and host controls retain the exact allocator name. This
+repairs reporting and does not change the policy's machine code.

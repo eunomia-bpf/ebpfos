@@ -1,0 +1,19 @@
+run,stage,result,key_count,scope
+results/pp-owner-inspect-20261016-01,host input preparation,refused,1,missing unchanged field_policy.h; no LLVM output; initial local include set retained
+results/pp-owner-inspect-20261016-02,host input preparation,pass,1,complete native factory LLVM and frozen input set retained
+results/pp-owner-discovery-20261016-01,host discovery,signal 11,1,empty debug location; no projection output
+results/pp-owner-discovery-20261016-02,GCC ASAN diagnostic,null dereference located,1,diagnostic compiler only; gdb and Clang ASAN runtime unavailable
+results/pp-owner-discovery-20261016-03,host discovery,refused,1,null guard repaired; global file-name lookup ambiguous; binary retained; source reconstruction labeled
+results/pp-owner-discovery-20261016-04,instrumented host discovery,refused,1,host diagnostics isolate globally ambiguous file BTF lookup; source and binary retained
+results/pp-owner-discovery-20261016-05,instrumented host discovery,refused,1,host diagnostics isolate globally ambiguous file BTF lookup; source and binary retained
+results/pp-owner-discovery-20261016-06,instrumented host discovery,refused,1,host diagnostics isolate globally ambiguous file BTF lookup; source and binary retained
+results/pp-owner-discovery-20261016-07,host discovery,bad report name,1,projection equals explicit version; borrowed LLVM name corrupted after module destruction
+results/pp-owner-discovery-20261016-08,host discovery,pass,1,owned report names; real factory projection equals explicit version; shared analysis LLVMContext
+results/pp-owner-controls-20261016-01,host controls,byte-parity assertion failed,10,ten plan controls pass; 42 vs 41 metadata kinds; stopped before behavioral execution
+results/pp-owner-controls-20261016-02,host controls,pass with scoped limitation,12,IR parity and 64 host comparisons pass; serialization assertion omitted; context issue still open
+results/pp-owner-regression-20261016-01,host explicit-path regression,pass,11,initial production compiler; nine refusals and 64 source-effect comparisons
+results/pp-owner-controls-20261016-03,host controls,pass,13,isolated analysis context; nine refusals; IR and byte parity; 64 source-effect comparisons
+results/pp-owner-regression-20261016-02,host explicit-path regression,pass,11,final production compiler; nine refusals and 64 source-effect comparisons
+results/pp-owner-image-20261016-01,native image,built; not executed,1,source discovery before context isolation; real projection unchanged; no KVM credit
+results/pp-owner-image-20261016-02,native image,built; executed in native and compiled KVM,1,final context-isolated discovery compiler; regenerated initcall selectors
+results/pp-owner-kvm-20261016-01,native and compiled KVM,pass,272,two process groups; each guest passes 96 split/48 shared-alias/48 private-copy checks; 272 shared RT bindings restored

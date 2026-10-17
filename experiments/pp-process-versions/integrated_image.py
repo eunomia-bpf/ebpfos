@@ -27,7 +27,10 @@ def main():
     p.add_argument('--operations-bindings', action='store_true', help='compile typed construction-time operations bindings')
     p.add_argument('--constructor-bitcode', type=Path, help='retarget the original mmap preparation store with LLVM')
     p.add_argument('--btf-projection', action='store_true', help='generate the owner path from BTF and source declarations')
+    p.add_argument('--discover-owner', action='store_true', help='derive the owner association from factory source')
     a = p.parse_args()
+    if a.discover_owner and not (a.btf_projection and a.constructor_bitcode):
+        p.error('--discover-owner requires --btf-projection and --constructor-bitcode')
     if a.btf_projection and not a.constructor_bitcode:
         p.error('--btf-projection requires --constructor-bitcode')
     work, out = a.work.resolve(), a.out.resolve()
@@ -93,6 +96,14 @@ def main():
             run(name+'-build', args)
             pack(name+'.o', (native/(name+'.o')).read_bytes())
             pack(name+'.d', (native/(name+'.d')).read_bytes())
+        if a.discover_owner:
+            source_args = list(args)
+            source_args[source_args.index('-o')+1] = native/'probe.bc'
+            source_args[source_args.index('-MF')+1] = native/'owner-source.d'
+            source_args.insert(source_args.index('-c'), '-emit-llvm')
+            run('owner-source-build', source_args)
+            for name in ['probe.bc', 'owner-source.d']:
+                pack(name, (native/name).read_bytes())
         if a.constructor_bitcode:
             compiler = ROOT/'tools/componentizer/plan/ops_constructor.cpp'
             pack('ops_constructor.cpp', compiler.read_bytes())
@@ -107,15 +118,17 @@ def main():
                 pack('owner.btf', (native/'owner.btf').read_bytes())
                 projection = ROOT/'tools/componentizer/plan/ops_projection.cpp'
                 pack('ops_projection.cpp', projection.read_bytes())
+                pack('ops_owner_path.h', (projection.parent/'ops_owner_path.h').read_bytes())
                 llvm = run('projection-llvm-config', ['llvm-config-18', '--cxxflags', '--ldflags', '--libs',
                            'core', 'irreader', 'bitwriter']).decode().split()
                 run('projection-compiler-build', ['clang++-18', '-O2', projection, '-I', ROOT/'kernel/tools/lib', *llvm,
                     '-std=c++17', '/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a',
                     '-lelf', '-lz', '-lzstd', '-o', native/'ops-projection'])
+                selection = (['--owner-source', native/'probe.bc', '--factory', 'create_policy_file'] if a.discover_owner else
+                             ['--path', 'file.private_data', '--owner', 'policy_file', '--member', 'mapping_operations'])
                 run('constructor-projection-build', [native/'ops-projection', '--input', a.constructor_bitcode,
                     '--function', 'generic_file_mmap_prepare', '--table', 'generic_file_vm_ops', '--btf', a.rt_image,
-                    '--owner-btf', native/'owner.btf', '--path', 'file.private_data', '--owner', 'policy_file',
-                    '--member', 'mapping_operations', '--name', 'pp_factory_operations',
+                    '--owner-btf', native/'owner.btf', *selection, '--name', 'pp_factory_operations',
                     '--out', native/'factory_projection.bc', '--report', native/'projection.json'])
                 for name in ['ops-projection', 'projection.json']:
                     pack(name, (native/name).read_bytes())

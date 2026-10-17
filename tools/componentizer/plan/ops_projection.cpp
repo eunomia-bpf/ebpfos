@@ -15,7 +15,8 @@
 using namespace llvm;
 static cl::opt<std::string> input("input",cl::Required), sourceName("function",cl::Required);
 static cl::opt<std::string> tableName("table",cl::Required), btfPath("btf",cl::Required), ownerBtf("owner-btf",cl::Required);
-static cl::opt<std::string> path("path",cl::Required), ownerName("owner",cl::Required), memberName("member",cl::Required);
+static cl::opt<std::string> path("path"), ownerName("owner"), memberName("member");
+static cl::opt<std::string> ownerInput("owner-source"), factoryName("factory");
 static cl::opt<std::string> name("name",cl::Required), output("out",cl::Required), report("report",cl::Required);
 static cl::opt<unsigned> argument("argument",cl::init(0));
 static DICompositeType *record(DIType *type) {
@@ -60,6 +61,7 @@ static bool field(btf *types,unsigned id,StringRef name,Field &out) {
   out={btf_members(t)[i].type,bits/8};++matches;
  }return matches==1;
 }
+#include "ops_owner_path.h"
 int main(int argc,char **argv) {
  cl::ParseCommandLineOptions(argc,argv);LLVMContext context;SMDiagnostic diagnostic;
  auto fail=[](const Twine &message){errs()<<"ops-projection: "<<message<<'\n';return 1;};
@@ -79,6 +81,17 @@ int main(int argc,char **argv) {
  unsigned pointer=source->getDataLayout().getPointerSize();
  if(pointer!=btf__pointer_size(types)||pointer!=btf__pointer_size(owners))return fail("pointer ABI differs");
  std::string rootName=rootRecord->getName().str();
+ json::Object discovery;
+ if(!ownerInput.empty()){
+  if(factoryName.empty()||!path.empty()||!ownerName.empty()||!memberName.empty())return fail("owner-source requires a factory and replaces path/owner/member");
+  // Analysis-only inputs must not intern their metadata kinds in the output
+  // context. Even an unused kind changes the bitcode writer's kind table.
+  LLVMContext allocationContext;
+  auto allocation=parseIRFile(ownerInput,diagnostic,allocationContext);if(!allocation){diagnostic.print(argv[0],errs());return 1;}
+  owner_path::Choice choice;std::string error;
+  if(!owner_path::discover(*allocation,*root,argument,rootRecord,tableRecord,types,owners,factoryName,choice,error))return fail(error);
+  path=choice.path;ownerName=choice.owner;memberName=choice.member;discovery=std::move(choice.evidence);
+ }else if(path.empty()||ownerName.empty()||memberName.empty()||!factoryName.empty())return fail("supply path/owner/member, or owner-source and factory");
  unsigned current=uniqueRecord(types,rootName),owner=uniqueRecord(owners,ownerName.getValue());
  if(!current||!owner)return fail("missing or ambiguous root/owner record");
  if(btf__type_by_id(types,current)->size*8ULL!=rootRecord->getSizeInBits())return fail("source root layout size differs");
@@ -161,8 +174,10 @@ int main(int argc,char **argv) {
  std::error_code error;raw_fd_ostream bitcode(output,error);if(error)return fail(error.message());
  WriteBitcodeToFile(*module,bitcode);bitcode.close();if(bitcode.has_error())return fail("bitcode write failed");
  raw_fd_ostream data(report,error);if(error)return fail(error.message());
- data<<formatv("{0:2}\n",json::Value(json::Object{{"function",name.getValue()},{"root",rootName},
+ json::Object resultFacts{{"function",name.getValue()},{"root",rootName},
   {"argument",argument.getValue()},{"owner",ownerName.getValue()},{"owner_bytes",ownerType->size},
-  {"target",tableRecord->getName()},{"target_bytes",targetType->size},{"void_owner_bridge",pointee==0},{"steps",std::move(facts)}}));
+  {"target",tableRecord->getName()},{"target_bytes",targetType->size},{"void_owner_bridge",pointee==0},{"steps",std::move(facts)}};
+ if(!ownerInput.empty())resultFacts["discovery"]=std::move(discovery);
+ data<<formatv("{0:2}\n",json::Value(std::move(resultFacts)));
  data.close();return data.has_error()?fail("report write failed"):0;
 }

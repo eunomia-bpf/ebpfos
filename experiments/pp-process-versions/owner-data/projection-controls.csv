@@ -1,0 +1,12 @@
+case,rc,accepted,diagnostic
+valid,0,1,
+offset-drift,1,0,ops-projection: source path member layout differs from BTF
+volatile,1,0,ops-projection: path member is not a complete ordinary pointer
+scalar,1,0,ops-projection: path member is not a complete ordinary pointer
+missing,1,0,"ops-projection: missing, ambiguous or bitfield path member"
+empty-member,1,0,ops-projection: empty pointer path member
+embedded-path,1,0,ops-projection: path member is not a complete ordinary pointer
+wrong-owner,1,0,ops-projection: typed path does not reach the declared owner
+scalar-target,1,0,ops-projection: owner member differs from the source operations record
+double-pointer-root,1,0,ops-projection: named source records are required
+64 source-effect and refused-NULL-owner comparisons,0,1,host execution only
