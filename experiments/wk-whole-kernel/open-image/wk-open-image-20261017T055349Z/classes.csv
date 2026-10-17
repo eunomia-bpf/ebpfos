@@ -1,17 +1,18 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,449,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,366,U
-native-boundary,264,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,452,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,370,U
+native-boundary,266,V
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,138,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",131,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",136,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,103,V
-ownership: # must be referenced or trusted,60,U
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",34,V
-unresolved_symbol: unresolved extern or call binding,33,P
+ownership: # must be referenced or trusted,64,U
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",35,V
+unresolved_symbol: unresolved extern or call binding,34,P
 other: pointer store: destination is not writable,23,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,17,U
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),13,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",13,V
+pointer_provenance: # invalid mem access 'scalar',13,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),13,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,12,P
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,12,U
@@ -19,7 +20,6 @@ memory_bounds: access beyond BTF type bounds,12,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",11,V
 other: # is ptr_<type> invalid negative access: off=-#,11,V
 other: # type=scalar expected=fp,11,V
-pointer_provenance: # invalid mem access 'scalar',10,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,10,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",8,V
 other: # cannot write into rdonly_untrusted_mem,8,V
@@ -42,11 +42,13 @@ assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
 assembly: pointer exchange requires source alignment and typed pointer storage,2,V
 assembly: typed CPU/context storage binding required,2,U
 btf_metadata: pointer store: incompatible BTF pointee,2,V
+btf_prototype: arg## scalar exceeds declared maximum #,2,V
 codegen: BPF stack limit exceeded,2,U
 offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,2,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,2,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,2,V
 other: kernel function vfree args## pointer type UNKNOWN  is not supported,2,V
+pointer_provenance: # invalid mem access '<symbol>',2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,2,V
 return_abi: At subprogram exit the register # is not a scalar value (map_value),2,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),2,V
@@ -56,7 +58,6 @@ assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,P
 assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,V
 assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,1,P
 "assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,P
-btf_prototype: arg## scalar exceeds declared maximum #,1,V
 call_structure: recursive call,1,SC
 codegen: aggregate returns are not supported,1,V
 codegen: only small returns supported,1,V
@@ -77,6 +78,7 @@ native-boundary: native inline __outb in init_8259A: refused frame: inline frame
 native-boundary: native inline __preempt_count_add in fred_sysvec_reschedule_ipi: refused frame: non-scalar,1,V
 "native-boundary: native inline __preempt_count_add in migration_cpu_stop: refused frame: non-scalar, comput",1,V
 "native-boundary: native inline __preempt_count_add in p4_hw_config: refused frame: non-scalar, computationa",1,V
+"native-boundary: native inline __preempt_count_add in print_local_APICs: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline __preempt_count_add in push_rt_task: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline __preempt_count_add in rto_push_irq_work_func: refused frame: non-scalar, co",1,V
 "native-boundary: native inline __preempt_count_add in sched_setaffinity: refused frame: non-scalar, computa",1,V
@@ -187,6 +189,7 @@ other: # pointer |= pointer prohibited,1,V
 other: arg2 expected pointer to func,1,V
 other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
 other: invalid size of register spill,1,V
+other: kernel function _find_next_bit args## pointer type INT unsigned long is not supported,1,V
 other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,1,V
 other: kernel function kvfree args## pointer type UNKNOWN  is not supported,1,V
