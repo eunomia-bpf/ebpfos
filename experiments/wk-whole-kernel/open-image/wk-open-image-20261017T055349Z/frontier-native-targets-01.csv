@@ -216,6 +216,7 @@ check_ids,4,P
 check_mem_access,4,P
 clockevents_config,4,P
 compute_scc_callchain,4,P
+d_walk,4,P
 desc_read,4,P
 desc_update_last_finalized,4,P
 do_trap,4,P
@@ -501,6 +502,7 @@ __cleanup_nmi,2,P
 __clockevents_unbind,2,P
 __clockevents_update_freq,2,P
 __copy_siginfo_from_user,2,P
+__d_obtain_alias,2,P
 __devm_add_action,2,P
 __dma_direct_alloc_pages,2,P
 __dma_map_sg_attrs,2,P
@@ -589,6 +591,7 @@ arena_alloc_pages,2,P
 array_map_alloc,2,P
 async_run_entry_fn,2,P
 bad_area_nosemaphore,2,P
+base_probe,2,P
 bh_worker,2,P
 bit_wait,2,P
 bp_constraints_is_locked,2,P
@@ -696,7 +699,6 @@ cr4_update_pce,2,P
 create_percpu_irqaction,2,P
 ct_kernel_enter_state,2,P
 ct_kernel_exit_state,2,P
-d_walk,2,P
 data_push_tail,2,P
 dec_elem_count,2,P
 decay_va_pool_node,2,P
@@ -1163,7 +1165,6 @@ __cpuhp_state_remove_instance,1,P
 __create_dir,1,P
 __d_free,1,P
 __d_free_external,1,P
-__d_obtain_alias,1,P
 __dec_zone_state,1,P
 __do_trace_alarmtimer_cancel,1,P
 __do_trace_alarmtimer_fired,1,P
@@ -1415,7 +1416,6 @@ assign_scalar_id_before_mov,1,P
 async_schedule_node_domain,1,P
 bad_area_access_error,1,P
 barn_shrink,1,P
-base_probe,1,P
 bdi_set_max_bytes,1,P
 bdi_set_min_bytes,1,P
 bdi_set_strict_limit,1,P
@@ -1724,8 +1724,11 @@ cyc2ns_init_boot_cpu,1,P
 cyc2ns_init_secondary_cpus,1,P
 cycles_to_nsec_safe,1,P
 d_dispose_if_unused,1,P
+d_hash_and_lookup,1,P
 data_alloc,1,P
 dattrs_equal,1,P
+dcache_init,1,P
+dcache_init_early,1,P
 debug_locks_off,1,P
 decode_branch_type,1,P
 default_affinity_show,1,P
@@ -1897,6 +1900,8 @@ filemap_get_read_batch,1,P
 filemap_range_has_page,1,P
 filemap_range_has_writeback,1,P
 filemap_read,1,P
+filename_init,1,P
+files_init,1,P
 filesystems_freeze_callback,1,P
 filesystems_thaw_callback,1,P
 filldir,1,P
@@ -1919,6 +1924,7 @@ find_lock_state,1,P
 find_mergeable_anon_vma,1,P
 find_microcode_in_initrd,1,P
 find_oprom,1,P
+find_submount,1,P
 find_vmap_area_exceed_addr_lock,1,P
 fixup_ht_bug,1,P
 flush_all_cpus_locked,1,P
@@ -2024,6 +2030,7 @@ handler_chain,1,P
 has_ns_capability_noaudit,1,P
 hash_add,1,P
 hash_sub,1,P
+hashlen_string,1,P
 housekeeping_affine,1,P
 housekeeping_setup,1,P
 hpet_clkevt_legacy_resume,1,P
@@ -2064,6 +2071,7 @@ init_cea_offsets,1,P
 init_clocksource_sysfs,1,P
 init_currently_empty_zone,1,P
 init_dynamic_event,1,P
+init_fs_dcache_sysctls,1,P
 init_func_cmd_traceon,1,P
 init_graph_trace,1,P
 init_graph_tracefs,1,P
@@ -2072,6 +2080,7 @@ init_hw_perf_events,1,P
 init_ia32_feat_ctl,1,P
 init_idle,1,P
 init_intel_cacheinfo,1,P
+init_once,1,P
 init_per_zone_wmark_min,1,P
 init_pipe_fs,1,P
 init_pod_type,1,P
@@ -2094,6 +2103,7 @@ init_uprobe_trace,1,P
 init_vdso_image,1,P
 initcall_blacklisted,1,P
 inode_add_bytes,1,P
+inode_init_early,1,P
 insert_resource,1,P
 insert_stat,1,P
 insn_has_def32,1,P
@@ -2271,6 +2281,7 @@ mmap_action_prepare,1,P
 mmap_init,1,P
 mmput_async_fn,1,P
 mnt_drop_write_file,1,P
+mnt_init,1,P
 mnt_want_write_file,1,P
 modify_user_hw_breakpoint,1,P
 move_freepages_block,1,P
@@ -2761,6 +2772,7 @@ try_wait_for_completion,1,P
 tsc_sync_check_timer_fn,1,P
 tty_ioctl,1,P
 uid_cache_init,1,P
+umount_check,1,P
 umwait_cpu_offline,1,P
 umwait_cpu_online,1,P
 umwait_init,1,P

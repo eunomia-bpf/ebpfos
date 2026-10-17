@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+13385,__d_alloc,1,admitted,0,,,,
+13386,d_obtain_alias,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13387,d_move,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+13388,d_mark_tmpfile_name,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',67,67,V
+13389,d_mark_dontcache,1,rejected,-22,ownership: # must be referenced or trusted,50,50,U
+13390,d_make_root,1,rejected,-22,ownership: # must be referenced or trusted,32,32,U
+13391,d_make_persistent,1,rejected,-22,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,39,39,U
+13392,d_make_discardable,1,rejected,-22,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,9,9,U
+13393,d_lookup,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),35,35,V
+13394,__d_lookup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+13395,d_invalidate,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13396,find_submount,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,3,V
+13397,d_instantiate_new,1,rejected,-22,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,42,42,U
+13398,d_find_alias,1,rejected,-22,ownership: # must be referenced or trusted,42,42,U
+13399,d_exchange,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+13400,d_drop,1,rejected,-22,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,10,10,U
+13401,d_delete,1,rejected,-22,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,16,16,U
+13402,d_alloc_parallel,1,rejected,-22,ownership: # must be referenced or trusted,18,18,U
+13403,__d_lookup_rcu,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+13404,__d_lookup_rcu_op_compare,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+13405,d_alloc_name,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13406,d_alloc,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+13407,d_alloc_anon,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,6,6,V
+13408,d_add_ci,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13409,d_hash_and_lookup,1,rejected,-22,other: kernel function full_name_hash args## pointer type UNKNOWN  is not supported,15,15,V
+13410,__d_lookup_unhash_wake,1,rejected,-22,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,10,10,U
+13411,d_add,1,rejected,-22,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,45,45,U
+13412,__initstub__kmod_dcache__425_246_init_fs_dcache_sysctls5,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13413,init_fs_dcache_sysctls,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",10,10,V
+13414,proc_nr_dentry,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+13415,__d_drop,1,admitted,0,,,,
+13416,dput_to_list,1,rejected,-22,lock_state: kernel function _raw_spin_unlock args## expected pointer to STRUCT raw_spinlock but # has ,53,53,U
+13417,d_find_alias_rcu,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,48,48,V
+13418,prune_dcache_sb,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+13419,dentry_lru_isolate,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+13420,d_set_mounted,1,rejected,-22,ownership: # must be referenced or trusted,7,7,U
+13421,shrink_dcache_for_umount,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+13422,do_one_tree,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13423,umount_check,1,admitted,0,,,,
+13424,d_alloc_cursor,1,rejected,-22,ownership: # must be referenced or trusted,10,10,U
+13425,d_alloc_pseudo,1,rejected,-13,other: cannot access ptr member d_revalidate with moff # in struct dentry_operations with off # s,17,17,V
+13426,d_ancestor,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,113,113,U
+13427,vfs_caches_init_early,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13428,dcache_init_early,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+13429,vfs_caches_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13430,dcache_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+13431,trace_raw_output_ctime,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+13432,trace_raw_output_fill_mg_cmtime,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+13433,trace_raw_output_ctime_ns_xchg,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+13434,trace_event_raw_event_fill_mg_cmtime,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,26,V
+13435,perf_trace_fill_mg_cmtime,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,26,V
+13436,trace_event_raw_event_ctime_ns_xchg,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,31,V
+13437,perf_trace_ctime_ns_xchg,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,31,V
+13438,trace_event_raw_event_ctime,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,24,V
+13439,perf_trace_ctime,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,24,V
+13440,__traceiter_inode_set_ctime_to_ts,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,53,53,V
+13441,__probestub_inode_set_ctime_to_ts,1,admitted,0,,,,
+13442,__traceiter_fill_mg_cmtime,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,59,59,V
+13443,__probestub_fill_mg_cmtime,1,admitted,0,,,,
+13444,__traceiter_ctime_xchg_skip,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,53,53,V
+13445,__probestub_ctime_xchg_skip,1,admitted,0,,,,
+13446,__traceiter_ctime_ns_xchg,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,64,64,V
+13447,__probestub_ctime_ns_xchg,1,admitted,0,,,,
+13448,set_ihash_entries,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U

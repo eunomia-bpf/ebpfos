@@ -3323,3 +3323,11 @@ select_collect_umount,13350,native-boundary,native-boundary: outside original fu
 path_has_submounts,13357,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,d_walk;path_check_mount
 d_prune_aliases,13379,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,d_dispose_if_unused
 d_obtain_root,13382,native-boundary,native-boundary: outside original function lacks a checked native binding,__d_obtain_alias
+d_obtain_alias,13386,native-boundary,native-boundary: outside original function lacks a checked native binding,__d_obtain_alias
+d_invalidate,13395,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,d_walk;find_submount
+d_alloc_name,13405,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,hashlen_string
+d_add_ci,13408,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,d_hash_and_lookup
+__initstub__kmod_dcache__425_246_init_fs_dcache_sysctls5,13412,native-boundary,native-boundary: outside original function lacks a checked native binding,init_fs_dcache_sysctls
+do_one_tree,13422,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,d_walk;umount_check
+vfs_caches_init_early,13427,native-boundary,native-boundary: outside original function lacks a checked native binding,dcache_init_early;inode_init_early
+vfs_caches_init,13429,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,base_probe;dcache_init;filename_init;files_init;init_once;mnt_init
