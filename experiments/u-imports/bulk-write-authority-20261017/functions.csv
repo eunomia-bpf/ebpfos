@@ -1,0 +1,8 @@
+function,target_class,before_own,after_own,before_complete,after_complete,advanced,before_pc,after_pc,before_stop,after_stop
+set_load_weight,True,rejected,rejected,False,False,1,231,231,pointer store: field authority missing for func#1 type=72935 off=136 size=8,access beyond the end of member inv_weight (mend:12) in struct load_weight with off 8 size 8
+sched_init,True,rejected,rejected,False,False,1,365,365,pointer store: field authority missing for func#1 type=72935 off=136 size=8,access beyond the end of member inv_weight (mend:12) in struct load_weight with off 8 size 8
+asym_cpu_capacity_scan,True,rejected,rejected,False,False,0,9,9,pointer store: field authority missing for func#1 type=63173 off=40 size=8,pointer store: field authority missing for func#1 type=63173 off=40 size=8
+build_sched_domains,True,rejected,rejected,False,False,0,27,27,pointer store: field authority missing for func#1 type=70493 off=24 size=8,pointer store: field authority missing for func#1 type=70493 off=24 size=8
+sched_getaffinity,False,admitted,admitted,True,True,0,,,,
+__cond_resched_rwlock_read,False,admitted,admitted,True,True,0,,,,
+__cond_resched_rwlock_write,False,admitted,admitted,True,True,0,,,,

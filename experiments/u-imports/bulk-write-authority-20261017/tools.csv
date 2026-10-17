@@ -1,0 +1,10 @@
+path,bytes,sha256
+/workspaces/repository/.build/u-bounded-storage-20261017/before-fields,809096,cbf236b1c3b3a9d37333e1fbc497a015904260e19749a259ec69e7de3cc863d6
+/workspaces/repository/.build/u-bounded-storage-20261017/after-fields,813288,7d247d0e301f7642602b6f1a3772dab29ba608790ef17e0064cd4fa7075392f2
+/workspaces/repository/.build/u-bounded-storage-20261017/wk-linker,2149152,c1e171c8868aabea998bedea39e0db78cd623c5ca1046049b9d6ef9d5402ee8c
+/workspaces/repository/.build/u-bounded-storage-20261017/wk-driver,2215144,71c1d72e3098abf2466a6c2a1ef3056c2badab1c777e9f0a3b40ab11b92bf448
+/workspaces/repository/.build/u-bounded-storage-20261017/wk-bpf-codegen,65112,7af8b7ce51f5a91cb5f31d89004bde200f48cb31810faf56ce8abdeb44882e65
+/workspaces/repository/.build/u-bounded-storage-20261017/loader,3614512,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,3445760,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,2978816,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3

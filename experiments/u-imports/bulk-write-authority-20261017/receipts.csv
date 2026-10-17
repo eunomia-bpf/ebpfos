@@ -1,0 +1,15 @@
+id,function,arm,rc,errno,own_body_verdict,load_instructions,load_verifier_instruction,verifier_log_bytes,verifier_log_full
+9001,set_load_weight,before,-13,13,rejected,250,231,34817,False
+9002,set_load_weight,after,-13,13,rejected,250,231,34834,False
+9003,sched_init,before,-13,13,rejected,9331,365,3196488,False
+9004,sched_init,after,-13,13,rejected,9331,365,3196505,False
+9005,asym_cpu_capacity_scan,before,-13,13,rejected,204,9,21588,False
+9006,asym_cpu_capacity_scan,after,-13,13,rejected,204,9,21588,False
+9007,build_sched_domains,before,-13,13,rejected,6161,27,782335,False
+9008,build_sched_domains,after,-13,13,rejected,6161,27,782335,False
+9009,sched_getaffinity,before,0,0,admitted,48,,12350,False
+9010,sched_getaffinity,after,0,0,admitted,48,,12350,False
+9011,__cond_resched_rwlock_read,before,0,0,admitted,25,,5142,False
+9012,__cond_resched_rwlock_read,after,0,0,admitted,25,,5142,False
+9013,__cond_resched_rwlock_write,before,0,0,admitted,25,,5160,False
+9014,__cond_resched_rwlock_write,after,0,0,admitted,25,,5160,False

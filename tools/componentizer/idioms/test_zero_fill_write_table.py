@@ -28,6 +28,7 @@ void pointer_union(struct overlay *p) { __builtin_memset(p,0,sizeof(*p)); }
 def main():
  p=argparse.ArgumentParser(__doc__)
  for name in ['before','after','out']:p.add_argument('--'+name,type=Path,required=True)
+ p.add_argument('--before-existing-rule',action='store_true',help='baseline already retains zero-fill representation spans')
  a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
  def run(label,argv):
   argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True,text=True);commands.append(dict(argv=argv,rc=r.returncode));(a.out/'commands.json').write_text(json.dumps(commands));(a.out/(label+'.log')).write_text(r.stdout+r.stderr);r.check_returncode()
@@ -43,7 +44,7 @@ def main():
  assert tables['before']<=tables['after'] and tables['after']==tables['repeat']
  def spans(arm,name):return {(int(r[2]),int(r[3]))for r in tables[arm]if r[0]==name}
  for name,where in [('tail_zero',(8,8)),('middle_zero',(0,8)),('halves_zero',(0,8)),('pointer_zero',(8,8)),('array_zero',(0,8))]:
-  assert where not in spans('before',name)and where in spans('after',name),(name,where)
+  assert (where in spans('before',name))==a.before_existing_rule and where in spans('after',name),(name,where)
  for name in ['nonzero','dynamic','partial_pointer','outside','padding_store','pointer_union','pointers_zero']:
   assert spans('before',name)==spans('after',name),name
  assert spans('after','pointers_zero')=={(0,8),(8,8)}

@@ -87,16 +87,21 @@ extra instructions and incompatible operand types gain no authority.
 Pointer facts, runtime bounds and instruction lowering stay unchanged.
 [Complete scheduler source group](../../../experiments/u-imports/scheduler-bit-writes-20261015/analysis.md).
 
-For a literal-zero, fixed-size source `memset`, `zero_fill_write_region.h`
-describes the bytes explicitly cleared, including adjacent scalar members and
-record padding. The load table retains its previous entries and adds the
-source-relative partitions for BPF store widths. Every overlapped pointer
-must remain a complete slot; pointer-bearing unions, partial pointers and
-unknown extents receive no new entries. Ordinary scalar-store analysis,
-pointer/nullability facts and executable IR stay unchanged. This describes
-the source write set only: the verifier still checks member access, stored
-values and lifetime. The [scheduler comparison](../../../experiments/u-imports/scheduler-zero-writes-20261015/analysis.md)
-records the remaining member-boundary rejection separately.
+For fixed-size source `memcpy`/`memmove` and literal-zero `memset`,
+`bulk_write_region.h` describes exactly the written representation, including
+adjacent scalar fields and padding. An existing integer IR store may also
+cover one complete scalar tail field and that record's trailing padding;
+uniquely containing subobjects must establish that exact span. Isolated
+padding stores and ordinary crossed fields receive no new authority. The
+load table retains old entries and adds the applicable BPF-width partitions.
+Every overlapped pointer must be a complete slot; pointer-bearing unions,
+partial pointers and unknown extents receive no new entries. No pointer,
+nullability or lifetime fact follows, and executable IR stays unchanged.
+The verifier still checks member access, stored values and lifetime. The
+[copy comparison](../../../experiments/u-imports/bulk-write-authority-20261017/analysis.md)
+records the remaining member-width rejection after source authority succeeds.
+The [earlier zero-fill comparison](../../../experiments/u-imports/scheduler-zero-writes-20261015/analysis.md)
+remains separate.
 
 ```sh
 python3 tools/componentizer/idioms/test_zero_fill_write_table.py \

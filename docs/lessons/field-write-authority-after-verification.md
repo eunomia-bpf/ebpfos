@@ -331,3 +331,12 @@ exact. Destination enumeration is never a lifetime or all-writer proof.
 
 
 The [independent WK induction readback/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/induction-readback.md) matches all46 named KVM checks and184 exact field/fact tables. Four source stores pass the earlier missing-authority check yet reject a later path at the same PCs53/53/63/118:the destination can be a list_head or an embedded enclosing-object pointer. An unchanged first-stop instruction does not establish unchanged proof progress;retain the actual cause and both paths. The37 added rows belong to11 original-unit graphs and include repeated helper declarations,so they are not37 globally unique fields or37 function gains. These four overlap the preceding RCU rule's six advanced originals,with0 admissions/links.
+
+The [October17 copied-representation check/CSVs](../../experiments/u-imports/bulk-write-authority-20261017/analysis.md)
+recovers exact source copy bytes and an integer store containing a full scalar
+tail plus padding. Every added row has an original operation/span witness.
+Passing source authority still exposes the separate BTF member-width refusal
+at the same instruction; this is phase progress, not admission. Do not delete
+observable copied padding or treat a destination declaration as a value or
+lifetime proof. Same-object pairs isolate this metadata change even when a
+reference replay has a different diagnostic entry.

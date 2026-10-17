@@ -1,0 +1,8 @@
+function,inference,linux,proposals,read_promotions
+__cond_resched_rwlock_read,0,213,1,0
+__cond_resched_rwlock_write,0,213,1,0
+asym_cpu_capacity_scan,0,213,1,0
+build_sched_domains,0,213,1,0
+sched_getaffinity,0,213,1,0
+sched_init,0,213,1,0
+set_load_weight,0,213,1,0

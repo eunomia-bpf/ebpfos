@@ -8,7 +8,7 @@
 #include "locked_bits_footprint.h"
 #include "atomic_memory_footprint.h"
 #include "scalar_write_region.h"
-#include "zero_fill_write_region.h"
+#include "bulk_write_region.h"
 #include "bitfield_writes.h"
 #include "pointer_field_postconditions.h"
 #include "image_field_construction.h"
@@ -1596,14 +1596,27 @@ int main(int argc,char **argv) {
               if(accepted)loadDeclarations.emplace(binding.loadRoot(),binding.offset+offset,accepted);
               offset+=accepted ? accepted : 1;
             }
-            // LLVM may lower this same complete zeroed byte span with wider
-            // stores crossing adjacent scalar fields or source-written padding.
-            // Retain every earlier leaf declaration and add each BPF width's
-            // source-relative partition; partial pointer slots still refuse.
+          }
+      }
+      // Both fixed copies and literal-zero fills write the complete source
+      // representation. Preserve each possible BPF-width partition of that
+      // exact span, including source-written padding. No value fact follows;
+      // partial pointer slots and pointer-bearing unions still refuse, and
+      // every actual store keeps the verifier's type/lifetime checks.
+      if(loadTable)if(auto *memory=dyn_cast<MemIntrinsic>(&instruction)) {
+        auto *set=dyn_cast<MemSetInst>(memory);
+        auto *fill=set ? dyn_cast<ConstantInt>(set->getValue()) : nullptr;
+        auto *length=dyn_cast<ConstantInt>(memory->getLength());
+        bool representation=isa<MemTransferInst>(memory) || (fill && fill->isZero());
+        if(representation && length && length->getValue().isIntN(32))
+          for(auto binding:loadingBindings(destination,function,signature,image)) {
+            auto *object=image.type(binding.root);uint64_t count=length->getZExtValue();
+            if(!object || !btf_is_struct(object) || binding.offset<0 ||
+                uint64_t(binding.offset)>object->size || count>object->size-binding.offset)continue;
             for(unsigned width:{8U,4U,2U,1U})
               for(uint64_t at=0;at+width<=count;at+=width) {
                 std::set<unsigned> active;
-                if(ebpfos::zeroFillWriteRegion(image,binding.root,binding.offset+at,width,active))
+                if(ebpfos::bulkWriteRegion(image,binding.root,binding.offset+at,width,active))
                   loadDeclarations.emplace(binding.loadRoot(),binding.offset+at,width);
               }
           }
@@ -1650,6 +1663,10 @@ int main(int argc,char **argv) {
           // ordinary writer facts and instruction-width lowering stay exact.
           bool storage=ebpfos::scalarWriteRegion(image,binding.root,binding.offset,bytes,active,true,true);
           auto *sourceStore=dyn_cast<StoreInst>(&instruction);
+          if(sourceStore && !sourceStore->isAtomic() && value->getType()->isIntegerTy()) {
+            active.clear();
+            storage |= ebpfos::scalarTailWriteRegion(image,binding.root,binding.offset,bytes,active);
+          }
           bool preserved=sourceStore && source_writes::maskedBitFields(
               image.data,binding.root,binding.offset,*sourceStore).has_value();
           if (scalar.reason.empty() || storage || preserved || (pointer.reason.empty() && bytes==module->getDataLayout().getPointerSize(0)))

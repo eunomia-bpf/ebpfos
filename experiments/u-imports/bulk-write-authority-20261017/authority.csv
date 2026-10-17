@@ -1,0 +1,8 @@
+function,before,after,added,lost,read_facts_unchanged
+__cond_resched_rwlock_read,0,0,0,0,True
+__cond_resched_rwlock_write,0,0,0,0,True
+asym_cpu_capacity_scan,2,2,0,0,True
+build_sched_domains,337,337,0,0,True
+sched_getaffinity,2,2,0,0,True
+sched_init,2079,2080,1,0,True
+set_load_weight,0,30,30,0,True
