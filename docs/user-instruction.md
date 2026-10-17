@@ -404,3 +404,10 @@ Coordinator plan: hints are not a hand-maintained file. They come from three sou
 3. Proposals from an agent or tool for whatever remains.
 
 Soundness never comes from trusting a hint. Every write to a hinted field is checked, so a wrong hint is rejected. The hint set is generated build metadata, not edited by hand.
+
+> 能不能更快一些? 你思考一下, 我们现在这样就是没法 scale 的吧? 折腾这么久一直都是几百个?
+
+Coordinator analysis and plan:
+- Linking scales; we limited it to the scheduler and BusyBox cohort. The whole image already has about 3,270 functions that verified on their own (the last full run, with real eBPF callees), yet only 364 are linked in place.
+- The step now: run one whole-image verification with the open boundary and the latest compiler, then link every function that passes, in batches at switch points, with automatic differential checks and sampled per-call cost. The in-place count should move from hundreds to thousands.
+- Verification is the real limit on scale. The lever there is whole-image hint inference (one fact per field unblocks every reader), not per-class fixes.
