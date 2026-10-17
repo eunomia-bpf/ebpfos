@@ -177,6 +177,7 @@ __bpf_strnstr,4,P
 __btf_verifier_log,4,P
 __check_ptr_off_reg,4,P
 __e820__range_add,4,P
+__file_ref_put,4,P
 __htab_map_lookup_and_delete_elem,4,P
 __intel_pmu_enable_all,4,P
 __pcpu_freelist_pop,4,P
@@ -556,6 +557,7 @@ __xstate_dump_leaves,2,P
 _set_pages_array,2,P
 add_tracer_options,2,P
 alarmtimer_enqueue,2,P
+alloc_empty_file_noaccount,2,P
 alloc_frame_masks,2,P
 alloc_htab_elem,2,P
 alloc_perf_context,2,P
@@ -709,11 +711,15 @@ do_iter_readv_writev,2,P
 do_mlock,2,P
 do_mprotect_pkey,2,P
 do_nanosleep,2,P
+do_preadv,2,P
+do_pwritev,2,P
+do_readv,2,P
 do_sched_setscheduler,2,P
 do_sched_yield,2,P
 do_send_specific,2,P
 do_sys_settimeofday64,2,P
 do_tkill,2,P
+do_writev,2,P
 dyn_event_release,2,P
 dyn_events_release_all,2,P
 e820__end_ram_pfn,2,P
@@ -817,6 +823,7 @@ htab_elem_free,2,P
 htab_free_elems,2,P
 hw_protection_action_parse,2,P
 incomplete_read_marks,2,P
+init_file,2,P
 init_func_state,2,P
 init_refill_work,2,P
 init_tracer_tracefs,2,P
@@ -1049,6 +1056,8 @@ user_single_step_report,2,P
 uts_proc_notify,2,P
 validate_page_before_insert,2,P
 verbose_invalid_scalar,2,P
+vfs_readv,2,P
+vfs_writev,2,P
 visit_groups_merge,2,P
 vma_fs_can_writeback,2,P
 vma_set_page_prot,2,P
@@ -1076,6 +1085,7 @@ zero_iter,2,P
 zext_32_to_64,2,P
 MP_lintsrc_info,1,P
 MP_processor_info,1,P
+____fput,1,P
 __absent_pages_in_range,1,P
 __acct_reclaim_writeback,1,P
 __add_preferred_console,1,P
@@ -1318,7 +1328,6 @@ alarm_try_to_cancel,1,P
 alarmtimer_fired,1,P
 alarmtimer_init,1,P
 aligned_vread_iter,1,P
-alloc_empty_file_noaccount,1,P
 alloc_extra_elems,1,P
 alloc_percpu_trace_buffer,1,P
 alloc_taint_buf,1,P
@@ -1682,6 +1691,7 @@ delayed_put_pid,1,P
 delayed_put_task_struct,1,P
 destroy_mem_alloc,1,P
 destroy_session,1,P
+destroy_super_rcu,1,P
 detect_art,1,P
 device_create,1,P
 devkmsg_emit,1,P
@@ -2109,9 +2119,13 @@ kswapd_run,1,P
 ksys_fallocate,1,P
 ksys_fchown,1,P
 ksys_ftruncate,1,P
+ksys_pread64,1,P
+ksys_pwrite64,1,P
+ksys_read,1,P
 ksys_readahead,1,P
 ksys_setsid,1,P
 ksys_truncate,1,P
+ksys_write,1,P
 ksysfs_init,1,P
 kthread,1,P
 kthreads_online_cpu,1,P
@@ -2594,6 +2608,7 @@ tasklet_action,1,P
 tasklet_hi_action,1,P
 tell_cpu_to_push,1,P
 text_poke_memset,1,P
+thaw_super_locked,1,P
 thread_stack_free_rcu,1,P
 tick_broadcast_init_sysfs,1,P
 tick_broadcast_update_freq,1,P

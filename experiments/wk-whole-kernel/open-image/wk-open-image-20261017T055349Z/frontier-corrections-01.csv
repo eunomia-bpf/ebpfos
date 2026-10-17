@@ -3196,3 +3196,27 @@ kernel_write,12860,"native-boundary: native inline __preempt_count_add in kernel
 kernel_read,12864,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,rw_verify_area
 generic_file_llseek,12868,native-boundary,native-boundary: outside original function lacks a checked native binding,generic_file_llseek_size
 fixed_size_llseek,12872,native-boundary,native-boundary: outside original function lacks a checked native binding,generic_file_llseek_size
+__x64_sys_read,12878,native-boundary,native-boundary: outside original function lacks a checked native binding,ksys_read
+__x64_sys_write,12880,native-boundary,native-boundary: outside original function lacks a checked native binding,ksys_write
+__x64_sys_pread64,12882,native-boundary,native-boundary: outside original function lacks a checked native binding,ksys_pread64
+__x64_sys_pwrite64,12884,native-boundary,native-boundary: outside original function lacks a checked native binding,ksys_pwrite64
+__x64_sys_readv,12885,native-boundary,native-boundary: outside original function lacks a checked native binding,do_readv
+do_readv,12886,"native-boundary: native inline get_current in do_readv: refused frame: non-scalar, computational or multi-b",native-boundary: outside original function lacks a checked native binding,vfs_readv
+__x64_sys_writev,12889,native-boundary,native-boundary: outside original function lacks a checked native binding,do_writev
+do_writev,12890,"native-boundary: native inline get_current in do_writev: refused frame: non-scalar, computational or multi-",native-boundary: outside original function lacks a checked native binding,vfs_writev
+__x64_sys_preadv,12892,native-boundary,native-boundary: outside original function lacks a checked native binding,do_preadv
+do_preadv,12893,"native-boundary: native inline get_current in do_preadv: refused frame: non-scalar, computational or multi-",native-boundary: outside original function lacks a checked native binding,vfs_readv
+__x64_sys_preadv2,12894,native-boundary,native-boundary: outside original function lacks a checked native binding,do_preadv;do_readv
+__x64_sys_pwritev,12895,native-boundary,native-boundary: outside original function lacks a checked native binding,do_pwritev
+do_pwritev,12896,"native-boundary: native inline get_current in do_pwritev: refused frame: non-scalar, computational or multi",native-boundary: outside original function lacks a checked native binding,vfs_writev
+__x64_sys_pwritev2,12897,native-boundary,native-boundary: outside original function lacks a checked native binding,do_pwritev;do_writev
+fput,12903,"native-boundary: native inline __preempt_count_add in fput: refused frame: non-scalar, computational or mul",native-boundary: outside original function lacks a checked native binding,__file_ref_put
+__fput_deferred,12904,"native-boundary: native inline get_current in __fput_deferred: refused frame: non-scalar, computational or ",native-boundary: outside original function lacks a checked native binding,____fput
+alloc_file_pseudo_noaccount,12913,"native-boundary: native inline get_current in alloc_file_pseudo_noaccount: refused frame: non-scalar, compu",native-boundary: outside original function lacks a checked native binding,alloc_empty_file_noaccount
+alloc_empty_file_noaccount,12914,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,init_file
+alloc_empty_backing_file,12920,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,init_file
+__fput_sync,12923,"native-boundary: native inline __preempt_count_add in __fput_sync: refused frame: non-scalar, computational",native-boundary: outside original function lacks a checked native binding,__file_ref_put
+fput_close_sync,12925,"native-boundary: native inline __preempt_count_add in fput_close_sync: refused frame: non-scalar, computati",native-boundary: outside original function lacks a checked native binding,__file_ref_put
+fput_close,12926,"native-boundary: native inline __preempt_count_add in fput_close: refused frame: non-scalar, computational ",native-boundary: outside original function lacks a checked native binding,__file_ref_put
+thaw_super,12930,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,thaw_super_locked
+__put_super,12936,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,destroy_super_rcu
