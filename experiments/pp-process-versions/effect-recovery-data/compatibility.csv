@@ -1,0 +1,8 @@
+obligation,checked_or_observed,remaining
+representation,BTF-generated16-to24 copies;reverse checks reserved0 before writes,Linux VMA/file/task layouts unchanged;source owner64-to88 rebuild only
+synchronization_lock_order,one cold owner;readers gated;native VMA locks unchanged,complete graph/layout-user membership supplied;no arbitrary interleaving proof
+ownership_lifetimes,same saved old descriptor retained;candidate aliases/file;callback argument held until recovery,no automatic alias or inverse-code lease discovery;no physical reclamation proof
+callbacks,static native inverse executable remains mapped;own cursor retries without reapply,kernel worker/timer/IRQ/NMI producer closure not exercised
+in_flight,actual pipe reader sleeps before update and retains old file/mappings;layout read resumes after recovery,not arbitrary sleeping compiled frame migration
+migration_rollback,current accepted/delivered progress preserved;provisional aliases cleaned;old selector last,native bootstrap callbacks;not a full verified compiled runtime composition
+external_effects,A consumed;uv independently produced;uvBC queued;exact AuvBC once in all cases,does not undo committed I/O or offer selective pipe rollback

@@ -1,0 +1,6 @@
+client,compiler,rc,scope
+creation_worker.c,gcc,0,host syntax with expanded cold-owner initializer
+process_updates_worker.c,gcc,0,host syntax with expanded cold-owner initializer
+resolve_worker.c,gcc,0,host syntax with expanded cold-owner initializer
+factory_worker.c,gcc,0,host syntax with expanded cold-owner initializer
+evolve_worker.cpp,clang++-18,0,host syntax with expanded cold-owner initializer

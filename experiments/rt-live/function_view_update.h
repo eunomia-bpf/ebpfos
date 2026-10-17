@@ -30,9 +30,16 @@ struct rt_function_view_process {
  int selected;
  /* Cold recovery state owned by this API, protected by update_lock. */
  int recovery_fd, recovery_flags, apply_error, restore_error;
+ /* An effect inverse may itself refuse after making progress. Keep its
+  * borrowed argument alive until recovery completes; the inverse owns its
+  * retry cursor and preserves already committed external observations. */
+ int (*recover_effect)(void *);
+ void *recover_argument;
+ int effect_error;
 };
 #define RT_FUNCTION_VIEW_RECOVERY 1
-#define RT_FUNCTION_VIEW_PROCESS_INITIALIZER(fd) { PTHREAD_MUTEX_INITIALIZER, fd, -1, 0, 0, 0 }
+#define RT_FUNCTION_VIEW_EFFECT_RECOVERY 1
+#define RT_FUNCTION_VIEW_PROCESS_INITIALIZER(fd) { PTHREAD_MUTEX_INITIALIZER, fd, -1, 0, 0, 0, 0, 0, 0 }
 static inline int rt_function_view_lock_owner(struct rt_function_view_process *process,
  int *previous_cancel)
 {
@@ -54,22 +61,31 @@ static inline int rt_function_view_lock(struct rt_function_view_process *process
  int *previous_cancel)
 {
  if(rt_function_view_lock_owner(process,previous_cancel))return -1;
- if(process->recovery_fd>=0){
+ if(process->recovery_fd>=0 || process->recover_effect){
   errno=EOWNERDEAD;
   rt_function_view_unlock(process,*previous_cancel);
   return -1;
  }
  return 0;
 }
-/* Retry only the pending selector restoration, under the same owner. Resource
- * or syscall restrictions may need to be repaired first. A refusal retains
- * the backup for another attempt; success restores the original flags and
- * releases it. This does not reapply the callback or undo its external effects.
- * With no pending restoration, recovery is an idempotent no-op. */
+/* Retry the retained effect inverse first, then restore the selector. Both
+ * run under the same cold owner. An inverse refusal retains its callback,
+ * argument and saved old graph; it must resume from its own completed cursor.
+ * After inverse success only selector recovery can remain. Recovery never
+ * reapplies the update. With neither pending operation it is an idempotent
+ * no-op. The legacy API supplies no inverse and keeps its original contract. */
 static inline int rt_function_view_recover(struct rt_function_view_process *process)
 {
  int previous_cancel,result=0;
  if(rt_function_view_lock_owner(process,&previous_cancel))return -1;
+ if(process->recover_effect){
+  result=process->recover_effect(process->recover_argument);
+  if(result<0){process->effect_error=errno;goto done;}
+  process->recover_effect=0;
+  process->recover_argument=0;
+  process->effect_error=0;
+  result=0;
+ }
  if(process->recovery_fd>=0){
   if(syscall(SYS_dup3,process->recovery_fd,process->selected,
      (process->recovery_flags&FD_CLOEXEC)?O_CLOEXEC:0)<0){
@@ -82,6 +98,7 @@ static inline int rt_function_view_recover(struct rt_function_view_process *proc
    process->restore_error=0;
   }
  }
+done:
  rt_function_view_unlock(process,previous_cancel);
  return result;
 }
@@ -90,13 +107,13 @@ static inline int rt_function_view_recover(struct rt_function_view_process *proc
  * the selector or object bindings. The update closes its returned descriptor.
  * Keeping derivation here prevents updates to separate exports from deriving
  * two replacement views from the same stale base. */
-static inline int rt_function_view_update_prepared(struct rt_function_view_process *process,
+static inline int rt_function_view_update_owned(struct rt_function_view_process *process,
  int (*prepare)(int selected,void *), void *preparation,
- int (*apply)(void *), void *argument)
+ int (*apply)(void *), int (*inverse)(void *), void *argument)
 {
  int previous_cancel, error, saved=-1, incoming=-1, flags, result=-1;
  if(rt_function_view_lock(process,&previous_cancel))return -1;
- process->apply_error=process->restore_error=0;
+ process->apply_error=process->restore_error=process->effect_error=0;
  flags=fcntl(process->selected,F_GETFD);
  if(flags<0)goto done;
  /* Pin the source before allocating the backup: a closed source number must
@@ -110,6 +127,15 @@ static inline int rt_function_view_update_prepared(struct rt_function_view_proce
  if(result<0){
   error=errno;
   process->apply_error=error;
+  if(inverse && inverse(argument)<0){
+   process->effect_error=errno;
+   process->recover_effect=inverse;
+   process->recover_argument=argument;
+   process->recovery_fd=saved;
+   process->recovery_flags=flags;
+   saved=-1;
+   goto done;
+  }
   if(syscall(SYS_dup3,saved,process->selected,(flags&FD_CLOEXEC)?O_CLOEXEC:0)<0){
    process->restore_error=errno;
    process->recovery_fd=saved;
@@ -127,10 +153,37 @@ done:
  rt_function_view_unlock(process,previous_cancel);
  return result;
 }
+/* An optional source-specific effect inverse does not make arbitrary Linux
+ * I/O transactional. apply/inverse serialize every affected object and layout
+ * user through the object's own protocol. On failed apply the inverse runs
+ * before old selection is restored. It preserves completed delivery/progress,
+ * reverses only provisional effects and cleans partial preparation, including
+ * the no-effect case. A refused inverse retains the old graph, candidate
+ * selection and callback/argument, blocking constructors and updates until
+ * recovery. The caller retains argument, object/storage leases and inverse
+ * code for that entire interval. Neither callback may throw, fork/exec or
+ * recursively acquire this owner. The legacy API still requires apply failure
+ * to leave old object bindings unchanged and performs selector recovery only.
+ * Owners are source-rebuilt: this does not migrate an allocated old owner. */
+static inline int rt_function_view_update_prepared(struct rt_function_view_process *process,
+ int (*prepare)(int selected,void *), void *preparation,
+ int (*apply)(void *), void *argument)
+{return rt_function_view_update_owned(process,prepare,preparation,apply,0,argument);}
+static inline int rt_function_view_update_effects_prepared(struct rt_function_view_process *process,
+ int (*prepare)(int selected,void *), void *preparation,
+ int (*apply)(void *), int (*inverse)(void *), void *argument)
+{
+ if(!inverse){errno=EINVAL;return -1;}
+ return rt_function_view_update_owned(process,prepare,preparation,apply,inverse,argument);
+}
 static inline int rt_function_view_duplicate_source(int selected,void *argument)
 {(void)selected;return fcntl(*(const int *)argument,F_DUPFD_CLOEXEC,0);}
 static inline int rt_function_view_update(struct rt_function_view_process *process,
  int source, int (*apply)(void *), void *argument)
 {return rt_function_view_update_prepared(process,rt_function_view_duplicate_source,
  &source,apply,argument);}
+static inline int rt_function_view_update_effects(struct rt_function_view_process *process,
+ int source,int (*apply)(void *),int (*inverse)(void *),void *argument)
+{return rt_function_view_update_effects_prepared(process,rt_function_view_duplicate_source,
+ &source,apply,inverse,argument);}
 #endif

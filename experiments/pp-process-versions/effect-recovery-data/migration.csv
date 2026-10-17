@@ -1,0 +1,2 @@
+old_bytes,new_bytes,retained_fields,added_default,reverse_domain,reemit_byte_equal,execution_scope
+16,24,accepted;delivered,reserved=0,reserved remains0,1,native bootstrap callbacks in KVM;not verified eBPF migrator

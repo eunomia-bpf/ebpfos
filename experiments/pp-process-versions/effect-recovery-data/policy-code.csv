@@ -1,0 +1,5 @@
+policy,section,before_bytes,after_bytes,byte_identical,sha256
+component-allow,.text,32,32,1,9fe14852fb019c2472297ccff0be158176997637643ccec7fd8ccf245a384dbd
+component-allow,raw_tp/sys_enter,64,64,1,15187d3add3a748cad3459eeecacf02ef0fb3838da1c278c7da7442cc658506e
+component-restrict,.text,136,136,1,8884cdd6ae5dceae1f9e71d8635aa573a74dbb1e3bb91699fc4152e01dfedbe8
+component-restrict,raw_tp/sys_enter,80,80,1,472f55825d7a04b62ae5ed88031707c2f0a999e8a2da23be74a0c75c8efa1468

@@ -1,0 +1,5 @@
+stage,arm,cases,pending_effect_inverses,pending_selector_restores,blocked_acquisitions,new_split_checks,new_remap_checks,total_split_checks,total_remap_checks,consumer_bytes,failed,source_policy_changed,new_call_timing_samples
+before,native,48,0,0,0,192,192,400,368,240,0,0,0
+before,compiled,48,0,0,0,192,192,400,368,240,0,0,0
+after,native,48,16,8,48,240,240,448,416,240,0,0,0
+after,compiled,48,16,8,48,240,240,448,416,240,0,0,0

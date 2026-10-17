@@ -1,0 +1,5 @@
+log,rc,first_error,scope
+before-worker-build.log.gz,1,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/pp-effects/before-source/experiments/pp-process-versions/factory_effects.h:4:10: fatal error: factory_effect_migration.h: No such file or directory,host build only;no KVM execution credit
+migration-build-0.log.gz,1,/workspaces/repository/tools/componentizer/migrate/../../ownership/btf_model.h:4:10: fatal error: 'bpf/btf.h' file not found,host build only;no KVM execution credit
+migration-final-build-0.log.gz,1,"typed_migration.cpp:(.text+0x305): undefined reference to `e2::elfPointerSize(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)'",host build only;no KVM execution credit
+migration-retry-build-0.log.gz,1,/workspaces/repository/tools/componentizer/migrate/value_layout.h:13:28: error: cannot use 'throw' with exceptions disabled,host build only;no KVM execution credit

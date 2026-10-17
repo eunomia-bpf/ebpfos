@@ -1,0 +1,5 @@
+stage,arm,existing_split_checks,existing_remap_checks,selector_restore_faults,successful_update_exec_probes,null_inverse_refusals,passed
+before,native,208,176,8,8,0,1
+before,compiled,208,176,8,8,0,1
+after,native,208,176,8,8,4,1
+after,compiled,208,176,8,8,4,1

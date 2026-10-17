@@ -1,0 +1,3 @@
+stage,owner_bytes,selected_offset,live_owner_migration_tested,scope
+before,64,40,0,source users rebuilt;work-record16-to24 migration is separate
+after,88,40,0,source users rebuilt;work-record16-to24 migration is separate
