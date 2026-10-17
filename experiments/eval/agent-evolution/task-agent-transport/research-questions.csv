@@ -1,0 +1,6 @@
+question,result,evidence,limit
+coverage,Same two source exports re-admit and are witnessed; zero new names,observed-entry.csv;admissions.csv;exports.csv,No new coverage epoch or all-eBPF closure
+overhead,One controller and fresh identical proposal compare hex byte I/O with buffered binary delivery,live-arrival.csv;live-compilation.csv;episode-totals.csv,"Four sequential primary boots; transport bundle, not isolated compiler or per-call price"
+switching,"Chosen task keeps/refuses, spans input change and restores while shared-mm control stays native",sharing.csv;requests.csv;models.csv,Sequential tasks; API duration is not a machine-wide pause
+safety,"Received bytes equal fresh body in every arm; ordinary verifier, functional checks and release retained",checks.csv;releases.csv;observed-releases.csv,Framing is not verification; finite inputs/native memory owner retained
+usefulness,"Every signed charged episode, refusal and rollback remains",episode-comparisons.csv;episode-totals.csv,Fixed template heuristic; installed tools/startup/common setup excluded

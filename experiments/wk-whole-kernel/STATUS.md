@@ -12,7 +12,7 @@
 [One named union](linked-coverage/analysis.md):RT2,334 +35 distinct scoped lane names;scheduler +3 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,334,not the union. U/P individual hits unmeasured;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
-Per-process plus agent evolution: **2 bounded no-hook loops; memory component 2 exports**. [Live proposal](../eval/agent-evolution/task-agent-live/analysis.md):native profile→host compose/upload→same-PID verify/switch→measure/rollback;4 KVM/3,523 checks/48 releases,960 mmap+960 munmap compiled hits.4 keeps later roll back;4/6 positive charged episodes,but boot sums **−1.436/−0.314s**;first refusals lose3.525/3.001s. Cold3.129/2.461s includes profile/live compose-transfer/admission;host clocks not added. Tool installation/startup/common setup excluded. [Preloaded +2.185/+0.757s](../eval/agent-evolution/task-agent-component/analysis.md) and [shared-mm −0.651s](../eval/agent-evolution/task-agent-shared-mm/analysis.md) retained. No causal/lifetime-profit claim.
+Per-process plus agent evolution: **2 bounded no-hook loops; memory component 2 exports**. [Matched live delivery](../eval/agent-evolution/task-agent-transport/analysis.md):5 KVM/5,798 checks/60 releases;960 mmap+960 munmap compiled hits. Native profile→fresh compile→same-PID verify/switch→measure/rollback. Primary hex/binary guest waits1.978–2.059/0.937–1.347s;8 keeps later roll back. All4 signed boot sums remain negative:hex **−1.640/−2.611s**,binary **−0.231/−1.252s**;first refusals lose2.313–4.467s. Profile/compose-transfer/admit/episode/retire charged on one guest clock;tool installation/startup/common setup excluded. [Prior live losses](../eval/agent-evolution/task-agent-live/analysis.md) retained. No causal/lifetime-profit claim.
 
 [Matched component calls](../eval/agent-evolution/task-component-cost/analysis.md):5 KVM/58,640 checks/4,500 mappings/60 releases. Native/original/proposal mmap medians1.270–1.280/1.330/1.340–1.360µs;munmap3.490/2.430–2.550/3.490–3.521µs. Munmap copy/size Δ−75.747..+145.925µs;native-only shams−141.229..+249.611µs. Both native neighbors/tails retained. Whole successful syscalls;isolated binding price unmeasured. [Prior mmap-only](../eval/agent-evolution/task-entry-identical/analysis.md) remains separate.
 
@@ -22,21 +22,22 @@ Open-boundary whole image: **2,241 own admitted /4,709 compiled /8,192 completed
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
-Target **kernel/sched**: frozen scope **646 compiled /323 own /323 complete objects admitted**,235 logic/42 trace-forwarders/44 tracing/2 initstubs. Latest cross-lane links:+3 logic/0 trace wrappers. **390 compiled/unlinked:229 rejected /75 not checked /86 admitted.** [Names,contexts,PCs](open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md).
+Target **kernel/sched**: frozen scope **646 compiled /323 own /323 complete objects admitted**,235 logic/42 trace-forwarders/44 tracing/2 initstubs. Latest cross-lane links:+3 logic/0 trace wrappers. **387 compiled/unlinked:229 rejected /75 not checked /83 admitted.** [Names,contexts,PCs](open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md).
 
 | Normalized compiled-gap cause | Functions | Owner |
 |---|---:|---|
+| Admitted; no checked link receipt | 83 | RT |
 | Native argument pointee restriction | 81 | V |
 | Reference size unknown (not checked) | 54 | V |
-| Must be referenced/trusted | 39 | U/V |
+| Must be referenced/trusted | 39 | U |
 | Variable BTF-pointer offset | 16 | V |
 | Destination not writable | 11 | V |
 | Negative BTF-pointer offset | 10 | V |
-| Dependency not compiled | 0 | P/U/V/SC |
 | Inline assembly | 0 | P |
 | Unimplemented opcode | 0 | U |
+| Dependency not compiled | 0 | P/U/V/SC |
 
-[Route admitted86](open-image/wk-open-image-20261017T055349Z/scheduler/runtime-routing/analysis.md):40 entry contracts(38 wrappers/2 logic),9 missing sites,6 non-live text,2 attachment refusals;22 emitted/unmeasured. [Cause-only whole-image frontier](open-image/wk-open-image-20261017T055349Z/frontier-analysis.md), [native blockers](open-image/wk-open-image-20261017T055349Z/scheduler/native-targets.csv).
+[Prior route admitted86](open-image/wk-open-image-20261017T055349Z/scheduler/runtime-routing/analysis.md):40 entry contracts(38 wrappers/2 logic),9 missing sites,6 non-live text,2 attachment refusals;22 emitted/unmeasured. [Cause-only whole-image frontier](open-image/wk-open-image-20261017T055349Z/frontier-analysis.md), [native blockers](open-image/wk-open-image-20261017T055349Z/scheduler/native-targets.csv).
 
 Scoped open boundary BusyBox: **931 compiled /185 own /19 closure-complete of1,012**;native-set calls satisfied. First stops:13 newly admitted,2 advanced(kernel-globals),16 regressed. Overlapping blockers:do_no_restart_syscall975;console/semaphore965. Goal810 closed. [Completed scope](../../docs/history/wk-runs/wk-busybox-open-scope-20261017T030348Z-result/analysis.md). VFS core one-shot **1,518/258/94 of1,684**;[classes](../../docs/history/wk-runs/wk-vfs-core-once-20261016T063735Z/joined-readback.md).
 

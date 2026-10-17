@@ -1,5 +1,5 @@
 cause,functions,owner,verdict_scope
-runtime: admitted body; no current coherent link receipt,86,RT,"{""admitted"": 86}"
+runtime: admitted body; no current coherent link receipt,83,RT,"{""admitted"": 83}"
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,81,V,"{""rejected"": 81}"
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,54,V,"{""not_checked"": 54}"
 ownership: # must be referenced or trusted,39,U,"{""rejected"": 39}"

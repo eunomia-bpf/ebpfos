@@ -1,0 +1,5 @@
+arm,completed_units,mmap_calls,munmap_calls,charged_agent_ns,independent_sum_matches
+hex-forward,10769472,18186688,18186688,30587524236,True
+binary-forward,10769472,18186688,18186688,29877006846,True
+binary-reverse,10769472,18186688,18186688,29902934837,True
+hex-reverse,10769472,18186688,18186688,31592039827,True

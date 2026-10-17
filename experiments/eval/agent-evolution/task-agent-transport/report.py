@@ -93,6 +93,10 @@ The separate binary probe boot witnesses {diagnostic['mmap_calls']} compiled mma
 
 [Five research questions](research-questions.csv) preserve separate scopes. [Matched ordinary mmap/munmap costs](../task-component-cost/analysis.md) remain whole-call measurements against native; isolated binding cost is unmeasured. [Switching progress tails](../task-switch-matrix/analysis.md) remain unresolved. [Synchronous selection duration](publication-cost.csv) is neither ordinary-call price nor a machine-wide pause bound. No new kernel, KOperation or budget; inherited 2048 subprograms versus upstream 256 and million instructions remain unchanged. Raw contains compressed source/prepared/initial-guest/derived-arrival archives, exact commands, serial, verifier metadata and all tables. No canonical IR/BTF/image copied. Replay `run.py --prepare`, each `--state STATE --arm ARM`, then `report.py --raw RAW --out OUT`.
 ''')
+ attempts_file=raw/'reader-attempts.json.gz'
+ if attempts_file.exists():
+  write(out/'reader-attempts.csv',json.loads(gzip.decompress(attempts_file.read_bytes())))
+  with(out/'analysis.md').open('a')as f:f.write('\nThe first offline byte-control attempt used a temporary raw path outside the repository and stopped in an intermediate analysis path formatter before reaching its intended assertion. A temporary subtree under the owned build repairs the control harness;genuine raw and all KVM outcomes are unchanged. [Attempts](reader-attempts.csv) retain both host attempts.\n')
  control=raw/'reader-controls.json.gz'
  if control.exists():
   records=json.loads(gzip.decompress(control.read_bytes()));assert all(r['rejected']for r in records);write(out/'reader-controls.csv',records)

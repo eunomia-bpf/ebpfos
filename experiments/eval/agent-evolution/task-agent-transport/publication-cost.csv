@@ -1,0 +1,17 @@
+arm,phase,samples,minimum_ns,median_ns,maximum_ns,scope
+hex-forward,initial-keep,2,15610,15830.0,16050,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+hex-forward,initial-rollback,1,14040,14040,14040,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+hex-forward,monitor-rollback,3,13231,14001,14780,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+hex-forward,restore-native,3,13170,14150,15391,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+binary-forward,initial-keep,2,13080,13955.5,14831,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+binary-forward,initial-rollback,1,15240,15240,15240,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+binary-forward,monitor-rollback,3,13621,13750,13890,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+binary-forward,restore-native,3,14550,14610,17670,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+binary-reverse,initial-keep,2,14340,15340.0,16340,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+binary-reverse,initial-rollback,1,13810,13810,13810,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+binary-reverse,monitor-rollback,3,12981,13860,15181,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+binary-reverse,restore-native,3,13190,14630,15730,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+hex-reverse,initial-keep,2,13640,16010.5,18381,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+hex-reverse,initial-rollback,1,14611,14611,14611,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+hex-reverse,monitor-rollback,3,11880,13400,14791,Synchronous selection API; not ordinary-call cost or a machine-wide pause
+hex-reverse,restore-native,3,14520,14701,14740,Synchronous selection API; not ordinary-call cost or a machine-wide pause

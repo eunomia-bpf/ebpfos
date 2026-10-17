@@ -158,6 +158,56 @@ def collect():
     withheld=[dict(function='__x64_sys_sched_rr_get_interval',source='experiments/p-asm-files/native-context-contracts-20261017/analysis.md',reason='Earlier P11 binding withdrawn: put_timespec64 may sleep; no current checked native-entry admission'),dict(function='print_dl_rq',source='experiments/p-asm-files/native-entry-context-20261017/analysis.md',reason='Withheld from P9 by stronger RCU contract; existing RT frozen-image evidence remains separately scoped')]
     return dict(ledger=ledger,sources=sources,checks=checks,scopes=scopes,delta=delta,headline_delta=headline_delta,audit=audit,withheld=withheld,pending=pending,RT=str(accepted.relative_to(ROOT)),snapshot=snapshot)
 
+SCHEDULER=ROOT/'experiments/wk-whole-kernel/open-image/wk-open-image-20261017T055349Z/scheduler'
+
+def scheduler_gap(data):
+    """Join frozen verdicts to the same current name union used by the headline."""
+    frozen=rows(SCHEDULER/'functions.csv');assert len(frozen)==827
+    names={r['function']for r in data['ledger']}
+    rt_source=data['sources'][0]['source_id'];rt={r['function']for r in data['snapshot'][rt_source]['functions']}
+    compiled={r['function']for r in frozen if r['compiled']=='1'}
+    gap=[r for r in frozen if r['function']in compiled-names]
+    counts=dict(compiled_unlinked=len(gap),named_refusals_unlinked=sum(r['own_body_verdict']=='rejected'for r in gap),unchecked_unlinked=sum(r['own_body_verdict']=='not_checked'for r in gap),admitted_unlinked=sum(r['own_body_verdict']=='admitted'for r in gap),RT_scheduler_linked=sum(r['function']in rt for r in frozen),RT_linked_not_compiled_in_this_context=sum(r['function']in rt and r['compiled']!='1'for r in frozen),union_scheduler_linked=sum(r['function']in names for r in frozen),union_linked_compiled_this_context=len(compiled&names),union_linked_not_compiled_this_context=sum(r['function']in names and r['compiled']!='1'for r in frozen),cross_lane_linked_compiled=len(compiled&names-rt))
+    assert counts['compiled_unlinked']==sum(counts[k]for k in ['named_refusals_unlinked','unchecked_unlinked','admitted_unlinked'])
+    assert len(compiled)==counts['compiled_unlinked']+counts['union_linked_compiled_this_context']
+    return dict(functions=gap,counts=counts,joined=[dict(**r,linked_in_union=r['function']in names,linked_in_RT=r['function']in rt)for r in frozen])
+
+def render_scheduler_gap(data,raw):
+    result=scheduler_gap(data);gap=result['functions'];counts=result['counts'];paths=[]
+    for name,records in [('compiled-unlinked-functions',gap),('link-join',result['joined'])]:
+        p=SCHEDULER/(name+'.csv');write(p,records);paths.append(p)
+    runtime='runtime: admitted body; no current coherent link receipt'
+    groups=defaultdict(list)
+    for r in gap:groups[runtime if r['own_body_verdict']=='admitted'else r['cause']].append(r)
+    zero={'dependency not compiled':'P/U/V/SC','assembly: inline asm':'P','codegen: unimplemented opcode':'U'}
+    classes=[]
+    for cause in set(groups)|set(zero):
+        selected=groups[cause];owners={'RT'if r['own_body_verdict']=='admitted'else r['owner']for r in selected}
+        classes.append(dict(cause=cause,functions=len(selected),owner='/'.join(sorted(owners))if selected else zero[cause],verdict_scope=json.dumps(dict(Counter(r['own_body_verdict']for r in selected)),sort_keys=True)))
+    classes.sort(key=lambda r:(-r['functions'],r['cause']));assert sum(r['functions']for r in classes)==len(gap)
+    p=SCHEDULER/'compiled-unlinked-classes.csv';write(p,classes);paths.append(p)
+    metrics=rows(SCHEDULER/'counts.csv');known={r['metric']for r in metrics}
+    for r in metrics:
+        if r['metric']in counts:r['value']=counts[r['metric']]
+    metrics.extend(dict(metric=k,value=v)for k,v in counts.items()if k not in known)
+    p=SCHEDULER/'counts.csv';write(p,metrics);paths.append(p)
+    p=SCHEDULER/'analysis.md';body=p.read_text()
+    begin=body.index('**',body.index('Own admissions:'));end=body.index('\n\n| Normalized cause',begin)
+    paragraph=f"**{counts['compiled_unlinked']} compiled functions lack a checked link in the current lane union:{counts['named_refusals_unlinked']} named refusals /{counts['unchecked_unlinked']} not checked /{counts['admitted_unlinked']} admitted.** Of{counts['union_scheduler_linked']} linked scheduler names in the [canonical union](../../../linked-coverage/analysis.md),{counts['union_linked_compiled_this_context']} compile in this stricter frozen source context;{counts['union_linked_not_compiled_this_context']} remain linked through previously verified artifacts. [Every join](link-join.csv) uses the same names as the STATUS headline. Different source/entry recipes do not establish a new verifier success or an invalid resident;admission alone adds no execution/cost credit."
+    body=body[:begin]+paragraph+body[end:]
+    start=body.index('| Normalized cause among compiled/unlinked');end=body.index('\n\n[All compiled/unlinked classes]',start)
+    visible=[r for r in classes if r['functions']][:8]+[r for r in classes if r['cause']in zero and not r['functions']]
+    body=body[:start]+'| Normalized cause among compiled/unlinked | Functions | Owner |\n|---|---:|---|\n'+'\n'.join(f"| {r['cause']} | {r['functions']} | {r['owner']} |"for r in visible)+body[end:]
+    body=re.sub(r'The\d+ admitted names have no current coherent link receipt',f"The{counts['admitted_unlinked']} admitted names have no current coherent link receipt",body)
+    body=body.replace('Runtime membership refreshed against the completed RT2145 batch07 receipts:','Historical RT-only refresh against the completed RT2145 batch07 receipts:')
+    marker='\nThe current compiled/unlinked join refreshes with the canonical linked ledger;'
+    if marker not in body:body+=marker+' it includes checked non-RT lane entries without changing any frozen compiler/body/load verdict. Snapshot:`results/wk-open-image-20261017T055349Z/scheduler-link-join.json.gz`;0 new compiler/KVM calls. The [historical86-entry routing probe](runtime-routing/analysis.md) remains separately scoped.\n'
+    if p.read_text()!=body:p.write_text(body)
+    paths.append(p)
+    (raw/'scheduler-link-join.json.gz').write_bytes(gzip.compress(json.dumps(result,sort_keys=True).encode(),mtime=0))
+    return paths,counts
+
+
 def render(data):
     OUT.mkdir(exist_ok=True);paths=[]
     for name,key in [('functions','ledger'),('sources','sources'),('readback','checks'),('scopes','scopes'),('additions-outside-RT','delta'),('delta-from-RT2230','headline_delta'),('lane-table-audit','audit'),('withheld-contexts','withheld')]:
@@ -165,6 +215,7 @@ def render(data):
     total,scheduler,vfs,busybox=data['scopes'];rt=data['sources'][0];added=total['other_lane_unique_additions'];kinds=Counter(r['kind']for r in data['delta']if r['scheduler'])
     logic=kinds['scheduler logic and initialization'];wrappers=kinds['trace-forwarding wrappers']
     raw=raw_directory()
+    gap_paths,gap_counts=render_scheduler_gap(data,raw);paths.extend(gap_paths)
     analysis=f'''# One canonical count across checked lane cohorts
 
 **{total['linked_in_place']:,}/20,965 distinct functions linked in place in scoped real KVM runs**;{scheduler['linked_in_place']}/827 scheduler,{vfs['linked_in_place']}/1,684 VFS core and{busybox['linked_in_place']}/1,012 BusyBox-path members. The [canonical ledger](functions.csv) joins the named [module cuts](../../wk-module-cut/large-members.csv) and BusyBox trace,not function spelling or a producer's module label. Every name carries its [source run](sources.csv). This is a union across recorded images/contexts,not evidence that this union was active together in one kernel. The largest retained common cohort is RT's{rt['linked_functions']:,};U's32 and P's9 are separate. No new KVM,compiler,admission or switching experiment ran for this reconciliation.
@@ -181,7 +232,7 @@ Source evidence:{', '.join('['+r['source_id']+'](../../../'+r['analysis']+')'for
 
 `linked_coverage.py --watch --commit` re-reads lane rounds and replaces only the marked STATUS headline under the existing publication lock. An incomplete/faulted next RT batch cannot replace the last complete cohort. Coverage compiler epochs retain their twice-daily cadence;this is receipt bookkeeping. The watch also repairs a later single-cohort headline overwrite. New schemas without checked source-entry evidence require an explicit reader;the lane audit refuses an unaccounted positive name rather than silently dropping it.
 
-[Host regression controls](controls.csv) preserve the frozen RT2230/U32/P9 union and canonical scheduler ownership,then refuse duplicate names,partial rollback and a changed decoded target. These perform no KVM execution. The [component controls](component-controls.csv) retain two actual compiled exports/960 calls each,then refuse a substituted native-control PID,a changed count or a missing graph release. Their three host test methods pass;raw:`results/wk-open-image-20261017T055349Z/linked-component-tests.json.gz`.
+[Host regression controls](controls.csv) preserve the frozen RT2230/U32/P9 union and canonical scheduler ownership,then refuse duplicate names,partial rollback and a changed decoded target. These perform no KVM execution. The [component controls](component-controls.csv) retain two actual compiled exports/960 calls each,then refuse a substituted native-control PID,a changed count or a missing graph release. Their three host test methods pass;raw:`results/wk-open-image-20261017T055349Z/linked-component-tests.json.gz`. The [scheduler join controls](scheduler-controls.csv) retain the frozen RT-only390/86 versus full-union387/83 gap and restore the former on receipt withdrawal. Its four current host test methods pass;raw:`results/wk-open-image-20261017T055349Z/scheduler-link-gap-tests.json.gz`. No compiler/verifier verdict changes.
 '''
     p=OUT/'analysis.md'
     if not p.exists()or p.read_text()!=analysis:p.write_text(analysis)
@@ -190,7 +241,23 @@ Source evidence:{', '.join('['+r['source_id']+'](../../../'+r['analysis']+')'for
     table=marker+'\n\n| Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |\n|---|---:|---|---|\n'
     for r in data['scopes']:table+=f'| {r["scope"]} | **{r["linked_in_place"]:,}/{r["denominator"]:,}** | ≥{r["observed_compiled_entries"]} witnessed (any wave) | Unmeasured |\n'
     table+=f'\n[One named union](linked-coverage/analysis.md):RT{rt["linked_functions"]:,} +{added} distinct scoped lane names;scheduler +{logic} logic/{wrappers} trace wrappers. Sources/images remain scoped;largest common cohort RT{rt["linked_functions"]:,},not the union. U/P individual hits unmeasured;instrumented spans are not binding cost.\n'+end
-    revised=body[:a]+table+body[b:];revised=re.sub(r'Latest (?:cross-lane )?links:\+\d+ logic/\d+ (?:trace )?wrappers\.',f'Latest cross-lane links:+{logic} logic/{wrappers} trace wrappers.',revised)
+    revised=body[:a]+table+body[b:];revised=re.sub(r'\*\*\d+ compiled/unlinked:\d+ rejected /\d+ not checked /\d+ admitted\.\*\*',f"**{gap_counts['compiled_unlinked']} compiled/unlinked:{gap_counts['named_refusals_unlinked']} rejected /{gap_counts['unchecked_unlinked']} not checked /{gap_counts['admitted_unlinked']} admitted.**",revised)
+    labels={
+        'runtime: admitted body; no current coherent link receipt':'Admitted; no checked link receipt',
+        'btf_prototype: native argument pointee must be scalar or a scalar-only struct':'Native argument pointee restriction',
+        "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#":'Reference size unknown (not checked)',
+        'ownership: # must be referenced or trusted':'Must be referenced/trusted',
+        'other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)':'Variable BTF-pointer offset',
+        'other: pointer store: destination is not writable':'Destination not writable',
+        'other: # is ptr_<type> invalid negative access: off=-#':'Negative BTF-pointer offset',
+        'dependency not compiled':'Dependency not compiled',
+        'assembly: inline asm':'Inline assembly','codegen: unimplemented opcode':'Unimplemented opcode'}
+    classes=rows(SCHEDULER/'compiled-unlinked-classes.csv');visible=[r for r in classes if int(r['functions'])][:7]
+    visible.extend(r for r in classes if r['cause']in ['dependency not compiled','assembly: inline asm','codegen: unimplemented opcode']and r not in visible)
+    cause_table='| Normalized compiled-gap cause | Functions | Owner |\n|---|---:|---|\n'+'\n'.join(f"| {labels.get(r['cause'],r['cause'])} | {r['functions']} | {r['owner']} |"for r in visible)
+    revised=re.sub(r'\| Normalized compiled-gap cause \| Functions \| Owner \|\n.*?(?=\n\n)',lambda _:cause_table,revised,flags=re.S)
+    revised=revised.replace('[Route admitted86]','[Prior route admitted86]')
+    revised=re.sub(r'Latest (?:cross-lane )?links:\+\d+ logic/\d+ (?:trace )?wrappers\.',f'Latest cross-lane links:+{logic} logic/{wrappers} trace wrappers.',revised)
     if revised!=body:status.write_text(revised)
     paths.append(status)
     (raw/'linked-coverage-readback.json.gz').write_bytes(gzip.compress(json.dumps(data,sort_keys=True).encode(),mtime=0))

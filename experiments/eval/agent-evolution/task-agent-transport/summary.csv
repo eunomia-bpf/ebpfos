@@ -1,0 +1,5 @@
+arm,initial_keeps,initial_refusals,post_deployment_rollbacks,monitor_keeps,qualification_ns,cold_load_ns,checks,loaded,released
+hex-forward,2,1,2,0,4472356196,3252012226,1384,12,12
+binary-forward,2,1,2,0,2973509517,1798286316,1384,12,12
+binary-reverse,2,1,2,0,3978373724,2796957167,1384,12,12
+hex-reverse,2,1,2,0,5015270029,3871939794,1384,12,12

@@ -31,6 +31,22 @@ class LaneUnion(unittest.TestCase):
                 coverage.write(root/name,data)
                 with self.assertRaises(AssertionError):coverage.checked_cohort(root)
 
+    def test_scheduler_gap_tracks_other_lane_links_and_withdrawals(self):
+        rt=coverage.rows(coverage.ROOT/'experiments/rt-live/image-intake-data/batch-19/functions.csv')
+        p=coverage.rows(coverage.ROOT/'experiments/p-asm-files/boundary-contract-composition-20261017/scheduler-links.csv')
+        data=dict(ledger=rt,sources=[dict(source_id='frozenRT19')],snapshot=dict(frozenRT19=dict(functions=rt)))
+        before=coverage.scheduler_gap(data)
+        data['ledger']=rt+p
+        joined=coverage.scheduler_gap(data)
+        self.assertEqual(before['counts']['compiled_unlinked'],390)
+        self.assertEqual(joined['counts']['compiled_unlinked'],387)
+        self.assertEqual((before['counts']['admitted_unlinked'],joined['counts']['admitted_unlinked']),(86,83))
+        for key in ['named_refusals_unlinked','unchecked_unlinked']:
+            self.assertEqual(before['counts'][key],joined['counts'][key])
+        self.assertEqual({r['function']for r in before['functions']}-{r['function']for r in joined['functions']},{'__sched_clock_gtod_offset','cond_tick_broadcast_enter','cond_tick_broadcast_exit'})
+        data['ledger']=rt
+        self.assertEqual(coverage.scheduler_gap(data),before)
+
     def test_task_component_requires_compiled_hits_and_release(self):
         source=coverage.ROOT/'experiments/eval/agent-evolution/task-agent-component'
         functions,metrics=coverage.checked_task_component(source)

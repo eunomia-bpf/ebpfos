@@ -241,8 +241,6 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4562,cpu_idle_poll,1,admitted,0,,,,
 4564,trace_cpu_idle,1,admitted,0,,,,
 4565,__do_trace_cpu_idle,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,50,V
-4566,cond_tick_broadcast_enter,1,admitted,0,,,,
-4567,cond_tick_broadcast_exit,1,admitted,0,,,,
 4568,__initstub__kmod_build_policy__875_58_sched_dl_sysctl_init7,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,9,V
 4569,__initstub__kmod_build_policy__858_65_sched_rt_sysctl_init7,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,9,V
 4572,sched_dl_global_validate,1,rejected,-13,other: pointer store: destination is not writable,105,105,V
@@ -356,7 +354,6 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4861,sugov_tunables_free,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
 4863,rate_limit_us_store,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,7,V
 4871,sched_clock_init,1,admitted,0,,,,
-4872,__sched_clock_gtod_offset,1,admitted,0,,,,
 4874,running_clock,1,admitted,0,,,,
 4877,cpufreq_default_governor,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),4,4,V
 4879,dirty_sched_domain_sysctl,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",23,23,V

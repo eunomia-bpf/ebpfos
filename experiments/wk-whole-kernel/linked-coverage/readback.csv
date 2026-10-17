@@ -35,3 +35,9 @@ WK-task-agent-live,graph_instances,12
 WK-task-agent-live,graph_releases,12
 WK-task-agent-live,controller_checks,261
 WK-task-agent-live,native_control_hits,0
+WK-task-agent-transport,linked_exports,2
+WK-task-agent-transport,positive_compiled_calls,1920
+WK-task-agent-transport,graph_instances,12
+WK-task-agent-transport,graph_releases,12
+WK-task-agent-transport,controller_checks,262
+WK-task-agent-transport,native_control_hits,0

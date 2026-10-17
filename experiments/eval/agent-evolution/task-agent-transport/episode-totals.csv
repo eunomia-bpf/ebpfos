@@ -1,0 +1,5 @@
+arm,episodes,initial_keeps,post_deployment_rollbacks,positive_signed_episodes,native_before_ns,native_after_ns,charged_agent_ns,sum_signed_saving_vs_faster_native_ns
+hex-forward,3,2,2,2,29902726303,29096596581,30587524236,-1640498705
+binary-forward,3,2,2,2,32240685938,29646043353,29877006846,-230963493
+binary-reverse,3,2,2,2,30209482189,28650774433,29902934837,-1252160404
+hex-reverse,3,2,2,2,30869708821,28981375870,31592039827,-2610663957
