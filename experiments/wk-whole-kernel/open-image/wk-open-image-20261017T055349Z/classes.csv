@@ -1,14 +1,14 @@
 cause,functions,owner
-native-boundary,1273,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1226,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,920,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",908,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,531,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,516,V
+native-boundary,1275,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1234,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,926,U
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",912,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,549,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,518,V
 ownership: # must be referenced or trusted,454,U
 pointer_provenance: # invalid mem access 'scalar',225,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),149,V
-other: pointer store: destination is not writable,131,V
+other: pointer store: destination is not writable,133,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",123,V
 unresolved_symbol: unresolved extern or call binding,108,P
 codegen: unsupported argument ABI,94,V
@@ -16,7 +16,7 @@ memory_bounds: access beyond BTF type bounds,79,V
 other: # type=scalar expected=fp,71,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",65,V
 other: # cannot write into rdonly_untrusted_mem,57,V
-"memory_bounds: invalid access to map value, value_size=# off=# size=#",51,V
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",52,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,48,U
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",46,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,44,V
@@ -51,8 +51,8 @@ pointer_provenance: # bitwise operator &= on pointer prohibited,10,V
 "pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",10,V
 return_abi: At subprogram exit the register # is not a scalar value (map_value),10,V
 "other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",9,V
+native-reconcile: unresolved compiler packet ABI at native boundary,8,V
 "other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",8,V
-native-reconcile: unresolved compiler packet ABI at native boundary,7,V
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,7,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,7,V
 other: pointer store: immediate is not a nullable null pointer,7,V
@@ -61,13 +61,14 @@ btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,6,V
 "other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",6,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),6,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),6,V
+offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,5,V
 other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,5,V
+return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),5,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),5,V
 assembly: typed CPU/context storage binding required,4,U
 codegen: unsupported LLVM opcode,4,U
 "native-boundary: {""native_scalar_results"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",4,V
-offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,4,V
 offset_bounds: value -# makes mem pointer be out of bounds,4,V
 other: cannot access ptr member module with moff # in struct (anon) with off # size #,4,V
 other: kernel function notifier_chain_register args## pointer type PTR  is not supported,4,V
@@ -76,7 +77,6 @@ other: kernel function sized_strscpy args## pointer type INT char is not support
 pointer_provenance: Possibly NULL pointer passed to trusted arg3,4,V
 return_abi: At subprogram exit the register # is not a scalar value (mem),4,V
 return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),4,V
-return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),4,V
 assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 btf_prototype: arg## has invalid combination of tags,3,V
 btf_prototype: arg## scalar exceeds declared maximum #,3,V
@@ -88,6 +88,7 @@ offset_bounds: math between trusted_ptr_ pointer and register with unbounded min
 other: # cannot write into rdonly_mem,3,V
 other: # pointer |= pointer prohibited,3,V
 "other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",3,V
+other: kernel function kvfree args## pointer type UNKNOWN  is not supported,3,V
 other: kernel function notifier_chain_unregister args## pointer type PTR  is not supported,3,V
 other: kernel function trace_seq_putmem_hex args## pointer type UNKNOWN  is not supported,3,V
 other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,3,V
@@ -111,7 +112,6 @@ other: kernel function __ebpfos_native_unit_ae18ef8158aa___do_trace_contention_b
 other: kernel function bcmp args## pointer type UNKNOWN  is not supported,2,V
 other: kernel function kstrtoint args## pointer type INT int is not supported,2,V
 other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,2,V
-other: kernel function kvfree args## pointer type UNKNOWN  is not supported,2,V
 other: kernel function strlen args## pointer type INT char is not supported,2,V
 other: kernel function trace_seq_putmem args## pointer type UNKNOWN  is not supported,2,V
 other: kernel function vfree args## pointer type UNKNOWN  is not supported,2,V
@@ -392,6 +392,8 @@ native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user
 "native-boundary: native inline fls in buffer_subbuf_size_write: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline fls in folio_clear_dirty_for_io: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline fls in hash_add: refused frame: non-scalar, computational or multi-block bou",1,V
+"native-boundary: native inline fls in pcpu_alloc_area: refused frame: non-scalar, computational or multi-bl",1,V
+"native-boundary: native inline fls in pcpu_free_area: refused frame: non-scalar, computational or multi-blo",1,V
 "native-boundary: native inline fls in wb_writeout_inc: refused frame: non-scalar, computational or multi-bl",1,V
 "native-boundary: native inline fls64 in __dma_direct_alloc_pages: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline fls64 in array_map_alloc: refused frame: non-scalar, computational or multi-",1,V
@@ -618,6 +620,7 @@ native-boundary: native inline get_current in function_stack_no_repeats_trace_ca
 "native-boundary: native inline get_current in out_of_line_wait_on_bit_timeout: refused frame: non-scalar, c",1,V
 "native-boundary: native inline get_current in page_cache_ra_unbounded: refused frame: non-scalar, computati",1,V
 "native-boundary: native inline get_current in partition_sched_domains: refused frame: non-scalar, computati",1,V
+"native-boundary: native inline get_current in pcpu_balance_workfn: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline get_current in percpu_rwsem_wait: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline get_current in perf_event_alloc: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline get_current in perf_event_disable: refused frame: non-scalar, computational ",1,V
@@ -817,7 +820,9 @@ native-boundary: native inline variable__ffs in intel_pmu_pebs_event_update_no_d
 "native-boundary: native inline variable__ffs in multi_cpu_stop: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline variable__ffs in paranoid_xstate_size_valid: refused frame: non-scalar, comp",1,V
 "native-boundary: native inline variable__ffs in pcpu_copy_value: refused frame: non-scalar, computational o",1,V
+"native-boundary: native inline variable__ffs in pcpu_depopulate_chunk: refused frame: non-scalar, computati",1,V
 "native-boundary: native inline variable__ffs in pcpu_init_value: refused frame: non-scalar, computational o",1,V
+"native-boundary: native inline variable__ffs in pcpu_populate_chunk: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline variable__ffs in per_cpu_count_show: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline variable__ffs in perf_output_sample_regs: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline variable__ffs in pgdat_balanced: refused frame: non-scalar, computational or",1,V
@@ -863,6 +868,7 @@ other: cannot access ptr member head with moff # in struct rcu_segcblist with of
 other: cannot access ptr member heap_default with moff # in struct perf_cpu_context with off # si,1,V
 other: cannot access ptr member prev with moff # in struct list_head with off # size #,1,V
 other: invalid size of register spill,1,V
+other: kernel function __bitmap_set args## pointer type INT unsigned long is not supported,1,V
 other: kernel function __do_once_start args## pointer type INT _Bool is not supported,1,V
 other: kernel function __ebpfos_checked_destructive_status_p767 args## pointer type UNKNOWN  is n,1,V
 other: kernel function __ebpfos_checked_destructive_status_p8350 args## expected pointer to STRUC,1,V
@@ -870,6 +876,7 @@ other: kernel function __ebpfos_native_unit_524ff505bb9b___do_trace_contention_b
 other: kernel function __find_next_entry args## pointer type INT int is not supported,1,V
 other: kernel function __get_file_rcu args## pointer type PTR  is not supported,1,V
 other: kernel function _find_next_bit args## pointer type INT unsigned long is not supported,1,V
+other: kernel function _find_next_zero_bit args## pointer type INT unsigned long is not supported,1,V
 other: kernel function bitmap_parselist args## pointer type INT unsigned long is not supported,1,V
 other: kernel function bpf_ebpfos_x86_fault_mov32 args## pointer type INT unsigned int is not sup,1,V
 other: kernel function bpf_jit_free_exec args## pointer type UNKNOWN  is not supported,1,V
