@@ -1,10 +1,10 @@
 cause,functions,owner,verdict_scope
 native-boundary: outside original function lacks a checked native binding,1046,P,"{""not_compiled"": 1046}"
-native-boundary: source ABI differs from matching-image FUNC_PROTO,832,P,"{""not_compiled"": 832}"
+native-boundary: source ABI differs from matching-image FUNC_PROTO,843,P,"{""not_compiled"": 843}"
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,501,U,"{""not_compiled"": 501}"
 ownership: # must be referenced or trusted,273,U,"{""rejected"": 273}"
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,244,V,"{""rejected"": 244}"
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,236,V,"{""not_checked"": 236}"
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,262,V,"{""not_checked"": 262}"
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,256,V,"{""rejected"": 256}"
 other: pointer store: destination is not writable,90,V,"{""rejected"": 90}"
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",80,V,"{""rejected"": 80}"
 pointer_provenance: # invalid mem access 'scalar',80,V,"{""rejected"": 80}"

@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+5958,rcu_segcblist_merge,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+5959,trace_raw_output_dma_unmap_sg,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5960,trace_raw_output_dma_unmap,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5961,trace_raw_output_dma_sync_single,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5962,trace_raw_output_dma_sync_sg,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5963,trace_raw_output_dma_map_sg_err,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5964,trace_raw_output_dma_map_sg,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5965,trace_raw_output_dma_map,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5966,trace_raw_output_dma_free_sgt,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5967,trace_raw_output_dma_free_class,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5968,trace_raw_output_dma_alloc_class,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5969,trace_raw_output_dma_alloc_sgt,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5970,trace_event_raw_event_dma_unmap_sg,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+5971,perf_trace_dma_unmap_sg,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+5972,trace_event_raw_event_dma_unmap,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+5973,perf_trace_dma_unmap,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+5974,trace_event_raw_event_dma_sync_single,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+5975,perf_trace_dma_sync_single,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+5976,trace_event_raw_event_dma_sync_sg,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+5977,perf_trace_dma_sync_sg,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+5978,trace_event_raw_event_dma_map_sg_err,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+5979,perf_trace_dma_map_sg_err,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+5980,trace_event_raw_event_dma_map_sg,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+5981,perf_trace_dma_map_sg,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+5982,trace_event_raw_event_dma_map,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+5983,perf_trace_dma_map,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+5984,trace_event_raw_event_dma_free_sgt,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+5985,perf_trace_dma_free_sgt,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+5986,trace_event_raw_event_dma_free_class,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+5987,perf_trace_dma_free_class,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+5988,trace_event_raw_event_dma_alloc_sgt,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+5989,perf_trace_dma_alloc_sgt,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+5990,trace_event_raw_event_dma_alloc_class,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+5991,perf_trace_dma_alloc_class,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+5992,__traceiter_dma_unmap_sg,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,67,67,V
+5993,__probestub_dma_unmap_sg,1,admitted,0,,,,
+5994,__traceiter_dma_unmap_phys,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,62,62,V
+5995,__probestub_dma_unmap_phys,1,admitted,0,,,,
+5996,__traceiter_dma_sync_single_for_device,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,42,42,V
+5997,__probestub_dma_sync_single_for_device,1,admitted,0,,,,
+5998,__traceiter_dma_sync_single_for_cpu,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,42,42,V
+5999,__probestub_dma_sync_single_for_cpu,1,admitted,0,,,,
+6000,__traceiter_dma_sync_sg_for_device,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+6001,__probestub_dma_sync_sg_for_device,1,admitted,0,,,,
+6002,__traceiter_dma_sync_sg_for_cpu,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+6003,__probestub_dma_sync_sg_for_cpu,1,admitted,0,,,,
+6004,__traceiter_dma_map_sg_err,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,80,80,V
+6005,__probestub_dma_map_sg_err,1,admitted,0,,,,
+6006,__traceiter_dma_map_sg,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,80,80,V
+6007,__probestub_dma_map_sg,1,admitted,0,,,,
+6008,__traceiter_dma_map_phys,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,72,72,V
+6009,__probestub_dma_map_phys,1,admitted,0,,,,
+6010,__traceiter_dma_free_sgt,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,43,43,V
+6011,__probestub_dma_free_sgt,1,admitted,0,,,,
+6012,__traceiter_dma_free_pages,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+6013,__probestub_dma_free_pages,1,admitted,0,,,,
+6014,__traceiter_dma_free,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+6015,__probestub_dma_free,1,admitted,0,,,,
+6016,__traceiter_dma_alloc_sgt_err,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+6017,__probestub_dma_alloc_sgt_err,1,admitted,0,,,,
+6018,__traceiter_dma_alloc_sgt,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,77,77,V
+6019,__probestub_dma_alloc_sgt,1,admitted,0,,,,
+6020,__traceiter_dma_alloc_pages,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+6021,__probestub_dma_alloc_pages,1,admitted,0,,,,
