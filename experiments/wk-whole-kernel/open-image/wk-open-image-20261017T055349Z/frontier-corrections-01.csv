@@ -2164,3 +2164,33 @@ htab_of_map_alloc,9282,native-boundary,native-boundary: outside original functio
 htab_of_map_free,9283,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_map_meta_free;htab_map_free
 htab_of_map_lookup_elem,9284,native-boundary,native-boundary: outside original function lacks a checked native binding,__htab_map_lookup_elem
 htab_of_map_gen_lookup,9285,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_call_base;__htab_map_lookup_elem
+bpf_percpu_array_update,9289,"native-boundary: native inline __preempt_count_add in bpf_percpu_array_update: refused frame: non-scalar, c",native-boundary: outside original function lacks a checked native binding,bpf_map_free_internal_structs
+array_map_alloc,9292,"native-boundary: native inline fls64 in array_map_alloc: refused frame: non-scalar, computational or multi-",native-boundary: outside original function lacks a checked native binding,__bpf_map_area_alloc;bpf_jit_bypass_spec_v1;bpf_map_init_from_attr
+array_map_free,9293,"native-boundary: native inline variable__ffs in array_map_free: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,bpf_obj_free_fields
+array_map_free_internal_structs,9294,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_map_free_internal_structs
+array_map_update_elem,9296,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_map_free_internal_structs;copy_map_value_locked
+array_map_check_btf,9301,native-boundary,native-boundary: outside original function lacks a checked native binding,__btf_type_int_is_regular
+array_map_mmap,9304,native-boundary,native-boundary: outside original function lacks a checked native binding,remap_vmalloc_range_partial
+array_map_meta_equal,9305,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_map_meta_equal
+bpf_iter_fini_array_map,9309,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_map_put_with_uref
+bpf_array_map_seq_stop,9311,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_array_map_seq_show
+bpf_array_map_seq_show,9313,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_array_map_seq_show
+__bpf_array_map_seq_show,9314,"native-boundary: native inline variable__ffs in __bpf_array_map_seq_show: refused frame: non-scalar, comput",native-boundary: outside original function lacks a checked native binding,bpf_iter_run_prog
+fd_array_map_alloc_check,9319,native-boundary,native-boundary: outside original function lacks a checked native binding,array_map_alloc_check
+prog_array_map_alloc,9320,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,array_map_alloc;prog_array_map_clear_deferred
+prog_array_map_free,9321,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,fd_array_map_free
+fd_array_map_delete_elem,9324,native-boundary,native-boundary: outside original function lacks a checked native binding,__fd_array_map_delete_elem
+prog_fd_array_get_ptr,9325,"native-boundary: native inline get_current in prog_fd_array_get_ptr: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,__bpf_prog_get;__bpf_prog_map_compatible
+prog_array_map_poke_run,9331,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_arch_poke_desc_update
+prog_array_map_clear_deferred,9334,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_fd_array_map_clear
+bpf_fd_array_map_clear,9335,native-boundary,native-boundary: outside original function lacks a checked native binding,__fd_array_map_delete_elem
+perf_event_fd_array_release,9336,native-boundary: native inline __preempt_count_add in perf_event_fd_array_release: refused frame: non-scala,native-boundary: outside original function lacks a checked native binding,__fd_array_map_delete_elem
+perf_event_fd_array_map_free,9337,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_fd_array_map_clear;fd_array_map_free
+perf_event_fd_array_get_ptr,9338,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,perf_event_get;perf_event_read_local
+perf_event_fd_array_put_ptr,9339,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__bpf_event_entry_free
+array_of_map_alloc,9341,native-boundary,native-boundary: outside original function lacks a checked native binding,array_map_alloc;bpf_map_meta_alloc;bpf_map_meta_free
+array_of_map_free,9342,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_fd_array_map_clear;bpf_map_meta_free;fd_array_map_free
+__pcpu_freelist_push,9347,"native-boundary: native inline __preempt_count_add in __pcpu_freelist_push: refused frame: non-scalar, comp",native-boundary: outside original function lacks a checked native binding,resilient_queued_spin_lock_slowpath
+pcpu_freelist_push,9348,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__pcpu_freelist_push
+__pcpu_freelist_pop,9350,"native-boundary: native inline variable__ffs in __pcpu_freelist_pop: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,resilient_queued_spin_lock_slowpath
+pcpu_freelist_pop,9351,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__pcpu_freelist_pop
