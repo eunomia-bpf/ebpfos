@@ -154,6 +154,7 @@ __futex_unqueue,5,P
 __trace_stack,5,P
 __update_prog_stats,5,P
 __xas_next,5,P
+acpi_debug_print,5,P
 acpi_dev_pm_explicit_set,5,P
 add_ftrace_hash_entry_direct,5,P
 advance_transaction,5,P
@@ -228,12 +229,12 @@ _perf_event_disable,4,P
 _perf_event_enable,4,P
 access_process_vm,4,P
 acpi_attach_data,4,P
-acpi_debug_print,4,P
 acpi_decode_space,4,P
 acpi_default_enumeration,4,P
 acpi_device_set_power,4,P
 acpi_ec_transaction,4,P
 acpi_get_table,4,P
+acpi_ns_validate_handle,4,P
 acpi_put_table,4,P
 acpi_table_parse_entries_array,4,P
 acquire_reference_state,4,P
@@ -380,6 +381,7 @@ acpi_bus_private_data_handler,3,P
 acpi_detach_data,3,P
 acpi_dev_resource_memory,3,P
 acpi_ec_unmask_events,3,P
+acpi_enable_gpe_cond,3,P
 acpi_get_gpe_status,3,P
 acpi_get_type,3,P
 acpi_power_get_state,3,P
@@ -714,7 +716,7 @@ acpi_dev_resource_address_space,2,P
 acpi_device_get_power,2,P
 acpi_ec_handle_interrupt,2,P
 acpi_ec_put_query_handler,2,P
-acpi_enable_gpe_cond,2,P
+acpi_ev_execute_reg_methods,2,P
 acpi_evaluate_reference,2,P
 acpi_execute_reg_methods,2,P
 acpi_free_device_properties,2,P
@@ -723,6 +725,7 @@ acpi_get_devices,2,P
 acpi_get_object_info,2,P
 acpi_get_phys_id,2,P
 acpi_hotplug_schedule,2,P
+acpi_install_address_space_handler_internal,2,P
 acpi_irq,2,P
 acpi_locate_initial_tables,2,P
 acpi_map_cpuid,2,P
@@ -1676,7 +1679,9 @@ acpi_ec_submit_request,1,P
 acpi_ec_transaction_unlocked,1,P
 acpi_enable_wakeup_device_power,1,P
 acpi_enter_sleep_state,1,P
+acpi_ev_detach_region,1,P
 acpi_ev_finish_gpe,1,P
+acpi_ev_install_space_handler,1,P
 acpi_evaluate_dsm,1,P
 acpi_expose_nondev_subnodes,1,P
 acpi_free_properties,1,P
@@ -1692,7 +1697,6 @@ acpi_install_interface_handler,1,P
 acpi_match_madt,1,P
 acpi_mipi_add_crs_csi2,1,P
 acpi_mipi_check_crs_csi2,1,P
-acpi_ns_validate_handle,1,P
 acpi_nvs_register,1,P
 acpi_os_map_generic_address,1,P
 acpi_os_map_remove,1,P
