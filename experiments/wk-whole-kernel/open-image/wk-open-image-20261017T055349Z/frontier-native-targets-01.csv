@@ -104,6 +104,7 @@ sysctl_head_grab,7,P
 trace_event_trigger_enable_disable,7,P
 want_pages_array,7,P
 __anon_inode_getfile,6,P
+__bitmap_clear,6,P
 __bpf_get_stack,6,P
 __d_obtain_alias,6,P
 __queue_work,6,P
@@ -135,7 +136,6 @@ update_cond_flag,6,P
 update_curr_dl,6,P
 vm_stat_account,6,P
 __bdi_set_max_ratio,5,P
-__bitmap_clear,5,P
 __check_reg_arg,5,P
 __flush_tlb_all,5,P
 __futex_unqueue,5,P
@@ -205,6 +205,7 @@ __pcpu_freelist_pop,4,P
 __range_it_augment_rotate,4,P
 __text_poke,4,P
 __ww_mutex_check_waiters,4,P
+_parse_integer,4,P
 _perf_event_disable,4,P
 _perf_event_enable,4,P
 access_process_vm,4,P
@@ -627,7 +628,7 @@ __ww_mutex_lock,2,P
 __ww_mutex_wound,2,P
 __xa_insert,2,P
 __xstate_dump_leaves,2,P
-_parse_integer,2,P
+_parse_integer_fixup_radix,2,P
 _set_pages_array,2,P
 add_tracer_options,2,P
 alarmtimer_enqueue,2,P
@@ -653,6 +654,7 @@ bad_area_nosemaphore,2,P
 base_probe,2,P
 bh_worker,2,P
 bit_wait,2,P
+bitmap_print_to_buf,2,P
 bp_constraints_is_locked,2,P
 bp_constraints_lock,2,P
 bp_constraints_unlock,2,P
@@ -967,6 +969,8 @@ kill_proc_info,2,P
 kmem_cache_destroy,2,P
 kobj_ns_drop,2,P
 kpage_read,2,P
+kstrdup_quotable,2,P
+kstrtou16,2,P
 ksym_prog_seq_show,2,P
 ksys_sync_file_range,2,P
 ksys_umount,2,P
@@ -1142,6 +1146,7 @@ sparse_index_alloc,2,P
 speculation_ctrl_update_tif,2,P
 stack_map_get_build_id_offset,2,P
 statfs_by_dentry,2,P
+strncasecmp,2,P
 swevent_hlist_put_cpu,2,P
 swiotlb_init_remap,2,P
 swiotlb_map,2,P
@@ -1463,8 +1468,9 @@ __xa_clear_mark,1,P
 __xa_set_mark,1,P
 __xas_prev,1,P
 __xfd_enable_feature,1,P
+_kstrtoull,1,P
 _load_microcode_amd,1,P
-_parse_integer_fixup_radix,1,P
+_parse_integer_limit,1,P
 _perf_event_period,1,P
 _perf_event_refresh,1,P
 account_event,1,P
@@ -1888,6 +1894,7 @@ devm_irq_desc_release,1,P
 devm_irq_domain_remove,1,P
 devm_irq_match,1,P
 devm_irq_release,1,P
+devm_kfree_strarray,1,P
 devm_memremap_match,1,P
 devm_region_match,1,P
 devm_resource_match,1,P
@@ -2168,11 +2175,13 @@ generic_file_rw_checks,1,P
 generic_llseek_cookie,1,P
 generic_remap_check_len,1,P
 get_boottime_timespec,1,P
+get_cmdline,1,P
 get_cpu_address_sizes,1,P
 get_data,1,P
 get_data_src,1,P
 get_futex_key,1,P
 get_mpc_size,1,P
+get_options,1,P
 get_params,1,P
 get_setup_data_paddr,1,P
 get_setup_data_total_num,1,P
@@ -2356,6 +2365,7 @@ jhash.9748,1,P
 jhash.9831,1,P
 kallsyms_callback,1,P
 kallsyms_on_each_symbol,1,P
+kasprintf_strarray,1,P
 kernel_add_sysfs_param,1,P
 kernel_halt,1,P
 kernfs_create_empty_dir,1,P
@@ -2377,6 +2387,7 @@ kernfs_unlink_sibling,1,P
 kernfs_xattr_get,1,P
 kernfs_xattr_set,1,P
 kfree_link,1,P
+kfree_strarray,1,P
 kfunc_init,1,P
 kiocb_invalidate_post_direct_write,1,P
 kiocb_write_and_wait,1,P
@@ -2388,7 +2399,7 @@ kobj_ns_current_may_mount,1,P
 kobj_ns_grab_current,1,P
 kstrtoint_from_user,1,P
 kstrtos16,1,P
-kstrtou16,1,P
+kstrtos8,1,P
 kswapd_clear_hopeless,1,P
 kswapd_init,1,P
 kswapd_run,1,P
@@ -2554,6 +2565,7 @@ param_sysfs_builtin,1,P
 param_sysfs_builtin_init,1,P
 param_sysfs_init,1,P
 paranoid_xstate_size_valid,1,P
+parse_int_array,1,P
 parse_legacy,1,P
 parse_memmap_one,1,P
 pat_bp_init,1,P
@@ -2940,7 +2952,6 @@ strcasecmp,1,P
 strcpy,1,P
 strict_work_handler,1,P
 string_unescape,1,P
-strncasecmp,1,P
 strncpy_from_bpfptr,1,P
 subsys_virtual_register,1,P
 sugov_kthread_stop,1,P
