@@ -7,16 +7,17 @@ spec=importlib.util.spec_from_file_location('live',ROOT/'experiments/eval/agent-
 rows=live.rows;write=live.write
 PRIMARY=['hex-forward','binary-forward','binary-reverse','hex-reverse'];ARMS=PRIMARY+['observed']
 IMAGE='4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c'
-def extract(raw,out):
- counts=live.base.extract(raw,out,live_proposal=True,arms=PRIMARY);primary=dict(counts)
+def extract(raw,out,*,primary_arms=None,binary_only=False):
+ primary=PRIMARY if primary_arms is None else list(primary_arms);arms=primary+['observed']
+ counts=live.base.extract(raw,out,live_proposal=True,arms=primary);primary_counts=dict(counts)
  profiles=[];arrivals=[];commands=[];sharing=[];readback=[];objects=[]
  with tarfile.open(raw/'prepared-inputs.tar.gz')as prepared,tarfile.open(raw/'guest-launch-inputs.tar.gz')as guests,zipfile.ZipFile(ROOT/'results/rt-mm-component-20261017-01/inputs.zip')as prior:
   assert 'v1.o'not in prepared.getnames()
   assert prepared.extractfile('munmap.o').read()==prior.read('build/multi/v1-f1.o')and prepared.extractfile('munmap-fields.tsv').read()==prior.read('canonical/__x64_sys_munmap/fields.tsv')
   manifest=json.load(prepared.extractfile('versions.json'));assert len(manifest)==6
   for index,v in enumerate(manifest):assert v==[dict(function='__x64_sys_mmap',object='/v'+str(index%2)+'.o',fields='/fields.tsv'),dict(function='__x64_sys_munmap',object='/munmap.o',fields='/munmap-fields.tsv')]
-  for arm in ARMS:
-   f=raw/arm;s=json.loads(gzip.decompress((f/'summary.json.gz').read_bytes()));binary=arm.startswith('binary')or arm=='observed';encoding='binary'if binary else'hex'
+  for arm in arms:
+   f=raw/arm;s=json.loads(gzip.decompress((f/'summary.json.gz').read_bytes()));binary=binary_only or arm.startswith('binary')or arm=='observed';encoding='binary'if binary else'hex'
    assert s['live_proposal']and s['binary_delivery']==binary and s['errors']==0
    assert 'guest/'+arm+'-guest/fs/v1.o'not in guests.getnames()
    for name in ['controller','v0.o','task-manager.o','fields.tsv','munmap.o','munmap-fields.tsv','versions.json','observer.o']:assert prepared.extractfile(name).read()==guests.extractfile('guest/'+arm+'-guest/fs/'+name).read(),(arm,name)
@@ -42,14 +43,14 @@ def extract(raw,out):
    sh=rows(f/'sharing.csv.gz');assert len(sh)==1;r=sh[0]
    assert int(r['selected_pid'])==int(r['selected_pgid'])==s['selected_pid']and int(r['control_pid'])==int(r['control_pgid'])==int(r['private_marker'])==s['control_pid']and s['selected_pid']!=s['control_pid']and r['clone_vm']=='1'and r['worker_uses_libc']=='0'
    sharing.append(dict(arm=arm,**r))
-   if arm in PRIMARY:
+   if arm in primary:
     samples=rows(f/'samples.csv.gz');episodes=rows(f/'episodes.csv.gz');public=next(r for r in rows(out/'episode-totals.csv')if r['arm']==arm)
     charged=sum(int(r['wall_ns'])for r in episodes if r['phase']=='agent')+d-a+int(s['retirement_end_ns'])-int(s['retirement_begin_ns']);assert charged==int(public['charged_agent_ns'])
     readback.append(dict(arm=arm,completed_units=sum(int(r['completed'])for r in samples),mmap_calls=sum(int(r['mmap_calls'])for r in samples),munmap_calls=sum(int(r['munmap_calls'])for r in samples),charged_agent_ns=charged,independent_sum_matches=True))
  assert all(body==objects[0]for body in objects),'Transport arms must deliver the same generated proposal'
  assert sum(r['completed_units']for r in readback)==counts['allocation_units']and sum(r['mmap_calls']for r in readback)==counts['mmap_calls']and all(r['mmap_calls']==r['munmap_calls']for r in readback)
  diagnostic=live.observed_control(raw,out)
- counts.update(primary_kvm_boots=primary['kvm_boots'],primary_checks=primary['checks'],diagnostic_kvm_boots=1,diagnostic_checks=diagnostic['checks'],observed_compiled_mmap_calls=diagnostic['mmap_calls'],observed_compiled_munmap_calls=diagnostic['munmap_calls'],live_source_compositions=len(ARMS),native_profile_units=8192*len(ARMS),native_profile_mmap_calls=12288*len(ARMS))
+ counts.update(primary_kvm_boots=primary_counts['kvm_boots'],primary_checks=primary_counts['checks'],diagnostic_kvm_boots=1,diagnostic_checks=diagnostic['checks'],observed_compiled_mmap_calls=diagnostic['mmap_calls'],observed_compiled_munmap_calls=diagnostic['munmap_calls'],live_source_compositions=len(arms),native_profile_units=8192*len(arms),native_profile_mmap_calls=12288*len(arms))
  counts['kvm_boots']+=1;counts['checks']+=diagnostic['checks'];counts['allocation_units']+=diagnostic['allocation_units'];counts['mmap_calls']+=diagnostic['all_mmap_calls'];counts['loaded_bodies']+=12;counts['released_graphs']+=12
  counts['total_completed_allocation_units']=counts['allocation_units']+counts['native_profile_units'];counts['total_mmap_calls_with_profile']=counts['mmap_calls']+counts['native_profile_mmap_calls']
  for name,data in [('native-profile',profiles),('live-arrival',arrivals),('live-compilation',commands),('sharing',sharing),('raw-readback',readback),('counts',[dict(metric=k,value=v)for k,v in counts.items()])]:write(out/(name+'.csv'),data)

@@ -20,13 +20,25 @@ struct rt_task_component_views {
  std::vector<rt_task_component_program> programs;
  int counts=-1;
  int open(Loaded &manager,const char *manifest,bool observed,bool refusal_control=false,unsigned observe_from=2){
+  return open_range(manager,manifest,0,~0u,observed,refusal_control,observe_from);
+ }
+ // Append only the requested immutable views; ordinary calls are unchanged.
+ // A filled slot is never overwritten or silently replaced.
+ int open_range(Loaded &manager,const char *manifest,unsigned first,unsigned count,bool observed,bool refusal_control=false,unsigned observe_from=2){
   auto bytes=llvm::MemoryBuffer::getFile(manifest);if(!bytes)return -ENOENT;
   auto parsed=llvm::json::parse((*bytes)->getBuffer());if(!parsed)return -EINVAL;
   auto *versions=parsed->getAsArray();if(!versions||versions->empty())return -EINVAL;
+  if(first>=versions->size()||!count)return -EINVAL;
+  if(count==~0u)count=versions->size()-first;
+  if(count>versions->size()-first)return -EINVAL;
+  if(!views.empty()&&views.size()!=versions->size())return -EINVAL;
+  if(views.empty())views.resize(versions->size(),-1);
+  for(unsigned v=first;v<first+count;++v)if(views[v]>=0)return -EEXIST;
+  bool initial=programs.empty();
   auto *native=btf__parse("/sys/kernel/btf/vmlinux",nullptr);int rc=libbpf_get_error(native);if(rc)return rc;
-  std::ofstream admission("/output/admission.csv");admission<<"version,function,slot,load_rc,compiled_id,native_id,target\n";
-  std::ofstream controls("/output/view-refusals.csv");controls<<"version,exports,invalid_index,result\n";
-  for(unsigned v=0;v<versions->size();++v){
+  std::ofstream admission("/output/admission.csv",initial?std::ios::out:std::ios::app);if(initial)admission<<"version,function,slot,load_rc,compiled_id,native_id,target\n";
+  std::ofstream controls("/output/view-refusals.csv",initial?std::ios::out:std::ios::app);if(initial)controls<<"version,exports,invalid_index,result\n";
+  for(unsigned v=first;v<first+count;++v){
    auto *rows=(*versions)[v].getAsArray();
    if(!rows||rows->empty()||rows->size()>RT_TASK_EXPORTS){rc=-EINVAL;break;}
    rt_task_request request{};request.operation=1;request.count=rows->size();request.generation=300+v;
@@ -61,7 +73,7 @@ struct rt_task_component_views {
     if(refused>=0){::close(refused);rc=-EPROTO;}
     else if(refused!=-EPROTOTYPE)rc=refused;
    }
-   if(!rc){int fd=rt_task_view_request(manager.object,&request);if(fd<0)rc=fd;else views.push_back(fd);}
+   if(!rc){int fd=rt_task_view_request(manager.object,&request);if(fd<0)rc=fd;else views[v]=fd;}
    for(auto &p:loaded)close(p);
    if(rc)break;
   }

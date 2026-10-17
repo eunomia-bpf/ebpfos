@@ -1,0 +1,7 @@
+# On-demand admission preparation
+
+Raw: `results/wk-task-agent-demand-20261017T141620Z/`. The static controller and existing scalar composer build. RT's generic cold loader gains append-only manifest ranges; its existing full open remains the eager baseline. Filled slots refuse overwrite and per-range metadata appends. One binary runs eager-forward,demand-forward,demand-reverse,eager-reverse plus a short observed demand arm. Every demand load occurs inside initial qualification and its actual agent episode, so later verification stays charged. No ordinary-call,verifier,JIT,kernel or budget change. [Host checks](preparation.csv); the old transport reader reproduces all 39 generated CSVs after its explicit arm/binary options are added. No KVM execution result is claimed by preparation.
+
+Every arm profiles native behavior before fresh binary proposal delivery in the same running kernel/PID. Real compiled bodies and existing field/native contracts remain unchanged; no unrequested view is selected. Actual range intervals, before/after graph counts, every signed matched episode and releases will be retained. The short observed arm additionally tests duplicate/outside-range refusal. No causal or lifetime-profit claim is planned.
+
+The observed demand arm records an explicit native selection before each partial load, keeping loader mmap/munmap calls outside compiled workload-entry counts. Primary demand loads begin while the preceding native episode remains selected; their costs stay within qualification.

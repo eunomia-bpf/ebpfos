@@ -1,0 +1,6 @@
+stage,rc,wall_ns,scope
+controller-build,0,4844211174,Final host diagnostic; no KVM result yet
+composer-build,0,6650357236,Final host diagnostic; no KVM result yet
+host-toolchain,0,27988914,Final host diagnostic; no KVM result yet
+raw-control-disassembly,0,,Final host diagnostic; no KVM result yet
+prior-transport-readback,0,,39 generated CSV byte-identical

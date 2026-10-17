@@ -188,7 +188,10 @@ def observed_control(raw,out):
  assert len(aa)==len(admitted)==len(release)==len(actual)==12 and all(r['load_rc']=='0'for r in aa)and all(r['released']=='1'for r in release)
  assert {r['program_id']for r in admitted}=={r['program_id']for r in release}
  assert len({r['target']for r in aa})==12
- requests=rows(f/'requests.csv.gz');assert len(requests)==6 and all(r['phase']=='observed-entry'and r['rc']=='0'for r in requests)
+ requests=rows(f/'requests.csv.gz');entries=[r for r in requests if r['phase']=='observed-entry'];assert len(entries)==6 and all(r['rc']=='0'for r in entries)
+ controls=[r for r in requests if r['phase']!='observed-entry']
+ if s.get('demand_admission',False):assert len(controls)==3 and all(r['phase']=='observed-native-before-load'and r['version']=='-1'and r['rc']=='0'for r in controls)
+ else:assert not controls
  entry=[]
  for r in aa:
   version=int(r['version']);copy=version//2;implementation=version%2;function=r['function'];assert function in ['__x64_sys_mmap','__x64_sys_munmap']
