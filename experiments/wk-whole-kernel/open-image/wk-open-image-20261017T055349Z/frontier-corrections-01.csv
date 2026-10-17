@@ -3436,3 +3436,4 @@ simple_attr_write,13940,native-boundary,native-boundary: outside original functi
 pseudo_fs_get_tree,13954,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,pseudo_fs_fill_super
 generic_fh_to_parent,13957,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__d_obtain_alias
 generic_fh_to_dentry,13958,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__d_obtain_alias
+empty_dir_llseek,13971,native-boundary,native-boundary: outside original function lacks a checked native binding,generic_file_llseek_size

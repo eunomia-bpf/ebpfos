@@ -103,6 +103,7 @@ devres_remove,6,P
 die,6,P
 double_rq_lock,6,P
 ebpfos_component_gate_enter,6,P
+generic_file_llseek_size,6,P
 intel_get_event_constraints,6,P
 pat_pagerange_is_ram,6,P
 perf_aux_output_end,6,P
@@ -146,7 +147,6 @@ flush_tlb_one_user,5,P
 ftrace_call_replace,5,P
 ftrace_probe_print,5,P
 ftrace_set_regex,5,P
-generic_file_llseek_size,5,P
 kill_pid_info_type,5,P
 logfc,5,P
 lookup_address_in_pgd_attr,5,P

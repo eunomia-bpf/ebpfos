@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+13961,direct_write_fallback,1,rejected,-22,ownership: # must be referenced or trusted,34,34,U
+13962,always_delete_dentry,1,admitted,0,,,,
+13963,alloc_anon_inode,1,rejected,-13,other: pointer store: destination is not writable,17,17,V
+13964,simple_offset_init,1,admitted,0,,,,
+13965,simple_offset_add,1,rejected,-22,ownership: # must be referenced or trusted,24,24,U
+13966,simple_offset_remove,1,rejected,-22,other: # is not a scalar,12,12,V
+13967,simple_offset_rename,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',15,15,V
+13968,simple_offset_rename_exchange,1,rejected,-22,other: # is not a scalar,95,95,V
+13969,simple_offset_destroy,1,admitted,0,,,,
+13970,make_empty_dir_inode,1,rejected,-13,other: pointer store: destination is not writable,37,37,V
+13971,empty_dir_llseek,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13972,empty_dir_readdir,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',17,17,V
+13973,empty_dir_lookup,1,admitted,0,,,,
+13974,empty_dir_setattr,1,admitted,0,,,,
+13975,empty_dir_listxattr,1,admitted,0,,,,
+13976,is_empty_dir_inode,1,admitted,0,,,,
+13977,stashed_dentry_get,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,23,23,V
+13978,stash_dentry,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,,V
+13979,path_from_stashed,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,9,V
+13980,stashed_dentry_prune,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,,V
+13981,offset_dir_llseek,1,admitted,0,,,,
+13982,offset_readdir,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',19,19,V
+13983,generic_setlease.14882,1,admitted,0,,,,
+13984,offset_dir_lookup,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,42,42,V
+13985,find_positive_dentry,1,rejected,-22,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,15,15,U
+13986,trace_raw_output_writeback_work_class,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+13987,trace_raw_output_writeback_write_inode_template,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+13988,trace_raw_output_writeback_class,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+13989,trace_raw_output_writeback_single_inode_template,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+13990,trace_raw_output_writeback_sb_inodes_requeue,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+13991,trace_raw_output_writeback_queue_io,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+13992,trace_raw_output_writeback_pages_written,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+13993,trace_raw_output_writeback_dirty_inode_template,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+13994,trace_raw_output_writeback_inode_template,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+13995,trace_raw_output_writeback_folio_template,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+13996,trace_raw_output_writeback_bdi_register,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+13997,trace_raw_output_wbc_class,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+13998,trace_raw_output_global_dirty_state,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+13999,trace_event_raw_event_writeback_write_inode_template,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,24,V
+14000,perf_trace_writeback_write_inode_template,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,24,V
+14001,trace_event_raw_event_writeback_work_class,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+14002,perf_trace_writeback_work_class,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+14003,trace_event_raw_event_writeback_single_inode_template,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,27,V
+14004,perf_trace_writeback_single_inode_template,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,27,V
+14005,trace_event_raw_event_writeback_sb_inodes_requeue,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,22,V
+14006,perf_trace_writeback_sb_inodes_requeue,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,22,V
+14007,trace_event_raw_event_writeback_queue_io,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+14008,perf_trace_writeback_queue_io,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+14009,trace_event_raw_event_writeback_pages_written,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+14010,perf_trace_writeback_pages_written,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+14011,trace_event_raw_event_writeback_inode_template,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,22,V
+14012,perf_trace_writeback_inode_template,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,22,V
+14013,trace_event_raw_event_writeback_folio_template,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,25,V
+14014,perf_trace_writeback_folio_template,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,25,V
+14015,trace_event_raw_event_writeback_dirty_inode_template,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,25,V
+14016,perf_trace_writeback_dirty_inode_template,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,25,V
+14017,trace_event_raw_event_writeback_class,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+14018,perf_trace_writeback_class,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+14019,trace_event_raw_event_writeback_bdi_register,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+14020,perf_trace_writeback_bdi_register,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+14021,trace_event_raw_event_wbc_class,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+14022,perf_trace_wbc_class,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+14023,trace_event_raw_event_global_dirty_state,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,8,V
+14024,perf_trace_global_dirty_state,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,8,V
