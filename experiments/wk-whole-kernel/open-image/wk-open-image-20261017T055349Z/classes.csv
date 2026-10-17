@@ -1,22 +1,22 @@
 cause,functions,owner
-native-boundary,1493,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1467,P
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1218,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1103,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,758,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,722,V
-ownership: # must be referenced or trusted,690,U
+native-boundary,1501,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1472,P
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1227,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1104,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,762,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,723,V
+ownership: # must be referenced or trusted,701,U
 pointer_provenance: # invalid mem access 'scalar',343,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),221,V
-other: pointer store: destination is not writable,180,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",139,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),225,V
+other: pointer store: destination is not writable,181,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",140,V
 codegen: unsupported argument ABI,130,V
 unresolved_symbol: unresolved extern or call binding,115,P
 other: # type=scalar expected=fp,107,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",94,V
 memory_bounds: access beyond BTF type bounds,93,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",92,V
-field_authority: pointer store: field authority missing for func## type=# off=# size=#,83,U
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",93,V
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,84,U
 btf_prototype: arg## fixed memory cannot erase typed write authority,78,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",77,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",76,V
@@ -29,7 +29,7 @@ ownership: Unreleased reference id=# alloc_insn=#,48,U
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,44,V
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,43,SC
 pointer_provenance: # invalid mem access '<symbol>',35,V
-return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),29,V
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),30,V
 assembly: pointer exchange requires source alignment and typed pointer storage,28,V
 other: pointer store: stored value is untrusted or expired,28,V
 memory_alignment: misaligned access off (#; #)+# size #,27,V
@@ -57,6 +57,8 @@ offset_bounds: math between mem pointer and register with unbounded min value is
 other: arg1 expected pointer to func,11,V
 "pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",11,V
 btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,10,V
+"native-boundary: {""native_scalar_results"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",10,V
 "other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",10,V
 other: pointer store: immediate is not a nullable null pointer,10,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg3,10,V
@@ -67,8 +69,6 @@ offset_bounds: value -# makes mem pointer be out of bounds,9,V
 "other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",9,V
 "other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",9,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),9,V
-"native-boundary: {""native_scalar_results"":#}
-{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",8,V
 return_abi: At subprogram exit the register # is not a scalar value (mem),8,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),8,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),8,V
@@ -341,6 +341,7 @@ native-boundary: native inline __preempt_count_add in sysfs_unbreak_active_prote
 native-boundary: native inline __preempt_count_add in trace_event_raw_event_mm_page_alloc_extfrag: refused ,1,V
 native-boundary: native inline __preempt_count_add in trace_event_raw_event_rss_stat: refused frame: non-sc,1,V
 "native-boundary: native inline __preempt_count_add in trace_user_stack_print: refused frame: non-scalar, co",1,U
+"native-boundary: native inline __preempt_count_add in tracefs_reconfigure: refused frame: non-scalar, compu",1,V
 "native-boundary: native inline __preempt_count_add in tracing_event_time_stamp: refused frame: non-scalar, ",1,V
 "native-boundary: native inline __preempt_count_add in tracing_mark_raw_write: refused frame: non-scalar, co",1,V
 native-boundary: native inline __preempt_count_add in tracing_saved_cmdlines_size_write: refused frame: non,1,V
@@ -453,6 +454,7 @@ native-boundary: native inline arch_atomic_fetch_add in sysfs_break_active_prote
 "native-boundary: native inline arch_atomic_inc in clear_refs_write: refused frame: non-scalar, computationa",1,V
 native-boundary: native inline arch_atomic_inc in compat_only_sysfs_link_entry_to_kobj: refused frame: non-,1,V
 "native-boundary: native inline arch_atomic_inc in dequeue_entities: refused frame: non-scalar, computationa",1,V
+"native-boundary: native inline arch_atomic_inc in devpts_acquire: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline arch_atomic_inc in ebpfos_fops_route_iter: refused frame: non-scalar, comput",1,V
 "native-boundary: native inline arch_atomic_inc in ebpfos_fops_route_llseek: refused frame: non-scalar, comp",1,V
 "native-boundary: native inline arch_atomic_inc in ebpfos_fops_route_read: refused frame: non-scalar, comput",1,V
@@ -1105,6 +1107,7 @@ other: kernel function ktime_get_update_offsets_now args## pointer type INT unsi
 other: kernel function per_cpu_ptr_to_phys args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function perf_event_ksymbol args## pointer type INT char is not supported,1,V
 other: kernel function prepare_to_wait args## expected pointer to STRUCT wait_queue_head but # ha,1,V
+other: kernel function simple_release_fs args## pointer type PTR  is not supported,1,V
 other: kernel function strcmp args## pointer type INT char is not supported,1,V
 other: kernel function strnchr args## pointer type INT char is not supported,1,V
 other: kernel function strstr args## pointer type INT char is not supported,1,V
