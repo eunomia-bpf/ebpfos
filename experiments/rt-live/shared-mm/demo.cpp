@@ -29,7 +29,10 @@ static int prepare_clock(){
   rt_mm_clock=(int(*)(int,void*))(base+symbols[i].st_value);timespec t{};return rt_mm_clock(CLOCK_MONOTONIC_RAW,&t);
  }return -1;
 }
-int main(int argc,char **argv){
+#ifndef RT_MM_DEMO_MAIN
+#define RT_MM_DEMO_MAIN main
+#endif
+int RT_MM_DEMO_MAIN(int argc,char **argv){
  if(argc!=3)return 2;if(prepare_clock())return 16;bool oracle=!strcmp(argv[1],"native"),observed=strstr(argv[2],"observed"),functional=strstr(argv[2],"functional");
  const char *name="__x64_sys_mmap";int views[4]={-1,-1,-1,-1},errors=0,counts=-1;
  Loaded manager{},controllers[2]{};std::vector<unsigned> ids;std::vector<bpf_object*> observers;std::vector<bpf_link*> links;

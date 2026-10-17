@@ -1,0 +1,5 @@
+path,bytes,sha256,members,CRC_readback
+results/rt-mm-leases-20261017-01/inputs.zip,3322878,d7a6f91e056f6346ce61a2ee9befbd1b63a85b24dd814e487e972c45343e9e00,120,passed
+results/rt-mm-leases-20261017-01/observations.zip,97834,62a09dd9e9c69f700ced6492ca1e1ff7a5d6975d17787447117fb87a0d40f35e,95,passed
+results/rt-mm-leases-20261017-01/initial-inputs.zip,3322837,d133226acdf5b7c0f62c35258b6e4ebeb09f9a1f12a278fb7edf5457a67e84a9,120,passed;initial weaker lookup diagnostics only
+results/rt-mm-leases-20261017-01/initial-observations.zip,97778,fa902b1bc0b02087bcff226c7aadcc910ed6b92a50b4fafb1bfe8a2051d11fd8,95,passed;initial weaker lookup diagnostics only

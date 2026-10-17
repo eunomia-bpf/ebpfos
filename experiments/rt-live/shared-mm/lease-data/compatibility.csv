@@ -1,0 +1,7 @@
+obligation,mechanism,checked_scope
+representation,Linux VMA/mm/file and compiled-body layouts unchanged,45 runtime checks;executable sections byte-identical to fixed predecessor
+synchronization and lock order,native mmap/mprotect/munmap state transitions retained; only cold transport selects a view,"no new mutex on ordinary path;bounded stage rendezvous,not arbitrary interleaving proof"
+ownership and lifetimes,close every producer view and inherited observer/program fd; selected tasks own code leases,18 actual program-ID lifecycle checks;fork child executes after creator exit;one graph disappears while peer remains
+callbacks,pure scalar policies cannot call/escape pointers; worker is native userspace stimulus,fresh composition obligation reports retained;no kernel-worker/IRQ propagation credit
+in-flight calls,waiting child retains selected graph until its final exit;no caller may revoke another task lease,four observed compiled calls including child after creator exit;probes detached before disappearance
+migration and rollback,layouts unchanged;restore future selection;committed VMA belongs to mm,survivor reads/splits/removes creator VMA after creator/child exit;no semantic effect undo or layout migration claim

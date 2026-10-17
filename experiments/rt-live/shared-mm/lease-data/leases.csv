@@ -1,0 +1,19 @@
+arm,stage,version,expected_alive,actual_alive,pass,scope
+compiled-leases,all_producers_closed,0,0,0,1,target observer detached before disappearance check;presence without observer is established in compiled-leases
+compiled-leases,all_producers_closed,1,0,0,1,target observer detached before disappearance check;presence without observer is established in compiled-leases
+compiled-leases,selected_tasks_only,2,1,1,1,target observer detached before disappearance check;presence without observer is established in compiled-leases
+compiled-leases,selected_tasks_only,3,1,1,1,target observer detached before disappearance check;presence without observer is established in compiled-leases
+compiled-leases,creator_exited_fork_child_waiting,2,1,1,1,target observer detached before disappearance check;presence without observer is established in compiled-leases
+compiled-leases,other_group_waiting,3,1,1,1,target observer detached before disappearance check;presence without observer is established in compiled-leases
+compiled-leases,final_fork_child_exited,2,0,0,1,target observer detached before disappearance check;presence without observer is established in compiled-leases
+compiled-leases,surviving_group_only,3,1,1,1,target observer detached before disappearance check;presence without observer is established in compiled-leases
+compiled-leases,survivor_restored_native,3,0,0,1,target observer detached before disappearance check;presence without observer is established in compiled-leases
+compiled-observed-leases,all_producers_closed,0,0,0,1,target observer detached before disappearance check;presence without observer is established in compiled-leases
+compiled-observed-leases,all_producers_closed,1,0,0,1,target observer detached before disappearance check;presence without observer is established in compiled-leases
+compiled-observed-leases,selected_tasks_only,2,1,1,1,target observer detached before disappearance check;presence without observer is established in compiled-leases
+compiled-observed-leases,selected_tasks_only,3,1,1,1,target observer detached before disappearance check;presence without observer is established in compiled-leases
+compiled-observed-leases,creator_exited_fork_child_waiting,2,1,1,1,target observer detached before disappearance check;presence without observer is established in compiled-leases
+compiled-observed-leases,other_group_waiting,3,1,1,1,target observer detached before disappearance check;presence without observer is established in compiled-leases
+compiled-observed-leases,final_fork_child_exited,2,0,0,1,target observer detached before disappearance check;presence without observer is established in compiled-leases
+compiled-observed-leases,surviving_group_only,3,1,1,1,target observer detached before disappearance check;presence without observer is established in compiled-leases
+compiled-observed-leases,survivor_restored_native,3,0,0,1,target observer detached before disappearance check;presence without observer is established in compiled-leases

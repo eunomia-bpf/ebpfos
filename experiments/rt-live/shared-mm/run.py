@@ -12,6 +12,8 @@ def main():
  for n in ['image','native-image','sdk','work','out','csv']:p.add_argument('--'+n,type=Path,required=True)
  p.add_argument('--arms',nargs='+',default=['native-cost','compiled-cost','compiled-observed'])
  p.add_argument('--policy-source',type=Path,default=RT/'placement/policies.c',help='Recompose both checked hint policies from this source instead of reusing archived objects')
+ p.add_argument('--demo-source',type=Path,default=HERE/'demo.cpp')
+ p.add_argument('--worker-source',type=Path,default=HERE/'worker.c')
  a=p.parse_args();w=a.work.resolve();out=a.out.resolve();w.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
  def build(label,args):
   args=list(map(str,args));r=subprocess.run(args,capture_output=True)
@@ -38,9 +40,9 @@ def main():
    build(name+'-emit',['llc-18','-mtriple=bpf','-mcpu=v4','-O2','-filetype=obj',w/f'v{v}.bc','-o',w/f'v{v}.o'])
  sdk=a.sdk.resolve();inc=['-I'+str(sdk/'kernel-source'/s)for s in ['include/uapi','tools/include','tools/lib']]
  build('policy-source',['clang-18','-O2','-c',a.policy_source or RT/'placement/policies.c','-o',w/'policies.o'])
- build('stimulus',['clang-18','-O2','-fno-stack-protector','-fno-builtin','-c',HERE/'worker.c','-o',w/'worker.o'])
+ build('stimulus',['clang-18','-O2','-fno-stack-protector','-fno-builtin','-c',a.worker_source,'-o',w/'worker.o'])
  libs=shlex.split(subprocess.check_output(['llvm-config-18','--link-static','--ldflags','--system-libs','--libs','support'],text=True))
- build('controller',['clang++-18','-static','-O2','-std=c++17','-DRT_ENTRY_CAPACITY=1','-DRT_INDEPENDENT_OBJECTS',*inc,'-I/usr/lib/llvm-18/include',HERE/'demo.cpp',w/'worker.o',w/'policies.o',sdk/'tools/field_authority.o',sdk/'tools/field_authority_load.o',sdk/'libbpf/libbpf.a',*libs,'-lelf','-lz','-lzstd','-o',w/'demo'])
+ build('controller',['clang++-18','-static','-O2','-std=c++17','-DRT_ENTRY_CAPACITY=1','-DRT_INDEPENDENT_OBJECTS',*inc,'-I/usr/lib/llvm-18/include',a.demo_source,w/'worker.o',w/'policies.o',sdk/'tools/field_authority.o',sdk/'tools/field_authority_load.o',sdk/'libbpf/libbpf.a',*libs,'-lelf','-lz','-lzstd','-o',w/'demo'])
  files={n:w/n for n in ['fields.tsv','v0.o','v1.o','v2.o','v3.o','demo']}
  for source,target in [('task_views','task-manager.o'),('task_views_observe','observer.o')]:
   build(source,['clang-18','-target','bpf','-mcpu=v3','-O2','-g',*inc,'-I/usr/include/x86_64-linux-gnu','-c',RT/(source+'.bpf.c'),'-o',w/target]);files[target]=w/target

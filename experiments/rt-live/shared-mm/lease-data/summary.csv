@@ -1,0 +1,4 @@
+arm,checks,failures,process_groups,fork_descendants,shared_mm,producer_views_closed,admitted_versions,lease_checks,peer_vma_after_creator_and_child_exit,individual_mmap_observations,new_timing_samples
+native-leases,15,0,2,1,1,0,0,0,1,0,0
+compiled-leases,15,0,2,1,1,4,4,9,1,0,0
+compiled-observed-leases,15,0,2,1,1,4,4,9,1,4,0
