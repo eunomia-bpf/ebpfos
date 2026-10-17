@@ -1,0 +1,13 @@
+arm,copy,page_size,data_address,map_limit,total_maps_before,range_before,routed_minus_plain_median_ns,routed_minus_plain_bracket_delta_ns,sham_all_native,scope
+sham-forward,0,4096,140129233825792,65530,17,3,30,20.0,True,same recorded input key; different resident code copies and chronology; sham is not subtracted from active
+sham-forward,1,4096,140129233825792,65530,17,3,0,-20.0,True,same recorded input key; different resident code copies and chronology; sham is not subtracted from active
+sham-forward,2,4096,140129233825792,65530,17,3,0,-5.0,True,same recorded input key; different resident code copies and chronology; sham is not subtracted from active
+active-reverse,0,4096,139757319774208,65530,17,3,10,69.5,False,same recorded input key; different resident code copies and chronology; sham is not subtracted from active
+active-reverse,1,4096,139757319774208,65530,17,3,-60,-55.0,False,same recorded input key; different resident code copies and chronology; sham is not subtracted from active
+active-reverse,2,4096,139757319774208,65530,17,3,-20,25.0,False,same recorded input key; different resident code copies and chronology; sham is not subtracted from active
+sham-reverse,0,4096,140279348809728,65530,17,3,0,-20.0,True,same recorded input key; different resident code copies and chronology; sham is not subtracted from active
+sham-reverse,1,4096,140279348809728,65530,17,3,-20,-5.5,True,same recorded input key; different resident code copies and chronology; sham is not subtracted from active
+sham-reverse,2,4096,140279348809728,65530,17,3,-1,-1.5,True,same recorded input key; different resident code copies and chronology; sham is not subtracted from active
+active-forward,0,4096,140353900724224,65530,17,3,0,45.0,False,same recorded input key; different resident code copies and chronology; sham is not subtracted from active
+active-forward,1,4096,140353900724224,65530,17,3,-150,-145.0,False,same recorded input key; different resident code copies and chronology; sham is not subtracted from active
+active-forward,2,4096,140353900724224,65530,17,3,130,160.0,False,same recorded input key; different resident code copies and chronology; sham is not subtracted from active

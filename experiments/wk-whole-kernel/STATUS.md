@@ -14,7 +14,9 @@
 
 Per-process plus agent evolution: **1 bounded no-hook loop /2 processes /1 selected**. The ordinary memory predicate's candidate is kept under a4-VMA budget and rolled back under budget2. [Five questions/KVM data](../eval/agent-evolution/analysis.md). [Four-boot reversed-order control](../eval/agent-evolution/order-control/analysis.md):both compiled schedules keep;594 checks pass. [Pressure controls](../eval/agent-evolution/pressure/analysis.md):8,832 pairs complete;extra8 VMAs triggers rollback. The9fee-image route adds a typed TGID selector;general routing and per-call cost remain open.
 
-[PoC8 matched data](../eval/agent-evolution/matched/analysis.md):ordinary `mprotect` native/unchanged/proposed1.660/1.710/1.140µs;hot-switch/native-restore medians1.75/163.6ms;20k-pair workload48.64/51.10/17.99ms. [Dense continuity](../eval/agent-evolution/switch-continuity-dense/analysis.md):all36 requests retain worker progress;maximum cold/hot/restore gaps0.211/0.214/0.380ms,API restore median220.5ms. Larger1.120ms pre-request tail retained;no machine-wide bound. Predicate-only cost remains open.
+[PoC8 cost controls](../eval/agent-evolution/call-cost-control/analysis.md):ordinary `mprotect` native/plain/routed1.610/1.710/1.700µs and1.600/1.690/1.670µs. Copy contrasts−150..+130ns;isolated predicate/selector price unresolved.
+
+[Policy workload](../eval/agent-evolution/matched/analysis.md):20k-pair native/original/proposed48.64/51.10/17.99ms,from the separate matched cohort. [Dense continuity](../eval/agent-evolution/switch-continuity-dense/analysis.md):all36 requests retain worker progress;maximum cold/hot/restore gaps0.211/0.214/0.380ms,API restore median220.5ms. Larger1.120ms pre-request tail retained;no machine-wide bound.
 
 Open-boundary whole image: **1,070 own admitted /1,878 compiled /3,520 completed of20,965**;17,445 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 

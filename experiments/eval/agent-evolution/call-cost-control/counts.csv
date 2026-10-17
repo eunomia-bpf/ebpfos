@@ -1,0 +1,14 @@
+metric,value
+kvm_boots,4
+resident_bodies_per_boot,6
+body_loads,24
+fresh_ordinary_calls,4536
+check_rows,45536
+failed_checks,0
+entry_byte_checks,48
+publication_requests,24
+content_comparisons,13608
+matched_calls,4536
+unmatched_calls,0
+new_whole_image_linked_credit,0
+isolated_function_or_selector_cost,False

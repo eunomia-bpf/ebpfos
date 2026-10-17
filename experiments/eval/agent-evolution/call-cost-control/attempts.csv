@@ -1,0 +1,5 @@
+arm,sham,reverse,controller_rc,clock,actual_clock_before,actual_clock_after
+sham-forward,True,False,0,CLOCK_MONOTONIC,tsc,tsc
+active-reverse,False,True,0,CLOCK_MONOTONIC,tsc,tsc
+sham-reverse,True,True,0,CLOCK_MONOTONIC,tsc,tsc
+active-forward,False,False,0,CLOCK_MONOTONIC,tsc,tsc

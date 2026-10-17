@@ -1,0 +1,5 @@
+arm,samples,minimum_ns,median_ns,p95_ns,maximum_ns,scope
+sham-forward,1134,20,30.0,30,40,empty same-reader clock bracket; retained without subtracting it from calls
+active-reverse,1134,20,30.0,30,2770,empty same-reader clock bracket; retained without subtracting it from calls
+sham-reverse,1134,20,30.0,30,3060,empty same-reader clock bracket; retained without subtracting it from calls
+active-forward,1134,20,30.0,30,50,empty same-reader clock bracket; retained without subtracting it from calls

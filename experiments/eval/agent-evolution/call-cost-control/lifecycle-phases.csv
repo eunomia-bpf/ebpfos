@@ -1,0 +1,9 @@
+arm,metric,samples,minimum_ns,median_ns,p95_ns,maximum_ns,scope
+sham-forward,setup_ns,1134,5790,6070.0,93162,242995,separate allocation/RO setup or unmap timing; excludes metadata/check/report work
+sham-forward,teardown_ns,1134,2310,2490.0,3040,59661,separate allocation/RO setup or unmap timing; excludes metadata/check/report work
+active-reverse,setup_ns,1134,5810,6410.0,123933,507691,separate allocation/RO setup or unmap timing; excludes metadata/check/report work
+active-reverse,teardown_ns,1134,2270,2530.0,3430,24580,separate allocation/RO setup or unmap timing; excludes metadata/check/report work
+sham-reverse,setup_ns,1134,5780,6270.0,112002,649484,separate allocation/RO setup or unmap timing; excludes metadata/check/report work
+sham-reverse,teardown_ns,1134,2350,2590.0,3360,75491,separate allocation/RO setup or unmap timing; excludes metadata/check/report work
+active-forward,setup_ns,1134,5680,6220.0,110352,311646,separate allocation/RO setup or unmap timing; excludes metadata/check/report work
+active-forward,teardown_ns,1134,2230,2510.0,3320,38631,separate allocation/RO setup or unmap timing; excludes metadata/check/report work

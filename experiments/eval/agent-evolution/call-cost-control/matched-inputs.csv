@@ -1,0 +1,5 @@
+arm,page_size,data_address,map_limit,total_maps_before,range_before,common_to_all_18_windows,samples
+sham-forward,4096,140129233825792,65530,17,3,True,1134
+active-reverse,4096,139757319774208,65530,17,3,True,1134
+sham-reverse,4096,140279348809728,65530,17,3,True,1134
+active-forward,4096,140353900724224,65530,17,3,True,1134

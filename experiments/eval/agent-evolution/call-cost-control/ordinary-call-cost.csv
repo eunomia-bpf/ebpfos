@@ -1,0 +1,13 @@
+arm,form,actual_code,samples,minimum_ns,median_ns,p95_ns,maximum_ns,scope
+sham-forward,native-brackets,native,756,1460,1570.0,1920,2700,whole mprotect RW syscall; within-boot recorded-key matching only
+sham-forward,plain-original,native,189,1490,1560,1830,2160,whole mprotect RW syscall; within-boot recorded-key matching only
+sham-forward,routed-original,native,189,1490,1570,1900,2200,whole mprotect RW syscall; within-boot recorded-key matching only
+active-reverse,native-brackets,native,756,1490,1610.0,1980,10340,whole mprotect RW syscall; within-boot recorded-key matching only
+active-reverse,plain-original,plain-original,189,1550,1710,2110,5220,whole mprotect RW syscall; within-boot recorded-key matching only
+active-reverse,routed-original,routed-original,189,1590,1700,2100,10220,whole mprotect RW syscall; within-boot recorded-key matching only
+sham-reverse,native-brackets,native,756,1490,1600.0,2120,30851,whole mprotect RW syscall; within-boot recorded-key matching only
+sham-reverse,plain-original,native,189,1500,1610,2250,10201,whole mprotect RW syscall; within-boot recorded-key matching only
+sham-reverse,routed-original,native,189,1500,1610,1960,27980,whole mprotect RW syscall; within-boot recorded-key matching only
+active-forward,native-brackets,native,756,1500,1600.0,2040,34791,whole mprotect RW syscall; within-boot recorded-key matching only
+active-forward,plain-original,plain-original,189,1550,1690,2340,40990,whole mprotect RW syscall; within-boot recorded-key matching only
+active-forward,routed-original,routed-original,189,1570,1670,2070,2470,whole mprotect RW syscall; within-boot recorded-key matching only

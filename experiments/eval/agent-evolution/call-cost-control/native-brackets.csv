@@ -1,0 +1,25 @@
+arm,copy,form,page_size,data_address,map_limit,total_maps_before,range_before,native_before_median_ns,form_median_ns,native_after_median_ns,bracket_reference_ns,form_minus_reference_ns,form_over_reference,scope
+sham-forward,0,plain-original,4096,140129233825792,65530,17,3,1560,1560,1570,1565.0,-5.0,0.9968051118210862,whole ordinary syscall; descriptive native bracketing; no isolated function or selector price
+sham-forward,0,routed-original,4096,140129233825792,65530,17,3,1580,1590,1570,1575.0,15.0,1.0095238095238095,whole ordinary syscall; descriptive native bracketing; no isolated function or selector price
+sham-forward,1,plain-original,4096,140129233825792,65530,17,3,1560,1560,1560,1560.0,0.0,1.0,whole ordinary syscall; descriptive native bracketing; no isolated function or selector price
+sham-forward,1,routed-original,4096,140129233825792,65530,17,3,1570,1560,1590,1580.0,-20.0,0.9873417721518988,whole ordinary syscall; descriptive native bracketing; no isolated function or selector price
+sham-forward,2,plain-original,4096,140129233825792,65530,17,3,1560,1570,1570,1565.0,5.0,1.0031948881789137,whole ordinary syscall; descriptive native bracketing; no isolated function or selector price
+sham-forward,2,routed-original,4096,140129233825792,65530,17,3,1570,1570,1570,1570.0,0.0,1.0,whole ordinary syscall; descriptive native bracketing; no isolated function or selector price
+active-reverse,0,plain-original,4096,139757319774208,65530,17,3,1570,1650,1720,1645.0,5.0,1.0030395136778116,whole ordinary syscall; descriptive native bracketing; no isolated function or selector price
+active-reverse,0,routed-original,4096,139757319774208,65530,17,3,1600,1660,1571,1585.5,74.5,1.0469883317565436,whole ordinary syscall; descriptive native bracketing; no isolated function or selector price
+active-reverse,1,plain-original,4096,139757319774208,65530,17,3,1680,1760,1610,1645.0,115.0,1.0699088145896656,whole ordinary syscall; descriptive native bracketing; no isolated function or selector price
+active-reverse,1,routed-original,4096,139757319774208,65530,17,3,1580,1700,1700,1640.0,60.0,1.0365853658536586,whole ordinary syscall; descriptive native bracketing; no isolated function or selector price
+active-reverse,2,plain-original,4096,139757319774208,65530,17,3,1580,1750,1730,1655.0,95.0,1.0574018126888218,whole ordinary syscall; descriptive native bracketing; no isolated function or selector price
+active-reverse,2,routed-original,4096,139757319774208,65530,17,3,1600,1730,1620,1610.0,120.0,1.0745341614906831,whole ordinary syscall; descriptive native bracketing; no isolated function or selector price
+sham-reverse,0,plain-original,4096,140279348809728,65530,17,3,1620,1610,1610,1615.0,-5.0,0.9969040247678018,whole ordinary syscall; descriptive native bracketing; no isolated function or selector price
+sham-reverse,0,routed-original,4096,140279348809728,65530,17,3,1640,1610,1630,1635.0,-25.0,0.9847094801223242,whole ordinary syscall; descriptive native bracketing; no isolated function or selector price
+sham-reverse,1,plain-original,4096,140279348809728,65530,17,3,1620,1630,1590,1605.0,25.0,1.0155763239875388,whole ordinary syscall; descriptive native bracketing; no isolated function or selector price
+sham-reverse,1,routed-original,4096,140279348809728,65530,17,3,1591,1610,1590,1590.5,19.5,1.0122602955045583,whole ordinary syscall; descriptive native bracketing; no isolated function or selector price
+sham-reverse,2,plain-original,4096,140279348809728,65530,17,3,1600,1591,1600,1600.0,-9.0,0.994375,whole ordinary syscall; descriptive native bracketing; no isolated function or selector price
+sham-reverse,2,routed-original,4096,140279348809728,65530,17,3,1600,1590,1601,1600.5,-10.5,0.993439550140581,whole ordinary syscall; descriptive native bracketing; no isolated function or selector price
+active-forward,0,plain-original,4096,140353900724224,65530,17,3,1610,1670,1630,1620.0,50.0,1.0308641975308641,whole ordinary syscall; descriptive native bracketing; no isolated function or selector price
+active-forward,0,routed-original,4096,140353900724224,65530,17,3,1580,1670,1570,1575.0,95.0,1.0603174603174603,whole ordinary syscall; descriptive native bracketing; no isolated function or selector price
+active-forward,1,plain-original,4096,140353900724224,65530,17,3,1700,1810,1580,1640.0,170.0,1.103658536585366,whole ordinary syscall; descriptive native bracketing; no isolated function or selector price
+active-forward,1,routed-original,4096,140353900724224,65530,17,3,1580,1660,1690,1635.0,25.0,1.0152905198776758,whole ordinary syscall; descriptive native bracketing; no isolated function or selector price
+active-forward,2,plain-original,4096,140353900724224,65530,17,3,1580,1650,1730,1655.0,-5.0,0.9969788519637462,whole ordinary syscall; descriptive native bracketing; no isolated function or selector price
+active-forward,2,routed-original,4096,140353900724224,65530,17,3,1660,1780,1590,1625.0,155.0,1.0953846153846154,whole ordinary syscall; descriptive native bracketing; no isolated function or selector price

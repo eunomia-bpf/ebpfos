@@ -1,0 +1,3 @@
+operation,samples,minimum_ns,median_ns,p95_ns,maximum_ns,scope
+link,12,1222654,1322158.5,1471150,1471150,synchronous API latency; outside ordinary-call timer; not machine pause
+restore-native,12,22143783,106440074.5,110917701,110917701,synchronous API latency; outside ordinary-call timer; not machine pause

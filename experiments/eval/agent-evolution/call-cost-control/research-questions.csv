@@ -1,0 +1,6 @@
+question,result,evidence,limit
+coverage,One already-executing ordinary predicate; three resident copies per form; zero new whole-image names,loads.csv;exports.csv,Separate frozen 9fee measurement; current census and RT linked cohort remain separate
+overhead,Matched whole syscall distributions; plain compiled original and routed original; native bracketing and native-label sham controls,ordinary-call-cost.csv;native-brackets.csv;form-differences.csv,Different JIT placement and chronology remain; no isolated function or selector price
+switching,24 successful cold-link/restoration requests;48 actual entry checks,requests.csv;entries.csv;publication-latency.csv,Synchronous caller API wall time; not machine-wide pauses
+safety,45536 checks and 13608 sentinel comparisons pass;all mappings released,check-parts.csv;samples.csv,Finite unchanged-policy behavior on fresh mappings; no arbitrary-object equivalence proof
+usefulness,Earlier proposed-policy matched workload and measured keep/rollback remain separate,../matched/workload-costs.csv;../pressure/decisions.csv,This control changes no policy and adds no new application benefit
