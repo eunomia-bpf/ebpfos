@@ -141,6 +141,13 @@ RT-task-sleeping,linked_exports,10
 RT-task-sleeping,explicit_compiled_calls,44
 RT-task-sleeping,compiled_graph_checks,140
 RT-task-sleeping,primary_guests,6
+RT-task-derive,linked_exports,11
+RT-task-derive,explicit_base_calls,22
+RT-task-derive,new_root_calls,1
+RT-task-derive,compiled_graph_checks,125
+RT-task-derive,compiled_graphs_retired,21
+RT-task-derive,primary_guests,2
+RT-task-derive,timing_samples,0
 RT-batch-32,functions,2450
 RT-batch-32,entry_byte_checks,185078
 RT-batch-32,decoded_nonzero_targets,180178
