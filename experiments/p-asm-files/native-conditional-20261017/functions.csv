@@ -1,0 +1,117 @@
+id,function,before_own,before_rc,after_own,after_rc,advanced,after_stop
+4307,__do_trace_sched_waking,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+4308,__do_trace_sched_wakeup,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+4344,__migrate_task,not_checked,-22,rejected,-22,True,R2 must be referenced or trusted
+4331,push_cpu_stop,not_checked,-22,rejected,-13,True,pointer store: field authority missing for func#1 type=72935 off=826 size=2
+4317,__do_trace_sched_migrate_task,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+4323,__do_trace_sched_set_need_resched_tp,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+4341,__do_trace_sched_switch,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+4381,__do_trace_sched_wait_task,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+4405,__do_trace_sched_wakeup_new,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+4430,__do_trace_sched_pi_setprio,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+4451,__do_trace_sched_update_nr_running_tp,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+4491,__do_trace_sched_stat_runtime,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+4499,__do_trace_pelt_cfs_tp,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+4502,__do_trace_sched_util_est_se_tp,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+4517,__do_trace_sched_cpu_capacity_tp,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+4516,active_load_balance_cpu_stop,not_checked,-22,rejected,-13,True,access beyond struct sched_domain at off 168 size 1
+4521,__do_trace_sched_util_est_cfs_tp,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+4617,__do_trace_pelt_rt_tp,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+4638,__do_trace_pelt_dl_tp,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+4633,__do_trace_pelt_se_tp,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+4636,__do_trace_pelt_cfs_tp.4967,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+4664,__do_trace_sched_dl_replenish_tp,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+4666,__do_trace_sched_dl_throttle_tp,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+4670,__do_trace_sched_dl_update_tp,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+4680,__do_trace_sched_dl_server_stop_tp,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+4701,__do_trace_sched_dl_server_start_tp,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+4769,__wake_up_common_lock,not_checked,-22,not_checked,-22,False,arg#4 reference type('UNKNOWN ') size cannot be determined: -22
+745,__do_trace_x86_fpu_regs_deactivated,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+1379,__do_trace_x86_fpu_regs_activated.1377,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+1364,__do_trace_x86_fpu_dropped,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+1363,__do_trace_x86_fpu_regs_deactivated.1364,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+1360,__do_trace_x86_fpu_copy_dst,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+1359,__do_trace_x86_fpu_regs_activated,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+1417,__do_trace_x86_fpu_regs_activated.1438,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+2751,dup_task_struct,not_checked,-22,rejected,-22,True,R1 must be referenced or trusted
+2765,__do_trace_sched_process_fork,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+2951,__do_trace_sched_process_wait,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+2932,__do_trace_sched_process_free,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+2926,__do_trace_sched_process_exit,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+3235,__do_trace_signal_deliver,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+3401,__do_trace_workqueue_activate_work,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+3432,__do_trace_workqueue_queue_work,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+3418,worker_thread,not_checked,-22,rejected,-22,True,R1 must be referenced or trusted
+3672,__do_trace_sched_kthread_work_queue_work,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+3666,__do_trace_sched_kthread_stop,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+3956,srcu_notifier_chain_register,not_checked,-22,rejected,-22,True,kernel function notifier_chain_register args#0 pointer type PTR  is not supported
+3955,srcu_notifier_chain_unregister,not_checked,-22,rejected,-22,True,kernel function notifier_chain_unregister args#0 pointer type PTR  is not supported
+4008,unregister_sys_off_handler,rejected,-22,rejected,-22,False,"arg#0 pointer type STRUCT blocking_notifier_head must point to scalar, or struct with scalar"
+4987,atomic_dec_and_mutex_lock,not_checked,-22,admitted,0,True,
+5493,__do_trace_irq_handler_exit.5839,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+5492,__do_trace_irq_handler_entry.5838,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+5673,__do_trace_irq_matrix_free,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+5665,__do_trace_irq_matrix_assign,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+5656,__do_trace_irq_matrix_assign_system,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+5654,__do_trace_irq_matrix_offline,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+5652,__do_trace_irq_matrix_online,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+6321,__do_trace_timer_init,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+6319,__do_trace_timer_start,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+6311,__do_trace_timer_cancel,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+6365,__do_trace_hrtimer_setup,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+6358,__do_trace_hrtimer_start,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+6351,__do_trace_hrtimer_cancel,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+6554,__do_trace_alarmtimer_fired,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+6745,__do_trace_csd_queue_cpu,not_checked,-22,not_checked,-22,False,arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22
+6737,__do_trace_csd_function_exit,not_checked,-22,not_checked,-22,False,arg#0 reference type('FUNC_PROTO ') size cannot be determined: -22
+6736,__do_trace_csd_function_entry,not_checked,-22,not_checked,-22,False,arg#0 reference type('FUNC_PROTO ') size cannot be determined: -22
+8259,irq_work_single,not_checked,-22,rejected,-13,True,pointer store: field authority missing for func#1 type=62083 off=8 size=4
+10482,ctx_resched,not_checked,-22,rejected,-13,True,R8 is ptr_list_head invalid negative access: off=-16
+10678,__perf_event_exit_context,not_checked,-22,rejected,-13,True,Possibly NULL pointer passed to trusted arg1
+10638,perf_event_set_output,rejected,-22,admitted,0,True,
+10887,__do_trace_mm_filemap_add_to_page_cache,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+10915,__do_trace_mm_filemap_map_pages,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+10962,__do_trace_mm_filemap_delete_from_page_cache,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+11073,__do_trace_folio_wait_writeback,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+11054,__do_trace_mark_victim,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+11092,__do_trace_bdi_dirty_ratelimit,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+11194,__do_trace_mm_lru_activate,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+11193,__do_trace_mm_lru_insertion,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+11356,__do_trace_mm_vmscan_write_folio,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+11894,__gup_longterm_locked,rejected,-22,rejected,-22,True,"arg#1 pointer type PTR  must point to scalar, or struct with scalar"
+11947,__do_trace_mmap_lock_acquire_returned,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+11945,__do_trace_mmap_lock_released,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+11943,__do_trace_mmap_lock_start_locking,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+12027,__access_remote_vm,not_checked,-22,not_checked,-22,False,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+11986,__do_trace_rss_stat,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+12119,__do_trace_exit_mmap,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+12250,folio_referenced_one,not_checked,-22,not_checked,-22,False,arg#1 fixed memory cannot erase typed write authority
+12233,rmap_walk_anon,rejected,-22,rejected,-13,True,R1 bitwise operator &= on pointer prohibited
+12398,__vma_link_file,not_checked,-22,admitted,0,True,
+12397,__remove_shared_vm_struct,not_checked,-22,admitted,0,True,
+12483,__do_trace_mm_page_free,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+12452,__do_trace_mm_page_alloc,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+12525,__do_trace_mm_page_free_batched,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+12667,__do_trace_kmem_cache_free,not_checked,-22,not_checked,-22,False,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+12801,filp_flush,not_checked,-22,not_checked,-3,True,Caller passes invalid args into func#1 ('__wk_btf_66696c705f666c757368')
+13015,__do_trace_fill_mg_cmtime,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+13111,wait_for_partner,not_checked,-22,not_checked,-13,True,"R1 type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+13078,__do_trace_sched_process_exec,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+13066,__do_trace_task_rename,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+13186,lookup_noperm_common,rejected,-22,rejected,-22,True,kernel function full_name_hash args#0 pointer type UNKNOWN  is not supported
+13176,vfs_mknod,rejected,-22,rejected,-22,True,R1 must be referenced or trusted
+13352,d_walk,not_checked,-22,not_checked,-22,False,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+13465,__do_trace_inode_set_ctime_to_ts,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+13464,__do_trace_ctime_ns_xchg,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+13463,__do_trace_ctime_xchg_skip,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+14152,__do_trace_writeback_sb_inodes_requeue,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+14140,__do_trace_writeback_wake_background,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+14127,__do_trace_writeback_dirty_inode_enqueue,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+14125,__do_trace_writeback_dirty_inode,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+14124,__do_trace_writeback_dirty_inode_start,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+14123,__do_trace_writeback_mark_inode_dirty,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+14121,__do_trace_writeback_lazytime,rejected,-22,rejected,-22,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+14526,proc_reg_release,not_checked,-3,not_checked,-3,False,Caller passes invalid args into func#2 ('__wk_btf_70726f635f7265675f72656c65617365')
+14545,proc_root_lookup,not_checked,-22,rejected,-13,True,R7 is ptr_inode invalid negative access: off=-48
+14624,proc_pid_lookup,rejected,-22,rejected,-22,True,"arg#1 pointer type STRUCT pid_namespace must point to scalar, or struct with scalar"
+14620,proc_task_lookup,not_checked,-22,not_checked,-22,False,arg#0 fixed memory cannot erase typed write authority

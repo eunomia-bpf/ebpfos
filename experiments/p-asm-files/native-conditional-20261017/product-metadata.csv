@@ -1,0 +1,6 @@
+id,function,changed_sections,executable_equal
+5673,__do_trace_irq_matrix_free,.BTF,True
+5665,__do_trace_irq_matrix_assign,.BTF,True
+5656,__do_trace_irq_matrix_assign_system,.BTF,True
+5654,__do_trace_irq_matrix_offline,.BTF,True
+5652,__do_trace_irq_matrix_online,.BTF,True

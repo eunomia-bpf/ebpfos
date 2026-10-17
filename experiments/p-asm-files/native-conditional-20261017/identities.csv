@@ -1,0 +1,11 @@
+role,path,sha256
+new_header,/workspaces/repository/tools/componentizer/native_set/forwarded_trusted_arguments.h,cbe6cd320d08880eff05de6efa467c32cb400a9f8fd16c24a1d88f17b505ad48
+tests,/workspaces/repository/tools/componentizer/native_set/test_forwarded_trusted_arguments.py,8a3bfa9bc1fb63173c084069824a41b887bf2e0d062c5b6da1fbffcff025dbf4
+plugin,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/conditional-native/types-final.so,fe6752a47b1c598a06af7c34b831577af2f7730cd81da7c6c42619c602f85d3e
+image,/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+btf,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+definition,/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def,0269a316ca96e63d39773747a767b3d498dd03322e7fe807caff7a5ec0aed562
+source_component,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/conditional-native/cold/component.o,7fdeb4968cda9c8b65b96d2c86c70350c27f49d80bdb94f858684b9f2a9964a3
+field_authority,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/conditional-native/cold/fields.tsv,db4690c430dd8d728806ebe5028b354ae00c22b71ae36ec0f5d322117c3b90f2
+controller,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/cold-selection/runtime/controller,c6b0984644d04059b4f5bbff82a8d7490693e3dc0d0a41e6aa0e1d83c3e56d86
+manager,/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/cold-selection/runtime/function_entries.bpf.o,7733c07bfa41955ccfdbe53e0fcddb5cbe11ec03e848e562acc2bf6983200905

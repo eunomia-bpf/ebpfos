@@ -1,0 +1,2 @@
+family,controls,profiles,trusted,passed,source_instructions_equal,user_callee_type_tag_preserved
+source/native object-argument contracts,106,2,60,True,True,True

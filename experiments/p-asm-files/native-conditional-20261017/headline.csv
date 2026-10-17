@@ -1,0 +1,5 @@
+scope,prior_same_other_receipts,current,this_rule_delta,denominator
+Whole image,2548,2552,4,20965
+Target kernel/sched,286,286,0,827
+VFS core fs/*.c,164,164,0,1684
+BusyBox paths,151,153,2,1012

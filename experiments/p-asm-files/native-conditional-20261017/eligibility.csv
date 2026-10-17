@@ -1,0 +1,5 @@
+function,cold_rc,state,descriptor,close_rc,closed
+__remove_shared_vm_struct,0,0,17,0,1
+__vma_link_file,0,0,17,0,1
+atomic_dec_and_mutex_lock,0,0,17,0,1
+perf_event_set_output,0,0,17,0,1

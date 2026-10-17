@@ -1,0 +1,5 @@
+id,function,complete_object_exact,complete_authority_exact,full_load_rc
+4987,atomic_dec_and_mutex_lock,True,True,0
+10638,perf_event_set_output,True,True,0
+12398,__vma_link_file,True,True,0
+12397,__remove_shared_vm_struct,True,True,0

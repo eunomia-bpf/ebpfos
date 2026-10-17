@@ -29,3 +29,6 @@ The linker used structural checks and ordinary LLVM remapping rather than textua
 ## Notice it early
 
 Parse equivalent Clang units separately and compare their emitted ABI and constants after remapping. Include genuinely changed padding, field widths, GEP indices and writable storage, checking that the negative fixture actually changes the intended property.
+
+
+The same [boundary census/diagnostics](../../experiments/p-asm-files/native-conditional-20261017/diagnostics.csv) reused image BTF across separately destroyed LLVM contexts and aborted after296 records with “Invalid size request on a scalable vector.” DataLayout caches StructLayout entries by context-owned Type pointers too;clearing only debug-type maps leaves stale entries when addresses recur. Recreate the per-module DataLayout cache. The corrected before scan matches all1,651 preceding independently parsed receipts exactly;this is a host census repair,not a product or verifier change.

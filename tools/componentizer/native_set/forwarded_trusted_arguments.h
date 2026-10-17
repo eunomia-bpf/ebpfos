@@ -403,11 +403,15 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
           }
           auto *argument=exact && !offset.isNegative() && offset.isIntN(31) ? dyn_cast<Argument>(value) : nullptr;
           uint64_t interior=interiorOffsets[callee][i];
+          // A pointer-bearing native consumer cannot accept byte memory on
+          // any path. Propagate its exact object requirement even when the
+          // call is conditional. This is a nullable checked precondition at
+          // every compiled caller, never a source non-NULL or lifetime fact;
+          // all original uses and native argument checks remain unchanged.
           if(argument && offset.getZExtValue()>=interior && argument->getParent()==&function &&
               argument->getType()->isPointerTy() && !argument->getType()->getPointerAddressSpace() &&
               (call->getParent()==&function.getEntryBlock() || sourceRequiresObject(argument) ||
-               (function.getAttributes().hasParamAttr(argument->getArgNo(),ebpfos::ClosedImageNonnullAttribute) &&
-                nativeRecordHasPointer(types,nativeType))))
+               nativeRecordHasPointer(types,nativeType)))
           {
             select(argument->getArgNo(),nativeType,
                 offset.isZero() && nullable[callee].count(i),offset.getZExtValue()-interior);

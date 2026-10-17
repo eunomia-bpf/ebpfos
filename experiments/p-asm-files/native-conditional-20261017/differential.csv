@@ -1,0 +1,2 @@
+family,pairs,null_inputs,mismatches,scope
+conditional typed native object contracts,73728,8192,0,KVM guest userspace C ABI; no BPF execution credit

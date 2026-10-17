@@ -243,6 +243,23 @@ def main():
  assert aliases and len(pointers)>=2,(aliases,pointers)
  positive.update({'erased_cast_read','erased_cast_guarded','erased_cast_inline'})
  negative.update({'erased_cast_wrong','erased_cast_qualified','erased_cast_loaded','erased_cast_interior','erased_cast_explicit','erased_cast_conflicting'})
+ # An independent plain consume still imposes its typed input even when a
+ # second native consumer requires a user address. Its distinct user tag and
+ # the actual call must survive; this contract supplies no user capability.
+ user=next(t for t in types.values() if t['kind']==12 and t['name']=='user_void_input')
+ user_proto=types[user['target']]
+ user_pointer=types[struct.unpack_from('<II',user_proto['payload'],8)[1]]
+ assert user_pointer['kind']==2,user_pointer
+ user_tag=types[user_pointer['target']]
+ assert user_tag['kind']==18 and user_tag['name']=='user',user_tag
+ # Conditional native object demands impose a nullable typed precondition;
+ # the ordinary verifier still checks every unguarded use. Scalar-only native
+ # buffers and explicit source contracts retain their preceding interfaces.
+ conditional={'optimization_nonnull','flag_only','displaced_conditional',
+     'conditional_read','delayed_unused','other_guard_local_frame',
+     'guarded_displaced_wrong_edge','erased_conditional',
+     'unguarded_member_read','guarded_user_void_input'}
+ positive.update(conditional);negative.difference_update(conditional)
  for name in positive|negative:assert ((name,'arg:trusted',0) in tags)==(name in positive),(name,tags)
  for name in {'nonnull_scalar','nonnull_untrusted','nonnull_reload'}:
   assert (name,'arg:nonnull',0) in tags,(name,tags)
@@ -254,9 +271,10 @@ def main():
  nullable.add('guarded_displaced_compare')
  nullable.update({'compiled_direct','compiled_member'})
  nullable.update({'guarded_value_escape','guarded_escape','guarded_local_frame'})
+ nullable.update(conditional)
  for name in positive|negative:assert ((name,'arg:nullable',0) in tags)==(name in nullable),(name,tags)
  assert ('explicit','arg:untrusted',0) in tags
- assert 'ebpfos.inferred.read.object' in re.search(r'^define[^\n]*@delayed_unused\([^\n]*',after,re.M)[0]
+ assert 'ebpfos.inferred.read.object' not in re.search(r'^define[^\n]*@delayed_unused\([^\n]*',after,re.M)[0]
  assert 'ebpfos.inferred.read.object' not in re.search(r'^define[^\n]*@delayed_inferred\([^\n]*',after,re.M)[0]
  assert 'context_release:source_lock' in before and 'context_release:source_lock' in after
  selected_body=re.search(r'^define[^\n]*@choose_nullable\([^\n]*\{\n(.*?)^}',after,re.M|re.S)[1]

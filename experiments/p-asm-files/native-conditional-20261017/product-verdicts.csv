@@ -1,0 +1,10 @@
+id,function,full_load,own,cause,source_object_exact
+4987,atomic_dec_and_mutex_lock,True,admitted,,True
+10638,perf_event_set_output,True,admitted,,True
+12398,__vma_link_file,True,admitted,,True
+12397,__remove_shared_vm_struct,True,admitted,,True
+5673,__do_trace_irq_matrix_free,False,rejected,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",False
+5665,__do_trace_irq_matrix_assign,False,rejected,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",False
+5656,__do_trace_irq_matrix_assign_system,False,rejected,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",False
+5654,__do_trace_irq_matrix_offline,False,rejected,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",False
+5652,__do_trace_irq_matrix_online,False,rejected,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",False

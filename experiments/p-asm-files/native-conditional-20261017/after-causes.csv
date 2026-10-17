@@ -1,0 +1,28 @@
+own,cause,functions
+rejected,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",83
+admitted,,4
+rejected,R1 must be referenced or trusted,3
+not_checked,arg#0 reference type('FUNC_PROTO ') size cannot be determined: -22,2
+not_checked,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,2
+rejected,R2 must be referenced or trusted,1
+rejected,pointer store: field authority missing for func#1 type=72935 off=826 size=2,1
+rejected,access beyond struct sched_domain at off 168 size 1,1
+not_checked,arg#4 reference type('UNKNOWN ') size cannot be determined: -22,1
+rejected,kernel function notifier_chain_register args#0 pointer type PTR  is not supported,1
+rejected,kernel function notifier_chain_unregister args#0 pointer type PTR  is not supported,1
+rejected,"arg#0 pointer type STRUCT blocking_notifier_head must point to scalar, or struct with scalar",1
+not_checked,arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22,1
+rejected,pointer store: field authority missing for func#1 type=62083 off=8 size=4,1
+rejected,R8 is ptr_list_head invalid negative access: off=-16,1
+rejected,Possibly NULL pointer passed to trusted arg1,1
+rejected,"arg#1 pointer type PTR  must point to scalar, or struct with scalar",1
+not_checked,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,1
+not_checked,arg#1 fixed memory cannot erase typed write authority,1
+rejected,R1 bitwise operator &= on pointer prohibited,1
+not_checked,Caller passes invalid args into func#1 ('__wk_btf_66696c705f666c757368'),1
+not_checked,"R1 type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",1
+rejected,kernel function full_name_hash args#0 pointer type UNKNOWN  is not supported,1
+not_checked,Caller passes invalid args into func#2 ('__wk_btf_70726f635f7265675f72656c65617365'),1
+rejected,R7 is ptr_inode invalid negative access: off=-48,1
+rejected,"arg#1 pointer type STRUCT pid_namespace must point to scalar, or struct with scalar",1
+not_checked,arg#0 fixed memory cannot erase typed write authority,1

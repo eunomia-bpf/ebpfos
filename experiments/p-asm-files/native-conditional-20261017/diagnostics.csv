@@ -1,0 +1,8 @@
+attempt,result
+inline-formal witness screen,"1651 screened,0 changes; no rule landed"
+initial reused DataLayout,host aborted134 after296 records; per-module cache reset restores all1651 independent baseline counts
+early byte comparison,host missing not-yet-prepared source; rerun after source preparation passes116
+erased-only product replay,wrong pass for complete typed formals;all4 fresh refusals retained
+component raw BTF names,measurement names need the existing ELF preparation
+component driver without image environment,two real load refusals;normal image environment restores checked producers
+observed JIT prefix comparison,optional fentry patches the prefix after the initial snapshot;observer-free compiled arm retains all strict byte checks
