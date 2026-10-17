@@ -1,0 +1,4 @@
+path,action,regular_files,allocated_file_bytes,compressed_bytes_written,pushed_analysis
+.build/wk-ready-mm-20261017T172339Z,remove pushed owned build/raw,848,115167232,0,experiments/wk-whole-kernel/ready-mm/analysis.md
+results/wk-callee-closure-20261017T162604Z,remove pushed owned build/raw,943,20918272,0,experiments/wk-whole-kernel/callee-closure/analysis.md
+results/wk-ready-mm-20261017T172339Z,compress final load artifacts and raw metadata; remove plain files,67,4132864,1949443,experiments/wk-whole-kernel/ready-mm/analysis.md

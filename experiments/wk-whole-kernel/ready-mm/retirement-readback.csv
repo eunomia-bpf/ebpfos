@@ -1,0 +1,8 @@
+check,actual,passed
+diagnostic CSVs reproduce after retirement,9,True
+verified artifact files restore exactly,27,True
+union host regression methods after old raw retirement,7,True
+normalized real entry-byte records remain checked,90,True
+canonical linked names after raw retirement,2411,True
+owned build and old raw removed; no plain load artifacts,0,True
+new compiler/KVM calls during readback,0,True
