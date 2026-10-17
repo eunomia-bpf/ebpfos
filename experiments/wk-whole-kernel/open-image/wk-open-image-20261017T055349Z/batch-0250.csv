@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+16016,acpi_dev_match_cb,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16017,acpi_dev_get_next_match_dev,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16018,acpi_dev_get_first_match_dev,0,not_compiled,,native-boundary,,V
+16019,acpi_dev_found,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,29,V
+16020,acpi_check_dsm,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16021,acpi_evaluate_ej0,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16022,acpi_evaluate_lck,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16023,acpi_reboot,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16024,acpi_nvs_register,1,rejected,-22,ownership: # must be referenced or trusted,17,U
+16025,acpi_nvs_for_each_region,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+16026,acpi_unregister_wakeup_handler,1,rejected,-13,memory_bounds: access beyond BTF type bounds,43,V
+16027,acpi_register_wakeup_handler,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+16028,acpi_enable_wakeup_devices,0,not_compiled,,native-boundary,,V
+16029,acpi_disable_wakeup_devices,0,not_compiled,,native-boundary,,V
+16030,acpi_wakeup_device_init,0,not_compiled,,"native-boundary: native inline get_current in acpi_wakeup_device_init: refused frame: non-scalar, computati",,V
+16031,acpi_check_wakeup_handlers,1,rejected,-13,memory_bounds: access beyond BTF type bounds,12,V
+16032,acpi_sleep_state_supported,0,not_compiled,,native-boundary,,V
+16033,acpi_s2idle_wakeup,1,admitted,0,,,
+16034,acpi_sleep_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16035,acpi_power_off_prepare,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16036,acpi_power_off,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16037,tts_notify_reboot,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16038,acpi_device_uevent_modalias,1,admitted,0,,,
+16039,__acpi_device_uevent_modalias,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16040,create_of_modalias,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16041,create_pnp_modalias,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16042,acpi_device_modalias,1,admitted,0,,,
+16043,__acpi_device_modalias,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",31,V
+16044,acpi_device_setup_files,0,not_compiled,,native-boundary,,V
+16045,acpi_expose_nondev_subnodes,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16046,acpi_data_node_release,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+16047,data_node_show_path,0,not_compiled,,native-boundary,,V
+16048,acpi_object_path,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16049,acpi_data_node_attr_show,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+16050,acpi_device_remove_files,1,admitted,0,,,
+16051,acpi_hide_nondev_subnodes,1,not_checked,-22,call_structure: recursive call,,SC
+16052,acpi_attr_is_visible,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16053,real_power_state_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16054,power_state_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16055,eject_store,0,not_compiled,,"native-boundary: native inline arch_atomic_fetch_add in eject_store: refused frame: non-scalar, computation",,V
+16056,status_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16057,hrv_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16058,sun_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16059,uid_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16060,adr_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16061,description_show,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+16062,modalias_show,1,rejected,-22,ownership: # must be referenced or trusted,16,U
+16063,cid_show,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16064,hid_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16065,path_show,0,not_compiled,,native-boundary,,V
+16066,acpi_device_update_power,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16067,acpi_bus_init_power,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16068,acpi_device_get_power,0,not_compiled,,native-boundary,,V
+16069,acpi_device_set_power,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16070,acpi_dev_pm_explicit_set,1,rejected,-13,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",13,V
+16071,acpi_device_fix_up_power_extended,0,not_compiled,,native-boundary,,V
+16072,fix_up_power_if_applicable,0,not_compiled,,native-boundary,,V
+16073,acpi_device_fix_up_power_children,0,not_compiled,,native-boundary,,V
+16074,acpi_device_fix_up_power,0,not_compiled,,native-boundary,,V
+16075,acpi_bus_update_power,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16076,acpi_bus_set_power,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16077,acpi_bus_power_manageable,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+16078,acpi_power_state_string,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (map_value),29,V
+16079,acpi_dev_power_up_children_with_adr,0,not_compiled,,native-boundary,,V

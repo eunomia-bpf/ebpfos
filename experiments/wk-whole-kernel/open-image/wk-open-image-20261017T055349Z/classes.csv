@@ -1,21 +1,21 @@
 cause,functions,owner
-native-boundary,1683,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1519,P
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1304,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1159,U
+native-boundary,1696,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1536,P
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1314,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1163,U
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,792,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,773,V
-ownership: # must be referenced or trusted,723,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,776,V
+ownership: # must be referenced or trusted,725,U
 pointer_provenance: # invalid mem access 'scalar',353,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),250,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),252,V
 other: pointer store: destination is not writable,183,V
 codegen: unsupported argument ABI,153,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",144,V
 unresolved_symbol: unresolved extern or call binding,117,P
 other: # type=scalar expected=fp,113,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",111,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",112,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,98,U
-memory_bounds: access beyond BTF type bounds,95,V
+memory_bounds: access beyond BTF type bounds,97,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",94,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",81,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,80,V
@@ -23,7 +23,7 @@ btf_prototype: arg## fixed memory cannot erase typed write authority,80,V
 other: # cannot write into rdonly_untrusted_mem,77,V
 ownership: Unreleased reference id=# alloc_insn=#,64,U
 btf_metadata: pointer store: stored value is not a BTF pointer,55,V
-other: # is ptr_<type> invalid negative access: off=-#,52,V
+other: # is ptr_<type> invalid negative access: off=-#,53,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,52,V
 "other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",51,V
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,46,SC
@@ -52,13 +52,13 @@ offset_bounds: value -# makes mem pointer be out of bounds,15,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),15,V
 native-reconcile: unresolved compiler packet ABI at native boundary,14,V
 other: pointer store: immediate is not a nullable null pointer,14,V
+return_abi: At subprogram exit the register # is not a scalar value (map_value),14,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),14,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,13,V
 "other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",13,V
 other: math between trusted_ptr_ pointer and # is not allowed,13,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,13,V
-return_abi: At subprogram exit the register # is not a scalar value (map_value),13,V
 "pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",12,V
 other: arg1 expected pointer to func,11,V
 btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,10,V
@@ -66,19 +66,19 @@ btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,10,V
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",10,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,10,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg3,10,V
+call_structure: recursive call,9,SC
 offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,9,V
 "other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",9,V
 "other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",9,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),9,V
-call_structure: recursive call,8,SC
 return_abi: At subprogram exit the register # is not a scalar value (mem),8,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),8,V
 no_diagnostic,7,V
 other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,7,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),7,V
 assembly: typed CPU/context storage binding required,6,U
+"offset_bounds: # unbounded memory access, make sure to bounds check any such access",6,V
 "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",6,V
-"offset_bounds: # unbounded memory access, make sure to bounds check any such access",5,V
 other: cannot access ptr member d_revalidate with moff # in struct dentry_operations with off # s,5,V
 other: kernel function kvfree args## pointer type UNKNOWN  is not supported,5,V
 other: kernel function sized_strscpy args## pointer type INT char is not supported,5,V
@@ -434,6 +434,7 @@ native-boundary: native inline arch_atomic_fetch_add in bpf_uprobe_multi_link_re
 "native-boundary: native inline arch_atomic_fetch_add in do_sync_mmap_readahead: refused frame: non-scalar, ",1,V
 "native-boundary: native inline arch_atomic_fetch_add in ebpfos_admission_put: refused frame: non-scalar, co",1,V
 native-boundary: native inline arch_atomic_fetch_add in ebpfos_binding_alloc_bpf: refused frame: non-scalar,1,V
+"native-boundary: native inline arch_atomic_fetch_add in eject_store: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline arch_atomic_fetch_add in filemap_fault: refused frame: non-scalar, computati",1,V
 "native-boundary: native inline arch_atomic_fetch_add in futex_wake_mark: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline arch_atomic_fetch_add in kref_put: refused frame: non-scalar, computational ",1,V
@@ -604,6 +605,7 @@ native-boundary: native inline arch_atomic_inc in compat_only_sysfs_link_entry_t
 "native-boundary: native inline get_current in acpi_processor_ffh_cstate_probe: refused frame: non-scalar, c",1,V
 "native-boundary: native inline get_current in acpi_register_gsi_ioapic: refused frame: non-scalar, computat",1,V
 "native-boundary: native inline get_current in acpi_unregister_gsi_ioapic: refused frame: non-scalar, comput",1,V
+"native-boundary: native inline get_current in acpi_wakeup_device_init: refused frame: non-scalar, computati",1,V
 "native-boundary: native inline get_current in alloc_file_pseudo_noaccount: refused frame: non-scalar, compu",1,V
 "native-boundary: native inline get_current in alloc_pages_bulk_noprof: refused frame: non-scalar, computati",1,V
 "native-boundary: native inline get_current in apply_mlockall_flags: refused frame: non-scalar, computationa",1,V
