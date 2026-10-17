@@ -6,13 +6,14 @@
 #include "call_witness.h"
 #include "declarations.h"
 #include "../btf_image_types.h"
+#include "formatted_list_composition.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 namespace ebpfos::native_set {
 // Only a matching registered interface can consume recovered original values.
 // Pointer words stay typed arguments; the ordinary verifier checks every one.
 template<class Match>
-inline unsigned bindFormattedListCalls(llvm::Module &module,const List &list,ImageTypes &image,Match match) {
+inline unsigned bindDirectFormattedListCalls(llvm::Module &module,const List &list,ImageTypes &image,Match match) {
  using namespace llvm;unsigned changed=0;DIBuilder debug(module,true);
  auto *word=debug.createBasicType("unsigned long long",64,dwarf::DW_ATE_unsigned);
  for(auto &[symbol,registration]:list.entries) {
@@ -76,5 +77,12 @@ inline unsigned bindFormattedListCalls(llvm::Module &module,const List &list,Ima
   }
  }
  debug.finalize();return changed;
+}
+template<class Match>
+inline unsigned bindFormattedListCalls(llvm::Module &module,const List &list,ImageTypes &image,Match match) {
+  auto composed=list;
+  auto views=composeFormattedListCalls(module,composed,image,match);
+  unsigned changed=bindDirectFormattedListCalls(module,composed,image,match);
+  views.finish();return changed;
 }
 }

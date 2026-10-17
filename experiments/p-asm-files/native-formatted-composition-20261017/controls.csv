@@ -1,0 +1,21 @@
+control,passed
+"local-frame profiles include Linux L, GP overflow and forwarded fixed arguments",True
+"unknown string, escaped list and observable list mutation refused",True
+native entries retain no-FPU target constraints,True
+missing semantic formatter annotation refuses,True
+byte-buffer prefix needs its checked span,True
+all family interfaces exported,True
+more-than-five values use scalar-only tail,True
+eight checked selections,True
+missing original,True
+missing entry,True
+missing real prototype,True
+changed flags,True
+original custom contract,True
+idempotent,True
+pointers never encoded as integers,True
+string and NULL interfaces compose with the typed list,True
+intermediate contract,True
+intermediate flags,True
+composed repeat is unchanged,True
+host family diagnostic,True

@@ -1,0 +1,9 @@
+function,arm,rc,stage,load_instructions,diagnostic,raw
+proc_sched_show_task,before,-22,load,1327,"arg#2 pointer type STRUCT __va_list_tag must point to scalar, or struct with scalar",/workspaces/repository/results/p-formatted-composition-20261017/kvm/class-final/before-4300.verifier.bz2.gz
+proc_sched_show_task,after,-22,load,625,"arg#2 pointer type STRUCT __va_list_tag must point to scalar, or struct with scalar",/workspaces/repository/results/p-formatted-composition-20261017/kvm/class-final/after-4300.verifier.bz2.gz
+print_rt_rq,before,-22,load,138,"arg#2 pointer type STRUCT __va_list_tag must point to scalar, or struct with scalar",/workspaces/repository/results/p-formatted-composition-20261017/kvm/class-final/before-4297.verifier.bz2.gz
+print_rt_rq,after,0,load,41,admitted,/workspaces/repository/results/p-formatted-composition-20261017/kvm/class-final/after-4297.verifier.bz2.gz
+print_cfs_rq,before,-22,load,1523,"arg#2 pointer type STRUCT __va_list_tag must point to scalar, or struct with scalar",/workspaces/repository/results/p-formatted-composition-20261017/kvm/class-final/before-4296.verifier.bz2.gz
+print_cfs_rq,after,-13,load,786,access beyond struct rb_node at off 32 size 8,/workspaces/repository/results/p-formatted-composition-20261017/kvm/class-final/after-4296.verifier.bz2.gz
+print_dl_rq,before,-22,load,271,"arg#2 pointer type STRUCT __va_list_tag must point to scalar, or struct with scalar",/workspaces/repository/results/p-formatted-composition-20261017/kvm/class-final/before-4298.verifier.bz2.gz
+print_dl_rq,after,0,load,114,admitted,/workspaces/repository/results/p-formatted-composition-20261017/kvm/class-final/after-4298.verifier.bz2.gz

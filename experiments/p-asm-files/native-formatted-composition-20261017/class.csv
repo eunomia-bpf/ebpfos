@@ -1,0 +1,16 @@
+id,function,bound_calls,before,after,newly_admitted,first_stop_advanced,lost
+3754,__schedule_bug,0,unchanged,unchanged,0,0,0
+4286,__sched_clock_work,0,unchanged,unchanged,0,0,0
+4056,enqueue_task_dl,0,unchanged,unchanged,0,0,0
+4167,dequeue_task_idle,0,unchanged,unchanged,0,0,0
+4300,proc_sched_show_task,46,"arg#2 pointer type STRUCT __va_list_tag must point to scalar, or struct with scalar","arg#2 pointer type STRUCT __va_list_tag must point to scalar, or struct with scalar",0,0,0
+4297,print_rt_rq,6,"arg#2 pointer type STRUCT __va_list_tag must point to scalar, or struct with scalar",admitted,1,1,0
+4296,print_cfs_rq,46,"arg#2 pointer type STRUCT __va_list_tag must point to scalar, or struct with scalar",access beyond struct rb_node at off 32 size 8,0,1,0
+4298,print_dl_rq,10,"arg#2 pointer type STRUCT __va_list_tag must point to scalar, or struct with scalar",admitted,1,1,0
+3847,preempt_model_str,0,unchanged,unchanged,0,0,0
+3761,sched_show_task,0,unchanged,unchanged,0,0,0
+3861,sched_cpu_dying,0,unchanged,unchanged,0,0,0
+4302,resched_latency_warn,0,unchanged,unchanged,0,0,0
+4278,rate_limit_us_show,0,unchanged,unchanged,0,0,0
+3868,setup_sched_thermal_decay_shift,0,unchanged,unchanged,0,0,0
+3681,setup_proxy_exec,0,unchanged,unchanged,0,0,0

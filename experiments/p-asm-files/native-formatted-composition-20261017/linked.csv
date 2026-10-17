@@ -1,0 +1,12 @@
+function,native_btf_id,active_together,newly_linked,observed_source_execution,rolled_back
+__sched_clock_gtod_offset,34820,11,0,0,1
+__x64_sys_sched_rr_get_interval,36817,11,0,0,1
+cond_tick_broadcast_enter,53403,11,0,0,1
+cond_tick_broadcast_exit,53404,11,0,0,1
+cpu_util_cfs,54003,11,0,0,1
+cpu_util_cfs_boost,54004,11,0,0,1
+effective_cpu_util,57142,11,0,0,1
+print_dl_rq,68001,11,1,0,1
+print_rt_rq,68247,11,1,0,1
+sched_cpu_util,70687,11,0,0,1
+sugov_get_util,72606,11,0,0,1

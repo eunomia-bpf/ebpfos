@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Family driver only: normal product imports subsequently check the image ABI.
 #include "formatted_list_calls.h"
+#include "string_contract_calls.h"
+#include "null_formal_calls.h"
 #include "../btf_debug_types.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
@@ -9,7 +11,7 @@
 #include "llvm/Support/SourceMgr.h"
 using namespace llvm;
 int main(int argc,char **argv) {
-  if(argc!=5)return 2;
+  if(argc!=5 && (argc!=6 || (StringRef(argv[5])!="compose" && StringRef(argv[5])!="project")))return 2;
   LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[1],error,context);if(!module)return 2;
   ebpfos::ImageTypes types(argv[2],module->getDataLayout());auto list=ebpfos::native_set::read(argv[3]);
   auto match=[](ebpfos::ImageTypes &types,Function &f,const btf_type *p) {
@@ -34,8 +36,13 @@ int main(int argc,char **argv) {
     f.setSubprogram(DISubprogram::get(context,file,f.getName(),f.getName(),file,1,description,1,nullptr,0,0,DINode::FlagPrototyped,DISubprogram::SPFlagZero,nullptr));
   }
   debug.finalize();
-  unsigned count=ebpfos::native_set::bindFormattedListCalls(*module,list,types,match);
-  for(Function &f:*module)if(f.isDeclaration() && f.getName().ends_with(".source-list")) {
+  if(argc==6) {
+    ebpfos::native_set::bindStringContractCalls(*module,list,types,match);
+    ebpfos::native_set::bindNullFormalCalls(*module,list,types,match);
+  }
+  unsigned count=argc==6 && StringRef(argv[5])=="project"?0:
+      ebpfos::native_set::bindFormattedListCalls(*module,list,types,match);
+  for(Function &f:*module)if(f.isDeclaration() && f.getName().contains(".source-")) {
     auto found=list.sources.find(f.getName().str());if(found!=list.sources.end())f.setName(found->second);
   }
   if(verifyModule(*module,&errs()))return 3;
