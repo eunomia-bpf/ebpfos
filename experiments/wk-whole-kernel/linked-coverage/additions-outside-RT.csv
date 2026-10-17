@@ -4,7 +4,9 @@ __inode_sub_bytes,13014,kernel-src/fs/stat.c,False,True,False,other module,WK-re
 __intel_pmu_pebs_enable,552,kernel-src/arch/x86/events/intel/ds.c,False,False,False,other module,U-field-writer-spans-20261017
 __mnt_is_readonly,13683,kernel-src/fs/namespace.c,False,True,False,other module,WK-ready-entry-round4
 __ns_tree_gen_id,3927,kernel-src/kernel/nstree.c,False,False,False,other module,U-field-writer-spans-20261017
+__remove_shared_vm_struct,12388,kernel-src/mm/vma.c,False,False,True,other module,P-native-conditional-20261017
 __sched_clock_gtod_offset,4866,kernel-src/kernel/sched/clock.c,True,False,False,scheduler logic and initialization,P-boundary-composition
+__vma_link_file,12389,kernel-src/mm/vma.c,False,False,True,other module,P-native-conditional-20261017
 __x64_sys_getegid,3302,kernel-src/kernel/sys.c,False,False,False,other module,RT-task-derive;RT-task-sleeping
 __x64_sys_geteuid,3300,kernel-src/kernel/sys.c,False,False,False,other module,RT-task-derive;RT-task-sleeping
 __x64_sys_getgid,3301,kernel-src/kernel/sys.c,False,False,False,other module,RT-task-derive;RT-task-sleeping
@@ -18,6 +20,7 @@ acpi_register_gsi,1798,kernel-src/arch/x86/kernel/acpi/boot.c,False,False,False,
 add_wait_queue,4827,kernel-src/kernel/sched/wait.c,True,False,True,scheduler logic and initialization,U-loop-pointer-origins-20261017
 add_wait_queue_priority,4825,kernel-src/kernel/sched/wait.c,True,False,False,scheduler logic and initialization,U-loop-pointer-origins-20261017
 arch_cpuhp_kick_ap_alive,1921,kernel-src/arch/x86/kernel/smpboot.c,False,False,False,other module,U-ownership-class-20261017
+atomic_dec_and_mutex_lock,4981,kernel-src/kernel/locking/mutex.c,False,False,False,other module,P-native-conditional-20261017
 cdev_put,12998,kernel-src/fs/char_dev.c,False,True,False,other module,WK-ready-entry-round4
 cond_tick_broadcast_enter,4560,kernel-src/kernel/sched/idle.c,True,False,False,scheduler logic and initialization,P-boundary-composition
 cond_tick_broadcast_exit,4561,kernel-src/kernel/sched/idle.c,True,False,False,scheduler logic and initialization,P-boundary-composition
@@ -54,6 +57,7 @@ may_write_xattr,13827,kernel-src/fs/xattr.c,False,True,False,other module,WK-rea
 ns_match,14266,kernel-src/fs/nsfs.c,False,True,False,other module,WK-ready-entry-round4
 path_noexec,13061,kernel-src/fs/exec.c,False,True,False,other module,WK-ready-entry-round4
 perf_event_aux_pause,10415,kernel-src/kernel/events/core.c,False,False,False,other module,U-field-writer-spans-20261017
+perf_event_set_output,10630,kernel-src/kernel/events/core.c,False,False,False,other module,P-native-conditional-20261017
 prepare_to_wait,4791,kernel-src/kernel/sched/wait.c,True,False,False,scheduler logic and initialization,U-loop-pointer-origins-20261017
 prepare_to_wait_event,4790,kernel-src/kernel/sched/wait.c,True,False,True,scheduler logic and initialization,U-loop-pointer-origins-20261017
 read_persistent_clock64,1280,kernel-src/arch/x86/kernel/rtc.c,False,False,False,other module,U-ownership-class-20261017

@@ -11,8 +11,10 @@ addition,__mnt_is_readonly,False,True,False,WK-ready-entry-round4,former RT2230 
 addition,__ns_tree_gen_id,False,False,False,U-field-writer-spans-20261017,former RT2230 headline
 addition,__percpu_rwsem_trylock,False,False,False,RT-batch-34,former RT2230 headline
 addition,__register_binfmt,False,True,False,RT-batch-34,former RT2230 headline
+addition,__remove_shared_vm_struct,False,False,True,P-native-conditional-20261017,former RT2230 headline
 addition,__sched_clock_gtod_offset,True,False,False,P-boundary-composition,former RT2230 headline
 addition,__try_to_del_timer_sync,False,False,True,RT-batch-34;WK-ready-scheduler,former RT2230 headline
+addition,__vma_link_file,False,False,True,P-native-conditional-20261017,former RT2230 headline
 addition,__x64_sys_getegid,False,False,False,RT-task-derive;RT-task-sleeping,former RT2230 headline
 addition,__x64_sys_geteuid,False,False,False,RT-task-derive;RT-task-sleeping,former RT2230 headline
 addition,__x64_sys_getgid,False,False,False,RT-task-derive;RT-task-sleeping,former RT2230 headline
@@ -51,6 +53,7 @@ addition,amd_pmu_test_overflow_topbit,False,False,False,RT-batch-34;U-field-stor
 addition,amd_pmu_v2_enable_event,False,False,False,RT-batch-34;U-field-storage-layout-20261017,former RT2230 headline
 addition,arch_cpuhp_kick_ap_alive,False,False,False,U-ownership-class-20261017,former RT2230 headline
 addition,arch_perf_update_userpage,False,False,False,RT-batch-34;U-field-storage-layout-20261017,former RT2230 headline
+addition,atomic_dec_and_mutex_lock,False,False,False,P-native-conditional-20261017,former RT2230 headline
 addition,bpf_cpumask_any_distribute,False,False,False,RT-batch-34,former RT2230 headline
 addition,bpf_cpumask_weight,False,False,False,RT-batch-34,former RT2230 headline
 addition,bpf_get_current_pid_tgid,False,False,False,RT-batch-34,former RT2230 headline
@@ -213,6 +216,7 @@ addition,perf_adjust_period,False,False,False,RT-batch-34,former RT2230 headline
 addition,perf_check_microcode,False,False,False,RT-batch-34;U-field-storage-layout-20261017,former RT2230 headline
 addition,perf_ctx_unlock,False,False,False,RT-batch-34,former RT2230 headline
 addition,perf_event_aux_pause,False,False,False,U-field-writer-spans-20261017,former RT2230 headline
+addition,perf_event_set_output,False,False,False,P-native-conditional-20261017,former RT2230 headline
 addition,perf_event_throttle,False,False,False,RT-batch-34,former RT2230 headline
 addition,perf_event_unthrottle,False,False,False,RT-batch-34,former RT2230 headline
 addition,perf_events_lapic_init,False,False,False,RT-batch-34;U-field-storage-layout-20261017,former RT2230 headline

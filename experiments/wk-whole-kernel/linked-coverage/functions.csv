@@ -345,6 +345,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 8297,__probestub_xdp_cpumap_enqueue,kernel/bpf,kernel-src/include/trace/events/xdp.h,False,False,False,False,RT-batch-34
 3009,__raise_softirq_irqoff,kernel,kernel-src/kernel/softirq.c,False,False,False,False,RT-batch-34
 13058,__register_binfmt,fs,kernel-src/fs/exec.c,False,True,False,False,RT-batch-34
+12388,__remove_shared_vm_struct,mm,kernel-src/mm/vma.c,False,False,True,True,P-native-conditional-20261017
 6330,__round_jiffies_relative,kernel/time,kernel-src/kernel/time/timer.c,False,False,False,False,RT-batch-34
 6329,__round_jiffies_up_relative,kernel/time,kernel-src/kernel/time/timer.c,False,False,False,False,RT-batch-34
 5083,__rt_mutex_init,kernel/locking,kernel-src/kernel/locking/rtmutex_api.c,False,False,False,False,RT-batch-34
@@ -364,6 +365,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4520,__update_idle_core,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,False,False,RT-batch-34;SCH-cpu-offset-joins;WK-EV364
 4626,__update_load_avg_blocked_se,kernel/sched,kernel-src/kernel/sched/pelt.c,True,False,True,False,RT-batch-34
 6220,__usecs_to_jiffies,kernel/time,kernel-src/kernel/time/time.c,False,False,False,False,RT-batch-34
+12389,__vma_link_file,mm,kernel-src/mm/vma.c,False,False,True,True,P-native-conditional-20261017
 5151,__wake_up_klogd,kernel/printk,kernel-src/kernel/printk/printk.c,False,False,False,False,RT-batch-34
 1636,__warn_thunk,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/bugs.c,False,False,False,False,RT-batch-34
 15800,__wbinvd,arch/x86/lib,kernel-src/arch/x86/lib/cache-smp.c,False,False,False,False,RT-batch-34
@@ -824,6 +826,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4053,async_synchronize_full_domain,kernel,kernel-src/kernel/async.c,False,False,False,False,RT-batch-34
 13447,atime_needs_update,fs,kernel-src/fs/inode.c,False,True,True,True,RT-batch-34;SCH-cpu-offset-joins;WK-EV364
 19429,atkbd_select_set,drivers/input/keyboard,kernel-src/drivers/input/keyboard/atkbd.c,False,False,False,False,RT-batch-34
+4981,atomic_dec_and_mutex_lock,kernel/locking,kernel-src/kernel/locking/mutex.c,False,False,False,False,P-native-conditional-20261017
 3972,atomic_notifier_call_chain_is_empty,kernel,kernel-src/kernel/notifier.c,False,False,False,False,RT-batch-34
 4449,avg_vruntime,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,True,True,RT-batch-34;SCH-cpu-offset-joins;WK-EV364
 13550,bad_inode_create,fs,kernel-src/fs/bad_inode.c,False,True,False,False,RT-batch-34
@@ -1888,6 +1891,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 10615,perf_event_itrace_started,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-34
 10499,perf_event_nop_int,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-34
 10617,perf_event_overflow,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-34
+10630,perf_event_set_output,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,P-native-conditional-20261017
 10427,perf_event_throttle,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-34
 10472,perf_event_unthrottle,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-34
 10483,perf_event_update_time,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-34
