@@ -32,6 +32,7 @@ def main():
  p.add_argument('--sample-size',type=int,default=0,choices=range(0,17))
  p.add_argument('--batch-size',type=int,default=128)
  p.add_argument('--runtime-failures',type=Path,help='actual failed differential versions; changed objects can be offered again')
+ p.add_argument('--retire-staging',action='store_true',help='remove duplicate guest staging after each fully exported and checked arm')
  p.add_argument('--arm',choices=['native','compiled','failure'],action='append')
  p.add_argument('--workload',type=Path,default=Path(__file__).with_name('workload.sh'))
  a=p.parse_args()
@@ -95,7 +96,7 @@ def main():
   launch+='RT_CPU_HOTPLUG=1 /bin/busybox taskset -c 0 /controller /tmp/functions.json /manager.o '+arm+(' --complete=/tmp/functions.complete'if arm!='native'else'')+(' --sample-plan=/sample-plan.json --sample-observer=/sample-observer.o'if a.sample_size else'')+' --batch-size='+str(a.batch_size)+' > /output/controller.log 2>&1\nrc=$?\n'
   if arm!='native':launch+='kill "$feeder" 2>/dev/null\nwait "$feeder" 2>/dev/null\n'
   launch+='echo $rc > /output/controller.rc\n';packed(o/(arm+'-launch.sh.gz'),launch.encode())
-  guest(w,o,(a.native_image if arm=='native'else a.image).resolve(),files,launch,arm)
+  guest(w,o,(a.native_image if arm=='native'else a.image).resolve(),files,launch,arm,retire_staging=a.retire_staging)
   rc=int(gzip.decompress((o/arm/'controller.rc.gz').read_bytes()));s=json.loads(gzip.decompress((o/arm/'summary.json.gz').read_bytes()));print(json.dumps(dict(arm=arm,rc=rc,**s)),flush=True)
   if rc:raise RuntimeError(arm+' linker failed; retain raw diagnostics')
 if __name__=='__main__':main()

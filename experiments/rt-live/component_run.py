@@ -9,7 +9,7 @@ from kvm_guest import GuestProcess
 def packed(path,data):
     path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(gzip.compress(data))
 
-def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),timeout_seconds=1800):
+def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),timeout_seconds=1800,retire_staging=False):
     fs=work/(label+'-guest/fs');fs.mkdir(parents=True)
     for name in ['bin','dev','proc','sys','output','trace']:(fs/name).mkdir()
     shutil.copyfile('/bin/busybox',fs/'bin/busybox');(fs/'bin/busybox').chmod(0o755)
@@ -72,6 +72,12 @@ echo RT_COMPONENT_COMPLETE
     if b'Oops:' in kernel or b'Kernel panic' in kernel:raise RuntimeError(label+' kernel fault')
     clocks=[gzip.decompress((out/label/(name+'.gz')).read_bytes()).strip().decode() for name in ['clock-before','clock-after']]
     if clocks!=['tsc','tsc']:raise RuntimeError(label+' did not retain TSC: '+str(clocks))
+    if retire_staging:
+        # Raw serial/output receipts and original input files remain in out
+        # and files. These are duplicate, rebuildable guest launch inputs.
+        shutil.rmtree(fs)
+        initrd.unlink()
+        serial.unlink()
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

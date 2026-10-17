@@ -38,6 +38,7 @@ def main():
  p.add_argument('--percpu-bounds-pass',type=Path)
  p.add_argument('--compiled-imports',type=Path)
  p.add_argument('--body-only',action='store_true',help='emit compiled providers without claiming native-entry eligibility or verification')
+ p.add_argument('--discard-intermediates',action='store_true',help='keep final object/authority/IR and entry diagnostics after each completed preparation')
  a=p.parse_args();w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
  providers=set()
  if a.provider_manifest:
@@ -117,8 +118,18 @@ def main():
  results=[]
  with ThreadPoolExecutor(max_workers=a.jobs)as pool:
   pending=[pool.submit(prepare,row)for row in rows]
+  ids={row['function']:str(row['id'])for row in rows}
   for future in as_completed(pending):
-   results.append(future.result())
+   result=future.result();results.append(result)
+   if a.discard_intermediates:
+    # Children have exited and refusal_details has captured the actual
+    # diagnostic. Providers and live switches consume only final triples.
+    keep={'component.o','component-final.bc','fields.tsv','entry-sites.json','native-abi.json',
+          'native.def','manifest.json.gz','source-types.csv','original-fields.tsv','source-fields.tsv'}
+    build=w/ids[result['function']]
+    for artifact in build.rglob('*'):
+     if (artifact.is_file()or artifact.is_symlink())and artifact.name not in keep and not artifact.name.startswith('register-report-'):
+      artifact.unlink()
    # Publish an atomic snapshot as each independent unit finishes. A switch
    # can consume the ready prefix while other units continue compiling.
    temporary=w/'functions.json.tmp';temporary.write_text(json.dumps(results));temporary.replace(w/'functions.json')

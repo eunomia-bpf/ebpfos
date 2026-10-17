@@ -1,0 +1,14 @@
+path,files,allocated_bytes
+.build/rt-whole-scheduler-20261016-01/image-intake/batch-05/runtime/failure-guest,4095,311193600
+results/rt-image-intake-20261017-01/batch-05/kvm/compiled,15249,65220608
+results/rt-image-intake-20261017-01/batch-05/kvm/failure,15249,65118208
+results/rt-image-intake-20261017-01/batch-05/kvm/native,24,323584
+results/rt-image-intake-20261017-01/batch-05/code,15,61440
+results/rt-image-intake-20261017-01/batch-05/partial-samples,5,40960
+results/rt-image-intake-20261017-01/batch-05/largest-span-code,7,65536
+results/rt-image-intake-20261017-01/batch-05/kvm/failure-output.tar.gz,1,3391488
+results/rt-image-intake-20261017-01/batch-05/kvm/compiled-output.tar.gz,1,3493888
+results/rt-image-intake-20261017-01/batch-05/kvm/native-output.tar.gz,1,253952
+results/rt-image-intake-20261017-01/batch-05/kvm/failure-serial.log.gz,1,3457024
+results/rt-image-intake-20261017-01/batch-05/kvm/native-serial.log.gz,1,249856
+results/rt-image-intake-20261017-01/batch-05/kvm/compiled-serial.log.gz,1,3571712
