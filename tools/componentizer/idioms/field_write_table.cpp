@@ -16,6 +16,7 @@
 #include "source_integer_bounds.h"
 #include "image_integer_bounds.h"
 #include "written_object_fields.h"
+#include "union_representation_writes.h"
 #include "image_nonnull_arguments.h"
 #include "image_nonnull_assembly.h"
 #include "image_global_pointer_cells.h"
@@ -1790,6 +1791,10 @@ int main(int argc,char **argv) {
           if(sourceStore && !sourceStore->isAtomic() && value->getType()->isIntegerTy()) {
             active.clear();
             storage |= ebpfos::scalarTailWriteRegion(image,binding.root,binding.offset,bytes,active);
+            // A union representation is not a field-value/phase proof. Name
+            // only this original integer store; preserve the kernel's exact
+            // union walk and all typed-store checks, including refusals.
+            storage |= ebpfos::unionRepresentationWrite(image,binding.root,binding.offset,bytes);
           }
           bool preserved=sourceStore && source_writes::maskedBitFields(
               image.data,binding.root,binding.offset,*sourceStore).has_value();

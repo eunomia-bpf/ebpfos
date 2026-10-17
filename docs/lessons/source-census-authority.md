@@ -4,6 +4,16 @@ A field census can identify observed writes without proving that no other alias,
 
 ## What happened
 
+The [October 17 qualified/union batch](../../experiments/u-imports/field-family-authority-20261017/analysis.md)
+recovers `init_file`'s original credential bookkeeping store through a
+qualified source pointer and a mixed union. The source operation justifies
+only its exact destination bytes. Six invalid real-field loads still reject,
+including an attempted pointer read through the scalar union alternative.
+A whole-source metadata traversal adds 247 declarations, removes none, and
+keeps every value and read obligation open. Recovering two source destinations
+also adds two unresolved scalar spans; improved authority must not erase these
+counterexamples from a future all-writer proof.
+
 The [next image-wide memory-effect step](../../experiments/u-imports/bulk-field-effects-20261017/analysis.md)
 describes fixed copies/fills at their actual typed destination instead of
 dropping their fields behind one opaque-call count. It retains partial and

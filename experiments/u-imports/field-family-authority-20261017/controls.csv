@@ -1,0 +1,9 @@
+suite,cases,passed,scope
+source_argument,24,1,host layout
+source_return,17,1,host strict return
+union_layout,15,1,host exact storage
+writer_evidence,21,1,host generated metadata
+generated_hints,11,1,host no read promotion
+bulk_effects,16,1,host conservative writes
+typed_store,7,1,KVM load only
+init_file_bytes,1024,1,separate native and BPF KVM guests

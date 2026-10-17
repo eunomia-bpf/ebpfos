@@ -1,0 +1,8 @@
+kind,path,bytes,sha256,canonical_copied
+source_metadata,.build/wk-whole-kernel/wk-open-image-20261017T055349Z/prepared/linked.bc,145108612,0fb2aafa416ddc4ef682b708758fac2557074528caf640fa659d41400acaee02,0
+metadata_btf,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0,0
+admission_btf,/workspaces/canonical/wk-live-20261017/admission/image/vmlinux,77205144,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd,0
+guest_image,/workspaces/canonical/wk-live-20261017/admission/image/arch/x86/boot/bzImage,3437568,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced,0
+baseline_tool,.build/u-field-family-20261017/before-fields,2808296,c826ad223b3565e878cd3115c56f228f3d620c67599cd661d4b76d7f24ab6ccd,0
+candidate_tool,.build/u-field-family-20261017/after-fields,2808392,acb51bdce6c8506b9744cea7c1b5f71501e51ed8308eafb8d883d4cdf3b622cb,0
+loader,.build/u-field-family-20261017/loader,3614512,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294,0

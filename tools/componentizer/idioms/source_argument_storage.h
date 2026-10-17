@@ -6,14 +6,24 @@
 namespace ebpfos {
 // A source declaration can name a storage layout without providing an ABI or
 // an address capability. Share the exact record match for formals and returns.
-inline unsigned sourceRecordPointerStorage(DIType *source,ImageTypes &types) {
+inline unsigned sourceRecordPointerStorage(DIType *source,ImageTypes &types,
+                                          bool layoutOnly=false) {
   auto *pointer=dyn_cast_or_null<DIDerivedType>(source);
   if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
       !pointer->getAnnotations().empty() ||
+      pointer->getDWARFAddressSpace() ||
       pointer->getSizeInBits()!=types.layout.getPointerSizeInBits(0))return 0;
   DIType *pointee=pointer->getBaseType();
   while(auto *alias=dyn_cast_or_null<DIDerivedType>(pointee)) {
-    if(alias->getTag()!=dwarf::DW_TAG_typedef || !alias->getAnnotations().empty())return 0;
+    unsigned tag=alias->getTag();
+    // An actual source store can cast away C qualifiers (for example
+    // get_cred's reference bookkeeping). They do not change its coordinates.
+    // Retain qualifiers for every capability/return consumer; layout-only
+    // evidence still supplies no writable pointer or argument contract.
+    bool ordinary=tag==dwarf::DW_TAG_typedef || (layoutOnly &&
+        (tag==dwarf::DW_TAG_const_type || tag==dwarf::DW_TAG_volatile_type ||
+         tag==dwarf::DW_TAG_restrict_type));
+    if(!ordinary || !alias->getAnnotations().empty())return 0;
     pointee=alias->getBaseType();
   }
   auto *record=dyn_cast_or_null<DICompositeType>(pointee);
@@ -57,7 +67,7 @@ inline unsigned sourceArgumentStorage(Argument &argument,ImageTypes &types,
     }
     if(!seen || !valid)return 0;
   }
-  return sourceRecordPointerStorage(source,types);
+  return sourceRecordPointerStorage(source,types,layoutOnly);
 }
 
 inline unsigned sourceReturnStorage(Function &function,ImageTypes &types) {

@@ -1,0 +1,7 @@
+root,function,btf_id,offset,size
+commit_creds,commit_creds,54169,120,4
+init_file,init_file,54169,0,8
+init_file,init_file,54169,120,4
+init_file,init_file,58225,88,4
+init_file,init_file,58225,92,4
+mnt_add_to_ns,mnt_add_to_ns,64178,64,8

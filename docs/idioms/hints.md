@@ -105,3 +105,13 @@ The [first generated batch and counts](../../experiments/u-imports/generated-fie
 retains all writer checks and enables no stronger reads. It adds no annotations
 or runtime instructions. Future consumers must discharge the recorded writer
 and phase obligations before using these records on a hot read path.
+
+The [qualified/union write-declaration regression batch](../../experiments/u-imports/field-family-authority-20261017/analysis.md)
+recovers actual store coordinates without deriving a read fact. Ordinary C
+qualifiers may be stripped only for layout evidence of an existing store;
+annotated/address-space pointers and return/capability contracts stay strict.
+An original integer store inside a union names only its exact byte interval.
+L1 retains its union walk and every typed-store check. This is not evidence
+that another union alternative is live or that all writers satisfy a hint.
+The full source traversal retains every previous declaration, all writer
+values and all open phase obligations; no reads are promoted.
