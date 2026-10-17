@@ -1910,3 +1910,5 @@ is at most1MB.
 Cleanup before this step: pushed `8670c85b8` removed39,759 completed files/
 239,476,736 allocated bytes, preserving the pending five-offer artifacts.
 This step's duplicate raw/build leaves retire after evidence push.
+
+After `1153e2dac` was pushed, [retirement](image-intake-data/batch-28/retirement.csv) removed 39,329 completed files/232,349,696 allocated bytes across 11 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,248 canonical cohort-plus-one-repair object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,both execution-image pairs,source/executable/refusal/rollback archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-28/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
