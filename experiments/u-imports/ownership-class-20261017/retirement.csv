@@ -1,0 +1,2 @@
+path,archive_commit,files,symlinks,logical_bytes,allocated_bytes,archive_bytes_retained,archive_sha256,pushed_archive_and_all_members_verified,remaining_U_build_trees
+.build/u-ownership-class-20261017,4f0be3ecbc82ce66c622e50ed5be7be58275281d,14797,15,1457258571,1500155904,782598130,04d1981d502afd09ce0e4750ee13e4a90d9b2b6126c15b21f42a40dbdd0d5afb,1,0
