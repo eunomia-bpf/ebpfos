@@ -1,5 +1,5 @@
-scope,before,current,new_names_from_this_study,note
-Whole image,2555,2576,0,"existing mmap name;source-scoped union,not one resident cohort"
-Target kernel/sched,286,286,0,"existing mmap name;source-scoped union,not one resident cohort"
-VFS core fs/*.c,166,166,0,"existing mmap name;source-scoped union,not one resident cohort"
-BusyBox paths,153,153,0,"existing mmap name;source-scoped union,not one resident cohort"
+scope,before,current,new_names_from_this_study,change_from_other_checked_sources,note
+Whole image,2555,2583,0,28,named source-scoped union;not one resident cohort
+Target kernel/sched,286,287,0,1,named source-scoped union;not one resident cohort
+VFS core fs/*.c,166,169,0,3,named source-scoped union;not one resident cohort
+BusyBox paths,153,153,0,0,named source-scoped union;not one resident cohort
