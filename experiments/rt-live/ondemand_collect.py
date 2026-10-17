@@ -21,12 +21,38 @@ def records(path):
 
 
 def write(path, rows, columns=None):
+    columns = columns or list(rows[0])
     with path.open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=columns or list(rows[0]),
+        writer = csv.DictWriter(stream, fieldnames=columns,
                                 lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
-    assert path.stat().st_size <= 1_000_000, path
+    if path.stat().st_size <= 1_000_000:
+        return
+    # Larger cohorts produce larger journals, not fewer receipts. Partition
+    # whole CSV records and retain an index instead of truncating evidence.
+    chunks, chunk, size = [], [], 0
+    for row in rows:
+        buffer = io.StringIO()
+        csv.DictWriter(buffer, fieldnames=columns, lineterminator='\n').writerow(row)
+        length = len(buffer.getvalue().encode())
+        if chunk and size + length > 900_000:
+            chunks.append(chunk)
+            chunk, size = [], 0
+        chunk.append(row)
+        size += length
+    if chunk:
+        chunks.append(chunk)
+    parts = []
+    for index, chunk in enumerate(chunks):
+        target = path if not index else path.with_name(path.stem + '-part' + str(index + 1) + path.suffix)
+        with target.open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, fieldnames=columns, lineterminator='\n')
+            writer.writeheader()
+            writer.writerows(chunk)
+        assert target.stat().st_size <= 1_000_000, target
+        parts.append(dict(file=target.name, rows=len(chunk)))
+    write(path.with_name(path.stem + '-parts.csv'), parts)
 
 
 def verifier_stop(text):
