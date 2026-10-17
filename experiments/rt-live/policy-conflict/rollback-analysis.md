@@ -143,3 +143,13 @@ observations;initial-protocol.zip retains the older setup. All three archives
 pass CRC and SHA256 readback. Completed expanded build/raw duplicates retire
 after this analysis and extracts are pushed. At most two reusable RT build
 roots remain;no whole-image compiler/admission batch ran.
+
+
+Afterca6c3bbe4 was pushed,the complete policy-rollback build subtree and expanded
+KVM raw tree were retired:244 files,121,671,680 allocated bytes. The inventory
+was persisted before deletion and after each completed removal. No active reader
+was found. All10 retained archive/base-input/execution-image paths remain
+hash-identical,and all four retained ZIPs pass CRC readback.
+[Retirement inventory](rollback-data/retirement.csv).
+Expanded raw/build citations are historical;exact source,binaries and receipts
+remain in the archives. The reusable RT roots are704MiB and107MiB,below3GiB each.
