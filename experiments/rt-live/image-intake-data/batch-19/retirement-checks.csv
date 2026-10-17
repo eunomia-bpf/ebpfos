@@ -1,0 +1,4 @@
+check,count,result
+2334 cohort plus one scoped repair object/authority/final IR references,7005,present and hash-identical before/after
+unique retained paths including images and exact replay archives,7022,hash-identical;all ZIP CRC readbacks passed
+RT build roots,2,retained;each below3GiB

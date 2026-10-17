@@ -932,3 +932,5 @@ baseline/repair/active-arrival canonical references stayed hash-identical;
 21 functional tables reproduce from six-guest compact observations. Batch19
 completed scratch retires after this evidence is pushed;two reusable RT
 roots remain below3GiB.
+
+After `ac52ee492` was pushed, [retirement](image-intake-data/batch-19/retirement.csv) removed 38,499 completed files / 236,224,512 allocated bytes across 10 owned preparation,raw,dump and build paths. Raw directory citations above are now historical. All 7,005 canonical 2,334-cohort-plus-one-scoped-repair object/authority/final-IR references, both manifests, both execution-image pairs, exact source/executable/refusal/rollback replays and shared-mm archives remain hash-identical. [Readback checks](image-intake-data/batch-19/retirement-checks.csv). All retained ZIP archives passed full CRC before retirement; no live reader referenced a removed path and no foreign path was removed. Two reusable RT roots remain below3GiB.

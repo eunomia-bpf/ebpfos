@@ -1,0 +1,11 @@
+path,files,allocated_bytes,after_push,removed
+.build/rt-whole-scheduler-20261016-01/image-intake/open-next19,22,7950336,ac52ee492c17130dfa77e18971b9be53894b5532,1
+.build/rt-whole-scheduler-20261016-01/image-intake/open-next19-prepare,206,12468224,ac52ee492c17130dfa77e18971b9be53894b5532,1
+.build/rt-whole-scheduler-20261016-01/image-intake/batch-19,45,26689536,ac52ee492c17130dfa77e18971b9be53894b5532,1
+results/rt-image-intake-20261017-01/open-next19-prepare,655,2682880,ac52ee492c17130dfa77e18971b9be53894b5532,1
+results/rt-image-intake-20261017-01/batch-19/native,37,1048576,ac52ee492c17130dfa77e18971b9be53894b5532,1
+results/rt-image-intake-20261017-01/batch-19/compiled,18754,92794880,ac52ee492c17130dfa77e18971b9be53894b5532,1
+results/rt-image-intake-20261017-01/batch-19/failure,18754,92483584,ac52ee492c17130dfa77e18971b9be53894b5532,1
+results/rt-image-intake-20261017-01/batch-19/code,26,106496,ac52ee492c17130dfa77e18971b9be53894b5532,1
+results/rt-image-intake-20261017-01/batch-19/kvm,0,0,ac52ee492c17130dfa77e18971b9be53894b5532,1
+results/rt-image-intake-20261017-01/batch-19/prepare,0,0,ac52ee492c17130dfa77e18971b9be53894b5532,1
