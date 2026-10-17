@@ -1,0 +1,3 @@
+path,regular_files,allocated_bytes,pushed_analysis
+.build/wk-ready-scheduler-20261017T153719Z,591,59957248,experiments/wk-whole-kernel/ready-scheduler/analysis.md
+results/wk-task-agent-preflight-20261017T150128Z,413,52662272,experiments/eval/agent-evolution/task-agent-preflight/analysis.md
