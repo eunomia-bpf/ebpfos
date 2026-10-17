@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+966,__die,0,not_compiled,,native-boundary,,V
+967,__die_header,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+968,__die_body,0,not_compiled,,"native-boundary: native inline get_current in __die_body: refused frame: non-scalar, computational or multi",,SC
+969,show_regs,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",11,V
+970,die,0,not_compiled,,native-boundary,,V
+971,die_addr,0,not_compiled,,native-boundary,,V
+972,trace_raw_output_nmi_handler,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+973,trace_event_raw_event_nmi_handler,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+974,perf_trace_nmi_handler,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+975,__traceiter_nmi_handler,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+976,__probestub_nmi_handler,1,admitted,0,,,
+977,setup_unknown_nmi_panic,1,admitted,0,,,
+978,__bpf_trace_nmi_handler,1,admitted,0,,,
+979,unregister_nmi_handler,1,rejected,-22,ownership: # must be referenced or trusted,15,U
+980,__register_nmi_handler,1,rejected,-22,ownership: # must be referenced or trusted,23,U
+981,__initstub__kmod_nmi__485_112_nmi_warning_debugfs5,1,admitted,0,,,
+982,set_emergency_nmi_handler,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",15,V
+983,exc_nmi,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+984,default_do_nmi,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+985,nmi_handle,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+986,pci_serr_error,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+987,io_check_error,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+988,unknown_nmi_error,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+989,__do_trace_nmi_handler,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+990,stop_nmi,1,admitted,0,,,
+991,restart_nmi,1,admitted,0,,,
+992,local_touch_nmi,1,admitted,0,,,
+993,__initstub__kmod_setup__489_1308_register_kernel_offset_dumper6,1,admitted,0,,,
+994,dump_kernel_offset,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+995,__initstub__kmod_setup__486_210_init_x86_sysctl3,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,V
+996,extend_brk,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',40,V
+997,reserve_standard_io_resources,1,admitted,0,,,
+998,x86_configure_nx,1,admitted,0,,,
+999,setup_arch,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1000,parse_boot_params,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,8,U
+1001,early_reserve_memory,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1002,parse_setup_data,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1003,setup_kernel_resources,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1004,e820_add_kernel_range,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1005,trim_bios_range,0,not_compiled,,native-boundary,,V
+1006,reserve_brk,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1007,reserve_initrd,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1008,relocate_initrd,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1009,early_reserve_initrd,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1010,memblock_x86_reserve_range_setup_data,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1011,arch_cpu_is_hotpluggable,1,admitted,0,,,
+1012,iommu_shutdown_noop,1,admitted,0,,,
+1013,is_ISA_range,1,admitted,0,,,
+1014,default_nmi_init,1,admitted,0,,,
+1015,default_get_nmi_reason,1,admitted,0,,,
+1016,x86_op_int_noop,1,admitted,0,,,
+1017,is_private_mmio_noop,1,admitted,0,,,
+1018,enc_status_change_prepare_noop,1,admitted,0,,,
+1019,enc_status_change_finish_noop,1,admitted,0,,,
+1020,enc_tlb_flush_required_noop,1,admitted,0,,,
+1021,enc_cache_flush_required_noop,1,admitted,0,,,
+1022,enc_kexec_begin_noop,1,admitted,0,,,
+1023,enc_kexec_finish_noop,1,admitted,0,,,
+1024,x86_init_noop,1,admitted,0,,,
+1025,x86_init_uint_noop,1,admitted,0,,,
+1026,bool_x86_init_noop,1,admitted,0,,,
+1027,set_rtc_noop,1,admitted,0,,,
+1028,get_rtc_noop,1,admitted,0,,,
+1029,dmi_setup,1,admitted,0,,,

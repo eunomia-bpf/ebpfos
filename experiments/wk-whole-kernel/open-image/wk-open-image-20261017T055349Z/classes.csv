@@ -1,22 +1,22 @@
 cause,functions,owner
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,270,U
-native-boundary: source ABI differs from matching-image FUNC_PROTO,181,P
-native-boundary,128,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,275,U
+native-boundary: source ABI differs from matching-image FUNC_PROTO,194,P
+native-boundary,132,V
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,119,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,87,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",74,V
-ownership: # must be referenced or trusted,47,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,90,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",75,V
+ownership: # must be referenced or trusted,49,U
 other: pointer store: destination is not writable,22,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",18,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",19,V
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,12,U
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,12,U
-field_authority: pointer store: field authority missing for func## type=# off=# size=#,11,U
+unresolved_symbol: unresolved extern or call binding,11,P
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),10,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",10,V
 other: # is ptr_<type> invalid negative access: off=-#,10,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),10,V
-unresolved_symbol: unresolved extern or call binding,10,P
 other: # type=scalar expected=fp,9,V
-pointer_provenance: # invalid mem access 'scalar',8,V
+pointer_provenance: # invalid mem access 'scalar',9,V
 memory_bounds: access beyond BTF type bounds,7,V
 btf_metadata: pointer store: stored value is not a BTF pointer,6,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,6,V
@@ -26,6 +26,7 @@ btf_prototype: arg## fixed memory cannot erase typed write authority,5,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",5,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,5,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",4,V
 other: # is not a scalar,4,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,3,P
 other: arg1 expected pointer to func,3,V
@@ -36,7 +37,6 @@ assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
 assembly: pointer exchange requires source alignment and typed pointer storage,2,V
 assembly: typed CPU/context storage binding required,2,U
 btf_metadata: pointer store: incompatible BTF pointee,2,V
-"memory_write_authority: write into map forbidden, value_size=# off=# size=#",2,V
 offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,2,V
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,2,V
@@ -77,6 +77,7 @@ native-boundary: native inline __wrmsrq in intel_pmu_snapshot_branch_stack: refu
 "native-boundary: native inline arch_atomic_inc in rq_online_dl: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline arch_atomic_inc in rq_online_rt: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline arch_atomic_inc in tell_cpu_to_push: refused frame: non-scalar, computationa",1,V
+"native-boundary: native inline get_current in __die_body: refused frame: non-scalar, computational or multi",1,SC
 "native-boundary: native inline get_current in __emulate_vsyscall: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline get_current in __sched_setscheduler: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline get_current in __set_cpus_allowed_ptr_locked: refused frame: non-scalar, com",1,V
