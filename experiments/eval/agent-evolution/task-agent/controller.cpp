@@ -24,11 +24,11 @@ static Work work(int backing,char mode,unsigned units){
   ++s.munmap_calls;if(munmap(p,length)){++s.errors;break;}++s.completed;
  }s.ns=stamp()-begin;s.after=maps();return s;
 }
-static int experiment(bool native_only,bool reverse){
- alarm(180);int errors=0;std::ofstream checks("/output/checks.csv"),samples("/output/samples.csv"),admissions("/output/admission.csv"),requests("/output/requests.csv"),decisions("/output/decisions.csv"),releases("/output/releases.csv");
+static int experiment(bool native_only,bool reverse,bool holdout){
+ alarm(180);int errors=0;std::ofstream checks("/output/checks.csv"),samples("/output/samples.csv"),admissions("/output/admission.csv"),requests("/output/requests.csv"),decisions("/output/decisions.csv"),releases("/output/releases.csv"),holdouts("/output/holdouts.csv");
  checks<<"check,actual,expected,passed\n";samples<<"copy,phase,version,client,trial,actor,pid,units,completed,mmap_calls,munmap_calls,retries,errors,maps_before,maps_after,duration_ns\n";
  admissions<<"copy,version,load_rc,compiled_id,native_id,target,program_id,view_fd\n";requests<<"copy,phase,version,descriptor,rc,begin_ns,end_ns,wall_ns\n";
- decisions<<"copy,objective,keep,baseline_median_ns,proposal_median_ns,baseline_mmap_per_unit,proposal_mmap_per_unit,timing_improves,fewer_mmap_calls,training_selected_ns,training_control_ns\n";releases<<"program_id,released\n";
+ decisions<<"copy,objective,keep,baseline_median_ns,proposal_median_ns,baseline_mmap_per_unit,proposal_mmap_per_unit,timing_improves,fewer_mmap_calls,training_selected_ns,training_control_ns\n";releases<<"program_id,released\n";holdouts<<"copy,objective,round,before_ns,proposal_ns,after_ns,timing_improves,fewer_mmap_calls,passing\n";
  auto check=[&](const char *label,int actual,int expected){checks<<label<<','<<actual<<','<<expected<<','<<(actual==expected)<<'\n';checks.flush();if(actual!=expected)++errors;};
  cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET(0,&affinity);check("pin CPU0",sched_setaffinity(0,sizeof(affinity),&affinity),0);
  struct Pair {int views[2]={-1,-1};};std::array<Pair,3>pairs;Loaded manager{};std::vector<unsigned>ids;
@@ -59,7 +59,22 @@ static int experiment(bool native_only,bool reverse){
   auto candidate=median(proposal),baseline=median(legacy_base),strong=median(optimized_native);
   for(int objective=0;objective<2;++objective){auto reference=objective?strong:baseline;unsigned baseline_calls=objective?optimized_calls:legacy_calls;bool faster=candidate*100<reference*95,fewer=proposal_calls<baseline_calls,keep=!errors&&faster&&fewer;
    decisions<<copy<<','<<(objective?"optimized-native-client":"unchanged-legacy-client")<<','<<keep<<','<<reference<<','<<candidate<<','<<baseline_calls<<','<<proposal_calls<<','<<faster<<','<<fewer<<','<<selected_training<<','<<control_training<<'\n';decisions.flush();
-   select(copy,keep?1:0,keep?"keep":"rollback");sample(copy,keep?"kept-evaluation":"rollback-evaluation",keep?1:0,objective?'N':'L',0,262144);
+   if(holdout){
+    bool passes=true;char client=objective?'N':'L';
+    // Each deployment trial is bracketed by unchanged code on the same task.
+    // Every bracket must clear both original windows; no other PID is the reference.
+    for(int round=0;round<3;++round){
+     select(copy,0,"holdout-before");auto before=sample(copy,"holdout-before",0,client,round,32768);
+     select(copy,1,"holdout-proposal");auto proposed=sample(copy,"holdout-proposal",1,client,round,32768);
+     select(copy,0,"holdout-after");auto after=sample(copy,"holdout-after",0,client,round,32768);
+     bool faster=proposed[0].ns*100<std::min(before[0].ns,after[0].ns)*95;
+     bool fewer=proposed[0].mmap_calls<before[0].mmap_calls&&proposed[0].mmap_calls<after[0].mmap_calls;
+     bool pass=!errors&&faster&&fewer;passes=passes&&pass;
+     holdouts<<copy<<','<<(objective?"optimized-native-client":"unchanged-legacy-client")<<','<<round<<','<<before[0].ns<<','<<proposed[0].ns<<','<<after[0].ns<<','<<faster<<','<<fewer<<','<<pass<<'\n';holdouts.flush();
+    }
+    keep=keep&&passes;
+   }
+   select(copy,keep?1:0,holdout?(keep?"holdout-keep":"holdout-rollback"):(keep?"keep":"rollback"));sample(copy,holdout?(keep?"holdout-kept-evaluation":"holdout-rollback-evaluation"):(keep?"kept-evaluation":"rollback-evaluation"),keep?1:0,objective?'N':'L',0,holdout?65536:262144);
   }
   // The optimized-client rejection restores original code. A raw-hint probe
   // demonstrates the original retry behavior on that same selected process.
@@ -68,6 +83,6 @@ static int experiment(bool native_only,bool reverse){
  if(!native_only)check("native before process release",rt_task_view_select(manager.object,-1),0);Command stop{'X',0};write(commands[1],&stop,sizeof(stop));int status=0;check("wait held control",waitpid(control,&status,0),control);check("control exit",status,0);::close(commands[1]);::close(reports[0]);::close(backing);
  for(auto &p:pairs)for(int view:p.views)if(view>=0)::close(view);close(manager);
  for(unsigned id:ids){bool gone=false;for(unsigned n=0;n<200;++n){int fd=bpf_prog_get_fd_by_id(id);if(fd<0){gone=errno==ENOENT;break;}::close(fd);usleep(1000);}releases<<id<<','<<gone<<'\n';check("graph released",gone,1);}
- std::ofstream("/output/summary.json")<<"{\"errors\":"<<errors<<",\"native_only\":"<<native_only<<",\"reverse\":"<<reverse<<",\"selected_pid\":"<<getpid()<<",\"control_pid\":"<<control<<",\"clock\":\"CLOCK_MONOTONIC\"}";return errors?12:0;
+ std::ofstream("/output/summary.json")<<"{\"errors\":"<<errors<<",\"native_only\":"<<native_only<<",\"reverse\":"<<reverse<<",\"holdout\":"<<holdout<<",\"selected_pid\":"<<getpid()<<",\"control_pid\":"<<control<<",\"clock\":\"CLOCK_MONOTONIC\"}";return errors?12:0;
 }
-int main(int argc,char **argv){if(argc!=2||(strcmp(argv[1],"native")&&strcmp(argv[1],"forward")&&strcmp(argv[1],"reverse")))return 2;return experiment(!strcmp(argv[1],"native"),!strcmp(argv[1],"reverse"));}
+int main(int argc,char **argv){if(argc!=2)return 2;bool holdout=!strcmp(argv[1],"holdout-forward")||!strcmp(argv[1],"holdout-reverse");if(!holdout&&strcmp(argv[1],"native")&&strcmp(argv[1],"forward")&&strcmp(argv[1],"reverse"))return 2;return experiment(!strcmp(argv[1],"native"),!strcmp(argv[1],"reverse")||!strcmp(argv[1],"holdout-reverse"),holdout);}

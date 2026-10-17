@@ -1,0 +1,13 @@
+arm,copy,objective,pilot_keep,all_holdouts_pass,final_keep,post_pilot_rollback,selected_version,selected_ns,native_control_ns,selected_over_control,selected_mmap_calls,control_mmap_calls,units
+forward,0,unchanged-legacy-client,True,False,False,True,0,621196490,634470411,0.9790787391029335,131072,131072,65536
+forward,0,optimized-native-client,False,False,False,False,0,425972773,416683169,1.0222941666261542,65536,65536,65536
+forward,1,unchanged-legacy-client,True,True,True,False,1,422314412,531799837,0.7941228684505971,65536,131072,65536
+forward,1,optimized-native-client,False,False,False,False,0,451627454,452801100,0.9974080319151168,65536,65536,65536
+forward,2,unchanged-legacy-client,True,True,True,False,1,440727916,545147758,0.8084558902285718,65536,131072,65536
+forward,2,optimized-native-client,False,False,False,False,0,445463789,426865093,1.0435704308105607,65536,65536,65536
+reverse,0,unchanged-legacy-client,False,True,False,False,0,542806492,556559786,0.9752887392406752,131072,131072,65536
+reverse,0,optimized-native-client,False,False,False,False,0,477439007,463010100,1.0311632662008885,65536,65536,65536
+reverse,1,unchanged-legacy-client,True,True,True,False,1,445429324,552428278,0.8063115914569456,65536,131072,65536
+reverse,1,optimized-native-client,False,False,False,False,0,450050833,441345017,1.0197256469760936,65536,65536,65536
+reverse,2,unchanged-legacy-client,True,True,True,False,1,494132014,562050063,0.879160143426583,65536,131072,65536
+reverse,2,optimized-native-client,False,False,False,False,0,445503477,428848740,1.0388359238271285,65536,65536,65536

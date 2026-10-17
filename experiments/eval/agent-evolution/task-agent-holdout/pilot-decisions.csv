@@ -1,0 +1,13 @@
+arm,copy,objective,keep,baseline_ns,proposal_ns,proposal_over_baseline,baseline_mmap_per_unit,proposal_mmap_per_unit
+forward,0,unchanged-legacy-client,True,43493621,22037322,0.5066794047798412,2,1
+forward,0,optimized-native-client,False,34756890,22037322,0.6340418259516315,1,1
+forward,1,unchanged-legacy-client,True,17358540,13152047,0.7576701151133678,2,1
+forward,1,optimized-native-client,False,13220499,13152047,0.9948222831831083,1,1
+forward,2,unchanged-legacy-client,True,18309170,14393144,0.7861166836071761,2,1
+forward,2,optimized-native-client,False,14381444,14393144,1.0008135483474399,1,1
+reverse,0,unchanged-legacy-client,False,20141519,30872618,1.5327849900496582,2,1
+reverse,0,optimized-native-client,False,19731081,30872618,1.5646693660626096,1,1
+reverse,1,unchanged-legacy-client,True,17473723,13916947,0.796450018121496,2,1
+reverse,1,optimized-native-client,False,13844436,13916947,1.0052375553615907,1,1
+reverse,2,unchanged-legacy-client,True,18264270,14568211,0.7976344524035179,2,1
+reverse,2,optimized-native-client,False,14261805,14568211,1.0214843773281153,1,1
