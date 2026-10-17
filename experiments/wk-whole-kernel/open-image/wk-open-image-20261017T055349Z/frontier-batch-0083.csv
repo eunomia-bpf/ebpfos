@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+5318,prb_record_text_space,1,admitted,0,,,,
+5319,printk_sysctl_init,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",10,10,V
+5320,proc_dointvec_minmax_sysadmin,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5321,irq_affinity_setup,1,rejected,-22,other: kernel function bitmap_parselist args## pointer type INT unsigned long is not supported,13,13,V
+5322,irq_set_nr_irqs,1,admitted,0,,,,
+5323,irq_get_nr_irqs,1,admitted,0,,,,
+5324,irq_free_descs,1,admitted,0,,,,
+5325,free_desc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5326,delayed_free_desc,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+5327,generic_handle_irq_safe,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+5328,generic_handle_irq,1,rejected,-22,ownership: # must be referenced or trusted,8,8,U
+5329,generic_handle_domain_irq_safe,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,16,16,V
+5330,generic_handle_domain_irq,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,9,9,V
+5331,generic_handle_demux_domain_irq,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,9,9,V
+5332,__irq_alloc_descs,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+5333,alloc_desc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5334,irq_sysfs_add,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5335,irq_redirect_work,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,18,18,V
+5336,irq_kobj_release,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+5337,actions_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5338,name_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5339,wakeup_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5340,type_show.5726,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5341,hwirq_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5342,chip_name_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5343,per_cpu_count_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5344,__initstub__kmod_irqdesc__312_402_irq_sysfs_init2,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5345,irq_sysfs_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+5346,irq_to_desc,1,rejected,-22,ownership: # must be referenced or trusted,8,8,U
+5347,irq_lock_sparse,1,admitted,0,,,,
+5348,irq_unlock_sparse,1,admitted,0,,,,
+5349,early_irq_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5350,handle_irq_desc,1,rejected,-22,ownership: # must be referenced or trusted,31,31,U
+5351,generic_handle_domain_nmi,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,18,V
+5352,irq_get_next_irq,1,rejected,-22,ownership: # must be referenced or trusted,25,25,U
+5353,__irq_get_desc_lock,1,rejected,-22,ownership: # must be referenced or trusted,19,19,U
+5354,__irq_put_desc_unlock,1,admitted,0,,,,
+5355,irq_set_percpu_devid,1,rejected,-22,ownership: # must be referenced or trusted,9,9,U
+5356,kstat_incr_irq_this_cpu,1,rejected,-22,ownership: # must be referenced or trusted,9,9,U
+5357,kstat_irqs_cpu,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+5358,kstat_irqs_usr,1,rejected,-22,ownership: # must be referenced or trusted,20,20,U
+5359,irqhandler_duration_check_setup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5360,no_action,1,admitted,0,,,,
+5361,handle_bad_irq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5362,__irq_wake_thread,1,rejected,-22,ownership: # must be referenced or trusted,31,31,U
+5363,__handle_irq_event_percpu,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5364,__do_trace_irq_handler_entry,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,V
+5365,irqhandler_duration_check,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5366,__do_trace_irq_handler_exit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,55,55,V
+5367,handle_irq_event_percpu,1,admitted,0,,,,
+5368,handle_irq_event,1,rejected,-13,other: pointer store: destination is not writable,14,14,V
+5369,setup_forced_irqthreads,1,admitted,0,,,,
+5370,synchronize_irq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5371,__synchronize_irq,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,2,V
+5372,__synchronize_hardirq,1,rejected,-22,ownership: # must be referenced or trusted,40,40,U
+5373,synchronize_hardirq,1,rejected,-22,ownership: # must be referenced or trusted,8,8,U
+5374,request_threaded_irq,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+5375,irq_default_primary_handler,1,admitted,0,,,,
+5376,__setup_irq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5377,irq_nested_primary_handler,1,admitted,0,,,,
+5378,irq_forced_secondary_handler,1,admitted,0,,,,
+5379,setup_irq_thread,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5380,__irq_set_trigger,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5381,__enable_irq,1,admitted,0,,,,
