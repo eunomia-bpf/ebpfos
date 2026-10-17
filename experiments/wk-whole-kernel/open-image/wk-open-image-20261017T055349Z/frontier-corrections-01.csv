@@ -3771,3 +3771,21 @@ __kfifo_to_user,15290,native-boundary,native-boundary: outside original function
 __kfifo_out_r,15292,native-boundary,native-boundary: outside original function lacks a checked native binding,kfifo_out_copy_r
 __kfifo_out_peek_r,15294,native-boundary,native-boundary: outside original function lacks a checked native binding,kfifo_out_copy_r
 __kfifo_from_user_r,15304,native-boundary,native-boundary: outside original function lacks a checked native binding,kfifo_copy_from_user
+__kfifo_from_user,15306,native-boundary,native-boundary: outside original function lacks a checked native binding,kfifo_copy_from_user
+__kfifo_dma_out_prepare_r,15308,native-boundary,native-boundary: outside original function lacks a checked native binding,setup_sgl
+setup_sgl,15309,native-boundary,native-boundary: outside original function lacks a checked native binding,setup_sgl_buf
+__kfifo_dma_out_prepare,15311,native-boundary,native-boundary: outside original function lacks a checked native binding,setup_sgl
+__kfifo_dma_in_prepare_r,15312,native-boundary,native-boundary: outside original function lacks a checked native binding,setup_sgl
+__kfifo_dma_in_prepare,15313,native-boundary,native-boundary: outside original function lacks a checked native binding,setup_sgl
+percpu_ref_switch_to_percpu,15316,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__percpu_ref_switch_mode
+percpu_ref_switch_to_atomic_sync,15320,"native-boundary: native inline get_current in percpu_ref_switch_to_atomic_sync: refused frame: non-scalar, ",native-boundary: outside original function lacks a checked native binding,percpu_ref_switch_to_atomic
+percpu_ref_switch_to_atomic,15321,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__percpu_ref_switch_mode
+percpu_ref_reinit,15323,native-boundary,native-boundary: outside original function lacks a checked native binding,percpu_ref_is_zero;percpu_ref_resurrect
+rht_bucket_nested_insert,15328,native-boundary,native-boundary: outside original function lacks a checked native binding,nested_table_alloc
+rhashtable_walk_peek,15338,native-boundary,native-boundary: outside original function lacks a checked native binding,__rhashtable_walk_find_next
+rhashtable_walk_next,15340,native-boundary,native-boundary: outside original function lacks a checked native binding,__rhashtable_walk_find_next
+rhashtable_insert_slow,15343,"native-boundary: native inline __preempt_count_add in rhashtable_insert_slow: refused frame: non-scalar, co",native-boundary: outside original function lacks a checked native binding,bucket_table_alloc;kvfree_atomic
+bucket_table_alloc,15344,"native-boundary: native inline fls64 in bucket_table_alloc: refused frame: non-scalar, computational or mul",native-boundary: outside original function lacks a checked native binding,nested_table_alloc
+__rhashtable_init_noprof,15348,"native-boundary: native inline fls64 in __rhashtable_init_noprof: refused frame: non-scalar, computational ",native-boundary: outside original function lacks a checked native binding,bucket_table_alloc;jhash.16363;rhashtable_jhash2;rht_deferred_irq_work;rht_deferred_worker
+rht_deferred_worker,15351,"native-boundary: native inline get_current in rht_deferred_worker: refused frame: non-scalar, computational",native-boundary: outside original function lacks a checked native binding,rhashtable_rehash_alloc
+__do_once_done,15359,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,once_deferred

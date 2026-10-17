@@ -282,6 +282,7 @@ remap_vmalloc_range_partial,4,P
 ring_buffer_nest_end,4,P
 scc_visit_lookup,4,P
 set_fs_root,4,P
+setup_sgl,4,P
 sg_copy_buffer,4,P
 sg_miter_stop,4,P
 simple_strtol,4,P
@@ -593,6 +594,7 @@ __modify_ftrace_direct,2,P
 __page_get_link,2,P
 __pause_named_trigger,2,P
 __percpu_counter_compare,2,P
+__percpu_ref_switch_mode,2,P
 __perf_event_disable,2,P
 __perf_event_read_cpu,2,P
 __queue_map_get,2,P
@@ -602,6 +604,7 @@ __register_chrdev_region,2,P
 __regset_get,2,P
 __remove_instance,2,P
 __reserve_bp_slot,2,P
+__rhashtable_walk_find_next,2,P
 __rt_mutex_slowtrylock,2,P
 __sched_setaffinity,2,P
 __set_cyc2ns_scale,2,P
@@ -717,6 +720,7 @@ btf_type_needs_resolve,2,P
 btf_verifier_log_vsi,2,P
 bts_buffer_reset,2,P
 bts_update,2,P
+bucket_table_alloc,2,P
 buffer_ref_release,2,P
 cache_mod,2,P
 cache_rendezvous_handler,2,P
@@ -956,6 +960,7 @@ kernfs_name_compare,2,P
 kernfs_name_hash,2,P
 kernfs_next_descendant_post,2,P
 kernfs_unlink_open_file,2,P
+kfifo_copy_from_user,2,P
 kfifo_copy_to_user,2,P
 kfifo_out_copy_r,2,P
 kill_proc_info,2,P
@@ -1005,6 +1010,7 @@ mpparse_get_smp_config,2,P
 msr_event_update,2,P
 multi_cpu_stop,2,P
 nbcon_context_can_proceed,2,P
+nested_table_alloc,2,P
 notifier_call_chain_robust,2,P
 notify_die,2,P
 oops_begin,2,P
@@ -2345,6 +2351,7 @@ iter_folioq_get_pages,1,P
 iter_xarray_get_pages,1,P
 jhash,1,P
 jhash.14808,1,P
+jhash.16363,1,P
 jhash.9748,1,P
 jhash.9831,1,P
 kallsyms_callback,1,P
@@ -2369,7 +2376,6 @@ kernfs_test_super,1,P
 kernfs_unlink_sibling,1,P
 kernfs_xattr_get,1,P
 kernfs_xattr_set,1,P
-kfifo_copy_from_user,1,P
 kfree_link,1,P
 kfunc_init,1,P
 kiocb_invalidate_post_direct_write,1,P
@@ -2410,6 +2416,7 @@ ktime_get_raw_ts64,1,P
 ktime_get_real,1,P
 ktime_get_real_ns,1,P
 ktime_get_real_ts64,1,P
+kvfree_atomic,1,P
 l1d_flush_force_sigbus,1,P
 l_next,1,P
 lapic_next_deadline,1,P
@@ -2523,6 +2530,7 @@ ns_tree_node_add,1,P
 nsproxy_ns_active_put,1,P
 ntp_clear,1,P
 nullfs_fs_fill_super,1,P
+once_deferred,1,P
 oom_init,1,P
 oops_enter,1,P
 open_namespace_file,1,P
@@ -2561,7 +2569,10 @@ pebs_update_adaptive_cfg,1,P
 percpu_counter_sync,1,P
 percpu_is_read_locked,1,P
 percpu_ref_exit,1,P
+percpu_ref_is_zero,1,P
 percpu_ref_kill_and_confirm,1,P
+percpu_ref_resurrect,1,P
+percpu_ref_switch_to_atomic,1,P
 percpu_rwsem_wake_function,1,P
 perf_aux_output_skip,1,P
 perf_callchain_deferred_output,1,P
@@ -2757,7 +2768,11 @@ restore_ioapic_entries,1,P
 resume_user_mode_work,1,P
 retrigger_next_event,1,P
 reusable_anon_vma,1,P
+rhashtable_jhash2,1,P
+rhashtable_rehash_alloc,1,P
 rht_assign_unlock,1,P
+rht_deferred_irq_work,1,P
+rht_deferred_worker,1,P
 rht_lock,1,P
 rht_unlock,1,P
 ri_free,1,P
@@ -2853,6 +2868,7 @@ setup_default_timer_irq,1,P
 setup_func_entry,1,P
 setup_new_dl_entity,1,P
 setup_pebs_time,1,P
+setup_sgl_buf,1,P
 setup_userns_sysctls,1,P
 setup_zone_pageset,1,P
 setxattr_copy,1,P

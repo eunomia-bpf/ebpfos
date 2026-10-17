@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+15306,__kfifo_from_user,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15307,__kfifo_free,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,10,V
+15308,__kfifo_dma_out_prepare_r,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15309,setup_sgl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15310,setup_sgl_buf,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+15311,__kfifo_dma_out_prepare,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15312,__kfifo_dma_in_prepare_r,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15313,__kfifo_dma_in_prepare,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15314,__kfifo_dma_in_finish_r,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,27,27,V
+15315,__kfifo_alloc_node,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,60,60,V
+15316,percpu_ref_switch_to_percpu,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15317,__percpu_ref_switch_mode,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+15318,percpu_ref_noop_confirm_switch,1,admitted,0,,,,
+15319,percpu_ref_switch_to_atomic_rcu,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+15320,percpu_ref_switch_to_atomic_sync,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15321,percpu_ref_switch_to_atomic,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15322,percpu_ref_resurrect,0,not_compiled,,assembly: typed CPU/context storage binding required,,,U
+15323,percpu_ref_reinit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15324,percpu_ref_is_zero,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U
+15325,percpu_ref_kill_and_confirm,0,not_compiled,,assembly: typed CPU/context storage binding required,,,U
+15326,percpu_ref_init,1,rejected,-22,ownership: # must be referenced or trusted,37,37,U
+15327,percpu_ref_exit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,13,V
+15328,rht_bucket_nested_insert,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15329,nested_table_alloc,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,5,V
+15330,rht_bucket_nested,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem),19,19,V
+15331,__rht_bucket_nested,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",7,7,V
+15332,rhashtable_walk_stop,1,rejected,-22,ownership: # must be referenced or trusted,14,14,U
+15333,bucket_table_free_rcu,1,rejected,-22,ownership: # must be referenced or trusted,9,9,U
+15334,bucket_table_free,1,rejected,-22,other: kernel function kvfree args## pointer type UNKNOWN  is not supported,12,12,V
+15335,nested_bucket_table_free,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",6,6,V
+15336,nested_table_free,1,not_checked,-22,call_structure: recursive call,,,SC
+15337,rhashtable_walk_start_check,1,rejected,-22,ownership: # must be referenced or trusted,24,24,U
+15338,rhashtable_walk_peek,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15339,__rhashtable_walk_find_next,1,rejected,-22,ownership: # must be referenced or trusted,29,29,U
+15340,rhashtable_walk_next,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15341,rhashtable_walk_exit,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+15342,rhashtable_walk_enter,1,rejected,-13,memory_bounds: access beyond the end of member slot (mend:#) in struct rhashtable_iter with off # size #,17,17,V
+15343,rhashtable_insert_slow,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15344,bucket_table_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15345,rhashtable_free_and_destroy,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+15346,rhashtable_destroy,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,9,9,V
+15347,__rhltable_init_noprof,1,admitted,0,,,,
+15348,__rhashtable_init_noprof,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15349,jhash.16363,1,admitted,0,,,,
+15350,rhashtable_jhash2,1,admitted,0,,,,
+15351,rht_deferred_worker,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15352,rht_deferred_irq_work,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+15353,rhashtable_rehash_alloc,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,,V
+15354,base64_encode,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",395,395,V
+15355,base64_decode,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",130,130,V
+15356,__do_once_start,1,rejected,-22,ownership: # must be referenced or trusted,10,10,U
+15357,__do_once_sleepable_start,1,admitted,0,,,,
+15358,__do_once_sleepable_done,1,admitted,0,,,,
+15359,__do_once_done,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+15360,once_deferred,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+15361,refcount_warn_saturate,1,admitted,0,,,,
+15362,refcount_dec_not_one,1,admitted,0,,,,
+15363,refcount_dec_if_one,1,admitted,0,,,,
+15364,refcount_dec_and_mutex_lock,1,rejected,-13,other: pointer store: destination is not writable,37,37,V
+15365,refcount_dec_and_lock_irqsave,1,admitted,0,,,,
+15366,refcount_dec_and_lock,1,admitted,0,,,,
+15367,rcuref_put_slowpath,1,admitted,0,,,,
+15368,rcuref_get_slowpath,1,admitted,0,,,,
+15369,check_zeroed_user,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
