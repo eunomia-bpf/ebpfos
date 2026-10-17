@@ -18,7 +18,7 @@ Per-process:**11-export derived view /two process groups**([RT](../rt-live/task-
 
 [Matched call costs](sched-call-cost/analysis.md):sched_yield267–271ns versus native117–123ns(+148–151ns). [Hot-path specialization](../eval/loaded-scalar-specialization/analysis.md):priority_max shorter path11→5 instructions,unchanged syscall0.99–1.70×(unstable),no reproducible chrt benefit. [Memory-pair costs](../eval/application-evolution/ordinary-call-summary.csv)remain separate;none isolates binding cost. [Global-entry switching](sched-switch-progress/analysis.md):24 active/24 sham complete worker/request cells;request walls1.355–128.564ms,largest overlapping selected call186.784µs;no global pause bound.
 
-Open-boundary whole image: **3,863 own admitted /9,454 compiled /17,536 completed of20,965**;3,429 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **3,873 own admitted /9,473 compiled /17,600 completed of20,965**;3,365 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
