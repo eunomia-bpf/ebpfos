@@ -121,10 +121,11 @@ def collect():
     assert len(ee)==364 and len(hits)==160
     add('WK-EV364','WK/EV',ev,ROOT/'experiments/eval/linked364/analysis.md','results/wk-linked364-20261017T050549Z',ee,dict(linked=364,compiled_any_phase_observed=160),hits)
     # Multi-export syscall views have a separate checked entry-counter schema.
-    component=ROOT/'experiments/eval/agent-evolution/task-agent-component'
-    if (component/'observed-entry.csv').exists():
-        ff,mm=checked_task_component(component)
-        add('WK-task-agent-component','WK/EV',component/'observed-entry.csv',component/'analysis.md','results/wk-task-agent-component-20261017T130126Z',ff,mm,[r['function']for r in ff])
+    for directory,run in [('task-agent-component','results/wk-task-agent-component-20261017T130126Z'),('task-agent-live','results/wk-task-agent-live-20261017T133652Z')]:
+        component=ROOT/'experiments/eval/agent-evolution'/directory
+        if (component/'observed-entry.csv').exists():
+            ff,mm=checked_task_component(component)
+            add('WK-'+directory,'WK/EV',component/'observed-entry.csv',component/'analysis.md',run,ff,mm,[r['function']for r in ff])
     # Audit all explicit source-entry flags in lane tables. Mere ELF linkage is excluded.
     audit=[];unaccounted=set()
     for lane in ['p-asm-files','u-imports','v-verifier','sch-file-link']:
@@ -171,7 +172,7 @@ Compared with the former RT-only2,230 headline,[named changes](delta-from-RT2230
 
 The [readback](readback.csv) checks both normal/forced-failure activation and full restoration,successful native-equal workload blocks,and every matched runtime entry-byte record/decoded nonzero target for common-collector cohorts. U contributes320 checked patches and32 native restorations per switched arm. Its [three actual serial exports](raw-serial-checks.csv) independently match the archived results and named bindings. The initial [raw-table assumptions](raw-table-scopes.csv) failed before publication:raw functions.csv has38 preparation candidates with zero linked flags;linked.csv has32 actual bindings. Independent boots also have different JIT targets;compare each arm's patches with its own targets. P's latest pushed scheduler-links/counts retain9 together and0 lost under BusyBox/hotplug/workers. SCH's scoped members all overlap RT. Original functions are deduplicated across versions,copies,images and lanes. [Scoped withdrawals](withheld-contexts.csv) retain the earlier may-sleep rejection and the stronger P RCU refusal;an old P11 table cannot resurrect a withheld entry. RT's older checked-image evidence is not promoted into P's stronger context.
 
-Running-at-entry is also a name union:{total['observed_compiled_entries']} accepted names have positive compiled observations across RT,earlier WK/EV364 windows and the checked two-export task component. The component's selected-PID counters match all actual mmap/munmap jobs,with no native-control hits and every graph released;its separate instrumented run supplies witnesses,not call costs. Native counters are excluded. This is a historical lower bound across waves,not concurrent execution or a hit for every linked name. U/P individual hits stay unmeasured. The [scope table](scopes.csv) retains scheduler,VFS and BusyBox intersections. No isolated per-call binding price follows from these counts or instrumented spans;the separate matched whole-syscall studies remain in STATUS.
+Running-at-entry is also a name union:{total['observed_compiled_entries']} accepted names have positive compiled observations across RT,earlier WK/EV364 windows and the checked two-export task-component runs. The components' selected-PID counters match all actual mmap/munmap jobs,with no native-control hits and every graph released;its separate instrumented run supplies witnesses,not call costs. Native counters are excluded. This is a historical lower bound across waves,not concurrent execution or a hit for every linked name. U/P individual hits stay unmeasured. The [scope table](scopes.csv) retains scheduler,VFS and BusyBox intersections. No isolated per-call binding price follows from these counts or instrumented spans;the separate matched whole-syscall studies remain in STATUS.
 
 Source evidence:{', '.join('['+r['source_id']+'](../../../'+r['analysis']+')'for r in data['sources'])}. P/RT historical raw may be retired after pushed extraction;the committed tables remain the execution records. Source rows/check summaries are frozen in this ledger;U's initial unpublished tables also receive the serial readback above. Readback snapshot:`{raw.relative_to(ROOT)}/linked-coverage-readback.json.gz`;0 new compiler/KVM calls. Canonical IR/BTF/images are not copied. The inherited L1 2048-subprogram cap versus upstream256 remains unchanged.
 
