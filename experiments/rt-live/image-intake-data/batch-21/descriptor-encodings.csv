@@ -1,0 +1,3 @@
+function,bpf_instruction,encoded_dst_nibble,encoded_src_nibble,payload,call_id,bytes
+bpf_get_current_pid_tgid,1,8,3,41080,41080,b738070a000000008540000078a00000
+bpf_get_current_pid_tgid,5,0,3,41264,41264,b730130a000000008540000030a10000

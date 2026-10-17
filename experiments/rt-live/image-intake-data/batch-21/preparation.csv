@@ -1,0 +1,3 @@
+function,module,status,stage,reason,diagnostic
+set_task_work_schedule_callback_state,kernel/bpf,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""set_task_work_schedule_callback_state"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""set_task_work_schedule_callback_state"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""set_task_work_schedule_callback_state"", ""native_arguments"": 4, ""prototype_layout_index"": 1, ""status"": ""source_prototype_layout""}], ""source"": ""closure-selection""}"
+bpf_get_current_pid_tgid,kernel/bpf,emitted,,,{}

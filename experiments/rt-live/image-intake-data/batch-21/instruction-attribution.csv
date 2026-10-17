@@ -1,0 +1,6 @@
+origin,jit_offsets,native_equivalent,net_instruction_additions,removed
+stock JIT landing scaffolding,9;16,none;native common endbr64 and entry nop accounted separately,2,0
+stock JIT frame,12;13;70,native leaf uses no rbp frame,3,0
+callee-saved register preservation,20;21;67;69,native leaf preserves no rbx/r14,4,0
+result register allocation,64,native computes final result directly in rax,1,0
+shared return tail,71,native has two ret instructions at43/51,-1,0

@@ -1017,3 +1017,94 @@ two reusable RT roots remain below3GiB each.
 Raw:`results/rt-image-intake-20261017-01/batch-20/{native,compiled,failure}/`.
 
 After `1e2f0baaf` was pushed, [retirement](image-intake-data/batch-20/retirement.csv) removed 38,123 completed files/222,937,088 allocated bytes across 10 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,011 canonical cohort-plus-one-repair object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,both execution-image pairs,source/executable/refusal/rollback archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-20/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
+
+### Batch21:next independent BPF arrival
+
+**Whole image linked in place:2,337 together (+1),75 modules,
+kernel/sched268;canonical BusyBox144/1,012.** The next bounded cut of two
+fresh complete offers emits `bpf_get_current_pid_tgid`.
+1 arrival links at the next switch point;the prior2,336 remain active.
+`set_task_work_schedule_callback_state` retains its actual
+source-prototype-layout refusal. No per-function entry setup,ABI relaxation or
+new boundary is added. This is not a whole-image compiler/admission batch.
+[Functions](image-intake-data/batch-21/functions.csv),
+[preparation](image-intake-data/batch-21/preparation.csv),
+[actual offers](image-intake-data/batch-21/offer-receipts.csv).
+
+Separate native,normal-switch and forced-rollback KVM boots complete their
+exports. Both switched arms restore2,337 through20
+journals with zero errors;168,714 entry-byte checks match.
+Complete BusyBox bodies match separately booted native:normal
+327 (full cohort2),
+forced311 (full cohort0),
+native2. The forced tail is
+200 bytes and workload_ok=
+False;it earns no complete-workload credit.
+Binding restoration does not undo published effects;PoC5 is measured separately.
+[Arms](image-intake-data/batch-21/arms.csv),
+[journal parts](image-intake-data/batch-21/journals-parts.csv),
+[byte checks](image-intake-data/batch-21/entry-byte-parts.csv),
+[workload](image-intake-data/batch-21/workload.csv).
+
+The existing automatic removable sampler selects four functions for this
+single-arrival batch (previous batch16),reducing receipt volume without changing
+its implementation or verification. It records138,874 instrumented
+body/callee spans across4 functions. Normal per-function/version
+median deltas span0..+10ns;the upper row is `_raw_spin_lock`
+version2,6873 compiled/5385
+native samples,median40/30ns,
+p99590ns,max31681ns. These are unpaired,
+state-dependent instrumented spans,not isolated binding cost or causal speed
+comparisons. No targeted timing study runs;all new arrivals remain individually
+unsampled,with unknown hit counts and per-call cost. Empty rows,attachment
+exclusions and recursion misses remain visible.
+[Costs](image-intake-data/batch-21/sampled-costs.csv),
+[attachments](image-intake-data/batch-21/sampled-attachments.csv),
+[exclusions](image-intake-data/batch-21/sampled-exclusions.csv),
+[misses](image-intake-data/batch-21/sampled-misses.csv).
+
+All four selected lock paths have scalar_eligible=false. No common scalar-input
+comparison is possible in this batch;all2,337 individual source/effect
+differentials remain unknown. Aggregate workload equality is not their proof,
+and the changed sample scope cannot support a speed comparison with Batch20.
+Static inspection retains1 new roots,45 instruction rows and
+0 aligned native caller edges. These dumps are not complete transitive
+closure or an execution trace.
+[Differentials](image-intake-data/batch-21/sampled-differentials.csv),
+[instructions](image-intake-data/batch-21/instructions.csv),
+[counts](image-intake-data/batch-21/code-counts.csv),
+[callers](image-intake-data/batch-21/native-callers.csv).
+The actual new root is21 JIT instructions/72B versus12 native/52B.
+The net nine extra instructions are two landing/scaffolding instructions,
+three frame instructions,four callee-save push/pops,and one result move minus
+one shared return. The current-task access is the same GS load;there is no
+boundary call in this final root. The redundant pre-load bytecode guard is
+absent from final machine code. No hot instruction is removed in this cold
+ledger step. [Exact offset attribution](image-intake-data/batch-21/instruction-attribution.csv).
+
+Exact frozen sources,authority,final triples,executables and controller/rollback
+receipts pass full archive CRC readback. Canonical triples remain outside
+prunable build leaves. The three guests use4 vCPUs/2GiB,TSC readback and the
+actual retained runtime358 image,identified separately from the later gitlink.
+LLVM18.1.3 and existing L1 extensions/inherited2,048-subprogram and1,000,000
+processed-instruction limits remain. No kernel,verifier,JIT,budget,KOperation or
+ordinary-call selector change;no upstream-stock whole-kernel claim.
+[Archives](image-intake-data/batch-21/input-archives.csv),
+[receipts](image-intake-data/batch-21/retained-receipts.csv),
+[execution identities](image-intake-data/batch-21/images.csv).
+
+Per-process PoC5 `4d02167a0` independently appends results and a completed
+prefix together in one cold cancellation-disabled interval.32 protected cases
+preserve AuvBC;32 deliberately split result/prefix controls retain both results
+but prefix1,then an unsafe retry duplicates C. All38 earlier regression tables
+pass;four policy sections unchanged,no new PP timing. Native source leases and
+inverse semantics remain supplied;stateful scheduler algorithms,worker/IRQ
+closure and automatic compatibility inference remain open.
+[Effect-prefix evidence](../pp-process-versions/effect-prefix-analysis.md).
+
+Cleanup for that pushed PP step reproduces43 CSVs before retiring completed
+scratch. The preceding global cleanup `5bf0173bf` removed38,123 files/
+222,937,088 allocated bytes while7,011 references remained exact. Batch21
+scratch retires after this publication;two reusable RT roots remain below3GiB.
+
+Raw:`results/rt-image-intake-20261017-01/batch-21/{native,compiled,failure}/`.

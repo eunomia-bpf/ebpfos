@@ -1,0 +1,4 @@
+root,function,form,symbol_present,instructions,bytes
+bpf_get_current_pid_tgid,bpf_get_current_pid_tgid,jit,True,21,72
+bpf_get_current_pid_tgid,bpf_get_current_pid_tgid,native,True,12,52
+bpf_get_current_pid_tgid,bpf_get_current_pid_tgid,execution-native,True,12,52
