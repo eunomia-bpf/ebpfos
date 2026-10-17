@@ -1,0 +1,5 @@
+arm,image,raw_syscall_rc,raw_syscall_errno,libc_first_ns,libc_second_ns,libc_monotonic,samples,minimum_ns,median_ns,maximum_ns,scope
+original-forward,original,0,0,2027001439,2027001719,1,682,20,30.0,100,Checked libc clock; direct syscall availability diagnosed separately; empty bracket not subtracted
+task-forward,task,0,0,2877964806,2877964866,1,682,20,30.0,70,Checked libc clock; direct syscall availability diagnosed separately; empty bracket not subtracted
+task-reverse,task,0,0,1650949692,1650949752,1,682,20,30.0,50,Checked libc clock; direct syscall availability diagnosed separately; empty bracket not subtracted
+original-reverse,original,0,0,1710499278,1710499568,1,682,20,30.0,200,Checked libc clock; direct syscall availability diagnosed separately; empty bracket not subtracted

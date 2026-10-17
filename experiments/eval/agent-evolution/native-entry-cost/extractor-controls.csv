@@ -1,0 +1,3 @@
+control,rejected,scope
+zero-duration,True,Host-only mutation of real timing CSV; no new KVM call
+backward-clock,True,Host-only mutation of real timing CSV; no new KVM call

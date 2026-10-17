@@ -1,0 +1,13 @@
+metric,value
+kvm_boots,4
+bpf_loads,0
+task_selections,0
+compiled_functions_executed,0
+query_windows,1984
+query_syscalls,2167024
+successful_mappings,744
+matched_mappings,744
+unmatched_mappings,0
+checks,15892
+failed_checks,0
+new_whole_image_credit,0

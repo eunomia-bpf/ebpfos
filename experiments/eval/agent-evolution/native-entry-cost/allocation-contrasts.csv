@@ -1,0 +1,13 @@
+direction,policy,case,length,original_median_ns,task_median_ns,task_minus_original_ns,task_over_original,scope
+forward,0,0,12288,1460,1330,-130,0.910958904109589,Same recorded mapping input key; different frozen kernels/boots; native code only
+forward,0,1,28672,1770,1240,-530,0.7005649717514124,Same recorded mapping input key; different frozen kernels/boots; native code only
+forward,0,2,2093056,1880,1271,-609,0.676063829787234,Same recorded mapping input key; different frozen kernels/boots; native code only
+forward,1,0,12288,1710,1230,-480,0.7192982456140351,Same recorded mapping input key; different frozen kernels/boots; native code only
+forward,1,1,28672,1310,1260,-50,0.9618320610687023,Same recorded mapping input key; different frozen kernels/boots; native code only
+forward,1,2,2093056,1350,1270,-80,0.9407407407407408,Same recorded mapping input key; different frozen kernels/boots; native code only
+reverse,0,0,12288,1320,1240,-80,0.9393939393939394,Same recorded mapping input key; different frozen kernels/boots; native code only
+reverse,0,1,28672,1340,1730,390,1.291044776119403,Same recorded mapping input key; different frozen kernels/boots; native code only
+reverse,0,2,2093056,1890,1260,-630,0.6666666666666666,Same recorded mapping input key; different frozen kernels/boots; native code only
+reverse,1,0,12288,2050,1380,-670,0.6731707317073171,Same recorded mapping input key; different frozen kernels/boots; native code only
+reverse,1,1,28672,1890,1930,40,1.0211640211640212,Same recorded mapping input key; different frozen kernels/boots; native code only
+reverse,1,2,2093056,1860,1760,-100,0.946236559139785,Same recorded mapping input key; different frozen kernels/boots; native code only

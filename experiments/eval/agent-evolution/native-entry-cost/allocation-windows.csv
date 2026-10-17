@@ -1,0 +1,25 @@
+arm,image,policy,case,length,samples,minimum_ns,median_ns,maximum_ns,scope
+original-forward,original,0,0,12288,31,1270,1460,2920,Native policy calculation plus successful mmap; matched recorded key across all four boots
+task-forward,task,0,0,12288,31,1180,1330,3090,Native policy calculation plus successful mmap; matched recorded key across all four boots
+task-reverse,task,0,0,12288,31,1180,1240,2210,Native policy calculation plus successful mmap; matched recorded key across all four boots
+original-reverse,original,0,0,12288,31,1260,1320,2300,Native policy calculation plus successful mmap; matched recorded key across all four boots
+original-forward,original,0,1,28672,31,1340,1770,2410,Native policy calculation plus successful mmap; matched recorded key across all four boots
+task-forward,task,0,1,28672,31,1180,1240,2030,Native policy calculation plus successful mmap; matched recorded key across all four boots
+task-reverse,task,0,1,28672,31,1200,1730,2290,Native policy calculation plus successful mmap; matched recorded key across all four boots
+original-reverse,original,0,1,28672,31,1260,1340,2410,Native policy calculation plus successful mmap; matched recorded key across all four boots
+original-forward,original,0,2,2093056,31,1670,1880,2720,Native policy calculation plus successful mmap; matched recorded key across all four boots
+task-forward,task,0,2,2093056,31,1200,1271,1780,Native policy calculation plus successful mmap; matched recorded key across all four boots
+task-reverse,task,0,2,2093056,31,1200,1260,2030,Native policy calculation plus successful mmap; matched recorded key across all four boots
+original-reverse,original,0,2,2093056,31,1330,1890,2370,Native policy calculation plus successful mmap; matched recorded key across all four boots
+original-forward,original,1,0,12288,31,1280,1710,2440,Native policy calculation plus successful mmap; matched recorded key across all four boots
+task-forward,task,1,0,12288,31,1190,1230,1480,Native policy calculation plus successful mmap; matched recorded key across all four boots
+task-reverse,task,1,0,12288,31,1220,1380,3630,Native policy calculation plus successful mmap; matched recorded key across all four boots
+original-reverse,original,1,0,12288,31,1860,2050,2550,Native policy calculation plus successful mmap; matched recorded key across all four boots
+original-forward,original,1,1,28672,31,1270,1310,2090,Native policy calculation plus successful mmap; matched recorded key across all four boots
+task-forward,task,1,1,28672,31,1170,1260,1671,Native policy calculation plus successful mmap; matched recorded key across all four boots
+task-reverse,task,1,1,28672,31,1710,1930,2371,Native policy calculation plus successful mmap; matched recorded key across all four boots
+original-reverse,original,1,1,28672,31,1320,1890,2630,Native policy calculation plus successful mmap; matched recorded key across all four boots
+original-forward,original,1,2,2093056,31,1270,1350,2680,Native policy calculation plus successful mmap; matched recorded key across all four boots
+task-forward,task,1,2,2093056,31,1200,1270,2160,Native policy calculation plus successful mmap; matched recorded key across all four boots
+task-reverse,task,1,2,2093056,31,1661,1760,2310,Native policy calculation plus successful mmap; matched recorded key across all four boots
+original-reverse,original,1,2,2093056,31,1370,1860,10900,Native policy calculation plus successful mmap; matched recorded key across all four boots

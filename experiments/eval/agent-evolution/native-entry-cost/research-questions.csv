@@ -1,0 +1,6 @@
+question,result,evidence,limit
+coverage,Native-only baseline; no compiled-name credit,counts.csv,Separate census continues
+overhead,Native distributions on preceding/task-entry kernels; query batch controls and successful matched allocations,query-contrasts.csv;allocation-contrasts.csv,Different frozen bundles/boots; no isolated framework instruction price
+switching,No BPF/task selection; prior task-entry request measurements remain separate,../task-placement/selections.csv,No new publication or pause observation
+safety,"Exact query outputs, successful addresses, backing contents and complete unmap",checks.csv;allocations.csv,"Finite original-native workload, not a verifier proof"
+usefulness,Negative control for inherited native-path cost; existing agent objective remains separate,../horizon/paid-calibration.csv,No new policy/application benefit
