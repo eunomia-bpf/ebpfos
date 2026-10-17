@@ -152,6 +152,7 @@ __do_trace_reschedule_exit,2,P
 __e820__mapped_all,2,P
 __find_resource_space,2,P
 __free_percpu_irq,2,P
+__get_old_timespec32,2,P
 __init_extra_mapping,2,P
 __insert_resource,2,P
 __intel_pmu_snapshot_branch_stack,2,P
@@ -502,6 +503,7 @@ call_usermodehelper_exec_work,1,P
 can_nice,1,P
 cap_capset,1,P
 cap_ptrace_traceme,1,P
+cap_settime,1,P
 cap_validate_magic,1,P
 cblist_init_generic,1,P
 check_all_holdout_tasks,1,P
@@ -601,8 +603,10 @@ do_int3_user,1,P
 do_kern_addr_fault,1,P
 do_oops_enter_exit,1,P
 do_pidfd_send_signal,1,P
+do_settimeofday64,1,P
 do_sigbus,1,P
 do_sync_core,1,P
+do_sys_settimeofday64,1,P
 do_syslog,1,P
 do_user_addr_fault,1,P
 down_trylock,1,P
@@ -661,6 +665,7 @@ get_params,1,P
 get_setup_data_paddr,1,P
 get_setup_data_total_num,1,P
 get_si_code,1,P
+get_timespec64,1,P
 get_topology_cpu_type,1,P
 get_xsave_compacted_size,1,P
 getreg,1,P

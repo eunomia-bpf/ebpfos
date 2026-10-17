@@ -1115,3 +1115,8 @@ stack_trace_save_tsk,6195,"native-boundary: native inline get_current in stack_t
 stack_trace_save,6197,"native-boundary: native inline get_current in stack_trace_save: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,arch_stack_walk;stack_trace_consume_entry
 stack_trace_save_regs,6201,"native-boundary: native inline get_current in stack_trace_save_regs: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,arch_stack_walk;stack_trace_consume_entry
 stack_trace_save_user,6202,"native-boundary: native inline get_current in stack_trace_save_user: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,arch_stack_walk_user;stack_trace_consume_entry
+get_old_timespec32,6221,native-boundary,native-boundary: outside original function lacks a checked native binding,__get_old_timespec32
+get_old_itimerspec32,6223,native-boundary,native-boundary: outside original function lacks a checked native binding,__get_old_timespec32
+get_itimerspec64,6224,native-boundary,native-boundary: outside original function lacks a checked native binding,get_timespec64
+__x64_sys_stime,6229,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,cap_settime;do_settimeofday64
+__x64_sys_settimeofday,6232,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,do_sys_settimeofday64
