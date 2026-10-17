@@ -3551,3 +3551,13 @@ comm_open,14593,"native-boundary: {""native_entries"":#,""native_bodies"":#,""na
 sched_open,14596,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,sched_show
 proc_single_open,14598,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,proc_single_show
 auxv_read,14600,native-boundary,native-boundary: outside original function lacks a checked native binding,simple_read_from_buffer
+proc_map_files_instantiate,14606,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,map_files_get_link
+map_files_get_link,14607,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,dname_to_vma_addr
+map_files_d_revalidate,14608,"native-boundary: native inline arch_atomic_fetch_add in map_files_d_revalidate: refused frame: non-scalar, ",native-boundary: outside original function lacks a checked native binding,dname_to_vma_addr
+dname_to_vma_addr,14609,native-boundary,native-boundary: outside original function lacks a checked native binding,_parse_integer
+proc_map_files_get_link,14610,"native-boundary: native inline get_current in proc_map_files_get_link: refused frame: non-scalar, computati",native-boundary: outside original function lacks a checked native binding,proc_pid_get_link
+proc_map_files_lookup,14611,"native-boundary: native inline arch_atomic_fetch_add in proc_map_files_lookup: refused frame: non-scalar, c",native-boundary: outside original function lacks a checked native binding,dname_to_vma_addr
+proc_dir_llseek,14612,native-boundary,native-boundary: outside original function lacks a checked native binding,generic_llseek_cookie
+pde_subdir_find,14632,native-boundary,native-boundary: outside original function lacks a checked native binding,memcmp
+proc_register,14638,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,memcmp
+proc_remove,14641,native-boundary,native-boundary: outside original function lacks a checked native binding,remove_proc_subtree

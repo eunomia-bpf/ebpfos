@@ -165,6 +165,7 @@ push_stack,5,P
 reg_bounds_sync,5,P
 reg_btf_record,5,P
 register_btf_kfunc_id_set,5,P
+remove_proc_subtree,5,P
 seq_print_ip_sym,5,P
 set_fs_pwd,5,P
 task_work_match,5,P
@@ -264,7 +265,6 @@ rcu_segcblist_accelerate,4,P
 rcu_segcblist_advance,4,P
 remap_pfn_range,4,P
 remap_vmalloc_range_partial,4,P
-remove_proc_subtree,4,P
 ring_buffer_nest_end,4,P
 scc_visit_lookup,4,P
 set_fs_root,4,P
@@ -369,6 +369,7 @@ ct_irq_enter,3,P
 ct_irq_exit,3,P
 ct_nmi_enter,3,P
 ct_nmi_exit,3,P
+dname_to_vma_addr,3,P
 do_faccessat,3,P
 do_fchmodat,3,P
 do_fchownat,3,P
@@ -427,6 +428,7 @@ lookup_nulls_elem_raw,3,P
 mark_wakeup_next_waiter,3,P
 mas_prev_range,3,P
 memblock_free,3,P
+memcmp,3,P
 mempool_alloc_from_pool,3,P
 microcode_loader_disabled,3,P
 page_cache_ra_order,3,P
@@ -596,6 +598,7 @@ __ww_mutex_lock,2,P
 __ww_mutex_wound,2,P
 __xa_insert,2,P
 __xstate_dump_leaves,2,P
+_parse_integer,2,P
 _set_pages_array,2,P
 add_tracer_options,2,P
 alarmtimer_enqueue,2,P
@@ -1398,7 +1401,6 @@ __xa_set_mark,1,P
 __xas_prev,1,P
 __xfd_enable_feature,1,P
 _load_microcode_amd,1,P
-_parse_integer,1,P
 _parse_integer_fixup_radix,1,P
 _perf_event_period,1,P
 _perf_event_refresh,1,P
@@ -2082,6 +2084,7 @@ fwspec_to_domain,1,P
 generic_file_direct_write,1,P
 generic_file_mmap_prepare,1,P
 generic_file_rw_checks,1,P
+generic_llseek_cookie,1,P
 generic_remap_check_len,1,P
 get_boottime_timespec,1,P
 get_cpu_address_sizes,1,P
@@ -2328,6 +2331,7 @@ make_uffd_wp_pte,1,P
 map_check_btf,1,P
 map_create,1,P
 map_delete_elem,1,P
+map_files_get_link,1,P
 map_freeze,1,P
 map_get_next_key,1,P
 map_iter_free,1,P
@@ -2354,7 +2358,6 @@ memblock_alloc_range_nid,1,P
 memblock_discard,1,P
 memblock_is_region_memory,1,P
 memblock_remove_region,1,P
-memcmp,1,P
 memcpy_fromio,1,P
 memcpy_toio,1,P
 memfd_add_seals,1,P
@@ -2543,6 +2546,7 @@ probe_sched_wakeup,1,P
 proc_apply_options,1,P
 proc_clear_tty,1,P
 proc_fill_super,1,P
+proc_pid_get_link,1,P
 proc_put_link,1,P
 proc_single_show,1,P
 process_fetch_insn_bottom,1,P
