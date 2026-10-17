@@ -797,7 +797,8 @@ def reachable(root, graph):
     return seen, external, indirect
 
 
-def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retry_resources=True):
+def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retry_resources=True,
+                 standalone_units=False):
     graph = {r['function']: r for r in inventory}; ids = {r['function']: int(r['id']) for r in inventory}
     from reachability import Reachability
     # The watcher keeps imported modules across compiler/image boundaries.
@@ -827,7 +828,7 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
         folder = out/str(index)
         created_folder = False
         logs = run/'link'/str(index)
-        standalone = bool(row.get('closure_blocker'))
+        standalone = standalone_units or bool(row.get('closure_blocker'))
         source_bytes = None
         if standalone:
             from native_dependencies import available_compiled_members

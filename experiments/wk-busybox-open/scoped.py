@@ -345,7 +345,13 @@ def measure(args):
             return inventory_table(reader_build,source,directory,log,kind)
         runner.inventory_table=repaired_inventory
     module_mode=bool(getattr(args,'module_members',None))
-    if module_mode:
+    whole_open=bool(getattr(args,'whole_image_open',False))
+    if whole_open:
+        with args.original_inventory.open() as stream:
+            originals={row['function'] for row in csv.DictReader(stream,delimiter='\t')}
+        if len(originals)!=20965:raise ValueError('whole-image open boundary requires all 20965 originals')
+        roots=originals
+    elif module_mode:
         roots,originals=module_scope(args.module_members,args.module_name,args.original_inventory)
     else:
         roots=trace_names(ROOT/'experiments/m2-busybox-set/canonical-executed.tsv');assert len(roots)==1012
@@ -361,13 +367,13 @@ def measure(args):
     parent=ROOT/'results/wk-20261013T184705Z'
     admitted=set()
     baseline_symbols={r['arguments'][1] for r in base['entries']}
-    if not module_mode:
+    if not module_mode and not whole_open:
         admitted,support_receipt=initial_support(parent,args.admitted_baseline,baseline_symbols,roots)
         packed(raw/'legacy-support-readback.json.gz',support_receipt)
-    if args.admitted_baseline and not module_mode:
+    if args.admitted_baseline and not module_mode and not whole_open:
         admitted.update(admitted_support(args.admitted_baseline))
     preparation_boundary(provided,build/'inputs/native-set.def',roots,admitted,
-                         baseline_symbols,module_mode=module_mode)
+                         baseline_symbols,module_mode=module_mode or whole_open)
     packed(raw/'preparation-native.def.gz',(build/'inputs/native-set.def').read_bytes())
     runner.CACHE=Cache(ROOT/'results/wk-cache',raw)
     if resumed is not None:
@@ -378,7 +384,8 @@ def measure(args):
         libbpf=runner.digest(library),llvm=runner.digest(Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libLLVM.so'),
         native_set=runner.digest(args.native_set),preparation_native_set=runner.digest(build/'inputs/native-set.def'))
     runner.CACHE.context.update(source_types_input)
-    identity=dict(scope=(args.module_name+' module cut; outside original functions native only' if module_mode else
+    identity=dict(scope=('20965 independent original bodies; all outside original callees checked native' if whole_open else
+        args.module_name+' module cut; outside original functions native only' if module_mode else
         '1012 original BusyBox roots and necessary real callee units'),git=captured.revision,
         kernel_build=str(runner.KERNEL_BUILD),native_set=str(args.native_set),kernel_configuration_delta=config_delta,
         bpf_cpu=runner.codegen_flags()[1].split('=',1)[1] if hasattr(runner,'codegen_flags') else 'v3',
@@ -408,7 +415,7 @@ def measure(args):
     try:
         build_all(runner,captured,ROOT,build,raw,args.jobs);runner.TOOLS=captured.root/'tools/componentizer'
         runner.ROOT=captured.root
-        prepared=prepare(runner,build,raw,module_mode=module_mode)
+        prepared=prepare(runner,build,raw,module_mode=module_mode or whole_open)
         runner.ROOT=ROOT
         rc,text=runner.inventory_table(build,prepared,build/'inventory',raw/'inventory.gz','busybox/prepared-inventory')
         if rc:raise RuntimeError(text[-2000:])
@@ -499,7 +506,7 @@ def measure(args):
                             runner.packed_compiler_output(raw/'objects'/f'{index}.o.gz',object_bytes)
                             runner.packed_compiler_output(raw/'units'/f'{index}.bc.gz',unit_bytes)
                         outcomes.save(row,object_bytes,unit_bytes,{p.name:p.read_bytes() for p in logs.glob('*.gz')})
-                    if module_mode and row['compiled']:
+                    if (module_mode or whole_open) and row['compiled']:
                         # Check the exact retained IR supplied to codegen, on
                         # both fresh compilation and terminal-cache restores.
                         # This is after native storage binding and outlining;
@@ -515,11 +522,11 @@ def measure(args):
                         emitted_roots=[record for record in records if record['function']==name]
                         if len(emitted_roots)!=1 or emitted_roots[0].get('native_entry'):
                             raise RuntimeError('lowering removed measured module root: '+name)
-                        outside=outside_bpf_unit(records,roots,originals)
+                        outside=outside_bpf_unit(records,{name} if whole_open else roots,originals)
                         if outside:
                             row.update(compiled=False,compiler_stage='native-boundary',
-                                compiler_cause='native-boundary: outside module function lacks a checked native binding',
-                                compiler_message='outside module functions cannot become BPF support: '+', '.join(outside),
+                                compiler_cause='native-boundary: outside original function lacks a checked native binding',
+                                compiler_message='outside original functions cannot become BPF support: '+', '.join(outside),
                                 native_boundary_unavailable=outside,
                                 native_boundary_scope='post-lowering unit including generated helpers',instructions=None)
                         else:own_graph=dict(emitted_roots[0],id=str(index))
@@ -539,6 +546,10 @@ def measure(args):
                     for future in futures:future.cancel()
                     raise
             runner.packed_rows(raw/'per-function.jsonl.gz',sorted(rows.values(),key=lambda r:r['id']))
+        if whole_open:
+            from whole_open import measure as measure_open
+            return measure_open(runner,args,build,raw,prepared,inventory,rows,by_name,
+                                roots,identity,compile_group)
         def needed():
             pending=list(roots);seen=set()
             while pending:
@@ -705,6 +716,9 @@ if __name__=='__main__':
     parser.add_argument('--module-name',help='module name in --module-members')
     parser.add_argument('--module-source-reader',type=Path,help='read-only prepared-function source-unit census')
     parser.add_argument('--original-inventory',type=Path,help='borrowed canonical original-function TSV')
+    parser.add_argument('--whole-image-open',action='store_true',
+        help='independent original bodies with all outside original callees checked native; publish streaming batches')
+    parser.add_argument('--open-batch-size',type=int,default=64)
     parser.add_argument('--admitted-baseline',type=Path,
         help='keep audited own-body admissions from the preceding scoped run as real eBPF support')
     measure(parser.parse_args())
