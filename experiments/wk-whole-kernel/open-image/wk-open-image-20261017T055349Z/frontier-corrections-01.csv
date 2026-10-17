@@ -3349,3 +3349,10 @@ setattr_copy,13549,"native-boundary: {""native_scalar_results"":#}
 notify_change,13550,"native-boundary: {""native_scalar_results"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,timestamp_truncate
 iget_failed,13576,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,make_bad_inode;unlock_new_inode
+expand_files,13583,"native-boundary: native inline get_current in expand_files: refused frame: non-scalar, computational or mul",native-boundary: outside original function lacks a checked native binding,free_fdtable_rcu
+__file_ref_put,13599,native-boundary,native-boundary: outside original function lacks a checked native binding,__file_ref_put_badval
+dup_fd,13601,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,sane_fdtable_size
+replace_fd,13616,"native-boundary: native inline get_current in replace_fd: refused frame: non-scalar, computational or multi",native-boundary: outside original function lacks a checked native binding,close_fd
+receive_fd_replace,13618,native-boundary,native-boundary: outside original function lacks a checked native binding,replace_fd
+__initstub__kmod_filesystems__427_259_proc_filesystems_init6,13629,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,filesystems_proc_show
+vfs_kern_mount,13638,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,generic_parse_monolithic

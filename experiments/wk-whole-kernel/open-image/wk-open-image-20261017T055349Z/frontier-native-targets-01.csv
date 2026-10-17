@@ -688,6 +688,7 @@ cleanup,2,P
 clear_ftrace_pids,2,P
 clear_local_APIC,2,P
 clocksource_unbind,2,P
+close_fd,2,P
 close_pipe_on_cpu,2,P
 cmt_get_event_constraints,2,P
 copy_from_bpfptr,2,P
@@ -833,6 +834,7 @@ futex_requeue,2,P
 futex_wait,2,P
 futex_wake_mark,2,P
 generic_fadvise,2,P
+generic_parse_monolithic,2,P
 generic_smp_call_function_single_interrupt,2,P
 get_callchain_buffers,2,P
 get_microcode_blob,2,P
@@ -1267,6 +1269,7 @@ __early_make_pgtable,1,P
 __early_set_events,1,P
 __emulate_vsyscall,1,P
 __execmem_init,1,P
+__file_ref_put_badval,1,P
 __find_event_file,1,P
 __folio_end_writeback,1,P
 __folio_mark_dirty,1,P
@@ -1670,7 +1673,6 @@ clockevent_i8253_init,1,P
 clockevents_init_sysfs,1,P
 clockevents_update_freq,1,P
 clocksource_done_booting,1,P
-close_fd,1,P
 cmt_latency_data,1,P
 coerce_reg_to_size,1,P
 collect_events,1,P
@@ -1910,6 +1912,7 @@ filemap_read,1,P
 filename_init,1,P
 files_init,1,P
 filesystems_freeze_callback,1,P
+filesystems_proc_show,1,P
 filesystems_thaw_callback,1,P
 filldir,1,P
 filldir64,1,P
@@ -1962,6 +1965,7 @@ free_ctx,1,P
 free_epc_rcu,1,P
 free_equiv_cpu_table,1,P
 free_excl_cntrs,1,P
+free_fdtable_rcu,1,P
 free_filter_list_work,1,P
 free_ftrace_func_mapper,1,P
 free_ftrace_mod,1,P
@@ -2008,7 +2012,6 @@ futex_wake_op,1,P
 fwspec_to_domain,1,P
 generic_file_direct_write,1,P
 generic_file_mmap_prepare,1,P
-generic_parse_monolithic,1,P
 get_boottime_timespec,1,P
 get_cpu_address_sizes,1,P
 get_data,1,P
@@ -2524,6 +2527,7 @@ release_callchain_buffers_rcu,1,P
 release_lock_state,1,P
 release_probe,1,P
 reload_ucode_amd,1,P
+replace_fd,1,P
 reserve_bp_slot,1,P
 reserve_mem_find_by_name_nolock,1,P
 restore_ioapic_entries,1,P
@@ -2562,6 +2566,7 @@ run_crash_ipi_callback,1,P
 rwsem_spin_on_owner,1,P
 s_next.7592,1,P
 s_next.8199,1,P
+sane_fdtable_size,1,P
 save_builtin_microcode,1,P
 save_ioapic_entries,1,P
 save_microcode_in_initrd,1,P
