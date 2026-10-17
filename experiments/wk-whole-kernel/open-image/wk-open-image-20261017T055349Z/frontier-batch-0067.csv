@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+3467,show_pwq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3468,show_one_workqueue,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3469,pr_cont_pool_info,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3470,pr_cont_worker_id,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3471,pr_cont_work,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3472,pr_cont_work_flush,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3473,apply_workqueue_attrs_locked,1,rejected,-22,ownership: # must be referenced or trusted,14,14,U
+3474,init_rescuer,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3475,workqueue_sysfs_register,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3476,wq_device_release,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,8,8,V
+3477,wq_nice_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3478,wq_nice_store,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+3479,wq_cpumask_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3480,wq_cpumask_store,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,10,V
+3481,wq_affn_scope_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3482,wq_affn_scope_store,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,10,V
+3483,wq_affinity_strict_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3484,wq_affinity_strict_store,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+3485,wq_sysfs_prep_attrs,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+3486,wq_sysfs_is_visible,1,admitted,0,,,,
+3487,max_active_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3488,max_active_store,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+3489,per_cpu_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3490,rescuer_thread,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+3491,apply_wqattrs_prepare,1,rejected,-22,ownership: # must be referenced or trusted,31,31,U
+3492,apply_wqattrs_commit,1,rejected,-13,other: pointer store: destination is not writable,17,17,V
+3493,apply_wqattrs_cleanup,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,75,75,V
+3494,delayed_work_timer_fn,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3495,current_work,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',21,21,V
+3496,cancel_work_sync,1,admitted,0,,,,
+3497,cancel_work,1,admitted,0,,,,
+3498,cancel_delayed_work_sync,1,admitted,0,,,,
+3499,cancel_delayed_work,1,admitted,0,,,,
+3500,alloc_workqueue_noprof,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",49,49,V
+3501,__warn_flushing_systemwide_wq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3502,__initstub__kmod_workqueue__615_7555_wq_sysfs_init1,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3503,cpumask_isolated_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3504,__wq_cpumask_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3505,cpumask_requested_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3506,cpumask_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3507,cpumask_store,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3508,workqueue_apply_unbound_cpumask,1,rejected,-13,memory_bounds: access beyond BTF type bounds,18,18,V
+3509,wq_worker_running,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',13,13,V
+3510,wq_worker_sleeping,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',13,13,V
+3511,wq_worker_tick,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',13,13,V
+3512,wq_worker_last_func,1,admitted,0,,,,
+3513,workqueue_softirq_action,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3514,bh_worker,1,rejected,-22,ownership: # must be referenced or trusted,42,42,U
+3515,workqueue_softirq_dead,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3516,drain_dead_softirq_workfn,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3517,schedule_on_each_cpu,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+3518,free_workqueue_attrs,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,6,6,V
+3519,alloc_workqueue_attrs_noprof,1,rejected,-22,ownership: # must be referenced or trusted,9,9,U
+3520,apply_workqueue_attrs,1,admitted,0,,,,
+3521,workqueue_set_min_active,1,admitted,0,,,,
+3522,current_is_workqueue_rescuer,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',21,21,V
+3523,print_worker_info,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3524,show_all_workqueues,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3525,show_freezable_workqueues,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3526,wq_worker_comm,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+3527,workqueue_prepare_cpu,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",11,11,V
+3528,workqueue_online_cpu,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",37,37,V
+3529,workqueue_offline_cpu,1,rejected,-22,ownership: # must be referenced or trusted,41,41,U
+3530,workqueue_unbound_housekeeping_update,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P

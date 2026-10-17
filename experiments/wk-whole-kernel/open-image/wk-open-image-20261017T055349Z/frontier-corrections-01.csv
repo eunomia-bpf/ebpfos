@@ -770,3 +770,15 @@ flush_work,3451,native-boundary,native-boundary: outside original function lacks
 flush_rcu_work,3452,native-boundary,native-boundary: outside original function lacks a checked native binding,__flush_work;rcu_barrier
 flush_delayed_work,3453,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__flush_work;__queue_work
 devm_alloc_workqueue_noprof,3463,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__devm_add_action;devm_workqueue_release
+workqueue_sysfs_register,3475,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,dev_set_name;device_initialize;wq_device_release
+delayed_work_timer_fn,3494,native-boundary,native-boundary: outside original function lacks a checked native binding,__queue_work
+__initstub__kmod_workqueue__615_7555_wq_sysfs_init1,3502,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,subsys_virtual_register
+cpumask_isolated_show,3503,native-boundary,native-boundary: outside original function lacks a checked native binding,__wq_cpumask_show
+cpumask_requested_show,3505,native-boundary,native-boundary: outside original function lacks a checked native binding,__wq_cpumask_show
+cpumask_show,3506,native-boundary,native-boundary: outside original function lacks a checked native binding,__wq_cpumask_show
+cpumask_store,3507,"native-boundary: native inline get_current in cpumask_store: refused frame: non-scalar, computational or mu",native-boundary: outside original function lacks a checked native binding,workqueue_apply_unbound_cpumask
+workqueue_softirq_action,3513,native-boundary,native-boundary: outside original function lacks a checked native binding,bh_worker
+workqueue_softirq_dead,3515,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,drain_dead_softirq_workfn
+drain_dead_softirq_workfn,3516,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bh_worker
+schedule_on_each_cpu,3517,"native-boundary: native inline variable__ffs in schedule_on_each_cpu: refused frame: non-scalar, computatio",native-boundary: outside original function lacks a checked native binding,__flush_work
+workqueue_unbound_housekeeping_update,3530,native-boundary: native inline get_current in workqueue_unbound_housekeeping_update: refused frame: non-sca,native-boundary: outside original function lacks a checked native binding,workqueue_apply_unbound_cpumask

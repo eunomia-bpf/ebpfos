@@ -7,14 +7,14 @@ nvidia_force_enable_hpet,11,P
 atomic_notifier_call_chain,7,P
 do_error_trap,7,P
 old_ich_force_enable_hpet,7,P
+__flush_work,6,P
+__queue_work,6,P
 die,6,P
 double_rq_lock,6,P
 intel_get_event_constraints,6,P
 perf_aux_output_end,6,P
 update_curr_dl,6,P
 __flush_tlb_all,5,P
-__flush_work,5,P
-__queue_work,5,P
 avg_vruntime,5,P
 cpupri_set,5,P
 flush_tlb_one_user,5,P
@@ -45,6 +45,7 @@ __die_header,3,P
 __e820__range_update,3,P
 __kernel_physical_mapping_init,3,P
 __raw_xsave_addr,3,P
+__wq_cpumask_show,3,P
 __x86_pmu_enable_event,3,P
 _e820__mapped_any,3,P
 acpi_table_print_madt_entry,3,P
@@ -112,6 +113,7 @@ amd_fill_cpuid4_info,2,P
 amd_pmu_check_overflow,2,P
 arch_exit_to_user_mode_prepare.842,2,P
 bad_area_nosemaphore,2,P
+bh_worker,2,P
 bit_wait,2,P
 bts_buffer_reset,2,P
 bts_update,2,P
@@ -226,6 +228,7 @@ uts_proc_notify,2,P
 wait_for_common_io,2,P
 wakeup_preempt_dl,2,P
 warn_bad_vsyscall,2,P
+workqueue_apply_unbound_cpumask,2,P
 workqueue_softirq_action,2,P
 x86_read_arch_cap_msr,2,P
 xfeature_get_offset,2,P
@@ -392,6 +395,8 @@ decode_branch_type,1,P
 delay_loop,1,P
 delayed_put_task_struct,1,P
 detect_art,1,P
+dev_set_name,1,P
+device_initialize,1,P
 devm_region_match,1,P
 devm_resource_match,1,P
 devm_resource_release,1,P
@@ -411,6 +416,7 @@ do_sigbus,1,P
 do_sync_core,1,P
 do_user_addr_fault,1,P
 down_write_trylock,1,P
+drain_dead_softirq_workfn,1,P
 driver_init,1,P
 e820__range_remove,1,P
 e820__register_nvs_regions,1,P
@@ -692,6 +698,7 @@ start_sync_check_timer,1,P
 stop_machine_cpuslocked,1,P
 stop_machine_from_inactive_cpu,1,P
 stpcpy,1,P
+subsys_virtual_register,1,P
 sugov_kthread_stop,1,P
 sugov_update_single_freq,1,P
 swiotlb_init_remap,1,P
@@ -745,6 +752,7 @@ work_for_cpu_fn,1,P
 work_on_cpu_key,1,P
 workqueue_softirq_dead,1,P
 wq_barrier_func,1,P
+wq_device_release,1,P
 wqattrs_equal,1,P
 write_cr0,1,P
 write_ok_or_segv,1,P
