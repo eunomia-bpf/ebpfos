@@ -1,0 +1,428 @@
+arm,check,actual,expected,passed
+native,control held,1,1,1
+native,mapping limit available,1,1,1
+native,send workload,8,8,1
+native,receive workload,48,48,1
+native,held worker PID,1,1,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,held worker PID,63,63,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,set guest mapping limit,0,0,1
+native,read guest mapping limit,37,37,1
+native,send workload,8,8,1
+native,receive workload,48,48,1
+native,held worker PID,1,1,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all protection pairs complete,8,8,1
+native,held worker PID,63,63,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all protection pairs complete,8,8,1
+native,send workload,8,8,1
+native,receive workload,48,48,1
+native,held worker PID,1,1,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all protection pairs complete,8,8,1
+native,held worker PID,63,63,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all protection pairs complete,8,8,1
+native,send workload,8,8,1
+native,receive workload,48,48,1
+native,held worker PID,1,1,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all protection pairs complete,8,8,1
+native,held worker PID,63,63,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all protection pairs complete,8,8,1
+native,unselected retains original range,17,17,1
+native,rollback ordinary calls repair range,17,17,1
+native,send workload,8,8,1
+native,receive workload,48,48,1
+native,held worker PID,1,1,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all protection pairs complete,8,8,1
+native,held worker PID,63,63,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all protection pairs complete,8,8,1
+native,same retained range repaired,17,17,1
+native,restore guest mapping limit,0,0,1
+native,mapping limit restored,65530,65530,1
+native,send workload,8,8,1
+native,selected unmap,0,0,1
+native,receive workload,48,48,1
+native,held worker PID,1,1,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all arena VMAs released,0,0,1
+native,held worker PID,63,63,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all arena VMAs released,0,0,1
+native,send workload,8,8,1
+native,receive workload,48,48,1
+native,held worker PID,1,1,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,held worker PID,63,63,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,set guest mapping limit,0,0,1
+native,read guest mapping limit,101,101,1
+native,send workload,8,8,1
+native,receive workload,48,48,1
+native,held worker PID,1,1,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all protection pairs complete,32,32,1
+native,held worker PID,63,63,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all protection pairs complete,32,32,1
+native,send workload,8,8,1
+native,receive workload,48,48,1
+native,held worker PID,1,1,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all protection pairs complete,32,32,1
+native,held worker PID,63,63,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all protection pairs complete,32,32,1
+native,send workload,8,8,1
+native,receive workload,48,48,1
+native,held worker PID,1,1,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all protection pairs complete,32,32,1
+native,held worker PID,63,63,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all protection pairs complete,32,32,1
+native,unselected retains original range,65,65,1
+native,rollback ordinary calls repair range,65,65,1
+native,send workload,8,8,1
+native,receive workload,48,48,1
+native,held worker PID,1,1,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all protection pairs complete,32,32,1
+native,held worker PID,63,63,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all protection pairs complete,32,32,1
+native,same retained range repaired,65,65,1
+native,restore guest mapping limit,0,0,1
+native,mapping limit restored,65530,65530,1
+native,send workload,8,8,1
+native,selected unmap,0,0,1
+native,receive workload,48,48,1
+native,held worker PID,1,1,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all arena VMAs released,0,0,1
+native,held worker PID,63,63,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all arena VMAs released,0,0,1
+native,send workload,8,8,1
+native,receive workload,48,48,1
+native,held worker PID,1,1,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,held worker PID,63,63,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,set guest mapping limit,0,0,1
+native,read guest mapping limit,1549,1549,1
+native,send workload,8,8,1
+native,receive workload,48,48,1
+native,held worker PID,1,1,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all protection pairs complete,512,512,1
+native,held worker PID,63,63,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all protection pairs complete,512,512,1
+native,send workload,8,8,1
+native,receive workload,48,48,1
+native,held worker PID,1,1,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all protection pairs complete,512,512,1
+native,held worker PID,63,63,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all protection pairs complete,512,512,1
+native,send workload,8,8,1
+native,receive workload,48,48,1
+native,held worker PID,1,1,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all protection pairs complete,512,512,1
+native,held worker PID,63,63,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all protection pairs complete,512,512,1
+native,unselected retains original range,1025,1025,1
+native,rollback ordinary calls repair range,1025,1025,1
+native,send workload,8,8,1
+native,receive workload,48,48,1
+native,held worker PID,1,1,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all protection pairs complete,512,512,1
+native,held worker PID,63,63,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all protection pairs complete,512,512,1
+native,same retained range repaired,1025,1025,1
+native,restore guest mapping limit,0,0,1
+native,mapping limit restored,65530,65530,1
+native,send workload,8,8,1
+native,selected unmap,0,0,1
+native,receive workload,48,48,1
+native,held worker PID,1,1,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all arena VMAs released,0,0,1
+native,held worker PID,63,63,1
+native,content preserved,0,0,1
+native,actual syscall error,0,0,1
+native,all arena VMAs released,0,0,1
+native,wait held control,63,63,1
+native,control clean exit,0,0,1
+compiled,same compiled export,35,35,1
+compiled,open checked component,0,0,1
+compiled,read native entry,0,0,1
+compiled,faulty body refuses,-13,-13,1
+compiled,control held,1,1,1
+compiled,mapping limit available,1,1,1
+compiled,switch code,0,0,1
+compiled,entry target,1,1,1
+compiled,send workload,8,8,1
+compiled,receive workload,48,48,1
+compiled,held worker PID,1,1,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,held worker PID,55,55,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,set guest mapping limit,0,0,1
+compiled,read guest mapping limit,37,37,1
+compiled,send workload,8,8,1
+compiled,receive workload,48,48,1
+compiled,held worker PID,1,1,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all protection pairs complete,8,8,1
+compiled,held worker PID,55,55,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all protection pairs complete,8,8,1
+compiled,switch code,0,0,1
+compiled,entry target,1,1,1
+compiled,send workload,8,8,1
+compiled,receive workload,48,48,1
+compiled,held worker PID,1,1,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all protection pairs complete,8,8,1
+compiled,held worker PID,55,55,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all protection pairs complete,8,8,1
+compiled,entry target,1,1,1
+compiled,send workload,8,8,1
+compiled,receive workload,48,48,1
+compiled,held worker PID,1,1,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all protection pairs complete,8,8,1
+compiled,held worker PID,55,55,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all protection pairs complete,8,8,1
+compiled,unselected retains original range,17,17,1
+compiled,switch code,0,0,1
+compiled,entry target,1,1,1
+compiled,send workload,8,8,1
+compiled,receive workload,48,48,1
+compiled,held worker PID,1,1,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all protection pairs complete,8,8,1
+compiled,held worker PID,55,55,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all protection pairs complete,8,8,1
+compiled,same retained range repaired,17,17,1
+compiled,restore guest mapping limit,0,0,1
+compiled,mapping limit restored,65530,65530,1
+compiled,send workload,8,8,1
+compiled,selected unmap,0,0,1
+compiled,receive workload,48,48,1
+compiled,held worker PID,1,1,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all arena VMAs released,0,0,1
+compiled,held worker PID,55,55,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all arena VMAs released,0,0,1
+compiled,entry target,1,1,1
+compiled,send workload,8,8,1
+compiled,receive workload,48,48,1
+compiled,held worker PID,1,1,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,held worker PID,55,55,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,set guest mapping limit,0,0,1
+compiled,read guest mapping limit,101,101,1
+compiled,send workload,8,8,1
+compiled,receive workload,48,48,1
+compiled,held worker PID,1,1,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all protection pairs complete,32,32,1
+compiled,held worker PID,55,55,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all protection pairs complete,32,32,1
+compiled,switch code,0,0,1
+compiled,entry target,1,1,1
+compiled,send workload,8,8,1
+compiled,receive workload,48,48,1
+compiled,held worker PID,1,1,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all protection pairs complete,32,32,1
+compiled,held worker PID,55,55,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all protection pairs complete,32,32,1
+compiled,switch code,0,0,1
+compiled,entry target,1,1,1
+compiled,send workload,8,8,1
+compiled,receive workload,48,48,1
+compiled,held worker PID,1,1,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all protection pairs complete,32,32,1
+compiled,held worker PID,55,55,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all protection pairs complete,32,32,1
+compiled,unselected retains original range,65,65,1
+compiled,rollback ordinary calls repair range,65,65,1
+compiled,entry target,1,1,1
+compiled,send workload,8,8,1
+compiled,receive workload,48,48,1
+compiled,held worker PID,1,1,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all protection pairs complete,32,32,1
+compiled,held worker PID,55,55,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all protection pairs complete,32,32,1
+compiled,same retained range repaired,65,65,1
+compiled,restore guest mapping limit,0,0,1
+compiled,mapping limit restored,65530,65530,1
+compiled,send workload,8,8,1
+compiled,selected unmap,0,0,1
+compiled,receive workload,48,48,1
+compiled,held worker PID,1,1,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all arena VMAs released,0,0,1
+compiled,held worker PID,55,55,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all arena VMAs released,0,0,1
+compiled,entry target,1,1,1
+compiled,send workload,8,8,1
+compiled,receive workload,48,48,1
+compiled,held worker PID,1,1,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,held worker PID,55,55,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,set guest mapping limit,0,0,1
+compiled,read guest mapping limit,1549,1549,1
+compiled,send workload,8,8,1
+compiled,receive workload,48,48,1
+compiled,held worker PID,1,1,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all protection pairs complete,512,512,1
+compiled,held worker PID,55,55,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all protection pairs complete,512,512,1
+compiled,switch code,0,0,1
+compiled,entry target,1,1,1
+compiled,send workload,8,8,1
+compiled,receive workload,48,48,1
+compiled,held worker PID,1,1,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all protection pairs complete,512,512,1
+compiled,held worker PID,55,55,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all protection pairs complete,512,512,1
+compiled,entry target,1,1,1
+compiled,send workload,8,8,1
+compiled,receive workload,48,48,1
+compiled,held worker PID,1,1,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all protection pairs complete,512,512,1
+compiled,held worker PID,55,55,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all protection pairs complete,512,512,1
+compiled,unselected retains original range,1025,1025,1
+compiled,switch code,0,0,1
+compiled,entry target,1,1,1
+compiled,send workload,8,8,1
+compiled,receive workload,48,48,1
+compiled,held worker PID,1,1,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all protection pairs complete,512,512,1
+compiled,held worker PID,55,55,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all protection pairs complete,512,512,1
+compiled,same retained range repaired,1025,1025,1
+compiled,restore guest mapping limit,0,0,1
+compiled,mapping limit restored,65530,65530,1
+compiled,send workload,8,8,1
+compiled,selected unmap,0,0,1
+compiled,receive workload,48,48,1
+compiled,held worker PID,1,1,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all arena VMAs released,0,0,1
+compiled,held worker PID,55,55,1
+compiled,content preserved,0,0,1
+compiled,actual syscall error,0,0,1
+compiled,all arena VMAs released,0,0,1
+compiled,restore native before exit,0,0,1
+compiled,native bytes restored,1,1,1
+compiled,wait held control,55,55,1
+compiled,control clean exit,0,0,1

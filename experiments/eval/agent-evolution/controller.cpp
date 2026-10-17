@@ -81,7 +81,10 @@ static int run_experiment(bool oracle,unsigned vma_budget,const std::string &ord
  close(c.first);close(c.second);close(manager);std::ofstream("/output/summary.json")<<"{\"errors\":"<<errors<<",\"held_processes\":2}";return errors?10:0;
 }
 
-int main(int argc,char **argv){
+#ifndef AGENT_CONTROLLER_MAIN
+#define AGENT_CONTROLLER_MAIN main
+#endif
+int AGENT_CONTROLLER_MAIN(int argc,char **argv){
  bool oracle=false;unsigned budget=4,rounds=3;std::string order="BP";
  auto number=[](const char *text,unsigned &out){char *end=nullptr;errno=0;auto value=strtoul(text,&end,10);if(errno||!*text||*end||value>UINT_MAX)return false;out=value;return true;};
  for(int i=1;i<argc;++i){if(!strcmp(argv[i],"native"))oracle=true;else if(!strncmp(argv[i],"--vma-budget=",13)){if(!number(argv[i]+13,budget))return 2;}else if(!strncmp(argv[i],"--rounds=",9)){if(!number(argv[i]+9,rounds))return 2;}else if(!strncmp(argv[i],"--order=",8))order=argv[i]+8;else return 2;}

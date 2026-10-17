@@ -1,0 +1,16 @@
+metric,value
+kvm_boots,2
+concurrent_processes,2
+selected_processes,1
+cases,3
+samples,72
+completed_protection_pairs,8832
+sentinel_comparisons,39744
+check_rows,427
+failed_checks,0
+matching_entry_byte_checks,13
+faulty_body_refusals,1
+compiled_keeps,2
+compiled_resource_rollbacks,1
+new_whole_image_linked_credit,0
+per_call_cost_isolated,False

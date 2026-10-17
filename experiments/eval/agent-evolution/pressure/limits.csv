@@ -1,0 +1,7 @@
+arm,case,original_limit,requested_limit,readback_limit,selected_initial_maps,control_initial_maps,requested_headroom
+native,low-headroom,65530,37,37,29,29,8
+native,reserve-headroom,65530,101,101,77,77,24
+native,large-map-count,65530,1549,1549,1037,1037,512
+compiled,low-headroom,65530,37,37,29,29,8
+compiled,reserve-headroom,65530,101,101,77,77,24
+compiled,large-map-count,65530,1549,1549,1037,1037,512

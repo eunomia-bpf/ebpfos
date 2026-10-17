@@ -1,0 +1,7 @@
+arm,case,keep,version,complete_pairs,first_errno,extra_region_vmas,maximum_extra_vmas,reason
+native,low-headroom,0,0,8,0,0,0,availability and zero additional region VMAs under pressure
+native,reserve-headroom,0,0,32,0,0,0,availability and zero additional region VMAs under pressure
+native,large-map-count,0,0,512,0,0,0,availability and zero additional region VMAs under pressure
+compiled,low-headroom,1,2,8,0,0,0,availability and zero additional region VMAs under pressure
+compiled,reserve-headroom,0,1,32,0,8,0,availability and zero additional region VMAs under pressure
+compiled,large-map-count,1,2,512,0,0,0,availability and zero additional region VMAs under pressure

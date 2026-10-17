@@ -2,6 +2,8 @@ Current [chosen-process agent-evolution loop](agent-evolution/analysis.md): one 
 
 The [four-boot order control](agent-evolution/order-control/analysis.md) repeats the bounded keep decision in both original-first and candidate-first order:128 windows/2,560,000 protection pairs/128 COW checks/594 passing checks. Control timings remain visible;no per-call cost or new whole-image replacement credit is inferred.
 
+The [held-process pressure follow-up](agent-evolution/pressure/analysis.md) completes8,832 protection pairs at three guest mapping limits. Its stricter resource objective keeps the bounded proposal in two cases and rolls it back when it adds8 VMAs;ordinary calls repair the same mappings and the unselected process retains original behavior. This adds availability evidence,not a speed claim or new component credit.
+
 Current [2,140-function coherent runtime readback](linked2140/analysis.md) observes15 sampled real entries across waves and retains per-call-cost and policy-usefulness gaps explicitly. Both switched KVM arms restore2,140;all125,218 entry-byte checks match. The earlier339-function crypto-policy experiment separately completes all five research questions. [Current counts/scopes](linked2140/counts.csv).
 
 # Evaluation, 2026-10-17

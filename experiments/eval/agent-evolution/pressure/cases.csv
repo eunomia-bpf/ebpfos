@@ -1,0 +1,7 @@
+arm,case,regions,selected_initial_maps,control_initial_maps,mapping_limit,selected_original_region_vmas,selected_proposed_region_vmas,selected_extra_region_vmas,selected_decision_region_vmas,selected_repaired_region_vmas,selected_completed_proposed_pairs,control_completed_proposed_pairs,keep
+native,low-headroom,8,29,29,37,17,17,0,17,17,8,8,0
+native,reserve-headroom,32,77,77,101,65,65,0,65,65,32,32,0
+native,large-map-count,512,1037,1037,1549,1025,1025,0,1025,1025,512,512,0
+compiled,low-headroom,8,29,29,37,17,17,0,17,17,8,8,1
+compiled,reserve-headroom,32,77,77,101,65,73,8,65,65,32,32,0
+compiled,large-map-count,512,1037,1037,1549,1025,1025,0,1025,1025,512,512,1
