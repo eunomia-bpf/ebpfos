@@ -3980,3 +3980,22 @@ acpi_osi_init,15923,native-boundary,native-boundary: outside original function l
 acpi_os_unmap_iomem,15936,"native-boundary: native inline get_current in acpi_os_unmap_iomem: refused frame: non-scalar, computational",native-boundary: outside original function lacks a checked native binding,early_iounmap
 acpi_os_drop_map_ref,15937,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_os_map_remove
 acpi_check_region,15951,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_check_resource_conflict
+__initstub__kmod_acpi__414_147_acpi_reserve_resources5s,15952,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_reserve_resources
+acpi_reserve_resources,15953,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_request_region
+acpi_os_remove_interrupt_handler,15959,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_irq
+acpi_hotplug_schedule,15967,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_hotplug_work_fn
+acpi_hotplug_work_fn,15968,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_device_hotplug
+acpi_os_create_semaphore,15970,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_debug_print
+acpi_os_delete_semaphore,15971,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_debug_print
+acpi_os_wait_semaphore,15972,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_debug_print
+acpi_os_signal_semaphore,15973,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_debug_print;up
+acpi_os_purge_cache,15981,native-boundary,native-boundary: outside original function lacks a checked native binding,__kmem_cache_shrink
+acpi_os_delete_cache,15982,native-boundary,native-boundary: outside original function lacks a checked native binding,kmem_cache_destroy
+acpi_os_initialize,15984,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_os_map_generic_address
+acpi_os_terminate,15986,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_irq;acpi_os_unmap_generic_address
+acpi_match_platform_list,15994,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_get_table_header
+acpi_get_local_u64_address,16003,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_evaluate_integer
+acpi_get_local_address,16005,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_evaluate_integer
+acpi_evaluation_failure_warn,16008,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_handle_printk
+acpi_device_dep,16013,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_evaluate_reference
+acpi_dev_present,16015,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_dev_match_cb;bus_find_device

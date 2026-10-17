@@ -220,6 +220,7 @@ _parse_integer,4,P
 _perf_event_disable,4,P
 _perf_event_enable,4,P
 access_process_vm,4,P
+acpi_debug_print,4,P
 acquire_reference_state,4,P
 apic_update_irq_cfg,4,P
 arch_stack_walk,4,P
@@ -463,6 +464,7 @@ iterate_dir,3,P
 kernel_read_file,3,P
 kernfs_get_parent,3,P
 kernfs_rename_ns,3,P
+kmem_cache_destroy,3,P
 ksize,3,P
 kstrndup,3,P
 kvrealloc_node_align_noprof,3,P
@@ -627,6 +629,7 @@ __insert_resource,2,P
 __intel_pmu_snapshot_branch_stack,2,P
 __kernfs_fh_to_dentry,2,P
 __kmalloc_large_noprof,2,P
+__kmem_cache_shrink,2,P
 __kthread_queue_delayed_work,2,P
 __memblock_reserve,2,P
 __migrate_task,2,P
@@ -673,6 +676,8 @@ __xstate_dump_leaves,2,P
 _kstrtoull,2,P
 _parse_integer_fixup_radix,2,P
 _set_pages_array,2,P
+acpi_evaluate_integer,2,P
+acpi_irq,2,P
 acpi_locate_initial_tables,2,P
 acpi_table_initrd_scan,2,P
 add_tracer_options,2,P
@@ -1017,7 +1022,6 @@ kfifo_copy_from_user,2,P
 kfifo_copy_to_user,2,P
 kfifo_out_copy_r,2,P
 kill_proc_info,2,P
-kmem_cache_destroy,2,P
 kobj_ns_drop,2,P
 kpage_read,2,P
 kstrdup_quotable,2,P
@@ -1486,7 +1490,6 @@ __hrtimer_get_remaining,1,P
 __inc_zone_state,1,P
 __is_kernel_percpu_address,1,P
 __kmem_cache_release,1,P
-__kmem_cache_shrink,1,P
 __kmem_cache_shutdown,1,P
 __lapic_update_tsc_freq,1,P
 __memblock_alloc_or_panic,1,P
@@ -1560,15 +1563,25 @@ account_event,1,P
 account_guest_time,1,P
 account_system_time,1,P
 acpi_check_resource_conflict,1,P
+acpi_dev_match_cb,1,P
+acpi_device_hotplug,1,P
+acpi_evaluate_reference,1,P
+acpi_get_table_header,1,P
+acpi_handle_printk,1,P
+acpi_hotplug_work_fn,1,P
 acpi_install_interface_handler,1,P
 acpi_nvs_register,1,P
+acpi_os_map_generic_address,1,P
 acpi_os_map_remove,1,P
+acpi_os_unmap_generic_address,1,P
 acpi_osi_dmi_darwin,1,P
 acpi_osi_handler,1,P
 acpi_osi_setup_late,1,P
 acpi_parse_entries_array,1,P
 acpi_processor_ffh_cstate_probe_cpu,1,P
+acpi_request_region,1,P
 acpi_reserve_initial_tables,1,P
+acpi_reserve_resources,1,P
 add_first_hash,1,P
 add_kfunc_in_insns,1,P
 add_next_hash,1,P
@@ -1844,6 +1857,7 @@ btf_vmlinux_init,1,P
 bts_event_start,1,P
 bts_event_stop,1,P
 bts_init,1,P
+bus_find_device,1,P
 bvec_npages,1,P
 c_start,1,P
 cache_ap_offline,1,P
@@ -3196,6 +3210,7 @@ unpin_user_pages,1,P
 unregister_wide_hw_breakpoint,1,P
 unsynchronized_tsc,1,P
 unwind_deferred_init,1,P
+up,1,P
 update_event_fields,1,P
 update_mp_table,1,P
 update_protect_slice,1,P
