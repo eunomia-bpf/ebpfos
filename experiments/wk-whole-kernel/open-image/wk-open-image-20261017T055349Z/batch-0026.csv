@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+838,perf_trace_vector_reserve,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+839,trace_event_raw_event_vector_mod,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+840,perf_trace_vector_mod,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+841,trace_event_raw_event_vector_free_moved,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+842,perf_trace_vector_free_moved,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+843,trace_event_raw_event_vector_config,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+844,perf_trace_vector_config,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+845,trace_event_raw_event_vector_alloc_managed,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+846,perf_trace_vector_alloc_managed,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+847,trace_event_raw_event_vector_alloc,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+848,perf_trace_vector_alloc,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+849,trace_event_raw_event_vector_activate,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+850,perf_trace_vector_activate,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+851,__traceiter_x86_platform_ipi_exit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,V
+852,__probestub_x86_platform_ipi_exit,1,admitted,0,,,
+853,__traceiter_x86_platform_ipi_entry,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,V
+854,__probestub_x86_platform_ipi_entry,1,admitted,0,,,
+855,__traceiter_vector_update,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,67,V
+856,__probestub_vector_update,1,admitted,0,,,
+857,__traceiter_vector_teardown,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,37,V
+858,__probestub_vector_teardown,1,admitted,0,,,
+859,__traceiter_vector_setup,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,V
+860,__probestub_vector_setup,1,admitted,0,,,
+861,__traceiter_vector_reserve_managed,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,30,V
+862,__probestub_vector_reserve_managed,1,admitted,0,,,
+863,__traceiter_vector_reserve,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,30,V
+864,__probestub_vector_reserve,1,admitted,0,,,
+865,__traceiter_vector_free_moved,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,V
+866,__probestub_vector_free_moved,1,admitted,0,,,
+867,__traceiter_vector_deactivate,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,46,V
+868,__probestub_vector_deactivate,1,admitted,0,,,
+869,__traceiter_vector_config,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,42,V
+870,__probestub_vector_config,1,admitted,0,,,
+871,__traceiter_vector_clear,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,67,V
+872,__probestub_vector_clear,1,admitted,0,,,
+873,__traceiter_vector_alloc_managed,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,35,V
+874,__probestub_vector_alloc_managed,1,admitted,0,,,
+875,__traceiter_vector_alloc,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,V
+876,__probestub_vector_alloc,1,admitted,0,,,
+877,__traceiter_vector_activate,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,46,V
+878,__probestub_vector_activate,1,admitted,0,,,
+879,__traceiter_thermal_apic_exit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,V
+880,__probestub_thermal_apic_exit,1,admitted,0,,,
+881,__traceiter_thermal_apic_entry,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,V
+882,__probestub_thermal_apic_entry,1,admitted,0,,,
+883,__traceiter_spurious_apic_exit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,V
+884,__probestub_spurious_apic_exit,1,admitted,0,,,
+885,__traceiter_spurious_apic_entry,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,V
+886,__probestub_spurious_apic_entry,1,admitted,0,,,
+887,__traceiter_reschedule_exit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,V
+888,__probestub_reschedule_exit,1,admitted,0,,,
+889,__traceiter_reschedule_entry,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,V
+890,__probestub_reschedule_entry,1,admitted,0,,,
+891,__traceiter_local_timer_exit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,V
+892,__probestub_local_timer_exit,1,admitted,0,,,
+893,__traceiter_local_timer_entry,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,V
+894,__probestub_local_timer_entry,1,admitted,0,,,
+895,__traceiter_irq_work_exit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,V
+896,__probestub_irq_work_exit,1,admitted,0,,,
+897,__traceiter_irq_work_entry,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,V
+898,__probestub_irq_work_entry,1,admitted,0,,,
+899,__traceiter_error_apic_exit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,V
+900,__probestub_error_apic_exit,1,admitted,0,,,
+901,__traceiter_error_apic_entry,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,V

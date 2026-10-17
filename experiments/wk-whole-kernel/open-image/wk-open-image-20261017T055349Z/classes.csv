@@ -2,8 +2,8 @@ cause,functions,owner
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,266,U
 native-boundary: source ABI differs from matching-image FUNC_PROTO,169,P
 native-boundary,127,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,89,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,74,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,115,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,87,V
 "native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",71,V
 ownership: # must be referenced or trusted,46,U
 other: pointer store: destination is not writable,22,V
