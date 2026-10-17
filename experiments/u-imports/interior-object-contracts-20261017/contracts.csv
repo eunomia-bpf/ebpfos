@@ -1,0 +1,14 @@
+function,argument,class_cause,before_type,after_type,before_tags,after_tags
+__sched_fork,0,dependency,249,249,arg:nonnull,arg:trusted
+_sched_setscheduler,0,dependency,249,249,arg:untrusted,arg:trusted;arg:nullable
+dequeue_task_dl,1,btf_prototype: arg## fixed memory cannot erase typed write authority,249,249,arg:nonnull,arg:trusted
+dequeue_task_fair,1,regression,249,249,arg:untrusted,arg:trusted;arg:nullable
+enqueue_task_dl,0,btf_prototype: arg## fixed memory cannot erase typed write authority,263,263,,arg:trusted;arg:nullable
+move_queued_task_locked,0,dependency,263,263,arg:untrusted,arg:trusted;arg:nullable
+sched_set_fifo,0,btf_prototype: arg## fixed memory cannot erase typed write authority,249,249,arg:untrusted,arg:trusted;arg:nullable
+sched_set_fifo_low,0,btf_prototype: arg## fixed memory cannot erase typed write authority,249,249,arg:untrusted,arg:trusted;arg:nullable
+sched_set_fifo_secondary,0,btf_prototype: arg## fixed memory cannot erase typed write authority,249,249,arg:untrusted,arg:trusted;arg:nullable
+sched_setscheduler,0,btf_prototype: arg## fixed memory cannot erase typed write authority,249,249,arg:untrusted,arg:trusted;arg:nullable
+sched_setscheduler_nocheck,0,btf_prototype: arg## fixed memory cannot erase typed write authority,249,249,arg:untrusted,arg:trusted;arg:nullable
+set_cpus_allowed_dl,0,ownership: # must be referenced or trusted,249,249,arg:untrusted,arg:trusted;arg:nullable
+wakeup_preempt_dl,0,btf_prototype: arg## fixed memory cannot erase typed write authority,263,263,,arg:trusted;arg:nullable

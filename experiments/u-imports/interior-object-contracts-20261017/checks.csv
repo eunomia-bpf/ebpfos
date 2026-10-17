@@ -1,0 +1,7 @@
+check,result,raw
+interior contracts,24 cases / 48 paired checks,results/u-embedded-contracts-20261016/interior-controls-v2.log
+existing object composition,10 passed,results/u-embedded-contracts-20261016/object-controls.log
+native forwarded trust,97 passed / 47 trusted / bodies unchanged,results/u-embedded-contracts-20261016/native-controls.log
+object type controls,40 passed,results/u-embedded-contracts-20261016/type-controls.log
+complete class IR bodies,176 original definitions unchanged,results/u-embedded-contracts-20261016/group-bodies.diff.gz
+selected source bodies,10 graphs unchanged,results/u-embedded-contracts-20261016/selected-prepare.log

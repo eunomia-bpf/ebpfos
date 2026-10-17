@@ -1,0 +1,14 @@
+scope,function,before_slots,after_slots,executable_sections_equal,fields_equal,scalar_table_equal
+published-real-members,dequeue_task_dl,3116,3117,False,True,True
+published-real-members,enqueue_task_dl,1739,1739,True,True,True
+published-real-members,get_params,3423,3423,True,True,True
+published-real-members,sched_set_fifo,2314,2314,True,True,True
+published-real-members,sched_set_fifo_low,2314,2314,True,True,True
+published-real-members,sched_set_fifo_secondary,2314,2314,True,True,True
+published-real-members,sched_setscheduler,2320,2320,True,True,True
+published-real-members,sched_setscheduler_nocheck,2320,2320,True,True,True
+published-real-members,set_cpus_allowed_dl,227,227,True,True,True
+published-real-members,wakeup_preempt_dl,517,517,True,True,True
+regression-real-48,dequeue_task_fair,5592,5592,True,True,True
+rwlock-control,__cond_resched_rwlock_read,25,25,True,True,True
+rwlock-control,__cond_resched_rwlock_write,25,25,True,True,True

@@ -98,6 +98,7 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
   using namespace llvm;
   std::map<Function *,std::map<unsigned,unsigned>> required;
   std::map<Function *,std::set<unsigned>> nullable;
+  std::map<Function *,std::map<unsigned,uint64_t>> interiorOffsets;
   for(Function &function:module) {
     auto *record=function.getMetadata("ebpfos.native.entry");
     if(!function.isDeclaration() || function.isVarArg() || function.getSection()!=".ksyms" ||
@@ -143,8 +144,10 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
   // A linked compiled global is checked against its own emitted argument
   // contract too. Compose that requirement before inspecting its callers;
   // matching pointer registers alone do not carry a callee's trust role.
-  // Only the exact ordinary trusted/nullable profile is composable here.
-  // Reference, context, offset, address-space and other contracts stay separate.
+  // A fixed interior contract names the complete enclosing object. Compose
+  // it with the caller's actual constant source offset below, after the real
+  // compiled consumer definition is available.
+  // Reference, context, address-space and other contracts stay separate.
   for(Function &function:module) {
     auto *scope=function.getSubprogram();
     if(function.isDeclaration() || function.hasLocalLinkage() || function.isVarArg() ||
@@ -157,7 +160,8 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
           argument.hasByValAttr() || argument.hasStructRetAttr() || argument.hasInAllocaAttr() ||
           argument.hasPreallocatedAttr())continue;
       auto *source=dyn_cast_or_null<DIType>(signature[index+1]);
-      bool trusted=false,mayNull=false,valid=true,seen=false;
+      bool trusted=false,mayNull=false,valid=true,seen=false,hasOffset=false;
+      uint64_t interior=0;
       for(DINode *node:scope->getRetainedNodes())if(auto *variable=dyn_cast<DILocalVariable>(node))
         if(variable->getScope()==scope && variable->getArg()==index+1) {
           seen=true;valid &= variable->getType()==source;
@@ -170,16 +174,21 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
             if(!kind || !value || kind->getString()!="btf_decl_tag") {valid=false;break;}
             if(value->getString()=="arg:trusted")localTrusted=true;
             else if(value->getString()=="arg:nullable")mayNull=true;
-            else valid=false;
+            else if(StringRef text=value->getString();text.consume_front("arg:offset:")) {
+              if(hasOffset || text.getAsInteger(10,interior) || interior>INT32_MAX)valid=false;
+              hasOffset=true;
+            } else valid=false;
           }
           trusted |= localTrusted;valid &= localTrusted;
         }
-      unsigned type=seen && trusted && valid && source ? types.fromDebug(source):0;
+      unsigned type=seen && trusted && valid && source ? objectParameterPointer(types,source):0;
       auto *pointer=types.image.type(types.image.strip(type));
       auto *object=pointer && btf_is_ptr(pointer) ? types.image.type(types.image.strip(pointer->type)):nullptr;
       if(!object || !btf_is_struct(object) || !object->size ||
+          (hasOffset && (mayNull || interior>=object->size)) ||
           !objectParameterLayout(types,type,source))continue;
       required[&function][index]=type;
+      if(hasOffset)interiorOffsets[&function][index]=interior;
       if(mayNull)nullable[&function].insert(index);
     }
   }
@@ -350,14 +359,15 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
             value=gep->getPointerOperand();
           }
           auto *argument=exact && !offset.isNegative() && offset.isIntN(31) ? dyn_cast<Argument>(value) : nullptr;
-          if(argument && argument->getParent()==&function &&
+          uint64_t interior=interiorOffsets[callee][i];
+          if(argument && offset.getZExtValue()>=interior && argument->getParent()==&function &&
               argument->getType()->isPointerTy() && !argument->getType()->getPointerAddressSpace() &&
               (call->getParent()==&function.getEntryBlock() || sourceRequiresObject(argument) ||
                (function.getAttributes().hasParamAttr(argument->getArgNo(),ebpfos::ClosedImageNonnullAttribute) &&
                 nativeRecordHasPointer(types,nativeType))))
           {
             select(argument->getArgNo(),nativeType,
-                offset.isZero() && nullable[callee].count(i),offset.getZExtValue());
+                offset.isZero() && nullable[callee].count(i),offset.getZExtValue()-interior);
           }
         }
       }
@@ -448,15 +458,18 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
               valid=false;break;
             }
             unsigned incoming=found->second;
-            if(value!=&argument) {
+            uint64_t interior=interiorOffsets[callee][i];
+            if(value!=&argument || interior) {
               int64_t offset=0;
               auto *base=GetPointerBaseWithConstantOffset(value,offset,types.layout);
               auto *source=dyn_cast_or_null<DIType>(signature[argument.getArgNo()+1]);
-              // Reuse the ordinary fixed-member/layout proof. A loaded
-              // pointer, dynamic/negative offset or unmatched enclosing
-              // record cannot impose this input's object requirement.
-              if(base!=&argument || offset<0 ||
-                  !(incoming=enclosingParameter(incoming,source,offset))) {valid=false;break;}
+              // The callee's offset is relative to its complete object, not
+              // another embedded member. Subtract it from the actual source
+              // GEP before reusing the enclosing-layout proof. No loaded or
+              // integer-derived value supplies an incoming object requirement.
+              if(base!=&argument || offset<0 || uint64_t(offset)<interior) {valid=false;break;}
+              uint64_t remaining=uint64_t(offset)-interior;
+              if(remaining && !(incoming=enclosingParameter(incoming,source,remaining))) {valid=false;break;}
             }
             if(type && !types.equivalent(type,incoming)) {valid=false;break;}
             type=incoming;observed=true;
@@ -496,7 +509,8 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
           bool observed=false;
           for(unsigned i=0;i<call->arg_size();++i)if(call->getArgOperand(i)==function.getArg(index)) {
             auto found=contract->second.find(i);
-            if(found==contract->second.end() || !types.equivalent(found->second,id))return false;
+            if(found==contract->second.end() || interiorOffsets[callee][i] ||
+                !types.equivalent(found->second,id))return false;
             observed=true;
           }
           return observed;

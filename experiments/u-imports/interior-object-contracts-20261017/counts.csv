@@ -1,0 +1,16 @@
+metric,value
+trust_roots,29
+typed_write_roots,25
+regressions,1
+scoped_original_definitions,176
+changed_contracts,13
+changed_class_roots,9
+advanced_original_root_graphs,8
+recovered_own_admissions,1
+lost_own_admissions,0
+new_linked_in_place,0
+latest_separate_runtime_linked,240
+scheduler_denominator,827
+logical_loads,32
+actual_load_receipts,32
+KVM_boots,3

@@ -1,0 +1,56 @@
+function,class_cause,owner,published_own,contract_changed,fresh_selected_pair
+__dl_server_attach_root,ownership: # must be referenced or trusted,U / V,rejected,False,False
+__getparam_dl,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,rejected,False,False
+__migrate_task,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,not_checked,False,False
+__sched_balance_update_blocked_averages,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,rejected,False,False
+__sched_setscheduler,ownership: # must be referenced or trusted,U / V,rejected,False,False
+__schedule_bug,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,not_checked,False,False
+__x64_sys_nice,ownership: # must be referenced or trusted,U / V,rejected,False,False
+can_nice,ownership: # must be referenced or trusted,U / V,rejected,False,False
+dequeue_entities,ownership: # must be referenced or trusted,U / V,rejected,False,False
+dequeue_task_dl,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,rejected,True,True
+detach_task,ownership: # must be referenced or trusted,U / V,rejected,False,False
+dl_add_task_root_domain,ownership: # must be referenced or trusted,U / V,rejected,False,False
+dl_bw_manage,ownership: # must be referenced or trusted,U / V,rejected,False,False
+dl_rq_change_utilization,ownership: # must be referenced or trusted,U / V,rejected,False,False
+dl_server_apply_params,ownership: # must be referenced or trusted,U / V,rejected,False,False
+dl_server_start,ownership: # must be referenced or trusted,U / V,rejected,False,False
+dump_cpu_task,ownership: # must be referenced or trusted,U / V,rejected,False,False
+dup_user_cpus_ptr,ownership: # must be referenced or trusted,U / V,rejected,False,False
+enqueue_task_dl,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,not_checked,True,True
+enqueue_task_fair,ownership: # must be referenced or trusted,U / V,rejected,False,False
+find_lock_later_rq,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,not_checked,False,False
+find_lock_lowest_rq,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,not_checked,False,False
+get_next_freq,ownership: # must be referenced or trusted,U / V,rejected,False,False
+get_params,ownership: # must be referenced or trusted,U / V,admitted,False,True
+housekeeping_update,ownership: # must be referenced or trusted,U / V,rejected,False,False
+migrate_task_rq_dl,ownership: # must be referenced or trusted,U / V,rejected,False,False
+move_queued_task,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,rejected,False,False
+partition_sched_domains,ownership: # must be referenced or trusted,U / V,rejected,False,False
+push_dl_task,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,not_checked,False,False
+put_prev_task_dl,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,not_checked,False,False
+put_prev_task_fair,ownership: # must be referenced or trusted,U / V,rejected,False,False
+rt_mutex_setprio,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,not_checked,False,False
+sched_dl_overflow,ownership: # must be referenced or trusted,U / V,rejected,False,False
+sched_fork,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,rejected,False,False
+sched_idle_set_state,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,not_checked,False,False
+sched_init_domains,ownership: # must be referenced or trusted,U / V,rejected,False,False
+sched_set_fifo,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,admitted,True,True
+sched_set_fifo_low,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,admitted,True,True
+sched_set_fifo_secondary,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,admitted,True,True
+sched_setscheduler,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,admitted,True,True
+sched_setscheduler_nocheck,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,admitted,True,True
+sched_tick,ownership: # must be referenced or trusted,U / V,rejected,False,False
+set_cpus_allowed_dl,ownership: # must be referenced or trusted,U / V,rejected,True,True
+set_next_task_fair,ownership: # must be referenced or trusted,U / V,rejected,False,False
+sugov_kthread_stop,ownership: # must be referenced or trusted,U / V,rejected,False,False
+switched_from_dl,ownership: # must be referenced or trusted,U / V,rejected,False,False
+task_non_contending,ownership: # must be referenced or trusted,U / V,rejected,False,False
+task_tick_dl,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,rejected,False,False
+task_tick_fair,ownership: # must be referenced or trusted,U / V,rejected,False,False
+thread_group_cputime_adjusted,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,rejected,False,False
+ttwu_do_activate,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,rejected,False,False
+update_curr,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,rejected,False,False
+wake_up_new_task,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,rejected,False,False
+wakeup_preempt_dl,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,not_checked,True,True
+dequeue_task_fair,regression,U,rejected,True,True

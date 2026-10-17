@@ -137,4 +137,50 @@ inline bool objectParameterLayout(ImageTypes &types,unsigned id,DIType *source,
   return types.describesParameter(id,source);
 }
 
+
+// Resolve a checked compiled object's nominal input using the same complete
+// parameter-layout comparison as its caller. The general debug-type lookup
+// also compares unused pointer targets; that is stronger than this layout
+// requirement. This fallback selects only an ordinary pointer to one matching
+// kernel record, never a qualified pointer or a loaded value's capability.
+inline unsigned objectParameterPointer(ImageTypes &types,DIType *source) {
+  if(unsigned exact=types.fromDebug(source))
+    return objectParameterLayout(types,exact,source) ? exact:0;
+  DIType *description=source;
+  while(auto *alias=dyn_cast_or_null<DIDerivedType>(description)) {
+    if(alias->getTag()!=dwarf::DW_TAG_typedef)break;
+    if(!alias->getAnnotations().empty())return 0;
+    description=alias->getBaseType();
+  }
+  auto *pointer=dyn_cast_or_null<DIDerivedType>(description);
+  if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+      pointer->getSizeInBits()!=types.layout.getPointerSizeInBits(0) ||
+      pointer->getDWARFAddressSpace() || !pointer->getAnnotations().empty())return 0;
+  DIType *target=pointer->getBaseType();
+  while(auto *alias=dyn_cast_or_null<DIDerivedType>(target)) {
+    if(alias->getTag()!=dwarf::DW_TAG_typedef)return 0;
+    if(!alias->getAnnotations().empty())return 0;
+    target=alias->getBaseType();
+  }
+  auto *record=dyn_cast_or_null<DICompositeType>(target);
+  if(!record || record->getTag()!=dwarf::DW_TAG_structure_type ||
+      record->isForwardDecl() || !record->getSizeInBits())return 0;
+  unsigned result=0,object=0;
+  for(unsigned id:types.image.find(BTF_KIND_STRUCT,record->getName())) {
+    auto found=types.recordPointers.find(id);if(found==types.recordPointers.end())continue;
+    for(unsigned candidate:found->second) {
+      auto *native=types.image.type(candidate);unsigned pointee=native->type;
+      while(pointee && btf_is_typedef(types.image.type(pointee)))
+        pointee=types.image.type(pointee)->type;
+      if(pointee!=id || !objectParameterLayout(types,candidate,source))continue;
+      // Typedef aliases of one object agree. Distinct record IDs remain
+      // ambiguous even when their byte layouts happen to coincide.
+      if(result && object!=id)return 0;
+      if(!result)result=candidate;
+      object=id;
+    }
+  }
+  return result;
+}
+
 } // namespace ebpfos
