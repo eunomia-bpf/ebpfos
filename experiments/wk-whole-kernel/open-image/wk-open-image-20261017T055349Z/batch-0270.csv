@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+17296,acpi_idle_bm_check,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+17297,acpi_processor_power_exit,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+17298,acpi_processor_throttling_init,1,admitted,0,,,
+17299,acpi_processor_tstate_has_changed,0,not_compiled,,native-boundary,,V
+17300,acpi_processor_get_platform_limit,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+17301,__acpi_processor_set_throttling,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17302,acpi_processor_throttling_fn,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',12,V
+17303,acpi_processor_set_throttling,0,not_compiled,,native-boundary,,V
+17304,acpi_processor_reevaluate_tstate,0,not_compiled,,native-boundary,,V
+17305,acpi_processor_get_throttling,0,not_compiled,,"native-boundary: native inline get_current in acpi_processor_get_throttling: refused frame: non-scalar, com",,V
+17306,__acpi_processor_get_throttling,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+17307,acpi_processor_get_throttling_info,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17308,acpi_processor_get_throttling_fadt,1,rejected,-22,ownership: # must be referenced or trusted,18,U
+17309,acpi_processor_set_throttling_fadt,1,admitted,0,,,
+17310,acpi_processor_get_throttling_ptc,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17311,acpi_processor_set_throttling_ptc,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17312,acpi_processor_unregister_performance,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,35,V
+17313,acpi_processor_register_performance,0,not_compiled,,native-boundary: native inline get_current in acpi_processor_register_performance: refused frame: non-scala,,V
+17314,acpi_processor_get_performance_info,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17315,acpi_processor_get_platform_limit.21027,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17316,acpi_processor_preregister_performance,0,not_compiled,,native-boundary: native inline get_current in acpi_processor_preregister_performance: refused frame: non-sc,,V
+17317,acpi_processor_get_psd,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17318,acpi_processor_notify_smm,1,admitted,0,,,
+17319,acpi_processor_pstate_control,1,admitted,0,,,
+17320,acpi_processor_get_bios_limit,1,admitted,0,,,
+17321,acpi_processor_ppc_has_changed,0,not_compiled,,native-boundary,,V
+17322,acpi_processor_ppc_ost,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+17323,acpi_processor_ignore_ppc_init,1,admitted,0,,,
+17324,acpi_processor_ppc_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17325,acpi_processor_ppc_exit,0,not_compiled,,"native-boundary: native inline variable__ffs in acpi_processor_ppc_exit: refused frame: non-scalar, computa",,V
+17326,acpi_container_init,1,admitted,0,,,
+17327,container_device_attach,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+17328,container_device_detach,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,V
+17329,container_device_online,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,V
+17330,acpi_container_offline,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17331,acpi_container_release,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,7,V
+17332,check_offline,0,not_compiled,,native-boundary,,V
+17333,thermal_acpi_passive_trip_temp,0,not_compiled,,native-boundary,,V
+17334,acpi_trip_temp,0,not_compiled,,native-boundary,,V
+17335,thermal_acpi_hot_trip_temp,0,not_compiled,,native-boundary,,V
+17336,thermal_acpi_critical_trip_temp,0,not_compiled,,native-boundary,,V
+17337,thermal_acpi_active_trip_temp,0,not_compiled,,native-boundary,,V
+17338,acpi_passive_trip_temp,0,not_compiled,,native-boundary,,V
+17339,acpi_hot_trip_temp,0,not_compiled,,native-boundary,,V
+17340,acpi_critical_trip_temp,0,not_compiled,,native-boundary,,V
+17341,acpi_active_trip_temp,0,not_compiled,,native-boundary,,V
+17342,acpi_thermal_exit,1,rejected,-22,ownership: # must be referenced or trusted,12,U
+17343,acpi_thermal_probe,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17344,acpi_thermal_remove,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+17345,acpi_thermal_notify,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+17346,acpi_thermal_unregister_thermal_zone,0,not_compiled,,native-boundary,,V
+17347,acpi_thermal_free_thermal_zone,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,V
+17348,acpi_thermal_zone_sysfs_remove,0,not_compiled,,native-boundary,,V
+17349,acpi_thermal_adjust_trip,0,not_compiled,,native-boundary,,V
+17350,get_active_temp,0,not_compiled,,native-boundary,,V
+17351,update_trip_devices,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+17352,acpi_thermal_init_trip,0,not_compiled,,native-boundary,,V
+17353,acpi_thermal_get_temperature,0,not_compiled,,native-boundary,,V
+17354,acpi_thermal_check_fn,0,not_compiled,,"native-boundary: native inline get_current in acpi_thermal_check_fn: refused frame: non-scalar, computation",,V
+17355,acpi_thermal_should_bind_cdev,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',17,V
+17356,thermal_get_temp,0,not_compiled,,native-boundary,,V
+17357,thermal_get_trend,1,admitted,0,,,
+17358,acpi_thermal_zone_device_hot,1,admitted,0,,,
+17359,acpi_thermal_zone_device_critical,0,not_compiled,,native-boundary,,V
