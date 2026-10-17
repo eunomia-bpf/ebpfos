@@ -68,6 +68,9 @@ names=['source_fault','source_forward','source_sleep','source_atomic','source_co
 def infer(label,definition=w/'base.def',facts=w/'source.json',expected=3):
  args=[a.tools/'native-context-contracts',w/'native.bc',w/'native.btf',definition,w/'native.bc',w/(label+'.def'),w/(label+'.json'),facts];run(args);r=json.loads((w/(label+'.json')).read_text());check(label,r['added_sleepable']==expected);return r
 r=infer('inferred');check('source call chain propagates duty',{x['function']for x in r['functions']if x['add_sleepable']}=={'source_fault','source_forward','source_sleep'})
+run([a.tools/'native-context-contracts',w/'native.bc',w/'native.btf',w/'base.def','-',w/'no-census.def',w/'no-census.json',w/'source.json'])
+check('native construction retains complete requirements without a caller census',(w/'no-census.def').read_bytes()==(w/'inferred.def').read_bytes() and json.loads((w/'no-census.json').read_text())['required_contexts']==r['required_contexts'])
+check('omitted caller census does not invent compiled callers',not json.loads((w/'no-census.json').read_text())['compiled_contexts'] and not json.loads((w/'no-census.json').read_text())['linked_boundaries'])
 check('source RCU duty propagates without granting pointer kinds',r['added_rcu_protected']==9 and {x['function']for x in r['functions']if x['add_rcu_protected']}=={'source_rcu','source_rcu_forward','source_rcu_assert','source_rcu_before','source_rcu_after','source_rcu_merge','source_rcu_opaque','source_rcu_forward_before','source_rcu_asm'})
 check('locally satisfied RCU obligations do not become entry duties',not any(x['function']in {'source_rcu_local','source_rcu_local_assert','source_rcu_nested','source_rcu_full_merge'}for x in r['functions']))
 legacy=json.loads((w/'source.json').read_text())

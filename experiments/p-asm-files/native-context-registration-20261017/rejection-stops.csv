@@ -1,0 +1,6 @@
+context,admitted,executed,diagnostic
+non_sleepable,0,0,program must be sleepable to call sleepable kfunc ___migrate_enable
+sleepable_in_rcu,0,0,kernel func ___migrate_enable is sleepable within rcu_read_lock region
+sleepable_in_preempt,0,0,kernel func ___migrate_enable is sleepable within non-preemptible region
+sleepable_irqs_disabled,0,0,kernel func ___migrate_enable is sleepable within IRQ-disabled region
+sleepable_nested_rcu_preempt,0,0,kernel func ___migrate_enable is sleepable within rcu_read_lock region

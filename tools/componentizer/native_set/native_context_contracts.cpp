@@ -29,7 +29,7 @@ std::string quoted(StringRef value,bool literal=false) {
 }
 }
 int main(int argc,char **argv) {
- if(argc<8){errs()<<"usage: native-context-contracts NATIVE_IR IMAGE_BTF REGISTRY COMPILED_IR OUTPUT_DEF REPORT SOURCE_JSON... [--effects=all|sleep|rcu]\n";return 2;}
+ if(argc<8){errs()<<"usage: native-context-contracts NATIVE_IR IMAGE_BTF REGISTRY COMPILED_IR|- OUTPUT_DEF REPORT SOURCE_JSON... [--effects=all|sleep|rcu]\n";return 2;}
  std::map<std::string,Source> sources;
  bool inferSleep=true,inferRcu=true;
  for(int i=7;i<argc;++i) {
@@ -114,7 +114,11 @@ int main(int argc,char **argv) {
      if(maySleep.count(callee))changed |= maySleep.insert(&f).second;
     }
  }
- LLVMContext compiledContext;auto compiled=parseIRFile(argv[4],error,compiledContext);
+ // Native image construction has no compiled caller census yet. It still
+ // needs the complete registration requirements, without a second IR parse.
+ LLVMContext compiledContext;auto compiled=StringRef(argv[4])=="-"
+     ?std::make_unique<Module>("no-compiled-census",compiledContext)
+     :parseIRFile(argv[4],error,compiledContext);
  if(!compiled){error.print(argv[0],errs());return 3;}
  std::map<std::string,unsigned> sites;
  for(Function &f:*compiled)for(auto &block:f)for(auto &i:block)

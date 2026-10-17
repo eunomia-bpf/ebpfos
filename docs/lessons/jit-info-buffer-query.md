@@ -71,3 +71,6 @@ The [register-boundary PoC/CSVs](../../experiments/p-asm-files/native-register-d
 
 
 The [October17 native reference family/diagnostics](../../experiments/p-asm-files/native-reference-contracts-20261017/analysis.md) repeats reused info counts while adding direct-call dumps. Both initial export attempts stop after4096 successful comparisons;their errno is unlogged and receives no inferred numeric value. A fresh zeroed query containing only the allocated JIT buffer and one symbol slot repairs export. Final native/stock105-byte JITs differ at one resolved direct-call target;the stock wrapper contributes ENDBR64,a NOP and a tail jump,3 instructions/14bytes bypassed by the native boundary.
+
+
+The [October17 native context integration/attempts](../../experiments/p-asm-files/native-context-registration-20261017/analysis.md) recurs in a diagnostic JIT reader:replaying the sizing result with only two allocated outputs stops both context controls at driver rc2. Its errno was not logged,so no numeric errno is claimed. Independent copy/lifetime/scheduler checks pass. A fresh zeroed request containing only the owned JIT buffer and one symbol slot repairs both29/59-byte exports;the completed context rerun and derived-image run pass. Keep returned descriptive counts separate from the next request’s owned capacities.

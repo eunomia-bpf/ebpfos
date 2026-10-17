@@ -1,0 +1,11 @@
+offset,bytes,operation
+0,4,endbr64
+4,5,"nopl   0x0(%rax,%rax,1)"
+9,3,nopl   (%rax)
+12,1,push   %rbp
+13,3,"mov    %rsp,%rbp"
+16,4,endbr64
+20,5,call native
+25,2,"xor    %eax,%eax"
+27,1,leave
+28,1,ret

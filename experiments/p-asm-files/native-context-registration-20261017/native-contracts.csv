@@ -1,0 +1,6 @@
+function,native_btf_id,before_flags,after_flags
+___migrate_enable,25213,64,96
+__set_cpus_allowed_ptr,34835,64,96
+__set_cpus_allowed_ptr_locked,34836,64,96
+schedule_tail,70780,64,96
+wait_for_common,77360,64,96
