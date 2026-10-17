@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+12233,rmap_walk_anon,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,55,55,V
+12234,rmap_walk_file,1,rejected,-22,ownership: # must be referenced or trusted,28,28,U
+12235,__anon_vma_prepare,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12236,__put_anon_vma,1,rejected,-22,ownership: # must be referenced or trusted,14,14,U
+12237,anon_vma_clone,1,rejected,-22,ownership: # must be referenced or trusted,52,52,U
+12238,anon_vma_fork,1,rejected,-22,ownership: # must be referenced or trusted,32,32,U
+12239,unlink_anon_vmas,1,rejected,-22,ownership: # must be referenced or trusted,30,30,U
+12240,anon_vma_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12241,anon_vma_ctor,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+12242,folio_get_anon_vma,1,rejected,-13,pointer_provenance: # bitwise operator &= on pointer prohibited,22,22,V
+12243,folio_lock_anon_vma_read,1,rejected,-13,pointer_provenance: # bitwise operator &= on pointer prohibited,23,23,V
+12244,try_to_unmap_flush,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12245,try_to_unmap_flush_dirty,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12246,flush_tlb_batched_pending,1,admitted,0,,,,
+12247,page_address_in_vma,1,admitted,0,,,,
+12248,mm_find_pmd,1,admitted,0,,,,
+12249,folio_referenced,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12250,folio_referenced_one,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,19,V
+12251,invalid_folio_referenced_vma,1,admitted,0,,,,
+12252,pfn_mkclean_range,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12253,folio_move_anon_rmap,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,12,12,U
+12254,folio_add_anon_rmap_ptes,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,73,73,U
+12255,folio_add_anon_rmap_pmd,1,admitted,0,,,,
+12256,folio_add_new_anon_rmap,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,90,90,U
+12257,folio_add_file_rmap_ptes,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,56,56,U
+12258,folio_add_file_rmap_pmd,1,admitted,0,,,,
+12259,folio_add_file_rmap_pud,1,admitted,0,,,,
+12260,folio_remove_rmap_ptes,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,70,70,U
+12261,folio_remove_rmap_pmd,1,admitted,0,,,,
+12262,folio_remove_rmap_pud,1,admitted,0,,,,
+12263,try_to_unmap,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12264,try_to_unmap_one,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,18,V
+12265,folio_not_mapped,1,admitted,0,,,,
+12266,rmap_walk_locked,1,rejected,-13,pointer_provenance: # bitwise operator &= on pointer prohibited,10,10,V
+12267,should_defer_flush,1,admitted,0,,,,
+12268,set_tlb_ubc_flush_pending,1,not_checked,-22,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,,5,V
+12269,try_to_migrate,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12270,try_to_migrate_one,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12271,invalid_migration_vma,1,admitted,0,,,,
+12272,__do_trace_set_migration_pte,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+12273,trace_raw_output_purge_vmap_area_lazy,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12274,trace_raw_output_free_vmap_area_noflush,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12275,trace_event_raw_event_purge_vmap_area_lazy,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+12276,perf_trace_purge_vmap_area_lazy,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+12277,trace_event_raw_event_free_vmap_area_noflush,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+12278,perf_trace_free_vmap_area_noflush,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+12279,trace_event_raw_event_alloc_vmap_area,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+12280,perf_trace_alloc_vmap_area,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+12281,trace_raw_output_alloc_vmap_area,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12282,__traceiter_purge_vmap_area_lazy,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,35,35,V
+12283,__probestub_purge_vmap_area_lazy,1,admitted,0,,,,
+12284,__traceiter_free_vmap_area_noflush,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,35,35,V
+12285,__probestub_free_vmap_area_noflush,1,admitted,0,,,,
+12286,__traceiter_alloc_vmap_area,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,70,70,V
+12287,__probestub_alloc_vmap_area,1,admitted,0,,,,
+12288,set_nohugevmalloc,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12289,set_nohugeiomap,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12290,__bpf_trace_purge_vmap_area_lazy,1,admitted,0,,,,
+12291,__bpf_trace_free_vmap_area_noflush,1,admitted,0,,,,
+12292,__bpf_trace_alloc_vmap_area,1,admitted,0,,,,
+12293,vzalloc_noprof,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,14,V
+12294,__vmalloc_node_noprof,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,14,V
+12295,__vmalloc_node_range_noprof,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12296,__get_vm_area_node,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V

@@ -213,6 +213,7 @@ do_trap,4,P
 ebpfos_binding_put,4,P
 ebpfos_component_typed_enter_inner,4,P
 event_function_call,4,P
+folio_lock_anon_vma_read,4,P
 ftrace_location,4,P
 ftrace_trace_probe_callback,4,P
 futex_private_hash_get,4,P
@@ -338,6 +339,7 @@ find_lowest_rq,3,P
 find_vma_prev,3,P
 fixup_vdso_exception,3,P
 flag_nproc_exceeded,3,P
+folio_not_mapped,3,P
 format_callchain,3,P
 fpu_sync_fpstate,3,P
 free_func_state,3,P
@@ -368,6 +370,7 @@ memblock_free,3,P
 mempool_alloc_from_pool,3,P
 microcode_loader_disabled,3,P
 page_cache_ra_order,3,P
+page_vma_mkclean_one,3,P
 pcpu_copy_value,3,P
 perf_event_create_kernel_counter,3,P
 perf_event_read,3,P
@@ -539,6 +542,7 @@ apply_mlockall_flags,2,P
 apply_vma_lock_flags,2,P
 arch_exit_to_user_mode_prepare.842,2,P
 arch_set_user_pkey_access,2,P
+arch_tlbbatch_flush,2,P
 arena_alloc_pages,2,P
 array_map_alloc,2,P
 async_run_entry_fn,2,P
@@ -843,7 +847,6 @@ out_of_line_wait_on_bit,2,P
 page_cache_async_ra,2,P
 page_cache_sync_ra,2,P
 page_fault_oops,2,P
-page_vma_mkclean_one,2,P
 parse_omr_data_source,2,P
 pcpu_chunk_depopulated,2,P
 pcpu_depopulate_chunk,2,P
@@ -925,6 +928,7 @@ ring_buffer_event_time_stamp,2,P
 ring_buffer_free_read_page,2,P
 ring_buffer_overruns,2,P
 ring_buffer_wait,2,P
+rmap_walk_locked,2,P
 rt_mutex_schedule,2,P
 rt_mutex_slowlock_block,2,P
 rto_next_cpu,2,P
@@ -981,6 +985,7 @@ trigger_create_kthread_locked,2,P
 trigger_data_alloc,2,P
 trigger_data_free_queued_locked,2,P
 try_one_irq,2,P
+try_to_unmap_one,2,P
 tsc_enable_sched_clock,2,P
 uid_hash_find,2,P
 unregister_console_locked,2,P
@@ -1126,6 +1131,7 @@ __do_trace_pm_qos_remove_request,1,P
 __do_trace_pm_qos_update_flags,1,P
 __do_trace_pm_qos_update_request,1,P
 __do_trace_pm_qos_update_target,1,P
+__do_trace_set_migration_pte,1,P
 __do_trace_swiotlb_bounced,1,P
 __do_trace_sys_enter,1,P
 __do_trace_tasklet_entry,1,P
@@ -1268,6 +1274,7 @@ amd_ibs_init,1,P
 amd_pmu_lbr_disable_all,1,P
 amd_pmu_lbr_enable_all,1,P
 amd_pmu_lbr_reset,1,P
+anon_vma_ctor,1,P
 apic_needs_pit,1,P
 apic_send_IPI_allbutself,1,P
 apic_set_fixmap,1,P
@@ -1780,6 +1787,7 @@ find_irq_entry,1,P
 find_kfunc_desc_btf,1,P
 find_lock_lowest_rq,1,P
 find_lock_state,1,P
+find_mergeable_anon_vma,1,P
 find_microcode_in_initrd,1,P
 find_oprom,1,P
 fixup_ht_bug,1,P
@@ -1788,9 +1796,8 @@ fmt_reg_mask,1,P
 folio_end_dropbehind,1,P
 folio_end_writeback,1,P
 folio_end_writeback_no_dropbehind,1,P
-folio_lock_anon_vma_read,1,P
-folio_not_mapped,1,P
 folio_redirty_for_writepage,1,P
+folio_referenced_one,1,P
 folio_rotate_reclaimable,1,P
 folio_unmap_invalidate,1,P
 follow_pfn_pte,1,P
@@ -1977,6 +1984,8 @@ intel_pmu_save_and_restart_reload,1,P
 intel_pmu_store_lbr,1,P
 intel_pmu_store_pebs_lbrs,1,P
 intel_set_max_freq_ratio,1,P
+invalid_folio_referenced_vma,1,P
+invalid_migration_vma,1,P
 invalidate_dynptr,1,P
 invalidate_non_owning_refs,1,P
 io_check_error,1,P
@@ -2558,7 +2567,7 @@ tracing_time_stamp_mode_show,1,P
 tracing_trace_options_show,1,P
 tracing_wait_pipe,1,P
 trigger_data_free_init,1,P
-try_to_unmap_one,1,P
+try_to_migrate_one,1,P
 try_wait_for_completion,1,P
 tsc_sync_check_timer_fn,1,P
 tty_ioctl,1,P
