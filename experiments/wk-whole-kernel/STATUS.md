@@ -4,12 +4,12 @@
 
 | Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,291/20,965** | ≥160 witnessed (any wave) | Unmeasured |
+| Whole image | **2,319/20,965** | ≥160 witnessed (any wave) | Unmeasured |
 | Target kernel/sched | **271/827** | ≥66 witnessed (any wave) | Unmeasured |
 | VFS core fs/*.c | **97/1,684** | ≥12 witnessed (any wave) | Unmeasured |
-| BusyBox paths | **142/1,012** | ≥124 witnessed (any wave) | Unmeasured |
+| BusyBox paths | **143/1,012** | ≥124 witnessed (any wave) | Unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,256 +35 distinct scoped lane names;scheduler +3 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,256,not the union. U/P individual hits unmeasured;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,284 +35 distinct scoped lane names;scheduler +3 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,284,not the union. U/P individual hits unmeasured;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
 Per-process plus agent evolution: **2 bounded no-hook function loops**. [Workload-change feedback](../eval/agent-evolution/task-agent-regime/analysis.md):2 KVM/2,976 checks/12 releases;4/6 initial keeps,then4 actual post-deployment rollbacks after aligned inputs remove the call-count benefit. Two pilot refusals remain separate;one kept loop saves145ms versus306ms qualification +270ms monitoring,so no net-profit claim. [Reuse-order](../eval/agent-evolution/task-agent-reuse-order/analysis.md) retains prior gains/losses. Predicate:a9fee TGID routing;mmap:4ef task entries. [RT task views](../rt-live/task-views-analysis.md):2 groups/3 exports;interior routing open.
