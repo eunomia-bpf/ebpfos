@@ -1,0 +1,17 @@
+function,bpf_register,x86_register,raw_mentions,ordinary_instruction_mentions,descriptor_mentions,JIT_register_mentions,JIT_save_restore_only,descriptor_only_save
+cpu_util_cfs,6,rbx,0,0,0,0,False,False
+cpu_util_cfs,7,r13,0,0,0,0,False,False
+cpu_util_cfs,8,r14,0,0,0,0,False,False
+cpu_util_cfs,9,r15,0,0,0,0,False,False
+cpu_util_cfs_boost,6,rbx,0,0,0,0,False,False
+cpu_util_cfs_boost,7,r13,0,0,0,0,False,False
+cpu_util_cfs_boost,8,r14,0,0,0,0,False,False
+cpu_util_cfs_boost,9,r15,0,0,0,0,False,False
+sched_cpu_util,6,rbx,2,2,0,4,False,False
+sched_cpu_util,7,r13,3,3,0,5,False,False
+sched_cpu_util,8,r14,5,5,0,8,False,False
+sched_cpu_util,9,r15,0,0,0,0,False,False
+sugov_get_util,6,rbx,6,6,0,8,False,False
+sugov_get_util,7,r13,3,3,0,5,False,False
+sugov_get_util,8,r14,0,0,0,0,False,False
+sugov_get_util,9,r15,0,0,0,0,False,False

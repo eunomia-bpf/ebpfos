@@ -1,0 +1,35 @@
+function,form,offset,bytes,instruction,target,origin
+cpu_util_cfs,jit,0,f30f1efa,endbr64,,landing
+cpu_util_cfs,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,landing padding
+cpu_util_cfs,jit,9,0f1f00,nopl   (%rax),,landing padding
+cpu_util_cfs,jit,12,55,push   %rbp,,frame
+cpu_util_cfs,jit,13,4889e5,"mov    %rsp,%rbp",,frame
+cpu_util_cfs,jit,16,f30f1efa,endbr64,,landing
+cpu_util_cfs,jit,20,beffffffff,"mov    $0xffffffff,%esi",,argument preparation
+cpu_util_cfs,jit,25,31d2,"xor    %edx,%edx",,argument preparation
+cpu_util_cfs,jit,27,e8c28035e1,call   0xffffffff813a1fae,__ebpfos_native_null_2_cpu_util,call or tail jump
+cpu_util_cfs,jit,32,c9,leave,,frame
+cpu_util_cfs,jit,33,c3,ret,,return
+cpu_util_cfs,native,0,f30f1efa,endbr64,,landing
+cpu_util_cfs,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,landing padding
+cpu_util_cfs,native,9,31f6,"xor    %esi,%esi",,argument preparation
+cpu_util_cfs,native,11,baffffffff,"mov    $0xffffffff,%edx",,argument preparation
+cpu_util_cfs,native,16,31c9,"xor    %ecx,%ecx",,argument preparation
+cpu_util_cfs,native,18,e9a9c4f3ff,jmp    ffffffff8133e3f0 <cpu_util>,cpu_util,call or tail jump
+cpu_util_cfs_boost,jit,0,f30f1efa,endbr64,,landing
+cpu_util_cfs_boost,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,landing padding
+cpu_util_cfs_boost,jit,9,0f1f00,nopl   (%rax),,landing padding
+cpu_util_cfs_boost,jit,12,55,push   %rbp,,frame
+cpu_util_cfs_boost,jit,13,4889e5,"mov    %rsp,%rbp",,frame
+cpu_util_cfs_boost,jit,16,f30f1efa,endbr64,,landing
+cpu_util_cfs_boost,jit,20,beffffffff,"mov    $0xffffffff,%esi",,argument preparation
+cpu_util_cfs_boost,jit,25,ba01000000,"mov    $0x1,%edx",,argument preparation
+cpu_util_cfs_boost,jit,30,e8bf7435e1,call   0xffffffff813a1fae,__ebpfos_native_null_2_cpu_util,call or tail jump
+cpu_util_cfs_boost,jit,35,c9,leave,,frame
+cpu_util_cfs_boost,jit,36,c3,ret,,return
+cpu_util_cfs_boost,native,0,f30f1efa,endbr64,,landing
+cpu_util_cfs_boost,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,landing padding
+cpu_util_cfs_boost,native,9,31f6,"xor    %esi,%esi",,argument preparation
+cpu_util_cfs_boost,native,11,baffffffff,"mov    $0xffffffff,%edx",,argument preparation
+cpu_util_cfs_boost,native,16,b901000000,"mov    $0x1,%ecx",,argument preparation
+cpu_util_cfs_boost,native,21,e936eaf7ff,jmp    ffffffff8133e3f0 <cpu_util>,cpu_util,call or tail jump

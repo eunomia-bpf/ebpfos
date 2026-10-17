@@ -1,0 +1,13 @@
+function,category,jit,native,net,scope
+cpu_util_cfs,argument preparation,2,3,-1,static root only; no dynamic cost
+cpu_util_cfs,call or tail jump,1,1,0,static root only; no dynamic cost
+cpu_util_cfs,frame,3,0,3,static root only; no dynamic cost
+cpu_util_cfs,landing,2,1,1,static root only; no dynamic cost
+cpu_util_cfs,landing padding,2,1,1,static root only; no dynamic cost
+cpu_util_cfs,return,1,0,1,static root only; no dynamic cost
+cpu_util_cfs_boost,argument preparation,2,3,-1,static root only; no dynamic cost
+cpu_util_cfs_boost,call or tail jump,1,1,0,static root only; no dynamic cost
+cpu_util_cfs_boost,frame,3,0,3,static root only; no dynamic cost
+cpu_util_cfs_boost,landing,2,1,1,static root only; no dynamic cost
+cpu_util_cfs_boost,landing padding,2,1,1,static root only; no dynamic cost
+cpu_util_cfs_boost,return,1,0,1,static root only; no dynamic cost

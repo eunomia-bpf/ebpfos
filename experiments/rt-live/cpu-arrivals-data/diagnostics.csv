@@ -1,0 +1,2 @@
+stage,error,cause,correction,replacement_activated
+host entry planner launch,PermissionError: [Errno 13] Permission denied: tools/entry-points-emitted,copyfile does not retain executable mode,restore 0755 before invoking exact retained reader,False

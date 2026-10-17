@@ -1,0 +1,4 @@
+function,caller,address,bytes,instruction
+sugov_get_util,sugov_update_single_perf,0xffffffff813bf606,e8e5020000,call   ffffffff813bf8f0 <sugov_get_util>
+sugov_get_util,sugov_update_single_freq,0xffffffff813bf709,e8e2010000,call   ffffffff813bf8f0 <sugov_get_util>
+sugov_get_util,sugov_update_shared,0xffffffff813bfd0b,e8e0fbffff,call   ffffffff813bf8f0 <sugov_get_util>
