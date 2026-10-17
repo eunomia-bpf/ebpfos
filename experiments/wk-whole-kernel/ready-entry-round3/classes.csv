@@ -1,0 +1,9 @@
+cause,functions,owner
+btf_prototype: reference size unknown,7,V
+native_entry: logical_argument_layout,7,P/RT
+native_entry: needs_register_abi_lowering,4,P/RT
+native_entry: missing_source_or_native_entry,1,P/RT
+native_entry: no entry trace site,1,RT
+assembly: inline asm,0,P
+codegen: unimplemented opcode,0,U
+dependency not compiled,0,P/U/V/SC

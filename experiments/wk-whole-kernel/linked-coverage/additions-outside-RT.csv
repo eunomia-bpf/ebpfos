@@ -1,4 +1,5 @@
 function,id,source,scheduler,VFS_core,BusyBox,kind,source_ids
+__free_pages,12496,kernel-src/mm/page_alloc.c,False,False,False,other module,WK-ready-entry-round3
 __intel_pmu_pebs_enable,552,kernel-src/arch/x86/events/intel/ds.c,False,False,False,other module,U-field-writer-spans-20261017
 __ns_tree_gen_id,3927,kernel-src/kernel/nstree.c,False,False,False,other module,U-field-writer-spans-20261017
 __sched_clock_gtod_offset,4866,kernel-src/kernel/sched/clock.c,True,False,False,scheduler logic and initialization,P-boundary-composition
@@ -8,18 +9,28 @@ add_wait_queue_priority,4825,kernel-src/kernel/sched/wait.c,True,False,False,sch
 cond_tick_broadcast_enter,4560,kernel-src/kernel/sched/idle.c,True,False,False,scheduler logic and initialization,P-boundary-composition
 cond_tick_broadcast_exit,4561,kernel-src/kernel/sched/idle.c,True,False,False,scheduler logic and initialization,P-boundary-composition
 cpuset_cpumask_can_shrink,4430,kernel-src/kernel/sched/core.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017
+defer_free_barrier,12693,kernel-src/mm/slub.c,False,False,False,other module,WK-ready-entry-round3
 dequeue_task_dl,4635,kernel-src/kernel/sched/deadline.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017
 fpstate_init_user,1353,kernel-src/arch/x86/kernel/fpu/core.c,False,False,False,other module,U-field-writer-spans-20261017
+free_pages_nolock,12521,kernel-src/mm/page_alloc.c,False,False,False,other module,WK-ready-entry-round3
+generic_atomic_write_valid,12862,kernel-src/fs/read_write.c,False,True,False,other module,WK-ready-entry-round3
+generic_write_checks,12858,kernel-src/fs/read_write.c,False,True,False,other module,WK-ready-entry-round3
+gfp_pfmemalloc_allowed,12520,kernel-src/mm/page_alloc.c,False,False,False,other module,WK-ready-entry-round3
 intel_pebs_aliases_core2,356,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-writer-spans-20261017
 intel_pebs_aliases_ivb,363,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-writer-spans-20261017
 intel_pebs_aliases_skl,368,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-writer-spans-20261017
 intel_pebs_aliases_snb,362,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-writer-spans-20261017
+memfd_folio_has_extra_refs,12763,kernel-src/mm/memfd.c,False,False,False,other module,WK-ready-entry-round3
 perf_event_aux_pause,10415,kernel-src/kernel/events/core.c,False,False,False,other module,U-field-writer-spans-20261017
 prepare_to_wait,4791,kernel-src/kernel/sched/wait.c,True,False,False,scheduler logic and initialization,U-loop-pointer-origins-20261017
 prepare_to_wait_event,4790,kernel-src/kernel/sched/wait.c,True,False,True,scheduler logic and initialization,U-loop-pointer-origins-20261017
 simple_ioremap_prepare,12030,kernel-src/mm/memory.c,False,False,False,other module,U-field-writer-spans-20261017
+slub_cpu_dead,12705,kernel-src/mm/slub.c,False,False,False,other module,WK-ready-entry-round3
+slub_cpu_setup,12704,kernel-src/mm/slub.c,False,False,False,other module,WK-ready-entry-round3
 task_tick_dl,4649,kernel-src/kernel/sched/deadline.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017
 update_cfs_rq_load_avg,4494,kernel-src/kernel/sched/fair.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017
 wait_for_completion_io,4776,kernel-src/kernel/sched/completion.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017
 wait_for_completion_io_timeout,4774,kernel-src/kernel/sched/completion.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017
 yield,4534,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017
+zone_pcp_enable,12539,kernel-src/mm/page_alloc.c,False,False,False,other module,WK-ready-entry-round3
+zone_set_pageset_high_and_batch,12494,kernel-src/mm/page_alloc.c,False,False,False,other module,WK-ready-entry-round3

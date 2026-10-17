@@ -53,6 +53,12 @@ WK-ready-entry-round2,decoded_nonzero_targets,40
 WK-ready-entry-round2,controller_errors,0
 WK-ready-entry-round2,normal_restored,5
 WK-ready-entry-round2,failure_restored,5
+WK-ready-entry-round3,functions,11
+WK-ready-entry-round3,entry_byte_checks,110
+WK-ready-entry-round3,decoded_nonzero_targets,88
+WK-ready-entry-round3,controller_errors,0
+WK-ready-entry-round3,normal_restored,11
+WK-ready-entry-round3,failure_restored,11
 WK-ready-mm,functions,9
 WK-ready-mm,entry_byte_checks,90
 WK-ready-mm,decoded_nonzero_targets,72

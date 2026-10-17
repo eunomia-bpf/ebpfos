@@ -1,0 +1,12 @@
+function,new_vs_captured_union,scheduler,canonical_BusyBox_member,source_run
+__free_pages,True,False,False,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3
+defer_free_barrier,True,False,False,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3
+free_pages_nolock,True,False,False,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3
+generic_atomic_write_valid,True,False,False,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3
+generic_write_checks,True,False,False,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3
+gfp_pfmemalloc_allowed,True,False,False,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3
+memfd_folio_has_extra_refs,True,False,False,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3
+slub_cpu_dead,True,False,False,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3
+slub_cpu_setup,True,False,False,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3
+zone_pcp_enable,True,False,False,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3
+zone_set_pageset_high_and_batch,True,False,False,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3

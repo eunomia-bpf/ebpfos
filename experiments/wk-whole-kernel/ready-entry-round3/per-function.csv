@@ -1,0 +1,32 @@
+function,source,scheduler,canonical_BusyBox,source_compiled,source_own_admitted,source_complete_load_admitted,entry_emitted,entry_own_verdict,complete_entry_load_verdict,all_eBPF_closure_complete,linked,cause,instruction
+build_open_flags,kernel-src/fs/open.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: no entry trace site,
+__free_pages,kernel-src/mm/page_alloc.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+build_open_how,kernel-src/fs/open.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: missing_source_or_native_entry,
+defer_free_barrier,kernel-src/mm/slub.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+dmam_pool_match,kernel-src/mm/dmapool.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,6
+finish_no_open,kernel-src/fs/open.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: logical_argument_layout,
+free_pages_exact,kernel-src/mm/page_alloc.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,5
+free_pages_nolock,kernel-src/mm/page_alloc.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+generic_atomic_write_valid,kernel-src/fs/read_write.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+generic_file_open,kernel-src/fs/open.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: needs_register_abi_lowering,
+generic_file_rw_checks,kernel-src/fs/read_write.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: needs_register_abi_lowering,
+generic_llseek_cookie,kernel-src/fs/read_write.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: logical_argument_layout,
+generic_write_checks,kernel-src/fs/read_write.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+gfp_pfmemalloc_allowed,kernel-src/mm/page_alloc.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+invalid_folio_referenced_vma,kernel-src/mm/rmap.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,4
+invalid_migration_vma,kernel-src/mm/rmap.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,4
+is_vmalloc_addr,kernel-src/mm/vmalloc.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,2
+invalid_mkclean_vma,kernel-src/mm/rmap.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,4
+is_vmalloc_or_module_addr,kernel-src/mm/vmalloc.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,btf_prototype: reference size unknown,2
+memfd_check_seals_mmap,kernel-src/mm/memfd.c,False,True,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: logical_argument_layout,
+memfd_get_seals,kernel-src/mm/memfd.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: logical_argument_layout,
+memfd_folio_has_extra_refs,kernel-src/mm/memfd.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+nonseekable_open,kernel-src/fs/open.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: logical_argument_layout,
+noop_llseek,kernel-src/fs/read_write.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: needs_register_abi_lowering,
+rw_verify_area,kernel-src/fs/read_write.c,False,True,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: needs_register_abi_lowering,
+slub_cpu_dead,kernel-src/mm/slub.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+slub_cpu_setup,kernel-src/mm/slub.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+stream_open,kernel-src/fs/open.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: logical_argument_layout,
+vfs_setpos,kernel-src/fs/read_write.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: logical_argument_layout,
+zone_pcp_enable,kernel-src/mm/page_alloc.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+zone_set_pageset_high_and_batch,kernel-src/mm/page_alloc.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,

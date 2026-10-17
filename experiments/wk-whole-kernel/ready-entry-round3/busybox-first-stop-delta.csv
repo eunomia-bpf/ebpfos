@@ -1,0 +1,3 @@
+function,previous_cause,previous_instruction,current_entry_cause,current_entry_instruction,newly_admitted,advanced,regressed,comparable_verifier_stages,scope
+memfd_check_seals_mmap,admitted,,native_entry: logical_argument_layout,,0,0,0,False,source verifier and cold entry stages differ; no full BusyBox remeasurement
+rw_verify_area,admitted,,native_entry: needs_register_abi_lowering,,0,0,0,False,source verifier and cold entry stages differ; no full BusyBox remeasurement

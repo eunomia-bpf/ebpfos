@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Separate actual body checks, load refusals and cold-entry obligations."""
+from pathlib import Path
+from collections import Counter
+import argparse,csv,gzip,io,json,re
+HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
+def rows(path):
+ data=path.read_bytes();return list(csv.DictReader(io.StringIO((gzip.decompress(data)if path.suffix=='.gz'else data).decode())))
+def write(out,name,data,columns=None):
+ with(out/(name+'.csv')).open('w')as f:
+  q=csv.DictWriter(f,fieldnames=columns or list(data[0]),lineterminator='\n');q.writeheader();q.writerows(data)
+ assert(out/(name+'.csv')).stat().st_size<=1000000
+
+def cold_stop(row):
+ d=json.loads(row['diagnostic']);deps=[x for r in d.get('refused',[])for x in r.get('dependencies',[])]
+ if deps:
+  status=deps[0]['status'];return 'native_entry: '+status,'U'if status=='poison_control'else'P/RT'
+ if row['reason'].startswith('native-entry: emitted_native_contract_argument_'):return 'native_entry: argument contract unavailable','P/V'
+ if row['reason']=='native-entry: no_entry_trace_site':return 'native_entry: no entry trace site','RT'
+ raise ValueError('unattributed cold refusal: '+row['function']+':'+row['reason'])
+
+def load_stop(name,text,accepted):
+ processed=re.search(r'processed (\d+) insns \(limit (\d+)\)',text);assert processed and int(processed[2])==1000000
+ safe=re.findall(r"Func#(\d+) \('([^']+)'\) is safe for any args that match its prototype",text)
+ checked=re.findall(r'Validating (.*?)\(\) func#\d+\.\.\.',text);body=checked[-1]if checked else''
+ pcs=re.findall(r'^\s*(\d+): \([0-9a-f]{2}\) ',text,re.M);pc=pcs[-1]if pcs else''
+ own='admitted'if accepted or name in [x[1]for x in safe]else'rejected'if body==name else'not checked'
+ cause=owner=''
+ if not accepted:
+  if 'Attaching tracing programs to function'in text:cause,owner='attachment: native function refuses tracing replacement','RT/P';pc=''
+  elif 'reference type('in text and 'size cannot be determined'in text:cause,owner='btf_prototype: reference size unknown','V'
+  elif 'must point to scalar, or struct with scalar'in text:cause,owner='btf_prototype: native argument pointee restriction','V'
+  elif 'math between mem pointer and register with unbounded min value is not allowed'in text:cause,owner='pointer_provenance: memory pointer minus unbounded scalar','V'
+  else:raise ValueError('unattributed actual load refusal: '+name+' '+text[-350:])
+ return dict(own=own,cause=cause,owner=owner,instruction=pc if not accepted else'',processed=int(processed[1]),limit=int(processed[2]),stop_subprogram=body),safe
+
+def report(raw,out):
+ raw=raw.resolve();scope=raw.relative_to(ROOT)
+ out.mkdir(parents=True,exist_ok=True);candidates={r['function']:r for r in rows(HERE/'candidates.csv')};prepared=rows(HERE/'preparation.csv');offered={r['function']for r in rows(HERE/'runtime-selection.csv')if r['offered']=='True'}
+ linked={r['function']for r in rows(HERE/'live/functions.csv')};loads=[];subprograms=[];first=[];refusals=[];byname={}
+ for arm in ['compiled','failure']:
+  actual={r['function']:r for r in rows(raw/'runtime'/arm/'functions.csv.gz')};assert set(actual)==offered
+  for name,r in actual.items():
+   for copy in ['first','second']:
+    text=gzip.decompress((raw/'runtime'/arm/(name+'-'+copy+'.verifier.gz')).read_bytes()).decode();accepted=r['load_'+copy]=='0';stop,safe=load_stop(name,text,accepted)
+    record=dict(function=name,arm=arm,copy=copy,source_compiled=1,source_own_admitted=1,entry_own_verdict=stop['own'],complete_entry_load_admitted=accepted,all_eBPF_closure_complete='unestablished',linked=name in linked,cause=stop['cause'],owner=stop['owner'],instruction=stop['instruction'],processed=stop['processed'],limit=stop['limit'],stop_subprogram=stop['stop_subprogram'],source_scope=str(scope/'runtime'/arm),raw=str(scope/'runtime'/arm/(name+'-'+copy+'.verifier.gz')));loads.append(record)
+    if arm=='compiled'and copy=='first':
+     byname[name]=record
+     subprograms.append(dict(function=name,body=name,verdict=stop['own'],basis='complete real-body load admitted'if accepted else'explicit rejected root check'if stop['own']=='rejected'else'no independent root check before load refusal',instruction=stop['instruction']if stop['own']=='rejected'else''))
+     for _,body in safe:
+      if body!=name:subprograms.append(dict(function=name,body=body,verdict='admitted',basis='explicit safe-body verifier message',instruction=''))
+     if not accepted:refusals.append(dict(function=name,stage='actual entry load',cause=stop['cause'],owner=stop['owner'],instruction=stop['instruction'],processed=stop['processed'],stop_subprogram=stop['stop_subprogram'],source_scope=str(scope/'runtime'/arm)))
+ for r in prepared:
+  n=r['function'];p=candidates[n];record=byname.get(n)
+  if r['status']!='emitted':
+   cause,owner=cold_stop(r);first.append(dict(function=n,stage='cold preparation',cause=cause,owner=owner,instruction='',diagnostic=r['diagnostic']or r['reason']))
+  elif n in byname and not record['complete_entry_load_admitted']:
+   first.append(dict(function=n,stage='actual entry load',cause=record['cause'],owner=record['owner'],instruction=record['instruction'],diagnostic='see actual copy/arm load logs'))
+ for r in first:
+  if r['stage']=='cold preparation':refusals.append(dict(function=r['function'],stage=r['stage'],cause=r['cause'],owner=r['owner'],instruction='',processed='',stop_subprogram='',source_scope=str(scope/'prepare')))
+ per_function=[]
+ for r in prepared:
+  n=r['function'];p=candidates[n];b=byname.get(n);stop=next((x for x in first if x['function']==n),{})
+  per_function.append(dict(function=n,source=p['source'],scheduler=p['source'].startswith('kernel-src/kernel/sched/'),canonical_BusyBox=p['BusyBox'],source_compiled=1,source_own_admitted=1,source_complete_load_admitted=1,entry_emitted=r['status']=='emitted',entry_own_verdict=b['entry_own_verdict']if b else'not measured',complete_entry_load_verdict=('admitted'if b['complete_entry_load_admitted']else'rejected')if b else'not loaded',all_eBPF_closure_complete='unestablished',linked=n in linked,cause=stop.get('cause',''),instruction=stop.get('instruction','')))
+ counts=Counter(r['cause']for r in first);owners={r['cause']:r['owner']for r in first};classes=[dict(cause=c,functions=n,owner=owners[c])for c,n in sorted(counts.items(),key=lambda x:(-x[1],x[0]))];classes.extend(dict(cause=c,functions=0,owner=o)for c,o in [('assembly: inline asm','P'),('codegen: unimplemented opcode','U'),('dependency not compiled','P/U/V/SC')])
+ old={r['function']for r in rows(raw/'prior-linked-functions.csv.gz')}
+ prior={r['function']:r for r in rows(ROOT/'docs/history/wk-runs/wk-busybox-open-scope-20261017T030348Z-result/first-stop-functions.csv')};bb=[]
+ for r in first:
+  if candidates[r['function']]['BusyBox']=='True':
+   prev=prior.get(r['function'],{});bb.append(dict(function=r['function'],previous_cause=prev.get('current_cause',''),previous_instruction=prev.get('current_instruction',''),current_entry_cause=r['cause'],current_entry_instruction=r['instruction'],newly_admitted=0,advanced=0,regressed=0,comparable_verifier_stages=False,scope='source verifier and cold entry stages differ; no full BusyBox remeasurement'))
+ tables={'runtime-loads':loads,'per-subprogram':subprograms,'per-function':per_function,'first-stops':first,'classes':classes,'runtime-refusals':refusals,'busybox-first-stop-delta':bb,'headline-delta':[dict(function=n,new_vs_captured_union=n not in old,scheduler=False,canonical_BusyBox_member=False,source_run=str(scope))for n in sorted(linked)],'blocking-callees':[dict(callee='<none observed uncompiled>',functions_blocked=0,scope='actual source-admitted cold/load cut; native/ABI/attachment obligations are separate')]}
+ for n,data in tables.items():write(out,n,data)
+ (raw/'per-function.csv.gz').write_bytes(gzip.compress((out/'per-function.csv').read_bytes(),mtime=0))
+ return dict(selected=len(prepared),offered=len(offered),entry_own=Counter(r['entry_own_verdict']for r in byname.values()),complete_entry_loads=sum(r['complete_entry_load_admitted']for r in byname.values()),linked=len(linked),new_vs_captured_union=len(linked-old),KVM_boots=3,load_logs=len(loads),all_eBPF_closure_complete='unestablished')
+def main():
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,default=HERE);a=p.parse_args();print(json.dumps(report(a.raw,a.out)))
+if __name__=='__main__':main()

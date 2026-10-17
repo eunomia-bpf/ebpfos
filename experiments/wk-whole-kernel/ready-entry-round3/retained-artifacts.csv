@@ -1,0 +1,12 @@
+function,object_member,fields_member,ir_member
+__free_pages,build/prepare/0/component/component.o,build/prepare/0/component/fields.tsv,build/prepare/0/component/component-final.bc
+defer_free_barrier,build/prepare/3/component/component.o,build/prepare/3/component/fields.tsv,build/prepare/3/component/component-final.bc
+free_pages_nolock,build/prepare/7/component/component.o,build/prepare/7/component/fields.tsv,build/prepare/7/component/component-final.bc
+generic_atomic_write_valid,build/prepare/8/component/component.o,build/prepare/8/component/fields.tsv,build/prepare/8/component/component-final.bc
+generic_write_checks,build/prepare/12/component/component.o,build/prepare/12/component/fields.tsv,build/prepare/12/component/component-final.bc
+gfp_pfmemalloc_allowed,build/prepare/13/component/component.o,build/prepare/13/component/fields.tsv,build/prepare/13/component/component-final.bc
+memfd_folio_has_extra_refs,build/prepare/20/component/component.o,build/prepare/20/component/fields.tsv,build/prepare/20/component/component-final.bc
+slub_cpu_dead,build/prepare/25/component/component.o,build/prepare/25/component/fields.tsv,build/prepare/25/component/component-final.bc
+slub_cpu_setup,build/prepare/26/component/component.o,build/prepare/26/component/fields.tsv,build/prepare/26/component/component-final.bc
+zone_pcp_enable,build/prepare/29/component/component.o,build/prepare/29/component/fields.tsv,build/prepare/29/component/component-final.bc
+zone_set_pageset_high_and_batch,build/prepare/30/component/component.o,build/prepare/30/component/fields.tsv,build/prepare/30/component/component-final.bc

@@ -1,5 +1,6 @@
 change,function,scheduler,VFS_core,BusyBox,source_ids,baseline
 addition,__disable_irq_nosync,False,False,False,RT-batch-30,former RT2230 headline
+addition,__free_pages,False,False,False,WK-ready-entry-round3,former RT2230 headline
 addition,__futex_queue,False,False,False,RT-batch-30,former RT2230 headline
 addition,__intel_pmu_pebs_enable,False,False,False,U-field-writer-spans-20261017,former RT2230 headline
 addition,__irq_apply_affinity_hint,False,False,False,RT-batch-30,former RT2230 headline
@@ -66,6 +67,7 @@ addition,cpuset_cpumask_can_shrink,True,False,False,P-cold-entry-selection-20261
 addition,create_init_stack_vma,False,False,True,RT-batch-30,former RT2230 headline
 addition,deactivate_task,True,False,False,RT-batch-30;U-sized-object-contracts-20261017,former RT2230 headline
 addition,default_is_visible,False,False,False,RT-batch-30;U-field-storage-layout-20261017,former RT2230 headline
+addition,defer_free_barrier,False,False,False,WK-ready-entry-round3,former RT2230 headline
 addition,dequeue_task_dl,True,False,False,P-cold-entry-selection-20261017,former RT2230 headline
 addition,dma_direct_free_pages,False,False,False,RT-batch-30,former RT2230 headline
 addition,do_sched_yield,True,False,False,RT-batch-30;U-mixed-storage-calls-20261017,former RT2230 headline
@@ -84,13 +86,17 @@ addition,folio_end_private_2,False,False,False,RT-batch-30,former RT2230 headlin
 addition,folio_end_read,False,False,False,RT-batch-30,former RT2230 headline
 addition,folio_unlock,False,False,False,RT-batch-30,former RT2230 headline
 addition,fpstate_init_user,False,False,False,U-field-writer-spans-20261017,former RT2230 headline
+addition,free_pages_nolock,False,False,False,WK-ready-entry-round3,former RT2230 headline
 addition,futex_do_wait,False,False,False,RT-batch-30,former RT2230 headline
 addition,futex_exit_recursive,False,False,False,RT-batch-30,former RT2230 headline
 addition,futex_mm_init,False,False,False,RT-batch-30,former RT2230 headline
 addition,futex_q_lock,False,False,False,RT-batch-30,former RT2230 headline
 addition,futex_q_unlock,False,False,False,RT-batch-30,former RT2230 headline
+addition,generic_atomic_write_valid,False,True,False,WK-ready-entry-round3,former RT2230 headline
+addition,generic_write_checks,False,True,False,WK-ready-entry-round3,former RT2230 headline
 addition,get_state_synchronize_rcu,False,False,False,RT-batch-30,former RT2230 headline
 addition,get_state_synchronize_rcu_full,False,False,False,RT-batch-30,former RT2230 headline
+addition,gfp_pfmemalloc_allowed,False,False,False,WK-ready-entry-round3,former RT2230 headline
 addition,gup_fast_folio_allowed,False,False,False,RT-batch-30;WK-ready-entry-round2,former RT2230 headline
 addition,gup_signal_pending,False,False,False,RT-batch-30;WK-ready-entry-round2,former RT2230 headline
 addition,hrtimers_prepare_cpu,False,False,False,RT-batch-30,former RT2230 headline
@@ -121,6 +127,7 @@ addition,lru_cache_disable,False,False,False,RT-batch-30;WK-ready-mm,former RT22
 addition,mapping_evict_folio,False,False,False,RT-batch-30;WK-ready-mm,former RT2230 headline
 addition,mem_is_visible,False,False,False,RT-batch-30;U-field-storage-layout-20261017,former RT2230 headline
 addition,memalloc_restore_scope,False,False,False,RT-batch-30,former RT2230 headline
+addition,memfd_folio_has_extra_refs,False,False,False,WK-ready-entry-round3,former RT2230 headline
 addition,mlock_drain_remote,False,False,False,RT-batch-30;WK-ready-entry-round2,former RT2230 headline
 addition,mm_compute_batch,False,False,False,RT-batch-30,former RT2230 headline
 addition,msleep_interruptible,False,False,False,RT-batch-30,former RT2230 headline
@@ -177,6 +184,8 @@ addition,schedule_timeout_uninterruptible,False,False,False,RT-batch-30,former R
 addition,shmem_mapping,False,False,False,RT-batch-30;WK-ready-mm,former RT2230 headline
 addition,shmem_truncate_range,False,False,False,RT-batch-30;WK-ready-mm,former RT2230 headline
 addition,simple_ioremap_prepare,False,False,False,U-field-writer-spans-20261017,former RT2230 headline
+addition,slub_cpu_dead,False,False,False,WK-ready-entry-round3,former RT2230 headline
+addition,slub_cpu_setup,False,False,False,WK-ready-entry-round3,former RT2230 headline
 addition,srcu_readers_active,False,False,False,RT-batch-30,former RT2230 headline
 addition,start_poll_synchronize_rcu,False,False,False,RT-batch-30,former RT2230 headline
 addition,start_poll_synchronize_rcu_full,False,False,False,RT-batch-30,former RT2230 headline
@@ -214,4 +223,6 @@ addition,x86_pmu_prepare_cpu,False,False,False,RT-batch-30;U-field-storage-layou
 addition,x86_pmu_starting_cpu,False,False,False,RT-batch-30;U-field-storage-layout-20261017,former RT2230 headline
 addition,yield,True,False,False,P-cold-entry-selection-20261017,former RT2230 headline
 addition,zhaoxin_pmu_enable_all,False,False,False,RT-batch-30;U-field-storage-layout-20261017,former RT2230 headline
+addition,zone_pcp_enable,False,False,False,WK-ready-entry-round3,former RT2230 headline
 addition,zone_reclaimable_pages,False,False,False,RT-batch-30;WK-ready-mm,former RT2230 headline
+addition,zone_set_pageset_high_and_batch,False,False,False,WK-ready-entry-round3,former RT2230 headline

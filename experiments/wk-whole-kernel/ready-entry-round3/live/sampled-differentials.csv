@@ -1,0 +1,17 @@
+arm,function,version,scalar_eligible,native_inputs,compiled_inputs,common_inputs,deterministic_native_inputs,mismatching_inputs,scope
+compiled,generic_atomic_write_valid,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,generic_atomic_write_valid,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,generic_atomic_write_valid,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,generic_atomic_write_valid,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,__free_pages,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,__free_pages,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,__free_pages,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,__free_pages,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,generic_write_checks,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,generic_write_checks,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,generic_write_checks,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,generic_write_checks,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,defer_free_barrier,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,defer_free_barrier,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,defer_free_barrier,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,defer_free_barrier,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof

@@ -1,0 +1,32 @@
+function,module,status,stage,reason,diagnostic
+build_open_flags,fs,native,emit,native-entry: no_entry_trace_site,{}
+__free_pages,mm,emitted,,,{}
+build_open_how,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""build_open_how"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""build_open_how"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+defer_free_barrier,mm,emitted,,,{}
+dmam_pool_match,mm,emitted,,,{}
+finish_no_open,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""finish_no_open"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""finish_no_open"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+free_pages_exact,mm,emitted,,,{}
+free_pages_nolock,mm,emitted,,,{}
+generic_atomic_write_valid,fs,emitted,,,{}
+generic_file_open,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""generic_file_open"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""generic_file_open"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""generic_file_open"", ""native_arguments"": 2, ""prototype_layout_index"": 2, ""status"": ""source_prototype_layout""}], ""source"": ""closure-selection""}"
+generic_file_rw_checks,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""generic_file_rw_checks"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""generic_file_rw_checks"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""generic_file_rw_checks"", ""native_arguments"": 2, ""prototype_layout_index"": 1, ""status"": ""source_prototype_layout""}], ""source"": ""closure-selection""}"
+generic_llseek_cookie,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""generic_llseek_cookie"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""generic_llseek_cookie"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+generic_write_checks,fs,emitted,,,{}
+gfp_pfmemalloc_allowed,mm,emitted,,,{}
+invalid_folio_referenced_vma,mm,emitted,,,{}
+invalid_migration_vma,mm,emitted,,,{}
+is_vmalloc_addr,mm,emitted,,,{}
+invalid_mkclean_vma,mm,emitted,,,{}
+is_vmalloc_or_module_addr,mm,emitted,,,{}
+memfd_check_seals_mmap,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""memfd_check_seals_mmap"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""memfd_check_seals_mmap"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+memfd_get_seals,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""memfd_get_seals"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""memfd_get_seals"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+memfd_folio_has_extra_refs,mm,emitted,,,{}
+nonseekable_open,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""nonseekable_open"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""nonseekable_open"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+noop_llseek,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""noop_llseek"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""noop_llseek"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""noop_llseek"", ""native_arguments"": 3, ""prototype_layout_index"": 1, ""status"": ""source_prototype_layout""}], ""source"": ""closure-selection""}"
+rw_verify_area,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""rw_verify_area"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""rw_verify_area"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""rw_verify_area"", ""native_arguments"": 4, ""prototype_layout_index"": 2, ""status"": ""source_prototype_layout""}], ""source"": ""closure-selection""}"
+slub_cpu_dead,mm,emitted,,,{}
+slub_cpu_setup,mm,emitted,,,{}
+stream_open,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""stream_open"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""stream_open"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+vfs_setpos,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""vfs_setpos"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""vfs_setpos"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+zone_pcp_enable,mm,emitted,,,{}
+zone_set_pageset_high_and_batch,mm,emitted,,,{}

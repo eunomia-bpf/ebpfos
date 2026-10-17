@@ -1,0 +1,21 @@
+function,stage,cause,owner,instruction,processed,stop_subprogram,source_scope
+dmam_pool_match,actual entry load,btf_prototype: reference size unknown,V,6,4,,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3/runtime/compiled
+free_pages_exact,actual entry load,btf_prototype: reference size unknown,V,5,4,,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3/runtime/compiled
+invalid_folio_referenced_vma,actual entry load,btf_prototype: reference size unknown,V,4,3,,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3/runtime/compiled
+invalid_migration_vma,actual entry load,btf_prototype: reference size unknown,V,4,3,,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3/runtime/compiled
+is_vmalloc_addr,actual entry load,btf_prototype: reference size unknown,V,2,2,,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3/runtime/compiled
+invalid_mkclean_vma,actual entry load,btf_prototype: reference size unknown,V,4,3,,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3/runtime/compiled
+is_vmalloc_or_module_addr,actual entry load,btf_prototype: reference size unknown,V,2,2,,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3/runtime/compiled
+build_open_flags,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3/prepare
+build_open_how,cold preparation,native_entry: missing_source_or_native_entry,P/RT,,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3/prepare
+finish_no_open,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3/prepare
+generic_file_open,cold preparation,native_entry: needs_register_abi_lowering,P/RT,,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3/prepare
+generic_file_rw_checks,cold preparation,native_entry: needs_register_abi_lowering,P/RT,,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3/prepare
+generic_llseek_cookie,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3/prepare
+memfd_check_seals_mmap,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3/prepare
+memfd_get_seals,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3/prepare
+nonseekable_open,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3/prepare
+noop_llseek,cold preparation,native_entry: needs_register_abi_lowering,P/RT,,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3/prepare
+rw_verify_area,cold preparation,native_entry: needs_register_abi_lowering,P/RT,,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3/prepare
+stream_open,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3/prepare
+vfs_setpos,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-scheduler-bulk-bindings-20261017T184208Z/entry-round3/prepare
