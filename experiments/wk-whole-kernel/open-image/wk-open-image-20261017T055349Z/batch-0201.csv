@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+12873,default_llseek,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,19,V
+12874,__x64_sys_lseek,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',22,V
+12875,vfs_read,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+12876,vfs_write,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+12877,ksys_read,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+12878,__x64_sys_read,0,not_compiled,,native-boundary,,V
+12879,ksys_write,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+12880,__x64_sys_write,0,not_compiled,,native-boundary,,V
+12881,ksys_pread64,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+12882,__x64_sys_pread64,0,not_compiled,,native-boundary,,V
+12883,ksys_pwrite64,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+12884,__x64_sys_pwrite64,0,not_compiled,,native-boundary,,V
+12885,__x64_sys_readv,0,not_compiled,,native-boundary,,V
+12886,do_readv,0,not_compiled,,"native-boundary: native inline get_current in do_readv: refused frame: non-scalar, computational or multi-b",,V
+12887,vfs_readv,0,not_compiled,,codegen: unsupported argument ABI,,V
+12888,do_loop_readv_writev,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+12889,__x64_sys_writev,0,not_compiled,,native-boundary,,V
+12890,do_writev,0,not_compiled,,"native-boundary: native inline get_current in do_writev: refused frame: non-scalar, computational or multi-",,V
+12891,vfs_writev,0,not_compiled,,codegen: unsupported argument ABI,,V
+12892,__x64_sys_preadv,0,not_compiled,,native-boundary,,V
+12893,do_preadv,0,not_compiled,,"native-boundary: native inline get_current in do_preadv: refused frame: non-scalar, computational or multi-",,V
+12894,__x64_sys_preadv2,0,not_compiled,,native-boundary,,V
+12895,__x64_sys_pwritev,0,not_compiled,,native-boundary,,V
+12896,do_pwritev,0,not_compiled,,"native-boundary: native inline get_current in do_pwritev: refused frame: non-scalar, computational or multi",,V
+12897,__x64_sys_pwritev2,0,not_compiled,,native-boundary,,V
+12898,__x64_sys_sendfile,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,40,V
+12899,do_sendfile,0,not_compiled,,codegen: unsupported argument ABI,,V
+12900,__x64_sys_sendfile64,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,40,V
+12901,__x64_sys_copy_file_range,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+12902,get_max_files,1,admitted,0,,,
+12903,fput,0,not_compiled,,"native-boundary: native inline __preempt_count_add in fput: refused frame: non-scalar, computational or mul",,V
+12904,__fput_deferred,0,not_compiled,,"native-boundary: native inline get_current in __fput_deferred: refused frame: non-scalar, computational or ",,V
+12905,file_free,1,rejected,-13,memory_alignment: misaligned access off (#; #)+# size #,22,V
+12906,____fput,1,rejected,-22,ownership: # must be referenced or trusted,9,U
+12907,delayed_fput,1,rejected,-13,other: pointer store: immediate is not a nullable null pointer,9,V
+12908,__fput,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',20,V
+12909,backing_file_free,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,9,V
+12910,flush_delayed_fput,1,rejected,-13,other: pointer store: immediate is not a nullable null pointer,6,V
+12911,backing_file_user_path,1,admitted,0,,,
+12912,backing_file_set_user_path,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",10,V
+12913,alloc_file_pseudo_noaccount,0,not_compiled,,"native-boundary: native inline get_current in alloc_file_pseudo_noaccount: refused frame: non-scalar, compu",,V
+12914,alloc_empty_file_noaccount,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+12915,file_init_path,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',66,V
+12916,init_file,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,11,U
+12917,alloc_file_pseudo,1,not_checked,-3,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+12918,alloc_file,1,not_checked,-3,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+12919,alloc_empty_file,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+12920,alloc_empty_backing_file,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+12921,__initstub__kmod_file_table__446_176_init_fs_stat_sysctls5,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,V
+12922,proc_nr_files,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+12923,__fput_sync,0,not_compiled,,"native-boundary: native inline __preempt_count_add in __fput_sync: refused frame: non-scalar, computational",,V
+12924,alloc_file_clone,1,not_checked,-3,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+12925,fput_close_sync,0,not_compiled,,"native-boundary: native inline __preempt_count_add in fput_close_sync: refused frame: non-scalar, computati",,V
+12926,fput_close,0,not_compiled,,"native-boundary: native inline __preempt_count_add in fput_close: refused frame: non-scalar, computational ",,V
+12927,files_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+12928,files_maxfiles_init,1,admitted,0,,,
+12929,vfs_get_tree,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+12930,thaw_super,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+12931,super_lock,1,rejected,-22,other: math between trusted_ptr_ pointer and # is not allowed,32,V
+12932,thaw_super_locked,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+12933,freeze_inc,1,admitted,0,,,
+12934,deactivate_locked_super,1,rejected,-22,ownership: # must be referenced or trusted,19,U
+12935,kill_super_notify,1,rejected,-22,ownership: # must be referenced or trusted,15,U
+12936,__put_super,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
