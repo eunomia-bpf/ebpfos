@@ -61,3 +61,8 @@ seconds after scratch-analysis cleanup. These are scoped host observations,
 not whole-image compilation or workload timing. All commands, source and
 initial failed diagnostics remain in
 `results/sc-writer-origins-20261015/evidence.tar.gz`.
+
+
+## Native catalog reporting recurrence,October17
+
+The [WK8471 handoff/CSV](../history/wk-runs/wk-string-catalog-20261017T000152Z/handoff.md) stops a host publication reader before publication because its candidate-entry comprehension rebuilds and JSON-serializes the old8194-entry set once per new row. The corrected reader constructs that immutable set once. The interrupted and corrected source/receipt stay compressed under `results/wk-string-catalog-20261017T000152Z/`;the existing one4CPU/4GiB bootstrap is not repeated,and the fix changes no compiler/verifier/runtime result. No completed first-arm timing or comparative speedup is inferred. This is the same baseline-membership trap recorded above,now in declaration reporting.

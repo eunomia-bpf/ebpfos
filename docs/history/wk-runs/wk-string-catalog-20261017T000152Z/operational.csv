@@ -1,0 +1,7 @@
+metric,value
+cache_allocated_bytes,189999591424
+cache_bound_bytes,200000000000
+cache_bounded,True
+full_raw_directories,2
+full_required_ELF_present,False
+full_required_boot_present,False
