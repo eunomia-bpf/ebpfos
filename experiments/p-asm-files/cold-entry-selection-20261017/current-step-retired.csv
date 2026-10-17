@@ -1,0 +1,13 @@
+path,regular_files,allocated_bytes
+results/p-cold-entry-selection-20261017,226,1347584
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/cold-selection/diagnostic-compiled,13,16809984
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/cold-selection/final-native,13,16773120
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/cold-selection/failure,12,16777216
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/cold-selection/final-failure,13,16781312
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/cold-selection/final-compiled,13,16785408
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/cold-selection/verified-native,13,16760832
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/cold-selection/verified-compiled,13,16760832
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/cold-selection/watchdog-compiled,13,16818176
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/cold-selection/compiled,12,16785408
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/cold-selection/inspect,12,16769024
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/cold-selection/verified-failure,13,16748544
