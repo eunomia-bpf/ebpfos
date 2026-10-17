@@ -1,0 +1,21 @@
+arm,function,version,samples,native_samples,median_ns,p99_ns,maximum_ns,native_median_ns,median_delta_ns,scope
+native,gup_fast_folio_allowed,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,gup_fast_folio_allowed,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,gup_fast_folio_allowed,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,gup_fast_folio_allowed,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,gup_fast_folio_allowed,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,gup_signal_pending,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,gup_signal_pending,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,gup_signal_pending,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,gup_signal_pending,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,gup_signal_pending,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,mlock_drain_remote,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,mlock_drain_remote,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,mlock_drain_remote,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,mlock_drain_remote,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,mlock_drain_remote,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,need_mlock_drain,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,need_mlock_drain,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,need_mlock_drain,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,need_mlock_drain,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,need_mlock_drain,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated

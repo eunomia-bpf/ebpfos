@@ -1,0 +1,11 @@
+function,caller,address,bytes,instruction
+gup_fast_folio_allowed,gup_fast_fallback,0xffffffff812482f3,e8c8060000,call   ffffffff812489c0 <gup_fast_folio_allowed>
+gup_signal_pending,__gup_longterm_locked,0xffffffff81248b1d,e8ee0f0000,call   ffffffff81249b10 <gup_signal_pending>
+gup_signal_pending,__gup_longterm_locked,0xffffffff81248cf4,e8170e0000,call   ffffffff81249b10 <gup_signal_pending>
+gup_signal_pending,get_user_pages_remote,0xffffffff81296b27,e8e42ffbff,call   ffffffff81249b10 <gup_signal_pending>
+gup_signal_pending,__ebpfos_native_packet_get_user_pages_remote,0xffffffff813479d7,e83421f0ff,call   ffffffff81249b10 <gup_signal_pending>
+gup_signal_pending,__ebpfos_native_packet___gup_longterm_locked,0xffffffff813711e2,e82989edff,call   ffffffff81249b10 <gup_signal_pending>
+gup_signal_pending,__ebpfos_native_packet___gup_longterm_locked,0xffffffff813713cd,e83e87edff,call   ffffffff81249b10 <gup_signal_pending>
+gup_signal_pending,get_user_pages_unlocked,0xffffffff814a4ff6,e8154bdaff,call   ffffffff81249b10 <gup_signal_pending>
+gup_signal_pending,faultin_page_range,0xffffffff814a5552,e8b945daff,call   ffffffff81249b10 <gup_signal_pending>
+mlock_drain_remote,page_alloc_cpu_dead,0xffffffff814aee39,e81281ffff,call   ffffffff814a6f50 <mlock_drain_remote>

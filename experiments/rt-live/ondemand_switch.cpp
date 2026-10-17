@@ -27,17 +27,24 @@
 #include "workload_processes.h"
 #include "../../tools/componentizer/idioms/field_authority.h"
 struct Fields {const btf *types;ebpfos_field_authority *authority;};
-static int fields(bpf_program *,bpf_prog_load_opts *opts,long cookie){
- auto &f=*reinterpret_cast<Fields*>(cookie);opts->prog_flags&=~BPF_F_SLEEPABLE;
+static int fields(bpf_program *program,bpf_prog_load_opts *opts,long cookie){
+ auto &f=*reinterpret_cast<Fields*>(cookie);
+ if(bpf_program__type(program)==BPF_PROG_TYPE_TRACING)opts->prog_flags&=~BPF_F_SLEEPABLE;
  return ebpfos_field_authority_prepare(f.types,opts,f.authority);
 }
 struct Loaded {bpf_object *object=nullptr;int fd=-1,rc=-1;};
+// The publication domain determines the verifier context. A syscall-context
+// load never authorizes a native-entry binding; that service checks its own
+// accepted program type and callable contract again before publication.
+enum class LoadContext { native_entry, syscall };
 static Loaded load_attempt(const char *path,const char *target,const char *table,
- std::vector<char> &log,unsigned level){
+ std::vector<char> &log,unsigned level,LoadContext context){
  Fields f{};Loaded out;int handler=-1;
  if(table){out.rc=ebpfos_field_authority_open(table,&f.authority);if(out.rc)return out;
   LIBBPF_OPTS(libbpf_prog_handler_opts,h,.cookie=reinterpret_cast<long>(&f),.prog_prepare_load_fn=fields);
-  handler=libbpf_register_prog_handler("syscall",BPF_PROG_TYPE_TRACING,BPF_TRACE_REPLACE,&h);
+  handler=libbpf_register_prog_handler("syscall",
+   context==LoadContext::syscall?BPF_PROG_TYPE_SYSCALL:BPF_PROG_TYPE_TRACING,
+   context==LoadContext::syscall?static_cast<bpf_attach_type>(0):BPF_TRACE_REPLACE,&h);
   if(handler<0){out.rc=handler;ebpfos_field_authority_close(f.authority);return out;}}
  // Leave BTF diagnostics to libbpf's own buffer. A truncated optional BTF
  // load can otherwise become an unrelated prepare-load EINVAL. The retry
@@ -49,7 +56,8 @@ static Loaded load_attempt(const char *path,const char *target,const char *table
   bpf_object__for_each_program(p,out.object){
    out.rc=bpf_program__set_log_buf(p,log.data(),log.size());if(out.rc)break;
    out.rc=bpf_program__set_log_level(p,level);if(out.rc)break;
-   if(target)out.rc=bpf_program__set_attach_target(p,0,target);else bpf_program__set_flags(p,BPF_F_SLEEPABLE);if(out.rc)break;
+   if(target&&context==LoadContext::native_entry)out.rc=bpf_program__set_attach_target(p,0,target);
+   else out.rc=bpf_program__set_flags(p,BPF_F_SLEEPABLE);if(out.rc)break;
   }
   if(!out.rc)out.rc=bpf_object__load(out.object);
   if(!out.rc)out.fd=bpf_program__fd(bpf_object__next_program(out.object,nullptr));
@@ -65,7 +73,7 @@ static bool retain_program(Loaded &p){
  bpf_object__close(p.object);p.object=nullptr;p.fd=fd;return true;
 }
 static Loaded load(const char *path,const char *target,const char *table,
- const std::string &prefix,size_t log_bytes=16<<20){
+ const std::string &prefix,size_t log_bytes=16<<20,LoadContext context=LoadContext::native_entry){
  // Successful large cohorts need concise stock logs; rejection diagnostics
  // retain their actual checked path without serializing every accepted state.
  unsigned level=1,attempt=0;std::ofstream attempts(prefix+".load-attempts.csv");
@@ -75,7 +83,7 @@ static Loaded load(const char *path,const char *target,const char *table,
   try{log.resize(log_bytes);}catch(const std::bad_alloc &){Loaded out;out.rc=-ENOMEM;return out;}
   // A retry reopens both the object and its authority binding. Never reuse
   // partial maps/programs from a failed load or change verifier semantics.
-  Loaded out=load_attempt(path,target,table,log,level);
+  Loaded out=load_attempt(path,target,table,log,level,context);
   size_t bytes=log.empty()?0:strnlen(log.data(),log.size());
   // Stock verification can rewind the log after a checked subprogram. Its
   // final text may be shorter than the earlier high-water mark that caused

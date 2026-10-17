@@ -1,0 +1,10 @@
+function,stage,cause,native_arguments,owner,disposition
+__bpf_trace_kmalloc,emit,native_register_limit,7,P/RT,keep native; not a verifier differential failure
+__bpf_trace_kmem_cache_alloc,emit,native_register_limit,6,P/RT,keep native; not a verifier differential failure
+__bpf_trace_mm_page_alloc_extfrag,emit,native_register_limit,6,P/RT,keep native; not a verifier differential failure
+mmap_read_lock_killable,emit,no_entry_trace_site,,P/RT,keep native; not a verifier differential failure
+mmap_read_trylock,emit,no_entry_trace_site,,P/RT,keep native; not a verifier differential failure
+mmap_read_unlock,emit,no_entry_trace_site,,P/RT,keep native; not a verifier differential failure
+mmap_read_unlock.13258,emit,missing_source_or_native_entry,,P/RT,keep native; not a verifier differential failure
+mmap_write_unlock,emit,no_entry_trace_site,,P/RT,keep native; not a verifier differential failure
+mmap_write_unlock.13340,emit,missing_source_or_native_entry,,P/RT,keep native; not a verifier differential failure

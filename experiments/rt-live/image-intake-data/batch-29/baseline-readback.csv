@@ -1,0 +1,4 @@
+check,count,result
+previous canonical object/field-authority/final-IR references,7245,all present and SHA256-identical after KVM
+common loader equals source frozen for KVM,1,byte-identical
+cold diagnostic equals source frozen for KVM,1,byte-identical

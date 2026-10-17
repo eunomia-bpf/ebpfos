@@ -1912,3 +1912,146 @@ Cleanup before this step: pushed `8670c85b8` removed39,759 completed files/
 This step's duplicate raw/build leaves retire after evidence push.
 
 After `1153e2dac` was pushed, [retirement](image-intake-data/batch-28/retirement.csv) removed 39,329 completed files/232,349,696 allocated bytes across 11 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,248 canonical cohort-plus-one-repair object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,both execution-image pairs,source/executable/refusal/rollback archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-28/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
+
+### Batch29: explicit cold load context, with four memory arrivals linked
+
+**2,419 entries linked together (+4); 2,374 outside project
+`kernel/ebpfos`, L1 remains 45; kernel/sched 272, canonical BusyBox
+146/1,012.** All 2,415 preceding residents retain. A bounded 13-source
+cut through completed WK batch187 emits four memory bodies; all four load
+and join the retained cohort at the next switch points. This is a scoped
+arrival preparation plus runtime replay, with no whole-image compiler or
+admission batch. Existing admitted-source offers receive no new admission
+credit. [Scopes](image-intake-data/batch-29/coverage-scopes.csv),
+[functions](image-intake-data/batch-29/functions.csv),
+[modules](image-intake-data/batch-29/modules.csv),
+[preparation](image-intake-data/batch-29/preparation.csv).
+
+The runtime [loader](ondemand_switch.cpp) now takes an explicit cold
+`LoadContext`: native-entry remains the default; a syscall-context load uses
+`BPF_PROG_TYPE_SYSCALL` and retains its sleepable flag. Native-entry loads
+continue using `BPF_PROG_TYPE_TRACING`/`BPF_TRACE_REPLACE` with the existing
+non-sleepable contract. No automatic retry changes a refused program's
+execution domain. This separates verification context from publication
+authority: each publisher still checks the program type and callable
+requirements it accepts. The change adds no per-call work and changes no
+ordinary component or binding instruction. No kernel code, verifier rule,
+limit, native boundary or KOperation changes in this step.
+
+The preceding real refusal was `__x64_sys_time`: a sleepable global called
+from the non-sleepable replacement entry. The new generic
+[cold diagnostic](load_context_control.cpp) reads its object/authority exports
+from a manifest, tries both contexts, and asks the existing task-view service
+to publish each accepted graph. It uses the exact previously refused time
+object and the retained `__x64_sys_sched_get_priority_max` control, without
+source edits, guessed arguments or weaker authority. A separate real KVM
+boot returns controller0; all four diagnostic rows have errors0:
+
+| Export | Native-entry load | Syscall-context load | Task-view publication |
+| --- | --- | --- | --- |
+| `__x64_sys_sched_get_priority_max` | accepts, actual type26/TRACING | accepts, actual type31/SYSCALL | native-entry accepts; syscall refuses −22 |
+| `__x64_sys_time` | refuses −22 after2 processed instructions | accepts, actual type31/SYSCALL after21 processed instructions | syscall refuses −22 |
+
+The time native-entry log retains both its UNKNOWN-argument diagnostic and
+the final sleepability refusal; the syscall success is stock verification in
+its actual sleepable context, not native-callable admission. The old task-view
+service's accepted program type is the next observed publication boundary.
+The accepted native-entry view retains its program after producer-FD close;
+final view close releases it. Both refused publications release their programs;
+all three loaded graphs disappear. **The diagnostic selects zero views and
+invokes zero component bodies.** It therefore adds zero in-place, per-process
+execution, shared-state compatibility, algorithm or agent-evolution credit.
+[Full matrix](image-intake-data/batch-29/load-context.csv),
+[actual diagnostic image](image-intake-data/batch-29/context-image.csv).
+
+A read-only audit of current kernel `c2c1b1a72fe5` explains why dropping the
+publication restriction is insufficient: native-callable closure checks
+exclude private stacks, tail calls, exception callbacks, implicit-RCU duties
+and unsupported helpers, while full native ABI and argument requirements must
+also hold. Proper sleepable selected frames, their lifetime across sleeps,
+and these entry-context obligations must compose before activation. Current
+source observations are not evidence that an older boot contains the current
+checks. The diagnostic boots the retained task-view image with SHA256
+`4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c`,
+distinct from primary runtime358 and newer P context-contract images. The
+shared kernel checkout stays clean.
+[Source audit](image-intake-data/batch-29/context-source-audit.csv).
+
+Primary native, normal switched and injected-failure four-vCPU/2GiB KVM boots
+all return controller0/errors0. Each switched arm has 2,419 entries active
+together and restores all 2,419 through20 quiescent journals; **170,008 entry-byte
+checks match**. Load and cold failures are0/0. Normal338 and forced336 complete
+BusyBox bodies match native's2 oracle blocks; normal includes2 full-cohort
+blocks. The forced451-byte partial tail is excluded. Complete scheduler blocks
+retain384 checked successful yields. All three arms reach `ECHILD` before
+restoration/program release; forced cancellation reaps2 adopted descendants.
+The failed workload status in that arm records intentional interruption,
+not a successful complete final block. This retains controller-owned process
+drain, not arbitrary kernel-worker or sleeping selected-frame quiescence.
+[Arms](image-intake-data/batch-29/arms.csv),
+[workload](image-intake-data/batch-29/workload.csv),
+[yields](image-intake-data/batch-29/workload-yields.csv),
+[process retirement](image-intake-data/batch-29/workload-retirement.csv),
+[journals](image-intake-data/batch-29/journals-parts.csv),
+[entry checks](image-intake-data/batch-29/entry-byte-parts.csv).
+
+Newly linked `mlock_drain_remote` has **3 observed compiled real-entry calls**
+in the normal BusyBox window (generation1:1, generation2:2). The separate
+native window observes2; different window lengths do not support a cost or
+rate comparison. The other three new functions have observed zeros; all2,415
+residents are unsampled. All20 observer attachments pass. **No new timing
+samples or eligible observed scalar comparisons:** all2,419 individual
+source/effect differentials and per-call median/tail costs remain unknown.
+Workload equality and checked returns do not prove their shared-state
+invariants or near-native cost.
+[Arrivals](image-intake-data/batch-29/observed-arrivals.csv),
+[counters](image-intake-data/batch-29/sampled-entry-counts.csv),
+[attachments](image-intake-data/batch-29/sampled-attachments.csv),
+[differential scope](image-intake-data/batch-29/sampled-differentials.csv).
+
+Nine host refusals remain native: three trace callbacks exceed the native
+entry register interface (7/6/6 arguments), four mmap helpers lack an entry
+trace site, and two suffixed mmap aliases lack their source/native entry.
+These are emission/link-eligibility refusals, not executed differential
+failures. The shared ABI/entry class belongs to P/RT; no special-case stub,
+address exception or arbitrary call adapter was added.
+[Exact nested refusals](image-intake-data/batch-29/preparation.csv),
+[classification](image-intake-data/batch-29/blocked-classes.csv).
+
+The frozen named historical union moves 2422→2426
+(+4), distinct from2,419 jointly active. Static extracts contain
+4 new roots, 1,588 instruction rows, 37 body records
+and 10 aligned native caller edges; no new timing inference follows.
+All7,245 baseline canonical object/authority/final-IR references retain hashes,
+and the executed main and diagnostic sources match their frozen copies.
+[Code](image-intake-data/batch-29/code-counts.csv),
+[instructions](image-intake-data/batch-29/instructions.csv),
+[caller edges](image-intake-data/batch-29/native-callers.csv),
+[baseline readback](image-intake-data/batch-29/baseline-readback.csv).
+
+PoCs5/6 remain **not accepted** under the [route review](poc-route-review.csv).
+The sleepable load result narrows a real blocker but does not finish either
+acceptance experiment. Source-supplied inverse/lifetime contracts, joint
+rollback across queued effects and real aliased objects, arbitrary sleeping
+selected frames, two genuinely distinct stateful scheduler algorithms and
+worker/IRQ compatibility remain open. Further fixture/hint-policy variants
+stay stopped. The acceptance time-box ends21:26UTC; this checkpoint precedes that deadline and does
+not claim an expired-deadline success. The separate four-arrival headline gain
+does not turn this diagnostic into an accepted PoC. No layout migration or
+state/effect rollback acceptance is claimed.
+
+Raw: `results/rt-image-intake-20261017-01/batch-29/`, `application-29/` and
+`open-next33-prepare/` under that parent. The three primary arms use retained
+runtime358, hash/version in [images](image-intake-data/batch-29/images.csv),
+LLVM18.1.3 source bodies and the inherited2048-subprogram/1m processing limits
+unchanged. Exact source/authority inputs,18 published U tools plus38 retained
+base-tool references, four new object/authority/final-IR triples, both control
+objects, actual diagnostic executable/manager, logs, source audit and commands
+are compressed in the [CRC-read archives](image-intake-data/batch-29/input-archives.csv).
+The first diagnostic host build lacked transitive `function_views.h` and never
+started KVM; its failed argv/output is retained separately. The corrected
+source freezer copies that header in its original relative layout, before the
+successful build and diagnostic guest. This repeats the existing frozen-header
+lesson and grants no verifier credit. Previous pushed cleanup `f9892f917`
+removed39,329 files/232,349,696 allocated bytes; this step's duplicate build and
+raw paths retire only after this analysis and extracts are pushed.

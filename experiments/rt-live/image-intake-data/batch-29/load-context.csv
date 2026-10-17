@@ -1,0 +1,5 @@
+function,context,load_rc,program_type,publication_attempted,publication_rc,lease_while_view,graph_gone,errors
+__x64_sys_sched_get_priority_max,native-entry,0,26,1,7,1,1,0
+__x64_sys_sched_get_priority_max,syscall,0,31,1,-22,-1,1,0
+__x64_sys_time,native-entry,-22,-1,0,,-1,-1,0
+__x64_sys_time,syscall,0,31,1,-22,-1,1,0

@@ -1,0 +1,14 @@
+function,module,status,stage,reason,diagnostic
+__bpf_trace_kmalloc,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__bpf_trace_kmalloc"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""__bpf_trace_kmalloc"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""__bpf_trace_kmalloc"", ""native_arguments"": 7, ""status"": ""native_register_limit""}], ""source"": ""closure-selection""}"
+__bpf_trace_kmem_cache_alloc,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__bpf_trace_kmem_cache_alloc"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""__bpf_trace_kmem_cache_alloc"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""__bpf_trace_kmem_cache_alloc"", ""native_arguments"": 6, ""status"": ""native_register_limit""}], ""source"": ""closure-selection""}"
+__bpf_trace_mm_page_alloc_extfrag,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__bpf_trace_mm_page_alloc_extfrag"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""__bpf_trace_mm_page_alloc_extfrag"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""__bpf_trace_mm_page_alloc_extfrag"", ""native_arguments"": 6, ""status"": ""native_register_limit""}], ""source"": ""closure-selection""}"
+gup_fast_folio_allowed,mm,emitted,,,{}
+gup_signal_pending,mm,emitted,,,{}
+mlock_drain_remote,mm,emitted,,,{}
+mmap_read_lock_killable,mm,native,emit,native-entry: no_entry_trace_site,{}
+mmap_read_trylock,mm,native,emit,native-entry: no_entry_trace_site,{}
+mmap_read_unlock,mm,native,emit,native-entry: no_entry_trace_site,{}
+mmap_read_unlock.13258,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""mmap_read_unlock.13258"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""mmap_read_unlock.13258"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+mmap_write_unlock,mm,native,emit,native-entry: no_entry_trace_site,{}
+mmap_write_unlock.13340,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""mmap_write_unlock.13340"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""mmap_write_unlock.13340"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+need_mlock_drain,mm,emitted,,,{}

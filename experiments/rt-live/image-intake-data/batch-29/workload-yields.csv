@@ -1,0 +1,4 @@
+arm,complete_blocks,yields_per_complete_block,checked_zero_returns,scope
+native,2,384,768,actual complete ordinary-workload block receipts only
+compiled,338,384,129792,actual complete ordinary-workload block receipts only
+failure,336,384,129024,actual complete ordinary-workload block receipts only

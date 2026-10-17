@@ -1,0 +1,17 @@
+arm,function,version,scalar_eligible,native_inputs,compiled_inputs,common_inputs,deterministic_native_inputs,mismatching_inputs,scope
+compiled,gup_fast_folio_allowed,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,gup_fast_folio_allowed,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,gup_fast_folio_allowed,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,gup_fast_folio_allowed,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,gup_signal_pending,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,gup_signal_pending,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,gup_signal_pending,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,gup_signal_pending,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,mlock_drain_remote,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,mlock_drain_remote,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,mlock_drain_remote,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,mlock_drain_remote,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,need_mlock_drain,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,need_mlock_drain,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,need_mlock_drain,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,need_mlock_drain,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof

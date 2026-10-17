@@ -1,0 +1,5 @@
+function,module,normal_compiled_calls,per_call_cost,differential
+gup_fast_folio_allowed,mm,0,not measured,not measured
+gup_signal_pending,mm,0,not measured,not measured
+mlock_drain_remote,mm,3,not measured,not measured
+need_mlock_drain,mm,0,not measured,not measured

@@ -1,0 +1,4 @@
+path,observation,consequence
+kernel/kernel/ebpfos/task_views.c,bpf_prog_get_type_dev requires TRACING;publication also refuses sleepable graphs,syscall-context verification does not authorize task publication
+kernel/kernel/ebpfos/function_native_context.h,"native callable closure excludes private stack,tail calls,exceptions,implicit RCU and unapproved helpers",a program-type extension must retain native-context obligations
+kernel/kernel/bpf/verifier.c,native TRACE_REPLACE load rejects sleepable programs,do not relabel a sleepable body to force native-entry admission
