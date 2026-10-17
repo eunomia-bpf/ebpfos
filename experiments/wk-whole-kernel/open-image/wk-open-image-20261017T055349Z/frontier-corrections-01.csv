@@ -616,3 +616,15 @@ restore_regs,2659,native-boundary,native-boundary: outside original function lac
 emit_ldx_index,2676,native-boundary,native-boundary: outside original function lacks a checked native binding,emit_insn_suffix_SIB
 emit_stx_index,2677,native-boundary,native-boundary: outside original function lacks a checked native binding,emit_insn_suffix_SIB
 bpf_arch_poke_desc_update,2687,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__bpf_arch_text_poke
+mmput_async,2714,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,mmput_async_fn
+__mmput,2716,"native-boundary: native inline arch_atomic_inc in __mmput: refused frame: non-scalar, computational or mult",native-boundary: outside original function lacks a checked native binding,exit_mmap;uprobe_clear_state
+free_task,2720,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,arch_release_task_struct;bpf_task_storage_free;free_kthread_struct
+__put_task_struct_rcu_cb,2721,native-boundary,native-boundary: outside original function lacks a checked native binding,__put_task_struct
+__put_task_struct,2722,"native-boundary: native inline get_current in __put_task_struct: refused frame: non-scalar, computational o",native-boundary: outside original function lacks a checked native binding,mmdrop_async_fn;task_work_cancel_match;task_work_match
+put_task_stack,2728,"native-boundary: native inline arch_atomic_fetch_add in put_task_stack: refused frame: non-scalar, computat",native-boundary: outside original function lacks a checked native binding,thread_stack_free_rcu
+fork_init,2734,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,arch_task_cache_init;free_vm_stack_cache;set_max_threads;uprobes_init
+mm_init,2739,"native-boundary: native inline get_current in mm_init: refused frame: non-scalar, computational or multi-bl",native-boundary: outside original function lacks a checked native binding,mm_free_global_asid
+pidfd_prepare,2749,"native-boundary: native inline get_current in pidfd_prepare: refused frame: non-scalar, computational or mu",native-boundary: outside original function lacks a checked native binding,pidfs_alloc_file
+ptrace_init_task,2757,"native-boundary: native inline get_current in ptrace_init_task: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,__ptrace_link
+free_signal_struct,2760,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,mmdrop_async_fn
