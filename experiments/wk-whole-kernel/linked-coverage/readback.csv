@@ -29,6 +29,12 @@ WK-task-agent-component,graph_instances,12
 WK-task-agent-component,graph_releases,12
 WK-task-agent-component,controller_checks,246
 WK-task-agent-component,native_control_hits,0
+WK-task-agent-demand,linked_exports,2
+WK-task-agent-demand,positive_compiled_calls,1920
+WK-task-agent-demand,graph_instances,12
+WK-task-agent-demand,graph_releases,12
+WK-task-agent-demand,controller_checks,282
+WK-task-agent-demand,native_control_hits,0
 WK-task-agent-live,linked_exports,2
 WK-task-agent-live,positive_compiled_calls,1920
 WK-task-agent-live,graph_instances,12
