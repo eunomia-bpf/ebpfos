@@ -29,6 +29,34 @@ def write(path, rows, columns=None):
     assert path.stat().st_size <= 1_000_000, path
 
 
+def verifier_stop(text):
+    """Read the final checked path, not the earlier static disassembly."""
+    lines = text.strip().splitlines()
+    processed = next((re.search(r'processed (\d+) insns \(limit (\d+)\)', line)
+                      for line in reversed(lines) if line.startswith('processed ')), None)
+    end = next((i for i in range(len(lines) - 1, -1, -1)
+                if lines[i].startswith('processed ')), len(lines))
+    path = lines[:end]
+    validating = [(i, re.match(r"Validating (.*?)\(\) func#(\d+)\.\.\.", line))
+                  for i, line in enumerate(path)]
+    validating = [(i, match) for i, match in validating if match]
+    function = validating[-1][1][1] if validating else ''
+    start = validating[-1][0] + 1 if validating else next(
+        (i for i, line in enumerate(path) if re.match(r'0: R1=ctx\(\)', line)), len(path))
+    instructions = [re.match(r'^\s*(\d+): \(([0-9a-f]{2})\) (.*)', line)
+                    for line in path[start:]]
+    instructions = [match for match in instructions if match]
+    instruction = instructions[-1] if instructions else None
+    operation = instruction[3].split(';', 1)[0].rstrip() if instruction else ''
+    call = re.fullmatch(r'call (.+)', operation)
+    return dict(checked_function=function,
+                instruction=instruction[1] if instruction else '',
+                operation=operation, call_target=call[1] if call else '',
+                diagnostic=path[-1] if path else '',
+                processed=processed[1] if processed else '',
+                instruction_limit=processed[2] if processed else '')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ['run', 'out', 'baseline', 'prepared', 'candidates', 'busybox']:
@@ -89,6 +117,7 @@ def main():
                 updated.add(name)
     oracle = None
     arms, workload, patches, journals, progress, receipts = [], [], [], [], [], []
+    refusals = []
     snapshots_file = kvm / 'snapshots.json.gz'
     snapshots = json.loads(read(snapshots_file)) if snapshots_file.exists() else []
     offered = {(r['function'], r['object'], r['fields'],
@@ -102,6 +131,15 @@ def main():
         assert summary['new_timing_samples'] == 0
         assert summary['workload_ok'] == (arm != 'failure')
         loads = records(folder / 'functions.csv.gz')
+        for load in loads:
+            for copy in ['first', 'second']:
+                if load['load_' + copy] == '0':
+                    continue
+                log = folder / (load['function'] + '-' + copy + '.verifier.gz')
+                if log.is_file():
+                    refusals.append(dict(arm=arm, function=load['function'], copy=copy,
+                        load_rc=load['load_' + copy], log=str(log),
+                        **verifier_stop(read(log).decode(errors='replace'))))
         # Admission and callable entry availability are separate outcomes.
         # A clean cold refusal leaves that function native; it need not abort
         # publication or rollback of the independently eligible residents.
@@ -250,6 +288,8 @@ def main():
             write(args.out / 'update-admissions.csv', update_rows)
     if receipts:
         write(args.out / 'offer-receipts.csv', receipts)
+    if refusals:
+        write(args.out / 'load-refusals.csv', refusals)
 
     members = {r['function'] for r in records(args.busybox)}
     write(args.out / 'functions.csv', [dict(**row, newly_linked=name in new,

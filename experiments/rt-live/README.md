@@ -1,5 +1,15 @@
 # Generic live function updates
 
+`ondemand_collect.py` extracts every failed physical load into
+`load-refusals.csv`: arm, copy, return code, raw log, last checked global,
+instruction, operation/native call target, final diagnostic and processed/limit
+counts. It reads the checked path after global validation or root-context
+initialization, so the static disassembly and earlier prototype warnings do not
+become the reported stop. Missing checked-path evidence stays blank. This is
+diagnostic extraction and changes no admission or publication decision.
+[Eight scheduler logic roots](pointee-logic-analysis.md) retain seven actual
+refusals and one native-result refusal; linked in place remains364/261sched.
+
 `ondemand_prepare.py --body-only` compiles callable providers through the
 ordinary source C export and checked linker without requiring a replaceable
 native entry. Its `compiled` rows can supply `--provider-manifest`; they carry

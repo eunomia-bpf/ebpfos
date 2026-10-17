@@ -1,0 +1,392 @@
+function,role,address,bytes,instruction
+__SCT__tp_func_sched_set_state_tp,native stopped boundary,0xffffffff81634738,e933dabeff,jmp    ffffffff81222170 <__traceiter_sched_set_state_tp>
+__SCT__tp_func_sched_set_state_tp,native stopped boundary,0xffffffff8163473d,0fb9cc,"ud1    %esp,%ecx"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403e90,f30f1efa,endbr64
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403e94,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403e99,4889f8,"mov    %rdi,%rax"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403e9c,8b7f70,"mov    0x70(%rdi),%edi"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403e9f,85ff,"test   %edi,%edi"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403ea1,7826,js     ffffffff81403ec9 <__x64_sys_sched_rr_get_interval+0x39>
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403ea3,4157,push   %r15
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403ea5,4156,push   %r14
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403ea7,4155,push   %r13
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403ea9,4154,push   %r12
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403eab,53,push   %rbx
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403eac,4883ec20,"sub    $0x20,%rsp"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403eb0,488b5868,"mov    0x68(%rax),%rbx"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403eb4,65ff057191dd00,incl   %gs:0xdd9171(%rip)        # ffffffff821dd02c <__preempt_count>
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403ebb,85ff,"test   %edi,%edi"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403ebd,7412,je     ffffffff81403ed1 <__x64_sys_sched_rr_get_interval+0x41>
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403ebf,e8ec1af2ff,call   ffffffff813259b0 <find_task_by_vpid>
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403ec4,4989c6,"mov    %rax,%r14"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403ec7,eb11,jmp    ffffffff81403eda <__x64_sys_sched_rr_get_interval+0x4a>
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403ec9,48c7c0eaffffff,"mov    $0xffffffffffffffea,%rax"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403ed0,c3,ret
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403ed1,654c8b342520d01d82,"mov    %gs:0xffffffff821dd020,%r14"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403eda,4531ff,"xor    %r15d,%r15d"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403edd,4d85f6,"test   %r14,%r14"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403ee0,746c,je     ffffffff81403f4e <__x64_sys_sched_rr_get_interval+0xbe>
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403ee2,488d742410,"lea    0x10(%rsp),%rsi"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403ee7,4c897e08,"mov    %r15,0x8(%rsi)"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403eeb,4c893e,"mov    %r15,(%rsi)"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403eee,4c897ef8,"mov    %r15,-0x8(%rsi)"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403ef2,4c8976f0,"mov    %r14,-0x10(%rsi)"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403ef6,4c89f7,"mov    %r14,%rdi"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403ef9,e882e6e1ff,call   ffffffff81222580 <_task_rq_lock>
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403efe,4989c4,"mov    %rax,%r12"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f01,498b86c8020000,"mov    0x2c8(%r14),%rax"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f08,488b80d8000000,"mov    0xd8(%rax),%rax"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f0f,4885c0,"test   %rax,%rax"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f12,7411,je     ffffffff81403f25 <__x64_sys_sched_rr_get_interval+0x95>
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f14,4c89e7,"mov    %r12,%rdi"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f17,4c89f6,"mov    %r14,%rsi"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f1a,ffd0,call   *%rax
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f1c,89c0,"mov    %eax,%eax"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f1e,4c69f800093d00,"imul   $0x3d0900,%rax,%r15"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f25,4c8b2c24,"mov    (%rsp),%r13"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f29,4d85ed,"test   %r13,%r13"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f2c,7420,je     ffffffff81403f4e <__x64_sys_sched_rr_get_interval+0xbe>
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f2e,4983c448,"add    $0x48,%r12"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f32,4c89e7,"mov    %r12,%rdi"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f35,e8e6f82200,call   ffffffff81633820 <_raw_spin_unlock>
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f3a,4981c564060000,"add    $0x664,%r13"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f41,488b742410,"mov    0x10(%rsp),%rsi"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f46,4c89ef,"mov    %r13,%rdi"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f49,e892f62200,call   ffffffff816335e0 <_raw_spin_unlock_irqrestore>
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f4e,65ff0dd790dd00,decl   %gs:0xdd90d7(%rip)        # ffffffff821dd02c <__preempt_count>
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f55,744e,je     ffffffff81403fa5 <__x64_sys_sched_rr_get_interval+0x115>
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f57,4d85f6,"test   %r14,%r14"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f5a,7434,je     ffffffff81403f90 <__x64_sys_sched_rr_get_interval+0x100>
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f5c,48b9535a9ba02fb84400,"movabs $0x44b82fa09b5a53,%rcx"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f66,4c89f8,"mov    %r15,%rax"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f69,48f7e1,mul    %rcx
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f6c,48c1ea14,"shr    $0x14,%rdx"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f70,4869c200ca9a3b,"imul   $0x3b9aca00,%rdx,%rax"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f77,4929c7,"sub    %rax,%r15"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f7a,4889e7,"mov    %rsp,%rdi"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f7d,488917,"mov    %rdx,(%rdi)"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f80,4c897f08,"mov    %r15,0x8(%rdi)"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f84,4889de,"mov    %rbx,%rsi"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f87,e834730100,call   ffffffff8141b2c0 <put_timespec64>
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f8c,4898,cltq
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f8e,eb07,jmp    ffffffff81403f97 <__x64_sys_sched_rr_get_interval+0x107>
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f90,48c7c0fdffffff,"mov    $0xfffffffffffffffd,%rax"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f97,4883c420,"add    $0x20,%rsp"
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f9b,5b,pop    %rbx
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f9c,415c,pop    %r12
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403f9e,415d,pop    %r13
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403fa0,415e,pop    %r14
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403fa2,415f,pop    %r15
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403fa4,c3,ret
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403fa5,e876e1dfff,call   ffffffff81202120 <preempt_schedule_thunk>
+__x64_sys_sched_rr_get_interval,native source root,0xffffffff81403faa,ebab,jmp    ffffffff81403f57 <__x64_sys_sched_rr_get_interval+0xc7>
+cpupri_cleanup,native source root,0xffffffff814051d0,f30f1efa,endbr64
+cpupri_cleanup,native source root,0xffffffff814051d4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+cpupri_cleanup,native source root,0xffffffff814051d9,488bbf50060000,"mov    0x650(%rdi),%rdi"
+cpupri_cleanup,native source root,0xffffffff814051e0,e97b2be1ff,jmp    ffffffff81217d60 <kfree>
+dattrs_equal,native source root,0xffffffff81284340,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+dattrs_equal,native source root,0xffffffff81284345,b801000000,"mov    $0x1,%eax"
+dattrs_equal,native source root,0xffffffff8128434a,4989f8,"mov    %rdi,%r8"
+dattrs_equal,native source root,0xffffffff8128434d,4909d0,"or     %rdx,%r8"
+dattrs_equal,native source root,0xffffffff81284350,7436,je     ffffffff81284388 <dattrs_equal+0x48>
+dattrs_equal,native source root,0xffffffff81284352,4883ec04,"sub    $0x4,%rsp"
+dattrs_equal,native source root,0xffffffff81284356,4885ff,"test   %rdi,%rdi"
+dattrs_equal,native source root,0xffffffff81284359,4863c6,"movslq %esi,%rax"
+dattrs_equal,native source root,0xffffffff8128435c,488d0487,"lea    (%rdi,%rax,4),%rax"
+dattrs_equal,native source root,0xffffffff81284360,4889e6,"mov    %rsp,%rsi"
+dattrs_equal,native source root,0xffffffff81284363,480f44c6,"cmove  %rsi,%rax"
+dattrs_equal,native source root,0xffffffff81284367,4885d2,"test   %rdx,%rdx"
+dattrs_equal,native source root,0xffffffff8128436a,c706ffffffff,"movl   $0xffffffff,(%rsi)"
+dattrs_equal,native source root,0xffffffff81284370,4863c9,"movslq %ecx,%rcx"
+dattrs_equal,native source root,0xffffffff81284373,488d0c8a,"lea    (%rdx,%rcx,4),%rcx"
+dattrs_equal,native source root,0xffffffff81284377,480f44ce,"cmove  %rsi,%rcx"
+dattrs_equal,native source root,0xffffffff8128437b,8b10,"mov    (%rax),%edx"
+dattrs_equal,native source root,0xffffffff8128437d,31c0,"xor    %eax,%eax"
+dattrs_equal,native source root,0xffffffff8128437f,3b11,"cmp    (%rcx),%edx"
+dattrs_equal,native source root,0xffffffff81284381,0f94c0,sete   %al
+dattrs_equal,native source root,0xffffffff81284384,4883c404,"add    $0x4,%rsp"
+dattrs_equal,native source root,0xffffffff81284388,c3,ret
+do_task_dead,native source root,0xffffffff8131f1b0,f30f1efa,endbr64
+do_task_dead,native source root,0xffffffff8131f1b4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+do_task_dead,native source root,0xffffffff8131f1b9,55,push   %rbp
+do_task_dead,native source root,0xffffffff8131f1ba,4889e5,"mov    %rsp,%rbp"
+do_task_dead,native source root,0xffffffff8131f1bd,4157,push   %r15
+do_task_dead,native source root,0xffffffff8131f1bf,4156,push   %r14
+do_task_dead,native source root,0xffffffff8131f1c1,4154,push   %r12
+do_task_dead,native source root,0xffffffff8131f1c3,53,push   %rbx
+do_task_dead,native source root,0xffffffff8131f1c4,65488b1c2520d01d82,"mov    %gs:0xffffffff821dd020,%rbx"
+do_task_dead,native source root,0xffffffff8131f1cd,4989de,"mov    %rbx,%r14"
+do_task_dead,native source root,0xffffffff8131f1d0,4981c664060000,"add    $0x664,%r14"
+do_task_dead,native source root,0xffffffff8131f1d7,4c89f7,"mov    %r14,%rdi"
+do_task_dead,native source root,0xffffffff8131f1da,e8d1433100,call   ffffffff816335b0 <_raw_spin_lock_irqsave>
+do_task_dead,native source root,0xffffffff8131f1df,4989c7,"mov    %rax,%r15"
+do_task_dead,native source root,0xffffffff8131f1e2,833ddf64dc0000,"cmpl   $0x0,0xdc64df(%rip)        # ffffffff820e56c8 <__tracepoint_sched_set_state_tp+0x8>"
+do_task_dead,native source root,0xffffffff8131f1e9,7e51,jle    ffffffff8131f23c <do_task_dead+0x8c>
+do_task_dead,native source root,0xffffffff8131f1eb,833dd664dc0000,"cmpl   $0x0,0xdc64d6(%rip)        # ffffffff820e56c8 <__tracepoint_sched_set_state_tp+0x8>"
+do_task_dead,native source root,0xffffffff8131f1f2,7e48,jle    ffffffff8131f23c <do_task_dead+0x8c>
+do_task_dead,native source root,0xffffffff8131f1f4,658b052ddeeb00,"mov    %gs:0xebde2d(%rip),%eax        # ffffffff821dd028 <cpu_number>"
+do_task_dead,native source root,0xffffffff8131f1fb,89c0,"mov    %eax,%eax"
+do_task_dead,native source root,0xffffffff8131f1fd,480fa3050bd5dc00,"bt     %rax,0xdcd50b(%rip)        # ffffffff820ec710 <__cpu_online_mask>"
+do_task_dead,native source root,0xffffffff8131f205,7335,jae    ffffffff8131f23c <do_task_dead+0x8c>
+do_task_dead,native source root,0xffffffff8131f207,837b1800,"cmpl   $0x0,0x18(%rbx)"
+do_task_dead,native source root,0xffffffff8131f20b,752f,jne    ffffffff8131f23c <do_task_dead+0x8c>
+do_task_dead,native source root,0xffffffff8131f20d,4c8b2594c3db00,"mov    0xdbc394(%rip),%r12        # ffffffff820db5a8 <tracepoint_srcu>"
+do_task_dead,native source root,0xffffffff8131f214,6549ff0424,incq   %gs:(%r12)
+do_task_dead,native source root,0xffffffff8131f219,488b05d064dc00,"mov    0xdc64d0(%rip),%rax        # ffffffff820e56f0 <__tracepoint_sched_set_state_tp+0x30>"
+do_task_dead,native source root,0xffffffff8131f220,4885c0,"test   %rax,%rax"
+do_task_dead,native source root,0xffffffff8131f223,7411,je     ffffffff8131f236 <do_task_dead+0x86>
+do_task_dead,native source root,0xffffffff8131f225,488b7808,"mov    0x8(%rax),%rdi"
+do_task_dead,native source root,0xffffffff8131f229,4889de,"mov    %rbx,%rsi"
+do_task_dead,native source root,0xffffffff8131f22c,ba80000000,"mov    $0x80,%edx"
+do_task_dead,native source root,0xffffffff8131f231,e802553100,call   ffffffff81634738 <__SCT__tp_func_sched_set_state_tp>
+do_task_dead,native source root,0xffffffff8131f236,6549ff442408,incq   %gs:0x8(%r12)
+do_task_dead,native source root,0xffffffff8131f23c,c7431880000000,"movl   $0x80,0x18(%rbx)"
+do_task_dead,native source root,0xffffffff8131f243,4c89f7,"mov    %r14,%rdi"
+do_task_dead,native source root,0xffffffff8131f246,4c89fe,"mov    %r15,%rsi"
+do_task_dead,native source root,0xffffffff8131f249,e892433100,call   ffffffff816335e0 <_raw_spin_unlock_irqrestore>
+do_task_dead,native source root,0xffffffff8131f24e,804b2d80,"orb    $0x80,0x2d(%rbx)"
+do_task_dead,native source root,0xffffffff8131f252,31ff,"xor    %edi,%edi"
+do_task_dead,native source root,0xffffffff8131f254,e8d7e83000,call   ffffffff8162db30 <__schedule>
+do_task_dead,native source root,0xffffffff8131f259,0f0b,ud2
+free_sched_domains,native source root,0xffffffff81405370,f30f1efa,endbr64
+free_sched_domains,native source root,0xffffffff81405374,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+free_sched_domains,native source root,0xffffffff81405379,e9e229e1ff,jmp    ffffffff81217d60 <kfree>
+gov_attr_set_put,native stopped boundary,0xffffffff81560760,f30f1efa,endbr64
+gov_attr_set_put,native stopped boundary,0xffffffff81560764,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+gov_attr_set_put,native stopped boundary,0xffffffff81560769,55,push   %rbp
+gov_attr_set_put,native stopped boundary,0xffffffff8156076a,4157,push   %r15
+gov_attr_set_put,native stopped boundary,0xffffffff8156076c,4156,push   %r14
+gov_attr_set_put,native stopped boundary,0xffffffff8156076e,4154,push   %r12
+gov_attr_set_put,native stopped boundary,0xffffffff81560770,53,push   %rbx
+gov_attr_set_put,native stopped boundary,0xffffffff81560771,4989f4,"mov    %rsi,%r12"
+gov_attr_set_put,native stopped boundary,0xffffffff81560774,4889fb,"mov    %rdi,%rbx"
+gov_attr_set_put,native stopped boundary,0xffffffff81560777,4c8d7750,"lea    0x50(%rdi),%r14"
+gov_attr_set_put,native stopped boundary,0xffffffff8156077b,654c8b3c2520d01d82,"mov    %gs:0xffffffff821dd020,%r15"
+gov_attr_set_put,native stopped boundary,0xffffffff81560784,31c0,"xor    %eax,%eax"
+gov_attr_set_put,native stopped boundary,0xffffffff81560786,f04c0fb17f50,"lock cmpxchg %r15,0x50(%rdi)"
+gov_attr_set_put,native stopped boundary,0xffffffff8156078c,7408,je     ffffffff81560796 <gov_attr_set_put+0x36>
+gov_attr_set_put,native stopped boundary,0xffffffff8156078e,4c89f7,"mov    %r14,%rdi"
+gov_attr_set_put,native stopped boundary,0xffffffff81560791,e8cae50c00,call   ffffffff8162ed60 <__mutex_lock_slowpath>
+gov_attr_set_put,native stopped boundary,0xffffffff81560796,498b0424,"mov    (%r12),%rax"
+gov_attr_set_put,native stopped boundary,0xffffffff8156079a,498b4c2408,"mov    0x8(%r12),%rcx"
+gov_attr_set_put,native stopped boundary,0xffffffff8156079f,48894808,"mov    %rcx,0x8(%rax)"
+gov_attr_set_put,native stopped boundary,0xffffffff815607a3,488901,"mov    %rax,(%rcx)"
+gov_attr_set_put,native stopped boundary,0xffffffff815607a6,48b8000100000000adde,"movabs $0xdead000000000100,%rax"
+gov_attr_set_put,native stopped boundary,0xffffffff815607b0,49890424,"mov    %rax,(%r12)"
+gov_attr_set_put,native stopped boundary,0xffffffff815607b4,4883c822,"or     $0x22,%rax"
+gov_attr_set_put,native stopped boundary,0xffffffff815607b8,4989442408,"mov    %rax,0x8(%r12)"
+gov_attr_set_put,native stopped boundary,0xffffffff815607bd,8b6b68,"mov    0x68(%rbx),%ebp"
+gov_attr_set_put,native stopped boundary,0xffffffff815607c0,ffcd,dec    %ebp
+gov_attr_set_put,native stopped boundary,0xffffffff815607c2,896b68,"mov    %ebp,0x68(%rbx)"
+gov_attr_set_put,native stopped boundary,0xffffffff815607c5,31c9,"xor    %ecx,%ecx"
+gov_attr_set_put,native stopped boundary,0xffffffff815607c7,4c89f8,"mov    %r15,%rax"
+gov_attr_set_put,native stopped boundary,0xffffffff815607ca,f0480fb14b50,"lock cmpxchg %rcx,0x50(%rbx)"
+gov_attr_set_put,native stopped boundary,0xffffffff815607d0,7408,je     ffffffff815607da <gov_attr_set_put+0x7a>
+gov_attr_set_put,native stopped boundary,0xffffffff815607d2,4c89f7,"mov    %r14,%rdi"
+gov_attr_set_put,native stopped boundary,0xffffffff815607d5,e8a6ce0c00,call   ffffffff8162d680 <__mutex_unlock_slowpath>
+gov_attr_set_put,native stopped boundary,0xffffffff815607da,85ed,"test   %ebp,%ebp"
+gov_attr_set_put,native stopped boundary,0xffffffff815607dc,7508,jne    ffffffff815607e6 <gov_attr_set_put+0x86>
+gov_attr_set_put,native stopped boundary,0xffffffff815607de,4889df,"mov    %rbx,%rdi"
+gov_attr_set_put,native stopped boundary,0xffffffff815607e1,e84a94cfff,call   ffffffff81259c30 <kobject_put>
+gov_attr_set_put,native stopped boundary,0xffffffff815607e6,89e8,"mov    %ebp,%eax"
+gov_attr_set_put,native stopped boundary,0xffffffff815607e8,5b,pop    %rbx
+gov_attr_set_put,native stopped boundary,0xffffffff815607e9,415c,pop    %r12
+gov_attr_set_put,native stopped boundary,0xffffffff815607eb,415e,pop    %r14
+gov_attr_set_put,native stopped boundary,0xffffffff815607ed,415f,pop    %r15
+gov_attr_set_put,native stopped boundary,0xffffffff815607ef,5d,pop    %rbp
+gov_attr_set_put,native stopped boundary,0xffffffff815607f0,c3,ret
+irq_work_sync,native stopped boundary,0xffffffff8125a210,f30f1efa,endbr64
+irq_work_sync,native stopped boundary,0xffffffff8125a214,4157,push   %r15
+irq_work_sync,native stopped boundary,0xffffffff8125a216,4156,push   %r14
+irq_work_sync,native stopped boundary,0xffffffff8125a218,53,push   %rbx
+irq_work_sync,native stopped boundary,0xffffffff8125a219,4889fb,"mov    %rdi,%rbx"
+irq_work_sync,native stopped boundary,0xffffffff8125a21c,488b054525e900,"mov    0xe92545(%rip),%rax        # ffffffff820ec768 <__pi_boot_cpu_data+0x30>"
+irq_work_sync,native stopped boundary,0xffffffff8125a223,0fbae009,"bt     $0x9,%eax"
+irq_work_sync,native stopped boundary,0xffffffff8125a227,724b,jb     ffffffff8125a274 <irq_work_sync+0x64>
+irq_work_sync,native stopped boundary,0xffffffff8125a229,4c8d7318,"lea    0x18(%rbx),%r14"
+irq_work_sync,native stopped boundary,0xffffffff8125a22d,654c8b3c2520d01d82,"mov    %gs:0xffffffff821dd020,%r15"
+irq_work_sync,native stopped boundary,0xffffffff8125a236,4c897b18,"mov    %r15,0x18(%rbx)"
+irq_work_sync,native stopped boundary,0xffffffff8125a23a,833d87b4e80000,"cmpl   $0x0,0xe8b487(%rip)        # ffffffff820e56c8 <__tracepoint_sched_set_state_tp+0x8>"
+irq_work_sync,native stopped boundary,0xffffffff8125a241,7f19,jg     ffffffff8125a25c <irq_work_sync+0x4c>
+irq_work_sync,native stopped boundary,0xffffffff8125a243,b802000000,"mov    $0x2,%eax"
+irq_work_sync,native stopped boundary,0xffffffff8125a248,41874718,"xchg   %eax,0x18(%r15)"
+irq_work_sync,native stopped boundary,0xffffffff8125a24c,f7430802000000,"testl  $0x2,0x8(%rbx)"
+irq_work_sync,native stopped boundary,0xffffffff8125a253,742c,je     ffffffff8125a281 <irq_work_sync+0x71>
+irq_work_sync,native stopped boundary,0xffffffff8125a255,e876383d00,call   ffffffff8162dad0 <schedule>
+irq_work_sync,native stopped boundary,0xffffffff8125a25a,ebde,jmp    ffffffff8125a23a <irq_work_sync+0x2a>
+irq_work_sync,native stopped boundary,0xffffffff8125a25c,833d65b4e80000,"cmpl   $0x0,0xe8b465(%rip)        # ffffffff820e56c8 <__tracepoint_sched_set_state_tp+0x8>"
+irq_work_sync,native stopped boundary,0xffffffff8125a263,7ede,jle    ffffffff8125a243 <irq_work_sync+0x33>
+irq_work_sync,native stopped boundary,0xffffffff8125a265,4c89ff,"mov    %r15,%rdi"
+irq_work_sync,native stopped boundary,0xffffffff8125a268,be02000000,"mov    $0x2,%esi"
+irq_work_sync,native stopped boundary,0xffffffff8125a26d,e89e7efcff,call   ffffffff81222110 <__do_trace_sched_set_state_tp>
+irq_work_sync,native stopped boundary,0xffffffff8125a272,ebcf,jmp    ffffffff8125a243 <irq_work_sync+0x33>
+irq_work_sync,native stopped boundary,0xffffffff8125a274,f7430802000000,"testl  $0x2,0x8(%rbx)"
+irq_work_sync,native stopped boundary,0xffffffff8125a27b,7416,je     ffffffff8125a293 <irq_work_sync+0x83>
+irq_work_sync,native stopped boundary,0xffffffff8125a27d,f390,pause
+irq_work_sync,native stopped boundary,0xffffffff8125a27f,ebf3,jmp    ffffffff8125a274 <irq_work_sync+0x64>
+irq_work_sync,native stopped boundary,0xffffffff8125a281,4c89f7,"mov    %r14,%rdi"
+irq_work_sync,native stopped boundary,0xffffffff8125a284,e837020000,call   ffffffff8125a4c0 <finish_rcuwait>
+irq_work_sync,native stopped boundary,0xffffffff8125a289,5b,pop    %rbx
+irq_work_sync,native stopped boundary,0xffffffff8125a28a,415e,pop    %r14
+irq_work_sync,native stopped boundary,0xffffffff8125a28c,415f,pop    %r15
+irq_work_sync,native stopped boundary,0xffffffff8125a28e,e9edd8fbff,jmp    ffffffff81217b80 <synchronize_rcu>
+irq_work_sync,native stopped boundary,0xffffffff8125a293,5b,pop    %rbx
+irq_work_sync,native stopped boundary,0xffffffff8125a294,415e,pop    %r14
+irq_work_sync,native stopped boundary,0xffffffff8125a296,415f,pop    %r15
+irq_work_sync,native stopped boundary,0xffffffff8125a298,c3,ret
+kfree,native stopped boundary,0xffffffff81217d60,f30f1efa,endbr64
+kfree,native stopped boundary,0xffffffff81217d64,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+kfree,native stopped boundary,0xffffffff81217d69,53,push   %rbx
+kfree,native stopped boundary,0xffffffff81217d6a,4889fb,"mov    %rdi,%rbx"
+kfree,native stopped boundary,0xffffffff81217d6d,833d94cbec0000,"cmpl   $0x0,0xeccb94(%rip)        # ffffffff820e4908 <__tracepoint_kfree+0x8>"
+kfree,native stopped boundary,0xffffffff81217d74,7f7d,jg     ffffffff81217df3 <kfree+0x93>
+kfree,native stopped boundary,0xffffffff81217d76,4883fb11,"cmp    $0x11,%rbx"
+kfree,native stopped boundary,0xffffffff81217d7a,0f8285000000,jb     ffffffff81217e05 <kfree+0xa5>
+kfree,native stopped boundary,0xffffffff81217d80,488b05c10f7e00,"mov    0x7e0fc1(%rip),%rax        # ffffffff819f8d48 <vmemmap_base>"
+kfree,native stopped boundary,0xffffffff81217d87,48c7c100000080,"mov    $0xffffffff80000000,%rcx"
+kfree,native stopped boundary,0xffffffff81217d8e,4839cb,"cmp    %rcx,%rbx"
+kfree,native stopped boundary,0xffffffff81217d91,7209,jb     ffffffff81217d9c <kfree+0x3c>
+kfree,native stopped boundary,0xffffffff81217d93,488b0d7692df00,"mov    0xdf9276(%rip),%rcx        # ffffffff82011010 <phys_base>"
+kfree,native stopped boundary,0xffffffff81217d9a,eb07,jmp    ffffffff81217da3 <kfree+0x43>
+kfree,native stopped boundary,0xffffffff81217d9c,482b0dad0f7e00,"sub    0x7e0fad(%rip),%rcx        # ffffffff819f8d50 <page_offset_base>"
+kfree,native stopped boundary,0xffffffff81217da3,4801d9,"add    %rbx,%rcx"
+kfree,native stopped boundary,0xffffffff81217da6,4881e900000080,"sub    $0xffffffff80000000,%rcx"
+kfree,native stopped boundary,0xffffffff81217dad,48c1e906,"shr    $0x6,%rcx"
+kfree,native stopped boundary,0xffffffff81217db1,4883e1c0,"and    $0xffffffffffffffc0,%rcx"
+kfree,native stopped boundary,0xffffffff81217db5,488d3c08,"lea    (%rax,%rcx,1),%rdi"
+kfree,native stopped boundary,0xffffffff81217db9,488b440808,"mov    0x8(%rax,%rcx,1),%rax"
+kfree,native stopped boundary,0xffffffff81217dbe,4889c6,"mov    %rax,%rsi"
+kfree,native stopped boundary,0xffffffff81217dc1,48ffce,dec    %rsi
+kfree,native stopped boundary,0xffffffff81217dc4,a801,"test   $0x1,%al"
+kfree,native stopped boundary,0xffffffff81217dc6,480f44f7,"cmove  %rdi,%rsi"
+kfree,native stopped boundary,0xffffffff81217dca,0fb64633,"movzbl 0x33(%rsi),%eax"
+kfree,native stopped boundary,0xffffffff81217dce,c1e018,"shl    $0x18,%eax"
+kfree,native stopped boundary,0xffffffff81217dd1,3d000000f5,"cmp    $0xf5000000,%eax"
+kfree,native stopped boundary,0xffffffff81217dd6,7512,jne    ffffffff81217dea <kfree+0x8a>
+kfree,native stopped boundary,0xffffffff81217dd8,4885f6,"test   %rsi,%rsi"
+kfree,native stopped boundary,0xffffffff81217ddb,740d,je     ffffffff81217dea <kfree+0x8a>
+kfree,native stopped boundary,0xffffffff81217ddd,488b7e08,"mov    0x8(%rsi),%rdi"
+kfree,native stopped boundary,0xffffffff81217de1,4889da,"mov    %rbx,%rdx"
+kfree,native stopped boundary,0xffffffff81217de4,5b,pop    %rbx
+kfree,native stopped boundary,0xffffffff81217de5,e926010000,jmp    ffffffff81217f10 <slab_free>
+kfree,native stopped boundary,0xffffffff81217dea,4889de,"mov    %rbx,%rsi"
+kfree,native stopped boundary,0xffffffff81217ded,5b,pop    %rbx
+kfree,native stopped boundary,0xffffffff81217dee,e96d000000,jmp    ffffffff81217e60 <free_large_kmalloc>
+kfree,native stopped boundary,0xffffffff81217df3,488b7c2408,"mov    0x8(%rsp),%rdi"
+kfree,native stopped boundary,0xffffffff81217df8,4889de,"mov    %rbx,%rsi"
+kfree,native stopped boundary,0xffffffff81217dfb,e810000000,call   ffffffff81217e10 <__do_trace_kfree>
+kfree,native stopped boundary,0xffffffff81217e00,e971ffffff,jmp    ffffffff81217d76 <kfree+0x16>
+kfree,native stopped boundary,0xffffffff81217e05,5b,pop    %rbx
+kfree,native stopped boundary,0xffffffff81217e06,c3,ret
+put_timespec64,native stopped boundary,0xffffffff8141b2c0,f30f1efa,endbr64
+put_timespec64,native stopped boundary,0xffffffff8141b2c4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+put_timespec64,native stopped boundary,0xffffffff8141b2c9,4883ec10,"sub    $0x10,%rsp"
+put_timespec64,native stopped boundary,0xffffffff8141b2cd,488b07,"mov    (%rdi),%rax"
+put_timespec64,native stopped boundary,0xffffffff8141b2d0,48890424,"mov    %rax,(%rsp)"
+put_timespec64,native stopped boundary,0xffffffff8141b2d4,488b4708,"mov    0x8(%rdi),%rax"
+put_timespec64,native stopped boundary,0xffffffff8141b2d8,4889442408,"mov    %rax,0x8(%rsp)"
+put_timespec64,native stopped boundary,0xffffffff8141b2dd,48b9efcdab8967452301,"movabs $0x123456789abcdef,%rcx"
+put_timespec64,native stopped boundary,0xffffffff8141b2e7,b8f2ffffff,"mov    $0xfffffff2,%eax"
+put_timespec64,native stopped boundary,0xffffffff8141b2ec,4883feef,"cmp    $0xffffffffffffffef,%rsi"
+put_timespec64,native stopped boundary,0xffffffff8141b2f0,772f,ja     ffffffff8141b321 <put_timespec64+0x61>
+put_timespec64,native stopped boundary,0xffffffff8141b2f2,4889f2,"mov    %rsi,%rdx"
+put_timespec64,native stopped boundary,0xffffffff8141b2f5,4883c610,"add    $0x10,%rsi"
+put_timespec64,native stopped boundary,0xffffffff8141b2f9,4839ce,"cmp    %rcx,%rsi"
+put_timespec64,native stopped boundary,0xffffffff8141b2fc,7723,ja     ffffffff8141b321 <put_timespec64+0x61>
+put_timespec64,native stopped boundary,0xffffffff8141b2fe,90,nop
+put_timespec64,native stopped boundary,0xffffffff8141b2ff,90,nop
+put_timespec64,native stopped boundary,0xffffffff8141b300,90,nop
+put_timespec64,native stopped boundary,0xffffffff8141b301,4889e6,"mov    %rsp,%rsi"
+put_timespec64,native stopped boundary,0xffffffff8141b304,b910000000,"mov    $0x10,%ecx"
+put_timespec64,native stopped boundary,0xffffffff8141b309,4889d7,"mov    %rdx,%rdi"
+put_timespec64,native stopped boundary,0xffffffff8141b30c,f3a4,"rep movsb %ds:(%rsi),%es:(%rdi)"
+put_timespec64,native stopped boundary,0xffffffff8141b30e,90,nop
+put_timespec64,native stopped boundary,0xffffffff8141b30f,90,nop
+put_timespec64,native stopped boundary,0xffffffff8141b310,90,nop
+put_timespec64,native stopped boundary,0xffffffff8141b311,90,nop
+put_timespec64,native stopped boundary,0xffffffff8141b312,90,nop
+put_timespec64,native stopped boundary,0xffffffff8141b313,90,nop
+put_timespec64,native stopped boundary,0xffffffff8141b314,31d2,"xor    %edx,%edx"
+put_timespec64,native stopped boundary,0xffffffff8141b316,4885c9,"test   %rcx,%rcx"
+put_timespec64,native stopped boundary,0xffffffff8141b319,b8f2ffffff,"mov    $0xfffffff2,%eax"
+put_timespec64,native stopped boundary,0xffffffff8141b31e,0f44c2,"cmove  %edx,%eax"
+put_timespec64,native stopped boundary,0xffffffff8141b321,4883c410,"add    $0x10,%rsp"
+put_timespec64,native stopped boundary,0xffffffff8141b325,c3,ret
+sugov_exit,native source root,0xffffffff81404aa0,f30f1efa,endbr64
+sugov_exit,native source root,0xffffffff81404aa4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+sugov_exit,native source root,0xffffffff81404aa9,4157,push   %r15
+sugov_exit,native source root,0xffffffff81404aab,4156,push   %r14
+sugov_exit,native source root,0xffffffff81404aad,4154,push   %r12
+sugov_exit,native source root,0xffffffff81404aaf,53,push   %rbx
+sugov_exit,native source root,0xffffffff81404ab0,4889fb,"mov    %rdi,%rbx"
+sugov_exit,native source root,0xffffffff81404ab3,4c8b7758,"mov    0x58(%rdi),%r14"
+sugov_exit,native source root,0xffffffff81404ab7,4d8b6608,"mov    0x8(%r14),%r12"
+sugov_exit,native source root,0xffffffff81404abb,654c8b3c2520d01d82,"mov    %gs:0xffffffff821dd020,%r15"
+sugov_exit,native source root,0xffffffff81404ac4,31c0,"xor    %eax,%eax"
+sugov_exit,native source root,0xffffffff81404ac6,f04c0fb13d21eedf00,"lock cmpxchg %r15,0xdfee21(%rip)        # ffffffff822038f0 <global_tunables_lock>"
+sugov_exit,native source root,0xffffffff81404acf,740c,je     ffffffff81404add <sugov_exit+0x3d>
+sugov_exit,native source root,0xffffffff81404ad1,48c7c7f0382082,"mov    $0xffffffff822038f0,%rdi"
+sugov_exit,native source root,0xffffffff81404ad8,e883a22200,call   ffffffff8162ed60 <__mutex_lock_slowpath>
+sugov_exit,native source root,0xffffffff81404add,498d7610,"lea    0x10(%r14),%rsi"
+sugov_exit,native source root,0xffffffff81404ae1,4c89e7,"mov    %r12,%rdi"
+sugov_exit,native source root,0xffffffff81404ae4,e877bc1500,call   ffffffff81560760 <gov_attr_set_put>
+sugov_exit,native source root,0xffffffff81404ae9,48c7435800000000,"movq   $0x0,0x58(%rbx)"
+sugov_exit,native source root,0xffffffff81404af1,85c0,"test   %eax,%eax"
+sugov_exit,native source root,0xffffffff81404af3,7518,jne    ffffffff81404b0d <sugov_exit+0x6d>
+sugov_exit,native source root,0xffffffff81404af5,488b052461e300,"mov    0xe36124(%rip),%rax        # ffffffff8223ac20 <cpufreq_driver>"
+sugov_exit,native source root,0xffffffff81404afc,f6401008,"testb  $0x8,0x10(%rax)"
+sugov_exit,native source root,0xffffffff81404b00,750b,jne    ffffffff81404b0d <sugov_exit+0x6d>
+sugov_exit,native source root,0xffffffff81404b02,48c705fbeddf0000000000,"movq   $0x0,0xdfedfb(%rip)        # ffffffff82203908 <global_tunables>"
+sugov_exit,native source root,0xffffffff81404b0d,31c9,"xor    %ecx,%ecx"
+sugov_exit,native source root,0xffffffff81404b0f,4c89f8,"mov    %r15,%rax"
+sugov_exit,native source root,0xffffffff81404b12,f0480fb10dd5eddf00,"lock cmpxchg %rcx,0xdfedd5(%rip)        # ffffffff822038f0 <global_tunables_lock>"
+sugov_exit,native source root,0xffffffff81404b1b,740c,je     ffffffff81404b29 <sugov_exit+0x89>
+sugov_exit,native source root,0xffffffff81404b1d,48c7c7f0382082,"mov    $0xffffffff822038f0,%rdi"
+sugov_exit,native source root,0xffffffff81404b24,e8578b2200,call   ffffffff8162d680 <__mutex_unlock_slowpath>
+sugov_exit,native source root,0xffffffff81404b29,4c89f7,"mov    %r14,%rdi"
+sugov_exit,native source root,0xffffffff81404b2c,e8cfb02000,call   ffffffff8160fc00 <sugov_kthread_stop>
+sugov_exit,native source root,0xffffffff81404b31,4c89f7,"mov    %r14,%rdi"
+sugov_exit,native source root,0xffffffff81404b34,e82732e1ff,call   ffffffff81217d60 <kfree>
+sugov_exit,native source root,0xffffffff81404b39,4889df,"mov    %rbx,%rdi"
+sugov_exit,native source root,0xffffffff81404b3c,5b,pop    %rbx
+sugov_exit,native source root,0xffffffff81404b3d,415c,pop    %r12
+sugov_exit,native source root,0xffffffff81404b3f,415e,pop    %r14
+sugov_exit,native source root,0xffffffff81404b41,415f,pop    %r15
+sugov_exit,native source root,0xffffffff81404b43,e968b51500,jmp    ffffffff815600b0 <cpufreq_disable_fast_switch>
+sugov_stop,native source root,0xffffffff81404cc0,f30f1efa,endbr64
+sugov_stop,native source root,0xffffffff81404cc4,0f1f440000,"nopl   0x0(%rax,%rax,1)"
+sugov_stop,native source root,0xffffffff81404cc9,4156,push   %r14
+sugov_stop,native source root,0xffffffff81404ccb,53,push   %rbx
+sugov_stop,native source root,0xffffffff81404ccc,4989fe,"mov    %rdi,%r14"
+sugov_stop,native source root,0xffffffff81404ccf,488b5f58,"mov    0x58(%rdi),%rbx"
+sugov_stop,native source root,0xffffffff81404cd3,31c9,"xor    %ecx,%ecx"
+sugov_stop,native source root,0xffffffff81404cd5,410fb616,"movzbl (%r14),%edx"
+sugov_stop,native source root,0xffffffff81404cd9,48c7c0ffffffff,"mov    $0xffffffffffffffff,%rax"
+sugov_stop,native source root,0xffffffff81404ce0,48d3e0,"shl    %cl,%rax"
+sugov_stop,native source root,0xffffffff81404ce3,21d0,"and    %edx,%eax"
+sugov_stop,native source root,0xffffffff81404ce5,742f,je     ffffffff81404d16 <sugov_stop+0x56>
+sugov_stop,native source root,0xffffffff81404ce7,f3480fbcc8,"tzcnt  %rax,%rcx"
+sugov_stop,native source root,0xffffffff81404cec,f7c1f8ffffff,"test   $0xfffffff8,%ecx"
+sugov_stop,native source root,0xffffffff81404cf2,7522,jne    ffffffff81404d16 <sugov_stop+0x56>
+sugov_stop,native source root,0xffffffff81404cf4,89c8,"mov    %ecx,%eax"
+sugov_stop,native source root,0xffffffff81404cf6,83e007,"and    $0x7,%eax"
+sugov_stop,native source root,0xffffffff81404cf9,488b04c5e08d9f81,"mov    -0x7e607220(,%rax,8),%rax"
+sugov_stop,native source root,0xffffffff81404d01,48c78048fc1d8200000000,"movq   $0x0,-0x7de203b8(%rax)"
+sugov_stop,native source root,0xffffffff81404d0c,ffc1,inc    %ecx
+sugov_stop,native source root,0xffffffff81404d0e,83e10f,"and    $0xf,%ecx"
+sugov_stop,native source root,0xffffffff81404d11,83f908,"cmp    $0x8,%ecx"
+sugov_stop,native source root,0xffffffff81404d14,72bf,jb     ffffffff81404cd5 <sugov_stop+0x15>
+sugov_stop,native source root,0xffffffff81404d16,e8652ee1ff,call   ffffffff81217b80 <synchronize_rcu>
+sugov_stop,native source root,0xffffffff81404d1b,4180be7902000000,"cmpb   $0x0,0x279(%r14)"
+sugov_stop,native source root,0xffffffff81404d23,7404,je     ffffffff81404d29 <sugov_stop+0x69>
+sugov_stop,native source root,0xffffffff81404d25,5b,pop    %rbx
+sugov_stop,native source root,0xffffffff81404d26,415e,pop    %r14
+sugov_stop,native source root,0xffffffff81404d28,c3,ret
+sugov_stop,native source root,0xffffffff81404d29,488d7b40,"lea    0x40(%rbx),%rdi"
+sugov_stop,native source root,0xffffffff81404d2d,e8de54e5ff,call   ffffffff8125a210 <irq_work_sync>
+sugov_stop,native source root,0xffffffff81404d32,4883c360,"add    $0x60,%rbx"
+sugov_stop,native source root,0xffffffff81404d36,4889df,"mov    %rbx,%rdi"
+sugov_stop,native source root,0xffffffff81404d39,31f6,"xor    %esi,%esi"
+sugov_stop,native source root,0xffffffff81404d3b,5b,pop    %rbx
+sugov_stop,native source root,0xffffffff81404d3c,415e,pop    %r14
+sugov_stop,native source root,0xffffffff81404d3e,e9cdb52000,jmp    ffffffff81610310 <__kthread_cancel_work_sync>

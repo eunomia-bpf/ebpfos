@@ -1,0 +1,9 @@
+function,source_own_admitted,source_diagnostic,preparation,reason,detail,linked,new_source_admission_credit
+cpupri_cleanup,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",emitted,,{},False,0
+__x64_sys_sched_rr_get_interval,False,"arg#0 pointer type STRUCT rq must point to scalar, or struct with scalar",emitted,,{},False,0
+dattrs_equal,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",emitted,,{},False,0
+do_task_dead,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",emitted,,{},False,0
+free_sched_domains,False,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",emitted,,{},False,0
+preempt_model_str,False,"arg#0 pointer type STRUCT seq_buf must point to scalar, or struct with scalar",native,native-entry: emitted_native_contract_result,{},False,0
+sugov_stop,False,"arg#0 pointer type STRUCT irq_work must point to scalar, or struct with scalar",emitted,,{},False,0
+sugov_exit,False,"arg#0 pointer type STRUCT gov_attr_set must point to scalar, or struct with scalar",emitted,,{},False,0

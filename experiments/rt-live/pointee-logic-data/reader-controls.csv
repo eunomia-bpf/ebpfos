@@ -1,0 +1,38 @@
+case,scope,expected_function,expected_instruction,expected_operation,passed
+cpupri_cleanup-compiled-first,actual KVM physical load log,cpupri_cleanup,10,call kfree#62550,True
+cpupri_cleanup-compiled-second,actual KVM physical load log,cpupri_cleanup,10,call kfree#62550,True
+cpupri_cleanup-failure-first,actual KVM physical load log,cpupri_cleanup,10,call kfree#62550,True
+cpupri_cleanup-failure-second,actual KVM physical load log,cpupri_cleanup,10,call kfree#62550,True
+cpupri_cleanup-static-prefix,actual log with misleading diagnostic-only prefix,cpupri_cleanup,10,call kfree#62550,True
+dattrs_equal-compiled-first,actual KVM physical load log,dattrs_equal,33,r1 += r2,True
+dattrs_equal-compiled-second,actual KVM physical load log,dattrs_equal,33,r1 += r2,True
+dattrs_equal-failure-first,actual KVM physical load log,dattrs_equal,33,r1 += r2,True
+dattrs_equal-failure-second,actual KVM physical load log,dattrs_equal,33,r1 += r2,True
+dattrs_equal-static-prefix,actual log with misleading diagnostic-only prefix,dattrs_equal,33,r1 += r2,True
+do_task_dead-compiled-first,actual KVM physical load log,do_task_dead,62,call __SCT__tp_func_sched_set_state_tp#24929,True
+do_task_dead-compiled-second,actual KVM physical load log,do_task_dead,62,call __SCT__tp_func_sched_set_state_tp#24929,True
+do_task_dead-failure-first,actual KVM physical load log,do_task_dead,62,call __SCT__tp_func_sched_set_state_tp#24929,True
+do_task_dead-failure-second,actual KVM physical load log,do_task_dead,62,call __SCT__tp_func_sched_set_state_tp#24929,True
+do_task_dead-static-prefix,actual log with misleading diagnostic-only prefix,do_task_dead,62,call __SCT__tp_func_sched_set_state_tp#24929,True
+free_sched_domains-compiled-first,actual KVM physical load log,free_sched_domains,10,call kfree#62550,True
+free_sched_domains-compiled-second,actual KVM physical load log,free_sched_domains,10,call kfree#62550,True
+free_sched_domains-failure-first,actual KVM physical load log,free_sched_domains,10,call kfree#62550,True
+free_sched_domains-failure-second,actual KVM physical load log,free_sched_domains,10,call kfree#62550,True
+free_sched_domains-static-prefix,actual log with misleading diagnostic-only prefix,free_sched_domains,10,call kfree#62550,True
+sugov_exit-compiled-first,actual KVM physical load log,sugov_exit,30,call gov_attr_set_put#59891,True
+sugov_exit-compiled-second,actual KVM physical load log,sugov_exit,30,call gov_attr_set_put#59891,True
+sugov_exit-failure-first,actual KVM physical load log,sugov_exit,30,call gov_attr_set_put#59891,True
+sugov_exit-failure-second,actual KVM physical load log,sugov_exit,30,call gov_attr_set_put#59891,True
+sugov_exit-static-prefix,actual log with misleading diagnostic-only prefix,sugov_exit,30,call gov_attr_set_put#59891,True
+sugov_stop-compiled-first,actual KVM physical load log,sugov_stop,78,call irq_work_sync#62092,True
+sugov_stop-compiled-second,actual KVM physical load log,sugov_stop,78,call irq_work_sync#62092,True
+sugov_stop-failure-first,actual KVM physical load log,sugov_stop,78,call irq_work_sync#62092,True
+sugov_stop-failure-second,actual KVM physical load log,sugov_stop,78,call irq_work_sync#62092,True
+sugov_stop-static-prefix,actual log with misleading diagnostic-only prefix,sugov_stop,78,call irq_work_sync#62092,True
+__x64_sys_sched_rr_get_interval-compiled-first,actual KVM physical load log,__x64_sys_sched_rr_get_interval,101,call put_timespec64#68888,True
+__x64_sys_sched_rr_get_interval-compiled-second,actual KVM physical load log,__x64_sys_sched_rr_get_interval,101,call put_timespec64#68888,True
+__x64_sys_sched_rr_get_interval-failure-first,actual KVM physical load log,__x64_sys_sched_rr_get_interval,101,call put_timespec64#68888,True
+__x64_sys_sched_rr_get_interval-failure-second,actual KVM physical load log,__x64_sys_sched_rr_get_interval,101,call put_timespec64#68888,True
+__x64_sys_sched_rr_get_interval-static-prefix,actual log with misleading diagnostic-only prefix,__x64_sys_sched_rr_get_interval,101,call put_timespec64#68888,True
+prebody,host extraction control,,,,True
+empty,host extraction control,,,,True

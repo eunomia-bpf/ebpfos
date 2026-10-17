@@ -1,0 +1,14 @@
+role,path,bytes,sha256
+source producer ELF,.build/rt-whole-scheduler-20261016-01/pointee-logic/source-producer/vmlinux,77205136,2c41a879a1ea063c693a4de2819b9d394c4aabe5834df1647a4d521d021302f5
+authority table,.build/rt-whole-scheduler-20261016-01/pointee-logic/source-fields.tsv.gz,1724752,2526b28ed25453f0a99b6a54412dde621bd1113df0b10a7490bcbbb7a11125c6
+native catalog,.build/rt-whole-scheduler-20261016-01/pointee-logic/native.def,804553,064e892234b58a4032a99875cdece768f8b9e6eb0dae4575e2d34c5a607089a7
+register-entry,.build/rt-whole-scheduler-20261016-01/pointee-logic/tools/register-entry,2187232,a808d41d16120e4527094874d6b8e0e8088d8e04537977568b13b5424743227c
+register-entry-before,.build/rt-whole-scheduler-20261016-01/pointee-logic/tools/register-entry-before,2150432,0824e9f5f39d618fcb31c052c9eec1656c5918f4add3039abae8562d5650d7eb
+entry-abi,.build/rt-whole-scheduler-20261016-01/pointee-logic/tools/entry-abi,2069520,a32ec9853b6364e312a65191036b6ec51afd4a88241b460bf53b96e4a8cb9a37
+entry-points-emitted,.build/rt-whole-scheduler-20261016-01/pointee-logic/tools/entry-points-emitted,66568,0326055673cefdfb10f5cd403a998ced518aa82ba53f644cbc06c999b3b3c526
+export-abi,.build/rt-whole-scheduler-20261016-01/pointee-logic/tools/export-abi,60528,f0f244bd0790bdc0c117cf974b56293f78de6d3e82917d2831efc835cc143981
+native-fixed.so,.build/rt-whole-scheduler-20261016-01/pointee-logic/tools/native-fixed.so,2115928,955941c954793e40e860fef3c75821667859216b53e3684dae7dd68d8d948acb
+wk-storage.so,.build/rt-whole-scheduler-20261016-01/pointee-logic/tools/wk-storage.so,291824,25b9281d4052cfe10752f0994c1a7f9bd806dfdee1745fa42221ea5f053d9bcb
+compiled-imports,.build/rt-whole-scheduler-20261016-01/pointee-logic/tools/compiled-imports,217272,3bb10d4272f154b3cc1060c192f99a4cffd78dab7087a21a6302ea343d555af1
+controller,.build/rt-whole-scheduler-20261016-01/pointee-logic/runtime/runtime-build/controller,6931872,07d3b605fe403e0ed7d4d8576b43fe1f70563b21403c2be0d58d2689d1567155
+function_entries.bpf.o,.build/rt-whole-scheduler-20261016-01/pointee-logic/runtime/runtime-build/function_entries.bpf.o,15240,e08289a13904c337aa9c2f9875446f0837bc89ac7593a5546e63158c3bc859e8

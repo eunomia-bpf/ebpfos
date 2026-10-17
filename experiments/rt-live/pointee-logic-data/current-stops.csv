@@ -1,0 +1,8 @@
+function,physical_receipts,checked_function,instruction,operation,diagnostic,obligation,owner,linked,new_source_admission_credit
+cpupri_cleanup,4,cpupri_cleanup,10,call kfree#62550,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",kfree: unsized loaded pointer,P / V,0,0
+free_sched_domains,4,free_sched_domains,10,call kfree#62550,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",kfree: unknown pointee from incoming memory,P / V,0,0
+do_task_dead,4,do_task_dead,62,call __SCT__tp_func_sched_set_state_tp#24929,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",trace static-call UNKNOWN argument,P / SC / V,0,0
+sugov_exit,4,sugov_exit,30,call gov_attr_set_put#59891,"arg#0 pointer type STRUCT gov_attr_set must point to scalar, or struct with scalar",gov_attr_set_put structured pointee,P / V,0,0
+sugov_stop,4,sugov_stop,78,call irq_work_sync#62092,"arg#0 pointer type STRUCT irq_work must point to scalar, or struct with scalar",irq_work_sync structured pointee,P / V,0,0
+dattrs_equal,4,dattrs_equal,33,r1 += r2,math between mem pointer and register with unbounded min value is not allowed,unbounded signed array index on memory pointer,U / V,0,0
+__x64_sys_sched_rr_get_interval,4,__x64_sys_sched_rr_get_interval,101,call put_timespec64#68888,R2 type=scalar expected=fp,scalar userspace destination at put_timespec64,P / U / V,0,0
