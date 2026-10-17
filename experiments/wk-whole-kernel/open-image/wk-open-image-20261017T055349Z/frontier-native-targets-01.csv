@@ -5,11 +5,12 @@ bpf_log,33,P
 resilient_queued_spin_lock_slowpath,29,P
 ebpfos_effect_current,28,P
 kernfs_put,28,P
+smp_call_function_single,28,P
 __btf_verifier_log_type,26,P
 logfc,21,P
 btf_type_skip_modifiers,20,P
+on_each_cpu_cond_mask,20,P
 btf_verifier_log,19,P
-smp_call_function_single,19,P
 bpf_verifier_log_write,18,P
 do_getname_kernel,18,P
 kernfs_put_active,18,P
@@ -21,7 +22,6 @@ __anon_inode_getfd,16,P
 __bpf_map_area_alloc,16,P
 irqentry_enter,16,P
 irqentry_exit,16,P
-on_each_cpu_cond_mask,16,P
 perf_output_begin,16,P
 __htab_map_lookup_elem,15,P
 btf_verifier_log_member,13,P
@@ -299,6 +299,7 @@ sg_copy_buffer,4,P
 sg_miter_stop,4,P
 simple_strtol,4,P
 simple_xattr_rcu_free,4,P
+smp_call_function_many_cond,4,P
 stack_trace_consume_entry,4,P
 subprog_name,4,P
 subprog_returns_void,4,P
@@ -350,7 +351,9 @@ __timer_delete,3,P
 __trace_graph_return,3,P
 __unregister_chrdev_region,3,P
 __wait_on_freeing_inode,3,P
+__wbinvd,3,P
 __wq_cpumask_show,3,P
+__wrmsr_safe_on_cpu,3,P
 __x86_pmu_enable_event,3,P
 __zone_watermark_ok,3,P
 _e820__mapped_any,3,P
@@ -494,6 +497,7 @@ rb_free_aux,3,P
 rcu_barrier_entrain,3,P
 rcu_gpnum_ovf,3,P
 rcu_segcblist_entrain,3,P
+rdmsr_safe_on_cpu,3,P
 reg_bounds_sanity_check,3,P
 register_event_command,3,P
 register_ftrace_command,3,P
@@ -508,7 +512,6 @@ set_user,3,P
 sg_free_table,3,P
 sget_fc,3,P
 show_rcu_tasks_generic_gp_kthread,3,P
-smp_call_function_many_cond,3,P
 srcu_barrier,3,P
 stop_machine_cpuslocked,3,P
 sugov_get_util,3,P
@@ -621,6 +624,7 @@ __init_extra_mapping,2,P
 __insert_resource,2,P
 __intel_pmu_snapshot_branch_stack,2,P
 __kernfs_fh_to_dentry,2,P
+__kmalloc_large_noprof,2,P
 __kthread_queue_delayed_work,2,P
 __memblock_reserve,2,P
 __migrate_task,2,P
@@ -641,6 +645,7 @@ __remove_instance,2,P
 __reserve_bp_slot,2,P
 __rhashtable_walk_find_next,2,P
 __rt_mutex_slowtrylock,2,P
+__rwmsr_on_cpus,2,P
 __sched_setaffinity,2,P
 __set_cyc2ns_scale,2,P
 __set_tracer_option,2,P
@@ -657,6 +662,7 @@ __uuid_parse,2,P
 __vm_insert_mixed,2,P
 __vm_map_pages,2,P
 __wait_on_bit,2,P
+__wbnoinvd,2,P
 __ww_mutex_die,2,P
 __ww_mutex_lock,2,P
 __ww_mutex_wound,2,P
@@ -1134,7 +1140,6 @@ rcu_is_cpu_rrupt_from_idle,2,P
 rcu_spawn_tasks_kthread_generic,2,P
 rcu_tasks_pertask,2,P
 rcu_tasks_torture_stats_print_generic,2,P
-rdmsr_safe_on_cpu,2,P
 realloc_array,2,P
 recalc_sigpending_tsk,2,P
 reclaim_list_global,2,P
@@ -1279,6 +1284,7 @@ xas_clear_mark,2,P
 xas_nomem,2,P
 xfeature_get_offset,2,P
 xxh64,2,P
+xz_dec_lzma2_run,2,P
 zero_iter,2,P
 zext_32_to_64,2,P
 zlib_adler32,2,P
@@ -1465,10 +1471,10 @@ __generic_file_write_iter,1,P
 __generic_remap_file_range_prep,1,P
 __get_type_size,1,P
 __getparam_dl,1,P
+__group_cpus_evenly,1,P
 __hrtimer_get_remaining,1,P
 __inc_zone_state,1,P
 __is_kernel_percpu_address,1,P
-__kmalloc_large_noprof,1,P
 __kmem_cache_release,1,P
 __kmem_cache_shrink,1,P
 __kmem_cache_shutdown,1,P
@@ -1495,6 +1501,8 @@ __ptrace_link,1,P
 __put_task_struct,1,P
 __rb_free_aux,1,P
 __rb_map_vma,1,P
+__rdmsr_safe_on_cpu,1,P
+__rdmsr_safe_regs_on_cpu,1,P
 __reg_deduce_bounds,1,P
 __release_child_resources,1,P
 __rt_mutex_start_proxy_lock,1,P
@@ -1524,7 +1532,7 @@ __update_load_avg_cfs_rq,1,P
 __vfs_removexattr_locked,1,P
 __vfs_setxattr_noperm,1,P
 __wait_on_bit_lock,1,P
-__wrmsr_safe_on_cpu,1,P
+__wrmsr_safe_regs_on_cpu,1,P
 __ww_mutex_lock_interruptible_slowpath,1,P
 __ww_mutex_lock_slowpath,1,P
 __x64_sys_getcpu,1,P
@@ -1543,6 +1551,7 @@ account_guest_time,1,P
 account_system_time,1,P
 acpi_locate_initial_tables,1,P
 acpi_nvs_register,1,P
+acpi_parse_entries_array,1,P
 acpi_processor_ffh_cstate_probe_cpu,1,P
 acpi_reserve_initial_tables,1,P
 add_first_hash,1,P
@@ -1568,6 +1577,7 @@ alarmtimer_fired,1,P
 alarmtimer_init,1,P
 aligned_vread_iter,1,P
 alloc_extra_elems,1,P
+alloc_groups_to_nodes,1,P
 alloc_mnt_idmap,1,P
 alloc_percpu_trace_buffer,1,P
 alloc_taint_buf,1,P
@@ -1612,11 +1622,13 @@ arg_merge_offsets,1,P
 arg_to_dynptr_type,1,P
 arg_track_eq,1,P
 array_map_alloc_check,1,P
+assign_cpus_to_groups,1,P
 assign_managed_vector,1,P
 assign_scalar_id_before_mov,1,P
 async_schedule_node_domain,1,P
 bad_area_access_error,1,P
 barn_shrink,1,P
+bcj_apply,1,P
 bdi_set_max_bytes,1,P
 bdi_set_min_bytes,1,P
 bdi_set_strict_limit,1,P
@@ -1874,6 +1886,7 @@ coerce_reg_to_size,1,P
 collect_events,1,P
 comm_show,1,P
 compound_section_tail_page,1,P
+compute_batch_value,1,P
 cond_local_irq_disable,1,P
 cond_local_irq_enable,1,P
 cond_tick_broadcast_enter,1,P
@@ -2655,6 +2668,8 @@ pcpu_balance_free,1,P
 pcpu_free_vm_areas,1,P
 pcpu_get_vm_areas,1,P
 pebs_update_adaptive_cfg,1,P
+percpu_counter_cpu_dead,1,P
+percpu_counter_startup,1,P
 percpu_counter_sync,1,P
 percpu_is_read_locked,1,P
 percpu_ref_exit,1,P
@@ -3269,7 +3284,6 @@ xz_dec_bcj_run,1,P
 xz_dec_lzma2_create,1,P
 xz_dec_lzma2_end,1,P
 xz_dec_lzma2_reset,1,P
-xz_dec_lzma2_run,1,P
 yield_task_fair,1,P
 zap_pages,1,P
 zap_vma_for_reaping,1,P

@@ -3931,3 +3931,29 @@ xz_dec_init,15755,"native-boundary: {""native_entries"":#,""native_bodies"":#,""
 xz_dec_end,15756,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,xz_dec_lzma2_end
 xz_dec_lzma2_run,15757,native-boundary,native-boundary: outside original function lacks a checked native binding,lzma_main
 lzma_main,15758,native-boundary,native-boundary: outside original function lacks a checked native binding,dict_repeat;lzma_len
+xz_dec_lzma2_create,15761,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__kmalloc_large_noprof
+xz_dec_bcj_run,15764,native-boundary,native-boundary: outside original function lacks a checked native binding,bcj_apply;xz_dec_lzma2_run
+__initstub__kmod_percpu_counter__196_407_percpu_counter_startup6,15775,native-boundary,native-boundary: outside original function lacks a checked native binding,percpu_counter_startup
+percpu_counter_startup,15776,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,compute_batch_value;percpu_counter_cpu_dead
+group_cpus_evenly,15787,"native-boundary: native inline variable__ffs in group_cpus_evenly: refused frame: non-scalar, computational",native-boundary: outside original function lacks a checked native binding,__group_cpus_evenly
+__group_cpus_evenly,15788,"native-boundary: native inline __arch_hweight64 in __group_cpus_evenly: refused frame: non-scalar, computat",native-boundary: outside original function lacks a checked native binding,alloc_groups_to_nodes;assign_cpus_to_groups
+cdat_table_parse,15795,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_parse_entries_array
+wrmsrq_safe_on_cpu,15796,native-boundary,native-boundary: outside original function lacks a checked native binding,__wrmsr_safe_on_cpu;smp_call_function_single
+wrmsrq_on_cpu,15798,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,smp_call_function_single
+wrmsr_safe_regs_on_cpu,15800,native-boundary,native-boundary: outside original function lacks a checked native binding,__wrmsr_safe_regs_on_cpu;smp_call_function_single
+wrmsr_safe_on_cpu,15802,native-boundary,native-boundary: outside original function lacks a checked native binding,__wrmsr_safe_on_cpu;smp_call_function_single
+wrmsr_on_cpus,15803,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__rwmsr_on_cpus
+__rwmsr_on_cpus,15804,"native-boundary: native inline __preempt_count_add in __rwmsr_on_cpus: refused frame: non-scalar, computati",native-boundary: outside original function lacks a checked native binding,smp_call_function_many_cond
+wrmsr_on_cpu,15806,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,smp_call_function_single
+rdmsrq_safe_on_cpu,15807,native-boundary,native-boundary: outside original function lacks a checked native binding,rdmsr_safe_on_cpu
+rdmsr_safe_on_cpu,15808,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__rdmsr_safe_on_cpu
+rdmsrq_on_cpu,15810,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,smp_call_function_single
+rdmsr_safe_regs_on_cpu,15811,native-boundary,native-boundary: outside original function lacks a checked native binding,__rdmsr_safe_regs_on_cpu;smp_call_function_single
+rdmsr_on_cpus,15813,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__rwmsr_on_cpus
+rdmsr_on_cpu,15814,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,smp_call_function_single
+wbinvd_on_all_cpus,15815,native-boundary,native-boundary: outside original function lacks a checked native binding,__wbinvd;on_each_cpu_cond_mask
+wbinvd_on_cpu,15817,native-boundary,native-boundary: outside original function lacks a checked native binding,__wbinvd;smp_call_function_single
+wbinvd_on_cpus_mask,15818,native-boundary,native-boundary: outside original function lacks a checked native binding,__wbinvd;on_each_cpu_cond_mask
+wbnoinvd_on_all_cpus,15819,native-boundary,native-boundary: outside original function lacks a checked native binding,__wbnoinvd;on_each_cpu_cond_mask
+wbnoinvd_on_cpus_mask,15821,native-boundary,native-boundary: outside original function lacks a checked native binding,__wbnoinvd;on_each_cpu_cond_mask
