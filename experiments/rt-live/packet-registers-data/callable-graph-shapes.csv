@@ -1,0 +1,4 @@
+function,JIT_functions,JIT_static_instructions,JIT_static_bytes,native_instructions,native_bytes,static_difference,per_call_median_ns,per_call_tail_ns,scope
+name_to_int,7,288,992,25,75,263,,,complete emitted callable graph versus original native body;not a dynamic path count
+pcpu_next_fit_region,6,499,1768,92,270,407,,,complete emitted callable graph versus original native body;not a dynamic path count
+pcpu_next_md_free_region,6,370,1289,52,181,318,,,complete emitted callable graph versus original native body;not a dynamic path count

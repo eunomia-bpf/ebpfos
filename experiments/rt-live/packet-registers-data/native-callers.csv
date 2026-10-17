@@ -1,0 +1,8 @@
+function,caller,address,bytes,instruction
+pcpu_next_md_free_region,pcpu_chunk_refresh_hint,0xffffffff8123f138,e863000000,call   ffffffff8123f1a0 <pcpu_next_md_free_region>
+pcpu_next_md_free_region,pcpu_chunk_refresh_hint,0xffffffff8123f178,e823000000,call   ffffffff8123f1a0 <pcpu_next_md_free_region>
+pcpu_next_fit_region,pcpu_find_block_fit,0xffffffff812769f5,e896080000,call   ffffffff81277290 <pcpu_next_fit_region>
+pcpu_next_fit_region,pcpu_find_block_fit,0xffffffff81276a7c,e80f080000,call   ffffffff81277290 <pcpu_next_fit_region>
+name_to_int,proc_lookupfd_common,0xffffffff812d7ff2,e8b99dfeff,call   ffffffff812c1db0 <name_to_int>
+name_to_int,proc_task_lookup,0xffffffff812d98de,e8cd84feff,call   ffffffff812c1db0 <name_to_int>
+name_to_int,proc_pid_lookup,0xffffffff812d9cb7,e8f480feff,call   ffffffff812c1db0 <name_to_int>

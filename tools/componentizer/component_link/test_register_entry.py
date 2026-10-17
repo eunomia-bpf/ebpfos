@@ -24,6 +24,18 @@ int main(void){for(long v=-64;v<=64;v++)for(long d=-16;d<=16;d++){struct object 
  # Native and restored entry are compiled independently from original C and
  # transformed IR; compare complete return and both writable/guard words.
  run('oracle',['clang-18','-O2','-g','-c',o/'native.c','-Dmain=unused_main','-o',o/'native.o']);run('oracle-link',['clang-18','-O2',o/'native.o',o/'driver.c','-DENTRY=root','-o',o/'oracle']);run('restored-link',['clang-18','-O2',restored,o/'driver.c','-DENTRY=root','-o',o/'restored']);assert run('oracle-run',[o/'oracle'])==run('restored-run',[o/'restored'])
+ # A declared readonly consumer can retain the private storage without
+ # changing the public ABI. Its loads must survive for ordinary verification.
+ opaque=re.sub(r'^define [^\n]*@read_packet\([^\n]*\{\n.*?^}',
+               'declare i64 @read_packet(ptr nocapture readonly)',text,flags=re.M|re.S)
+ retained=transform('retained-private-packet',opaque,'registers_restored')
+ retained_report=json.loads((o/'retained-private-packet.json').read_bytes())[0]
+ assert not retained_report['packet_eliminated'] and retained_report['packet_allocas_remaining']>0
+ retained_ir=run('retained-private-ir',['llvm-dis-18',retained,'-o','-']).decode()
+ assert 'root.packed'not in retained_ir and 'call i64 @read_packet' in retained_ir
+ (o/'consumer.c').write_text('struct frame {unsigned long slot;}; unsigned long read_packet(const struct frame *p){return p->slot;}\n')
+ run('retained-link',['clang-18','-O2',retained,o/'consumer.c',o/'driver.c','-DENTRY=root','-o',o/'retained'])
+ assert run('oracle-repeat',[o/'oracle'])==run('retained-run',[o/'retained'])
  narrow=re.sub(r'target datalayout = "[^"]*"', 'target datalayout = "e-p:32:32-i64:64"',text)
  run('native32',['clang-18','-target','i386-unknown-linux-gnu','-g','-O1','-fno-eliminate-unused-debug-types','-nostdlib','-fno-pie','-no-pie','-Wl,-e,root',o/'native.c','-o',o/'native32']);run('btf32',['pahole','-J',o/'native32'])
  transform('pointer-width',narrow,'pointer_storage_size',o/'native32')
@@ -51,5 +63,5 @@ int main(void){for(long v=-64;v<=64;v++)for(long d=-16;d<=16;d++){struct object 
  start=used.index(definition);end=used.index('\n}',start);part=used[start:end];ret=re.search(r'ret i64 (%[0-9A-Za-z_.]+)',part)
  part=part[:ret.start()]+f'%used = add i64 {ret[1]}, {first}\n  ret i64 %used'+part[ret.end():];used=used[:start]+part+used[end:]
  transform('used-pointer-bits',used,'register_type',o/'unused-native')
- result=dict(controls=checks,host_state_pairs=129*33+129,return_and_state_match=True,packet_allocas_after=0,packet_casts_after=0,extra_calls_after=0,kvm=False);(o/'summary.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()));print(json.dumps(result))
+ result=dict(controls=checks,host_state_pairs=2*129*33+129,return_and_state_match=True,eliminated_control_packet_allocas_after=0,eliminated_control_packet_casts_after=0,eliminated_control_extra_calls_after=0,retained_control_packet_allocas_after=retained_report['packet_allocas_remaining'],kvm=False);(o/'summary.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()));print(json.dumps(result))
 if __name__=='__main__':main()

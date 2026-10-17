@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Restore a selected packet body's checked native register ABI at compile time.
-// No entry context, runtime adapter or packet survives successful restoration.
+// Inline the original body into the native register entry. Remaining private
+// storage is ordinary compiled code, subject to the normal verifier checks.
 #include "../btf_object_layout.h"
 #include "packet_layout.h"
 #include <llvm/Bitcode/BitcodeWriter.h>
@@ -151,9 +152,14 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
  PassBuilder passes;passes.registerModuleAnalyses(modules);passes.registerCGSCCAnalyses(cgs);passes.registerFunctionAnalyses(functions);passes.registerLoopAnalyses(loops);passes.crossRegisterProxies(loops,functions,cgs,modules);
  WeakVH retainedFrame(frame);std::string frameName=frame->getName().str();
  FunctionPassManager optimize;optimize.addPass(SROAPass(SROAOptions::ModifyCFG));optimize.addPass(InstCombinePass());optimize.run(*entry,functions);
- if(retainedFrame)return "compiler_packet_remains";
- for(auto &instruction:instructions(entry))if(isa<AllocaInst>(instruction)&&instruction.getName().starts_with(frameName))return "compiler_packet_slots_remain";
- row["packet_fields"]=int(plan.indices.size());row["packet_eliminated"]=true;return "registers_restored";
+ unsigned slots=0;
+ for(auto &instruction:instructions(entry))if(isa<AllocaInst>(instruction)&&instruction.getName().starts_with(frameName))++slots;
+ // Synchronous callbacks or opaque readonly consumers can keep the private
+ // packet live after inlining. That does not change the public register ABI.
+ // Keep its typed stores and original consumers intact; stock admission must
+ // still establish their bounds, pointer representation and lifetime.
+ row["packet_fields"]=int(plan.indices.size());row["packet_eliminated"]=!retainedFrame&&!slots;
+ row["packet_allocas_remaining"]=int(slots);return "registers_restored";
 }
 int main(int argc,char **argv){
  if(argc!=6){errs()<<"usage: register-entry INPUT.bc IMAGE MEMBERS OUTPUT.bc REPORT.json\n";return 2;}
@@ -163,7 +169,7 @@ int main(int argc,char **argv){
  while(std::getline(input,name)){
   if(name.empty())continue;json::Object row{{"function",name}};auto *function=module->getFunction(name);
   std::string status=function&&!function->isDeclaration()?restore(*function,types,row):"missing_source";
-  failed|=status=="entry_inline_failed"||status=="entry_inline_retained_callers"||status=="packet_reader_inline_failed"||status=="compiler_packet_remains"||status=="compiler_packet_slots_remain";
+  failed|=status=="entry_inline_failed"||status=="entry_inline_retained_callers"||status=="packet_reader_inline_failed";
   row["status"]=status;rows.push_back(std::move(row));
  }
  if(!input.eof()||rows.empty()||verifyModule(*module,&errs()))return 5;

@@ -81,3 +81,24 @@ The [SC constant-packet check/CSVs](../../experiments/sc-static-calls/CONSTANT-P
 ## Private packet calls versus exported C registers, October16
 
 The [four-caller scheduler readback/CSVs](../../experiments/sc-static-calls/PACKET-CONVENTIONS-20261016.md) reproduces eight `vruntime_eligible` joins where LLVM selected fastcc for the private packet call but the independently compiled BPF provider exports C registers. Changing convention alone would preserve the wrong argument roles. First prove both retained source conventions are ordinary C and apply the complete private-packet/SSA-pointer reconstruction;then create the actual provider convention on both declaration and calls. The same generic proof covers ordinary-to-packet and differing packet layouts. Native/reverse/non-C conventions and unknown pointer words still refuse. Four actual pairs join in both orders,emit BPF and retain the provider body;45 controls/5,382 host result/store pairs establish no KVM admission or execution. Initial builds lacked the retained tree's libbpf headers;freezing tools/lib and tools/include corrects both. Initial real-library audits used canonical source BTF and therefore lacked runtime instruction bindings;the matching native ELF makes all4 audits pass. Both failed preparations remain compressed in `results/sc-packet-conventions-20261016/`.
+
+
+## Native register entries with retained private storage, October17
+
+The [RT four-root class/CSVs](../../experiments/rt-live/packet-registers-analysis.md)
+finds that register restoration's compiler_packet_remains gate conflated full
+SROA elimination with public ABI compatibility. All4 complete native/source
+contracts already match;three source bodies retain their readonly argument
+packet through a synchronous loop callback,and one keeps an opaque readonly
+consumer. Inline the original body into the native C-register entry,retain
+all typed stores/consumers and ordinary function lifetime,and report remaining
+private allocations rather than using elimination as an admission prerequisite.
+This grants no permission to escape pointers,share scratch or shorten source
+lifetimes:the unchanged verifier still checks all emitted memory/context paths.
+Ten compiler controls/8643 host result/state pairs pass. Real normal/failure KVM
+admits/links3 new graphs,reaches342/restores342 with7140 matching byte checks;
+the fourth retains its scalar/void-result refusal before body checking. No
+verifier/JIT/budget change,new timing sample,hot instruction reduction or
+individual-function equivalence is claimed. Full graph readback exposes the
+remaining packet/context,loop transport and readonly-helper costs;root-only
+instruction counts would conceal that outlined work.

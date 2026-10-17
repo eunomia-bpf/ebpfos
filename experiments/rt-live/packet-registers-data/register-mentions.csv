@@ -1,0 +1,13 @@
+function,bpf_register,x86_register,raw_mentions,ordinary_instruction_mentions,descriptor_mentions,JIT_register_mentions,JIT_save_restore_only,descriptor_only_save
+name_to_int,6,rbx,0,0,0,6,False,False
+name_to_int,7,r13,0,0,0,9,False,False
+name_to_int,8,r14,0,0,0,6,False,False
+name_to_int,9,r15,0,0,0,0,False,False
+pcpu_next_fit_region,6,rbx,0,0,0,6,False,False
+pcpu_next_fit_region,7,r13,0,0,0,9,False,False
+pcpu_next_fit_region,8,r14,0,0,0,6,False,False
+pcpu_next_fit_region,9,r15,0,0,0,0,False,False
+pcpu_next_md_free_region,6,rbx,0,0,0,6,False,False
+pcpu_next_md_free_region,7,r13,0,0,0,9,False,False
+pcpu_next_md_free_region,8,r14,0,0,0,6,False,False
+pcpu_next_md_free_region,9,r15,0,0,0,0,False,False

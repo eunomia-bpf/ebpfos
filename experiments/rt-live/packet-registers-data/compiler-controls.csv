@@ -1,0 +1,11 @@
+control,status
+positive,registers_restored
+retained-private-packet,registers_restored
+pointer-width,pointer_storage_size
+duplicate-index,packet_descriptor
+wrong-width,packet_native_type
+wrong-record,source_prototype_layout
+existing-caller,existing_packed_callers
+no-packet,already_registers
+unused-pointer,registers_restored
+used-pointer-bits,register_type

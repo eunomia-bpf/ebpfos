@@ -1,0 +1,6 @@
+path,bytes,sha256,scope
+results/rt-packet-registers-20261017-01/inputs.zip,105085838,67428a7181794de270779d63926b0f2b790ad7b5650a2d767f425c2e7990d287,all343 offered graph/authority/IR triples;four original preparations;new source/tool and exact includes;50 compiled provider inputs;10 final host controls;manifests and recipes
+results/rt-packet-registers-20261017-01/selector-build-inputs.zip,3348098,2b4d39f9dd52d76385323f9efa1674cdd39e572885a5902e460aac6f57281007,actual dependency headers and libbpf used to build the new selector
+results/rt-catalog8459-20261016-01/inputs.zip,239492061,c082b1059d17e897608cd9a2e9cc31bb574c310d7cded6a08066b4bc279dbb89,all48 unchanged compiler/SDK tools;full readback
+results/rt-log-retry8459-20261016-01/inputs.zip,99320232,bdd719289c81c85bde404189c94322c09f562b057d68c008c45c51982911475d,unchanged reusable cold controller and source
+results/rt-context8459-20261016-01/image-inputs.zip,5599426,e63d70713c4c3414e94aac872337da283c4e6ac4ed761c7fa278f941eeae4848,unchanged actual image entry source/object/header/initcall closure

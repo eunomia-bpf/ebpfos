@@ -1,0 +1,2 @@
+stage,observation,correction,evidence
+first result extraction,candidate table omitted339 baseline names;KeyError __checkparam_dl,include baseline names in report metadata;no guest rerun,collector-missing-baseline-candidates.log.gz;first-candidates.json.gz
