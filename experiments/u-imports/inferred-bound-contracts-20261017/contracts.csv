@@ -1,0 +1,5 @@
+function,maximum,source,field_read_promotion
+sched_balance_find_dst_cpu,15,whole_image_callers,0
+cpudl_heapify,4294967294,whole_image_callers,0
+dl_bw_manage,2,whole_image_callers,0
+__wake_up_common_lock,64,whole_image_callers,0

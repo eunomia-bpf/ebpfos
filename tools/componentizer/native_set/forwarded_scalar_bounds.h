@@ -14,9 +14,10 @@ using ScalarBounds = std::map<llvm::Function *,std::map<unsigned,uint32_t>>;
 // This changes no instructions and supplies no range without the loader's
 // paired caller check. Only unchanged formal operands carry the precondition.
 inline unsigned describeForwardedScalarBounds(llvm::Module &module,
-                                             ScalarBounds bounds) {
+                                             ScalarBounds bounds,
+                                             bool propagate=true) {
   using namespace llvm;
-  bool changed=true;
+  bool changed=propagate;
   while(changed) {
     changed=false;
     for(Function &function:module) {
@@ -51,6 +52,8 @@ inline unsigned describeForwardedScalarBounds(llvm::Module &module,
   for(auto &[function,parameters]:bounds) {
     if(function->isDeclaration())continue;
     auto *scope=function->getSubprogram();
+    if(!scope || !scope->getType() || function->isVarArg() || function->arg_size()>5 ||
+        scope->getType()->getTypeArray().size()!=function->arg_size()+1)continue;
     auto signature=scope->getType()->getTypeArray();
     SmallPtrSet<DILocalVariable *,16> variables;
     auto collect=[&](DILocalVariable *variable) {
@@ -65,8 +68,23 @@ inline unsigned describeForwardedScalarBounds(llvm::Module &module,
     DenseMap<DILocalVariable *,DILocalVariable *> replacements;
     SmallVector<Metadata *,8> added;
     for(auto [index,maximum]:parameters) {
+      if(index>=function->arg_size() || !function->getArg(index)->getType()->isIntegerTy())continue;
       auto *source=dyn_cast_or_null<DIType>(signature[index+1]);
-      if(!source || source->getSizeInBits()!=function->getArg(index)->getType()->getIntegerBitWidth())continue;
+      DIType *scalar=source;SmallPtrSet<DIType *,8> seen;
+      while(auto *alias=dyn_cast_or_null<DIDerivedType>(scalar)) {
+        auto tag=alias->getTag();
+        if(!seen.insert(scalar).second || (tag!=dwarf::DW_TAG_typedef &&
+            tag!=dwarf::DW_TAG_const_type && tag!=dwarf::DW_TAG_volatile_type &&
+            tag!=dwarf::DW_TAG_restrict_type)) {scalar=nullptr;break;}
+        scalar=alias->getBaseType();
+      }
+      bool integer=false;
+      if(auto *base=dyn_cast_or_null<DIBasicType>(scalar))
+        integer=base->getEncoding()==dwarf::DW_ATE_signed ||
+            base->getEncoding()==dwarf::DW_ATE_unsigned || base->getEncoding()==dwarf::DW_ATE_boolean;
+      else if(auto *enumeration=dyn_cast_or_null<DICompositeType>(scalar))
+        integer=enumeration->getTag()==dwarf::DW_TAG_enumeration_type;
+      if(!integer || scalar->getSizeInBits()!=function->getArg(index)->getType()->getIntegerBitWidth())continue;
       SmallVector<DILocalVariable *,4> selected;
       bool valid=true;
       for(auto *variable:variables)if(variable->getArg()==index+1) {

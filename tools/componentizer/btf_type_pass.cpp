@@ -37,6 +37,7 @@
 #include "idioms/forwarded_buffer_arguments.h"
 #include "idioms/image_nonnull_contracts.h"
 #include "idioms/closed_image_nonnull.h"
+#include "idioms/image_integer_contracts.h"
 #include "idioms/writable_byte_arguments.h"
 #include "idioms/writer_argument_contracts.h"
 #include "idioms/fixed_memory_equality.h"
@@ -675,8 +676,11 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
 struct ClosedImageNonnull : PassInfoMixin<ClosedImageNonnull> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
     auto result=ebpfos::retainClosedImageNonnullArguments(module);
+    auto integers=ebpfos::retainClosedImageIntegerArguments(module);
     outs()<<json::Value(json::Object{{"source_nonnull_arguments",result.inferred},
-        {"source_nonnull_rounds",result.rounds}})<<'\n';
+        {"source_nonnull_rounds",result.rounds},
+        {"source_integer_arguments",int64_t(integers.facts.arguments.size())},
+        {"source_integer_rounds",integers.rounds}})<<'\n';
     return PreservedAnalyses::none();
   }
 };
@@ -2431,6 +2435,7 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
     }
     tagged += ebpfos::describeImageNonnullArguments(module,
         ebpfos::hasUntrustedNonnullArguments(types.image));
+    tagged += ebpfos::describeClosedImageIntegerArguments(module);
     return tagged;
 }
 struct CallTypes : PassInfoMixin<CallTypes> {

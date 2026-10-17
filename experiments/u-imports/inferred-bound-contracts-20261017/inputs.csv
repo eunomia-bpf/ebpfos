@@ -1,0 +1,12 @@
+path,bytes,sha256,borrowed
+/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,140173176,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,1
+/workspaces/canonical/wk-live-20261017/admission/image/vmlinux,77205144,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd,1
+/workspaces/canonical/wk-live-20261017/admission/image/arch/x86/boot/bzImage,3437568,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced,1
+/workspaces/repository/.build/u-inferred-bound-contracts-20261017/before-types.so,2328120,70b2a8119bc219c9dea839778ce6e45ea026790bde73a62e7bf1f5a7fb2d38e9,0
+/workspaces/repository/.build/u-inferred-bound-contracts-20261017/after-types.so,2370968,8654eb65c4ff811258617c2182e118fae24a11053feba952dea326e036f90bde,0
+/workspaces/repository/.build/u-inferred-bound-contracts-20261017/contracts,290064,767fc0015561d9597731a960860e0d8bec1c114d2d3049ab072eb0be9ec97174,0
+/workspaces/repository/.build/u-inferred-bound-contracts-20261017/field-tool,2808392,acb51bdce6c8506b9744cea7c1b5f71501e51ed8308eafb8d883d4cdf3b622cb,0
+/workspaces/repository/.build/u-inferred-bound-contracts-20261017/loader,3614512,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294,0
+/workspaces/repository/.build/u-inferred-bound-contracts-20261017/original-selected.bc,69532072,c6dfb326e424e88f2648710023bd95de0e13c108f5a9e892cfc097bcbf374365,0
+/workspaces/repository/.build/u-inferred-bound-contracts-20261017/fixture-after.o,6080,b4aaf4a113f28e0c2526a3dfd0d5de05badf04d402c509bc51244282d79e6c54,0
+/workspaces/repository/.build/u-inferred-bound-contracts-20261017/linux.o,7296,bbf2f2044b02b84f909501733c0a51d492474b907c3e2cef8100e13ca34194b1,0

@@ -115,3 +115,22 @@ L1 retains its union walk and every typed-store check. This is not evidence
 that another union alternative is live or that all writers satisfy a hint.
 The full source traversal retains every previous declaration, all writer
 values and all open phase obligations; no reads are promoted.
+
+Whole-image integer producer proofs now also reach the existing global-call
+contract. Before native preparation removes any body, the closed-image source
+pass retains an inferred unsigned maximum together with its physical argument
+width in `ebpfos.source.unsigned_max`. Source assembly references keep the
+corresponding caller graph open. Extraction preserves this compiler metadata;
+final BTF emission describes supported 32/64-bit integer parameters with the
+existing `arg:max:N` contract. L1 checks every remaining BPF caller and uses the
+maximum when checking the callee independently. No LLVM range assumption or
+instruction is added to the source body. Wider maxima, changed widths, logical
+record arguments and incompatible descriptions remain unsupported.
+
+This checks producers used by the field-writer analysis. A bounded argument
+still cannot establish a field bound when another writer stores a larger
+value, or initialization, unknown effects or lifetime phases remain open.
+The [producer-contract batch](../../experiments/u-imports/inferred-bound-contracts-20261017/analysis.md)
+therefore enables no field-read promotion. Its load-only reachability callers
+retain their existing explicit precondition guards; they are never activation
+adapters or executed source paths.

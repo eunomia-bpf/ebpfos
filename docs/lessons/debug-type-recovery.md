@@ -187,3 +187,19 @@ layout; the positive caller still uses a real task-pointer producer.
 
 
 The October16 [budgeted-remainder prototype/CSVs](../../experiments/proto/archive/performance/sched-budget-cold-remainder/analysis.md) first leaves the original loop debug scope on an extracted helper and fails LLVM verification. Rebuilding its real primitive ABI fixes scope ownership. A later clone incorrectly marks an external worker local in BTF: the64-iteration timed caller refuses at1,000,001 instructions in caller context, then a diagnostic exclusion exposes specialized function-count changes. Preserving actual IR global/static linkage restores all original callers; the final five-form KVM admits153 programs with unchanged limits. Neither failed transport has valid timing or establishes an inherent cost of sinking a store. Inspect consumed binary linkage as well as return/parameter descriptions after extraction; a correct-looking IR call graph does not establish the verifier's checking context. Raw `results/proto-sched-budget-cold-remainder-20261016-01/` retains failed sources, objects and logs. No new pointer authority or verifier rule.
+
+## October 17: scalar bound contracts through typedefs
+
+The [whole-image producer-contract batch](../../experiments/u-imports/inferred-bound-contracts-20261017/analysis.md)
+first proves a 64-bit argument maximum but emits no contract: its debug typedef
+node has size zero. The common scalar-contract emitter previously compared
+that node directly with the physical integer width. It now follows ordinary
+C aliases to an integer or enumeration, retaining the original declared type
+on every parameter variable and rejecting a different physical width or a
+record carried in integer registers. Seventeen host controls cover source
+callers, assembly references, aliases, records, enums and invalidation. KVM
+accepts the bounded private-storage caller and rejects two callers added after
+an earlier source proof. This supplies neither a field invariant nor a native-entry
+argument proof. The broader native-import suite retains the same earlier
+void-frame bitcode-idempotence failure in both compilers; targeted scalar
+import controls pass separately.
