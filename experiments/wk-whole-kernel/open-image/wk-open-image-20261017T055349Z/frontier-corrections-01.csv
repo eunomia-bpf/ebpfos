@@ -4190,3 +4190,21 @@ acpi_tb_parse_fadt,17006,"native-boundary: {""native_scalar_packets"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,acpi_tb_create_local_fadt;acpi_tb_put_table
 acpi_tb_override_table,17010,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_info
 acpi_tb_print_table_header,17013,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_info
+acpi_ut_delete_caches,17045,native-boundary,native-boundary: outside original function lacks a checked native binding,kmem_cache_destroy
+acpi_ut_dump_buffer,17051,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_os_printf
+acpi_ut_value_exit,17066,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_debug_print
+acpi_debug_print,17067,"native-boundary: native inline get_current in acpi_debug_print: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,acpi_os_printf
+acpi_ut_trace,17068,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_debug_print
+acpi_ut_status_exit,17069,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_debug_print
+acpi_ut_exit,17070,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_debug_print
+acpi_ut_trace_ptr,17075,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_debug_print
+acpi_ut_trace_str,17076,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_debug_print
+acpi_ut_trace_u32,17077,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_debug_print
+acpi_ut_ptr_exit,17078,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_debug_print
+acpi_ut_str_exit,17079,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_debug_print
+acpi_ut_remove_reference,17092,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_debug_print_raw
+acpi_ut_predefined_warning,17096,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_os_printf
+acpi_ut_predefined_info,17097,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_os_printf
+acpi_ut_predefined_bios_error,17098,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_os_printf
+acpi_ut_prefixed_namespace_error,17099,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_os_printf
+acpi_ut_method_error,17100,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_os_printf

@@ -24,8 +24,10 @@ irqentry_enter,16,P
 irqentry_exit,16,P
 perf_output_begin,16,P
 __htab_map_lookup_elem,15,P
+acpi_debug_print,14,P
 acpi_ns_validate_handle,14,P
 kernfs_remove_by_name_ns,14,P
+acpi_os_printf,13,P
 btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
 kstrtobool,13,P
@@ -119,7 +121,6 @@ __hmac_sha256_preparekey,6,P
 __queue_work,6,P
 __sha256_final,6,P
 __shmem_file_setup,6,P
-acpi_os_printf,6,P
 alloc_and_copy_ftrace_hash,6,P
 bpf_link_free,6,P
 btf_type_id_resolve,6,P
@@ -156,7 +157,6 @@ __futex_unqueue,5,P
 __trace_stack,5,P
 __update_prog_stats,5,P
 __xas_next,5,P
-acpi_debug_print,5,P
 acpi_dev_pm_explicit_set,5,P
 add_ftrace_hash_entry_direct,5,P
 advance_transaction,5,P
@@ -287,6 +287,7 @@ is_swbp_insn,4,P
 kernfs_find_ns,4,P
 kernfs_get_inode,4,P
 kernfs_setattr,4,P
+kmem_cache_destroy,4,P
 mark_ptr_not_null_reg,4,P
 mark_reg_invalid,4,P
 match_number,4,P
@@ -496,7 +497,6 @@ iterate_dir,3,P
 kernel_read_file,3,P
 kernfs_get_parent,3,P
 kernfs_rename_ns,3,P
-kmem_cache_destroy,3,P
 ksize,3,P
 kstrndup,3,P
 kvrealloc_node_align_noprof,3,P
@@ -1650,6 +1650,7 @@ acpi_bus_scan,1,P
 acpi_check_resource_conflict,1,P
 acpi_clear_gpe,1,P
 acpi_data_show,1,P
+acpi_debug_print_raw,1,P
 acpi_debug_trace,1,P
 acpi_destroy_nondev_subnodes,1,P
 acpi_dev_filter_resource_type,1,P
