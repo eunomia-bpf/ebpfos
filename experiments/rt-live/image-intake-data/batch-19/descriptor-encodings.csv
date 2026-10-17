@@ -1,0 +1,6 @@
+function,bpf_instruction,encoded_dst_nibble,encoded_src_nibble,payload,call_id,bytes
+cpu_stop_park,2,0,3,41264,41264,b730130a000000008540000030a10000
+cpu_stop_should_run,3,0,3,41264,41264,b730130a000000008540000030a10000
+cpus_peek_for_pending_ipi,1,0,3,41264,41264,b730130a000000008540000030a10000
+cpus_peek_for_pending_ipi,23,15,3,41263,41263,b73f120a00000000854000002fa10000
+cpus_peek_for_pending_ipi,34,0,3,41264,41264,b730130a000000008540000030a10000

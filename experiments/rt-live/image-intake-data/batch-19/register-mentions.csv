@@ -1,0 +1,13 @@
+function,bpf_register,x86_register,raw_mentions,ordinary_instruction_mentions,descriptor_mentions,JIT_register_mentions,JIT_save_restore_only,descriptor_only_save
+cpu_stop_park,6,rbx,0,0,0,0,False,False
+cpu_stop_park,7,r13,0,0,0,0,False,False
+cpu_stop_park,8,r14,0,0,0,0,False,False
+cpu_stop_park,9,r15,0,0,0,0,False,False
+cpu_stop_should_run,6,rbx,6,6,0,8,False,False
+cpu_stop_should_run,7,r13,4,4,0,6,False,False
+cpu_stop_should_run,8,r14,2,2,0,4,False,False
+cpu_stop_should_run,9,r15,0,0,0,0,False,False
+cpus_peek_for_pending_ipi,6,rbx,8,8,0,10,False,False
+cpus_peek_for_pending_ipi,7,r13,3,3,0,5,False,False
+cpus_peek_for_pending_ipi,8,r14,3,3,0,6,False,False
+cpus_peek_for_pending_ipi,9,r15,2,2,0,4,False,False

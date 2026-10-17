@@ -1,0 +1,20 @@
+function,module,status,stage,reason,diagnostic
+__trace_event_discard_commit,kernel/trace,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__trace_event_discard_commit"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""__trace_event_discard_commit"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+__migrate_enable,kernel/trace,native,emit,native-entry: no_entry_trace_site,{}
+cpu_stop_park,kernel,emitted,,,{}
+cpu_stop_should_run,kernel,emitted,,,{}
+cpus_peek_for_pending_ipi,kernel,emitted,,,{}
+fpid_stop,kernel/trace,native,emit,native-entry: no_entry_trace_site,{}
+ftrace_destroy_filter_files,kernel/trace,native,emit,native-entry: no_entry_trace_site,{}
+ftrace_ops_set_global_filter,kernel/trace,native,emit,native-entry: no_entry_trace_site,{}
+g_stop,kernel/trace,native,emit,native-entry: no_entry_trace_site,{}
+register_ftrace_function_nolock,kernel/trace,native,emit,native-entry: no_entry_trace_site,{}
+ring_buffer_time_stamp,kernel/trace,native,emit,native-entry: no_entry_trace_site,{}
+ring_buffer_change_overwrite,kernel/trace,native,emit,native-entry: no_entry_trace_site,{}
+set_tracing_thresh,kernel/trace,native,emit,native-entry: outside_live_core_text,{}
+t_stop,kernel/trace,native,emit,native-entry: no_entry_trace_site,{}
+trace_array_get,kernel/trace,native,emit,native-entry: no_entry_trace_site,{}
+trace_array_put,kernel/trace,native,emit,native-entry: no_entry_trace_site,{}
+tracing_err_log_seq_stop,kernel/trace,native,emit,native-entry: no_entry_trace_site,{}
+tracing_gen_ctx_irq_test,kernel/trace,native,emit,native-entry: no_entry_trace_site,{}
+tracing_resize_ring_buffer,kernel/trace,native,emit,native-entry: no_entry_trace_site,{}

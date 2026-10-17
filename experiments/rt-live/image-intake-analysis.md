@@ -833,3 +833,102 @@ scratch retires only after this evidence is pushed;two reusable RT roots remain
 below3GiB.
 
 After `cd3a46f25` was pushed, [retirement](image-intake-data/batch-18/retirement.csv) removed 39,624 completed files / 241,045,504 allocated bytes across 10 owned preparation,raw,dump and build paths. Raw directory citations above are now historical. All 6,996 canonical 2,331-cohort-plus-one-scoped-repair object/authority/final-IR references, both manifests, both execution-image pairs, exact source/executable/refusal/rollback replays and shared-mm archives remain hash-identical. [Readback checks](image-intake-data/batch-18/retirement-checks.csv). All retained ZIP archives passed full CRC before retirement; no live reader referenced a removed path and no foreign path was removed. Two reusable RT roots remain below3GiB.
+
+### Batch19:three arrivals,2,334 linked together
+
+**Whole image linked in place:2,334 together (+3),75 modules,
+kernel/sched268;canonical BusyBox144/1,012.** A bounded19-complete-offer
+cut from WK's published receipts produces three live-entry candidates:
+`cpu_stop_park`,`cpu_stop_should_run` and `cpus_peek_for_pending_ipi`.
+All three link at the next switch point alongside the preceding2,331.
+This is not a whole-image compiler/admission batch.
+[Functions](image-intake-data/batch-19/functions.csv),
+[modules](image-intake-data/batch-19/modules.csv),
+[actual offers](image-intake-data/batch-19/offer-receipts.csv).
+
+Sixteen preparations refuse:14 lack an entry trace site,one is outside live
+core text,and `__trace_event_discard_commit` retains its exact closure-selection
+`native_entry_abi/logical_argument_layout` refusal. No freed-init publication,
+per-function entry patch,type relaxation or placeholder is used. All three
+emitted arrivals pass actual load;no new live-load refusal is introduced.
+[Preparation](image-intake-data/batch-19/preparation.csv),
+[candidates](image-intake-data/batch-19/candidates.csv).
+
+Separate native,normal-switch and forced-rollback KVM guests complete their
+receipt exports. Both switched arms admit/link/restore2,334 through
+20 journals with zero errors;168,654
+entry-byte checks match. Complete BusyBox bodies equal the separate native
+body:normal324 (full cohort
+2),forced326
+(full cohort0),native
+2. The forced tail has
+426 bytes and workload_ok=
+False;binding restoration is separate from full
+workload completion or semantic effect rollback.
+[Arms](image-intake-data/batch-19/arms.csv),
+[progress](image-intake-data/batch-19/progress.csv),
+[byte checks](image-intake-data/batch-19/entry-byte-parts.csv),
+[workload](image-intake-data/batch-19/workload.csv).
+
+The existing automatic removable sampler records367,938 instrumented
+body/callee spans across15 functions:native
+53015,normal
+169119,forced
+145804. Normal per-function/version median
+deltas span-10..+1580ns;the upper row is
+`update_curr_fair` version2,
+2 compiled/2 native samples,
+median3060.0/1480.0ns,
+p993350ns,max3350ns. These are unpaired,
+state-dependent instrumented spans,not isolated binding overhead or a causal
+speed comparison. Empty rows,exclusions and recursion misses remain visible.
+No targeted timing study runs. All three additions are individually unsampled;
+their hit counts and per-call costs remain unknown.
+[Costs](image-intake-data/batch-19/sampled-costs.csv),
+[attachments](image-intake-data/batch-19/sampled-attachments.csv),
+[exclusions](image-intake-data/batch-19/sampled-exclusions.csv),
+[misses](image-intake-data/batch-19/sampled-misses.csv).
+
+There are430 common scalar-input observations across
+1 function(s),zero mismatches. Other2,333
+individual source/effect differentials remain unknown. Aggregate workload
+equality is not a proof for those bodies.
+[Differentials](image-intake-data/batch-19/sampled-differentials.csv).
+Static inspection retains3 new roots,652 instruction rows
+and0 aligned native caller edges,including retained boundaries and
+tail forwarders. These actual dumps are not complete transitive closure or
+an execution trace. [Instructions](image-intake-data/batch-19/instructions.csv),
+[counts](image-intake-data/batch-19/code-counts.csv),
+[callers](image-intake-data/batch-19/native-callers.csv).
+
+All7,002 canonical object/authority/final-IR references remain outside
+prunable build leaves. Exact frozen sources/executables and compact actual
+controller/rollback receipts pass full CRC readback.
+[Archives](image-intake-data/batch-19/input-archives.csv),
+[receipts](image-intake-data/batch-19/retained-receipts.csv).
+Raw: `results/rt-image-intake-20261017-01/batch-19/{native,compiled,failure}/`.
+All three use4 vCPUs/2GiB,TSC before/after and the actual retained runtime358
+image. [Image hashes and Linux versions](image-intake-data/batch-19/images.csv)
+identify execution,not the later repository kernel gitlink. LLVM18.1.3,
+existing L1 extensions,the inherited2,048-subprogram ceiling and1,000,000
+processed-instruction budget remain. No kernel,verifier,JIT,KOperation or
+ordinary-call selector change;no upstream-stock whole-kernel claim.
+
+Per-process step `1e3fad54b` is independently pushed:
+[live two-export memory-component switches](shared-mm/switch-analysis.md).
+Three native/compiled guests pass972 checks,248 expected/actual compiled
+mmap/munmap calls,18 concurrent claim/transfer rounds,24 refused selections
+followed immediately by both exports,and eight partial-export construction
+refusals. Sixteen graph instances retire. Fresh single-export regression
+passes972 checks/137 observed calls/eight retirements;ten historical conflict
+tables remain byte-identical. All16 executable section records are unchanged,
+with no per-call additions or new timing. Source hint policies over native
+allocator/locking remain;stateful scheduler algorithms,workers/IRQ and general
+shared-state proofs remain open. PoC5 joint effects recovery is separate.
+
+Cleanup `bb3003545` retired381 completed component files/9,302,016 allocated
+bytes across three owned paths after `1e3fad54b` was pushed. All7,005
+baseline/repair/active-arrival canonical references stayed hash-identical;
+21 functional tables reproduce from six-guest compact observations. Batch19
+completed scratch retires after this evidence is pushed;two reusable RT
+roots remain below3GiB.
