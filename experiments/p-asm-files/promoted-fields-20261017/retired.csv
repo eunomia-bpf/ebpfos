@@ -1,0 +1,16 @@
+path,regular_files,allocated_bytes
+results/p-promoted-fields-20261017,393,9760768
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/promoted-fields/extracted,5,3182592
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/promoted-fields/source-cut,5,2428928
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/promoted-fields/before-family,189,2289664
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/promoted-fields/family,217,2514944
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/promoted-fields/family-composed,21,172032
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/promoted-fields/family-composed-final,35,278528
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/promoted-fields/frozen,109,1589248
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/promoted-fields/before,0,0
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/promoted-fields/after,0,0
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/promoted-fields/retained-kvm,18,34676736
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/promoted-fields/native-before.bc,1,139890688
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/promoted-fields/native-after.bc,1,139890688
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/promoted-fields/final-interface.bc,1,9625600
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/promoted-fields/final-interface.o,1,8327168

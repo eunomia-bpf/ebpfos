@@ -10,3 +10,5 @@ Three callers reach NULL/trust/write verifier checks. Two stop at descriptor reg
 Retained BusyBox/hotplug/RR switch/restoration passes. [Switch](retained-switch.csv), [journal](journal.csv), [bytes](entry-code.csv), [workload](workload.csv), [contexts](contexts.csv), [differential](differential.csv), [controls](controls.csv), [attempts](attempts.csv). Native entries97→93 ELF-bounded instructions;no old-entry forwarding. [Code](machine.csv), [counts](machine-counts.csv);call cost unmeasured.
 
 **Headline delta0;PoCs#2/#4 unaccepted.** Raw:`results/p-promoted-fields-20261017/`. [Identities](identities.csv):LLVM18.1.3,L1 Linux7.1.8 c2c1b1a72fe5,frozen compiler d3897b148618,unchanged2048-subprogram cap. No kernel/verifier/budget change,new KOperation,whole-image BPF batch or timing study. One P root;raw retires after evidence push.
+
+After f7d36c0fc evidence/CSV push,retired996 own raw/superseded files (354627584 allocated bytes);compressed output/replay,final family,image and all41 current thin members remain. WK-borrowed prior inputs preserved;one P root. [Retirement](retired.csv).
