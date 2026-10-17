@@ -1,0 +1,4 @@
+check,actual,passed,new_KVM_calls
+frozen result reader after build deletion,16,True,0
+archived compiler controls;82020 native return/write pairs,10,True,0
+default compiler test independently rebuilds;82020 native return/write pairs,10,True,0

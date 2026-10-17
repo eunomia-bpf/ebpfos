@@ -31,3 +31,5 @@ The first host diagnostic projection collapsed three0-instruction `__noreturn` a
 After result commit `cd55acfc0` reached origin/main,743 normal replay members and the failed-attempt archive passed readback. [Retirement](retirement.csv) records removal of the owned build and duplicate uncompressed artifacts (283,254,784 allocated regular-file bytes). No canonical input was removed.
 
 The older pushed round4 raw also retires after all9 runtime tables reproduce (48,705,536 allocated regular-file bytes);latest two completed full scoped raws are round7/round5.
+
+Later,the [scalar-specialization retirement](../../eval/loaded-scalar-specialization/retirement.csv) removes this pushed round7 raw after another complete9-table readback([receipt](../../eval/loaded-scalar-specialization/replay-readback.csv)). Its31,825,920 allocated regular-file bytes are rebuildable/retirable evidence;the committed analyses,small result tables and exact recorded fault identities remain. Latest two completed scoped raws then become scalar-specialization/application-evolution. This is storage retirement,not a withdrawal of the two checked link receipts or repair of the initial fault.
