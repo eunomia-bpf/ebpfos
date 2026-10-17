@@ -1,0 +1,5 @@
+scope,denominator,linked_in_place,fixed_jobs_observed,any_phase_observed,BusyBox_jobs_observed,per_call_cost_against_native,image
+kernel/sched,827,261,66,66,66,unmeasured,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+VFS core fs/*.c,1684,13,12,12,12,unmeasured,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+Whole image,20965,364,154,160,154,unmeasured,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+BusyBox paths,1012,134,118,124,118,unmeasured,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83

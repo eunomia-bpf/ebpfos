@@ -4,12 +4,12 @@
 
 | Scope | Linked in place (largest coherent switch) | Running at real entry | Per-call cost against native |
 |---|---|---|---|
-| Target kernel/sched | **261/827** | Unmeasured (older358:66 fixed/any) | Unmeasured |
-| VFS core fs/*.c | **13/1,684** | Unmeasured (older358:12 fixed/any) | Unmeasured |
-| Whole image (same scoped switch) | **364/20,965** | Unmeasured (older358:154 fixed/160 any) | Unmeasured |
-| BusyBox paths | **134/1,012** | Unmeasured (older358:118 fixed/124 any) | Unmeasured |
+| Target kernel/sched | **261/827** | 66 fixed /66 any | Unmeasured |
+| VFS core fs/*.c | **13/1,684** | 12 fixed /12 any | Unmeasured |
+| Whole image (same scoped switch) | **364/20,965** | 154 fixed /160 any | Unmeasured |
+| BusyBox paths | **134/1,012** | 118 fixed /124 any | Unmeasured |
 
-Latest aa83 switch:364 linked/261 scheduler; +6 scheduler logic/0 trace-forwarders since358. [Actual switch/CSVs](../rt-live/cpu-offers-analysis.md). Individual current-cohort hits/prices unmeasured;older358 replay had32 fixed jobs/70 observer recursion misses. [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
+Latest aa83 switch:364 linked/261 scheduler; +6 scheduler logic/0 trace-forwarders since358. [Actual switch/CSVs](../rt-live/cpu-offers-analysis.md). Current364-cohort replay:32 fixed jobs,728 healthy loads,55 observer recursion misses;0/6 new names observed. [Current execution/CSVs](../eval/linked364/analysis.md). Per-call prices unmeasured. [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
 <!-- END WK REAL ENTRY -->
 
 <!-- WK HUB BOARD -->

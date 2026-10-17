@@ -1,0 +1,2 @@
+arm,kind,processed_instructions,instruction_limit,diagnostic
+compiled-counted,bare_scalar_address_not_Linux_replacement,2,1000000,invalid mem access 'scalar'
