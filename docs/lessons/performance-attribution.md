@@ -437,3 +437,6 @@ The [current352-image entry replay/CSVs](../../experiments/eval/linked352/analys
 
 
 The [354-image physical readback/CSVs](../history/wk-runs/wk-runtime-progress-20261015/linked354-readback.md) distinguishes all352 unchanged object/authority pairs from24 changed prior IR inputs(328 unchanged full triplets). A changed typed-IR input orre-emission doesnot itself establish changed emitted code. The image/registration stillchanges to8517,so old8fea entry-hit counts do not transfer evenwhen those prior emitted pairs areidentical. Freshly resolved site records andactual native registration remain separate facts.
+
+
+The [358-function replay/20 CSVs](../../experiments/eval/linked358/analysis.md) observes154 fixed-window bodies including66 scheduler functions,butnone ofthe6 newly installed names. Link-count gain isnot measured execution gain. Seventy recursion misses remain lower-bound limitations. The earlier352-image replay alsoobserved154 total but65 scheduler;one newly observed task_tick_stop andone absent pcpu_next_md_free_region showwhy equal aggregate counts do not imply identical exercised code orcausal compiler progress. The changed image/windows prevent attributing that membership difference toone rule.

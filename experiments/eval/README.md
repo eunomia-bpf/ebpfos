@@ -1,5 +1,8 @@
 # Evaluation, 2026-10-17
 
+Current358-function RT-image replay observes154 fixed-window functions(66 scheduler/12 VFS/118 canonical BusyBox),716 healthy loads and32 completed jobs. All70 observer recursion misses remain visible;all6 new selected functions havezero observed hits. No new links orper-call price. [Current execution coverage and CSVs](linked358/analysis.md).
+
+
 Current352-function RT-image replay now measures154 fixed-window entries(65 scheduler/12 VFS/119 canonical BusyBox),704 healthy loads and32 completed jobs. All126 observer recursion misses remain visible;no new links orper-call price. [Current execution coverage and CSVs](linked352/analysis.md).
 
 

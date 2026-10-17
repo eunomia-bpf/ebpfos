@@ -1,0 +1,24 @@
+metric,value
+guests,1
+jobs,32
+installed,358
+scheduler_linked,255
+canonical_BusyBox_linked,134
+fixed_window_entries,154
+any_phase_entries,160
+scheduler_fixed_entries,66
+VFS_fixed_entries,12
+BusyBox_fixed_entries,118
+BusyBox_any_entries,124
+healthy_loads,716
+actual_loader_attempts,718
+additional_log_attempts,2
+entry_byte_checks,716
+passed_checks,1203
+recursion_misses,70
+newly_selected_functions,6
+newly_selected_observed,0
+new_links,0
+native_counter_arm,not selected
+per_call_cost,unmeasured
+image,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83

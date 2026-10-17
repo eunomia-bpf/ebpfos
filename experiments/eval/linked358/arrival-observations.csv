@@ -1,0 +1,7 @@
+function,module,canonical_BusyBox_member,new_to_eval_cohort,native_fixed_calls,first_fixed_calls,second_fixed_calls,native_all_calls,first_all_calls,second_all_calls,native_busybox_calls,first_busybox_calls,second_busybox_calls,native_recursion_misses,first_recursion_misses,second_recursion_misses
+print_dl_rq,kernel/sched,0,1,,0,0,,0,0,,0,0,,0,0
+print_rt_rq,kernel/sched,0,1,,0,0,,0,0,,0,0,,0,0
+cpu_util_cfs,kernel/sched,0,1,,0,0,,0,0,,0,0,,0,0
+cpu_util_cfs_boost,kernel/sched,0,1,,0,0,,0,0,,0,0,,0,0
+sched_cpu_util,kernel/sched,0,1,,0,0,,0,0,,0,0,,0,0
+sugov_get_util,kernel/sched,0,1,,0,0,,0,0,,0,0,,0,0
