@@ -1,0 +1,5 @@
+role,path,bytes,sha256
+execution image,results/rt-task-sleeping-20261017-01/execution-image/bzImage,3453952,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f
+controller,.build/wk-application-evolution-current/controller,6976304,ad59f83d7366c6f9479086bbd4a1fa2e602f3929663447d75138cf8933a1207b
+applications,.build/wk-application-evolution-current/applications,17344,1a657f44e9d36bc4ca7bab4465f352d92d80c26a2df32a8feb787135099e5edb
+SQLite library,.build/wk-application-evolution-current/libsqlite3.so.0,1468440,eac351cf84d688d1f9235e6165bd57555b31a491cd2f65e0dca67daa69036370

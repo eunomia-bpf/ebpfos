@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Compare original and guarded native effects across matching and fallback inputs."""
+import ctypes,json,os,subprocess,tempfile,unittest
+from pathlib import Path
+TOOL=Path(os.environ.get('GUARDED_SPECIALIZE_TOOL','.build/wk-application-evolution-current/specialize')).resolve()
+SOURCE='''unsigned fixture(unsigned mode,unsigned *state){unsigned value=*state;for(unsigned i=0;i<(mode&31);++i)value=(value^i)*1664525u+1013904223u;*state=value;return value+(mode^0xabcdef);} unsigned recursive(unsigned n){return n?recursive(n-1)+1:0;}'''
+class Specialization(unittest.TestCase):
+ @classmethod
+ def setUpClass(cls):
+  cls.temp=tempfile.TemporaryDirectory(prefix='wk-guarded-');cls.work=Path(cls.temp.name);w=cls.work
+  (w/'input.c').write_text(SOURCE)
+  subprocess.run(['clang-18','-O1','-g','-fno-optimize-sibling-calls','-emit-llvm','-c',str(w/'input.c'),'-o',str(w/'input.bc')],check=True)
+ @classmethod
+ def tearDownClass(cls):cls.temp.cleanup()
+ def compose(self,index=0,value=17,root='fixture'):
+  w=self.work
+  q=subprocess.run([str(TOOL),str(w/'input.bc'),root,str(index),str(value),str(w/'output.bc'),str(w/'report.json')],capture_output=True)
+  return q,json.loads((w/'report.json').read_text())
+ def test_actual_native_returns_and_mutations(self):
+  q,r=self.compose();self.assertEqual(q.returncode,0,q.stderr);self.assertTrue(r['accepted']);w=self.work
+  for base in ['input','output']:
+   subprocess.run(['opt-18','-passes=default<O2>',str(w/(base+'.bc')),'-o',str(w/(base+'-opt.bc'))],check=True)
+   subprocess.run(['clang-18','-shared','-fPIC',str(w/(base+'-opt.bc')),'-o',str(w/(base+'.so'))],check=True)
+  functions=[ctypes.CDLL(str(w/(base+'.so'))).fixture for base in ['input','output']]
+  for f in functions:f.argtypes=[ctypes.c_uint,ctypes.POINTER(ctypes.c_uint)];f.restype=ctypes.c_uint
+  generator=0x87341;values=[0,1,16,17,18,31,32,0x7fffffff,0x80000000,0xffffffff]
+  for i in range(8192):generator=(generator*1664525+1013904223)&0xffffffff;values.append(generator)
+  for mode in values:
+   for seed in [0,1,0x7fffffff,0x80000000,0xffffffff]:
+    states=[ctypes.c_uint(seed),ctypes.c_uint(seed)];outputs=[f(mode,ctypes.byref(s))for f,s in zip(functions,states)]
+    self.assertEqual((outputs[0],states[0].value),(outputs[1],states[1].value))
+  self.assertEqual(len(values)*5,41010)
+ def test_pointer_argument_refuses(self):
+  q,r=self.compose(index=1);self.assertNotEqual(q.returncode,0);self.assertEqual(r['refusal'],'argument is not scalar integer')
+ def test_out_of_width_constant_refuses(self):
+  q,r=self.compose(value=1<<32);self.assertNotEqual(q.returncode,0);self.assertEqual(r['refusal'],'constant outside argument width')
+ def test_missing_root_refuses(self):
+  q,r=self.compose(root='absent');self.assertNotEqual(q.returncode,0);self.assertEqual(r['refusal'],'missing fixed-ABI body')
+ def test_bad_index_refuses(self):
+  q,r=self.compose(index=2);self.assertNotEqual(q.returncode,0);self.assertEqual(r['refusal'],'argument is not scalar integer')
+ def test_debug_scopes_verify_after_inline(self):
+  q,_=self.compose();self.assertEqual(q.returncode,0,q.stderr)
+  subprocess.run(['opt-18','-passes=verify',str(self.work/'output.bc'),'-disable-output'],check=True)
+if __name__=='__main__':unittest.main()

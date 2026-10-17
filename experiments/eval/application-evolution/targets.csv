@@ -1,0 +1,4 @@
+target,function,prior_link_sources,base_ir,argument,constant,composition_wall_ns,proposal
+memory,__x64_sys_mmap,RT-batch-34;RT-task-derive;RT-task-sleeping;SCH-cpu-offset-joins;WK-EV364;WK-task-agent-cold-horizon;WK-task-agent-component;WK-task-agent-demand;WK-task-agent-live;WK-task-agent-preflight;WK-task-agent-profile-size;WK-task-agent-transport,results/rt-catalog8459-20261016-01/artifacts/__x64_sys_mmap/component-final.bc,,,27011061,existing pure address-hint policy
+pipe,round_pipe_size,RT-batch-34,results/rt-image-intake-20261017-01/batch-05/artifacts/round_pipe_size/component-final.bc,0,65536,23038554,guarded exact scalar specialization
+exec,set_dumpable,RT-batch-34;SCH-cpu-offset-joins;WK-EV364,results/rt-cpu-arrivals-20261017-01/artifacts/set_dumpable/component-final.bc,1,1,53865989,guarded exact scalar specialization
