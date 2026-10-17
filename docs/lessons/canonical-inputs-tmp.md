@@ -349,3 +349,15 @@ deduplicate. The public CLI and real history controls are retained beside the
 bounded KVM follow-up. A missing source establishes no compiler or ABI verdict
 and must not become a permanent name quarantine. This is cold discovery,
 not admission credit or a relaxation of any loader/verifier check.
+
+
+RT's [Batch34 replay](../../experiments/rt-live/image-intake-analysis.md#batch34-apply-the-next-fifteen-admitted-entries-close-the-incomplete-acceptance-attempt)
+recurs on a copied command:its scheduler workload still points to the correctly
+retired Batch33 build tree,although the exact workload has already been restored
+for Batch34. The first host launch fails before KVM with FileNotFoundError;the
+corrected retry then finds the first attempt's staging directory and stops with
+FileExistsError. Use the restored workload and a fresh owned work path;retain
+both failed commands,logs and build snapshots as host diagnostics. Neither
+attempt is a verifier rejection or execution result. The ordinary copied recipe
+must be updated together with its referenced assets;retaining the right bytes
+elsewhere does not repair a stale argument.

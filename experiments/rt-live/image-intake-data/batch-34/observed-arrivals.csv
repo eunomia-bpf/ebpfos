@@ -1,0 +1,16 @@
+function,module,normal_compiled_calls,per_call_cost,differential
+cap_task_fix_setuid,security,0,not measured,not measured
+devpts_new_index,fs/devpts,0,not measured,not measured
+eventfs_dir_ino,fs/tracefs,0,not measured,not measured
+eventfs_remount_lock,fs/tracefs,0,not measured,not measured
+eventfs_remove_dir,fs/tracefs,0,not measured,not measured
+kernfs_activate_one,fs/kernfs,272,not measured,not measured
+kernfs_get,fs/kernfs,0,not measured,not measured
+kernfs_test_super,fs/kernfs,0,not measured,not measured
+pde_put,fs/proc,0,not measured,not measured
+pid_update_inode,fs/proc,0,not measured,not measured
+proc_alloc_inum,fs/proc,0,not measured,not measured
+proc_flush_pid,fs/proc,0,not measured,not measured
+proc_tgid_stat,fs/proc,4,not measured,not measured
+proc_tid_stat,fs/proc,0,not measured,not measured
+tid_fd_update_inode,fs/proc,0,not measured,not measured

@@ -1,0 +1,23 @@
+function,caller,address,bytes,instruction
+eventfs_remove_dir,remove_event_file_dir,0xffffffff8129f8fa,e871000000,call   ffffffff8129f970 <eventfs_remove_dir>
+eventfs_remove_dir,remove_event_file_dir,0xffffffff8129f92b,e840000000,call   ffffffff8129f970 <eventfs_remove_dir>
+pde_put,proc_get_inode,0xffffffff812be728,e8530b0000,call   ffffffff812bf280 <pde_put>
+pde_put,proc_readdir_de,0xffffffff812c217f,e8fcd0ffff,call   ffffffff812bf280 <pde_put>
+pde_put,proc_readdir_de,0xffffffff812c21fa,e881d0ffff,call   ffffffff812bf280 <pde_put>
+tid_fd_update_inode,tid_fd_revalidate,0xffffffff812d811e,e8cd000000,call   ffffffff812d81f0 <tid_fd_update_inode>
+tid_fd_update_inode,proc_fd_instantiate,0xffffffff812d85da,e811fcffff,call   ffffffff812d81f0 <tid_fd_update_inode>
+pde_put,remove_proc_entry,0xffffffff812e0426,e955eefdff,jmp    ffffffff812bf280 <pde_put>
+kernfs_activate_one,kernfs_activate,0xffffffff812e1775,e816000000,call   ffffffff812e1790 <kernfs_activate_one>
+pde_put,remove_proc_subtree,0xffffffff812e84df,e89c6dfdff,call   ffffffff812bf280 <pde_put>
+pde_put,remove_proc_subtree,0xffffffff812e84f8,e8836dfdff,call   ffffffff812bf280 <pde_put>
+cap_task_fix_setuid,__sys_setreuid,0xffffffff813f3df7,e8c4a40e00,call   ffffffff814de2c0 <cap_task_fix_setuid>
+cap_task_fix_setuid,__sys_setuid,0xffffffff813f3f0a,e8b1a30e00,call   ffffffff814de2c0 <cap_task_fix_setuid>
+cap_task_fix_setuid,__sys_setresuid,0xffffffff813f409a,e821a20e00,call   ffffffff814de2c0 <cap_task_fix_setuid>
+cap_task_fix_setuid,__sys_setfsuid,0xffffffff813f440c,e8af9e0e00,call   ffffffff814de2c0 <cap_task_fix_setuid>
+pde_put,proc_free_inode,0xffffffff814d30b8,e8c3c1deff,call   ffffffff812bf280 <pde_put>
+kernfs_activate_one,kernfs_show,0xffffffff814d884e,e83d8fe0ff,call   ffffffff812e1790 <kernfs_activate_one>
+eventfs_remount_lock,tracefs_reconfigure,0xffffffff814dc39b,e8a0110000,call   ffffffff814dd540 <eventfs_remount_lock>
+eventfs_dir_ino,eventfs_iterate,0xffffffff814dcfb8,e8f36b0d00,call   ffffffff815b3bb0 <eventfs_dir_ino>
+eventfs_dir_ino,eventfs_root_lookup,0xffffffff814dd173,e8386a0d00,call   ffffffff815b3bb0 <eventfs_dir_ino>
+eventfs_remove_dir,eventfs_remove_events_dir,0xffffffff814dd51b,e85024dcff,call   ffffffff8129f970 <eventfs_remove_dir>
+devpts_new_index,ptmx_open,0xffffffff81527404,e8b73dfbff,call   ffffffff814db1c0 <devpts_new_index>

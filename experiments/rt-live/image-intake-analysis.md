@@ -2396,3 +2396,85 @@ build roots stay. No whole-image compiler/admission batch ran.
 After `4b6af6b90` was pushed, [retirement](image-intake-data/batch-33/retirement.csv) removed 40,915 completed files/256,114,688 allocated bytes across 10 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,448 canonical cohort-plus-one-repair-plus-task-version object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,all four execution-image pairs,source/executable/refusal/rollback and new task/native replay archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-33/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
 
 The [canonical readback](image-intake-data/batch-33/canonical-readback.csv) at2026-10-17T21:01:30Z records **2,538 named linked functions across checked lane cohorts**,of which2,462 are the common RT cohort. Concurrent scoped lane gains account for the additional44 names beyond the isolated2,482+12 comparison above. Scheduler286/827 and BusyBox151/1,012 are union counts;the common cohort remains272/149. No new compiler or KVM run was needed for this committed-table readback.
+
+### Batch34: apply the next fifteen admitted entries; close the incomplete acceptance attempt
+
+**2,477 entries linked together (+15);2,432 outside project `kernel/ebpfos`,
+L1 45;scheduler 272,canonical BusyBox 149/1,012.** One bounded
+cut of23 fresh completed WK offers emits15 originals and preserves all2,462
+preceding residents. Eight host preparations refuse honestly:three init-text entries,three missing
+source/native entries,one six-native-register entry and one logical argument
+layout. [Class counts/owners](image-intake-data/batch-34/blocked-summary.csv).
+This reuses the
+existing generic on-demand linker and the unchanged checked native boundary.
+[Functions](image-intake-data/batch-34/functions.csv),
+[preparation](image-intake-data/batch-34/preparation.csv),
+[refusal classes](image-intake-data/batch-34/blocked-classes.csv).
+
+Separate native,normal and forced-rollback KVM boots all return0/errors0.
+Both switched arms activate and restore 2,477 entries;normal uses21
+quiescent journals,forced uses21;all185,462 entry-byte
+checks match their actual resolved targets. Native runs separately with
+no replacement targets. Normal completes358
+BusyBox blocks,forced338;all complete bodies
+match native's2 oracle blocks. Partial tails
+(0 normal/205
+forced bytes) are excluded. Each complete block checks384 successful scheduler
+yields. ECHILD precedes code restoration/release in all arms.
+[Arms](image-intake-data/batch-34/arms.csv),
+[workload](image-intake-data/batch-34/workload.csv),
+[yields](image-intake-data/batch-34/workload-yields.csv),
+[drain](image-intake-data/batch-34/workload-retirement.csv),
+[journals](image-intake-data/batch-34/journals-parts.csv),
+[entry bytes](image-intake-data/batch-34/entry-byte-parts.csv).
+
+New targets record276 actual normal-arm compiled calls,with every per-function
+count retained. 75 observer attachments pass;all reported recursion
+misses are0. Unobserved entries are linked-only evidence. Per-function semantic
+differentials and median/tail costs remain unknown;whole-workload equality is
+narrower evidence. No new timing study ran.
+[Observations](image-intake-data/batch-34/observed-arrivals.csv),
+[costs](image-intake-data/batch-34/sampled-costs.csv),
+[differentials](image-intake-data/batch-34/sampled-differentials.csv).
+
+All7,386 preceding canonical object/authority/final-IR references match prior
+pushed Batch33 goldens on durable post-normal and post-run readbacks.
+The setup also hashed them,but its first receipt was overwritten during the
+post-normal comparison;no separate retained pre-run capture is claimed. Exact inherited compiler
+binary/header closure remains retained;no compiler rule,kernel,verifier,JIT,
+budget or KOperation changes. Frozen prior named union2538 plus this
+cut becomes2544(+6 new names);9 of the new
+common arrivals were already named in separate lane cohorts. This is separate
+from2,477 active together and from concurrent other-lane additions.
+[Reference checks](image-intake-data/batch-34/baseline-readback.csv),
+[scopes](image-intake-data/batch-34/coverage-scopes.csv),
+[compiler source](image-intake-data/batch-34/compiler-source-reference.csv),
+[static counts](image-intake-data/batch-34/code-counts.csv).
+
+The current six-hour acceptance attempt is closed at2026-10-17T21:14:43Z **without accepting
+PoCs5/6**;its disposition was separately pushed as3bb070190 before the21:26
+deadline. Existing [task derivation](task-derive-analysis.md) proves cold sparse
+composition,selected sleeping frames and graph retirement. The effect-prefix,
+alias/migration and sleeping-call pieces have not been composed with queued
+descendants and two live layouts (#5). O0/O2 and hint policies are not two
+stateful algorithms;worker/IRQ ownership and automatically derived common
+writer invariants remain open (#6). ABI agreement does not establish those
+semantic obligations. The request transport already requires serialized callers
+or a manager per task;the last controller uses separate managers,so inspection
+found no new race to claim or repair. No acceptance criterion is weakened.
+[Timebox disposition](image-intake-data/batch-34/acceptance-timebox.csv).
+This bounded arrival application moves the common headline by15;that gain
+belongs to already verified functions,not to an unaccepted compatibility rule.
+No whole-image compiler/admission batch ran and no other lane was awaited.
+
+Two host attempts failed before KVM:the first referenced the retired Batch33
+workload binary;the retry encountered the first attempt's existing staging path.
+The corrected command uses the retained Batch34 workload and a fresh owned work
+path. Both failed commands/logs/build snapshots remain in executables.zip and
+provide no execution credit.
+
+Raw:`results/rt-image-intake-20261017-01/batch-34/` and sibling
+`open-next38-prepare/`. [Exact replay archives](image-intake-data/batch-34/input-archives.csv)
+retain units,authorities,tools,controllers,commands and all three output tarballs.
+[Images](image-intake-data/batch-34/images.csv). Current completed raw and build
+duplicates retire after this evidence push;two reusable RT roots stay.

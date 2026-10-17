@@ -1,0 +1,5 @@
+failure_class,count,owner
+logical_argument_layout,1,P/RT
+missing_source_or_native_entry,3,P/RT
+native_register_limit,1,P/RT
+outside_live_core_text,3,P/RT

@@ -1,0 +1,2 @@
+check,count,result
+preceding2462 object/authority/final-IR references,7386,post-run SHA256 equals prior pushed Batch33 goldens;separate pre-run capture not retained

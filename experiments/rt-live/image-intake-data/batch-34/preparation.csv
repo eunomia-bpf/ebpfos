@@ -1,0 +1,24 @@
+function,module,status,stage,reason,diagnostic
+__bpf_trace_cap_capable,security,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__bpf_trace_cap_capable"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""__bpf_trace_cap_capable"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""__bpf_trace_cap_capable"", ""native_arguments"": 6, ""status"": ""native_register_limit""}], ""source"": ""closure-selection""}"
+__initstub__kmod_ramfs__434_329_init_ramfs_fs5,fs/ramfs,native,emit,native-entry: outside_live_core_text,{}
+c_stop.15804,fs/proc,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""c_stop.15804"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""c_stop.15804"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+cap_task_fix_setuid,security,emitted,,,{}
+devpts_new_index,fs/devpts,emitted,,,{}
+eventfs_dir_ino,fs/tracefs,emitted,,,{}
+eventfs_remount_lock,fs/tracefs,emitted,,,{}
+eventfs_remove_dir,fs/tracefs,emitted,,,{}
+kernfs_activate_one,fs/kernfs,emitted,,,{}
+kernfs_get,fs/kernfs,emitted,,,{}
+kernfs_test_super,fs/kernfs,emitted,,,{}
+mem_open,fs/proc,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""mem_open"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""mem_open"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+mmap_read_unlock.15622,fs/proc,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""mmap_read_unlock.15622"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""mmap_read_unlock.15622"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+pde_put,fs/proc,emitted,,,{}
+pid_update_inode,fs/proc,emitted,,,{}
+proc_alloc_inum,fs/proc,emitted,,,{}
+proc_flush_pid,fs/proc,emitted,,,{}
+proc_self_init,fs/proc,native,emit,native-entry: outside_live_core_text,{}
+proc_tgid_stat,fs/proc,emitted,,,{}
+proc_thread_self_init,fs/proc,native,emit,native-entry: outside_live_core_text,{}
+t_stop.15771,fs/proc,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""t_stop.15771"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""t_stop.15771"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+proc_tid_stat,fs/proc,emitted,,,{}
+tid_fd_update_inode,fs/proc,emitted,,,{}
