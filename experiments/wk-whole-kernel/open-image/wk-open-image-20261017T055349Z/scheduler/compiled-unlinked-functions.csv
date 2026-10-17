@@ -228,11 +228,11 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4537,init_sched_fair_class,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,86,86,V,,,
 4538,sched_balance_softirq,1,rejected,-13,other: pointer store: destination is not writable,125,125,V,,,
 4541,do_sched_yield,1,rejected,-22,ownership: # must be referenced or trusted,57,57,U,,,
-4545,sched_setattr_nocheck,1,admitted,0,,,,,,,
+4545,sched_setattr_nocheck,1,admitted,0,,,,,ownership: # must be referenced or trusted,U,/workspaces/repository/results/wk-ordinary-imports-20261017T160739Z/runtime-checked/compiled
 4549,task_rq_unlock.4934,1,admitted,0,,,,,,,
 4550,sched_dl_overflow,1,rejected,-22,ownership: # must be referenced or trusted,52,52,U,,,
 4552,dl_rq_change_utilization,1,rejected,-22,ownership: # must be referenced or trusted,56,56,U,,,
-4553,sched_set_normal,1,admitted,0,,,,,,,
+4553,sched_set_normal,1,admitted,0,,,,,ownership: # must be referenced or trusted,U,/workspaces/repository/results/wk-ordinary-imports-20261017T160739Z/runtime-checked/compiled
 4555,_sched_setscheduler,1,not_checked,-22,other: # type=scalar expected=fp,,11,V,,,
 4558,idle_inject_timer_fn,1,admitted,0,,,,,,,
 4562,cpu_idle_poll,1,admitted,0,,,,,,,
@@ -300,7 +300,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4723,can_nice,1,rejected,-22,ownership: # must be referenced or trusted,29,29,U,,,
 4724,__x64_sys_nice,1,rejected,-22,ownership: # must be referenced or trusted,45,45,U,,,
 4727,idle_task,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),9,9,V,,,
-4729,sched_setattr,1,admitted,0,,,,,,,
+4729,sched_setattr,1,admitted,0,,,,,ownership: # must be referenced or trusted,U,/workspaces/repository/results/wk-ordinary-imports-20261017T160739Z/runtime-checked/compiled
 4734,find_get_task,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),54,54,V,,,
 4750,__x64_sys_sched_rr_get_interval,1,rejected,-13,other: # type=scalar expected=fp,100,100,V,,,
 4762,sched_debug_setup,1,admitted,0,,,,,,,
