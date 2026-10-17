@@ -371,3 +371,11 @@ Coordinator plan: three new assistant lanes.
 > 实用性：让 agent 自己改进一个内核组件（比如调度策略），在线换上去，并测出收益。是不是要做普通没有 hook 点的, 比如说一些 driver?
 
 Coordinator: yes. The usefulness experiment targets ordinary kernel code that has no existing extension hook (the scheduler already has sched_ext): a driver, filesystem or other subsystem code that is already linkable in place. An agent changes it, the change is verified and switched in live, and the benefit is measured.
+
+> 继续推进，不需要回答我, 最多 5 个 lane, gpt 6.1 sol
+
+> 为啥卡住了? 现在还有啥卡住了 — 以后禁止互相等待
+
+Coordinator plan:
+- Five assistant lanes on assistant model: WK (measurement and evaluation), U (typed storage, loops, the scheduler file push), V (pointers, NULL, trust), P (native ABI, bindings, checked dispatch) and RT (on-demand linking, per-process versions).
+- No lane waits for another. Each lane pulls its own failure logs and measures its own change with its own scoped run. When it needs a piece owned by another lane, it builds the minimal generic piece itself in the shared code and notes it in the commit message.
