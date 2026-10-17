@@ -345,3 +345,5 @@ This is bounded private-storage evidence, not interrupt contention or retry
 termination proof. Clang already expresses boolean flag-output assumptions;
 host checks compare their count before/after lowering instead of prohibiting
 an existing source fact.
+
+The October17 RT [shared-mm exact-address experiment](../../experiments/rt-live/shared-mm/conflict-analysis.md) finds the same semantic distinction at a scalar native boundary: a pure, total hint transformation can still change MAP_FIXED_NOREPLACE alignment/collision behavior. The older fixture applied the transformation to its oracle and expected this changed domain. Use the original native argument for exact-address controls and exercise two versions claiming one interval;11 old failed rows become936 passing final KVM observations after preserving both fixed flags. Widening an existing AND mask adds no BPF/JIT instruction;it does not prove general cross-version invariants.

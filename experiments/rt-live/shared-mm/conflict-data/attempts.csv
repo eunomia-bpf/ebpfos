@@ -1,0 +1,6 @@
+attempt,kind,rc,evidence
+frozen source before dependency repair,host input setup,1,source/results replay ZIP path absent; fixed source-root dependency symlink; no KVM
+before compiled observed functional,KVM expected semantic failures,1,304 checks;11 failed rows;two nonzero group exits;summary13
+after native functional,KVM,0,304 checks
+after compiled functional,KVM,0,316 checks
+after compiled observed functional,KVM,0,316 checks;130/130 compiled calls

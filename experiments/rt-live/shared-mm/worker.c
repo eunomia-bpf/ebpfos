@@ -45,6 +45,7 @@ static int version(unsigned g,unsigned p){
  return p==0||p==5?-1:p==1?(int)g:p==2?(int)(g+2):p==3?(g?3:-1):(int)(3-g);
 }
 static unsigned long hint(int v,unsigned long a,unsigned long n,unsigned long flags){
+ if(flags&(MAP_FIXED|MAP_FIXED_NOREPLACE))return a;
  return v<2?(a&~4095UL):v==2?compact(a,n,3,flags):segregated(a,n,3,flags);
 }
 static long mapping(struct rt_mm_worker *w,int v,unsigned long addr,unsigned long len,unsigned flags,int fd,unsigned long offset){
@@ -59,6 +60,57 @@ static int transfer(struct rt_mm_worker *w){
  if(owner<0)return owner;
  long fd=SC(pidfd_getfd,owner,source,0,0,0,0);SC(close,owner,0,0,0,0,0);
  if(fd<0)return fd;w->backing=fd;return 0;
+}
+// Both versions use Linux's original VMA lock and commit rules. Address hints
+// may differ; exact-address requests must retain their original domain.
+static int conflicts(struct rt_mm_worker *w,unsigned p,int v){
+ unsigned g=w->group;struct rt_mm_shared *s=w->shared;
+ unsigned flags=MAP_SHARED|MAP_FIXED_NOREPLACE;
+ unsigned long raw=0x7800000000UL+p*0x1000000UL+0x12345;
+ long r=mapping(w,v,raw,12288,flags,w->backing,0);
+ row(w,p,v,13,raw,-EINVAL,r,r==-EINVAL);
+ // A faulty older policy can turn a refused exact request into a successful
+ // allocation. Reap it explicitly; do not call that a successful rollback.
+ if(r>=0)SC(munmap,r,12288,0,0,0,0);
+ unsigned long peer=s->alias[1-g]+4096;
+ r=mapping(w,v,peer,12288,flags,w->backing,0);
+ row(w,p,v,14,peer,-EEXIST,r,r==-EEXIST&&*(unsigned*)s->alias[1-g]==0x1000+1-g+p);
+ if(r>=0)SC(munmap,r,12288,0,0,0,0);
+ // Compete for one page-aligned but deliberately non-size-aligned interval.
+ // The winner is nondeterministic; exactly one success and one EEXIST is the
+ // invariant. No userspace lock is held around either actual mmap syscall.
+ unsigned long address=0x7a00000000UL+p*0x1000000UL+4096;
+ put(&s->collision_ready[g],p+1);if(wait_for(&s->collision_ready[1-g],p+1))return 31;
+ s->claim[g]=mapping(w,v,address,12288,flags,w->backing,32768);
+ put(&s->collision_done[g],p+1);if(wait_for(&s->collision_done[1-g],p+1))return 32;
+ int winner=s->claim[g]==(long)address,loser=s->claim[g]==-EEXIST;
+ int good=(winner&&s->claim[1-g]==-EEXIST)||(loser&&s->claim[1-g]==(long)address);
+ row(w,p,v,15,address,1,s->claim[g],good);
+ if(!good){if(s->claim[g]>=0)SC(munmap,s->claim[g],12288,0,0,0,0);return 0;}
+ if(winner)*(unsigned*)address=0x6000+p;
+ put(&s->collision_read[g],2*p+1);if(wait_for(&s->collision_read[1-g],2*p+1))return 34;
+ row(w,p,v,16,0,0,0,*(unsigned*)address==0x6000+p);
+ put(&s->collision_read[g],2*p+2);if(wait_for(&s->collision_read[1-g],2*p+2))return 35;
+ // The losing process removes the other version's VMA and takes the same
+ // interval. The original winner reads it and then releases it. Committed
+ // mappings belong to the common mm, not to the version that made them.
+ if(loser){
+  long unmap=SC(munmap,address,12288,0,0,0,0);
+  long absent=SC(mprotect,address,12288,PROT_READ,0,0,0);
+  long next=mapping(w,v,address,12288,flags,w->backing,32768);
+  good=unmap==0&&absent==-ENOMEM&&next==(long)address;
+  row(w,p,v,17,address,-ENOMEM,absent,good);
+  if(!good)return 36;
+  *(unsigned*)address=0x7000+p;put(&s->transfer_done[g],2*p+1);
+  if(wait_for(&s->transfer_done[1-g],2*p+2))return 37;
+ }else{
+  if(wait_for(&s->transfer_done[1-g],2*p+1))return 38;
+  good=*(unsigned*)address==0x7000+p;
+  long unmap=SC(munmap,address,12288,0,0,0,0);
+  row(w,p,v,18,0,0,unmap,good&&unmap==0);
+  put(&s->transfer_done[g],2*p+2);
+ }
+ return 0;
 }
 int rt_mm_worker_run(void *argument){
  struct rt_mm_worker *w=argument;unsigned g=w->group;struct rt_mm_shared *s=w->shared;
@@ -90,6 +142,7 @@ int rt_mm_worker_run(void *argument){
   ok=error==0&&*(unsigned*)(s->alias[1-g]+4096)==0;
   error=SC(mprotect,s->alias[1-g]+4096,4096,PROT_READ|PROT_WRITE,0,0,0);
   row(w,p,v,8,0,0,error,ok&&error==0);
+  if(conflicts(w,p,v))return 29;
   // A fork inherits its creator's selected graph, closes all producer views,
   // and exercises the actual syscall. Shared output survives its separate mm.
   long child=SC(fork,0,0,0,0,0,0);
@@ -104,9 +157,10 @@ int rt_mm_worker_run(void *argument){
   if(!w->oracle){error=select_view(w,999999);row(w,p,v,11,0,-EBADF,error,error==-EBADF);}
   // Small automatic samples include mmap+munmap+loop. They do not isolate the
   // binding or allocator's cost; observers are deliberately absent here.
-  unsigned long start=clock_ns();ok=1;
+  if(!w->functional){unsigned long start=clock_ns();ok=1;
   for(unsigned n=0;n<16;++n){long m=mapping(w,v,raw+0x800000UL,12288,MAP_SHARED,w->backing,0);ok&=m>=0;if(m>=0)ok&=SC(munmap,m,12288,0,0,0,0)==0;}
   row(w,p,v,12,16,0,clock_ns()-start,ok);
+  }
   put(&s->complete[g],2*p+2);if(wait_for(&s->complete[1-g],2*p+2))return 27;
  }
  error=select_view(w,-1);row(w,6,-1,2,0,0,error,error==0);

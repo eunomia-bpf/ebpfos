@@ -1,0 +1,9 @@
+stage,version,jit_bytes,jit_instructions,BPF_policy_mask
+before,0,374,90,original
+before,1,348,84,original
+before,2,390,96,0x10
+before,3,487,125,0x10
+after,0,374,90,original
+after,1,348,84,original
+after,2,393,96,0x100010
+after,3,490,125,0x100010

@@ -12,7 +12,7 @@ extern "C" unsigned long segregated(unsigned long,unsigned long,unsigned long,un
 struct Shared {std::atomic<unsigned> ready{0},go{0},selected[2]{{0},{0}},arrived[2]{{0},{0}},written[2]{{0},{0}};};
 static unsigned long long now(){timespec t{};clock_gettime(CLOCK_MONOTONIC_RAW,&t);return t.tv_sec*1000000000ull+t.tv_nsec;}
 static int chosen(unsigned group,unsigned phase){return phase==0?-1:phase==1?group:phase==2?(group?1:-1):1-group;}
-static unsigned long hint(int v,unsigned long a,unsigned long n,unsigned long flags){return v<0?(a&~4095UL):v?segregated(a,n,3,flags):compact(a,n,3,flags);}
+static unsigned long hint(int v,unsigned long a,unsigned long n,unsigned long flags){if(flags&(MAP_FIXED|MAP_FIXED_NOREPLACE))return a;return v<0?(a&~4095UL):v?segregated(a,n,3,flags):compact(a,n,3,flags);}
 static int worker(unsigned group,const int views[2],Shared *s,int backing,bool oracle,bool observed){
  setpgid(0,0);std::string prefix="/output/g"+std::to_string(group);
  std::ofstream checks(prefix+".checks.csv"),journal(prefix+".journal.csv"),cost(prefix+".cost.csv");
@@ -49,10 +49,10 @@ static int worker(unsigned group,const int views[2],Shared *s,int backing,bool o
   errno=0;result=syscall(SYS_mmap,raw,4096,3,MAP_SHARED,backing,1);e=errno;pass=result==-1&&e==EINVAL;
   checks<<getpid()<<','<<getpgrp()<<','<<group<<','<<phase<<','<<v<<",bad-offset,4096,"<<raw<<",-1,"<<result<<','<<e<<','<<pass<<'\n';errors+=!pass;
   errno=0;result=syscall(SYS_mmap,oracle&&v>=0?hint(v,raw+0x400000UL,4096,MAP_SHARED|MAP_FIXED_NOREPLACE):raw+0x400000UL,4096,3,MAP_SHARED|MAP_FIXED_NOREPLACE,backing,0);e=errno;
-  // Both policies align NOREPLACE hints while preserving MAP_FIXED itself.
-  pass=v<0?(result==-1&&e==EINVAL):(unsigned long)result==hint(v,raw+0x400000UL,4096,MAP_SHARED|MAP_FIXED_NOREPLACE);
+  // NOREPLACE is an exact-address request too: retain native alignment errors.
+  pass=result==-1&&e==EINVAL;
   if(result!=-1)pass&=!munmap((void*)result,4096);
-  checks<<getpid()<<','<<getpgrp()<<','<<group<<','<<phase<<','<<v<<",noreplace,4096,"<<(raw+0x400000UL)<<','<<(v<0?~0UL:hint(v,raw+0x400000UL,4096,MAP_SHARED|MAP_FIXED_NOREPLACE))<<','<<result<<','<<e<<','<<pass<<'\n';errors+=!pass;
+  checks<<getpid()<<','<<getpgrp()<<','<<group<<','<<phase<<','<<v<<",noreplace,4096,"<<(raw+0x400000UL)<<",-1,"<<result<<','<<e<<','<<pass<<'\n';errors+=!pass;
   errno=0;result=syscall(SYS_mmap,(unsigned long)kept,4096,3,MAP_SHARED|MAP_FIXED_NOREPLACE,backing,0);e=errno;
   pass=result==-1&&e==EEXIST&&kept&&kept[group]==own;
   checks<<getpid()<<','<<getpgrp()<<','<<group<<','<<phase<<','<<v<<",occupied,4096,"<<(unsigned long)kept<<",-1,"<<result<<','<<e<<','<<pass<<'\n';errors+=!pass;

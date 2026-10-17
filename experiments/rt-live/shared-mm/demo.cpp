@@ -12,7 +12,7 @@
 #include <sys/auxv.h>
 #include <time.h>
 // Resolve the immutable vDSO once before CLONE_VM. This diagnostic image has
-// CONFIG_POSIX_TIMERS=n; the clock_gettime syscall returns ENOSYS although
+// CONFIG_POSIX_TIMERS=n; raw CLOCK_MONOTONIC_RAW returns EINVAL although
 // its vDSO clock works. Workers never use errno or shared libc state.
 static int prepare_clock(){
  auto base=getauxval(AT_SYSINFO_EHDR);if(!base)return -1;
@@ -30,7 +30,7 @@ static int prepare_clock(){
  }return -1;
 }
 int main(int argc,char **argv){
- if(argc!=3)return 2;if(prepare_clock())return 16;bool oracle=!strcmp(argv[1],"native"),observed=!strcmp(argv[2],"observed");
+ if(argc!=3)return 2;if(prepare_clock())return 16;bool oracle=!strcmp(argv[1],"native"),observed=strstr(argv[2],"observed"),functional=strstr(argv[2],"functional");
  const char *name="__x64_sys_mmap";int views[4]={-1,-1,-1,-1},errors=0,counts=-1;
  Loaded manager{},controllers[2]{};std::vector<unsigned> ids;std::vector<bpf_object*> observers;std::vector<bpf_link*> links;
  std::ofstream admission("/output/admission.csv");admission<<"version,load_rc,compiled_id,native_id,target\n";
@@ -64,7 +64,7 @@ int main(int argc,char **argv){
  // their descriptor tables. No C++/libc state is touched by either worker.
  for(unsigned g=0;g<2;++g){
   stacks[g]=mmap(nullptr,1<<20,3,MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK,-1,0);if(stacks[g]==MAP_FAILED)return 14;
-  workers[g].group=g;workers[g].oracle=oracle;workers[g].backing=backing;workers[g].socket=sockets[g];workers[g].shared=shared;
+  workers[g].group=g;workers[g].oracle=oracle;workers[g].backing=backing;workers[g].socket=sockets[g];workers[g].shared=shared;workers[g].functional=functional;
   for(unsigned v=0;v<4;++v)workers[g].views[v]=views[v];
   if(!oracle){workers[g].manager_map=bpf_object__find_map_fd_by_name(controllers[g].object,"task_requests");workers[g].manager_program=bpf_program__fd(bpf_object__find_program_by_name(controllers[g].object,"task_control"));}
  }

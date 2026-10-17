@@ -1,0 +1,7 @@
+arm,group,pid,wait_status,errors,rows
+native-functional,0,56,0,0,152
+native-functional,1,57,0,0,152
+compiled-functional,0,56,0,0,158
+compiled-functional,1,57,0,0,158
+compiled-observed-functional,0,56,0,0,158
+compiled-observed-functional,1,57,0,0,158

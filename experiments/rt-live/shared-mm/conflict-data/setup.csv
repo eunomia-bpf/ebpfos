@@ -1,0 +1,4 @@
+arm,operation,result,errno
+native-functional,socketpair,-1,38
+compiled-functional,socketpair,-1,38
+compiled-observed-functional,socketpair,-1,38

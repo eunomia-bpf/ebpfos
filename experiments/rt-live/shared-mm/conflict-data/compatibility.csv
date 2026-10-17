@@ -1,0 +1,7 @@
+obligation,mechanism,checked,open
+representation,No VMA/mm/file layout or field ownership changes; pure scalar address hint only,same live mm;peer VMA reads/splits/restores;exact address refusal and collision,general layout migration and automatic layout-user closure
+synchronization and lock order,"Policies have no memory,atomics,locks or calls;original mmap native lock/commit path retained",18 simultaneous two-caller claim rounds;one success and one EEXIST each,generic lock-order inference and IRQ/kernel-worker entry closure
+ownership and lifetimes,VMAs belong to common mm;existing file and graph leases retained,loser removes winner-created mapping;loser remaps;winner reads/removes;36 forks;3 pidfd reference transfers;8 graphs released,arbitrary borrowed kernel references and physical code reclamation
+callbacks,"Existing compiler rejects policy calls,pointers and escaping values",both current policies rechecked/composed and admitted by real verifier,arbitrary callback propagation
+in-flight calls,Shared-mm locking serializes actual commits;task entry uses immutable selected graphs,native and two compiled versions race on common requested interval,bounded rendezvous is not proof of every interleaving or async-context closure
+migration and rollback,Layout unchanged;future selection restores native while committed mappings remain valid,six phase selections;retained mappings survive;final native restoration and graph release,no rollback of published mmap effects;PoC5 two-layout result remains separate
