@@ -63,3 +63,6 @@ All three guest staging directories were automatically retired after checked exp
 
 
 Before final raw/preparation retirement, [all 3,747 preparation outcomes](image-intake-data/preparation-outcomes-parts.csv) are extracted with actual structured ABI/closure diagnoses or compiler error text. They are input variants (initial 1,345, recovered 2,260, first open 86, following 56), not 3,747 distinct admissions. Every row explicitly grants zero runtime-admission credit. Full source/tool/provider and final-triple ZIPs remain, along with canonical execution artifacts and the failed-JIT serial evidence; the now-pushed large preparation/raw trees can be removed without losing their actual diagnoses.
+
+
+After e1d47936d's diagnosis extract was pushed, [final retirement](image-intake-data/final-retirement.csv) removed 215,054 completed files / 1,870,532,608 allocated bytes across 28 paths. This retires preparation, duplicate source recovery, completed batch staging and pushed batch 07 raw exports. Exact replay ZIPs, all 2,145 canonical object/field bindings and the actual failed-JIT serial remain. No active guest referenced these paths. The whole-scheduler build is now 107 MiB, with two RT build roots and the reusable compiler/loader SDK retained; the workspace was 61% used at this check.
