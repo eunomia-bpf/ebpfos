@@ -25,6 +25,7 @@ __nbcon_atomic_flush_pending,7,P
 __trace_array_vprintk,7,P
 __wake_up_klogd,7,P
 alloc_ftrace_hash,7,P
+bpf_token_capable,7,P
 do_error_trap,7,P
 get_option,7,P
 old_ich_force_enable_hpet,7,P
@@ -34,7 +35,6 @@ __flush_work,6,P
 __queue_work,6,P
 alloc_and_copy_ftrace_hash,6,P
 bpf_link_free,6,P
-bpf_token_capable,6,P
 console_trylock,6,P
 die,6,P
 double_rq_lock,6,P
@@ -45,6 +45,7 @@ ring_buffer_record_on,6,P
 trace_ignore_this_task,6,P
 update_cond_flag,6,P
 update_curr_dl,6,P
+verbose,6,P
 __flush_tlb_all,5,P
 __futex_unqueue,5,P
 __trace_stack,5,P
@@ -118,6 +119,7 @@ __rb_inc_dec_mapped,3,P
 __reset_stat_session,3,P
 __swiotlb_tbl_unmap_single,3,P
 __synchronize_irq,3,P
+__sys_bpf,3,P
 __timer_delete,3,P
 __trace_graph_return,3,P
 __wq_cpumask_show,3,P
@@ -129,12 +131,14 @@ apic_smt_update,3,P
 apic_soft_disable,3,P
 assign_vector_locked,3,P
 attach_type_to_prog_type,3,P
+bpf_add_kfunc_desc,3,P
 bpf_async_cancel_and_free,3,P
 bpf_link_free_id,3,P
 bpf_link_get_from_fd,3,P
 bpf_map_get,3,P
 bpf_map_put_with_uref,3,P
 bpf_send_signal_common,3,P
+btf_get_by_fd,3,P
 clear_irq_vector,3,P
 clockevents_handle_noop,3,P
 copy_from_user_nofault,3,P
@@ -299,12 +303,12 @@ bpf_link_prime,2,P
 bpf_link_settle,2,P
 bpf_map_free_deferred,2,P
 bpf_obj_name_cpy,2,P
+bpf_patch_insn_data,2,P
 bpf_prog_attach_check_attach_type,2,P
 bpf_prog_inc_not_zero,2,P
 bpf_prog_pack_alloc,2,P
 bpf_raw_tp_link_attach,2,P
 bpf_task_work_cancel_and_free,2,P
-btf_get_by_fd,2,P
 btf_type_show,2,P
 bts_buffer_reset,2,P
 bts_update,2,P
@@ -382,6 +386,7 @@ find_lock_later_rq,2,P
 find_user,2,P
 fpstate_reset,2,P
 free_filter_list_tasks,2,P
+free_func_state,2,P
 free_trace_iter_content,2,P
 freq_invariance_enable,2,P
 ftrace_filter_pid_sched_switch_probe,2,P
@@ -438,6 +443,7 @@ irq_work_claim,2,P
 irqchip_fwnode_get_name,2,P
 is_prefetch,2,P
 is_swbp_insn,2,P
+kallsyms_show_value,2,P
 kernel_restart,2,P
 kernelmode_fixup_or_oops,2,P
 kill_proc_info,2,P
@@ -685,7 +691,7 @@ __release_child_resources,1,P
 __rt_mutex_start_proxy_lock,1,P
 __setparam_dl,1,P
 __setup_pebs_counter_group,1,P
-__sys_bpf,1,P
+__sha256_final,1,P
 __sys_setfsgid,1,P
 __sys_setfsuid,1,P
 __sys_setgid,1,P
@@ -720,6 +726,7 @@ add_first_hash,1,P
 add_next_hash,1,P
 add_range_with_merge,1,P
 add_rtc_cmos,1,P
+add_subprog,1,P
 add_sysfs_param,1,P
 add_tracer,1,P
 adjust_historical_crosststamp,1,P
@@ -777,8 +784,12 @@ bpf_fd_array_map_lookup_elem,1,P
 bpf_fd_array_map_update_elem,1,P
 bpf_fd_htab_map_lookup_elem,1,P
 bpf_fd_htab_map_update_elem,1,P
+bpf_fetch_kfunc_arg_meta,1,P
+bpf_find_containing_subprog,1,P
+bpf_free_verifier_state,1,P
 bpf_get_kfunc_addr,1,P
 bpf_get_linfo_file_line,1,P
+bpf_insn_array_init,1,P
 bpf_int_jit_compile,1,P
 bpf_iter_create,1,P
 bpf_iter_link_attach,1,P
@@ -787,6 +798,7 @@ bpf_iter_run_prog,1,P
 bpf_jit_alloc_exec,1,P
 bpf_jit_alloc_exec_limit,1,P
 bpf_jit_blind_constants,1,P
+bpf_jit_inlines_helper_call,1,P
 bpf_jit_supports_far_kfunc_call,1,P
 bpf_link_by_id,1,P
 bpf_link_get_fd_by_id,1,P
@@ -798,6 +810,7 @@ bpf_map_free_internal_structs,1,P
 bpf_map_free_rcu_gp,1,P
 bpf_map_get_fd_by_id,1,P
 bpf_map_update_value,1,P
+bpf_mark_chain_precision,1,P
 bpf_mem_alloc_init,1,P
 bpf_mprog_detach_empty,1,P
 bpf_obj_get,1,P
@@ -808,7 +821,6 @@ bpf_obj_pin,1,P
 bpf_obj_pin_uptrs,1,P
 bpf_obj_pin_user,1,P
 bpf_obj_unpin_uptrs,1,P
-bpf_patch_insn_data,1,P
 bpf_patch_insn_single,1,P
 bpf_percpu_array_copy,1,P
 bpf_percpu_array_update,1,P
@@ -828,6 +840,7 @@ bpf_prog_free_deferred,1,P
 bpf_prog_get_fd_by_id,1,P
 bpf_prog_jit_attempt_done,1,P
 bpf_prog_kallsyms_add,1,P
+bpf_prog_kop_requirements,1,P
 bpf_prog_load,1,P
 bpf_prog_load_check_attach,1,P
 bpf_prog_mark_insn_arrays_ready,1,P
@@ -851,12 +864,18 @@ bpf_trampoline_link_prog,1,P
 bpf_trampoline_unlink_prog,1,P
 bpf_uprobe_multi_link_attach,1,P
 bpf_uprobe_unregister,1,P
+bpf_validate_kop_proof_seq,1,P
+bpf_validate_kop_single_entry,1,P
 btf_check_and_fixup_fields,1,P
 btf_ctx_access,1,P
+btf_find_by_name_kind,1,P
+btf_find_decl_tag_value,1,P
 btf_find_struct_meta,1,P
 btf_get_fd_by_id,1,P
+btf_kfunc_is_allowed,1,P
 btf_new_fd,1,P
 btf_parse_fields,1,P
+btf_parse_vmlinux,1,P
 btf_seq_show,1,P
 btf_snprintf_show,1,P
 btf_type_id_size,1,P
@@ -893,6 +912,7 @@ clockevent_i8253_init,1,P
 clockevents_init_sysfs,1,P
 clockevents_update_freq,1,P
 clocksource_done_booting,1,P
+close_fd,1,P
 cmt_latency_data,1,P
 collect_events,1,P
 cond_local_irq_disable,1,P
@@ -901,6 +921,7 @@ cond_tick_broadcast_enter,1,P
 cond_tick_broadcast_exit,1,P
 console_call_setup,1,P
 construct_ioapic_table,1,P
+copy_array,1,P
 copy_bootdata,1,P
 copy_map_value,1,P
 copy_map_value_locked,1,P
@@ -970,6 +991,7 @@ disable_TSC,1,P
 disable_eprobe,1,P
 disable_percpu_irq,1,P
 disable_trace_buffered_event,1,P
+disasm_kfunc_name,1,P
 dl_clear_root_domain,1,P
 dl_cpuset_cpumask_can_shrink,1,P
 dl_task_check_affinity,1,P
@@ -1039,6 +1061,7 @@ event_trace_memsetup,1,P
 execdomains_proc_show,1,P
 exit_mmap,1,P
 fault_in_kernel_space,1,P
+fetch_kfunc_meta,1,P
 ffh_cstate_init,1,P
 fgraph_pid_func,1,P
 fgraph_reserve_data,1,P
@@ -1050,6 +1073,7 @@ find_fetch_type,1,P
 find_first_fitting_seq,1,P
 find_get_task_by_vpid,1,P
 find_irq_entry,1,P
+find_kfunc_desc_btf,1,P
 find_lock_lowest_rq,1,P
 find_microcode_in_initrd,1,P
 find_oprom,1,P
@@ -1230,11 +1254,11 @@ is_errata93,1,P
 jhash,1,P
 kallsyms_callback,1,P
 kallsyms_on_each_symbol,1,P
-kallsyms_show_value,1,P
 kernel_add_sysfs_param,1,P
 kernel_halt,1,P
 knc_pmu_disable_all,1,P
 knc_pmu_enable_all,1,P
+ksize,1,P
 kstrtoint_from_user,1,P
 kstrtos16,1,P
 kstrtou16,1,P
@@ -1362,6 +1386,7 @@ precompute_cache_shard_ids,1,P
 preempt_schedule_common,1,P
 prepare_to_wait_exclusive,1,P
 print_ICs,1,P
+print_bpf_insn,1,P
 print_graph_entry,1,P
 print_graph_headers_flags,1,P
 print_local_APIC,1,P
@@ -1610,6 +1635,7 @@ traceprobe_split_symbol_offset,1,P
 tracer_init_tracefs,1,P
 tracing_clock_show,1,P
 tracing_nsecs_read,1,P
+tracing_prog_func_proto,1,P
 tracing_record_taskinfo,1,P
 tracing_reset_all_online_cpus_unlocked,1,P
 tracing_reset_cpu,1,P
@@ -1642,6 +1668,7 @@ uprobes_init,1,P
 uretprobe_dispatcher,1,P
 user_namespace_sysctl_init,1,P
 vbin_printf,1,P
+verifier_remove_insns,1,P
 verify_equivalence_table,1,P
 verify_patch,1,P
 version_sysfs_builtin,1,P
