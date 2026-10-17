@@ -1120,3 +1120,10 @@ get_old_itimerspec32,6223,native-boundary,native-boundary: outside original func
 get_itimerspec64,6224,native-boundary,native-boundary: outside original function lacks a checked native binding,get_timespec64
 __x64_sys_stime,6229,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,cap_settime;do_settimeofday64
 __x64_sys_settimeofday,6232,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,do_sys_settimeofday64
+timer_shutdown,6312,native-boundary,native-boundary: outside original function lacks a checked native binding,__timer_delete
+__mod_timer,6315,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,calc_wheel_index;internal_add_timer
+internal_add_timer,6318,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,calc_wheel_index
+timer_delete,6324,native-boundary,native-boundary: outside original function lacks a checked native binding,__timer_delete
+add_timer_on,6331,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,internal_add_timer
+timers_dead_cpu,6339,"native-boundary: native inline __preempt_count_add in timers_dead_cpu: refused frame: non-scalar, computati",native-boundary: outside original function lacks a checked native binding,internal_add_timer
+timers_init,6340,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,init_timer_cpus
