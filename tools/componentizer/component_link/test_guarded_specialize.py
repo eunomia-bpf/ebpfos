@@ -3,7 +3,9 @@
 import ctypes,json,os,shlex,subprocess,tempfile,unittest
 from pathlib import Path
 TOOL=os.environ.get('GUARDED_SPECIALIZE_TOOL')
-SOURCE='''unsigned fixture(unsigned mode,unsigned *state){unsigned value=*state;for(unsigned i=0;i<(mode&31);++i)value=(value^i)*1664525u+1013904223u;*state=value;return value+(mode^0xabcdef);} unsigned recursive(unsigned n){return n?recursive(n-1)+1:0;}'''
+SOURCE='''unsigned fixture(unsigned mode,unsigned *state){unsigned value=*state;for(unsigned i=0;i<(mode&31);++i)value=(value^i)*1664525u+1013904223u;*state=value;return value+(mode^0xabcdef);} unsigned recursive(unsigned n){return n?recursive(n-1)+1:0;}
+unsigned loaded(volatile unsigned *source,unsigned *state){unsigned mode=*source;unsigned value=*state;for(unsigned i=0;i<(mode&31);++i)value=(value^i)*1664525u+1013904223u;*state=value;return value+(mode^0xabcdef);}
+'''
 class Specialization(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
@@ -46,4 +48,25 @@ class Specialization(unittest.TestCase):
  def test_debug_scopes_verify_after_inline(self):
   q,_=self.compose();self.assertEqual(q.returncode,0,q.stderr)
   subprocess.run(['opt-18','-passes=verify',str(self.work/'output.bc'),'-disable-output'],check=True)
+ def test_loaded_scalar_effects_and_one_volatile_read(self):
+  q,r=self.compose(index='load:0',root='loaded');self.assertEqual(q.returncode,0,q.stderr);self.assertTrue(r['accepted']);w=self.work
+  for base in ['input','output']:
+   subprocess.run(['opt-18','-passes=default<O2>',str(w/(base+'.bc')),'-o',str(w/(base+'-opt.bc'))],check=True)
+   subprocess.run(['clang-18','-shared','-fPIC',str(w/(base+'-opt.bc')),'-o',str(w/(base+'-load.so'))],check=True)
+  functions=[ctypes.CDLL(str(w/(base+'-load.so'))).loaded for base in ['input','output']]
+  for f in functions:f.argtypes=[ctypes.POINTER(ctypes.c_uint),ctypes.POINTER(ctypes.c_uint)];f.restype=ctypes.c_uint
+  generator=0x87341;values=[0,1,16,17,18,31,32,0x7fffffff,0x80000000,0xffffffff]
+  for i in range(8192):generator=(generator*1664525+1013904223)&0xffffffff;values.append(generator)
+  for mode in values:
+   for seed in [0,1,0x7fffffff,0x80000000,0xffffffff]:
+    source=ctypes.c_uint(mode);states=[ctypes.c_uint(seed),ctypes.c_uint(seed)]
+    outputs=[f(ctypes.byref(source),ctypes.byref(s))for f,s in zip(functions,states)]
+    self.assertEqual((outputs[0],states[0].value),(outputs[1],states[1].value));self.assertEqual(source.value,mode)
+  ir=subprocess.check_output(['llvm-dis-18',str(w/'output-opt.bc'),'-o','-'],text=True)
+  body=ir.split('define dso_local i32 @loaded(',1)[1].split('\n}',1)[0]
+  self.assertEqual(body.count('load volatile'),1)
+ def test_missing_integer_load_refuses(self):
+  q,r=self.compose(index='load:99',root='loaded');self.assertNotEqual(q.returncode,0);self.assertEqual(r['refusal'],'integer load not found')
+ def test_loaded_out_of_width_constant_refuses(self):
+  q,r=self.compose(index='load:0',value=1<<32,root='loaded');self.assertNotEqual(q.returncode,0);self.assertEqual(r['refusal'],'constant outside argument width')
 if __name__=='__main__':unittest.main()
