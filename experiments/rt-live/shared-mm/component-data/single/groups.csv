@@ -1,0 +1,10 @@
+arm,role,pid,wait_status
+native-leases,creator,56,0
+native-leases,fork_descendant,58,0
+native-leases,survivor,57,0
+compiled-leases,creator,56,0
+compiled-leases,fork_descendant,59,0
+compiled-leases,survivor,57,0
+compiled-observed-leases,creator,56,0
+compiled-observed-leases,fork_descendant,58,0
+compiled-observed-leases,survivor,57,0

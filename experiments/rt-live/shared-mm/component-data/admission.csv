@@ -1,0 +1,17 @@
+arm,version,function,slot,load_rc,compiled_id,native_id,target
+compiled-component,0,__x64_sys_mmap,0,0,17,36581,18446744072098939356
+compiled-component,0,__x64_sys_munmap,1,0,17,36605,18446744072098940028
+compiled-component,1,__x64_sys_mmap,8,0,17,36581,18446744072098940376
+compiled-component,1,__x64_sys_munmap,9,0,17,36605,18446744072098940824
+compiled-component,2,__x64_sys_mmap,16,0,17,36581,18446744072098941032
+compiled-component,2,__x64_sys_munmap,17,0,17,36605,18446744072098941560
+compiled-component,3,__x64_sys_mmap,24,0,17,36581,18446744072098941836
+compiled-component,3,__x64_sys_munmap,25,0,17,36605,18446744072098942476
+compiled-observed-component,0,__x64_sys_mmap,0,0,17,36581,18446744072098939352
+compiled-observed-component,0,__x64_sys_munmap,1,0,17,36605,18446744072098939996
+compiled-observed-component,1,__x64_sys_mmap,8,0,17,36581,18446744072098940240
+compiled-observed-component,1,__x64_sys_munmap,9,0,17,36605,18446744072098940680
+compiled-observed-component,2,__x64_sys_mmap,16,0,17,36581,18446744072098941020
+compiled-observed-component,2,__x64_sys_munmap,17,0,17,36605,18446744072098942004
+compiled-observed-component,3,__x64_sys_mmap,24,0,17,36581,18446744072098942696
+compiled-observed-component,3,__x64_sys_munmap,25,0,17,36605,18446744072098943692

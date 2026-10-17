@@ -1,0 +1,17 @@
+version,function,section,bytes,actual_sha256,compared_to,equal
+0,__x64_sys_mmap,.text,240,bfbb6e0ac947c34e97dbd975bcaf06ae871ea6c239bf6253a20629d27c552028,previous fixed policy section,1
+0,__x64_sys_mmap,syscall,40,2970d34f75ca9b69166c2921abb2882056a491675c145f9fe0960d4eeed349b3,previous fixed policy section,1
+1,__x64_sys_mmap,.text,168,fbde08e6c3edbb741e1958b7f13d6326e74351b6fc771ddc00a10d9b70c5a75d,previous fixed policy section,1
+1,__x64_sys_mmap,syscall,40,2970d34f75ca9b69166c2921abb2882056a491675c145f9fe0960d4eeed349b3,previous fixed policy section,1
+2,__x64_sys_mmap,.text,224,01f121b02c72562124ba3a64e3701a6815fcccaea30641913ec4a56f58c54c9d,previous fixed policy section,1
+2,__x64_sys_mmap,syscall,40,2970d34f75ca9b69166c2921abb2882056a491675c145f9fe0960d4eeed349b3,previous fixed policy section,1
+3,__x64_sys_mmap,.text,440,ccc4f967ad952e5b05aec9ce81fee99a10db068f8e07fd8c177dda8d3c5b8068,previous fixed policy section,1
+3,__x64_sys_mmap,syscall,40,2970d34f75ca9b69166c2921abb2882056a491675c145f9fe0960d4eeed349b3,previous fixed policy section,1
+0,__x64_sys_munmap,.text,104,bf7e7bc550a2e7abb9fc234e2f2e7c078d72bf46f88ca364a3773302b3306c0f,same original final IR at O0/O2;first component version measurement,not a paired previous-policy delta
+0,__x64_sys_munmap,syscall,40,2970d34f75ca9b69166c2921abb2882056a491675c145f9fe0960d4eeed349b3,same original final IR at O0/O2;first component version measurement,not a paired previous-policy delta
+1,__x64_sys_munmap,.text,80,ec267aff6ac2e8653de0fe81ff693053eb50a9d8dd784967a966072ab3ffbc68,same original final IR at O0/O2;first component version measurement,not a paired previous-policy delta
+1,__x64_sys_munmap,syscall,40,2970d34f75ca9b69166c2921abb2882056a491675c145f9fe0960d4eeed349b3,same original final IR at O0/O2;first component version measurement,not a paired previous-policy delta
+2,__x64_sys_munmap,.text,104,bf7e7bc550a2e7abb9fc234e2f2e7c078d72bf46f88ca364a3773302b3306c0f,same original final IR at O0/O2;first component version measurement,not a paired previous-policy delta
+2,__x64_sys_munmap,syscall,40,2970d34f75ca9b69166c2921abb2882056a491675c145f9fe0960d4eeed349b3,same original final IR at O0/O2;first component version measurement,not a paired previous-policy delta
+3,__x64_sys_munmap,.text,80,ec267aff6ac2e8653de0fe81ff693053eb50a9d8dd784967a966072ab3ffbc68,same original final IR at O0/O2;first component version measurement,not a paired previous-policy delta
+3,__x64_sys_munmap,syscall,40,2970d34f75ca9b69166c2921abb2882056a491675c145f9fe0960d4eeed349b3,same original final IR at O0/O2;first component version measurement,not a paired previous-policy delta

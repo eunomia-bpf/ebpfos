@@ -1,0 +1,3 @@
+function,final_IR,sha256,observed_body,claim,new_KVM_credit
+__x64_sys_flock,results/rt-image-intake-20261017-01/batch-05/artifacts/__x64_sys_flock/component-final.bc,142cb5491c58cc645584bccbb49b81cf1a2b14bcfc3aa87e3063c48e49e55a5a,ret i64 -38,configuration-disabled ENOSYS;not used as sleeping-call evidence,0
+__x64_sys_epoll_wait,results/rt-image-intake-20261017-01/batch-05/artifacts/__x64_sys_epoll_wait/component-final.bc,004f4098475f50486bd17d8c5af02a5659e7dd34a51499cf22f12599125935b8,ret i64 -38,configuration-disabled ENOSYS;not used as sleeping-call evidence,0

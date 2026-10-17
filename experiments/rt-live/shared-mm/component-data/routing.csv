@@ -1,0 +1,6 @@
+pid,version,function,slot,expected,actual
+56,2,__x64_sys_mmap,16,1,1
+57,3,__x64_sys_mmap,24,2,2
+57,3,__x64_sys_munmap,25,3,3
+58,2,__x64_sys_mmap,16,1,1
+58,2,__x64_sys_munmap,17,1,1

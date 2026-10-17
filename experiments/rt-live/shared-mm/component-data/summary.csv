@@ -1,0 +1,4 @@
+arm,checks,failures,process_groups,fork_descendants,shared_mm,producer_views_closed,admitted_versions,lease_checks,peer_vma_after_creator_and_child_exit,individual_mmap_observations,new_timing_samples,admitted_bodies,exports_per_view,individual_munmap_observations,partial_view_refusals
+native-component,15,0,2,1,1,0,0,0,1,0,0,0,2,0,0
+compiled-component,15,0,2,1,1,4,4,18,1,0,0,8,2,0,4
+compiled-observed-component,15,0,2,1,1,4,4,18,1,4,0,8,2,4,4

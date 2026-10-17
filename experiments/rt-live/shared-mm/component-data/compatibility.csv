@@ -1,0 +1,8 @@
+obligation,mechanism,checked_scope
+representation,"both syscall signatures,source IR types and Linux VMA/mm/file layouts retained",eight actual body admissions per compiled guest;no live relayout
+synchronization and lock order,immutable two-export task view;native VMA commit locking retained,45 differential functional checks;no new per-call lock or arbitrary interleaving proof
+ownership and lifetimes,each view owns both graphs;task/fork leases outlive all producer/probe fds,36 graph-ID lifecycle checks;both selected exports disappear only after final task releases
+callbacks,pure hint policies retain previous effect-shape obligations;munmap source unchanged,fresh actual L1 admission;kernel workers/IRQ and callback closure remain open
+in-flight calls,same-source O0/O2 and changed hints grouped at one next-syscall selection,eight observed real calls;does not demonstrate a sleeping selected frame
+migration and rollback,no data-layout change;failed second export refuses entire view,eight actual EPROTOTYPE controls after valid first export;unused graphs retire;selection restore preserves committed VMA effects
+semantic compatibility,shared original allocator/unmapper state transitions;hints differ,peer reads/splits/removes creator VMA after creator/child exit;not two allocator algorithms or a general invariant proof

@@ -1,0 +1,3 @@
+check,tables,result
+historical seven-table lease report,7,byte-identical from retained observation archive;actual historical inputs
+single-export task-view regression,7,three fresh native/compiled guests;separate extracts in single/

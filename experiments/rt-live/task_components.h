@@ -1,0 +1,79 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+#ifndef RT_TASK_COMPONENTS_H
+#define RT_TASK_COMPONENTS_H
+/* Cold native bootstrap loader, after the ordinary independent-object loader.
+ * Every version is an immutable set of independently verified exports. Names
+ * resolve through the actual loaded/native BTF; no function-specific glue or
+ * caller address enters the request. The kernel checks each callable contract.
+ * This does not infer shared-state semantic compatibility from an ABI match. */
+#include "task_views_client.h"
+struct rt_task_component_program {
+ unsigned version,slot,id;
+ std::string function;
+ bpf_object *observer=nullptr;
+ bpf_link *link=nullptr;
+};
+struct rt_task_component_views {
+ std::vector<int> views;
+ std::vector<rt_task_component_program> programs;
+ int counts=-1;
+ int open(Loaded &manager,const char *manifest,bool observed,bool refusal_control=false){
+  auto bytes=llvm::MemoryBuffer::getFile(manifest);if(!bytes)return -ENOENT;
+  auto parsed=llvm::json::parse((*bytes)->getBuffer());if(!parsed)return -EINVAL;
+  auto *versions=parsed->getAsArray();if(!versions||versions->empty())return -EINVAL;
+  auto *native=btf__parse("/sys/kernel/btf/vmlinux",nullptr);int rc=libbpf_get_error(native);if(rc)return rc;
+  std::ofstream admission("/output/admission.csv");admission<<"version,function,slot,load_rc,compiled_id,native_id,target\n";
+  std::ofstream controls("/output/view-refusals.csv");controls<<"version,exports,invalid_index,result\n";
+  for(unsigned v=0;v<versions->size();++v){
+   auto *rows=(*versions)[v].getAsArray();
+   if(!rows||rows->empty()||rows->size()>RT_TASK_EXPORTS){rc=-EINVAL;break;}
+   rt_task_request request{};request.operation=1;request.count=rows->size();request.generation=300+v;
+   std::vector<Loaded> loaded;
+   for(unsigned f=0;f<rows->size();++f){
+    auto *row=(*rows)[f].getAsObject();if(!row){rc=-EINVAL;break;}
+    auto name=row->getString("function"),object=row->getString("object"),fields=row->getString("fields");
+    if(!name||!object||!fields){rc=-EINVAL;break;}
+    std::string prefix="/output/v"+std::to_string(v)+"-f"+std::to_string(f);
+    auto p=load(object->str().c_str(),name->str().c_str(),fields->str().c_str(),prefix);loaded.push_back(p);
+    int cid=p.rc?-1:btf__find_by_name_kind(bpf_object__btf(p.object),name->str().c_str(),BTF_KIND_FUNC),nid=btf__find_by_name_kind(native,name->str().c_str(),BTF_KIND_FUNC);
+    auto address=cid>0?target(p,cid,prefix):0;unsigned slot=v*RT_TASK_EXPORTS+f;
+    admission<<v<<','<<name->str()<<','<<slot<<','<<p.rc<<','<<cid<<','<<nid<<','<<address<<'\n';admission.flush();
+    if(p.rc||cid<0||nid<0||!address){rc=p.rc?p.rc:-EPROTOTYPE;break;}
+    bpf_prog_info info{};unsigned size=sizeof(info);if(bpf_obj_get_info_by_fd(p.fd,&info,&size)){rc=-errno;break;}
+    programs.push_back({v,slot,info.id,name->str()});
+    request.sources[f]={(unsigned)p.fd,(unsigned)nid,(unsigned)cid};
+    if(observed&&v>=2){
+     auto &record=programs.back();auto *o=bpf_object__open_file("/observer.o",nullptr);rc=libbpf_get_error(o);if(rc)break;record.observer=o;
+     if(counts>=0&&bpf_map__reuse_fd(bpf_object__find_map_by_name(o,"calls"),counts)){rc=-errno;break;}
+     bpf_map *m;bpf_object__for_each_map(m,o){size_t n=0;auto *data=bpf_map__initial_value(m,&n);if(data&&bpf_map__is_internal(m)&&n==sizeof(slot))bpf_map__set_initial_value(m,&slot,n);}
+     auto *b=bpf_object__next_program(o,nullptr);rc=bpf_program__set_attach_target(b,p.fd,name->str().c_str());if(!rc)rc=bpf_object__load(o);if(rc)break;
+     record.link=bpf_program__attach(b);rc=libbpf_get_error(record.link);if(rc){record.link=nullptr;break;}
+     if(counts<0)counts=dup(bpf_map__fd(bpf_object__find_map_by_name(o,"calls")));
+    }
+   }
+   if(!rc&&refusal_control&&request.count>1){
+    auto invalid=request;invalid.sources[1].compiled_function=0;
+    int refused=rt_task_view_request(manager.object,&invalid);
+    controls<<v<<','<<request.count<<",1,"<<refused<<'\n';controls.flush();
+    if(refused>=0){::close(refused);rc=-EPROTO;}
+    else if(refused!=-EPROTOTYPE)rc=refused;
+   }
+   if(!rc){int fd=rt_task_view_request(manager.object,&request);if(fd<0)rc=fd;else views.push_back(fd);}
+   for(auto &p:loaded)close(p);
+   if(rc)break;
+  }
+  btf__free(native);return rc;
+ }
+ void detach(unsigned version){
+  for(auto &p:programs)if(p.version==version){
+   if(p.link){bpf_link__destroy(p.link);p.link=nullptr;}
+   if(p.observer){bpf_object__close(p.observer);p.observer=nullptr;}
+  }
+ }
+ void close_producers(){for(int fd:views)if(fd>=0)::close(fd);views.clear();}
+ int alive(const rt_task_component_program &p){
+  int fd=bpf_prog_get_fd_by_id(p.id);if(fd>=0){::close(fd);return 1;}return errno==ENOENT?0:-errno;
+ }
+ ~rt_task_component_views(){for(auto &p:programs)detach(p.version);close_producers();if(counts>=0)::close(counts);}
+};
+#endif

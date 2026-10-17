@@ -14,6 +14,7 @@ def main():
  p.add_argument('--policy-source',type=Path,default=RT/'placement/policies.c',help='Recompose both checked hint policies from this source instead of reusing archived objects')
  p.add_argument('--demo-source',type=Path,default=HERE/'demo.cpp')
  p.add_argument('--worker-source',type=Path,default=HERE/'worker.c')
+ p.add_argument('--component-manifest',type=Path,help='Additional independently verified exports included in every task view')
  a=p.parse_args();w=a.work.resolve();out=a.out.resolve();w.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
  def build(label,args):
   args=list(map(str,args));r=subprocess.run(args,capture_output=True)
@@ -44,6 +45,16 @@ def main():
  libs=shlex.split(subprocess.check_output(['llvm-config-18','--link-static','--ldflags','--system-libs','--libs','support'],text=True))
  build('controller',['clang++-18','-static','-O2','-std=c++17','-DRT_ENTRY_CAPACITY=1','-DRT_INDEPENDENT_OBJECTS',*inc,'-I/usr/lib/llvm-18/include',a.demo_source,w/'worker.o',w/'policies.o',sdk/'tools/field_authority.o',sdk/'tools/field_authority_load.o',sdk/'libbpf/libbpf.a',*libs,'-lelf','-lz','-lzstd','-o',w/'demo'])
  files={n:w/n for n in ['fields.tsv','v0.o','v1.o','v2.o','v3.o','demo']}
+ versions=[[dict(function='__x64_sys_mmap',object=f'/v{v}.o',fields='/fields.tsv')]for v in range(4)]
+ if a.component_manifest:
+  additional=json.loads(gzip.decompress(a.component_manifest.read_bytes()))
+  for f,row in enumerate(additional,1):
+   name=row['function'];bc=Path(row['object']).with_name('component-final.bc');table=w/f'f{f}.fields';table.write_bytes(Path(row['fields']).read_bytes());files[table.name]=table
+   for v in range(4):
+    obj=w/f'v{v}-f{f}.o';build(f'emit-v{v}-f{f}',['llc-18','-mtriple=bpf','-mcpu=v4','-O0'if v%2==0 else'-O2','-filetype=obj',bc,'-o',obj]);files[obj.name]=obj
+    versions[v].append(dict(function=name,object='/'+obj.name,fields='/'+table.name))
+  (out/'additional-inputs.json.gz').write_bytes(gzip.compress(json.dumps(additional).encode()))
+ component=w/'task-components.json';component.write_text(json.dumps(versions));files[component.name]=component
  for source,target in [('task_views','task-manager.o'),('task_views_observe','observer.o')]:
   build(source,['clang-18','-target','bpf','-mcpu=v3','-O2','-g',*inc,'-I/usr/include/x86_64-linux-gnu','-c',RT/(source+'.bpf.c'),'-o',w/target]);files[target]=w/target
  for label in a.arms:
