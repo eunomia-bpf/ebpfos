@@ -31,4 +31,21 @@ class LaneUnion(unittest.TestCase):
                 coverage.write(root/name,data)
                 with self.assertRaises(AssertionError):coverage.checked_cohort(root)
 
+    def test_task_component_requires_compiled_hits_and_release(self):
+        source=coverage.ROOT/'experiments/eval/agent-evolution/task-agent-component'
+        functions,metrics=coverage.checked_task_component(source)
+        self.assertEqual({r['function']:r['execution_hits']for r in functions},{'__x64_sys_mmap':960,'__x64_sys_munmap':960})
+        self.assertEqual(metrics['graph_releases'],12)
+        for mutation in ['native-pid','wrong-count','missing-release']:
+            with self.subTest(mutation=mutation),tempfile.TemporaryDirectory()as temporary:
+                root=Path(temporary)
+                for name in ['observed-entry','observed-programs','observed-admissions','observed-releases','observed-summary','observed-checks']:shutil.copyfile(source/(name+'.csv'),root/(name+'.csv'))
+                name='observed-releases'if mutation=='missing-release'else'observed-entry'
+                data=coverage.rows(root/(name+'.csv'))
+                if mutation=='native-pid':data[0]['pid']=coverage.rows(root/'observed-summary.csv')[0]['control_pid']
+                elif mutation=='wrong-count':data[0]['actual']=str(int(data[0]['expected'])-1)
+                else:data.pop()
+                coverage.write(root/(name+'.csv'),data)
+                with self.assertRaises(AssertionError):coverage.checked_task_component(root)
+
 if __name__=='__main__':unittest.main()

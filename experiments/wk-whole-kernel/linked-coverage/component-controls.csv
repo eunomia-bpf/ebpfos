@@ -1,0 +1,5 @@
+case,actual,expected,new_KVM_calls
+positive compiled exports,2 names;960 calls each;12 graph releases,2 names;960 calls each;12 graph releases,0
+native PID substituted,refused,refused,0
+compiled count changed,refused,refused,0
+one graph release missing,refused,refused,0

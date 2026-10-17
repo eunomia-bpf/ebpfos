@@ -56,6 +56,27 @@ def checked_cohort(path):
     assert seen['compiled']==seen['failure']==names
     return functions,dict(functions=len(names),entry_byte_checks=checks,decoded_nonzero_targets=direct,controller_errors=0,normal_restored=len(names),failure_restored=len(names))
 
+def checked_task_component(path):
+    """A task view is in-place only when its selected PID enters the real body."""
+    witnesses=rows(path/'observed-entry.csv');programs=rows(path/'observed-programs.csv');admissions=rows(path/'observed-admissions.csv');releases=rows(path/'observed-releases.csv')
+    summary=rows(path/'observed-summary.csv');assert len(summary)==1
+    selected,control=int(summary[0]['selected_pid']),int(summary[0]['control_pid']);assert selected>0 and control>0 and selected!=control
+    checked=rows(path/'observed-checks.csv');assert len(checked)==int(summary[0]['checks'])and all(r['passed']in TRUE and r['actual']==r['expected']for r in checked)
+    assert len(witnesses)==len(programs)==len(admissions)==len(releases)>0
+    assert len({(r['copy'],r['version'],r['function'])for r in programs})==len(programs)
+    assert len({r['program_id']for r in programs})==len(programs)and {r['program_id']for r in programs}=={r['program_id']for r in releases}and all(r['released']in TRUE for r in releases)
+    assert len({r['slot']for r in witnesses})==len(witnesses)
+    names={r['function']for r in programs};hits=Counter()
+    for r in witnesses:
+        assert int(r['pid'])==selected and int(r['control_hits'])==0 and int(r['actual'])==int(r['expected'])>0
+        members=[p for p in programs if all(p[k]==r[k]for k in ['copy','version','function'])];assert len(members)==1
+        p=members[0];a=[a for a in admissions if a['slot']==r['slot']and a['function']==r['function']];assert len(a)==1
+        assert p['load_rc']==a[0]['load_rc']=='0'and int(p['view_fd'])>=0 and int(p['compiled_id'])>0 and int(p['native_id'])>0 and int(p['target'])>0
+        assert all(p[k]==a[0][k]for k in ['compiled_id','native_id','target'])
+        hits[r['function']]+=int(r['actual'])
+    assert names==set(hits)
+    return [dict(function=n,execution_hits=hits[n])for n in sorted(names)],dict(linked_exports=len(names),positive_compiled_calls=sum(hits.values()),graph_instances=len(programs),graph_releases=len(releases),controller_checks=len(checked),native_control_hits=0)
+
 def collect():
     inventory={r['function']:r for r in rows(INVENTORY,'\t')};assert len(inventory)==20965
     cuts=rows(ROOT/'experiments/wk-module-cut/large-members.csv')
@@ -99,6 +120,11 @@ def collect():
     hits={r['function']for r in ee if sum(int(r[k]or 0)for k in ['first_all_calls','second_all_calls'])>0}
     assert len(ee)==364 and len(hits)==160
     add('WK-EV364','WK/EV',ev,ROOT/'experiments/eval/linked364/analysis.md','results/wk-linked364-20261017T050549Z',ee,dict(linked=364,compiled_any_phase_observed=160),hits)
+    # Multi-export syscall views have a separate checked entry-counter schema.
+    component=ROOT/'experiments/eval/agent-evolution/task-agent-component'
+    if (component/'observed-entry.csv').exists():
+        ff,mm=checked_task_component(component)
+        add('WK-task-agent-component','WK/EV',component/'observed-entry.csv',component/'analysis.md','results/wk-task-agent-component-20261017T130126Z',ff,mm,[r['function']for r in ff])
     # Audit all explicit source-entry flags in lane tables. Mere ELF linkage is excluded.
     audit=[];unaccounted=set()
     for lane in ['p-asm-files','u-imports','v-verifier','sch-file-link']:
@@ -145,13 +171,13 @@ Compared with the former RT-only2,230 headline,[named changes](delta-from-RT2230
 
 The [readback](readback.csv) checks both normal/forced-failure activation and full restoration,successful native-equal workload blocks,and every matched runtime entry-byte record/decoded nonzero target for common-collector cohorts. U contributes320 checked patches and32 native restorations per switched arm. Its [three actual serial exports](raw-serial-checks.csv) independently match the archived results and named bindings. The initial [raw-table assumptions](raw-table-scopes.csv) failed before publication:raw functions.csv has38 preparation candidates with zero linked flags;linked.csv has32 actual bindings. Independent boots also have different JIT targets;compare each arm's patches with its own targets. P's latest pushed scheduler-links/counts retain9 together and0 lost under BusyBox/hotplug/workers. SCH's scoped members all overlap RT. Original functions are deduplicated across versions,copies,images and lanes. [Scoped withdrawals](withheld-contexts.csv) retain the earlier may-sleep rejection and the stronger P RCU refusal;an old P11 table cannot resurrect a withheld entry. RT's older checked-image evidence is not promoted into P's stronger context.
 
-Running-at-entry is also a name union:{total['observed_compiled_entries']} accepted names have positive compiled observations across RT and earlier WK/EV364 windows. Native counters are excluded. This is a historical lower bound across waves,not concurrent execution or a hit for every linked name. U/P individual hits stay unmeasured. The [scope table](scopes.csv) retains scheduler,VFS and BusyBox intersections. No isolated per-call binding price follows from these counts or instrumented spans;the separate matched whole-syscall studies remain in STATUS.
+Running-at-entry is also a name union:{total['observed_compiled_entries']} accepted names have positive compiled observations across RT,earlier WK/EV364 windows and the checked two-export task component. The component's selected-PID counters match all actual mmap/munmap jobs,with no native-control hits and every graph released;its separate instrumented run supplies witnesses,not call costs. Native counters are excluded. This is a historical lower bound across waves,not concurrent execution or a hit for every linked name. U/P individual hits stay unmeasured. The [scope table](scopes.csv) retains scheduler,VFS and BusyBox intersections. No isolated per-call binding price follows from these counts or instrumented spans;the separate matched whole-syscall studies remain in STATUS.
 
 Source evidence:{', '.join('['+r['source_id']+'](../../../'+r['analysis']+')'for r in data['sources'])}. P/RT historical raw may be retired after pushed extraction;the committed tables remain the execution records. Source rows/check summaries are frozen in this ledger;U's initial unpublished tables also receive the serial readback above. Readback snapshot:`{raw.relative_to(ROOT)}/linked-coverage-readback.json.gz`;0 new compiler/KVM calls. Canonical IR/BTF/images are not copied. The inherited L1 2048-subprogram cap versus upstream256 remains unchanged.
 
 `linked_coverage.py --watch --commit` re-reads lane rounds and replaces only the marked STATUS headline under the existing publication lock. An incomplete/faulted next RT batch cannot replace the last complete cohort. Coverage compiler epochs retain their twice-daily cadence;this is receipt bookkeeping. The watch also repairs a later single-cohort headline overwrite. New schemas without checked source-entry evidence require an explicit reader;the lane audit refuses an unaccounted positive name rather than silently dropping it.
 
-[Host regression controls](controls.csv) preserve the frozen RT2230/U32/P9 union and canonical scheduler ownership,then refuse duplicate names,partial rollback and a changed decoded target. These perform no KVM execution.
+[Host regression controls](controls.csv) preserve the frozen RT2230/U32/P9 union and canonical scheduler ownership,then refuse duplicate names,partial rollback and a changed decoded target. These perform no KVM execution. The [component controls](component-controls.csv) retain two actual compiled exports/960 calls each,then refuse a substituted native-control PID,a changed count or a missing graph release. Their three host test methods pass;raw:`results/wk-open-image-20261017T055349Z/linked-component-tests.json.gz`.
 '''
     p=OUT/'analysis.md'
     if not p.exists()or p.read_text()!=analysis:p.write_text(analysis)
