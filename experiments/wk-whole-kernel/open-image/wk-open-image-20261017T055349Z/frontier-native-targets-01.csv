@@ -287,6 +287,7 @@ zap_vma_range,4,P
 zone_set_pageset_high_and_batch,4,P
 __add_hash_entry,3,P
 __arg_track_join,3,P
+__bitmap_weight,3,P
 __bpf_core_types_match,3,P
 __bpf_prog_map_compatible,3,P
 __bpf_ringbuf_reserve,3,P
@@ -507,7 +508,6 @@ __alloc,2,P
 __anon_vma_interval_tree_augment_rotate,2,P
 __bad_area_nosemaphore,2,P
 __bitmap_andnot,2,P
-__bitmap_weight,2,P
 __bpf_arch_text_poke,2,P
 __bpf_array_map_seq_show,2,P
 __bpf_async_init,2,P
@@ -1019,6 +1019,9 @@ print_graph_function_flags,2,P
 print_graph_lat_fmt,2,P
 print_graph_proc,2,P
 print_graph_prologue,2,P
+proc_fd_instantiate,2,P
+proc_fdinfo_instantiate,2,P
+proc_readfd_common,2,P
 propagate_precision,2,P
 pt_buffer_reset_markers,2,P
 pt_buffer_reset_offsets,2,P
@@ -1066,6 +1069,7 @@ save_aux_ptr_type,2,P
 scan_positives,2,P
 select_collect,2,P
 select_fallback_rq,2,P
+seq_put_hex_ll,2,P
 set_cpus_allowed_common,2,P
 set_tracer_flag,2,P
 sg_alloc_table,2,P
@@ -1721,6 +1725,7 @@ check_vma_flags,1,P
 check_xstate_against_struct,1,P
 check_xtile_data_against_struct,1,P
 child_wait_callback,1,P
+chrdev_show,1,P
 class_register,1,P
 clean_sort_range,1,P
 clear_all_pkt_pointers,1,P
@@ -1731,6 +1736,7 @@ clockevent_i8253_init,1,P
 clockevents_init_sysfs,1,P
 clockevents_update_freq,1,P
 clocksource_done_booting,1,P
+cmdline_proc_show,1,P
 cmt_latency_data,1,P
 coerce_reg_to_size,1,P
 collect_events,1,P
@@ -2315,6 +2321,7 @@ lnl_latency_data,1,P
 load_builtin_intel_microcode,1,P
 load_ucode_amd_bsp,1,P
 load_ucode_intel_bsp,1,P
+loadavg_proc_show,1,P
 local_clock,1,P
 lock_mm_and_find_vma,1,P
 log_buf_len_update,1,P
@@ -2364,6 +2371,7 @@ memfd_add_seals,1,P
 memfd_alloc_file,1,P
 memfd_folio_has_extra_refs,1,P
 memfd_wait_for_pins,1,P
+meminfo_proc_show,1,P
 memmap_init_range,1,P
 mempool_free_bulk,1,P
 mempool_kfree,1,P
@@ -2545,6 +2553,9 @@ probe_sched_switch,1,P
 probe_sched_wakeup,1,P
 proc_apply_options,1,P
 proc_clear_tty,1,P
+proc_cmdline_init,1,P
+proc_devices_init,1,P
+proc_fd_link,1,P
 proc_fill_super,1,P
 proc_pid_get_link,1,P
 proc_put_link,1,P
@@ -2709,7 +2720,7 @@ send_sigurg_to_task,1,P
 seq_buf_hex_dump,1,P
 seq_buf_path,1,P
 seq_buf_to_user,1,P
-seq_put_hex_ll,1,P
+seq_show,1,P
 set_anon_super_fc,1,P
 set_callee_state,1,P
 set_cpu_online,1,P
@@ -2740,6 +2751,7 @@ shmem_put_link,1,P
 should_flush_tlb,1,P
 show_mountinfo,1,P
 show_smaps_rollup,1,P
+show_stat,1,P
 show_vfsmnt,1,P
 show_vfsstat,1,P
 show_vma_header_prefix,1,P
@@ -2754,6 +2766,7 @@ simple_lookup,1,P
 simple_xattr_alloc,1,P
 simple_xattr_free,1,P
 single_next,1,P
+single_open_size,1,P
 single_start,1,P
 single_stop,1,P
 skb_copy_bits,1,P
