@@ -148,3 +148,5 @@ code,commands and bounded arrival inputs/failures. Both ZIPs pass full CRC;
 the shared835-member PP input bundle remains a dependency. Owned completed
 raw/build paths retire only after this analysis and CSVs push. Two RT roots
 remain below3GiB.
+
+After `64a15a65b` was pushed, [retirement](interruptible-data/retirement.csv) removed 7,527 completed files/854,196,224 allocated bytes across eight owned build/raw/preparation paths. The inventory was persisted before deletion and each completion retained. Raw directory citations above are historical. All 7,005 canonical cohort/repair object-authority-final-IR references, both manifests, runtime quarantine, both image pairs, the shared PP input bundle and preceding PP/shared-memory archives remain hash-identical. Compact observations reproduce 33 interruption and retained regression CSVs byte-for-byte, preserving earlier subset scopes. Both exact new archives pass CRC and SHA256. [Readback](interruptible-data/retirement-checks.csv). No live reader or foreign path was removed; two reusable RT roots remain below3GiB.
