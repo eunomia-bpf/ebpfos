@@ -1,4 +1,6 @@
 function,execution_hits,source_id,source_run,function_table
+slub_cpu_dead,2,RT-batch-31,results/rt-image-intake-20261017-01/batch-31,experiments/rt-live/image-intake-data/batch-31/functions.csv
+slub_cpu_setup,2,RT-batch-31,results/rt-image-intake-20261017-01/batch-31,experiments/rt-live/image-intake-data/batch-31/functions.csv
 create_init_stack_vma,389,RT-batch-30,results/rt-image-intake-20261017-01/batch-30,experiments/rt-live/image-intake-data/batch-30/functions.csv
 mlock_drain_remote,3,RT-batch-29,results/rt-image-intake-20261017-01/batch-29,experiments/rt-live/image-intake-data/batch-29/functions.csv
 shmem_truncate_range,111,RT-batch-28,results/rt-image-intake-20261017-01/batch-28,experiments/rt-live/image-intake-data/batch-28/functions.csv

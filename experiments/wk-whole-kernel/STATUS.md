@@ -4,12 +4,12 @@
 
 | Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,468/20,965** | ≥174 witnessed (any wave) | 1 function: sched_yield 2.21–2.26× syscall; binding unmeasured |
+| Whole image | **2,475/20,965** | ≥175 witnessed (any wave) | 1 function: sched_yield 2.21–2.26× syscall; binding unmeasured |
 | Target kernel/sched | **286/827** | ≥70 witnessed (any wave) | 1 function: sched_yield 2.21–2.26× syscall; binding unmeasured |
-| VFS core fs/*.c | **110/1,684** | ≥13 witnessed (any wave) | Unmeasured |
-| BusyBox paths | **149/1,012** | ≥129 witnessed (any wave) | Unmeasured |
+| VFS core fs/*.c | **117/1,684** | ≥14 witnessed (any wave) | Unmeasured |
+| BusyBox paths | **150/1,012** | ≥130 witnessed (any wave) | Unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,443 +25 distinct scoped lane names;scheduler +14 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,443,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,450 +25 distinct scoped lane names;scheduler +14 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,450,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
 Per-process plus agent evolution: **2 bounded no-hook loops; memory component 2 exports**. **PoC8 unaccepted; profile variants stopped.** [Latest cached-entry cut](ready-entry-round3/analysis.md):**+11 whole-image/+2 VFS/+0 scheduler/+0 BusyBox** versus captured union;11 own/complete entry loads,110 byte checks,1 new sampled execution witness. Seven roots are not checked;13 cold barriers remain. [P-image cold diagnostic](scheduler-bulk-bindings/analysis.md):12 eligible originals already linked elsewhere;6 context refusals retained. The827-function strict bulk-binding cut is running;closure/cost/benefit claims remain separate. [Compiler checkpoint](scheduler-bulk-bindings/cut/sched-compile/analysis.md):814/827,same names as prior strict cut,0 gains/0 losses;compiler-only snapshot.
