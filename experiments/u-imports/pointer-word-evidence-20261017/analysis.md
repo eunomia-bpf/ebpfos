@@ -84,3 +84,16 @@ bytes** (230,342,656 allocated). The pushed archive SHA was rechecked and the
 inventory was fsynced before deleting either explicit owned root. Zero U build
 trees remain. Current compressed source/tools/metadata/checks and the unchanged
 32-name source packet stay under this report's raw root. [Inventory](retirement.csv).
+
+The raw root `results/u-pointer-word-evidence-20261017/` and its archive are now
+**retired**, after its analysis/CSV and the successor product were pushed.
+All thirteen after metadata tables survive exactly as the successor's before
+tables in `results/u-cpu-writer-roots-20261017/build.tar.gz`. Older before tables,
+tools and logs are no longer independently available. The committed extracts
+retain their historical scope; the prior GS-suite failure is fixed and rerun
+in the successor without changing expectations. The unchanged 32-name source,
+authority and private-summary packet moved to the successor's
+`previous-live-handoff/`; historical live KVM transcripts remain unavailable.
+[Successor](../cpu-writer-roots-20261017/analysis.md),
+[table equality](../cpu-writer-roots-20261017/preceding-metadata.csv),
+[retirement](../cpu-writer-roots-20261017/retirement.csv).

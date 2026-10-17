@@ -80,3 +80,10 @@ saved scoped evidence, not complete retry semantics.
 The prior 32-name source/authority/private-differential-summary packet is
 retained unchanged in `previous-live-handoff/` with [hashes](retained-handoff.csv).
 It adds no new links; historical live KVM transcripts remain retired.
+
+After `055d26cb1` reached origin/main, retired the sole build and preceding
+pointer-word raw root: **6,174 files / 214,287,555 logical bytes**
+(230,862,848 allocated). All 6,110 archive members matched; the pushed archive
+SHA was rechecked and inventory fsynced before deletion. Zero U build trees
+remain. Current compressed source/tools/metadata/checks, provisional metadata
+and unchanged prior source packet are retained. [Inventory](retirement.csv).

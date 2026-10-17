@@ -1,0 +1,3 @@
+path,files,logical_bytes,allocated_bytes,removed
+.build/u-cpu-writer-roots-20261017,6110,184547385,200888320,1
+results/u-pointer-word-evidence-20261017,64,29740170,29974528,1

@@ -24,3 +24,8 @@ The build path above is now retired after the product push; its exact before
 and after source/tools/fixtures remain in the current raw `build.tar.gz`, with
 member identities recorded in [archives.csv](archives.csv). The original
 failure and corrected host logs remain under the current raw root.
+
+The pointer-word raw archive and host logs are now retired too. The successor
+retains the matching after metadata as its before tables, not this earlier
+experiment's complete before/tools/log history. Committed CSV preserve the
+recorded checks. [Current retained evidence](../cpu-writer-roots-20261017/analysis.md).
