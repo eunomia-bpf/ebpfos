@@ -1,12 +1,12 @@
 # What hints can and cannot fix in the open-boundary census
 
-Through published batch **234**: **15,040/20,965 completed;8,503 compiled;3,480 own-body admitted;5,023 compiled without own-body admission**. Every such original is in the numbered [per-function CSVs](functions-01.csv),with exact saved stop,own/load PC,subprogram,stage,classification reason and owning lane. [Snapshot](snapshot.csv),[all updates](rounds.csv). Compiler`d3897b148618d797a1f1fd06f23584cb01192fb6`;image/configuration/limits are those of the unchanged active census. No compiler or KVM is run by this report.
+Through published batch **235**: **15,104/20,965 completed;8,549 compiled;3,495 own-body admitted;5,054 compiled without own-body admission**. Every such original is in the numbered [per-function CSVs](functions-01.csv),with exact saved stop,own/load PC,subprogram,stage,classification reason and owning lane. [Snapshot](snapshot.csv),[all updates](rounds.csv). Compiler`d3897b148618d797a1f1fd06f23584cb01192fb6`;image/configuration/limits are those of the unchanged active census. No compiler or KVM is run by this report.
 
 | Group | Current first stops | Only this group observed* | Also another group in historical checks* | Owners |
 |---|---:|---:|---:|---|
-| hint-able | 2,078 | 2,075 | 3 | U:1570;V:508 |
-| not hint-able | 2,441 | 2,436 | 5 | P:1638;SC:126;U:458;V:219 |
-| unknown | 504 | 503 | 1 | U:44;V:460 |
+| hint-able | 2,095 | 2,092 | 3 | U:1584;V:511 |
+| not hint-able | 2,450 | 2,445 | 5 | P:1644;SC:128;U:458;V:220 |
+| unknown | 509 | 508 | 1 | U:44;V:465 |
 
 *“Only observed” is a statement about saved evidence,not proof that this is the function's sole remaining blocker. All functions stop at a first failing obligation;unvisited instructions and unexamined bodies remain censored. Proven exclusive-blocker counts are **unmeasured for all three groups**,not zero. Historical checks use separate compiler/image/entry recipes;they identify observed masking and mixed obligations,not a causal change in the current program. The longitudinal supplement is limited to committed`experiments/proto/archive/typed-memory/*/changed-bodies.csv`tables;it is not an exhaustive search of all past experiments. Every current unverified census function is classified regardless of historical coverage. [Group counts](groups.csv),[lane totals](lanes.csv),[historical changed-stop chains](historical-stop-chains-01.csv),[counted transitions](masking-summary.csv). This selected historical population cannot supply an unbiased success-rate multiplier. [Semantic normalization readback](semantic-normalization-readback.csv) checks the same4676 batch221 originals:316 labels and0 owners change after removing incidental symbol/type-driven lock categories,with0 group or verdict changes. [Every correction](semantic-normalization.csv);the earlier source/tables remain compressed.
 
@@ -16,40 +16,40 @@ Through published batch **234**: **15,040/20,965 completed;8,503 compiled;3,480 
 
 | Cause | Functions | Owner | Own rejected /not checked |
 |---|---:|---|---|
-| ownership: # must be referenced or trusted | 701 | U | 701/0 |
-| pointer_provenance: # invalid mem access 'scalar' | 343 | U | 343/0 |
+| ownership: # must be referenced or trusted | 707 | U | 707/0 |
+| pointer_provenance: # invalid mem access 'scalar' | 346 | U | 346/0 |
 | other: pointer store: destination is not writable | 181 | U | 181/0 |
 | pointer_provenance: Possibly NULL pointer passed to trusted arg# | 142 | V | 142/0 |
-| memory_bounds: invalid access to memory, mem_size=# off=# size=# | 93 | V | 93/0 |
+| memory_bounds: invalid access to memory, mem_size=# off=# size=# | 95 | V | 95/0 |
 | field_authority: pointer store: field authority missing for func## type=# off=# size=# | 84 | U | 84/0 |
-| memory_write_authority: write into map forbidden, value_size=# off=# size=# | 77 | U | 77/0 |
+| memory_write_authority: write into map forbidden, value_size=# off=# size=# | 80 | U | 80/0 |
 | memory_bounds: invalid access to map value, value_size=# off=# size=# | 76 | V | 0/76 |
-| other: # cannot write into rdonly_untrusted_mem | 70 | U | 70/0 |
+| other: # cannot write into rdonly_untrusted_mem | 72 | U | 72/0 |
 | btf_metadata: pointer store: stored value is not a BTF pointer | 52 | U | 52/0 |
 
 ## not hint-able: top ten normalized stops
 
 | Cause | Functions | Owner | Own rejected /not checked |
 |---|---:|---|---|
-| btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN] | 656 | P | 0/656 |
-| btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN] | 464 | P | 464/0 |
+| btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN] | 659 | P | 0/659 |
+| btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN] | 465 | P | 465/0 |
 | typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #) | 141 | U | 141/0 |
 | unresolved_symbol: unresolved extern or call binding | 115 | P | 0/115 |
 | other: # type=scalar expected=fp | 107 | SC | 70/37 |
 | btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT] | 101 | P | 101/0 |
 | other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_ | 94 | V | 0/94 |
 | memory_bounds: access beyond BTF type bounds | 93 | U | 93/0 |
-| btf_prototype: arg## fixed memory cannot erase typed write authority | 78 | P | 1/77 |
+| btf_prototype: arg## fixed memory cannot erase typed write authority | 79 | P | 1/78 |
 | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO] | 50 | P | 0/50 |
 
 ## unknown: top ten normalized stops
 
 | Cause | Functions | Owner | Own rejected /not checked |
 |---|---:|---|---|
-| btf_prototype: Caller passes invalid args into func## ('<symbol>') | 225 | V | 0/225 |
+| btf_prototype: Caller passes invalid args into func## ('<symbol>') | 226 | V | 0/226 |
 | btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT] | 163 | V | 163/0 |
 | other: pointer store: stored value is untrusted or expired | 28 | U | 28/0 |
-| native_argument: kernel function <symbol> args## expected pointer to STRUCT raw_spinlock but # has a pointe | 23 | V | 23/0 |
+| native_argument: kernel function <symbol> args## expected pointer to STRUCT raw_spinlock but # has a pointe | 27 | V | 27/0 |
 | other: # is not a scalar | 17 | V | 5/12 |
 | btf_metadata: pointer store: incompatible BTF pointee | 16 | U | 16/0 |
 | other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p | 10 | V | 10/0 |
@@ -59,7 +59,7 @@ Through published batch **234**: **15,040/20,965 completed;8,503 compiled;3,480 
 
 ## Ceiling and what remains unknown
 
-**Hint ceiling: at most2,078 additional own-body admissions among the classified hint-able frontier**,or at most5,558/8,503 own admissions including those already admitted,conditional on every required fact being valid,proved and transported,and no later non-hint-able stop. This is an optimistic conditional ceiling,not an expected gain. It would be incorrect to say all2,078 would verify. The data provides no positive guaranteed gain:the defensible range is0..2,078. If every unknown also turns out hint-able,the looser additional ceiling is2,582. [Ceiling scenarios](ceiling.csv).
+**Hint ceiling: at most2,095 additional own-body admissions among the classified hint-able frontier**,or at most5,590/8,549 own admissions including those already admitted,conditional on every required fact being valid,proved and transported,and no later non-hint-able stop. This is an optimistic conditional ceiling,not an expected gain. It would be incorrect to say all2,095 would verify. The data provides no positive guaranteed gain:the defensible range is0..2,095. If every unknown also turns out hint-able,the looser additional ceiling is2,604. [Ceiling scenarios](ceiling.csv).
 
 This accounts for sequential masking by leaving downstream outcomes unknown rather than summing past hint gains or declaring exclusive blockers. The saved paired experiments show real NULL→callback ABI,range/code shape→write-authority,andNULL→untrusted/expired transitions,including advances with zero admissions. The “only observed” column is useful for prioritization but is not substituted for the upper bound;old non-hint-able stops may already be fixed in today's different recipe. The remaining experiment is matched staged discharge of actual proved facts and re-verification of each newly exposed stop,without weakening checks or changing budgets.
 
