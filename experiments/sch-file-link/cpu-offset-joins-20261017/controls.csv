@@ -1,0 +1,5 @@
+metric,value
+positive_cases,6
+refusal_cases,6
+host_index_pairs,768
+scope,CPU-index selection only; no Linux body execution

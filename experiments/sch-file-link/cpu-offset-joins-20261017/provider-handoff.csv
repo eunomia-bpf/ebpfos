@@ -1,0 +1,7 @@
+function,role,path,bytes,sha256,complete_admission,entry_admission,new_link
+update_rq_clock,body.bc,results/sch-cpu-offset-joins-20261017-14/provider-artifacts/update_rq_clock/body.bc.gz,403312,a6a0ce9adf5d51622a7569739d2f8f5d8c88b35d7f162cbffa2d6b9c39917cef,1,0,0
+update_rq_clock,object.o,results/sch-cpu-offset-joins-20261017-14/provider-artifacts/update_rq_clock/object.o.gz,297456,feafa3e2530daa865c8501c27495f95b7060413c2255a2824a3adf39f6b4d47f,1,0,0
+update_rq_clock,fields.tsv,results/sch-cpu-offset-joins-20261017-14/provider-artifacts/update_rq_clock/fields.tsv.gz,290,83cf619ae17d68d80813fc97213ee976f3454c9c1b858405635abcae43cf48d4,1,0,0
+cpu_util,body.bc,results/sch-cpu-offset-joins-20261017-14/provider-artifacts/cpu_util/body.bc.gz,616080,1b9ed307c359e9042d348deb650795273f03ff8308d18e37ad6d77eddfe1ec00,1,0,0
+cpu_util,object.o,results/sch-cpu-offset-joins-20261017-14/provider-artifacts/cpu_util/object.o.gz,332880,b3a131c68824a726d24bc6c1d3471ffbccb21a50c8c710789299efa2c803679a,1,0,0
+cpu_util,fields.tsv,results/sch-cpu-offset-joins-20261017-14/provider-artifacts/cpu_util/fields.tsv.gz,28,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,1,0,0

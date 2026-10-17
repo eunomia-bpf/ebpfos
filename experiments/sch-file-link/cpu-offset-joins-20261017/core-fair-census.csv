@@ -1,0 +1,291 @@
+function,source_file,id,input_ir_hash,WK_cause,joined_cpu_expressions
+trace_raw_output_sched_wakeup_template,kernel/sched/core.c,3542,7a567a6ea89facbd054a20d3a370d42b3cff18cd0ba57f37afa8aed2bf12e827,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",0
+trace_raw_output_sched_wake_idle_without_ipi,kernel/sched/core.c,3543,0a16d93818a3a6fb8465a2393b4e3b73a18601ec44a88e309b01f3be470d5b3c,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",0
+trace_raw_output_sched_process_template,kernel/sched/core.c,3544,3e6f1726ca5907b7bcb073b41dc93eab6e55b4e121496ae814b9bf9a097e6f3e,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",0
+trace_raw_output_sched_switch,kernel/sched/core.c,3545,11c85f371de3469e8b6f62309af493e587bca3a73214cfaca5e85eb9191bea83,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",0
+trace_raw_output_sched_stat_runtime,kernel/sched/core.c,3546,44c818ec48a4c0360581df955b9721263f228629351b1ac56eae0ec4569674dc,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",0
+trace_raw_output_sched_process_wait,kernel/sched/core.c,3547,4745a8ef09a6b7e0cb456d6f3000abb2ed8b896837b5a498abbb54e9b2ed8fc0,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",0
+trace_raw_output_sched_process_fork,kernel/sched/core.c,3548,b1283c8e7c3d5e5ca9fa43b2b0c0ad8c337f36d600ac51c7bddf8bdb4c57d9f2,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",0
+trace_raw_output_sched_process_exit,kernel/sched/core.c,3549,1e6e4a73c76fdf2d1b5df3076ed8c5401c4b6cd173d1cf9fff6d3c2741b0865f,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",0
+trace_raw_output_sched_process_exec,kernel/sched/core.c,3550,48c96b1a51ed0078f6844bcd266b15ffba64c66205d8bc3cc845beede89a6e00,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",0
+trace_raw_output_sched_prepare_exec,kernel/sched/core.c,3551,e7b5a8a6c8cb5feb05401406afaae7fdc76ff79e613e164be880251f61530ede,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",0
+trace_raw_output_sched_pi_setprio,kernel/sched/core.c,3552,4f64ee49fcacccb5f32353554a34bd31339fb201958bc11fa53727bbb12ade5e,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",0
+trace_raw_output_sched_migrate_task,kernel/sched/core.c,3553,6570eeb5a0faefa35e21bff2756a527c76ac475fe53e29a099fbc7e34f8cf59c,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",0
+trace_raw_output_sched_kthread_work_queue_work,kernel/sched/core.c,3554,abf6815ba7242ec9e5f2b597a5a1e424ddfe75900bfd4829bfa92fa5b623549a,memory_bounds: access beyond BTF type bounds,0
+trace_raw_output_sched_kthread_work_execute_start,kernel/sched/core.c,3555,5023a5dc5739f3b0b263a6044221a83c9025211bee166c35e8a2f9de7ded71b2,memory_bounds: access beyond BTF type bounds,0
+trace_raw_output_sched_kthread_work_execute_end,kernel/sched/core.c,3556,80eb8dc0f5abe3a27906b33a5f86a5f741188f0073ac3ad7f71fa82c90042d72,memory_bounds: access beyond BTF type bounds,0
+trace_raw_output_sched_kthread_stop_ret,kernel/sched/core.c,3557,dcbae15d81bebd517c8ab63e4f794e5e15d5d3b78f27ecd13942aeda99769a30,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",0
+trace_raw_output_sched_kthread_stop,kernel/sched/core.c,3558,6437cd536c7e2b062fac8865a9f1fad31eb018292095f68e31b724609d83d70b,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",0
+trace_raw_output_ipi_send_cpumask,kernel/sched/core.c,3559,adfc9a03e692eb1ae883d84744877613d368cdd42bb6dfb5a7eb29d91e7d566e,other: kernel function trace_print_bitmask_seq args## pointer type UNKNOWN  is not supported,0
+trace_raw_output_ipi_send_cpu,kernel/sched/core.c,3560,1117c0bdcac869eaa04169173a5b632b6dc0fef9e7a2e74eec265d988734c81e,memory_bounds: access beyond BTF type bounds,0
+trace_event_raw_event_sched_wakeup_template,kernel/sched/core.c,3561,3d1ba17cdb5b61304ceadbffb2d398f714bb1518e1165f500a56b8dae243799a,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+perf_trace_sched_wakeup_template,kernel/sched/core.c,3562,560d9a2ff271acdb25373c54072dd3f64cfb97a39f74aa5d8fa24d65aff62b16,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+trace_event_raw_event_sched_wake_idle_without_ipi,kernel/sched/core.c,3563,7b2926b29a4f226db662eb3cef998ee51579011c0e06ffdcb44d8a63ad310703,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+perf_trace_sched_wake_idle_without_ipi,kernel/sched/core.c,3564,757351f852a543c75e314eef07e53cebfefbd49b4ed1e96b33bbc4206b60666e,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+trace_event_raw_event_sched_switch,kernel/sched/core.c,3565,7ecb27992236831202d3e3ff804e74adb615c5081188abf563ca61b308edae8a,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+perf_trace_sched_switch,kernel/sched/core.c,3566,00ab8158d6102f888ac70d1293eee4a85188d044be05dc4af0b86ec94380c7df,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+trace_event_raw_event_sched_stat_runtime,kernel/sched/core.c,3567,298c49934c72f64d37511e7843f6c72ec7e119f353cc55799152ecdc110313b3,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+perf_trace_sched_stat_runtime,kernel/sched/core.c,3568,ac20c6700415e0dbb8633615efd7d46fc34f3b75041193d18b20bf92398c749c,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+trace_event_raw_event_sched_process_wait,kernel/sched/core.c,3569,1d69fed01b61160f3301f82ad4e725a2c0cd98971c8a0b47997e2489d4b38ac7,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+perf_trace_sched_process_wait,kernel/sched/core.c,3570,ea1843667283c6340acb2149237570337820643e39d3e16957966478cbccbf79,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+trace_event_raw_event_sched_process_template,kernel/sched/core.c,3571,8a3ac38c3ec980d972f3efe9aca34dcad97e5a965b28e0c7483e96ffd008a845,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+perf_trace_sched_process_template,kernel/sched/core.c,3572,ff6c27b57309b0d6ac88c23ac9871aadda16708e71858305a8f22048a69468fd,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+trace_event_raw_event_sched_process_fork,kernel/sched/core.c,3573,8b8e82e0e23d17c1a15555928f970c66ff2eb1caf6092cf3763fe5adc6945dab,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+perf_trace_sched_process_fork,kernel/sched/core.c,3574,d1118d3180a9815eba9ff2f84656ab3b1a6215d1af2532e432e0260cb580f64d,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+trace_event_raw_event_sched_process_exit,kernel/sched/core.c,3575,b851b9518dd5a780d033977d0c1a0befae1bf13f874118735bad367ba5337e18,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+perf_trace_sched_process_exit,kernel/sched/core.c,3576,67e61f7710a5826859579847263099c732cfe412d7f1e194caa4c051635bc37d,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+trace_event_raw_event_sched_process_exec,kernel/sched/core.c,3577,6bb0d0dfeffc870f4a0a294df5298a23b0c00a8997d7b0c451fc4ffb961b3f3d,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+perf_trace_sched_process_exec,kernel/sched/core.c,3578,cc04f40e79ed1ee5326864fd2f476db3a4d44e7b17ab6bf99ae8b4ae5a7dade4,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+trace_event_raw_event_sched_prepare_exec,kernel/sched/core.c,3579,f9d7b6556e0bacf43906b3f0bb7220824a2e578cf087f54f0f95bf96db984f0a,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+perf_trace_sched_prepare_exec,kernel/sched/core.c,3580,8b15a984c60f234d96cbfd2b6888af324389365aed6c3274cf95bffac14c4b17,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+trace_event_raw_event_sched_pi_setprio,kernel/sched/core.c,3581,6a506ca40abc8b2078584fe84897e6e38b938bf4d0d2172725b139d4725305fc,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+perf_trace_sched_pi_setprio,kernel/sched/core.c,3582,2a805413919c638ef30d50e56bbed7b20edfdd27eaa2261ae1669efbe1572b53,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+trace_event_raw_event_sched_migrate_task,kernel/sched/core.c,3583,0f97d00e3f3a483db9ac8d6bfcce5c0ecb8cf56bb6bea12e73b19fa7ba90a49a,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+perf_trace_sched_migrate_task,kernel/sched/core.c,3584,f763968d92b8e09cc19916676c82be6d6976eda33b3882adc74275124dee0880,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+trace_event_raw_event_sched_kthread_work_queue_work,kernel/sched/core.c,3585,cce6bbf3774992736f2b0d4a6de98674f2a8fe9f2a4c99631e3aa512e2324fc6,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+perf_trace_sched_kthread_work_queue_work,kernel/sched/core.c,3586,13d949b7c59fc1e7ee76f3002de4ac2269a8cfb8c896c6f01d6f8ac21dee62a5,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+trace_event_raw_event_sched_kthread_work_execute_start,kernel/sched/core.c,3587,c659fec5fb70baba405227ed368ebec0cce32712f746fbe668487d4842dd57ec,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+perf_trace_sched_kthread_work_execute_start,kernel/sched/core.c,3588,2c46bd0d2bbcfe0d33f9e37fd74473c3fb05f5679b98095f78b86c2270a4dbdc,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+trace_event_raw_event_sched_kthread_work_execute_end,kernel/sched/core.c,3589,efa5d296aef9ae6dd4481ff1e82e097e19db35ddc2192415f73d8a032abd9358,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+perf_trace_sched_kthread_work_execute_end,kernel/sched/core.c,3590,ac1acdfc81da66b93bd9e206c74ba9fa9ae5311fc9edf0d4ffebe6519a14808e,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+trace_event_raw_event_sched_kthread_stop_ret,kernel/sched/core.c,3591,0a02609f9a23e55e0defd8dd046e85b55c9a35cc7eba610a34a580648d392722,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+perf_trace_sched_kthread_stop_ret,kernel/sched/core.c,3592,559556f6a208cd2cf8d527e89a598865c3df820af5a24ebc4d06eac171b3a41e,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+trace_event_raw_event_sched_kthread_stop,kernel/sched/core.c,3593,d96d5d12cbb0579fa4aee597671a568869ac43b0e8320287f1bf5fd70c13d27f,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+perf_trace_sched_kthread_stop,kernel/sched/core.c,3594,003003858c9e1a2d6cd5ee92f330ab4ee545bb1d574be3bec8efaa08e724b1a6,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+trace_event_raw_event_ipi_send_cpumask,kernel/sched/core.c,3595,f19a47fe6bc7df1de16e365c451596080289e12cfe79c1f6a26622ac26306af2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+perf_trace_ipi_send_cpumask,kernel/sched/core.c,3596,d4c4562d8d447e889c5c0aab31f555eaec989da5d5168eced5319a4a77e6eb8e,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+trace_event_raw_event_ipi_send_cpu,kernel/sched/core.c,3597,0863097a72288d7d3ee1db04e12c02565fa9e091dbf3471ab699bb088670e052,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+perf_trace_ipi_send_cpu,kernel/sched/core.c,3598,1203a365a45f209bb0dec4ef3fe275806c04747d535d83adacbfc415c541e0d2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+__traceiter_sched_waking,kernel/sched/core.c,3599,301cb0f45e83e0d9ece212da8388521d565876d146b3d0db8c2dd7b7619cbda2,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_wakeup_new,kernel/sched/core.c,3601,e98ce7cfd77afc714f3b667a5e6d1d56d5d4904abe908b3da10e62370f14bdcc,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_wakeup,kernel/sched/core.c,3603,ecb5399d2b36023643f21851a9932266422cf8182d80318424fffa7937de0f4a,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_wake_idle_without_ipi,kernel/sched/core.c,3605,56391c3a3b3bbdee1ed8a4bb1988d8ced1065ba24c313f6e4eec654b92a44971,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_wait_task,kernel/sched/core.c,3607,8803316745b34bb8d8a89fb2247ba316736e93bce85ca5f69847821a7494fb68,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_util_est_se_tp,kernel/sched/core.c,3609,5bd3a6e23461e165eb27c28c7b5fecb83327d179adbaf0b3395cb0d13de00536,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_util_est_cfs_tp,kernel/sched/core.c,3611,06d0577009cf117cbd0bc830effedb63a4a4da7d0e65c44ea5bb8a9f8b57e75a,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_update_nr_running_tp,kernel/sched/core.c,3613,e94f77f73163be1c9fd2f3594de58e943a19ab4c14646fc4eec2482185ba0d90,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_switch,kernel/sched/core.c,3615,4a1af50551195125e82a8d994f6677c83726a86ae1f898543e150c1dc31fd469,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_stat_runtime,kernel/sched/core.c,3617,bcb02c21bf44043e1f35b6c4efec06ce8be3322d52ccfbc8cd73c5f2d0315ef0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_set_state_tp,kernel/sched/core.c,3619,6dba27d3cc0447b1dd95c64ad9da0180fe5603e5950f6e488fb1785c1b8885f0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_set_need_resched_tp,kernel/sched/core.c,3621,06596168fffb0696dc9f0d5bd32245ab90412b8f80019e34b91313ebf7bc0b5e,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_process_wait,kernel/sched/core.c,3623,9412ff299c0838359bd21c4ca80860c7e0e4f908e5899ea93f73ed5524136f12,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_process_free,kernel/sched/core.c,3625,51f39a27343a839e20220259c443208b2f7da58cfc55ea157b01284a18e55831,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_process_fork,kernel/sched/core.c,3627,f0e09130bcd30a59a8b27ba5a92369974139fb1b9bbaf7bdd95195bb73bb413c,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_process_exit,kernel/sched/core.c,3629,98e3f9eb7df29700c9a877eda5ae6d6e6c608ce1a72dbc3f28b11731cfdeeab3,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_process_exec,kernel/sched/core.c,3631,9718dc446e4d26263f1da6b4989ef3975b759059a68ec329a70d0dd3e52347ff,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_prepare_exec,kernel/sched/core.c,3633,e895e0a76f31ea208db785ebe101c3aebd4e4067adf3592bece30565e9000538,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_pi_setprio,kernel/sched/core.c,3635,35a71d625a5a49c2f6598291c280b92d33c42acf1ee766cb6a432961dae782c7,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_overutilized_tp,kernel/sched/core.c,3637,db4b24f46f556f2a82963dee97b8da1dc5f1734e2fc9faec98620e476c1d1f85,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_migrate_task,kernel/sched/core.c,3639,1d48a2de75992d0bd8ccee4acbf8e4bd38521978f1a1bd4db821578ca8f12d84,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_kthread_work_queue_work,kernel/sched/core.c,3641,be176cf0428b2980a1337f1aa5c3b4bebbab986a28c9da230d3764f5a3003094,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_kthread_work_execute_start,kernel/sched/core.c,3643,b0f3ec9f3ab2f2f312f4740ec841825ef7fa88d3cb94b71b5499271deb0b9ea0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_kthread_work_execute_end,kernel/sched/core.c,3645,79d05c4128761f24c1a0c4c49f7a13ae67b56470134df95f62597edc2e2e030b,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+__traceiter_sched_kthread_stop_ret,kernel/sched/core.c,3647,72e54626fbc8f209f20b9ac241fd47b576d6dc454e90bdfd44f59b30b5db6925,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_kthread_stop,kernel/sched/core.c,3649,f3ea9bdca8ec0f88d9f8ad9064c7b18926dbcdacfb3c46fbec3b815f0a5df5e9,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_exit_tp,kernel/sched/core.c,3651,1e7337927bf6fea2cdf8022f1d443b2438a408d9bc0fb9de68bae1e948f62a20,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_entry_tp,kernel/sched/core.c,3653,cdd7744d4130b0a2472612f0efcf14c0cb018ea0dfdde6c6a42f1e6f913ff6a2,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_dl_update_tp,kernel/sched/core.c,3655,4d8ded54d22fc187093cfd7262f8a88a77c1728b195433f0f9c8cba7ea6b8226,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_dl_throttle_tp,kernel/sched/core.c,3657,f1919c1b60eddfa7f0d0d5cf80695cd137f24e19e3be275ffd90a742c6a7414b,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_dl_server_stop_tp,kernel/sched/core.c,3659,39f5896fca1b545011bdd8e71335adf232ef531f08046a6314e3bb924dbe77ec,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_dl_server_start_tp,kernel/sched/core.c,3661,c9e8d92fef3b497c2a776590330ce630ffaae3fcabcdb89cc4ed3de4b263bc53,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_dl_replenish_tp,kernel/sched/core.c,3663,203d73f72ff8c0e8516811cb2f3c416d0f00662c23ad4a677ed31a96d997ee01,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_cpu_capacity_tp,kernel/sched/core.c,3665,fc0ffc2424bc5f3a9fa0df76544d67974cad272411ebf17f08505d2f12485051,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_sched_compute_energy_tp,kernel/sched/core.c,3667,259693fe3fa224ddb6cf49d512990b896c7f33e860850f04aaff02f4bb01e11e,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__probestub_sched_compute_energy_tp,kernel/sched/core.c,3668,b64baacd08c15909aefea3cf197e588358457c647e312bb7fa4f27b41e69b901,,0
+__traceiter_pelt_se_tp,kernel/sched/core.c,3669,aecc59603de628383e119d5c385a40b14e7f302db41cd4afa5bc45a35834aaff,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_pelt_rt_tp,kernel/sched/core.c,3671,b2fefbfb4d0597c5da73f6356b36bd71b15ba007ca59cf448f4e4607f9ff6288,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_pelt_irq_tp,kernel/sched/core.c,3673,e8ff9dc1a87828d0ce8aa52b3dc5333daf84562fd26d910f912275efe23d4951,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_pelt_hw_tp,kernel/sched/core.c,3675,363ab06a138787e02f7bbdb89686933290aadf4684e8c457f6ff43f5e548faae,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_pelt_dl_tp,kernel/sched/core.c,3677,dce6c6f050f2b40988553d2b9381244a5ff56ab9ebe815a35043ec6f7906f0b1,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_pelt_cfs_tp,kernel/sched/core.c,3679,7db0c9bec56d3ad49d273c206c35b13a2bbe779f1c90a7f229273fd5c8c4bc43,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__traceiter_ipi_send_cpumask,kernel/sched/core.c,3681,a3c2214d75f3ed249b09001ab687d1c3737239abe28555482aa6f3a54326f6e2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+__traceiter_ipi_send_cpu,kernel/sched/core.c,3683,f47247ec817119bf4155f74e4f65d0fbfa8d69c7baa19c5af347209eb9f59c37,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+setup_resched_latency_warn_ms,kernel/sched/core.c,3685,c93ed7e376a56350394aba2c2213d743ae4e647a6c40e7f8034190b8b8a1922c,other: # type=scalar expected=fp,0
+setup_proxy_exec,kernel/sched/core.c,3686,8b86736fb18ccb197503a7fd594f419f45b5aedf6626acf64301532ff84ef37d,pointer_provenance: Possibly NULL pointer passed to trusted arg2,0
+__bpf_trace_sched_wakeup_template,kernel/sched/core.c,3687,9191c8c9ec645b5658f2ac270d80a0fc05a068a112a9f774fda1a64f31ab6750,,0
+__bpf_trace_sched_wake_idle_without_ipi,kernel/sched/core.c,3688,6f7a97c4d138168c3579b9db3a68cac225bf2cf2c0e02e7242d2d8b370a0f9c6,,0
+__bpf_trace_sched_process_template,kernel/sched/core.c,3689,a8be136b2ee611bf3e4c725ef8866ca915f9b00718161ca82df3b318591a112e,,0
+__bpf_trace_sched_util_est_se_tp,kernel/sched/core.c,3690,7420968874428c950af6168760615db7fef09960ff37b3f07e3158d435c756c1,,0
+__bpf_trace_sched_util_est_cfs_tp,kernel/sched/core.c,3691,463e1de2e128142432f5e9fc27f29b3b5501d99dc04028366e454c5e2ed37c9d,,0
+__bpf_trace_sched_update_nr_running_tp,kernel/sched/core.c,3692,881570160d4e47a46a2706775fdb082254e26953c75f60dac43ee54a45bb443e,,0
+__bpf_trace_sched_switch,kernel/sched/core.c,3693,96676793547c4f443163c82299dd8ffea7e1825929cfb79947d75c987f8de433,,0
+__bpf_trace_sched_stat_runtime,kernel/sched/core.c,3694,6b577c36da6fcbf83676890defa95ec970c2749079055f34877917f4d6380db0,,0
+__bpf_trace_sched_set_need_resched_tp,kernel/sched/core.c,3695,12362166864d1ea0ab375072013f7b55e5e65eb68463c7d28ad9b1636b9e80ac,,0
+__bpf_trace_sched_process_wait,kernel/sched/core.c,3696,35237cf1bcb225b42c9008666b5d7c6fd94c37bbc3237842e35207bcc1cef706,,0
+__bpf_trace_sched_process_fork,kernel/sched/core.c,3697,1c21390707bd0721e8ef338211af410695e958efd564d3d9e4b391d808bd444e,,0
+__bpf_trace_sched_process_exit,kernel/sched/core.c,3698,d688240fbb0a8bf0bc0becfee8a3873c67c1e7a5e148f4497e1f0fc5d44e889f,,0
+__bpf_trace_sched_process_exec,kernel/sched/core.c,3699,4b62039dd9f4a41cf75f4a5532e56c7f546cf6e1c4b3dd06fb4789159c413a58,,0
+__bpf_trace_sched_prepare_exec,kernel/sched/core.c,3700,7adbd74c0711a5efa5ae6c231c4cfed39203d5886b36cfe6417e50783e5555d4,,0
+__bpf_trace_sched_pi_setprio,kernel/sched/core.c,3701,5326c2391f41c2e93a24286fa7081e6497a3c04d5f07abf89f3ec665feb259a1,,0
+__bpf_trace_sched_overutilized_tp,kernel/sched/core.c,3702,190648e08f57fec19311a116cac174cbb6baf427155bdca45a8c3b7467654fd9,,0
+__bpf_trace_sched_migrate_task,kernel/sched/core.c,3703,6b7d0279ccb60a494da92207a1b2b3b874363e69df0b5128602c08ef33883d55,,0
+__bpf_trace_sched_kthread_work_queue_work,kernel/sched/core.c,3704,813169e1ad866853158ba397a56d8b49484ac632973770bd09fd0cd1ddc41127,,0
+__bpf_trace_sched_kthread_work_execute_start,kernel/sched/core.c,3705,c9f4404dc474c2f546796fcaaaa91bed1d594ae82e36465dd39fc37a5528d8ad,,0
+__bpf_trace_sched_kthread_work_execute_end,kernel/sched/core.c,3706,0fa0e01ad976c729870c4391459c427daa95240cf4a0c260353dddb1f24a9bee,,0
+__bpf_trace_sched_kthread_stop_ret,kernel/sched/core.c,3707,33c798e35c451d9acdc57f381656662f363ed4e05754afb443246f833f29f3e1,,0
+__bpf_trace_sched_kthread_stop,kernel/sched/core.c,3708,7eb869e30a704df2670fbb654517a8bc7d33f9af4fb2b602b684316eaf10eafe,,0
+__bpf_trace_sched_exit_tp,kernel/sched/core.c,3709,8f9a68cb6bb6cd06721ef76dffe1e24ad8c8689f84d6683e0c858cb02492bddb,,0
+__bpf_trace_sched_entry_tp,kernel/sched/core.c,3710,d2a68eec4d17bf389f28acb110333bb3aa0a15505cfa3a7d46cc64a4ee0635a4,,0
+__bpf_trace_sched_dl_update_tp,kernel/sched/core.c,3711,c831b9f8d0ec5335742c0ed9205b92b26eaf0d510599fb32194c3b847665c898,,0
+__bpf_trace_sched_dl_throttle_tp,kernel/sched/core.c,3712,15b81c086ac30ebae6f21245d140c4112dc7aebd74689553b7edf1d73bc93194,,0
+__bpf_trace_sched_dl_server_stop_tp,kernel/sched/core.c,3713,40c9fd6ff5a4d0d20f428e7d733314d460ebe0af3ebe9f52ea2e50f687b14808,,0
+__bpf_trace_sched_dl_server_start_tp,kernel/sched/core.c,3714,8bbfd7bd8e9fb13d73057803bb2383157d0a80056d9fe682d7bebaff2df082cb,,0
+__bpf_trace_sched_dl_replenish_tp,kernel/sched/core.c,3715,92ccc97a3681c446a4b509d8e1ac8838d7dd7633113f1f2cbde767d3f7a03a96,,0
+__bpf_trace_sched_cpu_capacity_tp,kernel/sched/core.c,3716,cc110873ecf813d23e933d86bf848ec768fbab1305605d69e56c7de22c7eddf7,,0
+__bpf_trace_sched_compute_energy_tp,kernel/sched/core.c,3717,5efa46532382afb9796eaefd774c0955b53a9793037679d2a9326d85ea8617e3,,0
+__bpf_trace_pelt_se_tp,kernel/sched/core.c,3718,074a9b661089d76e2817125a689bab025c7e2a8d1ea085304935273e4c4d4c58,,0
+__bpf_trace_pelt_rt_tp,kernel/sched/core.c,3719,c3e7ff8d53a321015af27cafba36e434b8a68f672e0931275c184364550a3abd,,0
+__bpf_trace_pelt_irq_tp,kernel/sched/core.c,3720,8ee8a8450a26926f3f952c090be5e71adffae5ce5161dbba1b223d1ea0dec50b,,0
+__bpf_trace_pelt_hw_tp,kernel/sched/core.c,3721,f130104430be6577c5c590fdea1d540901d30e1481b98b6ba9806f7aaf437dd5,,0
+__bpf_trace_pelt_dl_tp,kernel/sched/core.c,3722,e7e3416e58a69d27fea56109adff42a4edd988ca6fe97d159a58a5203af9923d,,0
+__bpf_trace_pelt_cfs_tp,kernel/sched/core.c,3723,106be8f5ee085ae5a9f43e30beff0b33919433e0f1af2996f06be9fe857eb494,,0
+__bpf_trace_ipi_send_cpumask,kernel/sched/core.c,3724,c46cd1cfaa1501eee5d65533fe056bbae26efd04a86fe9a4dc3bbb727f5adb98,,0
+__bpf_trace_ipi_send_cpu,kernel/sched/core.c,3725,68e69bddc43656605869fcde561ce76681f76c38995a4ba4338a3e41eed639ad,,0
+try_to_wake_up,kernel/sched/core.c,3727,f7acd3617fede190ccbcfd8f3fca7b811e307c25c7dfc60f387175cd33ecffa5,btf_prototype: Caller passes invalid args into func## ('<symbol>'),0
+__do_trace_sched_waking,kernel/sched/core.c,3728,fbef57e6b91e9812251e05a9a524cef14e5fac4cde1d7475a63c25bacde6f215,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__do_trace_sched_wakeup,kernel/sched/core.c,3729,e979d189c5ac04a7195b1a0a7641aaf7ee29e363550bd03e32c5db545bf8a452,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+___task_rq_lock,kernel/sched/core.c,3730,391244de0b0a9ec2c8fad0869e39ce7b08e2232d88bc57dac7f1fb719058b478,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),0
+update_rq_clock,kernel/sched/core.c,3731,05fe475a25992916c5c90e0dab6701e2f387a7e8103dbfcdc0401e4af960cdaa,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,1
+wakeup_preempt,kernel/sched/core.c,3732,fc9690e449150c002efe4f57bfb97e8ee22c6aa6676948bfdd8068283c6b77f9,pointer_provenance: # invalid mem access 'scalar',0
+select_task_rq,kernel/sched/core.c,3734,2fe6041c36857a0bfd3bf99d70514a4665b09b7944c12a14a18774bb28146923,pointer_provenance: # invalid mem access 'scalar',0
+ttwu_do_activate,kernel/sched/core.c,3736,e4b55722e8f25c4c8dde313cfc665bfe369e2fefc291d22b77310af1fb5e001a,btf_prototype: arg## fixed memory cannot erase typed write authority,0
+activate_task,kernel/sched/core.c,3737,86fe9f9fdcb47b8a76675bb8a85936541caa9c85d4386d79c74be87392c39c59,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",0
+__do_trace_sched_migrate_task,kernel/sched/core.c,3738,bf809686b54a006e2be24473a850bd1708948f85dc174b02c7d3c6177c4f6423,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+select_fallback_rq,kernel/sched/core.c,3739,0c32a60725b8b8fac4ce4aec65f5e81d7c1d907cdf40c4b4d157705b1e6feb90,pointer_provenance: Possibly NULL pointer passed to trusted arg2,0
+set_cpus_allowed_force,kernel/sched/core.c,3740,d7fc7981af50c6c01e1c63b84d2e2c12fb88c9a3d44f61b804d6f4b3418bc36a,pointer_provenance: # invalid mem access 'scalar',0
+sched_change_begin,kernel/sched/core.c,3741,e577f35d050080b19b52eca82beee7dda5acc31305b9fd4d176edf9d9043a8cc,pointer_provenance: # invalid mem access 'scalar',0
+sched_change_end,kernel/sched/core.c,3742,56ef2f8d008538c4279992d75d14ef17019e3df2daef14eb5729bf01ff2b54bf,pointer_provenance: # invalid mem access 'scalar',0
+__resched_curr,kernel/sched/core.c,3743,8ba7def206364f943fc18d642ec551728cd0cafe63fd04d74e2503e614b63889,"other: # is ptr_task_struct invalid variable offset: off=#, var_off=(#; #)",0
+__do_trace_sched_set_need_resched_tp,kernel/sched/core.c,3744,dc138283cee944936224538a9ba7016d1f3bfe9df0d7333002f5097588c94742,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__do_trace_ipi_send_cpu,kernel/sched/core.c,3745,1ee1655a01d3988a06d10395ca9789d7db3ec0127232e6e20878c872c9b17a6d,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__do_trace_sched_wake_idle_without_ipi,kernel/sched/core.c,3746,056734bf3c3892fae9591f887e301c9fdde6dae83ed550f9598e0a470033b54b,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+set_cpus_allowed_ptr,kernel/sched/core.c,3748,5cceff4030e2d35dede60b358acaa5da806d41079d8154db6e5e013cafd9df95,unresolved_symbol: unresolved extern or call binding,0
+_task_rq_lock,kernel/sched/core.c,3750,aab6b72def60956701dfb0eefc60fe8a771da0831a8f8ea88e0bc9226a191150,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),0
+__set_cpus_allowed_ptr_locked,kernel/sched/core.c,3751,2ef55a80211fb9bbf58eccd0c9cf05f39cec155d9c15b8cc59bfa194bfa4a50e,unresolved_symbol: unresolved extern or call binding,0
+push_cpu_stop,kernel/sched/core.c,3752,3fa3909e79149bf77b760e33f6c3e99c2c0bd6e18896e4f95e04cef0557e203d,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+migration_cpu_stop,kernel/sched/core.c,3753,cb9c7efaf97d34303e3a5f8ec7f5909fb5d8d62f6f3e0461498b763d68806e1a,other: # type=scalar expected=fp,0
+move_queued_task,kernel/sched/core.c,3754,c601d4b810308e7bde5080eb6c3f12b89d9efc7bbf00a75c76d831d2e3f5c0ce,btf_prototype: arg## fixed memory cannot erase typed write authority,0
+task_rq_unlock,kernel/sched/core.c,3755,3bd26dc17d0aabfb4ad437e89815759eba254138e01266b76775c3af1edec3fe,,0
+__do_trace_sched_entry_tp,kernel/sched/core.c,3758,c6e7173188f83651d6e2ffb042917f3f5b4bec99a8dcd05303728aba540362d5,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__schedule_bug,kernel/sched/core.c,3759,71b84809801484495c4ab60bacc64ef7db3d325572ea76ad497dd7efabb7ed68,btf_prototype: arg## fixed memory cannot erase typed write authority,0
+do_set_cpus_allowed,kernel/sched/core.c,3760,1d16d62e9fc105cd847d2881f5fb4c601ab8d62eac4680e7c5b965a110d5669d,pointer_provenance: # invalid mem access 'scalar',0
+put_prev_set_next_task,kernel/sched/core.c,3761,d089828c8999953d6d5994525e06fa0e19a7f01ccefad5143e9c9d2189769589,other: pointer store: stored value is untrusted or expired,0
+__do_trace_sched_switch,kernel/sched/core.c,3762,c2ce93d32132bcafd30c9dc5adffd40ce3b33484463fd1ead98ea7b8d9440389,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+finish_task_switch,kernel/sched/core.c,3763,67b794ea0151d5e2ae287a8406b55ef1514e74698934c61d29999754e8724ba4,field_authority: pointer store: field authority missing for func## type=# off=# size=#,0
+__do_trace_sched_exit_tp,kernel/sched/core.c,3764,6d8ccfa09702b1c41261574db6617cf7df02393a046a6ab79760cedb1ed32725,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__migrate_task,kernel/sched/core.c,3765,b72274a65344ed157d45319a2dd28f6091f6cacae6be31c8f1ed1f9b0351c841,btf_prototype: arg## fixed memory cannot erase typed write authority,0
+preempt_schedule_notrace,kernel/sched/core.c,3767,d7458b379fc964e1fbdfb0a20c71725d9521cbf64068de2658d7670276283f7b,unresolved_symbol: unresolved extern or call binding,0
+preempt_schedule,kernel/sched/core.c,3768,09c09b81ff8b95f1abb9fead6f69a518d26f55aed413f6b6d8cbb947036627ea,unresolved_symbol: unresolved extern or call binding,0
+preempt_schedule_common,kernel/sched/core.c,3769,f49c9e80b628669ebb390f383eb14587e2bf7f9939c0bcffb1ce6b2047328f70,unresolved_symbol: unresolved extern or call binding,0
+migrate_enable,kernel/sched/core.c,3770,70abe31f3c5fe5f77e36f50631939ea2481097820465b245d444a8902d3e9a3f,unresolved_symbol: unresolved extern or call binding,0
+___migrate_enable,kernel/sched/core.c,3771,7e01d0f7d5da319465dd1fe802fae8ddd8426c9b6c8daf43ab354d6e34cfe9eb,unresolved_symbol: unresolved extern or call binding,0
+migrate_disable,kernel/sched/core.c,3772,7d9fe8af1767448d8cf2b64fd40d81da6657b153d14397ca2f4e7609d3ba61ff,,0
+kick_process,kernel/sched/core.c,3773,9d989027c4d40fce163f1b783148aea263a79d3cf68f98935685206d9d7771e9,,0
+default_wake_function,kernel/sched/core.c,3776,49559f64ece16bfb2682b3b2d4049e0750ba41548c0772695400cc35d4aab023,"other: # type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",0
+__do_trace_sched_set_state_tp,kernel/sched/core.c,3779,cf7a5e309e96617d37ccde2716489dcef7625b7ecd3e18000e4d126690504d7c,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+__initstub__kmod_core__1269_8858_migration_initearly,kernel/sched/core.c,3780,d2038089e94a7d03b366b119685b923f1c6fe275108828eceba4b1461d0da464,,0
+wake_up_q,kernel/sched/core.c,3790,e23e58fb613ec44c94285d4494335bf5a128d00fdabaa8c2b751fbe4fc25eb14,other: pointer store: destination is not writable,0
+set_load_weight,kernel/sched/core.c,3794,c47f5ed7426464b4cf5f1bfb558c08dbcdf5c8f8aa6bc97b0604cce2bf32afa9,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,0
+enqueue_task,kernel/sched/core.c,3797,107b64b3d2f75eb2c17ca6cbeea4efcc1c83e110a99aaeaea1a465b5e2167099,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",0
+dequeue_task,kernel/sched/core.c,3798,24f9e90762cecad9e41abf1343a7f8b50bec5be154e698ac5d105a2176eb8506,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",0
+deactivate_task,kernel/sched/core.c,3799,d2c043320ffad61ccd924e3238a513a5271efa5c5f697f2fac4d551f2868efd2,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",0
+task_curr,kernel/sched/core.c,3800,759e6d253b40eebd8748550ee1563f358107ebf1732a8f11923c5bd791f75417,,0
+wait_task_inactive,kernel/sched/core.c,3801,06b170ff27d7aa444c96ce943c1b9c55e795b01d815847288e3af68b22919b96,btf_prototype: Caller passes invalid args into func## ('<symbol>'),0
+__do_trace_sched_wait_task,kernel/sched/core.c,3802,14f0286100b95d9eec07321fc28841f92df2d89fca1f990d0549499795188089,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+dup_user_cpus_ptr,kernel/sched/core.c,3804,4df506adc868c06f54bc9ea35d42b81085c279f673efa1f9656a0e2fad302439,ownership: # must be referenced or trusted,0
+release_user_cpus_ptr,kernel/sched/core.c,3805,3c0668f1e4868a68194042a61970ae262de8aebd5c2830362496fdef80c5cee4,other: kernel function kfree args## pointer type UNKNOWN  is not supported,0
+force_compatible_cpus_allowed_ptr,kernel/sched/core.c,3806,7c848e0dda19127021fdaa402eb52d2b85ca82866afc700a0d8d00d4e55ac9df,unresolved_symbol: unresolved extern or call binding,0
+relax_compatible_cpus_allowed_ptr,kernel/sched/core.c,3807,ee96792e319473dcec348c01c1727a93e789aeead72271d320dd5cd6f579902c,unresolved_symbol: unresolved extern or call binding,0
+sched_set_stop_task,kernel/sched/core.c,3808,f9e68a7d3e1ab9336c8b5a5eeece5cdc76c629fdf299c1972218b52cc90bd40b,other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,0
+sched_ttwu_pending,kernel/sched/core.c,3810,01808091062de7d694b18a409a5f381bb888158d35f76aa33e4f8ec7ff693143,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+task_call_func,kernel/sched/core.c,3816,7481cfac3347a848ba671525ebcd286311ebf466d1325efe286236f9ac23bd26,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+cpu_curr_snapshot,kernel/sched/core.c,3817,87207911fb5b5142dd391c3aed7ac6eb330d5c2e059deccc7f7b9afbd1ab2941,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),0
+sched_fork,kernel/sched/core.c,3819,ae894854346cbd35af3c3ffffbf77426ad44ed99788001b0e9cbd66006f112eb,btf_prototype: arg## fixed memory cannot erase typed write authority,0
+__sched_fork,kernel/sched/core.c,3820,cab2e42bf3c5dc640b8f30354808943eb57b4167ca280ddd62cc094cc42d98a9,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",0
+sched_cgroup_fork,kernel/sched/core.c,3821,f8ce77c79a21b55a25680f146dd9eac741d890cfef11893c0f9d31651217aae8,,0
+wake_up_new_task,kernel/sched/core.c,3825,f73ee2ea7385df9fab037186593427a3edd31534db894eba5eadd2f6570fbf49,btf_prototype: arg## fixed memory cannot erase typed write authority,0
+__do_trace_sched_wakeup_new,kernel/sched/core.c,3826,1d76f6fe57b442ab2d9577e8ec6f41336dd0412f2fe9c7464c27bf8f728529b2,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+splice_balance_callbacks,kernel/sched/core.c,3827,0c28e382845cdf6d4bdc1ddfa14ad403c1f18c6d272ed7ca268196c8d0247689,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),0
+balance_push,kernel/sched/core.c,3828,27fcba2a5e4e3a02ce8f9ab8f6c82b0f85fad307fd082453a569a218ef507c48,other: pointer store: destination is not writable,0
+__balance_push_cpu_stop,kernel/sched/core.c,3829,3f7db3a57279688bac12f50925836a5eda8ad84fdfbffaa569a2c2ac82437b74,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+__balance_callbacks,kernel/sched/core.c,3830,7f98def58f31a533c8d7a4a207359fd9f8fab32b74da3f3fbd40b80d13b52c40,other: pointer store: destination is not writable,0
+balance_callbacks,kernel/sched/core.c,3831,d9697beab97928c69ebbb7da52eed243e0cb99391877d80095023ad7d8621595,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",0
+_raw_spin_rq_lock_irqsave,kernel/sched/core.c,3832,25d54c488e8dec82b02652fccdb2f809dc41565978e2463feb4d96be870f04d9,,0
+schedule_tail,kernel/sched/core.c,3833,0e405066975a9ce64fd9a8cf929a6c5b408dae50e715d3ffadf3cfec48458bd8,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",0
+sched_exec,kernel/sched/core.c,3839,e76def363e60711acd0f19b80120011650139701c1d241cb933bc701a1a808b8,other: arg1 expected pointer to func,0
+task_sched_runtime,kernel/sched/core.c,3840,e183923cbcac5de44d00840bb6afa5b4153f7dbe0db2c4993f5077f06092cfdb,pointer_provenance: # invalid mem access 'scalar',0
+sched_tick,kernel/sched/core.c,3841,eff1f7794ab284b260121c50595775da4415a65f06f93601d1f3d96e8997fe13,ownership: # must be referenced or trusted,0
+do_task_dead,kernel/sched/core.c,3842,e1cbdac0efae79ef79a391b5c2d31efd0ec20a63eb63e50dc7b609e6515f5c5a,unresolved_symbol: unresolved extern or call binding,0
+__setscheduler_class,kernel/sched/core.c,3846,6afea43cc297460dd6d0401912487fc3f742272753d557b0fb8f335b640b0fa1,return_abi: At subprogram exit the register # is not a scalar value (ptr_),0
+rt_mutex_setprio,kernel/sched/core.c,3850,aede93a83283a50dd58fdbda613b8d222ace2930ca1b77dcf96565170ccc19c0,btf_prototype: arg## fixed memory cannot erase typed write authority,0
+__do_trace_sched_pi_setprio,kernel/sched/core.c,3851,e5f86c094e3e18c24b7eb192e6a1dae26c3a1d19317e8e6092bc2cd5c493d597,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+preempt_model_str,kernel/sched/core.c,3852,c33dba506d6dfb093d403d016a06d27836c530cafc70be33925ce916878c69f8,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+show_state_filter,kernel/sched/core.c,3855,3257d15c1f8d282f5c5a1da532fc0c791b22a0e3fda055c2211b20addb2f5f1b,unresolved_symbol: unresolved extern or call binding,0
+init_idle,kernel/sched/core.c,3856,a8ddedfcce5afd24184746a4fe7a89b68b160e133073c595eafb5630879eadc1,other: # cannot write into rdonly_untrusted_mem,0
+cpuset_cpumask_can_shrink,kernel/sched/core.c,3857,b7642a5f50a2f6f74b85c8717ad1f0da13d3754e935324ea3244912528681132,,0
+sched_cpu_activate,kernel/sched/core.c,3861,c89dfeeae8391e6364a30faf14c02db7d9b7fc5afe64ca38de7721a3f5f1f772,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)",0
+sched_cpu_deactivate,kernel/sched/core.c,3863,87eb25a5880917697513d3f92692474972276fde2bcab3005a83af7150cc1854,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)",0
+sched_cpu_wait_empty,kernel/sched/core.c,3865,f512fee891bbb87b0ac08ecc4be09013e17ab1bead84019d18d803c664378e9b,unresolved_symbol: unresolved extern or call binding,0
+sched_cpu_dying,kernel/sched/core.c,3866,219bd877109ae37090f0ed297761cfd6b348cfd82c497654045c0fac60b8d544,pointer_provenance: Possibly NULL pointer passed to trusted arg2,0
+sched_init_smp,kernel/sched/core.c,3867,5da211a466da0d87ae17cc5f750cfc53c27068bc7db8abfe5ebc55e0b76fe6b6,unresolved_symbol: unresolved extern or call binding,0
+sched_init,kernel/sched/core.c,3869,6b331b8cf11b56bb44d5ba0feb510914df49934d99eb20ff819bf1f453d4ee5a,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,0
+dump_cpu_task,kernel/sched/core.c,3870,97aa3b9f81315baf8eb081c42901f9f026a49f3ff9e7ef7db1d0fd43cfc61460,ownership: # must be referenced or trusted,0
+__do_trace_sched_update_nr_running_tp,kernel/sched/core.c,3872,5acfdbf64640349a214bac3ae4c6b958ab1cc8599bfe325c25d712e43f2f13d4,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+setup_sched_thermal_decay_shift,kernel/sched/fair.c,3873,63630d3f10b6135c11530a386e79106ee36f99936ce675d3d5f33ba1f9785922,pointer_provenance: Possibly NULL pointer passed to trusted arg2,0
+sched_init_granularity,kernel/sched/fair.c,3875,c21ece544da85748802f6b2974c489db80248a34eb0b61f931127614836e6bf5,,0
+__pick_root_entity,kernel/sched/fair.c,3879,46ba597564d70dd18fca7f436b94fb02b3c8ef88a2d64fd4cb2668d726b62235,,0
+__pick_first_entity,kernel/sched/fair.c,3880,0c3212f0c464024bc01bfc3f89b3be69848e7ab6548b9514c7b69a32894b46da,,0
+__pick_last_entity,kernel/sched/fair.c,3881,533faca2f5aef1f28c677341703611c795df1f86a5e9932aea5244040f316637,,0
+init_entity_runnable_average,kernel/sched/fair.c,3883,2e26c97d1f53b0d7319d2dc61eecf309663da146af1f63777948c8521c97e5c4,memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,0
+enqueue_task_fair,kernel/sched/fair.c,3885,e4a5c0eb0ef89479820843e3544ad255eeebd2057e991fcf4ad3b7ba45b2b06f,ownership: # must be referenced or trusted,0
+yield_task_fair,kernel/sched/fair.c,3887,1b62aa6ec6facb45081f99fbe007cb2ab13ccba3a95e0d2bee7ce927c789b0e8,other: pointer store: destination is not writable,0
+yield_to_task_fair,kernel/sched/fair.c,3888,e934bdf775d0bab8a251ed557d0532466f73499b2574d15fe9d3cd8df2dfaaf4,btf_metadata: pointer store: stored value is not a BTF pointer,0
+wakeup_preempt_fair,kernel/sched/fair.c,3889,59b20ee2267cee091b93792d03f52f6ff30c60f4b3d0551d51a228587930f43f,other: pointer store: destination is not writable,0
+pick_task_fair,kernel/sched/fair.c,3890,026735782a4a735925561c5d6250464b7b13ce2d17caa73aa81d3ca38f0309e0,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",0
+pick_next_task_fair,kernel/sched/fair.c,3891,af43c7cc67918c4415b322450e352845105908a2e6024cca5f4e36e600c3058d,unresolved_symbol: unresolved extern or call binding,0
+put_prev_task_fair,kernel/sched/fair.c,3892,ff71501fd3ba7042ffb91178e145c7f6594dcf1ad65271882de34d099b14d370,ownership: # must be referenced or trusted,0
+set_next_task_fair,kernel/sched/fair.c,3893,28aa48ed5f7f30a4750fe3e17e2c959a5e4d252a3f07484cb5e0f64269c368cc,ownership: # must be referenced or trusted,0
+select_task_rq_fair,kernel/sched/fair.c,3894,934691bb40e469af5ec3609200cd3d69a0d5d810b2a0ad090d101fbc3d3dac1a,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)",0
+task_tick_fair,kernel/sched/fair.c,3899,fa67c35c4d60efa3bb991ead756eb5de407cbc0ea3c162187fdd52e208557307,ownership: # must be referenced or trusted,0
+switching_from_fair,kernel/sched/fair.c,3902,384b21af8caadf0399ff767e9399e053d8eeb7ae4619f085cebd7c4a5fd1cf56,pointer_provenance: # invalid mem access 'scalar',0
+switched_from_fair,kernel/sched/fair.c,3903,1e43789a06cd81c261a407530bc90b6fdd32484d7b343053a9cb39566b3b5844,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",0
+reweight_task_fair,kernel/sched/fair.c,3906,70da40574213ed600616f664bd8eadd8789e40a3a7bbe21a90a9d37b550fc981,,0
+update_curr,kernel/sched/fair.c,3909,9adc1374141737a70f4180e842d1fcf52d5a0145e1e99d67305ef668777b1dc7,btf_prototype: arg## fixed memory cannot erase typed write authority,0
+update_se,kernel/sched/fair.c,3910,83b17323aa8e36cc45100aa20ecbc0d5012838017011ae535ac02a35dea3190b,other: pointer store: destination is not writable,0
+__do_trace_sched_stat_runtime,kernel/sched/fair.c,3912,34410907a166d5f75827ce428bc3eec8ba73b26ac8347ae6c5b6d415e7c12adf,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+entity_lag,kernel/sched/fair.c,3913,f3dec4d31ff4775a8a9a78927320d62363e77b1e7f2c28121ddd05b72adcffac,,0
+__dequeue_entity,kernel/sched/fair.c,3914,4ec5aa94c125bb5bec10d308ff47e4b8573afdb8fb99008e620167d0653d942c,other: pointer store: stored value is untrusted or expired,0
+__enqueue_entity,kernel/sched/fair.c,3915,c613b0ed0bbbb898cfd88af409e7c06cc041d08aa17af6f5e5f4c979ac9e8de5,other: arg2 expected pointer to func,0
+min_vruntime_cb_rotate,kernel/sched/fair.c,3916,cb00dbde4cb4d220b32a1a429143fa35878c9851e57ef0a7f89acfabe3b528a6,,0
+update_load_avg,kernel/sched/fair.c,3917,c702cddfe51a120b72d0a49a513c289c5aa97c281bbe6850b97084166b6ceedf,memory_bounds: access beyond BTF type bounds,0
+attach_entity_load_avg,kernel/sched/fair.c,3918,0408dc679b7196b2c4c02f00e888ba4cccea5b42ebfb33e0aa72994247c251f9,memory_bounds: access beyond BTF type bounds,0
+set_task_max_allowed_capacity,kernel/sched/fair.c,3919,18fdf391f93a0bf17b7b9e2f98b1909593248f1f8c1a8fe2df7db41a71f5076c,memory_bounds: access beyond BTF type bounds,0
+__do_trace_pelt_cfs_tp,kernel/sched/fair.c,3920,ec0651428c3cbdd35a21c21852a9ffd5cff02ea3a055273581e37cf52dff1a11,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+update_cfs_rq_load_avg,kernel/sched/fair.c,3921,8f468cf539aa614aa8d915537c9d0339edf49f43d0a0da34c11c069fca44deec,,0
+detach_entity_load_avg,kernel/sched/fair.c,3922,964ff9fdca71833d3120812857e647f68d3a548ff25f235e2c6b0fb9384b1d8a,memory_bounds: access beyond BTF type bounds,0
+__do_trace_sched_util_est_se_tp,kernel/sched/fair.c,3923,086bb7539846377a976a5e4d4827039221d3f567c914c350c99e91a1fbf82f4c,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+dequeue_entities,kernel/sched/fair.c,3924,78d9287024b5f5e8b15eecd31a6ae9e1fc256e71fc0c00062d4d835b991b2a1e,ownership: # must be referenced or trusted,0
+remove_entity_load_avg,kernel/sched/fair.c,3925,76d8b1b6f2ee6970f50bed273c1f8c8ad9e8340caa31892cf74e3f8a490cadd6,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",0
+sched_balance_find_dst_cpu,kernel/sched/fair.c,3926,589a56c8c8cc175f40d2e1bec5994aa52180f532be9a6e464d76c315f4a73159,verifier_limit: BPF program is too large. Processed # insn,0
+select_idle_core,kernel/sched/fair.c,3928,052204ce473733aa1575adc234c039bdbfb0c05bef0edf6868862efaffe093aa,,0
+cpu_util,kernel/sched/fair.c,3929,d22fa8cc4ffa182a8fe9c27e9c1be6a6bca47ccc3ab5a696611532ba3bb3577c,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,1
+__sched_balance_update_blocked_averages,kernel/sched/fair.c,3930,17ba6753f2a075c1415ca12a8968bc017d6b02b4c2c381d21951550dd6e620a4,btf_prototype: arg## fixed memory cannot erase typed write authority,0
+update_group_capacity,kernel/sched/fair.c,3932,d9917311c64f45ba32ec7468e58f4011eb73babb32ca494d255af0ca3d2d60bb,other: pointer store: destination is not writable,3
+sched_use_asym_prio,kernel/sched/fair.c,3933,fb1e09fd0f772e7cc5dce18a17986b917a3a45e3f413df672060cbd87dbadc5c,,0
+can_migrate_task,kernel/sched/fair.c,3934,a53b59b5e560fb70ea296a549b31cb0aaaa7e15254efcbccc092c841710d2ce3,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",0
+detach_task,kernel/sched/fair.c,3935,0914ef478075b38e8175b1b5e87b6e7446fa4eb111ad08cf17136ca7b23fc420,ownership: # must be referenced or trusted,0
+active_load_balance_cpu_stop,kernel/sched/fair.c,3937,882826d851f9bc2a0e36bdf94f4032bb58ad0c8ca16be038a92bac361fa51c94,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,0
+__do_trace_sched_cpu_capacity_tp,kernel/sched/fair.c,3938,7e6268fc7ad0ac05965d2f6e5867f410cccf4e56d5810ef432859ad250724d30,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+pick_next_entity,kernel/sched/fair.c,3939,b08b733a074a076ac64a16de4de9f15b2b95f305969c80d3122d7bbcc5175354,pointer_provenance: # invalid mem access 'scalar',0
+set_preempt_buddy,kernel/sched/fair.c,3940,e435275d61f222e059116b5954a30af819742b6c179989c7daf3660965346cb3,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",0
+update_protect_slice,kernel/sched/fair.c,3941,124a3f90e9d4826151e922bd8cadb1097dfc1c37ab5132224a2b345cec33a1a0,,0
+__do_trace_sched_util_est_cfs_tp,kernel/sched/fair.c,3942,b614f363c3e957a0c7d329e47e57767df650a584da4645ae9a6a86a2e0bf85f9,btf_prototype: native argument pointee must be scalar or a scalar-only struct,0
+requeue_delayed_entity,kernel/sched/fair.c,3943,73d7d507e5a57595e4c8efb0da383d1b19e5126dd8140abbf88667569e4db137,other: # is ptr_sched_entity invalid negative access: off=-#,0
+update_curr_common,kernel/sched/fair.c,3945,3244a0ae199598f5ccb49ac7e3a6968488e235ff7a42dde1741356813d635b0e,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",0
+cpu_util_cfs,kernel/sched/fair.c,3948,752d283d745500754a22510197ba0185c5c1b63f9e073880a4f60b902a36c571,,0
+cpu_util_cfs_boost,kernel/sched/fair.c,3949,5ea390cf4a61bbcd9936746778c7ff17b41538d3230a884f8057fa55abd5332c,,0
+sched_cpu_util,kernel/sched/fair.c,3951,a2cc13afbe36ded87326c3e8d37881684b0872f2a6c1e54227c32b563bdbf095,,0
+fair_server_init,kernel/sched/fair.c,3952,828d56af4c67c35ccd26e6efb7c373eac69aea11066355a06cef125f8539e78f,global_linkage: callback function not static,0
+fair_server_pick_task,kernel/sched/fair.c,3953,34989038f403f28dc217bd02643d5f185875dbd6aca7238d6bb32c0b3ad22048,,0
+init_sched_fair_class,kernel/sched/fair.c,3958,d69f3c7b047a97ec75d26553edf0541c1c843a3cb49ed32e727c4f8679cd2569,btf_metadata: pointer store: stored value is not a BTF pointer,0
+sched_balance_softirq,kernel/sched/fair.c,3959,de46957300e7933b339ec3b83c681526e1f35905f9a4dc12e235154280ac2c2b,unresolved_symbol: unresolved extern or call binding,0

@@ -1,0 +1,7 @@
+function,arm,source_object_text_bytes,BPF_instruction_slots
+update_rq_clock,before,632,79
+update_rq_clock,after,552,69
+cpu_util,before,1992,249
+cpu_util,after,1840,230
+update_group_capacity,before,2216,277
+update_group_capacity,after,2080,260

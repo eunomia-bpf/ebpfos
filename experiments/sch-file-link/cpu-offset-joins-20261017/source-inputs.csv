@@ -1,0 +1,4 @@
+function,source_file,id,input_ir_hash,joined_cpu_expressions
+update_rq_clock,kernel/sched/core.c,3731,05fe475a25992916c5c90e0dab6701e2f387a7e8103dbfcdc0401e4af960cdaa,1
+cpu_util,kernel/sched/fair.c,3929,d22fa8cc4ffa182a8fe9c27e9c1be6a6bca47ccc3ab5a696611532ba3bb3577c,1
+update_group_capacity,kernel/sched/fair.c,3932,d9917311c64f45ba32ec7468e58f4011eb73babb32ca494d255af0ca3d2d60bb,3

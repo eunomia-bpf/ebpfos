@@ -19,6 +19,20 @@ Another CPU's address is its original template plus `__per_cpu_offset[cpu]`;
 stock remote selection remains nullable, so unchecked scalar-delta uses and
 dynamically allocated per-CPU pointers still need sound producers.
 
+The original offset expression may pass through an acyclic graph of PHIs or
+selects. Every leaf must remain a nonvolatile, nonatomic i64 load from the
+same bound offset array, with the existing CPU-index width proof. Only the
+matching native table's read-only-after-initialization property permits this
+lowering. Equal indices reuse their original SSA value; differing indices
+retain the original predecessor edges and select condition as scalar CPU-index
+PHIs/selects. The existing checked producer then selects that same CPU's
+original template. Cycles, foreign tables, unknown leaves and arithmetic on
+offset values remain unresolved. No offset becomes pointer provenance, no
+index is clamped and no lifetime or writer permission is added. Dead old
+offset expressions are removed only when ordinary LLVM dead-code analysis
+permits it. [Core/fair paired checks](../../experiments/sch-file-link/cpu-offset-joins-20261017/analysis.md)
+retain complete admission and actual linking as separate results.
+
 Loaded/formal GS operands may contain variable source pointer arithmetic.
 The compiler retains that expression as the descriptor operand and peels
 only outer constant field displacements into its payload. Stock pointer

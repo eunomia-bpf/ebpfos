@@ -6,6 +6,8 @@
 #include "../idioms/percpu_effects.h"
 #include "../idioms/percpu_instance_expression.h"
 #include "llvm/IR/InstIterator.h"
+#include "llvm/IR/ValueHandle.h"
+#include "llvm/Transforms/Utils/Local.h"
 
 namespace ebpfos::native_set {
 // The stored pointer's actual image type must name a per-CPU template.
@@ -35,25 +37,35 @@ inline unsigned selectKernelCpuInstances(llvm::Module &module,
   if(!nativeOffsetsAfterInit)return 0;
   auto *offsets=module.getGlobalVariable("__per_cpu_offset",true);
   if(!offsets || offsets->getSection()!=".ksyms" || offsets->hasInitializer())return 0;
-  SmallVector<IntToPtrInst *,16> addresses;
+  SmallVector<WeakTrackingVH,16> addresses;
   for(Function &function:module)for(Instruction &instruction:instructions(function))
     if(auto *address=dyn_cast<IntToPtrInst>(&instruction))addresses.push_back(address);
   unsigned changed=0;
-  for(auto *address:addresses) {
+  for(auto &candidate:addresses) {
+    auto *address=dyn_cast_or_null<IntToPtrInst>(candidate);if(!address)continue;
     auto source=ebpfos::cpuInstanceExpression(*address,offsets);if(!source)continue;
-    Value *cpu=source->cpu,*templateAddress=source->templateAddress;
+    Value *cpu=nullptr,*templateAddress=source->templateAddress;
+    auto cpuIndex=[&]()->Value * {
+      if(!cpu)cpu=ebpfos::materializeCpuInstanceIndex(*source,offsets,address);
+      return cpu;
+    };
+    auto eraseAddress=[&](Value *replacement) {
+      auto *sum=cast<Instruction>(address->getOperand(0));
+      address->replaceAllUsesWith(replacement);address->eraseFromParent();
+      RecursivelyDeleteTriviallyDeadInstructions(sum);
+    };
     auto field=x86_effects::cpuFieldAddress(templateAddress,1,module.getDataLayout());
     Value *root=nullptr;uint64_t displacement=0;
     if(field && field->indices.empty() && x86_effects::cpuAreaBound(*field->global) &&
         field->global->getMetadata("ebpfos.percpu.symbol")) {
       IRBuilder<> builder(address);builder.SetCurrentDebugLocation(address->getDebugLoc());
-      if(auto *selected=originalCpuInstance(builder,*field->global,cpu,image)) {
+      if(auto *selected=originalCpuInstance(builder,*field->global,cpuIndex(),image)) {
         // Preserve the subobject's original offset, the producer's NULL and
         // every checked-use failure path. Matching images without this
         // binding retain the existing stock helper below.
         auto *replacement=builder.CreateGEP(builder.getInt8Ty(),selected,
             builder.getInt64(field->first),"kernel.cpu.field");
-        address->replaceAllUsesWith(replacement);address->eraseFromParent();++changed;continue;
+        eraseAddress(replacement);++changed;continue;
       }
       root=x86_effects::cpuTemplate(*field->global);if(!root)continue;
       x86_effects::exposeCpuSymbol(*field->global);
@@ -72,12 +84,12 @@ inline unsigned selectKernelCpuInstances(llvm::Module &module,
     IRBuilder<> builder(address);builder.SetCurrentDebugLocation(address->getDebugLoc());
     auto *signature=FunctionType::get(builder.getPtrTy(),{builder.getPtrTy(),builder.getInt32Ty()},false);
     auto *helper=ConstantExpr::getIntToPtr(builder.getInt64(153),PointerType::getUnqual(signature));
-    auto *selected=builder.CreateCall(signature,helper,{root,builder.CreateZExtOrTrunc(cpu,builder.getInt32Ty())},"kernel.cpu");
+    auto *selected=builder.CreateCall(signature,helper,{root,builder.CreateZExtOrTrunc(cpuIndex(),builder.getInt32Ty())},"kernel.cpu");
     // Stock bpf_per_cpu_ptr is nullable. Leave that fact intact; the common
     // checked-use rule supplies a source/error check before any dereference.
     Value *replacement=builder.CreateGEP(builder.getInt8Ty(),selected,
         builder.getInt64(displacement),"kernel.cpu.field");
-    address->replaceAllUsesWith(replacement);address->eraseFromParent();++changed;
+    eraseAddress(replacement);++changed;
   }
   return changed;
 }

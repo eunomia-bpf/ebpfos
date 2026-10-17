@@ -2,6 +2,16 @@
 
 Reading the CPU’s offset does not return a writable pointer to its per-CPU area. Treating the delta as a base changes both the machine address and the verifier’s bounds claim.
 
+The [October17 core/fair check](../../experiments/sch-file-link/cpu-offset-joins-20261017/analysis.md)
+finds five offset PHI/select expressions in three of290 compiled/unlinked
+source units. The single-load matcher misses those joins. Preserve the
+source CPU indices and join edges, require the existing actual immutable
+offset-table/template bindings, and leave all ordinary pointer checks intact.
+Paired KVM admits update_rq_clock and cpu_util as complete programs;
+update_group_capacity retains its earlier write-destination refusal. This is
+two admissions, not an in-place link claim. Retained raw WK logs and both
+actual KVM arms distinguish the source match from its later obligations.
+
 ## What happened
 
 The 2026-10-09 [per-CPU control](../idioms/per-cpu-pointers.md), raw `results/u-percpu-base-20261009.tar.gz`, admits an eight-byte `this_cpu_off` slot read as `rdonly_mem(sz=8)` and reports the loaded delta as scalar. Writes reject with `cannot write into rdonly_mem`; dereferencing the delta rejects `invalid mem access scalar`. [a6bd9913](https://github.com/eunomia-bpf/ebpfos/commit/a6bd9913) records the retirement and audit.

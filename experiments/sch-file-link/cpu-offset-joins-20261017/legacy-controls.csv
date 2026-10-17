@@ -1,0 +1,2 @@
+source_functions,selected_instances,retained_wide_index,retained_volatile_offset,retained_volatile_field,retained_volatile_template,ordinary_pointer_not_selected,mutable_offsets_not_selected,layout_mismatch_refused,repeat_identical,trust_tags_added
+9,6,1,1,1,1,1,1,1,True,0
