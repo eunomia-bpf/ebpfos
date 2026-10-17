@@ -1,0 +1,17 @@
+function,caller,address,bytes,instruction
+generic_fillattr,proc_getattr,0xffffffff812bda64,e847000000,call   ffffffff812bdab0 <generic_fillattr>
+generic_fillattr,pid_getattr,0xffffffff812d7ca5,e8065efeff,call   ffffffff812bdab0 <generic_fillattr>
+generic_fillattr,proc_fd_getattr,0xffffffff812d9588,e82345feff,call   ffffffff812bdab0 <generic_fillattr>
+generic_fillattr,proc_task_getattr,0xffffffff812da019,e8923afeff,call   ffffffff812bdab0 <generic_fillattr>
+generic_fillattr,proc_root_getattr,0xffffffff812da132,e87939feff,call   ffffffff812bdab0 <generic_fillattr>
+generic_fillattr,shmem_getattr,0xffffffff813af1f0,e8bbe8f0ff,call   ffffffff812bdab0 <generic_fillattr>
+generic_fillattr,vfs_getattr_nosec,0xffffffff813bc312,e89917f0ff,call   ffffffff812bdab0 <generic_fillattr>
+generic_fillattr,simple_getattr,0xffffffff814c5e56,e8557cdfff,call   ffffffff812bdab0 <generic_fillattr>
+generic_fillattr,pidfs_getattr,0xffffffff814d0aa1,e80ad0deff,call   ffffffff812bdab0 <generic_fillattr>
+generic_fillattr,anon_inode_getattr,0xffffffff814d1f81,e82abbdeff,call   ffffffff812bdab0 <generic_fillattr>
+generic_fillattr,proc_sys_getattr,0xffffffff814d6413,e89876deff,call   ffffffff812bdab0 <generic_fillattr>
+generic_fillattr,kernfs_iop_getattr,0xffffffff814d794e,e85d61deff,call   ffffffff812bdab0 <generic_fillattr>
+generic_fillattr,tracefs_getattr,0xffffffff814dc1b3,e8f818deff,call   ffffffff812bdab0 <generic_fillattr>
+inode_init_owner,shmem_get_inode,0xffffffff813aac5d,e8de370000,call   ffffffff813ae440 <inode_init_owner>
+inode_init_owner,bpf_get_inode,0xffffffff8144d3e5,e85610f6ff,call   ffffffff813ae440 <inode_init_owner>
+inode_init_owner,ramfs_get_inode,0xffffffff814db639,e8022eedff,call   ffffffff813ae440 <inode_init_owner>

@@ -1,5 +1,13 @@
 # Generic live function updates
 
+Incoming named forward-declaration addresses can keep a64-bit scalar register
+when their complete restored body uses them only in equality/inequality tests.
+The logical native pointer type stays separate from the physical word type;
+no memory capability or extent is inferred. Dereferences, escapes, arithmetic,
+ordering and unknown consumers refuse, retaining the original module.
+[BusyBox native ABI rule and switch](busybox-abi-analysis.md) covers
+`generic_fillattr` and `inode_init_owner` through the common framework.
+
 `ondemand_collect.py` extracts every failed physical load into
 `load-refusals.csv`: arm, copy, return code, raw log, last checked global,
 instruction, operation/native call target, final diagnostic and processed/limit

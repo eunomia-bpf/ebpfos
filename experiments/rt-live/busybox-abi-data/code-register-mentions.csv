@@ -1,0 +1,9 @@
+function,bpf_register,x86_register,raw_mentions,ordinary_instruction_mentions,descriptor_mentions,JIT_register_mentions,JIT_save_restore_only,descriptor_only_save
+generic_fillattr,6,rbx,22,22,0,24,False,False
+generic_fillattr,7,r13,22,22,0,24,False,False
+generic_fillattr,8,r14,9,9,0,11,False,False
+generic_fillattr,9,r15,4,4,0,6,False,False
+inode_init_owner,6,rbx,6,6,0,8,False,False
+inode_init_owner,7,r13,4,4,0,6,False,False
+inode_init_owner,8,r14,6,5,1,7,False,False
+inode_init_owner,9,r15,4,4,0,6,False,False

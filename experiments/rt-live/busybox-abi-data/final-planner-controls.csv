@@ -1,0 +1,11 @@
+root,case,status,opaque_unused,opaque_identity,IR_unchanged
+12968,original,compatible,0,1,True
+12968,eq,compatible,0,1,True
+12968,ne,compatible,0,1,True
+12968,unused,compatible,1,0,True
+12968,alias,compatible,0,1,True
+13453,original,compatible,0,1,True
+13453,eq,compatible,0,1,True
+13453,ne,compatible,0,1,True
+13453,unused,compatible,1,0,True
+13453,alias,compatible,0,1,True

@@ -1,0 +1,290 @@
+root,function,form,offset,bytes,instruction,target,origin
+generic_fillattr,generic_fillattr,jit,0,f30f1efa,endbr64,,landing/padding
+generic_fillattr,generic_fillattr,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,landing/padding
+generic_fillattr,generic_fillattr,jit,9,0f1f00,nopl   (%rax),,landing/padding
+generic_fillattr,generic_fillattr,jit,12,55,push   %rbp,,frame/save/restore
+generic_fillattr,generic_fillattr,jit,13,4889e5,"mov    %rsp,%rbp",,frame/save/restore
+generic_fillattr,generic_fillattr,jit,16,f30f1efa,endbr64,,landing/padding
+generic_fillattr,generic_fillattr,jit,20,4881ec08000000,"sub    $0x8,%rsp",,frame/save/restore
+generic_fillattr,generic_fillattr,jit,27,53,push   %rbx,,frame/save/restore
+generic_fillattr,generic_fillattr,jit,28,4155,push   %r13,,frame/save/restore
+generic_fillattr,generic_fillattr,jit,30,4156,push   %r14,,frame/save/restore
+generic_fillattr,generic_fillattr,jit,32,4157,push   %r15,,frame/save/restore
+generic_fillattr,generic_fillattr,jit,34,4889cb,"mov    %rcx,%rbx",,argument copies/spill
+generic_fillattr,generic_fillattr,jit,37,4989d5,"mov    %rdx,%r13",,argument copies/spill
+generic_fillattr,generic_fillattr,jit,40,4d85ed,"test   %r13,%r13",,NULL check/trap
+generic_fillattr,generic_fillattr,jit,43,7502,jne    0xffffffffa004ea17,,NULL check/trap
+generic_fillattr,generic_fillattr,jit,45,0f0b,ud2,,NULL check/trap
+generic_fillattr,generic_fillattr,jit,47,458b7d0c,"mov    0xc(%r13),%r15d",,identity comparison lowering
+generic_fillattr,generic_fillattr,jit,51,b8ffffffff,"mov    $0xffffffff,%eax",,identity comparison lowering
+generic_fillattr,generic_fillattr,jit,56,48c7c2f8a20c82,"mov    $0xffffffff820ca2f8,%rdx",,identity comparison lowering
+generic_fillattr,generic_fillattr,jit,63,41b8ffffffff,"mov    $0xffffffff,%r8d",,identity comparison lowering
+generic_fillattr,generic_fillattr,jit,69,4839d7,"cmp    %rdx,%rdi",,identity comparison lowering
+generic_fillattr,generic_fillattr,jit,72,7403,je     0xffffffffa004ea35,,identity comparison lowering
+generic_fillattr,generic_fillattr,jit,74,4589f8,"mov    %r15d,%r8d",,identity comparison lowering
+generic_fillattr,generic_fillattr,jit,77,8975f8,"mov    %esi,-0x8(%rbp)",,argument copies/spill
+generic_fillattr,generic_fillattr,jit,80,48c7c180600d82,"mov    $0xffffffff820d6080,%rcx",,identity comparison lowering
+generic_fillattr,generic_fillattr,jit,87,4839cf,"cmp    %rcx,%rdi",,identity comparison lowering
+generic_fillattr,generic_fillattr,jit,90,7403,je     0xffffffffa004ea47,,identity comparison lowering
+generic_fillattr,generic_fillattr,jit,92,4589c7,"mov    %r8d,%r15d",,identity comparison lowering
+generic_fillattr,generic_fillattr,jit,95,458b7508,"mov    0x8(%r13),%r14d",,identity comparison lowering
+generic_fillattr,generic_fillattr,jit,99,4839d7,"cmp    %rdx,%rdi",,identity comparison lowering
+generic_fillattr,generic_fillattr,jit,102,7403,je     0xffffffffa004ea53,,identity comparison lowering
+generic_fillattr,generic_fillattr,jit,104,4489f0,"mov    %r14d,%eax",,identity comparison lowering
+generic_fillattr,generic_fillattr,jit,107,4839cf,"cmp    %rcx,%rdi",,identity comparison lowering
+generic_fillattr,generic_fillattr,jit,110,7403,je     0xffffffffa004ea5b,,identity comparison lowering
+generic_fillattr,generic_fillattr,jit,112,4189c6,"mov    %eax,%r14d",,identity comparison lowering
+generic_fillattr,generic_fillattr,jit,115,498b7d18,"mov    0x18(%r13),%rdi",,superblock reads/flags
+generic_fillattr,generic_fillattr,jit,119,4885ff,"test   %rdi,%rdi",,NULL check/trap
+generic_fillattr,generic_fillattr,jit,122,7502,jne    0xffffffffa004ea66,,NULL check/trap
+generic_fillattr,generic_fillattr,jit,124,0f0b,ud2,,NULL check/trap
+generic_fillattr,generic_fillattr,jit,126,4883c710,"add    $0x10,%rdi",,superblock reads/flags
+generic_fillattr,generic_fillattr,jit,130,e839010000,call   0xffffffffa004eba8,__ebpfos_read_32_a16,superblock reads/flags
+generic_fillattr,generic_fillattr,jit,135,4885db,"test   %rbx,%rbx",,NULL check/trap
+generic_fillattr,generic_fillattr,jit,138,7502,jne    0xffffffffa004ea76,,NULL check/trap
+generic_fillattr,generic_fillattr,jit,140,0f0b,ud2,,NULL check/trap
+generic_fillattr,generic_fillattr,jit,142,894328,"mov    %eax,0x28(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,145,498b7d28,"mov    0x28(%r13),%rdi",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,149,48897b20,"mov    %rdi,0x20(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,153,490fb77d00,"movzwq 0x0(%r13),%rdi",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,158,66897b04,"mov    %di,0x4(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,162,418b7d30,"mov    0x30(%r13),%edi",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,166,44897330,"mov    %r14d,0x30(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,170,897b08,"mov    %edi,0x8(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,173,44897b34,"mov    %r15d,0x34(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,177,418b7d34,"mov    0x34(%r13),%edi",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,181,897b2c,"mov    %edi,0x2c(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,184,498b7d38,"mov    0x38(%r13),%rdi",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,188,48897b38,"mov    %rdi,0x38(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,192,418b7d58,"mov    0x58(%r13),%edi",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,196,498b7540,"mov    0x40(%r13),%rsi",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,200,48897b48,"mov    %rdi,0x48(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,204,48897340,"mov    %rsi,0x40(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,208,490fb77d02,"movzwq 0x2(%r13),%rdi",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,213,83e720,"and    $0x20,%edi",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,216,85ff,"test   %edi,%edi",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,218,7414,je     0xffffffffa004ead8,,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,220,4889df,"mov    %rbx,%rdi",,argument copies/spill
+generic_fillattr,generic_fillattr,jit,223,448b75f8,"mov    -0x8(%rbp),%r14d",,argument copies/spill
+generic_fillattr,generic_fillattr,jit,227,4489f6,"mov    %r14d,%esi",,argument copies/spill
+generic_fillattr,generic_fillattr,jit,230,4c89ea,"mov    %r13,%rdx",,argument copies/spill
+generic_fillattr,generic_fillattr,jit,233,e8eaf026e1,call   0xffffffff812bdbc0,fill_mg_cmtime,native call/control transfer
+generic_fillattr,generic_fillattr,jit,238,eb2a,jmp    0xffffffffa004eb02,0xffffffffa004eb02,native call/control transfer
+generic_fillattr,generic_fillattr,jit,240,418b7d60,"mov    0x60(%r13),%edi",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,244,498b7550,"mov    0x50(%r13),%rsi",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,248,48897360,"mov    %rsi,0x60(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,252,81e7ffffff7f,"and    $0x7fffffff,%edi",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,258,48897b68,"mov    %rdi,0x68(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,262,498b7d48,"mov    0x48(%r13),%rdi",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,266,418b755c,"mov    0x5c(%r13),%esi",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,270,48897358,"mov    %rsi,0x58(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,274,48897b50,"mov    %rdi,0x50(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,278,448b75f8,"mov    -0x8(%rbp),%r14d",,argument copies/spill
+generic_fillattr,generic_fillattr,jit,282,490fb67d6e,"movzbq 0x6e(%r13),%rdi",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,287,be01000000,"mov    $0x1,%esi",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,292,c4e241f7f6,"shlx   %edi,%esi,%esi",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,297,89730c,"mov    %esi,0xc(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,300,498b7d70,"mov    0x70(%r13),%rdi",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,304,4889bb80000000,"mov    %rdi,0x80(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,311,4181e600000040,"and    $0x40000000,%r14d",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,318,4585f6,"test   %r14d,%r14d",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,321,743a,je     0xffffffffa004eb65,,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,323,498b7d18,"mov    0x18(%r13),%rdi",,superblock reads/flags
+generic_fillattr,generic_fillattr,jit,327,4885ff,"test   %rdi,%rdi",,NULL check/trap
+generic_fillattr,generic_fillattr,jit,330,7502,jne    0xffffffffa004eb36,,NULL check/trap
+generic_fillattr,generic_fillattr,jit,332,0f0b,ud2,,NULL check/trap
+generic_fillattr,generic_fillattr,jit,334,4883c750,"add    $0x50,%rdi",,superblock reads/flags
+generic_fillattr,generic_fillattr,jit,338,e8e1000000,call   0xffffffffa004ec20,__ebpfos_read_64_a16,superblock reads/flags
+generic_fillattr,generic_fillattr,jit,343,482500008000,"and    $0x800000,%rax",,superblock reads/flags
+generic_fillattr,generic_fillattr,jit,349,4885c0,"test   %rax,%rax",,superblock reads/flags
+generic_fillattr,generic_fillattr,jit,352,741b,je     0xffffffffa004eb65,,superblock reads/flags
+generic_fillattr,generic_fillattr,jit,354,8b7b00,"mov    0x0(%rbx),%edi",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,357,81cf00000040,"or     $0x40000000,%edi",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,363,897b00,"mov    %edi,0x0(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,366,4c89ef,"mov    %r13,%rdi",,argument copies/spill
+generic_fillattr,generic_fillattr,jit,369,e8f2f026e1,call   0xffffffff812bdc50,inode_query_iversion,native call/control transfer
+generic_fillattr,generic_fillattr,jit,374,48898390000000,"mov    %rax,0x90(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,jit,381,415f,pop    %r15,,frame/save/restore
+generic_fillattr,generic_fillattr,jit,383,415e,pop    %r14,,frame/save/restore
+generic_fillattr,generic_fillattr,jit,385,415d,pop    %r13,,frame/save/restore
+generic_fillattr,generic_fillattr,jit,387,5b,pop    %rbx,,frame/save/restore
+generic_fillattr,generic_fillattr,jit,388,c9,leave,,frame/save/restore
+generic_fillattr,generic_fillattr,jit,389,c3,ret,,return
+generic_fillattr,generic_fillattr,native,0,f30f1efa,endbr64,,landing/padding
+generic_fillattr,generic_fillattr,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,landing/padding
+generic_fillattr,generic_fillattr,native,9,55,push   %rbp,,frame/save/restore
+generic_fillattr,generic_fillattr,native,10,4156,push   %r14,,frame/save/restore
+generic_fillattr,generic_fillattr,native,12,53,push   %rbx,,frame/save/restore
+generic_fillattr,generic_fillattr,native,13,4889cb,"mov    %rcx,%rbx",,argument copies/spill
+generic_fillattr,generic_fillattr,native,16,4989d6,"mov    %rdx,%r14",,argument copies/spill
+generic_fillattr,generic_fillattr,native,19,4881fff8a20c82,"cmp    $0xffffffff820ca2f8,%rdi",,identity comparison lowering
+generic_fillattr,generic_fillattr,native,26,8b4208,"mov    0x8(%rdx),%eax",,identity comparison lowering
+generic_fillattr,generic_fillattr,native,29,8b4a0c,"mov    0xc(%rdx),%ecx",,identity comparison lowering
+generic_fillattr,generic_fillattr,native,32,baffffffff,"mov    $0xffffffff,%edx",,identity comparison lowering
+generic_fillattr,generic_fillattr,native,37,4189c0,"mov    %eax,%r8d",,identity comparison lowering
+generic_fillattr,generic_fillattr,native,40,440f44c2,"cmove  %edx,%r8d",,identity comparison lowering
+generic_fillattr,generic_fillattr,native,44,0f45d1,"cmovne %ecx,%edx",,identity comparison lowering
+generic_fillattr,generic_fillattr,native,47,89f5,"mov    %esi,%ebp",,argument copies/spill
+generic_fillattr,generic_fillattr,native,49,4881ff80600d82,"cmp    $0xffffffff820d6080,%rdi",,identity comparison lowering
+generic_fillattr,generic_fillattr,native,56,440f44c0,"cmove  %eax,%r8d",,identity comparison lowering
+generic_fillattr,generic_fillattr,native,60,0f44d1,"cmove  %ecx,%edx",,identity comparison lowering
+generic_fillattr,generic_fillattr,native,63,498b4618,"mov    0x18(%r14),%rax",,superblock reads/flags
+generic_fillattr,generic_fillattr,native,67,8b4010,"mov    0x10(%rax),%eax",,superblock reads/flags
+generic_fillattr,generic_fillattr,native,70,894328,"mov    %eax,0x28(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,73,498b4628,"mov    0x28(%r14),%rax",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,77,48894320,"mov    %rax,0x20(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,81,410fb706,"movzwl (%r14),%eax",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,85,66894304,"mov    %ax,0x4(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,89,418b4630,"mov    0x30(%r14),%eax",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,93,894308,"mov    %eax,0x8(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,96,44894330,"mov    %r8d,0x30(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,100,895334,"mov    %edx,0x34(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,103,418b4634,"mov    0x34(%r14),%eax",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,107,89432c,"mov    %eax,0x2c(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,110,498b4638,"mov    0x38(%r14),%rax",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,114,48894338,"mov    %rax,0x38(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,118,498b4640,"mov    0x40(%r14),%rax",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,122,418b4e58,"mov    0x58(%r14),%ecx",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,126,48894340,"mov    %rax,0x40(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,130,48894b48,"mov    %rcx,0x48(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,134,41f6460220,"testb  $0x20,0x2(%r14)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,139,7528,jne    ffffffff812bdb65 <generic_fillattr+0xb5>,,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,141,498b4650,"mov    0x50(%r14),%rax",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,145,418b4e60,"mov    0x60(%r14),%ecx",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,149,81e1ffffff7f,"and    $0x7fffffff,%ecx",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,155,48894360,"mov    %rax,0x60(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,159,48894b68,"mov    %rcx,0x68(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,163,498b4648,"mov    0x48(%r14),%rax",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,167,418b4e5c,"mov    0x5c(%r14),%ecx",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,171,48894350,"mov    %rax,0x50(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,175,48894b58,"mov    %rcx,0x58(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,179,eb0d,jmp    ffffffff812bdb72 <generic_fillattr+0xc2>,0xffffffff812bdb72,native call/control transfer
+generic_fillattr,generic_fillattr,native,181,4889df,"mov    %rbx,%rdi",,argument copies/spill
+generic_fillattr,generic_fillattr,native,184,89ee,"mov    %ebp,%esi",,argument copies/spill
+generic_fillattr,generic_fillattr,native,186,4c89f2,"mov    %r14,%rdx",,argument copies/spill
+generic_fillattr,generic_fillattr,native,189,e84e000000,call   ffffffff812bdbc0 <fill_mg_cmtime>,fill_mg_cmtime,native call/control transfer
+generic_fillattr,generic_fillattr,native,194,418a4e6e,"mov    0x6e(%r14),%cl",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,198,b801000000,"mov    $0x1,%eax",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,203,d3e0,"shl    %cl,%eax",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,205,89430c,"mov    %eax,0xc(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,208,498b4670,"mov    0x70(%r14),%rax",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,212,48898380000000,"mov    %rax,0x80(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,219,0fbae51e,"bt     $0x1e,%ebp",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,223,731d,jae    ffffffff812bdbae <generic_fillattr+0xfe>,,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,225,498b4618,"mov    0x18(%r14),%rax",,superblock reads/flags
+generic_fillattr,generic_fillattr,native,229,f6405280,"testb  $0x80,0x52(%rax)",,superblock reads/flags
+generic_fillattr,generic_fillattr,native,233,7413,je     ffffffff812bdbae <generic_fillattr+0xfe>,,superblock reads/flags
+generic_fillattr,generic_fillattr,native,235,804b0340,"orb    $0x40,0x3(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,239,4c89f7,"mov    %r14,%rdi",,argument copies/spill
+generic_fillattr,generic_fillattr,native,242,e8a9000000,call   ffffffff812bdc50 <inode_query_iversion>,inode_query_iversion,native call/control transfer
+generic_fillattr,generic_fillattr,native,247,48898390000000,"mov    %rax,0x90(%rbx)",,source fields/mode/branches
+generic_fillattr,generic_fillattr,native,254,5b,pop    %rbx,,frame/save/restore
+generic_fillattr,generic_fillattr,native,255,415e,pop    %r14,,frame/save/restore
+generic_fillattr,generic_fillattr,native,257,5d,pop    %rbp,,frame/save/restore
+generic_fillattr,generic_fillattr,native,258,c3,ret,,return
+inode_init_owner,inode_init_owner,jit,0,f30f1efa,endbr64,,landing/padding
+inode_init_owner,inode_init_owner,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,landing/padding
+inode_init_owner,inode_init_owner,jit,9,0f1f00,nopl   (%rax),,landing/padding
+inode_init_owner,inode_init_owner,jit,12,55,push   %rbp,,frame/save/restore
+inode_init_owner,inode_init_owner,jit,13,4889e5,"mov    %rsp,%rbp",,frame/save/restore
+inode_init_owner,inode_init_owner,jit,16,f30f1efa,endbr64,,landing/padding
+inode_init_owner,inode_init_owner,jit,20,53,push   %rbx,,frame/save/restore
+inode_init_owner,inode_init_owner,jit,21,4155,push   %r13,,frame/save/restore
+inode_init_owner,inode_init_owner,jit,23,4156,push   %r14,,frame/save/restore
+inode_init_owner,inode_init_owner,jit,25,4157,push   %r15,,frame/save/restore
+inode_init_owner,inode_init_owner,jit,27,4189cd,"mov    %ecx,%r13d",,argument copies/spill
+inode_init_owner,inode_init_owner,jit,30,4989d7,"mov    %rdx,%r15",,argument copies/spill
+inode_init_owner,inode_init_owner,jit,33,4889f3,"mov    %rsi,%rbx",,argument copies/spill
+inode_init_owner,inode_init_owner,jit,36,4989fe,"mov    %rdi,%r14",,argument copies/spill
+inode_init_owner,inode_init_owner,jit,39,4885db,"test   %rbx,%rbx",,NULL check/trap
+inode_init_owner,inode_init_owner,jit,42,7502,jne    0xffffffffa004eebe,,NULL check/trap
+inode_init_owner,inode_init_owner,jit,44,0f0b,ud2,,NULL check/trap
+inode_init_owner,inode_init_owner,jit,46,65488b042520d01d82,"mov    %gs:0xffffffff821dd020,%rax",,credential loads
+inode_init_owner,inode_init_owner,jit,55,488bb898050000,"mov    0x598(%rax),%rdi",,credential loads
+inode_init_owner,inode_init_owner,jit,62,4885ff,"test   %rdi,%rdi",,NULL check/trap
+inode_init_owner,inode_init_owner,jit,65,7502,jne    0xffffffffa004eed5,,NULL check/trap
+inode_init_owner,inode_init_owner,jit,67,0f0b,ud2,,NULL check/trap
+inode_init_owner,inode_init_owner,jit,69,8b7f20,"mov    0x20(%rdi),%edi",,identity comparison lowering
+inode_init_owner,inode_init_owner,jit,72,beffffffff,"mov    $0xffffffff,%esi",,identity comparison lowering
+inode_init_owner,inode_init_owner,jit,77,48c7c2f8a20c82,"mov    $0xffffffff820ca2f8,%rdx",,identity comparison lowering
+inode_init_owner,inode_init_owner,jit,84,4939d6,"cmp    %rdx,%r14",,identity comparison lowering
+inode_init_owner,inode_init_owner,jit,87,7402,je     0xffffffffa004eeeb,,identity comparison lowering
+inode_init_owner,inode_init_owner,jit,89,89fe,"mov    %edi,%esi",,identity comparison lowering
+inode_init_owner,inode_init_owner,jit,91,48c7c280600d82,"mov    $0xffffffff820d6080,%rdx",,identity comparison lowering
+inode_init_owner,inode_init_owner,jit,98,4939d6,"cmp    %rdx,%r14",,identity comparison lowering
+inode_init_owner,inode_init_owner,jit,101,7402,je     0xffffffffa004eef9,,identity comparison lowering
+inode_init_owner,inode_init_owner,jit,103,89f7,"mov    %esi,%edi",,identity comparison lowering
+inode_init_owner,inode_init_owner,jit,105,897b08,"mov    %edi,0x8(%rbx)",,source fields/mode/branches
+inode_init_owner,inode_init_owner,jit,108,4d85ff,"test   %r15,%r15",,source fields/mode/branches
+inode_init_owner,inode_init_owner,jit,111,7432,je     0xffffffffa004ef33,,source fields/mode/branches
+inode_init_owner,inode_init_owner,jit,113,490fb77f00,"movzwq 0x0(%r15),%rdi",,source fields/mode/branches
+inode_init_owner,inode_init_owner,jit,118,81e700040000,"and    $0x400,%edi",,source fields/mode/branches
+inode_init_owner,inode_init_owner,jit,124,85ff,"test   %edi,%edi",,source fields/mode/branches
+inode_init_owner,inode_init_owner,jit,126,7423,je     0xffffffffa004ef33,,source fields/mode/branches
+inode_init_owner,inode_init_owner,jit,128,418b7f0c,"mov    0xc(%r15),%edi",,source fields/mode/branches
+inode_init_owner,inode_init_owner,jit,132,897b0c,"mov    %edi,0xc(%rbx)",,source fields/mode/branches
+inode_init_owner,inode_init_owner,jit,135,4489ef,"mov    %r13d,%edi",,source fields/mode/branches
+inode_init_owner,inode_init_owner,jit,138,81cf00040000,"or     $0x400,%edi",,source fields/mode/branches
+inode_init_owner,inode_init_owner,jit,144,4489ee,"mov    %r13d,%esi",,source fields/mode/branches
+inode_init_owner,inode_init_owner,jit,147,81e600f00000,"and    $0xf000,%esi",,source fields/mode/branches
+inode_init_owner,inode_init_owner,jit,153,81fe00400000,"cmp    $0x4000,%esi",,source fields/mode/branches
+inode_init_owner,inode_init_owner,jit,159,743a,je     0xffffffffa004ef6b,,source fields/mode/branches
+inode_init_owner,inode_init_owner,jit,161,eb35,jmp    0xffffffffa004ef68,0xffffffffa004ef68,source fields/mode/branches
+inode_init_owner,inode_init_owner,jit,163,488bb898050000,"mov    0x598(%rax),%rdi",,credential loads
+inode_init_owner,inode_init_owner,jit,170,4885ff,"test   %rdi,%rdi",,NULL check/trap
+inode_init_owner,inode_init_owner,jit,173,7502,jne    0xffffffffa004ef41,,NULL check/trap
+inode_init_owner,inode_init_owner,jit,175,0f0b,ud2,,NULL check/trap
+inode_init_owner,inode_init_owner,jit,177,8b7f24,"mov    0x24(%rdi),%edi",,identity comparison lowering
+inode_init_owner,inode_init_owner,jit,180,beffffffff,"mov    $0xffffffff,%esi",,identity comparison lowering
+inode_init_owner,inode_init_owner,jit,185,48c7c2f8a20c82,"mov    $0xffffffff820ca2f8,%rdx",,identity comparison lowering
+inode_init_owner,inode_init_owner,jit,192,4939d6,"cmp    %rdx,%r14",,identity comparison lowering
+inode_init_owner,inode_init_owner,jit,195,7402,je     0xffffffffa004ef57,,identity comparison lowering
+inode_init_owner,inode_init_owner,jit,197,89fe,"mov    %edi,%esi",,identity comparison lowering
+inode_init_owner,inode_init_owner,jit,199,48c7c280600d82,"mov    $0xffffffff820d6080,%rdx",,identity comparison lowering
+inode_init_owner,inode_init_owner,jit,206,4939d6,"cmp    %rdx,%r14",,identity comparison lowering
+inode_init_owner,inode_init_owner,jit,209,7402,je     0xffffffffa004ef65,,identity comparison lowering
+inode_init_owner,inode_init_owner,jit,211,89f7,"mov    %esi,%edi",,identity comparison lowering
+inode_init_owner,inode_init_owner,jit,213,897b0c,"mov    %edi,0xc(%rbx)",,source fields/mode/branches
+inode_init_owner,inode_init_owner,jit,216,4489ef,"mov    %r13d,%edi",,source fields/mode/branches
+inode_init_owner,inode_init_owner,jit,219,66897b00,"mov    %di,0x0(%rbx)",,source fields/mode/branches
+inode_init_owner,inode_init_owner,jit,223,415f,pop    %r15,,frame/save/restore
+inode_init_owner,inode_init_owner,jit,225,415e,pop    %r14,,frame/save/restore
+inode_init_owner,inode_init_owner,jit,227,415d,pop    %r13,,frame/save/restore
+inode_init_owner,inode_init_owner,jit,229,5b,pop    %rbx,,frame/save/restore
+inode_init_owner,inode_init_owner,jit,230,c9,leave,,frame/save/restore
+inode_init_owner,inode_init_owner,jit,231,c3,ret,,return
+inode_init_owner,inode_init_owner,native,0,f30f1efa,endbr64,,landing/padding
+inode_init_owner,inode_init_owner,native,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,landing/padding
+inode_init_owner,inode_init_owner,native,9,654c8b042520d01d82,"mov    %gs:0xffffffff821dd020,%r8",,credential loads
+inode_init_owner,inode_init_owner,native,18,498b8098050000,"mov    0x598(%r8),%rax",,credential loads
+inode_init_owner,inode_init_owner,native,25,448b4820,"mov    0x20(%rax),%r9d",,identity comparison lowering
+inode_init_owner,inode_init_owner,native,29,4881fff8a20c82,"cmp    $0xffffffff820ca2f8,%rdi",,identity comparison lowering
+inode_init_owner,inode_init_owner,native,36,b8ffffffff,"mov    $0xffffffff,%eax",,identity comparison lowering
+inode_init_owner,inode_init_owner,native,41,4589ca,"mov    %r9d,%r10d",,identity comparison lowering
+inode_init_owner,inode_init_owner,native,44,440f44d0,"cmove  %eax,%r10d",,identity comparison lowering
+inode_init_owner,inode_init_owner,native,48,4881ff80600d82,"cmp    $0xffffffff820d6080,%rdi",,identity comparison lowering
+inode_init_owner,inode_init_owner,native,55,450f44d1,"cmove  %r9d,%r10d",,identity comparison lowering
+inode_init_owner,inode_init_owner,native,59,44895608,"mov    %r10d,0x8(%rsi)",,source fields/mode/branches
+inode_init_owner,inode_init_owner,native,63,4885d2,"test   %rdx,%rdx",,source fields/mode/branches
+inode_init_owner,inode_init_owner,native,66,7406,je     ffffffff813ae48a <inode_init_owner+0x4a>,,source fields/mode/branches
+inode_init_owner,inode_init_owner,native,68,f6420104,"testb  $0x4,0x1(%rdx)",,source fields/mode/branches
+inode_init_owner,inode_init_owner,native,72,7523,jne    ffffffff813ae4ad <inode_init_owner+0x6d>,,source fields/mode/branches
+inode_init_owner,inode_init_owner,native,74,4881fff8a20c82,"cmp    $0xffffffff820ca2f8,%rdi",,identity comparison lowering
+inode_init_owner,inode_init_owner,native,81,498b9098050000,"mov    0x598(%r8),%rdx",,credential loads
+inode_init_owner,inode_init_owner,native,88,8b5224,"mov    0x24(%rdx),%edx",,identity comparison lowering
+inode_init_owner,inode_init_owner,native,91,0f45c2,"cmovne %edx,%eax",,identity comparison lowering
+inode_init_owner,inode_init_owner,native,94,4881ff80600d82,"cmp    $0xffffffff820d6080,%rdi",,identity comparison lowering
+inode_init_owner,inode_init_owner,native,101,0f44c2,"cmove  %edx,%eax",,identity comparison lowering
+inode_init_owner,inode_init_owner,native,104,89460c,"mov    %eax,0xc(%rsi)",,source fields/mode/branches
+inode_init_owner,inode_init_owner,native,107,eb1f,jmp    ffffffff813ae4cc <inode_init_owner+0x8c>,0xffffffff813ae4cc,source fields/mode/branches
+inode_init_owner,inode_init_owner,native,109,8b420c,"mov    0xc(%rdx),%eax",,source fields/mode/branches
+inode_init_owner,inode_init_owner,native,112,89460c,"mov    %eax,0xc(%rsi)",,source fields/mode/branches
+inode_init_owner,inode_init_owner,native,115,89c8,"mov    %ecx,%eax",,source fields/mode/branches
+inode_init_owner,inode_init_owner,native,117,2500f00000,"and    $0xf000,%eax",,source fields/mode/branches
+inode_init_owner,inode_init_owner,native,122,89ca,"mov    %ecx,%edx",,source fields/mode/branches
+inode_init_owner,inode_init_owner,native,124,81ca00040000,"or     $0x400,%edx",,source fields/mode/branches
+inode_init_owner,inode_init_owner,native,130,3d00400000,"cmp    $0x4000,%eax",,source fields/mode/branches
+inode_init_owner,inode_init_owner,native,135,0f45d1,"cmovne %ecx,%edx",,source fields/mode/branches
+inode_init_owner,inode_init_owner,native,138,89d1,"mov    %edx,%ecx",,source fields/mode/branches
+inode_init_owner,inode_init_owner,native,140,66890e,"mov    %cx,(%rsi)",,source fields/mode/branches
+inode_init_owner,inode_init_owner,native,143,c3,ret,,return

@@ -1,0 +1,40 @@
+path,role,bytes,sha256,owned,nonowned_HEAD_equal
+.build/rt-scheduler-frontier-20261015-07/kernel-source/tools/lib/bpf/libbpf_common.h,retained SDK header,3437,d58d7044c3e30f322614da76e3832c5b31e61469d31c29c53ee8abf736664414,False,
+.build/rt-scheduler-frontier-20261015-07/kernel-source/tools/lib/bpf/btf.h,retained SDK header,23774,15962b245b5bbcd7d4074715c1a7bf23c09e22c219584827b5f99e74f5120184,False,
+.build/rt-scheduler-frontier-20261015-07/kernel-source/tools/lib/bpf/libbpf_version.h,retained SDK header,242,789b020145ae794421f9273520fcb754983794c3ab6f2a1ab7006a8a9be3b920,False,
+.build/rt-scheduler-frontier-20261015-07/kernel-source/tools/lib/bpf/libbpf_legacy.h,retained SDK header,5191,7c728386dee398a1f520c1c7d03eb2d0fa6b8c0a09900127a651d43d385f4522,False,
+.build/rt-scheduler-frontier-20261015-07/kernel-source/tools/lib/bpf/libbpf.h,retained SDK header,81210,b5f6cd4a2c7d046210c137a384a06257012fcdaec05eae468700e1df7eea8c0b,False,
+.build/rt-scheduler-frontier-20261015-07/kernel-source/include/uapi/linux/btf.h,retained SDK header,6031,24cf19b4cc242a77e3c3149f243ad3f024e34e7ecd7bd156fb3997933f978be1,False,
+.build/rt-scheduler-frontier-20261015-07/kernel-source/include/uapi/linux/limits.h,retained SDK header,947,5c047eb319a61e211442af30493b420eb9e721a1eceee552258dce0d5a26dede,False,
+.build/rt-scheduler-frontier-20261015-07/kernel-source/include/uapi/linux/stddef.h,retained SDK header,2336,3703ea363b0f4d3b75a3a1f59b7daaa0b81f2e18cc459fedd6b1df331e8662b8,False,
+.build/rt-scheduler-frontier-20261015-07/kernel-source/include/uapi/linux/posix_types.h,retained SDK header,1098,bc68636a383418f235d3457e4b21cf27cefc7c7f3edea4c1f6706f1018db196f,False,
+.build/rt-scheduler-frontier-20261015-07/kernel-source/include/uapi/linux/bpf_common.h,retained SDK header,1382,adc9e87d1a335379ffe3658547635904cae6ccb8b7d1e578d0c25b50aa44db04,False,
+.build/rt-scheduler-frontier-20261015-07/kernel-source/include/uapi/linux/types.h,retained SDK header,2035,f22c5bf977c0bb939577ce7aaa3f69c74e2f5cfa4cd42ff6fb768ce119c9c6fd,False,
+.build/rt-scheduler-frontier-20261015-07/kernel-source/include/uapi/linux/bpf.h,retained SDK header,286943,7a652065242bd70bf45398586f3cb0c80eee8adef5d058da4fecd416e1f26780,False,
+.build/rt-scheduler-frontier-20261015-07/kernel-source/include/uapi/linux/errno.h,retained SDK header,23,a47fb2f49bce0546a1e88805cec954338abb1b2ac87de042166e8e3a74b23261,False,
+.build/rt-scheduler-frontier-20261015-07/kernel-source/include/uapi/asm-generic/errno-base.h,retained SDK header,1612,2c148e92b8318deeb767fabd60822113e575ee664ff09a1873aed8f7a495793c,False,
+.build/rt-scheduler-frontier-20261015-07/kernel-source/include/uapi/asm-generic/posix_types.h,retained SDK header,2446,7f53b56be32916547aca34f8cede9eb1018adea3d223b9f01ba30b1ff0e7ef3a,False,
+.build/rt-scheduler-frontier-20261015-07/kernel-source/include/uapi/asm-generic/types.h,retained SDK header,248,e768a8355242ccf2c18e629ff7cebd9cbeda19e7f6823e16f163efa02ce29d35,False,
+.build/rt-scheduler-frontier-20261015-07/kernel-source/include/uapi/asm-generic/bitsperlong.h,retained SDK header,1107,fa25db88dc972820b72f8baf9cea6f39ca7f5bd0cf39182089409f6676fa90b6,False,
+.build/rt-scheduler-frontier-20261015-07/kernel-source/include/uapi/asm-generic/int-ll64.h,retained SDK header,879,faca16150492e943a43c83e6b3069531dd498ef15dc612fb2051b88f7da83afc,False,
+.build/rt-scheduler-frontier-20261015-07/kernel-source/include/uapi/asm-generic/errno.h,retained SDK header,5756,651dbafba40d561d5ba2d6dc43263238e3894e91942d30af925971dc92230daf,False,
+tools/componentizer/btf_image.h,project source,6730,1c6669c7299805a26985f0380dcba6a6d190dc220af1a1296e95f26cf3dea68a,False,True
+tools/componentizer/native_constant_formals.h,project source,7023,27a4bd3c4e491a084d6073c31f060bd813bccd4de0f0390cb9b5b6a14e04264d,False,True
+tools/componentizer/btf_image_types.h,project source,24597,90916dbcd85268a6a9c4eb037d4707cced0801c3eedc2b609a8d3c13b9491037,False,True
+tools/componentizer/btf_object_layout.h,project source,10184,0ebb7bb36ea7e0f92ebb6947746d728af12df5a5610c433ad9c43909cde23fdb,False,True
+tools/componentizer/debug_linkage.h,project source,5657,8bae43e57f15bdae0917e77f7d4ef2105c0cf3421e30cf40c37826291f8de722,False,True
+tools/componentizer/native_import_names.h,project source,3833,d96b709380f6f2a16e7717d733a8450ac09ea488a26ac9bfa531ff8eb59414a4,False,True
+tools/componentizer/component_link/promoted_pointer_debug.h,project source,17129,f2f88313f839ba42cc49b6e401853f1342cfbd4436bcaf1149d755b09654cd56,False,True
+tools/componentizer/component_link/packet_import.h,project source,26705,675deffde1a7e76fb4f7861d4f5ae835ab81f9cec4e1cc13f40fae7842a5ab31,False,True
+tools/componentizer/component_link/transport_abi.h,project source,2482,3eb532863cd39a6d8138521153089ec803f6108601eb3d53d631670267f13e53,False,True
+tools/componentizer/component_link/parameter_debug.h,project source,9501,ceac6bb929673590a73af23a9ccfd27f56c658b3c969efcee197ca248ffe73f5,False,True
+tools/componentizer/component_link/register_entry.cpp,project source,14175,357aa938c8c56738f976161f1a363045d54772fd53d3cae70a8b98d1ef0ac625,True,
+tools/componentizer/component_link/import_abi.h,project source,22422,e500202e88995b0a6232eabe8289e35855e08ac04ccb4aef4bea6eda87205df5,False,True
+tools/componentizer/component_link/native_packet_import.h,project source,7915,a8bf5fb295e72c59b23c3e13361c98c00b16b7b10fc903cb89487490c808b13f,False,True
+tools/componentizer/component_link/entry_abi.cpp,project source,6633,d5b4425532bab566196217b02afc073819b4d333be4ccd30858d11b1db6497af,True,
+tools/componentizer/component_link/opaque_address.h,project source,2446,2420bd04275bd2388313b64acba5b8182027bbc71a33a316c1d074ee41c82323,True,
+tools/componentizer/component_link/unit_types.h,project source,9412,b4b3ed808272d180eb31a2e095d19657ab551d37aaa92e3d5a439f2eac530de9,False,True
+tools/componentizer/component_link/packet_layout.h,project source,2123,d00c6564847e1abdd58756e75b975cb89dd734778caff5987390109848f95f54,False,True
+tools/componentizer/idioms/source_initializer_witnesses.h,project source,8927,5fe2bdca2a3bccef5cee3b40b81c7b8d1210c37e19ebcb8978f0c3570a96832c,False,True
+tools/componentizer/native_set/call_witness.h,project source,3691,287d27a5aeceac4f30bcde06f123388a45a682b9b56b08ac671a634abef7aeda,False,True
+tools/componentizer/plan/koperation_result.h,project source,9116,1801208175c3628da3159e5c2d6774e90770983ff0992b9b09b1f01fba671cfc,False,True

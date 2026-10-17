@@ -4,7 +4,7 @@ import argparse,csv,gzip,hashlib,io,json,os,re,subprocess
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor,as_completed
 
-def refusal_details(directory, name):
+def refusal_details(directory, name, build=None):
  # A failed nested compiler used to collapse every structured ABI refusal
  # into "emit: 1". Retain the compiler's actual root/dependency diagnosis;
  # this reader changes neither selection nor the refusal decision.
@@ -14,7 +14,10 @@ def refusal_details(directory, name):
   report=json.loads(gzip.decompress(selection.read_bytes()))
   rows=[row for row in report.get('refused',[])if row.get('function')==name]
   if rows:detail=dict(source='closure-selection',refused=rows)
- reports=sorted((directory/'component').glob('register-report-*.json'))
+ # component.py retains register reports beside its build products, while
+ # closure-selection is packed in the result directory. Read both actual
+ # locations; otherwise needs_register_abi_lowering hides the earlier reason.
+ reports=sorted(((build or directory)/'component').glob('register-report-*.json'))
  for report in reversed(reports):
   rows=[row for row in json.loads(report.read_text())if row.get('function')==name]
   if rows and rows[0].get('status')not in ['already_registers','registers_restored']:
@@ -102,7 +105,7 @@ def main():
    result=dict(function=name,module=row.get('module',a.module),status='native',stage=stage,reason=str(e))
    if stage=='emit':
     try:
-     detail=refusal_details(d,name)
+     detail=refusal_details(d,name,b)
      if detail:result['diagnostic']=detail
     except (OSError,ValueError,TypeError,KeyError) as diagnostic:
      result['diagnostic_error']=str(diagnostic)

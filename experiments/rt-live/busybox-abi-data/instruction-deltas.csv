@@ -1,0 +1,18 @@
+function,origin,jit,native,net,scope
+generic_fillattr,NULL check/trap,12,0,12,static root instructions; not dynamic work or cost
+generic_fillattr,argument copies/spill,9,7,2,static root instructions; not dynamic work or cost
+generic_fillattr,frame/save/restore,12,6,6,static root instructions; not dynamic work or cost
+generic_fillattr,identity comparison lowering,18,10,8,static root instructions; not dynamic work or cost
+generic_fillattr,landing/padding,4,2,2,static root instructions; not dynamic work or cost
+generic_fillattr,native call/control transfer,3,3,0,static root instructions; not dynamic work or cost
+generic_fillattr,return,1,1,0,static root instructions; not dynamic work or cost
+generic_fillattr,source fields/mode/branches,43,38,5,static root instructions; not dynamic work or cost
+generic_fillattr,superblock reads/flags,9,5,4,static root instructions; not dynamic work or cost
+inode_init_owner,NULL check/trap,9,0,9,static root instructions; not dynamic work or cost
+inode_init_owner,argument copies/spill,4,0,4,static root instructions; not dynamic work or cost
+inode_init_owner,credential loads,3,3,0,static root instructions; not dynamic work or cost
+inode_init_owner,frame/save/restore,11,0,11,static root instructions; not dynamic work or cost
+inode_init_owner,identity comparison lowering,20,12,8,static root instructions; not dynamic work or cost
+inode_init_owner,landing/padding,4,2,2,static root instructions; not dynamic work or cost
+inode_init_owner,return,1,1,0,static root instructions; not dynamic work or cost
+inode_init_owner,source fields/mode/branches,19,17,2,static root instructions; not dynamic work or cost

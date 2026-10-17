@@ -446,3 +446,10 @@ The [364-cohort timing setup andselected-name CSV](../history/wk-runs/wk-linked3
 
 
 The [completed364-cohort cost study/CSVs](../../experiments/eval/linked364-costs/analysis.md) reusesall364 retained graphs in8 reversed-order native/compiled ordinary/observed boots. Its14/16 selected native/compiled span comparisons andΔ-440..425ns medians includeobserver/body/callee effects andunpaired dynamic inputs. They do notisolate resolved-entry binding cost. Ordinary-job ratios andcold switch request times remainseparate;zero timing samples areunmeasured,notzero cost. Allsamples/exclusions andindependent loaded-copy cells remainvisible.
+
+RT BusyBox address-entry readback (2026-10-17): local LLVM LBB symbols can
+truncate both a handwritten body scan and symbol-only llvm-objdump output.
+Disassemble complete .text and select decoded PCs by the actual nonzero
+STT_FUNC value/size. The corrected actual-root BPF counts are93/88 and57/56;
+static JIT category counts remain distinct from path frequency and call cost.
+[Evidence](../../experiments/rt-live/busybox-abi-analysis.md).

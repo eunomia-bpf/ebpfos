@@ -1,0 +1,6 @@
+function,id,source_file,source,bytes,sha256,WK_own_body_admitted
+__zone_watermark_ok,12410,mm/page_alloc.c,results/wk-busybox-open-scope-20261016T235158Z/admitted-sources.zip:units/12410.bc.gz,232020,2dc2e49a8d8c8c47c30f972d918be859d586c6913f795c5e5e354b46dc9e53c8,True
+generic_fillattr,12968,fs/stat.c,results/wk-busybox-open-scope-20261016T235158Z/admitted-sources.zip:units/12968.bc.gz,513828,454a9ca6f6a923acca677e08b12c02c766a14f2e652fe63142149aea6706a6c4,True
+inode_init_owner,13453,fs/inode.c,results/wk-busybox-open-scope-20261016T235158Z/admitted-sources.zip:units/13453.bc.gz,480684,d4f203c3cf5d1d60a680da7d77cf33d295a86cbb37d0467b05eb30717094ba7b,True
+mprotect_folio_pte_batch,12108,mm/mprotect.c,results/wk-busybox-open-scope-20261016T235158Z/admitted-sources.zip:units/12108.bc.gz,337100,398796f85633481671e34e82b27bb62ea23f9d3355fad9207226695a7ea1d561,True
+rw_verify_area,12803,fs/read_write.c,results/wk-busybox-open-scope-20261016T235158Z/admitted-sources.zip:units/12803.bc.gz,328132,6eb71dab0496eec38244bfd70292de896aa55dc20f1d4fa664c9c610662effe6,True

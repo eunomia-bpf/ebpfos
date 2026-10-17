@@ -4,6 +4,7 @@
 // storage is ordinary compiled code, subject to the normal verifier checks.
 #include "../btf_object_layout.h"
 #include "packet_layout.h"
+#include "opaque_address.h"
 #include <llvm/Bitcode/BitcodeWriter.h>
 #include <llvm/IR/DIBuilder.h>
 #include <llvm/IR/IRBuilder.h>
@@ -71,13 +72,19 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
  if(auto *record=source.getMetadata("ebpfos.source.value-abi"))
   if(record->getNumOperands()==1)logical=dyn_cast_or_null<DISubroutineType>(record->getOperand(0));
  if(!scope||!logical||logical->getTypeArray().size()!=count+1)return "source_prototype";
+ SmallVector<bool,5> opaque(count,false);
  for(unsigned i=0;i<=count;++i)
   if(!ebpfos::objectParameterLayout(types,i?btf_params(prototype)[i-1].type:prototype->type,
-      dyn_cast_or_null<DIType>(logical->getTypeArray()[i])))return "source_prototype_layout";
+      dyn_cast_or_null<DIType>(logical->getTypeArray()[i]))) {
+   if(i && llvm::is_contained(plan.indices,i-1) &&
+      ebpfos::component_link::opaqueAddressLayout(types,btf_params(prototype)[i-1].type,
+          dyn_cast_or_null<DIType>(logical->getTypeArray()[i])))opaque[i-1]=true;
+   else {row["prototype_layout_index"]=int(i);return "source_prototype_layout";}
+  }
  Type *result=registerType(types,prototype->type,c);
  if(result!=source.getReturnType())return "result_register_type";
  SmallVector<Type *,5> arguments;SmallVector<AttributeSet,5> attributes(count);SmallVector<bool,5> erased(plan.registers.size(),false);
- for(unsigned i=0;i<count;++i){auto *t=registerType(types,btf_params(prototype)[i].type,c);if(!t||t->isVoidTy())return "argument_register_type";arguments.push_back(t);}
+ for(unsigned i=0;i<count;++i){auto *t=opaque[i]?Type::getInt64Ty(c):registerType(types,btf_params(prototype)[i].type,c);if(!t||t->isVoidTy())return "argument_register_type";arguments.push_back(t);}
  for(unsigned i=0;i<plan.registers.size();++i){
   unsigned index=plan.registers[i];auto &arg=*source.getArg(i);
   if(arg.getType()!=arguments[index]){
@@ -93,6 +100,7 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
  }
  for(unsigned i=0;i<plan.indices.size();++i){
   auto *type=arguments[plan.indices[i]];
+  if(opaque[plan.indices[i]] && (plan.widths[i]!=64 || !plan.flags[i].empty()))return "packet_native_type";
   if(type->isPointerTy()?(plan.widths[i]!=64||!plan.flags[i].empty()):!type->isIntegerTy(plan.widths[i]))return "packet_native_type";
   AttrBuilder abi(c);
   for(auto pair:{std::make_pair('s',Attribute::SExt),std::make_pair('z',Attribute::ZExt),std::make_pair('r',Attribute::InReg)})
@@ -106,7 +114,13 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
  SmallVector<std::pair<unsigned,MDNode *>,8> metadata;source.getAllMetadata(metadata);
  for(auto [kind,node]:metadata)if(kind!=LLVMContext::MD_dbg)entry->setMetadata(kind,node);
  DIBuilder debug(*m,true);
- auto *signature=debug.createSubroutineType(logical->getTypeArray(),logical->getFlags(),0);
+ SmallVector<Metadata *,6> publicTypes;
+ for(auto *type:logical->getTypeArray())publicTypes.push_back(type);
+ for(unsigned i=0;i<count;++i)if(opaque[i])
+  publicTypes[i+1]=debug.createBasicType("unsigned long",64,dwarf::DW_ATE_unsigned);
+ // The physical word has no pointee capability. Keep the original pointer
+ // signature separately in source.value-abi for the native logical audit.
+ auto *signature=debug.createSubroutineType(debug.getOrCreateTypeArray(publicTypes),logical->getFlags(),0);
  auto *publicScope=debug.createFunction(scope->getScope(),name,name,scope->getFile(),scope->getLine(),signature,
     scope->getScopeLine(),scope->getFlags(),scope->getSPFlags()&~DISubprogram::SPFlagLocalToUnit);
  publicScope->replaceUnit(scope->getUnit());entry->setSubprogram(publicScope);
@@ -115,7 +129,7 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
  for(auto &arg:entry->args()){
   unsigned i=arg.getArgNo();arg.setName("native"+std::to_string(i));
   auto *variable=debug.createParameterVariable(publicScope,arg.getName(),i+1,scope->getFile(),scope->getLine(),
-      cast<DIType>(logical->getTypeArray()[i+1]),true);
+      cast<DIType>(publicTypes[i+1]),true);
   parameters.push_back(variable);debug.insertDbgValueIntrinsic(&arg,variable,debug.createExpression(),ir.getCurrentDebugLocation(),ir.GetInsertBlock());
  }
  publicScope->replaceRetainedNodes(debug.getOrCreateArray(parameters));
@@ -153,6 +167,12 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
  PassBuilder passes;passes.registerModuleAnalyses(modules);passes.registerCGSCCAnalyses(cgs);passes.registerFunctionAnalyses(functions);passes.registerLoopAnalyses(loops);passes.crossRegisterProxies(loops,functions,cgs,modules);
  WeakVH retainedFrame(frame);std::string frameName=frame->getName().str();
  FunctionPassManager optimize;optimize.addPass(SROAPass(SROAOptions::ModifyCFG));optimize.addPass(InstCombinePass());optimize.run(*entry,functions);
+ unsigned opaqueCount=0;
+ for(unsigned i=0;i<count;++i)if(opaque[i]) {
+  if(!ebpfos::component_link::addressIdentityOnly(*entry->getArg(i)))return "opaque_address_access";
+  ++opaqueCount;
+ }
+ row["opaque_identity_formals"]=int(opaqueCount);
  unsigned slots=0;
  for(auto &instruction:instructions(entry))if(isa<AllocaInst>(instruction)&&instruction.getName().starts_with(frameName))++slots;
  // Synchronous callbacks or opaque readonly consumers can keep the private
@@ -165,11 +185,16 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
 int main(int argc,char **argv){
  if(argc!=6){errs()<<"usage: register-entry INPUT.bc IMAGE MEMBERS OUTPUT.bc REPORT.json\n";return 2;}
  LLVMContext c;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,c);if(!module){diagnostic.print(argv[0],errs());return 3;}
- ebpfos::ImageTypes types(argv[2],module->getDataLayout());if(!types.image.data)return 4;
+ const DataLayout layout=module->getDataLayout();
+ ebpfos::ImageTypes types(argv[2],layout);if(!types.image.data)return 4;
  std::ifstream input(argv[3]);std::string name;json::Array rows;bool failed=false;
  while(std::getline(input,name)){
-  if(name.empty())continue;json::Object row{{"function",name}};auto *function=module->getFunction(name);
+  if(name.empty())continue;json::Object row{{"function",name}};
+  auto trial=CloneModule(*module);auto *function=trial->getFunction(name);
   std::string status=function&&!function->isDeclaration()?restore(*function,types,row):"missing_source";
+  // Refusals can follow inlining and ordinary SSA cleanup. Publish only a
+  // successful draft; a refused function keeps its original body and ABI.
+  if(status=="registers_restored")module=std::move(trial);
   failed|=status=="entry_inline_failed"||status=="entry_inline_retained_callers"||status=="packet_reader_inline_failed";
   row["status"]=status;rows.push_back(std::move(row));
  }

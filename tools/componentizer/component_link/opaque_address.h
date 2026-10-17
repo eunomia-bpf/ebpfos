@@ -1,0 +1,51 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "../btf_object_layout.h"
+#include <llvm/ADT/SmallPtrSet.h>
+#include <llvm/IR/IntrinsicInst.h>
+namespace ebpfos::component_link {
+// A named incomplete pointee supplies identity, never an object extent.
+inline bool opaqueAddressLayout(ImageTypes &types,unsigned id,llvm::DIType *source) {
+ using namespace llvm;
+ if(types.layout.getPointerSizeInBits(0)!=64)return false;
+ auto strip=[](DIType *type) {
+  SmallPtrSet<DIType *,8> seen;
+  while(auto *alias=dyn_cast_or_null<DIDerivedType>(type)) {
+   auto tag=alias->getTag();
+   if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+      tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+   if(!seen.insert(type).second)return static_cast<DIType *>(nullptr);
+   type=alias->getBaseType();
+  }
+  return type;
+ };
+ auto *pointer=dyn_cast_or_null<DIDerivedType>(strip(source));
+ if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+    pointer->getDWARFAddressSpace() || !pointer->getAnnotations().empty())return false;
+ auto *record=dyn_cast_or_null<DICompositeType>(strip(pointer->getBaseType()));
+ return record && record->isForwardDecl() && !record->getName().empty() &&
+     !record->getSizeInBits() && record->getElements().empty() &&
+     ebpfos::objectParameterLayout(types,id,source,true);
+}
+// Follow only representation-preserving address casts and equality tests.
+// No load, store, arithmetic, ordering, call, return or merging can consume it.
+inline bool addressIdentityOnly(const llvm::Value &value) {
+ using namespace llvm;
+ SmallVector<const Value *,8> pending{&value};SmallPtrSet<const Value *,16> seen;
+ while(!pending.empty()) {
+  auto *next=pending.pop_back_val();if(!seen.insert(next).second)continue;
+  for(auto *user:next->users()) {
+   if(isa<DbgInfoIntrinsic>(user))continue;
+   if(auto *compare=dyn_cast<ICmpInst>(user);compare && compare->isEquality())continue;
+   auto *cast=dyn_cast<CastInst>(user);if(!cast)return false;
+   auto pointer=[](Type *type){return type->isPointerTy() && !type->getPointerAddressSpace();};
+   auto *from=cast->getSrcTy(),*to=cast->getDestTy();
+   if(!((isa<PtrToIntInst>(cast) && pointer(from) && to->isIntegerTy(64)) ||
+        (isa<IntToPtrInst>(cast) && from->isIntegerTy(64) && pointer(to)) ||
+        (isa<BitCastInst>(cast) && pointer(from) && pointer(to))))return false;
+   pending.push_back(cast);
+  }
+ }
+ return true;
+}
+}

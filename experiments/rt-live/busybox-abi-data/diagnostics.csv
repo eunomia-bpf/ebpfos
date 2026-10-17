@@ -1,0 +1,3 @@
+stage,observation,correction,scope
+first address-only draft,LLVM physical argument was i64 but public debug signature remained an opaque pointer; final emitted contract refused argument0 in both bodies,describe the physical unsigned word separately; retain original pointer in source.value-abi; normal emitted and kernel checks then pass,host only; never activated
+initial static BPF body count,local LBB labels truncated the initial root counts to5/5 and5/7; symbol-only objdump also stopped at that label,disassemble complete .text and filter decoded PCs by nonzero STT_FUNC value/size; corrected93/88 and57/56,host readback only; no execution or price change

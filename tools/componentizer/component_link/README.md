@@ -378,3 +378,14 @@ contracts and verifier admission still apply to the restored direct call.
 `build-entry.sh OUTPUT` builds the two read-only tools and this compiler tool. The complete scheduler
 publication, real-caller observations and limitations are in
 `experiments/rt-live/entry-analysis.md`.
+
+The native register exporter and read-only ABI planner share `opaque_address.h`.
+A complete restored body may use a nominally matching named forward-declaration
+input only as a64-bit identity word: equality/inequality and representation-
+preserving casts, with no dereference, escape, arithmetic, ordering or unknown
+consumer. The physical debug type is an unsigned word; `source.value-abi`
+retains the original pointer signature. LLVM removes the private packet before
+normal stock verification. Export works on a draft module so refusals after
+inlining leave the original body and ABI intact. No pointee extent, pointer
+capability, trust or non-NULL fact is supplied. [Actual BusyBox entries and
+negative controls](../../../experiments/rt-live/busybox-abi-analysis.md).

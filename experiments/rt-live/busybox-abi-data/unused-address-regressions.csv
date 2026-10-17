@@ -1,0 +1,27 @@
+source,control,arm,rc,status,expected,passed,scope
+unused-controls,unused_forward_address,before,6,logical_argument_layout,6,1,host compiler check; control never linked or executed
+unused-controls,unused_forward_address,after,0,compatible,0,1,host compiler check; control never linked or executed
+unused-controls,executable_word_use,before,6,logical_argument_layout,6,1,host compiler check; control never linked or executed
+unused-controls,executable_word_use,after,6,logical_argument_layout,6,1,host compiler check; control never linked or executed
+unused-controls,wrong_record_name,before,6,logical_argument_layout,6,1,host compiler check; control never linked or executed
+unused-controls,wrong_record_name,after,6,logical_argument_layout,6,1,host compiler check; control never linked or executed
+unused-controls,wrong_record_kind,before,6,logical_argument_layout,6,1,host compiler check; control never linked or executed
+unused-controls,wrong_record_kind,after,6,logical_argument_layout,6,1,host compiler check; control never linked or executed
+unused-controls,pointer_width,before,6,logical_argument_layout,6,1,host compiler check; control never linked or executed
+unused-controls,pointer_width,after,6,logical_argument_layout,6,1,host compiler check; control never linked or executed
+unused-controls,pointee_const,before,6,logical_argument_layout,6,1,host compiler check; control never linked or executed
+unused-controls,pointee_const,after,6,logical_argument_layout,6,1,host compiler check; control never linked or executed
+unused-controls,complete_source_record,before,6,logical_argument_layout,6,1,host compiler check; control never linked or executed
+unused-controls,complete_source_record,after,6,logical_argument_layout,6,1,host compiler check; control never linked or executed
+unused-controls,pointer_typedef,before,6,logical_argument_layout,6,1,host compiler check; control never linked or executed
+unused-controls,pointer_typedef,after,0,compatible,0,1,host compiler check; control never linked or executed
+unused-controls,pointee_typedef,before,6,logical_argument_layout,6,1,host compiler check; control never linked or executed
+unused-controls,pointee_typedef,after,0,compatible,0,1,host compiler check; control never linked or executed
+unused-controls,physical_word_width,before,6,logical_argument_layout,6,1,host compiler check; control never linked or executed
+unused-controls,physical_word_width,after,6,logical_argument_layout,6,1,host compiler check; control never linked or executed
+unused-controls,physical_pointer,before,6,logical_argument_layout,6,1,host compiler check; control never linked or executed
+unused-controls,physical_pointer,after,6,logical_argument_layout,6,1,host compiler check; control never linked or executed
+unused-controls,forward_with_size,before,6,logical_argument_layout,6,1,host compiler check; control never linked or executed
+unused-controls,forward_with_size,after,6,logical_argument_layout,6,1,host compiler check; control never linked or executed
+unused-controls,address_space,before,6,logical_argument_layout,6,1,host compiler check; control never linked or executed
+unused-controls,address_space,after,6,logical_argument_layout,6,1,host compiler check; control never linked or executed
