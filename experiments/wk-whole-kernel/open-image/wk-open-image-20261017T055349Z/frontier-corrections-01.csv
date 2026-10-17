@@ -1935,3 +1935,41 @@ bpf_get_tree,8837,"native-boundary: {""native_entries"":#,""native_bodies"":#,""
 bpf_fill_super,8838,"native-boundary: native inline get_current in bpf_fill_super: refused frame: non-scalar, computational or m",native-boundary: outside original function lacks a checked native binding,bpf_link_put;bpf_mkobj_ops
 bpf_mkobj_ops,8839,"native-boundary: {""native_scalar_results"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,bpf_get_inode
+bpf_lookup,8841,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,simple_lookup
+bpf_symlink,8842,"native-boundary: {""native_scalar_results"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,bpf_get_inode
+bpf_mkdir,8843,"native-boundary: {""native_scalar_results"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",native-boundary: outside original function lacks a checked native binding,bpf_get_inode
+bpf_destroy_inode,8844,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_any_put
+find_bpffs_btf_enums,8847,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_get_btf_vmlinux;btf_find_by_name_kind
+bpf_any_put,8849,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_link_put;bpf_map_put_with_uref
+bpf_obj_pin_user,8850,"native-boundary: native inline get_current in bpf_obj_pin_user: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,__bpf_prog_get;bpf_any_put;bpf_link_get_from_fd;bpf_map_get_with_uref
+bpf_mkmap,8851,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_mkobj_ops
+bpf_mklink,8852,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_mkobj_ops
+bpf_mkprog,8853,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_mkobj_ops
+bpffs_map_release,8856,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,map_iter_free
+bpf_obj_get_user,8862,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__anon_inode_getfd;bpf_any_put
+bpf_copy_from_user_task_str,8866,native-boundary,native-boundary: outside original function lacks a checked native binding,copy_remote_vm_str
+bpf_dynptr_copy,8869,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_dynptr_read;__bpf_dynptr_write;bpf_dynptr_slice;bpf_dynptr_slice_rdwr
+bpf_dynptr_file_discard,8870,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,freader_cleanup
+bpf_dynptr_from_file,8871,native-boundary,native-boundary: outside original function lacks a checked native binding,make_file_dynptr
+bpf_dynptr_memset,8874,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_dynptr_write;bpf_dynptr_slice_rdwr
+bpf_dynptr_slice,8876,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_file_fetch_bytes;skb_copy_bits
+bpf_dynptr_slice_rdwr,8877,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_dynptr_slice
+bpf_iter_bits_destroy,8878,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_mem_free
+bpf_iter_bits_new,8879,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_mem_alloc;bpf_mem_free
+bpf_list_pop_back,8883,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_list_del
+bpf_list_pop_front,8884,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_list_del
+bpf_list_push_back,8885,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_list_add
+bpf_list_push_back_impl,8886,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_list_push_back
+bpf_list_push_front,8887,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_list_add
+bpf_list_push_front_impl,8888,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_list_push_front
+bpf_obj_drop,8891,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_obj_drop_impl
+bpf_obj_drop_impl,8892,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_obj_drop
+bpf_obj_new,8893,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_mem_alloc
+bpf_obj_new_impl,8894,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_obj_new
+bpf_percpu_obj_drop,8895,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_mem_free_rcu
+bpf_percpu_obj_drop_impl,8896,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_percpu_obj_drop
+bpf_percpu_obj_new,8897,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_mem_alloc
+bpf_percpu_obj_new_impl,8898,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_percpu_obj_new
+bpf_rbtree_add_impl,8902,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_rbtree_add
