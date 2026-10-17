@@ -18,7 +18,7 @@ Per-process plus agent evolution: **2 bounded no-hook loops; memory component 2 
 
 [Five-question PoC8 readback](../eval/agent-evolution/acceptance/analysis.md):24 charged episodes/144 signed call contrasts reconciled;seven host controls pass. Binding cost/global pause remain open;no new execution credit.
 
-Open-boundary whole image: **2,731 own admitted /5,807 compiled /10,752 completed of20,965**;10,213 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **2,745 own admitted /5,846 compiled /10,816 completed of20,965**;10,149 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
