@@ -1,0 +1,71 @@
+path_group,reason,paths,allocated_bytes,evidence_commit
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-rcu/controls,pushed derived scratch,23,126976,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-rcu/controls-complete,pushed derived scratch,25,139264,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-rcu/controls-final,pushed derived scratch,23,126976,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-rcu/controls-retention,pushed derived scratch,27,151552,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-rcu/entry-kvm,pushed derived scratch,12,16117760,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-rcu/entry-kvm-with-lost-sleepability,pushed derived scratch,12,16117760,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-rcu/family-kvm,pushed derived scratch,15,26361856,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-rcu/family-kvm-initial,pushed derived scratch,10,17543168,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-rcu/image,pushed derived scratch,47,249503744,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-rcu/repeat.def,pushed derived scratch,1,798720,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-rcu/repeat.json,pushed derived scratch,1,147456,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-rcu/source,pushed derived scratch,1613,16613376,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/after-find_task_by_pid_ns.asm.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/after-find_task_by_vpid.asm.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/apply_context_flags-complete-build.json.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/before-find_task_by_pid_ns.asm.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/before-find_task_by_vpid.asm.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/bindings-before-retention-fix.json.gz,analysis and key CSVs pushed,1,94208,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/bindings.json.gz,analysis and key CSVs pushed,1,94208,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/capture-fair.json.gz,analysis and key CSVs pushed,1,8192,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/capture-pid.json.gz,analysis and key CSVs pushed,1,8192,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/capture-seq.json.gz,analysis and key CSVs pushed,1,8192,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/contracts-before-retention-fix.json.gz,analysis and key CSVs pushed,1,8192,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/contracts-initial.json.gz,analysis and key CSVs pushed,1,45056,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/contracts.def.gz,analysis and key CSVs pushed,1,90112,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/contracts.json.gz,analysis and key CSVs pushed,1,8192,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/controls-complete.json.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/controls-final.json.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/controls-retention.json.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/controls.json.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/entry-kvm,analysis and key CSVs pushed,29,159744,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/entry-kvm-with-lost-sleepability,analysis and key CSVs pushed,29,159744,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/fair-source.json.gz,analysis and key CSVs pushed,1,159744,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/family-build-initial.json.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/family-build.json.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/family-kvm,analysis and key CSVs pushed,51,397312,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/family-kvm-initial,analysis and key CSVs pushed,32,188416,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/final-metadata-audit.json.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/image,analysis and key CSVs pushed,25,3510272,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/image-build-with-lost-sleepability.json.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/image-build.json.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/image-with-lost-sleepability,analysis and key CSVs pushed,25,3510272,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/image-with-lost-sleepability.json.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/infer-complete.json.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/infer-final.json.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/infer-tool-final-build.json.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/infer.json.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/inference-initial.json.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/metadata-loss-observation.json.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/native_context_contracts-complete-build.json.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/p-rcu-complete-contexts.log.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/p-rcu-complete-contexts.py.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/p-rcu-entry-kvm.py.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/p-rcu-evidence.py.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/p-rcu-image-final.log.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/p-rcu-image.log.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/p-rcu-image.py.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/p-rcu-kvm.py.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/p-rcu-produce.log.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/p-rcu-produce.py.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/p-rcu-publish.py.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/p-rcu-rebuild.log.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/p-rcu-rebuild.py.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/pid-source.json.gz,analysis and key CSVs pushed,1,151552,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/repeat.json.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/retired-incomplete-image.json.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/retired-old-view.json.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/seq-source.json.gz,analysis and key CSVs pushed,1,94208,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/tools-build-final.json.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd
+results/p-native-rcu-20261017/tools-build.json.gz,analysis and key CSVs pushed,1,4096,dbe51271652bf9cc7abdb6b98a5e3136f4d977cd

@@ -11,3 +11,5 @@ All8,518 IDs/prototypes/argument contracts remain; only two final registration f
 An initial image lost170 inherited flags; the audit caught it, and its runs receive no final-image credit. Initial expired-scalar reads also admitted through fault-safe loads: the final negative checks **reference acquisition**, not arbitrary read expiry. Native reference inference, lock order, callbacks/migration and compatibility of genuinely different shared-state algorithms remain open; this is no per-process combination demonstration.
 
 Raw: `results/p-native-rcu-20261017/` ([inventory](raw.csv), [identities](identities.csv), [toolchains](toolchains.csv)). Initial over-inference, lifetime-control and metadata-loss attempts remain compressed. Borrowed canonical inputs were not copied. The older pushed image view was retired:94,298,112 allocated bytes ([removals](prior-retirement.csv)). Final raw/scratch retire after analysis and CSV push.
+
+Afterdbe512716 pushed the analysis and CSVs, retired352608256 allocated bytes of owned derived scratch and raw. Kept the current checkpoint and two usable native views in one P root;canonical inputs retained. [Retirement](retirement.csv).
