@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+11913,get_user_pages_fast_only,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,24,V
+11914,get_user_pages_fast,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,24,V
+11915,get_user_pages,1,rejected,-22,ownership: # must be referenced or trusted,46,U
+11916,folio_add_pins,1,admitted,0,,,
+11917,fixup_user_fault,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg3,80,V
+11918,fault_in_writeable,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+11919,fault_in_subpage_writeable,0,not_compiled,,native-boundary,,V
+11920,fault_in_safe_writeable,0,not_compiled,,"native-boundary: native inline get_current in fault_in_safe_writeable: refused frame: non-scalar, computati",,V
+11921,fault_in_readable,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+11922,folio_add_pin,1,rejected,-22,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,10,V
+11923,populate_vma_page_range,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',19,V
+11924,faultin_page_range,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,107,V
+11925,__mm_populate,1,rejected,-22,ownership: # must be referenced or trusted,49,U
+11926,trace_raw_output_mmap_lock,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+11927,trace_raw_output_mmap_lock_acquire_returned,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+11928,trace_event_raw_event_mmap_lock_acquire_returned,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+11929,perf_trace_mmap_lock_acquire_returned,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+11930,trace_event_raw_event_mmap_lock,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+11931,perf_trace_mmap_lock,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+11932,__traceiter_mmap_lock_start_locking,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,48,V
+11933,__probestub_mmap_lock_start_locking,1,admitted,0,,,
+11934,__traceiter_mmap_lock_released,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,48,V
+11935,__probestub_mmap_lock_released,1,admitted,0,,,
+11936,__traceiter_mmap_lock_acquire_returned,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,54,V
+11937,__probestub_mmap_lock_acquire_returned,1,admitted,0,,,
+11938,__bpf_trace_mmap_lock,1,admitted,0,,,
+11939,__bpf_trace_mmap_lock_acquire_returned,1,admitted,0,,,
+11940,__vma_start_write,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,V
+11941,__vma_start_exclude_readers,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+11942,__mmap_lock_do_trace_start_locking,1,admitted,0,,,
+11943,__do_trace_mmap_lock_start_locking,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,65,V
+11944,__mmap_lock_do_trace_released,1,admitted,0,,,
+11945,__do_trace_mmap_lock_released,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,65,V
+11946,__mmap_lock_do_trace_acquire_returned,1,admitted,0,,,
+11947,__do_trace_mmap_lock_acquire_returned,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,72,V
+11948,__vma_exclude_readers_for_detach,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,18,V
+11949,lock_vma_under_rcu,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,54,V
+11950,vma_start_read,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),84,V
+11951,vma_end_read.13207,1,admitted,0,,,
+11952,vma_refcount_put,1,admitted,0,,,
+11953,lock_next_vma,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,40,V
+11954,lock_mm_and_find_vma,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',95,V
+11955,mmap_read_lock_killable,1,admitted,0,,,
+11956,mmap_read_unlock,1,admitted,0,,,
+11957,upgrade_mmap_lock_carefully,1,admitted,0,,,
+11958,mmap_write_downgrade,1,admitted,0,,,
+11959,mmap_write_unlock,1,admitted,0,,,
+11960,vma_state_init,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",16,V
+11961,vm_area_alloc,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+11962,vm_area_dup,1,rejected,-22,ownership: # must be referenced or trusted,23,U
+11963,vm_area_free,1,rejected,-22,ownership: # must be referenced or trusted,22,U
+11964,kref_put,0,not_compiled,,"native-boundary: native inline arch_atomic_fetch_add in kref_put: refused frame: non-scalar, computational ",,V
+11965,disable_randmaps,1,admitted,0,,,
+11966,zap_special_vma_range,0,not_compiled,,native-boundary,,V
+11967,zap_vma_range,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,V
+11968,zap_vma_range_batched,1,admitted,0,,,
+11969,__zap_vma_range,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+11970,vm_normal_page,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,57,V
+11971,print_bad_page_map,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+11972,vmf_insert_pfn_prot,0,not_compiled,,"native-boundary: native inline __preempt_count_add in vmf_insert_pfn_prot: refused frame: non-scalar, compu",,V
+11973,insert_pfn,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,V
+11974,get_locked_pte,1,admitted,0,,,
+11975,walk_to_pmd,1,rejected,-13,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",40,V
+11976,__pte_alloc,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
