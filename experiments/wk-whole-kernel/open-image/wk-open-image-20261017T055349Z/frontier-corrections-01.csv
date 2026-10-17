@@ -1973,3 +1973,42 @@ bpf_percpu_obj_drop_impl,8896,native-boundary,native-boundary: outside original 
 bpf_percpu_obj_new,8897,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_mem_alloc
 bpf_percpu_obj_new_impl,8898,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_percpu_obj_new
 bpf_rbtree_add_impl,8902,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_rbtree_add
+bpf_refcount_acquire_impl,8912,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_refcount_acquire
+bpf_strcasecmp,8913,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_strncasecmp
+bpf_strcasestr,8914,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_strnstr
+bpf_strchr,8915,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_strnchr
+bpf_strchrnul,8916,"native-boundary: native inline get_current in bpf_strchrnul: refused frame: non-scalar, computational or mu",native-boundary: outside original function lacks a checked native binding,copy_from_kernel_nofault_allowed
+bpf_strcmp,8917,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_strncasecmp
+bpf_strcspn,8918,"native-boundary: native inline get_current in bpf_strcspn: refused frame: non-scalar, computational or mult",native-boundary: outside original function lacks a checked native binding,copy_from_kernel_nofault_allowed
+bpf_strlen,8919,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_strnlen
+bpf_strncasecmp,8920,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_strncasecmp
+bpf_strncasestr,8921,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_strnstr
+bpf_strnchr,8922,"native-boundary: native inline get_current in bpf_strnchr: refused frame: non-scalar, computational or mult",native-boundary: outside original function lacks a checked native binding,copy_from_kernel_nofault_allowed
+bpf_strnlen,8923,"native-boundary: native inline get_current in bpf_strnlen: refused frame: non-scalar, computational or mult",native-boundary: outside original function lacks a checked native binding,copy_from_kernel_nofault_allowed
+bpf_strnstr,8924,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_strnstr
+bpf_strrchr,8925,"native-boundary: native inline get_current in bpf_strrchr: refused frame: non-scalar, computational or mult",native-boundary: outside original function lacks a checked native binding,copy_from_kernel_nofault_allowed
+bpf_strspn,8926,"native-boundary: native inline get_current in bpf_strspn: refused frame: non-scalar, computational or multi",native-boundary: outside original function lacks a checked native binding,copy_from_kernel_nofault_allowed
+bpf_strstr,8927,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_strnstr
+bpf_task_from_pid,8929,"native-boundary: native inline __preempt_count_add in bpf_task_from_pid: refused frame: non-scalar, computa",native-boundary: outside original function lacks a checked native binding,bpf_task_acquire
+bpf_task_from_vpid,8930,"native-boundary: native inline __preempt_count_add in bpf_task_from_vpid: refused frame: non-scalar, comput",native-boundary: outside original function lacks a checked native binding,bpf_task_acquire
+bpf_timer_cancel_async,8936,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_async_refcount_put;bpf_async_schedule_op
+bpf_wq_init,8937,native-boundary,native-boundary: outside original function lacks a checked native binding,__bpf_async_init
+bpf_wq_set_callback,8938,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_async_update_prog_callback
+bpf_wq_start,8939,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_async_refcount_put;bpf_async_schedule_op
+bpf_async_refcount_put,8940,"native-boundary: native inline arch_atomic_fetch_add in bpf_async_refcount_put: refused frame: non-scalar, ",native-boundary: outside original function lacks a checked native binding,bpf_async_cb_rcu_tasks_trace_free;worker_for_call_rcu
+bpf_async_schedule_op,8941,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_async_refcount_put
+worker_for_call_rcu,8942,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_async_cb_rcu_tasks_trace_free
+__bpf_async_init,8945,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_async_cancel_and_free;bpf_async_irq_worker;bpf_timer_cb;bpf_wq_work
+bpf_async_cancel_and_free,8949,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_async_process_op;bpf_async_schedule_op;bpf_async_update_prog_callback
+bpf_async_process_op,8950,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_async_refcount_put
+bpf_task_work_schedule,8951,"native-boundary: native inline __preempt_count_add in bpf_task_work_schedule: refused frame: non-scalar, co",native-boundary: outside original function lacks a checked native binding,bpf_prog_inc_not_zero;bpf_task_acquire;bpf_task_release;bpf_task_work_callback;bpf_task_work_cancel_and_free;bpf_task_work_ctx_put;bpf_task_work_irq
+bpf_task_work_ctx_put,8952,"native-boundary: native inline arch_atomic_fetch_add in bpf_task_work_ctx_put: refused frame: non-scalar, c",native-boundary: outside original function lacks a checked native binding,bpf_task_work_destroy
+bpf_task_work_callback,8954,"native-boundary: native inline get_current in bpf_task_work_callback: refused frame: non-scalar, computatio",native-boundary: outside original function lacks a checked native binding,bpf_task_work_ctx_put;bpf_task_work_ctx_reset
+bpf_task_work_irq,8955,"native-boundary: native inline __preempt_count_add in bpf_task_work_irq: refused frame: non-scalar, computa",native-boundary: outside original function lacks a checked native binding,bpf_task_work_cancel;bpf_task_work_ctx_put;bpf_task_work_ctx_reset
+bpf_task_work_ctx_reset,8956,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_task_release
+bpf_task_work_cancel,8957,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_task_work_ctx_put;task_work_cancel_match;task_work_match
+bpf_task_work_cancel_scheduled,8958,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_task_work_cancel;bpf_task_work_ctx_put
+bpf_task_work_destroy,8959,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_task_work_ctx_reset
+__bpf_strnstr,8960,"native-boundary: native inline get_current in __bpf_strnstr: refused frame: non-scalar, computational or mu",native-boundary: outside original function lacks a checked native binding,copy_from_kernel_nofault_allowed
+__bpf_strncasecmp,8961,"native-boundary: native inline get_current in __bpf_strncasecmp: refused frame: non-scalar, computational o",native-boundary: outside original function lacks a checked native binding,copy_from_kernel_nofault_allowed
+__bpf_obj_drop_impl,8962,"native-boundary: native inline arch_atomic_fetch_add in __bpf_obj_drop_impl: refused frame: non-scalar, com",native-boundary: outside original function lacks a checked native binding,bpf_mem_free_rcu;bpf_obj_free_fields
