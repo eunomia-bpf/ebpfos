@@ -7,6 +7,7 @@ ebpfos_effect_current,28,P
 kernfs_put,28,P
 smp_call_function_single,28,P
 __btf_verifier_log_type,26,P
+acpi_os_printf,22,P
 logfc,21,P
 btf_type_skip_modifiers,20,P
 on_each_cpu_cond_mask,20,P
@@ -25,15 +26,14 @@ irqentry_exit,16,P
 perf_output_begin,16,P
 __htab_map_lookup_elem,15,P
 acpi_debug_print,14,P
+acpi_evaluate_integer,14,P
 acpi_ns_validate_handle,14,P
-acpi_os_printf,14,P
 kernfs_remove_by_name_ns,14,P
 btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
 kstrtobool,13,P
 simple_read_from_buffer,13,P
 _dev_printk,12,P
-acpi_evaluate_integer,12,P
 btf_type_id_size,12,P
 perf_event_ctx_lock_nested,12,P
 xa_load,12,P
@@ -64,6 +64,7 @@ __get_pfnblock_flags_mask,8,P
 __htab_map_lookup_and_delete_batch,8,P
 __vunmap_range_noflush,8,P
 __wake_up_klogd,8,P
+acpi_handle_printk,8,P
 alloc_ftrace_hash,8,P
 bpf_map_put_with_uref,8,P
 bpf_obj_free_fields,8,P
@@ -87,7 +88,6 @@ __apply_to_page_range,7,P
 __bitmap_weight,7,P
 __nbcon_atomic_flush_pending,7,P
 __trace_array_vprintk,7,P
-acpi_handle_printk,7,P
 bpf_async_cancel_and_free,7,P
 bpf_find_containing_subprog,7,P
 bpf_link_put,7,P
@@ -381,6 +381,7 @@ __wrmsr_safe_on_cpu,3,P
 __x86_pmu_enable_event,3,P
 __zone_watermark_ok,3,P
 _e820__mapped_any,3,P
+acpi_ac_get_state,3,P
 acpi_bus_private_data_handler,3,P
 acpi_detach_data,3,P
 acpi_dev_resource_memory,3,P
@@ -718,6 +719,7 @@ acpi_dev_ioresource_flags,2,P
 acpi_dev_match_cb,2,P
 acpi_dev_resource_address_space,2,P
 acpi_device_get_power,2,P
+acpi_disable_gpe,2,P
 acpi_ec_handle_interrupt,2,P
 acpi_ec_put_query_handler,2,P
 acpi_ev_execute_reg_methods,2,P
@@ -746,6 +748,7 @@ acpi_sysfs_add_hotplug_profile,2,P
 acpi_table_attr_init,2,P
 acpi_table_initrd_scan,2,P
 acpi_table_parse,2,P
+acpi_ut_get_mutex_object,2,P
 acpi_ut_is_pci_root_bridge,2,P
 acpi_ut_print_string,2,P
 acpi_walk_dep_device_list,2,P
@@ -1640,6 +1643,8 @@ _perf_event_refresh,1,P
 account_event,1,P
 account_guest_time,1,P
 account_system_time,1,P
+acpi_ac_init,1,P
+acpi_ac_notify,1,P
 acpi_acquire_global_lock,1,P
 acpi_add_power_resource,1,P
 acpi_ata_match,1,P
@@ -1647,6 +1652,9 @@ acpi_bus_attach,1,P
 acpi_bus_get_ejd,1,P
 acpi_bus_register_early_device,1,P
 acpi_bus_scan,1,P
+acpi_button_notify,1,P
+acpi_button_notify_run,1,P
+acpi_button_remove_fs,1,P
 acpi_check_resource_conflict,1,P
 acpi_clear_gpe,1,P
 acpi_data_show,1,P
@@ -1664,7 +1672,6 @@ acpi_dev_resource_io,1,P
 acpi_device_add,1,P
 acpi_device_hotplug,1,P
 acpi_device_update_power,1,P
-acpi_disable_gpe,1,P
 acpi_disable_wakeup_device_power,1,P
 acpi_ds_exec_begin_op,1,P
 acpi_ds_exec_end_op,1,P
@@ -1706,9 +1713,13 @@ acpi_info_matches_ids,1,P
 acpi_init,1,P
 acpi_init_device_object,1,P
 acpi_install_interface_handler,1,P
+acpi_lid_notify,1,P
+acpi_lid_notify_state,1,P
+acpi_lid_update_state,1,P
 acpi_match_madt,1,P
 acpi_mipi_add_crs_csi2,1,P
 acpi_mipi_check_crs_csi2,1,P
+acpi_notifier_call_chain,1,P
 acpi_ns_attach_data,1,P
 acpi_ns_detach_data,1,P
 acpi_ns_get_next_node_typed,1,P
@@ -1731,7 +1742,9 @@ acpi_power_up_if_adr_present,1,P
 acpi_processor_check_duplicates,1,P
 acpi_processor_ffh_cstate_probe_cpu,1,P
 acpi_processor_set_pdc,1,P
+acpi_quirk_skip_acpi_ac_and_battery,1,P
 acpi_release_power_resource,1,P
+acpi_remove_fixed_event_handler,1,P
 acpi_request_region,1,P
 acpi_res_consumer_cb,1,P
 acpi_reserve_initial_tables,1,P
@@ -1757,11 +1770,16 @@ acpi_tb_create_local_fadt,1,P
 acpi_tb_put_table,1,P
 acpi_tie_acpi_dev,1,P
 acpi_untie_nondev_subnodes,1,P
+acpi_ut_check_address_range,1,P
 acpi_ut_evaluate_numeric_object,1,P
 acpi_ut_execute_CLS,1,P
 acpi_ut_execute_STA,1,P
 acpi_ut_execute_UID,1,P
 acpi_ut_execute_power_methods,1,P
+acpi_ut_get_interface,1,P
+acpi_ut_install_interface,1,P
+acpi_ut_remove_interface,1,P
+acpi_ut_update_interfaces,1,P
 acpi_ut_walk_package_tree,1,P
 acpi_video_bus_device_release,1,P
 add_boot_memory_ranges,1,P
@@ -2985,6 +3003,8 @@ pool_mayday_timeout,1,P
 pop_stack,1,P
 populate_cand_cache,1,P
 populate_rootfs,1,P
+power_supply_changed,1,P
+power_supply_unregister,1,P
 prb_first_seq,1,P
 prb_reserve_in_last,1,P
 prealloc_elems_and_freelist,1,P

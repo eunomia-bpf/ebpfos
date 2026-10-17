@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+17168,acpi_ut_get_resource_length,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,21,21,V
+17169,acpi_ut_get_resource_header_length,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,12,12,V
+17170,acpi_ut_get_resource_end_tag,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17171,acpi_ut_push_generic_state,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,15,15,V
+17172,acpi_ut_pop_generic_state,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,12,12,V
+17173,acpi_ut_create_generic_state,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,10,10,V
+17174,acpi_ut_create_thread_state,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17175,acpi_ut_create_update_state,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,17,17,V
+17176,acpi_ut_create_pkg_state,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+17177,acpi_ut_create_control_state,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,10,10,V
+17178,acpi_ut_delete_generic_state,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,14,14,V
+17179,acpi_ut_print_string,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17180,acpi_ut_repair_name,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17181,acpi_ut_convert_octal_string,1,rejected,-22,loop_bound: infinite loop detected at insn #,46,46,U
+17182,acpi_ut_insert_digit,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg3,22,22,V
+17183,acpi_ut_convert_decimal_string,1,rejected,-22,loop_bound: infinite loop detected at insn #,50,50,U
+17184,acpi_ut_convert_hex_string,1,rejected,-22,loop_bound: infinite loop detected at insn #,64,64,U
+17185,acpi_ut_remove_leading_zeros,1,rejected,-22,loop_bound: infinite loop detected at insn #,16,16,U
+17186,acpi_ut_remove_whitespace,1,rejected,-22,loop_bound: infinite loop detected at insn #,61,61,U
+17187,acpi_ut_detect_hex_prefix,1,admitted,0,,,,
+17188,acpi_ut_remove_hex_prefix,1,admitted,0,,,,
+17189,acpi_ut_detect_octal_prefix,1,admitted,0,,,,
+17190,acpi_ut_strtoul64,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17191,acpi_ut_implicit_strtoul64,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17192,acpi_ut_explicit_strtoul64,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17193,acpi_remove_interface,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17194,acpi_purge_cached_objects,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17195,acpi_install_interface_handler,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,16,16,V
+17196,acpi_install_interface,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17197,acpi_decode_pld_buffer,1,rejected,-22,ownership: # must be referenced or trusted,42,42,U
+17198,acpi_check_address_range,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17199,acpi_terminate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17200,acpi_update_interfaces,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17201,acpi_initialize_subsystem,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17202,acpi_enable_subsystem,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17203,acpi_initialize_objects,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17204,acpi_warning,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17205,acpi_info,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17206,acpi_exception,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17207,acpi_error,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17208,acpi_bios_warning,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17209,acpi_bios_exception,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17210,acpi_bios_error,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17211,acpi_release_mutex,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17212,acpi_ut_get_mutex_object,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+17213,acpi_acquire_mutex,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17214,acpi_ac_exit,1,admitted,0,,,,
+17215,acpi_ac_probe,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17216,acpi_ac_remove,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17217,acpi_ac_notify,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17218,acpi_ac_get_state,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17219,get_ac_property,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17220,acpi_ac_battery_notify,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17221,__initstub__kmod_ac__192_315_acpi_ac_init6,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17222,acpi_ac_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17223,acpi_button_exit,1,admitted,0,,,,
+17224,acpi_button_probe,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17225,acpi_button_remove,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17226,acpi_button_event,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17227,acpi_lid_notify,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17228,acpi_button_notify,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,8,V
+17229,acpi_button_remove_fs,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",16,16,V
+17230,acpi_lid_update_state,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17231,acpi_lid_notify_state,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
