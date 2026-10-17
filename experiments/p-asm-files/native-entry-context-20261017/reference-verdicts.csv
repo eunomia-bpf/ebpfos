@@ -1,0 +1,13 @@
+arm,context,expected_admission,admitted,load_only,stop
+before,outside_rcu,0,0,1,kernel func find_task_by_vpid requires RCU critical section protection
+before,inside_rcu,1,1,0,admitted
+before,acquire_after_unlock,0,0,1,R1 must be a rcu pointer
+before,reference_after_unlock,1,1,0,admitted
+before,nested_outer_rcu,1,1,0,admitted
+before,relock_expired_pointer,0,0,1,R1 must be a rcu pointer
+after-final,outside_rcu,0,0,1,kernel func find_task_by_vpid requires RCU critical section protection
+after-final,inside_rcu,1,1,0,admitted
+after-final,acquire_after_unlock,0,0,1,R1 must be a rcu pointer
+after-final,reference_after_unlock,1,1,0,admitted
+after-final,nested_outer_rcu,1,1,0,admitted
+after-final,relock_expired_pointer,0,0,1,R1 must be a rcu pointer

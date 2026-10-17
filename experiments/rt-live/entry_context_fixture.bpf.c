@@ -7,6 +7,29 @@
 #define RT_CONTEXT_CASE 0
 #endif
 
+/* RCU cases are cold eligibility controls. The diagnostic loader deliberately
+ * uses implicit RCU; only the selected native export's reachable graph counts.
+ * No control body is installed over a native function or executed bare.
+ */
+#if RT_CONTEXT_CASE >= 7
+struct task_struct { int pid; };
+extern struct task_struct *find_task_by_vpid(int pid) __ksym;
+extern struct task_struct *bpf_task_acquire(struct task_struct *task) __ksym;
+extern void bpf_task_release(struct task_struct *task) __ksym;
+extern void bpf_rcu_read_lock(void) __ksym;
+extern void bpf_rcu_read_unlock(void) __ksym;
+static __noinline unsigned long implicit_rcu(int pid)
+{
+ return find_task_by_vpid(pid) != 0;
+}
+#if RT_CONTEXT_CASE == 10
+static long rcu_callback(__u32 index, void *context)
+{
+ return implicit_rcu(index + 1);
+}
+#endif
+#endif
+
 static __always_inline unsigned long restricted_helper(void)
 {
  return bpf_ktime_get_ns();
@@ -32,7 +55,28 @@ static long callback(__u32 index, void *context)
 
 __noinline unsigned long randomize_page(unsigned long start, unsigned long range)
 {
-#if RT_CONTEXT_CASE == 1
+#if RT_CONTEXT_CASE == 7
+ return (find_task_by_vpid(start) != 0) + range;
+#elif RT_CONTEXT_CASE == 8
+ struct task_struct *task;
+ unsigned long result = 0;
+ bpf_rcu_read_lock();
+ bpf_rcu_read_lock();
+ task = find_task_by_vpid(start);
+ if (task)
+  task = bpf_task_acquire(task);
+ bpf_rcu_read_unlock();
+ bpf_rcu_read_unlock();
+ if (task) {
+  result = 1;
+  bpf_task_release(task);
+ }
+ return result + range;
+#elif RT_CONTEXT_CASE == 9
+ return implicit_rcu(start) + range;
+#elif RT_CONTEXT_CASE == 10
+ return start + bpf_loop(2, rcu_callback, 0, range);
+#elif RT_CONTEXT_CASE == 1
  return start + range + restricted_helper();
 #elif RT_CONTEXT_CASE == 2
  return callee(start) + range;
@@ -51,6 +95,10 @@ SEC("syscall") int context_fixture(void *context)
 {
  /* Every object contains the same disallowed helper in its diagnostic entry.
   * Cases 1, 2, 4 and 6 also reach it from the selected native export. */
+#if RT_CONTEXT_CASE >= 7
+ return randomize_page(1, 1) + implicit_rcu(1);
+#else
  return randomize_page(0, 1) + restricted_helper();
+#endif
 }
 char LICENSE[] SEC("license") = "GPL";

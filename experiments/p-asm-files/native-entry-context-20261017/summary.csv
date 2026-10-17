@@ -1,0 +1,17 @@
+metric,value
+native_interfaces,8518
+changed_native_contracts,0
+changed_native_flags,0
+sleepable_registrations,183
+rcu_protected_registrations,2
+scheduler_compiled,10
+scheduler_linked_before,10
+scheduler_linked_after,9
+scheduler_withheld,1
+new_admissions,0
+invalid_context_shapes_refused,3
+valid_context_shapes_retained,2
+native_comparison_pairs_per_image,12288
+differential_mismatches,0
+host_closure_controls,10
+new_call_path_instructions,0

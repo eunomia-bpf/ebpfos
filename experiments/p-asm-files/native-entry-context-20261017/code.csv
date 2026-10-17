@@ -1,0 +1,3 @@
+section,before_bytes,after_bytes,byte_identical,opcode_identical
+.text,2600,2600,True,True
+syscall,400,400,True,True

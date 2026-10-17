@@ -1,0 +1,8 @@
+attempt,result,evidence,final_credit
+forward-only task declaration,libbpf incompatible source prototype,control-kvm/before,0
+unused scalar formal optimized away,caller passes invalid args,control-kvm/before-prototype-fixed,0
+fresh native BTF,220 packet graphs lose full fown_struct; 1 private context graph grows,binding-audit.csv.gz;prototype-first-differences.json.gz,0
+changed KBUILD module and shifted initializer line,entry kfunc registration missing,control-kvm/after;initcall-order.json.gz,0
+full ten-entry switch,refused implicit RCU duty; no entries published,entry-kvm/compiled-final,0
+initial bitfield position,arg_cnt offset changes; corrected before execution,layout-after.json.gz;coherent-layout-after.json.gz,0
+selective native refresh,strict source ABI refused; rebuild exact owning units,refresh-verifier.json.gz,0

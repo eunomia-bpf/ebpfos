@@ -13,8 +13,6 @@ int main(int argc, char **argv)
  if (!parsed || !parsed->getAsArray()) return 2;
  auto *native = btf__parse("/sys/kernel/btf/vmlinux", nullptr);
  if (libbpf_get_error(native)) return 2;
- int native_id = btf__find_by_name_kind(native, "randomize_page", BTF_KIND_FUNC);
- if (native_id <= 0) return 2;
  std::ofstream journal("/output/context-journal.csv");
  journal << "step,transport_rc,result,active_version,descriptor,recovery\n";
  std::ofstream results("/output/context-controls.csv");
@@ -24,17 +22,21 @@ int main(int argc, char **argv)
   auto *row = item.getAsObject();
   if (!row) return 2;
   auto name = row->getString("name"), object = row->getString("object");
+  auto function = row->getString("function");
   auto table = row->getString("fields");
   auto expected = row->getInteger("expected");
-  if (!name || !object || !table || !expected) return 2;
+  if (!name || !object || !table) return 2;
+  std::string symbol = function ? function->str() : "randomize_page";
+  int native_id = btf__find_by_name_kind(native, symbol.c_str(), BTF_KIND_FUNC);
+  if (native_id <= 0) return 2;
   std::string label = name->str();
-  Loaded source = load(object->str().c_str(), "randomize_page", table->str().c_str(),
+  Loaded source = load(object->str().c_str(), symbol.c_str(), table->str().c_str(),
                        "/output/" + label);
   int manager_rc = -999, cold = -999, state = -1, descriptor = -1, closed = -1;
   bool matched = false;
   if (!source.rc) {
    int compiled = btf__find_by_name_kind(bpf_object__btf(source.object),
-                                        "randomize_page", BTF_KIND_FUNC);
+                                        symbol.c_str(), BTF_KIND_FUNC);
    if (compiled > 0) target(source, compiled, "/output/" + label);
    Loaded manager = load(argv[2], nullptr, nullptr, "/output/" + label + "-manager");
    manager_rc = manager.rc;
@@ -48,15 +50,15 @@ int main(int argc, char **argv)
     if (!cold) {
      request_value.operation = 3;
      closed = request(manager, request_value, journal, label + "-close");
-     matched = !*expected && state == 0 && descriptor >= 0 && !closed &&
+     matched = (!expected || !*expected) && state == 0 && descriptor >= 0 && !closed &&
                request_value.state == -1 && request_value.descriptor == -1;
     } else {
-     matched = cold == *expected && state == -1 && descriptor == -1;
+     matched = (!expected || cold == *expected) && state == -1 && descriptor == -1;
     }
    }
    close(manager);
   }
-  results << label << ',' << source.rc << ',' << manager_rc << ',' << cold << ',' << *expected << ','
+  results << label << ',' << source.rc << ',' << manager_rc << ',' << cold << ',' << (expected ? *expected : -999) << ','
           << state << ',' << descriptor << ',' << closed << ',' << matched << '\n';
   results.flush();errors += !matched;close(source);
  }

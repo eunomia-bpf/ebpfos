@@ -555,3 +555,6 @@ The [October17 native-subset scratch readback](../../experiments/wk-whole-kernel
 
 
 The [October17 pushed-output retirement](../history/wk-runs/wk-disk-retirement-20261017T0635Z/analysis.md) removes completed WK build scratch and old scoped raw only after pushed analysis/CSV readback, keeping two active build trees. It stops the idle scoped successor watcher before publication can launch a third tree. The active BusyBox predecessor remains an input despite being pushed; completed scheduler runtime inputs and actual tools stay compressed. File-entry/block sums and whole-workspace free-space observations are reported separately.
+
+
+The [October17 native-entry context rebuild/removals](../../experiments/p-asm-files/native-entry-context-20261017/analysis.md) repeats the live-thin-member trap:prior cleanup removed native_set.o and native_inline.o still named by the retained archive. Regenerate both from retained source before linking;the current checkpoint keeps every consumed member. Retire the two older already-pushed image views (168697856 allocated bytes). Current execution raw retires only after this analysis and bounded CSV extract push.

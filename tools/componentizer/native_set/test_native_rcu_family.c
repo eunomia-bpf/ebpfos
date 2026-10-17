@@ -21,10 +21,12 @@ static int load(unsigned function,unsigned lock,unsigned unlock,unsigned acquire
  count=0;
  emit(BPF_ALU64|BPF_MOV|BPF_X,6,1,0,0);
  if(mode)emit(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_KFUNC_CALL,0,lock);
+ if(mode==4)emit(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_KFUNC_CALL,0,lock);
  emit(BPF_LDX|BPF_W|BPF_MEM,1,6,0,0);
  emit(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_KFUNC_CALL,0,function);
  emit(BPF_ALU64|BPF_MOV|BPF_X,7,0,0,0);
- if(mode==2)emit(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_KFUNC_CALL,0,unlock);
+ if(mode==2 || mode==4 || mode==5)emit(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_KFUNC_CALL,0,unlock);
+ if(mode==5)emit(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_KFUNC_CALL,0,lock);
  unsigned branch=count;emit(BPF_JMP|BPF_JEQ|BPF_K,7,0,0,0);
  unsigned acquired_missing=0;
  if(mode==3) {
@@ -35,9 +37,9 @@ static int load(unsigned function,unsigned lock,unsigned unlock,unsigned acquire
   emit(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_KFUNC_CALL,0,unlock);
  }
  emit(BPF_LDX|BPF_W|BPF_MEM,8,7,pid_offset,0);
- if(mode==2 || mode==3) {
+ if(mode==2 || mode==3 || mode==5) {
   emit(BPF_ALU64|BPF_MOV|BPF_X,1,7,0,0);
-  if(mode==2) {
+  if(mode==2 || mode==5) {
    emit(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_KFUNC_CALL,0,acquire);
    unsigned empty=count;emit(BPF_JMP|BPF_JEQ|BPF_K,0,0,0,0);
    emit(BPF_ALU64|BPF_MOV|BPF_X,1,0,0,0);
@@ -51,7 +53,7 @@ static int load(unsigned function,unsigned lock,unsigned unlock,unsigned acquire
  unsigned join=count;
  instructions[branch].off=missing-branch-1;instructions[jump].off=join-jump-1;
  if(acquired_missing)instructions[acquired_missing].off=missing-acquired_missing-1;
- if(mode==1)emit(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_KFUNC_CALL,0,unlock);
+ if(mode==1 || mode==4 || mode==5)emit(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_KFUNC_CALL,0,unlock);
  emit(BPF_ALU64|BPF_MOV|BPF_X,0,8,0,0);
  emit(BPF_JMP|BPF_EXIT,0,0,0,0);
  char *log=calloc(1,131072);if(!log)exit(2);
@@ -76,18 +78,19 @@ int main(int argc,char **argv)
  for(unsigned n=0;n<btf_vlen(t);n++)if(!strcmp(btf__name_by_offset(types,m[n].name_off),"pid"))offset=btf_member_bit_offset(t,n)/8;
  if(!offset || offset>32767)return 2;
  char path[512];snprintf(path,sizeof(path),"%s/contexts.csv",argv[1]);FILE *out=fopen(path,"w");if(!out)return 2;
- fputs("context,expected_admission,admitted,load_only\n",out);int valid[2]={-1,-1},failures=0;
- for(unsigned mode=0;mode<4;mode++) {
-  int fd=load(function,lock,unlock,acquire,release,offset,mode,argv[1]);int expected=!after || mode==1 || mode==3;
-  fprintf(out,"%s,%d,%d,%d\n",mode==0?"outside_rcu":mode==1?"inside_rcu":mode==2?"acquire_after_unlock":"reference_after_unlock",expected,fd>=0,mode!=1 && mode!=3);
+ fputs("context,expected_admission,admitted,load_only\n",out);int valid[3]={-1,-1,-1},failures=0;
+ const char *names[]={"outside_rcu","inside_rcu","acquire_after_unlock","reference_after_unlock","nested_outer_rcu","relock_expired_pointer"};
+ for(unsigned mode=0;mode<6;mode++) {
+  int fd=load(function,lock,unlock,acquire,release,offset,mode,argv[1]);int expected=!after || mode==1 || mode==3 || mode==4;
+  fprintf(out,"%s,%d,%d,%d\n",names[mode],expected,fd>=0,mode!=1 && mode!=3 && mode!=4);
   failures+=(fd>=0)!=expected;
-  if(mode==1)valid[0]=fd;else if(mode==3)valid[1]=fd;else if(fd>=0)close(fd);
+  if(mode==1)valid[0]=fd;else if(mode==3)valid[1]=fd;else if(mode==4)valid[2]=fd;else if(fd>=0)close(fd);
  }
- fclose(out);if(valid[0]<0 || valid[1]<0 || failures)return 1;
+ fclose(out);if(valid[0]<0 || valid[1]<0 || valid[2]<0 || failures)return 1;
  // Native gettid/child lifecycle is the oracle. Only the protected graph runs;
  // NULL and reaped-task PIDs exercise the native RCU lookup.
  puts("mode,case,kind,native_pid,bpf_pid,input_changed");
- for(unsigned variant=0;variant<2;variant++) {
+ for(unsigned variant=0;variant<3;variant++) {
  for(unsigned trial=0;trial<4096;trial++) {
   unsigned kind=trial%4;int pid=(int)syscall(SYS_gettid),expected=pid;
   if(kind==1){pid=INT32_MAX;expected=0;}
@@ -102,5 +105,5 @@ int main(int argc,char **argv)
  struct bpf_prog_info info={};unsigned size=sizeof(info);if(bpf_prog_get_info_by_fd(valid[variant],&info,&size))return 1;
  fprintf(stderr,"RCU_COMPARISONS mode=%u pairs=4096 mismatches=0 jit_bytes=%u native_btf_id=%d pid_offset=%u\n",variant,info.jited_prog_len,function,offset);
  }
- close(valid[0]);close(valid[1]);btf__free(types);return 0;
+ close(valid[0]);close(valid[1]);close(valid[2]);btf__free(types);return 0;
 }

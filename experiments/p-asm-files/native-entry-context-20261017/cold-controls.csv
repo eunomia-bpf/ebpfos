@@ -1,0 +1,11 @@
+arm,case,load_rc,manager_load_rc,cold_rc,expected_cold_rc,state,descriptor,closed,matched
+before-abi-fixed,implicit-native-rcu,0,0,0,0,0,5,0,1
+before-abi-fixed,nested-explicit-reference,0,0,0,0,0,5,0,1
+before-abi-fixed,callee-implicit-rcu,0,0,0,0,0,5,0,1
+before-abi-fixed,callback-implicit-rcu,0,0,0,0,0,5,0,1
+before-abi-fixed,diagnostic-only-rcu,0,0,0,0,0,5,0,1
+after-probe,implicit-native-rcu,0,0,-95,-95,-1,-1,-1,1
+after-probe,nested-explicit-reference,0,0,0,0,0,5,0,1
+after-probe,callee-implicit-rcu,0,0,-95,-95,-1,-1,-1,1
+after-probe,callback-implicit-rcu,0,0,-95,-95,-1,-1,-1,1
+after-probe,diagnostic-only-rcu,0,0,0,0,0,5,0,1

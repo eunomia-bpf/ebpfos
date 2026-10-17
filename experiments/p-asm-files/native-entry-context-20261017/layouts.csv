@@ -1,0 +1,4 @@
+record,existing_fields_unchanged,before_size_align,after_size_align
+struct bpf_prog_aux,1,"| [sizeof=1376, align=8]","| [sizeof=1376, align=8]"
+struct bpf_subprog_info,1,"| [sizeof=120, align=8]","| [sizeof=120, align=8]"
+struct bpf_verifier_env,1,"| [sizeof=264008, align=8]","| [sizeof=264008, align=8]"
