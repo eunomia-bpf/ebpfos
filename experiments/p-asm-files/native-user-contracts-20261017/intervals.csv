@@ -1,0 +1,4 @@
+arm,syscalls,errors,seconds,nanoseconds
+native,6000,0,0,0
+compiled,6000,0,0,0
+failure,2001,0,0,0

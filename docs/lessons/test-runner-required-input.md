@@ -30,3 +30,8 @@ Check usage output and required arguments before interpreting a nonzero exit. Re
 ## Helper argument mismatch before rebind
 
 The [typed-store assembly control](../history/data/p-typed-store-asm-20261010.md) retains an initial host TypeError because invoke did not accept the input keyword used by the caller. The [attempt extract](../history/data/p-typed-store-asm-20261010.orchestration-attempts.csv) preserves the traceback and corrected rebind; the invalid call did not start the affected compiler operation. Inspect the helper's accepted arguments, keep setup failure separate from the later KVM load, and do not change compiler or verifier semantics to repair invocation. This repeats the same orchestration-entry versus measured-operation distinction.
+
+
+## SYSCALL test-run context channels, October 17
+
+The [native user-address family/CSVs](../../experiments/p-asm-files/native-user-contracts-20261017/analysis.md) initially reaches the native-call filter without the existing component flag, then tries an unauthorized context write, then supplies unsupported `ctx_out`. These are fixture failures, not copy-contract regressions. The corrected SYSCALL driver sets the existing component/sleepable flags, returns status, and treats `ctx_in` as the in/out buffer; it compares the unchanged request and all12288 accessible user bytes across4096 native/BPF cases. A kernel pointer substituted for the user address still rejects. Both initial and corrected attempts remain in `results/p-user-contracts-20261017/family-kvm/`; no new context-write authority or verifier relaxation was introduced.

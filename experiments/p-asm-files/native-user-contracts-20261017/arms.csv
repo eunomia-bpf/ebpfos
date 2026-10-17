@@ -1,0 +1,13 @@
+kind,arm,rc,active_together,errors,expected_failure,evidence
+scheduler,before-compiled,5,0,,True,results/p-user-contracts-20261017/scheduler-kvm/before-compiled
+scheduler,native,0,0,0,False,results/p-user-contracts-20261017/scheduler-kvm/native
+scheduler,compiled,0,9,0,False,results/p-user-contracts-20261017/scheduler-kvm/compiled
+scheduler,failure,1,9,2,True,results/p-user-contracts-20261017/scheduler-kvm/failure
+family,after,1,0,,True,results/p-user-contracts-20261017/family-kvm/after
+family,after-component,1,0,,True,results/p-user-contracts-20261017/family-kvm/after-component
+family,after-context,0,0,0,False,results/p-user-contracts-20261017/family-kvm/after-context
+family,after-return,1,0,,True,results/p-user-contracts-20261017/family-kvm/after-return
+family,before,0,0,0,False,results/p-user-contracts-20261017/family-kvm/before
+family,before-component,0,0,0,False,results/p-user-contracts-20261017/family-kvm/before-component
+family,before-final,0,0,0,False,results/p-user-contracts-20261017/family-kvm/before-final
+family,before-return,0,0,0,False,results/p-user-contracts-20261017/family-kvm/before-return

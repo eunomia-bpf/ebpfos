@@ -1,0 +1,5 @@
+arm,case,accepted,executed,stop,evidence
+before-final,family,False,False,R2 type=scalar expected=fp,results/p-user-contracts-20261017/family-kvm/before-final/family.verifier.bz2.gz
+before-final,negative,True,False,admitted,results/p-user-contracts-20261017/family-kvm/before-final/negative.verifier.bz2.gz
+after-context,family,True,True,admitted,results/p-user-contracts-20261017/family-kvm/after-context/family.verifier.bz2.gz
+after-context,negative,False,False,arg#1 address has incompatible address space,results/p-user-contracts-20261017/family-kvm/after-context/negative.verifier.bz2.gz

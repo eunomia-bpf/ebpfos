@@ -56,3 +56,8 @@ callers compile0→7 with unchanged image/definition; the leading interfaces blo
 overlapping paths.17 controls and8,192 generic KVM result/full-store pairs
 (including4,096 alias cases) pass. No original admission or execution is claimed;
 WK owns that measurement. Raw: `results/p-native-packet-markers-20261015/`.
+
+
+## Native user-address forwarding, October 17
+
+The [P forwarding rule/CSVs](../../experiments/p-asm-files/native-user-contracts-20261017/analysis.md) finds `put_timespec64` forwarding its user destination to the existing checked copy boundary, while its own native prototype lacks `arg:address`. A user type alone does not prove safe native handling: require matching image/source types and an entire-body forwarding proof, refusing reads, writes, escapes, unknown calls, stronger pointer promises and interposable bodies. The generic fixed point adds29 contracts; the affected scheduler syscall newly admits and joins8 retained entries, with4096 native syscall/direct-kfunc comparisons and0 differences. LLVM folds numeric address bounds into pointer ICmp against `inttoptr` literals; accepting only literal comparisons retains that control without allowing address escape. All8518 callable IDs/prototypes remain; the derived BTF preserves every old record, while final image assembly separately reconciles DATASEC/storage metadata. Preserve this stage distinction rather than asserting whole-image byte identity. Raw: `results/p-user-contracts-20261017/`.

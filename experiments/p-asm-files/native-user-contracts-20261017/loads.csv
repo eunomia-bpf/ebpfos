@@ -1,0 +1,9 @@
+arm,program,rc,stop,processed_instructions,evidence
+before-compiled,first,-13,R2 type=scalar expected=fp,407,results/p-user-contracts-20261017/scheduler-kvm/before-compiled/first.verifier.bz2.gz
+before-compiled,second,-13,R2 type=scalar expected=fp,407,results/p-user-contracts-20261017/scheduler-kvm/before-compiled/second.verifier.bz2.gz
+compiled,first,0,admitted,463,results/p-user-contracts-20261017/scheduler-kvm/compiled/first.verifier.bz2.gz
+compiled,second,0,admitted,463,results/p-user-contracts-20261017/scheduler-kvm/compiled/second.verifier.bz2.gz
+compiled,manager,0,admitted,189,results/p-user-contracts-20261017/scheduler-kvm/compiled/manager.verifier.bz2.gz
+failure,first,0,admitted,463,results/p-user-contracts-20261017/scheduler-kvm/failure/first.verifier.bz2.gz
+failure,second,0,admitted,463,results/p-user-contracts-20261017/scheduler-kvm/failure/second.verifier.bz2.gz
+failure,manager,0,admitted,189,results/p-user-contracts-20261017/scheduler-kvm/failure/manager.verifier.bz2.gz

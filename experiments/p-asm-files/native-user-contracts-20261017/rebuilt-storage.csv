@@ -1,0 +1,16 @@
+id,name,kind
+24033,.data,15
+24036,.rodata,15
+33989,__param,15
+78238,__param_debug.23244,14
+78239,__param_off.24275,14
+78240,__param_off.24584,14
+78241,__param_reset.23540,14
+78242,attr_update.396,14
+78243,bpf_seq_printf_btf_proto.8913,14
+78244,common_kfunc_set.11136,14
+78245,ebpfos_native_proto_capture_mmap_write_unlock.13791,14
+78246,ebpfos_native_proto_capture_vma_end_read.13385,14
+78247,ftrace_avail_fops.8272,14
+78248,iter_seq_info.9883,14
+78249,__btf_global_storage_2961,4
