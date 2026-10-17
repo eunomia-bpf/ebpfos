@@ -3163,3 +3163,36 @@ file_open_root,12803,"native-boundary: {""native_entries"":#,""native_bodies"":#
 ksys_truncate,12805,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,vfs_truncate
 __x64_sys_truncate,12806,native-boundary,native-boundary: outside original function lacks a checked native binding,ksys_truncate
 ksys_ftruncate,12808,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,do_ftruncate
+__x64_sys_ftruncate,12809,native-boundary,native-boundary: outside original function lacks a checked native binding,ksys_ftruncate
+ksys_fallocate,12810,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,vfs_fallocate
+__x64_sys_fallocate,12811,native-boundary,native-boundary: outside original function lacks a checked native binding,ksys_fallocate
+__x64_sys_faccessat,12812,native-boundary,native-boundary: outside original function lacks a checked native binding,do_faccessat
+__x64_sys_faccessat2,12814,native-boundary,native-boundary: outside original function lacks a checked native binding,do_faccessat
+__x64_sys_access,12815,native-boundary,native-boundary: outside original function lacks a checked native binding,do_faccessat
+__x64_sys_chdir,12816,"native-boundary: native inline get_current in __x64_sys_chdir: refused frame: non-scalar, computational or ",native-boundary: outside original function lacks a checked native binding,set_fs_pwd
+__x64_sys_fchdir,12817,"native-boundary: native inline get_current in __x64_sys_fchdir: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,set_fs_pwd
+__x64_sys_chroot,12818,"native-boundary: native inline get_current in __x64_sys_chroot: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,set_fs_root
+vfs_fchmod,12820,native-boundary,native-boundary: outside original function lacks a checked native binding,chmod_common
+__x64_sys_fchmod,12821,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,chmod_common
+__x64_sys_fchmodat2,12822,native-boundary,native-boundary: outside original function lacks a checked native binding,do_fchmodat
+do_fchmodat,12823,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,chmod_common
+__x64_sys_fchmodat,12824,native-boundary,native-boundary: outside original function lacks a checked native binding,do_fchmodat
+__x64_sys_chmod,12825,native-boundary,native-boundary: outside original function lacks a checked native binding,do_fchmodat
+do_fchownat,12827,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,chown_common
+__x64_sys_fchownat,12828,native-boundary,native-boundary: outside original function lacks a checked native binding,do_fchownat
+__x64_sys_chown,12829,native-boundary,native-boundary: outside original function lacks a checked native binding,do_fchownat
+__x64_sys_lchown,12830,native-boundary,native-boundary: outside original function lacks a checked native binding,do_fchownat
+vfs_fchown,12831,native-boundary,native-boundary: outside original function lacks a checked native binding,chown_common;mnt_drop_write_file;mnt_want_write_file
+ksys_fchown,12832,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,vfs_fchown
+__x64_sys_fchown,12833,native-boundary,native-boundary: outside original function lacks a checked native binding,ksys_fchown
+do_sys_openat2,12838,"native-boundary: native inline get_current in do_sys_openat2: refused frame: non-scalar, computational or m",native-boundary: outside original function lacks a checked native binding,build_open_flags
+vfs_iter_write,12847,"native-boundary: native inline __preempt_count_add in vfs_iter_write: refused frame: non-scalar, computatio",native-boundary: outside original function lacks a checked native binding,do_iter_readv_writev;rw_verify_area
+vfs_iter_read,12850,native-boundary,native-boundary: outside original function lacks a checked native binding,do_iter_readv_writev;rw_verify_area
+vfs_iocb_iter_write,12851,"native-boundary: native inline __preempt_count_add in vfs_iocb_iter_write: refused frame: non-scalar, compu",native-boundary: outside original function lacks a checked native binding,rw_verify_area
+vfs_iocb_iter_read,12852,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,rw_verify_area
+no_seek_end_llseek_size,12857,native-boundary,native-boundary: outside original function lacks a checked native binding,generic_file_llseek_size
+no_seek_end_llseek,12859,native-boundary,native-boundary: outside original function lacks a checked native binding,generic_file_llseek_size
+kernel_write,12860,"native-boundary: native inline __preempt_count_add in kernel_write: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,rw_verify_area
+kernel_read,12864,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,rw_verify_area
+generic_file_llseek,12868,native-boundary,native-boundary: outside original function lacks a checked native binding,generic_file_llseek_size
+fixed_size_llseek,12872,native-boundary,native-boundary: outside original function lacks a checked native binding,generic_file_llseek_size

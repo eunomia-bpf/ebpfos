@@ -108,6 +108,7 @@ pidfd_get_pid,6,P
 print_verifier_state,6,P
 register_syscore,6,P
 ring_buffer_record_on,6,P
+rw_verify_area,6,P
 simple_strtoull,6,P
 stack_slot_obj_get_spi,6,P
 task_work_cancel_match,6,P
@@ -141,6 +142,7 @@ flush_tlb_one_user,5,P
 ftrace_call_replace,5,P
 ftrace_probe_print,5,P
 ftrace_set_regex,5,P
+generic_file_llseek_size,5,P
 kill_pid_info_type,5,P
 lookup_address_in_pgd_attr,5,P
 mas_next_range,5,P
@@ -322,7 +324,9 @@ bpf_task_work_ctx_reset,3,P
 bpf_trampoline_update,3,P
 bpf_vlog_reset,3,P
 btf_type_nosize_or_null,3,P
+build_open_flags,3,P
 check_mem_region_access,3,P
+chmod_common,3,P
 clear_irq_vector,3,P
 clockevents_handle_noop,3,P
 copy_from_user_nofault,3,P
@@ -337,6 +341,9 @@ ct_irq_enter,3,P
 ct_irq_exit,3,P
 ct_nmi_enter,3,P
 ct_nmi_exit,3,P
+do_faccessat,3,P
+do_fchmodat,3,P
+do_fchownat,3,P
 do_no_restart_syscall,3,P
 do_page_cache_ra,3,P
 drain_pages_zone,3,P
@@ -420,6 +427,7 @@ requeue_task_rt,3,P
 ring_buffer_wake_waiters,3,P
 scalar32_min_max_add,3,P
 scalar_min_max_add,3,P
+set_fs_pwd,3,P
 set_user,3,P
 show_rcu_tasks_generic_gp_kthread,3,P
 smp_call_function_many_cond,3,P
@@ -634,7 +642,6 @@ btf_verifier_log_vsi,2,P
 bts_buffer_reset,2,P
 bts_update,2,P
 buffer_ref_release,2,P
-build_open_flags,2,P
 cache_mod,2,P
 cache_rendezvous_handler,2,P
 calc_global_load,2,P
@@ -652,6 +659,7 @@ check_map_access,2,P
 check_ram_in_range_map,2,P
 check_timeout,2,P
 chip_data_update,2,P
+chown_common,2,P
 cleanup,2,P
 clear_ftrace_pids,2,P
 clear_local_APIC,2,P
@@ -697,6 +705,7 @@ dmam_release,2,P
 do_call_rcu_ttrace,2,P
 do_getpgid,2,P
 do_idle,2,P
+do_iter_readv_writev,2,P
 do_mlock,2,P
 do_mprotect_pkey,2,P
 do_nanosleep,2,P
@@ -970,6 +979,7 @@ rto_next_cpu,2,P
 save_aux_ptr_type,2,P
 select_fallback_rq,2,P
 set_cpus_allowed_common,2,P
+set_fs_root,2,P
 set_tracer_flag,2,P
 sg_alloc_table,2,P
 sg_free_table,2,P
@@ -1917,7 +1927,6 @@ futex_wait_setup,1,P
 futex_wake_op,1,P
 fwspec_to_domain,1,P
 generic_file_direct_write,1,P
-generic_file_llseek_size,1,P
 generic_file_mmap_prepare,1,P
 get_boottime_timespec,1,P
 get_cpu_address_sizes,1,P
@@ -2097,6 +2106,9 @@ kstrtou16,1,P
 kswapd_clear_hopeless,1,P
 kswapd_init,1,P
 kswapd_run,1,P
+ksys_fallocate,1,P
+ksys_fchown,1,P
+ksys_ftruncate,1,P
 ksys_readahead,1,P
 ksys_setsid,1,P
 ksys_truncate,1,P
@@ -2181,6 +2193,8 @@ mm_free_global_asid,1,P
 mmap_action_prepare,1,P
 mmap_init,1,P
 mmput_async_fn,1,P
+mnt_drop_write_file,1,P
+mnt_want_write_file,1,P
 modify_user_hw_breakpoint,1,P
 move_freepages_block,1,P
 mp_unmap_irq,1,P
@@ -2486,8 +2500,6 @@ seq_buf_to_user,1,P
 set_callee_state,1,P
 set_cpu_online,1,P
 set_cyc2ns_scale,1,P
-set_fs_pwd,1,P
-set_fs_root,1,P
 set_groups,1,P
 set_irq_wake_real,1,P
 set_is_seen,1,P
@@ -2691,6 +2703,8 @@ verbose_arg_track,1,P
 verify_equivalence_table,1,P
 verify_patch,1,P
 version_sysfs_builtin,1,P
+vfs_fallocate,1,P
+vfs_fchown,1,P
 vfs_fsync_range,1,P
 vfs_parse_monolithic_sep,1,P
 vfs_truncate,1,P
