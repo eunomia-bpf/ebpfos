@@ -146,3 +146,12 @@ byte-checked against the retained catalog archive. [Archives](log-retry8459-data
 [tools](log-retry8459-data/tools.csv), [build inputs](log-retry8459-data/controller-build-inputs.csv).
 No whole-image batch or new timing study runs. Canonical next intake is
 current-functions.json.gz under this raw root.
+
+After feature `7d6d0dc5e` and its analysis/extracts reached origin/main,
+removed the completed log-retry8459 scratch:4,963 files/506,891,843
+logical bytes. Inventory preceded deletion; all339 archived graph/authority/IR
+triples, five actual cold-control input sets, both reusable runtime binaries,
+409 build inputs and48 archived tool binaries passed readback. All339 durable
+canonical triples, actual unchanged image, reusable controller/manager, raw nine
+boots, failed attempts and code readbacks remain. Two RT build roots remain.
+[Retirement](log-retry8459-data/retirement.csv).
