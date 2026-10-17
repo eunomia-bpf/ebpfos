@@ -1,6 +1,6 @@
 callee,measured_roots_refused,owner
-irqentry_enter,15,P
-irqentry_exit,15,P
+irqentry_enter,16,P
+irqentry_exit,16,P
 _dev_printk,12,P
 nvidia_force_enable_hpet,11,P
 on_each_cpu_cond_mask,9,P
@@ -32,8 +32,10 @@ __copy_xstate_to_uabi_buf,3,P
 __die_body,3,P
 __die_header,3,P
 __e820__range_update,3,P
+__kernel_physical_mapping_init,3,P
 __raw_xsave_addr,3,P
 __x86_pmu_enable_event,3,P
+_e820__mapped_any,3,P
 acpi_table_print_madt_entry,3,P
 apic_soft_disable,3,P
 assign_vector_locked,3,P
@@ -45,6 +47,7 @@ cpupri_find_fitness,3,P
 crash_nmi_callback,3,P
 entity_lag,3,P
 find_lowest_rq,3,P
+fixup_vdso_exception,3,P
 fpu_sync_fpstate,3,P
 get_branch_type,3,P
 get_option,3,P
@@ -69,11 +72,13 @@ x86_event_sysfs_show,3,P
 x86_match_cpu,3,P
 x86_perf_event_update,3,P
 xstate_calculate_size,3,P
+__bad_area_nosemaphore,2,P
 __bitmap_weight,2,P
 __bts_event_start,2,P
 __do_trace_reschedule_entry,2,P
 __do_trace_reschedule_exit,2,P
 __e820__mapped_all,2,P
+__init_extra_mapping,2,P
 __intel_pmu_snapshot_branch_stack,2,P
 __memblock_reserve,2,P
 __migrate_task,2,P
@@ -82,10 +87,10 @@ __set_cyc2ns_scale,2,P
 __setup_APIC_LVTT,2,P
 __wait_on_bit,2,P
 __xstate_dump_leaves,2,P
-_e820__mapped_any,2,P
 amd_fill_cpuid4_info,2,P
 amd_pmu_check_overflow,2,P
 arch_exit_to_user_mode_prepare.842,2,P
+bad_area_nosemaphore,2,P
 bts_buffer_reset,2,P
 bts_update,2,P
 cache_rendezvous_handler,2,P
@@ -111,7 +116,6 @@ fair_server_pick_task,2,P
 find_get_task,2,P
 find_later_rq,2,P
 find_lock_later_rq,2,P
-fixup_vdso_exception,2,P
 fpstate_reset,2,P
 freq_invariance_enable,2,P
 ftrace_modify_code_direct,2,P
@@ -127,7 +131,9 @@ intel_collect_cpu_info,2,P
 intel_pmu_lbr_disable_all,2,P
 intel_set_tfa,2,P
 irqchip_fwnode_get_name,2,P
+is_prefetch,2,P
 is_swbp_insn,2,P
+kernelmode_fixup_or_oops,2,P
 math_error,2,P
 memblock_free,2,P
 mp_map_gsi_to_irq,2,P
@@ -136,6 +142,7 @@ msr_event_update,2,P
 notify_die,2,P
 oops_begin,2,P
 oops_end,2,P
+page_fault_oops,2,P
 parse_omr_data_source,2,P
 pebs_update_state,2,P
 perf_ibs_pmu_init,2,P
@@ -143,6 +150,7 @@ perf_sample_event_took,2,P
 pick_next_pushable_dl_task,2,P
 pick_next_pushable_task,2,P
 place_entity,2,P
+populate_extra_pmd,2,P
 pt_buffer_reset_markers,2,P
 pt_buffer_reset_offsets,2,P
 pt_config_buffer,2,P
@@ -175,6 +183,7 @@ MP_lintsrc_info,1,P
 MP_processor_info,1,P
 __amd_pmu_enable_all,1,P
 __apic_intr_mode_select,1,P
+__bad_area,1,P
 __bpf_arch_ibpb,1,P
 __checkparam_dl,1,P
 __do_trace_call_function_entry,1,P
@@ -183,6 +192,8 @@ __do_trace_emulate_vsyscall,1,P
 __do_trace_irq_matrix_remove_reserved,1,P
 __do_trace_irq_work_entry,1,P
 __do_trace_irq_work_exit,1,P
+__do_trace_page_fault_kernel,1,P
+__do_trace_page_fault_user,1,P
 __do_trace_vector_alloc,1,P
 __do_trace_vector_alloc_managed,1,P
 __do_trace_vector_clear,1,P
@@ -201,7 +212,6 @@ __early_make_pgtable,1,P
 __emulate_vsyscall,1,P
 __flush_tlb_all,1,P
 __getparam_dl,1,P
-__kernel_physical_mapping_init,1,P
 __lapic_update_tsc_freq,1,P
 __p4_pmu_enable_event,1,P
 __setparam_dl,1,P
@@ -241,6 +251,7 @@ arch_cpu_idle_prepare,1,P
 arch_early_ioapic_init,1,P
 arch_exit_to_user_mode_prepare,1,P
 assign_managed_vector,1,P
+bad_area_access_error,1,P
 boot_params_ksysfs_init,1,P
 bp_init_aperfmperf,1,P
 bts_event_start,1,P
@@ -294,7 +305,10 @@ dl_task_check_affinity,1,P
 do_initcalls,1,P
 do_int3,1,P
 do_int3_user,1,P
+do_kern_addr_fault,1,P
+do_sigbus,1,P
 do_sync_core,1,P
+do_user_addr_fault,1,P
 driver_init,1,P
 e820__range_remove,1,P
 e820__register_nvs_regions,1,P
@@ -306,8 +320,10 @@ early_iounmap,1,P
 early_memremap,1,P
 early_parse_cmdline,1,P
 effective_cpu_util,1,P
+emulate_vsyscall_pf,1,P
 enable_IO_APIC,1,P
 enqueue_pushable_dl_task,1,P
+fault_in_kernel_space,1,P
 ffh_cstate_init,1,P
 find_blobs_in_containers,1,P
 find_irq_entry,1,P
@@ -315,6 +331,7 @@ find_lock_lowest_rq,1,P
 find_microcode_in_initrd,1,P
 find_oprom,1,P
 fixup_ht_bug,1,P
+flush_tlb_one_user,1,P
 force_exit_sig,1,P
 fpu__exception_code,1,P
 fpu__init_system_early_generic,1,P
@@ -404,6 +421,7 @@ irq_matrix_reserve,1,P
 irq_matrix_reserve_managed,1,P
 irqentry_nmi_enter,1,P
 irqentry_nmi_exit,1,P
+is_errata93,1,P
 knc_pmu_disable_all,1,P
 knc_pmu_enable_all,1,P
 ksysfs_init,1,P
@@ -413,6 +431,8 @@ lnl_latency_data,1,P
 load_builtin_intel_microcode,1,P
 load_ucode_amd_bsp,1,P
 load_ucode_intel_bsp,1,P
+lock_mm_and_find_vma,1,P
+lock_vma_under_rcu,1,P
 mask_and_ack_8259A,1,P
 match_id,1,P
 memblock_alloc_try_nid,1,P
@@ -434,10 +454,12 @@ nmi_handle,1,P
 not_visible,1,P
 notify_debug,1,P
 oops_enter,1,P
+pagefault_out_of_memory,1,P
 paranoid_xstate_size_valid,1,P
 parse_legacy,1,P
 parse_memmap_one,1,P
 pat_bp_init,1,P
+pci_iommu_alloc,1,P
 pci_iommu_init,1,P
 pci_serr_error,1,P
 pebs_update_adaptive_cfg,1,P
@@ -456,13 +478,13 @@ perf_perm_irq_work_exit,1,P
 perf_pmu_register,1,P
 perf_pmu_resched,1,P
 perf_report_aux_output_id,1,P
+pgtable_bad,1,P
 pick_earliest_pushable_dl_task,1,P
 pick_next_task_fair,1,P
 pit_hpet_ptimer_calibrate_cpu,1,P
 pit_timer_init,1,P
 pnc_latency_data,1,P
 poison_endbr,1,P
-populate_extra_pmd,1,P
 populate_rootfs,1,P
 preempt_schedule_common,1,P
 prepare_to_wait_exclusive,1,P
@@ -514,6 +536,7 @@ smp_text_poke_int3_handler,1,P
 spec_ctrl_current,1,P
 speculation_ctrl_update_current,1,P
 split_mem_range,1,P
+spurious_kernel_fault,1,P
 start_kernel,1,P
 start_sync_check_timer,1,P
 stop_machine_cpuslocked,1,P
@@ -533,6 +556,8 @@ topology_get_logical_id,1,P
 trace_initcall_finish_cb,1,P
 trace_initcall_level_cb,1,P
 trace_initcall_start_cb,1,P
+trace_page_fault_kernel,1,P
+trace_page_fault_user,1,P
 trace_reschedule_entry,1,P
 trace_reschedule_exit,1,P
 trace_syscall_enter,1,P
@@ -550,6 +575,8 @@ uprobe_get_trap_addr,1,P
 uprobe_pre_sstep_notifier,1,P
 verify_equivalence_table,1,P
 verify_patch,1,P
+vmemmap_populate_address,1,P
+vmemmap_populate_hugepages,1,P
 work_on_cpu_key,1,P
 write_cr0,1,P
 write_ok_or_segv,1,P

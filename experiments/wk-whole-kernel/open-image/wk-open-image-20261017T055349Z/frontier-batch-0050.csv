@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+2379,kernel_ident_mapping_free,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,4,V
+2380,kernel_ident_mapping_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2381,ident_p4d_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2382,ident_pud_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2383,ident_pmd_init,1,admitted,0,,,,
+2384,arch_sync_kernel_mappings,1,admitted,0,,,,
+2385,sync_global_pgds,1,rejected,-13,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",28,28,V
+2386,set_pte_vaddr_p4d,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",25,25,V
+2387,fill_pud,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2388,__set_pte_vaddr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2389,fill_pmd,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2390,fill_pte,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2391,spp_getpage,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2392,set_pte_vaddr_pud,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",18,18,V
+2393,set_pte_vaddr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2394,populate_extra_pmd,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2395,populate_extra_pte,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2396,init_extra_mapping_wb,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2397,__init_extra_mapping,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2398,init_extra_mapping_uc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2399,cleanup_highmap,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2400,kernel_physical_mapping_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2401,__kernel_physical_mapping_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2402,phys_p4d_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2403,phys_pud_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2404,phys_pmd_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2405,phys_pte_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2406,kernel_physical_mapping_change,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2407,initmem_init,1,admitted,0,,,,
+2408,paging_init,1,admitted,0,,,,
+2409,arch_mm_preinit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2410,mem_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2411,preallocate_vmalloc_pages,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2412,mark_rodata_ro,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2413,set_memory_block_size_order,1,admitted,0,,,,
+2414,memory_block_size_bytes,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2415,vmemmap_set_pmd,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2416,vmemmap_use_new_sub_pmd,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2417,vmemmap_check_pmd,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2418,vmemmap_populate,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2419,vmemmap_populate_print_last,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2420,trace_raw_output_exceptions,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2421,trace_event_raw_event_exceptions,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+2422,perf_trace_exceptions,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+2423,__traceiter_page_fault_user,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,36,V
+2424,__probestub_page_fault_user,1,admitted,0,,,,
+2425,__traceiter_page_fault_kernel,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,36,V
+2426,__probestub_page_fault_kernel,1,admitted,0,,,,
+2427,__bpf_trace_exceptions,1,admitted,0,,,,
+2428,fault_in_kernel_space,1,admitted,0,,,,
+2429,exc_page_fault,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2430,trace_page_fault_user,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2431,trace_page_fault_kernel,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2432,do_kern_addr_fault,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2433,do_user_addr_fault,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2434,is_errata93,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2435,page_fault_oops,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2436,pgtable_bad,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2437,bad_area_nosemaphore,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2438,bad_area_access_error,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2439,kernelmode_fixup_or_oops,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2440,do_sigbus,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2441,is_prefetch,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,5,V
+2442,__bad_area,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
