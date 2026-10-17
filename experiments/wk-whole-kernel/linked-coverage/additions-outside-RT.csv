@@ -2,12 +2,4 @@ function,id,source,scheduler,VFS_core,BusyBox,kind,source_ids
 __sched_clock_gtod_offset,4866,kernel-src/kernel/sched/clock.c,True,False,False,scheduler logic and initialization,P-boundary-composition
 cond_tick_broadcast_enter,4560,kernel-src/kernel/sched/idle.c,True,False,False,scheduler logic and initialization,P-boundary-composition
 cond_tick_broadcast_exit,4561,kernel-src/kernel/sched/idle.c,True,False,False,scheduler logic and initialization,P-boundary-composition
-lru_add_drain_all,11204,kernel-src/mm/swap.c,False,False,False,other module,WK-ready-mm
-lru_add_drain_per_cpu,11206,kernel-src/mm/swap.c,False,False,False,other module,WK-ready-mm
-lru_cache_disable,11207,kernel-src/mm/swap.c,False,False,False,other module,WK-ready-mm
-mapping_evict_folio,11222,kernel-src/mm/truncate.c,False,False,False,other module,WK-ready-mm
-shmem_mapping,11393,kernel-src/mm/shmem.c,False,False,False,other module,WK-ready-mm
 shmem_truncate_range,11378,kernel-src/mm/shmem.c,False,False,False,other module,WK-ready-mm
-vma_is_anon_shmem,11432,kernel-src/mm/shmem.c,False,False,False,other module,WK-ready-mm
-vma_is_shmem,11433,kernel-src/mm/shmem.c,False,False,False,other module,WK-ready-mm
-zone_reclaimable_pages,11338,kernel-src/mm/vmscan.c,False,False,False,other module,WK-ready-mm

@@ -4,12 +4,12 @@
 
 | Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,411/20,965** | ≥165 witnessed (any wave) | Unmeasured |
+| Whole image | **2,415/20,965** | ≥166 witnessed (any wave) | Unmeasured |
 | Target kernel/sched | **275/827** | ≥68 witnessed (any wave) | Unmeasured |
 | VFS core fs/*.c | **97/1,684** | ≥12 witnessed (any wave) | Unmeasured |
 | BusyBox paths | **146/1,012** | ≥126 witnessed (any wave) | Unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,399 +12 distinct scoped lane names;scheduler +3 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,399,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,411 +4 distinct scoped lane names;scheduler +3 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,411,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
 Per-process plus agent evolution: **2 bounded no-hook loops; memory component 2 exports**. **PoC8 remains unaccepted; profile variants stopped.** [Latest actual entry cut](ready-mm/analysis.md):**+9 whole-image/+0 scheduler/+0 BusyBox**,all mm logic;9 links/restorations per switched KVM arm,90 matched entry-byte checks. Ten new offers:9 own/9 complete loads admit;`lruvec_lru_size`hits jump-sequence complexity atPC34/68,281 processed,limits unchanged. RT independently supplies8 reused receipts. All-eBPF closure,hits and call cost remain unestablished. [Prior image retry](image-registration/analysis.md)and[credential closure](callee-closure/analysis.md)retain zero-gain barriers.
