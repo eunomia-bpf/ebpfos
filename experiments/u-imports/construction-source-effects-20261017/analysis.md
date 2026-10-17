@@ -128,3 +128,10 @@ packet and differential summary remain unchanged under `previous-live-handoff/`;
 [locations/hashes](retained-handoff.csv), without new historical execution credit.
 After push, retire this owned build and preceding published raw only with a
 persisted inventory, keeping the current compressed evidence.
+
+After2b053e59b reached origin/main, retired the owned build and preceding pushed
+assembly-proof raw root: **3,879 files/233,611,392 logical bytes**. All3,805
+regular archive members matched; its pushed SHA was checked again and the
+inventory fsynced before removal. Zero U build trees remain. Current compressed
+compiler/source/paired metadata and fresh KVM evidence remain, with the unchanged
+older32-name source handoff. [Inventory](retirement.csv).

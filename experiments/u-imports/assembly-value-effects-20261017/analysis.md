@@ -111,3 +111,15 @@ handoff remain retained. The preceding raw archive and its older host/failed
 transcripts are no longer present; all11 preceding after-table hashes match this
 step's retained before output. [Inventory](retirement.csv),
 [retained handoff](retained-handoff.csv).
+
+After the next [constructor-effect correction](../construction-source-effects-20261017/analysis.md)
+was pushed, this step's raw root `results/u-assembly-writers-20261017/` was
+retired:74 files/34,925,709 logical bytes. Analysis/CSV extracts were already
+pushed. Its raw archive and older failed/host transcripts are no longer retained.
+All11 published after-table hashes match the next step's retained before output;
+the complete independent source/tool/metadata closure remains compressed there.
+The unchanged32-name live source/authority handoff and historical differential
+summary are now at `results/u-construction-effects-20261017/previous-live-handoff/`.
+[Inventory](../construction-source-effects-20261017/retirement.csv),
+[locations/hashes](../construction-source-effects-20261017/retained-handoff.csv).
+No new execution or admission follows from retirement.
