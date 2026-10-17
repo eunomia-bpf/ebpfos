@@ -1,2 +1,2 @@
-saved_class,instrumentation,logic,affected_bodies,interfaces,selected_calls,advanced,admitted,lost,complete_graphs,scheduler_linked_in_place_delta,removed_bpf_instructions,caller_controls,export_cases,kvm_pairs,differences,scope
-80,69,11,4,16,55,2,2,0,2,0,55,29,8,8192,0,paired four-body KVM check only; WK full census and RT activation pending
+saved_class,instrumentation,logic,affected_bodies,interfaces,selected_calls,advanced,admitted,lost,complete_graphs,scheduler_linked_in_place_delta,removed_bpf_instructions,caller_controls,export_cases,kvm_pairs,differences,scope,btf_cases
+80,69,11,4,16,55,2,2,0,2,0,55,29,8,8192,0,paired four-body KVM check only; WK full census and RT activation pending,2
