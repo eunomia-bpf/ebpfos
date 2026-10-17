@@ -1,0 +1,9 @@
+suite,arm,cases,passed,scope,raw
+pointer_field_facts,before,55,1,host source evidence,results/u-pointer-word-evidence-20261017/before-pointer_field_facts.log.gz
+source_pointer_words,before,21,1,host source evidence,results/u-pointer-word-evidence-20261017/before-source_pointer_words.log.gz
+pointer_field_facts,after,55,1,host source evidence,results/u-pointer-word-evidence-20261017/after-pointer_field_facts.log.gz
+source_pointer_words,after,21,1,host source evidence,results/u-pointer-word-evidence-20261017/after-source_pointer_words.log.gz
+word-controls,after,11,1,host source evidence,results/u-pointer-word-evidence-20261017/word-controls.log.gz
+after-field_write_table,paired or unchanged authority,44,1,host source evidence,results/u-pointer-word-evidence-20261017/after-field_write_table.log.gz
+after-bulk_writer_effects,paired or unchanged authority,16,1,host source evidence,results/u-pointer-word-evidence-20261017/after-bulk_writer_effects.log.gz
+bounded-current-pair,paired or unchanged authority,9,1,host source evidence; bounded pair adapts only legacy baseline assertion,results/u-pointer-word-evidence-20261017/bounded-current-pair.log.gz

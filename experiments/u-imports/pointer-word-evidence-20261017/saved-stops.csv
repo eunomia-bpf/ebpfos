@@ -1,0 +1,9 @@
+function,id,compiled,own_body_verdict,stage,diagnostic,fresh_load
+__common_interrupt,928,False,not_compiled,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in __common_interrupt at line 2161133141,0
+__switch_to,744,False,not_compiled,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,0
+__sysvec_apic_timer_interrupt,2022,False,not_compiled,native-boundary,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO,0
+__sysvec_x86_platform_ipi,931,False,not_compiled,native-boundary,"{""native_entries"":2,""native_bodies"":0,""native_calls"":2,""forwarded_user_addresses"":0,""forwarded_scalar_bounds"":0,""erased_object_inputs"":0,""cpu_instance_null_comparisons"":0,""native_addressable_memory_free"":0,""stock_helper_reads"":0,""native_deferred_initializers"":0,""native_inline_frames"":0,""native_inline_refusals"":0}",0
+bpf_async_irq_worker,,,not_in_completed_prefix,,,0
+bpf_timer_cb,,,not_in_completed_prefix,,,0
+switch_mm_irqs_off,2512,False,not_compiled,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,0
+takeover_tasklets,3004,False,not_compiled,native-boundary,"{""native_entries"":5,""native_bodies"":0,""native_calls"":6,""forwarded_user_addresses"":0,""forwarded_scalar_bounds"":0,""erased_object_inputs"":0,""cpu_instance_null_comparisons"":0,""native_addressable_memory_free"":2,""stock_helper_reads"":0,""native_deferred_initializers"":1,""native_inline_frames"":0,""native_inline_refusals"":0}",0

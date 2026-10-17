@@ -789,3 +789,12 @@ layout/section/explicit-relocation directives to obtain that proof. Restored
 wait-entry self-links remain sequential values, not initialized/lifetime or
 all-writer read contracts. The current-task record still exposes unresolved
 values and remains nullable despite fewer false assembly-writer obligations.
+
+The [pointer-word writer comparison/CSVs](../../experiments/u-imports/pointer-word-evidence-20261017/analysis.md)
+distinguishes an unchanged pointer representation from an invented integer
+address. Width and all SSA alternatives must be checked, including unseeded
+cycles and freeze of poison; source origin and a NULL proof remain independent.
+Recovering `__switch_to`'s pointer operand does not prove that `current_task`
+is initialized or stable. An older GS-base exclusion control still fails in
+both arms with five identical output tables; retain that open destination
+obligation rather than relabeling the suite a pass.

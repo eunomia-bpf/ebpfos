@@ -1,0 +1,7 @@
+btf_id,type,field,offset,writes,initializers,maybe,nonnull_candidates,integer_before,integer_after,effective_nullable,unknown_writers
+34212,__percpu_layout,current_task,81952,1,1,2,0,1,0,1,82760
+34212,__percpu_layout,hrtimer_running,141944,2,1,1,0,1,0,1,82760
+34212,__percpu_layout,async_cb_running,141952,2,1,1,0,1,0,1,82760
+34212,__percpu_layout,__irq_regs,150872,6,1,6,0,6,3,1,82760
+72968,tasklet_head,tail,8,4,2,3,1,2,0,1,82760
+73375,tlb_state,loaded_mm,0,2,1,3,0,2,1,1,82760

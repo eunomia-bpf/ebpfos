@@ -112,6 +112,14 @@ an unproved load or call supplies no source-pointee candidate. The emitted
 `integer_address_not_pointee` or `unproved_pointer_origin` obligation grants
 no value capability; the generic store checker still decides admission.
 
+An unchanged native-width `ptrtoint` word is traced back to its original
+pointer operands before classifying the stored value. Select/PHI alternatives
+must all be exact and grounded; arithmetic, changed widths, reloads, integer
+freeze and other address spaces supply no pointer evidence. Every recovered
+operand still needs its own source origin and NULL proof at the store, followed
+by the verifier's pointee/lifetime checks. This does not close initialization,
+publication or replacement, and does not grant a field-read fact.
+
 `candidate_nonnull` is source evidence only. `effective_nullable` remains true
 until L1 has checked every reached writer and construction/publication state;
 this output cannot promote read types or serve as a per-program non-null

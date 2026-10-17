@@ -1,0 +1,2 @@
+path,bytes,sha256,regular_members,symlinks,logical_bytes,verification
+results/u-pointer-word-evidence-20261017/build.tar.gz,22520570,bc795e45c5aa50676c0eb252706fdeac8cfed2c86ed667da6fcad0bf49d074b1,7805,0,177869180,every regular and symlink member matches;canonical IR/BTF/images absent

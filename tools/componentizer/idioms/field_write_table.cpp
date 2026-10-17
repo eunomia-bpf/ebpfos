@@ -16,6 +16,7 @@
 #include "source_memory_effects.h"
 #include "source_integer_bounds.h"
 #include "source_stored_integer_bounds.h"
+#include "source_pointer_words.h"
 #include "image_integer_bounds.h"
 #include "written_object_fields.h"
 #include "union_representation_writes.h"
@@ -979,8 +980,20 @@ enum class PointerOrigin { Source, IntegerAddress, Unknown };
 // origins across pointer SSA operations, including mixed joins and freezes.
 // Source producers still need a use-site NULL proof and checked pointee,
 // lifetime and publication obligations; optimization attributes supply none.
-static PointerOrigin pointerOrigin(Value *value, SmallPtrSetImpl<Value *> &active) {
-  if (value->getType()->isIntegerTy()) return PointerOrigin::IntegerAddress;
+static PointerOrigin pointerOrigin(Value *value, SmallPtrSetImpl<Value *> &active,
+                                   const DataLayout &layout) {
+  if (value->getType()->isIntegerTy()) {
+    SmallVector<Value *,4> operands;
+    if (!ebpfos::sourcePointerWordOperands(value,layout,operands))return PointerOrigin::IntegerAddress;
+    auto result=PointerOrigin::Source;
+    for (Value *pointer:operands) {
+      auto origin=isa<ConstantPointerNull>(pointer) ? PointerOrigin::Source :
+          pointerOrigin(pointer,active,layout);
+      if (origin==PointerOrigin::IntegerAddress)return origin;
+      if (origin==PointerOrigin::Unknown)result=origin;
+    }
+    return result;
+  }
   if (!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace()!=0)
     return PointerOrigin::Unknown;
   // Calls and stores share origin classification, never pointer permission.
@@ -994,11 +1007,11 @@ static PointerOrigin pointerOrigin(Value *value, SmallPtrSetImpl<Value *> &activ
   else if (isa<Argument>(value) || isa<GlobalVariable>(value) || isa<AllocaInst>(value))
     result=PointerOrigin::Source;
   else if (auto *gep=dyn_cast<GEPOperator>(value))
-    result=pointerOrigin(gep->getPointerOperand(),active);
+    result=pointerOrigin(gep->getPointerOperand(),active,layout);
   else if (auto *cast=dyn_cast<BitCastOperator>(value))
-    result=pointerOrigin(cast->getOperand(0),active);
+    result=pointerOrigin(cast->getOperand(0),active,layout);
   else if (auto *freeze=dyn_cast<FreezeInst>(value))
-    result=pointerOrigin(freeze->getOperand(0),active);
+    result=pointerOrigin(freeze->getOperand(0),active,layout);
   else {
     SmallVector<Value *,4> incoming;
     if (auto *select=dyn_cast<SelectInst>(value))
@@ -1011,7 +1024,7 @@ static PointerOrigin pointerOrigin(Value *value, SmallPtrSetImpl<Value *> &activ
         // NULL is a legal alternative of an original pointer join. The
         // shared use-site proof must exclude it before claiming nonzero;
         // literal NULL stores and NULL-based arithmetic keep their cases.
-        auto origin=isa<ConstantPointerNull>(input) ? PointerOrigin::Source : pointerOrigin(input,active);
+        auto origin=isa<ConstantPointerNull>(input) ? PointerOrigin::Source : pointerOrigin(input,active,layout);
         if (origin==PointerOrigin::IntegerAddress) result=origin;
         else if (origin==PointerOrigin::Unknown && result!=PointerOrigin::IntegerAddress)
           result=origin;
@@ -1031,6 +1044,15 @@ static bool nonzeroAtStore(Value *value, Instruction &store,
                            const ebpfos::ImageNonnullOptions &options) {
   // Stores and calls share source evidence. LLVM nonnull/dereferenceable
   // optimization attributes are not checked interface/field obligations.
+  if (value->getType()->isIntegerTy()) {
+    SmallVector<Value *,4> operands;
+    if (!ebpfos::sourcePointerWordOperands(value,store.getModule()->getDataLayout(),operands))return false;
+    // Conservatively require every transported pointer at this exact store.
+    // A selector or integer-zero arm alone supplies no missing NULL proof.
+    for (Value *pointer:operands)
+      if (!ebpfos::sourceNonnullAt(pointer,store,dominance,arguments,options))return false;
+    return true;
+  }
   return ebpfos::sourceNonnullAt(value,store,dominance,arguments,options);
 }
 // A field has one nullability fact regardless of the enclosing view used by
@@ -1375,7 +1397,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
                 if (isa<ConstantPointerNull>(result.value))kind="null";
                 else {
                   SmallPtrSet<Value *,32> active;
-                  auto origin=pointerOrigin(result.value,active);
+                  auto origin=pointerOrigin(result.value,active,layout);
                   kind=origin==PointerOrigin::Source ? "source" :
                       origin==PointerOrigin::IntegerAddress ? "integer_address" : "unknown_origin";
                   if (auto *formal=dyn_cast<Argument>(result.value))
@@ -1404,7 +1426,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
                 if (isa<ConstantPointerNull>(result.value))kind="null";
                 else {
                   SmallPtrSet<Value *,32> origins;
-                  auto origin=pointerOrigin(result.value,origins);
+                  auto origin=pointerOrigin(result.value,origins,layout);
                   kind=origin==PointerOrigin::Source ? "source" :
                       origin==PointerOrigin::IntegerAddress ? "integer_address" : "unknown_origin";
                 }
@@ -1428,7 +1450,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
           obligation="null";
         } else {
           SmallPtrSet<Value *,32> origins;
-          auto origin=pointerOrigin(value,origins);
+          auto origin=pointerOrigin(value,origins,layout);
           if (origin==PointerOrigin::IntegerAddress) {
             if (first) { ++fact->maybe;++fact->integerAddresses; }
             obligation="integer_address_not_pointee";
@@ -1492,7 +1514,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
           else {
             ++fact->maybe; // Initializer pointee/publication proof is an L1 obligation.
             SmallPtrSet<Value *,32> origins;
-            if (pointerOrigin(value,origins)==PointerOrigin::IntegerAddress)
+            if (pointerOrigin(value,origins,layout)==PointerOrigin::IntegerAddress)
               ++fact->integerAddresses;
           }
         }

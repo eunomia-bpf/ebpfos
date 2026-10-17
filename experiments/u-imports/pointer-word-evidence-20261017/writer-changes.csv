@@ -1,0 +1,10 @@
+function,btf_id,offset,size,field,field_btf_id,field_offset,canonical_field,before,after,read_promotion
+__switch_to,34212,81952,8,current_task,34212,81952,current_task,integer_address_not_pointee,maybe_null,0
+__common_interrupt,34212,150872,8,__irq_regs,34212,150872,__irq_regs,integer_address_not_pointee,integer_address_not_pointee;maybe_null,0
+__sysvec_x86_platform_ipi,34212,150872,8,__irq_regs,34212,150872,__irq_regs,integer_address_not_pointee,integer_address_not_pointee;maybe_null,0
+__sysvec_apic_timer_interrupt,34212,150872,8,__irq_regs,34212,150872,__irq_regs,integer_address_not_pointee,integer_address_not_pointee;maybe_null,0
+switch_mm_irqs_off,34212,154496,8,cpu_tlbstate.loaded_mm,73375,0,loaded_mm,integer_address_not_pointee,integer_address_not_pointee;maybe_null,0
+takeover_tasklets,34212,92952,8,tasklet_vec.tail,72968,8,tail,integer_address_not_pointee,maybe_null,0
+takeover_tasklets,34212,92968,8,tasklet_hi_vec.tail,72968,8,tail,integer_address_not_pointee,maybe_null,0
+bpf_timer_cb,34212,141944,8,hrtimer_running,34212,141944,hrtimer_running,integer_address_not_pointee;null,maybe_null;null,0
+bpf_async_irq_worker,34212,141952,8,async_cb_running,34212,141952,async_cb_running,integer_address_not_pointee;null,maybe_null;null,0

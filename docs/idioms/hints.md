@@ -212,3 +212,13 @@ refusals remain. This discharges2,503 false writer obligations/restores14
 sequential values without changing any writer, authority, field qualifier or
 read fact. Current-task/list initialization, every writer, alias/lifetime and
 publication/replacement remain separate obligations; inferred hints still0.
+
+The [pointer-word writer batch](../../experiments/u-imports/pointer-word-evidence-20261017/analysis.md)
+traces unchanged native-width integer representations back to their pointer
+operands, including grounded select/PHI joins. Every alternative must remain
+exact; arithmetic, truncation, reloads, freeze and other address spaces refuse.
+This recovers source-value classification at nine CPU-storage coordinates in
+eight Linux bodies, including `__switch_to`'s `current_task` store. No recovered
+value has the missing source NULL proof. Every destination and scalar permission
+is unchanged; initialization, all writers, CPU selection and publication still
+need checks. Hints remain inference0/Linux213/proposal1; read promotions0.

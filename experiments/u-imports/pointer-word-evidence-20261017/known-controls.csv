@@ -1,0 +1,4 @@
+suite,arm,passed,reason,raw
+source_cpu_store_authority,before,0,same pre-existing unknown_base destination mismatch;five tables byte-identical;not waived,results/u-pointer-word-evidence-20261017/before-source_cpu_store_authority.log.gz
+source_cpu_store_authority,after,0,same pre-existing unknown_base destination mismatch;five tables byte-identical;not waived,results/u-pointer-word-evidence-20261017/after-source_cpu_store_authority.log.gz
+bounded_pointer_writers_legacy_comparison,same-current-baseline,0,expects pre-rule baseline to omit bounded writers;adapted replay compares exact pointer/fact bytes instead,results/u-pointer-word-evidence-20261017/after-bounded_pointer_writers.log.gz
