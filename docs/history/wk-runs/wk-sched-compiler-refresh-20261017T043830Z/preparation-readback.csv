@@ -1,0 +1,16 @@
+metric,value
+compiler,01061f9f629952477fa179faee8d578e00adeb2d
+controller_pid,2426341
+native_preparation_rc,0
+native_preparation_bytes,131874720
+native_preparation_sha256,87d3d67e8661961e8872ba26872ef1b657ced245c9805bb1fef4e397bfb20788
+selected_compiler_targets,8290
+registered_runtime_targets,8518
+guest_CPUs,4
+guest_MiB,4096
+compile_workers,8
+load_prepare_workers,6
+canonical_IR_BTF_image_copies,0
+busybox_queued_selection,/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def
+new_function_verdicts,pending
+new_links,0
