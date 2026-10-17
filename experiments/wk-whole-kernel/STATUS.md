@@ -18,7 +18,7 @@ Per-process: **10 task exports/two same-source versions,including real sleeping 
 
 [Switching](sched-switch-progress/analysis.md):5 KVM boots,24/24 active and24/24 sham worker/request cells with complete pairs. Request walls1.355–128.564ms; largest overlapping selected call186.784µs,outside-request tail3.068ms. No global pause bound; the older per-task matrix's185/192 unresolved selections remain. [Usefulness](../eval/agent-evolution/acceptance/episode-costs.csv):24 charged episodes; cold-inclusive short horizons lose2.228/1.044s,long horizons save7.804/4.552s. One kept episode loses330ms; all9 keeps later roll back. These bounded results do not close PoC8's component prerequisite.
 
-Open-boundary whole image: **3,450 own admitted /8,392 compiled /14,784 completed of20,965**;6,181 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **3,459 own admitted /8,426 compiled /14,848 completed of20,965**;6,117 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 

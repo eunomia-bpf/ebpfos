@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+14793,kmsg_open,0,not_compiled,,native-boundary,,V
+14794,kmsg_read,0,not_compiled,,native-boundary,,V
+14795,kmsg_release,1,admitted,0,,,
+14796,kmsg_poll,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,SC
+14797,stable_page_flags,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,52,V
+14798,__initstub__kmod_proc__432_299_proc_page_init5,0,not_compiled,,native-boundary,,V
+14799,proc_page_init,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",10,V
+14800,kpageflags_read,0,not_compiled,,native-boundary,,V
+14801,kpage_read,0,not_compiled,,"native-boundary: native inline __preempt_count_add in kpage_read: refused frame: non-scalar, computational ",,V
+14802,kpagecount_read,0,not_compiled,,native-boundary,,V
+14803,kernfs_root_from_sb,1,admitted,0,,,
+14804,kernfs_statfs,1,admitted,0,,,
+14805,kernfs_sop_show_options,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,V
+14806,kernfs_sop_show_path,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',32,V
+14807,kernfs_node_dentry,0,not_compiled,,"native-boundary: native inline __preempt_count_add in kernfs_node_dentry: refused frame: non-scalar, comput",,V
+14808,find_next_ancestor,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14809,kernfs_super_ns,1,admitted,0,,,
+14810,kernfs_get_tree,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14811,kernfs_test_super,1,admitted,0,,,
+14812,kernfs_set_super,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,10,V
+14813,kernfs_encode_fh,1,admitted,0,,,
+14814,kernfs_fh_to_dentry,0,not_compiled,,native-boundary,,V
+14815,kernfs_fh_to_parent,0,not_compiled,,native-boundary,,V
+14816,kernfs_get_parent_dentry,0,not_compiled,,"native-boundary: native inline __preempt_count_add in kernfs_get_parent_dentry: refused frame: non-scalar, ",,V
+14817,__kernfs_fh_to_dentry,0,not_compiled,,native-boundary,,V
+14818,kernfs_free_fs_context,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,V
+14819,kernfs_kill_sb,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,15,V
+14820,kernfs_init,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14821,kernfs_lock_init,1,rejected,-22,ownership: # must be referenced or trusted,10,U
+14822,__kernfs_setattr,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,31,U
+14823,__kernfs_iattrs,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+14824,kernfs_setattr,1,rejected,-22,ownership: # must be referenced or trusted,44,U
+14825,kernfs_iop_setattr,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',34,V
+14826,kernfs_iop_listxattr,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',15,V
+14827,kernfs_iop_getattr,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',19,V
+14828,kernfs_refresh_inode,1,rejected,-13,other: pointer store: destination is not writable,163,V
+14829,kernfs_get_inode,0,not_compiled,,"native-boundary: native inline arch_atomic_inc in kernfs_get_inode: refused frame: non-scalar, computationa",,V
+14830,kernfs_iop_permission,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',58,V
+14831,kernfs_evict_inode,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14832,kernfs_xattr_get,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+14833,kernfs_xattr_set,0,not_compiled,,"native-boundary: native inline __preempt_count_add in kernfs_xattr_set: refused frame: non-scalar, computat",,V
+14834,kernfs_vfs_xattr_get,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14835,kernfs_vfs_user_xattr_set,0,not_compiled,,codegen: unsupported argument ABI,,V
+14836,kernfs_vfs_xattr_set,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14837,kernfs_put,0,not_compiled,,"native-boundary: native inline __preempt_count_add in kernfs_put: refused frame: non-scalar, computational ",,V
+14838,kernfs_free_rcu,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+14839,kernfs_path_from_node,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",73,V
+14840,kernfs_path_from_node_locked,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14841,kernfs_get,1,admitted,0,,,
+14842,kernfs_find_and_get_ns,0,not_compiled,,"native-boundary: native inline __preempt_count_add in kernfs_find_and_get_ns: refused frame: non-scalar, co",,V
+14843,kernfs_find_ns,0,not_compiled,,"native-boundary: native inline __preempt_count_add in kernfs_find_ns: refused frame: non-scalar, computatio",,V
+14844,kernfs_name_hash,1,rejected,-13,other: # type=scalar expected=fp,71,V
+14845,kernfs_name_compare,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",82,V
+14846,kernfs_name,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",60,V
+14847,pr_cont_kernfs_name,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14848,pr_cont_kernfs_path,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14849,kernfs_get_parent,1,rejected,-22,ownership: # must be referenced or trusted,42,U
+14850,kernfs_get_active,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),26,V
+14851,kernfs_put_active,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14852,kernfs_root,1,admitted,0,,,
+14853,kernfs_node_from_dentry,1,admitted,0,,,
+14854,kernfs_new_node,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+14855,__kernfs_new_node,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+14856,kernfs_find_and_get_node_by_id,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,31,V
