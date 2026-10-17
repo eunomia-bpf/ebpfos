@@ -83,3 +83,9 @@ contracts, automatic release placement, task-entry routing, full lifetime
 proof, old-frame drain/reclamation, effect undo, live-object migration, larger
 contextful components and replacement of more original Linux bodies. This
 bounded workload does not close those obligations.
+
+After `e63934b06` was pushed, the native/compiled guest raw, serial/output
+payloads and both owned/transferred build paths retired. All nine guest tables
+reproduced before deletion; the input bundle and source archive remain at the
+result root. Deep raw citations above are now historical. See RT's
+[retirement analysis and receipt](../rt-live/published-raw-retirement-20261017.md).
