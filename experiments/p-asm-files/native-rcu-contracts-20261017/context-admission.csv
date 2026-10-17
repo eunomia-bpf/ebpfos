@@ -1,0 +1,9 @@
+arm,context,expected_admission,admitted,load_only,stop
+before,outside_rcu,1,1,1,admitted
+before,inside_rcu,1,1,0,admitted
+before,acquire_after_unlock,1,1,1,admitted
+before,reference_after_unlock,1,1,0,admitted
+after,outside_rcu,0,0,1,kernel func find_task_by_vpid requires RCU critical section protection
+after,inside_rcu,1,1,0,admitted
+after,acquire_after_unlock,0,0,1,R1 must be a rcu pointer
+after,reference_after_unlock,1,1,0,admitted

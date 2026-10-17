@@ -1,0 +1,5 @@
+arm,mode,pairs,mismatches,jit_bytes,native_btf_id,pid_offset
+before,0,4096,0,76,58645,1104
+before,1,4096,0,105,58645,1104
+after,0,4096,0,76,58645,1104
+after,1,4096,0,105,58645,1104

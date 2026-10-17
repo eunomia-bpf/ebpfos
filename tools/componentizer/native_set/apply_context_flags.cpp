@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Add only stock KF_SLEEPABLE to the linked registration metadata. No native
+// Add only stock context requirements to the linked registration metadata. No native
 // instruction, prototype, pointer permission, existing flag or type ID changes.
 #include "../btf_image.h"
 #include "llvm/Object/ObjectFile.h"
@@ -12,14 +12,23 @@ int main(int argc,char **argv) {
  if(argc!=4){errs()<<"usage: apply-context-flags LINKED_ELF SOURCE_CONTRACTS REPORT\n";return 2;}
  auto input=MemoryBuffer::getFile(argv[2]);if(!input)return 3;
  auto parsed=json::parse((*input)->getBuffer());auto *request=parsed?parsed->getAsObject():nullptr;
- auto *functions=request?request->getArray("functions"):nullptr;if(!functions)return 3;
+ auto *functions=request?request->getArray("required_contexts"):nullptr;
+ bool complete=functions;
+ if(!functions)functions=request?request->getArray("functions"):nullptr;
+ if(!functions)return 3;
  ebpfos::BTF btf(argv[1]);if(!btf.data)return 3;
- std::map<unsigned,std::string> requested;
+ struct Requirement{std::string name;unsigned flags;};
+ std::map<unsigned,Requirement> requested;
  for(auto &value:*functions) {
   auto *o=value.getAsObject();auto name=o?o->getString("function"):std::nullopt;
-  if(!name || o->getBoolean("add_sleepable")!=true)return 3;
+  if(!name)return 3;
+  unsigned flags=0;
+  if(o->getBoolean(complete?"require_sleepable":"add_sleepable")==true)flags|=1u<<5;
+  if(o->getBoolean(complete?"require_rcu_protected":"add_rcu_protected")==true)flags|=1u<<11;
+  if(!flags)return 3;
   auto ids=btf.find(BTF_KIND_FUNC,*name);if(ids.size()!=1)return 3;
-  requested.emplace(ids[0],name->str());
+  auto [found,inserted]=requested.emplace(ids[0],Requirement{name->str(),flags});
+  if(!inserted)found->second.flags|=flags;
  }
  auto file=ObjectFile::createObjectFile(argv[1]);if(!file){logAllUnhandledErrors(file.takeError(),errs());return 3;}
  auto &object=*file->getBinary();if(!object.isELF() || !object.isLittleEndian() || object.getBytesInAddress()!=8)return 3;
@@ -44,12 +53,12 @@ int main(int argc,char **argv) {
  for(unsigned i=0;i<count;++i) {
   auto *pair=base+8+i*8;unsigned id=support::endian::read32le(pair),flags=support::endian::read32le(pair+4);
   auto selected=requested.find(id);if(selected==requested.end())continue;
-  // KF_SLEEPABLE is the existing generic kfunc may-sleep contract. Its bit
-  // is part of the kernel's BTF kfunc registration ABI (include/linux/btf.h).
-  constexpr unsigned sleepable=1u<<5;
-  rows.push_back(json::Object{{"function",selected->second},{"native_btf_id",id},
-      {"before_flags",flags},{"after_flags",flags|sleepable}});
-  if(!(flags&sleepable))patches.push_back({offset+8+i*8+4,flags|sleepable});
+  // These are stock kfunc checks (include/linux/btf.h). In particular
+  // KF_RCU accepts additional pointer kinds and is never inferred here.
+  unsigned required=selected->second.flags;
+  rows.push_back(json::Object{{"function",selected->second.name},{"native_btf_id",id},
+      {"before_flags",flags},{"after_flags",flags|required}});
+  if((flags|required)!=flags)patches.push_back({offset+8+i*8+4,flags|required});
   requested.erase(selected);
  }
  if(!requested.empty()){errs()<<"source context function absent from registered native set\n";return 4;}

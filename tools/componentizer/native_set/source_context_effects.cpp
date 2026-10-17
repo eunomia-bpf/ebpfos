@@ -6,6 +6,7 @@
 #include "clang/Frontend/CompilerInstance.h"
 #include "clang/Frontend/FrontendPluginRegistry.h"
 #include "clang/Lex/PPCallbacks.h"
+#include "clang/Lex/MacroArgs.h"
 #include "clang/Lex/Lexer.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/JSON.h"
@@ -22,12 +23,36 @@ class Macros:public PPCallbacks {
 public:
   Macros(std::shared_ptr<State> s,CompilerInstance &c):state(std::move(s)),compiler(c){}
   void MacroExpands(const Token &token,const MacroDefinition &,SourceRange,
-                    const MacroArgs *) override {
+                    const MacroArgs *arguments) override {
     if(!token.getIdentifierInfo())return;
     llvm::StringRef name=token.getIdentifierInfo()->getName(),effect;
     if(name=="might_sleep" || name=="might_fault")effect="may_sleep";
     else if(name=="might_sleep_if")effect="conditional_may_sleep";
-    else if(name=="lockdep_assert_in_rcu_read_lock")effect="requires_rcu";
+    else if(name=="lockdep_assert_in_rcu_read_lock" ||
+            name=="lockdep_assert_in_rcu_reader")effect="requires_rcu";
+    else if(name=="RCU_LOCKDEP_WARN" && arguments) {
+      // Only the exact source precondition !rcu_read_lock_held() is
+      // unconditional. Compound predicates can permit another lock, or
+      // depend on an argument; they do not establish this contract.
+      auto *tokens=arguments->getUnexpArgument(0);
+      unsigned length=MacroArgs::getArgLength(tokens),begin=0,end=length;
+      while(end>begin+1 && tokens[begin].is(tok::l_paren) &&
+            tokens[end-1].is(tok::r_paren)) {
+        unsigned depth=0;bool whole=true;
+        for(unsigned i=begin;i<end-1;++i) {
+          if(tokens[i].is(tok::l_paren))++depth;
+          else if(tokens[i].is(tok::r_paren))--depth;
+          if(!depth){whole=false;break;}
+        }
+        if(!whole)break;
+        ++begin;--end;
+      }
+      bool exact=end-begin==4 && tokens[begin].is(tok::exclaim) &&
+          tokens[begin+1].getIdentifierInfo() &&
+          tokens[begin+1].getIdentifierInfo()->getName()=="rcu_read_lock_held" &&
+          tokens[begin+2].is(tok::l_paren) && tokens[begin+3].is(tok::r_paren);
+      effect=exact?"requires_rcu":"conditional_rcu_obligation";
+    }
     else if(name=="lockdep_assert_held" || name=="lockdep_assert_held_read" ||
             name=="lockdep_assert_held_write")effect="requires_lock";
     else if(name=="lockdep_assert_irqs_disabled")effect="requires_irqs_disabled";

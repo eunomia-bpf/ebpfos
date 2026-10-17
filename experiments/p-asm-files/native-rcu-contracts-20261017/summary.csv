@@ -1,0 +1,17 @@
+metric,value
+checked_native_interfaces,8518
+changed_native_implementations,0
+changed_argument_contracts,0
+added_rcu_protected,2
+added_rcu_pointer_acceptance,0
+added_sleepable,0
+retained_sleepable_flags,183
+deferred_sleepable_candidates,3337
+new_admissions,0
+scheduler_linked_in_place,10
+prior_withheld_sleepable_entry,1
+differential_pairs_per_image,8192
+differential_mismatches,0
+controller_errors,0
+linked_set_static_native_call_sites,26
+prior_image_retired_allocated_bytes,94298112

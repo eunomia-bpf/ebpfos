@@ -1,0 +1,7 @@
+effect,source_records,enforced
+conditional_may_sleep,20,0
+conditional_rcu_obligation,131,0
+requires_irqs_disabled,8,0
+requires_lock,51,0
+requires_preemption_disabled,5,0
+source_context_annotation,519,0

@@ -13,7 +13,8 @@
 using namespace llvm;using namespace ebpfos::native_set;
 namespace {
 struct Source {
- std::string name,file,digest;unsigned line=0;bool maySleep=false,ambiguous=false;
+ std::string name,file,digest;unsigned line=0;
+ bool maySleep=false,requiresRcu=false,localRcu=false,ambiguous=false;
  std::set<std::string> calls;json::Array obligations;
 };
 json::Value readJSON(StringRef path) {
@@ -27,9 +28,16 @@ std::string quoted(StringRef value,bool literal=false) {
 }
 }
 int main(int argc,char **argv) {
- if(argc<8){errs()<<"usage: native-context-contracts NATIVE_IR IMAGE_BTF REGISTRY COMPILED_IR OUTPUT_DEF REPORT SOURCE_JSON...\n";return 2;}
+ if(argc<8){errs()<<"usage: native-context-contracts NATIVE_IR IMAGE_BTF REGISTRY COMPILED_IR OUTPUT_DEF REPORT SOURCE_JSON... [--effects=all|sleep|rcu]\n";return 2;}
  std::map<std::string,Source> sources;
+ bool inferSleep=true,inferRcu=true;
  for(int i=7;i<argc;++i) {
+  StringRef option(argv[i]);
+  if(option.starts_with("--effects=")) {
+   auto selected=option.drop_front(10);
+   if(selected!="all" && selected!="sleep" && selected!="rcu")return 2;
+   inferSleep=selected!="rcu";inferRcu=selected!="sleep";continue;
+  }
   auto input=readJSON(argv[i]);
   for(auto &value:*input.getAsArray()) {
    auto *o=value.getAsObject();if(!o || !o->getString("function") || !o->getString("file") || !o->getInteger("line"))return 3;
@@ -39,8 +47,10 @@ int main(int argc,char **argv) {
    s.name=name;s.file=o->getString("file")->str();s.line=*o->getInteger("line");
    s.digest=digest->str();
    if(auto *calls=o->getArray("calls"))for(auto &call:*calls)if(auto n=call.getAsString())s.calls.insert(n->str());
+   s.localRcu |= s.calls.count("rcu_read_lock") || s.calls.count("rcu_read_unlock");
    if(auto *effects=o->getArray("effects"))for(auto &effect:*effects)if(auto *e=effect.getAsObject()) {
     if(e->getString("effect")=="may_sleep")s.maySleep=true;
+    else if(e->getString("effect")=="requires_rcu")s.requiresRcu=true;
     else s.obligations.push_back(json::Object(*e));
    }
    if(auto *annotations=o->getArray("annotations"))for(auto &a:*annotations)if(auto tag=a.getAsString();tag && tag->starts_with("context_"))
@@ -50,37 +60,47 @@ int main(int argc,char **argv) {
  bool changed=true;
  while(changed) {
   changed=false;
-  for(auto &[name,s]:sources)if(!s.ambiguous && !s.maySleep)
-   for(auto &callee:s.calls)if(auto found=sources.find(callee);found!=sources.end() && !found->second.ambiguous && found->second.maySleep) {
-    s.maySleep=true;changed=true;break;
+  for(auto &[name,s]:sources)if(!s.ambiguous)
+   for(auto &callee:s.calls)if(auto found=sources.find(callee);found!=sources.end() && !found->second.ambiguous) {
+    if(!s.maySleep && found->second.maySleep){s.maySleep=true;changed=true;}
+    // A helper that establishes its own RCU scope does not impose its
+    // internal preconditions on its caller. Without a source CFG proof,
+    // leave that effect unresolved rather than inventing an entry duty.
+    if(!s.localRcu && !s.requiresRcu && !found->second.localRcu && found->second.requiresRcu) {
+     s.requiresRcu=true;changed=true;
+    }
    }
  }
  LLVMContext context;SMDiagnostic error;auto native=parseIRFile(argv[1],error,context);
  if(!native){error.print(argv[0],errs());return 3;}
  ebpfos::BTF image(argv[2]);if(!image.data)return 3;
- auto registry=read(argv[3],false);std::set<Function *> maySleep;
- auto marked=[&](DISubprogram *scope) {
+ auto registry=read(argv[3],false);std::set<Function *> maySleep,requiresRcu;
+ auto marked=[&](DISubprogram *scope,bool rcu) {
   if(!scope || !scope->getFile())return false;
   auto found=sources.find(scope->getName().str());if(found==sources.end())return false;
   auto &s=found->second;auto checksum=scope->getFile()->getChecksum();
-  return !s.ambiguous && s.maySleep && s.line==scope->getLine() &&
+  return !s.ambiguous && (rcu?(s.requiresRcu && !s.localRcu):s.maySleep) && s.line==scope->getLine() &&
       checksum && checksum->Kind==DIFile::CSK_MD5 && checksum->Value==s.digest;
  };
  for(Function &f:*native)if(!f.isDeclaration()) {
-  bool positive=marked(f.getSubprogram());
+  bool positive=marked(f.getSubprogram(),false),rcu=marked(f.getSubprogram(),true);
   // ABI adapters retain their inlined original debug scopes. This preserves
   // an original context duty through body cloning without name-based aliases.
-  for(auto &block:f)for(auto &i:block)if(auto location=i.getDebugLoc())
-   positive |= marked(location->getScope()->getSubprogram());
+  for(auto &block:f)for(auto &i:block)if(auto location=i.getDebugLoc()) {
+   positive |= marked(location->getScope()->getSubprogram(),false);
+   // Inlined scope alone cannot turn an internally satisfied RCU duty into
+   // a requirement at this function's entry. Use its actual source contract.
+  }
   if(positive)maySleep.insert(&f);
+  if(rcu)requiresRcu.insert(&f);
  }
  changed=true;
  while(changed) {
   changed=false;
-  for(Function &f:*native)if(!f.isDeclaration() && !maySleep.count(&f))
+  for(Function &f:*native)if(!f.isDeclaration())
    for(auto &block:f)for(auto &i:block)if(auto *call=dyn_cast<CallBase>(&i))
-    if(auto *callee=call->getCalledFunction();callee && maySleep.count(callee)) {
-     maySleep.insert(&f);changed=true;
+    if(auto *callee=call->getCalledFunction()) {
+     if(maySleep.count(callee))changed |= maySleep.insert(&f).second;
     }
  }
  LLVMContext compiledContext;auto compiled=parseIRFile(argv[4],error,compiledContext);
@@ -91,20 +111,30 @@ int main(int argc,char **argv) {
    auto *record=call->getMetadata("ebpfos.native.entry");
    ++sites[cast<MDString>(record->getOperand(1))->getString().str()];
   }
- json::Array entries,linked,unmodeled;unsigned added=0;std::set<std::string> sleepableNames;
+ json::Array entries,requiredContexts,linked,unmodeled;unsigned added=0,addedRcu=0,deferredSleep=0;
+ std::set<std::string> sleepableNames;
  for(auto &[name,row]:registry.entries) {
   auto *f=native->getFunction(name);bool positive=f && maySleep.count(f);
   auto ids=image.find(BTF_KIND_FUNC,name);if(ids.size()!=1)continue;
   auto *p=image.type(image.type(ids[0])->type);
   if(!p || !btf_is_func_proto(p) || (f && (f->isVarArg() || f->arg_size()!=btf_vlen(p))))continue;
   bool existing=StringRef(row.arguments.back()).contains("KF_SLEEPABLE");
-  if(positive || existing)sleepableNames.insert(name);
-  if(positive && !existing) {
+  bool rcu=f && requiresRcu.count(f);
+  bool existingRcu=StringRef(row.arguments.back()).contains("KF_RCU_PROTECTED");
+  bool newSleep=inferSleep && positive && !existing,newRcu=inferRcu && rcu && !existingRcu;
+  if(newSleep || existing)sleepableNames.insert(name);
+  if(!inferSleep && positive && !existing)++deferredSleep;
+  if(newSleep) {
    row.arguments.back()+=" | KF_SLEEPABLE";++added;
-   entries.push_back(json::Object{{"function",name},{"add_sleepable",true},{"native_btf_id",ids[0]}});
   }
+  if(newRcu){row.arguments.back()+=" | KF_RCU_PROTECTED";++addedRcu;}
+  if(newSleep || newRcu)entries.push_back(json::Object{{"function",name},
+      {"add_sleepable",newSleep},{"add_rcu_protected",newRcu},{"native_btf_id",ids[0]}});
+  if(existing || newSleep || existingRcu || newRcu)requiredContexts.push_back(json::Object{{"function",name},
+      {"require_sleepable",existing || newSleep},{"require_rcu_protected",existingRcu || newRcu}});
   if(sites.count(name))linked.push_back(json::Object{{"function",name},{"static_call_sites",sites[name]},
-      {"sleepability",positive?"source_may_sleep":existing?"existing_sleepable":"unproven"}});
+      {"rcu",rcu?"source_requires_rcu":existingRcu?"existing_rcu_protected":"unproven"},
+      {"sleepability",newSleep?"source_may_sleep":existing?"existing_sleepable":positive?"source_candidate_not_applied":"unproven"}});
  }
  // This is program-context selection, not a second verifier. The resulting
  // registration flags are independently enforced by the kernel at every
@@ -130,7 +160,7 @@ int main(int argc,char **argv) {
   compiledContexts.push_back(json::Object{{"function",function->getName().str()},
       {"requires_sleepable",true},{"boundaries",std::move(boundaries)}});
  }
- // Emit every original directive; only positive sleepability flags change.
+ // Emit every original directive; only positive stock context checks change.
  std::ofstream output(argv[5]);if(!output)return 4;
  for(auto row:registry.directives) {
   if(row.macro=="NATIVE_FUNCTION" || row.macro=="NATIVE_INLINE_FUNCTION" || row.macro=="NATIVE_STATIC_CALL")
@@ -140,11 +170,16 @@ int main(int argc,char **argv) {
    output<<quoted(row.arguments[i],literal);
   }output<<")\n";
  }
- for(auto &[name,s]:sources)if(!s.obligations.empty())unmodeled.push_back(json::Object{{"function",name},{"file",s.file},
+ for(auto &[name,s]:sources) {
+  if(s.localRcu && s.requiresRcu)s.obligations.push_back(json::Object{{"effect","rcu_obligation_with_local_scope"},{"enforced",false}});
+  if(!s.obligations.empty())unmodeled.push_back(json::Object{{"function",name},{"file",s.file},
      {"line",s.line},{"obligations",std::move(s.obligations)},{"enforced",false}});
+ }
  std::error_code ec;raw_fd_ostream report(argv[6],ec);if(ec)return 4;
- report<<json::Value(json::Object{{"added_sleepable",added},{"functions",std::move(entries)},
+ report<<json::Value(json::Object{{"added_sleepable",added},{"added_rcu_protected",addedRcu},
+     {"deferred_sleepable_candidates",deferredSleep},{"functions",std::move(entries)},
+     {"required_contexts",std::move(requiredContexts)},
      {"linked_boundaries",std::move(linked)},{"compiled_contexts",std::move(compiledContexts)},
      {"unmodeled_source_obligations",std::move(unmodeled)}})<<'\n';
- outs()<<"added_sleepable="<<added<<'\n';
+ outs()<<"added_sleepable="<<added<<" added_rcu_protected="<<addedRcu<<'\n';
 }

@@ -1,0 +1,3 @@
+function,native_btf_id,before_flags,after_flags
+find_task_by_pid_ns,58644,68,2116
+find_task_by_vpid,58645,68,2116

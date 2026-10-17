@@ -1,0 +1,17 @@
+role,path,bytes,sha256
+before-image,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-context/image/arch/x86/boot/bzImage,3453952,9ba48651150f54cc31f8ceee669cf1afc4dc4cc72367da42bb9520de6dbcae7b
+after-image,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-rcu/image/arch/x86/boot/bzImage,3449856,146faa378bcf4d74def8687a1313122cf61037dc7dd40ff46b3a4d83dc38e4dc
+native-ir,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/jit-usage/native.bc,138171168,bf35e4462a9d17e11d9aa1da56e0ba19ebfe7f42a20dcc1011154ee05ebfabd4
+native-machine,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/jit-usage/vmlinux.o,125970720,f7a37416ea5f2d80f767fbeb09be6a108b4691853ba3f46d39337ceb39d8f7f8
+source-capture,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-rcu/tools/source-context.so,492168,35d1202c1e8ec0a432a233ec9f90a3d8d546222616729c9b5a5ba7b557c43d6c
+contract-inference,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-rcu/tools/native-context-contracts,128736,664d97aa41d6e659f0977ae8303d709c11fcad8e511f6dbe15954f2a25274bec
+metadata-encoder,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-rcu/tools/apply-context-flags,56448,6ccb4cbbbe23f53302994482969c9f8fd069da9680677b27eec7fc7fc86babe2
+family,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-rcu/family,3813776,882cb4fe0cbeb8f5dfa1ded780c5dc6c9900dddd3da0792d31255ca17b35b0bd
+unchanged-linked-object,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-context/component/component.o,1384392,390e6a31b60d2941175cd8613b66016ec26fbf1317e039d18e152d241d876c0d
+unchanged-controller,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-context/runtime/controller,6881088,229e71fa11fd234d83c3e53ab2ae33e5af66f2bd3b9888589e68503926b2f0c9
+frozen-source,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-rcu/source/tools/componentizer/native_set/apply_context_flags.cpp,4375,b68ca63d279ce61350c6f380b7965f8d503e395760aecd2f82641a51ce696d57
+frozen-source,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-rcu/source/tools/componentizer/native_set/build-native-contexts.sh,901,b4bfc8ac063364a6c7077610a42e56856abd3eb4fcb4182cb5d69cee4e0d7920
+frozen-source,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-rcu/source/tools/componentizer/native_set/native_context_contracts.cpp,10555,88fd04c255689326e3ecfde7a7826fcda2554005d53e904adee44829a454e602
+frozen-source,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-rcu/source/tools/componentizer/native_set/source_context_effects.cpp,7497,51e05238877c7998891a9da74fbbb71114836dd254233daff3fedcb21d38bffc
+frozen-source,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-rcu/source/tools/componentizer/native_set/test_native_context_contracts.py,8471,8e302fbe4c325cbe705b62b99e3ce55f8e8c1c056bb4a81e518792fc1d9ad736
+frozen-source,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/native-rcu/source/tools/componentizer/native_set/test_native_context_family.c,3184,a2c01f4d7393d94284a66e182a2db10f03d83c85f5581224820612acc540feb6
