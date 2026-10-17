@@ -1,15 +1,15 @@
 cause,functions,owner
-native-boundary,1278,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1252,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,931,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",913,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,574,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,521,V
+native-boundary,1280,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1258,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,933,U
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",915,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,579,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,528,V
 ownership: # must be referenced or trusted,454,U
 pointer_provenance: # invalid mem access 'scalar',225,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),149,V
 other: pointer store: destination is not writable,133,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",123,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",124,V
 unresolved_symbol: unresolved extern or call binding,108,P
 codegen: unsupported argument ABI,94,V
 memory_bounds: access beyond BTF type bounds,79,V
@@ -604,6 +604,7 @@ native-boundary: native inline get_current in function_stack_no_repeats_trace_ca
 "native-boundary: native inline get_current in irqentry_enter: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in irqentry_exit: refused frame: non-scalar, computational or mu",1,V
 "native-boundary: native inline get_current in kernel_waitid_prepare: refused frame: non-scalar, computation",1,V
+"native-boundary: native inline get_current in kmem_cache_destroy: refused frame: non-scalar, computational ",1,V
 "native-boundary: native inline get_current in kswapd: refused frame: non-scalar, computational or multi-blo",1,V
 "native-boundary: native inline get_current in kswapd_try_clear_hopeless: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline get_current in ksys_setsid: refused frame: non-scalar, computational or mult",1,V
