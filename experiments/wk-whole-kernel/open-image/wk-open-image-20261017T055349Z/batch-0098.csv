@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+6278,__traceiter_timer_base_idle,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,V
+6279,__probestub_timer_base_idle,1,admitted,0,,,
+6280,__traceiter_itimer_state,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,V
+6281,__probestub_itimer_state,1,admitted,0,,,
+6282,__traceiter_itimer_expire,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,V
+6283,__probestub_itimer_expire,1,admitted,0,,,
+6284,__traceiter_hrtimer_start,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,V
+6285,__probestub_hrtimer_start,1,admitted,0,,,
+6286,__traceiter_hrtimer_setup,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,37,V
+6287,__probestub_hrtimer_setup,1,admitted,0,,,
+6288,__traceiter_hrtimer_rearm,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,V
+6289,__probestub_hrtimer_rearm,1,admitted,0,,,
+6290,__traceiter_hrtimer_expire_exit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,V
+6291,__probestub_hrtimer_expire_exit,1,admitted,0,,,
+6292,__traceiter_hrtimer_expire_entry,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,V
+6293,__probestub_hrtimer_expire_entry,1,admitted,0,,,
+6294,__traceiter_hrtimer_cancel,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,V
+6295,__probestub_hrtimer_cancel,1,admitted,0,,,
+6296,__bpf_trace_timer_start,1,admitted,0,,,
+6297,__bpf_trace_timer_class,1,admitted,0,,,
+6298,__bpf_trace_timer_expire_entry,1,admitted,0,,,
+6299,__bpf_trace_timer_base_idle,1,admitted,0,,,
+6300,__bpf_trace_itimer_state,1,admitted,0,,,
+6301,__bpf_trace_itimer_expire,1,admitted,0,,,
+6302,__bpf_trace_hrtimer_start,1,admitted,0,,,
+6303,__bpf_trace_hrtimer_setup,1,admitted,0,,,
+6304,__bpf_trace_hrtimer_rearm,1,admitted,0,,,
+6305,__bpf_trace_hrtimer_class,1,admitted,0,,,
+6306,__bpf_trace_hrtimer_expire_entry,1,admitted,0,,,
+6307,timer_shutdown_sync,1,admitted,0,,,
+6308,__try_to_del_timer_sync,1,admitted,0,,,
+6309,lock_timer_base,1,rejected,-22,ownership: # must be referenced or trusted,25,U
+6310,detach_if_pending,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",51,V
+6311,__do_trace_timer_cancel,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,V
+6312,timer_shutdown,0,not_compiled,,native-boundary,,V
+6313,__timer_delete,1,admitted,0,,,
+6314,timer_reduce,1,admitted,0,,,
+6315,__mod_timer,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6316,calc_wheel_index,1,admitted,0,,,
+6317,enqueue_timer,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",31,V
+6318,internal_add_timer,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6319,__do_trace_timer_start,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,V
+6320,timer_init_key,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,32,V
+6321,__do_trace_timer_init,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,V
+6322,timer_delete_sync_try,1,admitted,0,,,
+6323,timer_delete_sync,1,admitted,0,,,
+6324,timer_delete,0,not_compiled,,native-boundary,,V
+6325,round_jiffies_up_relative,1,admitted,0,,,
+6326,round_jiffies_up,1,admitted,0,,,
+6327,round_jiffies_relative,1,admitted,0,,,
+6328,round_jiffies,1,admitted,0,,,
+6329,mod_timer_pending,1,admitted,0,,,
+6330,mod_timer,1,admitted,0,,,
+6331,add_timer_on,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6332,add_timer_local,1,admitted,0,,,
+6333,add_timer_global,1,admitted,0,,,
+6334,add_timer,1,admitted,0,,,
+6335,__round_jiffies_up_relative,1,admitted,0,,,
+6336,__round_jiffies_relative,1,admitted,0,,,
+6337,update_process_times,1,admitted,0,,,
+6338,timers_prepare_cpu,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,26,U
+6339,timers_dead_cpu,0,not_compiled,,"native-boundary: native inline __preempt_count_add in timers_dead_cpu: refused frame: non-scalar, computati",,V
+6340,timers_init,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6341,init_timer_cpus,1,admitted,0,,,
