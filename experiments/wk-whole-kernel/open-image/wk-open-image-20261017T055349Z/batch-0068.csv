@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+3531,workqueue_init_early,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+3532,restrict_unbound_cpumask,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+3533,init_cpu_worker_pool,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",33,V
+3534,bh_pool_kick_normal,1,rejected,-22,ownership: # must be referenced or trusted,42,U
+3535,bh_pool_kick_highpri,1,rejected,-22,ownership: # must be referenced or trusted,42,U
+3536,workqueue_init,0,not_compiled,,"native-boundary: native inline get_current in workqueue_init: refused frame: non-scalar, computational or m",,V
+3537,wq_cpu_intensive_thresh_init,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+3538,workqueue_init_topology,0,not_compiled,,"native-boundary: native inline get_current in workqueue_init_topology: refused frame: non-scalar, computati",,V
+3539,cpus_dont_share,1,admitted,0,,,
+3540,init_pod_type,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+3541,cpus_share_smt,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",21,V
+3542,precompute_cache_shard_ids,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+3543,cpus_share_cache_shard,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+3544,cpus_share_numa,1,admitted,0,,,
+3545,llc_count_cores,1,not_checked,-22,other: # type=scalar expected=fp,,V
+3546,llc_populate_cpu_shard_id,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+3547,task_active_pid_ns,1,admitted,0,,,
+3548,put_pid,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",11,V
+3549,pid_vnr,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",14,V
+3550,pid_task,1,admitted,0,,,
+3551,pid_nr_ns,1,admitted,0,,,
+3552,get_task_pid,1,rejected,-13,other: pointer store: destination is not writable,42,V
+3553,get_pid_task,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",26,V
+3554,find_vpid,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",15,V
+3555,find_pid_ns,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,17,V
+3556,find_get_pid,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),49,V
+3557,find_ge_pid,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),22,V
+3558,__task_pid_nr_ns,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",42,V
+3559,__initstub__kmod_pid__670_877_pid_namespace_sysctl_init4,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+3560,register_pidns_sysctls,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+3561,set_is_seen,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",14,V
+3562,proc_do_cad_pid,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+3563,pid_table_root_lookup,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",15,V
+3564,pid_table_root_set_ownership,1,admitted,0,,,
+3565,pid_table_root_permissions,0,not_compiled,,"native-boundary: native inline get_current in pid_table_root_permissions: refused frame: non-scalar, comput",,V
+3566,free_pid,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+3567,delayed_put_pid,1,rejected,-22,ownership: # must be referenced or trusted,9,U
+3568,free_pids,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",6,V
+3569,alloc_pid,1,rejected,-22,ownership: # must be referenced or trusted,66,U
+3570,disable_pid_allocation,1,rejected,-22,ownership: # must be referenced or trusted,8,U
+3571,attach_pid,1,rejected,-13,other: pointer store: stored value is untrusted or expired,40,V
+3572,detach_pid,0,not_compiled,,native-boundary,,V
+3573,__change_pid,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+3574,change_pid,0,not_compiled,,native-boundary,,V
+3575,exchange_tids,1,rejected,-13,other: pointer store: destination is not writable,22,V
+3576,transfer_pid,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",19,V
+3577,find_task_by_pid_ns,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
+3578,find_task_by_vpid,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",15,V
+3579,find_get_task_by_vpid,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),51,V
+3580,pidfd_get_pid,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',16,V
+3581,pidfd_get_task,0,not_compiled,,"native-boundary: native inline get_current in pidfd_get_task: refused frame: non-scalar, computational or m",,V
+3582,__x64_sys_pidfd_open,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,23,V
+3583,unregister_pidns_sysctls,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+3584,pid_idr_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+3585,__x64_sys_pidfd_getfd,0,not_compiled,,"native-boundary: native inline arch_atomic_fetch_add in __x64_sys_pidfd_getfd: refused frame: non-scalar, c",,V
+3586,task_work_add,1,rejected,-13,other: pointer store: stored value is untrusted or expired,25,V
+3587,task_work_set_notify_irq,1,admitted,0,,,
+3588,task_work_cancel_match,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,V
+3589,task_work_cancel_func,0,not_compiled,,native-boundary,,V
+3590,task_work_func_match,1,admitted,0,,,
+3591,task_work_cancel,0,not_compiled,,native-boundary,,V
+3592,task_work_match,1,admitted,0,,,
+3593,task_work_run,1,rejected,-13,other: pointer store: immediate is not a nullable null pointer,17,V
+3594,sort_main_extable,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
