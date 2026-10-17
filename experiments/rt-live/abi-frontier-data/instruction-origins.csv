@@ -1,0 +1,392 @@
+root,function,form,offset,bytes,instruction,target,origin
+cpupri_find,cpupri_find,jit,0,f30f1efa,endbr64,,stock JIT landing/padding
+cpupri_find,cpupri_find,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,stock JIT landing/padding
+cpupri_find,cpupri_find,jit,9,0f1f00,nopl   (%rax),,stock JIT landing/padding
+cpupri_find,cpupri_find,jit,12,55,push   %rbp,,frame/save/return
+cpupri_find,cpupri_find,jit,13,4889e5,"mov    %rsp,%rbp",,frame/save/return
+cpupri_find,cpupri_find,jit,16,f30f1efa,endbr64,,stock JIT landing/padding
+cpupri_find,cpupri_find,jit,20,4881ec68000000,"sub    $0x68,%rsp",,frame/save/return
+cpupri_find,cpupri_find,jit,27,53,push   %rbx,,frame/save/return
+cpupri_find,cpupri_find,jit,28,4155,push   %r13,,frame/save/return
+cpupri_find,cpupri_find,jit,30,4156,push   %r14,,frame/save/return
+cpupri_find,cpupri_find,jit,32,48897db0,"mov    %rdi,-0x50(%rbp)",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,36,4889ef,"mov    %rbp,%rdi",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,39,4883c7b0,"add    $0xffffffffffffffb0,%rdi",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,43,48897df8,"mov    %rdi,-0x8(%rbp)",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,47,488955f0,"mov    %rdx,-0x10(%rbp)",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,51,488975e8,"mov    %rsi,-0x18(%rbp)",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,55,48c745e000000000,"movq   $0x0,-0x20(%rbp)",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,63,48c745d800000000,"movq   $0x0,-0x28(%rbp)",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,71,48c745d000000000,"movq   $0x0,-0x30(%rbp)",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,79,48c745c800000000,"movq   $0x0,-0x38(%rbp)",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,87,48c745c000000000,"movq   $0x0,-0x40(%rbp)",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,95,48c745b800000000,"movq   $0x0,-0x48(%rbp)",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,103,4889ea,"mov    %rbp,%rdx",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,106,4883c2b8,"add    $0xffffffffffffffb8,%rdx",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,110,bf00000400,"mov    $0x40000,%edi",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,115,48c7c690d404a0,"mov    $0xffffffffa004d490,%rsi",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,122,31c9,"xor    %ecx,%ecx",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,124,4881ff00008000,"cmp    $0x800000,%rdi",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,131,7607,jbe    0xffffffffa004d428,,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,133,b8f9ffffff,"mov    $0xfffffff9,%eax",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,138,eb3d,jmp    0xffffffffa004d465,0xffffffffa004d465,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,140,48895d98,"mov    %rbx,-0x68(%rbp)",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,144,4c896da0,"mov    %r13,-0x60(%rbp)",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,148,4c8975a8,"mov    %r14,-0x58(%rbp)",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,152,4889fb,"mov    %rdi,%rbx",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,155,4531ed,"xor    %r13d,%r13d",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,158,4989d6,"mov    %rdx,%r14",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,161,4939dd,"cmp    %rbx,%r13",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,164,7314,jae    0xffffffffa004d456,,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,166,4c89ef,"mov    %r13,%rdi",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,169,4c89f6,"mov    %r14,%rsi",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,172,e843000000,call   0xffffffffa004d490,cpupri_find.bounded.group2,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,177,4983c501,"add    $0x1,%r13",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,181,4885c0,"test   %rax,%rax",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,184,74e7,je     0xffffffffa004d43d,,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,186,4c89e8,"mov    %r13,%rax",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,189,488b5d98,"mov    -0x68(%rbp),%rbx",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,193,4c8b6da0,"mov    -0x60(%rbp),%r13",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,197,4c8b75a8,"mov    -0x58(%rbp),%r14",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,201,488b45c0,"mov    -0x40(%rbp),%rax",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find,jit,205,415e,pop    %r14,,frame/save/return
+cpupri_find,cpupri_find,jit,207,415d,pop    %r13,,frame/save/return
+cpupri_find,cpupri_find,jit,209,5b,pop    %rbx,,frame/save/return
+cpupri_find,cpupri_find,jit,210,c9,leave,,frame/save/return
+cpupri_find,cpupri_find,jit,211,c3,ret,,frame/save/return
+cpupri_find,cpupri_find.bounded.group2,jit,0,f30f1efa,endbr64,,stock JIT landing/padding
+cpupri_find,cpupri_find.bounded.group2,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,stock JIT landing/padding
+cpupri_find,cpupri_find.bounded.group2,jit,9,0f1f00,nopl   (%rax),,stock JIT landing/padding
+cpupri_find,cpupri_find.bounded.group2,jit,12,55,push   %rbp,,frame/save/return
+cpupri_find,cpupri_find.bounded.group2,jit,13,4889e5,"mov    %rsp,%rbp",,frame/save/return
+cpupri_find,cpupri_find.bounded.group2,jit,16,f30f1efa,endbr64,,stock JIT landing/padding
+cpupri_find,cpupri_find.bounded.group2,jit,20,4881ec18000000,"sub    $0x18,%rsp",,frame/save/return
+cpupri_find,cpupri_find.bounded.group2,jit,27,53,push   %rbx,,frame/save/return
+cpupri_find,cpupri_find.bounded.group2,jit,28,4155,push   %r13,,frame/save/return
+cpupri_find,cpupri_find.bounded.group2,jit,30,4156,push   %r14,,frame/save/return
+cpupri_find,cpupri_find.bounded.group2,jit,32,4889f3,"mov    %rsi,%rbx",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,35,bf00008000,"mov    $0x800000,%edi",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,40,48c7c648d504a0,"mov    $0xffffffffa004d548,%rsi",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,47,4889da,"mov    %rbx,%rdx",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,50,31c9,"xor    %ecx,%ecx",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,52,4881ff00008000,"cmp    $0x800000,%rdi",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,59,7607,jbe    0xffffffffa004d4d4,,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,61,b8f9ffffff,"mov    $0xfffffff9,%eax",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,66,eb3d,jmp    0xffffffffa004d511,0xffffffffa004d511,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,68,48895de8,"mov    %rbx,-0x18(%rbp)",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,72,4c896df0,"mov    %r13,-0x10(%rbp)",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,76,4c8975f8,"mov    %r14,-0x8(%rbp)",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,80,4889fb,"mov    %rdi,%rbx",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,83,4531ed,"xor    %r13d,%r13d",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,86,4989d6,"mov    %rdx,%r14",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,89,4939dd,"cmp    %rbx,%r13",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,92,7314,jae    0xffffffffa004d502,,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,94,4c89ef,"mov    %r13,%rdi",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,97,4c89f6,"mov    %r14,%rsi",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,100,e84f000000,call   0xffffffffa004d548,cpupri_find.bounded.group1,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,105,4983c501,"add    $0x1,%r13",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,109,4885c0,"test   %rax,%rax",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,112,74e7,je     0xffffffffa004d4e9,,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,114,4c89e8,"mov    %r13,%rax",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,117,488b5de8,"mov    -0x18(%rbp),%rbx",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,121,4c8b6df0,"mov    -0x10(%rbp),%r13",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,125,4c8b75f8,"mov    -0x8(%rbp),%r14",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,129,4885db,"test   %rbx,%rbx",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,132,7502,jne    0xffffffffa004d518,,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,134,0f0b,ud2,,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,136,488b7b00,"mov    0x0(%rbx),%rdi",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,140,b801000000,"mov    $0x1,%eax",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,145,4883ff02,"cmp    $0x2,%rdi",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,149,7402,je     0xffffffffa004d529,,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,151,31c0,"xor    %eax,%eax",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group2,jit,153,415e,pop    %r14,,frame/save/return
+cpupri_find,cpupri_find.bounded.group2,jit,155,415d,pop    %r13,,frame/save/return
+cpupri_find,cpupri_find.bounded.group2,jit,157,5b,pop    %rbx,,frame/save/return
+cpupri_find,cpupri_find.bounded.group2,jit,158,c9,leave,,frame/save/return
+cpupri_find,cpupri_find.bounded.group2,jit,159,c3,ret,,frame/save/return
+cpupri_find,cpupri_find.bounded.group1,jit,0,f30f1efa,endbr64,,stock JIT landing/padding
+cpupri_find,cpupri_find.bounded.group1,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,stock JIT landing/padding
+cpupri_find,cpupri_find.bounded.group1,jit,9,0f1f00,nopl   (%rax),,stock JIT landing/padding
+cpupri_find,cpupri_find.bounded.group1,jit,12,55,push   %rbp,,frame/save/return
+cpupri_find,cpupri_find.bounded.group1,jit,13,4889e5,"mov    %rsp,%rbp",,frame/save/return
+cpupri_find,cpupri_find.bounded.group1,jit,16,f30f1efa,endbr64,,stock JIT landing/padding
+cpupri_find,cpupri_find.bounded.group1,jit,20,4881ec18000000,"sub    $0x18,%rsp",,frame/save/return
+cpupri_find,cpupri_find.bounded.group1,jit,27,53,push   %rbx,,frame/save/return
+cpupri_find,cpupri_find.bounded.group1,jit,28,4155,push   %r13,,frame/save/return
+cpupri_find,cpupri_find.bounded.group1,jit,30,4156,push   %r14,,frame/save/return
+cpupri_find,cpupri_find.bounded.group1,jit,32,4889f3,"mov    %rsi,%rbx",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,35,bf00008000,"mov    $0x800000,%edi",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,40,48c7c63cd604a0,"mov    $0xffffffffa004d63c,%rsi",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,47,4889da,"mov    %rbx,%rdx",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,50,31c9,"xor    %ecx,%ecx",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,52,4881ff00008000,"cmp    $0x800000,%rdi",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,59,7607,jbe    0xffffffffa004d58c,,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,61,b8f9ffffff,"mov    $0xfffffff9,%eax",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,66,eb3d,jmp    0xffffffffa004d5c9,0xffffffffa004d5c9,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,68,48895de8,"mov    %rbx,-0x18(%rbp)",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,72,4c896df0,"mov    %r13,-0x10(%rbp)",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,76,4c8975f8,"mov    %r14,-0x8(%rbp)",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,80,4889fb,"mov    %rdi,%rbx",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,83,4531ed,"xor    %r13d,%r13d",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,86,4989d6,"mov    %rdx,%r14",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,89,4939dd,"cmp    %rbx,%r13",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,92,7314,jae    0xffffffffa004d5ba,,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,94,4c89ef,"mov    %r13,%rdi",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,97,4c89f6,"mov    %r14,%rsi",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,100,e88b000000,call   0xffffffffa004d63c,cpupri_find.bounded.callback,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,105,4983c501,"add    $0x1,%r13",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,109,4885c0,"test   %rax,%rax",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,112,74e7,je     0xffffffffa004d5a1,,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,114,4c89e8,"mov    %r13,%rax",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,117,488b5de8,"mov    -0x18(%rbp),%rbx",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,121,4c8b6df0,"mov    -0x10(%rbp),%r13",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,125,4c8b75f8,"mov    -0x8(%rbp),%r14",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,129,4885db,"test   %rbx,%rbx",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,132,7502,jne    0xffffffffa004d5d0,,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,134,0f0b,ud2,,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,136,488b7b00,"mov    0x0(%rbx),%rdi",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,140,b801000000,"mov    $0x1,%eax",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,145,4883ff02,"cmp    $0x2,%rdi",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,149,7402,je     0xffffffffa004d5e1,,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,151,31c0,"xor    %eax,%eax",,compiler packet/context setup and stock inlined bpf_loop control
+cpupri_find,cpupri_find.bounded.group1,jit,153,415e,pop    %r14,,frame/save/return
+cpupri_find,cpupri_find.bounded.group1,jit,155,415d,pop    %r13,,frame/save/return
+cpupri_find,cpupri_find.bounded.group1,jit,157,5b,pop    %rbx,,frame/save/return
+cpupri_find,cpupri_find.bounded.group1,jit,158,c9,leave,,frame/save/return
+cpupri_find,cpupri_find.bounded.group1,jit,159,c3,ret,,frame/save/return
+cpupri_find,cpupri_find.bounded.callback,jit,0,f30f1efa,endbr64,,stock JIT landing/padding
+cpupri_find,cpupri_find.bounded.callback,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,stock JIT landing/padding
+cpupri_find,cpupri_find.bounded.callback,jit,9,0f1f00,nopl   (%rax),,stock JIT landing/padding
+cpupri_find,cpupri_find.bounded.callback,jit,12,55,push   %rbp,,frame/save/return
+cpupri_find,cpupri_find.bounded.callback,jit,13,4889e5,"mov    %rsp,%rbp",,frame/save/return
+cpupri_find,cpupri_find.bounded.callback,jit,16,f30f1efa,endbr64,,stock JIT landing/padding
+cpupri_find,cpupri_find.bounded.callback,jit,20,4889f1,"mov    %rsi,%rcx",,compiler loop callback argument/context transport
+cpupri_find,cpupri_find.bounded.callback,jit,23,4885c9,"test   %rcx,%rcx",,compiler loop callback argument/context transport
+cpupri_find,cpupri_find.bounded.callback,jit,26,7502,jne    0xffffffffa004d65a,,compiler loop callback argument/context transport
+cpupri_find,cpupri_find.bounded.callback,jit,28,0f0b,ud2,,compiler loop callback argument/context transport
+cpupri_find,cpupri_find.bounded.callback,jit,30,488b5140,"mov    0x40(%rcx),%rdx",,compiler loop callback argument/context transport
+cpupri_find,cpupri_find.bounded.callback,jit,34,488b7138,"mov    0x38(%rcx),%rsi",,compiler loop callback argument/context transport
+cpupri_find,cpupri_find.bounded.callback,jit,38,488b7930,"mov    0x30(%rcx),%rdi",,compiler loop callback argument/context transport
+cpupri_find,cpupri_find.bounded.callback,jit,42,e845000000,call   0xffffffffa004d6b0,cpupri_find.bounded.step,compiler loop callback argument/context transport
+cpupri_find,cpupri_find.bounded.callback,jit,47,4889c7,"mov    %rax,%rdi",,compiler loop callback argument/context transport
+cpupri_find,cpupri_find.bounded.callback,jit,50,b801000000,"mov    $0x1,%eax",,compiler loop callback argument/context transport
+cpupri_find,cpupri_find.bounded.callback,jit,55,4885ff,"test   %rdi,%rdi",,compiler loop callback argument/context transport
+cpupri_find,cpupri_find.bounded.callback,jit,58,7502,jne    0xffffffffa004d67a,,compiler loop callback argument/context transport
+cpupri_find,cpupri_find.bounded.callback,jit,60,31c0,"xor    %eax,%eax",,compiler loop callback argument/context transport
+cpupri_find,cpupri_find.bounded.callback,jit,62,c9,leave,,frame/save/return
+cpupri_find,cpupri_find.bounded.callback,jit,63,c3,ret,,frame/save/return
+cpupri_find,cpupri_find.bounded.step,jit,0,f30f1efa,endbr64,,stock JIT landing/padding
+cpupri_find,cpupri_find.bounded.step,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,stock JIT landing/padding
+cpupri_find,cpupri_find.bounded.step,jit,9,0f1f00,nopl   (%rax),,stock JIT landing/padding
+cpupri_find,cpupri_find.bounded.step,jit,12,55,push   %rbp,,frame/save/return
+cpupri_find,cpupri_find.bounded.step,jit,13,4889e5,"mov    %rsp,%rbp",,frame/save/return
+cpupri_find,cpupri_find.bounded.step,jit,16,f30f1efa,endbr64,,stock JIT landing/padding
+cpupri_find,cpupri_find.bounded.step,jit,20,53,push   %rbx,,frame/save/return
+cpupri_find,cpupri_find.bounded.step,jit,21,4155,push   %r13,,frame/save/return
+cpupri_find,cpupri_find.bounded.step,jit,23,4156,push   %r14,,frame/save/return
+cpupri_find,cpupri_find.bounded.step,jit,25,4157,push   %r15,,frame/save/return
+cpupri_find,cpupri_find.bounded.step,jit,27,4885c9,"test   %rcx,%rcx",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,30,7445,je     0xffffffffa004d715,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,32,4c8b4100,"mov    0x0(%rcx),%r8",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,36,4983f802,"cmp    $0x2,%r8",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,40,7442,je     0xffffffffa004d71c,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,42,4983f801,"cmp    $0x1,%r8",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,46,7428,je     0xffffffffa004d708,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,48,4d85c0,"test   %r8,%r8",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,51,7530,jne    0xffffffffa004d715,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,53,4885d2,"test   %rdx,%rdx",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,56,7539,jne    0xffffffffa004d723,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,58,48c7410002000000,"movq   $0x2,0x0(%rcx)",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,66,48c7410800000000,"movq   $0x0,0x8(%rcx)",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,74,b801000000,"mov    $0x1,%eax",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,79,415f,pop    %r15,,frame/save/return
+cpupri_find,cpupri_find.bounded.step,jit,81,415e,pop    %r14,,frame/save/return
+cpupri_find,cpupri_find.bounded.step,jit,83,415d,pop    %r13,,frame/save/return
+cpupri_find,cpupri_find.bounded.step,jit,85,5b,pop    %rbx,,frame/save/return
+cpupri_find,cpupri_find.bounded.step,jit,86,c9,leave,,frame/save/return
+cpupri_find,cpupri_find.bounded.step,jit,87,c3,ret,,frame/save/return
+cpupri_find,cpupri_find.bounded.step,jit,88,4531c0,"xor    %r8d,%r8d",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,91,4885d2,"test   %rdx,%rdx",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,94,7405,je     0xffffffffa004d715,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,96,e9bc000000,jmp    0xffffffffa004d7d1,0xffffffffa004d7d1,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,101,b802000000,"mov    $0x2,%eax",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,106,ebe3,jmp    0xffffffffa004d6ff,0xffffffffa004d6ff,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,108,b801000000,"mov    $0x1,%eax",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,113,ebdc,jmp    0xffffffffa004d6ff,0xffffffffa004d6ff,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,115,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,122,4989d3,"mov    %rdx,%r11",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,125,4d29d3,"sub    %r10,%r11",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,128,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,138,4d39d3,"cmp    %r10,%r11",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,141,7704,ja     0xffffffffa004d743,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,143,31d2,"xor    %edx,%edx",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,145,eb04,jmp    0xffffffffa004d747,0xffffffffa004d747,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,147,488b5200,"mov    0x0(%rdx),%rdx",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,151,48895110,"mov    %rdx,0x10(%rcx)",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,155,4885ff,"test   %rdi,%rdi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,158,7502,jne    0xffffffffa004d752,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,160,0f0b,ud2,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,162,31d2,"xor    %edx,%edx",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,164,41b801000000,"mov    $0x1,%r8d",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,170,4885f6,"test   %rsi,%rsi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,173,7403,je     0xffffffffa004d762,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,175,4531c0,"xor    %r8d,%r8d",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,178,4183e001,"and    $0x1,%r8d",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,182,44884118,"mov    %r8b,0x18(%rcx)",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,186,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,193,4989fb,"mov    %rdi,%r11",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,196,4981c36c000000,"add    $0x6c,%r11",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,203,4d29d3,"sub    %r10,%r11",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,206,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,216,4d39d3,"cmp    %r10,%r11",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,219,7705,ja     0xffffffffa004d792,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,221,4531c0,"xor    %r8d,%r8d",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,224,eb04,jmp    0xffffffffa004d796,0xffffffffa004d796,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,226,448b476c,"mov    0x6c(%rdi),%r8d",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,230,4183f8ff,"cmp    $0xffffffff,%r8d",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,234,0f8472010000,je     0xffffffffa004d912,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,240,4183f863,"cmp    $0x63,%r8d",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,244,0f8468010000,je     0xffffffffa004d912,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,250,4489c0,"mov    %r8d,%eax",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,253,4183f864,"cmp    $0x64,%r8d",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,257,7412,je     0xffffffffa004d7c5,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,259,b863000000,"mov    $0x63,%eax",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,264,4429c0,"sub    %r8d,%eax",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,267,4183f862,"cmp    $0x62,%r8d",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,271,0f874d010000,ja     0xffffffffa004d912,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,277,48894120,"mov    %rax,0x20(%rcx)",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,281,48c7412800000000,"movq   $0x0,0x28(%rcx)",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,289,4889fb,"mov    %rdi,%rbx",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,292,4989f6,"mov    %rsi,%r14",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,295,488b7910,"mov    0x10(%rcx),%rdi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,299,4885ff,"test   %rdi,%rdi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,302,7502,jne    0xffffffffa004d7e2,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,304,0f0b,ud2,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,306,4c8b6928,"mov    0x28(%rcx),%r13",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,310,48beffffffffffffff7f,"movabs $0x7fffffffffffffff,%rsi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,320,4921f5,"and    %rsi,%r13",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,323,4c89ee,"mov    %r13,%rsi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,326,48c1e604,"shl    $0x4,%rsi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,330,4801f7,"add    %rsi,%rdi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,333,4989cf,"mov    %rcx,%r15",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,336,e883010000,call   0xffffffffa004d988,__ebpfos_read_32_a4_volatile,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,341,4c89f9,"mov    %r15,%rcx",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,344,85c0,"test   %eax,%eax",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,346,0f84ef000000,je     0xffffffffa004d8ff,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,352,488b7910,"mov    0x10(%rcx),%rdi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,356,4885ff,"test   %rdi,%rdi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,359,7502,jne    0xffffffffa004d81b,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,361,0f0b,ud2,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,363,4885db,"test   %rbx,%rbx",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,366,7502,jne    0xffffffffa004d822,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,368,0f0b,ud2,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,370,4c89ee,"mov    %r13,%rsi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,373,48c1e604,"shl    $0x4,%rsi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,377,4801f7,"add    %rsi,%rdi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,380,4883c708,"add    $0x8,%rdi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,384,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,391,4989db,"mov    %rbx,%r11",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,394,4981c328030000,"add    $0x328,%r11",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,401,4d29d3,"sub    %r10,%r11",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,404,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,414,4d39d3,"cmp    %r10,%r11",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,417,7704,ja     0xffffffffa004d857,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,419,31db,"xor    %ebx,%ebx",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,421,eb07,jmp    0xffffffffa004d85e,0xffffffffa004d85e,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,423,488b9b28030000,"mov    0x328(%rbx),%rbx",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,430,e8c9010000,call   0xffffffffa004da2c,__ebpfos_read_64_a8,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,435,21c3,"and    %eax,%ebx",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,437,b808000000,"mov    $0x8,%eax",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,442,4881e3ff000000,"and    $0xff,%rbx",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,449,4885db,"test   %rbx,%rbx",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,452,7408,je     0xffffffffa004d87e,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,454,4889df,"mov    %rbx,%rdi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,457,f3480fbcc7,"tzcnt  %rdi,%rax",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,462,48c7c708c70e82,"mov    $0xffffffff820ec708,%rdi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,469,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,476,4989fb,"mov    %rdi,%r11",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,479,4d29d3,"sub    %r10,%r11",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,482,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,492,4d39d3,"cmp    %r10,%r11",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,495,7704,ja     0xffffffffa004d8a5,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,497,31ff,"xor    %edi,%edi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,499,eb03,jmp    0xffffffffa004d8a8,0xffffffffa004d8a8,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,501,8b7f00,"mov    0x0(%rdi),%edi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,504,4c89f9,"mov    %r15,%rcx",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,507,39c7,"cmp    %eax,%edi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,509,7650,jbe    0xffffffffa004d8ff,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,511,ba01000000,"mov    $0x1,%edx",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,516,480fb67918,"movzbq 0x18(%rcx),%rdi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,521,85ff,"test   %edi,%edi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,523,7555,jne    0xffffffffa004d912,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,525,4d85f6,"test   %r14,%r14",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,528,7502,jne    0xffffffffa004d8c4,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,530,0f0b,ud2,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,532,49895e00,"mov    %rbx,0x0(%r14)",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,536,48c7c768c10e82,"mov    $0xffffffff820ec168,%rdi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,543,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,550,4989fb,"mov    %rdi,%r11",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,553,4d29d3,"sub    %r10,%r11",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,556,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,566,4d39d3,"cmp    %r10,%r11",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,569,7704,ja     0xffffffffa004d8ef,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,571,31ff,"xor    %edi,%edi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,573,eb04,jmp    0xffffffffa004d8f3,0xffffffffa004d8f3,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,575,488b7f00,"mov    0x0(%rdi),%rdi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,579,4821df,"and    %rbx,%rdi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,582,49897e00,"mov    %rdi,0x0(%r14)",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,586,4885ff,"test   %rdi,%rdi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,589,7513,jne    0xffffffffa004d912,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,591,31d2,"xor    %edx,%edx",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,593,4983c501,"add    $0x1,%r13",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,597,4c896928,"mov    %r13,0x28(%rcx)",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,601,488b7920,"mov    0x20(%rcx),%rdi",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,605,4939fd,"cmp    %rdi,%r13",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,608,7516,jne    0xffffffffa004d928,,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,610,48895108,"mov    %rdx,0x8(%rcx)",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,614,48c7410002000000,"movq   $0x2,0x0(%rcx)",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,622,b801000000,"mov    $0x1,%eax",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,627,e9d7fdffff,jmp    0xffffffffa004d6ff,0xffffffffa004d6ff,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,632,48c7410001000000,"movq   $0x1,0x0(%rcx)",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,640,31c0,"xor    %eax,%eax",,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,cpupri_find.bounded.step,jit,642,e9c8fdffff,jmp    0xffffffffa004d6ff,0xffffffffa004d6ff,"source arithmetic, loads/stores/guards plus compiler state/spills and stock probe filters"
+cpupri_find,__ebpfos_read_32_a4_volatile,jit,0,f30f1efa,endbr64,,stock JIT landing/padding
+cpupri_find,__ebpfos_read_32_a4_volatile,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,stock JIT landing/padding
+cpupri_find,__ebpfos_read_32_a4_volatile,jit,9,0f1f00,nopl   (%rax),,stock JIT landing/padding
+cpupri_find,__ebpfos_read_32_a4_volatile,jit,12,55,push   %rbp,,frame/save/return
+cpupri_find,__ebpfos_read_32_a4_volatile,jit,13,4889e5,"mov    %rsp,%rbp",,frame/save/return
+cpupri_find,__ebpfos_read_32_a4_volatile,jit,16,f30f1efa,endbr64,,stock JIT landing/padding
+cpupri_find,__ebpfos_read_32_a4_volatile,jit,20,4885ff,"test   %rdi,%rdi",,"readonly load, NULL check and stock probe filter"
+cpupri_find,__ebpfos_read_32_a4_volatile,jit,23,7502,jne    0xffffffffa004d9a3,,"readonly load, NULL check and stock probe filter"
+cpupri_find,__ebpfos_read_32_a4_volatile,jit,25,0f0b,ud2,,"readonly load, NULL check and stock probe filter"
+cpupri_find,__ebpfos_read_32_a4_volatile,jit,27,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,"readonly load, NULL check and stock probe filter"
+cpupri_find,__ebpfos_read_32_a4_volatile,jit,34,4989fb,"mov    %rdi,%r11",,"readonly load, NULL check and stock probe filter"
+cpupri_find,__ebpfos_read_32_a4_volatile,jit,37,4d29d3,"sub    %r10,%r11",,"readonly load, NULL check and stock probe filter"
+cpupri_find,__ebpfos_read_32_a4_volatile,jit,40,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,"readonly load, NULL check and stock probe filter"
+cpupri_find,__ebpfos_read_32_a4_volatile,jit,50,4d39d3,"cmp    %r10,%r11",,"readonly load, NULL check and stock probe filter"
+cpupri_find,__ebpfos_read_32_a4_volatile,jit,53,7704,ja     0xffffffffa004d9c3,,"readonly load, NULL check and stock probe filter"
+cpupri_find,__ebpfos_read_32_a4_volatile,jit,55,31c0,"xor    %eax,%eax",,"readonly load, NULL check and stock probe filter"
+cpupri_find,__ebpfos_read_32_a4_volatile,jit,57,eb03,jmp    0xffffffffa004d9c6,0xffffffffa004d9c6,"readonly load, NULL check and stock probe filter"
+cpupri_find,__ebpfos_read_32_a4_volatile,jit,59,8b4700,"mov    0x0(%rdi),%eax",,"readonly load, NULL check and stock probe filter"
+cpupri_find,__ebpfos_read_32_a4_volatile,jit,62,c9,leave,,frame/save/return
+cpupri_find,__ebpfos_read_32_a4_volatile,jit,63,c3,ret,,frame/save/return
+cpupri_find,__ebpfos_read_64_a8,jit,0,f30f1efa,endbr64,,stock JIT landing/padding
+cpupri_find,__ebpfos_read_64_a8,jit,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",,stock JIT landing/padding
+cpupri_find,__ebpfos_read_64_a8,jit,9,0f1f00,nopl   (%rax),,stock JIT landing/padding
+cpupri_find,__ebpfos_read_64_a8,jit,12,55,push   %rbp,,frame/save/return
+cpupri_find,__ebpfos_read_64_a8,jit,13,4889e5,"mov    %rsp,%rbp",,frame/save/return
+cpupri_find,__ebpfos_read_64_a8,jit,16,f30f1efa,endbr64,,stock JIT landing/padding
+cpupri_find,__ebpfos_read_64_a8,jit,20,4885ff,"test   %rdi,%rdi",,"readonly load, NULL check and stock probe filter"
+cpupri_find,__ebpfos_read_64_a8,jit,23,7502,jne    0xffffffffa004da47,,"readonly load, NULL check and stock probe filter"
+cpupri_find,__ebpfos_read_64_a8,jit,25,0f0b,ud2,,"readonly load, NULL check and stock probe filter"
+cpupri_find,__ebpfos_read_64_a8,jit,27,49c7c2000060ff,"mov    $0xffffffffff600000,%r10",,"readonly load, NULL check and stock probe filter"
+cpupri_find,__ebpfos_read_64_a8,jit,34,4989fb,"mov    %rdi,%r11",,"readonly load, NULL check and stock probe filter"
+cpupri_find,__ebpfos_read_64_a8,jit,37,4d29d3,"sub    %r10,%r11",,"readonly load, NULL check and stock probe filter"
+cpupri_find,__ebpfos_read_64_a8,jit,40,49ba0000a00000800000,"movabs $0x800000a00000,%r10",,"readonly load, NULL check and stock probe filter"
+cpupri_find,__ebpfos_read_64_a8,jit,50,4d39d3,"cmp    %r10,%r11",,"readonly load, NULL check and stock probe filter"
+cpupri_find,__ebpfos_read_64_a8,jit,53,7704,ja     0xffffffffa004da67,,"readonly load, NULL check and stock probe filter"
+cpupri_find,__ebpfos_read_64_a8,jit,55,31c0,"xor    %eax,%eax",,"readonly load, NULL check and stock probe filter"
+cpupri_find,__ebpfos_read_64_a8,jit,57,eb04,jmp    0xffffffffa004da6b,0xffffffffa004da6b,"readonly load, NULL check and stock probe filter"
+cpupri_find,__ebpfos_read_64_a8,jit,59,488b4700,"mov    0x0(%rdi),%rax",,"readonly load, NULL check and stock probe filter"
+cpupri_find,__ebpfos_read_64_a8,jit,63,c9,leave,,frame/save/return
+cpupri_find,__ebpfos_read_64_a8,jit,64,c3,ret,,frame/save/return

@@ -1,0 +1,5 @@
+arm,copy,load_rc,processed,instruction_limit,linked,complete_log
+compiled,first,0,686,1000000,True,True
+compiled,second,0,686,1000000,True,True
+failure,first,0,686,1000000,True,True
+failure,second,0,686,1000000,True,True

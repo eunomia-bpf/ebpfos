@@ -1,0 +1,8 @@
+control,passed
+no nested report,1
+actual register refusal retained,1
+unrelated root ignored,1
+register success receives no refusal,1
+complete dependency chain retained,1
+unrelated closure ignored,1
+register cause survives closure wrapper,1

@@ -1,0 +1,3 @@
+stage,rc,cause,correction,guest_or_verdict_changed
+first host code readback,1,selected current-functions manifest not yet extracted,"run common collector first, repeat host readback only",False
+repeated host preparation scratch,1,"existing source-unit symlink raises FileExistsError;13 setup failures,not ABI refusals",retain failed repeat and use a fresh owned preparation directory,False
