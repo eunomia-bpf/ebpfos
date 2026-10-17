@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+5,trace_event_raw_event_initcall_level,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+6,perf_trace_initcall_level,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+7,trace_event_raw_event_initcall_finish,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+8,perf_trace_initcall_finish,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+9,__traceiter_initcall_start,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+10,__probestub_initcall_start,1,admitted,0,,,
+11,__traceiter_initcall_level,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,V
+12,__probestub_initcall_level,1,admitted,0,,,
+13,__traceiter_initcall_finish,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+14,__probestub_initcall_finish,1,admitted,0,,,
+15,warn_bootconfig,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16,set_reset_devices,1,admitted,0,,,
+17,set_debug_rodata,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18,rdinit_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+19,quiet_kernel,1,admitted,0,,,
+20,loglevel,0,not_compiled,,native-boundary,,V
+21,initcall_blacklist,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+22,init_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+23,debug_kernel,1,admitted,0,,,
+24,__bpf_trace_initcall_start,1,admitted,0,,,
+25,__bpf_trace_initcall_level,1,admitted,0,,,
+26,__bpf_trace_initcall_finish,1,admitted,0,,,
+27,cmdline_has_extra_options,1,admitted,0,,,
+28,parse_early_options,0,not_compiled,,codegen: unsupported argument ABI,,V
+29,do_early_param,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+30,parse_early_param,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+31,smp_setup_processor_id,1,admitted,0,,,
+32,thread_stack_cache_init,1,admitted,0,,,
+33,pgtable_cache_init,1,admitted,0,,,
+34,start_kernel,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+35,get_boot_config_from_initrd,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+36,setup_command_line,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+37,print_kernel_cmdline,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+38,unknown_bootoption,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+39,print_unknown_bootoptions,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+40,set_init_arg,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+41,initcall_debug_enable,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+42,rest_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+43,kernel_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+44,rcu_read_unlock,1,admitted,0,,,
+45,kernel_init_freeable,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+46,run_init_process,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+47,try_to_run_init_process,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+48,do_pre_smp_initcalls,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+49,do_basic_setup,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+50,console_on_rootfs,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+51,do_initcalls,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+52,do_initcall_level,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+53,ignore_unknown_bootoption,1,admitted,0,,,
+54,__do_trace_initcall_level,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,V
+55,do_one_initcall,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+56,initcall_blacklisted,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+57,__do_trace_initcall_start,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+58,__do_trace_initcall_finish,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+59,trace_initcall_start_cb,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+60,trace_initcall_finish_cb,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+61,trace_initcall_level_cb,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+62,repair_env_string,1,rejected,-13,other: # type=scalar expected=fp,117,V
+63,obsolete_checksetup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+64,early_hostname,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+65,rootwait_timeout_setup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+66,rootwait_setup,1,admitted,0,,,
+67,root_dev_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+68,root_delay_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U

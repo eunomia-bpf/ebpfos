@@ -12,7 +12,7 @@
 [RT2140 three-arm switch](../rt-live/image-intake-analysis.md): both switched guests restore all entries,0 errors;2 normal final-cohort workload blocks match native. Samples are lower bounds;11,568 recursion misses. Instrumented body/callee Δ0..+890ns does not isolate binding cost. [Scope readback](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
 <!-- END WK REAL ENTRY -->
 
-Open-boundary whole image: **323 own admitted /648 compiled /832 completed of20,965**;20,133 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **339 own admitted /675 compiled /896 completed of20,965**;20,069 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 Open-boundary first stops: [Cause-only frontier, body/load PCs and missing native targets](open-image/wk-open-image-20261017T055349Z/frontier-analysis.md); actual scope refusals preserved, measured flags unchanged.
 

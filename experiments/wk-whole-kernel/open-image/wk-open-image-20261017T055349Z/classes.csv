@@ -1,24 +1,24 @@
 cause,functions,owner
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,81,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,62,P
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,56,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",42,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,83,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,83,P
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,64,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",45,V
 ownership: # must be referenced or trusted,39,U
-native-boundary,27,V
+native-boundary,28,V
 other: pointer store: destination is not writable,20,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,18,U
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",16,V
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,12,U
 other: # is ptr_<type> invalid negative access: off=-#,10,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),8,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),8,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,7,U
 memory_bounds: access beyond BTF type bounds,6,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",6,V
 other: pointer store: stored value is untrusted or expired,6,V
 btf_metadata: pointer store: stored value is not a BTF pointer,5,V
 pointer_provenance: # invalid mem access 'scalar',5,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),5,V
-other: # type=scalar expected=fp,3,V
+other: # type=scalar expected=fp,4,V
 other: arg1 expected pointer to func,3,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V
 assembly: pointer exchange requires source alignment and typed pointer storage,2,V
@@ -31,6 +31,7 @@ other: kernel function kfree args## pointer type UNKNOWN  is not supported,2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,2,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,2,V
 btf_metadata: pointer store: incompatible BTF pointee,1,V
+codegen: unsupported argument ABI,1,V
 memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",1,V
 "native-boundary: native inline __arch_hweight64 in set_cpus_allowed_dl: refused frame: non-scalar, computat",1,V
