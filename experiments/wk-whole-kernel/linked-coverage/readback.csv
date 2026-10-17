@@ -35,6 +35,12 @@ U-ownership-class-20261017,decoded_nonzero_targets,32
 U-ownership-class-20261017,normal_restored,4
 U-ownership-class-20261017,failure_restored,4
 U-ownership-class-20261017,positive_compiled_calls,0
+U-ownership-extension-20261017,functions,14
+U-ownership-extension-20261017,entry_byte_checks,140
+U-ownership-extension-20261017,decoded_nonzero_targets,112
+U-ownership-extension-20261017,normal_restored,14
+U-ownership-extension-20261017,failure_restored,14
+U-ownership-extension-20261017,positive_compiled_calls,0
 U-sized-object-contracts-20261017,functions,3
 U-sized-object-contracts-20261017,entry_byte_checks,30
 U-sized-object-contracts-20261017,decoded_nonzero_targets,24

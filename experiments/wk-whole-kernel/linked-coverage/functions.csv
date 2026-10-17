@@ -697,6 +697,8 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 16906,acpi_ps_peek_opcode,drivers/acpi/acpica,kernel-src/drivers/acpi/acpica/psparse.c,False,False,False,False,RT-batch-34
 16925,acpi_ps_set_name,drivers/acpi/acpica,kernel-src/drivers/acpi/acpica/psutils.c,False,False,False,False,RT-batch-34
 16779,acpi_read,drivers/acpi/acpica,kernel-src/drivers/acpi/acpica/hwxface.c,False,False,False,False,RT-batch-34
+16125,acpi_reconfig_notifier_register,drivers/acpi,kernel-src/drivers/acpi/scan.c,False,False,False,False,U-ownership-extension-20261017
+16124,acpi_reconfig_notifier_unregister,drivers/acpi,kernel-src/drivers/acpi/scan.c,False,False,False,False,U-ownership-extension-20261017
 15977,acpi_reduced_hardware,drivers/acpi,kernel-src/drivers/acpi/utils.c,False,False,False,False,RT-batch-34
 1798,acpi_register_gsi,arch/x86/kernel/acpi,kernel-src/arch/x86/kernel/acpi/boot.c,False,False,False,False,U-ownership-class-20261017
 1799,acpi_register_gsi_pic,arch/x86/kernel/acpi,kernel-src/arch/x86/kernel/acpi/boot.c,False,False,False,False,RT-batch-34
@@ -2097,6 +2099,12 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 1280,read_persistent_clock64,arch/x86/kernel,kernel-src/arch/x86/kernel/rtc.c,False,False,False,False,U-ownership-class-20261017
 3164,recalc_sigpending_tsk,kernel,kernel-src/kernel/signal.c,False,False,True,True,RT-batch-34;SCH-cpu-offset-joins;WK-EV364
 11558,refresh_vm_stats,mm,kernel-src/mm/vmstat.c,False,False,False,False,RT-batch-34
+16342,register_acpi_notifier,drivers/acpi,kernel-src/drivers/acpi/event.c,False,False,False,False,U-ownership-extension-20261017
+3957,register_die_notifier,kernel,kernel-src/kernel/notifier.c,False,False,False,False,U-ownership-extension-20261017
+11027,register_oom_notifier,mm,kernel-src/mm/oom_kill.c,False,False,False,False,U-ownership-extension-20261017
+4009,register_reboot_notifier,kernel,kernel-src/kernel/reboot.c,False,False,False,False,U-ownership-extension-20261017
+4008,register_restart_handler,kernel,kernel-src/kernel/reboot.c,False,False,False,False,U-ownership-extension-20261017
+12344,register_vmap_purge_notifier,mm,kernel-src/mm/vmalloc.c,False,False,False,False,U-ownership-extension-20261017
 1369,regset_fpregs_active,arch/x86/kernel/fpu,kernel-src/arch/x86/kernel/fpu/regset.c,False,False,False,False,RT-batch-34
 1370,regset_xregset_fpregs_active,arch/x86/kernel/fpu,kernel-src/arch/x86/kernel/fpu/regset.c,False,False,False,False,RT-batch-34
 733,release_thread,arch/x86/kernel,kernel-src/arch/x86/kernel/process_64.c,False,False,False,False,RT-batch-34
@@ -2407,8 +2415,14 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 2232,unmask_lapic_irq,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/io_apic.c,False,False,False,False,RT-batch-34
 11883,unpin_folio,mm,kernel-src/mm/gup.c,False,False,False,False,RT-batch-34
 11881,unpin_user_folio,mm,kernel-src/mm/gup.c,False,False,False,False,RT-batch-34
+16341,unregister_acpi_notifier,drivers/acpi,kernel-src/drivers/acpi/event.c,False,False,False,False,U-ownership-extension-20261017
+3945,unregister_die_notifier,kernel,kernel-src/kernel/notifier.c,False,False,False,False,U-ownership-extension-20261017
 10731,unregister_hw_breakpoint,kernel/events,kernel-src/kernel/events/hw_breakpoint.c,False,False,False,False,RT-batch-34
+11026,unregister_oom_notifier,mm,kernel-src/mm/oom_kill.c,False,False,False,False,U-ownership-extension-20261017
+4004,unregister_reboot_notifier,kernel,kernel-src/kernel/reboot.c,False,False,False,False,U-ownership-extension-20261017
+4003,unregister_restart_handler,kernel,kernel-src/kernel/reboot.c,False,False,False,False,U-ownership-extension-20261017
 4576,unregister_rt_sched_group,kernel/sched,kernel-src/kernel/sched/rt.c,True,False,False,False,RT-batch-34;WK-EV364
+12340,unregister_vmap_purge_notifier,mm,kernel-src/mm/vmalloc.c,False,False,False,False,U-ownership-extension-20261017
 6186,unwind_deferred_task_work,kernel/unwind,kernel-src/kernel/unwind/deferred.c,False,False,False,False,RT-batch-34
 4998,up_write,kernel/locking,kernel-src/kernel/locking/rwsem.c,False,False,True,True,RT-batch-34;SCH-cpu-offset-joins;WK-EV364
 4494,update_cfs_rq_load_avg,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,False,False,P-cold-entry-selection-20261017

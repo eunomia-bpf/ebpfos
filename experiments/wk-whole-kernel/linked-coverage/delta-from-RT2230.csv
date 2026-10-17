@@ -43,6 +43,8 @@ addition,_raw_write_unlock,False,False,False,RT-batch-34,former RT2230 headline
 addition,_raw_write_unlock_bh,False,False,False,RT-batch-34,former RT2230 headline
 addition,_raw_write_unlock_irqrestore,False,False,False,RT-batch-34,former RT2230 headline
 addition,account_pipe_buffers,False,True,False,WK-ready-entry-round4,former RT2230 headline
+addition,acpi_reconfig_notifier_register,False,False,False,U-ownership-extension-20261017,former RT2230 headline
+addition,acpi_reconfig_notifier_unregister,False,False,False,U-ownership-extension-20261017,former RT2230 headline
 addition,acpi_register_gsi,False,False,False,U-ownership-class-20261017,former RT2230 headline
 addition,acr_is_visible,False,False,False,RT-batch-34;U-field-storage-layout-20261017,former RT2230 headline
 addition,activate_task,True,False,True,RT-batch-34;U-sized-object-contracts-20261017,former RT2230 headline
@@ -257,6 +259,12 @@ addition,rcutorture_get_gp_data,False,False,False,RT-batch-34,former RT2230 head
 addition,rcutree_dead_cpu,False,False,False,RT-batch-34,former RT2230 headline
 addition,rcutree_dying_cpu,False,False,False,RT-batch-34,former RT2230 headline
 addition,read_persistent_clock64,False,False,False,U-ownership-class-20261017,former RT2230 headline
+addition,register_acpi_notifier,False,False,False,U-ownership-extension-20261017,former RT2230 headline
+addition,register_die_notifier,False,False,False,U-ownership-extension-20261017,former RT2230 headline
+addition,register_oom_notifier,False,False,False,U-ownership-extension-20261017,former RT2230 headline
+addition,register_reboot_notifier,False,False,False,U-ownership-extension-20261017,former RT2230 headline
+addition,register_restart_handler,False,False,False,U-ownership-extension-20261017,former RT2230 headline
+addition,register_vmap_purge_notifier,False,False,False,U-ownership-extension-20261017,former RT2230 headline
 addition,schedule_timeout_idle,False,False,False,RT-batch-34,former RT2230 headline
 addition,schedule_timeout_interruptible,False,False,False,RT-batch-34,former RT2230 headline
 addition,schedule_timeout_killable,False,False,False,RT-batch-34,former RT2230 headline
@@ -295,7 +303,13 @@ addition,timer_shutdown_sync,False,False,False,RT-batch-34,former RT2230 headlin
 addition,total_mapping_size,False,True,False,WK-ready-entry-round4,former RT2230 headline
 addition,trace_syscall_exit,False,False,False,RT-batch-34,former RT2230 headline
 addition,unlock_two_nondirectories,False,True,False,RT-batch-34,former RT2230 headline
+addition,unregister_acpi_notifier,False,False,False,U-ownership-extension-20261017,former RT2230 headline
+addition,unregister_die_notifier,False,False,False,U-ownership-extension-20261017,former RT2230 headline
 addition,unregister_hw_breakpoint,False,False,False,RT-batch-34,former RT2230 headline
+addition,unregister_oom_notifier,False,False,False,U-ownership-extension-20261017,former RT2230 headline
+addition,unregister_reboot_notifier,False,False,False,U-ownership-extension-20261017,former RT2230 headline
+addition,unregister_restart_handler,False,False,False,U-ownership-extension-20261017,former RT2230 headline
+addition,unregister_vmap_purge_notifier,False,False,False,U-ownership-extension-20261017,former RT2230 headline
 addition,unwind_deferred_task_work,False,False,False,RT-batch-34,former RT2230 headline
 addition,update_cfs_rq_load_avg,True,False,False,P-cold-entry-selection-20261017,former RT2230 headline
 addition,update_vsyscall_tz,False,False,False,RT-batch-34,former RT2230 headline
