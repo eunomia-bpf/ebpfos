@@ -13,13 +13,13 @@ console_unlock,9,P
 swiotlb_bounce,9,P
 nbcon_get_cpu_emergency_nesting,8,P
 rb_event_length,8,P
+ring_buffer_record_off,8,P
 __nbcon_atomic_flush_pending,7,P
 __wake_up_klogd,7,P
 do_error_trap,7,P
 get_option,7,P
 old_ich_force_enable_hpet,7,P
 printk_get_console_flush_type,7,P
-ring_buffer_record_off,7,P
 __flush_work,6,P
 __queue_work,6,P
 alloc_and_copy_ftrace_hash,6,P
@@ -46,6 +46,7 @@ memunmap,5,P
 nbcon_context_release,5,P
 nbcon_context_try_acquire,5,P
 pm_qos_update_target,5,P
+simple_read_from_buffer,5,P
 task_work_cancel_match,5,P
 try_to_take_rt_mutex,5,P
 vruntime_eligible,5,P
@@ -71,9 +72,9 @@ perf_aux_output_begin,4,P
 rcu_segcblist_accelerate,4,P
 rcu_segcblist_advance,4,P
 remove_proc_subtree,4,P
-simple_read_from_buffer,4,P
 stack_trace_consume_entry,4,P
 task_work_match,4,P
+trace_create_file,4,P
 umwait_update_control_msr,4,P
 unlock_device_hotplug,4,P
 walk_res_desc,4,P
@@ -145,6 +146,7 @@ rcu_segcblist_entrain,3,P
 register_ftrace_direct_cb,3,P
 remove_waiter,3,P
 requeue_task_rt,3,P
+ring_buffer_record_on,3,P
 ring_buffer_wake_waiters,3,P
 set_user,3,P
 show_rcu_tasks_generic_gp_kthread,3,P
@@ -159,7 +161,6 @@ sysfs_add_file_to_group,3,P
 sysfs_emit_at,3,P
 tick_handle_periodic,3,P
 timerqueue_del,3,P
-trace_create_file,3,P
 update_last_data_if_empty,3,P
 vt8237_force_enable_hpet,3,P
 walk_system_ram_range,3,P
@@ -206,9 +207,11 @@ __memblock_reserve,2,P
 __migrate_task,2,P
 __modify_ftrace_direct,2,P
 __regset_get,2,P
+__remove_instance,2,P
 __rt_mutex_slowtrylock,2,P
 __sched_setaffinity,2,P
 __set_cyc2ns_scale,2,P
+__set_tracer_option,2,P
 __setup_APIC_LVTT,2,P
 __wait_on_bit,2,P
 __ww_mutex_die,2,P
@@ -216,6 +219,7 @@ __ww_mutex_lock,2,P
 __ww_mutex_wound,2,P
 __xstate_dump_leaves,2,P
 _set_pages_array,2,P
+add_tracer_options,2,P
 alarmtimer_enqueue,2,P
 amd_fill_cpuid4_info,2,P
 amd_pmu_check_overflow,2,P
@@ -293,6 +297,7 @@ freq_invariance_enable,2,P
 ftrace_filter_pid_sched_switch_probe,2,P
 ftrace_graph_set_hash,2,P
 ftrace_hash_move_and_update_ops,2,P
+ftrace_init_dyn_tracefs,2,P
 ftrace_location,2,P
 ftrace_location_range,2,P
 ftrace_modify_code_direct,2,P
@@ -321,6 +326,7 @@ handle_spurious_interrupt,2,P
 hpet_enable,2,P
 hrtimer_nanosleep,2,P
 hw_protection_action_parse,2,P
+init_tracer_tracefs,2,P
 insn_rip_relative,2,P
 intel_collect_cpu_info,2,P
 intel_pmu_lbr_disable_all,2,P
@@ -397,13 +403,14 @@ reset_direct,2,P
 resource_is_exclusive,2,P
 ring_buffer_empty,2,P
 ring_buffer_free_read_page,2,P
-ring_buffer_record_on,2,P
+ring_buffer_overruns,2,P
 ring_buffer_wait,2,P
 rt_mutex_schedule,2,P
 rt_mutex_slowlock_block,2,P
 rto_next_cpu,2,P
 select_fallback_rq,2,P
 set_cpus_allowed_common,2,P
+set_tracer_flag,2,P
 sg_alloc_table,2,P
 sg_free_table,2,P
 show_signal,2,P
@@ -418,6 +425,7 @@ tasklet_action_common,2,P
 tick_handle_periodic_broadcast,2,P
 tick_nohz_user_enter_prepare.841,2,P
 topology_register_apic,2,P
+trace_array_create_systems,2,P
 trace_ignore_this_task,2,P
 trace_pid_list_free,2,P
 trace_pid_start,2,P
@@ -534,7 +542,6 @@ __put_task_struct,1,P
 __rb_map_vma,1,P
 __release_child_resources,1,P
 __rt_mutex_start_proxy_lock,1,P
-__set_tracer_option,1,P
 __setparam_dl,1,P
 __setup_pebs_counter_group,1,P
 __sys_setfsgid,1,P
@@ -571,7 +578,6 @@ add_range_with_merge,1,P
 add_rtc_cmos,1,P
 add_sysfs_param,1,P
 add_tracer,1,P
-add_tracer_options,1,P
 adjust_historical_crosststamp,1,P
 adjust_range_page_size_mask,1,P
 adl_hw_config,1,P
@@ -681,6 +687,7 @@ cpus_share_numa,1,P
 cpus_share_smt,1,P
 create_setup_data_node,1,P
 create_setup_data_nodes,1,P
+create_trace_instances,1,P
 cyc2ns_init_boot_cpu,1,P
 cyc2ns_init_secondary_cpus,1,P
 cycles_to_nsec_safe,1,P
@@ -762,6 +769,7 @@ enable_percpu_irq,1,P
 enqueue_pushable_dl_task,1,P
 event_trace_add_tracer,1,P
 event_trace_del_tracer,1,P
+event_trace_init,1,P
 execdomains_proc_show,1,P
 exit_mmap,1,P
 fault_in_kernel_space,1,P
@@ -791,7 +799,6 @@ free_vm_stack_cache,1,P
 ftrace_check_for_weak_functions,1,P
 ftrace_hash_move_and_update_subops,1,P
 ftrace_hash_rec_update_modify,1,P
-ftrace_init_dyn_tracefs,1,P
 ftrace_pid_follow_fork,1,P
 ftrace_pid_follow_sched_process_exit,1,P
 ftrace_pid_follow_sched_process_fork,1,P
@@ -876,7 +883,6 @@ init_sigframe_size,1,P
 init_signal_sysctls,1,P
 init_stat,1,P
 init_timer_cpus,1,P
-init_tracer_tracefs,1,P
 init_tsc_clocksource,1,P
 init_unlink,1,P
 init_vdso_image,1,P
@@ -950,6 +956,7 @@ l1d_flush_force_sigbus,1,P
 l_next,1,P
 lapic_next_deadline,1,P
 lapic_update_legacy_vectors,1,P
+late_trace_init,1,P
 legacy_pm_power_off,1,P
 lnl_latency_data,1,P
 load_builtin_intel_microcode,1,P
@@ -1105,7 +1112,6 @@ ring_buffer_map,1,P
 ring_buffer_map_dup,1,P
 ring_buffer_map_get_reader,1,P
 ring_buffer_oldest_event_ts,1,P
-ring_buffer_overruns,1,P
 ring_buffer_poll_wait,1,P
 ring_buffer_read_finish,1,P
 ring_buffer_read_start,1,P
@@ -1152,7 +1158,6 @@ set_max_threads,1,P
 set_memory_uc,1,P
 set_one_prio,1,P
 set_preempt_buddy,1,P
-set_tracer_flag,1,P
 setup_APIC_eilvt,1,P
 setup_IO_APIC,1,P
 setup_cpu_entry_area,1,P
@@ -1225,8 +1230,8 @@ timerqueue_add,1,P
 tnt_get_event_constraints,1,P
 topology_get_logical_id,1,P
 trace_alloc_tgid_map,1,P
-trace_array_create_systems,1,P
 trace_array_destroy,1,P
+trace_eval_init,1,P
 trace_event_enable_cmd_record,1,P
 trace_event_enable_tgid_record,1,P
 trace_event_follow_fork,1,P
@@ -1241,15 +1246,21 @@ trace_printk_start_stop_comm,1,P
 trace_reschedule_entry,1,P
 trace_reschedule_exit,1,P
 trace_seq_to_user,1,P
+trace_set_options,1,P
 trace_syscall_enter,1,P
 trace_syscall_exit,1,P
 trace_user_fault_read,1,P
 tracefs_remove,1,P
+tracer_init_tracefs,1,P
 tracing_clock_show,1,P
+tracing_nsecs_read,1,P
 tracing_open_generic_tr,1,P
 tracing_reset_cpu,1,P
 tracing_set_clock,1,P
+tracing_set_cpumask,1,P
+tracing_set_tracer,1,P
 tracing_time_stamp_mode_show,1,P
+tracing_trace_options_show,1,P
 tracing_wait_pipe,1,P
 try_wait_for_completion,1,P
 tsc_sync_check_timer_fn,1,P
@@ -1263,6 +1274,7 @@ unsynchronized_tsc,1,P
 update_mp_table,1,P
 update_protect_slice,1,P
 update_tfa_sched,1,P
+update_tracer_options,1,P
 uprobe_clear_state,1,P
 uprobe_get_trap_addr,1,P
 uprobe_pre_sstep_notifier,1,P
