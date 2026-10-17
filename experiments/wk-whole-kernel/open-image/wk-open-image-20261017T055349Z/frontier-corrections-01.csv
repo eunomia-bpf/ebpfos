@@ -2035,3 +2035,12 @@ bpf_dynptr_from_file_sleepable,9026,native-boundary,native-boundary: outside ori
 __bpf_dynptr_data,9027,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_dynptr_slice
 __bpf_dynptr_data_rw,9028,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_dynptr_slice
 bpf_map_free_internal_structs,9029,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_async_cancel_and_free;bpf_task_work_cancel_and_free
+bpf_vlog_finalize,9063,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_vlog_reverse_ubuf
+verbose_linfo,9065,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_find_linfo;bpf_verifier_log_write
+print_verifier_state,9070,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_verifier_log_write;dynptr_type_str;iter_type_str;print_reg_state
+print_reg_state,9071,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_verifier_log_write;dynptr_type_str;reg_type_str;tnum_strn
+print_insn_state,9073,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_verifier_log_write;bpf_vlog_reset;print_verifier_state
+bpf_token_put,9076,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_token_put_deferred
+bpf_live_stack_query_init,9090,native-boundary,native-boundary: outside original function lacks a checked native binding,find_instance
+find_instance,9091,native-boundary,native-boundary: outside original function lacks a checked native binding,instance_hash
+bpf_stack_slot_alive,9093,native-boundary,native-boundary: outside original function lacks a checked native binding,is_live_before
