@@ -1,0 +1,14 @@
+path,files,allocated_bytes,pushed_analysis,pushed_commit
+results/p-user-contracts-20261017,292,5287936,experiments/p-asm-files/native-user-contracts-20261017/analysis.md,b8f40e95f187e6fadab5b743f302a05eaac910c2
+results/p-native-strings-20261016,1164,515051520,experiments/p-asm-files/native-string-contracts-20261016/analysis.md,b8f40e95f187e6fadab5b743f302a05eaac910c2
+results/p-sched-contextual-arguments-20261017,139,5074944,experiments/p-asm-files/scheduler-contextual-arguments-20261017/analysis.md,b8f40e95f187e6fadab5b743f302a05eaac910c2
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/jit-usage/image,28,203423744,experiments/p-asm-files/native-user-contracts-20261017/analysis.md,b8f40e95f187e6fadab5b743f302a05eaac910c2
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/user-contracts/family-kvm,40,69697536,experiments/p-asm-files/native-user-contracts-20261017/analysis.md,b8f40e95f187e6fadab5b743f302a05eaac910c2
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/user-contracts/scheduler-kvm,48,63336448,experiments/p-asm-files/native-user-contracts-20261017/analysis.md,b8f40e95f187e6fadab5b743f302a05eaac910c2
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/user-contracts/scheduler,10,5607424,experiments/p-asm-files/native-user-contracts-20261017/analysis.md,b8f40e95f187e6fadab5b743f302a05eaac910c2
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/user-contracts/jit-usage.image.btf,1,3215360,experiments/p-asm-files/native-user-contracts-20261017/analysis.md,b8f40e95f187e6fadab5b743f302a05eaac910c2
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/user-contracts/user-contracts.image.btf,1,3223552,experiments/p-asm-files/native-user-contracts-20261017/analysis.md,b8f40e95f187e6fadab5b743f302a05eaac910c2
+.build/p-native-binding-bulk-20261014/string-contracts/null-compose,12,275890176,experiments/p-asm-files/native-string-contracts-20261016/analysis.md,b8f40e95f187e6fadab5b743f302a05eaac910c2
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/native/native.bc,1,137957376,experiments/p-asm-files/native-string-contracts-20261016/analysis.md,b8f40e95f187e6fadab5b743f302a05eaac910c2
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/native/vmlinux.o,1,125874176,experiments/p-asm-files/native-string-contracts-20261016/analysis.md,b8f40e95f187e6fadab5b743f302a05eaac910c2
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/native/native_set.o,1,7225344,experiments/p-asm-files/native-string-contracts-20261016/analysis.md,b8f40e95f187e6fadab5b743f302a05eaac910c2

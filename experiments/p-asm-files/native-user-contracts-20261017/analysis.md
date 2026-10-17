@@ -15,3 +15,5 @@ Raw: `results/p-user-contracts-20261017/`, including failed fixture attempts, ve
 Build `tools/componentizer/native_set/build-user-contracts.sh BUILD`; invoke `BUILD/infer-user-contracts NATIVE_IR IMAGE_BTF REGISTRY OUTPUT_PREFIX REPORT.json`. Feed the generated BTF and appended `.def` contracts into the existing image builder. Retained handoff base: `.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/user-contracts/` (`image/`, `registration.def`, `compiler.def`, `component/`, `runtime/`, `replay-sources.tar.gz`). This scoped result is independent of RT/WK aggregate counts.
 
 Disk: retired the previously pushed slot-coalesce image (203,292,672 allocated bytes); post-push raw/build retirement is recorded separately.
+
+Post-push retirement: removed 13 own raw/scratch paths, **1,420,865,536 allocated bytes**; kept one root P build tree and the current integration image. See [retirement](post-push-retirement.csv).
