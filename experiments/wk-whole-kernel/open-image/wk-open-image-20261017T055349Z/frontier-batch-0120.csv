@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+7688,trace_set_clr_event,0,not_compiled,,codegen: unsupported argument ABI,,,V
+7689,__ftrace_set_clr_event,0,not_compiled,,codegen: unsupported argument ABI,,,V
+7690,__ftrace_set_clr_event_nolock,1,rejected,-13,other: # cannot write into rdonly_mem,46,46,V
+7691,__ftrace_event_enable_disable,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7692,trace_remove_event_call,1,rejected,-13,memory_bounds: access beyond BTF type bounds,41,41,V
+7693,remove_event_file_dir,1,rejected,-22,ownership: # must be referenced or trusted,10,10,U
+7694,__put_system_dir,1,rejected,-22,ownership: # must be referenced or trusted,10,10,U
+7695,event_file_put,1,rejected,-22,ownership: # must be referenced or trusted,31,31,U
+7696,__put_system,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+7697,trace_put_event_file,1,rejected,-13,other: cannot access ptr member module with moff # in struct (anon) with off # size #,27,27,V
+7698,trace_get_event_file,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7699,find_event_file,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7700,__find_event_file,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",91,91,V
+7701,trace_event_reg,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+7702,trace_event_raw_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7703,handle_dereference_arg,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7704,process_pointer,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7705,find_event_field,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",24,24,V
+7706,trace_event_ignore_this_pid,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',7,7,V
+7707,trace_event_buffer_reserve,1,rejected,-13,other: # pointer |= pointer prohibited,22,22,V
+7708,trace_define_field,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',47,47,V
+7709,__trace_define_field,1,rejected,-22,ownership: # must be referenced or trusted,67,67,U
+7710,trace_array_set_clr_event,0,not_compiled,,codegen: unsupported argument ABI,,,V
+7711,trace_add_event_call,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,44,44,U
+7712,event_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7713,__trace_add_new_event,1,rejected,-22,ownership: # must be referenced or trusted,31,31,U
+7714,trace_create_new_event,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,4,V
+7715,event_create_dir,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7716,event_define_fields,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7717,event_file_get,1,admitted,0,,,,
+7718,event_callback,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',19,19,V
+7719,event_release,1,admitted,0,,,,
+7720,trace_format_open,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,13,V
+7721,f_start,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,67,67,V
+7722,f_stop,1,admitted,0,,,,
+7723,f_next,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',15,15,V
+7724,f_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7725,event_enable_read,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7726,event_enable_write,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,9,V
+7727,event_filter_read,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7728,event_filter_write,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,9,V
+7729,event_id_read,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7730,system_callback,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",19,19,V
+7731,system_enable_read,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7732,system_enable_write,0,not_compiled,,codegen: unsupported argument ABI,,,V
+7733,subsystem_open,1,rejected,-13,memory_bounds: access beyond BTF type bounds,67,67,V
+7734,subsystem_release,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,10,V
+7735,trace_events_enabled,1,rejected,-13,other: # type=scalar expected=fp,121,121,V
+7736,subsystem_filter_read,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7737,subsystem_filter_write,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,9,V
+7738,__initstub__kmod_trace_events__713_4804_event_trace_enable_againearly,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7739,event_trace_enable_again,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+7740,early_enable_events,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7741,__early_set_events,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7742,ftrace_set_clr_event,0,not_compiled,,codegen: unsupported argument ABI,,,V
+7743,trace_find_event_field,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,10,V
+7744,trace_event_get_offsets,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',7,7,V
+7745,trace_event_enable_cmd_record,1,rejected,-13,memory_bounds: access beyond BTF type bounds,16,16,V
+7746,trace_event_enable_tgid_record,1,rejected,-13,memory_bounds: access beyond BTF type bounds,16,16,V
+7747,trace_event_enable_disable,1,admitted,0,,,,
+7748,trace_event_follow_fork,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7749,event_filter_pid_sched_process_fork,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+7750,event_filter_pid_sched_process_exit,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+7751,trace_event_update_all,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
