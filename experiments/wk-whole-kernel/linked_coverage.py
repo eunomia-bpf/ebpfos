@@ -121,11 +121,14 @@ def collect():
     assert len(ee)==364 and len(hits)==160
     add('WK-EV364','WK/EV',ev,ROOT/'experiments/eval/linked364/analysis.md','results/wk-linked364-20261017T050549Z',ee,dict(linked=364,compiled_any_phase_observed=160),hits)
     # Multi-export syscall views have a separate checked entry-counter schema.
-    for directory,run in [('task-agent-component','results/wk-task-agent-component-20261017T130126Z'),('task-agent-live','results/wk-task-agent-live-20261017T133652Z')]:
-        component=ROOT/'experiments/eval/agent-evolution'/directory
-        if (component/'observed-entry.csv').exists():
-            ff,mm=checked_task_component(component)
-            add('WK-'+directory,'WK/EV',component/'observed-entry.csv',component/'analysis.md',run,ff,mm,[r['function']for r in ff])
+    for entry in sorted((ROOT/'experiments/eval/agent-evolution').glob('*/observed-entry.csv')):
+        component=entry.parent;analysis=component/'analysis.md'
+        required=['observed-programs.csv','observed-admissions.csv','observed-releases.csv','observed-summary.csv','observed-checks.csv']
+        if not analysis.exists()or not all((component/name).exists()for name in required):continue
+        ff,mm=checked_task_component(component)
+        match=re.search(r'Raw:\s*`([^`]+)`',analysis.read_text());assert match,analysis
+        run=match[1].rstrip('/')
+        add('WK-'+component.name,'WK/EV',entry,analysis,run,ff,mm,[r['function']for r in ff])
     # Audit all explicit source-entry flags in lane tables. Mere ELF linkage is excluded.
     audit=[];unaccounted=set()
     for lane in ['p-asm-files','u-imports','v-verifier','sch-file-link']:
