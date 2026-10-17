@@ -1,0 +1,3 @@
+path,regular_files,allocated_bytes,pushed_analysis
+.build/wk-whole-kernel/wk-task-agent-20261017T100419Z,82,99037184,experiments/eval/agent-evolution/task-agent/analysis.md
+results/wk-task-placement-20261017T094300Z,96,19312640,experiments/eval/agent-evolution/task-placement/analysis.md
