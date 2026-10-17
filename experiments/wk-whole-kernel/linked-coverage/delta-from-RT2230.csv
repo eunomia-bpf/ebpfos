@@ -6,6 +6,7 @@ addition,__irq_put_desc_unlock,False,False,False,RT-batch-28,former RT2230 headl
 addition,__percpu_rwsem_trylock,False,False,False,RT-batch-28,former RT2230 headline
 addition,__sched_clock_gtod_offset,True,False,False,P-boundary-composition,former RT2230 headline
 addition,__try_to_del_timer_sync,False,False,True,RT-batch-28;WK-ready-scheduler,former RT2230 headline
+addition,__x64_sys_mmap_pgoff,False,False,False,WK-ready-entry-round2,former RT2230 headline
 addition,_raw_read_lock_bh,False,False,False,RT-batch-28,former RT2230 headline
 addition,_raw_read_lock_irq,False,False,False,RT-batch-28,former RT2230 headline
 addition,_raw_read_lock_irqsave,False,False,False,RT-batch-28,former RT2230 headline
@@ -83,6 +84,8 @@ addition,futex_q_lock,False,False,False,RT-batch-28,former RT2230 headline
 addition,futex_q_unlock,False,False,False,RT-batch-28,former RT2230 headline
 addition,get_state_synchronize_rcu,False,False,False,RT-batch-28,former RT2230 headline
 addition,get_state_synchronize_rcu_full,False,False,False,RT-batch-28,former RT2230 headline
+addition,gup_fast_folio_allowed,False,False,False,WK-ready-entry-round2,former RT2230 headline
+addition,gup_signal_pending,False,False,False,WK-ready-entry-round2,former RT2230 headline
 addition,hrtimers_prepare_cpu,False,False,False,RT-batch-28,former RT2230 headline
 addition,hw_breakpoint_is_used,False,False,False,RT-batch-28,former RT2230 headline
 addition,intel_pmu_aux_output_match,False,False,False,RT-batch-28;U-field-storage-layout-20261017,former RT2230 headline
@@ -106,6 +109,7 @@ addition,lru_add_drain_per_cpu,False,False,False,RT-batch-28;WK-ready-mm,former 
 addition,lru_cache_disable,False,False,False,RT-batch-28;WK-ready-mm,former RT2230 headline
 addition,mapping_evict_folio,False,False,False,RT-batch-28;WK-ready-mm,former RT2230 headline
 addition,mem_is_visible,False,False,False,RT-batch-28;U-field-storage-layout-20261017,former RT2230 headline
+addition,mlock_drain_remote,False,False,False,WK-ready-entry-round2,former RT2230 headline
 addition,mm_compute_batch,False,False,False,RT-batch-28,former RT2230 headline
 addition,msleep_interruptible,False,False,False,RT-batch-28,former RT2230 headline
 addition,mutex_lock,False,False,False,RT-batch-28,former RT2230 headline
@@ -114,6 +118,7 @@ addition,mutex_lock_io,False,False,False,RT-batch-28,former RT2230 headline
 addition,mutex_lock_killable,False,False,False,RT-batch-28,former RT2230 headline
 addition,mutex_spin_on_owner,False,False,False,RT-batch-28,former RT2230 headline
 addition,mutex_unlock,False,False,False,RT-batch-28,former RT2230 headline
+addition,need_mlock_drain,False,False,False,WK-ready-entry-round2,former RT2230 headline
 addition,node_dirty_ok,False,False,False,RT-batch-28,former RT2230 headline
 addition,noop_dirty_folio,False,False,False,RT-batch-28,former RT2230 headline
 addition,page_offline_begin,False,False,False,RT-batch-28,former RT2230 headline

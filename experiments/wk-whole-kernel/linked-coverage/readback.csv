@@ -41,6 +41,12 @@ WK-image-registration,decoded_nonzero_targets,8
 WK-image-registration,controller_errors,0
 WK-image-registration,normal_restored,1
 WK-image-registration,failure_restored,1
+WK-ready-entry-round2,functions,5
+WK-ready-entry-round2,entry_byte_checks,50
+WK-ready-entry-round2,decoded_nonzero_targets,40
+WK-ready-entry-round2,controller_errors,0
+WK-ready-entry-round2,normal_restored,5
+WK-ready-entry-round2,failure_restored,5
 WK-ready-mm,functions,9
 WK-ready-mm,entry_byte_checks,90
 WK-ready-mm,decoded_nonzero_targets,72

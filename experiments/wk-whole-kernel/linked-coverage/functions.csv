@@ -449,6 +449,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 3832,__x64_sys_memfd_secret,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-28
 3804,__x64_sys_migrate_pages,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-28
 1070,__x64_sys_mmap,arch/x86,kernel-src/arch/x86/kernel/sys_x86_64.c,False,False,True,True,RT-batch-28;SCH-cpu-offset-joins;WK-EV364;WK-task-agent-cold-horizon;WK-task-agent-component;WK-task-agent-demand;WK-task-agent-live;WK-task-agent-preflight;WK-task-agent-profile-size;WK-task-agent-transport
+12093,__x64_sys_mmap_pgoff,mm,kernel-src/mm/mmap.c,False,False,False,False,WK-ready-entry-round2
 3838,__x64_sys_modify_ldt,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-28
 3805,__x64_sys_move_pages,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-28
 3755,__x64_sys_mq_getsetattr,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-28
@@ -1404,6 +1405,8 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4905,group_balance_cpu,kernel/sched,kernel-src/kernel/sched/topology.c,True,False,False,False,RT-batch-28;SCH-cpu-offset-joins;WK-EV364
 18876,group_close_release,drivers/base,kernel-src/drivers/base/devres.c,False,False,False,False,RT-batch-28
 18868,group_open_release,drivers/base,kernel-src/drivers/base/devres.c,False,False,False,False,RT-batch-28
+11899,gup_fast_folio_allowed,mm,kernel-src/mm/gup.c,False,False,False,False,WK-ready-entry-round2
+11887,gup_signal_pending,mm,kernel-src/mm/gup.c,False,False,False,False,WK-ready-entry-round2
 14546,has_pid_permissions,fs/proc,kernel-src/fs/proc/base.c,False,False,True,True,RT-batch-28;SCH-cpu-offset-joins;WK-EV364
 19971,has_target_index,drivers/cpufreq,kernel-src/drivers/cpufreq/cpufreq.c,False,False,False,False,RT-batch-28
 19890,have_governor_per_policy,drivers/cpufreq,kernel-src/drivers/cpufreq/cpufreq.c,False,False,False,False,RT-batch-28
@@ -1675,6 +1678,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4468,migrate_task_rq_fair,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,True,True,RT-batch-28;SCH-cpu-offset-joins;WK-EV364
 12042,mincore_hugetlb,mm,kernel-src/mm/mincore.c,False,False,False,False,RT-batch-28
 12045,mlock_drain_local,mm,kernel-src/mm/mlock.c,False,False,True,True,RT-batch-28;SCH-cpu-offset-joins;WK-EV364
+12047,mlock_drain_remote,mm,kernel-src/mm/mlock.c,False,False,False,False,WK-ready-entry-round2
 11616,mm_compute_batch,mm,kernel-src/mm/mm_init.c,False,False,False,False,RT-batch-28
 12020,mm_trace_rss_stat,mm,kernel-src/mm/memory.c,False,False,False,False,RT-batch-28
 2472,mmap_address_hint_valid,arch/x86/mm,kernel-src/arch/x86/mm/mmap.c,False,False,False,False,RT-batch-28
@@ -1711,6 +1715,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 5258,nbcon_exit_unsafe,kernel/printk,kernel-src/kernel/printk/nbcon.c,False,False,False,False,RT-batch-28
 5271,nbcon_seq_read,kernel/printk,kernel-src/kernel/printk/nbcon.c,False,False,False,False,RT-batch-28
 4509,need_active_balance,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,False,True,RT-batch-28;SCH-cpu-offset-joins;WK-EV364
+12048,need_mlock_drain,mm,kernel-src/mm/mlock.c,False,False,False,False,WK-ready-entry-round2
 355,nhm_limit_period,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,RT-batch-28
 2532,nmi_uaccess_okay,arch/x86/mm,kernel-src/arch/x86/mm/tlb.c,False,False,False,False,RT-batch-28
 2786,no_blink,kernel,kernel-src/kernel/panic.c,False,False,False,False,RT-batch-28

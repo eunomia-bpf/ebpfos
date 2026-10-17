@@ -1,8 +1,13 @@
 function,id,source,scheduler,VFS_core,BusyBox,kind,source_ids
 __sched_clock_gtod_offset,4866,kernel-src/kernel/sched/clock.c,True,False,False,scheduler logic and initialization,P-boundary-composition
+__x64_sys_mmap_pgoff,12093,kernel-src/mm/mmap.c,False,False,False,other module,WK-ready-entry-round2
 add_wait_queue,4827,kernel-src/kernel/sched/wait.c,True,False,True,scheduler logic and initialization,U-loop-pointer-origins-20261017
 add_wait_queue_priority,4825,kernel-src/kernel/sched/wait.c,True,False,False,scheduler logic and initialization,U-loop-pointer-origins-20261017
 cond_tick_broadcast_enter,4560,kernel-src/kernel/sched/idle.c,True,False,False,scheduler logic and initialization,P-boundary-composition
 cond_tick_broadcast_exit,4561,kernel-src/kernel/sched/idle.c,True,False,False,scheduler logic and initialization,P-boundary-composition
+gup_fast_folio_allowed,11899,kernel-src/mm/gup.c,False,False,False,other module,WK-ready-entry-round2
+gup_signal_pending,11887,kernel-src/mm/gup.c,False,False,False,other module,WK-ready-entry-round2
+mlock_drain_remote,12047,kernel-src/mm/mlock.c,False,False,False,other module,WK-ready-entry-round2
+need_mlock_drain,12048,kernel-src/mm/mlock.c,False,False,False,other module,WK-ready-entry-round2
 prepare_to_wait,4791,kernel-src/kernel/sched/wait.c,True,False,False,scheduler logic and initialization,U-loop-pointer-origins-20261017
 prepare_to_wait_event,4790,kernel-src/kernel/sched/wait.c,True,False,True,scheduler logic and initialization,U-loop-pointer-origins-20261017
