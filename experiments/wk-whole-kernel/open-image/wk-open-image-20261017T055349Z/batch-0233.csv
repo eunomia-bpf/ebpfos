@@ -1,0 +1,66 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+14921,sysfs_create_files,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14922,sysfs_create_file_ns,1,rejected,-22,ownership: # must be referenced or trusted,41,U
+14923,sysfs_add_file_mode_ns,0,not_compiled,,codegen: unsupported argument ABI,,V
+14924,sysfs_kf_write,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,18,V
+14925,sysfs_file_ops,1,admitted,0,,,
+14926,sysfs_kf_seq_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14927,sysfs_kf_read,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14928,sysfs_create_bin_file,1,not_checked,-3,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+14929,sysfs_add_bin_file_mode_ns,0,not_compiled,,codegen: unsupported argument ABI,,V
+14930,sysfs_kf_bin_open,1,rejected,-13,other: pointer store: destination is not writable,26,V
+14931,sysfs_kf_bin_read,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',19,V
+14932,sysfs_kf_bin_write,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',19,V
+14933,sysfs_kf_bin_mmap,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',22,V
+14934,sysfs_kf_bin_llseek,0,not_compiled,,"native-boundary: native inline __preempt_count_add in sysfs_kf_bin_llseek: refused frame: non-scalar, compu",,V
+14935,sysfs_chmod_file,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14936,sysfs_break_active_protection,0,not_compiled,,native-boundary: native inline arch_atomic_fetch_add in sysfs_break_active_protection: refused frame: non-s,,V
+14937,sysfs_bin_attr_simple_read,1,rejected,-22,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,113,V
+14938,sysfs_add_file_to_group,0,not_compiled,,"native-boundary: native inline arch_atomic_inc in sysfs_add_file_to_group: refused frame: non-scalar, compu",,V
+14939,sysfs_link_change_owner,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14940,sysfs_file_change_owner,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14941,sysfs_change_owner,0,not_compiled,,native-boundary,,V
+14942,sysfs_remove_mount_point,0,not_compiled,,native-boundary,,V
+14943,sysfs_create_mount_point,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14944,sysfs_warn_dup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14945,sysfs_create_dir_ns,1,rejected,-22,ownership: # must be referenced or trusted,60,U
+14946,sysfs_remove_dir,1,rejected,-22,ownership: # must be referenced or trusted,14,U
+14947,sysfs_rename_dir_ns,0,not_compiled,,native-boundary,,V
+14948,sysfs_move_dir_ns,0,not_compiled,,native-boundary,,V
+14949,sysfs_rename_link_ns,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14950,sysfs_remove_link,0,not_compiled,,native-boundary,,V
+14951,sysfs_create_link_nowarn,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+14952,sysfs_do_create_link_sd,0,not_compiled,,"native-boundary: native inline arch_atomic_inc in sysfs_do_create_link_sd: refused frame: non-scalar, compu",,V
+14953,sysfs_create_link,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+14954,sysfs_create_link_sd,1,admitted,0,,,
+14955,sysfs_delete_link,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14956,sysfs_init,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14957,sysfs_init_fs_context,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14958,sysfs_kill_sb,0,not_compiled,,native-boundary,,V
+14959,sysfs_fs_context_free,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14960,sysfs_get_tree,0,not_compiled,,native-boundary,,V
+14961,sysfs_update_groups,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,15,V
+14962,internal_create_groups,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,V
+14963,internal_create_group,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,SC
+14964,sysfs_remove_group,0,not_compiled,,"native-boundary: native inline arch_atomic_inc in sysfs_remove_group: refused frame: non-scalar, computatio",,V
+14965,remove_files,0,not_compiled,,native-boundary,,V
+14966,sysfs_update_group,1,admitted,0,,,
+14967,sysfs_unmerge_group,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14968,sysfs_remove_link_from_group,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14969,sysfs_remove_groups,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,V
+14970,sysfs_merge_group,0,not_compiled,,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",,V
+14971,sysfs_groups_change_owner,0,not_compiled,,native-boundary,,V
+14972,sysfs_group_change_owner,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,SC
+14973,sysfs_create_groups,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,15,V
+14974,sysfs_create_group,1,admitted,0,,,
+14975,sysfs_add_link_to_group,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14976,compat_only_sysfs_link_entry_to_kobj,0,not_compiled,,native-boundary: native inline arch_atomic_inc in compat_only_sysfs_link_entry_to_kobj: refused frame: non-,,V
+14977,__initstub__kmod_devpts__419_572_init_devpts_fs6,0,not_compiled,,native-boundary,,V
+14978,init_devpts_fs,1,rejected,-22,ownership: # must be referenced or trusted,14,U
+14979,devpts_init_fs_context,1,rejected,-22,ownership: # must be referenced or trusted,11,U
+14980,devpts_kill_sb,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,16,V
+14981,devpts_free_fc,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,V
+14982,devpts_parse_param,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14983,devpts_get_tree,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14984,devpts_reconfigure,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,18,V
