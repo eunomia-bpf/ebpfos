@@ -1,0 +1,2 @@
+path,files,logical_bytes,allocated_file_bytes,evidence_commit,remote_contains_commit,full_crc_readbacks,all_file_contents_compared,raw_results_retained,stable_backend_retained,remaining_SCH_build_trees
+.build/sch-compiler-tools-20261017-13,16,7873674,7901184,7352252e09d384b1c2094c100a55defe897071e8,1,2,1,1,1,0

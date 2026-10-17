@@ -1,0 +1,2 @@
+tool,path,uncompressed_bytes,sha256,new_kernel_admissions,new_links
+bpf-codegen,results/sch-compiler-tools-20261017-13/compiler-artifacts/bpf-codegen.gz,65112,fcd76c796bdabb44aeb782a75afb73703f2613afcdd8858768ce8dbeb577ef27,0,0

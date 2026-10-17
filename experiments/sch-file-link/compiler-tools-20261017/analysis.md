@@ -63,3 +63,7 @@ hexadecimal objdump offsets; both corrections are explicitly described in the
 raw record and receive no separate result credit. [Counts](counts.csv) and
 [input archive](archives.csv) retain the small extracts. Owned scratch is
 pending post-push retirement; prior raw KVM evidence/providers stay available.
+
+WK can consume the [retained backend artifact](handoff.csv) directly after scratch retirement; it is the exact emitter used in the paired host check. This is an artifact handoff, not an instruction to run another whole-image batch from SCH.
+
+After evidence commit `7352252e0` reached origin/main, a second full archive CRC and byte comparison of all16 scratch files passed. Removed only `.build/sch-compiler-tools-20261017-13`: 7,901,184 allocated file bytes; 0 SCH build trees remain. Raw output, exact source/tool inputs and the stable backend remain. [Retirement extract](retirement.csv).
