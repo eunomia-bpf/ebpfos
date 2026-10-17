@@ -90,7 +90,7 @@ def main():
             names += ['memory_component.bpf.c', 'factory_effects.h', 'factory_effect_layout.h',
                       'factory_effect_migration.h', 'factory_effect_schema.c', 'factory_effect_cancel.h',
                       'factory_delivery.h', 'factory_update_delivery.h', 'factory_recovery_delivery.h',
-                      'factory_interruptible.h']
+                      'factory_interruptible.h', 'factory_effect_commit.h']
         for name in names:
             pack(name, (HERE/name).read_bytes())
         for name in ['function_view_process.h', 'function_views.h', 'function_views.bpf.c', 'function_views_client.h']:
@@ -99,6 +99,8 @@ def main():
             pack('rt-function_view_update.h', (ROOT/'experiments/rt-live/function_view_update.h').read_bytes())
         if a.creation_views or a.resolve_views or a.factory_views:
             pack('rt-function_view_create.h', (ROOT/'experiments/rt-live/function_view_create.h').read_bytes())
+        if a.memory_component:
+            pack('rt-function_view_effect.h', (ROOT/'experiments/rt-live/function_view_effect.h').read_bytes())
         if a.compose_views or a.evolve_views or a.resolve_views:
             for name in ['function_view_compose.h', 'function_view_compose.bpf.c', 'function_view_compose_client.h']:
                 pack('rt-'+name, (ROOT/'experiments/rt-live'/name).read_bytes())

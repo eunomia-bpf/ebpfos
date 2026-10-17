@@ -1,0 +1,3 @@
+stage,arm,cancelled_constructors,delivered_objects,delivered_failures,unclaimed,passed
+checked,native,32,16,16,0,1
+checked,compiled,32,16,16,0,1

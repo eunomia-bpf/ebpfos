@@ -1,0 +1,9 @@
+arm,group,phase,null_refusals,prepare_refusals,normal_apply_failures,normal_successes,successful_result,original_cancel_type_restored,disabled_caller_remains_disabled,fd_balance
+native,0,0,2,1,1,2,17,1,1,1
+native,1,0,2,1,1,2,17,1,1,1
+native,0,1,2,1,1,2,17,1,1,1
+native,1,1,2,1,1,2,17,1,1,1
+compiled,0,0,2,1,1,2,17,1,1,1
+compiled,1,0,2,1,1,2,17,1,1,1
+compiled,1,1,2,1,1,2,17,1,1,1
+compiled,0,1,2,1,1,2,17,1,1,1

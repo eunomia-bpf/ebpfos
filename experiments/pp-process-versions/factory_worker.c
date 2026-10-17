@@ -362,6 +362,7 @@ static void update_delivery_pending(int incoming,unsigned flags,unsigned mode);
 #include "factory_effect_cancel.h"
 #include "factory_recovery_delivery.h"
 #include "factory_interruptible.h"
+#include "factory_effect_commit.h"
 #include "factory_delivery.h"
 #include "factory_update_delivery.h"
 #endif
@@ -456,6 +457,7 @@ int main(int argc,char **argv)
  cancel_updates(first,next,group+1,programs[0]);
  recovery_delivery_updates(first,next,group+1,programs[0]);
  interrupt_updates(first,next,group+1,programs[0]);
+ commit_updates(first,next,group+1,programs[0]);
  delivery_updates(group+1,programs[0]);
  update_delivery_updates(next,group+1);
  int previous=fcntl(PP_PROCESS_VIEW_FD,F_DUPFD_CLOEXEC,0);CHECK(previous>=0);
@@ -472,6 +474,7 @@ int main(int argc,char **argv)
  cancel_updates(second,previous,2-group,programs[2]);
  recovery_delivery_updates(second,previous,2-group,programs[2]);
  interrupt_updates(second,previous,2-group,programs[2]);
+ commit_updates(second,previous,2-group,programs[2]);
  delivery_updates(2-group,programs[2]);update_delivery_updates(previous,2-group);CHECK(!close(previous));
 #endif
  observe(3);

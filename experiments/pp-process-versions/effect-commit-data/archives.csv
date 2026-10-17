@@ -1,0 +1,4 @@
+path,bytes,sha256,members,CRC_readback
+results/rt-pp-effect-commit-20261017-01/source-inputs.zip,12993876,ac89e38ede50d8696a7398271be4fa44cb8dcf8d447fa1837d325e0181ae934a,365,passed
+results/rt-pp-effect-commit-20261017-01/observations.zip,1845226,e7f932c22c51a9f39a4809a2d990cece900b56cc548c87571ee52791aa0006f6,1684,passed
+results/rt-pp-waiter-20261017-01/replay-inputs.tar.gz,104339938,0104a437523575f3b1947cf38ef04252fd7cfabb723830b70a21a69d9e456258,835,shared replay retained

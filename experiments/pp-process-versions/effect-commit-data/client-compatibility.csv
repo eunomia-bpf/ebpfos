@@ -1,0 +1,7 @@
+client,compiler,rc,scope
+creation_worker.c,gcc,0,host syntax;legacy and new cold owner APIs
+process_updates_worker.c,gcc,0,host syntax;legacy and new cold owner APIs
+resolve_worker.c,gcc,0,host syntax;legacy and new cold owner APIs
+factory_worker.c,gcc,0,host syntax;legacy and new cold owner APIs
+evolve_worker.cpp,clang++-18,0,host syntax;legacy and new cold owner APIs
+function_view_effect.h standalone,clang++-18,0,host C++17 syntax;new cold API

@@ -1,0 +1,9 @@
+arm,group,phase,null_sink_refused_without_operation,negative_result_errno_retained,positive_result,positive_errno_recorded_as_zero
+native,1,0,1,1,1099511627776,1
+native,0,0,1,1,1099511627776,1
+native,0,1,1,1,1099511627776,1
+native,1,1,1,1,1099511627776,1
+compiled,0,0,1,1,1099511627776,1
+compiled,1,0,1,1,1099511627776,1
+compiled,1,1,1,1,1099511627776,1
+compiled,0,1,1,1,1099511627776,1

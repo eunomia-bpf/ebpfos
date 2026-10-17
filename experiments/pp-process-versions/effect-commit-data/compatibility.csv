@@ -1,0 +1,8 @@
+obligation,checked_contract,evidence_scope
+representation,owner88/selected40/result8 unchanged;new separate signed-word result16;owned work layouts16/24,host layout and six C/C++ clients;actual wide result2^40 in KVM;Linux VMA/file layouts unchanged
+synchronization and lock order,one cold operation and its receipt recorded while cancellation disabled;caller serializes;helper takes no owner lock,32 protected cancellations cannot finish before gate release;32 unsafe controls finish without release;cleanup owner acquired
+ownership and lifetimes,surviving caller owns result/arguments/code/object leases,borrowed callback and result remain through three actual inverse refusals;fd balance and selector flags restored
+callbacks and effects,"protected operation must return normally;no cancellation-mode change,throw,longjmp;source-specific inverse consumes result",32 protected AuvBC histories;32 deliberately unsafe absent-result replays duplicate BC;diagnostic audit excluded from recovery decisions
+in-flight calls,pending cancellation waits for protected operation to return;no bounded completion promise,actual blocked read syscall/fd observed;gate released by surviving controller;no process-death or general compiled-frame recovery
+migration and rollback,inverse projects delivered effect progress;retains alias cursor and old view through EINVAL/ERANGE/EBADF,64 real aliased-object scenarios;160 protected/224 control output bytes;generated owned-record16-to24 migration;no I/O erasure
+ordinary-call cost,cold native helper only;four BPF executable sections exact,zero new timing samples;existing direct binding unchanged;general shared-state and scheduler-policy algorithms open
