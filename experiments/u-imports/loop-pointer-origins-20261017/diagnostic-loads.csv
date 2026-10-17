@@ -1,0 +1,9 @@
+cohort,id,function,arm,index,rc,cause,stop,elf_sha256,authority_sha256
+diagnostic,4796,prepare_to_wait_event,before,0,-22,same insn cannot be used with different pointers,118: (7b) *(u64 *)(r1 +0) = r2,4ffcc590e9a5dc8d2a6be269dee01f00055a2d6e44cb38966a1b4d814ff839a3,8e458cfdd21582ceec3b417032a2b62a898b6e652958676fad8cafc2cae4aa55
+diagnostic,4796,prepare_to_wait_event,after,1,0,accepted,,dfb255d8d19c78b2ace083ed18999d95220baaef8ee5e8f1b690a381c96e35af,8e458cfdd21582ceec3b417032a2b62a898b6e652958676fad8cafc2cae4aa55
+diagnostic,4797,prepare_to_wait,before,2,-22,same insn cannot be used with different pointers,63: (7b) *(u64 *)(r1 +8) = r2,cbd9be6423ffa4e3d03c5d96ee0442fb594c858c75cb5c6c7e52d153fa30161d,3b6e6ab567007cf6e336a38fc6d4ea6a0a8226a657db73b3873ef5079971ca94
+diagnostic,4797,prepare_to_wait,after,3,0,accepted,,b2ef30300bed1ba51abe68afc6089d5cdd03d16a3d0d26ef769674c454534317,3b6e6ab567007cf6e336a38fc6d4ea6a0a8226a657db73b3873ef5079971ca94
+diagnostic,4831,add_wait_queue_priority,before,4,-22,same insn cannot be used with different pointers,63: (7b) *(u64 *)(r6 +0) = r1,ec7350dd6be96261fe8acd8557dd297cee6ecca686b8ee03af764ca8a369e9b9,c3ac0227254458525f5739472f4444759f465dda946b5ef1d13179d6b1104111
+diagnostic,4831,add_wait_queue_priority,after,5,0,accepted,,1c4d0a8eab8caef5f1094d20756c342125bcecb103e40053afc7d224ddc4cba8,c3ac0227254458525f5739472f4444759f465dda946b5ef1d13179d6b1104111
+diagnostic,4833,add_wait_queue,before,6,-22,same insn cannot be used with different pointers,63: (7b) *(u64 *)(r6 +0) = r1,f73ef1f179f9d6f5cb68b3077c347a8b3fc8377cdfc21ab69606604e98e82922,6d7cb16d5965889faa140cb385393b8e8ac8efc4e419646b971f0c9afbbe5639
+diagnostic,4833,add_wait_queue,after,7,0,accepted,,85bec290a79b4caa8ba0ce18d00f9a31e6e14f765960f6c6a9ca0b58ab1879bb,6d7cb16d5965889faa140cb385393b8e8ac8efc4e419646b971f0c9afbbe5639

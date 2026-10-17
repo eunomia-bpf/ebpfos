@@ -1,5 +1,17 @@
 # Bounded lowering truncated valid Linux I/O
 
+The October17 [loop pointer-origin repair/CSVs](../../experiments/u-imports/loop-pointer-origins-20261017/analysis.md)
+separates the first list-head iteration from later loaded nodes without
+substituting pointers or weakening their stores. LLVM peeling requires
+loop-simplify form, current analyses and LCSSA; omitting them first crashed
+the diagnostic or left non-dominating exit uses. Four real wait-queue bodies
+then admit and nine existing admissions remain byte-identical. Host event
+streams preserve33,411 complete walks, but this is not an exhaustion proof:
+making the first iteration explicit changes when the existing backedge
+budget is charged by one source iteration. Keep complete retry/loop
+acceptance open until actual faults, suspension, nested calls, partial
+effects and native cleanup are checked.
+
 The October14 [finite-reader comparison/CSV](../../experiments/u-imports/finite-readers-20261014/analysis.md)
 retains the complete source count after ordinary loads become independently
 checked calls. Inspect the real single-load body rather than requiring its

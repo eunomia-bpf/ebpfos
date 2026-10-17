@@ -29,16 +29,16 @@ int main() {
   LLVMContext context;SMDiagnostic error;auto module=parseAssemblyString(text,error,context);
   if(!module){error.print(mode.data(),errs());return 2;}assert(!verifyModule(*module,&errs()));
   std::string original;raw_string_ostream before(original);module->print(before,nullptr);
-  bool wanted=mode=="write" || mode=="volatile" || mode=="atomic" || mode=="branch";
+  bool wanted=mode=="write" || mode=="volatile" || mode=="atomic" || mode=="branch" || mode=="shared-entry";
   auto changed=component_link::retainPointerWritePaths(*module);assert(changed==unsigned(wanted));assert(!verifyModule(*module,&errs()));
   if(wanted) {
    unsigned stores=0,calls=0;
    for(Instruction &i:instructions(*module->getFunction("test"))) {
     stores+=isa<StoreInst>(i);
-    if(auto *call=dyn_cast<CallBase>(&i)) {++calls;assert(call->hasFnAttr(Attribute::NoMerge));}
+    if(auto *call=dyn_cast<CallBase>(&i)) {++calls;if(mode!="shared-entry" || call->getParent()->getName()!="done")assert(call->hasFnAttr(Attribute::NoMerge));}
     if(auto *phi=dyn_cast<PHINode>(&i))assert(!phi->getType()->isPointerTy());
    }
-   assert(stores==2 && calls==(mode=="branch" ? 4:2));
+   assert(stores==2 && calls==(mode=="branch" ? 4:mode=="shared-entry" ? 3:2));
    assert(component_link::retainPointerWritePaths(*module)==0);
   } else {std::string revised;raw_string_ostream after(revised);module->print(after,nullptr);assert(original==revised);}
   outs()<<mode<<','<<wanted<<",1\n";++tests;

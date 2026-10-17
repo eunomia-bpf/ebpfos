@@ -1,0 +1,5 @@
+function,already_linked,new_admission,linked_in_this_step
+add_wait_queue,0,1,0
+add_wait_queue_priority,0,1,0
+prepare_to_wait,0,1,0
+prepare_to_wait_event,0,1,0

@@ -58,6 +58,12 @@ struct Subprograms : llvm::PassInfoMixin<Subprograms> {
       if(regions)llvm::errs()<<"ATOMIC_RCU_REGIONS "<<regions<<'\n';
     }
     unsigned paths=component_link::retainPointerWritePaths(module);
+    unsigned loops=component_link::retainLoopPointerWritePaths(module);
+    if(loops) {
+      llvm::errs()<<"POINTER_WRITE_LOOPS "<<loops<<'\n';
+      paths+=component_link::retainPointerWritePaths(module);
+    }
+    changed |= loops!=0;
     if(paths)llvm::errs()<<"POINTER_WRITE_PATHS "<<paths<<'\n';
     changed |= paths!=0;
     unsigned exits=component_link::materializeUnreachableExits(module);
