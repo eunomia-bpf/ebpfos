@@ -92,6 +92,11 @@ This tests whether the bounded timing decision survives one reversed schedule. I
 
 Raw: `{raw.relative_to(ROOT)}/`; compressed plan, exact source/tools/derived inputs, build/CLI controls and all actual QEMU commands, serial logs, guest exports, verifier logs and JIT/journal data. Reproduce extracts with `python3 experiments/eval/agent-evolution/order-control/report.py --raw {raw.relative_to(ROOT)} --out OUT`. Restore the retained prepared-input archive and use the regular `../run.py` with the recorded state/image and `--order BP|PB --rounds 7`; use a fresh label for every boot. Borrowed 9fee8d4a292c image, four CPUs/2GiB, before/after TSC, unchanged million-instruction budget and inherited 2048-versus-upstream-256 subprogram cap. No canonical IR/BTF/image copy is made. The whole-image linked headline remains RT's separate cohort; coverage refreshes remain twice daily.
 '''
+    retired=raw/'retirement.json.gz'
+    if retired.exists():
+        row=json.loads(gzip.decompress(retired.read_bytes()))['retirement']
+        write(out/'retirement.csv',[row])
+        text+=f"\nAfter the result and its analysis/CSVs were pushed, {row['archived_members_byte_compared']} archived file members were byte-compared before retiring `{row['path']}`: {row['regular_files']} regular files /{row['allocated_file_bytes']} allocated file bytes. [Retirement](retirement.csv). All generated CSVs reproduce byte-for-byte after deletion. Only the active whole-image census build remains;compressed evidence and borrowed images remain. Allocated file bytes do not establish exclusive disk reclamation.\n"
     (out/'analysis.md').write_text(text)
     return counts
 
