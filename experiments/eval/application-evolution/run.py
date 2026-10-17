@@ -32,6 +32,8 @@ def prepare(resume=False):
   for n in z.namelist():
    if n.startswith('users/source/')or n in ['users/task-manager.o','users/observer.o']:
     p=BUILD/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(z.read(n))
+  for tool,member in [('image-link','compiler-tools/image-link-current'),('field-relocate','compiler-tools/field-relocate-current')]:
+   p=BUILD/tool;p.write_bytes(z.read(member));p.chmod(0o755)
  with zipfile.ZipFile(ROOT/'results/rt-policy-conflict-20261017-01/sqlite-amalgamation-3450100.zip')as z:
   member=next(n for n in z.namelist()if n.endswith('/sqlite3.h'));(BUILD/'sqlite3.h').write_bytes(z.read(member))
  for name in ['libsqlite3.so.0','libc.so.6','libm.so.6','ld-linux-x86-64.so.2']:(BUILD/name).write_bytes((Path('/usr/lib/x86_64-linux-gnu')/name).read_bytes())
@@ -53,10 +55,15 @@ def prepare(resume=False):
  linked={r['function']:r for r in csv.DictReader((ROOT/'experiments/wk-whole-kernel/linked-coverage/functions.csv').open())}
  for target,(root,base,index,value)in TARGETS.items():
   assert root in linked
-  w=BUILD/target;w.mkdir();(w/'fields.tsv').write_bytes(base.with_name('fields.tsv').read_bytes())
-  if target=='memory':elapsed=command(raw,target+'-compose',[BUILD/'composer',base,BUILD/'policy.bc',root,'__ebpfos_native_packet_ksys_mmap_pgoff',0,w/'proposal.bc',w/'composition.json','segregated'])
-  else:elapsed=command(raw,target+'-compose',[BUILD/'specialize',base,root,index,value,w/'guarded.bc',w/'composition.json']);command(raw,target+'-optimize',['opt-18','-passes=default<O2>',w/'guarded.bc','-o',w/'proposal.bc'])
-  for version,ir in [(0,base),(1,w/'proposal.bc')]:command(raw,target+'-emit-'+str(version),['llc-18','-mtriple=bpf','-mcpu=v4','-O2','-filetype=obj',ir,'-o',w/f'v{version}.o'])
+  w=BUILD/target;w.mkdir()
+  source_image=ROOT/('results/rt-catalog8459-20261016-01/execution-image/vmlinux'if target=='memory'else'results/rt-cpu-arrivals-20261017-01/execution-image/vmlinux')
+  command(raw,target+'-image-link',[BUILD/'image-link',base,source_image,IMAGE.with_name('vmlinux'),w/'image-linked.bc'])
+  command(raw,target+'-field-relocate',[BUILD/'field-relocate',source_image,IMAGE.with_name('vmlinux'),base.with_name('fields.tsv'),w/'fields.tsv',w/'field-types.csv'])
+  if target=='memory':elapsed=command(raw,target+'-compose',[BUILD/'composer',w/'image-linked.bc',BUILD/'policy.bc',root,'__ebpfos_native_packet_ksys_mmap_pgoff',0,w/'proposal.bc',w/'composition.json','segregated'])
+  else:elapsed=command(raw,target+'-compose',[BUILD/'specialize',w/'image-linked.bc',root,index,value,w/'proposal.bc',w/'composition.json'])
+  for version,ir in [(0,w/'image-linked.bc'),(1,w/'proposal.bc')]:
+   command(raw,target+'-matched-opt-'+str(version),['opt-18','-passes=default<O2>',ir,'-o',w/f'matched-v{version}.bc'])
+   command(raw,target+'-emit-'+str(version),['llc-18','-mtriple=bpf','-mcpu=v4','-O2','-filetype=obj',w/f'matched-v{version}.bc','-o',w/f'v{version}.o'])
   manifest=[[dict(function=root,object=f'/v{v}.o',fields='/fields.tsv')]for v in range(2)];(w/'task-components.json').write_text(json.dumps(manifest))
   selected.append(dict(target=target,function=root,prior_link_sources=linked[root]['evidence_sources'],base_ir=str(base.relative_to(ROOT)),argument=index,constant=value,composition_wall_ns=elapsed,proposal='guarded exact scalar specialization'if target!='memory'else'existing pure address-hint policy'))
  table('targets',selected)
@@ -68,15 +75,16 @@ def run(target,arm):
  sys.path.insert(0,str(ROOT/'experiments/rt-live'));from component_run import guest
  files={n:w/n for n in ['controller','applications','libsqlite3.so.0','libc.so.6','libm.so.6','ld-linux-x86-64.so.2']}
  files.update({n:w/'users'/n for n in ['task-manager.o','observer.o']});files.update({n:w/target/n for n in ['v0.o','v1.o','fields.tsv','task-components.json']})
- mode='native'if arm.startswith('native')else'counted'if arm=='counted'else'compiled';order='reverse'if arm=='reverse'else'forward'
- launch=f'/bin/busybox --install -s /bin\n/controller {mode} {order} {target} {TARGETS[target][0]} > /output/controller.log 2>&1\necho $? > /output/controller.rc\n'
+ mode='native'if arm.startswith('native')else'counted'if arm.endswith('counted')else'compiled';order='reverse'if arm.endswith('reverse')else'forward'
+ if arm=='probe':files['controller']=w/'probe';launch=f'/controller {TARGETS[target][0]} > /output/controller.log 2>&1\necho $? > /output/controller.rc\n'
+ else:launch=f'/bin/busybox --install -s /bin\n/controller {mode} {order} {target} {TARGETS[target][0]} > /output/controller.log 2>&1\necho $? > /output/controller.rc\n'
  packed(raw/(label+'-launch.sh.gz'),launch.encode());start=time.monotonic_ns();print('starting '+label,flush=True)
  guest(w/'guests'/label,raw/'kvm',IMAGE,files,launch,label,retire_staging=True,timeout_seconds=600)
  end=time.monotonic_ns();p=raw/'kvm'/label/'controller.rc.gz';rc=int(gzip.decompress(p.read_bytes()))if p.exists()else None
  packed(raw/(label+'-attempt.json.gz'),json.dumps(dict(target=target,arm=arm,controller_rc=rc,host_guest_round_wall_ns=end-start,pricing_eligible=rc==0)).encode());print(label,'rc',rc,flush=True)
  if rc:raise SystemExit(1)
 if __name__=='__main__':
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--prepare',action='store_true');p.add_argument('--resume-host',action='store_true');p.add_argument('--target',choices=TARGETS);p.add_argument('--arm',choices=['native','native-final','forward','reverse','counted']);a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--prepare',action='store_true');p.add_argument('--resume-host',action='store_true');p.add_argument('--target',choices=TARGETS);p.add_argument('--arm',choices=['native','native-final','forward','reverse','counted','linked-forward','linked-reverse','linked-counted','probe']);a=p.parse_args()
  if a.prepare or a.resume_host:prepare(a.resume_host)
  elif a.target and a.arm:run(a.target,a.arm)
  else:p.error('choose --prepare or --target/--arm')
