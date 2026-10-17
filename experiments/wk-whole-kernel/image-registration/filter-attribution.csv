@@ -1,0 +1,6 @@
+scope,evidence,fact,detail,execution_credit
+runtime358,filter-attribution-runtime358.json.gz,actual-image store filter requires RAW_TRACEPOINT (type 17),"ffffffff81481fe0:      	cmpl	$0x11, 0x4(%rdi)",0
+passed-null-dispatch,filter-attribution-passed-null-dispatch.json.gz,actual-image store filter requires RAW_TRACEPOINT (type 17),"ffffffff81480b20:      	cmpl	$0x11, 0x4(%rdi)",0
+source-readback,experiments/rt-live/ondemand_switch.cpp:40,entry loader uses TRACING/TRACE_REPLACE (type 26),host diagnostic; no new guest verdict,0
+source-readback,kernel/kernel/bpf/btf.c:9352,descriptor lookup requires both descriptor and allowed context,host diagnostic; no new guest verdict,0
+source-readback,kernel/kernel/bpf/verifier.c:3093,null descriptor emits registration message including filter denial,host diagnostic; no new guest verdict,0
