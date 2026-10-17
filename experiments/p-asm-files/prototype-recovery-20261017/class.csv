@@ -1,0 +1,25 @@
+function,status,native_symbol,reason
+__accumulate_pelt_segments,refused,,no native body in member
+cpupri_find_fitness,retained,cpupri_find_fitness,
+entity_lag,exported,__ebpfos_native_abi_entity_lag,
+fair_server_pick_task,refused,,no complete live-formal mapping with supported erased inputs
+housekeeping_setup,refused,,source body has an expiring lifetime
+init_idle,refused,,source body has an expiring lifetime
+init_sched_dl_class,refused,,source body has an expiring lifetime
+init_sched_fair_class,refused,,source body has an expiring lifetime
+init_sched_rt_class,refused,,source body has an expiring lifetime
+memblock_free,refused,,source body has an expiring lifetime
+pull_dl_task,already_registered,pull_dl_task,
+pull_rt_task,already_registered,pull_rt_task,
+push_dl_tasks,already_registered,push_dl_tasks,
+push_rt_tasks,already_registered,push_rt_tasks,
+requeue_task_rt,exported,__ebpfos_native_abi_requeue_task_rt,
+rt_task_fits_capacity,refused,,no complete live-formal mapping with supported erased inputs
+rto_push_irq_work_func,already_registered,rto_push_irq_work_func,
+sched_clock_init_late,refused,,source body has an expiring lifetime
+sched_init_debug,refused,,source body has an expiring lifetime
+sched_init_domains,refused,,source body has an expiring lifetime
+sched_init_granularity,refused,,source body has an expiring lifetime
+set_preempt_buddy,exported,__ebpfos_native_abi_set_preempt_buddy,
+setup_new_dl_entity,refused,,no native body in member
+update_protect_slice,exported,__ebpfos_native_abi_update_protect_slice,

@@ -1,0 +1,6 @@
+attempt,scope,credit,raw
+flags0,superseded image/scoped loads/retained switch,none; final repeated with existing KF_DESTRUCTIVE policy,attempts/flags0/
+duplicate existing five,metadata preparation,none; definition reader refused before image,duplicate-five-*
+existing output directory,final boot-image packaging,"FileExistsError before relink; old diagnostic image renamed, completed machine object retained",attempts/flags0/final-existing-output*
+initial seven,superseded class discovery,none; expanded to complete 24 callee / 30 caller set,initial-five-*
+readback snapshot scope,host metadata comparison,local exec replaced snapshot variable; independent preserved final-registry comparison passes byte-for-byte,final-definition-readback.json.gz

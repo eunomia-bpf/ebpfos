@@ -29,11 +29,12 @@ std::string quoted(StringRef value,bool literal=false) {
 }
 }
 int main(int argc,char **argv) {
- if(argc<8){errs()<<"usage: native-context-contracts NATIVE_IR IMAGE_BTF REGISTRY COMPILED_IR|- OUTPUT_DEF REPORT SOURCE_JSON... [--effects=all|sleep|rcu]\n";return 2;}
+ if(argc<8){errs()<<"usage: native-context-contracts NATIVE_IR IMAGE_BTF REGISTRY COMPILED_IR|- OUTPUT_DEF REPORT SOURCE_JSON... [--effects=all|sleep|rcu] [--before-export]\n";return 2;}
  std::map<std::string,Source> sources;
- bool inferSleep=true,inferRcu=true;
+ bool inferSleep=true,inferRcu=true,beforeExport=false;
  for(int i=7;i<argc;++i) {
   StringRef option(argv[i]);
+  if(option=="--before-export"){beforeExport=true;continue;}
   if(option.starts_with("--effects=")) {
    auto selected=option.drop_front(10);
    if(selected!="all" && selected!="sleep" && selected!="rcu")return 2;
@@ -126,13 +127,20 @@ int main(int argc,char **argv) {
    auto *record=call->getMetadata("ebpfos.native.entry");
    ++sites[cast<MDString>(record->getOperand(1))->getString().str()];
   }
- json::Array entries,requiredContexts,linked,unmodeled;unsigned added=0,addedRcu=0,deferredSleep=0;
+ json::Array entries,requiredContexts,linked,unmodeled,pending;unsigned added=0,addedRcu=0,deferredSleep=0;
  std::set<std::string> sleepableNames;
  for(auto &[name,row]:registry.entries) {
   auto *f=native->getFunction(name);bool positive=f && maySleep.count(f);
-  auto ids=image.find(BTF_KIND_FUNC,name);if(ids.size()!=1)continue;
-  auto *p=image.type(image.type(ids[0])->type);
-  if(!p || !btf_is_func_proto(p) || (f && (f->isVarArg() || f->arg_size()!=btf_vlen(p))))continue;
+  auto ids=image.find(BTF_KIND_FUNC,name);
+  auto *p=ids.size()==1?image.type(image.type(ids[0])->type):nullptr;
+  bool ready=p && btf_is_func_proto(p) &&
+      (!f || (!f->isVarArg() && f->arg_size()==btf_vlen(p)));
+  // Positive source duties precede physical ABI export. Missing linked BTF
+  // cannot erase them; registration still requires the actual exported C
+  // prototype and live code through its separate unchanged checks.
+  if(!ready && (!beforeExport || !f || f->isDeclaration()))continue;
+  if(!ready)pending.push_back(json::Object{{"function",name},
+      {"registration_permitted",false},{"reason","actual C interface still required"}});
   bool existing=StringRef(row.arguments.back()).contains("KF_SLEEPABLE");
   bool rcu=f && requiresRcu.count(f);
   bool existingRcu=StringRef(row.arguments.back()).contains("KF_RCU_PROTECTED");
@@ -144,7 +152,8 @@ int main(int argc,char **argv) {
   }
   if(newRcu){row.arguments.back()+=" | KF_RCU_PROTECTED";++addedRcu;}
   if(newSleep || newRcu)entries.push_back(json::Object{{"function",name},
-      {"add_sleepable",newSleep},{"add_rcu_protected",newRcu},{"native_btf_id",ids[0]}});
+      {"add_sleepable",newSleep},{"add_rcu_protected",newRcu},
+      {"native_btf_id",ready?ids[0]:0},{"prototype_ready",ready}});
   if(existing || newSleep || existingRcu || newRcu)requiredContexts.push_back(json::Object{{"function",name},
       {"require_sleepable",existing || newSleep},{"require_rcu_protected",existingRcu || newRcu}});
   if(sites.count(name))linked.push_back(json::Object{{"function",name},{"static_call_sites",sites[name]},
@@ -195,6 +204,7 @@ int main(int argc,char **argv) {
      {"deferred_sleepable_candidates",deferredSleep},{"functions",std::move(entries)},
      {"required_contexts",std::move(requiredContexts)},
      {"linked_boundaries",std::move(linked)},{"compiled_contexts",std::move(compiledContexts)},
+     {"pending_interfaces",std::move(pending)},
      {"unmodeled_source_obligations",std::move(unmodeled)}})<<'\n';
  outs()<<"added_sleepable="<<added<<" added_rcu_protected="<<addedRcu<<'\n';
 }

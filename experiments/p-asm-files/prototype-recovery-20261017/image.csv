@@ -1,0 +1,2 @@
+before_entries,after_entries,new_entries,old_ID_prototype_flag_changes,context_reference_requirements,retained_type_records,new_type_records,changed_DATASECs,kernel_commit,compiler_commit
+8596,8601,5,0,195,78288,9,.init.data;.rodata,c2c1b1a72fe5580056ada036aece5a8e821ef0c5,d3897b148618d797a1f1fd06f23584cb01192fb6

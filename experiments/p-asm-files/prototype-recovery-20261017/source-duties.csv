@@ -1,0 +1,13 @@
+function,sleepable,rcu,existing_registration,new_interface
+fair_server_pick_task,True,False,0,0
+housekeeping_setup,True,False,0,0
+init_idle,True,False,0,0
+memblock_free,True,False,0,0
+pull_dl_task,True,False,1,0
+pull_rt_task,True,False,1,0
+push_dl_tasks,True,False,1,0
+push_rt_tasks,True,False,1,0
+rto_push_irq_work_func,True,False,1,0
+sched_clock_init_late,True,False,0,0
+sched_init_debug,True,False,0,0
+sched_init_domains,True,False,0,0

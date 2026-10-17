@@ -311,7 +311,8 @@ static bool publicIntegerWord(DIType *type,uint64_t offset=0) {
 // source formal and no hidden/special parameter convention. Private/IPO
 // interfaces still require their existing value/fragment witnesses.
 static void publicRecordFormals(Function &body,
-    SmallVectorImpl<DILocalVariable *> &variables, SmallVectorImpl<uint64_t> &fragments) {
+    SmallVectorImpl<DILocalVariable *> &variables, SmallVectorImpl<uint64_t> &fragments,
+    bool completeRegisters = false) {
   auto *scope=body.getSubprogram();
   if(!scope || !scope->getType() || scope->isLocalToUnit() || !scope->getUnit() ||
       !body.hasExternalLinkage() || body.getCallingConv()!=CallingConv::C || body.isVarArg() ||
@@ -339,10 +340,30 @@ static void publicRecordFormals(Function &body,
           attr.hasAttribute(Attribute::SwiftError))return;
   }
   for(Argument &a:body.args()) {
-    unsigned index=a.getArgNo();if(variables[index] || !a.getType()->isIntegerTy())continue;
+    unsigned index=a.getArgNo();if(variables[index])continue;
+    auto *type=dyn_cast_or_null<DIType>(signature[index+1]);
+    if (completeRegisters && registerType(type,a.getType())) {
+      // An externally callable, unchanged C ABI fixes this formal's
+      // position even if optimization describes its current value with a
+      // loop PHI instead of the incoming SSA argument. This is a source
+      // type witness, not a reconstruction of that later value.
+      DILocalVariable *formal=nullptr;bool valid=true;
+      for (Instruction &instruction:instructions(body))
+        if (auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction)) {
+          auto *variable=value->getVariable();
+          if(variable->getScope()!=scope || variable->getArg()!=index+1)continue;
+          if(variable->getType()!=type || !variable->getAnnotations().empty() ||
+              (formal && formal!=variable)){valid=false;break;}
+          formal=variable;
+        }
+      if(valid && formal) {
+        variables[index]=formal;fragments[index]=~uint64_t(0);
+      }
+      continue;
+    }
+    if(!a.getType()->isIntegerTy())continue;
     unsigned bits=a.getType()->getIntegerBitWidth();
     if(bits!=8 && bits!=16 && bits!=32 && bits!=64)continue;
-    auto *type=dyn_cast_or_null<DIType>(signature[index+1]);
     std::set<DIType *> seen;
     if(!type || registerType(type,a.getType()) || !scalarRecord(type,seen))continue;
     DIType *record=type;while(auto *alias=dyn_cast<DIDerivedType>(record))record=alias->getBaseType();
@@ -443,7 +464,7 @@ static bool registerFragment(DbgValueInst &value, Argument *&argument, uint64_t 
 
 int main(int argc, char **argv) {
   if (argc != 6 && argc != 7) {
-    errs() << "usage: export-body-abi NATIVE_MEMBER BASE_DEF FUNCTIONS_OR_--all OUTPUT_BC DEFINITION_FRAGMENT [SYMBOL_PREFIX]\n";
+    errs() << "usage: export-body-abi NATIVE_MEMBER BASE_DEF FUNCTIONS_OR_--all_OR_--all-interfaces OUTPUT_BC DEFINITION_FRAGMENT [SYMBOL_PREFIX]\n";
     return 2;
   }
   LLVMContext context; SMDiagnostic error;
@@ -451,11 +472,12 @@ int main(int argc, char **argv) {
   if (!native) { error.print("export-body-abi", errs()); return 1; }
   auto list = ebpfos::native_set::read(argv[2]);
   SmallVector<std::string, 32> requests;
-  if (StringRef(argv[3]) == "--all") {
+  bool interfaces = StringRef(argv[3]) == "--all-interfaces";
+  if (StringRef(argv[3]) == "--all" || interfaces) {
     // One physical boundary per registered native symbol. Source aliases
     // share its export; matching ordinary C ABIs retain their direct entry.
     for (auto &[symbol, registration] : list.entries)
-      if (auto *body = native->getFunction(symbol); body && !body->isDeclaration())
+      if (auto *body = native->getFunction(symbol); interfaces || (body && !body->isDeclaration()))
         requests.push_back(registration.arguments[0]);
   } else {
     std::ifstream names(argv[3]);
@@ -466,7 +488,7 @@ int main(int argc, char **argv) {
   std::ofstream definition(argv[5]);
   if (!definition) return 1;
   DIBuilder debug(*native, true);
-  unsigned exported = 0; json::Array rows;
+  unsigned exported = 0, keptInterfaces = 0; json::Array rows;
   for (auto &name : requests) {
     auto binding = list.sources.find(name);
     if (binding == list.sources.end()) {
@@ -478,6 +500,11 @@ int main(int argc, char **argv) {
     }
     json::Object row{{"function", name}, {"native_body", binding->second}};
     auto refuse = [&](StringRef reason) { row["status"] = "refused"; row["reason"] = reason.str(); };
+    if (interfaces && (body->getSection().starts_with(".init") ||
+        body->getSection().starts_with(".exit") || body->getSection().starts_with(".meminit") ||
+        body->getSection().starts_with(".memexit") || body->getSection().starts_with(".discard"))) {
+      refuse("source body has an expiring lifetime"); rows.push_back(std::move(row)); continue;
+    }
     auto *scope = body->getSubprogram();
     SmallVector<DILocalVariable *, 8> variables(body->arg_size(), nullptr);
     SmallVector<uint64_t, 8> fragments(body->arg_size(), 0);
@@ -514,7 +541,7 @@ int main(int argc, char **argv) {
         previous = variable;
         fragments[argument->getArgNo()] |= mask;
       }
-    if(mapping)publicRecordFormals(*body,variables,fragments);
+    if(mapping)publicRecordFormals(*body,variables,fragments,interfaces);
     auto signature = mapping ? scope->getType()->getTypeArray() : DITypeRefArray();
     std::set<unsigned> live;
     std::map<unsigned, SmallVector<unsigned, 4>> split;
@@ -592,7 +619,7 @@ int main(int argc, char **argv) {
     }
     // Ordinary C bodies already have their complete source argument list;
     // only their scalar-record register description needs adaptation.
-    if (body->getCallingConv() == CallingConv::C)
+    if (body->getCallingConv() == CallingConv::C && !interfaces)
       abi &= adapted && live.size() + 1 == signature.size();
     bool contracts = true;
     if (droppedPointer && (StringRef(list.entries.at(binding->second).arguments.back()).contains("KF_ACQUIRE") ||
@@ -610,7 +637,12 @@ int main(int argc, char **argv) {
     // through a C declaration. Ordinary matching C entries keep their address.
     bool fullFast = body->getCallingConv() == CallingConv::Fast &&
         signature.size() == body->arg_size() + 1 && !adapted;
-    if (fullFast) for (unsigned index = 0; index <= body->arg_size(); ++index) {
+    bool fullC = interfaces && body->getCallingConv() == CallingConv::C &&
+        signature.size() == body->arg_size() + 1 && !adapted;
+    if (fullC)
+      abi &= !body->getAddressSpace() && !body->hasPrefixData() &&
+             !body->hasPrologueData() && !body->hasPersonalityFn();
+    if (fullFast || fullC) for (unsigned index = 0; index <= body->arg_size(); ++index) {
       auto attributes = index ? body->getAttributes().getParamAttrs(index - 1) :
                                 body->getAttributes().getRetAttrs();
       for (auto kind : {Attribute::ByVal, Attribute::ByRef, Attribute::StructRet,
@@ -619,11 +651,36 @@ int main(int argc, char **argv) {
                        Attribute::SwiftAsync})
         abi &= !attributes.hasAttribute(kind);
     }
-    if (!mapping || !dropped || (!adapted && signature.size() == body->arg_size() + 1 && !fullFast))
+    if (fullC) for (unsigned index = 0; index < variables.size(); ++index)
+      mapping &= variables[index] && variables[index]->getArg() == index + 1;
+    if (!mapping || !dropped || (!adapted && signature.size() == body->arg_size() + 1 && !fullFast && !fullC))
       refuse("no complete live-formal mapping with supported erased inputs");
     else if (!abi || body->hasFnAttribute(Attribute::Naked)) refuse("unsupported physical C export ABI");
     else if (!contracts) refuse("erased or ambiguous contracted formal");
-    else {
+    else if (fullC) {
+      // Recover the existing complete C interface when linked-image BTF
+      // omitted it. Keep its body, calling convention and address; encode
+      // the actual definition's source types, not a guessed declaration.
+      const auto &flags = list.entries.at(binding->second).arguments.back();
+      definition << "NATIVE_FUNCTION(" << name << ", " << binding->second << ", " << flags << ")\n";
+      for (const auto &contract : list.contracts) if (contract.arguments[0] == binding->second) {
+        definition << contract.macro << '(';
+        for (unsigned index = 0; index < contract.arguments.size(); ++index) {
+          if (index) definition << ", ";
+          definition << '"';
+          for (char c : contract.arguments[index]) {
+            if (c == '"' || c == '\\') definition << '\\';
+            definition << c;
+          }
+          definition << '"';
+        }
+        definition << ")\n";
+      }
+      appendToCompilerUsed(*native, {body});
+      row["status"] = "retained"; row["native_symbol"] = binding->second;
+      row["physical_arguments"] = body->arg_size(); row["source_arguments"] = signature.size() - 1;
+      ++keptInterfaces;
+    } else {
       // Naming is independent of whether the owning unit already optimized
       // away a physical formal. Keep an existing declared provider name when
       // replaying its source-formal proof directly in that original unit.
@@ -691,5 +748,5 @@ int main(int argc, char **argv) {
   std::error_code ec; raw_fd_ostream output(argv[4], ec, sys::fs::OF_None);
   if (ec) return 1;
   WriteBitcodeToFile(*native, output);
-  outs() << formatv("{0:2}\n", json::Value(json::Object{{"exported", exported}, {"entries", std::move(rows)}}));
+  outs() << formatv("{0:2}\n", json::Value(json::Object{{"exported", exported}, {"retained", keptInterfaces}, {"entries", std::move(rows)}}));
 }

@@ -94,6 +94,18 @@ check('native construction retains complete requirements without a caller census
 check('omitted caller census does not invent compiled callers',not json.loads((w/'no-census.json').read_text())['compiled_contexts'] and not json.loads((w/'no-census.json').read_text())['linked_boundaries'])
 required={'source_rcu','source_rcu_forward','source_rcu_assert','source_rcu_before','source_rcu_after','source_rcu_merge','source_rcu_opaque','source_rcu_forward_before','source_rcu_asm','source_rcu_external','source_rcu_writing','source_rcu_releasing','source_rcu_recursive','source_rcu_weak','source_rcu_cleanup','source_rcu_cleanup_direct'}
 check('source RCU duty propagates without granting pointer kinds',r['added_rcu_protected']==len(required) and {x['function']for x in r['functions']if x['add_rcu_protected']}==required)
+run(['llvm-extract-18','--func=source_atomic',w/'native.bc','-o',w/'sparse.bc'])
+run(['llc-18','-filetype=obj',w/'sparse.bc','-o',w/'sparse.o'])
+run([a.pahole,'--btf_encode_detached='+str(w/'sparse.btf'),w/'sparse.o'])
+pending_args=[a.tools/'native-context-contracts',w/'native.bc',w/'sparse.btf',w/'base.def','-',w/'pending.def',w/'pending.json',w/'source.json']
+run(pending_args)
+before=json.loads((w/'pending.json').read_text())
+check('ordinary mode still requires a matching encoded interface',before['added_sleepable']==before['added_rcu_protected']==0)
+run([*pending_args,'--before-export'])
+pending=json.loads((w/'pending.json').read_text())
+check('pre-export source duties survive absent BTF',pending['added_sleepable']==r['added_sleepable'] and pending['added_rcu_protected']==r['added_rcu_protected'])
+check('pending prototype supplies no registration permission',all(not x['registration_permitted'] for x in pending['pending_interfaces']) and {'source_fault','source_rcu'}<={x['function'] for x in pending['pending_interfaces']})
+check('pending positive duties are not assigned invented BTF IDs',all(x['native_btf_id']==0 and not x['prototype_ready'] for x in pending['functions']))
 preserved={'source_rcu_local','source_rcu_local_assert','source_rcu_nested','source_rcu_full_merge','source_rcu_pure_forward','source_rcu_balanced_helper'}
 check('locally satisfied RCU obligations do not become entry duties',not any(x['function']in preserved for x in r['functions']))
 check('known inline helpers compose without clearing the outer scope',all(any(x['callee']=='source_rcu'and x['local_rcu_held']for x in by[name]['rcu_call_sites'])for name in ['source_rcu_pure_forward','source_rcu_balanced_helper']))

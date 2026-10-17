@@ -6210,3 +6210,10 @@ NATIVE_FUNCTION(sugov_update_single_freq, sugov_update_single_freq, KF_DESTRUCTI
 NATIVE_FUNCTION(task_contending, __ebpfos_native_abi_task_contending, KF_DESTRUCTIVE)
 NATIVE_FUNCTION(tell_cpu_to_push, __ebpfos_native_abi_tell_cpu_to_push, KF_DESTRUCTIVE)
 NATIVE_FUNCTION(yield_task_fair, yield_task_fair, KF_DESTRUCTIVE)
+
+/* Complete live interfaces; prototype-recovery-20261017/analysis.md. */
+NATIVE_FUNCTION(cpupri_find_fitness, cpupri_find_fitness, KF_DESTRUCTIVE)
+NATIVE_FUNCTION(entity_lag, __ebpfos_native_abi_entity_lag, KF_DESTRUCTIVE)
+NATIVE_FUNCTION(requeue_task_rt, __ebpfos_native_abi_requeue_task_rt, KF_DESTRUCTIVE)
+NATIVE_FUNCTION(set_preempt_buddy, __ebpfos_native_abi_set_preempt_buddy, KF_DESTRUCTIVE)
+NATIVE_FUNCTION(update_protect_slice, __ebpfos_native_abi_update_protect_slice, KF_DESTRUCTIVE)

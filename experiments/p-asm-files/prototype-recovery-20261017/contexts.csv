@@ -1,0 +1,12 @@
+family,context,expected_admission,admitted,executed
+contexts,non_sleepable,0,0,0
+contexts,sleepable,1,1,0
+contexts,jit_bytes,29,29,0
+contexts,sleepable_in_rcu,0,0,0
+contexts,sleepable_in_preempt,0,0,0
+contexts,sleepable_irqs_disabled,0,0,0
+contexts,sleepable_nested_rcu_preempt,0,0,0
+inherited,non_sleepable,0,0,0
+inherited,sleepable,1,1,0
+inherited,jit_bytes,59,59,0
+inherited,sleepable_in_rcu,0,0,0

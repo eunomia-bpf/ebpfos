@@ -60,10 +60,10 @@ unsigned long original(struct box *b) { return helper(42, b); }
         check('C export of actual optimized one-argument body', exported=True)
         # Bulk selection covers each physical entry once; aliases follow the
         # same replacement through merge_exports instead of duplicating it.
-        def bulk(body, definition):
+        def bulk(body, definition, mode='--all'):
             (work/'bulk.ll').write_text(body)
             (work/'bulk.def').write_text(definition)
-            result=subprocess.run([tool,work/'bulk.ll',work/'bulk.def','--all',
+            result=subprocess.run([tool,work/'bulk.ll',work/'bulk.def',mode,
                                    work/'bulk.bc',work/'bulk-fragment.def'],
                                   capture_output=True,text=True)
             assert result.returncode==0,result.stderr
@@ -80,6 +80,51 @@ unsigned long original(struct box *b) { return helper(42, b); }
         subprocess.run(['llvm-diff-18',work/'input.ll',work/'bulk.bc','original','helper'],
                        check=True,capture_output=True)
         checks.append('bulk matching ABI and original body remain unchanged')
+        report=bulk(text,bulk_definition,'--all-interfaces')
+        assert report['exported']==report['retained']==1,report
+        assert next(x for x in report['entries'] if x['function']=='original')['status']=='retained'
+        assert (work/'bulk-fragment.def').read_text().count('NATIVE_FUNCTION(')==2
+        subprocess.run(['llvm-diff-18',work/'input.ll',work/'bulk.bc','original','helper'],
+                       check=True,capture_output=True)
+        checks.append('interface recovery retains complete C instructions and original entry')
+        report=bulk(text,bulk_definition+'NATIVE_ARG(original, 0, "__scalar")\n','--all-interfaces')
+        assert report['retained']==1,report
+        assert 'NATIVE_ARG("original", "0", "__scalar")' in (work/'bulk-fragment.def').read_text()
+        checks.append('recovered C interface retains its argument contracts')
+        # Full source-formal mapping is required even when the physical C
+        # register count coincides: a permuted/erased private ABI is not the
+        # original C interface.
+        reordered=text.replace('!DILocalVariable(name: "b", arg: 1,',
+                               '!DILocalVariable(name: "b", arg: 2,')
+        report=bulk(reordered,bulk_definition,'--all-interfaces')
+        assert report['retained']==0,report
+        checks.append('C interface recovery refuses a contradictory source formal')
+        inreg=re.sub(r'(@original\()ptr',r'\1ptr inreg',text,count=1)
+        assert inreg!=text
+        report=bulk(inreg,bulk_definition,'--all-interfaces')
+        assert report['retained']==0,report
+        checks.append('C interface recovery refuses inreg')
+        # Optimization can keep a public formal's debug identity while
+        # describing its later value rather than its entry SSA argument.
+        changed_debug=text.replace('metadata ptr %0, metadata',
+                                  'metadata ptr poison, metadata')
+        assert changed_debug!=text
+        report=bulk(changed_debug,bulk_definition,'--all-interfaces')
+        assert report['retained']==1,report
+        checks.append('public complete C ABI retains source types after debug value changes')
+        private=changed_debug.replace('define dso_local i64 @original',
+                                      'define internal i64 @original')
+        assert private!=changed_debug
+        report=bulk(private,bulk_definition,'--all-interfaces')
+        assert report['retained']==0,report
+        checks.append('private C entry still needs an actual entry-value mapping')
+        expiring=re.sub(r'(define[^\n]*@original\([^\n]*)( !dbg)',
+                        r'\1 section ".init.text"\2',text,count=1)
+        assert expiring!=text
+        report=bulk(expiring,bulk_definition,'--all-interfaces')
+        assert report['retained']==0 and 'expiring' in next(x for x in report['entries'] if x['function']=='original')['reason']
+        checks.append('interface recovery never extends an init body lifetime')
+        report=bulk(text,bulk_definition)
         replaced=(work/'bulk-fragment.def').read_text()+'NATIVE_FUNCTION(original, original, 0)\n'
         report=bulk(subprocess.check_output(['llvm-dis-18',work/'bulk.bc','-o','-']).decode(),replaced)
         assert report['exported']==0,report
@@ -98,15 +143,17 @@ unsigned long original(struct box *b) { return helper(42, b); }
                            check=True, capture_output=True)
         assert original_body((work / 'input.ll.stripped').read_text()) == original_body((work / 'output.bc.stripped').read_text())
         checks.append('original native body instructions unchanged')
-        (work / 'driver.c').write_text('''struct box { unsigned long value; };
+        (work / 'driver.c').write_text('''#include <stdio.h>
+struct box { unsigned long value; };
 extern unsigned long original(struct box *);
 extern unsigned long __ebpfos_native_abi_helper(struct box *);
 int main(void) { for (unsigned long i=0;i<4096;i++) { struct box a={i},b={i};
- if (original(&a)!=__ebpfos_native_abi_helper(&b) || a.value!=b.value) return 1; } return 0; }
+ if (original(&a)!=__ebpfos_native_abi_helper(&b) || a.value!=b.value) return 1; }
+ puts("complete_result_store_pairs,4096\\ndifferences,0"); return 0; }
 ''')
         subprocess.run(['clang-18', work / 'output.bc', work / 'driver.c', '-o', work / 'differential'],
                        check=True, capture_output=True)
-        subprocess.run([work / 'differential'], check=True)
+        assert subprocess.check_output([work / 'differential'], text=True) == 'complete_result_store_pairs,4096\ndifferences,0\n'
         (work / 'erased-scalar-exported.bc').write_bytes((work / 'output.bc').read_bytes())
         checks.append('4096 generic host result-and-store comparisons')
         check('existing provider name with the same source-formal proof',
@@ -144,15 +191,17 @@ unsigned long original(unsigned long n, struct box *b) { return helper(n, b); }
         assert re.search(r'^define[^\n]*@__ebpfos_native_abi_helper\(i64[^,]*, ptr', exported_complete, re.M)
         assert not re.search(r'^define[^\n]*fastcc[^\n]*@__ebpfos_native_abi_helper', exported_complete, re.M)
         (work / 'complete-exported.bc').write_bytes((work / 'output.bc').read_bytes())
-        (work / 'complete-driver.c').write_text('''struct box { unsigned long value; };
+        (work / 'complete-driver.c').write_text('''#include <stdio.h>
+struct box { unsigned long value; };
 extern unsigned long original(unsigned long, struct box *);
 extern unsigned long __ebpfos_native_abi_helper(unsigned long, struct box *);
 int main(void) { for (unsigned long i=0;i<4096;i++) { struct box a={i},b={i};
- if (original(i ^ 0x12345, &a)!=__ebpfos_native_abi_helper(i ^ 0x12345, &b) || a.value!=b.value) return 1; } return 0; }
+ if (original(i ^ 0x12345, &a)!=__ebpfos_native_abi_helper(i ^ 0x12345, &b) || a.value!=b.value) return 1; }
+ puts("complete_result_store_pairs,4096\\ndifferences,0"); return 0; }
 ''')
         subprocess.run(['clang-18', work / 'complete-exported.bc', work / 'complete-driver.c',
                         '-o', work / 'complete-differential'], check=True, capture_output=True)
-        subprocess.run([work / 'complete-differential'], check=True)
+        assert subprocess.check_output([work / 'complete-differential'], text=True) == 'complete_result_store_pairs,4096\ndifferences,0\n'
         checks.append('4096 complete Fast-to-C host result-and-store comparisons')
         check('complete matching C body keeps its existing entry', body=complete.replace('fastcc', 'ccc'))
         check('complete Fast inreg parameter cannot be described as ordinary C',

@@ -1,0 +1,6 @@
+family,execution,complete_pairs,differences
+abi-erased,KVM userspace C,4096,0
+abi-complete,KVM userspace C,4096,0
+abi-bitfield,KVM userspace C,32768,0
+retained user-copy,KVM kernel BPF/native,4096,0
+retained RCU/reference,KVM kernel BPF/native,24576,0

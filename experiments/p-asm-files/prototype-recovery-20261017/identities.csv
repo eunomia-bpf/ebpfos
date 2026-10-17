@@ -1,0 +1,13 @@
+role,path,bytes,sha256
+tested-source,tools/componentizer/native_set/export_body_abi.cpp,42111,4f5fbd9cb15d3b13335273ce342e1bee9ebab7e698d1daf555dc2a850a7c8ae8
+tested-source,tools/componentizer/native_set/native_context_contracts.cpp,12083,fea18bc160efbb60f1b2c4297dd5ca10a9497156f4601592b7de040c3c4beaa2
+tested-source,tools/componentizer/native_set/test_export_body_abi.py,31422,e731fe12c3fb5c615bdb4be39c9f78217a70300c85c137a6794f209f9d4876a6
+tested-source,tools/componentizer/native_set/test_native_context_contracts.py,18876,ded7d49bab94b12c09c700df51281a47392fba8f93a13cb3e332a118c896bd00
+kernel-image,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/prototype-recovery/image/vmlinux,77826840,df87b791beb64766d8ae88001ec162625a55ca24479ca132e686ee58c83698b5
+boot-image,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/prototype-recovery/image/arch/x86/boot/bzImage,3453952,4d84c9d7460ad8566785a62310d255825495cd0d378d3ecb1dc9ad151d91d538
+compiler-selection,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/prototype-recovery/compiler-after.def,859329,cfd9706d33429bfcc53c8b3d67243df7e43d55af02c05abacf3e761c00564657
+native-registry,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/prototype-recovery/contracts.def,804674,b7f0b48871d5112bef1fc6d8f2f0674084a7cf2128a24785f2346550000e7c27
+native-body-module,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/prototype-recovery/final-native.bc,139884996,10944901ba796c73435352424b6b7d7d3554e318d22e739c1558fb36016eebeb
+retained-component,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/component/component.o,1870096,2c0eba2ec195424272f5f4de617555b090e6476dc1c20914ed2476502577e631
+exporter,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/prototype-recovery/export-body,177760,a5b2d2a28869ceae4f733258a2d28db998497995f2a6c06a05d307fcb13ef705
+context-tool,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/prototype-recovery/native-context-contracts,133160,23483742f05978926d87375f851c1307bac0993379e99443352b9f3f9b899519

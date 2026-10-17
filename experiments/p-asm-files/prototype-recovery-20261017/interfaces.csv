@@ -1,0 +1,6 @@
+function,native_symbol,status,source_arguments,physical_arguments,id,flags,prototype_id
+cpupri_find_fitness,cpupri_find_fitness,retained,4,4,78289,64,78290
+entity_lag,__ebpfos_native_abi_entity_lag,exported,3,3,78291,64,78292
+requeue_task_rt,__ebpfos_native_abi_requeue_task_rt,exported,3,2,78293,64,78294
+set_preempt_buddy,__ebpfos_native_abi_set_preempt_buddy,exported,4,2,78295,64,78296
+update_protect_slice,__ebpfos_native_abi_update_protect_slice,exported,2,2,78297,64,12521
