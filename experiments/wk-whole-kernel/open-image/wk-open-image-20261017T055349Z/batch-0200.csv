@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+12809,__x64_sys_ftruncate,0,not_compiled,,native-boundary,,V
+12810,ksys_fallocate,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+12811,__x64_sys_fallocate,0,not_compiled,,native-boundary,,V
+12812,__x64_sys_faccessat,0,not_compiled,,native-boundary,,V
+12813,do_faccessat,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+12814,__x64_sys_faccessat2,0,not_compiled,,native-boundary,,V
+12815,__x64_sys_access,0,not_compiled,,native-boundary,,V
+12816,__x64_sys_chdir,0,not_compiled,,"native-boundary: native inline get_current in __x64_sys_chdir: refused frame: non-scalar, computational or ",,V
+12817,__x64_sys_fchdir,0,not_compiled,,"native-boundary: native inline get_current in __x64_sys_fchdir: refused frame: non-scalar, computational or",,V
+12818,__x64_sys_chroot,0,not_compiled,,"native-boundary: native inline get_current in __x64_sys_chroot: refused frame: non-scalar, computational or",,V
+12819,chmod_common,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',15,V
+12820,vfs_fchmod,0,not_compiled,,native-boundary,,V
+12821,__x64_sys_fchmod,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+12822,__x64_sys_fchmodat2,0,not_compiled,,native-boundary,,V
+12823,do_fchmodat,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+12824,__x64_sys_fchmodat,0,not_compiled,,native-boundary,,V
+12825,__x64_sys_chmod,0,not_compiled,,native-boundary,,V
+12826,chown_common,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',13,V
+12827,do_fchownat,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+12828,__x64_sys_fchownat,0,not_compiled,,native-boundary,,V
+12829,__x64_sys_chown,0,not_compiled,,native-boundary,,V
+12830,__x64_sys_lchown,0,not_compiled,,native-boundary,,V
+12831,vfs_fchown,0,not_compiled,,native-boundary,,V
+12832,ksys_fchown,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+12833,__x64_sys_fchown,0,not_compiled,,native-boundary,,V
+12834,vfs_open,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,V
+12835,dentry_open_nonotify,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,24,U
+12836,build_open_how,1,admitted,0,,,
+12837,do_sys_open,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+12838,do_sys_openat2,0,not_compiled,,"native-boundary: native inline get_current in do_sys_openat2: refused frame: non-scalar, computational or m",,V
+12839,__x64_sys_open,1,rejected,-13,other: # type=scalar expected=fp,14,V
+12840,__x64_sys_openat,1,rejected,-13,other: # type=scalar expected=fp,15,V
+12841,__x64_sys_openat2,1,rejected,-13,other: # type=scalar expected=fp,51,V
+12842,__x64_sys_creat,1,rejected,-13,other: # type=scalar expected=fp,17,V
+12843,__x64_sys_close,1,rejected,-22,other: kernel function filp_flush args## pointer type UNKNOWN  is not supported,18,V
+12844,__x64_sys_vhangup,1,rejected,-22,ownership: # must be referenced or trusted,16,U
+12845,vfs_setpos,1,admitted,0,,,
+12846,vfs_llseek,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',17,V
+12847,vfs_iter_write,0,not_compiled,,"native-boundary: native inline __preempt_count_add in vfs_iter_write: refused frame: non-scalar, computatio",,V
+12848,rw_verify_area,1,admitted,0,,,
+12849,do_iter_readv_writev,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',110,V
+12850,vfs_iter_read,0,not_compiled,,native-boundary,,V
+12851,vfs_iocb_iter_write,0,not_compiled,,"native-boundary: native inline __preempt_count_add in vfs_iocb_iter_write: refused frame: non-scalar, compu",,V
+12852,vfs_iocb_iter_read,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+12853,vfs_copy_file_range,0,not_compiled,,codegen: unsupported argument ABI,,V
+12854,generic_file_rw_checks,1,admitted,0,,,
+12855,generic_write_check_limits,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,74,V
+12856,noop_llseek,1,admitted,0,,,
+12857,no_seek_end_llseek_size,0,not_compiled,,native-boundary,,V
+12858,generic_file_llseek_size,1,not_checked,-3,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+12859,no_seek_end_llseek,0,not_compiled,,native-boundary,,V
+12860,kernel_write,0,not_compiled,,"native-boundary: native inline __preempt_count_add in kernel_write: refused frame: non-scalar, computationa",,V
+12861,__kernel_write,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,42,V
+12862,__kernel_write_iter,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',22,V
+12863,warn_unsupported,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+12864,kernel_read,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+12865,__kernel_read,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',35,V
+12866,generic_write_checks_count,1,rejected,-22,ownership: # must be referenced or trusted,55,U
+12867,generic_write_checks,1,admitted,0,,,
+12868,generic_file_llseek,0,not_compiled,,native-boundary,,V
+12869,generic_setlease.14071,1,admitted,0,,,
+12870,generic_llseek_cookie,1,admitted,0,,,
+12871,generic_atomic_write_valid,1,admitted,0,,,
+12872,fixed_size_llseek,0,not_compiled,,native-boundary,,V

@@ -1,28 +1,28 @@
 cause,functions,owner
-native-boundary,1345,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1344,P
+native-boundary,1364,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1345,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1032,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",976,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",983,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,633,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,611,V
-ownership: # must be referenced or trusted,492,U
-pointer_provenance: # invalid mem access 'scalar',252,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),162,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,613,V
+ownership: # must be referenced or trusted,494,U
+pointer_provenance: # invalid mem access 'scalar',258,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),165,V
 other: pointer store: destination is not writable,140,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",135,V
 unresolved_symbol: unresolved extern or call binding,111,P
-codegen: unsupported argument ABI,99,V
+codegen: unsupported argument ABI,100,V
 memory_bounds: access beyond BTF type bounds,83,V
-other: # type=scalar expected=fp,75,V
+other: # type=scalar expected=fp,79,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",68,V
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,62,U
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",62,V
-field_authority: pointer store: field authority missing for func## type=# off=# size=#,61,U
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",59,V
 other: # cannot write into rdonly_untrusted_mem,57,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,51,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",50,V
 ownership: Unreleased reference id=# alloc_insn=#,46,U
-pointer_provenance: Possibly NULL pointer passed to trusted arg1,45,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,46,V
 btf_metadata: pointer store: stored value is not a BTF pointer,41,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,40,V
 other: # is ptr_<type> invalid negative access: off=-#,35,V
@@ -239,6 +239,7 @@ native-boundary: native inline __preempt_count_add in htab_map_update_elem_in_pl
 "native-boundary: native inline __preempt_count_add in irq_work_queue: refused frame: non-scalar, computatio",1,V
 "native-boundary: native inline __preempt_count_add in irq_work_queue_on: refused frame: non-scalar, computa",1,V
 "native-boundary: native inline __preempt_count_add in irqentry_nmi_enter: refused frame: non-scalar, comput",1,V
+"native-boundary: native inline __preempt_count_add in kernel_write: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline __preempt_count_add in kill_proc_info: refused frame: non-scalar, computatio",1,V
 "native-boundary: native inline __preempt_count_add in lru_add_drain_cpu_zone: refused frame: non-scalar, co",1,V
 "native-boundary: native inline __preempt_count_add in map_create: refused frame: non-scalar, computational ",1,V
@@ -295,6 +296,8 @@ native-boundary: native inline __preempt_count_add in tracing_saved_cmdlines_siz
 "native-boundary: native inline __preempt_count_add in tracing_stats_read: refused frame: non-scalar, comput",1,V
 "native-boundary: native inline __preempt_count_add in trie_delete_elem: refused frame: non-scalar, computat",1,V
 "native-boundary: native inline __preempt_count_add in trie_update_elem: refused frame: non-scalar, computat",1,V
+"native-boundary: native inline __preempt_count_add in vfs_iocb_iter_write: refused frame: non-scalar, compu",1,V
+"native-boundary: native inline __preempt_count_add in vfs_iter_write: refused frame: non-scalar, computatio",1,V
 "native-boundary: native inline __preempt_count_add in vmf_insert_pfn_prot: refused frame: non-scalar, compu",1,V
 "native-boundary: native inline __preempt_count_add in work_busy: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline __preempt_count_add in work_grab_pending: refused frame: non-scalar, computa",1,V
@@ -468,7 +471,10 @@ native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user
 "native-boundary: native inline get_current in __trace_array_vprintk: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline get_current in __tracing_open: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in __x64_sys_capset: refused frame: non-scalar, computational or",1,V
+"native-boundary: native inline get_current in __x64_sys_chdir: refused frame: non-scalar, computational or ",1,V
+"native-boundary: native inline get_current in __x64_sys_chroot: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline get_current in __x64_sys_clock_nanosleep: refused frame: non-scalar, computa",1,V
+"native-boundary: native inline get_current in __x64_sys_fchdir: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline get_current in __x64_sys_getpriority: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline get_current in __x64_sys_kill: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in __x64_sys_memfd_create: refused frame: non-scalar, computatio",1,V
@@ -573,6 +579,7 @@ native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user
 "native-boundary: native inline get_current in do_sigaction: refused frame: non-scalar, computational or mul",1,V
 "native-boundary: native inline get_current in do_sigbus: refused frame: non-scalar, computational or multi-",1,V
 "native-boundary: native inline get_current in do_signal_stop: refused frame: non-scalar, computational or m",1,V
+"native-boundary: native inline get_current in do_sys_openat2: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in do_syscall_64: refused frame: non-scalar, computational or mu",1,V
 "native-boundary: native inline get_current in do_tkill: refused frame: non-scalar, computational or multi-b",1,V
 "native-boundary: native inline get_current in do_trap: refused frame: non-scalar, computational or multi-bl",1,V
@@ -965,6 +972,7 @@ other: kernel function bitmap_parselist args## pointer type INT unsigned long is
 other: kernel function bpf_ebpfos_x86_fault_mov32 args## pointer type INT unsigned int is not sup,1,V
 other: kernel function bpf_jit_free_exec args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function bpf_prog_pack_free args## pointer type UNKNOWN  is not supported,1,V
+other: kernel function filp_flush args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function hrtimer_start_range_ns args## expected pointer to STRUCT hrtimer but # has,1,V
 other: kernel function kstrtoll args## pointer type INT long long is not supported,1,V
 other: kernel function ktime_get_update_offsets_now args## pointer type INT unsigned int is not s,1,V
