@@ -1,0 +1,16 @@
+role,path,bytes,sha256
+prior_ELF,.build/p-native-binding-bulk-20261014/string-contracts/image-null-compose/vmlinux,77386624,3a6c015b4b9a2ae8609371455b159ccb79a71f0c36dbb5eaa79c899069c6ff40
+final_ELF,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/image-closed/vmlinux,77509376,e706d0fdf358a583359634360f9b5831161ef178b9c94c7f283a989413823ac5
+final_boot,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/image-closed/arch/x86/boot/bzImage,3445760,899c681612ce463ff5454585d41e3895f8c51f8d32645db4b7598b2b92b2df52
+actual_runtime_object,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/function_entries.o,331560,8df0cc1895a1a06f259bd4a0a130fa23123764197cb6333bb5649a853282019c
+native_registration,.build/p-native-binding-bulk-20261014/string-contracts/null-compose/registration.def,804433,a210856b55ce057dd61b4017f4cecffbe4259430e37049727fc1805f883f4577
+derived_native_IR,.build/p-native-binding-bulk-20261014/string-contracts/null-compose/native.bc,137950976,33d992dd612cdd2e327321c9091dda8ca2b2ed49acadf3c90aa7336c03476de5
+aggregate,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/vmlinux.o,125859480,e57b0a01f2aeb1a68a38005c15ef38c9f89b71e3d0f8dce3dea3c77985c17116
+final_component,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/component-names/component.o,599976,caf48cf22d62f5ac741c03d67710250f3591d2d957515f90932c6a7087d0aba7
+source_component,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/component-names/component-final.bc,887792,380f615e5c8462407b4a76ed213455aa53b9ece909481f50ff8d1d866a5b5ae1
+fields,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/component-rebound/fields.tsv,28,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+before_plugin,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/tools/prepare-before.so,138856,909df1900cee0d097796d522778d099343ff916b9afe4cd4329ad0062c07f00e
+after_plugin,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/tools/prepare-names.so,143872,2578c811dc84b826822702b383d00c98cf62a65ec7b423aa565d2ee6dc4a283b
+controller,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/tools/controller,6931872,34fe1efe0fec533df7c962c02e7af09262cbf24fd48b0746ff36b3db397d2a68
+manager,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/tools/manager.o,15200,aee2f750cf0873e865846b0de3d24555754a679664abc26c5e7e34f9e0947b7b
+source_script,tools/componentizer/component_link/test_literal_native_imports.py,6446,5355ebc8225037c3c54214f2179c591419488b596224b2c14db3273f1f796db3

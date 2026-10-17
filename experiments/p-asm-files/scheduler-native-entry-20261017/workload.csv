@@ -1,0 +1,4 @@
+arm,complete_blocks,blocks_at_two_active,native_equal_complete_blocks,partial_tail_bytes
+native,2,0,2,0
+compiled,5,2,5,0
+failure,2,0,2,178

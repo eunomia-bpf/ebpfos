@@ -1,0 +1,3 @@
+module,function,linked,first_target,second_target,trace_address,new_admission_credit,previously_admitted,new_scoped_in_place,canonical_total_claim,individual_hits,per_call_ns
+kernel/sched,print_dl_rq,1,18446744072098940196,18446744072098941292,18446744071581413028,0,True,True,False,unmeasured,unmeasured
+kernel/sched,print_rt_rq,1,18446744072098942024,18446744072098943120,18446744071581413316,0,True,True,False,unmeasured,unmeasured

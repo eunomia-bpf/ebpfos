@@ -1,0 +1,7 @@
+attempt,scope,failure,resolution
+receipt-as-plugin,host,kernel-globals.so.gz contains JSON argv/rc rather than ELF; recorded output retired,rebuilt frozen kernel_global_storage_pass.cpp
+incomplete-sdk,host image assembly,percpu_layout.h missing from minimal resolver SDK,retain borrowed resolver sibling closure
+incomplete-compiler-closure,host image assembly,append_static_vars.cpp missing ../btf_image.h,restore complete frozen compiler/ownership snapshot
+missing-runtime,KVM before scheduler loads,bpf_ebpfos_function_entries_open_many missing from P image,append exact published RT object and five BTF interfaces; old IDs preserved
+unflavored,KVM before scheduler verification,libbpf shortens nested native NULL/list name at ___,run existing native-name finalizer on C-export ELF route
+unpaired-control-pipeline,host,control compares ELF-optimized other body against pre-emission IR,compare baseline/candidate using the same ELF preparation pipeline; 11 controls pass

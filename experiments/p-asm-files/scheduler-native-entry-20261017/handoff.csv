@@ -1,0 +1,10 @@
+role,path,bytes,sha256
+object,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/component-names/component.o,599976,caf48cf22d62f5ac741c03d67710250f3591d2d957515f90932c6a7087d0aba7
+IR,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/component-names/component-final.bc,887792,380f615e5c8462407b4a76ed213455aa53b9ece909481f50ff8d1d866a5b5ae1
+fields,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/component-rebound/fields.tsv,28,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+snapshot,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/named-functions.json,1122,41bf37d0aa887f3f4925fa0c8d823be490853d9aac37080621966348ee7d2ce6
+image,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/image-closed/arch/x86/boot/bzImage,3445760,899c681612ce463ff5454585d41e3895f8c51f8d32645db4b7598b2b92b2df52
+BTF_ELF,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/image-closed/vmlinux,77509376,e706d0fdf358a583359634360f9b5831161ef178b9c94c7f283a989413823ac5
+native_IR,.build/p-native-binding-bulk-20261014/string-contracts/null-compose/native.bc,137950976,33d992dd612cdd2e327321c9091dda8ca2b2ed49acadf3c90aa7336c03476de5
+registration,.build/p-native-binding-bulk-20261014/string-contracts/null-compose/registration.def,804433,a210856b55ce057dd61b4017f4cecffbe4259430e37049727fc1805f883f4577
+compiler_definition,.build/p-native-binding-bulk-20261014/string-contracts/null-compose/compiler.def,766615,2f4c2dea90659fa44f734104298dde41d1f10251d13ffddab5a0358d94cba7f1

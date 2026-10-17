@@ -25,7 +25,7 @@ word other(word x){return zero___argument()+ordinary(x)+multiple___middle___tail
 char _license[] __attribute__((section("license"),used))="GPL";
 '''
 def main():
- p=argparse.ArgumentParser();p.add_argument('--plugin',type=Path,required=True);p.add_argument('--types',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
+ p=argparse.ArgumentParser();p.add_argument('--plugin',type=Path,required=True);p.add_argument('--types',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--passes',default='ebpfos-component-subprograms',choices=['ebpfos-component-subprograms','ebpfos-component-elf']);p.add_argument('--baseline-plugin',type=Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
  def run(label,args,env=None,fail=False):
   args=list(map(str,args));r=subprocess.run(args,capture_output=True,env=env);(a.out/(label+'.log')).write_bytes(r.stdout+r.stderr);commands.append(dict(label=label,argv=args,rc=r.returncode));(a.out/'commands.json').write_text(json.dumps(commands));
   if fail:assert r.returncode!=0,label
@@ -36,8 +36,13 @@ def main():
  run('native-object',['llc-18','-mtriple=bpf','-filetype=obj',a.out/'native.bc','-o',a.out/'native.o'])
  names=['zero___argument','ordinary','__u_literal___mix','multiple___middle___tail','four____underscores','___leading'];(a.out/'native.def').write_text(''.join('NATIVE_FUNCTION('+n+','+n+',0)\n'for n in names));env={**os.environ,'EBPFOS_NATIVE_SET':str((a.out/'native.def').resolve()),'EBPFOS_TYPE_BTF':str((a.out/'native.o').resolve())}
  run('imports',['opt-18','-load-pass-plugin='+str(a.types.resolve()),'-passes=ebpfos-native-set,verify',a.out/'source.bc','-o',a.out/'before.bc'],env)
- run('final',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-component-subprograms,verify',a.out/'before.bc','-o',a.out/'after.bc'])
- run('repeated',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-component-subprograms,verify',a.out/'after.bc','-o',a.out/'repeated.bc'])
+ if a.baseline_plugin:
+  # Compare the new rule against the same emission pipeline. Other ELF
+  # preparation optimizations need not preserve the pre-emission IR spelling.
+  run('baseline',['opt-18','-load-pass-plugin='+str(a.baseline_plugin.resolve()),'-passes='+a.passes+',verify',a.out/'before.bc','-o',a.out/'baseline.bc'])
+  (a.out/'before.bc').write_bytes((a.out/'baseline.bc').read_bytes())
+ run('final',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes='+a.passes+',verify',a.out/'before.bc','-o',a.out/'after.bc'])
+ run('repeated',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes='+a.passes+',verify',a.out/'after.bc','-o',a.out/'repeated.bc'])
  before=run('before-ir',['llvm-dis-18',a.out/'before.bc','-o','-']);after=run('after-ir',['llvm-dis-18',a.out/'after.bc','-o','-'])
  for n in ['__u_literal___mix','multiple___middle___tail','zero___argument']:assert '@'+n+'___ebpfos_compiler('in after,n
  for n in ['ordinary','four____underscores','___leading']:assert '@'+n+'('in after and '@'+n+'___ebpfos_compiler('not in after,n
@@ -58,8 +63,8 @@ def main():
   assert normalized_decl(declaration(before))==normalized_decl(declaration(after)),n
  # A user-provided flavor without NativeSet metadata remains its own binding.
  text=before.replace('@ordinary(', '@ordinary___user(');text='\n'.join(re.sub(r' !ebpfos.native.entry !\d+','',line)if line.startswith('declare ')and '@ordinary___user'in line else line for line in text.splitlines())+'\n';(a.out/'unmarked.ll').write_text(text)
- run('unmarked',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-component-subprograms,verify',a.out/'unmarked.ll','-S','-o',a.out/'unmarked-result.ll']);assert '@ordinary___user('in(a.out/'unmarked-result.ll').read_text()
+ run('unmarked',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes='+a.passes+',verify',a.out/'unmarked.ll','-S','-o',a.out/'unmarked-result.ll']);assert '@ordinary___user('in(a.out/'unmarked-result.ll').read_text()
  collision=before+'\ndefine i64 @__u_literal___mix___ebpfos_compiler(i64 %x,i64 %y){ret i64 %x}\n';(a.out/'collision.ll').write_text(collision)
- run('collision',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-component-subprograms',a.out/'collision.ll','-disable-output'],fail=True)
+ run('collision',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes='+a.passes,a.out/'collision.ll','-disable-output'],fail=True)
  print(json.dumps(dict(controls=11,executable_sections_equal=True,source_bodies_equal=True,idempotent=True,collision_refused=True)))
 if __name__=='__main__':main()

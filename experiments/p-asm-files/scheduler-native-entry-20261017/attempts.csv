@@ -1,0 +1,8 @@
+attempt,arm,linked_in_place,kernel_sched,peak_active,waves,admitted,load_failures,retained_residents,retained_seconds,cold_failures,offered_cold_failures,duplicate_observations,rolled_back,errors,workload_ok,injected_failure,update_attempts,update_admitted,update_load_failures,update_cold_failures,updates_applied,new_timing_samples
+missing_runtime,native,0,0,0,0,0,0,0,0,0,0,0,0,0,True,False,0,0,0,0,0,0
+missing_runtime,compiled,0,0,0,0,0,0,0,0,0,0,0,0,2,False,False,0,0,0,0,0,0
+unflavored,native,0,0,0,0,0,0,0,0,0,0,0,0,0,True,False,0,0,0,0,0,0
+unflavored,compiled,0,0,0,0,0,2,0,0,0,0,0,0,1,False,False,0,0,0,0,0,0
+final,native,0,0,0,0,0,0,0,0,0,0,0,0,0,True,False,0,0,0,0,0,0
+final,compiled,2,2,2,1,2,0,0,0,0,0,0,2,0,True,False,0,0,0,0,0,0
+final,failure,2,2,2,1,2,0,0,0,0,0,0,2,0,False,True,0,0,0,0,0,0
