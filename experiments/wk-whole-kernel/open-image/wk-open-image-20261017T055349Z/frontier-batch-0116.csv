@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+7431,trace_print_bprintk_msg_only,1,rejected,-13,memory_bounds: access beyond BTF type bounds,10,10,V
+7432,trace_print_printk_msg_only,1,rejected,-22,other: kernel function trace_seq_puts args## pointer type INT char is not supported,13,13,V
+7433,trace_seq_print_sym,0,not_compiled,,codegen: BPF stack limit exceeded,,,U
+7434,seq_print_ip_sym,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7435,trace_print_lat_fmt,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7436,trace_find_mark,1,admitted,0,,,,
+7437,trace_print_context,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7438,trace_print_time,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7439,trace_print_lat_context,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7440,ftrace_find_event,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,91,91,U
+7441,trace_event_read_lock,1,admitted,0,,,,
+7442,trace_event_read_unlock,1,admitted,0,,,,
+7443,print_event_fields,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+7444,print_array,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7445,init_events,1,admitted,-22,,,103,
+7446,trace_func_repeats_print,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7447,trace_func_repeats_raw,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7448,print_fn_trace,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7449,trace_raw_data,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7450,trace_timerlat_print,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+7451,trace_timerlat_raw,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7452,trace_osnoise_print,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7453,trace_osnoise_raw,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7454,trace_hwlat_print,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7455,trace_hwlat_raw,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7456,trace_print_print,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7457,trace_print_raw,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7458,trace_bprint_print,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7459,trace_bprint_raw,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7460,trace_bputs_print,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7461,trace_bputs_raw,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7462,trace_user_stack_print,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7463,trace_stack_print,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7464,trace_wake_print,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7465,trace_wake_raw,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7466,trace_wake_hex,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7467,trace_ctxwake_bin,1,rejected,-22,other: kernel function trace_seq_putmem args## pointer type UNKNOWN  is not supported,22,22,V
+7468,trace_ctxwake_hex,1,rejected,-22,other: kernel function trace_seq_putmem_hex args## pointer type UNKNOWN  is not supported,110,110,V
+7469,trace_ctxwake_raw,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7470,trace_ctxwake_print,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7471,trace_ctx_print,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7472,trace_ctx_raw,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7473,trace_ctx_hex,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7474,trace_fn_trace,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7475,trace_fn_raw,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7476,trace_fn_hex,1,rejected,-22,other: kernel function trace_seq_putmem_hex args## pointer type UNKNOWN  is not supported,22,22,V
+7477,trace_fn_bin,1,rejected,-22,other: kernel function trace_seq_putmem args## pointer type UNKNOWN  is not supported,22,22,V
+7478,trace_seq_vprintf,1,rejected,-13,btf_metadata: pointer store: incompatible BTF pointee,21,21,V
+7479,trace_seq_to_user,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7480,trace_seq_puts,1,rejected,-13,other: # type=scalar expected=fp,62,62,V
+7481,trace_seq_putmem_hex,1,rejected,-13,btf_metadata: pointer store: incompatible BTF pointee,24,24,V
+7482,trace_seq_putmem,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,76,76,U
+7483,trace_seq_putc,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,33,33,V
+7484,trace_seq_printf,1,rejected,-13,btf_metadata: pointer store: incompatible BTF pointee,35,35,V
+7485,trace_seq_path,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7486,trace_seq_hex_dump,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7487,trace_seq_bprintf,1,rejected,-13,btf_metadata: pointer store: incompatible BTF pointee,22,22,V
+7488,trace_seq_bitmask_list,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7489,trace_seq_bitmask,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7490,trace_seq_acquire,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),28,28,V
+7491,trace_print_seq,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,64,64,U
+7492,register_stat_tracer,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7493,destroy_session,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7494,__reset_stat_session,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',25,25,V

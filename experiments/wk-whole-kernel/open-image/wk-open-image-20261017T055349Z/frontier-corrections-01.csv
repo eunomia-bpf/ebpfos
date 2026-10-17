@@ -1451,3 +1451,40 @@ trace_print_array_seq,7425,"native-boundary: {""native_entries"":#,""native_bodi
 trace_output_call,7426,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,trace_seq_printf
 register_trace_event,7428,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,trace_nop_print
 trace_nop_print,7429,native-boundary,native-boundary: outside original function lacks a checked native binding,trace_seq_printf
+seq_print_ip_sym,7434,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,trace_seq_print_sym;trace_seq_printf
+trace_print_lat_fmt,7435,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,trace_seq_printf
+trace_print_context,7437,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,trace_seq_printf
+trace_print_time,7438,native-boundary,native-boundary: outside original function lacks a checked native binding,trace_seq_printf
+trace_print_lat_context,7439,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,trace_seq_printf
+print_array,7444,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,trace_seq_printf
+trace_func_repeats_print,7446,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,print_fn_trace;trace_seq_printf
+trace_func_repeats_raw,7447,native-boundary,native-boundary: outside original function lacks a checked native binding,trace_seq_printf
+print_fn_trace,7448,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,seq_print_ip_sym
+trace_raw_data,7449,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,trace_seq_printf
+trace_timerlat_raw,7451,native-boundary,native-boundary: outside original function lacks a checked native binding,trace_seq_printf
+trace_osnoise_print,7452,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,trace_seq_printf
+trace_osnoise_raw,7453,native-boundary,native-boundary: outside original function lacks a checked native binding,trace_seq_printf
+trace_hwlat_print,7454,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,trace_seq_printf
+trace_hwlat_raw,7455,native-boundary,native-boundary: outside original function lacks a checked native binding,trace_seq_printf
+trace_print_print,7456,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,seq_print_ip_sym;trace_seq_printf
+trace_print_raw,7457,native-boundary,native-boundary: outside original function lacks a checked native binding,trace_seq_printf
+trace_bprint_print,7458,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,seq_print_ip_sym
+trace_bprint_raw,7459,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,trace_seq_printf
+trace_bputs_print,7460,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,seq_print_ip_sym
+trace_bputs_raw,7461,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,trace_seq_printf
+trace_user_stack_print,7462,"native-boundary: native inline __preempt_count_add in trace_user_stack_print: refused frame: non-scalar, co",native-boundary: outside original function lacks a checked native binding,trace_seq_path;trace_seq_printf
+trace_stack_print,7463,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,seq_print_ip_sym
+trace_wake_print,7464,native-boundary,native-boundary: outside original function lacks a checked native binding,trace_ctxwake_print
+trace_wake_raw,7465,native-boundary,native-boundary: outside original function lacks a checked native binding,trace_ctxwake_raw
+trace_wake_hex,7466,native-boundary,native-boundary: outside original function lacks a checked native binding,trace_ctxwake_hex
+trace_ctxwake_raw,7469,native-boundary,native-boundary: outside original function lacks a checked native binding,trace_seq_printf
+trace_ctxwake_print,7470,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,trace_seq_printf
+trace_ctx_print,7471,native-boundary,native-boundary: outside original function lacks a checked native binding,trace_ctxwake_print
+trace_ctx_raw,7472,native-boundary,native-boundary: outside original function lacks a checked native binding,trace_ctxwake_raw
+trace_ctx_hex,7473,native-boundary,native-boundary: outside original function lacks a checked native binding,trace_ctxwake_hex
+trace_fn_trace,7474,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,print_fn_trace
+trace_fn_raw,7475,native-boundary,native-boundary: outside original function lacks a checked native binding,trace_seq_printf
+trace_seq_to_user,7479,native-boundary,native-boundary: outside original function lacks a checked native binding,seq_buf_to_user
+trace_seq_path,7485,native-boundary,native-boundary: outside original function lacks a checked native binding,seq_buf_path
+trace_seq_hex_dump,7486,native-boundary,native-boundary: outside original function lacks a checked native binding,seq_buf_hex_dump
+destroy_session,7493,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__reset_stat_session;tracefs_remove

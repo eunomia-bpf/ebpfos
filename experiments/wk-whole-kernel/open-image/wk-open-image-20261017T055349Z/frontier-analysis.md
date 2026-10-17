@@ -1,6 +1,6 @@
 # Published own-body first stops
 
-**7,424 measured /4,310 compiled /2,116 own-body admitted /2,103 complete loads admitted;13,541 pending of20,965.**
+**7,488 measured /4,331 compiled /2,120 own-body admitted /2,106 complete loads admitted;13,477 pending of20,965.**
 [Counts](frontier-counts.csv), [cause-only ranking and owners](frontier-classes.csv).
 [Scheduler logic, trace-forwarding, generated tracing and initstub counts](frontier-kinds.csv)
 are measured membership counts, not gains attributable to a compiler rule; originals outside the scheduler stay separate.
@@ -11,7 +11,7 @@ The real-callee closed cuts remain separate. No placeholder body or verifier-bud
 
 The frozen census reporter misses the newer outside-original scope-guard spelling.
 Its earlier successful import pass's empty output, JSON progress or nonterminal inline warnings
-replaced 1442 actual post-lowering boundary refusals. The saved structured list of
+replaced 1479 actual post-lowering boundary refusals. The saved structured list of
 outside original BPF bodies restores the actual cause; [every correction](frontier-corrections-01.csv), continued in numbered parts.
 [Missing checked native targets](frontier-native-targets-01.csv) ranks these observed refusals by
 measured roots, not predicted admission gains or a claim that the native callee itself failed compilation.
