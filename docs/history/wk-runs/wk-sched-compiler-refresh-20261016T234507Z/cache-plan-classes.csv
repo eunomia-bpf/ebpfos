@@ -1,0 +1,6 @@
+object_change,verdict_cached,functions
+changed ELF,False,146
+changed ELF and protocol,False,133
+changed protocol,False,13
+newly loadable,False,1
+unchanged ELF/protocol,True,518

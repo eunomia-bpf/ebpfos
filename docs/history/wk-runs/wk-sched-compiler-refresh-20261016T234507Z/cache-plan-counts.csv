@@ -1,0 +1,15 @@
+metric,value
+loadable_graphs,811
+exact_cached_triplets,518
+planned_fresh_KVM_checks,293
+preparation_snapshot_elapsed_seconds,3838.6575970808044
+complete_cycle,False
+already_exceeds_one_hour,True
+lower_codegen_operations,851
+link_codegen_operations,775
+link_driver_reused,689
+link_driver_executed,122
+new_readback_compiler_calls,0
+new_readback_KVM_calls,0
+new_admission_credit,0
+new_link_credit,0
