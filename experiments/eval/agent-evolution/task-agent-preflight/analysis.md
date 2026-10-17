@@ -33,3 +33,7 @@ The separate probe observes960 compiled mmap+960 compiled munmap calls across al
 [Five research questions](research-questions.csv) keep scopes separate. [Matched ordinary-call cost](../task-component-cost/analysis.md),[switching progress tails](../task-switch-matrix/analysis.md) and [earlier cold-inclusive usefulness](../task-agent-cold-horizon/analysis.md) remain independent evidence. Selection durations in requests are synchronous API spans,not global pause or ordinary-call cost. No kernel,verifier,JIT,KOperation,code cache or budget change;inherited2048 subprograms versus upstream256 and million instructions remain disclosed. Raw contains compressed commands,serial,tables,normal verifier metadata and source/prepared/initial-guest/derived-arrival archives;no canonical IR/BTF/image copy. Replay`run.py --prepare`,six`--state STATE --arm ARM`,then`report.py --raw RAW --out OUT`.
 
 [Host reader-controls](reader-controls.csv) add no KVM execution.
+
+After pushed result`7f2eff2a7`,122 archived members matched;the completed owned build and older demand full raw were removed after analysis/CSV readback. [Allocated-file retirements](retirement.csv) are not net physical bytes freed. Latest cold-horizon/preflight full raws,six minimal replay inputs and active census remain.
+
+[Post-retirement readback](retirement-readback.csv) reproduces both retained CSV sets with removed paths absent;no new KVM calls.
