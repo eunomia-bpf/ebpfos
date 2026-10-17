@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+6086,__do_trace_dma_sync_single_for_cpu,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+6087,__dma_sync_sg_for_device,0,not_compiled,,native-boundary,,V
+6088,__do_trace_dma_sync_sg_for_device,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+6089,__dma_sync_sg_for_cpu,0,not_compiled,,native-boundary,,V
+6090,__do_trace_dma_sync_sg_for_cpu,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+6091,__dma_need_sync,0,not_compiled,,native-boundary,,V
+6092,dma_pgprot,1,admitted,0,,,
+6093,dma_direct_get_required_mask,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,100,U
+6094,dma_coherent_ok,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,105,U
+6095,dma_direct_alloc,0,not_compiled,,native-boundary,,V
+6096,__dma_direct_alloc_pages,0,not_compiled,,"native-boundary: native inline fls64 in __dma_direct_alloc_pages: refused frame: non-scalar, computational ",,V
+6097,dma_direct_free,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+6098,dma_direct_alloc_pages,0,not_compiled,,native-boundary,,V
+6099,dma_direct_free_pages,1,admitted,0,,,
+6100,dma_direct_sync_sg_for_device,0,not_compiled,,native-boundary,,V
+6101,dma_direct_sync_sg_for_cpu,0,not_compiled,,native-boundary,,V
+6102,dma_direct_unmap_sg,0,not_compiled,,native-boundary,,V
+6103,dma_direct_map_sg,0,not_compiled,,native-boundary,,V
+6104,dma_direct_get_sgtable,0,not_compiled,,native-boundary,,V
+6105,dma_direct_can_mmap,1,admitted,0,,,
+6106,dma_direct_mmap,0,not_compiled,,native-boundary,,V
+6107,dma_direct_supported,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,110,U
+6108,dma_direct_all_ram_mapped,0,not_compiled,,native-boundary,,V
+6109,check_ram_in_range_map,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,150,U
+6110,dma_direct_max_mapping_size,0,not_compiled,,native-boundary,,V
+6111,dma_direct_need_sync,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,302,U
+6112,dma_direct_set_offset,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6113,trace_raw_output_swiotlb_bounced,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6114,trace_event_raw_event_swiotlb_bounced,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+6115,perf_trace_swiotlb_bounced,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+6116,__traceiter_swiotlb_bounced,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,V
+6117,__probestub_swiotlb_bounced,1,admitted,0,,,
+6118,setup_io_tlb_npages,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6119,swiotlb_adjust_nareas,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6120,round_up_default_nslabs,1,admitted,0,,,
+6121,__bpf_trace_swiotlb_bounced,1,admitted,0,,,
+6122,swiotlb_size_or_default,1,admitted,0,,,
+6123,swiotlb_adjust_size,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6124,swiotlb_print_info,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6125,swiotlb_update_mem_attributes,1,admitted,0,,,
+6126,swiotlb_init_remap,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6127,swiotlb_memblock_alloc,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6128,swiotlb_init_io_tlb_pool,1,not_checked,-22,other: # type=scalar expected=fp,,V
+6129,swiotlb_init,0,not_compiled,,native-boundary,,V
+6130,swiotlb_init_late,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6131,swiotlb_exit,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6132,swiotlb_dev_init,1,admitted,0,,,
+6133,swiotlb_tbl_map_single,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6134,swiotlb_bounce,1,rejected,-22,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,95,V
+6135,__swiotlb_tbl_unmap_single,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6136,__swiotlb_sync_single_for_device,0,not_compiled,,native-boundary,,V
+6137,__swiotlb_sync_single_for_cpu,0,not_compiled,,native-boundary,,V
+6138,swiotlb_map,0,not_compiled,,native-boundary,,V
+6139,__do_trace_swiotlb_bounced,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+6140,swiotlb_max_mapping_size,1,admitted,0,,,
+6141,is_swiotlb_allocated,1,admitted,0,,,
+6142,is_swiotlb_active,1,admitted,0,,,
+6143,default_swiotlb_base,1,admitted,0,,,
+6144,default_swiotlb_limit,1,admitted,0,,,
+6145,dma_common_find_pages,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+6146,dma_common_pages_remap,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,21,V
+6147,dma_common_contiguous_remap,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',38,V
+6148,dma_common_free_remap,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+6149,exit_to_user_mode_loop,1,admitted,0,,,
