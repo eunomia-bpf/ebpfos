@@ -16,6 +16,8 @@ Per-process plus agent evolution: **2 bounded no-hook loops; memory component 2 
 
 [Matched component calls](../eval/agent-evolution/task-component-cost/analysis.md):5 KVM/58,640 checks/4,500 mappings/60 releases. Native/original/proposal mmap medians1.270–1.280/1.330/1.340–1.360µs;munmap3.490/2.430–2.550/3.490–3.521µs. Munmap copy/size Δ−75.747..+145.925µs;native-only shams−141.229..+249.611µs. Both native neighbors/tails retained. Whole successful syscalls;isolated binding price unmeasured. [Prior mmap-only](../eval/agent-evolution/task-entry-identical/analysis.md) remains separate.
 
+[Five-question PoC8 readback](../eval/agent-evolution/acceptance/analysis.md):24 charged episodes/144 signed call contrasts reconciled;seven host controls pass. Binding cost/global pause remain open;no new execution credit.
+
 [Horizon-aware agent](../eval/agent-evolution/horizon/analysis.md):6/18 kept;short episodes lose14.6–98.2ms despite faster loops,long episodes save175.6–275.1ms. Charging one pilot/copy leaves7.0–164.1ms descriptive savings;preloaded admission excluded. All1,544 checks pass. [Mmap observer controls](../eval/agent-evolution/task-switch-matrix/analysis.md):8 KVM/3,100 checks/416,255 pairs. Cadence5.2–5.4µs unpaced versus20.051µs paced;complete pairs7/192 selections,15/16 lifecycle windows. Full198.295ms gap occurs in a separate-file native baseline. [Prior41ms gap](../eval/agent-evolution/task-switch-continuity/analysis.md) retained;no pause bound or causal overhead claim.
 
 Open-boundary whole image: **2,514 own admitted /5,308 compiled /9,472 completed of20,965**;11,493 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.

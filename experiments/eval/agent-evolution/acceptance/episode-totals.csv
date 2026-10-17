@@ -1,0 +1,9 @@
+study,arm,episodes,positive_episodes,signed_saving_ns,kept_nonpositive_episodes
+task-agent-cold-horizon,demand-short-forward,3,1,-2228417390,0
+task-agent-cold-horizon,demand-long-forward,3,3,7803500060,0
+task-agent-cold-horizon,demand-long-reverse,3,2,4552042462,1
+task-agent-cold-horizon,demand-short-reverse,3,2,-1043590455,0
+task-agent-preflight,always-forward,3,0,-2237070424,0
+task-agent-preflight,preflight-forward,3,2,-572348575,0
+task-agent-preflight,preflight-reverse,3,0,-375711950,0
+task-agent-preflight,always-reverse,3,0,-2526800791,0

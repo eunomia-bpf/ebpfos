@@ -1,0 +1,5 @@
+study,dimension,included_kvm_boots,excluded_kvm_boots,checks,loaded_graphs,released_graphs,new_name_credit,raw,analysis,scope
+task-component-cost,ordinary calls,5,0,58640,60,60,0,results/wk-task-component-cost-20261017T131417Z/,../task-component-cost/analysis.md,Existing committed KVM extracts; no new execution
+task-switch-matrix,switching observations,8,0,3100,48,48,0,results/wk-task-switch-matrix-20261017T123358Z/,../task-switch-matrix/analysis.md,Existing committed KVM extracts; no new execution
+task-agent-cold-horizon,cold-inclusive usefulness,5,1,5736,60,60,0,results/wk-task-agent-cold-horizon-20261017T143328Z/,../task-agent-cold-horizon/analysis.md,Existing committed KVM extracts; no new execution
+task-agent-preflight,native-profile abstention,6,0,2122,48,48,0,results/wk-task-agent-preflight-20261017T150128Z/,../task-agent-preflight/analysis.md,Existing committed KVM extracts; no new execution
