@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+6919,ftrace_bug,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6920,print_ip_ins,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6921,ftrace_find_tramp_ops_any,1,rejected,-22,ownership: # must be referenced or trusted,20,U
+6922,ftrace_find_tramp_ops_next,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,60,V
+6923,ftrace_get_addr_curr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6924,ftrace_kill,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6925,ftrace_update_record,0,not_compiled,,native-boundary,,V
+6926,ftrace_test_record,0,not_compiled,,native-boundary,,V
+6927,ftrace_find_unique_ops,1,rejected,-22,ownership: # must be referenced or trusted,19,U
+6928,ftrace_get_addr_new,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6929,ftrace_rec_iter_start,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),24,V
+6930,ftrace_rec_iter_next,1,rejected,-13,other: pointer store: stored value is untrusted or expired,15,V
+6931,ftrace_rec_iter_record,1,admitted,0,,,
+6932,ftrace_modify_all_code,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6933,ftrace_run_stop_machine,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6934,__ftrace_modify_code,1,admitted,0,,,
+6935,ftrace_startup_subops,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6936,ftrace_shutdown_subops,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6937,ftrace_regex_open,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6938,t_start,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6939,t_stop,1,admitted,0,,,
+6940,t_next,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6941,t_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6942,add_trampoline_func,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6943,print_subops,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6944,t_probe_next,1,rejected,-13,memory_bounds: access beyond the end of member poll_event (mend:#) in struct seq_file with off # size #,7,V
+6945,t_mod_start,0,not_compiled,,native-boundary,,V
+6946,t_func_next,1,rejected,-13,memory_bounds: access beyond BTF type bounds,15,V
+6947,allocate_ftrace_func_mapper,0,not_compiled,,native-boundary,,V
+6948,ftrace_func_mapper_find_ip,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),16,V
+6949,ftrace_func_mapper_add_ip,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6950,ftrace_func_mapper_remove_ip,1,rejected,-13,memory_bounds: access beyond BTF type bounds,17,V
+6951,free_ftrace_func_mapper,1,rejected,-22,other: kernel function __ebpfos_checked_destructive_status_p767 args## pointer type UNKNOWN  is n,33,V
+6952,register_ftrace_function_probe,0,not_compiled,,"native-boundary: native inline get_current in register_ftrace_function_probe: refused frame: non-scalar, co",,V
+6953,function_trace_probe_call,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+6954,release_probe,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+6955,unregister_ftrace_function_probe_func,0,not_compiled,,codegen: BPF stack limit exceeded,,U
+6956,clear_ftrace_function_probes,0,not_compiled,,native-boundary,,V
+6957,unregister_ftrace_command,1,rejected,-13,memory_bounds: access beyond BTF type bounds,32,V
+6958,ftrace_filter_write,0,not_compiled,,native-boundary,,V
+6959,ftrace_regex_write,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6960,ftrace_process_regex,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,SC
+6961,ftrace_notrace_write,0,not_compiled,,native-boundary,,V
+6962,update_ftrace_direct_add,0,not_compiled,,"native-boundary: native inline get_current in update_ftrace_direct_add: refused frame: non-scalar, computat",,V
+6963,hash_add,0,not_compiled,,"native-boundary: native inline fls in hash_add: refused frame: non-scalar, computational or multi-block bou",,V
+6964,update_ftrace_direct_del,0,not_compiled,,"native-boundary: native inline get_current in update_ftrace_direct_del: refused frame: non-scalar, computat",,V
+6965,hash_sub,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6966,update_ftrace_direct_mod,1,rejected,-13,other: pointer store: stored value is untrusted or expired,79,V
+6967,ftrace_set_early_filter,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6968,ftrace_init_trace_array,1,admitted,0,,,
+6969,ftrace_regex_release,0,not_compiled,,"native-boundary: native inline get_current in ftrace_regex_release: refused frame: non-scalar, computationa",,V
+6970,ftrace_create_filter_files,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+6971,ftrace_notrace_open,0,not_compiled,,native-boundary,,V
+6972,ftrace_filter_open,0,not_compiled,,native-boundary,,V
+6973,ftrace_destroy_filter_files,1,admitted,0,,,
+6974,ftrace_mod_get_kallsym,0,not_compiled,,codegen: unsupported argument ABI,,V
+6975,ftrace_free_mem,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6976,ftrace_free_pages,1,rejected,-22,other: # is not a scalar,15,V
+6977,ftrace_free_init_mem,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6978,ftrace_dyn_arch_init,1,admitted,0,,,
+6979,ftrace_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6980,set_ftrace_early_filters,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+6981,set_ftrace_early_graph,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+6982,ftrace_graph_set_hash,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
