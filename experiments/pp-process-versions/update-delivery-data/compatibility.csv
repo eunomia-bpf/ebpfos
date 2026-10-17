@@ -1,0 +1,8 @@
+obligation,checked_contract,evidence_scope
+representation,source owner88/selected40/result8 unchanged;reuse constructor result type,"two native layout executables,five C/C++ clients;Linux layouts unchanged"
+synchronization and lock order,publish both result words under existing cold owner before cancellation resumes,96 final apply/prepare cancellation cases;48 actual pending-gate cancellations;ordinary calls take no owner lock
+ownership and lifetimes,surviving caller owns sink and returned-object leases;callback owns partial cleanup,32 final descriptors handed off and used after original selector restoration;32 legacy controls explicitly reaped with no delivery credit
+callbacks and effects,inverse error and argument/code leases retained until explicit recovery;deliver original update outcome,16 final partial-inverse update results EINVAL;48 original effect cases plus8 inverse-cancel cases per guest preserve real AuvBC history
+in-flight calls,cancelled native updater may disappear after publication;sink and leases outlive it,deferred/asynchronous cancellation;cleanup reacquires owner;kernel-worker/IRQ and arbitrary sleeping compiled frames stay open
+migration and rollback,pending gate refuses before prepare/apply;public owner ledger and inverse cursor unchanged,48 final EOWNERDEAD delivery outcomes;retained16-to24-byte work-record migrations on aliased file graph;no Linux layout migration
+ordinary-call cost,changes affect cold native owner/control only,four component executable sections identical;zero timing samples or isolated overhead claim

@@ -1,0 +1,5 @@
+function,module,status,stage,reason,diagnostic
+ftrace_event_is_function,kernel/trace,native,emit,native-entry: no_entry_trace_site,{}
+f_stop,kernel/trace,native,emit,native-entry: no_entry_trace_site,{}
+t_stop.8192,kernel/trace,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""t_stop.8192"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""t_stop.8192"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+p_stop,kernel/trace,native,emit,native-entry: no_entry_trace_site,{}

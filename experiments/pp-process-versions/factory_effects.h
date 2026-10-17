@@ -115,6 +115,7 @@ static void effect_case(int existing,int incoming,unsigned version,unsigned prog
   CHECK(owner.restore_error==(mode==4?EBADF:0));
   errno=0;CHECK(rt_function_view_create(&owner,effect_blocked_constructor,&c)==-1&&errno==EOWNERDEAD&&c.entered==entered);
   errno=0;CHECK(rt_function_view_update_prepared(&owner,effect_blocked_prepare,&c,unchanged,NULL)==-1&&errno==EOWNERDEAD&&c.entered==entered);blocked=2;
+  update_delivery_pending(incoming,flags,mode);
   check_policy(existing,version,program,flags,0,"factory-effect-pending");
   effect_wait_sleep(child);
   errno=0;CHECK(rt_function_view_recover(&owner)==-1&&errno==error&&owner.recovery_fd==saved);

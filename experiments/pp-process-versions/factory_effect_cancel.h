@@ -5,6 +5,7 @@
  * the surviving main thread, not either thread that will be cancelled. */
 struct effect_cancel {
  struct factory_effect effect; /* Existing callbacks accept this first member. */
+ struct rt_function_view_result update_result;
  atomic_uint stage, release, constructor_started, constructor_called;
  unsigned cleanup_checks, incoming, recovering;
  int constructor_file, constructor_error;
@@ -31,6 +32,14 @@ static void cancel_cleanup(void *argument)
  CHECK(owner.apply_error==ECANCELED&&!owner.restore_error);
  CHECK(owner.effect_error==(c->recovering?ERANGE:EINVAL));
  CHECK(c->effect.cursor==(c->recovering?2:1)&&c->effect.active==2&&c->effect.candidate>=0);
+ if(!c->recovering){
+#ifdef RT_FUNCTION_VIEW_UPDATE_RESULT_DELIVERY
+  CHECK(c->update_result.value==-1&&c->update_result.error==EINVAL);
+#else
+  CHECK(c->update_result.value==-1&&c->update_result.error==EINPROGRESS);
+#endif
+  printf("factory-update-effect-result,%u,%u,%u,%d,%d,1\n",group,phase,c->effect.flags,c->update_result.value,c->update_result.error);
+ }
  ++c->cleanup_checks;
  rt_function_view_unlock(&owner,cancelled);
 }
@@ -39,7 +48,13 @@ static void *cancel_updater(void *argument)
  struct effect_cancel *c=argument;
  pthread_cleanup_push(cancel_cleanup,c);
  if(c->recovering)rt_function_view_recover(&owner);
- else rt_function_view_update_effects(&owner,c->incoming,effect_apply,cancel_inverse,c);
+ else {
+#ifdef RT_FUNCTION_VIEW_UPDATE_RESULT_DELIVERY
+  rt_function_view_update_effects_delivered(&owner,c->incoming,effect_apply,cancel_inverse,c,&c->update_result);
+#else
+  rt_function_view_update_effects(&owner,c->incoming,effect_apply,cancel_inverse,c);
+#endif
+ }
  /* With deferred cancellation, explicit testing also covers libcs that do
   * not deliver the pending request inside setcancelstate at owner unlock. */
  pthread_testcancel();CHECK(0);
@@ -65,7 +80,7 @@ static void *cancel_final_recovery(void *argument)
 static void cancel_case(int existing,int incoming,unsigned version,unsigned program,unsigned flags)
 {
  unsigned count=fd_count();char before[2048],after[2048];selector_snapshot(before,sizeof(before));
- struct effect_cancel c={.effect={.mode=3,.flags=flags,.offset=49152+4096*group+1024*phase+64*flags,.active=1,.candidate=-1},.incoming=incoming,.constructor_file=-1};
+ struct effect_cancel c={.update_result={-1,EINPROGRESS},.effect={.mode=3,.flags=flags,.offset=49152+4096*group+1024*phase+64*flags,.active=1,.candidate=-1},.incoming=incoming,.constructor_file=-1};
  struct factory_effect *e=&c.effect;CHECK(!getrlimit(RLIMIT_NOFILE,&e->original_limit));
  int alias=dup(existing);CHECK(alias>=0);
  for(unsigned i=0;i<2;++i){e->aliases[i]=mmap(NULL,65536,PROT_READ|PROT_WRITE,MAP_SHARED,i?alias:existing,0);CHECK(e->aliases[i]!=MAP_FAILED);}

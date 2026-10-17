@@ -1,0 +1,6 @@
+client,compiler,rc
+creation_worker.c,gcc,0
+process_updates_worker.c,gcc,0
+resolve_worker.c,gcc,0
+factory_worker.c,gcc,0
+evolve_worker.cpp,clang++-18,0

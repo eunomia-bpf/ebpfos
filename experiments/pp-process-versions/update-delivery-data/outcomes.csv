@@ -1,0 +1,5 @@
+stage,arm,update_cancellation_cases,successful_apply_objects,delivered_successful_objects,unclaimed_before_manual_reap,delivered_prepare_apply_errors,pending_gate_cancelled_updates,pending_errors_delivered,partial_inverse_cancelled_updates,inverse_errors_delivered,total_new_persistent_outcomes,null_delivery_controls,all_observed_split_checks,all_observed_remap_checks,new_timing_samples,failures
+before,native,48,16,0,16,0,24,0,8,0,0,0,608,576,0,0
+before,compiled,48,16,0,16,0,24,0,8,0,0,0,608,576,0,0
+after,native,48,16,16,0,32,24,24,8,8,80,4,608,576,0,0
+after,compiled,48,16,16,0,32,24,24,8,8,80,4,608,576,0,0

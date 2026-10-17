@@ -23,8 +23,6 @@
  * their errno; successful results have error=0. No resource is automatically
  * closed or rolled back. The constructor still owns partial-failure cleanup.
  * This is cold result delivery, not ordinary-call dispatch. */
-struct rt_function_view_result {int value,error;};
-#define RT_FUNCTION_VIEW_RESULT_DELIVERY 1
 static inline int rt_function_view_create_owned(struct rt_function_view_process *process,
  int (*construct)(void *),void *argument,struct rt_function_view_result *delivery)
 {

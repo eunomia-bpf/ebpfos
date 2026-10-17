@@ -1,0 +1,17 @@
+arm,group,phase,flags,restored_version,program,update_result,error,owner_trylock_error,callback_absent_before_rollback,restored_selector_fdinfo,restored_flags,final_fd_count_unchanged
+native,0,0,0,1,0,-1,2,16,1,1,1,1
+native,0,0,1,1,0,-1,2,16,1,1,1,1
+native,0,1,0,2,0,-1,2,16,1,1,1,1
+native,0,1,1,2,0,-1,2,16,1,1,1,1
+native,1,0,0,2,0,-1,2,16,1,1,1,1
+native,1,0,1,2,0,-1,2,16,1,1,1,1
+native,1,1,0,1,0,-1,2,16,1,1,1,1
+native,1,1,1,1,0,-1,2,16,1,1,1,1
+compiled,0,0,0,1,1102,-1,2,16,1,1,1,1
+compiled,0,0,1,1,1102,-1,2,16,1,1,1,1
+compiled,0,1,0,2,1104,-1,2,16,1,1,1,1
+compiled,0,1,1,2,1104,-1,2,16,1,1,1,1
+compiled,1,0,0,2,1104,-1,2,16,1,1,1,1
+compiled,1,0,1,2,1104,-1,2,16,1,1,1,1
+compiled,1,1,0,1,1102,-1,2,16,1,1,1,1
+compiled,1,1,1,1,1102,-1,2,16,1,1,1,1

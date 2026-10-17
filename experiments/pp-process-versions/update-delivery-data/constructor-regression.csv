@@ -1,0 +1,5 @@
+stage,arm,cancelled_constructors,delivered_objects,delivered_failures,unclaimed,passed
+before,native,32,16,16,0,1
+before,compiled,32,16,16,0,1
+after,native,32,16,16,0,1
+after,compiled,32,16,16,0,1

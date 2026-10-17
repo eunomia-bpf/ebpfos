@@ -6,6 +6,11 @@
 #include <pthread.h>
 #include <sys/syscall.h>
 #include <unistd.h>
+/* Persistent cold-operation results belong to a surviving caller. A callback
+ * still owns partial cleanup;delivery never closes or undoes a resource. */
+struct rt_function_view_result {int value,error;};
+#define RT_FUNCTION_VIEW_RESULT_DELIVERY 1
+#define RT_FUNCTION_VIEW_UPDATE_RESULT_DELIVERY 1
 /* One owner per selected slot in a process's private descriptor table, after
  * rt_function_view_enter and before creating threads. All cooperating writers
  * use this owner. Object constructors can share it with function_view_create.h.
@@ -110,12 +115,14 @@ done:
  * the selector or object bindings. The update closes its returned descriptor.
  * Keeping derivation here prevents updates to separate exports from deriving
  * two replacement views from the same stale base. */
-static inline int rt_function_view_update_owned(struct rt_function_view_process *process,
+static inline int rt_function_view_update_owned_delivered(struct rt_function_view_process *process,
  int (*prepare)(int selected,void *), void *preparation,
- int (*apply)(void *), int (*inverse)(void *), void *argument)
+ int (*apply)(void *), int (*inverse)(void *), void *argument,
+ struct rt_function_view_result *delivery)
 {
  int previous_cancel, error, saved=-1, incoming=-1, flags, result=-1;
- if(rt_function_view_lock(process,&previous_cancel))return -1;
+ if(rt_function_view_lock_owner(process,&previous_cancel))return -1;
+ if(process->recovery_fd>=0 || process->recover_effect){errno=EOWNERDEAD;goto done;}
  process->apply_error=process->restore_error=process->effect_error=0;
  flags=fcntl(process->selected,F_GETFD);
  if(flags<0)goto done;
@@ -153,8 +160,33 @@ done:
  if(saved>=0)close(saved);
  if(incoming>=0)close(incoming);
  errno=error;
+ if(delivery){delivery->value=result;delivery->error=result<0?error:0;}
  rt_function_view_unlock(process,previous_cancel);
  return result;
+}
+/* Return-only compatibility path:the caller owns cancellation-safe handoff of
+ * a successful apply result. Use delivered storage when the caller thread may
+ * disappear at owner unlock. Lock-acquisition failure leaves delivery alone;
+ * every outcome after acquisition,including pending recovery,arrives under the
+ * owner before cancellation resumes. The sink and returned-resource leases
+ * must outlive the updating thread;the caller serializes access to the sink. */
+static inline int rt_function_view_update_owned(struct rt_function_view_process *process,
+ int (*prepare)(int selected,void *),void *preparation,
+ int (*apply)(void *),int (*inverse)(void *),void *argument)
+{return rt_function_view_update_owned_delivered(process,prepare,preparation,apply,inverse,argument,0);}
+static inline int rt_function_view_update_prepared_delivered(struct rt_function_view_process *process,
+ int (*prepare)(int selected,void *),void *preparation,
+ int (*apply)(void *),void *argument,struct rt_function_view_result *delivery)
+{
+ if(!delivery){errno=EINVAL;return -1;}
+ return rt_function_view_update_owned_delivered(process,prepare,preparation,apply,0,argument,delivery);
+}
+static inline int rt_function_view_update_effects_prepared_delivered(struct rt_function_view_process *process,
+ int (*prepare)(int selected,void *),void *preparation,
+ int (*apply)(void *),int (*inverse)(void *),void *argument,struct rt_function_view_result *delivery)
+{
+ if(!delivery || !inverse){errno=EINVAL;return -1;}
+ return rt_function_view_update_owned_delivered(process,prepare,preparation,apply,inverse,argument,delivery);
 }
 /* An optional source-specific effect inverse does not make arbitrary Linux
  * I/O transactional. apply/inverse serialize every affected object and layout
@@ -189,4 +221,12 @@ static inline int rt_function_view_update_effects(struct rt_function_view_proces
  int source,int (*apply)(void *),int (*inverse)(void *),void *argument)
 {return rt_function_view_update_effects_prepared(process,rt_function_view_duplicate_source,
  &source,apply,inverse,argument);}
+static inline int rt_function_view_update_delivered(struct rt_function_view_process *process,
+ int source,int (*apply)(void *),void *argument,struct rt_function_view_result *delivery)
+{return rt_function_view_update_prepared_delivered(process,rt_function_view_duplicate_source,
+ &source,apply,argument,delivery);}
+static inline int rt_function_view_update_effects_delivered(struct rt_function_view_process *process,
+ int source,int (*apply)(void *),int (*inverse)(void *),void *argument,struct rt_function_view_result *delivery)
+{return rt_function_view_update_effects_prepared_delivered(process,rt_function_view_duplicate_source,
+ &source,apply,inverse,argument,delivery);}
 #endif

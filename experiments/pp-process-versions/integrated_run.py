@@ -89,7 +89,7 @@ def main():
         if a.memory_component:
             names += ['memory_component.bpf.c', 'factory_effects.h', 'factory_effect_layout.h',
                       'factory_effect_migration.h', 'factory_effect_schema.c', 'factory_effect_cancel.h',
-                      'factory_delivery.h']
+                      'factory_delivery.h', 'factory_update_delivery.h']
         for name in names:
             pack(name, (HERE/name).read_bytes())
         for name in ['function_view_process.h', 'function_views.h', 'function_views.bpf.c', 'function_views_client.h']:
@@ -292,7 +292,7 @@ def main():
                       'echo $? > /output/controller.rc\n')
             pack(arm+'-workload.sh', wrapper.read_bytes())
             pack(arm+'-launch.sh', launch.encode())
-            guest(work/'guests', out, a.image.resolve(), files, launch, arm)
+            guest(work/'guests', out, a.image.resolve(), files, launch, arm, retire_staging=True)
             summary = json.loads(gzip.decompress((out/arm/'summary.json.gz').read_bytes()))
             required = len(prepared) if arm == 'compiled' else 0
             if summary['linked_in_place'] != required or summary['load_failures']:
