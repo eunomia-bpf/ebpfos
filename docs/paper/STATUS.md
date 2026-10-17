@@ -8,7 +8,23 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest ordinary-memory usefulness evidence: the existing C-source proposal is
+Latest current-image call-cost evidence (completed 2026-10-17): eight KVM boots
+pass 80 jobs, 9,830,400 measured updates and 12,600 COW checks;
+all 600 allocations are freed. Two observed pairs retain 1,311,969 call spans/
+122,880 samples with 31 context-switch exclusions. Original/native previous
+medians are 40/30 ns and next 30/30 ns; revised false-return spans are 50 ns.
+Probes warm fields; complete caller-to-caller cost and interrupted-call tails
+remain open. Ordinary unlocked batch cost falls 58.5–60.5% with one worker and
+94.5–94.9% per aggregate update with four. Locked cases have zero target calls;
+a 0.5740x four-worker ratio still appears in one pair, retaining substantial
+variation without policy-benefit credit. Only 13 of 48 loaded requests intersect
+measured loops; the 250.690 ms native heartbeat outlier remains. Twenty-four
+active plus four cold faulty-body refusals precede passing application work.
+Five analyses/23 CSVs: `experiments/eval/*/catalog-call-*`; raw
+`results/ev-eval-20261016-36/`. Same current image and existing ordinary-memory
+proposal; no scheduler policy, new source change or whole-image batch.
+
+Prior ordinary-memory usefulness evidence: the existing C-source proposal is
 relocated, freshly verified and switched live on the coherent catalog8459
 image. Nine primary KVM boots pass 72 jobs, 11,628,288 updates,
 11,519 COW checks and 216 access probes; all 36 allocations are freed.
@@ -21,8 +37,8 @@ faulty-body refusals leave at least 405,760 updates before next retarget and
 One initial diagnostic boot retains two stale-operation-ID refusals before
 body verification; generic relocation repairs the test input, not the verifier.
 Five analyses/26 CSVs: `experiments/eval/*/catalog-memory-*`; raw
-`results/ev-eval-20261016-35/`. Only one ordinary entry is replaced. No new
-memory per-call price, scheduler policy, state inverse or whole-image batch;
+`results/ev-eval-20261016-35/`. Only one ordinary entry is replaced. That run supplied no
+memory per-call price; the later observations appear above. No state inverse or whole-image batch;
 earlier negative/resource-limit cases remain.
 
 Prior current-cohort evidence: eight KVM boots pass 256 fixed jobs with 282

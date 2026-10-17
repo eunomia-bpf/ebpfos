@@ -1,0 +1,9 @@
+group,arm,functions,installed,errors,entry_checks
+observed/repeat-00,native-observed,1,0,0,0
+observed/repeat-00,policy-observed,1,1,0,10
+observed/repeat-01,native-observed,1,0,0,0
+observed/repeat-01,policy-observed,1,1,0,10
+ordinary/repeat-00,native-plain,1,0,0,0
+ordinary/repeat-00,policy-plain,1,1,0,10
+ordinary/repeat-01,native-plain,1,0,0,0
+ordinary/repeat-01,policy-plain,1,1,0,10

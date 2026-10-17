@@ -1,4 +1,32 @@
-# Evaluation, 2026-10-16
+# Evaluation, 2026-10-17
+
+<!-- catalog-call-begin -->
+Current-image per-call observations now accompany the ordinary-memory benefit.
+Eight KVM boots pass 80 fixed jobs, 9,830,400 measured updates,
+2,457,600 warm-up updates, 12,600 COW checks and
+3,600 access probes. All 600 allocations are freed.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage | Both bodies execute on all four CPUs; 1,311,969 paired spans/122,880 samples; 31 context-switch exclusions | [Scope](coverage/catalog-call-analysis.md), [counts](coverage/catalog-call-calls.csv), [all cells](overhead/catalog-call-spans.csv) |
+| Overhead | Original/native previous medians 40/30 ns, next 30/30 ns; revised false 50 ns; ordinary BusyBox/simple costs separate | [Method/limits](overhead/catalog-call-analysis.md), [comparisons](overhead/catalog-call-comparisons.csv), [job ratios](overhead/catalog-call-job-ratios.csv) |
+| Switching | 48 loaded requests, only 13 intersect measured loops; 250.690 ms native heartbeat outlier retained | [Limits](switching/catalog-call-analysis.md), [intersections](switching/catalog-call-overlap.csv), [heartbeat](switching/catalog-call-heartbeat.csv) |
+| Safety | 24 active/four cold actual faulty-body refusals; 3,932,160 post-refusal measured updates before next publication | [Scope](safety/catalog-call-analysis.md), [diagnostics](safety/catalog-call-refusal-diagnostics.csv), [work order](switching/catalog-call-refusal-work-order.csv) |
+| Usefulness | Unlocked batch cost falls 58.5–60.5% with one worker/94.5–94.9% per aggregate update with four; zero-hit locked timing variation retained | [Scoped result](usefulness/catalog-call-analysis.md), [all case ratios](usefulness/catalog-call-ratios.csv), [observation cost](overhead/catalog-call-case-observer-cost.csv) |
+
+Raw: `results/ev-eval-20261016-36/`, completed 2026-10-17; the run identifier
+retains its start-date label. All 23 CSVs are at most 249,534 bytes. Input
+reads warm predicate fields, tracing affects spans, and context-switch exclusions
+prevent interrupted-call tail claims. These are observer spans rather than an
+isolated full caller-to-caller price. The revised predicate is slower in these
+spans, despite lower unlocked workload cost. Locked four-worker ratio 0.5740x
+in one ordinary pair has zero target calls and is not credited as policy
+benefit. All boot/history/host variation stays. Only one ordinary memory entry,
+no scheduler policy, new source change, kernel/product-runtime/verifier/JIT,
+authority/budget change or whole-image batch. The unchanged-current-image
+original/revised/faulty objects come from EV35. [Runner](catalog_call_run.py),
+[reader](catalog_call_report.py). The five RQs remain unchanged.
+<!-- catalog-call-end -->
 
 <!-- catalog-memory-begin -->
 The existing agent change to ordinary mm/vma.c now has fresh verified live-

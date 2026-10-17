@@ -30,7 +30,9 @@ workload result. The ratio of lower-bound rates alone is not a lower bound
 on speedup. Default locked mode has zero target calls and no demonstrated
 benefit; post-call field snapshots are not ownership/lifetime proofs.
 
-The revised predicate's per-call cost on this image is unmeasured. This result
+That run did not measure the revised predicate per call. The later
+[current-image call experiment](../overhead/catalog-call-analysis.md) supplies
+observed predicate spans in separate fixed-worker cases. This result
 is a workload benefit, not a faster predicate or general application claim.
 Earlier locked/fork-worker negatives, shared-mm guard exclusion, larger-pool
 regressions, extra VMAs and ENOMEM after code rollback remain. Restoring code

@@ -1,0 +1,2 @@
+attempt,guests,workload_pass,per_call_claim,argument,result,reason
+current-image,4,1,1,low 8-bit C Boolean,low 8-bit C Boolean,already corrected observer reused; no new width repair or initial observer cohort
