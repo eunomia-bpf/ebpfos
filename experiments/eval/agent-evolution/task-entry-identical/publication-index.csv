@@ -1,0 +1,3 @@
+index,path,cached_size,new_KVM_calls
+fresh-read-tree-HEAD,experiments/eval/agent-evolution/task-agent-reuse-order/summary.csv,0,0
+shared-cached-index,experiments/eval/agent-evolution/task-agent-reuse-order/summary.csv,278,0

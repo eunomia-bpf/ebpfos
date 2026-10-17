@@ -96,6 +96,11 @@ All{counts['checks']:,} checks pass;24/24 graph instances release. Exact return 
 
 Raw:`{raw.relative_to(ROOT)}/`:one exact source/controller/objects archive, real KVM commands/serial, verifier/JIT exports and full per-arm CSVs. All boots use image4ef3acb80f74 read in place,4CPUs/2GiB, checked CLOCK_MONOTONIC and actual TSC before/after. Inherited2048-subprogram ceiling versus upstream256 and million-instruction limit remain unchanged. No canonical IR/BTF/image is copied. The retained initial host build failed on a missing transitive `agent_payback.h`;the corrected frozen source includes it. That failed build ran no KVM guest. [Attempts](attempts.csv). Replay:`run.py --prepare`,then`--state STATE --arm ARM` for each of the four named arms;read with`report.py --raw RAW --out OUT`.
 ''')
+ publication=raw/'publication-index.json.gz'
+ if publication.exists():
+  data=json.loads(gzip.decompress(publication.read_bytes()));assert data['rows'][0]['cached_size']==0 and data['rows'][1]['cached_size']>0
+  reuse.write(out/'publication-index.csv',data['rows'])
+  with(out/'analysis.md').open('a')as f:f.write('\nThe first private-index publication was stopped before changing HEAD while it waited on file data. A metadata-only replay reproduces the existing zero-stat-cache trap from `read-tree HEAD`;copying the shared cached index and holding its lock publishes only the selected files/lesson paragraph. [Index metadata](publication-index.csv) adds no KVM or timing result. Foreign lesson edits remain in the working tree.\n')
  receipt=raw/'retirement.json.gz'
  if receipt.exists():
   retired=json.loads(gzip.decompress(receipt.read_bytes()));reuse.write(out/'retirements.csv',retired['removed'])
