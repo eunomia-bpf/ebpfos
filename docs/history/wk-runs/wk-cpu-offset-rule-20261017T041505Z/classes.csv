@@ -1,0 +1,24 @@
+normalized_cause,functions,compiled_but_unlinked,owner,examples
+ownership: # must be referenced or trusted,17,17,U / V,sched_tick; enqueue_task_fair; put_prev_task_fair
+btf_metadata: pointer store: stored value is not a BTF pointer,9,9,U / V,yield_to_task_fair; set_next_task_rt; switched_from_rt
+other: pointer store: destination is not writable,7,4,U / V,call_function_single_prep_ipi; yield_task_fair; wakeup_preempt_fair
+pointer_provenance: # invalid mem access 'scalar',4,4,U / V,sched_change_begin; sched_balance_find_dst_cpu; cpu_util
+"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",3,2,U / V,__schedule; switched_from_fair; switched_to_fair
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",3,3,U / V,sched_cpu_activate; find_lowest_rq; find_later_rq
+return_abi: At subprogram exit the register # is not a scalar value (ptr_),3,3,V,tl_smt_mask; tl_cls_mask; tl_mc_mask
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),2,2,V,___task_rq_lock; _task_rq_lock
+btf_prototype: arg## fixed memory cannot erase typed write authority,2,2,U / P,move_queued_task; __getparam_dl
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),2,2,V,cpu_curr_snapshot; idle_task
+pointer_provenance: Possibly NULL pointer passed to trusted arg2,2,2,U / V,sched_cpu_dying; resched_latency_warn
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,1,1,U / V,set_load_weight
+other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,1,V,sched_set_stop_task
+other: # cannot write into rdonly_untrusted_mem,1,1,V,init_idle
+memory_bounds: access beyond BTF type bounds,1,1,V,reweight_task_fair
+offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,1,1,V,enqueue_task_rt
+other: # is ptr_<type> invalid negative access: off=-#,1,1,V,pull_dl_task
+"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",1,1,U / V,dl_clear_root_domain_cpu
+offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1,1,U / V,dl_cpuset_cpumask_can_shrink
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",1,1,V,print_cfs_rq
+dependency not compiled,0,0,P / U / V / SC,
+inline assembly,0,0,P,
+unimplemented opcode,0,0,U,
