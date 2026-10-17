@@ -1,0 +1,33 @@
+function,gradient,change,previous,current,current_cause,owner,current_closure_obligation
+input_set_capability,compiled,gained,False,True,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,
+mprotect_fixup,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+__accumulate_pelt_segments,own_body_admitted,gained,False,True,,,
+__update_load_avg_blocked_se,own_body_admitted,gained,False,True,,,callee closure not complete
+__update_load_avg_cfs_rq,own_body_admitted,gained,False,True,,,callee closure not complete
+__update_load_avg_se,own_body_admitted,gained,False,True,,,callee closure not complete
+create_init_stack_vma,own_body_admitted,gained,False,True,,,callee closure not complete
+d_alloc,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+d_alloc_parallel,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+generic_update_time,own_body_admitted,gained,False,True,,,callee closure not complete
+has_pid_permissions,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+put_task_struct_rcu_user,own_body_admitted,gained,False,True,,,callee closure not complete
+update_dl_rq_load_avg,own_body_admitted,gained,False,True,,,callee closure not complete
+update_rt_rq_load_avg,own_body_admitted,gained,False,True,,,callee closure not complete
+vma_set_page_prot,own_body_admitted,gained,False,True,,,callee closure not complete
+__note_gp_changes,own_body_admitted,lost,True,False,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,
+can_vma_merge_left,own_body_admitted,lost,True,False,pointer_provenance: # invalid mem access 'scalar',V,
+can_vma_merge_right,own_body_admitted,lost,True,False,pointer_provenance: # invalid mem access 'scalar',V,
+check_vma_flags,own_body_admitted,lost,True,False,pointer_provenance: # invalid mem access 'scalar',V,
+choose_idle_cpu,own_body_admitted,lost,True,False,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,
+current_time,own_body_admitted,lost,True,False,pointer_provenance: # invalid mem access 'scalar',V,
+default_send_IPI_single_phys,own_body_admitted,lost,True,False,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,
+lru_add_drain_cpu,own_body_admitted,lost,True,False,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,
+pcpu_chunk_refresh_hint,own_body_admitted,lost,True,False,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,V,
+pcpu_find_block_fit,own_body_admitted,lost,True,False,no_diagnostic,V,
+post_init_entity_util_avg,own_body_admitted,lost,True,False,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,
+rcu_watching_snap_save,own_body_admitted,lost,True,False,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,
+sane_fdtable_size,own_body_admitted,lost,True,False,verifier_limit: The sequence of # jumps is too complex.,U,
+sched_use_asym_prio,own_body_admitted,lost,True,False,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,
+ttwu_do_activate,own_body_admitted,lost,True,False,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,
+ttwu_queue_wakelist,own_body_admitted,lost,True,False,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,
+__accumulate_pelt_segments,closure_complete,gained,False,True,,,
