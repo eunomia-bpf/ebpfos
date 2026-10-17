@@ -1,0 +1,66 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+13897,simple_write_to_buffer,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+13898,simple_write_begin,1,admitted,0,,,
+13899,simple_unlink,1,admitted,0,,,
+13900,__simple_unlink,1,rejected,-13,other: pointer store: destination is not writable,63,V
+13901,simple_transaction_set,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',16,V
+13902,simple_transaction_release,1,admitted,0,,,
+13903,simple_transaction_read,0,not_compiled,,native-boundary,,V
+13904,simple_read_from_buffer,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+13905,simple_transaction_get,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+13906,simple_get_link,1,admitted,0,,,
+13907,simple_statfs,1,admitted,0,,,
+13908,simple_start_creating,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,19,V
+13909,simple_setattr,1,admitted,0,,,
+13910,simple_rmdir,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13911,simple_empty,1,rejected,-22,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,9,U
+13912,__simple_rmdir,1,rejected,-13,other: pointer store: destination is not writable,44,V
+13913,simple_rename_timestamp,1,rejected,-22,ownership: # must be referenced or trusted,79,U
+13914,simple_rename_exchange,1,rejected,-13,other: pointer store: destination is not writable,79,V
+13915,simple_rename,1,rejected,-13,other: pointer store: destination is not writable,122,V
+13916,simple_remove_by_name,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13917,__simple_recursive_removal,0,not_compiled,,"native-boundary: {""native_scalar_results"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",,V
+13918,find_next_child,1,rejected,-22,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,11,U
+13919,simple_release_fs,1,rejected,-22,ownership: # must be referenced or trusted,11,U
+13920,simple_recursive_removal,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+13921,simple_pin_fs,1,rejected,-22,ownership: # must be referenced or trusted,13,U
+13922,simple_open,1,admitted,0,,,
+13923,simple_lookup,1,rejected,-22,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,23,U
+13924,simple_link,1,rejected,-13,other: pointer store: destination is not writable,64,V
+13925,simple_inode_init_ts,1,admitted,0,,,
+13926,simple_getattr,1,rejected,-22,ownership: # must be referenced or trusted,30,U
+13927,simple_fsync_noflush,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13928,simple_fsync,0,not_compiled,,native-boundary,,V
+13929,simple_fill_super,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+13930,dcache_dir_lseek,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13931,generic_read_dir,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+13932,dcache_readdir,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13933,dcache_dir_open,0,not_compiled,,native-boundary,,V
+13934,dcache_dir_close,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,V
+13935,noop_fsync,1,admitted,0,,,
+13936,scan_positives,1,rejected,-22,ownership: # must be referenced or trusted,20,U
+13937,simple_done_creating,1,admitted,0,,,
+13938,simple_attr_write_signed,0,not_compiled,,native-boundary,,V
+13939,simple_attr_write_xsigned,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+13940,simple_attr_write,0,not_compiled,,native-boundary,,V
+13941,simple_attr_release,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,V
+13942,simple_attr_read,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+13943,simple_attr_open,1,rejected,-22,ownership: # must be referenced or trusted,25,U
+13944,simple_read_folio,1,rejected,-22,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,41,V
+13945,simple_write_end,1,rejected,-13,other: pointer store: destination is not writable,148,V
+13946,noop_direct_IO,1,admitted,0,,,
+13947,memory_read_from_buffer,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+13948,locked_recursive_removal,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+13949,kfree_link,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+13950,inode_query_iversion,1,admitted,0,,,
+13951,inode_maybe_inc_iversion,1,admitted,0,,,
+13952,init_pseudo,1,rejected,-22,ownership: # must be referenced or trusted,15,U
+13953,pseudo_fs_free,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,V
+13954,pseudo_fs_get_tree,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13955,pseudo_fs_fill_super,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',16,V
+13956,generic_set_sb_d_ops,1,admitted,0,,,
+13957,generic_fh_to_parent,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13958,generic_fh_to_dentry,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13959,generic_encode_ino32_fh,1,admitted,0,,,
+13960,generic_check_addressable,1,admitted,0,,,
