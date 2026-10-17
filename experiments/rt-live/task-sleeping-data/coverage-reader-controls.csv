@@ -1,0 +1,7 @@
+control,accepted,passed
+actual complete receipts,True,True
+zero compiled calls,False,True
+missing BPF witness,False,True
+premature peer release,False,True
+failed functional check,False,True
+zero publication target,False,True

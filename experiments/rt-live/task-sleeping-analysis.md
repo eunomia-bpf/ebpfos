@@ -79,10 +79,10 @@ getters, refuses the alias with -76, and accepts pause/restart. These outcomes
 select the six new syscall exports automatically from the successful rows.
 [Cold results](task-sleeping-data/cold-contexts.csv).
 
-Earlier failures remain in the raw archives: intake initially used the target
+The raw archives retain the failed source/image preparations: intake initially used the target
 image as its source identity, causing instruction-binding/source-field refusals;
 restoring the actual runtime358 producer image exposed the unused-formal class.
-A provisional system pahole lacked `--btf_features`; an ad hoc ctypes reader
+Other host diagnostics were observed in the terminal during preparation (their original terminal output was not retained): a provisional system pahole lacked `--btf_features`; an ad hoc ctypes reader
 then segfaulted on its absent output. Neither diagnostic is admission evidence.
 The preliminary metadata image without restored context flags was never booted.
 A default eight-export manager/client sizing mismatch was caught before the main
@@ -156,7 +156,7 @@ expanded address checks and a pointer-validity trap. Native pause uses two
 RIP-relative tracepoint loads; emitted code materializes globals and performs
 range tests. Calls resolve to existing schedule/tracepoint/may-goto and checked
 native-boundary functions. This step does not remove those existing checks or
-claim native-equivalent instruction cost. No new timing study was run; median,
+claim native-equivalent instruction cost. [Metadata identities](task-sleeping-data/native-metadata.csv) and [per-function cost cells](task-sleeping-data/per-call-cost.csv) retain these boundaries. No new timing study was run; median,
 tail and per-call costs of all ten functions remain unknown.
 
 ## Acceptance and retained evidence
@@ -182,3 +182,14 @@ retain byte-identical native IR/machine/archive members in the prior replay;
 addressable. Canonical ten-root objects/IR/fields are retained outside the build
 tree. Raw expanded duplicates and completed owned builds retire only after this
 analysis and CSVs are pushed.
+
+The canonical [WK named-union reader](../wk-whole-kernel/linked_coverage.py) now
+consumes the generic sleeping-task receipts directly, checking actual PID/export
+calls, publication targets, native oracles and observer-free retirement stages.
+The complete receipts accept ten exports; five host-only receipt mutations
+(zero calls, missing BPF witness, premature peer release, failed oracle and zero
+publication target) reject. [Reader controls](task-sleeping-data/coverage-reader-controls.csv).
+Its [canonical union readback](task-sleeping-data/coverage-union.csv) records
+**2,482 named linked functions**, scheduler286, BusyBox150/1,012; the common
+cohort remains2,450/scheduler272/BusyBox148. These distinct scope counts were
+reconciled from committed evidence with zero new compiler or KVM calls.

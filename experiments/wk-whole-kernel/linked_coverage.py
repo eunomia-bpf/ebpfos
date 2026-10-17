@@ -95,6 +95,51 @@ def checked_task_component(path):
     assert names==set(hits)
     return [dict(function=n,execution_hits=hits[n])for n in sorted(names)],dict(linked_exports=len(names),positive_compiled_calls=sum(hits.values()),graph_instances=len(programs),graph_releases=len(releases),controller_checks=len(checked),native_control_hits=0)
 
+def checked_sleeping_task_component(path):
+    """Count actual task entries with observer-free sleeping-frame retirement."""
+    functions=rows(path/'functions.csv');names={r['function']for r in functions}
+    assert len(names)==len(functions)>0
+    arms={r['arm']:r for r in rows(path/'arms.csv')if r['primary']in TRUE}
+    required={role+'-'+mode for role in ['original','native','compiled']for mode in ['signal','kill']}
+    assert set(arms)==required and all(r['controller_rc']==r['errors']=='0'for r in arms.values())
+    functional=rows(path/'functional.csv');busy=rows(path/'busybox.csv')
+    admissions=rows(path/'admission.csv');leases=rows(path/'leases.csv')
+    routing=rows(path/'explicit-routing.csv');sleepers=rows(path/'sleeping.csv');hits=Counter();checks=0
+    for arm,summary in arms.items():
+        ff=[r for r in functional if r['arm']==arm]
+        assert len(ff)==int(summary['functional_rows'])>0 and all(r['pass']in TRUE and r['result']==r['expected']for r in ff)
+        bb=[r for r in busy if r['arm']==arm]
+        assert len(bb)==2 and all(int(r['iterations'])>0 and r['body_equals_separate_native']in TRUE for r in bb)
+        ss=[r for r in sleepers if r['arm']==arm]
+        assert len(ss)==2 and {r['group']for r in ss}=={'0','1'} and all(r['sleeping_pause']in TRUE for r in ss)
+        compiled=arm.startswith('compiled')
+        assert all((r['bpf_stack']in TRUE)==compiled for r in ss)
+        if not compiled:continue
+        aa=[r for r in admissions if r['arm']==arm]
+        expected={(str(v),n)for v in range(2)for n in names}
+        assert len(aa)==len(expected) and {(r['version'],r['function'])for r in aa}==expected
+        assert all(r['load_rc']=='0'and all(int(r[k])>0 for k in ['compiled_id','native_id','target'])for r in aa)
+        rr=[r for r in routing if r['arm']==arm]
+        assert len(rr)==len(expected) and {(r['version'],r['function'])for r in rr}==expected
+        pid={r['group']:r['pid']for r in ss}
+        for r in rr:
+            assert r['pid']==pid[r['version']] and r['passed']in TRUE and int(r['observed'])==int(r['expected'])>0
+            hits[r['function']]+=int(r['observed'])
+        stages={'both-sleeping-no-producers-or-observers','first-restored-peer-sleeping'}
+        stages|={'peer-killed-before-reap','peer-reaped'}if arm.endswith('kill')else{'both-restored-tasks-live'}
+        ll=[r for r in leases if r['arm']==arm]
+        assert len(ll)==len(stages)*len(expected) and {r['stage']for r in ll}==stages
+        for stage in stages:
+            group=[r for r in ll if r['stage']==stage]
+            assert {(r['version'],r['function'])for r in group}==expected
+            for r in group:
+                live=stage=='both-sleeping-no-producers-or-observers'or stage in ['first-restored-peer-sleeping','peer-killed-before-reap']and r['version']=='1'
+                assert r['pass']in TRUE and int(r['expected_live'])==int(r['live'])==int(live)
+        assert len({r['program_id']for r in ll})==len(expected)
+        checks+=len(ll)
+    assert set(hits)==names
+    return [dict(function=n,execution_hits=hits[n])for n in sorted(names)],dict(linked_exports=len(names),explicit_compiled_calls=sum(hits.values()),compiled_graph_checks=checks,primary_guests=len(arms))
+
 def checked_split_cohort(path,raw_root,normalized):
     """Read the runtime's per-arm export format, including actual x86 entry words."""
     links=rows(path/'compiled-linked.csv');names={r['function']for r in links}
@@ -255,6 +300,12 @@ def collect():
         match=re.search(r'Raw:\s*`([^`]+)`',analysis.read_text());assert match,analysis
         run=match[1].rstrip('/')
         add('WK-'+component.name,'WK/EV',entry,analysis,run,ff,mm,[r['function']for r in ff])
+    for entry in sorted((ROOT/'experiments/rt-live').glob('task-*-data/explicit-routing.csv')):
+        component=entry.parent;analysis=component.with_name(component.name.removesuffix('-data')+'-analysis.md')
+        if not analysis.exists():continue
+        ff,mm=checked_sleeping_task_component(component)
+        run=re.search(r'`(results/rt-task-[^`]+)`',analysis.read_text());assert run,analysis
+        add('RT-'+component.name.removesuffix('-data'),'RT',entry,analysis,run[1].rstrip('/'),ff,mm,[r['function']for r in ff])
     # Sampling changes between RT rounds. Earlier checked hits remain witnesses
     # for accepted names, but never resurrect withdrawn native-text variants.
     history,history_checks,history_pending=historical_rt_witnesses(
