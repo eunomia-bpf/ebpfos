@@ -1,0 +1,4 @@
+path,action,regular_files,allocated_file_bytes,compressed_bytes_written,pushed_analysis
+.build/wk-callee-closure-20261017T162604Z,remove pushed build/raw,796,173662208,0,experiments/wk-whole-kernel/callee-closure/analysis.md
+results/wk-ready-scheduler-20261017T153719Z,remove pushed build/raw,1791,25931776,0,experiments/wk-whole-kernel/ready-scheduler/analysis.md
+results/wk-callee-closure-20261017T162604Z/artifacts,compress final inputs; remove plain load artifacts,5,679936,327494,experiments/wk-whole-kernel/callee-closure/analysis.md

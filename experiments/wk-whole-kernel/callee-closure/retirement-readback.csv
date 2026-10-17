@@ -1,0 +1,2 @@
+generated_callee_csvs_identical,acceptance_generated_csvs_identical,materialized_retained_functions,materialized_files_equal_compressed_inputs,current_entry_checks,retired_prior_entry_checks,host_union_methods,host_acceptance_methods,build_absent,older_ready_raw_absent,plain_load_artifacts_absent,new_KVM_calls
+11,9,1,3,10,10,6,7,True,True,True,0
