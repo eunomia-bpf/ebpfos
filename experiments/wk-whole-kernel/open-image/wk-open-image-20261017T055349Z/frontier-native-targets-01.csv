@@ -93,6 +93,8 @@ old_ich_force_enable_hpet,7,P
 perf_output_copy,7,P
 printk_get_console_flush_type,7,P
 reg_type_str,7,P
+sysctl_head_finish,7,P
+sysctl_head_grab,7,P
 trace_event_trigger_enable_disable,7,P
 __anon_inode_getfile,6,P
 __bpf_get_stack,6,P
@@ -245,6 +247,7 @@ intel_pmu_disable_bts,4,P
 is_swbp_insn,4,P
 mark_ptr_not_null_reg,4,P
 mark_reg_invalid,4,P
+memcmp,4,P
 nbcon_kthreads_wake,4,P
 path_getxattrat,4,P
 path_listxattrat,4,P
@@ -429,7 +432,6 @@ lookup_nulls_elem_raw,3,P
 mark_wakeup_next_waiter,3,P
 mas_prev_range,3,P
 memblock_free,3,P
-memcmp,3,P
 mempool_alloc_from_pool,3,P
 microcode_loader_disabled,3,P
 page_cache_ra_order,3,P
@@ -888,6 +890,7 @@ htab_elem_free,2,P
 htab_free_elems,2,P
 hw_protection_action_parse,2,P
 ilookup5,2,P
+in_egroup_p,2,P
 incomplete_read_marks,2,P
 init_file,2,P
 init_func_state,2,P
@@ -1022,6 +1025,9 @@ print_graph_prologue,2,P
 proc_fd_instantiate,2,P
 proc_fdinfo_instantiate,2,P
 proc_readfd_common,2,P
+proc_sys_call_handler,2,P
+proc_sys_fill_cache,2,P
+proc_sys_make_inode,2,P
 propagate_precision,2,P
 pt_buffer_reset_markers,2,P
 pt_buffer_reset_offsets,2,P
@@ -1091,6 +1097,8 @@ statfs_by_dentry,2,P
 swevent_hlist_put_cpu,2,P
 swiotlb_init_remap,2,P
 swiotlb_map,2,P
+sysctl_follow_link,2,P
+sysctl_perm,2,P
 task_blocks_on_rt_mutex,2,P
 task_bp_pinned,2,P
 task_file_seq_get_next,2,P
@@ -2010,8 +2018,10 @@ find_mergeable_anon_vma,1,P
 find_microcode_in_initrd,1,P
 find_next_child,1,P
 find_oprom,1,P
+find_subdir,1,P
 find_submount,1,P
 find_vmap_area_exceed_addr_lock,1,P
+first_usable_entry,1,P
 fixup_ht_bug,1,P
 flush_all_cpus_locked,1,P
 flush_rcu_sheaf,1,P
@@ -2154,7 +2164,6 @@ idr_cmpxchg,1,P
 ignore_task_cpu,1,P
 ignore_task_cpu.8189,1,P
 ilookup5_nowait,1,P
-in_egroup_p,1,P
 in_task_stack,1,P
 inherit_event,1,P
 init_bsp_APIC,1,P
@@ -2560,6 +2569,7 @@ proc_fill_super,1,P
 proc_pid_get_link,1,P
 proc_put_link,1,P
 proc_single_show,1,P
+proc_sys_link_fill_cache,1,P
 process_fetch_insn_bottom,1,P
 process_srcu,1,P
 prog_array_map_clear_deferred,1,P
@@ -2751,6 +2761,7 @@ shmem_put_link,1,P
 should_flush_tlb,1,P
 show_mountinfo,1,P
 show_smaps_rollup,1,P
+show_softirqs,1,P
 show_stat,1,P
 show_vfsmnt,1,P
 show_vfsstat,1,P
@@ -2947,6 +2958,7 @@ uprobe_get_trap_addr,1,P
 uprobe_perf_filter,1,P
 uprobe_pre_sstep_notifier,1,P
 uprobes_init,1,P
+uptime_proc_show,1,P
 uretprobe_dispatcher,1,P
 user_namespace_sysctl_init,1,P
 user_shm_lock,1,P
@@ -2955,6 +2967,7 @@ vbin_printf,1,P
 verbose_arg_track,1,P
 verify_equivalence_table,1,P
 verify_patch,1,P
+version_proc_show,1,P
 version_sysfs_builtin,1,P
 vfs_clean_context,1,P
 vfs_clone_file_range,1,P
