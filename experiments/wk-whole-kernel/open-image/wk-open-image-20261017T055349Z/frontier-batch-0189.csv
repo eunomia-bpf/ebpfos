@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+12105,generic_get_unmapped_area,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12106,find_vma_prev,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12107,generic_get_unmapped_area_topdown,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12108,expand_stack_locked,1,admitted,0,,,,
+12109,find_extend_vma_locked,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',37,37,V
+12110,expand_stack,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12111,do_munmap,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,56,56,V
+12112,__x64_sys_munmap,1,admitted,0,,,,
+12113,__x64_sys_remap_file_pages,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12114,mmap_read_unlock.13360,1,admitted,0,,,,
+12115,mmap_write_lock_killable,1,admitted,0,,,,
+12116,vm_brk_flags,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12117,exit_mmap,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,80,80,V
+12118,tear_down_vmas,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,21,V
+12119,__do_trace_exit_mmap,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,59,59,V
+12120,may_expand_vm,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12121,vm_stat_account,1,admitted,0,,,,
+12122,vma_is_special_mapping,1,admitted,0,,,,
+12123,special_mapping_close,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',9,9,V
+12124,special_mapping_split,1,admitted,0,,,,
+12125,special_mapping_mremap,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',17,17,V
+12126,special_mapping_fault,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,19,19,V
+12127,special_mapping_name,1,admitted,0,,,,
+12128,_install_special_mapping,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12129,mmap_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12130,mmap_read_lock_maybe_expand,1,admitted,0,,,,
+12131,dup_mmap,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12132,tlb_flush_rmaps,1,rejected,-22,ownership: # must be referenced or trusted,35,35,U
+12133,tlb_flush_rmap_batch,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",28,28,V
+12134,__tlb_remove_folio_pages,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,11,11,V
+12135,__tlb_remove_folio_pages_size,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,10,V
+12136,__tlb_remove_page_size,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,9,9,V
+12137,tlb_remove_table_sync_one,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12138,tlb_remove_table_smp_sync,1,admitted,0,,,,
+12139,tlb_remove_table_sync_rcu,1,admitted,0,,,,
+12140,tlb_remove_table,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12141,__tlb_remove_table_one_rcu,1,rejected,-13,memory_bounds: access beyond BTF type bounds,11,11,V
+12142,tlb_table_flush,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12143,tlb_remove_table_rcu,1,rejected,-13,memory_bounds: access beyond BTF type bounds,44,44,V
+12144,tlb_flush_mmu,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12145,tlb_gather_mmu,1,admitted,0,,,,
+12146,__tlb_gather_mmu,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,4,V
+12147,tlb_gather_mmu_fullmm,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,14,14,U
+12148,tlb_gather_mmu_vma,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,15,15,V
+12149,tlb_finish_mmu,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,20,20,U
+12150,can_change_pte_writable,1,rejected,-13,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",35,35,V
+12151,change_protection,1,rejected,-13,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",120,120,V
+12152,mprotect_folio_pte_batch,1,admitted,0,,,,
+12153,mprotect_fixup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12154,prot_none_pte_entry,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12155,prot_none_hugetlb_entry,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12156,prot_none_test,1,admitted,0,,,,
+12157,__x64_sys_mprotect,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12158,do_mprotect_pkey,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12159,__x64_sys_pkey_mprotect,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12160,__x64_sys_pkey_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12161,__x64_sys_pkey_free,1,rejected,-22,ownership: # must be referenced or trusted,22,22,U
+12162,move_page_tables,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12163,can_align_down,1,not_checked,-22,other: # type=scalar expected=fp,,8,V
+12164,get_old_pud,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,18,V
+12165,alloc_new_pud,1,rejected,-13,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",39,39,V
+12166,move_pgt_entry,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12167,take_rmap_locks,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,8,V
+12168,drop_rmap_locks,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,8,V

@@ -2994,3 +2994,21 @@ apply_mlockall_flags,12069,"native-boundary: native inline get_current in apply_
 __x64_sys_munlockall,12070,"native-boundary: native inline get_current in __x64_sys_munlockall: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,apply_mlockall_flags
 cmdline_parse_stack_guard_gap,12083,native-boundary,native-boundary: outside original function lacks a checked native binding,simple_strtoull
 vma_set_page_prot,12094,native-boundary,native-boundary: outside original function lacks a checked native binding,vma_wants_writenotify
+generic_get_unmapped_area,12105,"native-boundary: native inline get_current in generic_get_unmapped_area: refused frame: non-scalar, computa",native-boundary: outside original function lacks a checked native binding,find_vma_prev
+find_vma_prev,12106,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,mas_prev
+generic_get_unmapped_area_topdown,12107,"native-boundary: native inline get_current in generic_get_unmapped_area_topdown: refused frame: non-scalar,",native-boundary: outside original function lacks a checked native binding,find_vma_prev
+expand_stack,12110,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,find_vma_prev
+vm_brk_flags,12116,"native-boundary: native inline get_current in vm_brk_flags: refused frame: non-scalar, computational or mul",native-boundary: outside original function lacks a checked native binding,mas_prev
+_install_special_mapping,12128,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,vm_stat_account
+mmap_init,12129,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,vma_state_init
+dup_mmap,12131,"native-boundary: native inline get_current in dup_mmap: refused frame: non-scalar, computational or multi-b",native-boundary: outside original function lacks a checked native binding,vm_stat_account
+tlb_remove_table_sync_one,12137,native-boundary,native-boundary: outside original function lacks a checked native binding,smp_call_function;tlb_remove_table_smp_sync
+tlb_remove_table,12140,"native-boundary: native inline get_current in tlb_remove_table: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,__tlb_remove_table_one_rcu
+tlb_table_flush,12142,"native-boundary: native inline get_current in tlb_table_flush: refused frame: non-scalar, computational or ",native-boundary: outside original function lacks a checked native binding,tlb_remove_table_rcu
+mprotect_fixup,12153,"native-boundary: native inline get_current in mprotect_fixup: refused frame: non-scalar, computational or m",native-boundary: outside original function lacks a checked native binding,vm_stat_account;vma_set_page_prot;vma_wants_writenotify
+prot_none_pte_entry,12154,native-boundary,native-boundary: outside original function lacks a checked native binding,pfn_modify_allowed
+prot_none_hugetlb_entry,12155,native-boundary,native-boundary: outside original function lacks a checked native binding,pfn_modify_allowed
+__x64_sys_mprotect,12157,native-boundary,native-boundary: outside original function lacks a checked native binding,do_mprotect_pkey
+do_mprotect_pkey,12158,"native-boundary: native inline get_current in do_mprotect_pkey: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,mas_prev
+__x64_sys_pkey_mprotect,12159,native-boundary,native-boundary: outside original function lacks a checked native binding,do_mprotect_pkey
+__x64_sys_pkey_alloc,12160,"native-boundary: native inline get_current in __x64_sys_pkey_alloc: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,arch_set_user_pkey_access
