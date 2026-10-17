@@ -293,29 +293,29 @@ See [repository layout](../../docs/repo-layout.md) for placement and retention.
 
 | Prototype | Status | Location |
 |---|---|---|
-| [debug-list-tree-field-identity](debug-list-tree-field-identity/README.md) | N | current |
-| [entry-object-fields](entry-object-fields/README.md) | N | current |
-| [list-tree-writer-phases](list-tree-writer-phases/README.md) | N | current |
-| [rb-node-reuse-phases](rb-node-reuse-phases/README.md) | N | current |
-| [rcu-unlinked-node-phases](rcu-unlinked-node-phases/README.md) | N | current |
-| [sched-array-terminal-checks](sched-array-terminal-checks/README.md) | N | current |
-| [sched-atomic-word-checks](sched-atomic-word-checks/README.md) | N | current |
-| [sched-composed-checks](sched-composed-checks/README.md) | N | current |
-| [sched-cpu-offset-checks](sched-cpu-offset-checks/README.md) | N | current |
-| [sched-explicit-checks](sched-explicit-checks/README.md) | S | current |
-| [sched-global-word-checks](sched-global-word-checks/README.md) | S | current |
-| [sched-loaded-word-checks](sched-loaded-word-checks/README.md) | N | current |
-| [sched-matched-proof-checks](sched-matched-proof-checks/README.md) | N | current |
-| [sched-memory-use-null-checks](sched-memory-use-null-checks/README.md) | N | current |
-| [sched-percpu-array-checks](sched-percpu-array-checks/README.md) | N | current |
-| [sched-percpu-operand-checks](sched-percpu-operand-checks/README.md) | N | current |
-| [sched-pointee-word-checks](sched-pointee-word-checks/README.md) | N | current |
-| [sched-record-array-checks](sched-record-array-checks/README.md) | N | current |
-| [sched-record-word-checks](sched-record-word-checks/README.md) | N | current |
-| [sched-structure-word-checks](sched-structure-word-checks/README.md) | N | current |
-| [sched-typed-entry-checks](sched-typed-entry-checks/README.md) | N | current |
-| [typed-global-call-contexts](typed-global-call-contexts/README.md) | N | current |
-| [typed-memory-gap](typed-memory-gap/README.md) | S | current |
+| [debug-list-tree-field-identity](archive/typed-memory/debug-list-tree-field-identity/README.md) | N | current |
+| [entry-object-fields](archive/typed-memory/entry-object-fields/README.md) | N | current |
+| [list-tree-writer-phases](archive/typed-memory/list-tree-writer-phases/README.md) | N | current |
+| [rb-node-reuse-phases](archive/typed-memory/rb-node-reuse-phases/README.md) | N | current |
+| [rcu-unlinked-node-phases](archive/typed-memory/rcu-unlinked-node-phases/README.md) | N | current |
+| [sched-array-terminal-checks](archive/typed-memory/sched-array-terminal-checks/README.md) | N | current |
+| [sched-atomic-word-checks](archive/typed-memory/sched-atomic-word-checks/README.md) | N | current |
+| [sched-composed-checks](archive/typed-memory/sched-composed-checks/README.md) | N | current |
+| [sched-cpu-offset-checks](archive/typed-memory/sched-cpu-offset-checks/README.md) | N | current |
+| [sched-explicit-checks](archive/typed-memory/sched-explicit-checks/README.md) | S | current |
+| [sched-global-word-checks](archive/typed-memory/sched-global-word-checks/README.md) | S | current |
+| [sched-loaded-word-checks](archive/typed-memory/sched-loaded-word-checks/README.md) | N | current |
+| [sched-matched-proof-checks](archive/typed-memory/sched-matched-proof-checks/README.md) | N | current |
+| [sched-memory-use-null-checks](archive/typed-memory/sched-memory-use-null-checks/README.md) | N | current |
+| [sched-percpu-array-checks](archive/typed-memory/sched-percpu-array-checks/README.md) | N | current |
+| [sched-percpu-operand-checks](archive/typed-memory/sched-percpu-operand-checks/README.md) | N | current |
+| [sched-pointee-word-checks](archive/typed-memory/sched-pointee-word-checks/README.md) | N | current |
+| [sched-record-array-checks](archive/typed-memory/sched-record-array-checks/README.md) | N | current |
+| [sched-record-word-checks](archive/typed-memory/sched-record-word-checks/README.md) | N | current |
+| [sched-structure-word-checks](archive/typed-memory/sched-structure-word-checks/README.md) | N | current |
+| [sched-typed-entry-checks](archive/typed-memory/sched-typed-entry-checks/README.md) | N | current |
+| [typed-global-call-contexts](archive/typed-memory/typed-global-call-contexts/README.md) | N | current |
+| [typed-memory-gap](archive/typed-memory/typed-memory-gap/README.md) | S | current |
 
 ## Native boundary and ABI
 

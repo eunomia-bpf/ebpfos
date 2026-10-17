@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-sched-atomic-word-checks-20261016-01`. R
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/sched-atomic-word-checks/README.md](../../../experiments/proto/sched-atomic-word-checks/README.md):
+From [experiments/proto/archive/typed-memory/sched-atomic-word-checks/README.md](../../../experiments/proto/archive/typed-memory/sched-atomic-word-checks/README.md):
 
 > Short analysis and U/V/P/WK handoff. No scheduler source execution,
 > BusyBox non-failure, replacement, verifier/JIT/limit change or whole-image run.

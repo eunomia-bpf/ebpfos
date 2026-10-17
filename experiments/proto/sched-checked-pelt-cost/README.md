@@ -10,7 +10,7 @@ typed-global form, not the older immutable-table replacement experiment.
 ## Setup
 
 Freeze WK062409Z, compiler `fab7fa73a`, LLVM18.1.3/BPFv4 and image
-`4523b5a21be1`. Reuse the [matched 827-function census](../sched-composed-checks/README.md).
+`4523b5a21be1`. Reuse the [matched 827-function census](../archive/typed-memory/sched-composed-checks/README.md).
 This function has two fixed-array sites; the other six prototype rules have
 no sites in it. Preserve the actual typed kernel global and all source
 arithmetic. Test original, checked, correlated propagation alone (`cvp`), and
@@ -69,7 +69,7 @@ ordinary guarded-read sequence. Preserve selected pointer paths and let the
 verifier check them; do not turn them into one unchecked variable offset.
 Smaller static code does not imply the same saving in executed instructions
 or time. Isolated check prices remain in the
-[prior census's cost table](../sched-composed-checks/prior-check-costs.csv).
+[prior census's cost table](../archive/typed-memory/sched-composed-checks/prior-check-costs.csv).
 
 Raw evidence, including excluded attempts, is
 `results/proto-sched-checked-pelt-cost-20261016-01/`.

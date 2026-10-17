@@ -1,6 +1,6 @@
 # Typed-memory prototype — retained report
 
-Archived on 2026-10-10. The current [report](../../experiments/proto/typed-memory-gap/README.md) remains one page. The original technical content below is preserved verbatim; command paths retain their repository working-directory meaning.
+Archived on 2026-10-10. The current [report](../../experiments/proto/archive/typed-memory/typed-memory-gap/README.md) remains one page. The original technical content below is preserved verbatim; command paths retain their repository working-directory meaning.
 
 ## Original README
 
@@ -64,7 +64,7 @@ by the BTF calibration loader. The compiled image context changed from 32 to
 56 bytes; list/LRU BTF IDs remained 43538 / 33335 / 33338. No images were copied.
 
 ```sh
-python3 experiments/proto/typed-memory-gap/run.py \
+python3 experiments/proto/archive/typed-memory/typed-memory-gap/run.py \
   --objects .build/u-typed-memory \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
   --out results/proto-typed-memory-gap-repeat

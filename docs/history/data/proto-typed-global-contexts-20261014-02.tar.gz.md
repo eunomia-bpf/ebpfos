@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-typed-global-contexts-20261014-02.tar.gz
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/typed-global-call-contexts/analysis.md](../../../experiments/proto/typed-global-call-contexts/analysis.md):
+From [experiments/proto/archive/typed-memory/typed-global-call-contexts/analysis.md](../../../experiments/proto/archive/typed-memory/typed-global-call-contexts/analysis.md):
 
 > The focused KVM run in `results/proto-typed-global-contexts-20261014-02/`
 > admits all three typed callers and independently verifies all three unchanged

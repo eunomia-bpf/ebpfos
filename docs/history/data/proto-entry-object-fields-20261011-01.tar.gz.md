@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-entry-object-fields-20261011-01.tar.gz`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/entry-object-fields/README.md](../../../experiments/proto/entry-object-fields/README.md):
+From [experiments/proto/archive/typed-memory/entry-object-fields/README.md](../../../experiments/proto/archive/typed-memory/entry-object-fields/README.md):
 
 > Analysis, summary, cases,
 > stages, bindings, admission

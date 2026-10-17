@@ -4,7 +4,7 @@
 
 What does the new record-field word-index check cost on a real typed kernel
 object, compared with the same load whose zero index is a checked caller
-contract? The [preceding admission prototype](../sched-record-word-checks/README.md)
+contract? The [preceding admission prototype](../archive/typed-memory/sched-record-word-checks/README.md)
 left this price unmeasured.
 
 ## Setup

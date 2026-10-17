@@ -4,7 +4,7 @@ A compiler can preserve a kernel store's byte address while losing the source
 record that owns that field. Treating the remaining LLVM record name and
 equal layout as BTF field identity can therefore grant the wrong function's
 write authority. The actual hlist counterexample and the excluded candidate
-population are retained in the [producer analysis](../../experiments/proto/list-tree-writer-phases/analysis.md).
+population are retained in the [producer analysis](../../experiments/proto/archive/typed-memory/list-tree-writer-phases/analysis.md).
 
 ## What happened
 
@@ -21,17 +21,17 @@ with the prototype's attempt extract.
 On 2026-10-10,
 [407b44cd](https://github.com/eunomia-bpf/ebpfos/commit/407b44cd525d5910a39fe844f5041a4da6fc2b1d)
 published the census, both native guests, original candidate counts and the
-source-field counterexample. The [attempt CSV](../../experiments/proto/list-tree-writer-phases/attempts.csv)
+source-field counterexample. The [attempt CSV](../../experiments/proto/archive/typed-memory/list-tree-writer-phases/attempts.csv)
 keeps the two 36-case guests separate; their node-state checks do not validate
 the discarded field attribution.
 
-The [list/tree writer prototype](../../experiments/proto/list-tree-writer-phases/README.md)
+The [list/tree writer prototype](../../experiments/proto/archive/typed-memory/list-tree-writer-phases/README.md)
 tried a diagnostic fallback from LLVM's GEP record name and byte layout to BTF.
 Canonical `__vector_schedule_cleanup` instruction 43 spells its destination
 `struct.list_head`, element one. Source scope `hlist_add_head`, Linux list.h
 line 1075, instead writes `hlist_node.pprev`. The lazy inspection also reports
 that LLVM's `struct.hlist_node` is absent and `struct.list_head` is `{ptr, ptr}`.
-[One-row counterexample](../../experiments/proto/list-tree-writer-phases/layout-counterexample.csv),
+[One-row counterexample](../../experiments/proto/archive/typed-memory/list-tree-writer-phases/layout-counterexample.csv),
 raw `results/proto-list-tree-writer-phases-20261010/layout-counterexample.gz`.
 
 ## Root cause
@@ -87,7 +87,7 @@ admission delta was measured by the census. Source-exact field authority fits
 [Design Verification](../design.md#verification); its published field facts
 exclude these candidates. These are inferred engineering trade-offs, rather
 than additional measured compiler alternatives.
-[Final coverage and exclusions](../../experiments/proto/list-tree-writer-phases/analysis.md).
+[Final coverage and exclusions](../../experiments/proto/archive/typed-memory/list-tree-writer-phases/analysis.md).
 
 ## Decision and rule location
 
@@ -95,7 +95,7 @@ The prototype retains 2,294 layout-only candidates separately and excludes
 them from its BTF-identified field facts. It introduces no product rule,
 annotation or read promotion. [Design](../design.md#verification) and
 [memory model](../idioms/memory-model.md) own exact source write authority.
-The [analysis and CSVs](../../experiments/proto/list-tree-writer-phases/analysis.md)
+The [analysis and CSVs](../../experiments/proto/archive/typed-memory/list-tree-writer-phases/analysis.md)
 also retain unresolved writers and legitimate NULL/poison states. Its 36-case
 native KVM control is separate evidence about node states, not this fallback's
 safety or a whole-image proof. Two native guests retain the same 36 cases:
@@ -117,7 +117,7 @@ a GEP type name. The actual hlist store is a counterexample to that shortcut.
 
 ## October 11: retained source values recover some merged identities
 
-The [focused follow-up](../../experiments/proto/debug-list-tree-field-identity/analysis.md)
+The [focused follow-up](../../experiments/proto/archive/typed-memory/debug-list-tree-field-identity/analysis.md)
 analyzes 208 direct stores in twenty selected canonical functions. Dominating
 source `dbg.value` descriptions in the store's active inline frames, constant
 GEP offsets and BTF member-layout/type comparisons recover 170 target-field

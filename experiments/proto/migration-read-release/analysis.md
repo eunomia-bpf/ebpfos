@@ -3,7 +3,7 @@
 [Access counts](../migration-access-count/README.md) measured overlapping
 writers and erroneous shared releases. This next question measures a reader
 that needs two logical fields, with a correctly balanced single reservation
-released at the wrong point. [Retained-object field reads](../entry-object-fields/README.md)
+released at the wrong point. [Retained-object field reads](../archive/typed-memory/entry-object-fields/README.md)
 previously measured ordinary field updates across a retained reference; here
 migration changes which field a saved address names.
 

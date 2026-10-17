@@ -92,7 +92,7 @@ tagged controls distinct from this source API repair.
 
 ## C++ parameter annotation spelling, 2026-10-16
 
-The operator-requested [explicit-check cost fixture](../../experiments/proto/sched-explicit-checks/analysis.md)
+The operator-requested [explicit-check cost fixture](../../experiments/proto/archive/typed-memory/sched-explicit-checks/analysis.md)
 uses `p __attribute__((btf_decl_tag("arg:nonnull")))`. Clang18 warns that this
 spelling is ignored in its C++ fixture: emitted metadata lacks the parameter
 tag and the ordinary checker rejects the memory read as nullable. Compiling

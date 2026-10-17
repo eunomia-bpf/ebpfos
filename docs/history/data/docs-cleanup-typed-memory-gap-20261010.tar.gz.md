@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-typed-memory-gap-20261010.tar.gz`
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/proto/typed-memory-gap/README.md](../../../experiments/proto/typed-memory-gap/README.md):
+From [experiments/proto/archive/typed-memory/typed-memory-gap/README.md](../../../experiments/proto/archive/typed-memory/typed-memory-gap/README.md):
 
 > Raw final run: compressed
 > serial, all calibration logs in `guest-output.tar.gz`, WK baseline, rows, sources

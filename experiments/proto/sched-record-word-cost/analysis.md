@@ -2,7 +2,7 @@
 
 The explicit-check hedge remains **286 known admitted bodies of827**, compared
 with150 in the matched reference without inserted NULL/backedge passes or
-prototype bounds rules. The existing [827-row table](../sched-record-word-checks/functions.csv)
+prototype bounds rules. The existing [827-row table](../archive/typed-memory/sched-record-word-checks/functions.csv)
 retains337 refusals,155 unexamined bodies and49 compiler failures. It is a
 partial admission count, not proof that every remaining function is inadmissible.
 This step prices the last added record-field rule; it changes no census row.
@@ -28,7 +28,7 @@ callee or source global is linked. This deliberately excludes the rest of
 `find_lock_lowest_rq`: it is not a full-body differential or timing result.
 [Extracted source shape](source.csv).
 
-The [generic record pass](../sched-record-word-checks/check.cpp) sees the same
+The [generic record pass](../archive/typed-memory/sched-record-word-checks/check.cpp) sees the same
 actual task layout and embedded word (field BTF49993). Run it on all three
 workers, then restore the two reference bodies. At the original memory use,
 check the original64-bit logical word index against zero. Invalid input

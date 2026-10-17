@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-debug-list-tree-field-identity-20261010.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/debug-list-tree-field-identity/README.md](../../../experiments/proto/debug-list-tree-field-identity/README.md):
+From [experiments/proto/archive/typed-memory/debug-list-tree-field-identity/README.md](../../../experiments/proto/archive/typed-memory/debug-list-tree-field-identity/README.md):
 
 > **Raw path.** `results/proto-debug-list-tree-field-identity-20261010/` (untracked,
 > compressed), including stopped diagnostics and an attempt with no recovered
@@ -17,8 +17,8 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `proto-debug-list-tree-field-identity-20261010/publication-sources/experiments/proto/debug-list-tree-field-identity/analysis.md.gz`: matches separate from BTF-identified fields after a real hlist/list mismatch.
-- `proto-debug-list-tree-field-identity-20261010/publication-sources/experiments/proto/debug-list-tree-field-identity/analysis.md.gz`: mismatch, source sorting and tree updates; the remaining thirteen include
+- `proto-debug-list-tree-field-identity-20261010/publication-sources/experiments/proto/archive/typed-memory/debug-list-tree-field-identity/analysis.md.gz`: matches separate from BTF-identified fields after a real hlist/list mismatch.
+- `proto-debug-list-tree-field-identity-20261010/publication-sources/experiments/proto/archive/typed-memory/debug-list-tree-field-identity/analysis.md.gz`: mismatch, source sorting and tree updates; the remaining thirteen include
 - `proto-debug-list-tree-field-identity-20261010/claims.tsv.gz`: outcomes[0].status=matched
 - `proto-debug-list-tree-field-identity-20261010/claims.tsv.gz`: outcomes[1].status=matched
 - `proto-debug-list-tree-field-identity-20261010/claims.tsv.gz`: outcomes[2].status=matched
@@ -46,8 +46,8 @@ Extraction limitations (current raw availability is recorded in the inventory):
 
 - proto-debug-list-tree-field-identity-20261010/second/claims.tsv.gz: some rows disagree with the table header; the CSV records the extent
 - proto-debug-list-tree-field-identity-20261010/second/sites.tsv.gz: some rows disagree with the table header; the CSV records the extent
-- proto-debug-list-tree-field-identity-20261010/publication-sources/experiments/proto/debug-list-tree-field-identity/attempts.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
-- proto-debug-list-tree-field-identity-20261010/publication-sources/experiments/proto/debug-list-tree-field-identity/host.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- proto-debug-list-tree-field-identity-20261010/publication-sources/experiments/proto/archive/typed-memory/debug-list-tree-field-identity/attempts.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- proto-debug-list-tree-field-identity-20261010/publication-sources/experiments/proto/archive/typed-memory/debug-list-tree-field-identity/host.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
 - proto-debug-list-tree-field-identity-20261010/first/claims.tsv.gz: some rows disagree with the table header; the CSV records the extent
 - proto-debug-list-tree-field-identity-20261010/first/sites.tsv.gz: some rows disagree with the table header; the CSV records the extent
 - proto-debug-list-tree-field-identity-20261010/third/claims.tsv.gz: some rows disagree with the table header; the CSV records the extent

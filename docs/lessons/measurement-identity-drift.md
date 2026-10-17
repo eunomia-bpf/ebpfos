@@ -691,7 +691,7 @@ The [October16 on-demand link readback/CSV](../history/wk-runs/wk-on-demand-link
 
 ## Different native boundaries in a scheduler replay, 2026-10-16
 
-The [explicit-check hedge](../../experiments/proto/sched-explicit-checks/analysis.md)
+The [explicit-check hedge](../../experiments/proto/archive/typed-memory/sched-explicit-checks/analysis.md)
 first reuses the1,384-entry global-preparation native list for per-function
 compilation, where WK uses7,019 entries. It emits701 units, but none earns a
 scheduler KVM result in that attempt. Reconstructing the actual per-function
@@ -716,7 +716,7 @@ The [242-entry scheduler readback](../history/wk-runs/wk-runtime-progress-202610
 
 ## Identical scheduler units still had different loading recipes (October16)
 
-The [matched scheduler check comparison](../../experiments/proto/sched-matched-proof-checks/analysis.md)
+The [matched scheduler check comparison](../../experiments/proto/archive/typed-memory/sched-matched-proof-checks/analysis.md)
 first joins fresh compiled-unit proof loads to WK's older271 and incremental283
 checked counts. An apparent loss is sched_getaffinity: the root contains no
 inserted check and its two source units are identical. WK adds a diagnostic
@@ -741,7 +741,7 @@ and corrected receipts remain in `results/sc-callback-blocker-20261016/`.
 
 ## Identical LLVM input did not imply identical BTF numbering (October16)
 
-The [scheduler terminal-array prototype](../../experiments/proto/sched-array-terminal-checks/analysis.md)
+The [scheduler terminal-array prototype](../../experiments/proto/archive/typed-memory/sched-array-terminal-checks/analysis.md)
 initially refuses old control ELF hashes. Restoring the omitted frozen native
 registration input is necessary for the recipe, but does not recover raw byte
 identity. Three emissions of the exact same driver bitcode produce two ELF
@@ -802,14 +802,14 @@ function, not admission of the other49 definitions or a native changed-policy
 oracle. The reader format repair changes no executable and reruns no guest.
 
 
-The [source-structure word-check prototype/attempts](../../experiments/proto/sched-structure-word-checks/attempts.csv)
+The [source-structure word-check prototype/attempts](../../experiments/proto/archive/typed-memory/sched-structure-word-checks/attempts.csv)
 repeats a stale-binary trap: a plugin rebuild fails, but the next host control
 command runs the earlier successful binary at the same output path. Retain
 those provisional controls as diagnostics; they verify neither the final
 source nor its cached-layout change. Rebuild successfully and rerun all23
 controls before the all-unit shape scan and eight KVM loads. Only that final
 sequence supports the new body witness; no timing or source execution is
-claimed. [Analysis](../../experiments/proto/sched-structure-word-checks/analysis.md).
+claimed. [Analysis](../../experiments/proto/archive/typed-memory/sched-structure-word-checks/analysis.md).
 
 RT's [BusyBox arrival/readback](../../experiments/rt-live/input-arrival-analysis.md)
 captures a completed WK source feed while its publication field is still empty.

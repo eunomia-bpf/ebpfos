@@ -76,7 +76,7 @@ facts. Fault-recovering memory operations retain their source failure paths.
 Fresh, exclusively owned, unpublished objects may contain NULL during
 construction; publication requires every non-null field initialized and
 modeled lifetime intact. Source nonzero/poison addresses are never pointee
-proofs. PX2's [phase control](../../experiments/proto/list-tree-writer-phases/README.md)
+proofs. PX2's [phase control](../../experiments/proto/archive/typed-memory/list-tree-writer-phases/README.md)
 observes NULL sort links/hlist terminators/tree children and poisoned deleted
 links. Stronger linked/mutation-phase facts require checked obligations, not
 blanket list annotations. Switches preserve those facts or quiesce, migrate

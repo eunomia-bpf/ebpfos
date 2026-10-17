@@ -65,7 +65,7 @@ descriptor names stayed unchanged. Failed and corrected link logs remain in
 
 ## Field-pair fixture recurrence, October 11
 
-The [field-pair control](../../experiments/proto/entry-object-fields/analysis.md)
+The [field-pair control](../../experiments/proto/archive/typed-memory/entry-object-fields/analysis.md)
 repeated the `license` symbol/section collision in
 `results/proto-entry-object-fields-20261011-01/component-build.log.gz`.
 The native module compiled, but BPF assembly stopped before either guest.

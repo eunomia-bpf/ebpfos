@@ -57,7 +57,7 @@ fixture orders are not a compiler repair.
 
 ## Mutable fields in an owned object, October 11
 
-The [field-pair control](../../experiments/proto/entry-object-fields/analysis.md)
+The [field-pair control](../../experiments/proto/archive/typed-memory/entry-object-fields/analysis.md)
 updates the removed object before dropping its owner while a caller retains
 another reference. In `results/proto-entry-object-fields-20261011-02/`, all
 16 callers per guest reading across that update combine an original left

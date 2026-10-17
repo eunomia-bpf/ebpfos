@@ -137,7 +137,7 @@ The October15 [NULL-use PoC/CSVs](../../experiments/v-verifier/CHECKED-NULL-USES
 
 ## Atomic bounds diagnostic, October16
 
-The [scheduler atomic-word prototype](../../experiments/proto/sched-atomic-word-checks/analysis.md)
+The [scheduler atomic-word prototype](../../experiments/proto/archive/typed-memory/sched-atomic-word-checks/analysis.md)
 first loads six two-function programs and then receives EPERM before its
 first timing window. The configured `bpf_prog_test_run` refuses a program with
 `kop_terminal_effect`; none of those invocations is execution evidence.

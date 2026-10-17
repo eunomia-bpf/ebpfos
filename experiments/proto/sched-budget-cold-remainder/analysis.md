@@ -145,7 +145,7 @@ WK: the independently retained admission hedge stays286/827 versus150 in the
 matched control omitting inserted NULL/backedge passes and prototype bounds
 rules (+136 known bodies). Other compiler checks remain in that control.
 Both compile778;337 reject,155 are unexamined,49 uncompiled. All827 source
-attempts/statuses remain in the [existing census](../sched-memory-use-null-checks/functions.csv).
+attempts/statuses remain in the [existing census](../archive/typed-memory/sched-memory-use-null-checks/functions.csv).
 This step adds no admissions, native scheduler comparison, in-place entry,
 BusyBox execution or evidence of source completion after a budget error.
 The requested entire-set timing and a complete827-body admission verdict

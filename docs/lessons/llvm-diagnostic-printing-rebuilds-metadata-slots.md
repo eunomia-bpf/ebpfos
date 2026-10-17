@@ -2,14 +2,14 @@
 
 ## What happened
 
-The [source-field identity prototype](../../experiments/proto/debug-list-tree-field-identity/analysis.md)
+The [source-field identity prototype](../../experiments/proto/archive/typed-memory/debug-list-tree-field-identity/analysis.md)
 printed each examined address using `Value::printAsOperand` without a shared
 LLVM slot tracker. An eager-reader attempt was explicitly stopped after
 156.133 seconds with 103 complete rows of a 208-store query. After sharing
 `ModuleSlotTracker` across the unchanged module, the same field query completed
 all 208 stores in 16.868 seconds. Its 103 overlapping verdicts were unchanged.
-[Host observations](../../experiments/proto/debug-list-tree-field-identity/host.csv)
-and [attempt states](../../experiments/proto/debug-list-tree-field-identity/attempts.csv)
+[Host observations](../../experiments/proto/archive/typed-memory/debug-list-tree-field-identity/host.csv)
+and [attempt states](../../experiments/proto/archive/typed-memory/debug-list-tree-field-identity/attempts.csv)
 retain stopped and unknown-exit attempts separately from the completed result.
 Raw: `results/proto-debug-list-tree-field-identity-20261010/`.
 

@@ -3,7 +3,7 @@
 ## Question
 
 What does the explicit index check from the
-[counter-update prototype](../sched-percpu-array-checks/README.md) cost against
+[counter-update prototype](../archive/typed-memory/sched-percpu-array-checks/README.md) cost against
 an independently verified caller bound? Does separating the range branch
 from element selection make it cheaper?
 

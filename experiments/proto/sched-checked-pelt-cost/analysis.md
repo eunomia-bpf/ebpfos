@@ -77,7 +77,7 @@ Unknown pointer origin/trust/lifetime, physical call interfaces and source
 write storage still dominate the remaining refusals. Numeric checks cannot
 manufacture these facts. Isolated NULL/word/array/per-CPU prices and the older,
 different-image loop-budget price stay separately scoped in the preceding
-prototype's [cost table](../sched-composed-checks/prior-check-costs.csv).
+prototype's [cost table](../archive/typed-memory/sched-composed-checks/prior-check-costs.csv).
 
 
 After analysis and CSV push `a9578bc99`, the completed raw tree was retired

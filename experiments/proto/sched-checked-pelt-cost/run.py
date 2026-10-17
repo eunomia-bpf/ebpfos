@@ -24,7 +24,7 @@ if a.stage=='build':
  sdk=ROOT/'.build/rt-scheduler-frontier-20261015-07'
  includes=['-I'+str(frozen),'-I'+str(sdk/'libbpf-include'),'-I'+str(ROOT/'kernel/tools/lib'),'-I'+str(ROOT/'kernel/tools/include'),'-I'+str(ROOT/'kernel/tools/include/uapi')]
  flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','core','passes','analysis','transformutils','irreader','bitwriter','linker','object'],text=True))
- command('array-build',['clang++-18','-O2','-shared','-fPIC',*flags,'-std=c++17',*includes,HERE.parent/'sched-explicit-checks/shape.cpp','-l:libbpf.so.1','-lelf','-lz','-lzstd','-o',work/'array.so'])
+ command('array-build',['clang++-18','-O2','-shared','-fPIC',*flags,'-std=c++17',*includes,HERE / '../archive/typed-memory/sched-explicit-checks/shape.cpp','-l:libbpf.so.1','-lelf','-lz','-lzstd','-o',work/'array.so'])
  command('shape-build',['clang++-18','-O2',*flags,'-std=c++17',HERE/'shape.cpp','-o',work/'shape'])
  cache=Cache(ROOT/'results/wk-cache',raw)
  for name in ['driver','linker']:

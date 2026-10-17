@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-rcu-unlinked-node-phases-20261011.tar.gz
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/rcu-unlinked-node-phases/README.md](../../../experiments/proto/rcu-unlinked-node-phases/README.md):
+From [experiments/proto/archive/typed-memory/rcu-unlinked-node-phases/README.md](../../../experiments/proto/archive/typed-memory/rcu-unlinked-node-phases/README.md):
 
 > Analysis, cases, matrix,
 > summary, guest.

@@ -6,7 +6,7 @@ while its backward field already contains poison.
 
 ## What happened
 
-The [2026-10-11 native phase prototype](../../experiments/proto/rcu-unlinked-node-phases/analysis.md),
+The [2026-10-11 native phase prototype](../../experiments/proto/archive/typed-memory/rcu-unlinked-node-phases/analysis.md),
 raw `results/proto-rcu-unlinked-node-phases-20261011/`, runs 64 cases in a
 four-vCPU KVM guest. A reader on CPU 0 retains the middle node under RCU;
 the sole updater on CPU 2 deletes or replaces it using the real Linux list

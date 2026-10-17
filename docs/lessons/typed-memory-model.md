@@ -294,7 +294,7 @@ nullable and no core admission gain.
 
 ## Red-black membership and reuse, 2026-10-11
 
-The [rb-node reuse prototype](../../experiments/proto/rb-node-reuse-phases/analysis.md)
+The [rb-node reuse prototype](../../experiments/proto/archive/typed-memory/rb-node-reuse-phases/analysis.md)
 adds native field-phase observations, not a store-rule implementation. One
 KVM guest completes 732 private, exclusively owned tree cases (seven sizes,
 three insertion orders, every victim, erase/replace), with 2,928 topology,
@@ -316,7 +316,7 @@ contract, reader exclusion or a typed parent from a nonzero integer. A child
 non-null annotation would conflict with actual link initialization and leaves.
 This extends the earlier phase counterexamples; U owns checked phase inference.
 No universal field fact, BPF admission, concurrent-reader reuse or WK gain.
-[Cases and grouped counts](../../experiments/proto/rb-node-reuse-phases/README.md),
+[Cases and grouped counts](../../experiments/proto/archive/typed-memory/rb-node-reuse-phases/README.md),
 raw `results/proto-rb-node-reuse-phases-20261011/corrected/`.
 
 ## Literal NULL versus nullable-pointer flags, 2026-10-11
@@ -671,7 +671,7 @@ The [October16 declared native-target comparison/CSVs](../../experiments/u-impor
 The [October 16 stored function-prototype comparison/CSVs](../../experiments/u-imports/function-native-storage-20261016/analysis.md) matches complete return and ordered parameter types, pointer qualifiers/tags and variadic shape for stored C callbacks. Non-default calling conventions, unprototyped functions and uncomposed prototype/parameter contracts remain refused. Seven representative objects and 19 native ELF descriptions recover, including two prototype-capture objects; this grants no indirect-call authority. The 827-body scheduler cut and complete 113-root BusyBox group retain their storage outcomes. The next init_mm mismatch is an unsized array, with allocation extent still separate. Preserve complete write type graphs and distinguish a type-comparison advance from compilation, verifier admission or execution.
 
 
-The [checked scheduler CPU-offset prototype/CSVs](../../experiments/proto/sched-cpu-offset-checks/analysis.md)
+The [checked scheduler CPU-offset prototype/CSVs](../../experiments/proto/archive/typed-memory/sched-cpu-offset-checks/analysis.md)
 separates bounded indices from pointer capabilities: constant table selection
 leaves the loaded CPU offset unrestricted, while standard helper153 produces
 an actual nullable, read-only per-CPU object pointer. A CPU bound and NULL

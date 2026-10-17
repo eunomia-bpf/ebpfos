@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/proto-typed-global-contexts-20261014-01`. Run 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/typed-global-call-contexts/analysis.md](../../../experiments/proto/typed-global-call-contexts/analysis.md):
+From [experiments/proto/archive/typed-memory/typed-global-call-contexts/analysis.md](../../../experiments/proto/archive/typed-memory/typed-global-call-contexts/analysis.md):
 
 > `results/proto-typed-global-contexts-20261014-01/` preserves the initial console
 > SRCU completion candidate. Its storage was addressable and admitted, but its

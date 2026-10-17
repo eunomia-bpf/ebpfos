@@ -62,7 +62,7 @@ transport. Fewer executed stores alone do not establish a speedup.
 The independent scheduler hedge remains **286/827 known admitted bodies
 versus150 in the matched control**, with337 rejected,155 unexamined and49
 uncompiled. This cost step adds no source-body admissions or live entries.
-[All827 retained statuses](../sched-memory-use-null-checks/functions.csv).
+[All827 retained statuses](../archive/typed-memory/sched-memory-use-null-checks/functions.csv).
 No whole scheduler/native timing, workload non-exhaustion or source-completion
 claim follows. Raw: `results/proto-sched-budget-cold-remainder-20261016-01/`.
 

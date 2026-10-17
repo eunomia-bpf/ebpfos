@@ -1,7 +1,7 @@
 # A zero permit count can precede a completed old-object write
 
 The [reference control](../entry-object-reference/README.md) retained a pointer
-and the [field control](../entry-object-fields/README.md) read through it.
+and the [field control](../archive/typed-memory/entry-object-fields/README.md) read through it.
 This control writes through that owned pointer after the copied state is
 published. The earlier [native rollback counter](../rollback-counter-copyback/README.md)
 measured merge/rollback histories; this measures successful compiled publication

@@ -119,7 +119,7 @@ count does not cover the reference-acquisition prelude. Arbitrary acquisition
 races, references exported after return, migration and physical reclamation
 remain unmeasured. This recurrence adds no product gate or epoch rule; the
 [reference](../../experiments/proto/entry-object-reference/README.md) and
-[field-read](../../experiments/proto/entry-object-fields/README.md) controls
+[field-read](../../experiments/proto/archive/typed-memory/entry-object-fields/README.md) controls
 retain the corresponding lifetime and consistency observations.
 
 ## Compiled closure covers reservation and a delayed prelude, October 12

@@ -21,7 +21,7 @@ integer-address stores in mutex removal, mm teardown and hlist deletion, plus
 `list_sort`'s NULL link. Scalar output and pointer-authority spans match the
 old compiler. **Annotations added: 0; read promotions: 0.** This subset cannot
 establish an image-wide fact or a construction/exclusive/deleted phase.
-PX2's [separate native phase evidence](../proto/list-tree-writer-phases/README.md)
+PX2's [separate native phase evidence](../proto/archive/typed-memory/list-tree-writer-phases/README.md)
 does not become a non-null annotation; poison is neither NULL nor a live pointer.
 
 Raw: `results/u-pointer-origins-20261010/`: before/after inputs and logs,

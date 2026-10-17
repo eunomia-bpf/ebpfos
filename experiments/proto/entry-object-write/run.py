@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-LIBRARY = HERE.parent / 'entry-object-fields/run.py'
+LIBRARY = HERE / '../archive/typed-memory/entry-object-fields/run.py'
 
 if __name__ == '__main__':
     spec = importlib.util.spec_from_file_location('prototype_runner', LIBRARY)

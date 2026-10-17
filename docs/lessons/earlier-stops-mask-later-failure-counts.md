@@ -68,10 +68,10 @@ The [native static-storage comparison/CSVs](../../experiments/u-imports/static-s
 
 ## Scheduler record-word checks, 2026-10-16
 
-The [record-field bounds prototype](../../experiments/proto/sched-record-word-checks/README.md) adds19 checks in16 originals but only one admission: the matched hedge moves285→286/827, versus150 before inserted NULL/backedge/prototype bounds rules. Fresh before/after292 loads reproduce every previous control status. `__resched_curr`, `enqueue_pushable_task` and `enqueue_pushable_dl_task` pass their old variable-offset failure and next reject at a non-writable destination. The frozen writer compiler derives zero additional declarations in32 before/after diagnostics; both loading tables stay identical. This is progress at three first stops, not three additional safe bodies or permission to install a guessed write row. [Exact changed-body diagnostics](../../experiments/proto/sched-record-word-checks/changed-bodies.csv) and [analysis](../../experiments/proto/sched-record-word-checks/analysis.md) retain the scope; no scheduler body executes in this admission study.
+The [record-field bounds prototype](../../experiments/proto/archive/typed-memory/sched-record-word-checks/README.md) adds19 checks in16 originals but only one admission: the matched hedge moves285→286/827, versus150 before inserted NULL/backedge/prototype bounds rules. Fresh before/after292 loads reproduce every previous control status. `__resched_curr`, `enqueue_pushable_task` and `enqueue_pushable_dl_task` pass their old variable-offset failure and next reject at a non-writable destination. The frozen writer compiler derives zero additional declarations in32 before/after diagnostics; both loading tables stay identical. This is progress at three first stops, not three additional safe bodies or permission to install a guessed write row. [Exact changed-body diagnostics](../../experiments/proto/archive/typed-memory/sched-record-word-checks/changed-bodies.csv) and [analysis](../../experiments/proto/archive/typed-memory/sched-record-word-checks/analysis.md) retain the scope; no scheduler body executes in this admission study.
 
 
-The [memory-use NULL composition/CSVs](../../experiments/proto/sched-memory-use-null-checks/README.md)
+The [memory-use NULL composition/CSVs](../../experiments/proto/archive/typed-memory/sched-memory-use-null-checks/README.md)
 repeats that distinction with336 matched fresh KVM load attempts:42 new guards
 in36 originals leave286/827 admitted,zero gains/losses. `set_cpus_allowed_common`
 passes its nullable stored-value failure and next rejects an untrusted/expired
@@ -79,12 +79,12 @@ value; `sched_put_rd` passes its nullable atomic operand and next rejects the
 callback function-pointer type. Neither NULL test supplies the next fact.
 An `inactive_task_timer` register rename R9→R7 at the same offset−84 is not
 an advance. All827 previous control statuses reproduce; the five intentional
-NULL native callers retain their live calls and refusals. [Changed bodies](../../experiments/proto/sched-memory-use-null-checks/changed-bodies.csv)
+NULL native callers retain their live calls and refusals. [Changed bodies](../../experiments/proto/archive/typed-memory/sched-memory-use-null-checks/changed-bodies.csv)
 keep the exact new diagnostics, with no permission additions or source-body
 execution.
 
 
-The [101-record memory-use comparison/CSVs](../../experiments/proto/sched-record-array-checks/analysis.md)
+The [101-record memory-use comparison/CSVs](../../experiments/proto/archive/typed-memory/sched-record-array-checks/analysis.md)
 adds808 constant access copies at eight uses but leaves290/827 known admitted
 bodies unchanged.104 fresh paired KVM attempts reproduce every earlier
 control. cpupri_set passes its variable-offset failure and next refuses field
@@ -95,7 +95,7 @@ two admissions. The separately admitted read-only fixture prices selection
 at1.17–4.24ns, without timing or executing either refused scheduler body.
 
 
-The [producer-layout word checks/CSVs](../../experiments/proto/sched-pointee-word-checks/analysis.md)
+The [producer-layout word checks/CSVs](../../experiments/proto/archive/typed-memory/sched-pointee-word-checks/analysis.md)
 repeat the first-stop boundary:70 fresh paired KVM loads leave290/827 known
 bodies unchanged. Eleven guards in six originals let select_task_rq_fair pass
 its cpumask offset and reach a variable sched_domain tail offset168. That

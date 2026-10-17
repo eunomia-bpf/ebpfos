@@ -87,7 +87,7 @@ of its own; dropping only readonly does not validate the remaining promises.
 
 ## A late bounds failure did not restore a folded return, October16
 
-The [atomic-word hedge](../../experiments/proto/sched-atomic-word-checks/analysis.md)
+The [atomic-word hedge](../../experiments/proto/archive/typed-memory/sched-atomic-word-checks/analysis.md)
 adds an error return after Clang has folded its fixture worker's original
 constant-zero return into the caller. Valid timed windows execute, but the
 executed out-of-range control observes the caller's old constant instead of

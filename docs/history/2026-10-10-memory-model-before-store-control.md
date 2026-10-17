@@ -29,7 +29,7 @@ and switches. Field bounds prove neither liveness nor stored-value safety.
 | Original per-CPU objects | Struct reads admit; scalar slots are read-only; whole-DATASEC producer BTF rejects. A GS delta is not a bounded base. Instance arrays are retired. |
 
 Evidence: [U combined control](kernel-writes.md), [per-CPU control](per-cpu-pointers.md),
-[PX2](../../experiments/proto/typed-memory-gap/README.md), and
+[PX2](../../experiments/proto/archive/typed-memory/typed-memory-gap/README.md), and
 [key data](memory-model-evidence.csv). These are four-vCPU KVM observations,
 not landed admissions. PX2's ELF BTF `EINVAL` fallback used static subprograms;
 its trusted/untrusted labels did **not** test global contracts. U's corrected
