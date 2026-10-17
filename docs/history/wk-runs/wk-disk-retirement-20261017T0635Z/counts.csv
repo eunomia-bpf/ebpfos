@@ -1,0 +1,10 @@
+metric,value
+removed_paths,44
+removed_file_entries,828021
+summed_allocated_file_bytes,10836164608
+retained_active_builds,2
+retained_scheduler_executables,40
+retained_scheduler_tool_archive_bytes,12642859
+canonical_inputs_copied,0
+canonical_inputs_removed,0
+kvm_calls,0

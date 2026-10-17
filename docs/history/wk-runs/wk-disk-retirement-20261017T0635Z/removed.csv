@@ -1,0 +1,45 @@
+action,allocated_file_bytes,analysis,files,logical_bytes,path
+removed,1287344128,docs/history/wk-runs/wk-sched-compiler-refresh-20261017T043830Z/analysis.md,2065,1282256003,.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z
+removed,97161216,docs/history/wk-runs/wk-sched-compiler-refresh-20261017T043830Z/analysis.md,816,95576316,results/wk-sched-compiler-refresh-20261017T043830Z/sched/objects
+removed,229855232,docs/history/wk-runs/wk-sched-compiler-refresh-20261017T043830Z/analysis.md,816,227994284,results/wk-sched-compiler-refresh-20261017T043830Z/sched/units
+removed,3325952,docs/history/wk-runs/wk-sched-compiler-refresh-20261017T043830Z/analysis.md,812,82012,results/wk-sched-compiler-refresh-20261017T043830Z/sched/load-objects
+removed after pushed analysis/CSV; raw no longer retained,466944,docs/history/wk-runs/wk-busybox-open-scope-20261015T124019Z-result/analysis.md,2,461258,results/wk-busybox-open-scope-20261015T124019Z
+removed after pushed analysis/CSV; raw no longer retained,41177088,docs/history/wk-runs/wk-busybox-open-scope-20261015T181307Z-result/analysis.md,7,41151072,results/wk-busybox-open-scope-20261015T181307Z
+removed after pushed analysis/CSV; raw no longer retained,51728384,docs/history/wk-runs/wk-busybox-open-scope-20261015T200434Z-result/analysis.md,44,51610802,results/wk-busybox-open-scope-20261015T200434Z
+removed after pushed analysis/CSV; raw no longer retained,52989952,docs/history/wk-runs/wk-busybox-open-scope-20261015T215234Z-result/analysis.md,101,52660950,results/wk-busybox-open-scope-20261015T215234Z
+removed after pushed analysis/CSV; raw no longer retained,253071360,docs/history/wk-runs/wk-busybox-open-scope-20261015T235314Z-result/analysis.md,31468,135062534,results/wk-busybox-open-scope-20261015T235314Z
+removed after pushed analysis/CSV; raw no longer retained,186335232,docs/history/wk-runs/wk-busybox-open-scope-20261016T025403Z-result/analysis.md,25875,89931341,results/wk-busybox-open-scope-20261016T025403Z
+removed after pushed analysis/CSV; raw no longer retained,226111488,docs/history/wk-runs/wk-busybox-open-scope-20261016T055349Z-result/analysis.md,32141,105637443,results/wk-busybox-open-scope-20261016T055349Z
+removed after pushed analysis/CSV; raw no longer retained,233267200,docs/history/wk-runs/wk-busybox-open-scope-20261016T084744Z-result/analysis.md,33771,106491921,results/wk-busybox-open-scope-20261016T084744Z
+removed after pushed analysis/CSV; raw no longer retained,213831680,docs/history/wk-runs/wk-busybox-open-scope-20261016T113039Z-result/analysis.md,39072,66820925,results/wk-busybox-open-scope-20261016T113039Z
+removed after pushed analysis/CSV; raw no longer retained,226758656,docs/history/wk-runs/wk-busybox-open-scope-20261016T145558Z-result/analysis.md,41040,72171474,results/wk-busybox-open-scope-20261016T145558Z
+removed after pushed analysis/CSV; raw no longer retained,224051200,docs/history/wk-runs/wk-busybox-open-scope-20261016T180014Z-result/analysis.md,41397,68057067,results/wk-busybox-open-scope-20261016T180014Z
+removed after pushed analysis/CSV; raw no longer retained,222285824,docs/history/wk-runs/wk-busybox-open-scope-20261016T205113Z-result/analysis.md,41372,66377369,results/wk-busybox-open-scope-20261016T205113Z
+removed after pushed analysis/CSV; raw no longer retained,235589632,docs/history/wk-runs/wk-busybox-open-scope-20261016T235158Z-result/analysis.md,43289,72407812,results/wk-busybox-open-scope-20261016T235158Z
+removed after pushed analysis/CSV; raw no longer retained,200704,docs/history/wk-runs/wk-sched-compiler-refresh-20261015T161029Z/analysis.md,3,191960,results/wk-sched-compiler-refresh-20261015T161029Z
+removed after pushed analysis/CSV; raw no longer retained,118784,docs/history/wk-runs/wk-sched-compiler-refresh-20261015T194939Z/analysis.md,13,73554,results/wk-sched-compiler-refresh-20261015T194939Z
+removed after pushed analysis/CSV; raw no longer retained,13516800,docs/history/wk-runs/wk-sched-compiler-refresh-20261015T205136Z/analysis.md,103,13211169,results/wk-sched-compiler-refresh-20261015T205136Z
+removed after pushed analysis/CSV; raw no longer retained,12292096,docs/history/wk-runs/wk-sched-compiler-refresh-20261015T215253Z/analysis.md,116,11941846,results/wk-sched-compiler-refresh-20261015T215253Z
+removed after pushed analysis/CSV; raw no longer retained,53637120,docs/history/wk-runs/wk-sched-compiler-refresh-20261015T225224Z/analysis.md,103,53348538,results/wk-sched-compiler-refresh-20261015T225224Z
+removed after pushed analysis/CSV; raw no longer retained,59916288,docs/history/wk-runs/wk-sched-compiler-refresh-20261016T000746Z/analysis.md,116,59558131,results/wk-sched-compiler-refresh-20261016T000746Z
+removed after pushed analysis/CSV; raw no longer retained,58589184,docs/history/wk-runs/wk-sched-compiler-refresh-20261016T013806Z/analysis.md,103,58269183,results/wk-sched-compiler-refresh-20261016T013806Z
+removed after pushed analysis/CSV; raw no longer retained,294789120,docs/history/wk-runs/wk-sched-compiler-refresh-20261016T032528Z/analysis.md,16339,233935431,results/wk-sched-compiler-refresh-20261016T032528Z
+removed after pushed analysis/CSV; raw no longer retained,372670464,docs/history/wk-runs/wk-sched-compiler-refresh-20261016T062409Z/analysis.md,20422,296039840,results/wk-sched-compiler-refresh-20261016T062409Z
+removed after pushed analysis/CSV; raw no longer retained,369807360,docs/history/wk-runs/wk-sched-compiler-refresh-20261016T074400Z/analysis.md,20555,292768393,results/wk-sched-compiler-refresh-20261016T074400Z
+removed after pushed analysis/CSV; raw no longer retained,378806272,docs/history/wk-runs/wk-sched-compiler-refresh-20261016T084732Z/analysis.md,20880,300458914,results/wk-sched-compiler-refresh-20261016T084732Z
+removed after pushed analysis/CSV; raw no longer retained,379400192,docs/history/wk-runs/wk-sched-compiler-refresh-20261016T100321Z/analysis.md,21642,298040278,results/wk-sched-compiler-refresh-20261016T100321Z
+removed after pushed analysis/CSV; raw no longer retained,402096128,docs/history/wk-runs/wk-sched-compiler-refresh-20261016T110548Z/analysis.md,22316,318191658,results/wk-sched-compiler-refresh-20261016T110548Z
+removed after pushed analysis/CSV; raw no longer retained,424189952,docs/history/wk-runs/wk-sched-compiler-refresh-20261016T121809Z/analysis.md,24027,333860109,results/wk-sched-compiler-refresh-20261016T121809Z
+removed after pushed analysis/CSV; raw no longer retained,432242688,docs/history/wk-runs/wk-sched-compiler-refresh-20261016T134827Z/analysis.md,26033,334248985,results/wk-sched-compiler-refresh-20261016T134827Z
+removed after pushed analysis/CSV; raw no longer retained,427061248,docs/history/wk-runs/wk-sched-compiler-refresh-20261016T151203Z/analysis.md,24102,336473513,results/wk-sched-compiler-refresh-20261016T151203Z
+removed after pushed analysis/CSV; raw no longer retained,406622208,docs/history/wk-runs/wk-sched-compiler-refresh-20261016T201949Z/analysis.md,24616,314278148,results/wk-sched-compiler-refresh-20261016T201949Z
+removed after pushed analysis/CSV; raw no longer retained,521879552,docs/history/wk-runs/wk-sched-compiler-refresh-20261016T211428Z/analysis.md,24708,429427956,results/wk-sched-compiler-refresh-20261016T211428Z
+removed after pushed analysis/CSV; raw no longer retained,435609600,docs/history/wk-runs/wk-sched-compiler-refresh-20261016T221501Z/analysis.md,26351,336424217,results/wk-sched-compiler-refresh-20261016T221501Z
+removed after pushed analysis/CSV; raw no longer retained,683106304,docs/history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/analysis.md,27791,578658282,results/wk-sched-compiler-refresh-20261016T234507Z
+removed after pushed analysis/CSV; raw no longer retained,555290624,docs/history/wk-runs/wk-sched-compiler-refresh-20261017T022753Z/analysis.md,28534,448029697,results/wk-sched-compiler-refresh-20261017T022753Z
+removed after pushed analysis/CSV; raw no longer retained,400498688,docs/history/wk-runs/wk-vfs-core-once-20261016T063735Z/analysis.md,80265,94607360,results/wk-vfs-core-once-20261016T063735Z
+removed after pushed analysis/CSV; raw no longer retained,319488,docs/history/wk-runs/wk-sched-compiler-refresh-20261016T045609Z/setup.md,28,228231,results/wk-sched-compiler-refresh-20261016T045609Z
+removed after pushed analysis/CSV; raw no longer retained,1036288,docs/history/wk-runs/wk-sched-compiler-refresh-20261016T051102Z/native-call-sites.md,109,679032,results/wk-sched-compiler-refresh-20261016T051102Z
+removed after pushed analysis/CSV; raw no longer retained,761856,docs/history/wk-runs/wk-sched-compiler-refresh-20261016T055459Z/catalog-preparation.md,82,484656,results/wk-sched-compiler-refresh-20261016T055459Z
+removed after pushed analysis/CSV; raw no longer retained,4186112,docs/history/wk-runs/wk-sched-compiler-refresh-20261017T014628Z/interruption.md,33,4076276,results/wk-sched-compiler-refresh-20261017T014628Z
+removed after pushed analysis/CSV; raw no longer retained,362168320,docs/history/wk-runs/wk-full022937-compile-20261017T051825Z/analysis.md,84543,41346968,results/wk-20261017T022937Z

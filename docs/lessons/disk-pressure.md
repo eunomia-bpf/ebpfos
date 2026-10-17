@@ -545,3 +545,6 @@ The [October17 retained-memory build archive](../../experiments/u-imports/requir
 
 
 The [October17 native-subset scratch readback](../../experiments/wk-whole-kernel/open-image/wk-open-image-20261017T054227Z/native-subset-disk.md) finds1.3GiB of per-root declaration files in the active BusyBox controller. These are regenerated metadata inputs, not canonical IR. The new whole-image mode retires each private declaration after the terminal compile cache save; the already-frozen controller retains its code identity and has equivalent host cleanup only after a batch's audited CSV/RT handoff is pushed. Delete no declaration still consumed by a compiler thread or later stages.
+
+
+The [October17 pushed-output retirement](../history/wk-runs/wk-disk-retirement-20261017T0635Z/analysis.md) removes completed WK build scratch and old scoped raw only after pushed analysis/CSV readback, keeping two active build trees. It stops the idle scoped successor watcher before publication can launch a third tree. The active BusyBox predecessor remains an input despite being pushed; completed scheduler runtime inputs and actual tools stay compressed. File-entry/block sums and whole-workspace free-space observations are reported separately.
