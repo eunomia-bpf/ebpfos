@@ -1083,3 +1083,23 @@ dma_alloc_noncontiguous,6079,"native-boundary: {""native_entries"":#,""native_bo
 dma_addressing_limited,6082,native-boundary,native-boundary: outside original function lacks a checked native binding,check_ram_in_range_map;dma_direct_get_required_mask;walk_system_ram_range
 __dma_sync_single_for_device,6083,native-boundary,native-boundary: outside original function lacks a checked native binding,__do_trace_dma_sync_single_for_device;swiotlb_bounce
 __dma_sync_single_for_cpu,6085,native-boundary,native-boundary: outside original function lacks a checked native binding,__do_trace_dma_sync_single_for_cpu;swiotlb_bounce
+__dma_sync_sg_for_device,6087,native-boundary,native-boundary: outside original function lacks a checked native binding,__do_trace_dma_sync_sg_for_device;dma_direct_sync_sg_for_device
+__dma_sync_sg_for_cpu,6089,native-boundary,native-boundary: outside original function lacks a checked native binding,__do_trace_dma_sync_sg_for_cpu;dma_direct_sync_sg_for_cpu
+__dma_need_sync,6091,native-boundary,native-boundary: outside original function lacks a checked native binding,dma_direct_need_sync
+dma_direct_alloc,6095,native-boundary,native-boundary: outside original function lacks a checked native binding,__dma_direct_alloc_pages
+__dma_direct_alloc_pages,6096,"native-boundary: native inline fls64 in __dma_direct_alloc_pages: refused frame: non-scalar, computational ",native-boundary: outside original function lacks a checked native binding,dma_coherent_ok
+dma_direct_alloc_pages,6098,native-boundary,native-boundary: outside original function lacks a checked native binding,__dma_direct_alloc_pages
+dma_direct_sync_sg_for_device,6100,native-boundary,native-boundary: outside original function lacks a checked native binding,swiotlb_bounce
+dma_direct_sync_sg_for_cpu,6101,native-boundary,native-boundary: outside original function lacks a checked native binding,swiotlb_bounce
+dma_direct_unmap_sg,6102,native-boundary,native-boundary: outside original function lacks a checked native binding,__swiotlb_tbl_unmap_single;swiotlb_bounce
+dma_direct_map_sg,6103,native-boundary,native-boundary: outside original function lacks a checked native binding,dma_direct_unmap_sg;swiotlb_map
+dma_direct_get_sgtable,6104,native-boundary,native-boundary: outside original function lacks a checked native binding,sg_alloc_table
+dma_direct_mmap,6106,native-boundary,native-boundary: outside original function lacks a checked native binding,remap_pfn_range
+dma_direct_all_ram_mapped,6108,native-boundary,native-boundary: outside original function lacks a checked native binding,check_ram_in_range_map;walk_system_ram_range
+dma_direct_max_mapping_size,6110,native-boundary,native-boundary: outside original function lacks a checked native binding,dma_addressing_limited
+setup_io_tlb_npages,6118,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,simple_strtoull;swiotlb_adjust_nareas
+swiotlb_init,6129,native-boundary,native-boundary: outside original function lacks a checked native binding,swiotlb_init_remap
+__swiotlb_tbl_unmap_single,6135,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,swiotlb_bounce
+__swiotlb_sync_single_for_device,6136,native-boundary,native-boundary: outside original function lacks a checked native binding,swiotlb_bounce
+__swiotlb_sync_single_for_cpu,6137,native-boundary,native-boundary: outside original function lacks a checked native binding,swiotlb_bounce
+swiotlb_map,6138,native-boundary,native-boundary: outside original function lacks a checked native binding,__do_trace_swiotlb_bounced;__swiotlb_tbl_unmap_single;swiotlb_tbl_map_single
