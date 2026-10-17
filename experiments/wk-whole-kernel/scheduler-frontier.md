@@ -127,3 +127,6 @@ RT9f2ba61c7's selected-export cold-context rule subsequently links all16 prior B
 
 
 October17 focused handoffs leave the primary573-gap counts unchanged. U's private-frame rule changes1 __schedule_bug consumer;3 already-safe preempt roots reach a later __schedule/_task_rq_lock trust stop(U/V),while standalone __schedule_bug reachesNULL vprintk_emit arg2(P/U). SCH's3 source-CPU roots reachtrust,callback-static andtyped-write obligations(U/V/P/SC). All0 new admissions/links;2 rwlock controls retained. [Exact26 final stops/34 loader receipts andactual permission-table binding](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/late-rules-readback.md). Active snapshots remain pinned;next serialized8471-image cuts coalesce these committed rules.
+
+
+RT log-retry339 adds pcpu_block_update outside kernel/sched:339 total/239 scheduler/130 canonical BusyBox/13 VFS. The573 scheduler gap andits primary class counts stay unchanged. Same9fee image;0 new timing samples orindividual-hit claims. Fresh native-site coordinates correct269 stale canonical records despite unchanged compiled triples;all339 exact ELF entry symbols and7104 entry-byte observations match. [Actual switch/controls/receipts](../../docs/history/wk-runs/wk-runtime-progress-20261015/logretry339-readback.md).

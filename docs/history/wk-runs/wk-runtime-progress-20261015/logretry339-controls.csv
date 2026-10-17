@@ -1,0 +1,10 @@
+arm,case,expected_rc,load_rc,program_fd,jited_bytes,functions,matched
+before,valid-default,0,0,5,65,2,1
+before,invalid-default,-22,-22,-1,0,0,1
+before,pcpu-default,-28,-28,-1,0,0,1
+after,valid-default,0,0,6,65,2,1
+after,invalid-default,-22,-22,-1,0,0,1
+after,pcpu-default,0,0,8,350,2,1
+after,valid-small,0,0,6,65,2,1
+after,invalid-small,-22,-22,-1,0,0,1
+after,pcpu-small,0,0,8,350,2,1
