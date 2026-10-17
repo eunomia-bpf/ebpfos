@@ -1,0 +1,2 @@
+path,files,logical_bytes,allocated_file_bytes,evidence_commit,remote_contains_commit,full_crc_readbacks,all_file_contents_compared,actual_image_archive_hashes_match,raw_results_retained,remaining_SCH_build_trees
+.build/sch-table-prebind-20261017-12,2382,247609194,253042688,ada3ba8ba3bbc7c2ead0bd9fc11c860e6a13a726,1,2,1,1,1,0

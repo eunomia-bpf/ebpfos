@@ -94,3 +94,5 @@ implementation and complete normalized IR. [Counts](counts.csv) and the
 admission image is also retained in
 `results/sch-callee-closure-20261016-08/image.zip`. Owned scratch pending
 post-push retirement; prior provider artifacts remain available.
+
+After the evidence commit was pushed, a second full CRC readback and byte comparison of all2,382 scratch files passed. The archived image hashes also match the actual KVM image. Removed only `.build/sch-table-prebind-20261017-12`: 253,042,688 allocated file bytes; 0 SCH build trees remain. Raw output, complete compiler inputs and every prior provider path remain. [Retirement extract](retirement.csv).
