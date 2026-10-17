@@ -1253,3 +1253,11 @@ s_next,6772,native-boundary,native-boundary: outside original function lacks a c
 bpf_iter_ksym_seq_stop,6777,native-boundary,native-boundary: outside original function lacks a checked native binding,ksym_prog_seq_show
 bpf_iter_ksym_seq_show,6778,native-boundary,native-boundary: outside original function lacks a checked native binding,ksym_prog_seq_show
 ksym_prog_seq_show,6779,native-boundary,native-boundary: outside original function lacks a checked native binding,bpf_iter_run_prog
+stop_machine,6791,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,stop_machine_cpuslocked
+multi_cpu_stop,6794,"native-boundary: native inline variable__ffs in multi_cpu_stop: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,stop_machine_yield
+queue_stop_cpus_work,6795,"native-boundary: native inline __preempt_count_add in queue_stop_cpus_work: refused frame: non-scalar, comp",native-boundary: outside original function lacks a checked native binding,multi_cpu_stop
+__initstub__kmod_stop_machine__341_585_cpu_stop_initearly,6799,native-boundary,native-boundary: outside original function lacks a checked native binding,cpu_stop_init
+cpu_stop_create,6803,native-boundary,native-boundary: outside original function lacks a checked native binding,sched_set_stop_task
+stop_two_cpus,6807,"native-boundary: native inline __preempt_count_add in stop_two_cpus: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,multi_cpu_stop
+update_ftrace_function,6849,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ftrace_ops_assist_func
+unregister_ftrace_direct,6851,"native-boundary: native inline get_current in unregister_ftrace_direct: refused frame: non-scalar, computat",native-boundary: outside original function lacks a checked native binding,reset_direct

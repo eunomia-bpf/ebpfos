@@ -132,6 +132,7 @@ show_rcu_tasks_generic_gp_kthread,3,P
 simple_strtoull,3,P
 smp_call_function_many_cond,3,P
 stack_trace_consume_entry,3,P
+stop_machine_cpuslocked,3,P
 sugov_get_util,3,P
 sugov_iowait_apply,3,P
 sugov_iowait_boost,3,P
@@ -261,6 +262,7 @@ find_user,2,P
 fpstate_reset,2,P
 freq_invariance_enable,2,P
 ftrace_modify_code_direct,2,P
+ftrace_ops_assist_func,2,P
 function_graph_enter_regs,2,P
 futex2_setup_timeout,2,P
 futex_hash,2,P
@@ -309,6 +311,7 @@ move_iter,2,P
 mp_map_gsi_to_irq,2,P
 mpparse_get_smp_config,2,P
 msr_event_update,2,P
+multi_cpu_stop,2,P
 nbcon_context_can_proceed,2,P
 notifier_call_chain_robust,2,P
 notify_die,2,P
@@ -360,7 +363,6 @@ sg_free_table,2,P
 show_signal,2,P
 simple_strtol,2,P
 speculation_ctrl_update_tif,2,P
-stop_machine_cpuslocked,2,P
 swiotlb_init_remap,2,P
 swiotlb_map,2,P
 task_blocks_on_rt_mutex,2,P
@@ -595,6 +597,7 @@ cpu_latency_qos_update_request,1,P
 cpu_parse_early_param,1,P
 cpu_set_bug_bits,1,P
 cpu_smt_sysfs_init,1,P
+cpu_stop_init,1,P
 cpudl_find,1,P
 cpufreq_quick_get,1,P
 cpufreq_register_notifier,1,P
@@ -715,7 +718,6 @@ free_kthread_struct,1,P
 free_resource,1,P
 free_vm_stack_cache,1,P
 ftrace_check_record,1,P
-ftrace_ops_assist_func,1,P
 futex_do_wait,1,P
 futex_init,1,P
 futex_lock_pi,1,P
@@ -997,6 +999,7 @@ reboot_ksysfs_init,1,P
 receive_fd,1,P
 register_pidns_sysctls,1,P
 reload_ucode_amd,1,P
+reset_direct,1,P
 restore_ioapic_entries,1,P
 resume_user_mode_work,1,P
 retrigger_next_event,1,P
@@ -1023,6 +1026,7 @@ sched_clock_init_late,1,P
 sched_init_debug,1,P
 sched_init_domains,1,P
 sched_init_granularity,1,P
+sched_set_stop_task,1,P
 sched_setaffinity,1,P
 send_sigtrap,1,P
 set_cpu_online,1,P
@@ -1072,6 +1076,7 @@ start_kernel,1,P
 start_poll_synchronize_rcu_expedited,1,P
 start_sync_check_timer,1,P
 stop_machine_from_inactive_cpu,1,P
+stop_machine_yield,1,P
 stpcpy,1,P
 strict_work_handler,1,P
 subsys_virtual_register,1,P
