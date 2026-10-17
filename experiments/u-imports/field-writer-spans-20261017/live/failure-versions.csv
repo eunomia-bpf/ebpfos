@@ -1,0 +1,10 @@
+module,function,first_object,second_object,first_fields,second_fields,first_btf_id,second_btf_id,distinct_objects
+arch/x86/events/intel,intel_pebs_aliases_snb,/0.o,/0.o,/1.tsv,/1.tsv,166,166,0
+arch/x86/events/intel,intel_pebs_aliases_core2,/2.o,/2.o,/3.tsv,/3.tsv,166,166,0
+arch/x86/events/intel,intel_pebs_aliases_ivb,/4.o,/4.o,/5.tsv,/5.tsv,166,166,0
+arch/x86/events/intel,intel_pebs_aliases_skl,/6.o,/6.o,/7.tsv,/7.tsv,166,166,0
+arch/x86/events/intel,__intel_pmu_pebs_enable,/8.o,/8.o,/9.tsv,/9.tsv,167,167,0
+arch/x86/kernel/fpu,fpstate_init_user,/10.o,/10.o,/11.tsv,/11.tsv,35,35,0
+kernel,__ns_tree_gen_id,/12.o,/12.o,/13.tsv,/13.tsv,33,33,0
+kernel/events,perf_event_aux_pause,/14.o,/14.o,/15.tsv,/15.tsv,165,165,0
+mm,simple_ioremap_prepare,/16.o,/16.o,/17.tsv,/17.tsv,166,166,0

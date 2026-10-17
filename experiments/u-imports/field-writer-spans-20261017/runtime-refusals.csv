@@ -1,0 +1,5 @@
+function,stage,reason,detail
+parse_boot_params,emit,native-entry: outside_live_core_text,{}
+pe_prog_is_valid_access,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""pe_prog_is_valid_access"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""pe_prog_is_valid_access"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+pt_config_stop,actual replacement load,kfunc btf_id 41272 is not registered as a KOperation; processed0,"actual image resolves to bpf_ebpfos_kop_wrmsr_unchecked; filter requires SYSCALL31, replacement uses TRACING26"
+pt_config_start,actual replacement load,kfunc btf_id 41272 is not registered as a KOperation; processed0,"actual image resolves to bpf_ebpfos_kop_wrmsr_unchecked; filter requires SYSCALL31, replacement uses TRACING26"

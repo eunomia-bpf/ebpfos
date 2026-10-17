@@ -1,0 +1,15 @@
+measure,value
+new_linked_in_place,9
+scheduler_new_linked_in_place,0
+BusyBox_new_linked_in_place,0
+common_scoped_resident,9
+entry_byte_checks,90
+decoded_nonzero_targets,72
+normal_rollback_entries,9
+forced_rollback_entries,9
+observed_compiled_entries,0
+per_call_cost_samples,0
+new_field_read_promotions,0
+new_inferred_hints,0
+new_linux_hints,0
+new_proposed_hints,0

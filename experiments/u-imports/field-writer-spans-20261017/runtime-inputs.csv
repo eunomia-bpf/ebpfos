@@ -1,0 +1,9 @@
+path,bytes,sha256,borrowed
+/workspaces/repository/results/rt-cpu-arrivals-20261017-01/execution-image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0,1
+/workspaces/repository/results/rt-cpu-arrivals-20261017-01/execution-image/bzImage,3445760,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83,1
+/workspaces/repository/.build/u-field-writer-spans-20261017/runtime-tools/publication-current.so,2368568,31f1bfb3286258badc19a36b675f5427f6a6d33b8241ef646a0273121b1e2f10,0
+/workspaces/repository/.build/u-field-writer-spans-20261017/runtime-tools/component-driver-current,2615296,6b2a40159488b9a667ad98e745aa75e4a3988e30eb9b3c619e0fa5727d618b80,0
+/workspaces/repository/.build/u-field-writer-spans-20261017/runtime-build-inputs/scheduler-load,798976,910d43bb3778519866a31249e846e3de35eb543eec72cfad82f7f1e5828574fd,0
+/workspaces/repository/.build/u-field-writer-spans-20261017/ready-run/runtime-build/controller,6945768,d0c74497bfb05a5c71ca910d400cdb441e9162d73ca2104d7bf2a01f03dad62b,0
+/workspaces/repository/.build/u-field-writer-spans-20261017/ready-run/runtime-build/function_entries.bpf.o,15152,0dfa95243bcdf18b8babdd895446519ea7672f4cdb9ee025c3b3d572a935bdf5,0
+/workspaces/repository/.build/u-field-writer-spans-20261017/runtime-source/experiments/rt-live/workload.sh,1130,317eaf8eb36704a51341ff4783d5757ce7dfa198e4b00169a04b27b4627d0bd2,0

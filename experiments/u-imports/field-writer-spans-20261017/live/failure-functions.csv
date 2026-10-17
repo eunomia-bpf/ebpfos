@@ -1,0 +1,10 @@
+module,function,load_first,load_second,cold_link,eligible,linked,per_call_median_ns,per_call_tail_ns,retained_first,offered_cold_link,retained_second,first_only_cold_link,second_only_cold_link
+arch/x86/events/intel,intel_pebs_aliases_snb,0,0,0,1,0,,,0,0,0,,
+arch/x86/events/intel,intel_pebs_aliases_core2,0,0,0,1,0,,,0,0,0,,
+arch/x86/events/intel,intel_pebs_aliases_ivb,0,0,0,1,0,,,0,0,0,,
+arch/x86/events/intel,intel_pebs_aliases_skl,0,0,0,1,0,,,0,0,0,,
+arch/x86/events/intel,__intel_pmu_pebs_enable,0,0,0,1,0,,,0,0,0,,
+arch/x86/kernel/fpu,fpstate_init_user,0,0,0,1,0,,,0,0,0,,
+kernel,__ns_tree_gen_id,0,0,0,1,0,,,0,0,0,,
+kernel/events,perf_event_aux_pause,0,0,0,1,0,,,0,0,0,,
+mm,simple_ioremap_prepare,0,0,0,1,0,,,0,0,0,,

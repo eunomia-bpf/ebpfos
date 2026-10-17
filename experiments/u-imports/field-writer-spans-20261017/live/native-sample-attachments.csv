@@ -1,0 +1,10 @@
+function,version,slot,rc
+__intel_pmu_pebs_enable,0,0,0
+intel_pebs_aliases_core2,0,1,0
+intel_pebs_aliases_ivb,0,2,0
+intel_pebs_aliases_skl,0,3,0
+intel_pebs_aliases_snb,0,4,0
+fpstate_init_user,0,5,0
+__ns_tree_gen_id,0,6,0
+perf_event_aux_pause,0,7,0
+simple_ioremap_prepare,0,8,0
