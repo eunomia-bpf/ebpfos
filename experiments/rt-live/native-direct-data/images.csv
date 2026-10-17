@@ -1,0 +1,6 @@
+role,artifact,path,bytes,sha256
+compiled-final,vmlinux,results/rt-native-direct-20261017-01/execution-image/vmlinux,77396856,e118bae3452e167c46c32a09a3be511e83e83579b34a0cb5dcd0cdd54954b129
+compiled-final,bzImage,results/rt-native-direct-20261017-01/execution-image/bzImage,3437568,f3f8d7f9ad7e8a5fb32f70cc5d7732bb2ce565f3acf798aec9acd516da9c5c3b
+native-oracle,vmlinux,results/rt-context8459-20261016-01/execution-image/vmlinux,77327904,3e8f9bd6039b42ed6ab74fd262930c0e6559782c1f153a1ed4dba92c3b842f7c
+native-oracle,bzImage,results/rt-context8459-20261016-01/execution-image/bzImage,3437568,9fee8d4a292ca8470fcab2b457ee99ba1284dcf529291308cddbedd06c4e8b8d
+failed-rootfs-boot-diagnostic,bzImage,results/rt-native-direct-20261017-01/failed-rootfs-bzImage,3441664,0c085d0fa2bb29af491b262140a7218ebf0f802878836d314186969b274fee8e

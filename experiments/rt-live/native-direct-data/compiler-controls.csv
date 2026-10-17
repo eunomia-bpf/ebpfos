@@ -1,0 +1,12 @@
+control,changed,passed
+ordinary,1,True
+multiple-exports,1,True
+duplicate-entry,0,True
+unknown-contract,0,True
+unknown-directive,0,True
+idempotent,0,True
+unregistered,0,True
+wrong-original,0,True
+unknown-prefix,0,True
+additional-store,0,True
+second-call,0,True

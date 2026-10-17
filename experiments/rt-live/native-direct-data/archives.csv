@@ -1,0 +1,7 @@
+path,bytes,sha256,scope
+results/rt-native-direct-20261017-01/inputs.zip,86846549,2f5496fb8d0e2e906079259d6e6f955871fcaef58f32178420e93e12e2a97eb2,all343 actually offered graph/authority/IR triples;controls/source/new tool;both arrivals and failed diagnostics
+results/rt-native-direct-20261017-01/image-inputs.zip,6112455,e8641416a0f96170a501c51e7bbb7a4dfd845d6429240adc5913aeb2509bd3be,exact RT entry source/object/headers;native/BTF/source initcall order;38 original machine inputs;frozen relinker
+results/rt-native-direct-20261017-01/inliner-build-inputs.zip,1733265,3342c4064264fb48d665f81f6757b70b41cc56414da4a25a0b8db4011cdaa9f2,470 actual native inliner compilation dependencies
+results/rt-catalog8459-20261016-01/inputs.zip,239492061,c082b1059d17e897608cd9a2e9cc31bb574c310d7cded6a08066b4bc279dbb89,48 unchanged retained compiler/SDK binaries
+results/rt-log-retry8459-20261016-01/inputs.zip,99320232,bdd719289c81c85bde404189c94322c09f562b057d68c008c45c51982911475d,unchanged actual reusable controller/manager and source
+results/sch-cpu-offset-joins-20261017-14/inputs.zip,80170954,ae950523b197d151d9f2080e7976daeebc904eb68eab47081edae5b02472ada8,committed complete original scheduler graphs and source providers;SCH owns new-link credit

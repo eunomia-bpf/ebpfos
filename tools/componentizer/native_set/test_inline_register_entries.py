@@ -18,6 +18,17 @@ controls=[]
 def check(label,s=text,definition=base,expected=0):
  source=w/(label+'.ll');source.write_text(s);d=w/(label+'.def');d.write_text(definition);out=w/(label+'.bc');report=json.loads(run([a.tool,source,d,out]));assert report['changed']==expected,(label,report);controls.append(dict(control=label,changed=report['changed'],passed=True));return out
 out=check('ordinary',expected=1)
+# Registration retains both the original and its typed ABI export. Source
+# lookup is ambiguous, but this tool only selects distinct registered entries.
+check('multiple-exports',definition='NATIVE_FUNCTION("unit", original, 0)\n'+base,expected=1)
+for label,definition in [('duplicate-entry',base+base),
+                         ('unknown-contract',base+'NATIVE_ARG(missing, 0, trusted)\n'),
+                         ('unknown-directive',base+'NATIVE_UNKNOWN(original)\n')]:
+ source=w/(label+'.ll');source.write_text(text);d=w/(label+'.def');d.write_text(definition);target=w/(label+'.bc')
+ argv=list(map(str,[a.tool,source,d,target]));r=subprocess.run(argv,capture_output=True)
+ commands.append(dict(argv=argv,rc=r.returncode,stdout=r.stdout.decode(errors='replace'),stderr=r.stderr.decode(errors='replace')));(w/'commands.json').write_text(json.dumps(commands,indent=2))
+ assert r.returncode and 'invalid native set' in r.stderr.decode() and not target.exists(),label
+ controls.append(dict(control=label,changed=0,passed=True))
 # Inlining must preserve the declaration, argument attributes and C entry ABI.
 after=run(['llvm-dis-18',out,'-o','-'])
 entry=lambda s:next(x for x in s.splitlines() if x.startswith('define ') and '@__ebpfos_native_abi_original(' in x)

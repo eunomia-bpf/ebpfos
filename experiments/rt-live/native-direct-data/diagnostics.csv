@@ -1,0 +1,7 @@
+stage,outcome,retained
+first native inliner,aborted in compiler-source lookup mode on legitimate multi-export registration,refresh-compiler-lookup.json.gz
+first native boot,rootfs initializer absent; /init error -2,controls/family-serial.log.gz;failed-rootfs-bzImage
+body-only arrival replay,unexported native contract / packet ABI refusal;complete normal pipeline used subsequently,arrivals-unexported-diagnostic.json.gz;new-arrivals/
+reusable selector setup,executable permission restored;binary unchanged,arrivals-permission-diagnostic.json.gz
+family transport import,restored exact archived source/tools/kvm_guest.py;no guest had launched,host tool transcript;frozen recipe
+successful family extraction,collector read old control directory;corrected path without repeating successful guest,family-result.json.gz;controls-final/family/

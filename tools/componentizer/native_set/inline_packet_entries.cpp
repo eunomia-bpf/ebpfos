@@ -16,7 +16,10 @@ int main(int argc,char **argv) {
   if(argc!=4){errs()<<"usage: inline-packet-entries NATIVE_IR NATIVE_DEF OUTPUT_IR\n";return 2;}
   LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[1],error,context);
   if(!module){error.print(argv[0],errs());return 1;}
-  auto list=ebpfos::native_set::read(argv[2]);json::Array rows;unsigned changed=0;
+  // A registration list can retain the original symbol and several checked
+  // exports for one source. This refresh selects entries, not compiler source
+  // bindings; duplicate exported symbols and malformed contracts still refuse.
+  auto list=ebpfos::native_set::read(argv[2],false);json::Array rows;unsigned changed=0;
   for(auto &[name,registration]:list.entries) {
     StringRef original(name);bool registers=original.consume_front("__ebpfos_native_abi_");
     if(!registers && !original.consume_front("__ebpfos_native_packet_"))continue;

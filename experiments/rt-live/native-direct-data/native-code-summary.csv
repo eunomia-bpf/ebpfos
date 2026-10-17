@@ -1,0 +1,2 @@
+entries,old_forward_calls,old_forward_jumps,old_whole_instructions,new_instructions,smaller,same,larger,static_instruction_delta,new_timing_samples
+33,1,32,3623,3531,33,0,0,-92,0

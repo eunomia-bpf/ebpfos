@@ -1,0 +1,14 @@
+form,role,origin,static_instructions
+new-entry,IBT landing pad,kernel x86 indirect-branch protection,69
+new-entry,"body frame, spills, local storage or return",original body register allocation / stack locals,751
+new-entry,ftrace patch slot / padding,kernel function instrumentation,31
+new-entry,"native body logic, loads, guards or internal calls",original Linux body reoptimized inside registered entry,2680
+old-entry,IBT landing pad,kernel x86 indirect-branch protection,33
+old-entry,argument adaptation,old native C ABI forwarder,9
+old-entry,forwarder stack frame and return,packet/native forwarder ABI transport,3
+old-entry,forwarding transfer,old extra tail jump or call to original optimized body,33
+old-entry,ftrace patch slot / padding,kernel function instrumentation,30
+old-forwarded-body,IBT landing pad,kernel x86 indirect-branch protection,54
+old-forwarded-body,"body frame, spills, local storage or return",original body register allocation / stack locals,750
+old-forwarded-body,ftrace patch slot / padding,kernel function instrumentation,31
+old-forwarded-body,"native body logic, loads, guards or internal calls",original Linux body reoptimized inside registered entry,2680

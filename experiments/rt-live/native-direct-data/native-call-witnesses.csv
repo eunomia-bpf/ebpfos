@@ -1,0 +1,2 @@
+root,module,caller,native_boundary,IR_instruction
+has_pid_permissions,fs/proc,has_pid_permissions,__ebpfos_native_abi_in_group_p,"%14 = call i32 @__ebpfos_native_abi_in_group_p(i32 %13) #5, !dbg !9415, !range !9417, !ebpfos.native.entry !8"

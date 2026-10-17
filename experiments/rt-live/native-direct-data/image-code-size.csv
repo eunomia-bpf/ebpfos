@@ -1,0 +1,6 @@
+section,old_bytes,new_bytes,delta
+.text,6468464,6481904,13440
+.init.text,281671,281671,0
+.rodata,2073820,2073820,0
+.data,968896,968896,0
+.bss,282624,282624,0
