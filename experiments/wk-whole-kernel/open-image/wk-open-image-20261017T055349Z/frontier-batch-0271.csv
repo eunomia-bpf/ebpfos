@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+17360,__initstub__kmod_thermal__230_1058_acpi_thermal_init6,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17361,acpi_thermal_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17362,platform_profile_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17363,pprof_device_release,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+17364,profile_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17365,profile_store,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17366,get_class_profile,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17367,choices_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17368,_commmon_choices_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17369,name_show.21113,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17370,profile_class_is_visible,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17371,platform_profile_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17372,platform_profile_store,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17373,_aggregate_choices,1,admitted,0,,,,
+17374,_store_and_notify,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17375,_aggregate_profiles,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17376,platform_profile_choices_show,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17377,_remove_hidden_choices,1,admitted,0,,,,
+17378,profile_class_registered,1,admitted,0,,,,
+17379,platform_profile_remove,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17380,platform_profile_register,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17381,platform_profile_notify,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17382,platform_profile_cycle,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17383,devm_platform_profile_register,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17384,devm_platform_profile_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17385,__initstub__kmod_platform_profile__218_712_platform_profile_init6,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17386,platform_profile_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17387,acpi_memory_hotplug_init,1,admitted,0,,,,
+17388,acpi_battery_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17389,battery_hook_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17390,battery_hook_unregister,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17391,battery_hook_unregister_unlocked,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17392,acpi_battery_probe,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17393,acpi_battery_remove,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17394,acpi_battery_notify,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17395,sysfs_remove_battery,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17396,acpi_battery_refresh,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17397,acpi_battery_update,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17398,acpi_battery_get_info,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17399,acpi_battery_init_alarm,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17400,acpi_battery_get_state,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17401,sysfs_add_battery,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17402,acpi_battery_get_property,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17403,acpi_battery_alarm_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17404,acpi_battery_alarm_store,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17405,acpi_battery_set_alarm,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+17406,extract_package,1,admitted,-13,,,108,
+17407,battery_notify,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17408,devm_battery_hook_register,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17409,battery_hook_register,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17410,devm_battery_hook_unregister,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17411,__initstub__kmod_battery__439_1333_acpi_battery_init6,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17412,acpi_battery_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17413,cppc_set_perf_limited,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17414,cppc_get_reg_val,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17415,cppc_set_reg_val,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17416,cpc_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17417,send_pcc_cmd,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17418,check_pcc_chan,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+17419,cpc_read,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17420,cppc_set_perf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17421,cppc_set_epp_perf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17422,cppc_set_epp,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+17423,cppc_set_enable,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
