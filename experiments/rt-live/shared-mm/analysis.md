@@ -108,7 +108,7 @@ The next three boots exited during setup; the image's disabled socket syscall
 returns `ENOSYS` (38), so SCM_RIGHTS transport is unavailable. The passing
 fixture uses real pidfd reference transfer instead. Three subsequent boots
 passed the functional workload but produced zero elapsed intervals: this image
-has `CONFIG_POSIX_TIMERS=n`, and the raw `clock_gettime` syscall is unavailable.
+has `CONFIG_POSIX_TIMERS=n`: its minimal `clock_gettime` syscall rejects `CLOCK_MONOTONIC_RAW`, although it supports `CLOCK_MONOTONIC`.
 Those measurements are invalid and excluded. The final fixture resolves the
 immutable `__vdso_clock_gettime` once before cloning, checks its result, and
 uses that function from the workers. No shared libc state or errno is used
@@ -134,3 +134,5 @@ Completed owned scratch and raw copies are eligible for removal only after
 this analysis and its small CSVs are pushed. Two RT build roots remain.
 
 After `2a951eb69` and these CSVs were pushed, RT retired 313 files /22536192 allocated bytes across four owned paths: the shared-mm build leaf and all nine raw guest export trees. Those raw citations are now historical. Compact exact input/controller replays, diagnostic sources, committed extracts, both images and the active bounded arrival run remain. No process referenced a retired path. Two reusable RT build roots remain. [Removal inventory](data/retirement.csv).
+
+A separate native KVM [interface probe](data/clock-interfaces.csv) records the exact distinction: raw `CLOCK_MONOTONIC` succeeds; raw `CLOCK_MONOTONIC_RAW` returns `EINVAL`(22) and leaves the sentinel output untouched; libc/vDSO reads succeed for both. This corrects the earlier wording that called the raw syscall unavailable: the rejection is clock-specific, not an absent syscall. Raw: `results/rt-shared-mm-20261017-01/clock-probe/native/`. The [compact probe replay](data/clock-probe-archive.csv) retains source, executable, actual commands, native image identity and outputs. This is one configuration diagnostic boot, separate from the nine workload boots and with no added performance claim.

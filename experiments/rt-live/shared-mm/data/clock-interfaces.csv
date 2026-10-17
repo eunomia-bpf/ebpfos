@@ -1,0 +1,5 @@
+interface,clock,result,errno,changed
+syscall,1,0,0,1
+libc,1,0,0,1
+syscall,4,-1,22,0
+libc,4,0,0,1
