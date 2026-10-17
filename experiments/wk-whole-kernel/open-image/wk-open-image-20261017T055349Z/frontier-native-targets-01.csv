@@ -100,7 +100,9 @@ __change_pid,2,P
 __copy_siginfo_from_user,2,P
 __devm_add_action,2,P
 __do_trace_contention_begin,2,P
+__do_trace_contention_begin.5440,2,P
 __do_trace_contention_end,2,P
+__do_trace_contention_end.5441,2,P
 __do_trace_reschedule_entry,2,P
 __do_trace_reschedule_exit,2,P
 __e820__mapped_all,2,P
@@ -292,6 +294,7 @@ __do_trace_x86_fpu_after_save,1,P
 __do_trace_x86_fpu_before_save,1,P
 __do_trace_x86_platform_ipi_entry,1,P
 __do_trace_x86_platform_ipi_exit,1,P
+__down_interruptible,1,P
 __down_killable,1,P
 __early_make_pgtable,1,P
 __emulate_vsyscall,1,P
@@ -654,6 +657,7 @@ pci_iommu_alloc,1,P
 pci_iommu_init,1,P
 pci_serr_error,1,P
 pebs_update_adaptive_cfg,1,P
+percpu_rwsem_wake_function,1,P
 perf_allow_kernel,1,P
 perf_aux_output_skip,1,P
 perf_event_addr_filters_sync,1,P
@@ -702,6 +706,7 @@ pwq_tryinc_nr_active,1,P
 rcu_barrier,1,P
 rcu_free_pool,1,P
 rcu_free_wq,1,P
+rcu_sync_dtor,1,P
 rcu_work_rcufn,1,P
 read_cr0,1,P
 reboot_ksysfs_init,1,P
@@ -715,6 +720,7 @@ romsignature,1,P
 rt_task_fits_capacity,1,P
 rto_push_irq_work_func,1,P
 run_crash_ipi_callback,1,P
+rwsem_spin_on_owner,1,P
 save_builtin_microcode,1,P
 save_ioapic_entries,1,P
 save_microcode_in_initrd,1,P
@@ -816,6 +822,7 @@ verify_patch,1,P
 version_sysfs_builtin,1,P
 vmemmap_populate_address,1,P
 vmemmap_populate_hugepages,1,P
+wake_q_add_safe,1,P
 walk_system_ram_range,1,P
 work_for_cpu_fn,1,P
 work_on_cpu_key,1,P
