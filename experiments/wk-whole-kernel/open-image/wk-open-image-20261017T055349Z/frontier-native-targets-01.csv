@@ -147,6 +147,7 @@ ftrace_probe_print,5,P
 ftrace_set_regex,5,P
 generic_file_llseek_size,5,P
 kill_pid_info_type,5,P
+logfc,5,P
 lookup_address_in_pgd_attr,5,P
 mas_next_range,5,P
 nbcon_context_release,5,P
@@ -230,9 +231,9 @@ free_vm_area,4,P
 ftrace_location,4,P
 ftrace_trace_probe_callback,4,P
 futex_private_hash_get,4,P
+generic_parse_monolithic,4,P
 intel_pmu_disable_bts,4,P
 is_swbp_insn,4,P
-logfc,4,P
 mark_ptr_not_null_reg,4,P
 mark_reg_invalid,4,P
 nbcon_kthreads_wake,4,P
@@ -737,6 +738,8 @@ do_getpgid,2,P
 do_idle,2,P
 do_iter_readv_writev,2,P
 do_mlock,2,P
+do_mount_setattr,2,P
+do_move_mount,2,P
 do_mprotect_pkey,2,P
 do_nanosleep,2,P
 do_pipe2,2,P
@@ -836,7 +839,6 @@ futex_requeue,2,P
 futex_wait,2,P
 futex_wake_mark,2,P
 generic_fadvise,2,P
-generic_parse_monolithic,2,P
 generic_smp_call_function_single_interrupt,2,P
 get_callchain_buffers,2,P
 get_microcode_blob,2,P
@@ -892,11 +894,13 @@ kernelmode_fixup_or_oops,2,P
 kill_proc_info,2,P
 kmem_cache_destroy,2,P
 ksym_prog_seq_show,2,P
+ksys_umount,2,P
 kthread_cancel_delayed_work_timer,2,P
 kthread_create_worker_on_node,2,P
 kthread_flush_work_fn,2,P
 kvmemdup_bpfptr_noprof,2,P
 lock_device_hotplug,2,P
+lock_mount_exact,2,P
 lock_rename_child,2,P
 lock_two_directories,2,P
 lock_vma_under_rcu,2,P
@@ -1100,6 +1104,7 @@ uts_proc_notify,2,P
 validate_page_before_insert,2,P
 verbose_invalid_scalar,2,P
 vfs_fallocate,2,P
+vfs_open_tree,2,P
 vfs_path_lookup,2,P
 vfs_readv,2,P
 vfs_writev,2,P
@@ -1117,6 +1122,7 @@ wake_q_add_safe,2,P
 wakeup_preempt_dl,2,P
 walk_kernel_page_table_range_lockless,2,P
 walk_zones_in_node,2,P
+wants_mount_setattr,2,P
 warn_bad_vsyscall,2,P
 widen_imprecise_scalars,2,P
 workqueue_apply_unbound_cpumask,2,P
@@ -1381,6 +1387,7 @@ alarmtimer_fired,1,P
 alarmtimer_init,1,P
 aligned_vread_iter,1,P
 alloc_extra_elems,1,P
+alloc_mnt_idmap,1,P
 alloc_percpu_trace_buffer,1,P
 alloc_taint_buf,1,P
 alloc_uid,1,P
@@ -1640,6 +1647,7 @@ call_rcu_hurry,1,P
 call_rcu_tasks_generic_timer,1,P
 call_usermodehelper_exec_async,1,P
 call_usermodehelper_exec_work,1,P
+can_change_locked_flags,1,P
 can_nice,1,P
 cap_capset,1,P
 cap_ptrace_traceme,1,P
@@ -2330,6 +2338,8 @@ nsproxy_ns_active_put,1,P
 ntp_clear,1,P
 oom_init,1,P
 oops_enter,1,P
+open_namespace_file,1,P
+open_new_namespace,1,P
 ops_equal,1,P
 page_alloc_cpu_dead,1,P
 page_alloc_cpu_online,1,P
@@ -2831,6 +2841,7 @@ vfs_clone_file_range,1,P
 vfs_fchown,1,P
 vfs_fsync_range,1,P
 vfs_link,1,P
+vfs_move_mount,1,P
 vfs_parse_monolithic_sep,1,P
 vfs_truncate,1,P
 vm_flags_set,1,P
