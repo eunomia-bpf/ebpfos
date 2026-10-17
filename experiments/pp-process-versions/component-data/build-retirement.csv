@@ -1,0 +1,4 @@
+path,regular_files,allocated_regular_file_bytes,logical_regular_file_bytes,evidence_commit,live_references,removed
+.build/pp-component-host-20261017-01,79,12091392,11816615,c789f27af575db623411d4726853ee6021cddbde,0,1
+.build/pp-component-image-20261017-01,2281,601563136,610368351,c789f27af575db623411d4726853ee6021cddbde,0,1
+.build/pp-component-kvm-20261017-01,2793,489324544,479899177,c789f27af575db623411d4726853ee6021cddbde,0,1
