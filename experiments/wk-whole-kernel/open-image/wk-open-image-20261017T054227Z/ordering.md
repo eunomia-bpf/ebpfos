@@ -1,0 +1,3 @@
+# Initial census ordering
+
+The frozen054227 runner reads the small214-member module manifest, which contains no scheduler rows, so its first and subsequent batches follow canonical prepared IDs. It still selects all20,965 originals; there is no missing original or changed compiler/verdict request. The source comment intending scheduler-first order was incorrect. Future refreshes read large-members.csv, whose actual827 scheduler members are prioritized ahead of the rest of the same whole-image cohort. This is ordering only, not a compiler/admission gain. Key counts adjacent; both source manifests are committed.

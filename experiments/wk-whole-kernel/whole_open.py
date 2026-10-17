@@ -119,7 +119,7 @@ def measure(runner,args,build,raw,prepared,inventory,rows,by_name,roots,identity
     runner.packed(raw/'identity.json.gz',json.dumps(identity).encode())
     # Scheduler first supplies a useful first handoff, then every remaining
     # canonical original, including roots otherwise provided as native.
-    with (runner.ROOT/'experiments/wk-module-cut/members.csv').open() as stream:
+    with (runner.ROOT/'experiments/wk-module-cut/large-members.csv').open() as stream:
         scheduler={r['function'] for r in csv.DictReader(stream) if r['module']=='kernel/sched'}
     ordered=sorted(roots,key=lambda n:(n not in scheduler,int(by_name[n]['id'])))
     batch_size=args.open_batch_size
