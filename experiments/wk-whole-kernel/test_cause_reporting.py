@@ -28,6 +28,17 @@ class SavedReportClock(unittest.TestCase):
 
 
 class LinkedCompilerCauses(unittest.TestCase):
+    def test_pointer_exchange_opcodes_share_the_typed_storage_stop(self):
+        rows=[dict(compiled=False,compiler_cause='assembly: opcode='+opcode+
+                   '; pointer exchange requires source alignment and typed pointer storage')
+              for opcode in ['XCHG64rm','CMPXCHG64rm']]
+        saved=copy.deepcopy(rows)
+        self.assertEqual({cause(row)for row in rows},
+            {'assembly: pointer exchange requires source alignment and typed pointer storage'})
+        self.assertEqual(rows,saved)
+        other='assembly: opcode=CMPXCHG64rm; unimplemented instruction'
+        self.assertEqual(report.normalize_cause_label(other),other)
+
     def test_btf_pointee_names_do_not_split_the_same_offset_check(self):
         rows = [dict(compiled=True, verification='verifier_failure',
                      verifier_class='other',

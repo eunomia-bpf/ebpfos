@@ -148,6 +148,11 @@ def normalize_cause_label(value):
     # not different variable-offset or negative-access failure mechanisms.
     value = re.sub(r'\bptr_\S+(?= invalid (?:variable offset|negative access):)',
                    'ptr_<type>', value)
+    # XCHG and CMPXCHG can stop at the same missing typed atomic-storage
+    # requirement. Their decoded opcodes remain diagnostic breakdowns.
+    value = re.sub(r'^(assembly: )opcode=[A-Za-z0-9_]+; '
+                   r'(pointer exchange requires source alignment and typed pointer storage)$',
+                   r'\1\2', value)
     # Provider names identify examples, not different linker mechanisms.
     return re.sub(r'^(component_link: component unit (?:source type|ABI) mismatch): .*',
                   r'\1: <symbol>', value)
@@ -155,7 +160,7 @@ def normalize_cause_label(value):
 
 def cause(row):
     if row.get('native_entry'): return 'native_entry: original native body; kfunc call boundary'
-    if not row['compiled'] and row.get('compiler_cause'): return row['compiler_cause']
+    if not row['compiled'] and row.get('compiler_cause'): return normalize_cause_label(row['compiler_cause'])
     if row.get('dependency_status') == 'dependency not compiled': return 'dependency not compiled'
     if row.get('dependency_status') == 'dependency binding unresolved': return 'dependency binding unresolved'
     stage = row['compiler_stage'] if not row['compiled'] else row.get('verifier_class', row['verification'])
