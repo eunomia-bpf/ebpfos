@@ -2315,3 +2315,27 @@ btf_get_module_btf,9594,"native-boundary: native inline arch_atomic_fetch_add in
 btf_put,9598,"native-boundary: native inline arch_atomic_fetch_add in btf_put: refused frame: non-scalar, computational o",native-boundary: outside original function lacks a checked native binding,btf_free_rcu
 btf_check_iter_arg,9602,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,btf_type_skip_modifiers
 register_btf_fmodret_id_set,9605,native-boundary,native-boundary: outside original function lacks a checked native binding,__register_btf_kfunc_id_set
+btf_ctx_arg_idx,9608,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_type_skip_modifiers
+btf_type_is_struct_ptr.10428,9609,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_type_skip_modifiers
+btf_is_prog_ctx_type,9611,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bpf_log;btf_is_projection_of;find_canonical_prog_ctx_type
+bpf_find_btf_id,9614,"native-boundary: native inline arch_atomic_fetch_add in bpf_find_btf_id: refused frame: non-scalar, computa",native-boundary: outside original function lacks a checked native binding,bpf_get_btf_vmlinux;btf_find_by_name_kind
+btf_type_resolve_ptr,9625,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_type_skip_modifiers
+btf_type_resolve_func_ptr,9626,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_type_resolve_ptr
+btf_type_is_i32,9628,native-boundary,native-boundary: outside original function lacks a checked native binding,__btf_type_int_is_regular
+btf_type_is_i64,9630,native-boundary,native-boundary: outside original function lacks a checked native binding,__btf_type_int_is_regular
+btf_type_is_primitive,9631,native-boundary,native-boundary: outside original function lacks a checked native binding,__btf_type_int_is_regular
+btf_member_is_reg_int,9632,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_type_id_size
+btf_type_id_size,9633,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_type_nosize_or_null
+btf_find_decl_tag_value,9641,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,btf_find_next_decl_tag
+btf_find_kptr,9649,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,btf_type_skip_modifiers
+btf_find_graph_root,9650,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,btf_find_by_name_kind;btf_find_decl_tag_value;kstrndup
+btf_parse_hdr,9656,native-boundary,native-boundary: outside original function lacks a checked native binding,__btf_verifier_log;btf_check_sec_info;btf_verifier_log
+btf_parse_str_sec,9657,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_verifier_log
+btf_check_all_metas,9658,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,btf_verifier_log
+btf_check_type_tags,9659,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_verifier_log
+btf_enum64_check_meta,9663,native-boundary,native-boundary: outside original function lacks a checked native binding,__btf_verifier_log_type;btf_name_valid_identifier;btf_verifier_log
+btf_df_resolve,9664,native-boundary,native-boundary: outside original function lacks a checked native binding,__btf_verifier_log_type
+btf_enum_check_member,9665,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_verifier_log_member
+btf_enum_check_kflag_member,9666,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_verifier_log_member
+btf_enum_log,9667,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_verifier_log
+btf_enum64_show,9668,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_show;btf_show_name;btf_show_start_type
