@@ -1,0 +1,6 @@
+cause,functions,owner
+btf_prototype: arg## modeled lifetime cannot be erased at global call,3,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,1,V
+assembly: inline asm,0,P
+codegen: unimplemented opcode,0,U
+dependency not compiled,0,P/U/V/SC

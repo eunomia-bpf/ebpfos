@@ -1,0 +1,17 @@
+function,module,status,stage,reason,diagnostic
+__x64_sys_getegid,kernel,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__x64_sys_getegid"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""__x64_sys_getegid"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+__x64_sys_geteuid,kernel,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__x64_sys_geteuid"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""__x64_sys_geteuid"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+__x64_sys_getgid,kernel,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__x64_sys_getgid"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""__x64_sys_getgid"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+__x64_sys_getuid,kernel,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__x64_sys_getuid"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""__x64_sys_getuid"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+dma_pgprot,kernel/dma,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""dma_pgprot"", ""reason"": ""native_entry_abi"", ""status"": ""nonregister_argument""}], ""function"": ""dma_pgprot"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+core_kernel_text,kernel,native,emit,native-entry: no_entry_trace_site,{}
+in_egroup_p,kernel,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""in_egroup_p"", ""reason"": ""native_entry_abi"", ""status"": ""nonregister_argument""}], ""function"": ""in_egroup_p"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+in_lock_functions,kernel/locking,native,emit,native-entry: no_entry_trace_site,{}
+irq_work_needs_cpu,kernel,native,emit,native-entry: no_entry_trace_site,{}
+jiffies_64_to_clock_t,kernel/time,native,emit,native-entry: no_entry_trace_site,{}
+ktime_get_boot_fast_ns,kernel/time,native,emit,native-entry: no_entry_trace_site,{}
+ktime_get_tai_fast_ns,kernel/time,native,emit,native-entry: no_entry_trace_site,{}
+perf_sample_event_took,kernel/events,emitted,,,{}
+perf_sched_delayed,kernel/events,emitted,,,{}
+running_clock,kernel/sched,native,emit,native-entry: no_entry_trace_site,{}
+sched_cpu_wait_empty,kernel/sched,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": ""sched_cpu_wait_empty"", ""function"": ""sched_cpu_wait_empty"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""sched_cpu_wait_empty"", ""function"": ""sched_cpu_wait_empty"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""sched_cpu_wait_empty"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"

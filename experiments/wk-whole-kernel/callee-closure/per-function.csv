@@ -1,0 +1,5 @@
+function,compiled,own_body_admitted,complete_load_admitted,closure_complete,linked,stop_subprogram,callee,cause,instruction,processed
+cap_capable,1,0,0,0,0,cap_capable,__do_trace_cap_capable,btf_prototype: native argument pointee must be scalar or a scalar-only struct,73,76
+sched_set_normal,1,1,0,0,0,__sched_setscheduler,cap_capable,btf_prototype: arg## modeled lifetime cannot be erased at global call,121,137
+sched_setattr,1,1,0,0,0,__sched_setscheduler,cap_capable,btf_prototype: arg## modeled lifetime cannot be erased at global call,111,128
+sched_setattr_nocheck,1,1,0,0,0,__sched_setscheduler,cap_capable,btf_prototype: arg## modeled lifetime cannot be erased at global call,111,128

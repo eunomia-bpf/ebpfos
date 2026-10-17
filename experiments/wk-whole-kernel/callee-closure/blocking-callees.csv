@@ -1,0 +1,3 @@
+callee,functions_blocked,body,cause,owner
+cap_capable,3,real compiled global,btf_prototype: arg## modeled lifetime cannot be erased at global call,U
+__do_trace_cap_capable,1,provided native; caller contract refused,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V

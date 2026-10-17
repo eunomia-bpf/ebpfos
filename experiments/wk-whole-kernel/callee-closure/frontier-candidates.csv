@@ -1,0 +1,17 @@
+function,source,pointer_arguments,selection,prior_linked
+perf_sample_event_took,kernel-src/kernel/events/core.c,0,current own/whole-load offer; scalar transport; ordinary live logic,0
+perf_sched_delayed,kernel-src/kernel/events/core.c,0,current own/whole-load offer; scalar transport; ordinary live logic,0
+irq_work_needs_cpu,kernel-src/kernel/irq_work.c,0,current own/whole-load offer; scalar transport; ordinary live logic,0
+ktime_get_boot_fast_ns,kernel-src/kernel/time/timekeeping.c,0,current own/whole-load offer; scalar transport; ordinary live logic,0
+ktime_get_tai_fast_ns,kernel-src/kernel/time/timekeeping.c,0,current own/whole-load offer; scalar transport; ordinary live logic,0
+jiffies_64_to_clock_t,kernel-src/kernel/time/time.c,0,current own/whole-load offer; scalar transport; ordinary live logic,0
+dma_pgprot,kernel-src/kernel/dma/mapping.c,0,current own/whole-load offer; scalar transport; ordinary live logic,0
+in_lock_functions,kernel-src/kernel/locking/spinlock.c,0,current own/whole-load offer; scalar transport; ordinary live logic,0
+running_clock,kernel-src/kernel/sched/clock.c,0,current own/whole-load offer; scalar transport; ordinary live logic,0
+sched_cpu_wait_empty,kernel-src/kernel/sched/core.c,0,current own/whole-load offer; scalar transport; ordinary live logic,0
+in_egroup_p,kernel-src/kernel/groups.c,0,current own/whole-load offer; scalar transport; ordinary live logic,0
+core_kernel_text,kernel-src/kernel/extable.c,0,current own/whole-load offer; scalar transport; ordinary live logic,0
+__x64_sys_getegid,kernel-src/kernel/sys.c,0,current own/whole-load offer; scalar transport; ordinary live logic,0
+__x64_sys_getgid,kernel-src/kernel/sys.c,0,current own/whole-load offer; scalar transport; ordinary live logic,0
+__x64_sys_geteuid,kernel-src/kernel/sys.c,0,current own/whole-load offer; scalar transport; ordinary live logic,0
+__x64_sys_getuid,kernel-src/kernel/sys.c,0,current own/whole-load offer; scalar transport; ordinary live logic,0

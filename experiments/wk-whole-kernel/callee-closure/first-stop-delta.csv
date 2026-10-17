@@ -1,0 +1,4 @@
+function,previous_cause,cause,previous_instruction,instruction,newly_admitted,advanced_instruction,comparison
+sched_set_normal,ownership: # must be referenced or trusted,btf_prototype: arg## modeled lifetime cannot be erased at global call,121,121,0,0,different closure recipe; same image and root body; cause changed at same PC
+sched_setattr,ownership: # must be referenced or trusted,btf_prototype: arg## modeled lifetime cannot be erased at global call,111,111,0,0,different closure recipe; same image and root body; cause changed at same PC
+sched_setattr_nocheck,ownership: # must be referenced or trusted,btf_prototype: arg## modeled lifetime cannot be erased at global call,111,111,0,0,different closure recipe; same image and root body; cause changed at same PC

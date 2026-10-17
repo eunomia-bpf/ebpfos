@@ -1,0 +1,5 @@
+function,canonical_BusyBox_member,own_body_admitted,closure_complete,linked,scope
+cap_capable,True,0,0,0,four selected entries; no full BusyBox census
+sched_set_normal,False,1,0,0,four selected entries; no full BusyBox census
+sched_setattr,False,1,0,0,four selected entries; no full BusyBox census
+sched_setattr_nocheck,False,1,0,0,four selected entries; no full BusyBox census

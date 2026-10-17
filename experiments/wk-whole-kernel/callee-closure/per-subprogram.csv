@@ -1,0 +1,8 @@
+caller,body,verdict,cause,instruction
+cap_capable,cap_capable,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,73
+sched_set_normal,sched_set_normal,admitted,,
+sched_set_normal,__sched_setscheduler,rejected,btf_prototype: arg## modeled lifetime cannot be erased at global call,121
+sched_setattr,sched_setattr,admitted,,
+sched_setattr,__sched_setscheduler,rejected,btf_prototype: arg## modeled lifetime cannot be erased at global call,111
+sched_setattr_nocheck,sched_setattr_nocheck,admitted,,
+sched_setattr_nocheck,__sched_setscheduler,rejected,btf_prototype: arg## modeled lifetime cannot be erased at global call,111
