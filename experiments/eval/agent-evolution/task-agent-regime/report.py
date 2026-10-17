@@ -14,6 +14,7 @@ def extract(raw,out,arms=('forward','reverse'),emit_analysis=True,live_proposal=
    for name in ['controller','v0.o','task-manager.o','fields.tsv']+([]if live_proposal else['v1.o']):assert prepared.extractfile(name).read()==guests.extractfile(f'guest/{arm}-guest/fs/{name}').read(),(arm,name)
  for arm in arms:
   f=raw/arm;s=json.loads(gzip.decompress((f/'summary.json.gz').read_bytes()));assert int(gzip.decompress((f/'controller.rc.gz').read_bytes()))==s['errors']==0 and bool(s['reverse'])==arm.endswith('reverse')and s['selected_pid']!=s['control_pid']and s['clock']=='CLOCK_MONOTONIC'
+  legacy_units=int(s.get('legacy_units',1048576));assert 0<legacy_units<=4194304
   for when in ['before','after']:assert gzip.decompress((f/f'clock-{when}.gz').read_bytes()).strip()==b'tsc'
   command=json.loads(gzip.decompress((raw/f'{arm}-command.json.gz').read_bytes()));assert command['image_sha256']=='4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c'
   data={name:reuse.rows(f/(name+'.csv.gz'))for name in ['checks','samples','windows','requests','admissions','trials','decisions','releases']}
@@ -46,7 +47,7 @@ def extract(raw,out,arms=('forward','reverse'),emit_analysis=True,live_proposal=
      if s.get('short_circuit',False)and round+1<rounds:assert fast and less
     if s.get('short_circuit',False):assert rounds==3 or not(timing and fewer)
     else:assert rounds==3
-    begin=int(decision['qualification_begin_ns']);end=int(decision['decision_ns']);cold=int(decision['cold_charge_ns']);qualified=int(decision['qualification_ns']);remaining=1048576 if client=='L'else 65536
+    begin=int(decision['qualification_begin_ns']);end=int(decision['decision_ns']);cold=int(decision['cold_charge_ns']);qualified=int(decision['qualification_ns']);remaining=legacy_units if client=='L'else 65536
     assert cold==(int(s['cold_end_ns'])-int(s['cold_begin_ns'])if position==0 and client=='L'else 0)and qualified==end-begin+cold>0
     assert begin<int(window[prefix+'0-before']['begin_ns'])<int(window[prefix+str(rounds-1)+'-after']['end_ns'])<end
     gain=min(saving);fits=gain*remaining>qualified*4096;keep=timing and fewer and fits
@@ -60,7 +61,7 @@ def extract(raw,out,arms=('forward','reverse'),emit_analysis=True,live_proposal=
    assert not any(int(window['deployed-legacy']['end_ns'])<int(r['begin_ns'])<int(window['shifted-existing-view']['end_ns'])for r in rr if r['copy']==copy)
    assert sample['rollback-raw-probe']['version']=='0'and sample['rollback-raw-probe']['retries']==sample['rollback-raw-probe']['units']=='64'
    b,p,a=[int(sample[k]['duration_ns'])for k in ['native-legacy-before','deployed-legacy','native-legacy-after']]
-   comparisons.append(dict(arm=arm,copy=copy,initial_keep=initial['keep'],post_deployment_rollback=monitor['post_deployment_rollback'],units=1048576,native_before_ns=b,deployed_ns=p,native_after_ns=a,deployed_over_native_mean=2*p/(b+a),signed_saving_vs_faster_native_ns=min(b,a)-p,initial_qualification_ns=initial['qualification_ns'],monitor_qualification_ns=monitor['qualification_ns'],observed_gain_exceeds_initial_qualification=min(b,a)-p>initial['qualification_ns'],observed_gain_exceeds_both_qualifications=min(b,a)-p>initial['qualification_ns']+monitor['qualification_ns'],scope='Steady legacy loop; qualification/cold/monitoring/retirement are separate; no net lifetime profit'))
+   comparisons.append(dict(arm=arm,copy=copy,initial_keep=initial['keep'],post_deployment_rollback=monitor['post_deployment_rollback'],units=legacy_units,native_before_ns=b,deployed_ns=p,native_after_ns=a,deployed_over_native_mean=2*p/(b+a),signed_saving_vs_faster_native_ns=min(b,a)-p,initial_qualification_ns=initial['qualification_ns'],monitor_qualification_ns=monitor['qualification_ns'],observed_gain_exceeds_initial_qualification=min(b,a)-p>initial['qualification_ns'],observed_gain_exceeds_both_qualifications=min(b,a)-p>initial['qualification_ns']+monitor['qualification_ns'],scope='Steady legacy loop; qualification/cold/monitoring/retirement are separate; no net lifetime profit'))
    for version in range(2):
     members=[r for r in aa if r['copy']==copy and int(r['version'])==version];assert len(members)==s.get('exports_per_view',1)
     for index,member in enumerate(members):

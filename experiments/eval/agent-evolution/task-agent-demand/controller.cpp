@@ -7,8 +7,8 @@
 #include <termios.h>
 #include "../../../rt-live/component_artifact.h"
 
-static int regime(bool reverse,bool short_circuit=false,bool matched_episodes=false,bool observed=false,bool binary=false,bool demand=false){
- alarm(180);int errors=0;
+static int regime(bool reverse,bool short_circuit=false,bool matched_episodes=false,bool observed=false,bool binary=false,bool demand=false,unsigned legacy_units=1048576){
+ alarm(360);int errors=0;
  std::ofstream checks("/output/checks.csv"),samples("/output/samples.csv"),windows("/output/windows.csv"),requests("/output/requests.csv"),admissions("/output/admissions.csv"),trials("/output/trials.csv"),decisions("/output/decisions.csv"),releases("/output/releases.csv");
  checks<<"check,actual,expected,passed\n";
  samples<<"copy,phase,client,version,actor,pid,units,completed,mmap_calls,munmap_calls,retries,errors,maps_before,maps_after,duration_ns\n";
@@ -89,18 +89,18 @@ static int regime(bool reverse,bool short_circuit=false,bool matched_episodes=fa
   decisions<<position<<','<<copy<<','<<mode<<','<<was_kept<<','<<timing<<','<<fewer<<','<<saving<<','<<remaining<<','<<begin<<','<<decision_time<<','<<cold<<','<<qualification<<','<<fits<<','<<keep<<'\n';decisions.flush();select(copy,keep?1:0,mode=='L'?(keep?"initial-keep":"initial-rollback"):(keep?"monitor-keep":"monitor-rollback"));return keep;
  };
  for(int position=0;position<3&&!errors&&!observed;++position){int copy=reverse?2-position:position;
-  auto native_episode=[&](const char*side){auto begin=stamp();window(copy,std::string("native-legacy-")+side,'L',-1,1048576);window(copy,std::string("native-aligned-")+side,'N',-1,65536);window(copy,std::string("native-aligned-second-")+side,'N',-1,65536);window(copy,std::string("native-raw-")+side,'L',-1,64);auto end=stamp();episodes<<position<<','<<copy<<",native-"<<side<<','<<begin<<','<<end<<','<<end-begin<<",0\n";episodes.flush();};
+  auto native_episode=[&](const char*side){auto begin=stamp();window(copy,std::string("native-legacy-")+side,'L',-1,legacy_units);window(copy,std::string("native-aligned-")+side,'N',-1,65536);window(copy,std::string("native-aligned-second-")+side,'N',-1,65536);window(copy,std::string("native-raw-")+side,'L',-1,64);auto end=stamp();episodes<<position<<','<<copy<<",native-"<<side<<','<<begin<<','<<end<<','<<end-begin<<",0\n";episodes.flush();};
   select(copy,-1,"native-before");
-  if(matched_episodes)native_episode("before");else{window(copy,"native-legacy-before",'L',-1,1048576);window(copy,"native-aligned-before",'N',-1,65536);}
+  if(matched_episodes)native_episode("before");else{window(copy,"native-legacy-before",'L',-1,legacy_units);window(copy,"native-aligned-before",'N',-1,65536);}
   auto episode_begin=stamp();
-  bool first=qualify(position,copy,'L',false,1048576);window(copy,"deployed-legacy",'L',first?1:0,1048576);
+  bool first=qualify(position,copy,'L',false,legacy_units);window(copy,"deployed-legacy",'L',first?1:0,legacy_units);
   // Workload input changes while the previously chosen view remains selected.
   // The agent decision below sees only new measurements; it has no mode test.
   window(copy,"shifted-existing-view",'N',first?1:0,65536);
   bool next=qualify(position,copy,'N',first,65536);window(copy,"after-monitor",'N',next?1:0,65536);window(copy,"rollback-raw-probe",'L',next?1:0,64);
   select(copy,-1,"restore-native");
   if(matched_episodes){auto end=stamp();episodes<<position<<','<<copy<<",agent,"<<episode_begin<<','<<end<<','<<end-episode_begin<<','<<(position==0?cold_end-cold_begin:0)<<'\n';episodes.flush();native_episode("after");}
-  else{window(copy,"native-legacy-after",'L',-1,1048576);window(copy,"native-aligned-after",'N',-1,65536);}
+  else{window(copy,"native-legacy-after",'L',-1,legacy_units);window(copy,"native-aligned-after",'N',-1,65536);}
  }
  if(observed)for(int copy=0;copy<3;++copy){if(demand){select(copy,-1,"observed-native-before-load");load_views(copy,2*copy,2);}for(int version=0;version<2;++version){select(copy,version,"observed-entry");window(copy,"observed-legacy",'L',version,64);window(copy,"observed-aligned",'N',version,64);}}
  check("final native selection",rt_task_view_select(manager.object,-1),0);Command stop{'X',0};write(commands[1],&stop,sizeof(stop));int status=0;check("wait held process",waitpid(control,&status,0),control);check("held process exit",status,0);::close(commands[1]);::close(reports[0]);::close(backing);check("shared stack released",munmap(stack,1<<20),0);
@@ -108,6 +108,6 @@ static int regime(bool reverse,bool short_circuit=false,bool matched_episodes=fa
  if(component.counts>=0){struct Key{unsigned pid,slot;}key{},next{};bool first=true;while(!bpf_map_get_next_key(component.counts,first?nullptr:&key,&next)){key=next;first=false;unsigned long long n=0;if(!bpf_map_lookup_elem(component.counts,&key,&n))observed_calls<<key.pid<<','<<key.slot<<','<<n<<'\n';}}
  for(unsigned v=0;v<component.views.size();++v)component.detach(v);
  component.close_producers();close(manager);for(unsigned id:ids){bool gone=false;for(unsigned n=0;n<200;++n){int fd=bpf_prog_get_fd_by_id(id);if(fd<0){gone=errno==ENOENT;break;}::close(fd);usleep(1000);}releases<<id<<','<<gone<<'\n';check("graph released",gone,1);}auto retirement_end=stamp();
- std::ofstream("/output/summary.json")<<"{\"errors\":"<<errors<<",\"reverse\":"<<reverse<<",\"short_circuit\":"<<short_circuit<<",\"exports_per_view\":2,\"observed\":"<<observed<<",\"matched_episodes\":"<<matched_episodes<<",\"selected_pid\":"<<getpid()<<",\"control_pid\":"<<control<<",\"cold_begin_ns\":"<<cold_begin<<",\"cold_end_ns\":"<<cold_end<<",\"demand_admission\":"<<demand<<",\"binary_delivery\":"<<binary<<",\"live_proposal\":true,\"proposal_wait_begin_ns\":"<<proposal_wait_begin<<",\"proposal_wait_end_ns\":"<<proposal_wait_end<<",\"retirement_begin_ns\":"<<retirement_begin<<",\"retirement_end_ns\":"<<retirement_end<<",\"clock\":\"CLOCK_MONOTONIC\"}";return errors?12:0;
+ std::ofstream("/output/summary.json")<<"{\"errors\":"<<errors<<",\"reverse\":"<<reverse<<",\"short_circuit\":"<<short_circuit<<",\"exports_per_view\":2,\"observed\":"<<observed<<",\"matched_episodes\":"<<matched_episodes<<",\"selected_pid\":"<<getpid()<<",\"control_pid\":"<<control<<",\"cold_begin_ns\":"<<cold_begin<<",\"cold_end_ns\":"<<cold_end<<",\"legacy_units\":"<<legacy_units<<",\"demand_admission\":"<<demand<<",\"binary_delivery\":"<<binary<<",\"live_proposal\":true,\"proposal_wait_begin_ns\":"<<proposal_wait_begin<<",\"proposal_wait_end_ns\":"<<proposal_wait_end<<",\"retirement_begin_ns\":"<<retirement_begin<<",\"retirement_end_ns\":"<<retirement_end<<",\"clock\":\"CLOCK_MONOTONIC\"}";return errors?12:0;
 }
-int main(int argc,char**argv){if(argc!=3||(strcmp(argv[1],"forward")&&strcmp(argv[1],"reverse")&&strcmp(argv[1],"observed"))||(strcmp(argv[2],"eager")&&strcmp(argv[2],"demand")))return 2;return regime(!strcmp(argv[1],"reverse"),true,true,!strcmp(argv[1],"observed"),true,!strcmp(argv[2],"demand"));}
+int main(int argc,char**argv){if((argc!=3&&argc!=4)||(strcmp(argv[1],"forward")&&strcmp(argv[1],"reverse")&&strcmp(argv[1],"observed"))||(strcmp(argv[2],"eager")&&strcmp(argv[2],"demand")))return 2;unsigned units=1048576;if(argc==4){char*end=nullptr;errno=0;auto parsed=strtoul(argv[3],&end,10);if(errno||!*argv[3]||*end||!parsed||parsed>4194304)return 2;units=parsed;}return regime(!strcmp(argv[1],"reverse"),true,true,!strcmp(argv[1],"observed"),true,!strcmp(argv[2],"demand"),units);}

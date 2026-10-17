@@ -8,6 +8,7 @@ def extract(raw,out,live_proposal=False,arms=('forward','reverse')):
  counts=base.extract(raw,out,emit_analysis=False,live_proposal=live_proposal,arms=arms);episodes=[];comparisons=[];components=[];native_matches=[];publication=[];cold_total=retirement_total=0
  for arm in arms:
   f=raw/arm;s=json.loads(gzip.decompress((f/'summary.json.gz').read_bytes()));assert s['matched_episodes']and s['short_circuit']
+  legacy_units=int(s.get('legacy_units',1048576))
   ee=base.reuse.rows(f/'episodes.csv.gz');ss=base.reuse.rows(f/'samples.csv.gz');ww=base.reuse.rows(f/'windows.csv.gz');rr=base.reuse.rows(f/'requests.csv.gz');dd=base.reuse.rows(f/'decisions.csv.gz')
   cold=int(s['cold_end_ns'])-int(s['cold_begin_ns']);retirement=int(s['retirement_end_ns'])-int(s['retirement_begin_ns']);assert cold>0 and retirement>0
   cold_total+=cold;retirement_total+=retirement
@@ -25,8 +26,8 @@ def extract(raw,out,live_proposal=False,arms=('forward','reverse')):
    restore=next(r for r in rr if r['copy']==copy and r['phase']=='restore-native');assert int(restore['version'])==-1 and int(restore['end_ns'])<int(agent['end_ns'])
    forms={}
    for side in ['before','after']:
-    forms['native-'+side]=[(f'native-legacy-{side}','L',1048576,-1),(f'native-aligned-{side}','N',65536,-1),(f'native-aligned-second-{side}','N',65536,-1),(f'native-raw-{side}','L',64,-1)]
-   forms['agent']=[('deployed-legacy','L',1048576,int(initial['keep'])),('shifted-existing-view','N',65536,int(initial['keep'])),('after-monitor','N',65536,int(monitor['keep'])),('rollback-raw-probe','L',64,0)]
+    forms['native-'+side]=[(f'native-legacy-{side}','L',legacy_units,-1),(f'native-aligned-{side}','N',65536,-1),(f'native-aligned-second-{side}','N',65536,-1),(f'native-raw-{side}','L',64,-1)]
+   forms['agent']=[('deployed-legacy','L',legacy_units,int(initial['keep'])),('shifted-existing-view','N',65536,int(initial['keep'])),('after-monitor','N',65536,int(monitor['keep'])),('rollback-raw-probe','L',64,0)]
    agent_work=0
    for form,shape in forms.items():
     bound=e[form];previous=int(bound['begin_ns'])
@@ -40,7 +41,7 @@ def extract(raw,out,live_proposal=False,arms=('forward','reverse')):
    assert len({sum(x[2]for x in shape)for shape in forms.values()})==1
    raw_wall=int(agent['wall_ns']);cold_charge=int(agent['cold_charge_ns']);retirement_charge=retirement if position==2 else 0;charged=raw_wall+cold_charge+retirement_charge
    b,a=int(before['wall_ns']),int(after['wall_ns']);initial_wall=int(initial['qualification_ns'])-int(initial['cold_charge_ns']);monitor_wall=int(monitor['qualification_ns']);remainder=raw_wall-agent_work-initial_wall-monitor_wall;assert remainder>=0
-   comparisons.append(dict(arm=arm,position=position,copy=copy,initial_keep=bool(int(initial['keep'])),post_deployment_rollback=bool(int(monitor['was_kept']))and not bool(int(monitor['keep'])),matched_units=1179712,native_before_ns=b,agent_episode_ns=raw_wall,native_after_ns=a,cold_charge_ns=cold_charge,retirement_charge_ns=retirement_charge,charged_agent_ns=charged,signed_saving_vs_faster_native_ns=min(b,a)-charged,signed_saving_vs_native_mean_ns=(b+a)/2-charged,agent_over_native_mean=2*charged/(b+a),scope='Observed guest episode plus graph lifecycle; composition/startup/common setup/oracle windows excluded; no causal or lifetime-profit estimate'))
+   comparisons.append(dict(arm=arm,position=position,copy=copy,initial_keep=bool(int(initial['keep'])),post_deployment_rollback=bool(int(monitor['was_kept']))and not bool(int(monitor['keep'])),matched_units=legacy_units+131136,native_before_ns=b,agent_episode_ns=raw_wall,native_after_ns=a,cold_charge_ns=cold_charge,retirement_charge_ns=retirement_charge,charged_agent_ns=charged,signed_saving_vs_faster_native_ns=min(b,a)-charged,signed_saving_vs_native_mean_ns=(b+a)/2-charged,agent_over_native_mean=2*charged/(b+a),scope='Observed guest episode plus graph lifecycle; composition/startup/common setup/oracle windows excluded; no causal or lifetime-profit estimate'))
    components.extend([dict(arm=arm,position=position,copy=copy,component=name,charged_ns=duration)for name,duration in [('cold-load',cold_charge),('initial-qualification-without-cold',initial_wall),('useful-work-windows',agent_work),('monitor-qualification',monitor_wall),('selection-and-other-episode-overhead',remainder),('final-graph-retirement',retirement_charge)]])
   assert int(s['retirement_begin_ns'])>max(int(r['end_ns'])for r in ee)
   for phase in ['initial-keep','initial-rollback','monitor-rollback','restore-native']:

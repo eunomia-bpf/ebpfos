@@ -189,3 +189,5 @@ The [October17 native source-context contracts/CSVs](../../experiments/p-asm-fil
 
 
 The [October17 native boundary composition extract](../../experiments/p-asm-files/boundary-contract-composition-20261017/analysis.md) repeats default DictWriter CRLF. The private staged whitespace check stops before commit;explicit LF terminators repair all10 CSVs while an independent readback preserves every parsed row. Compressed publication-check-failure and publication-format records retain the defect and correction.
+
+WK cold-horizon preparation recurred on2026-10-17:two ad-hoc CSV writers used the default CRLF,so the explicit-path publication stopped at`git diff --cached --check` before any commit or KVM call. Normalize the two outputs to LF and use the shared writer for subsequent extracts. Raw:`results/wk-task-agent-cold-horizon-20261017T143328Z/preparation-whitespace-failure.json.gz`;[analysis/key data](../../experiments/eval/agent-evolution/task-agent-cold-horizon/preparation.md).

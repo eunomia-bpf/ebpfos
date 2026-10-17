@@ -6,9 +6,10 @@ ROOT=Path(__file__).resolve().parents[4]
 spec=importlib.util.spec_from_file_location('transport',ROOT/'experiments/eval/agent-evolution/task-agent-transport/report.py');base=importlib.util.module_from_spec(spec);spec.loader.exec_module(base)
 rows=base.rows;write=base.write
 PRIMARY=['eager-forward','demand-forward','demand-reverse','eager-reverse'];ARMS=PRIMARY+['observed']
-def extract(raw,out):
- counts=base.extract(raw,out,primary_arms=PRIMARY,binary_only=True);placement=[];summaries=[]
- for arm in ARMS:
+def extract(raw,out,*,primary_arms=None):
+ primary=PRIMARY if primary_arms is None else list(primary_arms);arms=primary+['observed']
+ counts=base.extract(raw,out,primary_arms=primary,binary_only=True);placement=[];summaries=[]
+ for arm in arms:
   f=raw/arm;s=json.loads(gzip.decompress((f/'summary.json.gz').read_bytes()));demand=arm.startswith('demand')or arm=='observed';assert s['demand_admission']==demand
   windows=rows(f/'admission-windows.csv.gz');aa=rows(f/'admissions.csv.gz');assert len(windows)==(3 if demand else 1)and len(aa)==12
   order=[2,1,0]if arm.endswith('reverse')else[0,1,2]
@@ -46,14 +47,14 @@ def extract(raw,out):
  for r in phases:
   if r['phase']=='profile-live-proposal-admission':r['phase']='profile-live-proposal-manager-and-eager-admission';r['note']='Eager: all graphs in cold; demand: graphs loaded within each actual qualification and episode'
  write(out/'phase-scope.csv',phases)
- counts['demand_primary_admission_ns']=sum(r['admission_ns']for r in placement if r['arm']in PRIMARY and r['charged_within']=='initial-qualification');counts['eager_primary_admission_ns']=sum(r['admission_ns']for r in placement if r['arm']in PRIMARY and r['charged_within']=='cold-first-copy')
+ counts['demand_primary_admission_ns']=sum(r['admission_ns']for r in placement if r['arm']in primary and r['charged_within']=='initial-qualification');counts['eager_primary_admission_ns']=sum(r['admission_ns']for r in placement if r['arm']in primary and r['charged_within']=='cold-first-copy')
  checks=rows(raw/'observed/checks.csv.gz');refusals=[r for r in checks if r['check']in ['duplicate views refuse','outside manifest refuses']];assert len(refusals)==6 and all(r['passed']=='1'and int(r['actual'])<0 for r in refusals)
  counts['duplicate_and_outside_range_refusals']=len(refusals)
  write(out/'counts.csv',[dict(metric=k,value=v)for k,v in counts.items()])
  totals=rows(out/'episode-totals.csv');table='\n'.join(f"| {r['arm']} | {r['initial_keeps']}/3 | {r['post_deployment_rollbacks']} | {r['positive_signed_episodes']}/3 | {int(r['sum_signed_saving_vs_faster_native_ns'])/1e9:+.3f} |"for r in totals)
  loads='\n'.join(f"| {r['arm']} | {r['load_operations']} | {r['graphs_loaded_before_first_decision']} | {r['pre_episode_cold_ns']/1e6:.3f} | {r['admission_ns']/1e6:.3f} |"for r in summaries)
  signed_outcome='All four charged boot sums remain negative.'if all(int(r['sum_signed_saving_vs_faster_native_ns'])<0 for r in totals)else'All signed boot outcomes remain in the table.'
- demand_times='/'.join(f"{r['admission_ns']/1e6:.3f}"for r in summaries if r['arm']in PRIMARY and r['demand']);eager_times='/'.join(f"{r['admission_ns']/1e6:.3f}"for r in summaries if r['arm']in PRIMARY and not r['demand'])
+ demand_times='/'.join(f"{r['admission_ns']/1e6:.3f}"for r in summaries if r['arm']in primary and r['demand']);eager_times='/'.join(f"{r['admission_ns']/1e6:.3f}"for r in summaries if r['arm']in primary and not r['demand'])
  questions=[('coverage','Same two exports admit on demand and are witnessed at actual entry; no new names','admissions.csv;exports.csv;observed-entry.csv','No new coverage epoch or all-eBPF closure'),('overhead','Only four required graphs load at each demand qualification; every interval remains inside charged episode','admission-placement.csv;cost-components.csv','Deferred verification is still real cost; no ordinary-call price inferred'),('switching','Immutable views append at stable indices; chosen task selects only verified exports and later restores','requests.csv;admission-placement.csv;sharing.csv','No machine-wide pause bound or arbitrary shared-state compatibility'),('safety','Repeated/outside ranges refuse; all real graph metadata and releases persist across batches','observed-checks.csv;observed-admissions.csv;observed-releases.csv','Cold API checks do not replace verifier; native memory owner and finite inputs'),('usefulness','All signed eager/demand episodes and actual decisions retained','models.csv;episode-comparisons.csv;episode-totals.csv','Fixed template and sequential shared-host boots; no causal/future/lifetime profit')]
  write(out/'research-questions.csv',[dict(question=q,result=r,evidence=e,limit=l)for q,r,e,l in questions])
  (out/'analysis.md').write_text(f'''# On-demand verification charged inside agent qualification
