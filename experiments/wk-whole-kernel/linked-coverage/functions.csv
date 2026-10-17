@@ -1635,6 +1635,9 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 5207,log_buf_len_get,kernel/printk,kernel-src/kernel/printk/printk.c,False,False,False,False,RT-batch-26
 16427,lpit_read_residency_count_address,drivers/acpi,kernel-src/drivers/acpi/acpi_lpit.c,False,False,False,False,RT-batch-26
 11190,lru_add_drain,mm,kernel-src/mm/swap.c,False,False,True,True,RT-batch-26;SCH-cpu-offset-joins;WK-EV364
+11204,lru_add_drain_all,mm,kernel-src/mm/swap.c,False,False,False,False,WK-ready-mm
+11206,lru_add_drain_per_cpu,mm,kernel-src/mm/swap.c,False,False,False,False,WK-ready-mm
+11207,lru_cache_disable,mm,kernel-src/mm/swap.c,False,False,False,False,WK-ready-mm
 11197,lru_note_cost_unlock_irq,mm,kernel-src/mm/swap.c,False,False,False,False,RT-batch-26
 1871,mach_reboot_fixups,arch/x86/kernel,kernel-src/arch/x86/kernel/reboot.c,False,False,False,False,RT-batch-26
 1879,machine_emergency_restart,arch/x86/kernel,kernel-src/arch/x86/kernel/reboot.c,False,False,False,False,RT-batch-26
@@ -1645,6 +1648,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 8525,map_check_no_btf,kernel/bpf,kernel-src/kernel/bpf/syscall.c,False,False,False,False,RT-batch-26
 11993,map_kernel_pages_prepare,mm,kernel-src/mm/memory.c,False,False,False,False,RT-batch-26
 8851,map_seq_stop,kernel/bpf,kernel-src/kernel/bpf/inode.c,False,False,False,False,RT-batch-26
+11222,mapping_evict_folio,mm,kernel-src/mm/truncate.c,False,False,False,False,WK-ready-mm
 2231,mask_lapic_irq,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/io_apic.c,False,False,False,False,RT-batch-26
 16117,match_any,drivers/acpi,kernel-src/drivers/acpi/glue.c,False,False,False,False,RT-batch-26
 1064,match_id,arch/x86/kernel,kernel-src/arch/x86/kernel/probe_roms.c,False,False,False,False,RT-batch-26
@@ -2088,6 +2092,8 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 15459,sha256_finup_2x_is_optimized,lib/crypto,kernel-src/lib/crypto/sha256.c,False,False,False,False,RT-batch-26
 15458,sha256_init,lib/crypto,kernel-src/lib/crypto/sha256.c,False,False,False,False,RT-batch-26
 11390,shmem_error_remove_folio,mm,kernel-src/mm/shmem.c,False,False,False,False,RT-batch-26
+11393,shmem_mapping,mm,kernel-src/mm/shmem.c,False,False,False,False,WK-ready-mm
+11378,shmem_truncate_range,mm,kernel-src/mm/shmem.c,False,False,False,False,WK-ready-mm
 11435,shmem_uncharge,mm,kernel-src/mm/shmem.c,False,False,False,False,RT-batch-26
 12258,should_defer_flush,mm,kernel-src/mm/rmap.c,False,False,False,False,RT-batch-26
 13339,shrink_dcache_parent,fs,kernel-src/fs/dcache.c,False,True,False,False,RT-batch-26
@@ -2315,6 +2321,8 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 12338,vm_unmap_aliases,mm,kernel-src/mm/vmalloc.c,False,False,False,False,RT-batch-26
 12094,vm_unmapped_area,mm,kernel-src/mm/mmap.c,False,False,True,True,RT-batch-26;SCH-cpu-offset-joins;WK-EV364
 12415,vma_fs_can_writeback,mm,kernel-src/mm/vma.c,False,False,False,False,RT-batch-26
+11432,vma_is_anon_shmem,mm,kernel-src/mm/shmem.c,False,False,False,False,WK-ready-mm
+11433,vma_is_shmem,mm,kernel-src/mm/shmem.c,False,False,False,False,WK-ready-mm
 12113,vma_is_special_mapping,mm,kernel-src/mm/mmap.c,False,False,False,False,RT-batch-26
 12037,vma_pgtable_walk_begin,mm,kernel-src/mm/memory.c,False,False,False,False,RT-batch-26
 12038,vma_pgtable_walk_end,mm,kernel-src/mm/memory.c,False,False,False,False,RT-batch-26
@@ -2398,6 +2406,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 711,zhaoxin_pmu_enable_fixed,arch/x86/events/zhaoxin,kernel-src/arch/x86/events/zhaoxin/core.c,False,False,False,False,RT-batch-26
 702,zhaoxin_pmu_event_map,arch/x86/events/zhaoxin,kernel-src/arch/x86/events/zhaoxin/core.c,False,False,False,False,RT-batch-26
 15545,zlib_inflate_workspacesize,lib/zlib_inflate,kernel-src/lib/zlib_inflate/inflate.c,False,False,False,False,RT-batch-26
+11338,zone_reclaimable_pages,mm,kernel-src/mm/vmscan.c,False,False,False,False,WK-ready-mm
 15582,zstd_dctx_workspace_bound,lib/zstd,kernel-src/lib/zstd/zstd_decompress_module.c,False,False,False,False,RT-batch-26
 15578,zstd_dstream_workspace_bound,lib/zstd,kernel-src/lib/zstd/zstd_decompress_module.c,False,False,False,False,RT-batch-26
 15569,zstd_is_error,lib/zstd,kernel-src/lib/zstd/zstd_decompress_module.c,False,False,False,False,RT-batch-26

@@ -97,6 +97,10 @@ addition,irq_unlock_sparse,False,False,False,RT-batch-26,former RT2230 headline
 addition,is_visible,False,False,False,RT-batch-26;U-field-storage-layout-20261017,former RT2230 headline
 addition,lbr_is_visible,False,False,False,RT-batch-26;U-field-storage-layout-20261017,former RT2230 headline
 addition,legacy_pm_power_off,False,False,False,RT-batch-26,former RT2230 headline
+addition,lru_add_drain_all,False,False,False,WK-ready-mm,former RT2230 headline
+addition,lru_add_drain_per_cpu,False,False,False,WK-ready-mm,former RT2230 headline
+addition,lru_cache_disable,False,False,False,WK-ready-mm,former RT2230 headline
+addition,mapping_evict_folio,False,False,False,WK-ready-mm,former RT2230 headline
 addition,mem_is_visible,False,False,False,RT-batch-26;U-field-storage-layout-20261017,former RT2230 headline
 addition,msleep_interruptible,False,False,False,RT-batch-26,former RT2230 headline
 addition,mutex_lock,False,False,False,RT-batch-26,former RT2230 headline
@@ -143,6 +147,8 @@ addition,schedule_timeout_idle,False,False,False,RT-batch-26,former RT2230 headl
 addition,schedule_timeout_interruptible,False,False,False,RT-batch-26,former RT2230 headline
 addition,schedule_timeout_killable,False,False,False,RT-batch-26,former RT2230 headline
 addition,schedule_timeout_uninterruptible,False,False,False,RT-batch-26,former RT2230 headline
+addition,shmem_mapping,False,False,False,WK-ready-mm,former RT2230 headline
+addition,shmem_truncate_range,False,False,False,WK-ready-mm,former RT2230 headline
 addition,srcu_readers_active,False,False,False,RT-batch-26,former RT2230 headline
 addition,start_poll_synchronize_rcu,False,False,False,RT-batch-26,former RT2230 headline
 addition,start_poll_synchronize_rcu_full,False,False,False,RT-batch-26,former RT2230 headline
@@ -162,6 +168,8 @@ addition,uprobe_get_trap_addr,False,False,False,RT-batch-26,former RT2230 headli
 addition,uprobe_pre_sstep_notifier,False,False,False,RT-batch-26,former RT2230 headline
 addition,uprobe_unregister_sync,False,False,False,RT-batch-26,former RT2230 headline
 addition,usleep_range_state,False,False,False,RT-batch-26,former RT2230 headline
+addition,vma_is_anon_shmem,False,False,False,WK-ready-mm,former RT2230 headline
+addition,vma_is_shmem,False,False,False,WK-ready-mm,former RT2230 headline
 addition,watchdog_check_skew_remote,False,False,False,RT-batch-26,former RT2230 headline
 addition,x86_perf_get_lbr,False,False,False,RT-batch-26;U-field-storage-layout-20261017,former RT2230 headline
 addition,x86_pmu_dead_cpu,False,False,False,RT-batch-26;U-field-storage-layout-20261017,former RT2230 headline
@@ -171,3 +179,4 @@ addition,x86_pmu_max_precise,False,False,False,RT-batch-26;U-field-storage-layou
 addition,x86_pmu_prepare_cpu,False,False,False,RT-batch-26;U-field-storage-layout-20261017,former RT2230 headline
 addition,x86_pmu_starting_cpu,False,False,False,RT-batch-26;U-field-storage-layout-20261017,former RT2230 headline
 addition,zhaoxin_pmu_enable_all,False,False,False,RT-batch-26;U-field-storage-layout-20261017,former RT2230 headline
+addition,zone_reclaimable_pages,False,False,False,WK-ready-mm,former RT2230 headline

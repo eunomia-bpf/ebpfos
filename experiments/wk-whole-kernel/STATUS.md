@@ -4,12 +4,12 @@
 
 | Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,402/20,965** | ≥165 witnessed (any wave) | Unmeasured |
+| Whole image | **2,411/20,965** | ≥165 witnessed (any wave) | Unmeasured |
 | Target kernel/sched | **275/827** | ≥68 witnessed (any wave) | Unmeasured |
 | VFS core fs/*.c | **97/1,684** | ≥12 witnessed (any wave) | Unmeasured |
 | BusyBox paths | **146/1,012** | ≥126 witnessed (any wave) | Unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,399 +3 distinct scoped lane names;scheduler +3 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,399,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,399 +12 distinct scoped lane names;scheduler +3 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,399,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
 Per-process plus agent evolution: **2 bounded no-hook loops; memory component 2 exports**. **PoC8 remains unaccepted; profile variants stopped.** [Latest image comparison](image-registration/analysis.md):2 unchanged perf sources/3 KVM boots;1 existing link retained/restored,10 entry-byte checks,**0 new names**. `perf_sample_event_took`still refuses the existing per-CPU store before instruction0 on both images(BTF41180→41301);0 advanced/0 regressed. Hits/cost unmeasured. [Credential closure](callee-closure/analysis.md)remains4 compiled/3 own/**0 complete-load/0 closure/0 links**,with caller RCU lifetime and native pointee stops.

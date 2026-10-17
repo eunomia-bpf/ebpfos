@@ -35,6 +35,12 @@ WK-image-registration,decoded_nonzero_targets,8
 WK-image-registration,controller_errors,0
 WK-image-registration,normal_restored,1
 WK-image-registration,failure_restored,1
+WK-ready-mm,functions,9
+WK-ready-mm,entry_byte_checks,90
+WK-ready-mm,decoded_nonzero_targets,72
+WK-ready-mm,controller_errors,0
+WK-ready-mm,normal_restored,9
+WK-ready-mm,failure_restored,9
 WK-ready-scheduler,functions,1
 WK-ready-scheduler,entry_byte_checks,10
 WK-ready-scheduler,decoded_nonzero_targets,8
