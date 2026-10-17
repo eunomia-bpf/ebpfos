@@ -437,3 +437,20 @@ __initstub__kmod_amd__389_1391_print_s5_reset_status_mmio7,1717,native-boundary,
 amd_check_microcode,1722,native-boundary,native-boundary: outside original function lacks a checked native binding,on_each_cpu_cond_mask;zenbleed_check_cpu
 zenbleed_check_cpu,1723,native-boundary,native-boundary: outside original function lacks a checked native binding,zen2_zenbleed_check
 __initstub__kmod_microcode__356_932_microcode_init7,1732,native-boundary,native-boundary: outside original function lacks a checked native binding,microcode_init
+microcode_bsp_syscore_resume,1739,native-boundary,native-boundary: outside original function lacks a checked native binding,microcode_bsp_resume
+microcode_bsp_resume,1740,native-boundary: native inline native_cpuid in microcode_bsp_resume: refused frame: inline frame is incompl,native-boundary: outside original function lacks a checked native binding,reload_ucode_amd
+load_ucode_bsp,1741,native-boundary: native inline native_cpuid in load_ucode_bsp: refused frame: inline frame is incomplete or,native-boundary: outside original function lacks a checked native binding,early_parse_cmdline;load_ucode_amd_bsp;load_ucode_intel_bsp;microcode_loader_disabled
+intel_collect_cpu_info,1747,native-boundary: native inline native_cpuid in intel_collect_cpu_info: refused frame: inline frame is incom,native-boundary: outside original function lacks a checked native binding,intel_get_platform_id
+__initstub__kmod_microcode__342_779_save_builtin_microcodeearly,1749,native-boundary,native-boundary: outside original function lacks a checked native binding,save_builtin_microcode
+save_builtin_microcode,1750,native-boundary,native-boundary: outside original function lacks a checked native binding,get_microcode_blob;microcode_loader_disabled;save_microcode_patch
+get_microcode_blob,1751,native-boundary,native-boundary: outside original function lacks a checked native binding,find_microcode_in_initrd;intel_collect_cpu_info;load_builtin_intel_microcode;scan_microcode
+scan_microcode,1754,native-boundary,native-boundary: outside original function lacks a checked native binding,intel_find_matching_signature;intel_microcode_sanity_check
+load_ucode_intel_bsp,1755,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,get_microcode_blob
+staging_available,1760,native-boundary: native inline __rdmsr in staging_available: refused frame: intermediate inline value escap,native-boundary: outside original function lacks a checked native binding,x86_read_arch_cap_msr
+collect_cpu_info,1764,native-boundary,native-boundary: outside original function lacks a checked native binding,intel_collect_cpu_info
+exit_amd_microcode,1766,native-boundary,native-boundary: outside original function lacks a checked native binding,cleanup
+cleanup,1767,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,free_equiv_cpu_table
+__initstub__kmod_microcode__428_1221_save_microcode_in_initrdearly,1769,native-boundary,native-boundary: outside original function lacks a checked native binding,save_microcode_in_initrd
+save_microcode_in_initrd,1770,native-boundary: native inline native_cpuid in save_microcode_in_initrd: refused frame: inline frame is inc,native-boundary: outside original function lacks a checked native binding,_load_microcode_amd;find_blobs_in_containers;microcode_loader_disabled;scan_containers
+scan_containers,1772,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,verify_equivalence_table;verify_patch
+finalize_late_load_amd,1788,native-boundary,native-boundary: outside original function lacks a checked native binding,cleanup

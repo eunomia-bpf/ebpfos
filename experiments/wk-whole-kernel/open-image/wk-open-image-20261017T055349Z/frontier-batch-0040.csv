@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+1738,version_show.2238,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1739,microcode_bsp_syscore_resume,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1740,microcode_bsp_resume,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1741,load_ucode_bsp,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1742,early_parse_cmdline,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1743,load_ucode_ap,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,74,74,V
+1744,find_microcode_in_initrd,0,not_compiled,,codegen: aggregate returns are not supported,,,V
+1745,intel_microcode_sanity_check,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1746,intel_find_matching_signature,1,admitted,0,,,,
+1747,intel_collect_cpu_info,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1748,intel_get_platform_id,1,admitted,0,,,,
+1749,__initstub__kmod_microcode__342_779_save_builtin_microcodeearly,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1750,save_builtin_microcode,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1751,get_microcode_blob,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1752,save_microcode_patch,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1753,load_builtin_intel_microcode,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1754,scan_microcode,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1755,load_ucode_intel_bsp,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1756,__apply_microcode,1,rejected,-22,other: # is not a scalar,45,45,V
+1757,load_ucode_intel_ap,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,11,11,V
+1758,reload_ucode_intel,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,11,11,V
+1759,init_intel_microcode,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1760,staging_available,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1761,request_microcode_fw,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1762,apply_microcode_late,1,admitted,0,,,,
+1763,stage_microcode,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1764,collect_cpu_info,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1765,finalize_late_load,1,rejected,-22,other: kernel function kvfree args## pointer type UNKNOWN  is not supported,15,15,V
+1766,exit_amd_microcode,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1767,cleanup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1768,free_equiv_cpu_table,1,rejected,-22,other: kernel function vfree args## pointer type UNKNOWN  is not supported,16,16,V
+1769,__initstub__kmod_microcode__428_1221_save_microcode_in_initrdearly,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1770,save_microcode_in_initrd,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1771,find_blobs_in_containers,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1772,scan_containers,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1773,_load_microcode_amd,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1774,verify_equivalence_table,1,admitted,0,,,,
+1775,verify_patch,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1776,get_cutoff_revision,1,admitted,0,,,,
+1777,find_equiv_id,1,admitted,0,,,,
+1778,load_ucode_amd_bsp,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1779,__apply_microcode_amd,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1780,reload_ucode_amd,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1781,find_patch,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",22,22,V
+1782,load_ucode_amd_ap,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",19,19,V
+1783,apply_microcode_amd,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1784,init_amd_microcode,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1785,request_microcode_amd,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1786,microcode_fini_cpu_amd,1,rejected,-22,offset_bounds: value -# makes ptr_ pointer be out of bounds,11,11,V
+1787,collect_cpu_info_amd,1,rejected,-22,offset_bounds: value -# makes ptr_ pointer be out of bounds,42,42,V
+1788,finalize_late_load_amd,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1789,reserve_perfctr_nmi,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",48,48,V
+1790,reserve_evntsel_nmi,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",48,48,V
+1791,release_perfctr_nmi,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",48,48,V
+1792,release_evntsel_nmi,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",48,48,V
+1793,setup_acpi_sci,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1794,parse_pci,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",7,7,V
+1795,parse_acpi_use_timer_override,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1796,parse_acpi_skip_timer_override,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1797,parse_acpi_bgrt,1,admitted,0,,,,
+1798,parse_acpi,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1799,acpi_unregister_ioapic,1,admitted,0,,,,
+1800,acpi_unregister_gsi,1,admitted,0,,,,
+1801,acpi_unmap_cpu,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",55,55,V
