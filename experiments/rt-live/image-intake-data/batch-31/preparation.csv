@@ -1,0 +1,30 @@
+function,module,status,stage,reason,diagnostic
+__free_pages,mm,emitted,,,{}
+__check_sticky,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__check_sticky"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""__check_sticky"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+__register_binfmt,fs,emitted,,,{}
+cdev_set_parent,fs,emitted,,,{}
+count_strings_kernel,fs,native,emit,native-entry: emitted_native_contract_argument_0,{}
+defer_free_barrier,mm,emitted,,,{}
+do_truncate,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": ""do_truncate"", ""function"": ""do_truncate"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""do_truncate"", ""function"": ""do_truncate"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""do_truncate"", ""status"": ""missing_compiled_dependency""}], ""register_refusals"": [{""function"": ""do_truncate"", ""native_arguments"": 5, ""prototype_layout_index"": 1, ""status"": ""source_prototype_layout""}], ""source"": ""closure-selection""}"
+free_pages_nolock,mm,emitted,,,{}
+generic_permission,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""generic_permission"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""generic_permission"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+generic_write_checks,fs,emitted,,,{}
+get_anon_bdev,fs,emitted,,,{}
+gfp_pfmemalloc_allowed,mm,emitted,,,{}
+kill_anon_super,fs,emitted,,,{}
+may_create_dentry,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""may_create_dentry"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""may_create_dentry"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+memfd_check_seals_mmap,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""memfd_check_seals_mmap"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""memfd_check_seals_mmap"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+memfd_folio_has_extra_refs,mm,emitted,,,{}
+memfd_get_seals,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""memfd_get_seals"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""memfd_get_seals"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+poll_select_set_timeout,fs,emitted,,,{}
+select_estimate_accuracy,fs,emitted,,,{}
+set_anon_super,fs,emitted,,,{}
+set_anon_super_fc,fs,emitted,,,{}
+set_default_d_op,fs,emitted,,,{}
+slub_cpu_dead,mm,emitted,,,{}
+slub_cpu_setup,mm,emitted,,,{}
+super_s_dev_set,fs,emitted,,,{}
+super_s_dev_test,fs,emitted,,,{}
+vfs_symlink,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""vfs_symlink"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""vfs_symlink"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+zone_set_pageset_high_and_batch,mm,emitted,,,{}
+zone_pcp_enable,mm,emitted,,,{}

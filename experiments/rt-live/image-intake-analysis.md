@@ -2145,3 +2145,93 @@ Previous pushed cleanup5913fc801 removed39,631 files/248,147,968 allocated bytes
 current duplicates retire only after their analysis and extracts are pushed.
 
 After `4078c87b9` was pushed, [retirement](image-intake-data/batch-30/retirement.csv) removed 47,880 completed files/1,116,962,816 allocated bytes across 15 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,285 canonical cohort-plus-one-repair-plus-task-version object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,both execution-image pairs,source/executable/refusal/rollback and new task/native replay archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-30/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
+
+### Batch31: publish every passing source arrival with the retained cohort
+
+**2,443 entries linked together (+21);2,398 outside project
+`kernel/ebpfos`,L1 remains45;kernel/sched272,canonical BusyBox147/1,012
+(+0).** All2,422 preceding residents retain. One bounded cut of
+29 completed source offers through WK batch208 emits 21, and all 21 load at
+their native entries. BusyBox membership is unchanged.
+This consumes completed body admissions and is not another whole-image
+compilation/admission batch. [Scopes](image-intake-data/batch-31/coverage-scopes.csv),
+[functions](image-intake-data/batch-31/functions.csv),
+[modules](image-intake-data/batch-31/modules.csv),
+[preparation](image-intake-data/batch-31/preparation.csv).
+
+Separate native, normal switched and forced-failure four-vCPU/2GiB KVM boots
+return controller0/errors0. Both switched arms install2,443 together and
+restore all2,443 through20 quiescent journals each;
+**170,290 entry-byte checks match**. Normal 326 and forced 333 complete BusyBox bodies equal native's two oracle
+blocks. Normal includes two complete final-cohort blocks; the forced
+409-byte partial tail is excluded. Each complete block records384 successful checked
+scheduler yields. All three arms reach `ECHILD` before binding restoration
+and program release; descendant counts remain explicit. This controller-owned
+process drain does not establish arbitrary sleeping kernel-frame quiescence.
+[Arms](image-intake-data/batch-31/arms.csv),
+[workload](image-intake-data/batch-31/workload.csv),
+[yields](image-intake-data/batch-31/workload-yields.csv),
+[retirement](image-intake-data/batch-31/workload-retirement.csv),
+[journals](image-intake-data/batch-31/journals-parts.csv),
+[entry bytes](image-intake-data/batch-31/entry-byte-parts.csv).
+
+New-entry observations in the normal window total **14,955**:
+`generic_write_checks` 14,951, `slub_cpu_dead` two, and `slub_cpu_setup` two.
+Sixteen of the 21 arrivals are sampled; five are unmeasured. Zero counters
+are observed zeros; the 2,422 residents are unsampled. All 80 observer
+attachments pass with zero reported recursion misses. No new timings or
+eligible scalar differentials. All 2,443
+individual state/effect differentials and median/tail per-call costs remain
+unknown; complete workload equality is narrower evidence.
+[Arrivals](image-intake-data/batch-31/observed-arrivals.csv),
+[counters](image-intake-data/batch-31/sampled-entry-counts.csv),
+[attachments](image-intake-data/batch-31/sampled-attachments.csv),
+[misses](image-intake-data/batch-31/sampled-misses.csv),
+[differential scope](image-intake-data/batch-31/sampled-differentials.csv).
+
+Eight host refusals retain their complete nested evidence: six logical
+argument-layout stops,`count_strings_kernel`'s exported argument contract,
+and `do_truncate`'s poison executable operand/source-prototype mismatch.
+All 21 emitted arrivals load: normal/forced load failures 0/0 and cold
+failures 0/0.
+No per-function pointer/argument exception, bytecode concealment or verifier
+relaxation is added. Passing functions join without waiting for refused
+functions; caller/attachment stops are not individual source-body differential
+failures. [Owners and full diagnostics](image-intake-data/batch-31/blocked-classes.csv),
+[actual load outcomes](image-intake-data/batch-31/arms.csv).
+
+The committed historical named table was frozen before these boots:
+2457→2468 (+11) by union with
+this common cohort. It already contains ten of the21 offered names from WK's
+independent ready-entry round; those are not new unique credit here. This
+historical union is distinct from2,443 active together. All7,266 preceding
+canonical object/authority/final-IR references remain SHA256-identical.
+Static new-root extracts retain15,272 instructions,324 body records
+and26 aligned native caller edges; no performance inference.
+[Readback](image-intake-data/batch-31/baseline-readback.csv),
+[static code](image-intake-data/batch-31/code-counts.csv),
+[instruction parts](image-intake-data/batch-31/instructions-parts.csv),
+[callers](image-intake-data/batch-31/native-callers.csv).
+
+These three common-cohort boots retain runtime358. The separately pushed
+[observer-free task-only leases](task-only-leases-analysis.md) run the current
+task-context image and do not add four new unique functions. Explicit
+representation,synchronization/lock-order,ownership/lifetime,callback,
+in-flight,migration and rollback obligations remain. PoCs5/6 are not accepted:
+sleeping selected frames,queued descendant effects,two layout versions,
+automatic inverse/lifetime composition and two genuinely different stateful
+scheduler algorithms remain open. The21:26 UTC deadline has not expired at
+this publication. No claim of zero call overhead or all-eBPF boot follows.
+No compiler/verifier/JIT/budget/KOperation change is made; LLVM18.1.3 and the
+inherited2048-subprogram/million-processed-instruction limits retain.
+
+Raw:`results/rt-image-intake-20261017-01/batch-31/`, `application-31/`
+and `open-next35-prepare/` under that parent. Source/IR/authorities,18 published
+tools plus38 base references,controllers,refusals,all primary outputs and
+actual commands retain in [CRC-read replay archives](image-intake-data/batch-31/input-archives.csv).
+[Image identities](image-intake-data/batch-31/images.csv).
+A host setup initially read the wrong next-batch baseline pathname and failed
+before KVM;the corrected recipe explicitly uses the preceding2,422 manifest.
+No guest receipt or admission came from that failed setup.
+Prior cleanupf61b3e905 removed344 files/15,806,464 allocated bytes;this batch's
+owned duplicate trees retire after analysis and extracts push.

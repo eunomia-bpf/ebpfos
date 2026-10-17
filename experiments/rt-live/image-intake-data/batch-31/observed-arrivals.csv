@@ -1,0 +1,22 @@
+function,module,normal_compiled_calls,per_call_cost,differential
+__free_pages,mm,0,not measured,not measured
+__register_binfmt,fs,0,not measured,not measured
+cdev_set_parent,fs,0,not measured,not measured
+defer_free_barrier,mm,0,not measured,not measured
+free_pages_nolock,mm,0,not measured,not measured
+generic_write_checks,fs,14951,not measured,not measured
+get_anon_bdev,fs,0,not measured,not measured
+gfp_pfmemalloc_allowed,mm,0,not measured,not measured
+kill_anon_super,fs,0,not measured,not measured
+memfd_folio_has_extra_refs,mm,0,not measured,not measured
+poll_select_set_timeout,fs,0,not measured,not measured
+select_estimate_accuracy,fs,0,not measured,not measured
+set_anon_super,fs,0,not measured,not measured
+set_anon_super_fc,fs,not measured,not measured,not measured
+set_default_d_op,fs,not measured,not measured,not measured
+slub_cpu_dead,mm,2,not measured,not measured
+slub_cpu_setup,mm,2,not measured,not measured
+super_s_dev_set,fs,not measured,not measured,not measured
+super_s_dev_test,fs,not measured,not measured,not measured
+zone_pcp_enable,mm,0,not measured,not measured
+zone_set_pageset_high_and_batch,mm,not measured,not measured,not measured

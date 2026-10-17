@@ -1,0 +1,27 @@
+function,caller,address,bytes,instruction
+gfp_pfmemalloc_allowed,___slab_alloc,0xffffffff812279ce,e87d010000,call   ffffffff81227b50 <gfp_pfmemalloc_allowed>
+gfp_pfmemalloc_allowed,refill_sheaf,0xffffffff812cd2fd,e84ea8f5ff,call   ffffffff81227b50 <gfp_pfmemalloc_allowed>
+gfp_pfmemalloc_allowed,__prefill_sheaf_pfmemalloc,0xffffffff812d35e9,e86245f5ff,call   ffffffff81227b50 <gfp_pfmemalloc_allowed>
+gfp_pfmemalloc_allowed,__prefill_sheaf_pfmemalloc,0xffffffff812d3610,e83b45f5ff,call   ffffffff81227b50 <gfp_pfmemalloc_allowed>
+defer_free_barrier,kmem_cache_destroy,0xffffffff813410ae,e8cd000000,call   ffffffff81341180 <defer_free_barrier>
+zone_set_pageset_high_and_batch,percpu_pagelist_high_fraction_sysctl_handler,0xffffffff8134b09a,e8613e2700,call   ffffffff815bef00 <zone_set_pageset_high_and_batch>
+zone_set_pageset_high_and_batch,setup_per_zone_wmarks,0xffffffff8134b2c0,e83b3c2700,call   ffffffff815bef00 <zone_set_pageset_high_and_batch>
+gfp_pfmemalloc_allowed,__ebpfos_native_abi____slab_alloc,0xffffffff8134c72e,e81db4edff,call   ffffffff81227b50 <gfp_pfmemalloc_allowed>
+generic_write_checks,shmem_file_write_iter,0xffffffff813ab405,e896190000,call   ffffffff813acda0 <generic_write_checks>
+kill_anon_super,bpf_kill_super,0xffffffff8144cdc1,e89a740600,call   ffffffff814b4260 <kill_anon_super>
+generic_write_checks,generic_file_write_iter,0xffffffff814918c2,e8d9b4f1ff,call   ffffffff813acda0 <generic_write_checks>
+zone_set_pageset_high_and_batch,page_alloc_cpu_online,0xffffffff814aedd4,e827011100,call   ffffffff815bef00 <zone_set_pageset_high_and_batch>
+zone_set_pageset_high_and_batch,page_alloc_cpu_dead,0xffffffff814aeec4,e837001100,call   ffffffff815bef00 <zone_set_pageset_high_and_batch>
+poll_select_set_timeout,__x64_sys_select,0xffffffff814bbee0,e87bfbffff,call   ffffffff814bba60 <poll_select_set_timeout>
+poll_select_set_timeout,__x64_sys_pselect6,0xffffffff814bbfde,e87dfaffff,call   ffffffff814bba60 <poll_select_set_timeout>
+poll_select_set_timeout,__x64_sys_poll,0xffffffff814bc0a4,e8b7f9ffff,call   ffffffff814bba60 <poll_select_set_timeout>
+poll_select_set_timeout,__x64_sys_ppoll,0xffffffff814bc1d3,e888f8ffff,call   ffffffff814bba60 <poll_select_set_timeout>
+kill_anon_super,proc_kill_sb,0xffffffff814d33c1,e89a0efeff,call   ffffffff814b4260 <kill_anon_super>
+kill_anon_super,kernfs_kill_sb,0xffffffff814d739a,e8c1cefdff,call   ffffffff814b4260 <kill_anon_super>
+kill_anon_super,devpts_kill_sb,0xffffffff814dabec,e96f96fdff,jmp    ffffffff814b4260 <kill_anon_super>
+kill_anon_super,ramfs_kill_sb,0xffffffff814db47d,e9de8dfdff,jmp    ffffffff814b4260 <kill_anon_super>
+select_estimate_accuracy,do_sys_poll,0xffffffff815babb1,e8ba0df0ff,call   ffffffff814bb970 <select_estimate_accuracy>
+select_estimate_accuracy,do_select,0xffffffff815bb277,e8f406f0ff,call   ffffffff814bb970 <select_estimate_accuracy>
+memfd_folio_has_extra_refs,memfd_wait_for_pins,0xffffffff815be948,e883020000,call   ffffffff815bebd0 <memfd_folio_has_extra_refs>
+memfd_folio_has_extra_refs,memfd_wait_for_pins,0xffffffff815beaaa,e821010000,call   ffffffff815bebd0 <memfd_folio_has_extra_refs>
+zone_set_pageset_high_and_batch,setup_zone_pageset,0xffffffff8210bab0,e94b344bff,jmp    ffffffff815bef00 <zone_set_pageset_high_and_batch>
