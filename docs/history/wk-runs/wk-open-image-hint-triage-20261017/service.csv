@@ -1,2 +1,2 @@
 pid,previous_pid,started_utc,source_run,analysis,cadence,new_compiler_calls,new_KVM_calls
-3547942,3545334,2026-10-17T20:07:57.361223+00:00,results/wk-open-image-20261017T055349Z,docs/history/wk-runs/wk-open-image-hint-triage-20261017/analysis.md,each newly published immutable census batch; poll30s,0,0
+3559878,3547942,2026-10-17T20:20:00.174961+00:00,results/wk-open-image-20261017T055349Z,docs/history/wk-runs/wk-open-image-hint-triage-20261017/analysis.md,each newly published immutable census batch; poll30s,0,0
