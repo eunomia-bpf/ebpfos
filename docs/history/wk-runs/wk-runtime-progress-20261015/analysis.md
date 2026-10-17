@@ -1,4 +1,16 @@
-# Current accepted RT2192 cohort
+# Current accepted RT2210 cohort
+
+[RT batch13](../../../../experiments/rt-live/image-intake-analysis.md) links **2,210/20,965** canonical functions across74 modules:268/827 scheduler,97/1,684 VFS core and142/1,012 BusyBox. [All18 additions](linked2210-delta.csv) retain every prior2,192 binding:0 withdrawals and0 scheduler logic/trace-forwarder gains. The18 additions remain outside the historical execution sampler;their individual workload execution and cost are unknown.
+
+The [independent readback](linked2210-counts.csv) checks152,756 matching entry-byte observations,including148,336 nonzero direct targets. Normal and forced-failure arms each activate/restore2,210 in19 journals with0 controller errors. Separate native has2 complete workload blocks;normal237 total/2 final native-equal blocks;failure232 total/0 final and an uncredited342-byte tail. This WK receipt reader runs0 new compilers and0 KVM guests.
+
+Compiled-only counters reproduce16 observed names(4 scheduler/0 VFS/15 BusyBox),15 timed,with10,912 observer recursion misses. These remain lower bounds. Instrumented median deltas span−10..68,646.5ns;upper `update_curr_fair` generation2 has only2 compiled/2 native samples. The larger tail is retained alongside earlier cohorts,not treated as isolated binding cost or a causal compiler regression. Native/state/copy/window differences prevent that attribution. All74 module totals match named function/version rows and sum once to168,499 compiled samples;failure/native have146,896/53,676 separately.
+
+RT's code collector initially refused its1,152,760-byte table at the per-CSV size bound. This reader independently reassembles both committed parts into the reported original bytes and checks all11,959 decoded instructions and bytes against every named static extent. All18 new roots are represented;41 native caller edges remain. This catches the observed collection truncation/omission risk;it is a one-hop static comparison,not proof that every instruction or an unlimited native closure executed. [Producer's partition receipt](../../../../experiments/rt-live/image-intake-data/batch-13/code-partition.csv), [complete parts](../../../../experiments/rt-live/image-intake-data/batch-13/instructions-parts.csv).
+
+Inputs are committed CSV receipts under `experiments/rt-live/image-intake-data/batch-13/`. RT's execution paths `results/rt-image-intake-20261017-01/batch-13/{native,compiled,failure}/` are historical after its pushed retirement;compact runtime/input/postprocessing replays and canonical execution references remain with RT. WK stores its compressed reader/receipt in `results/wk-open-image-20261017T055349Z/runtime2210-{reader.py,readback.json}.gz`. No canonical input is copied. [Current scopes](scopes.csv) join named canonical cuts rather than submitted module labels. Earlier cohort records below retain their original scope.
+
+# Earlier accepted RT2192 cohort
 
 [RT batch12](../../../../experiments/rt-live/image-intake-analysis.md) links **2,192/20,965** canonical functions across74 modules:268/827 scheduler,97/1,684 VFS core and142/1,012 BusyBox. [Named additions](linked2192-delta.csv) retain every prior2,177 binding:15 additions,0 withdrawals,0 scheduler logic or trace-forwarder gains. New15 remain outside the historical sampler; their individual workload execution/cost is unknown.
 

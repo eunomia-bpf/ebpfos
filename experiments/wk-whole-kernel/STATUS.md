@@ -4,12 +4,12 @@
 
 | Scope | Linked in place | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,192/20,965** | 16 observed (any wave) | Unmeasured |
+| Whole image | **2,210/20,965** | 16 observed (any wave) | Unmeasured |
 | Target kernel/sched | **268/827** | 4 observed (any wave) | Unmeasured |
 | VFS core fs/*.c | **97/1,684** | 0 observed (any wave) | Unmeasured |
 | BusyBox paths | **142/1,012** | 15 observed (any wave) | Unmeasured |
 
-[RT2192 accepted cohort](../rt-live/image-intake-analysis.md):+15/0 withdrawals;both arms restore all,0 errors.16 observed names;11,028 recursion misses. Instrumented Δ0..1,455ns includes a2/2-sample upper row,not binding cost. New15 individually unobserved. [Scope readback](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
+[RT2210 accepted cohort](../rt-live/image-intake-analysis.md):+18/0 withdrawals;both arms restore all,0 errors.16 observed names;10,912 recursion misses. Instrumented Δ−10..68,646.5ns includes a2/2-sample upper row,not binding cost. New18 individually unobserved. [Scope readback](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
 <!-- END WK REAL ENTRY -->
 
 Per-process plus agent evolution: **2 bounded no-hook function loops**. [Calibration-reuse mmap agent](../eval/agent-evolution/task-agent-reuse/analysis.md):1 KVM/531 checks/six releases;three short tasks skip qualification. Two long episodes save1.222/0.779s against both native neighbors;refused first loses0.311s. Cold load/final retirement included;prior calibration excluded. [Cost-aware predecessor](../eval/agent-evolution/task-agent-payback/analysis.md):two timing gains correctly refuse short horizons after≈5.7s qualification. Older predicate uses a9fee TGID routing;mmap uses4ef task entries. [RT task views](../rt-live/task-views-analysis.md):2 groups/3 exports;interior routing open.
