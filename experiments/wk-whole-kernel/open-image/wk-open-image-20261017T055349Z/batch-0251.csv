@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+16080,acpi_power_up_if_adr_present,0,not_compiled,,native-boundary,,V
+16081,acpi_dev_power_state_for_wake,0,not_compiled,,native-boundary,,V
+16082,acpi_set_modalias,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',17,V
+16083,acpi_run_osc,0,not_compiled,,codegen: unsupported argument ABI,,V
+16084,acpi_eval_osc,0,not_compiled,,codegen: unsupported argument ABI,,V
+16085,acpi_match_device_ids,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,11,V
+16086,__acpi_match_device,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16087,acpi_of_match_device,0,not_compiled,,native-boundary,,V
+16088,acpi_match_device,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,21,V
+16089,acpi_companion_match,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16090,acpi_get_first_physical_node,1,admitted,0,,,
+16091,acpi_match_acpi_device,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,16,V
+16092,acpi_driver_match_device,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16093,acpi_device_get_match_data,1,rejected,-22,ownership: # must be referenced or trusted,27,U
+16094,acpi_dev_remove_notify_handler,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+16095,acpi_dev_install_notify_handler,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+16096,acpi_dev_for_each_child,0,not_compiled,,native-boundary,,V
+16097,acpi_dev_for_one_check,1,rejected,-22,ownership: # must be referenced or trusted,26,U
+16098,acpi_bus_match,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",32,V
+16099,acpi_device_uevent,1,rejected,-22,ownership: # must be referenced or trusted,10,U
+16100,acpi_device_probe,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+16101,acpi_device_remove,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+16102,acpi_notify_device,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+16103,acpi_bus_unregister_driver,1,admitted,0,,,
+16104,acpi_bus_private_data_handler,1,admitted,0,,,
+16105,acpi_bus_get_status_handle,0,not_compiled,,native-boundary,,V
+16106,acpi_bus_get_status,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16107,acpi_bus_get_private_data,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16108,acpi_bus_for_each_dev,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16109,acpi_bus_detach_private_data,0,not_compiled,,native-boundary,,V
+16110,acpi_bus_attach_private_data,0,not_compiled,,native-boundary,,V
+16111,__initstub__kmod_acpi__449_1534_acpi_init4,0,not_compiled,,native-boundary,,V
+16112,acpi_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16113,acpi_bus_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16114,acpi_arch_init,1,admitted,0,,,
+16115,acpi_setup_sb_notify_handler,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16116,acpi_sb_notify,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16117,sb_notify_work,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16118,acpi_osc_handshake,0,not_compiled,,codegen: unsupported argument ABI,,V
+16119,acpi_bus_table_handler,0,not_compiled,,native-boundary,,V
+16120,acpi_bus_init_irq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16121,acpi_bus_notify,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+16122,__acpi_bus_register_driver,1,rejected,-13,other: cannot access ptr member name with moff # in struct bus_type with off # size #,14,V
+16123,acpi_device_is_first_physical_node,1,admitted,0,,,
+16124,acpi_dev_for_each_child_reverse,0,not_compiled,,native-boundary,,V
+16125,acpi_early_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16126,acpi_subsystem_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16127,unregister_acpi_bus_type,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16128,register_acpi_bus_type,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16129,acpi_unbind_one,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16130,acpi_find_child_device,0,not_compiled,,native-boundary,,V
+16131,check_one_child,0,not_compiled,,native-boundary,,V
+16132,find_child_checks,0,not_compiled,,native-boundary,,V
+16133,match_any,1,admitted,0,,,
+16134,acpi_find_child_by_adr,0,not_compiled,,native-boundary,,V
+16135,acpi_bind_one,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16136,acpi_device_notify,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16137,acpi_device_notify_remove,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+16138,acpi_scan_lock_release,1,admitted,0,,,
+16139,acpi_scan_lock_acquire,1,admitted,0,,,
+16140,acpi_reconfig_notifier_unregister,1,rejected,-22,ownership: # must be referenced or trusted,9,U
+16141,acpi_reconfig_notifier_register,1,rejected,-22,ownership: # must be referenced or trusted,10,U
+16142,acpi_is_video_device,0,not_compiled,,codegen: unsupported argument ABI,,V
+16143,acpi_backlight_cap_match,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V

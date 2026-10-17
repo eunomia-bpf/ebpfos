@@ -1,15 +1,15 @@
 cause,functions,owner
-native-boundary,1696,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1536,P
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1314,V
+native-boundary,1710,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1553,P
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1318,V
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1163,U
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,792,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,776,V
-ownership: # must be referenced or trusted,725,U
-pointer_provenance: # invalid mem access 'scalar',353,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),252,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,780,V
+ownership: # must be referenced or trusted,730,U
+pointer_provenance: # invalid mem access 'scalar',354,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),254,V
 other: pointer store: destination is not writable,183,V
-codegen: unsupported argument ABI,153,V
+codegen: unsupported argument ABI,157,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",144,V
 unresolved_symbol: unresolved extern or call binding,117,P
 other: # type=scalar expected=fp,113,V
@@ -33,9 +33,9 @@ return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr
 verifier_limit: The sequence of # jumps is too complex.,31,U
 assembly: pointer exchange requires source alignment and typed pointer storage,30,V
 other: pointer store: stored value is untrusted or expired,28,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg2,28,V
 memory_alignment: misaligned access off (#; #)+# size #,27,V
 codegen: BPF stack limit exceeded,25,U
-pointer_provenance: Possibly NULL pointer passed to trusted arg2,25,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),25,V
 lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,24,U
 "native-boundary: {""native_scalar_packets"":#}
@@ -99,6 +99,7 @@ btf_prototype: arg## scalar exceeds declared maximum #,3,V
 codegen: only small returns supported,3,V
 codegen: unsupported dynamic stack allocation,3,U
 lock_state: kernel function _raw_spin_unlock args## expected pointer to STRUCT raw_spinlock but # has ,3,U
+"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",3,V
 "native-boundary: {""native_constant_formals"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forw",3,V
 offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,3,V
@@ -117,7 +118,6 @@ btf_prototype: Arg## type UNION in <function>() is not supported yet.,2,V
 codegen: aggregate returns are not supported,2,V
 instruction: last insn is not an exit or jmp,2,U
 loop_bound: infinite loop detected at insn #,2,U
-"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",2,V
 "native-boundary: native inline get_current in s_start.#: refused frame: non-scalar, computational or multi-",2,V
 "offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",2,V
 other: arg2 expected pointer to func,2,V
@@ -1109,6 +1109,7 @@ other: cannot access ptr member free with moff # in struct fs_context_operations
 other: cannot access ptr member head with moff # in struct rcu_cblist with off # size #,1,V
 other: cannot access ptr member head with moff # in struct rcu_segcblist with off # size #,1,V
 other: cannot access ptr member heap_default with moff # in struct perf_cpu_context with off # si,1,V
+other: cannot access ptr member name with moff # in struct bus_type with off # size #,1,V
 other: cannot access ptr member next with moff # in struct callback_head with off # size #,1,V
 other: cannot access ptr member open with moff # in struct vm_operations_struct with off # size #,1,V
 other: cannot access ptr member owner with moff # in struct consw with off # size #,1,V
