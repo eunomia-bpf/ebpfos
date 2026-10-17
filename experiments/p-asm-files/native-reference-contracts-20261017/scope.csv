@@ -16,3 +16,4 @@ mixed_task_hardirq_nmi_complete,0
 real_mutable_ops_complete,0
 inherited_subprogram_cap,2048
 upstream_subprogram_cap,256
+last_reference_reclamation_exercised,0
