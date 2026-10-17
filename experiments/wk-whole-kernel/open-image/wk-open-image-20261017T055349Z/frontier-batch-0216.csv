@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+13833,__vfs_setxattr_noperm,0,not_compiled,,codegen: unsupported argument ABI,,,V
+13834,__vfs_setxattr,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+13835,xattr_resolve_name,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,177,177,U
+13836,may_write_xattr,1,admitted,0,,,,
+13837,vfs_removexattr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13838,__vfs_removexattr_locked,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13839,__vfs_removexattr,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+13840,vfs_listxattr,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',12,12,V
+13841,vfs_getxattr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13842,__vfs_getxattr,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+13843,generic_listxattr,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',14,14,V
+13844,vfs_getxattr_alloc,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+13845,import_xattr_name,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,4,V
+13846,setxattr_copy,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,3,V
+13847,file_setxattr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13848,do_setxattr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13849,filename_setxattr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13850,__x64_sys_setxattrat,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13851,path_setxattrat,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13852,__x64_sys_setxattr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13853,__x64_sys_lsetxattr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13854,__x64_sys_fsetxattr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13855,file_getxattr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13856,do_getxattr,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+13857,filename_getxattr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13858,__x64_sys_getxattrat,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13859,path_getxattrat,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13860,__x64_sys_getxattr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13861,__x64_sys_lgetxattr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13862,__x64_sys_fgetxattr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13863,__x64_sys_listxattrat,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13864,path_listxattrat,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13865,listxattr,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+13866,__x64_sys_listxattr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13867,__x64_sys_llistxattr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13868,__x64_sys_flistxattr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13869,__x64_sys_removexattrat,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13870,path_removexattrat,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13871,removexattr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13872,__x64_sys_removexattr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13873,__x64_sys_lremovexattr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13874,__x64_sys_fremovexattr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13875,xattr_list_one,1,rejected,-13,other: # type=scalar expected=fp,77,77,V
+13876,simple_xattr_space,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",11,11,V
+13877,simple_xattr_free,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,14,14,V
+13878,simple_xattr_free_rcu,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13879,simple_xattr_rcu_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13880,simple_xattr_alloc,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',25,25,V
+13881,simple_xattr_get,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13882,simple_xattr_hashfn,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13883,simple_xattr_obj_cmpfn,1,rejected,-13,other: # type=scalar expected=fp,75,75,V
+13884,sx_hashfn,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13885,jhash.14808,1,admitted,0,,,,
+13886,simple_xattr_set,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13887,simple_xattrs_lazy_alloc,1,rejected,-22,ownership: # must be referenced or trusted,37,37,U
+13888,simple_xattr_obj_hashfn,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13889,rht_lock,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,2,V
+13890,rht_unlock.14809,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,5,V
+13891,rht_assign_unlock,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,7,V
+13892,simple_xattr_set_limited,0,not_compiled,,codegen: unsupported argument ABI,,,V
+13893,simple_xattr_list,1,rejected,-22,ownership: # must be referenced or trusted,27,27,U
+13894,simple_xattr_add,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13895,simple_xattrs_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13896,simple_xattr_cache_cleanup,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U

@@ -3383,3 +3383,41 @@ statmount_string,13769,"native-boundary: {""native_entries"":#,""native_bodies""
 single_open,13782,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,single_next;single_start;single_stop
 __vfs_setxattr_locked,13831,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__vfs_setxattr_noperm;xattr_permission
 xattr_permission,13832,"native-boundary: native inline get_current in xattr_permission: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,may_write_xattr
+vfs_removexattr,13837,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__vfs_removexattr_locked
+__vfs_removexattr_locked,13838,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,xattr_permission
+vfs_getxattr,13841,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,xattr_permission
+file_setxattr,13847,native-boundary,native-boundary: outside original function lacks a checked native binding,do_setxattr;mnt_drop_write_file;mnt_want_write_file
+do_setxattr,13848,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,vfs_setxattr
+filename_setxattr,13849,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,do_setxattr
+__x64_sys_setxattrat,13850,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,path_setxattrat
+path_setxattrat,13851,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,file_setxattr;filename_setxattr;setxattr_copy
+__x64_sys_setxattr,13852,native-boundary,native-boundary: outside original function lacks a checked native binding,path_setxattrat
+__x64_sys_lsetxattr,13853,native-boundary,native-boundary: outside original function lacks a checked native binding,path_setxattrat
+__x64_sys_fsetxattr,13854,native-boundary,native-boundary: outside original function lacks a checked native binding,path_setxattrat
+file_getxattr,13855,native-boundary,native-boundary: outside original function lacks a checked native binding,do_getxattr
+filename_getxattr,13857,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,do_getxattr
+__x64_sys_getxattrat,13858,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,path_getxattrat
+path_getxattrat,13859,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,do_getxattr;filename_getxattr
+__x64_sys_getxattr,13860,native-boundary,native-boundary: outside original function lacks a checked native binding,path_getxattrat
+__x64_sys_lgetxattr,13861,native-boundary,native-boundary: outside original function lacks a checked native binding,path_getxattrat
+__x64_sys_fgetxattr,13862,native-boundary,native-boundary: outside original function lacks a checked native binding,path_getxattrat
+__x64_sys_listxattrat,13863,native-boundary,native-boundary: outside original function lacks a checked native binding,path_listxattrat
+path_listxattrat,13864,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,listxattr
+__x64_sys_listxattr,13866,native-boundary,native-boundary: outside original function lacks a checked native binding,path_listxattrat
+__x64_sys_llistxattr,13867,native-boundary,native-boundary: outside original function lacks a checked native binding,path_listxattrat
+__x64_sys_flistxattr,13868,native-boundary,native-boundary: outside original function lacks a checked native binding,path_listxattrat
+__x64_sys_removexattrat,13869,native-boundary,native-boundary: outside original function lacks a checked native binding,path_removexattrat
+path_removexattrat,13870,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,mnt_drop_write_file;mnt_want_write_file;removexattr
+removexattr,13871,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,vfs_removexattr
+__x64_sys_removexattr,13872,native-boundary,native-boundary: outside original function lacks a checked native binding,path_removexattrat
+__x64_sys_lremovexattr,13873,native-boundary,native-boundary: outside original function lacks a checked native binding,path_removexattrat
+__x64_sys_fremovexattr,13874,native-boundary,native-boundary: outside original function lacks a checked native binding,path_removexattrat
+simple_xattr_free_rcu,13878,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,simple_xattr_rcu_free
+simple_xattr_rcu_free,13879,native-boundary,native-boundary: outside original function lacks a checked native binding,simple_xattr_free
+simple_xattr_get,13881,"native-boundary: native inline __preempt_count_add in simple_xattr_get: refused frame: non-scalar, computat",native-boundary: outside original function lacks a checked native binding,sx_hashfn
+simple_xattr_hashfn,13882,native-boundary,native-boundary: outside original function lacks a checked native binding,sx_hashfn
+sx_hashfn,13884,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,jhash.14808
+simple_xattr_set,13886,"native-boundary: native inline __preempt_count_add in simple_xattr_set: refused frame: non-scalar, computat",native-boundary: outside original function lacks a checked native binding,rht_assign_unlock;rht_lock;rht_unlock.14809;simple_xattr_alloc;simple_xattrs_lazy_alloc;sx_hashfn
+simple_xattr_obj_hashfn,13888,native-boundary,native-boundary: outside original function lacks a checked native binding,sx_hashfn
+simple_xattr_add,13894,"native-boundary: native inline __preempt_count_add in simple_xattr_add: refused frame: non-scalar, computat",native-boundary: outside original function lacks a checked native binding,rht_unlock.14809;simple_xattrs_lazy_alloc;sx_hashfn
+simple_xattrs_free,13895,"native-boundary: native inline __preempt_count_add in simple_xattrs_free: refused frame: non-scalar, comput",native-boundary: outside original function lacks a checked native binding,simple_xattr_rcu_free;sx_hashfn
