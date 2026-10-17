@@ -550,6 +550,7 @@ sget_fc,3,P
 show_rcu_tasks_generic_gp_kthread,3,P
 srcu_barrier,3,P
 stop_machine_cpuslocked,3,P
+strcpy,3,P
 sugov_get_util,3,P
 sugov_iowait_apply,3,P
 sugov_iowait_boost,3,P
@@ -1276,7 +1277,6 @@ sscanf,2,P
 stack_map_get_build_id_offset,2,P
 statfs_by_dentry,2,P
 strcasecmp,2,P
-strcpy,2,P
 strncasecmp,2,P
 swevent_hlist_put_cpu,2,P
 swiotlb_init_remap,2,P
@@ -1736,6 +1736,9 @@ acpi_reserve_initial_tables,1,P
 acpi_reserve_motherboard_resources,1,P
 acpi_reserve_resources,1,P
 acpi_resource_to_address64,1,P
+acpi_rs_convert_aml_to_resource,1,P
+acpi_rs_convert_resource_to_aml,1,P
+acpi_rs_set_resource_length,1,P
 acpi_run_osc,1,P
 acpi_sb_notify,1,P
 acpi_scan_add_dep,1,P
