@@ -67,6 +67,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 5015,__init_rwsem,kernel/locking,kernel-src/kernel/locking/rwsem.c,False,False,False,False,RT-batch-29
 4861,__init_swait_queue_head,kernel/sched,kernel-src/kernel/sched/swait.c,True,False,False,False,RT-batch-29;SCH-cpu-offset-joins;WK-EV364
 4860,__init_waitqueue_head,kernel/sched,kernel-src/kernel/sched/wait.c,True,False,False,False,RT-batch-29;SCH-cpu-offset-joins;WK-EV364
+552,__intel_pmu_pebs_enable,arch/x86/events/intel,kernel-src/arch/x86/events/intel/ds.c,False,False,False,False,U-field-writer-spans-20261017
 5413,__irq_apply_affinity_hint,kernel/irq,kernel-src/kernel/irq/manage.c,False,False,False,False,RT-batch-29
 2056,__irq_msi_compose_msg,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/apic.c,False,False,False,False,RT-batch-29
 5348,__irq_put_desc_unlock,kernel/irq,kernel-src/kernel/irq/irqdesc.c,False,False,False,False,RT-batch-29
@@ -81,6 +82,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 6221,__msecs_to_jiffies,kernel/time,kernel-src/kernel/time/time.c,False,False,False,False,RT-batch-29
 20914,__ndelay,arch/x86/lib,kernel-src/arch/x86/lib/delay.c,False,False,False,False,RT-batch-29
 3930,__ns_common_free,kernel,kernel-src/kernel/nscommon.c,False,False,False,False,RT-batch-29
+3927,__ns_tree_gen_id,kernel,kernel-src/kernel/nstree.c,False,False,False,False,U-field-writer-spans-20261017
 5024,__percpu_rwsem_trylock,kernel/locking,kernel-src/kernel/locking/percpu-rwsem.c,False,False,False,False,RT-batch-29
 4888,__prepare_to_swait,kernel/sched,kernel-src/kernel/sched/swait.c,True,False,False,False,RT-batch-29;SCH-cpu-offset-joins;WK-EV364
 5197,__printk_cpu_sync_put,kernel/printk,kernel-src/kernel/printk/printk.c,False,False,False,False,RT-batch-29
@@ -1343,6 +1345,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 10919,folio_wait_private_2_killable,mm,kernel-src/mm/filemap.c,False,False,False,False,RT-batch-29
 3204,force_sig_info,kernel,kernel-src/kernel/signal.c,False,False,False,False,RT-batch-29
 328,forward_event_to_ibs,arch/x86/events/amd,kernel-src/arch/x86/events/amd/ibs.c,False,False,False,False,RT-batch-29
+1353,fpstate_init_user,arch/x86/kernel/fpu,kernel-src/arch/x86/kernel/fpu/core.c,False,False,False,False,U-field-writer-spans-20261017
 1354,fpstate_reset,arch/x86/kernel/fpu,kernel-src/arch/x86/kernel/fpu/core.c,False,False,True,True,RT-batch-29;SCH-cpu-offset-joins;WK-EV364
 1367,fpu__exception_code,arch/x86/kernel/fpu,kernel-src/arch/x86/kernel/fpu/core.c,False,False,False,False,RT-batch-29
 1358,fpu_thread_struct_whitelist,arch/x86/kernel/fpu,kernel-src/arch/x86/kernel/fpu/core.c,False,False,False,False,RT-batch-29
@@ -1491,6 +1494,10 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 9084,instance_hash,kernel/bpf,kernel-src/kernel/bpf/liveness.c,False,False,False,False,RT-batch-29
 14710,int_seq_stop,fs/proc,kernel-src/fs/proc/interrupts.c,False,False,False,False,RT-batch-29
 15442,int_sqrt,lib/math,kernel-src/lib/math/int_sqrt.c,False,False,False,False,RT-batch-29
+356,intel_pebs_aliases_core2,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,U-field-writer-spans-20261017
+363,intel_pebs_aliases_ivb,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,U-field-writer-spans-20261017
+368,intel_pebs_aliases_skl,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,U-field-writer-spans-20261017
+362,intel_pebs_aliases_snb,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,U-field-writer-spans-20261017
 479,intel_pmu_aux_output_match,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,RT-batch-29;U-field-storage-layout-20261017
 386,intel_pmu_check_counters_mask,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,RT-batch-29
 478,intel_pmu_check_period,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,RT-batch-29;U-field-storage-layout-20261017
@@ -1795,6 +1802,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 10489,perf_event__header_size,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-29
 10633,perf_event__id_header_size,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-29
 10616,perf_event_account_interrupt,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-29
+10415,perf_event_aux_pause,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,U-field-writer-spans-20261017
 10661,perf_event_delayed_put,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-29
 10567,perf_event_disable_inatomic,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-29
 10660,perf_event_free_task,kernel/events,kernel-src/kernel/events/core.c,False,False,False,False,RT-batch-29
@@ -2117,6 +2125,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 3234,signal_setup_done,kernel,kernel-src/kernel/signal.c,False,False,True,True,RT-batch-29;SCH-cpu-offset-joins;WK-EV364
 3165,signal_wake_up_state,kernel,kernel-src/kernel/signal.c,False,False,True,True,RT-batch-29;SCH-cpu-offset-joins;WK-EV364
 13928,simple_done_creating,fs,kernel-src/fs/libfs.c,False,True,False,False,RT-batch-29
+12030,simple_ioremap_prepare,mm,kernel-src/mm/memory.c,False,False,False,False,U-field-writer-spans-20261017
 13890,simple_unlink,fs,kernel-src/fs/libfs.c,False,True,False,False,RT-batch-29
 13776,single_stop,fs,kernel-src/fs/seq_file.c,False,True,False,False,RT-batch-29
 4320,single_task_running,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-29;SCH-cpu-offset-joins;WK-EV364

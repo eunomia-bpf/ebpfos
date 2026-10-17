@@ -1,8 +1,10 @@
 change,function,scheduler,VFS_core,BusyBox,source_ids,baseline
 addition,__disable_irq_nosync,False,False,False,RT-batch-29,former RT2230 headline
 addition,__futex_queue,False,False,False,RT-batch-29,former RT2230 headline
+addition,__intel_pmu_pebs_enable,False,False,False,U-field-writer-spans-20261017,former RT2230 headline
 addition,__irq_apply_affinity_hint,False,False,False,RT-batch-29,former RT2230 headline
 addition,__irq_put_desc_unlock,False,False,False,RT-batch-29,former RT2230 headline
+addition,__ns_tree_gen_id,False,False,False,U-field-writer-spans-20261017,former RT2230 headline
 addition,__percpu_rwsem_trylock,False,False,False,RT-batch-29,former RT2230 headline
 addition,__sched_clock_gtod_offset,True,False,False,P-boundary-composition,former RT2230 headline
 addition,__try_to_del_timer_sync,False,False,True,RT-batch-29;WK-ready-scheduler,former RT2230 headline
@@ -77,6 +79,7 @@ addition,filter_irq_stacks,False,False,False,RT-batch-29,former RT2230 headline
 addition,folio_end_private_2,False,False,False,RT-batch-29,former RT2230 headline
 addition,folio_end_read,False,False,False,RT-batch-29,former RT2230 headline
 addition,folio_unlock,False,False,False,RT-batch-29,former RT2230 headline
+addition,fpstate_init_user,False,False,False,U-field-writer-spans-20261017,former RT2230 headline
 addition,futex_do_wait,False,False,False,RT-batch-29,former RT2230 headline
 addition,futex_exit_recursive,False,False,False,RT-batch-29,former RT2230 headline
 addition,futex_mm_init,False,False,False,RT-batch-29,former RT2230 headline
@@ -88,6 +91,10 @@ addition,gup_fast_folio_allowed,False,False,False,RT-batch-29;WK-ready-entry-rou
 addition,gup_signal_pending,False,False,False,RT-batch-29;WK-ready-entry-round2,former RT2230 headline
 addition,hrtimers_prepare_cpu,False,False,False,RT-batch-29,former RT2230 headline
 addition,hw_breakpoint_is_used,False,False,False,RT-batch-29,former RT2230 headline
+addition,intel_pebs_aliases_core2,False,False,False,U-field-writer-spans-20261017,former RT2230 headline
+addition,intel_pebs_aliases_ivb,False,False,False,U-field-writer-spans-20261017,former RT2230 headline
+addition,intel_pebs_aliases_skl,False,False,False,U-field-writer-spans-20261017,former RT2230 headline
+addition,intel_pebs_aliases_snb,False,False,False,U-field-writer-spans-20261017,former RT2230 headline
 addition,intel_pmu_aux_output_match,False,False,False,RT-batch-29;U-field-storage-layout-20261017,former RT2230 headline
 addition,intel_pmu_check_period,False,False,False,RT-batch-29;U-field-storage-layout-20261017,former RT2230 headline
 addition,intel_pmu_large_pebs_flags,False,False,False,RT-batch-29;U-field-storage-layout-20261017,former RT2230 headline
@@ -128,6 +135,7 @@ addition,percpu_is_read_locked,False,False,False,RT-batch-29,former RT2230 headl
 addition,perf_adjust_period,False,False,False,RT-batch-29,former RT2230 headline
 addition,perf_check_microcode,False,False,False,RT-batch-29;U-field-storage-layout-20261017,former RT2230 headline
 addition,perf_ctx_unlock,False,False,False,RT-batch-29,former RT2230 headline
+addition,perf_event_aux_pause,False,False,False,U-field-writer-spans-20261017,former RT2230 headline
 addition,perf_event_throttle,False,False,False,RT-batch-29,former RT2230 headline
 addition,perf_event_unthrottle,False,False,False,RT-batch-29,former RT2230 headline
 addition,perf_events_lapic_init,False,False,False,RT-batch-29;U-field-storage-layout-20261017,former RT2230 headline
@@ -163,6 +171,7 @@ addition,schedule_timeout_killable,False,False,False,RT-batch-29,former RT2230 h
 addition,schedule_timeout_uninterruptible,False,False,False,RT-batch-29,former RT2230 headline
 addition,shmem_mapping,False,False,False,RT-batch-29;WK-ready-mm,former RT2230 headline
 addition,shmem_truncate_range,False,False,False,RT-batch-29;WK-ready-mm,former RT2230 headline
+addition,simple_ioremap_prepare,False,False,False,U-field-writer-spans-20261017,former RT2230 headline
 addition,srcu_readers_active,False,False,False,RT-batch-29,former RT2230 headline
 addition,start_poll_synchronize_rcu,False,False,False,RT-batch-29,former RT2230 headline
 addition,start_poll_synchronize_rcu_full,False,False,False,RT-batch-29,former RT2230 headline

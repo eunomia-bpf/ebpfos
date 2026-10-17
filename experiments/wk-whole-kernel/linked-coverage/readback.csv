@@ -11,6 +11,12 @@ U-field-storage-layout-20261017,decoded_nonzero_targets,256
 U-field-storage-layout-20261017,controller_errors,0
 U-field-storage-layout-20261017,normal_restored,32
 U-field-storage-layout-20261017,failure_restored,32
+U-field-writer-spans-20261017,functions,9
+U-field-writer-spans-20261017,entry_byte_checks,90
+U-field-writer-spans-20261017,decoded_nonzero_targets,72
+U-field-writer-spans-20261017,normal_restored,9
+U-field-writer-spans-20261017,failure_restored,9
+U-field-writer-spans-20261017,positive_compiled_calls,0
 U-loop-pointer-origins-20261017,functions,4
 U-loop-pointer-origins-20261017,entry_byte_checks,40
 U-loop-pointer-origins-20261017,decoded_nonzero_targets,32
