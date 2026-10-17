@@ -156,6 +156,8 @@ __update_prog_stats,5,P
 __xas_next,5,P
 acpi_debug_print,5,P
 acpi_dev_pm_explicit_set,5,P
+acpi_ns_validate_handle,5,P
+acpi_os_printf,5,P
 add_ftrace_hash_entry_direct,5,P
 advance_transaction,5,P
 avg_vruntime,5,P
@@ -234,8 +236,6 @@ acpi_default_enumeration,4,P
 acpi_device_set_power,4,P
 acpi_ec_transaction,4,P
 acpi_get_table,4,P
-acpi_ns_validate_handle,4,P
-acpi_os_printf,4,P
 acpi_put_table,4,P
 acpi_table_parse_entries_array,4,P
 acquire_reference_state,4,P
@@ -1273,6 +1273,7 @@ sscanf,2,P
 stack_map_get_build_id_offset,2,P
 statfs_by_dentry,2,P
 strcasecmp,2,P
+strcpy,2,P
 strncasecmp,2,P
 swevent_hlist_put_cpu,2,P
 swiotlb_init_remap,2,P
@@ -1662,6 +1663,7 @@ acpi_disable_gpe,1,P
 acpi_disable_wakeup_device_power,1,P
 acpi_ds_exec_begin_op,1,P
 acpi_ds_exec_end_op,1,P
+acpi_ds_init_package_element,1,P
 acpi_ds_load1_begin_op,1,P
 acpi_ds_load1_end_op,1,P
 acpi_ds_load2_begin_op,1,P
@@ -1706,6 +1708,7 @@ acpi_nvs_register,1,P
 acpi_os_map_generic_address,1,P
 acpi_os_map_remove,1,P
 acpi_os_read_iomem,1,P
+acpi_os_read_port,1,P
 acpi_os_unmap_generic_address,1,P
 acpi_osi_dmi_darwin,1,P
 acpi_osi_handler,1,P
@@ -1743,6 +1746,7 @@ acpi_untie_nondev_subnodes,1,P
 acpi_ut_execute_CID,1,P
 acpi_ut_execute_HID,1,P
 acpi_ut_is_pci_root_bridge,1,P
+acpi_ut_walk_package_tree,1,P
 acpi_video_bus_device_release,1,P
 add_boot_memory_ranges,1,P
 add_first_hash,1,P
@@ -3259,7 +3263,6 @@ statmount_mnt_idmap,1,P
 stop_machine_from_inactive_cpu,1,P
 stop_machine_yield,1,P
 stpcpy,1,P
-strcpy,1,P
 strict_work_handler,1,P
 string_unescape,1,P
 strncpy_from_bpfptr,1,P
