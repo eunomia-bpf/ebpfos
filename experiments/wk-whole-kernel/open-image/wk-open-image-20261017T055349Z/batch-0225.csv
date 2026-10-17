@@ -1,0 +1,66 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+14409,fileattr_fill_xflags,1,admitted,0,,,
+14410,fileattr_fill_flags,1,admitted,0,,,
+14411,copy_fsxattr_to_user,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+14412,ioctl_getflags,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+14413,ioctl_setflags,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14414,ioctl_fsgetxattr,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+14415,ioctl_fssetxattr,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14416,__x64_sys_file_getattr,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+14417,__x64_sys_file_setattr,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14418,getname_maybe_null,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+14419,fserror_report,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14420,fserror_worker,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+14421,__initstub__kmod_fserror__354_194_fserror_init5,0,not_compiled,,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",,V
+14422,fserror_mount,1,admitted,0,,,
+14423,fserror_unmount,1,rejected,-22,other: math between trusted_ptr_ pointer and # is not allowed,36,V
+14424,nullfs_init_fs_context,1,rejected,-13,other: cannot access ptr member free with moff # in struct fs_context_operations with off # size ,7,V
+14425,nullfs_fs_get_tree,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14426,nullfs_fs_fill_super,1,rejected,-13,other: cannot access ptr member alloc_inode with moff # in struct super_operations with off # siz,14,V
+14427,mounts_poll,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,SC
+14428,mounts_open,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14429,mounts_release,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14430,show_vfsmnt,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+14431,mounts_open_common,0,not_compiled,,"native-boundary: native inline arch_atomic_fetch_add in mounts_open_common: refused frame: non-scalar, comp",,V
+14432,show_type,1,rejected,-13,other: # type=scalar expected=fp,35,V
+14433,show_sb_opts,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",119,V
+14434,show_vfsmnt_opts,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",117,V
+14435,mountinfo_open,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14436,show_mountinfo,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14437,mountstats_open,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14438,show_vfsstat,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+14439,anon_inode_make_secure_inode,0,not_compiled,,native-boundary,,V
+14440,anon_inode_setattr,1,admitted,0,,,
+14441,anon_inode_getattr,1,rejected,-22,ownership: # must be referenced or trusted,29,U
+14442,anon_inode_getfile_fmode,0,not_compiled,,native-boundary,,V
+14443,__anon_inode_getfile,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+14444,anon_inode_getfile,0,not_compiled,,native-boundary,,V
+14445,anon_inode_getfd,0,not_compiled,,native-boundary,,V
+14446,__anon_inode_getfd,0,not_compiled,,"native-boundary: native inline get_current in __anon_inode_getfd: refused frame: non-scalar, computational ",,V
+14447,anon_inode_create_getfile,0,not_compiled,,native-boundary,,V
+14448,__initstub__kmod_anon_inodes__419_359_anon_inode_init5,0,not_compiled,,native-boundary,,V
+14449,anon_inode_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14450,anon_inodefs_init_fs_context,1,rejected,-13,other: cannot access ptr member d_revalidate with moff # in struct dentry_operations with off # s,16,V
+14451,anon_inodefs_dname,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14452,anon_inode_create_getfd,0,not_compiled,,native-boundary,,V
+14453,exit_script_binfmt,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,20,V
+14454,load_script,1,rejected,-22,other: kernel function strnchr args## pointer type INT char is not supported,15,V
+14455,__initstub__kmod_binfmt_script__300_156_init_script_binfmt1,1,admitted,0,,,
+14456,exit_elf_binfmt,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,20,V
+14457,load_elf_binary,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14458,load_elf_phdrs,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,33,V
+14459,total_mapping_size,1,admitted,0,,,
+14460,maximum_alignment,1,admitted,0,,,
+14461,elf_load,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14462,load_elf_interp,0,not_compiled,,"native-boundary: native inline get_current in load_elf_interp: refused frame: non-scalar, computational or ",,V
+14463,create_elf_tables,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+14464,__initstub__kmod_binfmt_elf__449_2142_init_elf_binfmt1,1,admitted,0,,,
+14465,__initstub__kmod_drop_caches__421_98_init_vm_drop_caches_sysctls5,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,V
+14466,drop_caches_sysctl_handler,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+14467,drop_pagecache_sb,1,rejected,-22,ownership: # must be referenced or trusted,23,U
+14468,__initstub__kmod_sysctls__82_37_init_fs_sysctlsearly,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,V
+14469,task_mem,1,rejected,-22,ownership: # must be referenced or trusted,27,U
+14470,task_vsize,1,admitted,0,,,
+14471,task_statm,1,rejected,-22,ownership: # must be referenced or trusted,37,U
+14472,procfs_procmap_ioctl,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
