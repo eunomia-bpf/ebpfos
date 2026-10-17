@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+5190,find_first_fitting_seq,1,rejected,-22,ownership: # must be referenced or trusted,51,U
+5191,is_console_locked,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+5192,console_verbose,1,admitted,0,,,
+5193,console_suspend,1,admitted,0,,,
+5194,console_srcu_read_unlock,1,rejected,-22,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,18,V
+5195,console_srcu_read_lock,1,admitted,0,,,
+5196,console_resume,0,not_compiled,,"native-boundary: native inline get_current in console_resume: refused frame: non-scalar, computational or m",,V
+5197,console_list_unlock,1,admitted,0,,,
+5198,console_list_lock,1,admitted,0,,,
+5199,console_force_preferred_locked,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,19,V
+5200,__printk_ratelimit,1,rejected,-22,ownership: # must be referenced or trusted,9,U
+5201,__printk_cpu_sync_wait,1,admitted,0,,,
+5202,__printk_cpu_sync_try_get,1,admitted,0,,,
+5203,__printk_cpu_sync_put,1,admitted,0,,,
+5204,__initstub__kmod_printk__520_4465_printk_late_init7,0,not_compiled,,native-boundary,,V
+5205,printk_late_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5206,console_cpu_notify,0,not_compiled,,native-boundary,,V
+5207,__initstub__kmod_printk__514_3858_printk_set_kthreads_readyearly,0,not_compiled,,native-boundary,,V
+5208,printk_set_kthreads_ready,0,not_compiled,,"native-boundary: native inline get_current in printk_set_kthreads_ready: refused frame: non-scalar, computa",,V
+5209,printk_kthreads_shutdown,0,not_compiled,,"native-boundary: native inline get_current in printk_kthreads_shutdown: refused frame: non-scalar, computat",,V
+5210,devkmsg_sysctl_set_loglvl,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5211,printk_percpu_data_ready,1,admitted,0,,,
+5212,log_buf_addr_get,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),5,V
+5213,log_buf_len_get,1,admitted,0,,,
+5214,setup_log_buf,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5215,log_buf_add_cpu,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5216,add_to_rb,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5217,do_syslog,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+5218,syslog_print,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+5219,syslog_print_all,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+5220,__x64_sys_syslog,0,not_compiled,,native-boundary,,V
+5221,printk_parse_prefix,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,296,U
+5222,printk_legacy_allow_panic_sync,0,not_compiled,,native-boundary,,V
+5223,defer_console_output,0,not_compiled,,native-boundary,,V
+5224,wake_up_klogd,0,not_compiled,,native-boundary,,V
+5225,add_preferred_console,0,not_compiled,,native-boundary,,V
+5226,console_suspend_all,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5227,pr_flush,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,12,V
+5228,console_resume_all,0,not_compiled,,"native-boundary: native inline get_current in console_resume_all: refused frame: non-scalar, computational ",,V
+5229,console_prepend_dropped,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5230,console_prepend_replay,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5231,console_unblank,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+5232,console_flush_on_panic,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+5233,__console_rewind_all,1,rejected,-22,ownership: # must be referenced or trusted,14,U
+5234,console_device,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5235,console_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+5236,__do_trace_initcall_level.5610,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+5237,__do_trace_initcall_start.5611,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+5238,__do_trace_initcall_finish.5612,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+5239,printk_trigger_flush,0,not_compiled,,native-boundary,,V
+5240,vprintk_deferred,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,14,V
+5241,_printk_deferred,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,42,V
+5242,kmsg_dump_desc,1,rejected,-13,memory_bounds: access beyond BTF type bounds,45,V
+5243,console_try_replay_all,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5244,is_printk_cpu_sync_owner,1,admitted,0,,,
+5245,devkmsg_llseek,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+5246,devkmsg_read,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+5247,devkmsg_write,0,not_compiled,,"native-boundary: native inline get_current in devkmsg_write: refused frame: non-scalar, computational or mu",,V
+5248,devkmsg_poll,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,SC
+5249,devkmsg_open,1,rejected,-22,ownership: # must be referenced or trusted,34,U
+5250,devkmsg_release,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+5251,devkmsg_emit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,47,V
+5252,vprintk,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,14,V
+5253,printk_force_console_enter,1,admitted,0,,,
