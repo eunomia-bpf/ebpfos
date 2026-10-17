@@ -1,0 +1,3 @@
+path,regular_files,allocated_bytes,pushed_analysis
+.build/wk-whole-kernel/wk-task-agent-component-20261017T130126Z,73,46891008,experiments/eval/agent-evolution/task-agent-component/analysis.md
+results/wk-task-switch-matrix-20261017T123358Z,365,84500480,experiments/eval/agent-evolution/task-switch-matrix/analysis.md
