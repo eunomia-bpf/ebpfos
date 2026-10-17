@@ -73,6 +73,21 @@ def main():
         run('fresh-typed-' + str(int(typed)), ['python3', '-P', fresh,
             '--btf_encode_detached=' + str(bad), 'input.o'])
         assert json.loads(log.read_text()) == ['input.o', str(bad)] + (['--typed-storage'] if typed else [])
+    # A partial extension request must fail before creating an image. Neither
+    # a witness name nor detached BTF alone supplies the missing type graph.
+    relinker = Path(__file__).with_name('relink_registered_image.py')
+    invalid_image, invalid_raw = a.out / 'invalid-image', a.out / 'invalid-raw'
+    base = ['python3', relinker, '--base', a.out / 'absent-base',
+            '--source', a.out / 'absent-source', '--native-set', a.out / 'absent-set',
+            '--output', invalid_image, '--raw', invalid_raw]
+    for label, extra in (
+        ('interface-source-only', ['--interface-btf', a.image]),
+        ('interface-name-only', ['--interface-function', 'new_interface']),
+        ('interface-without-retained', ['--interface-btf', a.image,
+                                        '--interface-function', 'new_interface']),
+    ):
+        run(label, base + extra, 2)
+        assert not invalid_image.exists() and not invalid_raw.exists()
     (a.out / 'summary.json').write_text(json.dumps(results, indent=2) + '\n')
     print(json.dumps(results))
 

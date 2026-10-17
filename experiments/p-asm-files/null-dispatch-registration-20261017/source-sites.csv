@@ -1,0 +1,16 @@
+function,instruction,prototype,before,after,entry,advanced,original_admission_measured
+unpack_to_rootfs,56,1659,checked_dispatch,checked_dispatch,__ebpfos_checked_destructive_status_p1659,0,0
+unpack_to_rootfs,101,12985,unchanged,checked_dispatch,__ebpfos_checked_status_p12985_null20,1,0
+irq_create_fwspec_mapping,32,3385,checked_dispatch,checked_dispatch,__ebpfos_checked_destructive_status_p3385,0,0
+irq_create_fwspec_mapping,41,3375,unchanged,checked_dispatch,__ebpfos_checked_status_p3375_null2,1,0
+ftrace_process_regex,102,6022,unchanged,unchanged,,0,0
+trigger_process_regex,107,6244,unchanged,unchanged,,0,0
+vfs_rename,202,8458,unchanged,unchanged,,0,0
+__vfs_setxattr,37,1449,unchanged,unchanged,,0,0
+__vfs_removexattr,36,1449,unchanged,unchanged,,0,0
+__vfs_getxattr,31,1447,unchanged,unchanged,,0,0
+vfs_getxattr_alloc,38,1447,unchanged,checked_dispatch,__ebpfos_checked_status_p1447_null16,1,0
+vfs_getxattr_alloc,63,1447,unchanged,unchanged,,0,0
+__traceiter_devres_log,22,13420,unchanged,unchanged,,0,0
+hidinput_configure_usage,88,12903,unchanged,unchanged,,0,0
+hidinput_configure_usage,1816,12903,unchanged,unchanged,,0,0

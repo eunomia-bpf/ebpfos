@@ -1,0 +1,3 @@
+NATIVE_FUNCTION(__ebpfos_checked_status_p3375_null2, __ebpfos_checked_status_p3375_null2, 0)
+NATIVE_FUNCTION(__ebpfos_checked_status_p1447_null16, __ebpfos_checked_status_p1447_null16, 0)
+NATIVE_FUNCTION(__ebpfos_checked_status_p12985_null20, __ebpfos_checked_status_p12985_null20, 0)

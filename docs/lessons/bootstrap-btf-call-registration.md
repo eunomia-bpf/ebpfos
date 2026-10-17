@@ -225,3 +225,6 @@ The [8517-image scheduler queue/CSV](../history/wk-runs/wk-runtime-progress-2026
 
 
 The [8518-image queue and exact input CSV](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-234507-linked255/scheduler8518-queue.md) repeats this distinction: the matching registration control text emits8518 metadata entries,266 more than the preceding queued definition, while actual live registrations rise only8517→8518. Equal current totals do not make the counters interchangeable. The actual image archive also confirms the reused native frame input byte hash; no canonical frame IR is extracted again.
+
+
+The [October17 NULL-dispatch registration/CSVs](../../experiments/p-asm-files/null-dispatch-registration-20261017/analysis.md) repeats the counter trap:three entries move the native initializer8929→8932;the first real KVM boot never registers its native set. Resolve the retained order with the existing retained_initcalls tool against actual rebuilt archive symbols before LTO:all283 ordinary and2 console initializers remain,one selector refreshed. A separate duplicate-type failure still prevents the next scheduler load;only the final graph-repaired image registers8521 bindings and retains9 scheduler links. Keep both failures distinct from the passed handoff.

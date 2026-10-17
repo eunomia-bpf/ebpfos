@@ -1,0 +1,4 @@
+attempt,registry_initialized,registered_count,contexts_rc,inherited_rc,user_rc,lifetime_rc,controller_rc,linked_together,reason
+after,0,0,1,1,1,1,5,0,stale retained initcall selector; registry not initialized
+final,1,8521,0,0,0,0,5,0,registry initialized; retained seq_file ambiguous
+closed,1,8521,0,0,0,0,0,9,complete graph reuse; retained cohort restored

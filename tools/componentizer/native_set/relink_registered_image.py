@@ -93,6 +93,10 @@ def main():
                         help="Relink an unchanged aggregate machine object instead of rebuilding registrations")
     parser.add_argument("--btf-source", type=Path,
                         help="Its linked image BTF; append storage views without renumbering existing IDs")
+    parser.add_argument("--interface-btf", type=Path,
+                        help="Actual encoded BTF for new native interfaces; append their complete graphs to retained BTF")
+    parser.add_argument("--interface-function", action="append", default=[],
+                        help="New native function or type witness in interface-btf (repeatable)")
     parser.add_argument("--storage-btf", type=Path,
                         help="Fresh native storage descriptions to append to retained BTF using exact ELF/type matches")
     parser.add_argument("--storage-source", type=Path,
@@ -120,6 +124,10 @@ def main():
         parser.error("stock-source-effects requires the complete native-reference-ir or native-body-ir")
     if args.storage_btf and not args.btf_source:
         parser.error("storage-btf requires retained btf-source")
+    if bool(args.interface_btf) != bool(args.interface_function):
+        parser.error("interface-btf and interface-function require each other")
+    if args.interface_btf and not args.btf_source:
+        parser.error("interface-btf requires retained btf-source")
     if args.storage_source and not args.typed_globals:
         parser.error("storage-source requires typed-globals")
     if args.btf_source and not args.machine_object:
@@ -314,6 +322,18 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
     btf_include = output / "native-resolver/include"
     btf_include.mkdir()
     (btf_include / "bpf").symlink_to(source / "tools/lib/bpf", target_is_directory=True)
+    if args.interface_btf:
+        # Keep every existing function/type ID and its contracts. Encoding a
+        # new small native unit must not replace unrelated complete pointees
+        # with the forward declarations emitted by its DWARF producer.
+        appender = output / "native-resolver/append-function-types"
+        run("interface-types-tool", ["clang++-18", "-O1", "-std=c++17", "-I" + str(btf_include),
+            Path(__file__).resolve().with_name("append_function_types.cpp"),
+            "-l:libbpf.so.1", "-lelf", "-lz", "-o", appender])
+        retained_btf = output / "native-interface-types.btf"
+        run("interface-types", [appender, args.btf_source, args.interface_btf,
+            retained_btf, *args.interface_function])
+        args.btf_source = retained_btf
     global_vars = output / "native-resolver/prepare-global-vars"
     encoder_source = ("append_static_vars.cpp" if args.storage_btf else
                       "append_storage_views.cpp" if args.btf_source else "prepare_global_vars.cpp")
