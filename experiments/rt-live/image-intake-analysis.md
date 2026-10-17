@@ -439,3 +439,5 @@ and 1,000,000 processed-instruction budget remain unchanged; all three guests
 retain TSC. No whole-image compiler/admission batch, kernel change or new
 KOperation is made. Completed raw and rebuildable scratch retire after this
 analysis/extract push, retaining two reusable RT roots below 3 GiB each.
+
+After `45dfc83e7` was pushed, [retirement](image-intake-data/batch-14/retirement.csv) removed 37,711 completed files / 234,115,072 allocated bytes across 10 owned paths: arrival preparation, three guest exports, dump/build copies and rebuildable preparation diagnostics. Raw directory citations above are now historical. All 6,690 canonical 2,230 object/authority/final-IR references, current manifest, original execution images, source/executable replays and the per-process constructor delivery replays stayed present and hash-identical. [Compact runtime receipts](image-intake-data/batch-14/retained-receipts.csv) retain the exact four load refusals across both copies and arms. [Readback checks](image-intake-data/batch-14/retirement-checks.csv). No live process referenced a removed path; no foreign path was removed. Two reusable RT roots remain.
