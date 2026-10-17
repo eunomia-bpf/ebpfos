@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+5830,rcu_accelerate_cbs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5831,__note_gp_changes,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5832,rcu_advance_cbs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5833,rcu_gpnum_ovf,1,admitted,0,,,,
+5834,synchronize_rcu,1,rejected,-22,lock_state: kernel function rcu_poll_gp_seq_start_unlocked args## pointer type INT unsigned long is no,23,23,U
+5835,start_poll_synchronize_rcu_full,1,admitted,0,,,,
+5836,start_poll_synchronize_rcu_expedited_full,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5837,start_poll_synchronize_rcu_expedited,1,rejected,-22,ownership: # must be referenced or trusted,27,27,U
+5838,start_poll_synchronize_rcu,1,admitted,0,,,,
+5839,show_rcu_gp_kthreads,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5840,rcutorture_get_gp_data,1,admitted,0,,,,
+5841,rcutorture_gather_gp_seqs,1,admitted,0,,,,
+5842,rcutorture_format_gp_seqs,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5843,rcu_set_gpwrap_lag,1,admitted,0,,,,
+5844,rcu_read_unlock_strict,1,admitted,0,,,,
+5845,rcu_report_qs_rdp,1,rejected,-22,ownership: # must be referenced or trusted,19,19,U
+5846,rcu_report_qs_rnp,1,rejected,-22,ownership: # must be referenced or trusted,50,50,U
+5847,rcu_note_context_switch,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",16,16,V
+5848,__do_trace_rcu_utilization,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+5849,rcu_qs,1,rejected,-22,ownership: # must be referenced or trusted,40,40,U
+5850,rcu_momentary_eqs,1,admitted,0,,,,
+5851,rcu_preempt_deferred_qs,1,rejected,-22,ownership: # must be referenced or trusted,22,22,U
+5852,rcu_jiffies_till_stall_check,1,admitted,0,,,,
+5853,rcu_gp_slow_unregister,1,admitted,0,,,,
+5854,rcu_gp_slow_register,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,3,V
+5855,rcu_gp_set_torture_wait,1,admitted,0,,,,
+5856,rcu_get_gpwrap_count,1,admitted,0,,,,
+5857,rcu_get_gp_seq,1,admitted,0,,,,
+5858,rcu_get_gp_kthreads_prio,1,admitted,0,,,,
+5859,rcu_fwd_progress_check,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5860,rcu_exp_batches_completed,1,admitted,0,,,,
+5861,rcu_check_boost_fail,1,rejected,-22,offset_bounds: value -# makes ptr_ pointer be out of bounds,21,21,V
+5862,rcu_all_qs,1,admitted,0,,,,
+5863,poll_state_synchronize_rcu_full,1,admitted,0,,,,
+5864,poll_state_synchronize_rcu,1,admitted,0,,,,
+5865,get_state_synchronize_rcu_full,1,admitted,0,,,,
+5866,get_state_synchronize_rcu,1,admitted,0,,,,
+5867,get_completed_synchronize_rcu_full,1,admitted,0,,,,
+5868,cond_synchronize_rcu_full,1,admitted,0,,,,
+5869,cond_synchronize_rcu_expedited_full,1,admitted,0,,,,
+5870,cond_synchronize_rcu_expedited,1,admitted,0,,,,
+5871,cond_synchronize_rcu,1,admitted,0,,,,
+5872,__initstub__kmod_tree__840_1121_rcu_sysrq_initearly,1,admitted,0,,,,
+5873,__initstub__kmod_tree__740_159_check_cpu_stall_initearly,1,admitted,0,,,,
+5874,rcu_panic,1,admitted,0,,,,
+5875,__initstub__kmod_tree__726_70_kernel_rcu_stall_sysfs_init7,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5876,rcu_stall_count_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5877,__initstub__kmod_tree__724_50_init_rcu_stall_sysctl4,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,9,V
+5878,__initstub__kmod_tree__719_4615_rcu_spawn_gp_kthreadearly,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5879,rcu_spawn_gp_kthread,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5880,rcu_gp_kthread,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5881,rcu_spawn_rnp_kthreads,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5882,rcu_spawn_core_kthreads,1,admitted,0,,,,
+5883,rcu_start_exp_gp_kworker,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5884,rcu_cpu_kthread_should_run,1,admitted,0,,,,
+5885,rcu_cpu_kthread,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",52,52,V
+5886,rcu_cpu_kthread_setup,1,admitted,0,,,,
+5887,rcu_cpu_kthread_park,1,admitted,0,,,,
+5888,rcu_core,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",39,39,V
+5889,rcu_gp_init,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+5890,rcu_gp_fqs_loop,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+5891,rcu_gp_cleanup,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+5892,rcu_gp_slow,1,admitted,0,,,,
+5893,rcu_watching_snap_recheck,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
