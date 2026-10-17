@@ -46,6 +46,7 @@ bpf_dynptr_slice_rdwr,10,P
 bpf_mark_chain_precision,10,P
 copy_from_kernel_nofault_allowed,10,P
 trace_create_file,10,P
+ZSTD_getFrameHeader_advanced,9,P
 bpf_get_btf_vmlinux,9,P
 btf_show,9,P
 console_unlock,9,P
@@ -139,6 +140,8 @@ unit_alloc,6,P
 update_cond_flag,6,P
 update_curr_dl,6,P
 vm_stat_account,6,P
+ZSTD_DCtx_loadDictionary_advanced,5,P
+ZSTD_findFrameSizeInfo,5,P
 __bdi_set_max_ratio,5,P
 __check_reg_arg,5,P
 __flush_tlb_all,5,P
@@ -192,6 +195,8 @@ verbose_linfo,5,P
 vruntime_eligible,5,P
 workingset_update_node,5,P
 BIT_initDStream,4,P
+ZSTD_createDDict_advanced,4,P
+ZSTD_initDCtx_internal,4,P
 __accumulate_pelt_segments,4,P
 __bpf_call_base,4,P
 __bpf_lru_node_move,4,P
@@ -310,7 +315,7 @@ walk_res_desc,4,P
 xas_pause,4,P
 zap_vma_range,4,P
 zone_set_pageset_high_and_batch,4,P
-ZSTD_createDDict_advanced,3,P
+ZSTD_frameHeaderSize_internal,3,P
 __add_hash_entry,3,P
 __arg_track_join,3,P
 __bpf_core_types_match,3,P
@@ -550,7 +555,8 @@ LZ4_decompress_safe,2,P
 LZ4_decompress_safe_forceExtDict,2,P
 LZ4_decompress_safe_withPrefix64k,2,P
 LZ4_decompress_safe_withSmallPrefix,2,P
-ZSTD_initDCtx_internal,2,P
+ZSTD_freeDCtx,2,P
+ZSTD_loadDEntropy,2,P
 ___bpf_copy_key,2,P
 __alloc,2,P
 __anon_vma_interval_tree_augment_rotate,2,P
@@ -1266,6 +1272,7 @@ x86_read_arch_cap_msr,2,P
 xas_clear_mark,2,P
 xas_nomem,2,P
 xfeature_get_offset,2,P
+xxh64,2,P
 zero_iter,2,P
 zext_32_to_64,2,P
 zlib_adler32,2,P
@@ -1283,13 +1290,15 @@ HUF_decompress4X2_usingDTable_internal_bmi2,1,P
 HUF_decompress4X2_usingDTable_internal_fast,1,P
 MP_lintsrc_info,1,P
 MP_processor_info,1,P
+ZSTD_DCtx_refDDict,1,P
+ZSTD_DCtx_selectFrameDDict,1,P
+ZSTD_DDictHashSet_emplaceDDict,1,P
+ZSTD_copyDDictParameters,1,P
 ZSTD_createDCtx_advanced,1,P
+ZSTD_decodeFrameHeader,1,P
+ZSTD_decompressBlock_internal,1,P
 ZSTD_decompressStream,1,P
-ZSTD_findFrameSizeInfo,1,P
-ZSTD_freeDCtx,1,P
-ZSTD_getFrameHeader_advanced,1,P
 ZSTD_initDDict_internal,1,P
-ZSTD_loadDEntropy,1,P
 ____fput,1,P
 __absent_pages_in_range,1,P
 __acct_reclaim_writeback,1,P
@@ -3237,6 +3246,8 @@ x86_setup_perfctr,1,P
 x86_vector_free_irqs,1,P
 xa_destroy,1,P
 xa_insert,1,P
+xxh64_digest,1,P
+xxh64_update,1,P
 yield_task_fair,1,P
 zap_pages,1,P
 zap_vma_for_reaping,1,P

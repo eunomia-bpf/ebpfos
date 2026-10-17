@@ -3881,3 +3881,31 @@ ZSTD_initDDict_internal,15627,"native-boundary: {""native_entries"":#,""native_b
 ZSTD_createDDict,15629,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_createDDict_advanced
 ZSTD_createDDict_byReference,15630,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_createDDict_advanced
 ZSTD_initStaticDDict,15631,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_initDDict_internal
+ZSTD_initStaticDCtx,15637,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_initDCtx_internal
+ZSTD_frameHeaderSize,15645,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_frameHeaderSize_internal
+ZSTD_getFrameHeader_advanced,15647,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_frameHeaderSize_internal
+ZSTD_getFrameHeader,15648,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_getFrameHeader_advanced
+ZSTD_getFrameContentSize,15649,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_getFrameHeader_advanced
+ZSTD_findDecompressedSize,15651,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_findFrameSizeInfo;ZSTD_getFrameHeader_advanced
+ZSTD_findFrameSizeInfo,15652,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_getFrameHeader_advanced
+ZSTD_findFrameCompressedSize,15653,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_findFrameSizeInfo
+ZSTD_getDecompressedSize,15654,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_getFrameHeader_advanced
+ZSTD_decompressBound,15655,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_findFrameSizeInfo
+ZSTD_decompressionMargin,15656,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_findFrameSizeInfo;ZSTD_getFrameHeader_advanced
+ZSTD_decompressBegin_usingDDict,15660,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_copyDDictParameters
+ZSTD_decompressBegin_usingDict,15661,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_loadDEntropy
+ZSTD_decodeFrameHeader,15662,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_DCtx_selectFrameDDict;ZSTD_getFrameHeader_advanced
+ZSTD_DCtx_selectFrameDDict,15663,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,xxh64
+ZSTD_decompressContinue,15671,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_decodeFrameHeader;ZSTD_decompressBlock_internal;ZSTD_frameHeaderSize_internal;xxh64_digest;xxh64_update
+ZSTD_getDictID_fromFrame,15674,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_getFrameHeader_advanced
+ZSTD_initStaticDStream,15676,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_initDCtx_internal
+ZSTD_freeDStream,15678,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_freeDCtx
+ZSTD_DCtx_loadDictionary_advanced,15681,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ZSTD_createDDict_advanced
+ZSTD_DCtx_loadDictionary_byReference,15682,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_DCtx_loadDictionary_advanced
+ZSTD_DCtx_loadDictionary,15683,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_DCtx_loadDictionary_advanced
+ZSTD_DCtx_refPrefix_advanced,15684,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_DCtx_loadDictionary_advanced
+ZSTD_DCtx_refPrefix,15685,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_DCtx_loadDictionary_advanced
+ZSTD_initDStream_usingDict,15686,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_DCtx_loadDictionary_advanced
+ZSTD_DCtx_refDDict,15689,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ZSTD_DDictHashSet_emplaceDDict
+ZSTD_DDictHashSet_emplaceDDict,15690,native-boundary,native-boundary: outside original function lacks a checked native binding,xxh64
+ZSTD_initDStream_usingDDict,15691,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_DCtx_refDDict
