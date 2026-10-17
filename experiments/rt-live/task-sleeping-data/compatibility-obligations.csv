@@ -1,0 +1,8 @@
+obligation,evidence,scope
+representation,original shared task/runqueue/mm state stays in place;unused register-frame word has no accesses;nominal/type qualifiers/extent and used fields retain,no data-layout change or migration
+synchronization and lock order,"same original pause/schedule,credential reads,mmap and signal paths;two source O0/O2 versions",bounded interleaving;not different stateful algorithms or whole writer proof
+ownership and lifetimes,all producer/view fds close;all observers detach while both frames sleep;first group graph retires while peer sleeps;zombie retains until reap,280 primary graph observations;only ENOENT is retirement
+callbacks,BusyBox fork/exec descendants finish before sleeps;native signal handling wakes real frames,arbitrary workers/IRQs and queued source callbacks remain open
+in-flight calls,four primary BPF stack witnesses at real SYS_pause in S state;peer remains asleep during other version restore,"selected sleeping syscall scope,not arbitrary interior frames"
+migration,shared memfd aliases retain exact AB bytes across version restoration/death,no two-layout migration or joint inverse/effect proof
+rollback,native bpf self-selection happens after pause returns;retire each ten-root graph independently;SIGKILL unwinds peer then reaping releases,binding/code-lifetime rollback preserves committed effects;does not undo them

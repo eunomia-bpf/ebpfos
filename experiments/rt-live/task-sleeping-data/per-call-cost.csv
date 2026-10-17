@@ -1,0 +1,11 @@
+function,median_ns,tail_ns,extra_hot_instructions_from_this_step,existing_task_dispatch,status
+__x64_sys_sched_get_priority_max,,,0,table pointer load and indirect call,unknown;no timing study
+__x64_sys_sched_get_priority_min,,,0,table pointer load and indirect call,unknown;no timing study
+__x64_sys_mmap,,,0,table pointer load and indirect call,unknown;no timing study
+__x64_sys_time,,,0,table pointer load and indirect call,unknown;no timing study
+__x64_sys_getegid,,,0,table pointer load and indirect call,unknown;no timing study
+__x64_sys_geteuid,,,0,table pointer load and indirect call,unknown;no timing study
+__x64_sys_getgid,,,0,table pointer load and indirect call,unknown;no timing study
+__x64_sys_getuid,,,0,table pointer load and indirect call,unknown;no timing study
+__x64_sys_pause,,,0,table pointer load and indirect call,unknown;no timing study
+__x64_sys_restart_syscall,,,0,table pointer load and indirect call,unknown;no timing study

@@ -864,3 +864,5 @@ retirement on each group's native restore, before either group exits. A
 separate observed regression preserves810 exact calls; those observers are
 not part of the task-only evidence. Sleeping selected frames and queued
 state/effect rollback remain open.
+
+RT task-image follow-up (2026-10-17): when retaining missing table-entry types in a relinked target image, a completed WK unit still names its producer image. Supplying the new target as source triggers legitimate instruction-binding/source-field refusals. Keep runtime358 as the original source and rebind into the new task image, reapply the exact prior context contract JSON before boot, and compare the complete old/new BTF-ID flag section. A task-image ten-root run and a separate common 2,450-entry cohort are distinct scopes; neither implies the combined active count. Raw failures and exact replay are cited in `experiments/rt-live/task-sleeping-analysis.md`.

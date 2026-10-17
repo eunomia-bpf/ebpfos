@@ -1,0 +1,11 @@
+arm,version,exports,invalid_index,result
+native-signal,0,10,1,-91
+native-signal,1,10,1,-91
+native-kill,0,10,1,-91
+native-kill,1,10,1,-91
+compiled-signal,0,10,1,-91
+compiled-signal,1,10,1,-91
+compiled-kill,0,10,1,-91
+compiled-kill,1,10,1,-91
+compiled-code,0,10,1,-91
+compiled-code,1,10,1,-91

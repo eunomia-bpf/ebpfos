@@ -1,0 +1,15 @@
+arm,rc,compiled_arguments,erased_address_formals,erased_trailing_formals,function,native_arguments,native_btf_id,opaque_identity_address_formals,opaque_unused_address_formals,pure,status,unused_object_address_formals
+before,6,1,0,0,__x64_sys_getegid,1,78263,0,0,False,logical_argument_layout,
+after,0,1,1,0,__x64_sys_getegid,1,78263,0,0,False,compatible,1
+before,6,1,0,0,__x64_sys_geteuid,1,78262,0,0,False,logical_argument_layout,
+after,0,1,1,0,__x64_sys_geteuid,1,78262,0,0,False,compatible,1
+before,6,1,0,0,__x64_sys_getgid,1,78261,0,0,False,logical_argument_layout,
+after,0,1,1,0,__x64_sys_getgid,1,78261,0,0,False,compatible,1
+before,6,1,0,0,__x64_sys_getuid,1,78260,0,0,False,logical_argument_layout,
+after,0,1,1,0,__x64_sys_getuid,1,78260,0,0,False,compatible,1
+before,6,1,0,0,__x64_sys_ni_syscall,1,78267,0,0,True,logical_argument_layout,
+after,0,1,1,0,__x64_sys_ni_syscall,1,78267,0,0,True,compatible,1
+before,6,1,0,0,__x64_sys_pause,1,78256,0,0,False,logical_argument_layout,
+after,0,1,1,0,__x64_sys_pause,1,78256,0,0,False,compatible,1
+before,6,1,0,0,__x64_sys_restart_syscall,1,78272,0,0,False,logical_argument_layout,
+after,0,1,1,0,__x64_sys_restart_syscall,1,78272,0,0,False,compatible,1

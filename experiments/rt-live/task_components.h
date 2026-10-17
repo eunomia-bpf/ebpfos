@@ -19,12 +19,12 @@ struct rt_task_component_views {
  std::vector<int> views;
  std::vector<rt_task_component_program> programs;
  int counts=-1;
- int open(Loaded &manager,const char *manifest,bool observed,bool refusal_control=false,unsigned observe_from=2){
-  return open_range(manager,manifest,0,~0u,observed,refusal_control,observe_from);
+ int open(Loaded &manager,const char *manifest,bool observed,bool refusal_control=false,unsigned observe_from=2,LoadContext context=LoadContext::native_entry){
+  return open_range(manager,manifest,0,~0u,observed,refusal_control,observe_from,context);
  }
  // Append only the requested immutable views; ordinary calls are unchanged.
  // A filled slot is never overwritten or silently replaced.
- int open_range(Loaded &manager,const char *manifest,unsigned first,unsigned count,bool observed,bool refusal_control=false,unsigned observe_from=2){
+ int open_range(Loaded &manager,const char *manifest,unsigned first,unsigned count,bool observed,bool refusal_control=false,unsigned observe_from=2,LoadContext context=LoadContext::native_entry){
   auto bytes=llvm::MemoryBuffer::getFile(manifest);if(!bytes)return -ENOENT;
   auto parsed=llvm::json::parse((*bytes)->getBuffer());if(!parsed)return -EINVAL;
   auto *versions=parsed->getAsArray();if(!versions||versions->empty())return -EINVAL;
@@ -48,7 +48,7 @@ struct rt_task_component_views {
     auto name=row->getString("function"),object=row->getString("object"),fields=row->getString("fields");
     if(!name||!object||!fields){rc=-EINVAL;break;}
     std::string prefix="/output/v"+std::to_string(v)+"-f"+std::to_string(f);
-    auto p=load(object->str().c_str(),name->str().c_str(),fields->str().c_str(),prefix);loaded.push_back(p);
+    auto p=load(object->str().c_str(),name->str().c_str(),fields->str().c_str(),prefix,16<<20,context);loaded.push_back(p);
     int cid=p.rc?-1:btf__find_by_name_kind(bpf_object__btf(p.object),name->str().c_str(),BTF_KIND_FUNC),nid=btf__find_by_name_kind(native,name->str().c_str(),BTF_KIND_FUNC);
     auto address=cid>0?target(p,cid,prefix):0;unsigned slot=v*RT_TASK_EXPORTS+f;
     admission<<v<<','<<name->str()<<','<<slot<<','<<p.rc<<','<<cid<<','<<nid<<','<<address<<'\n';admission.flush();

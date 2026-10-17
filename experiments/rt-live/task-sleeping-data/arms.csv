@@ -1,0 +1,8 @@
+arm,primary,controller_rc,errors,functional_rows,BusyBox_blocks,actual_sleeping_syscalls,BPF_stack_witnesses,lifetime_rows,loaded_graphs,final_graphs_retired,known_explicit_calls,observed_calls,alias_bytes,timing_samples
+original-signal,True,0,0,56,2,2,0,0,0,0,0,0,AB,0
+original-kill,True,0,0,41,2,2,0,0,0,0,0,0,AB,0
+native-signal,True,0,0,56,2,2,0,60,20,20,0,0,AB,0
+native-kill,True,0,0,41,2,2,0,80,20,20,0,0,AB,0
+compiled-signal,True,0,0,56,2,2,2,60,20,20,22,56,AB,0
+compiled-kill,True,0,0,41,2,2,2,80,20,20,22,56,AB,0
+compiled-code,False,0,0,56,2,2,2,60,20,20,22,56,AB,0

@@ -1,0 +1,15 @@
+case,function,context,load_rc,program_type,publication_attempted,publication_rc,lease_while_view,graph_gone,errors
+__x64_sys_getegid,__x64_sys_getegid,native-entry,0,26,1,-95,-1,1,0
+__x64_sys_getegid,__x64_sys_getegid,syscall,0,31,1,7,1,1,0
+__x64_sys_geteuid,__x64_sys_geteuid,native-entry,0,26,1,-95,-1,1,0
+__x64_sys_geteuid,__x64_sys_geteuid,syscall,0,31,1,7,1,1,0
+__x64_sys_getgid,__x64_sys_getgid,native-entry,0,26,1,-95,-1,1,0
+__x64_sys_getgid,__x64_sys_getgid,syscall,0,31,1,7,1,1,0
+__x64_sys_getuid,__x64_sys_getuid,native-entry,0,26,1,-95,-1,1,0
+__x64_sys_getuid,__x64_sys_getuid,syscall,0,31,1,7,1,1,0
+__x64_sys_ni_syscall,__x64_sys_ni_syscall,native-entry,0,26,1,-76,-1,1,0
+__x64_sys_ni_syscall,__x64_sys_ni_syscall,syscall,0,31,1,-76,-1,1,0
+__x64_sys_pause,__x64_sys_pause,native-entry,0,26,1,7,1,1,0
+__x64_sys_pause,__x64_sys_pause,syscall,0,31,1,7,1,1,0
+__x64_sys_restart_syscall,__x64_sys_restart_syscall,native-entry,0,26,1,7,1,1,0
+__x64_sys_restart_syscall,__x64_sys_restart_syscall,syscall,0,31,1,7,1,1,0

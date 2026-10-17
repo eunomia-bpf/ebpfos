@@ -27,6 +27,34 @@ inline bool opaqueAddressLayout(ImageTypes &types,unsigned id,llvm::DIType *sour
      !record->getSizeInBits() && record->getElements().empty() &&
      ebpfos::objectParameterLayout(types,id,source,true);
 }
+// A wholly unused scalar address has no pointee access or capability. Keep
+// its source nominal type,qualifiers,tags and complete allocation extent;
+// nested field layout is not part of that erased register's calling ABI.
+inline bool unusedObjectAddressLayout(ImageTypes &types,unsigned id,llvm::DIType *source) {
+ using namespace llvm;
+ auto strip=[](DIType *type){
+  SmallPtrSet<DIType *,8> seen;
+  while(auto *alias=dyn_cast_or_null<DIDerivedType>(type)){
+   auto tag=alias->getTag();
+   if(tag!=dwarf::DW_TAG_typedef&&tag!=dwarf::DW_TAG_const_type&&
+      tag!=dwarf::DW_TAG_volatile_type&&tag!=dwarf::DW_TAG_restrict_type)break;
+   if(!seen.insert(type).second)return static_cast<DIType *>(nullptr);
+   type=alias->getBaseType();
+  }return type;
+ };
+ auto *pointer=dyn_cast_or_null<DIDerivedType>(strip(source));
+ if(!pointer||pointer->getTag()!=dwarf::DW_TAG_pointer_type||
+    pointer->getSizeInBits()!=64||pointer->getDWARFAddressSpace()||
+    !pointer->getAnnotations().empty()||types.layout.getPointerSizeInBits(0)!=64)return false;
+ auto *record=dyn_cast_or_null<DICompositeType>(strip(pointer->getBaseType()));
+ auto *native=types.image.type(types.image.strip(id));
+ if(!native||!btf_is_ptr(native)||!record||record->isForwardDecl()||
+    record->getElements().empty()||!record->getSizeInBits())return false;
+ auto *target=types.image.type(types.image.strip(native->type));
+ if(!target||(!btf_is_struct(target)&&!btf_is_union(target))||
+    record->getSizeInBits()!=uint64_t(target->size)*8)return false;
+ return ebpfos::objectParameterLayout(types,id,source,true);
+}
 // Follow only representation-preserving address casts and equality tests.
 // No load, store, arithmetic, ordering, call, return or merging can consume it.
 inline bool addressIdentityOnly(const llvm::Value &value) {

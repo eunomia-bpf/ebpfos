@@ -1,0 +1,15 @@
+arm,group,pid,sleeping_pause,bpf_stack
+original-signal,0,58,1,0
+original-signal,1,59,1,0
+original-kill,0,57,1,0
+original-kill,1,58,1,0
+native-signal,0,55,1,0
+native-signal,1,56,1,0
+native-kill,0,58,1,0
+native-kill,1,59,1,0
+compiled-signal,0,57,1,1
+compiled-signal,1,58,1,1
+compiled-kill,0,57,1,1
+compiled-kill,1,58,1,1
+compiled-code,0,59,1,1
+compiled-code,1,60,1,1

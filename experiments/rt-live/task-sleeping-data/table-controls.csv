@@ -1,0 +1,7 @@
+control,rc,added,reason,passed
+used-pointer,0,20,used_pointer_requires_source_type,True
+fastcc,0,20,non_definition_or_C_ABI,True
+byval,0,20,hidden_argument_ABI,True
+return-width,0,20,physical_signature,True
+wrong-table-target,0,20,live_table_target_differs,True
+idempotent,0,0,no additional types,True

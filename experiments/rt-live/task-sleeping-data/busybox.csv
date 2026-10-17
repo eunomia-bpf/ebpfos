@@ -1,0 +1,15 @@
+arm,file,iterations,body_equals_separate_native
+original-signal,group0.busybox.log.gz,8,True
+original-signal,group1.busybox.log.gz,8,True
+original-kill,group0.busybox.log.gz,8,True
+original-kill,group1.busybox.log.gz,8,True
+native-signal,group0.busybox.log.gz,8,True
+native-signal,group1.busybox.log.gz,8,True
+native-kill,group0.busybox.log.gz,8,True
+native-kill,group1.busybox.log.gz,8,True
+compiled-signal,group0.busybox.log.gz,8,True
+compiled-signal,group1.busybox.log.gz,8,True
+compiled-kill,group0.busybox.log.gz,8,True
+compiled-kill,group1.busybox.log.gz,8,True
+compiled-code,group0.busybox.log.gz,8,True
+compiled-code,group1.busybox.log.gz,8,True

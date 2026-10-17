@@ -1,0 +1,11 @@
+function,module,new_task_export,new_historical_name,canonical_BusyBox_member,versions
+__x64_sys_sched_get_priority_max,kernel/sched,False,False,False,2
+__x64_sys_sched_get_priority_min,kernel/sched,False,False,False,2
+__x64_sys_mmap,arch/x86,False,False,True,2
+__x64_sys_time,kernel/time,False,True,False,2
+__x64_sys_getegid,kernel,True,True,False,2
+__x64_sys_geteuid,kernel,True,True,False,2
+__x64_sys_getgid,kernel,True,True,False,2
+__x64_sys_getuid,kernel,True,True,False,2
+__x64_sys_pause,kernel,True,True,False,2
+__x64_sys_restart_syscall,kernel,True,True,False,2

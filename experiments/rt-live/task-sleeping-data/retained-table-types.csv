@@ -1,0 +1,22 @@
+function,function_id,index,prototype,prototype_source,reason,status,table
+__x64_sys_rt_sigreturn,78254,15,2656,retained table VAR,,retained,sys_call_table
+__x64_sys_sched_yield,78255,24,2656,retained table VAR,,retained,sys_call_table
+__x64_sys_pause,78256,34,2656,retained table VAR,,retained,sys_call_table
+__x64_sys_getpid,78257,39,2656,retained table VAR,,retained,sys_call_table
+__x64_sys_fork,78258,57,2656,retained table VAR,,retained,sys_call_table
+__x64_sys_vfork,78259,58,2656,retained table VAR,,retained,sys_call_table
+__x64_sys_getuid,78260,102,2656,retained table VAR,,retained,sys_call_table
+__x64_sys_getgid,78261,104,2656,retained table VAR,,retained,sys_call_table
+__x64_sys_geteuid,78262,107,2656,retained table VAR,,retained,sys_call_table
+__x64_sys_getegid,78263,108,2656,retained table VAR,,retained,sys_call_table
+__x64_sys_getppid,78264,110,2656,retained table VAR,,retained,sys_call_table
+__x64_sys_getpgrp,78265,111,2656,retained table VAR,,retained,sys_call_table
+__x64_sys_setsid,78266,112,2656,retained table VAR,,retained,sys_call_table
+__x64_sys_ni_syscall,78267,134,2656,retained table VAR,,retained,sys_call_table
+__x64_sys_munlockall,78268,152,2656,retained table VAR,,retained,sys_call_table
+__x64_sys_vhangup,78269,153,2656,retained table VAR,,retained,sys_call_table
+__x64_sys_sync,78270,162,2656,retained table VAR,,retained,sys_call_table
+__x64_sys_gettid,78271,186,2656,retained table VAR,,retained,sys_call_table
+__x64_sys_restart_syscall,78272,219,2656,retained table VAR,,retained,sys_call_table
+__x64_sys_uretprobe,78273,335,2656,retained table VAR,,retained,sys_call_table
+__x64_sys_uprobe,78274,336,2656,retained table VAR,,retained,sys_call_table
