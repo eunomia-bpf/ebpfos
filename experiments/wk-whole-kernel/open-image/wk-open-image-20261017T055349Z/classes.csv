@@ -1,13 +1,13 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1084,P
-native-boundary,896,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,675,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",642,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,394,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1089,P
+native-boundary,903,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,678,U
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",644,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,397,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,387,V
 ownership: # must be referenced or trusted,370,U
-pointer_provenance: # invalid mem access 'scalar',169,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),114,V
+pointer_provenance: # invalid mem access 'scalar',173,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),117,V
 other: pointer store: destination is not writable,111,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",108,V
 unresolved_symbol: unresolved extern or call binding,94,P
@@ -25,7 +25,7 @@ pointer_provenance: Possibly NULL pointer passed to trusted arg1,28,V
 other: # is ptr_<type> invalid negative access: off=-#,27,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",27,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,25,V
-ownership: Unreleased reference id=# alloc_insn=#,23,U
+ownership: Unreleased reference id=# alloc_insn=#,24,U
 other: pointer store: stored value is untrusted or expired,21,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),21,V
 pointer_provenance: # invalid mem access '<symbol>',19,V
@@ -47,8 +47,8 @@ btf_metadata: pointer store: incompatible BTF pointee,9,V
 "native-boundary: {""native_scalar_packets"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",8,V
 other: pointer store: immediate is not a nullable null pointer,7,V
-return_abi: At subprogram exit the register # is not a scalar value (map_value),6,V
-btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,5,V
+return_abi: At subprogram exit the register # is not a scalar value (map_value),7,V
+btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,6,V
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,5,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,5,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),5,V
@@ -61,6 +61,7 @@ other: cannot access ptr member module with moff # in struct (anon) with off # s
 other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,4,V
 other: kernel function notifier_chain_register args## pointer type PTR  is not supported,4,V
 other: kernel function sized_strscpy args## pointer type INT char is not supported,4,V
+"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",4,V
 return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),4,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),4,V
 assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
@@ -77,7 +78,6 @@ other: kernel function notifier_chain_unregister args## pointer type PTR  is not
 other: kernel function trace_seq_putmem_hex args## pointer type UNKNOWN  is not supported,3,V
 other: math between trusted_ptr_ pointer and # is not allowed,3,V
 pointer_provenance: # bitwise operator |= on pointer prohibited,3,V
-"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",3,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg3,3,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,3,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),3,V
@@ -636,3 +636,4 @@ pointer_provenance: # bitwise operator &= on pointer prohibited,1,V
 pointer_provenance: # invalid mem access 'mem_or_null',1,V
 pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,V
 stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U
+stack: invalid variable-offset read from stack # var_off=(#; #) off=# size=#,1,U

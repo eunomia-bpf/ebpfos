@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+9032,tnum_lshift,1,admitted,0,,,
+9033,tnum_rshift,1,admitted,0,,,
+9034,tnum_arshift,1,admitted,0,,,
+9035,tnum_add,1,admitted,0,,,
+9036,tnum_sub,1,admitted,0,,,
+9037,tnum_neg,1,admitted,0,,,
+9038,tnum_and,1,admitted,0,,,
+9039,tnum_or,1,admitted,0,,,
+9040,tnum_xor,1,admitted,0,,,
+9041,tnum_mul,1,admitted,0,,,
+9042,tnum_union,1,admitted,0,,,
+9043,tnum_overlap,1,admitted,0,,,
+9044,tnum_intersect,1,admitted,0,,,
+9045,tnum_cast,1,admitted,0,,,
+9046,tnum_is_aligned,1,admitted,0,,,
+9047,tnum_in,1,admitted,0,,,
+9048,tnum_sbin,1,not_checked,-22,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,,V
+9049,tnum_subreg,1,admitted,0,,,
+9050,tnum_clear_subreg,1,admitted,0,,,
+9051,tnum_with_subreg,1,admitted,0,,,
+9052,tnum_const_subreg,1,admitted,0,,,
+9053,tnum_bswap16,1,admitted,0,,,
+9054,tnum_bswap32,1,admitted,0,,,
+9055,tnum_bswap64,1,admitted,0,,,
+9056,tnum_step,1,admitted,0,,,
+9057,tnum_strn,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+9058,bpf_verifier_log_write,1,not_checked,-3,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+9059,bpf_verifier_vlog,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+9060,bpf_log,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,V
+9061,bpf_vlog_init,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+9062,bpf_vlog_reset,1,admitted,0,,,
+9063,bpf_vlog_finalize,0,not_compiled,,native-boundary,,V
+9064,bpf_vlog_reverse_ubuf,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+9065,verbose_linfo,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9066,reg_type_str,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+9067,dynptr_type_str,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+9068,iter_type_str,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,60,U
+9069,iter_state_str,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (map_value),18,V
+9070,print_verifier_state,0,not_compiled,,native-boundary,,V
+9071,print_reg_state,0,not_compiled,,native-boundary,,V
+9072,bpf_vlog_alignment,1,admitted,0,,,
+9073,print_insn_state,0,not_compiled,,native-boundary,,V
+9074,bpf_token_capable,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,15,V
+9075,bpf_token_inc,1,admitted,0,,,
+9076,bpf_token_put,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9077,bpf_token_put_deferred,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+9078,bpf_token_create,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',30,V
+9079,bpf_token_get_info_by_fd,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+9080,bpf_token_get_from_fd,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',14,V
+9081,bpf_token_release,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,V
+9082,bpf_token_show_fdinfo,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+9083,bpf_token_allow_cmd,1,admitted,0,,,
+9084,bpf_token_allow_map_type,1,admitted,0,,,
+9085,bpf_token_allow_prog_type,1,admitted,0,,,
+9086,bpf_stack_liveness_init,1,rejected,-13,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",16,V
+9087,bpf_stack_liveness_free,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',18,V
+9088,bpf_jmp_offset,1,admitted,0,,,
+9089,bpf_insn_successors,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',16,V
+9090,bpf_live_stack_query_init,0,not_compiled,,native-boundary,,V
+9091,find_instance,0,not_compiled,,native-boundary,,V
+9092,instance_hash,1,admitted,0,,,
+9093,bpf_stack_slot_alive,0,not_compiled,,native-boundary,,V
+9094,is_live_before,1,rejected,-22,stack: invalid variable-offset read from stack # var_off=(#; #) off=# size=#,68,U
+9095,bpf_compute_subprog_arg_access,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
