@@ -1,0 +1,718 @@
+name,theme,status,original_path,current_path
+acpi-argument-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/acpi-argument-verified-steps,experiments/proto/acpi-argument-verified-steps
+acpi-lock-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/acpi-lock-verified-steps,experiments/proto/acpi-lock-verified-steps
+acpi-map-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/acpi-map-verified-steps,experiments/proto/acpi-map-verified-steps
+acpi-name-length-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/acpi-name-length-verified-steps,experiments/proto/acpi-name-length-verified-steps
+acpi-pm-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/acpi-pm-verified-steps,experiments/proto/acpi-pm-verified-steps
+acpi-property-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/acpi-property-verified-steps,experiments/proto/acpi-property-verified-steps
+anon-vma-interval-next-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/anon-vma-interval-next-verified-steps,experiments/proto/anon-vma-interval-next-verified-steps
+anon-vma-interval-search-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/anon-vma-interval-search-verified-steps,experiments/proto/anon-vma-interval-search-verified-steps
+atomic-or-retry-collapse,Loop splitting and iteration budgets,A,experiments/proto/atomic-or-retry-collapse,experiments/proto/atomic-or-retry-collapse
+auxiliary-match-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/auxiliary-match-verified-steps,experiments/proto/auxiliary-match-verified-steps
+bitmap-and-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/bitmap-and-verified-steps,experiments/proto/bitmap-and-verified-steps
+bitmap-area-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/bitmap-area-verified-steps,experiments/proto/bitmap-area-verified-steps
+bitmap-last-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/bitmap-last-verified-steps,experiments/proto/bitmap-last-verified-steps
+bitmap-loop-step,Loop splitting and iteration budgets,A,experiments/proto/bitmap-loop-step,experiments/proto/bitmap-loop-step
+bitmap-popcount-boundary,Loop splitting and iteration budgets,N,experiments/proto/bitmap-popcount-boundary,experiments/proto/bitmap-popcount-boundary
+bitmap-search-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/bitmap-search-verified-steps,experiments/proto/bitmap-search-verified-steps
+bitmap-word-loop,Loop splitting and iteration budgets,N,experiments/proto/bitmap-word-loop,experiments/proto/bitmap-word-loop
+bitmap-zero-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/bitmap-zero-verified-steps,experiments/proto/bitmap-zero-verified-steps
+bpf-ksym-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/bpf-ksym-verified-steps,experiments/proto/bpf-ksym-verified-steps
+bpf-loop-bidirectional-cursor,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-bidirectional-cursor,experiments/proto/bpf-loop-bidirectional-cursor
+bpf-loop-bound-exit,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-bound-exit,experiments/proto/bpf-loop-bound-exit
+bpf-loop-branch-count-range,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-branch-count-range,experiments/proto/bpf-loop-branch-count-range
+bpf-loop-captured-bound,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-captured-bound,experiments/proto/bpf-loop-captured-bound
+bpf-loop-changing-direction,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-changing-direction,experiments/proto/bpf-loop-changing-direction
+bpf-loop-contiguous-count-bound,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-contiguous-count-bound,experiments/proto/bpf-loop-contiguous-count-bound
+bpf-loop-count-width,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-count-width,experiments/proto/bpf-loop-count-width
+bpf-loop-countdown-progress,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-countdown-progress,experiments/proto/bpf-loop-countdown-progress
+bpf-loop-derived-command-index,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-derived-command-index,experiments/proto/bpf-loop-derived-command-index
+bpf-loop-empty-exit,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-empty-exit,experiments/proto/bpf-loop-empty-exit
+bpf-loop-exit-equality,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-exit-equality,experiments/proto/bpf-loop-exit-equality
+bpf-loop-four-eleventh-group,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-four-eleventh-group,experiments/proto/bpf-loop-four-eleventh-group
+bpf-loop-four-next-bounds,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-four-next-bounds,experiments/proto/bpf-loop-four-next-bounds
+bpf-loop-four-outline-dispatch,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-four-outline-dispatch,experiments/proto/bpf-loop-four-outline-dispatch
+bpf-loop-four-remainder-placement,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-four-remainder-placement,experiments/proto/bpf-loop-four-remainder-placement
+bpf-loop-four-static-dispatch,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-four-static-dispatch,experiments/proto/bpf-loop-four-static-dispatch
+bpf-loop-four-tenth-group,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-four-tenth-group,experiments/proto/bpf-loop-four-tenth-group
+bpf-loop-four-visit-groups,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-four-visit-groups,experiments/proto/bpf-loop-four-visit-groups
+bpf-loop-paired-command-pointer,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-paired-command-pointer,experiments/proto/bpf-loop-paired-command-pointer
+bpf-loop-paired-command-visits,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-paired-command-visits,experiments/proto/bpf-loop-paired-command-visits
+bpf-loop-paired-kernel-command-pointer,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-paired-kernel-command-pointer,experiments/proto/bpf-loop-paired-kernel-command-pointer
+bpf-loop-paired-kernel-next-bounds,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-paired-kernel-next-bounds,experiments/proto/bpf-loop-paired-kernel-next-bounds
+bpf-loop-paired-kernel-ordinal-width,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-paired-kernel-ordinal-width,experiments/proto/bpf-loop-paired-kernel-ordinal-width
+bpf-loop-paired-odd-placement,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-paired-odd-placement,experiments/proto/bpf-loop-paired-odd-placement
+bpf-loop-paired-ordinal-signedness,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-paired-ordinal-signedness,experiments/proto/bpf-loop-paired-ordinal-signedness
+bpf-loop-paired-ordinal-width,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-paired-ordinal-width,experiments/proto/bpf-loop-paired-ordinal-width
+bpf-loop-paired-overflow-flags,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-paired-overflow-flags,experiments/proto/bpf-loop-paired-overflow-flags
+bpf-loop-paired-unmasked-ordinal,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-paired-unmasked-ordinal,experiments/proto/bpf-loop-paired-unmasked-ordinal
+bpf-loop-paired-unmasked-width,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-paired-unmasked-width,experiments/proto/bpf-loop-paired-unmasked-width
+bpf-loop-record-nonnull-work,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-record-nonnull-work,experiments/proto/bpf-loop-record-nonnull-work
+bpf-loop-record-nullable-callee,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-record-nullable-callee,experiments/proto/bpf-loop-record-nullable-callee
+bpf-loop-record-pointer-argument,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-record-pointer-argument,experiments/proto/bpf-loop-record-pointer-argument
+bpf-loop-record-pointer-remainder-boundary,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-record-pointer-remainder-boundary,experiments/proto/bpf-loop-record-pointer-remainder-boundary
+bpf-loop-record-pointer-smaller-bounds,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-record-pointer-smaller-bounds,experiments/proto/bpf-loop-record-pointer-smaller-bounds
+bpf-loop-record-static-at-35,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-record-static-at-35,experiments/proto/bpf-loop-record-static-at-35
+bpf-loop-record-static-at-36,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-record-static-at-36,experiments/proto/bpf-loop-record-static-at-36
+bpf-loop-record-static-eleventh-group,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-record-static-eleventh-group,experiments/proto/bpf-loop-record-static-eleventh-group
+bpf-loop-runtime-stride,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-runtime-stride,experiments/proto/bpf-loop-runtime-stride
+bpf-loop-three-visit-groups,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-three-visit-groups,experiments/proto/bpf-loop-three-visit-groups
+bpf-loop-wide-guard-form,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-wide-guard-form,experiments/proto/bpf-loop-wide-guard-form
+bpf-loop-zero-precheck,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-zero-precheck,experiments/proto/bpf-loop-zero-precheck
+bpf-loop-zero-stride,Loop splitting and iteration budgets,N,experiments/proto/bpf-loop-zero-stride,experiments/proto/bpf-loop-zero-stride
+bpf-private-continuation-argument-cycles,Loop splitting and iteration budgets,N,experiments/proto/bpf-private-continuation-argument-cycles,experiments/proto/bpf-private-continuation-argument-cycles
+bpf-private-continuation-argument-order,Loop splitting and iteration budgets,N,experiments/proto/bpf-private-continuation-argument-order,experiments/proto/bpf-private-continuation-argument-order
+bpf-private-continuation-byte-progress,Loop splitting and iteration budgets,N,experiments/proto/bpf-private-continuation-byte-progress,experiments/proto/bpf-private-continuation-byte-progress
+bpf-private-continuation-caller-index,Loop splitting and iteration budgets,N,experiments/proto/bpf-private-continuation-caller-index,experiments/proto/bpf-private-continuation-caller-index
+bpf-private-continuation-caller-sum,Loop splitting and iteration budgets,N,experiments/proto/bpf-private-continuation-caller-sum,experiments/proto/bpf-private-continuation-caller-sum
+bpf-private-continuation-carried-cursor,Loop splitting and iteration budgets,N,experiments/proto/bpf-private-continuation-carried-cursor,experiments/proto/bpf-private-continuation-carried-cursor
+bpf-private-continuation-early-stop,Loop splitting and iteration budgets,N,experiments/proto/bpf-private-continuation-early-stop,experiments/proto/bpf-private-continuation-early-stop
+bpf-private-continuation-group-order,Loop splitting and iteration budgets,N,experiments/proto/bpf-private-continuation-group-order,experiments/proto/bpf-private-continuation-group-order
+bpf-private-continuation-heavy-batches,Loop splitting and iteration budgets,N,experiments/proto/bpf-private-continuation-heavy-batches,experiments/proto/bpf-private-continuation-heavy-batches
+bpf-private-continuation-heavy-warmup,Loop splitting and iteration budgets,N,experiments/proto/bpf-private-continuation-heavy-warmup,experiments/proto/bpf-private-continuation-heavy-warmup
+bpf-private-continuation-interleaved-groups,Loop splitting and iteration budgets,N,experiments/proto/bpf-private-continuation-interleaved-groups,experiments/proto/bpf-private-continuation-interleaved-groups
+bpf-private-continuation-packed-progress,Loop splitting and iteration budgets,N,experiments/proto/bpf-private-continuation-packed-progress,experiments/proto/bpf-private-continuation-packed-progress
+bpf-private-continuation-repeated-loads,Loop splitting and iteration budgets,N,experiments/proto/bpf-private-continuation-repeated-loads,experiments/proto/bpf-private-continuation-repeated-loads
+bpf-private-continuation-return-cursor,Loop splitting and iteration budgets,N,experiments/proto/bpf-private-continuation-return-cursor,experiments/proto/bpf-private-continuation-return-cursor
+bpf-private-continuation-return-flag,Loop splitting and iteration budgets,N,experiments/proto/bpf-private-continuation-return-flag,experiments/proto/bpf-private-continuation-return-flag
+bpf-private-continuation-scalar-end,Loop splitting and iteration budgets,N,experiments/proto/bpf-private-continuation-scalar-end,experiments/proto/bpf-private-continuation-scalar-end
+bpf-private-continuation-shared-map-loads,Loop splitting and iteration budgets,N,experiments/proto/bpf-private-continuation-shared-map-loads,experiments/proto/bpf-private-continuation-shared-map-loads
+bpf-private-continuation-timing-phases,Loop splitting and iteration budgets,N,experiments/proto/bpf-private-continuation-timing-phases,experiments/proto/bpf-private-continuation-timing-phases
+bpf-private-continuation-window-order,Loop splitting and iteration budgets,N,experiments/proto/bpf-private-continuation-window-order,experiments/proto/bpf-private-continuation-window-order
+bpf-private-continuation-work-count,Loop splitting and iteration budgets,N,experiments/proto/bpf-private-continuation-work-count,experiments/proto/bpf-private-continuation-work-count
+bpf-private-record-continuation,Loop splitting and iteration budgets,N,experiments/proto/bpf-private-record-continuation,experiments/proto/bpf-private-record-continuation
+bpf-record-loop-continuation,Loop splitting and iteration budgets,N,experiments/proto/bpf-record-loop-continuation,experiments/proto/bpf-record-loop-continuation
+branch-loop-bounds,Loop splitting and iteration budgets,N,experiments/proto/branch-loop-bounds,experiments/proto/branch-loop-bounds
+branch-loop-call-sites,Loop splitting and iteration budgets,N,experiments/proto/branch-loop-call-sites,experiments/proto/branch-loop-call-sites
+bug-prefix-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/bug-prefix-verified-steps,experiments/proto/bug-prefix-verified-steps
+cache-leaves-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/cache-leaves-verified-steps,experiments/proto/cache-leaves-verified-steps
+coarse-clock-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/coarse-clock-verified-steps,experiments/proto/coarse-clock-verified-steps
+constant-lookup-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/constant-lookup-verified-steps,experiments/proto/constant-lookup-verified-steps
+constant-table-outlined-comparisons,Loop splitting and iteration budgets,N,experiments/proto/constant-table-outlined-comparisons,experiments/proto/constant-table-outlined-comparisons
+constant-table-source-peeling,Loop splitting and iteration budgets,N,experiments/proto/constant-table-source-peeling,experiments/proto/constant-table-source-peeling
+continuation-bounded-handoffs,Loop splitting and iteration budgets,N,experiments/proto/continuation-bounded-handoffs,experiments/proto/continuation-bounded-handoffs
+continuation-byte-observations,Loop splitting and iteration budgets,N,experiments/proto/continuation-byte-observations,experiments/proto/continuation-byte-observations
+continuation-byte-storage,Loop splitting and iteration budgets,N,experiments/proto/continuation-byte-storage,experiments/proto/continuation-byte-storage
+continuation-caller-callee,Loop splitting and iteration budgets,A,experiments/proto/continuation-caller-callee,experiments/proto/continuation-caller-callee
+continuation-caller-local-output,Loop splitting and iteration budgets,N,experiments/proto/continuation-caller-local-output,experiments/proto/continuation-caller-local-output
+continuation-changing-ceiling,Loop splitting and iteration budgets,N,experiments/proto/continuation-changing-ceiling,experiments/proto/continuation-changing-ceiling
+continuation-child-initialization,Loop splitting and iteration budgets,N,experiments/proto/continuation-child-initialization,experiments/proto/continuation-child-initialization
+continuation-child-status,Loop splitting and iteration budgets,N,experiments/proto/continuation-child-status,experiments/proto/continuation-child-status
+continuation-compiled-copy,Loop splitting and iteration budgets,N,experiments/proto/continuation-compiled-copy,experiments/proto/continuation-compiled-copy
+continuation-compiled-handoff,Loop splitting and iteration budgets,N,experiments/proto/continuation-compiled-handoff,experiments/proto/continuation-compiled-handoff
+continuation-copy-coalescing,Loop splitting and iteration budgets,N,experiments/proto/continuation-copy-coalescing,experiments/proto/continuation-copy-coalescing
+continuation-exclusive-child-record,Loop splitting and iteration budgets,N,experiments/proto/continuation-exclusive-child-record,experiments/proto/continuation-exclusive-child-record
+continuation-global-handoff-bounds,Loop splitting and iteration budgets,N,experiments/proto/continuation-global-handoff-bounds,experiments/proto/continuation-global-handoff-bounds
+continuation-global-handoff,Loop splitting and iteration budgets,N,experiments/proto/continuation-global-handoff,experiments/proto/continuation-global-handoff
+continuation-input-output-alias,Loop splitting and iteration budgets,N,experiments/proto/continuation-input-output-alias,experiments/proto/continuation-input-output-alias
+continuation-interleaved-local-output,Loop splitting and iteration budgets,N,experiments/proto/continuation-interleaved-local-output,experiments/proto/continuation-interleaved-local-output
+continuation-live-spills,Loop splitting and iteration budgets,A,experiments/proto/continuation-live-spills,experiments/proto/continuation-live-spills
+continuation-local-output-relocation,Loop splitting and iteration budgets,N,experiments/proto/continuation-local-output-relocation,experiments/proto/continuation-local-output-relocation
+continuation-nested-local-output,Loop splitting and iteration budgets,N,experiments/proto/continuation-nested-local-output,experiments/proto/continuation-nested-local-output
+continuation-output-store,Loop splitting and iteration budgets,N,experiments/proto/continuation-output-store,experiments/proto/continuation-output-store
+continuation-record-relocation,Loop splitting and iteration budgets,N,experiments/proto/continuation-record-relocation,experiments/proto/continuation-record-relocation
+continuation-runtime-ceiling,Loop splitting and iteration budgets,N,experiments/proto/continuation-runtime-ceiling,experiments/proto/continuation-runtime-ceiling
+continuation-scalar-storage,Loop splitting and iteration budgets,A,experiments/proto/continuation-scalar-storage,experiments/proto/continuation-scalar-storage
+continuation-signed-result,Loop splitting and iteration budgets,N,experiments/proto/continuation-signed-result,experiments/proto/continuation-signed-result
+continuation-slot-sharing,Loop splitting and iteration budgets,N,experiments/proto/continuation-slot-sharing,experiments/proto/continuation-slot-sharing
+core-mask-unfold,Loop splitting and iteration budgets,N,experiments/proto/core-mask-unfold,experiments/proto/core-mask-unfold
+core-verifier-loop-cuts,Loop splitting and iteration budgets,N,experiments/proto/core-verifier-loop-cuts,experiments/proto/core-verifier-loop-cuts
+cpufreq-unsorted-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/cpufreq-unsorted-verified-steps,experiments/proto/cpufreq-unsorted-verified-steps
+data-tail-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/data-tail-verified-steps,experiments/proto/data-tail-verified-steps
+deadline-next-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/deadline-next-verified-steps,experiments/proto/deadline-next-verified-steps
+deadline-pushable-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/deadline-pushable-verified-steps,experiments/proto/deadline-pushable-verified-steps
+delay-tsc-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/delay-tsc-verified-steps,experiments/proto/delay-tsc-verified-steps
+devkmsg-latch-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/devkmsg-latch-verified-steps,experiments/proto/devkmsg-latch-verified-steps
+dumpable-flags-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/dumpable-flags-verified-steps,experiments/proto/dumpable-flags-verified-steps
+dumpable-scalar-retry-steps,Loop splitting and iteration budgets,N,experiments/proto/dumpable-scalar-retry-steps,experiments/proto/dumpable-scalar-retry-steps
+event-file-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/event-file-verified-steps,experiments/proto/event-file-verified-steps
+fair-dequeue-outlined-rotation,Loop splitting and iteration budgets,N,experiments/proto/fair-dequeue-outlined-rotation,experiments/proto/fair-dequeue-outlined-rotation
+fair-dequeue-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/fair-dequeue-verified-steps,experiments/proto/fair-dequeue-verified-steps
+fdtable-size-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/fdtable-size-verified-steps,experiments/proto/fdtable-size-verified-steps
+filesystem-lookup-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/filesystem-lookup-verified-steps,experiments/proto/filesystem-lookup-verified-steps
+filter-type-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/filter-type-verified-steps,experiments/proto/filter-type-verified-steps
+folio-pte-source-bound,Loop splitting and iteration budgets,N,experiments/proto/folio-pte-source-bound,experiments/proto/folio-pte-source-bound
+frequency-resolution-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/frequency-resolution-verified-steps,experiments/proto/frequency-resolution-verified-steps
+frequency-retry-source-bound,Loop splitting and iteration budgets,N,experiments/proto/frequency-retry-source-bound,experiments/proto/frequency-retry-source-bound
+ftrace-hash-equal-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/ftrace-hash-equal-verified-steps,experiments/proto/ftrace-hash-equal-verified-steps
+ftrace-lookup-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/ftrace-lookup-verified-steps,experiments/proto/ftrace-lookup-verified-steps
+ftrace-reference-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/ftrace-reference-verified-steps,experiments/proto/ftrace-reference-verified-steps
+ftrace-trampoline-next-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/ftrace-trampoline-next-verified-steps,experiments/proto/ftrace-trampoline-next-verified-steps
+gcd-compiled-steps,Loop splitting and iteration budgets,N,experiments/proto/gcd-compiled-steps,experiments/proto/gcd-compiled-steps
+gcd-source-bound,Loop splitting and iteration budgets,N,experiments/proto/gcd-source-bound,experiments/proto/gcd-source-bound
+glob-class-outlined-region,Loop splitting and iteration budgets,N,experiments/proto/glob-class-outlined-region,experiments/proto/glob-class-outlined-region
+glob-match-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/glob-match-verified-steps,experiments/proto/glob-match-verified-steps
+global-loop-bounds,Loop splitting and iteration budgets,N,experiments/proto/global-loop-bounds,experiments/proto/global-loop-bounds
+hash-contains-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/hash-contains-verified-steps,experiments/proto/hash-contains-verified-steps
+hid-led-field-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/hid-led-field-verified-steps,experiments/proto/hid-led-field-verified-steps
+hpet-wait-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/hpet-wait-verified-steps,experiments/proto/hpet-wait-verified-steps
+hrtimer-compiled-steps,Loop splitting and iteration budgets,N,experiments/proto/hrtimer-compiled-steps,experiments/proto/hrtimer-compiled-steps
+hrtimer-retry-steps,Loop splitting and iteration budgets,N,experiments/proto/hrtimer-retry-steps,experiments/proto/hrtimer-retry-steps
+idle-deepest-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/idle-deepest-verified-steps,experiments/proto/idle-deepest-verified-steps
+inode-query-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/inode-query-verified-steps,experiments/proto/inode-query-verified-steps
+inode-version-retry-steps,Loop splitting and iteration budgets,N,experiments/proto/inode-version-retry-steps,experiments/proto/inode-version-retry-steps
+integer-parser-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/integer-parser-verified-steps,experiments/proto/integer-parser-verified-steps
+kernfs-name-hash-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/kernfs-name-hash-verified-steps,experiments/proto/kernfs-name-hash-verified-steps
+keyboard-selective-loop-cut,Loop splitting and iteration budgets,N,experiments/proto/keyboard-selective-loop-cut,experiments/proto/keyboard-selective-loop-cut
+keyboard-shift-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/keyboard-shift-verified-steps,experiments/proto/keyboard-shift-verified-steps
+klist-init-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/klist-init-verified-steps,experiments/proto/klist-init-verified-steps
+kobject-get-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/kobject-get-verified-steps,experiments/proto/kobject-get-verified-steps
+ktime-expiry-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/ktime-expiry-verified-steps,experiments/proto/ktime-expiry-verified-steps
+llist-add-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/llist-add-verified-steps,experiments/proto/llist-add-verified-steps
+loop-branch-likelihood,Loop splitting and iteration budgets,N,experiments/proto/loop-branch-likelihood,experiments/proto/loop-branch-likelihood
+loop-caller-order,Loop splitting and iteration budgets,N,experiments/proto/loop-caller-order,experiments/proto/loop-caller-order
+loop-counter-direction,Loop splitting and iteration budgets,N,experiments/proto/loop-counter-direction,experiments/proto/loop-counter-direction
+loop-counter-width,Loop splitting and iteration budgets,N,experiments/proto/loop-counter-width,experiments/proto/loop-counter-width
+loop-eight-step-sharing-cycles,Loop splitting and iteration budgets,N,experiments/proto/loop-eight-step-sharing-cycles,experiments/proto/loop-eight-step-sharing-cycles
+loop-eight-step-sharing,Loop splitting and iteration budgets,N,experiments/proto/loop-eight-step-sharing,experiments/proto/loop-eight-step-sharing
+loop-group-width-reuse,Loop splitting and iteration budgets,N,experiments/proto/loop-group-width-reuse,experiments/proto/loop-group-width-reuse
+loop-octets,Loop splitting and iteration budgets,N,experiments/proto/loop-octets,experiments/proto/loop-octets
+loop-pairing,Loop splitting and iteration budgets,N,experiments/proto/loop-pairing,experiments/proto/loop-pairing
+loop-quartets,Loop splitting and iteration budgets,N,experiments/proto/loop-quartets,experiments/proto/loop-quartets
+loop-shapes,Loop splitting and iteration budgets,N,experiments/proto/loop-shapes,experiments/proto/loop-shapes
+loop-shared-body-reuse,Loop splitting and iteration budgets,N,experiments/proto/loop-shared-body-reuse,experiments/proto/loop-shared-body-reuse
+loop-shared-group-width,Loop splitting and iteration budgets,N,experiments/proto/loop-shared-group-width,experiments/proto/loop-shared-group-width
+loop-shuffled-callers,Loop splitting and iteration budgets,N,experiments/proto/loop-shuffled-callers,experiments/proto/loop-shuffled-callers
+loop-sixteen,Loop splitting and iteration budgets,N,experiments/proto/loop-sixteen,experiments/proto/loop-sixteen
+loop-thirtytwo-wide,Loop splitting and iteration budgets,N,experiments/proto/loop-thirtytwo-wide,experiments/proto/loop-thirtytwo-wide
+loop-thirtytwo,Loop splitting and iteration budgets,N,experiments/proto/loop-thirtytwo,experiments/proto/loop-thirtytwo
+loop-volatile-cycles,Loop splitting and iteration budgets,N,experiments/proto/loop-volatile-cycles,experiments/proto/loop-volatile-cycles
+loop-volatile-group-outlining,Loop splitting and iteration budgets,N,experiments/proto/loop-volatile-group-outlining,experiments/proto/loop-volatile-group-outlining
+loop-volatile-grouping,Loop splitting and iteration budgets,N,experiments/proto/loop-volatile-grouping,experiments/proto/loop-volatile-grouping
+loop-volatile-inline-remainders,Loop splitting and iteration budgets,N,experiments/proto/loop-volatile-inline-remainders,experiments/proto/loop-volatile-inline-remainders
+loop-volatile-outlining,Loop splitting and iteration budgets,N,experiments/proto/loop-volatile-outlining,experiments/proto/loop-volatile-outlining
+loop-volatile-remainder-cycles,Loop splitting and iteration budgets,N,experiments/proto/loop-volatile-remainder-cycles,experiments/proto/loop-volatile-remainder-cycles
+loop-wide-grouping,Loop splitting and iteration budgets,N,experiments/proto/loop-wide-grouping,experiments/proto/loop-wide-grouping
+may-goto-live-loops,Loop splitting and iteration budgets,N,experiments/proto/may-goto-live-loops,experiments/proto/may-goto-live-loops
+memchr-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/memchr-verified-steps,experiments/proto/memchr-verified-steps
+mount-busy-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/mount-busy-verified-steps,experiments/proto/mount-busy-verified-steps
+mount-count-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/mount-count-verified-steps,experiments/proto/mount-count-verified-steps
+mount-lookup-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/mount-lookup-verified-steps,experiments/proto/mount-lookup-verified-steps
+mount-overmount-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/mount-overmount-verified-steps,experiments/proto/mount-overmount-verified-steps
+mount-seq-next-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/mount-seq-next-verified-steps,experiments/proto/mount-seq-next-verified-steps
+mount-unbindable-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/mount-unbindable-verified-steps,experiments/proto/mount-unbindable-verified-steps
+mountpoint-rcu-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/mountpoint-rcu-verified-steps,experiments/proto/mountpoint-rcu-verified-steps
+mprotect-policy-loop-selection,Loop splitting and iteration budgets,N,experiments/proto/mprotect-policy-loop-selection,experiments/proto/mprotect-policy-loop-selection
+mprotect-pte-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/mprotect-pte-verified-steps,experiments/proto/mprotect-pte-verified-steps
+native-loop-placement,Loop splitting and iteration budgets,N,experiments/proto/native-loop-placement,experiments/proto/native-loop-placement
+native-record-loop-reentry,Loop splitting and iteration budgets,N,experiments/proto/native-record-loop-reentry,experiments/proto/native-record-loop-reentry
+option-match-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/option-match-verified-steps,experiments/proto/option-match-verified-steps
+orphaned-group-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/orphaned-group-verified-steps,experiments/proto/orphaned-group-verified-steps
+page-zone-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/page-zone-verified-steps,experiments/proto/page-zone-verified-steps
+parameter-name-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/parameter-name-verified-steps,experiments/proto/parameter-name-verified-steps
+parser-outlined-overflow,Loop splitting and iteration budgets,N,experiments/proto/parser-outlined-overflow,experiments/proto/parser-outlined-overflow
+percpu-fit-source-bound,Loop splitting and iteration budgets,N,experiments/proto/percpu-fit-source-bound,experiments/proto/percpu-fit-source-bound
+percpu-hint-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/percpu-hint-verified-steps,experiments/proto/percpu-hint-verified-steps
+percpu-populated-fit-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/percpu-populated-fit-verified-steps,experiments/proto/percpu-populated-fit-verified-steps
+percpu-region-source-bound,Loop splitting and iteration budgets,N,experiments/proto/percpu-region-source-bound,experiments/proto/percpu-region-source-bound
+percpu-zero-area-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/percpu-zero-area-verified-steps,experiments/proto/percpu-zero-area-verified-steps
+perf-exclusive-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/perf-exclusive-verified-steps,experiments/proto/perf-exclusive-verified-steps
+perf-group-first-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/perf-group-first-verified-steps,experiments/proto/perf-group-first-verified-steps
+perf-group-next-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/perf-group-next-verified-steps,experiments/proto/perf-group-next-verified-steps
+perf-period-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/perf-period-verified-steps,experiments/proto/perf-period-verified-steps
+perf-skip-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/perf-skip-verified-steps,experiments/proto/perf-skip-verified-steps
+pointer-loop-jit,Loop splitting and iteration budgets,N,experiments/proto/pointer-loop-jit,experiments/proto/pointer-loop-jit
+power-property-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/power-property-verified-steps,experiments/proto/power-property-verified-steps
+power-supply-name-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/power-supply-name-verified-steps,experiments/proto/power-supply-name-verified-steps
+printk-sequence-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/printk-sequence-verified-steps,experiments/proto/printk-sequence-verified-steps
+proc-name-int-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/proc-name-int-verified-steps,experiments/proto/proc-name-int-verified-steps
+proc-subdir-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/proc-subdir-verified-steps,experiments/proto/proc-subdir-verified-steps
+property-entry-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/property-entry-verified-steps,experiments/proto/property-entry-verified-steps
+radix-lookup-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/radix-lookup-verified-steps,experiments/proto/radix-lookup-verified-steps
+radix-tag-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/radix-tag-verified-steps,experiments/proto/radix-tag-verified-steps
+rb-erase-cached-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/rb-erase-cached-verified-steps,experiments/proto/rb-erase-cached-verified-steps
+rb-postorder-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/rb-postorder-verified-steps,experiments/proto/rb-postorder-verified-steps
+rb-prev-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/rb-prev-verified-steps,experiments/proto/rb-prev-verified-steps
+refcount-outlined-tail,Loop splitting and iteration budgets,N,experiments/proto/refcount-outlined-tail,experiments/proto/refcount-outlined-tail
+regex-middle-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/regex-middle-verified-steps,experiments/proto/regex-middle-verified-steps
+region-intersects-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/region-intersects-verified-steps,experiments/proto/region-intersects-verified-steps
+repeated-loop-calls,Loop splitting and iteration budgets,N,experiments/proto/repeated-loop-calls,experiments/proto/repeated-loop-calls
+ring-buffer-desc-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/ring-buffer-desc-verified-steps,experiments/proto/ring-buffer-desc-verified-steps
+ring-buffer-validate-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/ring-buffer-validate-verified-steps,experiments/proto/ring-buffer-validate-verified-steps
+rt-pushable-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/rt-pushable-verified-steps,experiments/proto/rt-pushable-verified-steps
+rtc-format-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/rtc-format-verified-steps,experiments/proto/rtc-format-verified-steps
+rto-next-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/rto-next-verified-steps,experiments/proto/rto-next-verified-steps
+saved-command-next-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/saved-command-next-verified-steps,experiments/proto/saved-command-next-verified-steps
+sched-clock-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/sched-clock-verified-steps,experiments/proto/sched-clock-verified-steps
+serio-match-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/serio-match-verified-steps,experiments/proto/serio-match-verified-steps
+sha256-blocks-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/sha256-blocks-verified-steps,experiments/proto/sha256-blocks-verified-steps
+sha256-inner-source-bounds,Loop splitting and iteration budgets,N,experiments/proto/sha256-inner-source-bounds,experiments/proto/sha256-inner-source-bounds
+strcasecmp-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/strcasecmp-verified-steps,experiments/proto/strcasecmp-verified-steps
+strcmp-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/strcmp-verified-steps,experiments/proto/strcmp-verified-steps
+strcspn-compiled-steps,Loop splitting and iteration budgets,N,experiments/proto/strcspn-compiled-steps,experiments/proto/strcspn-compiled-steps
+strncasecmp-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/strncasecmp-verified-steps,experiments/proto/strncasecmp-verified-steps
+strnchr-exhaustion-before-cut,Loop splitting and iteration budgets,N,experiments/proto/strnchr-exhaustion-before-cut,experiments/proto/strnchr-exhaustion-before-cut
+strnchr-local-spill-values,Loop splitting and iteration budgets,N,experiments/proto/strnchr-local-spill-values,experiments/proto/strnchr-local-spill-values
+strnchr-resume-tail-duplication,Loop splitting and iteration budgets,N,experiments/proto/strnchr-resume-tail-duplication,experiments/proto/strnchr-resume-tail-duplication
+strnchr-return-spill-stores,Loop splitting and iteration budgets,N,experiments/proto/strnchr-return-spill-stores,experiments/proto/strnchr-return-spill-stores
+strnchr-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/strnchr-verified-steps,experiments/proto/strnchr-verified-steps
+strnchrnul-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/strnchrnul-verified-steps,experiments/proto/strnchrnul-verified-steps
+strnlen-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/strnlen-verified-steps,experiments/proto/strnlen-verified-steps
+strnstr-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/strnstr-verified-steps,experiments/proto/strnstr-verified-steps
+strpbrk-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/strpbrk-verified-steps,experiments/proto/strpbrk-verified-steps
+strrchr-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/strrchr-verified-steps,experiments/proto/strrchr-verified-steps
+sysfs-streq-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/sysfs-streq-verified-steps,experiments/proto/sysfs-streq-verified-steps
+thermal-thresholds-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/thermal-thresholds-verified-steps,experiments/proto/thermal-thresholds-verified-steps
+timekeeping-hres-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/timekeeping-hres-verified-steps,experiments/proto/timekeeping-hres-verified-steps
+trace-argument-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/trace-argument-verified-steps,experiments/proto/trace-argument-verified-steps
+trace-array-find-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/trace-array-find-verified-steps,experiments/proto/trace-array-find-verified-steps
+trace-call-length-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/trace-call-length-verified-steps,experiments/proto/trace-call-length-verified-steps
+trace-event-next-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/trace-event-next-verified-steps,experiments/proto/trace-event-next-verified-steps
+trace-pid-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/trace-pid-verified-steps,experiments/proto/trace-pid-verified-steps
+tracer-next-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/tracer-next-verified-steps,experiments/proto/tracer-next-verified-steps
+trackpoint-id-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/trackpoint-id-verified-steps,experiments/proto/trackpoint-id-verified-steps
+uprobe-find-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/uprobe-find-verified-steps,experiments/proto/uprobe-find-verified-steps
+utf16-character-source-bounds,Loop splitting and iteration budgets,N,experiments/proto/utf16-character-source-bounds,experiments/proto/utf16-character-source-bounds
+utf16-conversion-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/utf16-conversion-verified-steps,experiments/proto/utf16-conversion-verified-steps
+vma-interval-next-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/vma-interval-next-verified-steps,experiments/proto/vma-interval-next-verified-steps
+vma-interval-search-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/vma-interval-search-verified-steps,experiments/proto/vma-interval-search-verified-steps
+xarray-compiled-steps,Loop splitting and iteration budgets,N,experiments/proto/xarray-compiled-steps,experiments/proto/xarray-compiled-steps
+xas-conflict-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/xas-conflict-verified-steps,experiments/proto/xas-conflict-verified-steps
+xas-find-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/xas-find-verified-steps,experiments/proto/xas-find-verified-steps
+xas-load-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/xas-load-verified-steps,experiments/proto/xas-load-verified-steps
+xas-next-entry-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/xas-next-entry-verified-steps,experiments/proto/xas-next-entry-verified-steps
+xattr-resolve-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/xattr-resolve-verified-steps,experiments/proto/xattr-resolve-verified-steps
+xstate-size-verified-steps,Loop splitting and iteration budgets,N,experiments/proto/xstate-size-verified-steps,experiments/proto/xstate-size-verified-steps
+zone-compiled-steps,Loop splitting and iteration budgets,N,experiments/proto/zone-compiled-steps,experiments/proto/zone-compiled-steps
+debug-list-tree-field-identity,Verifier rules and typed pointers,N,experiments/proto/debug-list-tree-field-identity,experiments/proto/debug-list-tree-field-identity
+entry-object-fields,Verifier rules and typed pointers,N,experiments/proto/entry-object-fields,experiments/proto/entry-object-fields
+list-tree-writer-phases,Verifier rules and typed pointers,N,experiments/proto/list-tree-writer-phases,experiments/proto/list-tree-writer-phases
+rb-node-reuse-phases,Verifier rules and typed pointers,N,experiments/proto/rb-node-reuse-phases,experiments/proto/rb-node-reuse-phases
+rcu-unlinked-node-phases,Verifier rules and typed pointers,N,experiments/proto/rcu-unlinked-node-phases,experiments/proto/rcu-unlinked-node-phases
+sched-array-terminal-checks,Verifier rules and typed pointers,N,experiments/proto/sched-array-terminal-checks,experiments/proto/sched-array-terminal-checks
+sched-atomic-word-checks,Verifier rules and typed pointers,N,experiments/proto/sched-atomic-word-checks,experiments/proto/sched-atomic-word-checks
+sched-composed-checks,Verifier rules and typed pointers,N,experiments/proto/sched-composed-checks,experiments/proto/sched-composed-checks
+sched-cpu-offset-checks,Verifier rules and typed pointers,N,experiments/proto/sched-cpu-offset-checks,experiments/proto/sched-cpu-offset-checks
+sched-explicit-checks,Verifier rules and typed pointers,S,experiments/proto/sched-explicit-checks,experiments/proto/sched-explicit-checks
+sched-global-word-checks,Verifier rules and typed pointers,S,experiments/proto/sched-global-word-checks,experiments/proto/sched-global-word-checks
+sched-loaded-word-checks,Verifier rules and typed pointers,N,experiments/proto/sched-loaded-word-checks,experiments/proto/sched-loaded-word-checks
+sched-matched-proof-checks,Verifier rules and typed pointers,N,experiments/proto/sched-matched-proof-checks,experiments/proto/sched-matched-proof-checks
+sched-memory-use-null-checks,Verifier rules and typed pointers,N,experiments/proto/sched-memory-use-null-checks,experiments/proto/sched-memory-use-null-checks
+sched-percpu-array-checks,Verifier rules and typed pointers,N,experiments/proto/sched-percpu-array-checks,experiments/proto/sched-percpu-array-checks
+sched-percpu-operand-checks,Verifier rules and typed pointers,N,experiments/proto/sched-percpu-operand-checks,experiments/proto/sched-percpu-operand-checks
+sched-pointee-word-checks,Verifier rules and typed pointers,N,experiments/proto/sched-pointee-word-checks,experiments/proto/sched-pointee-word-checks
+sched-record-array-checks,Verifier rules and typed pointers,N,experiments/proto/sched-record-array-checks,experiments/proto/sched-record-array-checks
+sched-record-word-checks,Verifier rules and typed pointers,N,experiments/proto/sched-record-word-checks,experiments/proto/sched-record-word-checks
+sched-structure-word-checks,Verifier rules and typed pointers,N,experiments/proto/sched-structure-word-checks,experiments/proto/sched-structure-word-checks
+sched-typed-entry-checks,Verifier rules and typed pointers,N,experiments/proto/sched-typed-entry-checks,experiments/proto/sched-typed-entry-checks
+typed-global-call-contexts,Verifier rules and typed pointers,N,experiments/proto/typed-global-call-contexts,experiments/proto/typed-global-call-contexts
+typed-memory-gap,Verifier rules and typed pointers,S,experiments/proto/typed-memory-gap,experiments/proto/typed-memory-gap
+acpi-argument-local-prefix-boundary,Native boundary and ABI,A,experiments/proto/acpi-argument-local-prefix-boundary,experiments/proto/acpi-argument-local-prefix-boundary
+adx-independent-carry-flags,Native boundary and ABI,N,experiments/proto/adx-independent-carry-flags,experiments/proto/adx-independent-carry-flags
+async-call-record-reuse,Native boundary and ABI,N,experiments/proto/async-call-record-reuse,experiments/proto/async-call-record-reuse
+bextr-start-length-domain,Native boundary and ABI,N,experiments/proto/bextr-start-length-domain,experiments/proto/bextr-start-length-domain
+bit-count-cpuid-mask,Native boundary and ABI,N,experiments/proto/bit-count-cpuid-mask,experiments/proto/bit-count-cpuid-mask
+bit-index-page-boundary,Native boundary and ABI,N,experiments/proto/bit-index-page-boundary,experiments/proto/bit-index-page-boundary
+bit-update-shared-word,Native boundary and ABI,N,experiments/proto/bit-update-shared-word,experiments/proto/bit-update-shared-word
+bootstrap-before-scheduler,Native boundary and ABI,N,experiments/proto/bootstrap-before-scheduler,experiments/proto/bootstrap-before-scheduler
+bootstrap-btf-kfunc,Native boundary and ABI,N,experiments/proto/bootstrap-btf-kfunc,experiments/proto/bootstrap-btf-kfunc
+bootstrap-jit-linking,Native boundary and ABI,N,experiments/proto/bootstrap-jit-linking,experiments/proto/bootstrap-jit-linking
+bootstrap-loader-stages,Native boundary and ABI,N,experiments/proto/bootstrap-loader-stages,experiments/proto/bootstrap-loader-stages
+bootstrap-precompiled,Native boundary and ABI,N,experiments/proto/bootstrap-precompiled,experiments/proto/bootstrap-precompiled
+bpf-record-pointer-nonnull,Native boundary and ABI,N,experiments/proto/bpf-record-pointer-nonnull,experiments/proto/bpf-record-pointer-nonnull
+btf-layout-migration,Native boundary and ABI,N,experiments/proto/btf-layout-migration,experiments/proto/btf-layout-migration
+bzhi-index-domain,Native boundary and ABI,N,experiments/proto/bzhi-index-domain,experiments/proto/bzhi-index-domain
+cache-hint-fault-contract,Native boundary and ABI,N,experiments/proto/cache-hint-fault-contract,experiments/proto/cache-hint-fault-contract
+call-bound-mask-placement,Native boundary and ABI,N,experiments/proto/call-bound-mask-placement,experiments/proto/call-bound-mask-placement
+carry-folded-operand,Native boundary and ABI,N,experiments/proto/carry-folded-operand,experiments/proto/carry-folded-operand
+chacha-round-verification,Native boundary and ABI,N,experiments/proto/chacha-round-verification,experiments/proto/chacha-round-verification
+cmov-predicate-effects,Native boundary and ABI,N,experiments/proto/cmov-predicate-effects,experiments/proto/cmov-predicate-effects
+cmpxchg-readonly-mismatch,Native boundary and ABI,N,experiments/proto/cmpxchg-readonly-mismatch,experiments/proto/cmpxchg-readonly-mismatch
+cmpxchg-register-aliases,Native boundary and ABI,N,experiments/proto/cmpxchg-register-aliases,experiments/proto/cmpxchg-register-aliases
+cmpxchg16b-alignment-faults,Native boundary and ABI,N,experiments/proto/cmpxchg16b-alignment-faults,experiments/proto/cmpxchg16b-alignment-faults
+cold-error-outlining,Native boundary and ABI,N,experiments/proto/cold-error-outlining,experiments/proto/cold-error-outlining
+core-verifier-size,Native boundary and ABI,N,experiments/proto/core-verifier-size,experiments/proto/core-verifier-size
+cross-cpu-nmi-frames,Native boundary and ABI,N,experiments/proto/cross-cpu-nmi-frames,experiments/proto/cross-cpu-nmi-frames
+device-bar-decoding-dma,Native boundary and ABI,N,experiments/proto/device-bar-decoding-dma,experiments/proto/device-bar-decoding-dma
+device-busmaster-completion,Native boundary and ABI,N,experiments/proto/device-busmaster-completion,experiments/proto/device-busmaster-completion
+device-dma-source-lifetime,Native boundary and ABI,N,experiments/proto/device-dma-source-lifetime,experiments/proto/device-dma-source-lifetime
+device-doorbell-completion,Native boundary and ABI,N,experiments/proto/device-doorbell-completion,experiments/proto/device-doorbell-completion
+device-inflight-reprogram,Native boundary and ABI,N,experiments/proto/device-inflight-reprogram,experiments/proto/device-inflight-reprogram
+device-irq-ack-bitfields,Native boundary and ABI,N,experiments/proto/device-irq-ack-bitfields,experiments/proto/device-irq-ack-bitfields
+device-irq-completion-identity,Native boundary and ABI,N,experiments/proto/device-irq-completion-identity,experiments/proto/device-irq-completion-identity
+device-irq-dma-quiescence,Native boundary and ABI,N,experiments/proto/device-irq-dma-quiescence,experiments/proto/device-irq-dma-quiescence
+divide-error-results,Native boundary and ABI,N,experiments/proto/divide-error-results,experiments/proto/divide-error-results
+division-recurrence-collapse,Native boundary and ABI,N,experiments/proto/division-recurrence-collapse,experiments/proto/division-recurrence-collapse
+double-shift-count-domain,Native boundary and ABI,N,experiments/proto/double-shift-count-domain,experiments/proto/double-shift-count-domain
+fault-conditional-store,Native boundary and ABI,N,experiments/proto/fault-conditional-store,experiments/proto/fault-conditional-store
+faulting-load,Native boundary and ABI,N,experiments/proto/faulting-load,experiments/proto/faulting-load
+fs-selector-base-restore,Native boundary and ABI,N,experiments/proto/fs-selector-base-restore,experiments/proto/fs-selector-base-restore
+fs-selector-fault-recovery,Native boundary and ABI,N,experiments/proto/fs-selector-fault-recovery,experiments/proto/fs-selector-fault-recovery
+fsbase-width-faults,Native boundary and ABI,N,experiments/proto/fsbase-width-faults,experiments/proto/fsbase-width-faults
+hard-interrupt-faults,Native boundary and ABI,N,experiments/proto/hard-interrupt-faults,experiments/proto/hard-interrupt-faults
+hrtimer-active-jit,Native boundary and ABI,N,experiments/proto/hrtimer-active-jit,experiments/proto/hrtimer-active-jit
+inc-dec-carry-consumer,Native boundary and ABI,N,experiments/proto/inc-dec-carry-consumer,experiments/proto/inc-dec-carry-consumer
+inherited-irq-rcu,Native boundary and ABI,N,experiments/proto/inherited-irq-rcu,experiments/proto/inherited-irq-rcu
+interrupt-component,Native boundary and ABI,N,experiments/proto/interrupt-component,experiments/proto/interrupt-component
+interrupt-direction-flag,Native boundary and ABI,N,experiments/proto/interrupt-direction-flag,experiments/proto/interrupt-direction-flag
+interrupt-fpu-bh-masking,Native boundary and ABI,N,experiments/proto/interrupt-fpu-bh-masking,experiments/proto/interrupt-fpu-bh-masking
+interrupt-fpu-ownership,Native boundary and ABI,N,experiments/proto/interrupt-fpu-ownership,experiments/proto/interrupt-fpu-ownership
+interrupt-rcu-pointers,Native boundary and ABI,N,experiments/proto/interrupt-rcu-pointers,experiments/proto/interrupt-rcu-pointers
+interrupt-smap-access-flag,Native boundary and ABI,N,experiments/proto/interrupt-smap-access-flag,experiments/proto/interrupt-smap-access-flag
+interval-tree-search-steps,Native boundary and ABI,N,experiments/proto/interval-tree-search-steps,experiments/proto/interval-tree-search-steps
+invlpg-completion-order,Native boundary and ABI,N,experiments/proto/invlpg-completion-order,experiments/proto/invlpg-completion-order
+keyboard-word-index-guard,Native boundary and ABI,N,experiments/proto/keyboard-word-index-guard,experiments/proto/keyboard-word-index-guard
+koperation-instructions,Native boundary and ABI,N,experiments/proto/koperation-instructions,experiments/proto/koperation-instructions
+lahf-sahf-overflow-roundtrip,Native boundary and ABI,N,experiments/proto/lahf-sahf-overflow-roundtrip,experiments/proto/lahf-sahf-overflow-roundtrip
+latch-tree-nmi-reader,Native boundary and ABI,N,experiments/proto/latch-tree-nmi-reader,experiments/proto/latch-tree-nmi-reader
+layout-user-publication,Native boundary and ABI,N,experiments/proto/layout-user-publication,experiments/proto/layout-user-publication
+link-call-directions,Native boundary and ABI,N,experiments/proto/link-call-directions,experiments/proto/link-call-directions
+memcmp-length-proof,Native boundary and ABI,N,experiments/proto/memcmp-length-proof,experiments/proto/memcmp-length-proof
+memory-ordering,Native boundary and ABI,N,experiments/proto/memory-ordering,experiments/proto/memory-ordering
+message-publication,Native boundary and ABI,N,experiments/proto/message-publication,experiments/proto/message-publication
+movbe-fault-conversion,Native boundary and ABI,N,experiments/proto/movbe-fault-conversion,experiments/proto/movbe-fault-conversion
+msr-fault-status,Native boundary and ABI,N,experiments/proto/msr-fault-status,experiments/proto/msr-fault-status
+multi-cpu-completion-order,Native boundary and ABI,N,experiments/proto/multi-cpu-completion-order,experiments/proto/multi-cpu-completion-order
+multiply-full-product-sign,Native boundary and ABI,N,experiments/proto/multiply-full-product-sign,experiments/proto/multiply-full-product-sign
+mulx-overlapping-registers,Native boundary and ABI,N,experiments/proto/mulx-overlapping-registers,experiments/proto/mulx-overlapping-registers
+narrow-signed-faults,Native boundary and ABI,N,experiments/proto/narrow-signed-faults,experiments/proto/narrow-signed-faults
+native-scratch-placement,Native boundary and ABI,N,experiments/proto/native-scratch-placement,experiments/proto/native-scratch-placement
+native-sibling-calls,Native boundary and ABI,N,experiments/proto/native-sibling-calls,experiments/proto/native-sibling-calls
+negation-complement-carry,Native boundary and ABI,N,experiments/proto/negation-complement-carry,experiments/proto/negation-complement-carry
+nested-pagefault-scopes,Native boundary and ABI,N,experiments/proto/nested-pagefault-scopes,experiments/proto/nested-pagefault-scopes
+nmi-context-contract,Native boundary and ABI,N,experiments/proto/nmi-context-contract,experiments/proto/nmi-context-contract
+nmi-exception-return,Native boundary and ABI,N,experiments/proto/nmi-exception-return,experiments/proto/nmi-exception-return
+nmi-faulting-read,Native boundary and ABI,N,experiments/proto/nmi-faulting-read,experiments/proto/nmi-faulting-read
+nmi-interrupted-lock,Native boundary and ABI,N,experiments/proto/nmi-interrupted-lock,experiments/proto/nmi-interrupted-lock
+nmi-queued-ist,Native boundary and ABI,N,experiments/proto/nmi-queued-ist,experiments/proto/nmi-queued-ist
+nmi-swapgs-entry,Native boundary and ABI,N,experiments/proto/nmi-swapgs-entry,experiments/proto/nmi-swapgs-entry
+nmi-syscall-handoff,Native boundary and ABI,N,experiments/proto/nmi-syscall-handoff,experiments/proto/nmi-syscall-handoff
+nofault-copy-prefix,Native boundary and ABI,N,experiments/proto/nofault-copy-prefix,experiments/proto/nofault-copy-prefix
+nofault-store-permissions,Native boundary and ABI,N,experiments/proto/nofault-store-permissions,experiments/proto/nofault-store-permissions
+nofault-store-prefix,Native boundary and ABI,N,experiments/proto/nofault-store-prefix,experiments/proto/nofault-store-prefix
+nofault-tlb-transitions,Native boundary and ABI,N,experiments/proto/nofault-tlb-transitions,experiments/proto/nofault-tlb-transitions
+non-temporal-completion,Native boundary and ABI,N,experiments/proto/non-temporal-completion,experiments/proto/non-temporal-completion
+page-table-typed-update,Native boundary and ABI,N,experiments/proto/page-table-typed-update,experiments/proto/page-table-typed-update
+paired-byte-bound,Native boundary and ABI,N,experiments/proto/paired-byte-bound,experiments/proto/paired-byte-bound
+paired-byte-counter,Native boundary and ABI,N,experiments/proto/paired-byte-counter,experiments/proto/paired-byte-counter
+paired-byte-equality,Native boundary and ABI,N,experiments/proto/paired-byte-equality,experiments/proto/paired-byte-equality
+paired-byte-up-counter,Native boundary and ABI,N,experiments/proto/paired-byte-up-counter,experiments/proto/paired-byte-up-counter
+paired-counter-width,Native boundary and ABI,N,experiments/proto/paired-counter-width,experiments/proto/paired-counter-width
+paired-odd-placement,Native boundary and ABI,N,experiments/proto/paired-odd-placement,experiments/proto/paired-odd-placement
+parallel-bit-roundtrips,Native boundary and ABI,N,experiments/proto/parallel-bit-roundtrips,experiments/proto/parallel-bit-roundtrips
+percpu-context-exclusion,Native boundary and ABI,N,experiments/proto/percpu-context-exclusion,experiments/proto/percpu-context-exclusion
+percpu-gs-origin,Native boundary and ABI,N,experiments/proto/percpu-gs-origin,experiments/proto/percpu-gs-origin
+percpu-migration,Native boundary and ABI,N,experiments/proto/percpu-migration,experiments/proto/percpu-migration
+pgdat-inlined-steps,Native boundary and ABI,N,experiments/proto/pgdat-inlined-steps,experiments/proto/pgdat-inlined-steps
+pid-lookup-rematerialized-indices,Native boundary and ABI,N,experiments/proto/pid-lookup-rematerialized-indices,experiments/proto/pid-lookup-rematerialized-indices
+private-stack-entry,Native boundary and ABI,N,experiments/proto/private-stack-entry,experiments/proto/private-stack-entry
+private-stack-nmi,Native boundary and ABI,N,experiments/proto/private-stack-nmi,experiments/proto/private-stack-nmi
+private-stack-subprogram-nmi,Native boundary and ABI,N,experiments/proto/private-stack-subprogram-nmi,experiments/proto/private-stack-subprogram-nmi
+pte-access-dirty-rearm,Native boundary and ABI,N,experiments/proto/pte-access-dirty-rearm,experiments/proto/pte-access-dirty-rearm
+pte-preserve-jit,Native boundary and ABI,N,experiments/proto/pte-preserve-jit,experiments/proto/pte-preserve-jit
+radix-retry-ranking,Native boundary and ABI,N,experiments/proto/radix-retry-ranking,experiments/proto/radix-retry-ranking
+rcu-parent-reload,Native boundary and ABI,N,experiments/proto/rcu-parent-reload,experiments/proto/rcu-parent-reload
+rcu-work-timer-shutdown,Native boundary and ABI,N,experiments/proto/rcu-work-timer-shutdown,experiments/proto/rcu-work-timer-shutdown
+remote-tlb-completion,Native boundary and ABI,N,experiments/proto/remote-tlb-completion,experiments/proto/remote-tlb-completion
+rep-movs-fault-side,Native boundary and ABI,N,experiments/proto/rep-movs-fault-side,experiments/proto/rep-movs-fault-side
+rep-stos-fault-progress,Native boundary and ABI,N,experiments/proto/rep-stos-fault-progress,experiments/proto/rep-stos-fault-progress
+repe-cmps-fault-flags,Native boundary and ABI,N,experiments/proto/repe-cmps-fault-flags,experiments/proto/repe-cmps-fault-flags
+rotate-carry-count,Native boundary and ABI,N,experiments/proto/rotate-carry-count,experiments/proto/rotate-carry-count
+rotate-full-turn-flags,Native boundary and ABI,N,experiments/proto/rotate-full-turn-flags,experiments/proto/rotate-full-turn-flags
+rwsem-count-acquisition-steps,Native boundary and ABI,N,experiments/proto/rwsem-count-acquisition-steps,experiments/proto/rwsem-count-acquisition-steps
+sched-callback-layout,Native boundary and ABI,N,experiments/proto/sched-callback-layout,experiments/proto/sched-callback-layout
+sched-native-context-subset,Native boundary and ABI,N,experiments/proto/sched-native-context-subset,experiments/proto/sched-native-context-subset
+sched-set-binding,Native boundary and ABI,S,experiments/proto/sched-set-binding,experiments/proto/sched-set-binding
+sched-typed-set-binding,Native boundary and ABI,S,experiments/proto/sched-typed-set-binding,experiments/proto/sched-typed-set-binding
+shift-masked-zero,Native boundary and ABI,N,experiments/proto/shift-masked-zero,experiments/proto/shift-masked-zero
+sleeping-call-restart,Native boundary and ABI,N,experiments/proto/sleeping-call-restart,experiments/proto/sleeping-call-restart
+softirq-entry-deferral,Native boundary and ABI,N,experiments/proto/softirq-entry-deferral,experiments/proto/softirq-entry-deferral
+stack-barrier-entry,Native boundary and ABI,N,experiments/proto/stack-barrier-entry,experiments/proto/stack-barrier-entry
+sti-interrupt-delay,Native boundary and ABI,N,experiments/proto/sti-interrupt-delay,experiments/proto/sti-interrupt-delay
+strcspn-literal-inner-bound,Native boundary and ABI,N,experiments/proto/strcspn-literal-inner-bound,experiments/proto/strcspn-literal-inner-bound
+strcspn-nested-steps,Native boundary and ABI,N,experiments/proto/strcspn-nested-steps,experiments/proto/strcspn-nested-steps
+swapgs-entry-state,Native boundary and ABI,N,experiments/proto/swapgs-entry-state,experiments/proto/swapgs-entry-state
+syscall-component,Native boundary and ABI,N,experiments/proto/syscall-component,experiments/proto/syscall-component
+syscall-machine-handoff,Native boundary and ABI,N,experiments/proto/syscall-machine-handoff,experiments/proto/syscall-machine-handoff
+syscall-task-registers,Native boundary and ABI,N,experiments/proto/syscall-task-registers,experiments/proto/syscall-task-registers
+syscall-user-memory,Native boundary and ABI,N,experiments/proto/syscall-user-memory,experiments/proto/syscall-user-memory
+syscall-user-stores,Native boundary and ABI,N,experiments/proto/syscall-user-stores,experiments/proto/syscall-user-stores
+syscall-user-strings,Native boundary and ABI,N,experiments/proto/syscall-user-strings,experiments/proto/syscall-user-strings
+task-switch-handover,Native boundary and ABI,N,experiments/proto/task-switch-handover,experiments/proto/task-switch-handover
+tlb-immediate-access,Native boundary and ABI,N,experiments/proto/tlb-immediate-access,experiments/proto/tlb-immediate-access
+tsc-aux-cpu-labels,Native boundary and ABI,N,experiments/proto/tsc-aux-cpu-labels,experiments/proto/tsc-aux-cpu-labels
+untrusted-btf-faults,Native boundary and ABI,N,experiments/proto/untrusted-btf-faults,experiments/proto/untrusted-btf-faults
+uprobe-attempt-outlining,Native boundary and ABI,N,experiments/proto/uprobe-attempt-outlining,experiments/proto/uprobe-attempt-outlining
+user-store-interrupt-context,Native boundary and ABI,N,experiments/proto/user-store-interrupt-context,experiments/proto/user-store-interrupt-context
+word-byte-swap-carry,Native boundary and ABI,N,experiments/proto/word-byte-swap-carry,experiments/proto/word-byte-swap-carry
+wrmsr-width-vendor,Native boundary and ABI,N,experiments/proto/wrmsr-width-vendor,experiments/proto/wrmsr-width-vendor
+xadd-memory-ticket-races,Native boundary and ABI,N,experiments/proto/xadd-memory-ticket-races,experiments/proto/xadd-memory-ticket-races
+xadd-register-write-order,Native boundary and ABI,N,experiments/proto/xadd-register-write-order,experiments/proto/xadd-register-write-order
+xarray-marked-steps,Native boundary and ABI,N,experiments/proto/xarray-marked-steps,experiments/proto/xarray-marked-steps
+xattr-phase-functions,Native boundary and ABI,N,experiments/proto/xattr-phase-functions,experiments/proto/xattr-phase-functions
+xchg-memory-implicit-lock,Native boundary and ABI,N,experiments/proto/xchg-memory-implicit-lock,experiments/proto/xchg-memory-implicit-lock
+xgetbv-control-state,Native boundary and ABI,N,experiments/proto/xgetbv-control-state,experiments/proto/xgetbv-control-state
+xrstor-compacted-header,Native boundary and ABI,N,experiments/proto/xrstor-compacted-header,experiments/proto/xrstor-compacted-header
+xrstor-fault-address,Native boundary and ABI,N,experiments/proto/xrstor-fault-address,experiments/proto/xrstor-fault-address
+xrstor-header-selection,Native boundary and ABI,N,experiments/proto/xrstor-header-selection,experiments/proto/xrstor-header-selection
+xrstor-selected-footprint,Native boundary and ABI,N,experiments/proto/xrstor-selected-footprint,experiments/proto/xrstor-selected-footprint
+xsave-fault-memory,Native boundary and ABI,N,experiments/proto/xsave-fault-memory,experiments/proto/xsave-fault-memory
+xsavec-initial-bytes,Native boundary and ABI,N,experiments/proto/xsavec-initial-bytes,experiments/proto/xsavec-initial-bytes
+xsaveopt-address-copies,Native boundary and ABI,N,experiments/proto/xsaveopt-address-copies,experiments/proto/xsaveopt-address-copies
+xsaveopt-header-edits,Native boundary and ABI,N,experiments/proto/xsaveopt-header-edits,experiments/proto/xsaveopt-header-edits
+xsaveopt-page-replacement,Native boundary and ABI,N,experiments/proto/xsaveopt-page-replacement,experiments/proto/xsaveopt-page-replacement
+xsaveopt-partial-restore,Native boundary and ABI,N,experiments/proto/xsaveopt-partial-restore,experiments/proto/xsaveopt-partial-restore
+xsaveopt-restore-format,Native boundary and ABI,N,experiments/proto/xsaveopt-restore-format,experiments/proto/xsaveopt-restore-format
+xsaveopt-virtual-aliases,Native boundary and ABI,N,experiments/proto/xsaveopt-virtual-aliases,experiments/proto/xsaveopt-virtual-aliases
+xsetbv-feature-dependencies,Native boundary and ABI,N,experiments/proto/xsetbv-feature-dependencies,experiments/proto/xsetbv-feature-dependencies
+zone-order-call-boundary,Native boundary and ABI,N,experiments/proto/zone-order-call-boundary,experiments/proto/zone-order-call-boundary
+boot-selected-dispatch,Indirect dispatch,N,experiments/proto/boot-selected-dispatch,experiments/proto/boot-selected-dispatch
+bpf-boolean-dispatch-cycles,Indirect dispatch,N,experiments/proto/bpf-boolean-dispatch-cycles,experiments/proto/bpf-boolean-dispatch-cycles
+bpf-boolean-dispatch-hint,Indirect dispatch,N,experiments/proto/bpf-boolean-dispatch-hint,experiments/proto/bpf-boolean-dispatch-hint
+bpf-dispatch-batch-size,Indirect dispatch,N,experiments/proto/bpf-dispatch-batch-size,experiments/proto/bpf-dispatch-batch-size
+bpf-dispatch-warmup,Indirect dispatch,N,experiments/proto/bpf-dispatch-warmup,experiments/proto/bpf-dispatch-warmup
+btf-checked-file-dispatch,Indirect dispatch,N,experiments/proto/btf-checked-file-dispatch,experiments/proto/btf-checked-file-dispatch
+btf-dispatch-catalog-size,Indirect dispatch,N,experiments/proto/btf-dispatch-catalog-size,experiments/proto/btf-dispatch-catalog-size
+btf-indexed-file-dispatch,Indirect dispatch,N,experiments/proto/btf-indexed-file-dispatch,experiments/proto/btf-indexed-file-dispatch
+closed-dispatch,Indirect dispatch,N,experiments/proto/closed-dispatch,experiments/proto/closed-dispatch
+native-dispatch-boolean-hint,Indirect dispatch,N,experiments/proto/native-dispatch-boolean-hint,experiments/proto/native-dispatch-boolean-hint
+native-dispatch-hot-position,Indirect dispatch,N,experiments/proto/native-dispatch-hot-position,experiments/proto/native-dispatch-hot-position
+native-dispatch-probability,Indirect dispatch,N,experiments/proto/native-dispatch-probability,experiments/proto/native-dispatch-probability
+native-dispatch-skew,Indirect dispatch,N,experiments/proto/native-dispatch-skew,experiments/proto/native-dispatch-skew
+native-dispatch-warmup,Indirect dispatch,N,experiments/proto/native-dispatch-warmup,experiments/proto/native-dispatch-warmup
+active-helper-close,Runtime switching and linking,N,experiments/proto/active-helper-close,experiments/proto/active-helper-close
+active-helper-rebind,Runtime switching and linking,N,experiments/proto/active-helper-rebind,experiments/proto/active-helper-rebind
+compiled-entry-drain,Runtime switching and linking,N,experiments/proto/compiled-entry-drain,experiments/proto/compiled-entry-drain
+completion-old-producer,Runtime switching and linking,N,experiments/proto/completion-old-producer,experiments/proto/completion-old-producer
+completion-result-owner,Runtime switching and linking,N,experiments/proto/completion-result-owner,experiments/proto/completion-result-owner
+completion-retry-pipe-effect,Runtime switching and linking,N,experiments/proto/completion-retry-pipe-effect,experiments/proto/completion-retry-pipe-effect
+completion-state-transfer,Runtime switching and linking,N,experiments/proto/completion-state-transfer,experiments/proto/completion-state-transfer
+deferred-release-work,Runtime switching and linking,N,experiments/proto/deferred-release-work,experiments/proto/deferred-release-work
+delayed-work-disable,Runtime switching and linking,N,experiments/proto/delayed-work-disable,experiments/proto/delayed-work-disable
+delayed-work-modify,Runtime switching and linking,N,experiments/proto/delayed-work-modify,experiments/proto/delayed-work-modify
+delayed-work-retirement,Runtime switching and linking,N,experiments/proto/delayed-work-retirement,experiments/proto/delayed-work-retirement
+drain-cross-component,Runtime switching and linking,N,experiments/proto/drain-cross-component,experiments/proto/drain-cross-component
+drain-nested-admission,Runtime switching and linking,N,experiments/proto/drain-nested-admission,experiments/proto/drain-nested-admission
+effect-ledger,Runtime switching and linking,N,experiments/proto/effect-ledger,experiments/proto/effect-ledger
+entry-close-race,Runtime switching and linking,N,experiments/proto/entry-close-race,experiments/proto/entry-close-race
+entry-drain-scaling,Runtime switching and linking,N,experiments/proto/entry-drain-scaling,experiments/proto/entry-drain-scaling
+entry-helper-text-sharing,Runtime switching and linking,N,experiments/proto/entry-helper-text-sharing,experiments/proto/entry-helper-text-sharing
+entry-object-reference,Runtime switching and linking,N,experiments/proto/entry-object-reference,experiments/proto/entry-object-reference
+entry-object-write,Runtime switching and linking,N,experiments/proto/entry-object-write,experiments/proto/entry-object-write
+entry-state-order,Runtime switching and linking,N,experiments/proto/entry-state-order,experiments/proto/entry-state-order
+exclusive-wait-flags,Runtime switching and linking,N,experiments/proto/exclusive-wait-flags,experiments/proto/exclusive-wait-flags
+exclusive-wait-order,Runtime switching and linking,N,experiments/proto/exclusive-wait-order,experiments/proto/exclusive-wait-order
+exit-rcu-descendants,Runtime switching and linking,N,experiments/proto/exit-rcu-descendants,experiments/proto/exit-rcu-descendants
+exported-object-write,Runtime switching and linking,N,experiments/proto/exported-object-write,experiments/proto/exported-object-write
+jit-helper-retirement,Runtime switching and linking,N,experiments/proto/jit-helper-retirement,experiments/proto/jit-helper-retirement
+kernel-timer-shutdown,Runtime switching and linking,N,experiments/proto/kernel-timer-shutdown,experiments/proto/kernel-timer-shutdown
+migration-abort-active-owner,Runtime switching and linking,N,experiments/proto/migration-abort-active-owner,experiments/proto/migration-abort-active-owner
+migration-access-binding-failure,Runtime switching and linking,N,experiments/proto/migration-access-binding-failure,experiments/proto/migration-access-binding-failure
+migration-access-cancel,Runtime switching and linking,N,experiments/proto/migration-access-cancel,experiments/proto/migration-access-cancel
+migration-access-capacity,Runtime switching and linking,N,experiments/proto/migration-access-capacity,experiments/proto/migration-access-capacity
+migration-access-claim-reservation-failure,Runtime switching and linking,N,experiments/proto/migration-access-claim-reservation-failure,experiments/proto/migration-access-claim-reservation-failure
+migration-access-collision-cleanup,Runtime switching and linking,N,experiments/proto/migration-access-collision-cleanup,experiments/proto/migration-access-collision-cleanup
+migration-access-count,Runtime switching and linking,N,experiments/proto/migration-access-count,experiments/proto/migration-access-count
+migration-access-descendant,Runtime switching and linking,N,experiments/proto/migration-access-descendant,experiments/proto/migration-access-descendant
+migration-access-enrollment-compare,Runtime switching and linking,N,experiments/proto/migration-access-enrollment-compare,experiments/proto/migration-access-enrollment-compare
+migration-access-failure-rollback,Runtime switching and linking,N,experiments/proto/migration-access-failure-rollback,experiments/proto/migration-access-failure-rollback
+migration-access-group-reuse,Runtime switching and linking,N,experiments/proto/migration-access-group-reuse,experiments/proto/migration-access-group-reuse
+migration-access-handoff,Runtime switching and linking,N,experiments/proto/migration-access-handoff,experiments/proto/migration-access-handoff
+migration-access-map-storage-reuse,Runtime switching and linking,N,experiments/proto/migration-access-map-storage-reuse,experiments/proto/migration-access-map-storage-reuse
+migration-access-object,Runtime switching and linking,N,experiments/proto/migration-access-object,experiments/proto/migration-access-object
+migration-access-overlapping-submissions,Runtime switching and linking,N,experiments/proto/migration-access-overlapping-submissions,experiments/proto/migration-access-overlapping-submissions
+migration-access-partial-group,Runtime switching and linking,N,experiments/proto/migration-access-partial-group,experiments/proto/migration-access-partial-group
+migration-access-payload-rollback,Runtime switching and linking,N,experiments/proto/migration-access-payload-rollback,experiments/proto/migration-access-payload-rollback
+migration-access-payload-slots,Runtime switching and linking,N,experiments/proto/migration-access-payload-slots,experiments/proto/migration-access-payload-slots
+migration-access-preparation-claim,Runtime switching and linking,N,experiments/proto/migration-access-preparation-claim,experiments/proto/migration-access-preparation-claim
+migration-access-publication-cancel,Runtime switching and linking,N,experiments/proto/migration-access-publication-cancel,experiments/proto/migration-access-publication-cancel
+migration-access-publication-claim-failure,Runtime switching and linking,N,experiments/proto/migration-access-publication-claim-failure,experiments/proto/migration-access-publication-claim-failure
+migration-access-publication-collision,Runtime switching and linking,N,experiments/proto/migration-access-publication-collision,experiments/proto/migration-access-publication-collision
+migration-access-publication-handoff,Runtime switching and linking,N,experiments/proto/migration-access-publication-handoff,experiments/proto/migration-access-publication-handoff
+migration-access-publication-success,Runtime switching and linking,N,experiments/proto/migration-access-publication-success,experiments/proto/migration-access-publication-success
+migration-access-publish-failure,Runtime switching and linking,N,experiments/proto/migration-access-publish-failure,experiments/proto/migration-access-publish-failure
+migration-access-ready,Runtime switching and linking,N,experiments/proto/migration-access-ready,experiments/proto/migration-access-ready
+migration-access-recovery-retry,Runtime switching and linking,N,experiments/proto/migration-access-recovery-retry,experiments/proto/migration-access-recovery-retry
+migration-access-reservation-refusal-cleanup,Runtime switching and linking,N,experiments/proto/migration-access-reservation-refusal-cleanup,experiments/proto/migration-access-reservation-refusal-cleanup
+migration-access-reservation-retry,Runtime switching and linking,N,experiments/proto/migration-access-reservation-retry,experiments/proto/migration-access-reservation-retry
+migration-access-restoration-failure,Runtime switching and linking,N,experiments/proto/migration-access-restoration-failure,experiments/proto/migration-access-restoration-failure
+migration-access-restoration-recovery,Runtime switching and linking,N,experiments/proto/migration-access-restoration-recovery,experiments/proto/migration-access-restoration-recovery
+migration-access-retry,Runtime switching and linking,N,experiments/proto/migration-access-retry,experiments/proto/migration-access-retry
+migration-access-reuse,Runtime switching and linking,N,experiments/proto/migration-access-reuse,experiments/proto/migration-access-reuse
+migration-access-running-replacement,Runtime switching and linking,N,experiments/proto/migration-access-running-replacement,experiments/proto/migration-access-running-replacement
+migration-access-siblings,Runtime switching and linking,N,experiments/proto/migration-access-siblings,experiments/proto/migration-access-siblings
+migration-access-zero-enrollment,Runtime switching and linking,N,experiments/proto/migration-access-zero-enrollment,experiments/proto/migration-access-zero-enrollment
+migration-active-access,Runtime switching and linking,N,experiments/proto/migration-active-access,experiments/proto/migration-active-access
+migration-cancel-check-window,Runtime switching and linking,N,experiments/proto/migration-cancel-check-window,experiments/proto/migration-cancel-check-window
+migration-claim-ready,Runtime switching and linking,N,experiments/proto/migration-claim-ready,experiments/proto/migration-claim-ready
+migration-copy-replay,Runtime switching and linking,N,experiments/proto/migration-copy-replay,experiments/proto/migration-copy-replay
+migration-interior-pointers,Runtime switching and linking,N,experiments/proto/migration-interior-pointers,experiments/proto/migration-interior-pointers
+migration-journal-reuse,Runtime switching and linking,N,experiments/proto/migration-journal-reuse,experiments/proto/migration-journal-reuse
+migration-journal-sampling,Runtime switching and linking,N,experiments/proto/migration-journal-sampling,experiments/proto/migration-journal-sampling
+migration-key-reuse,Runtime switching and linking,N,experiments/proto/migration-key-reuse,experiments/proto/migration-key-reuse
+migration-nested-access,Runtime switching and linking,N,experiments/proto/migration-nested-access,experiments/proto/migration-nested-access
+migration-prefix-reentry,Runtime switching and linking,N,experiments/proto/migration-prefix-reentry,experiments/proto/migration-prefix-reentry
+migration-progress-window,Runtime switching and linking,N,experiments/proto/migration-progress-window,experiments/proto/migration-progress-window
+migration-read-release,Runtime switching and linking,N,experiments/proto/migration-read-release,experiments/proto/migration-read-release
+migration-rollback,Runtime switching and linking,N,experiments/proto/migration-rollback,experiments/proto/migration-rollback
+migration-store-ownership,Runtime switching and linking,N,experiments/proto/migration-store-ownership,experiments/proto/migration-store-ownership
+migration-undo-attempt,Runtime switching and linking,N,experiments/proto/migration-undo-attempt,experiments/proto/migration-undo-attempt
+migration-undo-ownership,Runtime switching and linking,N,experiments/proto/migration-undo-ownership,experiments/proto/migration-undo-ownership
+migration-undo-validity,Runtime switching and linking,N,experiments/proto/migration-undo-validity,experiments/proto/migration-undo-validity
+notifier-dependent-inverses,Runtime switching and linking,N,experiments/proto/notifier-dependent-inverses,experiments/proto/notifier-dependent-inverses
+notifier-robust-rollback,Runtime switching and linking,N,experiments/proto/notifier-robust-rollback,experiments/proto/notifier-robust-rollback
+notifier-sleeping-unregister,Runtime switching and linking,N,experiments/proto/notifier-sleeping-unregister,experiments/proto/notifier-sleeping-unregister
+percpu-layout-population,Runtime switching and linking,N,experiments/proto/percpu-layout-population,experiments/proto/percpu-layout-population
+periodic-timer-count,Runtime switching and linking,N,experiments/proto/periodic-timer-count,experiments/proto/periodic-timer-count
+periodic-timer-rollback,Runtime switching and linking,N,experiments/proto/periodic-timer-rollback,experiments/proto/periodic-timer-rollback
+posix-timer-pending,Runtime switching and linking,N,experiments/proto/posix-timer-pending,experiments/proto/posix-timer-pending
+posix-timer-periodic-callbacks,Runtime switching and linking,N,experiments/proto/posix-timer-periodic-callbacks,experiments/proto/posix-timer-periodic-callbacks
+posix-timer-rearm-stop,Runtime switching and linking,N,experiments/proto/posix-timer-rearm-stop,experiments/proto/posix-timer-rearm-stop
+posix-timer-running-callback,Runtime switching and linking,N,experiments/proto/posix-timer-running-callback,experiments/proto/posix-timer-running-callback
+queued-work-layout,Runtime switching and linking,N,experiments/proto/queued-work-layout,experiments/proto/queued-work-layout
+quiescent-entry-gate,Runtime switching and linking,N,experiments/proto/quiescent-entry-gate,experiments/proto/quiescent-entry-gate
+rcu-function-switch,Runtime switching and linking,N,experiments/proto/rcu-function-switch,experiments/proto/rcu-function-switch
+rearming-work-migration,Runtime switching and linking,N,experiments/proto/rearming-work-migration,experiments/proto/rearming-work-migration
+rearming-work-rollback,Runtime switching and linking,N,experiments/proto/rearming-work-rollback,experiments/proto/rearming-work-rollback
+release-work-descendant,Runtime switching and linking,N,experiments/proto/release-work-descendant,experiments/proto/release-work-descendant
+rollback-consumed-pipe,Runtime switching and linking,N,experiments/proto/rollback-consumed-pipe,experiments/proto/rollback-consumed-pipe
+rollback-counter-copyback,Runtime switching and linking,N,experiments/proto/rollback-counter-copyback,experiments/proto/rollback-counter-copyback
+rollback-packet-pipe-drain,Runtime switching and linking,N,experiments/proto/rollback-packet-pipe-drain,experiments/proto/rollback-packet-pipe-drain
+rollback-published-reference,Runtime switching and linking,N,experiments/proto/rollback-published-reference,experiments/proto/rollback-published-reference
+rollback-shared-pipe-drain,Runtime switching and linking,N,experiments/proto/rollback-shared-pipe-drain,experiments/proto/rollback-shared-pipe-drain
+running-work-successor,Runtime switching and linking,N,experiments/proto/running-work-successor,experiments/proto/running-work-successor
+timer-callback-rebind,Runtime switching and linking,N,experiments/proto/timer-callback-rebind,experiments/proto/timer-callback-rebind
+timer-deadline-migration,Runtime switching and linking,N,experiments/proto/timer-deadline-migration,experiments/proto/timer-deadline-migration
+timer-queued-work-drain,Runtime switching and linking,N,experiments/proto/timer-queued-work-drain,experiments/proto/timer-queued-work-drain
+timer-workqueue-shutdown,Runtime switching and linking,N,experiments/proto/timer-workqueue-shutdown,experiments/proto/timer-workqueue-shutdown
+two-helper-publication,Runtime switching and linking,N,experiments/proto/two-helper-publication,experiments/proto/two-helper-publication
+undo-check-reentry,Runtime switching and linking,N,experiments/proto/undo-check-reentry,experiments/proto/undo-check-reentry
+user-join-exit-release,Runtime switching and linking,N,experiments/proto/user-join-exit-release,experiments/proto/user-join-exit-release
+wait-entry-rebind,Runtime switching and linking,N,experiments/proto/wait-entry-rebind,experiments/proto/wait-entry-rebind
+wait-transfer-pending-wake,Runtime switching and linking,N,experiments/proto/wait-transfer-pending-wake,experiments/proto/wait-transfer-pending-wake
+work-callback-identity,Runtime switching and linking,N,experiments/proto/work-callback-identity,experiments/proto/work-callback-identity
+work-prefix-cancel,Runtime switching and linking,N,experiments/proto/work-prefix-cancel,experiments/proto/work-prefix-cancel
+work-reopen-race,Runtime switching and linking,N,experiments/proto/work-reopen-race,experiments/proto/work-reopen-race
+work-request-coalescing,Runtime switching and linking,N,experiments/proto/work-request-coalescing,experiments/proto/work-request-coalescing
+workqueue-identity,Runtime switching and linking,N,experiments/proto/workqueue-identity,experiments/proto/workqueue-identity
+workqueue-join-scope,Runtime switching and linking,N,experiments/proto/workqueue-join-scope,experiments/proto/workqueue-join-scope
+epoll-oneshot-state,Per-process versions,N,experiments/proto/epoll-oneshot-state,experiments/proto/epoll-oneshot-state
+epoll-timer-alias,Per-process versions,N,experiments/proto/epoll-timer-alias,experiments/proto/epoll-timer-alias
+epoll-timer-replacement,Per-process versions,N,experiments/proto/epoll-timer-replacement,experiments/proto/epoll-timer-replacement
+futex-address-reuse,Per-process versions,N,experiments/proto/futex-address-reuse,experiments/proto/futex-address-reuse
+futex-partial-requeue-rollback,Per-process versions,N,experiments/proto/futex-partial-requeue-rollback,experiments/proto/futex-partial-requeue-rollback
+futex-requeue-bitset,Per-process versions,N,experiments/proto/futex-requeue-bitset,experiments/proto/futex-requeue-bitset
+futex-signal-restart,Per-process versions,N,experiments/proto/futex-signal-restart,experiments/proto/futex-signal-restart
+futex-unmap-restart,Per-process versions,N,experiments/proto/futex-unmap-restart,experiments/proto/futex-unmap-restart
+futex-unmapped-waiter,Per-process versions,N,experiments/proto/futex-unmapped-waiter,experiments/proto/futex-unmapped-waiter
+futex-word-migration,Per-process versions,N,experiments/proto/futex-word-migration,experiments/proto/futex-word-migration
+mapping-copy-alignment,Per-process versions,N,experiments/proto/mapping-copy-alignment,experiments/proto/mapping-copy-alignment
+mapping-copy-double-fault,Per-process versions,N,experiments/proto/mapping-copy-double-fault,experiments/proto/mapping-copy-double-fault
+mapping-copy-prefix-mutation,Per-process versions,N,experiments/proto/mapping-copy-prefix-mutation,experiments/proto/mapping-copy-prefix-mutation
+mapping-copy-prefix-protection,Per-process versions,N,experiments/proto/mapping-copy-prefix-protection,experiments/proto/mapping-copy-prefix-protection
+mapping-copy-prefix-refault,Per-process versions,N,experiments/proto/mapping-copy-prefix-refault,experiments/proto/mapping-copy-prefix-refault
+mapping-copy-second-rebind,Per-process versions,N,experiments/proto/mapping-copy-second-rebind,experiments/proto/mapping-copy-second-rebind
+mapping-copy-short,Per-process versions,N,experiments/proto/mapping-copy-short,experiments/proto/mapping-copy-short
+mapping-copy-surviving-prefix,Per-process versions,N,experiments/proto/mapping-copy-surviving-prefix,experiments/proto/mapping-copy-surviving-prefix
+mapping-copy-third-fault,Per-process versions,N,experiments/proto/mapping-copy-third-fault,experiments/proto/mapping-copy-third-fault
+mapping-dontunmap-owners,Per-process versions,N,experiments/proto/mapping-dontunmap-owners,experiments/proto/mapping-dontunmap-owners
+mapping-dontunmap-partial,Per-process versions,N,experiments/proto/mapping-dontunmap-partial,experiments/proto/mapping-dontunmap-partial
+mapping-failed-work,Per-process versions,N,experiments/proto/mapping-failed-work,experiments/proto/mapping-failed-work
+mapping-move-owners,Per-process versions,N,experiments/proto/mapping-move-owners,experiments/proto/mapping-move-owners
+mapping-move-rollback,Per-process versions,N,experiments/proto/mapping-move-rollback,experiments/proto/mapping-move-rollback
+mapping-retry-copy,Per-process versions,N,experiments/proto/mapping-retry-copy,experiments/proto/mapping-retry-copy
+mapping-retry-fault,Per-process versions,N,experiments/proto/mapping-retry-fault,experiments/proto/mapping-retry-fault
+mapping-retry-rebind,Per-process versions,N,experiments/proto/mapping-retry-rebind,experiments/proto/mapping-retry-rebind
+mapping-running-work,Per-process versions,N,experiments/proto/mapping-running-work,experiments/proto/mapping-running-work
+mapping-sleeping-fault,Per-process versions,N,experiments/proto/mapping-sleeping-fault,experiments/proto/mapping-sleeping-fault
+mapping-split-owners,Per-process versions,N,experiments/proto/mapping-split-owners,experiments/proto/mapping-split-owners
+object-pipe-views,Per-process versions,N,experiments/proto/object-pipe-views,experiments/proto/object-pipe-views
+packet-mode-existing-buffer,Per-process versions,N,experiments/proto/packet-mode-existing-buffer,experiments/proto/packet-mode-existing-buffer
+pipe-empty-page-cache,Per-process versions,N,experiments/proto/pipe-empty-page-cache,experiments/proto/pipe-empty-page-cache
+pipe-fresh-writer-merge,Per-process versions,N,experiments/proto/pipe-fresh-writer-merge,experiments/proto/pipe-fresh-writer-merge
+pipe-growth-restore,Per-process versions,N,experiments/proto/pipe-growth-restore,experiments/proto/pipe-growth-restore
+pipe-growth-writer-chain,Per-process versions,N,experiments/proto/pipe-growth-writer-chain,experiments/proto/pipe-growth-writer-chain
+pipe-inflight-fd-rebind,Per-process versions,N,experiments/proto/pipe-inflight-fd-rebind,experiments/proto/pipe-inflight-fd-rebind
+pipe-merge-poll-readiness,Per-process versions,N,experiments/proto/pipe-merge-poll-readiness,experiments/proto/pipe-merge-poll-readiness
+pipe-poll-merge-wait,Per-process versions,N,experiments/proto/pipe-poll-merge-wait,experiments/proto/pipe-poll-merge-wait
+pipe-reader-exec-failure,Per-process versions,N,experiments/proto/pipe-reader-exec-failure,experiments/proto/pipe-reader-exec-failure
+pipe-reader-exec,Per-process versions,N,experiments/proto/pipe-reader-exec,experiments/proto/pipe-reader-exec
+pipe-reader-exit,Per-process versions,N,experiments/proto/pipe-reader-exit,experiments/proto/pipe-reader-exit
+pipe-restart-fd-rebind,Per-process versions,N,experiments/proto/pipe-restart-fd-rebind,experiments/proto/pipe-restart-fd-rebind
+pipe-ring-resize-cache,Per-process versions,N,experiments/proto/pipe-ring-resize-cache,experiments/proto/pipe-ring-resize-cache
+pipe-ring-shrink-rejection,Per-process versions,N,experiments/proto/pipe-ring-shrink-rejection,experiments/proto/pipe-ring-shrink-rejection
+pipe-signal-restart,Per-process versions,N,experiments/proto/pipe-signal-restart,experiments/proto/pipe-signal-restart
+robust-futex-broken-chain,Per-process versions,N,experiments/proto/robust-futex-broken-chain,experiments/proto/robust-futex-broken-chain
+robust-futex-list-order,Per-process versions,N,experiments/proto/robust-futex-list-order,experiments/proto/robust-futex-list-order
+robust-futex-mixed-layouts,Per-process versions,N,experiments/proto/robust-futex-mixed-layouts,experiments/proto/robust-futex-mixed-layouts
+robust-futex-pending,Per-process versions,N,experiments/proto/robust-futex-pending,experiments/proto/robust-futex-pending
+robust-futex-relocation,Per-process versions,N,experiments/proto/robust-futex-relocation,experiments/proto/robust-futex-relocation
+scm-rights-cycle-collection,Per-process versions,N,experiments/proto/scm-rights-cycle-collection,experiments/proto/scm-rights-cycle-collection
+scm-rights-cycle-inherited-mapping,Per-process versions,N,experiments/proto/scm-rights-cycle-inherited-mapping,experiments/proto/scm-rights-cycle-inherited-mapping
+scm-rights-cycle-mapped-reader,Per-process versions,N,experiments/proto/scm-rights-cycle-mapped-reader,experiments/proto/scm-rights-cycle-mapped-reader
+scm-rights-cycle-mapping-exec,Per-process versions,N,experiments/proto/scm-rights-cycle-mapping-exec,experiments/proto/scm-rights-cycle-mapping-exec
+scm-rights-cycle-retained-reader,Per-process versions,N,experiments/proto/scm-rights-cycle-retained-reader,experiments/proto/scm-rights-cycle-retained-reader
+scm-rights-cycle-sleeping-reader,Per-process versions,N,experiments/proto/scm-rights-cycle-sleeping-reader,experiments/proto/scm-rights-cycle-sleeping-reader
+scm-rights-cycle-two-readers,Per-process versions,N,experiments/proto/scm-rights-cycle-two-readers,experiments/proto/scm-rights-cycle-two-readers
+scm-rights-nested-receiver,Per-process versions,N,experiments/proto/scm-rights-nested-receiver,experiments/proto/scm-rights-nested-receiver
+scm-rights-partial-install,Per-process versions,N,experiments/proto/scm-rights-partial-install,experiments/proto/scm-rights-partial-install
+scm-rights-partial-peek,Per-process versions,N,experiments/proto/scm-rights-partial-peek,experiments/proto/scm-rights-partial-peek
+scm-rights-peek-owners,Per-process versions,N,experiments/proto/scm-rights-peek-owners,experiments/proto/scm-rights-peek-owners
+scm-rights-queued-file,Per-process versions,N,experiments/proto/scm-rights-queued-file,experiments/proto/scm-rights-queued-file
+scm-rights-read-shutdown,Per-process versions,N,experiments/proto/scm-rights-read-shutdown,experiments/proto/scm-rights-read-shutdown
+scm-rights-socket-alias,Per-process versions,N,experiments/proto/scm-rights-socket-alias,experiments/proto/scm-rights-socket-alias
+shared-state-layout,Per-process versions,N,experiments/proto/shared-state-layout,experiments/proto/shared-state-layout
+sleeping-pipe-packet-mode,Per-process versions,N,experiments/proto/sleeping-pipe-packet-mode,experiments/proto/sleeping-pipe-packet-mode
+sleeping-pipe-ring-resize,Per-process versions,N,experiments/proto/sleeping-pipe-ring-resize,experiments/proto/sleeping-pipe-ring-resize
+sleeping-pipe-views,Per-process versions,N,experiments/proto/sleeping-pipe-views,experiments/proto/sleeping-pipe-views
+splice-moved-page-append,Per-process versions,N,experiments/proto/splice-moved-page-append,experiments/proto/splice-moved-page-append
+splice-operations-transfer,Per-process versions,N,experiments/proto/splice-operations-transfer,experiments/proto/splice-operations-transfer
+spliced-pipe-page-ownership,Per-process versions,N,experiments/proto/spliced-pipe-page-ownership,experiments/proto/spliced-pipe-page-ownership
+tee-descendant-retirement,Per-process versions,N,experiments/proto/tee-descendant-retirement,experiments/proto/tee-descendant-retirement
+tee-operations-rebind,Per-process versions,N,experiments/proto/tee-operations-rebind,experiments/proto/tee-operations-rebind
+tee-pipe-buffer-lifetime,Per-process versions,N,experiments/proto/tee-pipe-buffer-lifetime,experiments/proto/tee-pipe-buffer-lifetime
+admitted-call-cost,Performance,N,experiments/proto/admitted-call-cost,experiments/proto/admitted-call-cost
+barrier-scratch-contention,Performance,N,experiments/proto/barrier-scratch-contention,experiments/proto/barrier-scratch-contention
+bound-entry-cost,Performance,N,experiments/proto/bound-entry-cost,experiments/proto/bound-entry-cost
+call-chain-stack,Performance,N,experiments/proto/call-chain-stack,experiments/proto/call-chain-stack
+call-live-values,Performance,N,experiments/proto/call-live-values,experiments/proto/call-live-values
+callee-visibility,Performance,N,experiments/proto/callee-visibility,experiments/proto/callee-visibility
+code-quality,Performance,N,experiments/proto/code-quality,experiments/proto/code-quality
+hot-twenty-admission,Performance,N,experiments/proto/hot-twenty-admission,experiments/proto/hot-twenty-admission
+jit-call-frames,Performance,N,experiments/proto/jit-call-frames,experiments/proto/jit-call-frames
+jit-load-placement,Performance,N,experiments/proto/jit-load-placement,experiments/proto/jit-load-placement
+native-call-history,Performance,N,experiments/proto/native-call-history,experiments/proto/native-call-history
+native-direct-history,Performance,N,experiments/proto/native-direct-history,experiments/proto/native-direct-history
+native-history-recovery,Performance,N,experiments/proto/native-history-recovery,experiments/proto/native-history-recovery
+native-static-call-cost,Performance,N,experiments/proto/native-static-call-cost,experiments/proto/native-static-call-cost
+outer-entry-cost,Performance,N,experiments/proto/outer-entry-cost,experiments/proto/outer-entry-cost
+sched-accounting-source-readback,Performance,N,experiments/proto/sched-accounting-source-readback,experiments/proto/sched-accounting-source-readback
+sched-binary-result-lowering,Performance,N,experiments/proto/sched-binary-result-lowering,experiments/proto/sched-binary-result-lowering
+sched-body-cost,Performance,N,experiments/proto/sched-body-cost,experiments/proto/sched-body-cost
+sched-budget-cold-remainder,Performance,N,experiments/proto/sched-budget-cold-remainder,experiments/proto/sched-budget-cold-remainder
+sched-checked-pelt-cost,Performance,N,experiments/proto/sched-checked-pelt-cost,experiments/proto/sched-checked-pelt-cost
+sched-composed-word-arithmetic,Performance,N,experiments/proto/sched-composed-word-arithmetic,experiments/proto/sched-composed-word-arithmetic
+sched-correction-product-reuse,Performance,N,experiments/proto/sched-correction-product-reuse,experiments/proto/sched-correction-product-reuse
+sched-cpu-query-cost,Performance,N,experiments/proto/sched-cpu-query-cost,experiments/proto/sched-cpu-query-cost
+sched-cpu-sum-loop-cost,Performance,N,experiments/proto/sched-cpu-sum-loop-cost,experiments/proto/sched-cpu-sum-loop-cost
+sched-cputime-body-cost,Performance,N,experiments/proto/sched-cputime-body-cost,experiments/proto/sched-cputime-body-cost
+sched-division-normalization,Performance,N,experiments/proto/sched-division-normalization,experiments/proto/sched-division-normalization
+sched-divisor-rematerialization,Performance,N,experiments/proto/sched-divisor-rematerialization,experiments/proto/sched-divisor-rematerialization
+sched-eligibility-body-cost,Performance,N,experiments/proto/sched-eligibility-body-cost,experiments/proto/sched-eligibility-body-cost
+sched-fixed-loop-lowering,Performance,N,experiments/proto/sched-fixed-loop-lowering,experiments/proto/sched-fixed-loop-lowering
+sched-frontier-record-cost,Performance,N,experiments/proto/sched-frontier-record-cost,experiments/proto/sched-frontier-record-cost
+sched-global-state-cost,Performance,N,experiments/proto/sched-global-state-cost,experiments/proto/sched-global-state-cost
+sched-initializer-loop-cost,Performance,N,experiments/proto/sched-initializer-loop-cost,experiments/proto/sched-initializer-loop-cost
+sched-linked-body-cost,Performance,N,experiments/proto/sched-linked-body-cost,experiments/proto/sched-linked-body-cost
+sched-linked-state-cost,Performance,N,experiments/proto/sched-linked-state-cost,experiments/proto/sched-linked-state-cost
+sched-lock-body-cost,Performance,N,experiments/proto/sched-lock-body-cost,experiments/proto/sched-lock-body-cost
+sched-machine-path,Performance,N,experiments/proto/sched-machine-path,experiments/proto/sched-machine-path
+sched-percpu-check-cost,Performance,N,experiments/proto/sched-percpu-check-cost,experiments/proto/sched-percpu-check-cost
+sched-placement-linked-cost,Performance,N,experiments/proto/sched-placement-linked-cost,experiments/proto/sched-placement-linked-cost
+sched-pointer-order-lowering,Performance,N,experiments/proto/sched-pointer-order-lowering,experiments/proto/sched-pointer-order-lowering
+sched-priority-callback-groups,Performance,N,experiments/proto/sched-priority-callback-groups,experiments/proto/sched-priority-callback-groups
+sched-priority-direct-prefix,Performance,N,experiments/proto/sched-priority-direct-prefix,experiments/proto/sched-priority-direct-prefix
+sched-priority-loop-cost,Performance,N,experiments/proto/sched-priority-loop-cost,experiments/proto/sched-priority-loop-cost
+sched-record-word-cost,Performance,N,experiments/proto/sched-record-word-cost,experiments/proto/sched-record-word-cost
+sched-scalar-global-views,Performance,N,experiments/proto/sched-scalar-global-views,experiments/proto/sched-scalar-global-views
+sched-selector-body-cost,Performance,N,experiments/proto/sched-selector-body-cost,experiments/proto/sched-selector-body-cost
+sched-separated-word-moves,Performance,N,experiments/proto/sched-separated-word-moves,experiments/proto/sched-separated-word-moves
+sched-shared-scalar-decisions,Performance,N,experiments/proto/sched-shared-scalar-decisions,experiments/proto/sched-shared-scalar-decisions
+sched-state-update-cost,Performance,N,experiments/proto/sched-state-update-cost,experiments/proto/sched-state-update-cost
+sched-task-body-cost,Performance,N,experiments/proto/sched-task-body-cost,experiments/proto/sched-task-body-cost
+sched-wide-digit-division,Performance,N,experiments/proto/sched-wide-digit-division,experiments/proto/sched-wide-digit-division
+sched-wide-product-carries,Performance,N,experiments/proto/sched-wide-product-carries,experiments/proto/sched-wide-product-carries
+sched-word-extraction-width,Performance,N,experiments/proto/sched-word-extraction-width,experiments/proto/sched-word-extraction-width
+stack-frames,Performance,N,experiments/proto/stack-frames,experiments/proto/stack-frames
+work-cancel-pipe-history,Performance,N,experiments/proto/work-cancel-pipe-history,experiments/proto/work-cancel-pipe-history
+xsaveopt-save-history,Performance,N,experiments/proto/xsaveopt-save-history,experiments/proto/xsaveopt-save-history

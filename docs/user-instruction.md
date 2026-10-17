@@ -440,3 +440,7 @@ Improved plan (fixed north star, no more metric changes): on one running Linux k
 Coordinator plan:
 - A one-time assistant task (PR) reviews every prototype (about 717 under experiments/proto/ plus the evaluation and runtime experiments) in docs/poc-review-2026-10-17.md. For each prototype it records the question, the result and the status (adopted, superseded or not adopted), groups them by theme, lists the gaps, and names the next PoCs to run before building into the formal system.
 - A second one-time task (RO) starts after PR finishes and organizes the repository: docs/repo-layout.md, archiving superseded prototypes with every reference updated, an index of prototypes, lesson consolidation, and moving bulky uncited data out of git.
+
+---
+
+2026-10-17, repository organization: “repo 里面的内容也需要整理”.
