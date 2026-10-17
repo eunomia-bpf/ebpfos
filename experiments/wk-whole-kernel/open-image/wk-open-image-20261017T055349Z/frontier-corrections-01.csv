@@ -3724,3 +3724,19 @@ tracefs_remove,15055,"native-boundary: {""native_entries"":#,""native_bodies"":#
 eventfs_remount,15058,native-boundary,native-boundary: outside original function lacks a checked native binding,eventfs_set_attrs
 eventfs_get_inode,15068,native-boundary,native-boundary: outside original function lacks a checked native binding,tracefs_get_inode
 cap_ptrace_traceme,15084,"native-boundary: native inline __preempt_count_add in cap_ptrace_traceme: refused frame: non-scalar, comput",native-boundary: outside original function lacks a checked native binding,has_ns_capability
+__sort_r,15114,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,do_swap
+match_token,15122,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,simple_strtol;simple_strtoull
+match_octal,15125,native-boundary,native-boundary: outside original function lacks a checked native binding,match_number
+match_number,15126,native-boundary,native-boundary: outside original function lacks a checked native binding,simple_strtol
+match_int,15127,native-boundary,native-boundary: outside original function lacks a checked native binding,match_number
+match_hex,15128,native-boundary,native-boundary: outside original function lacks a checked native binding,match_number
+bust_spinlocks,15133,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__wake_up_klogd
+devm_bitmap_zalloc,15137,native-boundary,native-boundary: outside original function lacks a checked native binding,devm_bitmap_alloc
+devm_bitmap_alloc,15138,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__devm_add_action;devm_bitmap_free
+bitmap_remap,15143,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__bitmap_weight;__find_nth_bit
+bitmap_bitremap,15149,native-boundary,native-boundary: outside original function lacks a checked native binding,__bitmap_weight;__find_nth_bit
+sg_zero_buffer,15170,native-boundary,native-boundary: outside original function lacks a checked native binding,sg_miter_next;sg_miter_skip;sg_miter_stop
+sg_miter_skip,15171,native-boundary,native-boundary: outside original function lacks a checked native binding,sg_miter_get_next_page;sg_miter_stop
+sg_miter_next,15172,"native-boundary: native inline __preempt_count_add in sg_miter_next: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,sg_miter_get_next_page;sg_miter_stop
+sg_miter_get_next_page,15174,native-boundary,native-boundary: outside original function lacks a checked native binding,__sg_page_iter_next
+sg_pcopy_to_buffer,15176,native-boundary,native-boundary: outside original function lacks a checked native binding,sg_copy_buffer
