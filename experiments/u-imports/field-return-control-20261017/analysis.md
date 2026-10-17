@@ -130,3 +130,12 @@ bytes** (235,044,864 allocated). The pushed archive SHA was checked again,
 and inventory persisted before either deletion. Zero U build trees remain;
 current compressed source/tools/metadata/native KVM evidence and the unchanged
 32-name source handoff remain. [Retirement inventory](retirement.csv).
+
+The later [symbolic operand batch](../symbolic-field-effects-20261017/analysis.md)
+retired this already-pushed raw root after all13 metadata hashes matched its
+before tables. The current before archive retains that metadata exactly.
+This raw archive, superseded probe and native-control KVM transcripts are now
+gone; committed analysis/CSVs retain the historical observations. The unchanged
+32-name source/authority/differential-summary packet moved to
+`results/u-symbolic-field-effects-20261017/previous-live-handoff/`, with hashes
+in the later report. No historical execution is newly repeated.

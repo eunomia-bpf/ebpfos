@@ -140,3 +140,10 @@ packet and differential summary remain under `previous-live-handoff/`;
 [hashes](retained-handoff.csv), without new historical execution credit.
 After push, retire only owned scratch and preceding already-pushed raw, with
 an inventory persisted before deletion; keep current compressed evidence.
+
+After41b4ff8ea reached origin/main, removed the member-checked owned build and
+preceding published normal-return raw root: **3,850 files/217,881,925 logical
+bytes** (226,496,512 allocated). All3,776 archive members matched; the pushed
+SHA was rechecked and inventory persisted before either deletion. Zero U build
+trees remain; current compressed source/tools/metadata/controls and unchanged
+32-name source handoff stay. [Inventory](retirement.csv).
