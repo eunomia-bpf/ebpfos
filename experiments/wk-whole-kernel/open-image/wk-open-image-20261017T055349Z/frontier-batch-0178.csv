@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+11400,shmem_read_folio_gfp,1,rejected,-22,ownership: # must be referenced or trusted,43,43,U
+11401,shmem_mapping,1,admitted,0,,,,
+11402,shmem_kernel_file_setup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11403,__shmem_file_setup,1,rejected,-22,ownership: # must be referenced or trusted,61,61,U
+11404,shmem_get_inode,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,11,V
+11405,shmem_file_llseek,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11406,shmem_file_read_iter,1,rejected,-22,ownership: # must be referenced or trusted,53,53,U
+11407,shmem_file_write_iter,1,rejected,-22,ownership: # must be referenced or trusted,19,19,U
+11408,shmem_file_open,1,admitted,0,,,,
+11409,shmem_get_unmapped_area,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,47,47,V
+11410,shmem_file_splice_read,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,12,V
+11411,generic_setlease,1,admitted,0,,,,
+11412,shmem_fallocate,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',20,20,V
+11413,shmem_mmap_prepare,1,rejected,-22,ownership: # must be referenced or trusted,14,14,U
+11414,shmem_fault,1,rejected,-22,ownership: # must be referenced or trusted,30,30,U
+11415,shmem_falloc_wait,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11416,synchronous_wake_function,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,18,18,V
+11417,zero_pipe_buf_release,1,admitted,0,,,,
+11418,zero_pipe_buf_try_steal,1,admitted,0,,,,
+11419,zero_pipe_buf_get,1,admitted,0,,,,
+11420,shmem_reserve_inode,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11421,shmem_free_inode,1,rejected,-22,lock_state: cannot access ptr member s_qcop with moff # in struct super_block with off # size #,16,16,U
+11422,shmem_create,1,admitted,0,,,,
+11423,shmem_link,1,rejected,-22,ownership: # must be referenced or trusted,41,41,U
+11424,shmem_unlink,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,V
+11425,shmem_symlink,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,25,V
+11426,shmem_mkdir,1,rejected,-13,other: pointer store: destination is not writable,57,57,V
+11427,shmem_rmdir,1,rejected,-13,other: pointer store: destination is not writable,49,49,V
+11428,shmem_mknod,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,46,46,V
+11429,shmem_rename2,0,not_compiled,,codegen: unsupported argument ABI,,,V
+11430,shmem_getattr,1,rejected,-22,ownership: # must be referenced or trusted,53,53,U
+11431,shmem_tmpfile,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,42,42,V
+11432,shmem_get_offset_ctx,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),29,29,V
+11433,shmem_get_link,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11434,shmem_setattr,1,rejected,-22,ownership: # must be referenced or trusted,104,104,U
+11435,shmem_reacct_size,1,rejected,-22,ownership: # must be referenced or trusted,42,42,U
+11436,shmem_put_link,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+11437,shmem_get_folio,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,58,58,V
+11438,shmem_file_setup_with_mnt,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11439,shmem_file_setup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11440,vma_is_anon_shmem,1,admitted,0,,,,
+11441,vma_is_shmem,1,admitted,0,,,,
+11442,shmem_charge,1,rejected,-22,ownership: # must be referenced or trusted,44,44,U
+11443,shmem_uncharge,1,admitted,0,,,,
+11444,shmem_partial_swap_usage,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11445,shmem_swap_usage,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',8,8,V
+11446,shmem_unlock_mapping,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11447,shmem_unuse,0,not_compiled,,codegen: BPF stack limit exceeded,,,U
+11448,shmem_lock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11449,shmem_init_fs_context,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+11450,shmem_free_fc,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,9,9,V
+11451,shmem_parse_one,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11452,shmem_parse_monolithic,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11453,shmem_get_tree,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11454,shmem_reconfigure,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11455,shmem_fill_super,1,rejected,-22,ownership: # must be referenced or trusted,15,15,U
+11456,shmem_put_super,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11457,shmem_alloc_inode,1,admitted,0,,,,
+11458,shmem_destroy_inode,1,rejected,-22,ownership: # must be referenced or trusted,33,33,U
+11459,shmem_free_in_core_inode,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,12,V
+11460,shmem_evict_inode,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,42,42,V
+11461,shmem_statfs,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',11,11,V
+11462,shmem_show_options,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11463,shmem_encode_fh,1,rejected,-22,ownership: # must be referenced or trusted,44,44,U
