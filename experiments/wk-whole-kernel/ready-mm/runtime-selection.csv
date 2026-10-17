@@ -1,0 +1,23 @@
+function,prepared,already_checked_link,offered,reason
+__accumulate_pelt_segments,native,False,False,emit: 1
+filemap_fdatawait_range,emitted,True,False,reuse checked RT entry; no duplicate guest load
+filemap_flush_nr,emitted,True,False,reuse checked RT entry; no duplicate guest load
+filemap_invalidate_unlock_two,emitted,True,False,reuse checked RT entry; no duplicate guest load
+folio_end_private_2,emitted,True,False,reuse checked RT entry; no duplicate guest load
+folio_end_read,emitted,True,False,reuse checked RT entry; no duplicate guest load
+folio_unlock,emitted,True,False,reuse checked RT entry; no duplicate guest load
+lru_add_drain_all,emitted,False,True,new emitted source entry
+lru_add_drain_per_cpu,emitted,False,True,new emitted source entry
+lru_cache_disable,emitted,False,True,new emitted source entry
+lruvec_lru_size,emitted,False,True,new emitted source entry
+mapping_evict_folio,emitted,False,True,new emitted source entry
+mempool_free_pages,native,False,False,native-entry: emitted_native_contract_argument_0
+node_dirty_ok,emitted,True,False,reuse checked RT entry; no duplicate guest load
+noop_dirty_folio,emitted,True,False,reuse checked RT entry; no duplicate guest load
+shmem_file_open,native,False,False,emit: 1
+shmem_mapping,emitted,False,True,new emitted source entry
+shmem_truncate_range,emitted,False,True,new emitted source entry
+shmem_writeout,native,False,False,emit: 1
+vma_is_anon_shmem,emitted,False,True,new emitted source entry
+vma_is_shmem,emitted,False,True,new emitted source entry
+zone_reclaimable_pages,emitted,False,True,new emitted source entry

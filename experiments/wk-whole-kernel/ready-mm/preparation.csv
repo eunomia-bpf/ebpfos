@@ -1,0 +1,23 @@
+function,module,status,stage,reason,diagnostic
+__accumulate_pelt_segments,kernel/sched,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__accumulate_pelt_segments"", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}], ""function"": ""__accumulate_pelt_segments"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+filemap_fdatawait_range,mm,emitted,,,{}
+filemap_flush_nr,mm,emitted,,,{}
+filemap_invalidate_unlock_two,mm,emitted,,,{}
+folio_end_private_2,mm,emitted,,,{}
+folio_end_read,mm,emitted,,,{}
+folio_unlock,mm,emitted,,,{}
+lru_add_drain_all,mm,emitted,,,{}
+lru_add_drain_per_cpu,mm,emitted,,,{}
+lru_cache_disable,mm,emitted,,,{}
+lruvec_lru_size,mm,emitted,,,{}
+mapping_evict_folio,mm,emitted,,,{}
+mempool_free_pages,mm,native,emit,native-entry: emitted_native_contract_argument_0,{}
+node_dirty_ok,mm,emitted,,,{}
+noop_dirty_folio,mm,emitted,,,{}
+shmem_file_open,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""shmem_file_open"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""shmem_file_open"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+shmem_mapping,mm,emitted,,,{}
+shmem_truncate_range,mm,emitted,,,{}
+shmem_writeout,mm,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""shmem_writeout"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""shmem_writeout"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+vma_is_anon_shmem,mm,emitted,,,{}
+vma_is_shmem,mm,emitted,,,{}
+zone_reclaimable_pages,mm,emitted,,,{}
