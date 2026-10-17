@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+13449,__bpf_trace_ctime,1,admitted,0,,,,
+13450,__bpf_trace_fill_mg_cmtime,1,admitted,0,,,,
+13451,__bpf_trace_ctime_ns_xchg,1,admitted,0,,,,
+13452,wait_on_new_inode,1,rejected,-22,other: math between trusted_ptr_ pointer and # is not allowed,54,54,V
+13453,unlock_two_nondirectories,1,admitted,0,,,,
+13454,unlock_new_inode,1,rejected,-22,other: math between trusted_ptr_ pointer and # is not allowed,39,39,V
+13455,touch_atime,1,rejected,-22,ownership: # must be referenced or trusted,17,17,U
+13456,atime_needs_update,1,admitted,0,,,,
+13457,generic_update_time,1,admitted,0,,,,
+13458,inode_update_time,1,admitted,0,,,,
+13459,current_time,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13460,inode_set_ctime_current,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13461,timestamp_truncate,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',18,18,V
+13462,inode_set_ctime_to_ts,1,admitted,0,,,,
+13463,__do_trace_ctime_xchg_skip,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,68,68,V
+13464,__do_trace_ctime_ns_xchg,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,81,81,V
+13465,__do_trace_inode_set_ctime_to_ts,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,68,68,V
+13466,set_nlink,1,rejected,-13,other: pointer store: destination is not writable,47,47,V
+13467,new_inode,1,rejected,-22,ownership: # must be referenced or trusted,14,14,U
+13468,alloc_inode,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),39,39,V
+13469,inode_init_always_gfp,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,34,34,V
+13470,no_open,1,admitted,0,,,,
+13471,mode_strip_sgid,1,admitted,0,,,,
+13472,lock_two_nondirectories,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,30,V
+13473,kiocb_modified,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,9,9,V
+13474,file_modified_flags,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,13,V
+13475,file_remove_privs_flags,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',12,12,V
+13476,file_update_time_flags,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',13,13,V
+13477,dentry_needs_remove_privs,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",36,36,V
+13478,iunique,1,rejected,-22,ownership: # must be referenced or trusted,31,31,U
+13479,iput_not_last,1,admitted,0,,,,
+13480,iput,1,admitted,0,,,,
+13481,__inode_lru_list_add,1,admitted,0,,,,
+13482,evict,1,rejected,-22,ownership: # must be referenced or trusted,52,52,U
+13483,clear_inode,1,admitted,0,,,,
+13484,__remove_inode_hash,1,rejected,-22,ownership: # must be referenced or trusted,28,28,U
+13485,destroy_inode,1,rejected,-13,other: pointer store: destination is not writable,42,42,V
+13486,i_callback,1,rejected,-13,memory_bounds: access beyond BTF type bounds,9,9,V
+13487,insert_inode_locked,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13488,__wait_on_freeing_inode,1,rejected,-22,other: math between trusted_ptr_ pointer and # is not allowed,58,58,V
+13489,insert_inode_locked4,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13490,inode_insert5,0,not_compiled,,codegen: unsupported argument ABI,,,V
+13491,find_inode,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13492,inode_set_flags,1,admitted,0,,,,
+13493,inode_set_ctime_deleg,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13494,inode_sb_list_add,1,rejected,-22,ownership: # must be referenced or trusted,34,34,U
+13495,inode_owner_or_capable,1,rejected,-22,ownership: # must be referenced or trusted,73,73,U
+13496,inode_nohighmem,1,rejected,-13,other: pointer store: destination is not writable,30,30,V
+13497,inode_needs_sync,1,admitted,0,,,,
+13498,inode_just_drop,1,admitted,0,,,,
+13499,inode_init_owner,1,admitted,0,,,,
+13500,inode_init_once,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',25,25,V
+13501,inode_dio_wait_interruptible,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,20,V
+13502,inode_dio_wait,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,20,V
+13503,inode_dio_finished,1,admitted,0,,,,
+13504,inode_bit_waitqueue,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,24,V
+13505,init_special_inode,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,46,46,U
+13506,inc_nlink,1,rejected,-13,other: pointer store: destination is not writable,38,38,V
+13507,in_group_or_capable,1,admitted,0,,,,
+13508,ilookup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13509,find_inode_fast,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13510,ilookup5_nowait,0,not_compiled,,codegen: unsupported argument ABI,,,V
+13511,ilookup5,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+13512,ihold,1,admitted,0,,,,

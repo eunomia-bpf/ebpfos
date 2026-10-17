@@ -296,6 +296,7 @@ __sys_bpf,3,P
 __timer_delete,3,P
 __trace_graph_return,3,P
 __unregister_chrdev_region,3,P
+__wait_on_freeing_inode,3,P
 __wq_cpumask_show,3,P
 __x86_pmu_enable_event,3,P
 __xas_next,3,P
@@ -458,6 +459,7 @@ task_storage_lookup,3,P
 thaw_super_locked,3,P
 tick_handle_periodic,3,P
 timerqueue_del,3,P
+timestamp_truncate,3,P
 toggle_bp_slot,3,P
 trace_get_user,3,P
 trace_graph_entry,3,P
@@ -467,6 +469,7 @@ unpin_uptr_kaddr,3,P
 unregister_ftrace_function_probe_func,3,P
 vma_interval_tree_augment_rotate,3,P
 vt8237_force_enable_hpet,3,P
+wait_on_new_inode,3,P
 walk_system_ram_range,3,P
 x86_event_sysfs_show,3,P
 x86_match_cpu,3,P
@@ -1917,6 +1920,7 @@ find_fetch_type,1,P
 find_first_fitting_seq,1,P
 find_get_task_by_vpid,1,P
 find_good_pkt_pointers,1,P
+find_inode_fast,1,P
 find_irq_entry,1,P
 find_kfunc_desc_btf,1,P
 find_lock_lowest_rq,1,P
@@ -2063,6 +2067,7 @@ idr_cmpxchg,1,P
 ignore_task_cpu,1,P
 ignore_task_cpu.8189,1,P
 ilookup5,1,P
+ilookup5_nowait,1,P
 in_egroup_p,1,P
 in_task_stack,1,P
 inherit_event,1,P
@@ -2104,6 +2109,7 @@ init_vdso_image,1,P
 initcall_blacklisted,1,P
 inode_add_bytes,1,P
 inode_init_early,1,P
+inode_insert5,1,P
 insert_resource,1,P
 insert_stat,1,P
 insn_has_def32,1,P
