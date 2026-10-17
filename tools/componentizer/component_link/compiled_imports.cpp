@@ -139,6 +139,16 @@ int main(int argc,char **argv)
   }
   Function &function=*candidate;
   if(function.getCallingConv()!=provider.getCallingConv())directSourceCImport(function,provider);
+  // Ordinary C imports need the same one-way narrow-input reconciliation as
+  // compiled-unit and packet joins. A real BPF definition normalizes its own
+  // inputs; retain the caller's operands/promises and every result distinction.
+  // Full source records and the existing normalization proof remain required.
+  if(!packet && !function.hasFnAttribute("ebpfos.scalar-tail") &&
+     !provider.hasFnAttribute("ebpfos.scalar-tail") &&
+     function.getCallingConv()==provider.getCallingConv() &&
+     provider.getSection()!=".ksyms" &&
+     completeArgumentRecords(function) && completeArgumentRecords(provider))
+   normalizeArgumentExtensions(function,provider,replaceNative);
   bool discard=discardedResult(function,provider);
   bool unobserved=unusedPointerArguments(function,provider);
   if((function.getFunctionType()!=provider.getFunctionType() && !discard && !unobserved) || function.getCallingConv()!=provider.getCallingConv() ||

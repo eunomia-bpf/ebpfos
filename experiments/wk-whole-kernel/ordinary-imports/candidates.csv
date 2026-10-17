@@ -1,0 +1,4 @@
+function,provider,prior_cause,linked_before
+sched_set_normal,__sched_setscheduler,incompatible logical source prototype,0
+sched_setattr,__sched_setscheduler,incompatible logical source prototype,0
+sched_setattr_nocheck,__sched_setscheduler,incompatible logical source prototype,0

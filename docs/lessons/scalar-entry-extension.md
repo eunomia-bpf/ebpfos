@@ -52,3 +52,7 @@ preserve/restore279 entries, scheduler237/827, with zero new links. All89 host
 controls/19,729 bounded pairs pass; exact LLVM inspection preserves all seven
 actual call operands. The rule remains in the scalar-entry idiom; advancing
 this import does not establish the next memory or context contract.
+
+## Explicit native-to-compiled imports, October17
+
+The [WK ordinary-import replay/CSVs](../../experiments/wk-whole-kernel/ordinary-imports/analysis.md) reproduces three scheduler preparation failures importing the real compiled`__sched_setscheduler`:physical/source types agree,but the two Boolean caller promises differ from the normalized global definition. Reusing the ordinary unit proof alone still refuses because these actual declarations retain`.ksyms`. Only explicit`--replace-native`resolution to a real compiled definition may apply that one-way input reconciliation;ordinary native interfaces,results,layouts and other physical contracts retain their checks. All3 now emit;32 host controls pass. Existing unit-local helper renaming makes a strict provider-name diff fail;an exact diagnostic alpha-rename compares both the provider and renamed helper bodies unchanged. Neither emitted preparation nor a host body comparison supplies an actual entry link;the real KVM result is reported separately. Raw:`results/wk-ordinary-imports-20261017T160739Z/`.

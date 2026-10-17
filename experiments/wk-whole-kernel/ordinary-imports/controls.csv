@@ -1,0 +1,44 @@
+case,accepted,diagnostic,provider_body_equal,caller_call_equal
+1-zeroext-before,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=0 complete=1 source=1,,
+1-zeroext,True,"compiled_argument_extensions provider attributes=1
+compiled_import provider",True,True
+1-signext-before,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=0 complete=1 source=1,,
+1-signext,True,"compiled_argument_extensions provider attributes=1
+compiled_import provider",True,True
+8-zeroext-before,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=0 complete=1 source=1,,
+8-zeroext,True,"compiled_argument_extensions provider attributes=1
+compiled_import provider",True,True
+8-signext-before,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=0 complete=1 source=1,,
+8-signext,True,"compiled_argument_extensions provider attributes=1
+compiled_import provider",True,True
+16-zeroext-before,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=0 complete=1 source=1,,
+16-zeroext,True,"compiled_argument_extensions provider attributes=1
+compiled_import provider",True,True
+16-signext-before,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=0 complete=1 source=1,,
+16-signext,True,"compiled_argument_extensions provider attributes=1
+compiled_import provider",True,True
+32-zeroext-before,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=0 complete=1 source=1,,
+32-zeroext,True,"compiled_argument_extensions provider attributes=1
+compiled_import provider",True,True
+32-signext-before,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=0 complete=1 source=1,,
+32-signext,True,"compiled_argument_extensions provider attributes=1
+compiled_import provider",True,True
+63-zeroext-before,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=0 complete=1 source=1,,
+63-zeroext,True,"compiled_argument_extensions provider attributes=1
+compiled_import provider",True,True
+63-signext-before,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=0 complete=1 source=1,,
+63-signext,True,"compiled_argument_extensions provider attributes=1
+compiled_import provider",True,True
+replace-native-import,True,"compiled_argument_extensions provider attributes=1
+compiled_import provider",True,True
+opposite-extension,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=0 complete=1 source=1,,
+provider-adds-precondition,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=0 complete=1 source=1,,
+result-contract,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=0 complete=1 source=1,,
+inreg,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=0 complete=1 source=1,,
+pointer-contract,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=0 complete=1 source=1,,
+source-layout,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=0 complete=1 source=0,,
+source-width,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=0 complete=1 source=0,,
+missing-source,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=0 complete=0 source=0,,
+native-target,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=0 complete=1 source=1,,
+native-provider,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=0 complete=1 source=1,,
+full-width-word,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=0 complete=1 source=1,,

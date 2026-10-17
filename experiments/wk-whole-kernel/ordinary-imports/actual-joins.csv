@@ -1,0 +1,10 @@
+function,arm,provider,join_passed,body_equal_after_scoped_helper_rename,diagnostic
+sched_set_normal,before,__sched_setscheduler,0,,incompatible logical source prototype: __sched_setscheduler physical=1 discarded=0 registers=0 complete=1 source=1
+sched_set_normal,after,__sched_setscheduler,1,1,"compiled_argument_extensions __sched_setscheduler attributes=2
+compiled_import __sched_setscheduler"
+sched_setattr,before,__sched_setscheduler,0,,incompatible logical source prototype: __sched_setscheduler physical=1 discarded=0 registers=0 complete=1 source=1
+sched_setattr,after,__sched_setscheduler,1,1,"compiled_argument_extensions __sched_setscheduler attributes=2
+compiled_import __sched_setscheduler"
+sched_setattr_nocheck,before,__sched_setscheduler,0,,incompatible logical source prototype: __sched_setscheduler physical=1 discarded=0 registers=0 complete=1 source=1
+sched_setattr_nocheck,after,__sched_setscheduler,1,1,"compiled_argument_extensions __sched_setscheduler attributes=2
+compiled_import __sched_setscheduler"

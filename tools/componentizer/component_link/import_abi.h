@@ -316,12 +316,15 @@ namespace component_link::compiled_import {
 // definitions, so codegen emits the required source-width normalization. An
 // import may drop only that now-unnecessary input promise. Keep actual call
 // attributes/operands, every result promise and every other ABI distinction.
-static bool normalizeArgumentExtensions(Function &declaration,const Function &provider) {
+// An explicit native replacement may use this only after resolving the
+// declaration to a real compiled definition; ordinary native imports exclude it.
+static bool normalizeArgumentExtensions(Function &declaration,const Function &provider,
+                                       bool replaceNative=false) {
  if(declaration.getFunctionType()!=provider.getFunctionType() ||
     declaration.isVarArg() || provider.hasLocalLinkage() ||
     !Triple(provider.getParent()->getTargetTriple()).isBPF() ||
     !Triple(declaration.getParent()->getTargetTriple()).isBPF() ||
-    declaration.getSection()==".ksyms" ||
+    (!replaceNative && declaration.getSection()==".ksyms") ||
     !component_link::sameUnitSourceTypes(declaration,provider))return false;
  SmallVector<std::pair<unsigned,Attribute::AttrKind>,8> removed;
  for(unsigned index=0;index<=declaration.arg_size();++index){
