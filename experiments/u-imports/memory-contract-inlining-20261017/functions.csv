@@ -1,0 +1,35 @@
+function,real_members,before_own,after_own,before_complete,after_complete,advanced,new_own,lost,before_stop,after_stop,before_failed,after_failed
+__getparam_dl,32,rejected,rejected,False,False,1,0,0,arg#0 fixed memory cannot erase typed write authority,arg#1 fixed memory cannot erase typed write authority,__getparam_dl,__getparam_dl
+__migrate_task,12,not_checked,not_checked,False,False,0,0,0,arg#0 fixed memory cannot erase typed write authority,arg#0 fixed memory cannot erase typed write authority,,
+__sched_balance_update_blocked_averages,10,rejected,rejected,False,False,1,0,0,R6 invalid mem access 'trusted_ptr_or_null_',R1 must be referenced or trusted,__sched_balance_update_blocked_averages,__sched_balance_update_blocked_averages
+__schedule,81,rejected,rejected,False,False,0,0,0,Possibly NULL pointer passed to trusted arg2,Possibly NULL pointer passed to trusted arg2,__schedule,__schedule
+__schedule_bug,1,not_checked,not_checked,False,False,0,0,0,arg#0 fixed memory cannot erase typed write authority,arg#0 fixed memory cannot erase typed write authority,,
+dequeue_task_dl,30,rejected,rejected,False,False,1,0,0,R7 invalid mem access 'trusted_ptr_or_null_',"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",dequeue_task_dl,dequeue_task_dl
+enqueue_task_dl,14,rejected,rejected,False,False,0,0,0,Possibly NULL pointer passed to trusted arg2,Possibly NULL pointer passed to trusted arg2,enqueue_task_dl,enqueue_task_dl
+find_lock_later_rq,5,not_checked,not_checked,False,False,0,0,0,arg#0 fixed memory cannot erase typed write authority,arg#0 fixed memory cannot erase typed write authority,,
+find_lock_lowest_rq,6,not_checked,not_checked,False,False,0,0,0,arg#0 fixed memory cannot erase typed write authority,arg#0 fixed memory cannot erase typed write authority,,
+migrate_task_rq_fair,4,admitted,admitted,False,False,0,0,0,"R7 is ptr___btf_global_storage_7554 invalid variable offset: off=0, var_off=(0x0; 0x7c)","R7 is ptr___btf_global_storage_7554 invalid variable offset: off=0, var_off=(0x0; 0x7c)",__update_load_avg_blocked_se,__update_load_avg_blocked_se
+move_queued_task,11,rejected,rejected,False,False,0,0,0,At subprogram exit the register R0 is not a scalar value (trusted_ptr_),At subprogram exit the register R0 is not a scalar value (trusted_ptr_),move_queued_task,move_queued_task
+prio_changed_fair,6,rejected,rejected,False,False,0,0,0,R2 must be referenced or trusted,R2 must be referenced or trusted,prio_changed_fair,prio_changed_fair
+push_dl_task,16,not_checked,not_checked,False,False,0,0,0,arg#0 fixed memory cannot erase typed write authority,arg#0 fixed memory cannot erase typed write authority,,
+push_dl_tasks,17,rejected,rejected,False,False,0,0,0,R7 invalid mem access 'scalar',R7 invalid mem access 'scalar',push_dl_tasks,push_dl_tasks
+put_prev_task_dl,33,not_checked,not_checked,False,False,0,0,0,arg#1 fixed memory cannot erase typed write authority,arg#1 fixed memory cannot erase typed write authority,,
+rt_mutex_setprio,11,not_checked,not_checked,False,False,0,0,0,arg#1 fixed memory cannot erase typed write authority,arg#1 fixed memory cannot erase typed write authority,,
+sched_fork,4,rejected,rejected,False,False,0,0,0,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",sched_fork,sched_fork
+sched_getaffinity,1,admitted,admitted,True,True,0,0,0,,,,
+sched_idle_set_state,1,not_checked,not_checked,False,False,0,0,0,arg#0 fixed memory cannot erase typed write authority,arg#0 fixed memory cannot erase typed write authority,,
+set_user_nice,11,rejected,rejected,False,False,0,0,0,pointer store: stored value is untrusted or expired,pointer store: stored value is untrusted or expired,set_user_nice,set_user_nice
+switched_to_fair,18,rejected,rejected,False,False,0,0,0,"R2 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R2 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",switched_to_fair,switched_to_fair
+task_tick_dl,33,rejected,rejected,False,False,1,0,0,R6 invalid mem access 'trusted_ptr_or_null_',"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",task_tick_dl,task_tick_dl
+task_woken_dl,17,not_checked,not_checked,False,False,0,0,0,arg#0 fixed memory cannot erase typed write authority,arg#0 fixed memory cannot erase typed write authority,,
+task_woken_rt,19,admitted,admitted,False,False,0,0,0,R6 invalid mem access 'scalar',R6 invalid mem access 'scalar',push_rt_task,push_rt_task
+thread_group_cputime_adjusted,7,rejected,rejected,False,False,0,0,0,R1 must be referenced or trusted,R1 must be referenced or trusted,thread_group_cputime_adjusted,thread_group_cputime_adjusted
+ttwu_do_activate,10,rejected,rejected,False,False,0,0,0,pointer store: stored value is untrusted or expired,pointer store: stored value is untrusted or expired,ttwu_do_activate,ttwu_do_activate
+update_curr,31,not_checked,not_checked,False,False,0,0,0,Caller passes invalid args into func#1 ('__wk_btf_7570646174655f63757272'),Caller passes invalid args into func#1 ('__wk_btf_7570646174655f63757272'),,
+wake_up_new_task,17,rejected,rejected,False,False,1,0,0,Caller passes invalid args into func#6 ('__wk_btf_7570646174655f72715f636c6f636b'),pointer store: stored value is untrusted or expired,wake_up_new_task,wake_up_new_task
+wakeup_preempt_dl,5,rejected,rejected,False,False,0,0,0,"R2 is ptr_task_struct invalid variable offset: off=808, var_off=(0x0; 0x1ffffff8)","R2 is ptr_task_struct invalid variable offset: off=808, var_off=(0x0; 0x1ffffff8)",wakeup_preempt_dl,wakeup_preempt_dl
+sched_setscheduler,21,admitted,admitted,False,False,0,0,0,R1 must be referenced or trusted,R1 must be referenced or trusted,__sched_setscheduler,__sched_setscheduler
+get_params,33,admitted,admitted,False,False,0,0,0,arg#0 fixed memory cannot erase typed write authority,arg#1 fixed memory cannot erase typed write authority,__getparam_dl,__getparam_dl
+dequeue_task_fair,48,admitted,admitted,False,False,0,0,0,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar","arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",__do_trace_sched_util_est_cfs_tp,__do_trace_sched_util_est_cfs_tp
+__cond_resched_rwlock_read,1,admitted,admitted,True,True,0,0,0,,,,
+__cond_resched_rwlock_write,1,admitted,admitted,True,True,0,0,0,,,,

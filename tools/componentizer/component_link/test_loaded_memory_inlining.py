@@ -6,6 +6,7 @@ import argparse,gzip,json,re,subprocess
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  for key in ['before','after','out']:p.add_argument('--'+key,type=Path,required=True)
+ p.add_argument('--before-existing-rule',action='store_true',help='baseline already retains the loaded-storage rule')
  a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
  def run(label,argv):
   q=subprocess.run(list(map(str,argv)),capture_output=True);commands.append(dict(label=label,argv=list(map(str,argv)),rc=q.returncode));(a.out/(label+'.gz')).write_bytes(gzip.compress(q.stdout+q.stderr));(a.out/'commands.json').write_text(json.dumps(commands,indent=2));q.check_returncode();return q.stdout.decode()
@@ -98,7 +99,7 @@ void (*exported_address)(struct cell *)=writer;
  for arm,plugin in [('before',a.before),('after',a.after)]:
   output=a.out/(arm+'.ll');run(arm,['opt-18','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-component-subprograms,verify',a.out/'input.ll','-S','-o',output]);result=output.read_text()
   for n,callee in {**positive,**negative}.items():
-   inline='@'+callee+'('not in body(result,n);wanted=arm=='after'and n in positive;assert inline==wanted,(arm,n,body(result,n));rows.append(dict(arm=arm,case=n,inlined=inline))
+   inline='@'+callee+'('not in body(result,n);wanted=(arm=='after'or a.before_existing_rule)and n in positive;assert inline==wanted,(arm,n,body(result,n));rows.append(dict(arm=arm,case=n,inlined=inline))
   for callee in callees:
    if callee!='external_writer':run(arm+'-retains-'+callee,['llvm-diff-18',a.out/'input.ll',output,callee])
   for n in ['guarded','read_loaded','selected','returned']:assert 'icmp eq ptr' in body(result,n)

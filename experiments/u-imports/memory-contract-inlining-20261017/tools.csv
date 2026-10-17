@@ -1,0 +1,11 @@
+role,path,sha256,bytes
+before.so,.build/u-memory-contracts-20261017/before.so,3a9ee8ad696cb780cd88cc252862b8cfd7792f816c0c416d4c8ecf36f0cf3dfa,646904
+guarded-v2.so,.build/u-memory-contracts-20261017/guarded-v2.so,a8748444a64319fc4b628e020db134b917c4c0217763cdb4014df6b05a3f7ed1,704576
+driver,.build/u-memory-contracts-20261017/driver,ae883223c2aed7e80f5b1eb7129cd83998459c534ce2757ba1b4898037f41dde,2177368
+field-tool,.build/u-memory-contracts-20261017/field-tool,4e4907ead93d213b0ad1f9dbbd281936231738693081af647b4a3001a6cfe0c5,2312344
+bpf-codegen,.build/u-memory-contracts-20261017/bpf-codegen,fcd76c796bdabb44aeb782a75afb73703f2613afcdd8858768ce8dbeb577ef27,65112
+loader,.build/u-memory-contracts-20261017/loader,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294,3614512
+linker,.build/u-memory-contracts-20261017/linker,7fda1cca7b28e65622cd32992c0a1b41f27c89d3e8e85332a9b5a08e6d0ce9c6,690992
+L1 BTF,/workspaces/canonical/wk-live-20261017/admission/image/vmlinux,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd,77205144
+L1 boot,/workspaces/canonical/wk-live-20261017/admission/image/arch/x86/boot/bzImage,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced,3437568
+native boot,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,2978816

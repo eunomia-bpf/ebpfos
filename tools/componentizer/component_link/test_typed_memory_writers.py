@@ -7,6 +7,7 @@ def main():
  p=argparse.ArgumentParser(__doc__)
  for key in ['before','after','out']:p.add_argument('--'+key,type=Path,required=True)
  p.add_argument('--before-existing-rule',action='store_true',help='baseline already retains the previous memory-call inlining rule')
+ p.add_argument('--before-loaded-rule',action='store_true',help='baseline also retains the complete-C-pointee memory rule')
  a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
  def run(label,args):
   args=list(map(str,args));v=subprocess.run(args,capture_output=True);commands.append(dict(label=label,argv=args,rc=v.returncode));(a.out/(label+'.log.gz')).write_bytes(gzip.compress(v.stdout+v.stderr));(a.out/'commands.json').write_text(json.dumps(commands,indent=2));v.check_returncode();return v.stdout.decode()
@@ -61,7 +62,7 @@ void (*exported_address)(struct cell *)=writer;
  for arm,plugin in [('before',a.before),('after',a.after)]:
   output=a.out/(arm+'.ll');run(arm,['opt-18','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-component-subprograms,verify',a.out/'input.ll','-S','-o',output]);result=output.read_text()
   for name,callee in {**positive,**negative}.items():
-   wanted=name in positive and (arm=='after' or (a.before_existing_rule and name!='read_case'));inline='@'+callee+'('not in body(result,name);assert inline==wanted,(arm,name,body(result,name));rows.append(dict(arm=arm,case=name,inlined=inline,kvm_admission_claim=False))
+   wanted=name in positive and (arm=='after' or (a.before_existing_rule and (a.before_loaded_rule or name!='read_case')));inline='@'+callee+'('not in body(result,name);assert inline==wanted,(arm,name,body(result,name));rows.append(dict(arm=arm,case=name,inlined=inline,kvm_admission_claim=False))
   for callee in extents:
    if callee!='external_writer':run(arm+'-preserves-'+callee,['llvm-diff-18',a.out/'input.ll',output,callee])
   assert '@exported_address = ' in result and 'ptr @writer' in result

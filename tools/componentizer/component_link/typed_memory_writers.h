@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "memory_call_contracts.h"
+#include "exception_paths.h"
+#include "../plan/asm_terminal_trap.h"
+#include "llvm/Transforms/Utils/BasicBlockUtils.h"
+#include "../idioms/image_nonnull_arguments.h"
 #include "llvm/Analysis/InlineCost.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/InstIterator.h"
@@ -64,14 +68,15 @@ inline llvm::DIType *plainMemoryDebugType(llvm::DIType *type) {
   }
   return type;
 }
-inline llvm::DIDerivedType *sourceMemoryPointer(llvm::Argument &argument) {
+inline llvm::DIDerivedType *sourceMemoryPointer(llvm::Argument &argument,bool allowNonnull=false) {
   using namespace llvm;
   auto *scope=argument.getParent()->getSubprogram();
   if(!scope || !scope->getAnnotations().empty())return nullptr;
   for(DINode *node:scope->getRetainedNodes()) {
     auto *variable=dyn_cast<DILocalVariable>(node);
     if(!variable || variable->getScope()!=scope || variable->getArg()!=argument.getArgNo()+1)continue;
-    if(!variable->getAnnotations().empty())return nullptr;
+    if(!variable->getAnnotations().empty() &&
+        !(allowNonnull && variable->getAnnotations().size()==1 && nonnullMemoryArgument(argument)))return nullptr;
     auto *pointer=dyn_cast_or_null<DIDerivedType>(plainMemoryDebugType(variable->getType()));
     if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
         (pointer->getDWARFAddressSpace() && *pointer->getDWARFAddressSpace()))return nullptr;
@@ -80,9 +85,9 @@ inline llvm::DIDerivedType *sourceMemoryPointer(llvm::Argument &argument) {
   }
   return nullptr;
 }
-inline bool sourceMemoryPointee(llvm::Argument &argument) {
+inline bool sourceMemoryPointee(llvm::Argument &argument,bool allowNonnull=false) {
   using namespace llvm;
-  auto *pointer=sourceMemoryPointer(argument);
+  auto *pointer=sourceMemoryPointer(argument,allowNonnull);
   auto *type=pointer ? plainMemoryDebugType(pointer->getBaseType()):nullptr;
   if(!type || !type->getSizeInBits() || type->getSizeInBits()%8)return false;
   if(isa<DIBasicType>(type))return true;
@@ -91,11 +96,69 @@ inline bool sourceMemoryPointee(llvm::Argument &argument) {
       (record->getTag()==dwarf::DW_TAG_structure_type || record->getTag()==dwarf::DW_TAG_class_type ||
        record->getTag()==dwarf::DW_TAG_union_type || record->getTag()==dwarf::DW_TAG_array_type);
 }
+// Inlining must retain a callee's explicit interface obligations. An exact
+// non-NULL memory contract may be discharged by the same source proof used
+// for checked callers: dominating NULL branches, checked incoming contracts
+// and grounded object addresses/joins. Optimization-only attributes do not
+// suffice. Other argument or function contracts keep their original call.
+inline bool memoryInlineContracts(llvm::CallInst &call,llvm::SmallVectorImpl<unsigned> &checks) {
+  using namespace llvm;
+  auto *callee=call.getCalledFunction();
+  auto *scope=callee ? callee->getSubprogram():nullptr;
+  if(!scope)return true;
+  if(!scope->getAnnotations().empty())return false;
+  std::unique_ptr<DominatorTree> dominance;
+  SmallPtrSet<const Argument *,1> inferred;
+  ebpfos::ImageNonnullOptions facts;
+  // Only explicit checked non-NULL arguments seed this proof. Inferred
+  // object roles may disappear when their own body is later inlined.
+  for(DINode *node:scope->getRetainedNodes()) {
+    auto *variable=dyn_cast<DILocalVariable>(node);
+    if(!variable || variable->getScope()!=scope || !variable->getArg() ||
+        variable->getArg()>callee->arg_size())continue;
+    auto &formal=*callee->getArg(variable->getArg()-1);
+    // An inferred object interface describes checks on this same body.
+    // Exposing that body preserves every access/publication check without
+    // granting the caller its independently verified callee-entry facts.
+    // Explicit source profiles and special object contracts stay at the call.
+    if(formal.getParent()->getAttributes().hasParamAttr(formal.getArgNo(),"ebpfos.typed.object") && typedStorageArgument(&formal)) {
+      for(Metadata *annotation:variable->getAnnotations()->operands()) {
+        auto *pair=dyn_cast<MDTuple>(annotation);
+        auto *kind=pair && pair->getNumOperands()==2 ? dyn_cast<MDString>(pair->getOperand(0)):nullptr;
+        auto *value=kind ? dyn_cast<MDString>(pair->getOperand(1)):nullptr;
+        if(!kind || !value || kind->getString()!="btf_decl_tag" ||
+            (value->getString()!="arg:trusted" && value->getString()!="arg:untrusted" &&
+             value->getString()!="arg:nullable"))return false;
+      }
+      auto *pointer=dyn_cast_or_null<DIDerivedType>(plainMemoryDebugType(variable->getType()));
+      if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+          (pointer->getDWARFAddressSpace() && *pointer->getDWARFAddressSpace()) ||
+          !plainMemoryDebugType(pointer->getBaseType()))return false;
+      continue;
+    }
+    // Preserve pointer qualifiers even on a different parameter from the
+    // memory operand which selected this helper for inlining.
+    if(formal.getType()->isPointerTy() && !sourceMemoryPointer(formal,true))return false;
+    if(variable->getAnnotations().empty())continue;
+    if(variable->getAnnotations().size()!=1 || !nonnullMemoryArgument(formal) ||
+        formal.getArgNo()>=call.arg_size())return false;
+    if(!dominance)dominance=std::make_unique<DominatorTree>(*call.getFunction());
+    Value *actual=call.getArgOperand(formal.getArgNo());
+    if(isa<ConstantPointerNull>(actual->stripPointerCasts()))return false;
+    if(!ebpfos::sourceNonnullAt(actual,call,*dominance,inferred,facts))
+      checks.push_back(formal.getArgNo());
+  }
+  return true;
+}
 // Minimum-memory contracts are exposed only after checked object inputs have
 // been composed. Early linking retains the ordinary writer behavior.
 inline unsigned inlineTypedMemoryWriters(llvm::Module &module,bool includeMinimumMemory=false) {
   using namespace llvm;
-  SmallVector<CallInst *,16> selected;
+  struct Candidate {CallInst *call;SmallVector<unsigned,2> checks;};
+  SmallVector<Candidate,16> selected;
+  std::unique_ptr<ebpfos::BTF> image;
+  unsigned terminal=0;
+  bool resolvedTerminal=false;
   auto acyclic=[](Function *root) {
     SmallPtrSet<Function *,16> active,complete;
     std::function<bool(Function *)> visit=[&](Function *function) {
@@ -125,7 +188,7 @@ inline unsigned inlineTypedMemoryWriters(llvm::Module &module,bool includeMinimu
           !typedStorageArgument(call->getArgOperand(i),includeMinimumMemory) ||
           typedStorageArgument(callee->getArg(i)))continue;
       if(!typedStorageArgument(call->getArgOperand(i)) &&
-          !sourceMemoryPointer(*callee->getArg(i)))continue;
+          !sourceMemoryPointer(*callee->getArg(i),true))continue;
       // A retained minimum-memory extent uses the same fixed-memory ABI.
       // Inline its real body too, retaining every typed field check.
       bool suppliedExtent=false,invalidExtent=false,argumentWriter=false;
@@ -139,15 +202,46 @@ inline unsigned inlineTypedMemoryWriters(llvm::Module &module,bool includeMinimu
         argumentWriter |= valid;invalidExtent |= !valid;
       }
       if(!invalidExtent) {
-        if(includeMinimumMemory && !suppliedExtent && sourceMemoryPointee(*callee->getArg(i)))argumentWriter=true;
+        if(includeMinimumMemory && !suppliedExtent && sourceMemoryPointee(*callee->getArg(i),true))argumentWriter=true;
         writer |= argumentWriter;
       }
     }
-    if(writer)selected.push_back(call);
+    if(!writer)continue;
+    Candidate candidate{call,{}};
+    if(!memoryInlineContracts(*call,candidate.checks))continue;
+    if(!candidate.checks.empty()) {
+      // Add an explicit failure edge only after checked input composition.
+      // Missing matching-image trap bindings preserve the original boundary.
+      if(!includeMinimumMemory)continue;
+      if(!resolvedTerminal) {
+        if(const char *path=std::getenv("EBPFOS_TYPE_BTF")) {
+          image=std::make_unique<ebpfos::BTF>(path);
+          terminal=terminalTrapDescriptor(module,*image);
+        }
+        resolvedTerminal=true;
+      }
+      if(!terminal)continue;
+    }
+    selected.push_back(std::move(candidate));
   }
   unsigned count=0;
-  for(CallInst *call:selected) {
+  SmallPtrSet<Function *,16> failureFunctions;
+  for(auto &candidate:selected) {
+    CallInst *call=candidate.call;
     auto *callee=call->getCalledFunction();
+    SmallPtrSet<Value *,4> guarded;
+    for(unsigned index:candidate.checks) {
+      Value *actual=call->getArgOperand(index);
+      if(!guarded.insert(actual).second)continue;
+      IRBuilder<> before(call);
+      auto *null=before.CreateICmpEQ(actual,ConstantPointerNull::get(
+          cast<PointerType>(actual->getType())),"memory.contract.null");
+      auto *end=SplitBlockAndInsertIfThen(null,call,true);
+      IRBuilder<> failure(end);failure.SetCurrentDebugLocation(call->getDebugLoc());
+      asm_lifter::emitTerminalTrap(failure,terminal);
+      failureFunctions.insert(call->getFunction());
+      errs()<<"TYPED_MEMORY_NONNULL_CHECK "<<callee->getName()<<" argument="<<index<<'\n';
+    }
     // Retain existing declarations on writes that lose their function's
     // metadata container. Never invent or merge another function's authority.
     if(auto *fields=callee->getMetadata("ebpfos.source.write.fields")) {
@@ -163,10 +257,14 @@ inline unsigned inlineTypedMemoryWriters(llvm::Module &module,bool includeMinimu
           operation.setMetadata("ebpfos.source.write.function",declaration);
     }
     auto name=callee->getName().str();InlineFunctionInfo information;
+    auto *caller=call->getFunction();
+    bool inheritsFailure=failureFunctions.contains(callee);
     if(InlineFunction(*call,information).isSuccess()) {
+      if(inheritsFailure)failureFunctions.insert(caller);
       errs()<<"TYPED_MEMORY_WRITER_INLINE "<<name<<'\n';++count;
     }
   }
+  if(!failureFunctions.empty())invalidateFailureEffects(module,failureFunctions);
   return count;
 }
 } // namespace component_link

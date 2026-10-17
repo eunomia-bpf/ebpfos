@@ -108,6 +108,15 @@ original gains 0, annotations added 0 / total 1. Containing WK1c60a5f0ffb5
 checks13 real units on9534c876d19e with fixed-hub delta0/0/0 and no diagnostic
 changes; zone/ring nullable rejections remain, without isolated attribution.
 
+The [memory inlining repair/CSV](../../experiments/u-imports/memory-contract-inlining-20261017/analysis.md)
+checks every explicit callee contract before exposing its body. Source NULL
+proofs can discharge non-null memory requirements; otherwise the existing
+matching-image terminal check is required, or the call remains. Inferred
+object roles and LLVM assumptions cannot prove a contract that later inlining
+might erase. The34-root comparison advances5, gains0 and loses0; all8 own
+admissions remain. Seventeen fallback checks have unmeasured cost; terminal
+program test-run refusal prevents an execution claim for that variant.
+
 ## Current decisive control
 
 The 2026-10-10 strict matrix: four-vCPU KVM, LLVM 18.1.3, pahole 1.31, unchanged limits:

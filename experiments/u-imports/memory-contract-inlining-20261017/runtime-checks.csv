@@ -1,0 +1,18 @@
+root,index,site,cost
+task_tick_dl,0,TYPED_MEMORY_NONNULL_CHECK update_curr_dl argument=0,unmeasured; terminal-effect test_run EPERM
+task_tick_dl,1,TYPED_MEMORY_NONNULL_CHECK update_se argument=1,unmeasured; terminal-effect test_run EPERM
+migrate_task_rq_fair,0,TYPED_MEMORY_NONNULL_CHECK remove_entity_load_avg argument=0,unmeasured; terminal-effect test_run EPERM
+__schedule,0,TYPED_MEMORY_NONNULL_CHECK update_other_load_avgs argument=0,unmeasured; terminal-effect test_run EPERM
+__schedule,1,TYPED_MEMORY_NONNULL_CHECK sched_change_end argument=0,unmeasured; terminal-effect test_run EPERM
+__schedule,2,TYPED_MEMORY_NONNULL_CHECK pick_next_entity argument=1,unmeasured; terminal-effect test_run EPERM
+dequeue_task_dl,0,TYPED_MEMORY_NONNULL_CHECK update_curr_dl argument=0,unmeasured; terminal-effect test_run EPERM
+dequeue_task_dl,1,TYPED_MEMORY_NONNULL_CHECK update_se argument=1,unmeasured; terminal-effect test_run EPERM
+rt_mutex_setprio,0,TYPED_MEMORY_NONNULL_CHECK sched_change_end argument=0,unmeasured; terminal-effect test_run EPERM
+get_params,0,TYPED_MEMORY_NONNULL_CHECK update_se argument=1,unmeasured; terminal-effect test_run EPERM
+wake_up_new_task,0,TYPED_MEMORY_NONNULL_CHECK sched_change_end argument=0,unmeasured; terminal-effect test_run EPERM
+put_prev_task_dl,0,TYPED_MEMORY_NONNULL_CHECK update_curr_dl argument=0,unmeasured; terminal-effect test_run EPERM
+put_prev_task_dl,1,TYPED_MEMORY_NONNULL_CHECK update_se argument=1,unmeasured; terminal-effect test_run EPERM
+set_user_nice,0,TYPED_MEMORY_NONNULL_CHECK sched_change_end argument=0,unmeasured; terminal-effect test_run EPERM
+__sched_balance_update_blocked_averages,0,TYPED_MEMORY_NONNULL_CHECK update_other_load_avgs argument=0,unmeasured; terminal-effect test_run EPERM
+thread_group_cputime_adjusted,0,TYPED_MEMORY_NONNULL_CHECK thread_group_cputime argument=0,unmeasured; terminal-effect test_run EPERM
+__getparam_dl,0,TYPED_MEMORY_NONNULL_CHECK update_se argument=1,unmeasured; terminal-effect test_run EPERM

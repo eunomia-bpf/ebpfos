@@ -1,0 +1,3 @@
+scope,added,total,note
+production,0,1,unchanged __percpu_layout.current_task nonnull
+test source,31,26 parameter tags + 1 context tag + 2 simulated compiler roles in host contract fixture; 1 NN differential tag; 3 load-only parameter tags,"test-only fixtures, not product annotations"

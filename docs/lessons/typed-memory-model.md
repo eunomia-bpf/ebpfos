@@ -709,3 +709,13 @@ The [October17 retained fixed-memory comparison/CSVs](../../experiments/u-import
 The [October17 loaded-storage comparison/CSVs](../../experiments/u-imports/loaded-storage-calls-20261017/analysis.md) distinguishes a retained pointee description from verifier authority: it can choose ordinary source inlining but proves no pointer identity, NULL state or lifetime. Complete C pointee size supplies the default memory-interface case only when no extent was supplied; a host counterexample caught the first candidate overriding an explicit zero extent. Preserve explicit argument/type/function contracts, including context and user qualifiers. All68 table comparisons retain old rows and witness nine original additions. The29-root KVM class advances2/admitted0/lost0; __schedule then reaches Linux's literal NULL logging argument, which cannot justify non-null inference. The2,048 separate-native private-frame comparisons establish the fixture behavior, not scheduler lifetime or execution.
 
 The [WK CPU-rule operand readback](../history/wk-runs/wk-cpu-offset-rule-20261017T041505Z/store-contexts/analysis.md) joins17 actual rejected stores without a new load. The nine non-BTF values are seven function tokens,one scalar callback formal andone bounded-memory argument;all seven non-writable destinations are untrusted andstore scalar/immediate values. The pointer-store diagnostic prefix is not a value-kind classification. Callback C ABI/lifetime,nominal data publication,anddestination trust remain distinct obligations;write-set metadata grants none ofthem. The missing-authority case separately retains a16-byte aggregate-copy intrinsic in the preceding source unit. This readback supplies no admission/link credit.
+
+The [October17 memory-contract repair/CSV](../../experiments/u-imports/memory-contract-inlining-20261017/analysis.md)
+found that selecting ordinary inlining for a typed actual could erase an
+explicit non-null obligation, including one on a different formal. Check the
+whole retained interface. Only source proofs or actual checked failure edges
+can discharge it; inferred object roles may themselves disappear when their
+bodies are later inlined. A cloned failure edge must also invalidate obsolete
+caller effect promises. The final34-root KVM pair retains all8 admissions and
+advances5; a direct invalid caller now rejects unless an explicit matching-image
+failure edge is present. No stronger field read or lifetime is inferred.
