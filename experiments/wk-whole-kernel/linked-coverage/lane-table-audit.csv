@@ -1,5 +1,6 @@
 function_table,flag,linked_names,already_in_union,withheld_earlier_P_contexts,unaccounted
 experiments/p-asm-files/boundary-contract-composition-20261017/scheduler-links.csv,linked_together,9,9,,
+experiments/p-asm-files/configured-source-scopes-20261017/scheduler-links.csv,linked_together,9,9,,
 experiments/p-asm-files/cpu-util-physical-abi-20261017/functions.csv,scoped_linked,5,5,,
 experiments/p-asm-files/cpu-util-physical-abi-20261017/saved-class.csv,scoped_linked,4,4,,
 experiments/p-asm-files/native-context-contracts-20261017/entries.csv,linked_in_place,10,10,,
