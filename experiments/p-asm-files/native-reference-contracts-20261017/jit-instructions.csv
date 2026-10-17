@@ -1,0 +1,69 @@
+arm,address,offset,bytes,instruction,target,symbol
+native-integrated,18446744072098939032,0,f30f1efa,endbr64,0,
+native-integrated,18446744072098939036,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",0,
+native-integrated,18446744072098939041,9,0f1f00,nopl   (%rax),0,
+native-integrated,18446744072098939044,12,55,push   %rbp,0,
+native-integrated,18446744072098939045,13,4889e5,"mov    %rsp,%rbp",0,
+native-integrated,18446744072098939048,16,f30f1efa,endbr64,0,
+native-integrated,18446744072098939052,20,53,push   %rbx,0,
+native-integrated,18446744072098939053,21,4155,push   %r13,0,
+native-integrated,18446744072098939055,23,4156,push   %r14,0,
+native-integrated,18446744072098939057,25,4889fb,"mov    %rdi,%rbx",0,
+native-integrated,18446744072098939060,28,e8278f20e1,call   0xffffffff81208fe0,18446744071580979168,bpf_rcu_read_lock
+native-integrated,18446744072098939065,33,8b7b00,"mov    0x0(%rbx),%edi",0,
+native-integrated,18446744072098939068,36,e83f4232e1,call   0xffffffff81324300,18446744071582139136,find_task_by_vpid
+native-integrated,18446744072098939073,41,4989c5,"mov    %rax,%r13",0,
+native-integrated,18446744072098939076,44,4d85ed,"test   %r13,%r13",0,
+native-integrated,18446744072098939079,47,7426,je     0xffffffffa00000ef,0,
+native-integrated,18446744072098939081,49,4c89ef,"mov    %r13,%rdi",0,
+native-integrated,18446744072098939084,52,e81f9420e1,call   0xffffffff812094f0,18446744071580980464,bpf_task_acquire
+native-integrated,18446744072098939089,57,4989c5,"mov    %rax,%r13",0,
+native-integrated,18446744072098939092,60,4d85ed,"test   %r13,%r13",0,
+native-integrated,18446744072098939095,63,7416,je     0xffffffffa00000ef,0,
+native-integrated,18446744072098939097,65,e8228f20e1,call   0xffffffff81209000,18446744071580979200,bpf_rcu_read_unlock
+native-integrated,18446744072098939102,70,458bb550040000,"mov    0x450(%r13),%r14d",0,
+native-integrated,18446744072098939109,77,4c89ef,"mov    %r13,%rdi",0,
+native-integrated,18446744072098939112,80,e8b31b22e1,call   0xffffffff81221ca0,18446744071581080736,put_task_struct_rcu_user
+native-integrated,18446744072098939117,85,eb08,jmp    0xffffffffa00000f7,0,
+native-integrated,18446744072098939119,87,4531f6,"xor    %r14d,%r14d",0,
+native-integrated,18446744072098939122,90,e8098f20e1,call   0xffffffff81209000,18446744071580979200,bpf_rcu_read_unlock
+native-integrated,18446744072098939127,95,4c89f0,"mov    %r14,%rax",0,
+native-integrated,18446744072098939130,98,415e,pop    %r14,0,
+native-integrated,18446744072098939132,100,415d,pop    %r13,0,
+native-integrated,18446744072098939134,102,5b,pop    %rbx,0,
+native-integrated,18446744072098939135,103,c9,leave,0,
+native-integrated,18446744072098939136,104,c3,ret,0,
+stock-integrated,18446744072098939020,0,f30f1efa,endbr64,0,
+stock-integrated,18446744072098939024,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",0,
+stock-integrated,18446744072098939029,9,0f1f00,nopl   (%rax),0,
+stock-integrated,18446744072098939032,12,55,push   %rbp,0,
+stock-integrated,18446744072098939033,13,4889e5,"mov    %rsp,%rbp",0,
+stock-integrated,18446744072098939036,16,f30f1efa,endbr64,0,
+stock-integrated,18446744072098939040,20,53,push   %rbx,0,
+stock-integrated,18446744072098939041,21,4155,push   %r13,0,
+stock-integrated,18446744072098939043,23,4156,push   %r14,0,
+stock-integrated,18446744072098939045,25,4889fb,"mov    %rdi,%rbx",0,
+stock-integrated,18446744072098939048,28,e8338f20e1,call   0xffffffff81208fe0,18446744071580979168,bpf_rcu_read_lock
+stock-integrated,18446744072098939053,33,8b7b00,"mov    0x0(%rbx),%edi",0,
+stock-integrated,18446744072098939056,36,e84b4232e1,call   0xffffffff81324300,18446744071582139136,find_task_by_vpid
+stock-integrated,18446744072098939061,41,4989c5,"mov    %rax,%r13",0,
+stock-integrated,18446744072098939064,44,4d85ed,"test   %r13,%r13",0,
+stock-integrated,18446744072098939067,47,7426,je     0xffffffffa00000e3,0,
+stock-integrated,18446744072098939069,49,4c89ef,"mov    %r13,%rdi",0,
+stock-integrated,18446744072098939072,52,e82b9420e1,call   0xffffffff812094f0,18446744071580980464,bpf_task_acquire
+stock-integrated,18446744072098939077,57,4989c5,"mov    %rax,%r13",0,
+stock-integrated,18446744072098939080,60,4d85ed,"test   %r13,%r13",0,
+stock-integrated,18446744072098939083,63,7416,je     0xffffffffa00000e3,0,
+stock-integrated,18446744072098939085,65,e82e8f20e1,call   0xffffffff81209000,18446744071580979200,bpf_rcu_read_unlock
+stock-integrated,18446744072098939090,70,458bb550040000,"mov    0x450(%r13),%r14d",0,
+stock-integrated,18446744072098939097,77,4c89ef,"mov    %r13,%rdi",0,
+stock-integrated,18446744072098939100,80,e8ff9420e1,call   0xffffffff812095e0,18446744071580980704,bpf_task_release
+stock-integrated,18446744072098939105,85,eb08,jmp    0xffffffffa00000eb,0,
+stock-integrated,18446744072098939107,87,4531f6,"xor    %r14d,%r14d",0,
+stock-integrated,18446744072098939110,90,e8158f20e1,call   0xffffffff81209000,18446744071580979200,bpf_rcu_read_unlock
+stock-integrated,18446744072098939115,95,4c89f0,"mov    %r14,%rax",0,
+stock-integrated,18446744072098939118,98,415e,pop    %r14,0,
+stock-integrated,18446744072098939120,100,415d,pop    %r13,0,
+stock-integrated,18446744072098939122,102,5b,pop    %rbx,0,
+stock-integrated,18446744072098939123,103,c9,leave,0,
+stock-integrated,18446744072098939124,104,c3,ret,0,

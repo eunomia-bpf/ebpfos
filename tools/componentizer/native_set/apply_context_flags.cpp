@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Add only stock context requirements to the linked registration metadata. No native
-// instruction, prototype, pointer permission, existing flag or type ID changes.
+// Apply stock context/reference contracts to linked registration metadata.
+// Release requires and consumes an already-owned pointer; it creates no new
+// reference. Native instructions, prototypes, existing flags and IDs retain.
 #include "../btf_image.h"
 #include "llvm/Object/ObjectFile.h"
 #include "llvm/Support/Endian.h"
@@ -25,6 +26,7 @@ int main(int argc,char **argv) {
   unsigned flags=0;
   if(o->getBoolean(complete?"require_sleepable":"add_sleepable")==true)flags|=1u<<5;
   if(o->getBoolean(complete?"require_rcu_protected":"add_rcu_protected")==true)flags|=1u<<11;
+  if(o->getBoolean(complete?"require_release":"add_release")==true)flags|=1u<<1;
   if(!flags)return 3;
   auto ids=btf.find(BTF_KIND_FUNC,*name);if(ids.size()!=1)return 3;
   auto [found,inserted]=requested.emplace(ids[0],Requirement{name->str(),flags});

@@ -99,6 +99,8 @@ def main():
                         help="Original LLVM declarations for sized global scalar objects omitted from native DWARF")
     parser.add_argument("--native-body-ir", type=Path,
                         help="Complete native IR used for the unchanged machine object; infer checked user-address forwarding contracts before resolving IDs")
+    parser.add_argument("--native-reference-ir", type=Path,
+                        help="Complete native IR for the unchanged machine object; infer exact stock release forwarding contracts")
     parser.add_argument("--native-context-contracts", type=Path,
                         help="Generated positive source effects; add stock sleepability checks to registration metadata")
     args = parser.parse_args()
@@ -108,8 +110,8 @@ def main():
         parser.error("storage-source requires typed-globals")
     if args.btf_source and not args.machine_object:
         parser.error("btf-source requires machine-object")
-    if args.native_body_ir and not args.machine_object:
-        parser.error("native-body-ir requires the unchanged machine-object")
+    if (args.native_body_ir or args.native_reference_ir) and not args.machine_object:
+        parser.error("native IR contracts require the unchanged machine-object")
     if args.btf_source is None and args.pahole is None:
         parser.error("pahole is required without btf-source")
     if args.machine_object and (args.replacement or args.extra_object or args.prototype_set or args.checked_dispatch):
@@ -153,6 +155,8 @@ def main():
     (output / ".vmlinux.export.o").symlink_to(base / ".vmlinux.export.o")
     (output / "vmlinux.lds").symlink_to(base / "arch/x86/kernel/vmlinux.lds")
     (output / "kernel/ebpfos").mkdir(parents=True)
+    (output / "kernel/bpf").mkdir()
+    (output / "kernel/bpf/helpers.o").symlink_to(base / "kernel/bpf/helpers.o")
     (output / "native-list/linux").mkdir(parents=True)
     (output / "native-list/linux/ebpfos_native_set.def").write_bytes(args.native_set.read_bytes())
     # The resolver embeds this same list, including the prototypes borrowed
@@ -351,7 +355,23 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
     run("linux-final-link", [source / "scripts/link-vmlinux.sh", "ld.lld-18 --threads=1",
                             "-m elf_x86_64 -mllvm -import-instr-limit=5 -z noexecstack",
                             "-z max-page-size=0x200000 --build-id=sha1 --orphan-handling=warn", "vmlinux.unstripped"], env=environment)
-    if args.native_context_contracts:
+    context_source = args.native_context_contracts
+    reference_ir = args.native_reference_ir or args.native_body_ir
+    if reference_ir:
+        reference_tool = output / "native-resolver/native-reference-contracts"
+        reference_flags = shlex.split(subprocess.check_output(
+            ["llvm-config-18", "--cxxflags", "--ldflags", "--system-libs", "--libs", "core", "irreader", "object"], text=True))
+        run("native-reference-tool", ["clang++-18", *reference_flags, "-O1", "-std=c++17",
+            "-I" + str(btf_include), Path(__file__).resolve().with_name("native_reference_contracts.cpp"),
+            "-l:libbpf.so.1", "-lelf", "-lz", "-o", reference_tool])
+        if context_source is None:
+            context_source = output / "native-reference-input.json"
+            context_source.write_text(json.dumps(dict(required_contexts=[])))
+        reference_report = output / "native-reference-contracts.json"
+        run("native-reference-contracts", [reference_tool, reference_ir, output / "vmlinux.unstripped",
+            args.native_set, context_source, output / "native-reference-contracts.def", reference_report])
+        context_source = reference_report
+    if context_source:
         context_tool = output / "native-resolver/apply-context-flags"
         context_flags = shlex.split(subprocess.check_output(
             ["llvm-config-18", "--cxxflags", "--ldflags", "--system-libs", "--libs", "object"], text=True))
@@ -359,7 +379,7 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
             "-I" + str(btf_include), Path(__file__).resolve().with_name("apply_context_flags.cpp"),
             "-l:libbpf.so.1", "-lelf", "-lz", "-o", context_tool])
         run("native-context-flags", [context_tool, output / "vmlinux.unstripped",
-            args.native_context_contracts, output / "native-context-flags.json"])
+            context_source, output / "native-context-flags.json"])
     # Kallsyms grows .rodata after the pahole input was linked. Rebind only
     # allocation coordinates against this final ELF; preserve nominal IDs and
     # the allocated .BTF span before compression or symbol stripping.

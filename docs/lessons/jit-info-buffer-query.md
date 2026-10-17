@@ -68,3 +68,6 @@ The October16 [wide-division prototype/attempts](../../experiments/proto/archive
 
 
 The [register-boundary PoC/CSVs](../../experiments/p-asm-files/native-register-direct-20261016/analysis.md) repeats the in/out-count mistake: native membership executes correctly,but the first guest exits8 while requesting JIT data using the preceding info result. Construct a fresh zeroed request containing only the allocated JIT byte buffer and one allocated symbol slot. Both final boundary calls then execute and export their exact direct-E8 code. The failed query receives no final JIT-export credit;its unlogged errno is not inferred as a measured value.
+
+
+The [October17 native reference family/diagnostics](../../experiments/p-asm-files/native-reference-contracts-20261017/analysis.md) repeats reused info counts while adding direct-call dumps. Both initial export attempts stop after4096 successful comparisons;their errno is unlogged and receives no inferred numeric value. A fresh zeroed query containing only the allocated JIT buffer and one symbol slot repairs export. Final native/stock105-byte JITs differ at one resolved direct-call target;the stock wrapper contributes ENDBR64,a NOP and a tail jump,3 instructions/14bytes bypassed by the native boundary.

@@ -1,0 +1,10 @@
+run,rc,comparison_rows,final_credit
+after,0,12288,False
+after-code,1,4096,False
+after-final,0,12288,False
+before,0,8192,False
+before-code,1,4096,False
+before-final,0,8192,True
+native-integrated,0,12288,True
+stock-final,0,12288,False
+stock-integrated,0,12288,True

@@ -1,0 +1,4 @@
+function,file,line,field,modeled_here
+get_task_struct,kernel/include/linux/sched/task.h,114,task_struct.usage,0
+bpf_task_acquire,kernel/kernel/bpf/helpers.c,2740,task_struct.rcu_users,1
+put_task_struct_rcu_user,kernel/kernel/exit.c,239,task_struct.rcu_users,1

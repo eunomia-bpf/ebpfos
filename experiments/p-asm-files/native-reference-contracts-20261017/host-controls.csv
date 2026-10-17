@@ -1,0 +1,14 @@
+control,passed
+only exact forwarding release inherits,True
+equal pointer types do not merge reference domains,True
+stock_extra refuses,True
+stock_shifted refuses,True
+stock_tagged refuses,True
+stock_reserved refuses,True
+stock_effects refuses,True
+stock_wrongtype refuses,True
+stock_unregistered refuses,True
+only release and inherited sleepability bits change,True
+native release is an ownership requirement,True
+repeat preserves registry and complete requirements,True
+repeat changes no image byte,True

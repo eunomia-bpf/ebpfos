@@ -1,0 +1,2 @@
+jit_bytes_stock,jit_bytes_native,changed_call_targets,bypassed_native_instructions,bypassed_native_bytes,new_indirect_calls,new_call_path_checks,timing_studies
+105,105,1,3,14,0,0,0

@@ -1,0 +1,2 @@
+added_release,native_btf_id,native_function,source_line,stock_btf_id,stock_function
+True,69097,put_task_struct_rcu_user,2751,51525,bpf_task_release

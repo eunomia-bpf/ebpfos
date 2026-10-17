@@ -1,0 +1,4 @@
+address,bytes,instruction,origin
+18446744071580980704,f30f1efa,endbr64,stock native wrapper; bypassed
+18446744071580980708,0f1f440000,"nopl   0x0(%rax,%rax,1)",stock native wrapper; bypassed
+18446744071580980713,e9b2860100,jmp    ffffffff81221ca0 <put_task_struct_rcu_user>,stock native wrapper; bypassed

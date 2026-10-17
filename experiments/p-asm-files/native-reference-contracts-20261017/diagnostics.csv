@@ -1,0 +1,6 @@
+attempt,result,final_credit
+omitted decl_tag encoder feature,host negative contract absent from BTF;explicit feature restores it,0
+borrowed JSON function name,malformed report;metadata writer refuses before publication;own string fixes it,0
+reused info-query counts,JIT export stops after4096 comparisons;fresh zeroed request fixes it;errno unlogged,0
+initial native-section comparison,build-ID note difference is metadata;code/storage and BTF independently checked,0
+initial host build,missing Module definition/static zstd dependency corrected,0

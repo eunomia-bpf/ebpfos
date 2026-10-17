@@ -1,0 +1,31 @@
+arm,context,expected_admission,admitted,load_only,executed,stop
+before-final,outside_rcu,0,0,1,0,kernel func find_task_by_vpid requires RCU critical section protection
+before-final,inside_rcu,1,1,0,1,admitted
+before-final,acquire_after_unlock,0,0,1,0,R1 must be a rcu pointer
+before-final,reference_after_unlock,0,0,0,0,Unreleased reference id=3 alloc_insn=7
+before-final,nested_outer_rcu,1,1,0,1,admitted
+before-final,relock_expired_pointer,0,0,1,0,R1 must be a rcu pointer
+before-final,release_borrow,0,0,1,0,R1 must be referenced or trusted
+before-final,release_twice,0,0,1,0,Unreleased reference id=3 alloc_insn=7
+before-final,release_interior,0,0,1,0,other refusal;see raw
+before-final,leaked_reference,0,0,1,0,Unreleased reference id=3 alloc_insn=7
+native-integrated,outside_rcu,0,0,1,0,kernel func find_task_by_vpid requires RCU critical section protection
+native-integrated,inside_rcu,1,1,0,1,admitted
+native-integrated,acquire_after_unlock,0,0,1,0,R1 must be a rcu pointer
+native-integrated,reference_after_unlock,1,1,0,1,admitted
+native-integrated,nested_outer_rcu,1,1,0,1,admitted
+native-integrated,relock_expired_pointer,0,0,1,0,R1 must be a rcu pointer
+native-integrated,release_borrow,0,0,1,0,R1 must be referenced or trusted
+native-integrated,release_twice,0,0,1,0,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar"
+native-integrated,release_interior,0,0,1,0,other refusal;see raw
+native-integrated,leaked_reference,0,0,1,0,Unreleased reference id=3 alloc_insn=7
+stock-integrated,outside_rcu,0,0,1,0,kernel func find_task_by_vpid requires RCU critical section protection
+stock-integrated,inside_rcu,1,1,0,1,admitted
+stock-integrated,acquire_after_unlock,0,0,1,0,R1 must be a rcu pointer
+stock-integrated,reference_after_unlock,1,1,0,1,admitted
+stock-integrated,nested_outer_rcu,1,1,0,1,admitted
+stock-integrated,relock_expired_pointer,0,0,1,0,R1 must be a rcu pointer
+stock-integrated,release_borrow,0,0,1,0,R1 must be referenced or trusted
+stock-integrated,release_twice,0,0,1,0,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar"
+stock-integrated,release_interior,0,0,1,0,other refusal;see raw
+stock-integrated,leaked_reference,0,0,1,0,Unreleased reference id=3 alloc_insn=7

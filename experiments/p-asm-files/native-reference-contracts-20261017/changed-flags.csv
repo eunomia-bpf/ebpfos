@@ -1,0 +1,2 @@
+function,native_btf_id,before_flags,after_flags,acquire_added,rcu_pointer_acceptance_added
+put_task_struct_rcu_user,69097,64,66,0,0

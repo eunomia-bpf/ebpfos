@@ -93,3 +93,6 @@ repairs reporting and does not change the policy's machine code.
 
 
 The [October17 source-context contracts/CSVs](../../experiments/p-asm-files/native-context-contracts-20261017/analysis.md) repeat borrowed JSON storage: retaining a parsed annotation as `StringRef` outlives the per-file input and corrupts the report's UTF-8. Copy the annotation with `.str()` before retaining it. The failed report is excluded; the corrected source inventory,13 host controls and actual KVM context verdicts are retained under `results/p-native-context-20261017/`. This is a reporting repair,not an execution-context proof.
+
+
+The [October17 native reference generator/diagnostics](../../experiments/p-asm-files/native-reference-contracts-20261017/analysis.md) repeats borrowed-name storage after factoring requirement insertion into a helper taking StringRef. The local target name expires before serialization,corrupting both the host inventory and the automatic image report. The metadata writer refuses the malformed report before a usable image is produced. Store name.str() in the retained JSON value;13 host controls and the final KVM receipts use the owned-name build. The actual malformed bytes remain in compressed raw evidence.

@@ -1,0 +1,7 @@
+reason,stock_function
+not an exact identity-argument forwarding body,bpf_cpumask_release
+not an exact identity-argument forwarding body,bpf_ebpfos_x86_user_access_close
+additional stock effects require separate modeling,bpf_obj_drop
+not an exact identity-argument forwarding body,bpf_obj_drop_impl
+additional stock effects require separate modeling,bpf_percpu_obj_drop
+not an exact identity-argument forwarding body,bpf_percpu_obj_drop_impl
