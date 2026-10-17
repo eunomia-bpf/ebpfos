@@ -20,7 +20,7 @@ Per-process plus agent evolution: **2 bounded no-hook loops; memory component 2 
 
 [Horizon-aware agent](../eval/agent-evolution/horizon/analysis.md):6/18 kept;short episodes lose14.6–98.2ms despite faster loops,long episodes save175.6–275.1ms. Charging one pilot/copy leaves7.0–164.1ms descriptive savings;preloaded admission excluded. All1,544 checks pass. [Mmap observer controls](../eval/agent-evolution/task-switch-matrix/analysis.md):8 KVM/3,100 checks/416,255 pairs. Cadence5.2–5.4µs unpaced versus20.051µs paced;complete pairs7/192 selections,15/16 lifecycle windows. Full198.295ms gap occurs in a separate-file native baseline. [Prior41ms gap](../eval/agent-evolution/task-switch-continuity/analysis.md) retained;no pause bound or causal overhead claim.
 
-Open-boundary whole image: **2,540 own admitted /5,407 compiled /9,792 completed of20,965**;11,173 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **2,545 own admitted /5,433 compiled /9,856 completed of20,965**;11,109 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
