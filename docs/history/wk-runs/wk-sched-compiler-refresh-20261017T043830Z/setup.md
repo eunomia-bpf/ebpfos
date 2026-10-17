@@ -1,0 +1,7 @@
+# Scheduler compiler follow-up
+
+All827 scheduler originals are selected on committed compiler `01061f9f629952477fa179faee8d578e00adeb2d`, using registered image `aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83` and four-CPU/4-GiB verifier configuration. Compilation, own-body and closure are pending. [Setup counts](setup.csv). The audited and pushed predecessor is [wk-sched-compiler-refresh-20261017T022753Z](../wk-sched-compiler-refresh-20261017T022753Z/analysis.md).
+
+This follow-up starts only after that result's analysis/CSV push and generated-unit retirement. It measures the queued compiler/native-boundary changes with content-addressed stage/verdict caches; a changed image requires fresh matching-image verdicts. No duplicate scheduler or whole-image batch. Outside calls remain checked native kfuncs, inside calls need real compiled bodies, and limits stay unchanged. Canonical inputs and registered image are borrowed, never copied. Real-entry execution and per-call cost receive no credit from admission loads.
+
+Raw: `results/wk-sched-compiler-refresh-20261017T043830Z/`. Native registration evidence is the published RT KVM report `experiments/rt-live/cpu-arrivals-analysis.md`; its retired raw serial log is not reconstructed. No fresh registration boot is claimed. The completed publisher will add paired counts, first stops, cause classes/mechanisms and physical load readback.
