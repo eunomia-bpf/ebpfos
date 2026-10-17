@@ -1110,3 +1110,94 @@ scratch retires after this publication;two reusable RT roots remain below3GiB.
 Raw:`results/rt-image-intake-20261017-01/batch-21/{native,compiled,failure}/`.
 
 After `3a036088f` was pushed, [retirement](image-intake-data/batch-21/retirement.csv) removed 37,729 completed files/211,193,856 allocated bytes across 10 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,014 canonical cohort-plus-one-repair object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,both execution-image pairs,source/executable/refusal/rollback archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-21/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
+
+### Batch22:next independently prepared BPF counter arrival
+
+**Whole image linked in place:2,338 together (+1),75 modules,
+kernel/sched268;canonical BusyBox144/1,012.** A bounded cut of four fresh
+complete offers emits `bpf_map_sum_elem_count`;1 newly links at the next
+switch point,retaining all2,337 prior bindings. Three preparation refusals remain:
+`bpf_enable_instrumentation.9758` lacks source/native entry identity;
+`bpf_iter_get_info` has logical-result-layout mismatch;`bpf_link_is_iter` needs
+register ABI lowering and retains its source-prototype-layout refusal. No entry
+identity,physical ABI or return layout is guessed. No whole-image
+compiler/admission batch or per-function entry setup is used.
+[Functions](image-intake-data/batch-22/functions.csv),
+[preparation](image-intake-data/batch-22/preparation.csv),
+[offers](image-intake-data/batch-22/offer-receipts.csv).
+
+Separate native,normal-switch and forced-rollback KVM boots complete their
+exports. Both switched arms restore2,338 entries through
+20 quiescent journals,with zero errors and
+168,730 matching entry-byte checks. Normal
+307 complete BusyBox bodies and forced
+316 complete bodies match the separate native
+run's2;full-cohort normal bodies
+2,forced
+0. Forced tail
+160 bytes and workload_ok=
+False earn no complete-body credit. Binding rollback
+preserves previously published effects rather than reversing them.
+[Arms](image-intake-data/batch-22/arms.csv),
+[journals](image-intake-data/batch-22/journals-parts.csv),
+[entry checks](image-intake-data/batch-22/entry-byte-parts.csv),
+[workload](image-intake-data/batch-22/workload.csv).
+
+The unchanged removable automatic sampler selects four existing functions;
+it records140,390 instrumented body/callee spans across4 names.
+Normal per-function/version median deltas span0..+10ns. The upper row is
+`_raw_spin_lock` version2,
+6596 compiled/5217 native samples,
+median40.0/30ns,
+p99550ns,max94552ns. These unpaired,state-dependent
+instrumented intervals do not isolate binding overhead or support a causal
+speed comparison. No new targeted timing study runs;the arrival's hit count,
+per-call cost and individual differential remain unknown. Attach exclusions,
+empty sample rows and recursion misses remain visible.
+[Sample distributions](image-intake-data/batch-22/sampled-costs.csv),
+[attachments](image-intake-data/batch-22/sampled-attachments.csv),
+[exclusions](image-intake-data/batch-22/sampled-exclusions.csv),
+[misses](image-intake-data/batch-22/sampled-misses.csv).
+
+The automatic scalar-input differential has0 common observations across
+0 eligible names and zero observed mismatches. Individual
+source/effect differentials for2,338 other names remain unknown;
+aggregate BusyBox equality is not their proof. Static inspection retains
+1 new roots,178 instruction rows and0 aligned native
+caller edges,with actual native/JIT code and KOperation payload attribution.
+The actual root has78 JIT instructions/296B versus30 native/102B;two checked
+read helpers each add20 static instructions/65B. Static code extents are not
+per-call dynamic instruction counts. No hot instruction is removed. These
+dumps do not establish the full transitive call path or actual per-member execution.
+[Differentials](image-intake-data/batch-22/sampled-differentials.csv),
+[machine instructions](image-intake-data/batch-22/instructions.csv),
+[code counts](image-intake-data/batch-22/code-counts.csv),
+[callers](image-intake-data/batch-22/native-callers.csv).
+
+[Exact source/executable archives](image-intake-data/batch-22/input-archives.csv)
+and[controller/refusal receipts](image-intake-data/batch-22/retained-receipts.csv)
+pass full CRC readback. Canonical object/authority/final-IR triples remain outside
+prunable build leaves. All three guests use4 vCPUs/2GiB and the retained
+runtime358 image,with TSC read back before/after;native Linux boots separately.
+[Actual image hashes/versions](image-intake-data/batch-22/images.csv) identify
+execution independently of the later kernel gitlink. LLVM18.1.3,existing L1
+extensions,inherited2,048-subprogram ceiling and1,000,000 processed-instruction
+limit remain unchanged. No kernel,verifier,JIT,budget,KOperation or ordinary
+call-selector change;no upstream-stock whole-kernel claim.
+
+Per-process work committed independently in `20b30ea94`:six abrupt-death
+native/compiled KVM guests pass84 functional/72 graph checks and12 exact calls.
+Creator roots retire after actual SIGKILL while shared VMAs and peer roots
+remain;the peer uses/removes those VMAs before restoring native selection.
+Same-source specialization and two hint algorithms remain bounded over the
+original allocator,not two stateful scheduler implementations or general
+compatibility inference. Fresh exec regression51/44/nine calls;all16 selected
+body sections exact,no new timing. Sleeping selected frames remain open.
+[Per-process evidence](shared-mm/death-analysis.md).
+
+Cleanup `fb70427f0` removed1,521 completed owned files/74,866,688 allocated bytes
+after the per-process evidence push;18 functional CSVs reproduce and7,014 prior
+canonical references stay exact. This global batch's completed scratch retires
+after its own evidence push;two reusable RT roots stay below3GiB.
+
+Raw:`results/rt-image-intake-20261017-01/batch-22/{native,compiled,failure}/`.

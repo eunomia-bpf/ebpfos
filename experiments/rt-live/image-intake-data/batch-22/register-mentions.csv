@@ -1,0 +1,5 @@
+function,bpf_register,x86_register,raw_mentions,ordinary_instruction_mentions,descriptor_mentions,JIT_register_mentions,JIT_save_restore_only,descriptor_only_save
+bpf_map_sum_elem_count,6,rbx,3,3,0,6,False,False
+bpf_map_sum_elem_count,7,r13,4,4,0,6,False,False
+bpf_map_sum_elem_count,8,r14,8,8,0,10,False,False
+bpf_map_sum_elem_count,9,r15,3,3,0,5,False,False

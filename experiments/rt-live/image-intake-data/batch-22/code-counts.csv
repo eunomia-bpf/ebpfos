@@ -1,0 +1,10 @@
+root,function,form,symbol_present,instructions,bytes
+bpf_map_sum_elem_count,bpf_map_sum_elem_count,jit,True,78,296
+bpf_map_sum_elem_count,__ebpfos_read_64_a8,jit,True,20,65
+bpf_map_sum_elem_count,__ebpfos_read_64_a8_volatile,jit,True,20,65
+bpf_map_sum_elem_count,__ebpfos_read_64_a8,native,False,0,0
+bpf_map_sum_elem_count,__ebpfos_read_64_a8,execution-native,False,0,0
+bpf_map_sum_elem_count,__ebpfos_read_64_a8_volatile,native,False,0,0
+bpf_map_sum_elem_count,__ebpfos_read_64_a8_volatile,execution-native,False,0,0
+bpf_map_sum_elem_count,bpf_map_sum_elem_count,native,True,30,102
+bpf_map_sum_elem_count,bpf_map_sum_elem_count,execution-native,True,30,102

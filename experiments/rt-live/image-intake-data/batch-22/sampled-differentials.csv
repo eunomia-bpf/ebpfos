@@ -1,0 +1,17 @@
+arm,function,version,scalar_eligible,native_inputs,compiled_inputs,common_inputs,deterministic_native_inputs,mismatching_inputs,scope
+compiled,_raw_spin_unlock,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,_raw_spin_unlock,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,_raw_spin_unlock,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,_raw_spin_unlock,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,_raw_spin_lock,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,_raw_spin_lock,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,_raw_spin_lock,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,_raw_spin_lock,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,_raw_spin_unlock_irqrestore,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,_raw_spin_unlock_irqrestore,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,_raw_spin_unlock_irqrestore,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,_raw_spin_unlock_irqrestore,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,_raw_spin_lock_irqsave,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,_raw_spin_lock_irqsave,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,_raw_spin_lock_irqsave,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,_raw_spin_lock_irqsave,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof

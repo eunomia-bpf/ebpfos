@@ -1,0 +1,21 @@
+arm,function,version,samples,native_samples,median_ns,p99_ns,maximum_ns,native_median_ns,median_delta_ns,scope
+native,_raw_spin_unlock,0,5580,5580,30.0,260,26141,30.0,0.0,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,_raw_spin_unlock,1,8192,5580,30.0,130,820,30.0,0.0,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,_raw_spin_unlock,2,6899,5580,30,330,111233,30.0,0.0,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,_raw_spin_unlock,1,8192,5580,30.0,100,640,30.0,0.0,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,_raw_spin_unlock,2,4565,5580,30,380,546402,30.0,0.0,instrumented unpaired body/callee spans; binding overhead not isolated
+native,_raw_spin_lock,0,5217,5217,30,470,49121,30,0,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,_raw_spin_lock,1,8192,5217,30.0,320,13691,30,0.0,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,_raw_spin_lock,2,6596,5217,40.0,550,94552,30,10.0,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,_raw_spin_lock,1,8192,5217,30.0,300,87902,30,0.0,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,_raw_spin_lock,2,4141,5217,40,520,523012,30,10,instrumented unpaired body/callee spans; binding overhead not isolated
+native,_raw_spin_unlock_irqrestore,0,6726,6726,30.0,270,35410,30.0,0.0,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,_raw_spin_unlock_irqrestore,1,8192,6726,30.0,140,91712,30.0,0.0,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,_raw_spin_unlock_irqrestore,2,8192,6726,30.0,260,297737,30.0,0.0,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,_raw_spin_unlock_irqrestore,1,8192,6726,30.0,130,257875,30.0,0.0,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,_raw_spin_unlock_irqrestore,2,6128,6726,30.0,370,899239,30.0,0.0,instrumented unpaired body/callee spans; binding overhead not isolated
+native,_raw_spin_lock_irqsave,0,6501,6501,30,750,52371,30,0,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,_raw_spin_lock_irqsave,1,8192,6501,30.0,460,58791,30,0.0,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,_raw_spin_lock_irqsave,2,8192,6501,40.0,900,299097,30,10.0,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,_raw_spin_lock_irqsave,1,8192,6501,30.0,430,389808,30,0.0,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,_raw_spin_lock_irqsave,2,6117,6501,30,820,447370,30,0,instrumented unpaired body/callee spans; binding overhead not isolated

@@ -1,0 +1,9 @@
+root,caller,form,offset,target,compiled_internal
+bpf_map_sum_elem_count,bpf_map_sum_elem_count,jit,53,__ebpfos_read_64_a8,True
+bpf_map_sum_elem_count,bpf_map_sum_elem_count,jit,117,0xffffffffa018164b,False
+bpf_map_sum_elem_count,bpf_map_sum_elem_count,jit,232,0xffffffffa01816be,False
+bpf_map_sum_elem_count,bpf_map_sum_elem_count,jit,245,__ebpfos_read_64_a8_volatile,True
+bpf_map_sum_elem_count,__ebpfos_read_64_a8,jit,57,0xffffffffa01817ab,False
+bpf_map_sum_elem_count,__ebpfos_read_64_a8_volatile,jit,57,0xffffffffa018182b,False
+bpf_map_sum_elem_count,bpf_map_sum_elem_count,native,97,0xffffffff8120afc5,False
+bpf_map_sum_elem_count,bpf_map_sum_elem_count,execution-native,97,0xffffffff8120afc5,False
