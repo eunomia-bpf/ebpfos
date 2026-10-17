@@ -91,6 +91,7 @@ addition,defer_free_barrier,False,False,False,RT-batch-34;WK-ready-entry-round3,
 addition,dequeue_task_dl,True,False,False,P-cold-entry-selection-20261017,former RT2230 headline
 addition,devpts_new_index,False,False,False,RT-batch-34;WK-ready-entry-round5,former RT2230 headline
 addition,dma_direct_free_pages,False,False,False,RT-batch-34,former RT2230 headline
+addition,do_proc_uint_conv_pipe_maxsz,False,True,False,WK-ready-entry-round7,former RT2230 headline
 addition,do_sched_yield,True,False,False,RT-batch-34;U-mixed-storage-calls-20261017,former RT2230 headline
 addition,down_write_trylock,False,False,False,RT-batch-34,former RT2230 headline
 addition,ebpfos_admission_gate_lock,False,False,False,RT-batch-34,former RT2230 headline
@@ -235,6 +236,7 @@ addition,proc_alloc_inum,False,False,False,RT-batch-34;WK-ready-entry-round4,for
 addition,proc_flush_pid,False,False,False,RT-batch-34;WK-ready-entry-round4,former RT2230 headline
 addition,proc_tgid_stat,False,False,False,RT-batch-34,former RT2230 headline
 addition,proc_tid_stat,False,False,False,RT-batch-34,former RT2230 headline
+addition,propagation_would_overmount,False,True,False,WK-ready-entry-round7,former RT2230 headline
 addition,rcu_barrier_callback,False,False,False,RT-batch-34,former RT2230 headline
 addition,rcu_cpu_beenfullyonline,False,False,False,RT-batch-34,former RT2230 headline
 addition,rcu_cpu_kthread_park,False,False,False,RT-batch-34,former RT2230 headline

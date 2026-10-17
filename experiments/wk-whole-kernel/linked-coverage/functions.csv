@@ -1255,6 +1255,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 6505,do_proc_int_conv_userhz_jiffies,kernel/time,kernel-src/kernel/time/jiffies.c,False,False,False,False,RT-batch-34
 3086,do_proc_uint_conv,kernel,kernel-src/kernel/sysctl.c,False,False,False,False,RT-batch-34
 3084,do_proc_uint_conv_minmax,kernel,kernel-src/kernel/sysctl.c,False,False,False,False,RT-batch-34
+13083,do_proc_uint_conv_pipe_maxsz,fs,kernel-src/fs/pipe.c,False,True,False,False,WK-ready-entry-round7
 4535,do_sched_yield,kernel/sched,kernel-src/kernel/sched/syscalls.c,True,False,False,True,RT-batch-34;U-mixed-storage-calls-20261017
 12033,do_set_pmd,mm,kernel-src/mm/memory.c,False,False,False,False,RT-batch-34
 1208,do_sync_core,arch/x86/kernel,kernel-src/arch/x86/kernel/alternative.c,False,False,False,False,RT-batch-34
@@ -1997,6 +1998,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 3087,proc_uint_k2u_conv,kernel,kernel-src/kernel/sysctl.c,False,False,False,False,RT-batch-34
 11034,process_shares_mm,mm,kernel-src/mm/oom_kill.c,False,False,False,False,RT-batch-34
 944,profile_pc,arch/x86/kernel,kernel-src/arch/x86/kernel/time.c,False,False,False,False,RT-batch-34
+14156,propagation_would_overmount,fs,kernel-src/fs/pnode.c,False,True,False,False,WK-ready-entry-round7
 12147,prot_none_test,mm,kernel-src/mm/mprotect.c,False,False,False,False,RT-batch-34
 19258,ps2_is_keyboard_id,drivers/input/serio,kernel-src/drivers/input/serio/libps2.c,False,False,False,False,RT-batch-34
 19607,ps2pp_set_smartscroll,drivers/input/mouse,kernel-src/drivers/input/mouse/logips2pp.c,False,False,False,False,RT-batch-34

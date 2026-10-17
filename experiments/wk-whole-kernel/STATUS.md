@@ -4,12 +4,12 @@
 
 | Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,552/20,965** | ≥189 witnessed (any wave) | 1 function: sched_yield 2.21–2.26× syscall; binding unmeasured |
+| Whole image | **2,554/20,965** | ≥189 witnessed (any wave) | 1 function: sched_yield 2.21–2.26× syscall; binding unmeasured |
 | Target kernel/sched | **286/827** | ≥72 witnessed (any wave) | 1 function: sched_yield 2.21–2.26× syscall; binding unmeasured |
-| VFS core fs/*.c | **164/1,684** | ≥15 witnessed (any wave) | Unmeasured |
+| VFS core fs/*.c | **166/1,684** | ≥15 witnessed (any wave) | Unmeasured |
 | BusyBox paths | **153/1,012** | ≥133 witnessed (any wave) | Unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,477 +75 distinct scoped lane names;scheduler +14 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,477,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,477 +77 distinct scoped lane names;scheduler +14 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,477,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
 Per-process: **11-export derived view /two process groups** ([RT](../rt-live/task-derive-analysis.md));agent evolution:**2 bounded no-hook loops /2 memory exports**,separate cohort. **PoC8 attempt stopped,unaccepted;profile variants stopped** ([questions/gaps](../eval/agent-evolution/acceptance/analysis.md)). Latest [entry application](ready-entry-round5/analysis.md):**+2 whole-image /+0 scheduler /+0 VFS-core /+0 BusyBox**,20 entry-byte checks,1 new execution witness. [New native-contract application](typed-boundary-entries/analysis.md):2 source admissions,2 cold argument refusals,0 new links. [Library/memory intake](ready-entry-round6/analysis.md):55 complete-load admissions stop at52 missing sites/3 argument contracts;0 new links. Existing-site scan leaves471 preliminary offers.
