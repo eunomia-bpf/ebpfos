@@ -56,3 +56,7 @@ All45536 checks,48 entry-byte observations,24 real body loads and13608 sentinel 
 Raw:`results/wk-call-cost-control-20261017T091006Z/`;plan,frozen source/prepared tools/objects,build receipt,actual QEMU commands,serial,exports,verifier/JIT,journal and full input/timing records. Borrowed9fee8d4a292c image,Linux7.1.8#6,four CPUs/2GiB,actual TSC before/after;unchanged million-instruction budget,inherited2048 versus upstream256 subprogram cap. No canonical IR/BTF/image copy. Reproduce extracts with`report.py --raw results/wk-call-cost-control-20261017T091006Z --out OUT`;`run.py --prepare` restores the three retained frozen foundation inputs and builds this controller. Replay the four labels with matching`--sham`/`--reverse` flags as recorded above.
 
 [Five research questions](research-questions.csv) separates the cost control from the existing policy/agent evidence.
+
+After result/CSV push,64 archived members were byte-compared before retiring`.build/wk-whole-kernel/wk-call-cost-control-20261017T091006Z`:84 files/72687616 allocated bytes (not exclusive reclamation). These extracts reproduce after build deletion. [Retirement](retirement.csv).
+
+[Older raw retirement](raw-retirement.csv) records removal only after corresponding analyses and CSVs matched origin/main. The newest dense/call-cost raw runs and three frozen foundation inputs remain;older extracts stay committed.
