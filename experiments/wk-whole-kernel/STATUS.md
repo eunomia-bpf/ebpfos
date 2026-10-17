@@ -14,7 +14,7 @@
 
 Per-process plus agent evolution: **1 bounded no-hook loop /2 processes /1 selected**. The ordinary memory predicate's candidate is kept under a4-VMA budget and rolled back under budget2. [Five questions/KVM data](../eval/agent-evolution/analysis.md). [Four-boot reversed-order control](../eval/agent-evolution/order-control/analysis.md):both compiled schedules keep;594 checks pass. [Pressure controls](../eval/agent-evolution/pressure/analysis.md):8,832 pairs complete;extra8 VMAs triggers rollback. The9fee-image route adds a typed TGID selector;general routing and per-call cost remain open.
 
-[PoC8 matched data](../eval/agent-evolution/matched/analysis.md):ordinary `mprotect` native/unchanged/proposed1.660/1.710/1.140µs;hot-switch/native-restore medians1.75/163.6ms;20k-pair workload48.64/51.10/17.99ms. Call,API pause and workload scopes stay separate;predicate-only cost unresolved.
+[PoC8 matched data](../eval/agent-evolution/matched/analysis.md):ordinary `mprotect` native/unchanged/proposed1.660/1.710/1.140µs;hot-switch/native-restore medians1.75/163.6ms;20k-pair workload48.64/51.10/17.99ms. [Continuity follow-up](../eval/agent-evolution/switch-continuity/analysis.md):all12 restorations retain unselected-worker progress despite28–124ms API waits;4ms sampling leaves most cold/hot windows unresolved. Predicate-only cost remains open.
 
 Open-boundary whole image: **919 own admitted /1,601 compiled /3,008 completed of20,965**;17,957 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 

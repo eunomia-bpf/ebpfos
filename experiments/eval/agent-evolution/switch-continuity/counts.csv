@@ -1,0 +1,11 @@
+metric,value
+kvm_boots,2
+check_rows,308
+failed_checks,0
+entry_byte_checks,36
+resident_bodies_per_boot,6
+publication_requests,36
+worker_pairs,2927
+worker_syscalls,5854
+worker_content_comparisons,8781
+new_whole_image_linked_credit,0

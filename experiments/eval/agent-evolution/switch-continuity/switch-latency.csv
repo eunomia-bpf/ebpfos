@@ -1,0 +1,4 @@
+operation,samples,minimum_ns,median_ns,p95_ns,maximum_ns,scope
+cold-link,12,1139405,1412667.5,1941613,1941613,synchronous controller API wall time; not machine pause
+hot-switch,12,1548114,1738355.0,2218333,2218333,synchronous controller API wall time; not machine pause
+restore-native,12,28427135,31317954.5,124379640,124379640,synchronous controller API wall time; not machine pause
