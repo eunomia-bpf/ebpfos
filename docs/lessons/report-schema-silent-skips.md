@@ -33,3 +33,15 @@ The historical report reader retained both formats and explicit parse failures. 
 ## Notice it early
 
 Change one status-column name in an otherwise valid report and check that the reader reports unsupported input. Compare tables discovered, parsed and summarized; distinguish a real empty set from failed parsing.
+
+## An aggregate summary is not another guest, October 17
+
+The [EV retained-state report](../../experiments/eval/coverage/catalog-state-analysis.md)
+first replays successfully before saving its own root summary. A subsequent
+recursive summary glob includes that aggregate as a guest and raises ValueError;
+the dependent JSON comparison then reads an empty output. Exclude the known
+root aggregate, preserving discovery of all eight actual guest summaries.
+All 13 CSVs and the primary summary reproduce exactly without another KVM run.
+The initial reader and tool-returned diagnostic remain in
+`results/ev-eval-20261017-37/`; neither host extraction failure changes the
+completed guest outcomes or supplies admission/execution credit.

@@ -1,0 +1,9 @@
+group,arm,kind,mode,functions,native,observed,errors,controller_rc,image_sha256
+coverage,native-counted,native,counted,1,1,0,0,0,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1
+coverage,policy-counted,policy,counted,1,0,0,0,0,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1
+ordinary/repeat-00,identical-plain,identical,plain,1,0,0,0,0,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1
+ordinary/repeat-00,native-plain,native,plain,1,1,0,0,0,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1
+ordinary/repeat-00,policy-plain,policy,plain,1,0,0,0,0,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1
+ordinary/repeat-01,identical-plain,identical,plain,1,0,0,0,0,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1
+ordinary/repeat-01,native-plain,native,plain,1,1,0,0,0,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1
+ordinary/repeat-01,policy-plain,policy,plain,1,0,0,0,0,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1

@@ -8,7 +8,22 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest current-image call-cost evidence (completed 2026-10-17): eight KVM boots
+Latest resource/state control (2026-10-17): eight KVM boots pass 64 fixed
+jobs/407 controller checks/48 COW children/1,152 child page writes; all eight
+arenas are freed and fixed outputs match. The existing full-C ordinary-memory
+proposal retains 33/45 arena/total VMAs versus 17/29 for native and unchanged
+compiled controls. Lowering the mapping limit to 37 causes ENOMEM in all three
+revised-policy boots; real native-code restoration preserves data but leaves
+the same VMAs and ENOMEM. Ordinary protection pairs repair this known layout
+and restore allocation at the same limit. The 16 extra VMAs contain 3,072 bytes
+of structure payload, excluding other metadata. Five cold faulty-body loads
+reject; the separate resource-error recovery restores code, not arbitrary
+state. The parent is parked during restoration; no in-flight-call proof or
+new throughput claim. Five analyses/13 CSVs: `experiments/eval/*/catalog-state-*`;
+raw `results/ev-eval-20261017-37/`. The earlier unlocked benefit and negative
+application/resource controls remain. No scheduler policy or whole-image batch.
+
+Prior current-image call-cost evidence (completed 2026-10-17): eight KVM boots
 pass 80 jobs, 9,830,400 measured updates and 12,600 COW checks;
 all 600 allocations are freed. Two observed pairs retain 1,311,969 call spans/
 122,880 samples with 31 context-switch exclusions. Original/native previous

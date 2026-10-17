@@ -1,0 +1,16 @@
+group,arm,kind,mode,body,slot,verdict,processed_instructions,diagnostic_pc,diagnostic
+coverage,policy-counted,policy,counted,original,first,accepted,220,,
+coverage,policy-counted,policy,counted,revised,second,accepted,279,,
+coverage,policy-counted,policy,counted,faulty,faulty-replacement,rejected,9,10,R1 invalid mem access 'scalar'
+ordinary/repeat-00,identical-plain,identical,plain,original,first,accepted,220,,
+ordinary/repeat-00,identical-plain,identical,plain,original,second,accepted,220,,
+ordinary/repeat-00,identical-plain,identical,plain,faulty,faulty-replacement,rejected,9,10,R1 invalid mem access 'scalar'
+ordinary/repeat-00,policy-plain,policy,plain,original,first,accepted,220,,
+ordinary/repeat-00,policy-plain,policy,plain,revised,second,accepted,279,,
+ordinary/repeat-00,policy-plain,policy,plain,faulty,faulty-replacement,rejected,9,10,R1 invalid mem access 'scalar'
+ordinary/repeat-01,identical-plain,identical,plain,original,first,accepted,220,,
+ordinary/repeat-01,identical-plain,identical,plain,original,second,accepted,220,,
+ordinary/repeat-01,identical-plain,identical,plain,faulty,faulty-replacement,rejected,9,10,R1 invalid mem access 'scalar'
+ordinary/repeat-01,policy-plain,policy,plain,original,first,accepted,220,,
+ordinary/repeat-01,policy-plain,policy,plain,revised,second,accepted,279,,
+ordinary/repeat-01,policy-plain,policy,plain,faulty,faulty-replacement,rejected,9,10,R1 invalid mem access 'scalar'

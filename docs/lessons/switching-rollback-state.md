@@ -105,3 +105,14 @@ data unchanged. This is source-specific application recovery, not a runtime
 inverse or stale-snapshot restoration. Code restoration and current-state
 recovery remain separate observations; the existing design owns their full
 protocol. Raw: `results/ev-eval-20261016-08/lifecycle/`.
+
+The [current-image full-C follow-up/CSVs](../../experiments/eval/safety/catalog-state-analysis.md)
+repeats this boundary in eight KVM guests, including unchanged compiled controls.
+All three revised-policy boots retain 33/45 arena/total VMAs and ENOMEM after
+native code restoration; ordinary protection pairs return 17/29 and successful
+allocation at the same limit 37. All 48 COW children/1,152 child page writes keep
+sampled parent values intact, including after restoration and repair. The
+parent is parked during publication, so this adds neither an in-flight-call
+proof nor a general inverse. Five cold scalar-memory refusals remain separate
+from the admitted policy's functional resource failure. Raw:
+`results/ev-eval-20261017-37/`. No protocol or verifier rule changes.

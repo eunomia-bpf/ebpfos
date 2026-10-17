@@ -1,5 +1,35 @@
 # Evaluation, 2026-10-17
 
+<!-- catalog-state-begin -->
+The existing ordinary-memory proposal now has a current-image resource and
+state-recovery control. Eight KVM boots pass 64 fixed jobs, 407 controller
+checks, 48 COW child checks and 1,152 child page writes. All eight retained
+arenas are freed; fixed workload output matches across all arms.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage | Native/revised entry counters each observe 16 calls on CPU0; no subsystem or all-CPU claim | [Scope](coverage/catalog-state-analysis.md), [entries](coverage/catalog-state-hits.csv) |
+| Overhead | Ten healthy admission samples and 64 matching-output jobs; no new per-call/throughput claim | [Method](overhead/catalog-state-analysis.md), [jobs](overhead/catalog-state-jobs.csv), [loads](overhead/catalog-state-loads.csv) |
+| Switching | Three resource-triggered native restorations, ordinary requests 31.576/32.338 ms; worker parked | [Scope/tails](switching/catalog-state-analysis.md), [requests](switching/catalog-state-requests.csv), [heartbeat](switching/catalog-state-heartbeats.csv) |
+| Safety | Five cold faulty-body refusals; code restores, while same-process allocation still fails until protection repair | [Bounded result](safety/catalog-state-analysis.md), [phases](safety/catalog-state-states.csv), [COW](safety/catalog-state-cow.csv), [admissions](safety/catalog-state-admissions.csv) |
+| Usefulness | Revised policy retains 16 extra VMAs/3,072 bytes of struct payload; later 37-VMA limit causes ENOMEM | [Negative control](usefulness/catalog-state-analysis.md), [resources/outcomes](usefulness/catalog-state-resources.csv) |
+
+Raw: `results/ev-eval-20261017-37/`. Six ordinary boots reverse native,
+unchanged-copy and revised-policy guest order; two separate boots count the
+retained-state parent. Original/revised/faulty objects, controller and manager
+are reused unchanged from EV36. The new C client keeps one address space
+through pressure, native-code restoration, ordinary protection repair and
+cleanup. All three revised-policy boots retain 33/45 arena/total VMAs and
+ENOMEM after native code restoration; repair returns 17/29 and successful
+allocation at the same lowered limit 37. Five native/unchanged-copy controls
+stay 17/29 and pass. This supports the earlier state-recovery limitation with
+the current full-C proposal. Earlier positive unlocked throughput results
+remain conditional; no new source policy or general state inverse. The
+largest heartbeat gap 187.119 ms remains. All 13 result CSVs are at most
+358,442 bytes. [Runner](catalog_state_run.py), [reader](catalog_state_report.py).
+The five RQs remain unchanged; no scheduler policy or whole-image batch.
+<!-- catalog-state-end -->
+
 <!-- catalog-call-begin -->
 Current-image per-call observations now accompany the ordinary-memory benefit.
 Eight KVM boots pass 80 fixed jobs, 9,830,400 measured updates,
