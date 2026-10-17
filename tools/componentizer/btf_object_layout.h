@@ -134,6 +134,17 @@ inline bool objectParameterLayout(ImageTypes &types,unsigned id,DIType *source,
           dyn_cast_or_null<DIType>(params[i]),true,false,visited))return false;
     return true;
   }
+  if (pointerTarget && (btf_is_enum(native) || btf_is_enum64(native))) {
+    // A stored callback pointer embeds no enum value or enum-sized object.
+    // Clang may retain only a nominal forward enum for its result/parameters.
+    // As for a named record behind that pointer, this describes storage only;
+    // an actual call still checks its complete physical ABI separately.
+    auto *enumeration=dyn_cast<DICompositeType>(source);
+    if (enumeration && tag==dwarf::DW_TAG_enumeration_type &&
+        !source->getName().empty() && source->getName()==types.image.name(id) &&
+        enumeration->isForwardDecl() && !source->getSizeInBits() &&
+        enumeration->getElements().empty() && enumeration->getAnnotations().empty())return true;
+  }
   return types.describesParameter(id,source);
 }
 

@@ -203,3 +203,19 @@ an earlier source proof. This supplies neither a field invariant nor a native-en
 argument proof. The broader native-import suite retains the same earlier
 void-frame bitcode-idempotence failure in both compilers; targeted scalar
 import controls pass separately.
+
+## October 17: callback enum descriptions do not embed enum storage
+
+The [real-storage batch/CSVs](../../experiments/u-imports/field-storage-layout-20261017/analysis.md)
+finds181 failures at one `x86_pmu` callback result: all126 enclosing fields
+match, but source debug information retains a forward `intel_cpu_type` enum
+where native BTF has its definition. Compare that nominal type only behind
+the stored pointer; direct enum values and actual physical calls keep complete
+checks. Twenty-four controls preserve enum-width/value, qualifier and layout
+refusals. The complete185-root group removes181 layout stops, advances172
+past storage and gives44 independent own/full KVM admissions;32 names link
+together in the common framework. These results grant no field-read invariant.
+The typed-PMU read counterexample still rejects its unproved enclosing-object
+cast. A separate private replay compares256 complete8-KiB buffers with the
+original native Linux period body. Runtime image identity and real-entry load
+refusals remain separate from the causal same-image compiler comparison.

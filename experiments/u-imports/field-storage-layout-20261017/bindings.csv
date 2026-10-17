@@ -1,0 +1,2176 @@
+id,function,symbol,status,var,value,storage
+163,x86_perf_event_set_period,x86_pmu,typed kernel symbol,77646,77645,77645
+163,x86_perf_event_set_period,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+163,x86_perf_event_set_period,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+163,x86_perf_event_set_period,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+164,x86_perf_event_update,x86_pmu,typed kernel symbol,77646,77645,77645
+164,x86_perf_event_update,__tracepoint_rdpmc,typed kernel symbol,36140,75211,75211
+164,x86_perf_event_update,__tpstrtab_rdpmc,typed kernel symbol,35471,1810,26553
+164,x86_perf_event_update,__SCK__tp_func_rdpmc,typed kernel symbol,24624,72156,72156
+165,x86_pmu_prepare_cpu,__per_cpu_offset,typed kernel symbol,34203,4180,26896
+165,x86_pmu_prepare_cpu,x86_pmu,typed kernel symbol,77646,77645,77645
+165,x86_pmu_prepare_cpu,pmu,typed kernel symbol,67360,67359,67359
+165,x86_pmu_prepare_cpu,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+165,x86_pmu_prepare_cpu,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+165,x86_pmu_prepare_cpu,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+165,x86_pmu_prepare_cpu,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+165,x86_pmu_prepare_cpu,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+165,x86_pmu_prepare_cpu,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+165,x86_pmu_prepare_cpu,.str.27.11308,missing or ambiguous image VAR,,,
+165,x86_pmu_prepare_cpu,.str.60.8185,missing or ambiguous image VAR,,,
+165,x86_pmu_prepare_cpu,events_attr,typed kernel symbol,57890,2803,26614
+165,x86_pmu_prepare_cpu,.str.23.712,missing or ambiguous image VAR,,,
+165,x86_pmu_prepare_cpu,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+165,x86_pmu_prepare_cpu,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+165,x86_pmu_prepare_cpu,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+165,x86_pmu_prepare_cpu,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+165,x86_pmu_prepare_cpu,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+165,x86_pmu_prepare_cpu,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+165,x86_pmu_prepare_cpu,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+165,x86_pmu_prepare_cpu,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+165,x86_pmu_prepare_cpu,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+165,x86_pmu_prepare_cpu,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+165,x86_pmu_prepare_cpu,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+165,x86_pmu_prepare_cpu,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+165,x86_pmu_prepare_cpu,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+165,x86_pmu_prepare_cpu,.str.61.199,missing or ambiguous image VAR,,,
+165,x86_pmu_prepare_cpu,.str.51.188,missing or ambiguous image VAR,,,
+165,x86_pmu_prepare_cpu,.str.20.745,missing or ambiguous image VAR,,,
+165,x86_pmu_prepare_cpu,.str.53.186,missing or ambiguous image VAR,,,
+165,x86_pmu_prepare_cpu,.str.54.185,missing or ambiguous image VAR,,,
+165,x86_pmu_prepare_cpu,.str.55.184,missing or ambiguous image VAR,,,
+165,x86_pmu_prepare_cpu,.str.56.183,missing or ambiguous image VAR,,,
+165,x86_pmu_prepare_cpu,.str.57.182,missing or ambiguous image VAR,,,
+165,x86_pmu_prepare_cpu,.str.58.181,missing or ambiguous image VAR,,,
+165,x86_pmu_prepare_cpu,.str.59.180,missing or ambiguous image VAR,,,
+165,x86_pmu_prepare_cpu,.str.60.179,missing or ambiguous image VAR,,,
+165,x86_pmu_prepare_cpu,.str.64.197,missing or ambiguous image VAR,,,
+165,x86_pmu_prepare_cpu,,original per-CPU storage,,,
+166,x86_pmu_dead_cpu,x86_pmu,typed kernel symbol,77646,77645,77645
+167,x86_pmu_starting_cpu,x86_pmu,typed kernel symbol,77646,77645,77645
+168,x86_pmu_dying_cpu,x86_pmu,typed kernel symbol,77646,77645,77645
+170,is_visible,x86_pmu,typed kernel symbol,77646,77645,77645
+172,x86_pmu_enable,x86_pmu,typed kernel symbol,77646,77645,77645
+173,x86_pmu_disable,x86_pmu,typed kernel symbol,77646,77645,77645
+174,x86_pmu_event_init,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+174,x86_pmu_event_init,x86_pmu,typed kernel symbol,77646,77645,77645
+174,x86_pmu_event_init,active_events,typed kernel symbol,39381,68,68
+178,x86_pmu_del,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+178,x86_pmu_del,x86_pmu,typed kernel symbol,77646,77645,77645
+183,x86_pmu_commit_txn,x86_pmu,typed kernel symbol,77646,77645,77645
+187,x86_pmu_aux_output_match,pmu,typed kernel symbol,67360,67359,67359
+187,x86_pmu_aux_output_match,x86_pmu,typed kernel symbol,77646,77645,77645
+187,x86_pmu_aux_output_match,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+187,x86_pmu_aux_output_match,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+187,x86_pmu_aux_output_match,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+187,x86_pmu_aux_output_match,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+187,x86_pmu_aux_output_match,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+187,x86_pmu_aux_output_match,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+187,x86_pmu_aux_output_match,.str.27.11308,missing or ambiguous image VAR,,,
+187,x86_pmu_aux_output_match,.str.60.8185,missing or ambiguous image VAR,,,
+187,x86_pmu_aux_output_match,events_attr,typed kernel symbol,57890,2803,26614
+187,x86_pmu_aux_output_match,.str.23.712,missing or ambiguous image VAR,,,
+187,x86_pmu_aux_output_match,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+187,x86_pmu_aux_output_match,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+187,x86_pmu_aux_output_match,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+187,x86_pmu_aux_output_match,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+187,x86_pmu_aux_output_match,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+187,x86_pmu_aux_output_match,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+187,x86_pmu_aux_output_match,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+187,x86_pmu_aux_output_match,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+187,x86_pmu_aux_output_match,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+187,x86_pmu_aux_output_match,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+187,x86_pmu_aux_output_match,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+187,x86_pmu_aux_output_match,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+187,x86_pmu_aux_output_match,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+187,x86_pmu_aux_output_match,.str.61.199,missing or ambiguous image VAR,,,
+187,x86_pmu_aux_output_match,.str.51.188,missing or ambiguous image VAR,,,
+187,x86_pmu_aux_output_match,.str.20.745,missing or ambiguous image VAR,,,
+187,x86_pmu_aux_output_match,.str.53.186,missing or ambiguous image VAR,,,
+187,x86_pmu_aux_output_match,.str.54.185,missing or ambiguous image VAR,,,
+187,x86_pmu_aux_output_match,.str.55.184,missing or ambiguous image VAR,,,
+187,x86_pmu_aux_output_match,.str.56.183,missing or ambiguous image VAR,,,
+187,x86_pmu_aux_output_match,.str.57.182,missing or ambiguous image VAR,,,
+187,x86_pmu_aux_output_match,.str.58.181,missing or ambiguous image VAR,,,
+187,x86_pmu_aux_output_match,.str.59.180,missing or ambiguous image VAR,,,
+187,x86_pmu_aux_output_match,.str.60.179,missing or ambiguous image VAR,,,
+187,x86_pmu_aux_output_match,.str.64.197,missing or ambiguous image VAR,,,
+187,x86_pmu_aux_output_match,.str.27.11308,source initializer only,,,
+187,x86_pmu_aux_output_match,.str.60.8185,source initializer only,,,
+187,x86_pmu_aux_output_match,.str.23.712,source initializer only,,,
+187,x86_pmu_aux_output_match,.str.61.199,source initializer only,,,
+187,x86_pmu_aux_output_match,.str.51.188,source initializer only,,,
+187,x86_pmu_aux_output_match,.str.20.745,source initializer only,,,
+187,x86_pmu_aux_output_match,.str.53.186,source initializer only,,,
+187,x86_pmu_aux_output_match,.str.54.185,source initializer only,,,
+187,x86_pmu_aux_output_match,.str.55.184,source initializer only,,,
+187,x86_pmu_aux_output_match,.str.56.183,source initializer only,,,
+187,x86_pmu_aux_output_match,.str.57.182,source initializer only,,,
+187,x86_pmu_aux_output_match,.str.58.181,source initializer only,,,
+187,x86_pmu_aux_output_match,.str.59.180,source initializer only,,,
+187,x86_pmu_aux_output_match,.str.60.179,source initializer only,,,
+187,x86_pmu_aux_output_match,.str.64.197,source initializer only,,,
+189,x86_pmu_check_period,x86_pmu,typed kernel symbol,77646,77645,77645
+190,collect_events,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+190,collect_events,x86_pmu,typed kernel symbol,77646,77645,77645
+191,collect_event,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+191,collect_event,x86_pmu,typed kernel symbol,77646,77645,77645
+192,x86_reserve_hardware,pmc_refcount,typed kernel symbol,67346,68,68
+192,x86_reserve_hardware,pmc_reserve_mutex,typed kernel symbol,67347,64413,64413
+192,x86_reserve_hardware,x86_pmu,typed kernel symbol,77646,77645,77645
+192,x86_reserve_hardware,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+195,x86_release_hardware,pmc_refcount,typed kernel symbol,67346,68,68
+195,x86_release_hardware,pmc_reserve_mutex,typed kernel symbol,67347,64413,64413
+195,x86_release_hardware,x86_pmu,typed kernel symbol,77646,77645,77645
+195,x86_release_hardware,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+195,x86_release_hardware,init_task,typed kernel symbol,60982,72935,72935
+195,x86_release_hardware,init_stack,missing or ambiguous image VAR,,,
+195,x86_release_hardware,init_mm,typed kernel symbol,60929,64038,64038
+195,x86_release_hardware,init_struct_pid,typed kernel symbol,60979,67111,67111
+195,x86_release_hardware,init_signals,typed kernel symbol,60970,71568,71568
+195,x86_release_hardware,init_cred,typed kernel symbol,60880,54169,54169
+195,x86_release_hardware,init_fs,typed kernel symbol,60901,59047,59047
+195,x86_release_hardware,init_files,typed kernel symbol,60898,58333,58333
+195,x86_release_hardware,init_nsproxy,typed kernel symbol,60936,64906,64906
+195,x86_release_hardware,init_sighand,typed kernel symbol,60968,71559,71559
+195,x86_release_hardware,__top_init_kernel_stack,missing or ambiguous image VAR,,,
+195,x86_release_hardware,init_top_pgt,missing or ambiguous image VAR,,,
+195,x86_release_hardware,init_user_ns,typed kernel symbol,60994,76511,76511
+195,x86_release_hardware,init_pid_ns,typed kernel symbol,60944,67122,67122
+195,x86_release_hardware,root_user,typed kernel symbol,70216,76532,76532
+195,x86_release_hardware,init_ucounts,typed kernel symbol,60988,75942,75942
+195,x86_release_hardware,init_groups,typed kernel symbol,60908,59952,59952
+195,x86_release_hardware,init_uts_ns,missing or ambiguous image VAR,,,
+195,x86_release_hardware,init_uts_ns,source initializer only,,,
+197,x86_pmu_max_precise,x86_pmu,typed kernel symbol,77646,77645,77645
+197,x86_pmu_max_precise,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+199,set_attr_rdpmc,x86_pmu,typed kernel symbol,77646,77645,77645
+199,set_attr_rdpmc,set_attr_rdpmc.rdpmc_mutex,typed kernel symbol,70945,64413,64413
+199,set_attr_rdpmc,rdpmc_never_available_key,typed kernel symbol,69599,72166,72166
+199,set_attr_rdpmc,rdpmc_always_available_key,typed kernel symbol,69598,72166,72166
+199,set_attr_rdpmc,__cpu_online_mask,typed kernel symbol,27324,54083,54083
+199,set_attr_rdpmc,init_task,typed kernel symbol,60982,72935,72935
+199,set_attr_rdpmc,init_stack,missing or ambiguous image VAR,,,
+199,set_attr_rdpmc,init_mm,typed kernel symbol,60929,64038,64038
+199,set_attr_rdpmc,init_struct_pid,typed kernel symbol,60979,67111,67111
+199,set_attr_rdpmc,init_signals,typed kernel symbol,60970,71568,71568
+199,set_attr_rdpmc,init_cred,typed kernel symbol,60880,54169,54169
+199,set_attr_rdpmc,init_fs,typed kernel symbol,60901,59047,59047
+199,set_attr_rdpmc,init_files,typed kernel symbol,60898,58333,58333
+199,set_attr_rdpmc,init_nsproxy,typed kernel symbol,60936,64906,64906
+199,set_attr_rdpmc,init_sighand,typed kernel symbol,60968,71559,71559
+199,set_attr_rdpmc,__top_init_kernel_stack,missing or ambiguous image VAR,,,
+199,set_attr_rdpmc,init_top_pgt,missing or ambiguous image VAR,,,
+199,set_attr_rdpmc,init_user_ns,typed kernel symbol,60994,76511,76511
+199,set_attr_rdpmc,init_pid_ns,typed kernel symbol,60944,67122,67122
+199,set_attr_rdpmc,root_user,typed kernel symbol,70216,76532,76532
+199,set_attr_rdpmc,init_ucounts,typed kernel symbol,60988,75942,75942
+199,set_attr_rdpmc,init_groups,typed kernel symbol,60908,59952,59952
+199,set_attr_rdpmc,init_uts_ns,missing or ambiguous image VAR,,,
+199,set_attr_rdpmc,init_uts_ns,source initializer only,,,
+200,hw_perf_lbr_event_destroy,active_events,typed kernel symbol,39381,68,68
+200,hw_perf_lbr_event_destroy,x86_pmu,typed kernel symbol,77646,77645,77645
+201,x86_del_exclusive,active_events,typed kernel symbol,39381,68,68
+201,x86_del_exclusive,x86_pmu,typed kernel symbol,77646,77645,77645
+202,x86_add_exclusive,x86_pmu,typed kernel symbol,77646,77645,77645
+202,x86_add_exclusive,pmc_reserve_mutex,typed kernel symbol,67347,64413,64413
+202,x86_add_exclusive,active_events,typed kernel symbol,39381,68,68
+203,x86_setup_perfctr,x86_pmu,typed kernel symbol,77646,77645,77645
+203,x86_setup_perfctr,hw_cache_event_ids,typed kernel symbol,60430,2796,26612
+203,x86_setup_perfctr,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+203,x86_setup_perfctr,hw_cache_extra_regs,typed kernel symbol,60431,2796,26612
+204,x86_pmu_extra_regs,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+204,x86_pmu_extra_regs,x86_pmu,typed kernel symbol,77646,77645,77645
+205,x86_pmu_hw_config,x86_pmu,typed kernel symbol,77646,77645,77645
+205,x86_pmu_hw_config,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+206,x86_pmu_disable_all,x86_pmu,typed kernel symbol,77646,77645,77645
+206,x86_pmu_disable_all,__tracepoint_read_msr,typed kernel symbol,36141,75211,75211
+206,x86_pmu_disable_all,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+206,x86_pmu_disable_all,__tpstrtab_read_msr,typed kernel symbol,35472,1800,26545
+206,x86_pmu_disable_all,__SCK__tp_func_read_msr,typed kernel symbol,24625,72156,72156
+206,x86_pmu_disable_all,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+206,x86_pmu_disable_all,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+208,x86_pmu_enable_all,x86_pmu,typed kernel symbol,77646,77645,77645
+209,__x86_pmu_enable_event,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+209,__x86_pmu_enable_event,x86_pmu,typed kernel symbol,77646,77645,77645
+209,__x86_pmu_enable_event,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+209,__x86_pmu_enable_event,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+209,__x86_pmu_enable_event,pmu,typed kernel symbol,67360,67359,67359
+209,__x86_pmu_enable_event,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+209,__x86_pmu_enable_event,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+209,__x86_pmu_enable_event,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+209,__x86_pmu_enable_event,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+209,__x86_pmu_enable_event,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+209,__x86_pmu_enable_event,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+209,__x86_pmu_enable_event,.str.27.11308,missing or ambiguous image VAR,,,
+209,__x86_pmu_enable_event,.str.60.8185,missing or ambiguous image VAR,,,
+209,__x86_pmu_enable_event,events_attr,typed kernel symbol,57890,2803,26614
+209,__x86_pmu_enable_event,.str.23.712,missing or ambiguous image VAR,,,
+209,__x86_pmu_enable_event,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+209,__x86_pmu_enable_event,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+209,__x86_pmu_enable_event,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+209,__x86_pmu_enable_event,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+209,__x86_pmu_enable_event,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+209,__x86_pmu_enable_event,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+209,__x86_pmu_enable_event,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+209,__x86_pmu_enable_event,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+209,__x86_pmu_enable_event,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+209,__x86_pmu_enable_event,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+209,__x86_pmu_enable_event,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+209,__x86_pmu_enable_event,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+209,__x86_pmu_enable_event,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+209,__x86_pmu_enable_event,.str.61.199,missing or ambiguous image VAR,,,
+209,__x86_pmu_enable_event,.str.51.188,missing or ambiguous image VAR,,,
+209,__x86_pmu_enable_event,.str.20.745,missing or ambiguous image VAR,,,
+209,__x86_pmu_enable_event,.str.53.186,missing or ambiguous image VAR,,,
+209,__x86_pmu_enable_event,.str.54.185,missing or ambiguous image VAR,,,
+209,__x86_pmu_enable_event,.str.55.184,missing or ambiguous image VAR,,,
+209,__x86_pmu_enable_event,.str.56.183,missing or ambiguous image VAR,,,
+209,__x86_pmu_enable_event,.str.57.182,missing or ambiguous image VAR,,,
+209,__x86_pmu_enable_event,.str.58.181,missing or ambiguous image VAR,,,
+209,__x86_pmu_enable_event,.str.59.180,missing or ambiguous image VAR,,,
+209,__x86_pmu_enable_event,.str.60.179,missing or ambiguous image VAR,,,
+209,__x86_pmu_enable_event,.str.64.197,missing or ambiguous image VAR,,,
+209,__x86_pmu_enable_event,.str.27.11308,source initializer only,,,
+209,__x86_pmu_enable_event,.str.60.8185,source initializer only,,,
+209,__x86_pmu_enable_event,.str.23.712,source initializer only,,,
+209,__x86_pmu_enable_event,.str.61.199,source initializer only,,,
+209,__x86_pmu_enable_event,.str.51.188,source initializer only,,,
+209,__x86_pmu_enable_event,.str.20.745,source initializer only,,,
+209,__x86_pmu_enable_event,.str.53.186,source initializer only,,,
+209,__x86_pmu_enable_event,.str.54.185,source initializer only,,,
+209,__x86_pmu_enable_event,.str.55.184,source initializer only,,,
+209,__x86_pmu_enable_event,.str.56.183,source initializer only,,,
+209,__x86_pmu_enable_event,.str.57.182,source initializer only,,,
+209,__x86_pmu_enable_event,.str.58.181,source initializer only,,,
+209,__x86_pmu_enable_event,.str.59.180,source initializer only,,,
+209,__x86_pmu_enable_event,.str.60.179,source initializer only,,,
+209,__x86_pmu_enable_event,.str.64.197,source initializer only,,,
+212,x86_schedule_events,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+212,x86_schedule_events,x86_pmu,typed kernel symbol,77646,77645,77645
+217,x86_pmu_handle_irq,x86_pmu,typed kernel symbol,77646,77645,77645
+218,perf_events_lapic_init,x86_pmu,typed kernel symbol,77646,77645,77645
+221,perf_clear_dirty_counters,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+221,perf_clear_dirty_counters,x86_pmu,typed kernel symbol,77646,77645,77645
+221,perf_clear_dirty_counters,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+221,perf_clear_dirty_counters,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+221,perf_clear_dirty_counters,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+222,perf_check_microcode,x86_pmu,typed kernel symbol,77646,77645,77645
+223,arch_perf_update_userpage,x86_pmu,typed kernel symbol,77646,77645,77645
+223,arch_perf_update_userpage,__sched_clock_stable,typed kernel symbol,34706,72166,72166
+223,arch_perf_update_userpage,__sched_clock_offset,typed kernel symbol,34705,75828,25866
+229,perf_get_x86_pmu_capability,x86_pmu,typed kernel symbol,77646,77645,77645
+229,perf_get_x86_pmu_capability,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+229,perf_get_x86_pmu_capability,pmu,typed kernel symbol,67360,67359,67359
+229,perf_get_x86_pmu_capability,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+229,perf_get_x86_pmu_capability,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+229,perf_get_x86_pmu_capability,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+229,perf_get_x86_pmu_capability,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+229,perf_get_x86_pmu_capability,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+229,perf_get_x86_pmu_capability,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+229,perf_get_x86_pmu_capability,.str.27.11308,missing or ambiguous image VAR,,,
+229,perf_get_x86_pmu_capability,.str.60.8185,missing or ambiguous image VAR,,,
+229,perf_get_x86_pmu_capability,events_attr,typed kernel symbol,57890,2803,26614
+229,perf_get_x86_pmu_capability,.str.23.712,missing or ambiguous image VAR,,,
+229,perf_get_x86_pmu_capability,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+229,perf_get_x86_pmu_capability,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+229,perf_get_x86_pmu_capability,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+229,perf_get_x86_pmu_capability,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+229,perf_get_x86_pmu_capability,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+229,perf_get_x86_pmu_capability,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+229,perf_get_x86_pmu_capability,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+229,perf_get_x86_pmu_capability,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+229,perf_get_x86_pmu_capability,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+229,perf_get_x86_pmu_capability,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+229,perf_get_x86_pmu_capability,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+229,perf_get_x86_pmu_capability,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+229,perf_get_x86_pmu_capability,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+229,perf_get_x86_pmu_capability,.str.61.199,missing or ambiguous image VAR,,,
+229,perf_get_x86_pmu_capability,.str.51.188,missing or ambiguous image VAR,,,
+229,perf_get_x86_pmu_capability,.str.20.745,missing or ambiguous image VAR,,,
+229,perf_get_x86_pmu_capability,.str.53.186,missing or ambiguous image VAR,,,
+229,perf_get_x86_pmu_capability,.str.54.185,missing or ambiguous image VAR,,,
+229,perf_get_x86_pmu_capability,.str.55.184,missing or ambiguous image VAR,,,
+229,perf_get_x86_pmu_capability,.str.56.183,missing or ambiguous image VAR,,,
+229,perf_get_x86_pmu_capability,.str.57.182,missing or ambiguous image VAR,,,
+229,perf_get_x86_pmu_capability,.str.58.181,missing or ambiguous image VAR,,,
+229,perf_get_x86_pmu_capability,.str.59.180,missing or ambiguous image VAR,,,
+229,perf_get_x86_pmu_capability,.str.60.179,missing or ambiguous image VAR,,,
+229,perf_get_x86_pmu_capability,.str.64.197,missing or ambiguous image VAR,,,
+229,perf_get_x86_pmu_capability,boot_cpu_data,source initializer only,,,
+229,perf_get_x86_pmu_capability,.str.27.11308,source initializer only,,,
+229,perf_get_x86_pmu_capability,.str.60.8185,source initializer only,,,
+229,perf_get_x86_pmu_capability,.str.23.712,source initializer only,,,
+229,perf_get_x86_pmu_capability,.str.61.199,source initializer only,,,
+229,perf_get_x86_pmu_capability,.str.51.188,source initializer only,,,
+229,perf_get_x86_pmu_capability,.str.20.745,source initializer only,,,
+229,perf_get_x86_pmu_capability,.str.53.186,source initializer only,,,
+229,perf_get_x86_pmu_capability,.str.54.185,source initializer only,,,
+229,perf_get_x86_pmu_capability,.str.55.184,source initializer only,,,
+229,perf_get_x86_pmu_capability,.str.56.183,source initializer only,,,
+229,perf_get_x86_pmu_capability,.str.57.182,source initializer only,,,
+229,perf_get_x86_pmu_capability,.str.58.181,source initializer only,,,
+229,perf_get_x86_pmu_capability,.str.59.180,source initializer only,,,
+229,perf_get_x86_pmu_capability,.str.60.179,source initializer only,,,
+229,perf_get_x86_pmu_capability,.str.64.197,source initializer only,,,
+230,perf_get_hw_event_config,x86_pmu,typed kernel symbol,77646,77645,77645
+238,amd_pmu_test_overflow_topbit,x86_pmu,typed kernel symbol,77646,77645,77645
+238,amd_pmu_test_overflow_topbit,__tracepoint_read_msr,typed kernel symbol,36141,75211,75211
+238,amd_pmu_test_overflow_topbit,__tpstrtab_read_msr,typed kernel symbol,35472,1800,26545
+238,amd_pmu_test_overflow_topbit,__SCK__tp_func_read_msr,typed kernel symbol,24625,72156,72156
+239,amd_pmu_init,boot_cpu_data,typed kernel symbol,40790,54081,54081
+239,amd_pmu_init,x86_pmu,typed kernel symbol,77646,77645,77645
+239,amd_pmu_init,amd_pmu,no persistent allocation,,,
+239,amd_pmu_init,__num_possible_cpus,typed kernel symbol,33858,76155,25865
+239,amd_pmu_init,hw_cache_event_ids,typed kernel symbol,60430,2796,26612
+239,amd_pmu_init,amd_hw_cache_event_ids_f17h,no persistent allocation,,,
+239,amd_pmu_init,amd_hw_cache_event_ids,no persistent allocation,,,
+239,amd_pmu_init,.str.2.2180,missing or ambiguous image VAR,,,
+239,amd_pmu_init,amd_format_attr,typed kernel symbol,39697,2870,26621
+239,amd_pmu_init,format_attr_event,typed kernel symbol,58715,54847,54847
+239,amd_pmu_init,format_attr_umask,typed kernel symbol,58758,54847,54847
+239,amd_pmu_init,format_attr_edge,typed kernel symbol,58708,54847,54847
+239,amd_pmu_init,format_attr_inv,typed kernel symbol,58734,54847,54847
+239,amd_pmu_init,format_attr_cmask,typed kernel symbol,58700,54847,54847
+239,amd_pmu_init,.str.31.17407,missing or ambiguous image VAR,,,
+239,amd_pmu_init,.str.10.766,missing or ambiguous image VAR,,,
+239,amd_pmu_init,.str.24.21478,missing or ambiguous image VAR,,,
+239,amd_pmu_init,.str.14.760,missing or ambiguous image VAR,,,
+239,amd_pmu_init,.str.16.757,missing or ambiguous image VAR,,,
+239,amd_pmu_init,.str.31.17407,source initializer only,,,
+239,amd_pmu_init,.str.10.766,source initializer only,,,
+239,amd_pmu_init,.str.24.21478,source initializer only,,,
+239,amd_pmu_init,.str.14.760,source initializer only,,,
+239,amd_pmu_init,.str.16.757,source initializer only,,,
+243,amd_pmu_v2_enable_event,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+243,amd_pmu_v2_enable_event,x86_pmu,typed kernel symbol,77646,77645,77645
+243,amd_pmu_v2_enable_event,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+243,amd_pmu_v2_enable_event,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+243,amd_pmu_v2_enable_event,pmu,typed kernel symbol,67360,67359,67359
+243,amd_pmu_v2_enable_event,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+243,amd_pmu_v2_enable_event,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+243,amd_pmu_v2_enable_event,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+243,amd_pmu_v2_enable_event,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+243,amd_pmu_v2_enable_event,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+243,amd_pmu_v2_enable_event,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+243,amd_pmu_v2_enable_event,.str.27.11308,missing or ambiguous image VAR,,,
+243,amd_pmu_v2_enable_event,.str.60.8185,missing or ambiguous image VAR,,,
+243,amd_pmu_v2_enable_event,events_attr,typed kernel symbol,57890,2803,26614
+243,amd_pmu_v2_enable_event,.str.23.712,missing or ambiguous image VAR,,,
+243,amd_pmu_v2_enable_event,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+243,amd_pmu_v2_enable_event,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+243,amd_pmu_v2_enable_event,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+243,amd_pmu_v2_enable_event,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+243,amd_pmu_v2_enable_event,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+243,amd_pmu_v2_enable_event,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+243,amd_pmu_v2_enable_event,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+243,amd_pmu_v2_enable_event,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+243,amd_pmu_v2_enable_event,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+243,amd_pmu_v2_enable_event,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+243,amd_pmu_v2_enable_event,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+243,amd_pmu_v2_enable_event,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+243,amd_pmu_v2_enable_event,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+243,amd_pmu_v2_enable_event,.str.61.199,missing or ambiguous image VAR,,,
+243,amd_pmu_v2_enable_event,.str.51.188,missing or ambiguous image VAR,,,
+243,amd_pmu_v2_enable_event,.str.20.745,missing or ambiguous image VAR,,,
+243,amd_pmu_v2_enable_event,.str.53.186,missing or ambiguous image VAR,,,
+243,amd_pmu_v2_enable_event,.str.54.185,missing or ambiguous image VAR,,,
+243,amd_pmu_v2_enable_event,.str.55.184,missing or ambiguous image VAR,,,
+243,amd_pmu_v2_enable_event,.str.56.183,missing or ambiguous image VAR,,,
+243,amd_pmu_v2_enable_event,.str.57.182,missing or ambiguous image VAR,,,
+243,amd_pmu_v2_enable_event,.str.58.181,missing or ambiguous image VAR,,,
+243,amd_pmu_v2_enable_event,.str.59.180,missing or ambiguous image VAR,,,
+243,amd_pmu_v2_enable_event,.str.60.179,missing or ambiguous image VAR,,,
+243,amd_pmu_v2_enable_event,.str.64.197,missing or ambiguous image VAR,,,
+243,amd_pmu_v2_enable_event,.str.27.11308,source initializer only,,,
+243,amd_pmu_v2_enable_event,.str.60.8185,source initializer only,,,
+243,amd_pmu_v2_enable_event,.str.23.712,source initializer only,,,
+243,amd_pmu_v2_enable_event,.str.61.199,source initializer only,,,
+243,amd_pmu_v2_enable_event,.str.51.188,source initializer only,,,
+243,amd_pmu_v2_enable_event,.str.20.745,source initializer only,,,
+243,amd_pmu_v2_enable_event,.str.53.186,source initializer only,,,
+243,amd_pmu_v2_enable_event,.str.54.185,source initializer only,,,
+243,amd_pmu_v2_enable_event,.str.55.184,source initializer only,,,
+243,amd_pmu_v2_enable_event,.str.56.183,source initializer only,,,
+243,amd_pmu_v2_enable_event,.str.57.182,source initializer only,,,
+243,amd_pmu_v2_enable_event,.str.58.181,source initializer only,,,
+243,amd_pmu_v2_enable_event,.str.59.180,source initializer only,,,
+243,amd_pmu_v2_enable_event,.str.60.179,source initializer only,,,
+243,amd_pmu_v2_enable_event,.str.64.197,source initializer only,,,
+247,amd_get_event_constraints_f17h,x86_pmu,typed kernel symbol,77646,77645,77645
+247,amd_get_event_constraints_f17h,pair_constraint,typed kernel symbol,65256,57487,57487
+247,amd_get_event_constraints_f17h,unconstrained,typed kernel symbol,76031,57487,57487
+249,amd_pmu_v2_snapshot_branch_stack,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+249,amd_pmu_v2_snapshot_branch_stack,__tracepoint_read_msr,typed kernel symbol,36141,75211,75211
+249,amd_pmu_v2_snapshot_branch_stack,x86_pmu,typed kernel symbol,77646,77645,77645
+249,amd_pmu_v2_snapshot_branch_stack,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+249,amd_pmu_v2_snapshot_branch_stack,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+249,amd_pmu_v2_snapshot_branch_stack,__tpstrtab_read_msr,typed kernel symbol,35472,1800,26545
+249,amd_pmu_v2_snapshot_branch_stack,__SCK__tp_func_read_msr,typed kernel symbol,24625,72156,72156
+249,amd_pmu_v2_snapshot_branch_stack,boot_cpu_data,source initializer only,,,
+250,amd_get_event_constraints_f19h,x86_pmu,typed kernel symbol,77646,77645,77645
+250,amd_get_event_constraints_f19h,unconstrained,typed kernel symbol,76031,57487,57487
+250,amd_get_event_constraints_f19h,amd_fam19h_brs_cntr0_constraint,typed kernel symbol,39694,57487,57487
+250,amd_get_event_constraints_f19h,pair_constraint,typed kernel symbol,65256,57487,57487
+250,amd_get_event_constraints_f19h,amd_fam19h_brs_pair_cntr0_constraint,typed kernel symbol,39695,57487,57487
+252,amd_pmu_limit_period,x86_pmu,typed kernel symbol,77646,77645,77645
+257,amd_branches_is_visible,x86_pmu,typed kernel symbol,77646,77645,77645
+259,amd_pmu_check_overflow,x86_pmu,typed kernel symbol,77646,77645,77645
+265,amd_pmu_disable_event,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+265,amd_pmu_disable_event,x86_pmu,typed kernel symbol,77646,77645,77645
+265,amd_pmu_disable_event,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+265,amd_pmu_disable_event,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+265,amd_pmu_disable_event,pmu,typed kernel symbol,67360,67359,67359
+265,amd_pmu_disable_event,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+265,amd_pmu_disable_event,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+265,amd_pmu_disable_event,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+265,amd_pmu_disable_event,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+265,amd_pmu_disable_event,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+265,amd_pmu_disable_event,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+265,amd_pmu_disable_event,.str.27.11308,missing or ambiguous image VAR,,,
+265,amd_pmu_disable_event,.str.60.8185,missing or ambiguous image VAR,,,
+265,amd_pmu_disable_event,events_attr,typed kernel symbol,57890,2803,26614
+265,amd_pmu_disable_event,.str.23.712,missing or ambiguous image VAR,,,
+265,amd_pmu_disable_event,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+265,amd_pmu_disable_event,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+265,amd_pmu_disable_event,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+265,amd_pmu_disable_event,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+265,amd_pmu_disable_event,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+265,amd_pmu_disable_event,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+265,amd_pmu_disable_event,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+265,amd_pmu_disable_event,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+265,amd_pmu_disable_event,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+265,amd_pmu_disable_event,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+265,amd_pmu_disable_event,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+265,amd_pmu_disable_event,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+265,amd_pmu_disable_event,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+265,amd_pmu_disable_event,.str.61.199,missing or ambiguous image VAR,,,
+265,amd_pmu_disable_event,.str.51.188,missing or ambiguous image VAR,,,
+265,amd_pmu_disable_event,.str.20.745,missing or ambiguous image VAR,,,
+265,amd_pmu_disable_event,.str.53.186,missing or ambiguous image VAR,,,
+265,amd_pmu_disable_event,.str.54.185,missing or ambiguous image VAR,,,
+265,amd_pmu_disable_event,.str.55.184,missing or ambiguous image VAR,,,
+265,amd_pmu_disable_event,.str.56.183,missing or ambiguous image VAR,,,
+265,amd_pmu_disable_event,.str.57.182,missing or ambiguous image VAR,,,
+265,amd_pmu_disable_event,.str.58.181,missing or ambiguous image VAR,,,
+265,amd_pmu_disable_event,.str.59.180,missing or ambiguous image VAR,,,
+265,amd_pmu_disable_event,.str.60.179,missing or ambiguous image VAR,,,
+265,amd_pmu_disable_event,.str.64.197,missing or ambiguous image VAR,,,
+265,amd_pmu_disable_event,.str.27.11308,source initializer only,,,
+265,amd_pmu_disable_event,.str.60.8185,source initializer only,,,
+265,amd_pmu_disable_event,.str.23.712,source initializer only,,,
+265,amd_pmu_disable_event,.str.61.199,source initializer only,,,
+265,amd_pmu_disable_event,.str.51.188,source initializer only,,,
+265,amd_pmu_disable_event,.str.20.745,source initializer only,,,
+265,amd_pmu_disable_event,.str.53.186,source initializer only,,,
+265,amd_pmu_disable_event,.str.54.185,source initializer only,,,
+265,amd_pmu_disable_event,.str.55.184,source initializer only,,,
+265,amd_pmu_disable_event,.str.56.183,source initializer only,,,
+265,amd_pmu_disable_event,.str.57.182,source initializer only,,,
+265,amd_pmu_disable_event,.str.58.181,source initializer only,,,
+265,amd_pmu_disable_event,.str.59.180,source initializer only,,,
+265,amd_pmu_disable_event,.str.60.179,source initializer only,,,
+265,amd_pmu_disable_event,.str.64.197,source initializer only,,,
+268,amd_pmu_hw_config,ibs_caps,typed kernel symbol,60599,75827,27092
+268,amd_pmu_hw_config,x86_pmu,typed kernel symbol,77646,77645,77645
+271,amd_get_event_constraints,unconstrained,typed kernel symbol,76031,57487,57487
+271,amd_get_event_constraints,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+271,amd_get_event_constraints,x86_pmu,typed kernel symbol,77646,77645,77645
+271,amd_get_event_constraints,emptyconstraint,typed kernel symbol,57003,57487,57487
+272,amd_put_event_constraints,x86_pmu,typed kernel symbol,77646,77645,77645
+274,amd_pmu_cpu_prepare,__per_cpu_offset,typed kernel symbol,34203,4180,26896
+274,amd_pmu_cpu_prepare,kmalloc_caches,typed kernel symbol,62615,8301,26024
+274,amd_pmu_cpu_prepare,x86_pmu,typed kernel symbol,77646,77645,77645
+274,amd_pmu_cpu_prepare,pmu,typed kernel symbol,67360,67359,67359
+274,amd_pmu_cpu_prepare,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+274,amd_pmu_cpu_prepare,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+274,amd_pmu_cpu_prepare,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+274,amd_pmu_cpu_prepare,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+274,amd_pmu_cpu_prepare,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+274,amd_pmu_cpu_prepare,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+274,amd_pmu_cpu_prepare,.str.27.11308,missing or ambiguous image VAR,,,
+274,amd_pmu_cpu_prepare,.str.60.8185,missing or ambiguous image VAR,,,
+274,amd_pmu_cpu_prepare,events_attr,typed kernel symbol,57890,2803,26614
+274,amd_pmu_cpu_prepare,.str.23.712,missing or ambiguous image VAR,,,
+274,amd_pmu_cpu_prepare,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+274,amd_pmu_cpu_prepare,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+274,amd_pmu_cpu_prepare,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+274,amd_pmu_cpu_prepare,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+274,amd_pmu_cpu_prepare,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+274,amd_pmu_cpu_prepare,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+274,amd_pmu_cpu_prepare,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+274,amd_pmu_cpu_prepare,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+274,amd_pmu_cpu_prepare,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+274,amd_pmu_cpu_prepare,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+274,amd_pmu_cpu_prepare,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+274,amd_pmu_cpu_prepare,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+274,amd_pmu_cpu_prepare,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+274,amd_pmu_cpu_prepare,.str.61.199,missing or ambiguous image VAR,,,
+274,amd_pmu_cpu_prepare,.str.51.188,missing or ambiguous image VAR,,,
+274,amd_pmu_cpu_prepare,.str.20.745,missing or ambiguous image VAR,,,
+274,amd_pmu_cpu_prepare,.str.53.186,missing or ambiguous image VAR,,,
+274,amd_pmu_cpu_prepare,.str.54.185,missing or ambiguous image VAR,,,
+274,amd_pmu_cpu_prepare,.str.55.184,missing or ambiguous image VAR,,,
+274,amd_pmu_cpu_prepare,.str.56.183,missing or ambiguous image VAR,,,
+274,amd_pmu_cpu_prepare,.str.57.182,missing or ambiguous image VAR,,,
+274,amd_pmu_cpu_prepare,.str.58.181,missing or ambiguous image VAR,,,
+274,amd_pmu_cpu_prepare,.str.59.180,missing or ambiguous image VAR,,,
+274,amd_pmu_cpu_prepare,.str.60.179,missing or ambiguous image VAR,,,
+274,amd_pmu_cpu_prepare,.str.64.197,missing or ambiguous image VAR,,,
+274,amd_pmu_cpu_prepare,,original per-CPU storage,,,
+274,amd_pmu_cpu_prepare,.str.27.11308,source initializer only,,,
+274,amd_pmu_cpu_prepare,.str.60.8185,source initializer only,,,
+274,amd_pmu_cpu_prepare,.str.23.712,source initializer only,,,
+274,amd_pmu_cpu_prepare,.str.61.199,source initializer only,,,
+274,amd_pmu_cpu_prepare,.str.51.188,source initializer only,,,
+274,amd_pmu_cpu_prepare,.str.20.745,source initializer only,,,
+274,amd_pmu_cpu_prepare,.str.53.186,source initializer only,,,
+274,amd_pmu_cpu_prepare,.str.54.185,source initializer only,,,
+274,amd_pmu_cpu_prepare,.str.55.184,source initializer only,,,
+274,amd_pmu_cpu_prepare,.str.56.183,source initializer only,,,
+274,amd_pmu_cpu_prepare,.str.57.182,source initializer only,,,
+274,amd_pmu_cpu_prepare,.str.58.181,source initializer only,,,
+274,amd_pmu_cpu_prepare,.str.59.180,source initializer only,,,
+274,amd_pmu_cpu_prepare,.str.60.179,source initializer only,,,
+274,amd_pmu_cpu_prepare,.str.64.197,source initializer only,,,
+275,amd_pmu_cpu_starting,__per_cpu_offset,typed kernel symbol,34203,4180,26896
+275,amd_pmu_cpu_starting,x86_pmu,typed kernel symbol,77646,77645,77645
+275,amd_pmu_cpu_starting,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+275,amd_pmu_cpu_starting,amd_pmu_global_cntr_mask,typed kernel symbol,39733,75828,25866
+275,amd_pmu_cpu_starting,__cpu_online_mask,typed kernel symbol,27324,54083,54083
+275,amd_pmu_cpu_starting,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+275,amd_pmu_cpu_starting,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+275,amd_pmu_cpu_starting,pmu,typed kernel symbol,67360,67359,67359
+275,amd_pmu_cpu_starting,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+275,amd_pmu_cpu_starting,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+275,amd_pmu_cpu_starting,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+275,amd_pmu_cpu_starting,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+275,amd_pmu_cpu_starting,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+275,amd_pmu_cpu_starting,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+275,amd_pmu_cpu_starting,.str.27.11308,missing or ambiguous image VAR,,,
+275,amd_pmu_cpu_starting,.str.60.8185,missing or ambiguous image VAR,,,
+275,amd_pmu_cpu_starting,events_attr,typed kernel symbol,57890,2803,26614
+275,amd_pmu_cpu_starting,.str.23.712,missing or ambiguous image VAR,,,
+275,amd_pmu_cpu_starting,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+275,amd_pmu_cpu_starting,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+275,amd_pmu_cpu_starting,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+275,amd_pmu_cpu_starting,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+275,amd_pmu_cpu_starting,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+275,amd_pmu_cpu_starting,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+275,amd_pmu_cpu_starting,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+275,amd_pmu_cpu_starting,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+275,amd_pmu_cpu_starting,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+275,amd_pmu_cpu_starting,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+275,amd_pmu_cpu_starting,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+275,amd_pmu_cpu_starting,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+275,amd_pmu_cpu_starting,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+275,amd_pmu_cpu_starting,.str.61.199,missing or ambiguous image VAR,,,
+275,amd_pmu_cpu_starting,.str.51.188,missing or ambiguous image VAR,,,
+275,amd_pmu_cpu_starting,.str.20.745,missing or ambiguous image VAR,,,
+275,amd_pmu_cpu_starting,.str.53.186,missing or ambiguous image VAR,,,
+275,amd_pmu_cpu_starting,.str.54.185,missing or ambiguous image VAR,,,
+275,amd_pmu_cpu_starting,.str.55.184,missing or ambiguous image VAR,,,
+275,amd_pmu_cpu_starting,.str.56.183,missing or ambiguous image VAR,,,
+275,amd_pmu_cpu_starting,.str.57.182,missing or ambiguous image VAR,,,
+275,amd_pmu_cpu_starting,.str.58.181,missing or ambiguous image VAR,,,
+275,amd_pmu_cpu_starting,.str.59.180,missing or ambiguous image VAR,,,
+275,amd_pmu_cpu_starting,.str.60.179,missing or ambiguous image VAR,,,
+275,amd_pmu_cpu_starting,.str.64.197,missing or ambiguous image VAR,,,
+275,amd_pmu_cpu_starting,,original per-CPU storage,,,
+275,amd_pmu_cpu_starting,.str.27.11308,source initializer only,,,
+275,amd_pmu_cpu_starting,.str.60.8185,source initializer only,,,
+275,amd_pmu_cpu_starting,.str.23.712,source initializer only,,,
+275,amd_pmu_cpu_starting,.str.61.199,source initializer only,,,
+275,amd_pmu_cpu_starting,.str.51.188,source initializer only,,,
+275,amd_pmu_cpu_starting,.str.20.745,source initializer only,,,
+275,amd_pmu_cpu_starting,.str.53.186,source initializer only,,,
+275,amd_pmu_cpu_starting,.str.54.185,source initializer only,,,
+275,amd_pmu_cpu_starting,.str.55.184,source initializer only,,,
+275,amd_pmu_cpu_starting,.str.56.183,source initializer only,,,
+275,amd_pmu_cpu_starting,.str.57.182,source initializer only,,,
+275,amd_pmu_cpu_starting,.str.58.181,source initializer only,,,
+275,amd_pmu_cpu_starting,.str.59.180,source initializer only,,,
+275,amd_pmu_cpu_starting,.str.60.179,source initializer only,,,
+275,amd_pmu_cpu_starting,.str.64.197,source initializer only,,,
+276,amd_pmu_cpu_dead,__per_cpu_offset,typed kernel symbol,34203,4180,26896
+276,amd_pmu_cpu_dead,x86_pmu,typed kernel symbol,77646,77645,77645
+276,amd_pmu_cpu_dead,pmu,typed kernel symbol,67360,67359,67359
+276,amd_pmu_cpu_dead,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+276,amd_pmu_cpu_dead,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+276,amd_pmu_cpu_dead,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+276,amd_pmu_cpu_dead,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+276,amd_pmu_cpu_dead,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+276,amd_pmu_cpu_dead,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+276,amd_pmu_cpu_dead,.str.27.11308,missing or ambiguous image VAR,,,
+276,amd_pmu_cpu_dead,.str.60.8185,missing or ambiguous image VAR,,,
+276,amd_pmu_cpu_dead,events_attr,typed kernel symbol,57890,2803,26614
+276,amd_pmu_cpu_dead,.str.23.712,missing or ambiguous image VAR,,,
+276,amd_pmu_cpu_dead,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+276,amd_pmu_cpu_dead,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+276,amd_pmu_cpu_dead,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+276,amd_pmu_cpu_dead,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+276,amd_pmu_cpu_dead,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+276,amd_pmu_cpu_dead,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+276,amd_pmu_cpu_dead,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+276,amd_pmu_cpu_dead,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+276,amd_pmu_cpu_dead,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+276,amd_pmu_cpu_dead,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+276,amd_pmu_cpu_dead,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+276,amd_pmu_cpu_dead,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+276,amd_pmu_cpu_dead,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+276,amd_pmu_cpu_dead,.str.61.199,missing or ambiguous image VAR,,,
+276,amd_pmu_cpu_dead,.str.51.188,missing or ambiguous image VAR,,,
+276,amd_pmu_cpu_dead,.str.20.745,missing or ambiguous image VAR,,,
+276,amd_pmu_cpu_dead,.str.53.186,missing or ambiguous image VAR,,,
+276,amd_pmu_cpu_dead,.str.54.185,missing or ambiguous image VAR,,,
+276,amd_pmu_cpu_dead,.str.55.184,missing or ambiguous image VAR,,,
+276,amd_pmu_cpu_dead,.str.56.183,missing or ambiguous image VAR,,,
+276,amd_pmu_cpu_dead,.str.57.182,missing or ambiguous image VAR,,,
+276,amd_pmu_cpu_dead,.str.58.181,missing or ambiguous image VAR,,,
+276,amd_pmu_cpu_dead,.str.59.180,missing or ambiguous image VAR,,,
+276,amd_pmu_cpu_dead,.str.60.179,missing or ambiguous image VAR,,,
+276,amd_pmu_cpu_dead,.str.64.197,missing or ambiguous image VAR,,,
+276,amd_pmu_cpu_dead,,original per-CPU storage,,,
+282,__amd_pmu_enable_all,x86_pmu,typed kernel symbol,77646,77645,77645
+282,__amd_pmu_enable_all,pmu,typed kernel symbol,67360,67359,67359
+282,__amd_pmu_enable_all,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+282,__amd_pmu_enable_all,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+282,__amd_pmu_enable_all,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+282,__amd_pmu_enable_all,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+282,__amd_pmu_enable_all,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+282,__amd_pmu_enable_all,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+282,__amd_pmu_enable_all,.str.27.11308,missing or ambiguous image VAR,,,
+282,__amd_pmu_enable_all,.str.60.8185,missing or ambiguous image VAR,,,
+282,__amd_pmu_enable_all,events_attr,typed kernel symbol,57890,2803,26614
+282,__amd_pmu_enable_all,.str.23.712,missing or ambiguous image VAR,,,
+282,__amd_pmu_enable_all,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+282,__amd_pmu_enable_all,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+282,__amd_pmu_enable_all,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+282,__amd_pmu_enable_all,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+282,__amd_pmu_enable_all,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+282,__amd_pmu_enable_all,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+282,__amd_pmu_enable_all,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+282,__amd_pmu_enable_all,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+282,__amd_pmu_enable_all,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+282,__amd_pmu_enable_all,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+282,__amd_pmu_enable_all,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+282,__amd_pmu_enable_all,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+282,__amd_pmu_enable_all,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+282,__amd_pmu_enable_all,.str.61.199,missing or ambiguous image VAR,,,
+282,__amd_pmu_enable_all,.str.51.188,missing or ambiguous image VAR,,,
+282,__amd_pmu_enable_all,.str.20.745,missing or ambiguous image VAR,,,
+282,__amd_pmu_enable_all,.str.53.186,missing or ambiguous image VAR,,,
+282,__amd_pmu_enable_all,.str.54.185,missing or ambiguous image VAR,,,
+282,__amd_pmu_enable_all,.str.55.184,missing or ambiguous image VAR,,,
+282,__amd_pmu_enable_all,.str.56.183,missing or ambiguous image VAR,,,
+282,__amd_pmu_enable_all,.str.57.182,missing or ambiguous image VAR,,,
+282,__amd_pmu_enable_all,.str.58.181,missing or ambiguous image VAR,,,
+282,__amd_pmu_enable_all,.str.59.180,missing or ambiguous image VAR,,,
+282,__amd_pmu_enable_all,.str.60.179,missing or ambiguous image VAR,,,
+282,__amd_pmu_enable_all,.str.64.197,missing or ambiguous image VAR,,,
+282,__amd_pmu_enable_all,.str.27.11308,source initializer only,,,
+282,__amd_pmu_enable_all,.str.60.8185,source initializer only,,,
+282,__amd_pmu_enable_all,.str.23.712,source initializer only,,,
+282,__amd_pmu_enable_all,.str.61.199,source initializer only,,,
+282,__amd_pmu_enable_all,.str.51.188,source initializer only,,,
+282,__amd_pmu_enable_all,.str.20.745,source initializer only,,,
+282,__amd_pmu_enable_all,.str.53.186,source initializer only,,,
+282,__amd_pmu_enable_all,.str.54.185,source initializer only,,,
+282,__amd_pmu_enable_all,.str.55.184,source initializer only,,,
+282,__amd_pmu_enable_all,.str.56.183,source initializer only,,,
+282,__amd_pmu_enable_all,.str.57.182,source initializer only,,,
+282,__amd_pmu_enable_all,.str.58.181,source initializer only,,,
+282,__amd_pmu_enable_all,.str.59.180,source initializer only,,,
+282,__amd_pmu_enable_all,.str.60.179,source initializer only,,,
+282,__amd_pmu_enable_all,.str.64.197,source initializer only,,,
+283,amd_pmu_enable_virt,x86_pmu,typed kernel symbol,77646,77645,77645
+284,amd_pmu_disable_virt,x86_pmu,typed kernel symbol,77646,77645,77645
+285,amd_pmu_lbr_read,x86_pmu,typed kernel symbol,77646,77645,77645
+285,amd_pmu_lbr_read,__tracepoint_read_msr,typed kernel symbol,36141,75211,75211
+285,amd_pmu_lbr_read,boot_cpu_data,typed kernel symbol,40790,54081,54081
+285,amd_pmu_lbr_read,__tpstrtab_read_msr,typed kernel symbol,35472,1800,26545
+285,amd_pmu_lbr_read,__SCK__tp_func_read_msr,typed kernel symbol,24625,72156,72156
+285,amd_pmu_lbr_read,lbr_spec_map,source initializer only,,,
+285,amd_pmu_lbr_read,branch_map,source initializer only,,,
+286,amd_pmu_lbr_hw_config,x86_pmu,typed kernel symbol,77646,77645,77645
+286,amd_pmu_lbr_hw_config,lbr_select_map,source initializer only,,,
+287,amd_pmu_lbr_reset,x86_pmu,typed kernel symbol,77646,77645,77645
+287,amd_pmu_lbr_reset,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+287,amd_pmu_lbr_reset,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+287,amd_pmu_lbr_reset,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+288,amd_pmu_lbr_add,x86_pmu,typed kernel symbol,77646,77645,77645
+289,amd_pmu_lbr_del,x86_pmu,typed kernel symbol,77646,77645,77645
+291,amd_pmu_lbr_enable_all,x86_pmu,typed kernel symbol,77646,77645,77645
+291,amd_pmu_lbr_enable_all,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+291,amd_pmu_lbr_enable_all,__tracepoint_read_msr,typed kernel symbol,36141,75211,75211
+291,amd_pmu_lbr_enable_all,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+291,amd_pmu_lbr_enable_all,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+291,amd_pmu_lbr_enable_all,__tpstrtab_read_msr,typed kernel symbol,35472,1800,26545
+291,amd_pmu_lbr_enable_all,__SCK__tp_func_read_msr,typed kernel symbol,24625,72156,72156
+291,amd_pmu_lbr_enable_all,boot_cpu_data,source initializer only,,,
+292,amd_pmu_lbr_disable_all,x86_pmu,typed kernel symbol,77646,77645,77645
+292,amd_pmu_lbr_disable_all,__tracepoint_read_msr,typed kernel symbol,36141,75211,75211
+292,amd_pmu_lbr_disable_all,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+292,amd_pmu_lbr_disable_all,__tpstrtab_read_msr,typed kernel symbol,35472,1800,26545
+292,amd_pmu_lbr_disable_all,__SCK__tp_func_read_msr,typed kernel symbol,24625,72156,72156
+292,amd_pmu_lbr_disable_all,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+292,amd_pmu_lbr_disable_all,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+292,amd_pmu_lbr_disable_all,boot_cpu_data,source initializer only,,,
+349,x86_get_event_constraints,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+349,x86_get_event_constraints,x86_pmu,typed kernel symbol,77646,77645,77645
+349,x86_get_event_constraints,unconstrained,typed kernel symbol,76031,57487,57487
+351,intel_cpuc_prepare,x86_pmu,typed kernel symbol,77646,77645,77645
+351,intel_cpuc_prepare,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+351,intel_cpuc_prepare,kmalloc_caches,typed kernel symbol,62615,8301,26024
+373,icl_update_topdown_event,x86_pmu,typed kernel symbol,77646,77645,77645
+373,icl_update_topdown_event,__tracepoint_rdpmc,typed kernel symbol,36140,75211,75211
+373,icl_update_topdown_event,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+373,icl_update_topdown_event,__tpstrtab_rdpmc,typed kernel symbol,35471,1810,26553
+373,icl_update_topdown_event,__SCK__tp_func_rdpmc,typed kernel symbol,24624,72156,72156
+373,icl_update_topdown_event,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+373,icl_update_topdown_event,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+374,icl_set_topdown_event_period,x86_pmu,typed kernel symbol,77646,77645,77645
+374,icl_set_topdown_event_period,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+374,icl_set_topdown_event_period,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+374,icl_set_topdown_event_period,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+383,update_pmu_cap,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+383,update_pmu_cap,x86_pmu,typed kernel symbol,77646,77645,77645
+383,update_pmu_cap,__per_cpu_offset,typed kernel symbol,34203,4180,26896
+383,update_pmu_cap,pmu,typed kernel symbol,67360,67359,67359
+383,update_pmu_cap,boot_cpu_data,typed kernel symbol,40790,54081,54081
+383,update_pmu_cap,__tracepoint_read_msr,typed kernel symbol,36141,75211,75211
+383,update_pmu_cap,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+383,update_pmu_cap,__tpstrtab_read_msr,typed kernel symbol,35472,1800,26545
+383,update_pmu_cap,__SCK__tp_func_read_msr,typed kernel symbol,24625,72156,72156
+383,update_pmu_cap,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+383,update_pmu_cap,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+383,update_pmu_cap,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+383,update_pmu_cap,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+383,update_pmu_cap,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+383,update_pmu_cap,.str.27.11308,missing or ambiguous image VAR,,,
+383,update_pmu_cap,.str.60.8185,missing or ambiguous image VAR,,,
+383,update_pmu_cap,events_attr,typed kernel symbol,57890,2803,26614
+383,update_pmu_cap,.str.23.712,missing or ambiguous image VAR,,,
+383,update_pmu_cap,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+383,update_pmu_cap,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+383,update_pmu_cap,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+383,update_pmu_cap,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+383,update_pmu_cap,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+383,update_pmu_cap,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+383,update_pmu_cap,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+383,update_pmu_cap,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+383,update_pmu_cap,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+383,update_pmu_cap,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+383,update_pmu_cap,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+383,update_pmu_cap,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+383,update_pmu_cap,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+383,update_pmu_cap,.str.61.199,missing or ambiguous image VAR,,,
+383,update_pmu_cap,.str.51.188,missing or ambiguous image VAR,,,
+383,update_pmu_cap,.str.20.745,missing or ambiguous image VAR,,,
+383,update_pmu_cap,.str.53.186,missing or ambiguous image VAR,,,
+383,update_pmu_cap,.str.54.185,missing or ambiguous image VAR,,,
+383,update_pmu_cap,.str.55.184,missing or ambiguous image VAR,,,
+383,update_pmu_cap,.str.56.183,missing or ambiguous image VAR,,,
+383,update_pmu_cap,.str.57.182,missing or ambiguous image VAR,,,
+383,update_pmu_cap,.str.58.181,missing or ambiguous image VAR,,,
+383,update_pmu_cap,.str.59.180,missing or ambiguous image VAR,,,
+383,update_pmu_cap,.str.60.179,missing or ambiguous image VAR,,,
+383,update_pmu_cap,.str.64.197,missing or ambiguous image VAR,,,
+383,update_pmu_cap,,original per-CPU storage,,,
+383,update_pmu_cap,.str.27.11308,source initializer only,,,
+383,update_pmu_cap,.str.60.8185,source initializer only,,,
+383,update_pmu_cap,.str.23.712,source initializer only,,,
+383,update_pmu_cap,.str.61.199,source initializer only,,,
+383,update_pmu_cap,.str.51.188,source initializer only,,,
+383,update_pmu_cap,.str.20.745,source initializer only,,,
+383,update_pmu_cap,.str.53.186,source initializer only,,,
+383,update_pmu_cap,.str.54.185,source initializer only,,,
+383,update_pmu_cap,.str.55.184,source initializer only,,,
+383,update_pmu_cap,.str.56.183,source initializer only,,,
+383,update_pmu_cap,.str.57.182,source initializer only,,,
+383,update_pmu_cap,.str.58.181,source initializer only,,,
+383,update_pmu_cap,.str.59.180,source initializer only,,,
+383,update_pmu_cap,.str.60.179,source initializer only,,,
+383,update_pmu_cap,.str.64.197,source initializer only,,,
+384,intel_pmu_disable_event_ext,x86_pmu,typed kernel symbol,77646,77645,77645
+384,intel_pmu_disable_event_ext,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+384,intel_pmu_disable_event_ext,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+384,intel_pmu_disable_event_ext,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+385,intel_pmu_enable_event_ext,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+385,intel_pmu_enable_event_ext,x86_pmu,typed kernel symbol,77646,77645,77645
+385,intel_pmu_enable_event_ext,__tracepoint_read_msr,typed kernel symbol,36141,75211,75211
+385,intel_pmu_enable_event_ext,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+385,intel_pmu_enable_event_ext,__tpstrtab_read_msr,typed kernel symbol,35472,1800,26545
+385,intel_pmu_enable_event_ext,__SCK__tp_func_read_msr,typed kernel symbol,24625,72156,72156
+385,intel_pmu_enable_event_ext,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+385,intel_pmu_enable_event_ext,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+387,intel_pmu_check_event_constraints_all,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+387,intel_pmu_check_event_constraints_all,x86_pmu,typed kernel symbol,77646,77645,77645
+388,check_msr,boot_cpu_data,typed kernel symbol,40790,54081,54081
+388,check_msr,__tracepoint_read_msr,typed kernel symbol,36141,75211,75211
+388,check_msr,x86_pmu,typed kernel symbol,77646,77645,77645
+388,check_msr,lbr_from_quirk_key,typed kernel symbol,63099,72166,72166
+388,check_msr,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+388,check_msr,__tpstrtab_read_msr,typed kernel symbol,35472,1800,26545
+388,check_msr,__SCK__tp_func_read_msr,typed kernel symbol,24625,72156,72156
+388,check_msr,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+388,check_msr,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+392,intel_pmu_check_extra_regs,x86_pmu,typed kernel symbol,77646,77645,77645
+395,__intel_pmu_snapshot_branch_stack,x86_pmu,typed kernel symbol,77646,77645,77645
+396,__intel_pmu_enable_all,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+396,__intel_pmu_enable_all,x86_pmu,typed kernel symbol,77646,77645,77645
+396,__intel_pmu_enable_all,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+396,__intel_pmu_enable_all,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+396,__intel_pmu_enable_all,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+405,default_is_visible,dev_attr_allow_tsx_force_abort,typed kernel symbol,54594,54847,54847
+405,default_is_visible,x86_pmu,typed kernel symbol,77646,77645,77645
+405,default_is_visible,.str.274,missing or ambiguous image VAR,,,
+405,default_is_visible,.str.274,source initializer only,,,
+410,freeze_on_smi_store,freeze_on_smi_mutex,typed kernel symbol,58975,64413,64413
+410,freeze_on_smi_store,x86_pmu,typed kernel symbol,77646,77645,77645
+410,freeze_on_smi_store,__cpu_online_mask,typed kernel symbol,27324,54083,54083
+410,freeze_on_smi_store,init_task,typed kernel symbol,60982,72935,72935
+410,freeze_on_smi_store,init_stack,missing or ambiguous image VAR,,,
+410,freeze_on_smi_store,init_mm,typed kernel symbol,60929,64038,64038
+410,freeze_on_smi_store,init_struct_pid,typed kernel symbol,60979,67111,67111
+410,freeze_on_smi_store,init_signals,typed kernel symbol,60970,71568,71568
+410,freeze_on_smi_store,init_cred,typed kernel symbol,60880,54169,54169
+410,freeze_on_smi_store,init_fs,typed kernel symbol,60901,59047,59047
+410,freeze_on_smi_store,init_files,typed kernel symbol,60898,58333,58333
+410,freeze_on_smi_store,init_nsproxy,typed kernel symbol,60936,64906,64906
+410,freeze_on_smi_store,init_sighand,typed kernel symbol,60968,71559,71559
+410,freeze_on_smi_store,__top_init_kernel_stack,missing or ambiguous image VAR,,,
+410,freeze_on_smi_store,init_top_pgt,missing or ambiguous image VAR,,,
+410,freeze_on_smi_store,init_user_ns,typed kernel symbol,60994,76511,76511
+410,freeze_on_smi_store,init_pid_ns,typed kernel symbol,60944,67122,67122
+410,freeze_on_smi_store,root_user,typed kernel symbol,70216,76532,76532
+410,freeze_on_smi_store,init_ucounts,typed kernel symbol,60988,75942,75942
+410,freeze_on_smi_store,init_groups,typed kernel symbol,60908,59952,59952
+410,freeze_on_smi_store,init_uts_ns,missing or ambiguous image VAR,,,
+410,freeze_on_smi_store,init_uts_ns,source initializer only,,,
+412,acr_is_visible,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+412,acr_is_visible,x86_pmu,typed kernel symbol,77646,77645,77645
+414,evtsel_ext_is_visible,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+414,evtsel_ext_is_visible,x86_pmu,typed kernel symbol,77646,77645,77645
+417,umask2_show,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+417,umask2_show,x86_pmu,typed kernel symbol,77646,77645,77645
+417,umask2_show,.str.267,missing or ambiguous image VAR,,,
+417,umask2_show,.str.11.768,missing or ambiguous image VAR,,,
+418,lbr_is_visible,x86_pmu,typed kernel symbol,77646,77645,77645
+426,exra_is_visible,x86_pmu,typed kernel symbol,77646,77645,77645
+428,mem_is_visible,event_attr_mem_ld_aux,typed kernel symbol,57168,66722,66722
+428,mem_is_visible,x86_pmu,typed kernel symbol,77646,77645,77645
+428,mem_is_visible,.str.227,missing or ambiguous image VAR,,,
+428,mem_is_visible,.str.228,missing or ambiguous image VAR,,,
+428,mem_is_visible,.str.227,source initializer only,,,
+428,mem_is_visible,.str.228,source initializer only,,,
+429,td_is_visible,x86_pmu,typed kernel symbol,77646,77645,77645
+430,intel_pmu_hw_config,x86_pmu,typed kernel symbol,77646,77645,77645
+430,intel_pmu_hw_config,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+431,intel_pmu_bts_config,x86_pmu,typed kernel symbol,77646,77645,77645
+432,intel_pmu_large_pebs_flags,x86_pmu,typed kernel symbol,77646,77645,77645
+433,intel_pmu_has_pebs_counter_group,x86_pmu,typed kernel symbol,77646,77645,77645
+433,intel_pmu_has_pebs_counter_group,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+435,intel_pmu_set_acr_caused_constr,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+435,intel_pmu_set_acr_caused_constr,x86_pmu,typed kernel symbol,77646,77645,77645
+445,intel_get_event_constraints,vlbr_constraint,typed kernel symbol,76846,57487,57487
+445,intel_get_event_constraints,x86_pmu,typed kernel symbol,77646,77645,77645
+445,intel_get_event_constraints,emptyconstraint,typed kernel symbol,57003,57487,57487
+445,intel_get_event_constraints,bts_constraint,typed kernel symbol,52198,57487,57487
+448,intel_pebs_isolation_quirk,x86_pmu,typed kernel symbol,77646,77645,77645
+448,intel_pebs_isolation_quirk,isolation_ucodes,typed kernel symbol,62185,2939,26654
+448,intel_pebs_isolation_quirk,boot_cpu_data,typed kernel symbol,40790,54081,54081
+449,intel_check_pebs_isolation,isolation_ucodes,typed kernel symbol,62185,2939,26654
+449,intel_check_pebs_isolation,boot_cpu_data,typed kernel symbol,40790,54081,54081
+449,intel_check_pebs_isolation,x86_pmu,typed kernel symbol,77646,77645,77645
+450,intel_ht_bug,x86_pmu,typed kernel symbol,77646,77645,77645
+451,intel_start_scheduling,x86_pmu,typed kernel symbol,77646,77645,77645
+452,intel_commit_scheduling,x86_pmu,typed kernel symbol,77646,77645,77645
+453,intel_stop_scheduling,x86_pmu,typed kernel symbol,77646,77645,77645
+454,intel_sandybridge_quirk,x86_pmu,typed kernel symbol,77646,77645,77645
+456,intel_pmu_config_acr,x86_pmu,typed kernel symbol,77646,77645,77645
+456,intel_pmu_config_acr,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+456,intel_pmu_config_acr,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+456,intel_pmu_config_acr,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+458,__x86_pmu_enable_event.422,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+458,__x86_pmu_enable_event.422,x86_pmu,typed kernel symbol,77646,77645,77645
+458,__x86_pmu_enable_event.422,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+458,__x86_pmu_enable_event.422,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+458,__x86_pmu_enable_event.422,pmu,typed kernel symbol,67360,67359,67359
+458,__x86_pmu_enable_event.422,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+458,__x86_pmu_enable_event.422,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+458,__x86_pmu_enable_event.422,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+458,__x86_pmu_enable_event.422,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+458,__x86_pmu_enable_event.422,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+458,__x86_pmu_enable_event.422,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+458,__x86_pmu_enable_event.422,.str.27.11308,missing or ambiguous image VAR,,,
+458,__x86_pmu_enable_event.422,.str.60.8185,missing or ambiguous image VAR,,,
+458,__x86_pmu_enable_event.422,events_attr,typed kernel symbol,57890,2803,26614
+458,__x86_pmu_enable_event.422,.str.23.712,missing or ambiguous image VAR,,,
+458,__x86_pmu_enable_event.422,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+458,__x86_pmu_enable_event.422,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+458,__x86_pmu_enable_event.422,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+458,__x86_pmu_enable_event.422,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+458,__x86_pmu_enable_event.422,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+458,__x86_pmu_enable_event.422,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+458,__x86_pmu_enable_event.422,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+458,__x86_pmu_enable_event.422,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+458,__x86_pmu_enable_event.422,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+458,__x86_pmu_enable_event.422,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+458,__x86_pmu_enable_event.422,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+458,__x86_pmu_enable_event.422,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+458,__x86_pmu_enable_event.422,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+458,__x86_pmu_enable_event.422,.str.61.199,missing or ambiguous image VAR,,,
+458,__x86_pmu_enable_event.422,.str.51.188,missing or ambiguous image VAR,,,
+458,__x86_pmu_enable_event.422,.str.20.745,missing or ambiguous image VAR,,,
+458,__x86_pmu_enable_event.422,.str.53.186,missing or ambiguous image VAR,,,
+458,__x86_pmu_enable_event.422,.str.54.185,missing or ambiguous image VAR,,,
+458,__x86_pmu_enable_event.422,.str.55.184,missing or ambiguous image VAR,,,
+458,__x86_pmu_enable_event.422,.str.56.183,missing or ambiguous image VAR,,,
+458,__x86_pmu_enable_event.422,.str.57.182,missing or ambiguous image VAR,,,
+458,__x86_pmu_enable_event.422,.str.58.181,missing or ambiguous image VAR,,,
+458,__x86_pmu_enable_event.422,.str.59.180,missing or ambiguous image VAR,,,
+458,__x86_pmu_enable_event.422,.str.60.179,missing or ambiguous image VAR,,,
+458,__x86_pmu_enable_event.422,.str.64.197,missing or ambiguous image VAR,,,
+458,__x86_pmu_enable_event.422,.str.27.11308,source initializer only,,,
+458,__x86_pmu_enable_event.422,.str.60.8185,source initializer only,,,
+458,__x86_pmu_enable_event.422,.str.23.712,source initializer only,,,
+458,__x86_pmu_enable_event.422,.str.61.199,source initializer only,,,
+458,__x86_pmu_enable_event.422,.str.51.188,source initializer only,,,
+458,__x86_pmu_enable_event.422,.str.20.745,source initializer only,,,
+458,__x86_pmu_enable_event.422,.str.53.186,source initializer only,,,
+458,__x86_pmu_enable_event.422,.str.54.185,source initializer only,,,
+458,__x86_pmu_enable_event.422,.str.55.184,source initializer only,,,
+458,__x86_pmu_enable_event.422,.str.56.183,source initializer only,,,
+458,__x86_pmu_enable_event.422,.str.57.182,source initializer only,,,
+458,__x86_pmu_enable_event.422,.str.58.181,source initializer only,,,
+458,__x86_pmu_enable_event.422,.str.59.180,source initializer only,,,
+458,__x86_pmu_enable_event.422,.str.60.179,source initializer only,,,
+458,__x86_pmu_enable_event.422,.str.64.197,source initializer only,,,
+472,intel_pmu_cpu_prepare,__per_cpu_offset,typed kernel symbol,34203,4180,26896
+472,intel_pmu_cpu_prepare,x86_pmu,typed kernel symbol,77646,77645,77645
+472,intel_pmu_cpu_prepare,pmu,typed kernel symbol,67360,67359,67359
+472,intel_pmu_cpu_prepare,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+472,intel_pmu_cpu_prepare,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+472,intel_pmu_cpu_prepare,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+472,intel_pmu_cpu_prepare,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+472,intel_pmu_cpu_prepare,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+472,intel_pmu_cpu_prepare,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+472,intel_pmu_cpu_prepare,.str.27.11308,missing or ambiguous image VAR,,,
+472,intel_pmu_cpu_prepare,.str.60.8185,missing or ambiguous image VAR,,,
+472,intel_pmu_cpu_prepare,events_attr,typed kernel symbol,57890,2803,26614
+472,intel_pmu_cpu_prepare,.str.23.712,missing or ambiguous image VAR,,,
+472,intel_pmu_cpu_prepare,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+472,intel_pmu_cpu_prepare,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+472,intel_pmu_cpu_prepare,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+472,intel_pmu_cpu_prepare,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+472,intel_pmu_cpu_prepare,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+472,intel_pmu_cpu_prepare,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+472,intel_pmu_cpu_prepare,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+472,intel_pmu_cpu_prepare,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+472,intel_pmu_cpu_prepare,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+472,intel_pmu_cpu_prepare,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+472,intel_pmu_cpu_prepare,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+472,intel_pmu_cpu_prepare,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+472,intel_pmu_cpu_prepare,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+472,intel_pmu_cpu_prepare,.str.61.199,missing or ambiguous image VAR,,,
+472,intel_pmu_cpu_prepare,.str.51.188,missing or ambiguous image VAR,,,
+472,intel_pmu_cpu_prepare,.str.20.745,missing or ambiguous image VAR,,,
+472,intel_pmu_cpu_prepare,.str.53.186,missing or ambiguous image VAR,,,
+472,intel_pmu_cpu_prepare,.str.54.185,missing or ambiguous image VAR,,,
+472,intel_pmu_cpu_prepare,.str.55.184,missing or ambiguous image VAR,,,
+472,intel_pmu_cpu_prepare,.str.56.183,missing or ambiguous image VAR,,,
+472,intel_pmu_cpu_prepare,.str.57.182,missing or ambiguous image VAR,,,
+472,intel_pmu_cpu_prepare,.str.58.181,missing or ambiguous image VAR,,,
+472,intel_pmu_cpu_prepare,.str.59.180,missing or ambiguous image VAR,,,
+472,intel_pmu_cpu_prepare,.str.60.179,missing or ambiguous image VAR,,,
+472,intel_pmu_cpu_prepare,.str.64.197,missing or ambiguous image VAR,,,
+472,intel_pmu_cpu_prepare,,original per-CPU storage,,,
+473,intel_pmu_cpu_starting,__per_cpu_offset,typed kernel symbol,34203,4180,26896
+473,intel_pmu_cpu_starting,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+473,intel_pmu_cpu_starting,x86_pmu,typed kernel symbol,77646,77645,77645
+473,intel_pmu_cpu_starting,__tracepoint_read_msr,typed kernel symbol,36141,75211,75211
+473,intel_pmu_cpu_starting,pmu,typed kernel symbol,67360,67359,67359
+473,intel_pmu_cpu_starting,__tpstrtab_read_msr,typed kernel symbol,35472,1800,26545
+473,intel_pmu_cpu_starting,__SCK__tp_func_read_msr,typed kernel symbol,24625,72156,72156
+473,intel_pmu_cpu_starting,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+473,intel_pmu_cpu_starting,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+473,intel_pmu_cpu_starting,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+473,intel_pmu_cpu_starting,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+473,intel_pmu_cpu_starting,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+473,intel_pmu_cpu_starting,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+473,intel_pmu_cpu_starting,.str.27.11308,missing or ambiguous image VAR,,,
+473,intel_pmu_cpu_starting,.str.60.8185,missing or ambiguous image VAR,,,
+473,intel_pmu_cpu_starting,events_attr,typed kernel symbol,57890,2803,26614
+473,intel_pmu_cpu_starting,.str.23.712,missing or ambiguous image VAR,,,
+473,intel_pmu_cpu_starting,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+473,intel_pmu_cpu_starting,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+473,intel_pmu_cpu_starting,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+473,intel_pmu_cpu_starting,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+473,intel_pmu_cpu_starting,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+473,intel_pmu_cpu_starting,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+473,intel_pmu_cpu_starting,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+473,intel_pmu_cpu_starting,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+473,intel_pmu_cpu_starting,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+473,intel_pmu_cpu_starting,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+473,intel_pmu_cpu_starting,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+473,intel_pmu_cpu_starting,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+473,intel_pmu_cpu_starting,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+473,intel_pmu_cpu_starting,.str.61.199,missing or ambiguous image VAR,,,
+473,intel_pmu_cpu_starting,.str.51.188,missing or ambiguous image VAR,,,
+473,intel_pmu_cpu_starting,.str.20.745,missing or ambiguous image VAR,,,
+473,intel_pmu_cpu_starting,.str.53.186,missing or ambiguous image VAR,,,
+473,intel_pmu_cpu_starting,.str.54.185,missing or ambiguous image VAR,,,
+473,intel_pmu_cpu_starting,.str.55.184,missing or ambiguous image VAR,,,
+473,intel_pmu_cpu_starting,.str.56.183,missing or ambiguous image VAR,,,
+473,intel_pmu_cpu_starting,.str.57.182,missing or ambiguous image VAR,,,
+473,intel_pmu_cpu_starting,.str.58.181,missing or ambiguous image VAR,,,
+473,intel_pmu_cpu_starting,.str.59.180,missing or ambiguous image VAR,,,
+473,intel_pmu_cpu_starting,.str.60.179,missing or ambiguous image VAR,,,
+473,intel_pmu_cpu_starting,.str.64.197,missing or ambiguous image VAR,,,
+473,intel_pmu_cpu_starting,,original per-CPU storage,,,
+473,intel_pmu_cpu_starting,boot_cpu_data,source initializer only,,,
+473,intel_pmu_cpu_starting,.str.27.11308,source initializer only,,,
+473,intel_pmu_cpu_starting,.str.60.8185,source initializer only,,,
+473,intel_pmu_cpu_starting,.str.23.712,source initializer only,,,
+473,intel_pmu_cpu_starting,.str.61.199,source initializer only,,,
+473,intel_pmu_cpu_starting,.str.51.188,source initializer only,,,
+473,intel_pmu_cpu_starting,.str.20.745,source initializer only,,,
+473,intel_pmu_cpu_starting,.str.53.186,source initializer only,,,
+473,intel_pmu_cpu_starting,.str.54.185,source initializer only,,,
+473,intel_pmu_cpu_starting,.str.55.184,source initializer only,,,
+473,intel_pmu_cpu_starting,.str.56.183,source initializer only,,,
+473,intel_pmu_cpu_starting,.str.57.182,source initializer only,,,
+473,intel_pmu_cpu_starting,.str.58.181,source initializer only,,,
+473,intel_pmu_cpu_starting,.str.59.180,source initializer only,,,
+473,intel_pmu_cpu_starting,.str.60.179,source initializer only,,,
+473,intel_pmu_cpu_starting,.str.64.197,source initializer only,,,
+474,intel_pmu_cpu_dying,x86_pmu,typed kernel symbol,77646,77645,77645
+475,intel_pmu_cpu_dead,__per_cpu_offset,typed kernel symbol,34203,4180,26896
+475,intel_pmu_cpu_dead,x86_pmu,typed kernel symbol,77646,77645,77645
+475,intel_pmu_cpu_dead,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+475,intel_pmu_cpu_dead,pmu,typed kernel symbol,67360,67359,67359
+475,intel_pmu_cpu_dead,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+475,intel_pmu_cpu_dead,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+475,intel_pmu_cpu_dead,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+475,intel_pmu_cpu_dead,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+475,intel_pmu_cpu_dead,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+475,intel_pmu_cpu_dead,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+475,intel_pmu_cpu_dead,.str.27.11308,missing or ambiguous image VAR,,,
+475,intel_pmu_cpu_dead,.str.60.8185,missing or ambiguous image VAR,,,
+475,intel_pmu_cpu_dead,events_attr,typed kernel symbol,57890,2803,26614
+475,intel_pmu_cpu_dead,.str.23.712,missing or ambiguous image VAR,,,
+475,intel_pmu_cpu_dead,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+475,intel_pmu_cpu_dead,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+475,intel_pmu_cpu_dead,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+475,intel_pmu_cpu_dead,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+475,intel_pmu_cpu_dead,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+475,intel_pmu_cpu_dead,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+475,intel_pmu_cpu_dead,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+475,intel_pmu_cpu_dead,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+475,intel_pmu_cpu_dead,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+475,intel_pmu_cpu_dead,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+475,intel_pmu_cpu_dead,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+475,intel_pmu_cpu_dead,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+475,intel_pmu_cpu_dead,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+475,intel_pmu_cpu_dead,.str.61.199,missing or ambiguous image VAR,,,
+475,intel_pmu_cpu_dead,.str.51.188,missing or ambiguous image VAR,,,
+475,intel_pmu_cpu_dead,.str.20.745,missing or ambiguous image VAR,,,
+475,intel_pmu_cpu_dead,.str.53.186,missing or ambiguous image VAR,,,
+475,intel_pmu_cpu_dead,.str.54.185,missing or ambiguous image VAR,,,
+475,intel_pmu_cpu_dead,.str.55.184,missing or ambiguous image VAR,,,
+475,intel_pmu_cpu_dead,.str.56.183,missing or ambiguous image VAR,,,
+475,intel_pmu_cpu_dead,.str.57.182,missing or ambiguous image VAR,,,
+475,intel_pmu_cpu_dead,.str.58.181,missing or ambiguous image VAR,,,
+475,intel_pmu_cpu_dead,.str.59.180,missing or ambiguous image VAR,,,
+475,intel_pmu_cpu_dead,.str.60.179,missing or ambiguous image VAR,,,
+475,intel_pmu_cpu_dead,.str.64.197,missing or ambiguous image VAR,,,
+475,intel_pmu_cpu_dead,,original per-CPU storage,,,
+475,intel_pmu_cpu_dead,.str.27.11308,source initializer only,,,
+475,intel_pmu_cpu_dead,.str.60.8185,source initializer only,,,
+475,intel_pmu_cpu_dead,.str.23.712,source initializer only,,,
+475,intel_pmu_cpu_dead,.str.61.199,source initializer only,,,
+475,intel_pmu_cpu_dead,.str.51.188,source initializer only,,,
+475,intel_pmu_cpu_dead,.str.20.745,source initializer only,,,
+475,intel_pmu_cpu_dead,.str.53.186,source initializer only,,,
+475,intel_pmu_cpu_dead,.str.54.185,source initializer only,,,
+475,intel_pmu_cpu_dead,.str.55.184,source initializer only,,,
+475,intel_pmu_cpu_dead,.str.56.183,source initializer only,,,
+475,intel_pmu_cpu_dead,.str.57.182,source initializer only,,,
+475,intel_pmu_cpu_dead,.str.58.181,source initializer only,,,
+475,intel_pmu_cpu_dead,.str.59.180,source initializer only,,,
+475,intel_pmu_cpu_dead,.str.60.179,source initializer only,,,
+475,intel_pmu_cpu_dead,.str.64.197,source initializer only,,,
+477,intel_guest_get_msrs,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+477,intel_guest_get_msrs,x86_pmu,typed kernel symbol,77646,77645,77645
+478,intel_pmu_check_period,x86_pmu,typed kernel symbol,77646,77645,77645
+479,intel_pmu_aux_output_match,x86_pmu,typed kernel symbol,77646,77645,77645
+479,intel_pmu_aux_output_match,pt_pmu,typed kernel symbol,68719,68718,68718
+483,core_pmu_enable_all,x86_pmu,typed kernel symbol,77646,77645,77645
+485,x86_pmu_disable_event,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+485,x86_pmu_disable_event,x86_pmu,typed kernel symbol,77646,77645,77645
+485,x86_pmu_disable_event,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+485,x86_pmu_disable_event,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+485,x86_pmu_disable_event,pmu,typed kernel symbol,67360,67359,67359
+485,x86_pmu_disable_event,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+485,x86_pmu_disable_event,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+485,x86_pmu_disable_event,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+485,x86_pmu_disable_event,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+485,x86_pmu_disable_event,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+485,x86_pmu_disable_event,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+485,x86_pmu_disable_event,.str.27.11308,missing or ambiguous image VAR,,,
+485,x86_pmu_disable_event,.str.60.8185,missing or ambiguous image VAR,,,
+485,x86_pmu_disable_event,events_attr,typed kernel symbol,57890,2803,26614
+485,x86_pmu_disable_event,.str.23.712,missing or ambiguous image VAR,,,
+485,x86_pmu_disable_event,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+485,x86_pmu_disable_event,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+485,x86_pmu_disable_event,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+485,x86_pmu_disable_event,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+485,x86_pmu_disable_event,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+485,x86_pmu_disable_event,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+485,x86_pmu_disable_event,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+485,x86_pmu_disable_event,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+485,x86_pmu_disable_event,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+485,x86_pmu_disable_event,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+485,x86_pmu_disable_event,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+485,x86_pmu_disable_event,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+485,x86_pmu_disable_event,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+485,x86_pmu_disable_event,.str.61.199,missing or ambiguous image VAR,,,
+485,x86_pmu_disable_event,.str.51.188,missing or ambiguous image VAR,,,
+485,x86_pmu_disable_event,.str.20.745,missing or ambiguous image VAR,,,
+485,x86_pmu_disable_event,.str.53.186,missing or ambiguous image VAR,,,
+485,x86_pmu_disable_event,.str.54.185,missing or ambiguous image VAR,,,
+485,x86_pmu_disable_event,.str.55.184,missing or ambiguous image VAR,,,
+485,x86_pmu_disable_event,.str.56.183,missing or ambiguous image VAR,,,
+485,x86_pmu_disable_event,.str.57.182,missing or ambiguous image VAR,,,
+485,x86_pmu_disable_event,.str.58.181,missing or ambiguous image VAR,,,
+485,x86_pmu_disable_event,.str.59.180,missing or ambiguous image VAR,,,
+485,x86_pmu_disable_event,.str.60.179,missing or ambiguous image VAR,,,
+485,x86_pmu_disable_event,.str.64.197,missing or ambiguous image VAR,,,
+485,x86_pmu_disable_event,.str.27.11308,source initializer only,,,
+485,x86_pmu_disable_event,.str.60.8185,source initializer only,,,
+485,x86_pmu_disable_event,.str.23.712,source initializer only,,,
+485,x86_pmu_disable_event,.str.61.199,source initializer only,,,
+485,x86_pmu_disable_event,.str.51.188,source initializer only,,,
+485,x86_pmu_disable_event,.str.20.745,source initializer only,,,
+485,x86_pmu_disable_event,.str.53.186,source initializer only,,,
+485,x86_pmu_disable_event,.str.54.185,source initializer only,,,
+485,x86_pmu_disable_event,.str.55.184,source initializer only,,,
+485,x86_pmu_disable_event,.str.56.183,source initializer only,,,
+485,x86_pmu_disable_event,.str.57.182,source initializer only,,,
+485,x86_pmu_disable_event,.str.58.181,source initializer only,,,
+485,x86_pmu_disable_event,.str.59.180,source initializer only,,,
+485,x86_pmu_disable_event,.str.60.179,source initializer only,,,
+485,x86_pmu_disable_event,.str.64.197,source initializer only,,,
+487,core_guest_get_msrs,x86_pmu,typed kernel symbol,77646,77645,77645
+487,core_guest_get_msrs,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+489,bts_init,boot_cpu_data,typed kernel symbol,40790,54081,54081
+489,bts_init,x86_pmu,typed kernel symbol,77646,77645,77645
+489,bts_init,bts_ctx,typed kernel symbol,52200,3142,26680
+489,bts_init,bts_pmu,typed kernel symbol,52210,67359,67359
+489,bts_init,.str.424,missing or ambiguous image VAR,,,
+490,bts_event_init,bts_pmu,typed kernel symbol,52210,67359,67359
+490,bts_event_init,active_events,typed kernel symbol,39381,68,68
+490,bts_event_init,x86_pmu,typed kernel symbol,77646,77645,77645
+501,bts_event_destroy,active_events,typed kernel symbol,39381,68,68
+501,bts_event_destroy,x86_pmu,typed kernel symbol,77646,77645,77645
+508,intel_pmu_pebs_data_source_adl,x86_pmu,typed kernel symbol,77646,77645,77645
+508,intel_pmu_pebs_data_source_adl,pebs_data_source,physical layout mismatch,,,
+509,intel_pmu_pebs_data_source_mtl,x86_pmu,typed kernel symbol,77646,77645,77645
+509,intel_pmu_pebs_data_source_mtl,pebs_data_source,physical layout mismatch,,,
+510,intel_pmu_pebs_data_source_arl_h,x86_pmu,typed kernel symbol,77646,77645,77645
+510,intel_pmu_pebs_data_source_arl_h,lnc_pebs_data_source,physical layout mismatch,,,
+510,intel_pmu_pebs_data_source_arl_h,pebs_data_source,physical layout mismatch,,,
+511,intel_pmu_pebs_data_source_lnl,x86_pmu,typed kernel symbol,77646,77645,77645
+511,intel_pmu_pebs_data_source_lnl,lnc_pebs_data_source,physical layout mismatch,,,
+511,intel_pmu_pebs_data_source_lnl,pebs_data_source,physical layout mismatch,,,
+522,release_ds_buffers,x86_pmu,typed kernel symbol,77646,77645,77645
+522,release_ds_buffers,__cpu_possible_mask,typed kernel symbol,27325,54083,54083
+522,release_ds_buffers,__per_cpu_offset,typed kernel symbol,34203,4180,26896
+522,release_ds_buffers,pmu,typed kernel symbol,67360,67359,67359
+522,release_ds_buffers,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+522,release_ds_buffers,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+522,release_ds_buffers,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+522,release_ds_buffers,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+522,release_ds_buffers,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+522,release_ds_buffers,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+522,release_ds_buffers,.str.27.11308,missing or ambiguous image VAR,,,
+522,release_ds_buffers,.str.60.8185,missing or ambiguous image VAR,,,
+522,release_ds_buffers,events_attr,typed kernel symbol,57890,2803,26614
+522,release_ds_buffers,.str.23.712,missing or ambiguous image VAR,,,
+522,release_ds_buffers,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+522,release_ds_buffers,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+522,release_ds_buffers,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+522,release_ds_buffers,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+522,release_ds_buffers,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+522,release_ds_buffers,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+522,release_ds_buffers,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+522,release_ds_buffers,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+522,release_ds_buffers,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+522,release_ds_buffers,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+522,release_ds_buffers,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+522,release_ds_buffers,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+522,release_ds_buffers,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+522,release_ds_buffers,.str.61.199,missing or ambiguous image VAR,,,
+522,release_ds_buffers,.str.51.188,missing or ambiguous image VAR,,,
+522,release_ds_buffers,.str.20.745,missing or ambiguous image VAR,,,
+522,release_ds_buffers,.str.53.186,missing or ambiguous image VAR,,,
+522,release_ds_buffers,.str.54.185,missing or ambiguous image VAR,,,
+522,release_ds_buffers,.str.55.184,missing or ambiguous image VAR,,,
+522,release_ds_buffers,.str.56.183,missing or ambiguous image VAR,,,
+522,release_ds_buffers,.str.57.182,missing or ambiguous image VAR,,,
+522,release_ds_buffers,.str.58.181,missing or ambiguous image VAR,,,
+522,release_ds_buffers,.str.59.180,missing or ambiguous image VAR,,,
+522,release_ds_buffers,.str.60.179,missing or ambiguous image VAR,,,
+522,release_ds_buffers,.str.64.197,missing or ambiguous image VAR,,,
+522,release_ds_buffers,,original per-CPU storage,,,
+522,release_ds_buffers,.str.27.11308,source initializer only,,,
+522,release_ds_buffers,.str.60.8185,source initializer only,,,
+522,release_ds_buffers,.str.23.712,source initializer only,,,
+522,release_ds_buffers,.str.61.199,source initializer only,,,
+522,release_ds_buffers,.str.51.188,source initializer only,,,
+522,release_ds_buffers,.str.20.745,source initializer only,,,
+522,release_ds_buffers,.str.53.186,source initializer only,,,
+522,release_ds_buffers,.str.54.185,source initializer only,,,
+522,release_ds_buffers,.str.55.184,source initializer only,,,
+522,release_ds_buffers,.str.56.183,source initializer only,,,
+522,release_ds_buffers,.str.57.182,source initializer only,,,
+522,release_ds_buffers,.str.58.181,source initializer only,,,
+522,release_ds_buffers,.str.59.180,source initializer only,,,
+522,release_ds_buffers,.str.60.179,source initializer only,,,
+522,release_ds_buffers,.str.64.197,source initializer only,,,
+523,release_pebs_buffer,__per_cpu_offset,typed kernel symbol,34203,4180,26896
+523,release_pebs_buffer,x86_pmu,typed kernel symbol,77646,77645,77645
+523,release_pebs_buffer,pmu,typed kernel symbol,67360,67359,67359
+523,release_pebs_buffer,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+523,release_pebs_buffer,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+523,release_pebs_buffer,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+523,release_pebs_buffer,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+523,release_pebs_buffer,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+523,release_pebs_buffer,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+523,release_pebs_buffer,.str.27.11308,missing or ambiguous image VAR,,,
+523,release_pebs_buffer,.str.60.8185,missing or ambiguous image VAR,,,
+523,release_pebs_buffer,events_attr,typed kernel symbol,57890,2803,26614
+523,release_pebs_buffer,.str.23.712,missing or ambiguous image VAR,,,
+523,release_pebs_buffer,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+523,release_pebs_buffer,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+523,release_pebs_buffer,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+523,release_pebs_buffer,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+523,release_pebs_buffer,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+523,release_pebs_buffer,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+523,release_pebs_buffer,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+523,release_pebs_buffer,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+523,release_pebs_buffer,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+523,release_pebs_buffer,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+523,release_pebs_buffer,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+523,release_pebs_buffer,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+523,release_pebs_buffer,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+523,release_pebs_buffer,.str.61.199,missing or ambiguous image VAR,,,
+523,release_pebs_buffer,.str.51.188,missing or ambiguous image VAR,,,
+523,release_pebs_buffer,.str.20.745,missing or ambiguous image VAR,,,
+523,release_pebs_buffer,.str.53.186,missing or ambiguous image VAR,,,
+523,release_pebs_buffer,.str.54.185,missing or ambiguous image VAR,,,
+523,release_pebs_buffer,.str.55.184,missing or ambiguous image VAR,,,
+523,release_pebs_buffer,.str.56.183,missing or ambiguous image VAR,,,
+523,release_pebs_buffer,.str.57.182,missing or ambiguous image VAR,,,
+523,release_pebs_buffer,.str.58.181,missing or ambiguous image VAR,,,
+523,release_pebs_buffer,.str.59.180,missing or ambiguous image VAR,,,
+523,release_pebs_buffer,.str.60.179,missing or ambiguous image VAR,,,
+523,release_pebs_buffer,.str.64.197,missing or ambiguous image VAR,,,
+523,release_pebs_buffer,,original per-CPU storage,,,
+523,release_pebs_buffer,.str.27.11308,source initializer only,,,
+523,release_pebs_buffer,.str.60.8185,source initializer only,,,
+523,release_pebs_buffer,.str.23.712,source initializer only,,,
+523,release_pebs_buffer,.str.61.199,source initializer only,,,
+523,release_pebs_buffer,.str.51.188,source initializer only,,,
+523,release_pebs_buffer,.str.20.745,source initializer only,,,
+523,release_pebs_buffer,.str.53.186,source initializer only,,,
+523,release_pebs_buffer,.str.54.185,source initializer only,,,
+523,release_pebs_buffer,.str.55.184,source initializer only,,,
+523,release_pebs_buffer,.str.56.183,source initializer only,,,
+523,release_pebs_buffer,.str.57.182,source initializer only,,,
+523,release_pebs_buffer,.str.58.181,source initializer only,,,
+523,release_pebs_buffer,.str.59.180,source initializer only,,,
+523,release_pebs_buffer,.str.60.179,source initializer only,,,
+523,release_pebs_buffer,.str.64.197,source initializer only,,,
+524,release_bts_buffer,x86_pmu,typed kernel symbol,77646,77645,77645
+524,release_bts_buffer,__per_cpu_offset,typed kernel symbol,34203,4180,26896
+524,release_bts_buffer,pmu,typed kernel symbol,67360,67359,67359
+524,release_bts_buffer,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+524,release_bts_buffer,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+524,release_bts_buffer,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+524,release_bts_buffer,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+524,release_bts_buffer,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+524,release_bts_buffer,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+524,release_bts_buffer,.str.27.11308,missing or ambiguous image VAR,,,
+524,release_bts_buffer,.str.60.8185,missing or ambiguous image VAR,,,
+524,release_bts_buffer,events_attr,typed kernel symbol,57890,2803,26614
+524,release_bts_buffer,.str.23.712,missing or ambiguous image VAR,,,
+524,release_bts_buffer,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+524,release_bts_buffer,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+524,release_bts_buffer,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+524,release_bts_buffer,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+524,release_bts_buffer,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+524,release_bts_buffer,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+524,release_bts_buffer,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+524,release_bts_buffer,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+524,release_bts_buffer,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+524,release_bts_buffer,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+524,release_bts_buffer,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+524,release_bts_buffer,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+524,release_bts_buffer,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+524,release_bts_buffer,.str.61.199,missing or ambiguous image VAR,,,
+524,release_bts_buffer,.str.51.188,missing or ambiguous image VAR,,,
+524,release_bts_buffer,.str.20.745,missing or ambiguous image VAR,,,
+524,release_bts_buffer,.str.53.186,missing or ambiguous image VAR,,,
+524,release_bts_buffer,.str.54.185,missing or ambiguous image VAR,,,
+524,release_bts_buffer,.str.55.184,missing or ambiguous image VAR,,,
+524,release_bts_buffer,.str.56.183,missing or ambiguous image VAR,,,
+524,release_bts_buffer,.str.57.182,missing or ambiguous image VAR,,,
+524,release_bts_buffer,.str.58.181,missing or ambiguous image VAR,,,
+524,release_bts_buffer,.str.59.180,missing or ambiguous image VAR,,,
+524,release_bts_buffer,.str.60.179,missing or ambiguous image VAR,,,
+524,release_bts_buffer,.str.64.197,missing or ambiguous image VAR,,,
+524,release_bts_buffer,,original per-CPU storage,,,
+526,reserve_ds_buffers,x86_pmu,typed kernel symbol,77646,77645,77645
+526,reserve_ds_buffers,__cpu_possible_mask,typed kernel symbol,27325,54083,54083
+526,reserve_ds_buffers,__per_cpu_offset,typed kernel symbol,34203,4180,26896
+526,reserve_ds_buffers,vmemmap_base,typed kernel symbol,76995,76156,26078
+526,reserve_ds_buffers,page_offset_base,typed kernel symbol,65202,76156,26078
+526,reserve_ds_buffers,__default_kernel_pte_mask,typed kernel symbol,27365,68747,26615
+526,reserve_ds_buffers,pmu,typed kernel symbol,67360,67359,67359
+526,reserve_ds_buffers,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+526,reserve_ds_buffers,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+526,reserve_ds_buffers,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+526,reserve_ds_buffers,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+526,reserve_ds_buffers,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+526,reserve_ds_buffers,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+526,reserve_ds_buffers,.str.27.11308,missing or ambiguous image VAR,,,
+526,reserve_ds_buffers,.str.60.8185,missing or ambiguous image VAR,,,
+526,reserve_ds_buffers,events_attr,typed kernel symbol,57890,2803,26614
+526,reserve_ds_buffers,.str.23.712,missing or ambiguous image VAR,,,
+526,reserve_ds_buffers,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+526,reserve_ds_buffers,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+526,reserve_ds_buffers,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+526,reserve_ds_buffers,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+526,reserve_ds_buffers,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+526,reserve_ds_buffers,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+526,reserve_ds_buffers,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+526,reserve_ds_buffers,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+526,reserve_ds_buffers,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+526,reserve_ds_buffers,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+526,reserve_ds_buffers,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+526,reserve_ds_buffers,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+526,reserve_ds_buffers,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+526,reserve_ds_buffers,.str.61.199,missing or ambiguous image VAR,,,
+526,reserve_ds_buffers,.str.51.188,missing or ambiguous image VAR,,,
+526,reserve_ds_buffers,.str.20.745,missing or ambiguous image VAR,,,
+526,reserve_ds_buffers,.str.53.186,missing or ambiguous image VAR,,,
+526,reserve_ds_buffers,.str.54.185,missing or ambiguous image VAR,,,
+526,reserve_ds_buffers,.str.55.184,missing or ambiguous image VAR,,,
+526,reserve_ds_buffers,.str.56.183,missing or ambiguous image VAR,,,
+526,reserve_ds_buffers,.str.57.182,missing or ambiguous image VAR,,,
+526,reserve_ds_buffers,.str.58.181,missing or ambiguous image VAR,,,
+526,reserve_ds_buffers,.str.59.180,missing or ambiguous image VAR,,,
+526,reserve_ds_buffers,.str.60.179,missing or ambiguous image VAR,,,
+526,reserve_ds_buffers,.str.64.197,missing or ambiguous image VAR,,,
+526,reserve_ds_buffers,,original per-CPU storage,,,
+526,reserve_ds_buffers,.str.27.11308,source initializer only,,,
+526,reserve_ds_buffers,.str.60.8185,source initializer only,,,
+526,reserve_ds_buffers,.str.23.712,source initializer only,,,
+526,reserve_ds_buffers,.str.61.199,source initializer only,,,
+526,reserve_ds_buffers,.str.51.188,source initializer only,,,
+526,reserve_ds_buffers,.str.20.745,source initializer only,,,
+526,reserve_ds_buffers,.str.53.186,source initializer only,,,
+526,reserve_ds_buffers,.str.54.185,source initializer only,,,
+526,reserve_ds_buffers,.str.55.184,source initializer only,,,
+526,reserve_ds_buffers,.str.56.183,source initializer only,,,
+526,reserve_ds_buffers,.str.57.182,source initializer only,,,
+526,reserve_ds_buffers,.str.58.181,source initializer only,,,
+526,reserve_ds_buffers,.str.59.180,source initializer only,,,
+526,reserve_ds_buffers,.str.60.179,source initializer only,,,
+526,reserve_ds_buffers,.str.64.197,source initializer only,,,
+528,alloc_pebs_buffer,__per_cpu_offset,typed kernel symbol,34203,4180,26896
+528,alloc_pebs_buffer,x86_pmu,typed kernel symbol,77646,77645,77645
+528,alloc_pebs_buffer,vmemmap_base,typed kernel symbol,76995,76156,26078
+528,alloc_pebs_buffer,page_offset_base,typed kernel symbol,65202,76156,26078
+528,alloc_pebs_buffer,kmalloc_caches,typed kernel symbol,62615,8301,26024
+528,alloc_pebs_buffer,__default_kernel_pte_mask,typed kernel symbol,27365,68747,26615
+528,alloc_pebs_buffer,pmu,typed kernel symbol,67360,67359,67359
+528,alloc_pebs_buffer,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+528,alloc_pebs_buffer,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+528,alloc_pebs_buffer,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+528,alloc_pebs_buffer,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+528,alloc_pebs_buffer,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+528,alloc_pebs_buffer,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+528,alloc_pebs_buffer,.str.27.11308,missing or ambiguous image VAR,,,
+528,alloc_pebs_buffer,.str.60.8185,missing or ambiguous image VAR,,,
+528,alloc_pebs_buffer,events_attr,typed kernel symbol,57890,2803,26614
+528,alloc_pebs_buffer,.str.23.712,missing or ambiguous image VAR,,,
+528,alloc_pebs_buffer,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+528,alloc_pebs_buffer,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+528,alloc_pebs_buffer,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+528,alloc_pebs_buffer,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+528,alloc_pebs_buffer,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+528,alloc_pebs_buffer,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+528,alloc_pebs_buffer,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+528,alloc_pebs_buffer,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+528,alloc_pebs_buffer,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+528,alloc_pebs_buffer,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+528,alloc_pebs_buffer,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+528,alloc_pebs_buffer,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+528,alloc_pebs_buffer,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+528,alloc_pebs_buffer,.str.61.199,missing or ambiguous image VAR,,,
+528,alloc_pebs_buffer,.str.51.188,missing or ambiguous image VAR,,,
+528,alloc_pebs_buffer,.str.20.745,missing or ambiguous image VAR,,,
+528,alloc_pebs_buffer,.str.53.186,missing or ambiguous image VAR,,,
+528,alloc_pebs_buffer,.str.54.185,missing or ambiguous image VAR,,,
+528,alloc_pebs_buffer,.str.55.184,missing or ambiguous image VAR,,,
+528,alloc_pebs_buffer,.str.56.183,missing or ambiguous image VAR,,,
+528,alloc_pebs_buffer,.str.57.182,missing or ambiguous image VAR,,,
+528,alloc_pebs_buffer,.str.58.181,missing or ambiguous image VAR,,,
+528,alloc_pebs_buffer,.str.59.180,missing or ambiguous image VAR,,,
+528,alloc_pebs_buffer,.str.60.179,missing or ambiguous image VAR,,,
+528,alloc_pebs_buffer,.str.64.197,missing or ambiguous image VAR,,,
+528,alloc_pebs_buffer,,original per-CPU storage,,,
+528,alloc_pebs_buffer,.str.27.11308,source initializer only,,,
+528,alloc_pebs_buffer,.str.60.8185,source initializer only,,,
+528,alloc_pebs_buffer,.str.23.712,source initializer only,,,
+528,alloc_pebs_buffer,.str.61.199,source initializer only,,,
+528,alloc_pebs_buffer,.str.51.188,source initializer only,,,
+528,alloc_pebs_buffer,.str.20.745,source initializer only,,,
+528,alloc_pebs_buffer,.str.53.186,source initializer only,,,
+528,alloc_pebs_buffer,.str.54.185,source initializer only,,,
+528,alloc_pebs_buffer,.str.55.184,source initializer only,,,
+528,alloc_pebs_buffer,.str.56.183,source initializer only,,,
+528,alloc_pebs_buffer,.str.57.182,source initializer only,,,
+528,alloc_pebs_buffer,.str.58.181,source initializer only,,,
+528,alloc_pebs_buffer,.str.59.180,source initializer only,,,
+528,alloc_pebs_buffer,.str.60.179,source initializer only,,,
+528,alloc_pebs_buffer,.str.64.197,source initializer only,,,
+529,alloc_arch_pebs_buf_on_cpu,x86_pmu,typed kernel symbol,77646,77645,77645
+530,release_arch_pebs_buf_on_cpu,x86_pmu,typed kernel symbol,77646,77645,77645
+531,init_arch_pebs_on_cpu,x86_pmu,typed kernel symbol,77646,77645,77645
+531,init_arch_pebs_on_cpu,__per_cpu_offset,typed kernel symbol,34203,4180,26896
+531,init_arch_pebs_on_cpu,phys_base,missing or ambiguous image VAR,,,
+531,init_arch_pebs_on_cpu,page_offset_base,typed kernel symbol,65202,76156,26078
+531,init_arch_pebs_on_cpu,pmu,typed kernel symbol,67360,67359,67359
+531,init_arch_pebs_on_cpu,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+531,init_arch_pebs_on_cpu,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+531,init_arch_pebs_on_cpu,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+531,init_arch_pebs_on_cpu,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+531,init_arch_pebs_on_cpu,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+531,init_arch_pebs_on_cpu,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+531,init_arch_pebs_on_cpu,.str.27.11308,missing or ambiguous image VAR,,,
+531,init_arch_pebs_on_cpu,.str.60.8185,missing or ambiguous image VAR,,,
+531,init_arch_pebs_on_cpu,events_attr,typed kernel symbol,57890,2803,26614
+531,init_arch_pebs_on_cpu,.str.23.712,missing or ambiguous image VAR,,,
+531,init_arch_pebs_on_cpu,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+531,init_arch_pebs_on_cpu,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+531,init_arch_pebs_on_cpu,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+531,init_arch_pebs_on_cpu,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+531,init_arch_pebs_on_cpu,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+531,init_arch_pebs_on_cpu,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+531,init_arch_pebs_on_cpu,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+531,init_arch_pebs_on_cpu,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+531,init_arch_pebs_on_cpu,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+531,init_arch_pebs_on_cpu,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+531,init_arch_pebs_on_cpu,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+531,init_arch_pebs_on_cpu,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+531,init_arch_pebs_on_cpu,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+531,init_arch_pebs_on_cpu,.str.61.199,missing or ambiguous image VAR,,,
+531,init_arch_pebs_on_cpu,.str.51.188,missing or ambiguous image VAR,,,
+531,init_arch_pebs_on_cpu,.str.20.745,missing or ambiguous image VAR,,,
+531,init_arch_pebs_on_cpu,.str.53.186,missing or ambiguous image VAR,,,
+531,init_arch_pebs_on_cpu,.str.54.185,missing or ambiguous image VAR,,,
+531,init_arch_pebs_on_cpu,.str.55.184,missing or ambiguous image VAR,,,
+531,init_arch_pebs_on_cpu,.str.56.183,missing or ambiguous image VAR,,,
+531,init_arch_pebs_on_cpu,.str.57.182,missing or ambiguous image VAR,,,
+531,init_arch_pebs_on_cpu,.str.58.181,missing or ambiguous image VAR,,,
+531,init_arch_pebs_on_cpu,.str.59.180,missing or ambiguous image VAR,,,
+531,init_arch_pebs_on_cpu,.str.60.179,missing or ambiguous image VAR,,,
+531,init_arch_pebs_on_cpu,.str.64.197,missing or ambiguous image VAR,,,
+531,init_arch_pebs_on_cpu,,original per-CPU storage,,,
+532,fini_arch_pebs_on_cpu,x86_pmu,typed kernel symbol,77646,77645,77645
+535,intel_pmu_drain_bts_buffer,x86_pmu,typed kernel symbol,77646,77645,77645
+537,intel_pebs_constraints,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+537,intel_pebs_constraints,x86_pmu,typed kernel symbol,77646,77645,77645
+537,intel_pebs_constraints,emptyconstraint,typed kernel symbol,57003,57487,57487
+541,pebs_update_adaptive_cfg,x86_pmu,typed kernel symbol,77646,77645,77645
+543,pebs_update_state,x86_pmu,typed kernel symbol,77646,77645,77645
+544,intel_pmu_pebs_enable,x86_pmu,typed kernel symbol,77646,77645,77645
+544,intel_pmu_pebs_enable,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+544,intel_pmu_pebs_enable,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+544,intel_pmu_pebs_enable,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+544,intel_pmu_pebs_enable,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+546,intel_pmu_pebs_disable,x86_pmu,typed kernel symbol,77646,77645,77645
+546,intel_pmu_pebs_disable,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+546,intel_pmu_pebs_disable,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+546,intel_pmu_pebs_disable,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+550,intel_pebs_init,x86_pmu,typed kernel symbol,77646,77645,77645
+551,intel_pmu_drain_arch_pebs,__tracepoint_read_msr,typed kernel symbol,36141,75211,75211
+551,intel_pmu_drain_arch_pebs,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+551,intel_pmu_drain_arch_pebs,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+551,intel_pmu_drain_arch_pebs,x86_pmu,typed kernel symbol,77646,77645,77645
+551,intel_pmu_drain_arch_pebs,dummy_iregs,typed kernel symbol,55704,68723,68723
+551,intel_pmu_drain_arch_pebs,__tpstrtab_read_msr,typed kernel symbol,35472,1800,26545
+551,intel_pmu_drain_arch_pebs,__SCK__tp_func_read_msr,typed kernel symbol,24625,72156,72156
+551,intel_pmu_drain_arch_pebs,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+551,intel_pmu_drain_arch_pebs,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+554,intel_pmu_drain_pebs_core,x86_pmu,typed kernel symbol,77646,77645,77645
+554,intel_pmu_drain_pebs_core,dummy_iregs,typed kernel symbol,55704,68723,68723
+555,intel_pmu_drain_pebs_nhm,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+555,intel_pmu_drain_pebs_nhm,x86_pmu,typed kernel symbol,77646,77645,77645
+555,intel_pmu_drain_pebs_nhm,dummy_iregs,typed kernel symbol,55704,68723,68723
+556,intel_pmu_drain_pebs_icl,x86_pmu,typed kernel symbol,77646,77645,77645
+556,intel_pmu_drain_pebs_icl,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+556,intel_pmu_drain_pebs_icl,dummy_iregs,typed kernel symbol,55704,68723,68723
+558,setup_pebs_adaptive_sample_data,x86_pmu,typed kernel symbol,77646,77645,77645
+560,setup_pebs_fixed_sample_data,x86_pmu,typed kernel symbol,77646,77645,77645
+561,intel_pmu_save_and_restart_reload,x86_pmu,typed kernel symbol,77646,77645,77645
+561,intel_pmu_save_and_restart_reload,__tracepoint_rdpmc,typed kernel symbol,36140,75211,75211
+561,intel_pmu_save_and_restart_reload,__tpstrtab_rdpmc,typed kernel symbol,35471,1810,26553
+561,intel_pmu_save_and_restart_reload,__SCK__tp_func_rdpmc,typed kernel symbol,24624,72156,72156
+561,intel_pmu_save_and_restart_reload,pmu,typed kernel symbol,67360,67359,67359
+561,intel_pmu_save_and_restart_reload,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+561,intel_pmu_save_and_restart_reload,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+561,intel_pmu_save_and_restart_reload,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+561,intel_pmu_save_and_restart_reload,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+561,intel_pmu_save_and_restart_reload,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+561,intel_pmu_save_and_restart_reload,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+561,intel_pmu_save_and_restart_reload,.str.27.11308,missing or ambiguous image VAR,,,
+561,intel_pmu_save_and_restart_reload,.str.60.8185,missing or ambiguous image VAR,,,
+561,intel_pmu_save_and_restart_reload,events_attr,typed kernel symbol,57890,2803,26614
+561,intel_pmu_save_and_restart_reload,.str.23.712,missing or ambiguous image VAR,,,
+561,intel_pmu_save_and_restart_reload,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+561,intel_pmu_save_and_restart_reload,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+561,intel_pmu_save_and_restart_reload,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+561,intel_pmu_save_and_restart_reload,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+561,intel_pmu_save_and_restart_reload,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+561,intel_pmu_save_and_restart_reload,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+561,intel_pmu_save_and_restart_reload,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+561,intel_pmu_save_and_restart_reload,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+561,intel_pmu_save_and_restart_reload,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+561,intel_pmu_save_and_restart_reload,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+561,intel_pmu_save_and_restart_reload,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+561,intel_pmu_save_and_restart_reload,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+561,intel_pmu_save_and_restart_reload,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+561,intel_pmu_save_and_restart_reload,.str.61.199,missing or ambiguous image VAR,,,
+561,intel_pmu_save_and_restart_reload,.str.51.188,missing or ambiguous image VAR,,,
+561,intel_pmu_save_and_restart_reload,.str.20.745,missing or ambiguous image VAR,,,
+561,intel_pmu_save_and_restart_reload,.str.53.186,missing or ambiguous image VAR,,,
+561,intel_pmu_save_and_restart_reload,.str.54.185,missing or ambiguous image VAR,,,
+561,intel_pmu_save_and_restart_reload,.str.55.184,missing or ambiguous image VAR,,,
+561,intel_pmu_save_and_restart_reload,.str.56.183,missing or ambiguous image VAR,,,
+561,intel_pmu_save_and_restart_reload,.str.57.182,missing or ambiguous image VAR,,,
+561,intel_pmu_save_and_restart_reload,.str.58.181,missing or ambiguous image VAR,,,
+561,intel_pmu_save_and_restart_reload,.str.59.180,missing or ambiguous image VAR,,,
+561,intel_pmu_save_and_restart_reload,.str.60.179,missing or ambiguous image VAR,,,
+561,intel_pmu_save_and_restart_reload,.str.64.197,missing or ambiguous image VAR,,,
+562,get_data_src,pebs_data_source,physical layout mismatch,,,
+562,get_data_src,perf_is_hybrid,typed kernel symbol,66662,72166,72166
+562,get_data_src,x86_pmu,typed kernel symbol,77646,77645,77645
+565,intel_perf_event_update_pmc,x86_pmu,typed kernel symbol,77646,77645,77645
+565,intel_perf_event_update_pmc,pmu,typed kernel symbol,67360,67359,67359
+565,intel_perf_event_update_pmc,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+565,intel_perf_event_update_pmc,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+565,intel_perf_event_update_pmc,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+565,intel_perf_event_update_pmc,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+565,intel_perf_event_update_pmc,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+565,intel_perf_event_update_pmc,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+565,intel_perf_event_update_pmc,.str.27.11308,missing or ambiguous image VAR,,,
+565,intel_perf_event_update_pmc,.str.60.8185,missing or ambiguous image VAR,,,
+565,intel_perf_event_update_pmc,events_attr,typed kernel symbol,57890,2803,26614
+565,intel_perf_event_update_pmc,.str.23.712,missing or ambiguous image VAR,,,
+565,intel_perf_event_update_pmc,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+565,intel_perf_event_update_pmc,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+565,intel_perf_event_update_pmc,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+565,intel_perf_event_update_pmc,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+565,intel_perf_event_update_pmc,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+565,intel_perf_event_update_pmc,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+565,intel_perf_event_update_pmc,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+565,intel_perf_event_update_pmc,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+565,intel_perf_event_update_pmc,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+565,intel_perf_event_update_pmc,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+565,intel_perf_event_update_pmc,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+565,intel_perf_event_update_pmc,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+565,intel_perf_event_update_pmc,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+565,intel_perf_event_update_pmc,.str.61.199,missing or ambiguous image VAR,,,
+565,intel_perf_event_update_pmc,.str.51.188,missing or ambiguous image VAR,,,
+565,intel_perf_event_update_pmc,.str.20.745,missing or ambiguous image VAR,,,
+565,intel_perf_event_update_pmc,.str.53.186,missing or ambiguous image VAR,,,
+565,intel_perf_event_update_pmc,.str.54.185,missing or ambiguous image VAR,,,
+565,intel_perf_event_update_pmc,.str.55.184,missing or ambiguous image VAR,,,
+565,intel_perf_event_update_pmc,.str.56.183,missing or ambiguous image VAR,,,
+565,intel_perf_event_update_pmc,.str.57.182,missing or ambiguous image VAR,,,
+565,intel_perf_event_update_pmc,.str.58.181,missing or ambiguous image VAR,,,
+565,intel_perf_event_update_pmc,.str.59.180,missing or ambiguous image VAR,,,
+565,intel_perf_event_update_pmc,.str.60.179,missing or ambiguous image VAR,,,
+565,intel_perf_event_update_pmc,.str.64.197,missing or ambiguous image VAR,,,
+565,intel_perf_event_update_pmc,.str.27.11308,source initializer only,,,
+565,intel_perf_event_update_pmc,.str.60.8185,source initializer only,,,
+565,intel_perf_event_update_pmc,.str.23.712,source initializer only,,,
+565,intel_perf_event_update_pmc,.str.61.199,source initializer only,,,
+565,intel_perf_event_update_pmc,.str.51.188,source initializer only,,,
+565,intel_perf_event_update_pmc,.str.20.745,source initializer only,,,
+565,intel_perf_event_update_pmc,.str.53.186,source initializer only,,,
+565,intel_perf_event_update_pmc,.str.54.185,source initializer only,,,
+565,intel_perf_event_update_pmc,.str.55.184,source initializer only,,,
+565,intel_perf_event_update_pmc,.str.56.183,source initializer only,,,
+565,intel_perf_event_update_pmc,.str.57.182,source initializer only,,,
+565,intel_perf_event_update_pmc,.str.58.181,source initializer only,,,
+565,intel_perf_event_update_pmc,.str.59.180,source initializer only,,,
+565,intel_perf_event_update_pmc,.str.60.179,source initializer only,,,
+565,intel_perf_event_update_pmc,.str.64.197,source initializer only,,,
+566,perf_restore_debug_store,x86_pmu,typed kernel symbol,77646,77645,77645
+566,perf_restore_debug_store,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+566,perf_restore_debug_store,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+566,perf_restore_debug_store,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+566,perf_restore_debug_store,pmu,typed kernel symbol,67360,67359,67359
+566,perf_restore_debug_store,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+566,perf_restore_debug_store,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+566,perf_restore_debug_store,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+566,perf_restore_debug_store,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+566,perf_restore_debug_store,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+566,perf_restore_debug_store,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+566,perf_restore_debug_store,.str.27.11308,missing or ambiguous image VAR,,,
+566,perf_restore_debug_store,.str.60.8185,missing or ambiguous image VAR,,,
+566,perf_restore_debug_store,events_attr,typed kernel symbol,57890,2803,26614
+566,perf_restore_debug_store,.str.23.712,missing or ambiguous image VAR,,,
+566,perf_restore_debug_store,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+566,perf_restore_debug_store,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+566,perf_restore_debug_store,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+566,perf_restore_debug_store,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+566,perf_restore_debug_store,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+566,perf_restore_debug_store,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+566,perf_restore_debug_store,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+566,perf_restore_debug_store,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+566,perf_restore_debug_store,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+566,perf_restore_debug_store,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+566,perf_restore_debug_store,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+566,perf_restore_debug_store,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+566,perf_restore_debug_store,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+566,perf_restore_debug_store,.str.61.199,missing or ambiguous image VAR,,,
+566,perf_restore_debug_store,.str.51.188,missing or ambiguous image VAR,,,
+566,perf_restore_debug_store,.str.20.745,missing or ambiguous image VAR,,,
+566,perf_restore_debug_store,.str.53.186,missing or ambiguous image VAR,,,
+566,perf_restore_debug_store,.str.54.185,missing or ambiguous image VAR,,,
+566,perf_restore_debug_store,.str.55.184,missing or ambiguous image VAR,,,
+566,perf_restore_debug_store,.str.56.183,missing or ambiguous image VAR,,,
+566,perf_restore_debug_store,.str.57.182,missing or ambiguous image VAR,,,
+566,perf_restore_debug_store,.str.58.181,missing or ambiguous image VAR,,,
+566,perf_restore_debug_store,.str.59.180,missing or ambiguous image VAR,,,
+566,perf_restore_debug_store,.str.60.179,missing or ambiguous image VAR,,,
+566,perf_restore_debug_store,.str.64.197,missing or ambiguous image VAR,,,
+566,perf_restore_debug_store,.str.27.11308,source initializer only,,,
+566,perf_restore_debug_store,.str.60.8185,source initializer only,,,
+566,perf_restore_debug_store,.str.23.712,source initializer only,,,
+566,perf_restore_debug_store,.str.61.199,source initializer only,,,
+566,perf_restore_debug_store,.str.51.188,source initializer only,,,
+566,perf_restore_debug_store,.str.20.745,source initializer only,,,
+566,perf_restore_debug_store,.str.53.186,source initializer only,,,
+566,perf_restore_debug_store,.str.54.185,source initializer only,,,
+566,perf_restore_debug_store,.str.55.184,source initializer only,,,
+566,perf_restore_debug_store,.str.56.183,source initializer only,,,
+566,perf_restore_debug_store,.str.57.182,source initializer only,,,
+566,perf_restore_debug_store,.str.58.181,source initializer only,,,
+566,perf_restore_debug_store,.str.59.180,source initializer only,,,
+566,perf_restore_debug_store,.str.60.179,source initializer only,,,
+566,perf_restore_debug_store,.str.64.197,source initializer only,,,
+567,knc_pmu_init,x86_pmu,typed kernel symbol,77646,77645,77645
+567,knc_pmu_init,knc_pmu,no persistent allocation,,,
+567,knc_pmu_init,hw_cache_event_ids,typed kernel symbol,60430,2796,26612
+567,knc_pmu_init,knc_hw_cache_event_ids,no persistent allocation,,,
+567,knc_pmu_init,.str.545,missing or ambiguous image VAR,,,
+567,knc_pmu_init,knc_event_constraints,physical layout mismatch,,,
+567,knc_pmu_init,intel_knc_formats_attr,typed kernel symbol,61401,2870,26621
+567,knc_pmu_init,format_attr_event.546,missing or ambiguous image VAR,,,
+567,knc_pmu_init,format_attr_umask.547,missing or ambiguous image VAR,,,
+567,knc_pmu_init,format_attr_edge.548,missing or ambiguous image VAR,,,
+567,knc_pmu_init,format_attr_inv.549,missing or ambiguous image VAR,,,
+567,knc_pmu_init,format_attr_cmask.550,missing or ambiguous image VAR,,,
+567,knc_pmu_init,.str.31.17407,missing or ambiguous image VAR,,,
+567,knc_pmu_init,.str.10.766,missing or ambiguous image VAR,,,
+567,knc_pmu_init,.str.24.21478,missing or ambiguous image VAR,,,
+567,knc_pmu_init,.str.14.760,missing or ambiguous image VAR,,,
+567,knc_pmu_init,.str.16.757,missing or ambiguous image VAR,,,
+567,knc_pmu_init,format_attr_event.546,source initializer only,,,
+567,knc_pmu_init,format_attr_umask.547,source initializer only,,,
+567,knc_pmu_init,format_attr_edge.548,source initializer only,,,
+567,knc_pmu_init,format_attr_inv.549,source initializer only,,,
+567,knc_pmu_init,format_attr_cmask.550,source initializer only,,,
+567,knc_pmu_init,.str.31.17407,source initializer only,,,
+567,knc_pmu_init,.str.10.766,source initializer only,,,
+567,knc_pmu_init,.str.24.21478,source initializer only,,,
+567,knc_pmu_init,.str.14.760,source initializer only,,,
+567,knc_pmu_init,.str.16.757,source initializer only,,,
+579,intel_pmu_lbr_reset_32,x86_pmu,typed kernel symbol,77646,77645,77645
+579,intel_pmu_lbr_reset_32,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+579,intel_pmu_lbr_reset_32,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+579,intel_pmu_lbr_reset_32,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+580,intel_pmu_lbr_reset_64,x86_pmu,typed kernel symbol,77646,77645,77645
+580,intel_pmu_lbr_reset_64,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+580,intel_pmu_lbr_reset_64,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+580,intel_pmu_lbr_reset_64,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+581,intel_pmu_lbr_reset,x86_pmu,typed kernel symbol,77646,77645,77645
+581,intel_pmu_lbr_reset,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+581,intel_pmu_lbr_reset,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+581,intel_pmu_lbr_reset,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+581,intel_pmu_lbr_reset,boot_cpu_data,source initializer only,,,
+583,intel_pmu_lbr_restore,x86_pmu,typed kernel symbol,77646,77645,77645
+583,intel_pmu_lbr_restore,lbr_from_quirk_key,typed kernel symbol,63099,72166,72166
+583,intel_pmu_lbr_restore,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+583,intel_pmu_lbr_restore,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+583,intel_pmu_lbr_restore,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+584,intel_pmu_lbr_save,x86_pmu,typed kernel symbol,77646,77645,77645
+584,intel_pmu_lbr_save,__tracepoint_read_msr,typed kernel symbol,36141,75211,75211
+584,intel_pmu_lbr_save,lbr_from_quirk_key,typed kernel symbol,63099,72166,72166
+584,intel_pmu_lbr_save,__tpstrtab_read_msr,typed kernel symbol,35472,1800,26545
+584,intel_pmu_lbr_save,__SCK__tp_func_read_msr,typed kernel symbol,24625,72156,72156
+585,intel_pmu_lbr_sched_task,x86_pmu,typed kernel symbol,77646,77645,77645
+585,intel_pmu_lbr_sched_task,lbr_from_quirk_key,typed kernel symbol,63099,72166,72166
+585,intel_pmu_lbr_sched_task,__tracepoint_read_msr,typed kernel symbol,36141,75211,75211
+585,intel_pmu_lbr_sched_task,__tpstrtab_read_msr,typed kernel symbol,35472,1800,26545
+585,intel_pmu_lbr_sched_task,__SCK__tp_func_read_msr,typed kernel symbol,24625,72156,72156
+585,intel_pmu_lbr_sched_task,boot_cpu_data,source initializer only,,,
+587,intel_pmu_lbr_add,x86_pmu,typed kernel symbol,77646,77645,77645
+587,intel_pmu_lbr_add,boot_cpu_data,source initializer only,,,
+590,intel_pmu_lbr_del,x86_pmu,typed kernel symbol,77646,77645,77645
+590,intel_pmu_lbr_del,boot_cpu_data,source initializer only,,,
+591,intel_pmu_lbr_enable_all,x86_pmu,typed kernel symbol,77646,77645,77645
+591,intel_pmu_lbr_enable_all,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+591,intel_pmu_lbr_enable_all,__tracepoint_read_msr,typed kernel symbol,36141,75211,75211
+591,intel_pmu_lbr_enable_all,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+591,intel_pmu_lbr_enable_all,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+591,intel_pmu_lbr_enable_all,__tpstrtab_read_msr,typed kernel symbol,35472,1800,26545
+591,intel_pmu_lbr_enable_all,__SCK__tp_func_read_msr,typed kernel symbol,24625,72156,72156
+591,intel_pmu_lbr_enable_all,boot_cpu_data,source initializer only,,,
+593,intel_pmu_lbr_read_32,x86_pmu,typed kernel symbol,77646,77645,77645
+593,intel_pmu_lbr_read_32,__tracepoint_read_msr,typed kernel symbol,36141,75211,75211
+593,intel_pmu_lbr_read_32,__tpstrtab_read_msr,typed kernel symbol,35472,1800,26545
+593,intel_pmu_lbr_read_32,__SCK__tp_func_read_msr,typed kernel symbol,24625,72156,72156
+594,intel_pmu_lbr_read_64,x86_pmu,typed kernel symbol,77646,77645,77645
+594,intel_pmu_lbr_read_64,__tracepoint_read_msr,typed kernel symbol,36141,75211,75211
+594,intel_pmu_lbr_read_64,lbr_from_quirk_key,typed kernel symbol,63099,72166,72166
+594,intel_pmu_lbr_read_64,__tpstrtab_read_msr,typed kernel symbol,35472,1800,26545
+594,intel_pmu_lbr_read_64,__SCK__tp_func_read_msr,typed kernel symbol,24625,72156,72156
+596,intel_pmu_lbr_read,x86_pmu,typed kernel symbol,77646,77645,77645
+598,intel_pmu_setup_lbr_filter,x86_pmu,typed kernel symbol,77646,77645,77645
+598,intel_pmu_setup_lbr_filter,boot_cpu_data,source initializer only,,,
+599,intel_pmu_store_pebs_lbrs,x86_pmu,typed kernel symbol,77646,77645,77645
+599,intel_pmu_store_pebs_lbrs,__tracepoint_read_msr,typed kernel symbol,36141,75211,75211
+599,intel_pmu_store_pebs_lbrs,__tpstrtab_read_msr,typed kernel symbol,35472,1800,26545
+599,intel_pmu_store_pebs_lbrs,__SCK__tp_func_read_msr,typed kernel symbol,24625,72156,72156
+599,intel_pmu_store_pebs_lbrs,boot_cpu_data,source initializer only,,,
+600,intel_pmu_store_lbr,x86_pmu,typed kernel symbol,77646,77645,77645
+600,intel_pmu_store_lbr,__tracepoint_read_msr,typed kernel symbol,36141,75211,75211
+600,intel_pmu_store_lbr,lbr_from_quirk_key,typed kernel symbol,63099,72166,72166
+600,intel_pmu_store_lbr,x86_lbr_mispred,typed kernel symbol,77614,72166,72166
+600,intel_pmu_store_lbr,x86_lbr_cycles,typed kernel symbol,77613,72166,72166
+600,intel_pmu_store_lbr,x86_lbr_type,typed kernel symbol,77615,72166,72166
+600,intel_pmu_store_lbr,__tpstrtab_read_msr,typed kernel symbol,35472,1800,26545
+600,intel_pmu_store_lbr,__SCK__tp_func_read_msr,typed kernel symbol,24625,72156,72156
+600,intel_pmu_store_lbr,boot_cpu_data,source initializer only,,,
+601,intel_pmu_lbr_init_core,x86_pmu,typed kernel symbol,77646,77645,77645
+602,intel_pmu_lbr_init_nhm,x86_pmu,typed kernel symbol,77646,77645,77645
+602,intel_pmu_lbr_init_nhm,nhm_lbr_sel_map,typed kernel symbol,64664,2885,26625
+603,intel_pmu_lbr_init_snb,x86_pmu,typed kernel symbol,77646,77645,77645
+603,intel_pmu_lbr_init_snb,snb_lbr_sel_map,typed kernel symbol,71819,2885,26625
+604,intel_pmu_lbr_init_hsw,x86_pmu,typed kernel symbol,77646,77645,77645
+604,intel_pmu_lbr_init_hsw,hsw_lbr_sel_map,typed kernel symbol,60347,2885,26625
+604,intel_pmu_lbr_init_hsw,.str.6.613,missing or ambiguous image VAR,,,
+604,intel_pmu_lbr_init_hsw,__per_cpu_offset,typed kernel symbol,34203,4180,26896
+604,intel_pmu_lbr_init_hsw,pmu,typed kernel symbol,67360,67359,67359
+604,intel_pmu_lbr_init_hsw,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+604,intel_pmu_lbr_init_hsw,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+604,intel_pmu_lbr_init_hsw,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+604,intel_pmu_lbr_init_hsw,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+604,intel_pmu_lbr_init_hsw,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+604,intel_pmu_lbr_init_hsw,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+604,intel_pmu_lbr_init_hsw,.str.27.11308,missing or ambiguous image VAR,,,
+604,intel_pmu_lbr_init_hsw,.str.60.8185,missing or ambiguous image VAR,,,
+604,intel_pmu_lbr_init_hsw,events_attr,typed kernel symbol,57890,2803,26614
+604,intel_pmu_lbr_init_hsw,.str.23.712,missing or ambiguous image VAR,,,
+604,intel_pmu_lbr_init_hsw,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+604,intel_pmu_lbr_init_hsw,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+604,intel_pmu_lbr_init_hsw,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+604,intel_pmu_lbr_init_hsw,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+604,intel_pmu_lbr_init_hsw,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+604,intel_pmu_lbr_init_hsw,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+604,intel_pmu_lbr_init_hsw,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+604,intel_pmu_lbr_init_hsw,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+604,intel_pmu_lbr_init_hsw,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+604,intel_pmu_lbr_init_hsw,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+604,intel_pmu_lbr_init_hsw,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+604,intel_pmu_lbr_init_hsw,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+604,intel_pmu_lbr_init_hsw,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+604,intel_pmu_lbr_init_hsw,.str.61.199,missing or ambiguous image VAR,,,
+604,intel_pmu_lbr_init_hsw,.str.51.188,missing or ambiguous image VAR,,,
+604,intel_pmu_lbr_init_hsw,.str.20.745,missing or ambiguous image VAR,,,
+604,intel_pmu_lbr_init_hsw,.str.53.186,missing or ambiguous image VAR,,,
+604,intel_pmu_lbr_init_hsw,.str.54.185,missing or ambiguous image VAR,,,
+604,intel_pmu_lbr_init_hsw,.str.55.184,missing or ambiguous image VAR,,,
+604,intel_pmu_lbr_init_hsw,.str.56.183,missing or ambiguous image VAR,,,
+604,intel_pmu_lbr_init_hsw,.str.57.182,missing or ambiguous image VAR,,,
+604,intel_pmu_lbr_init_hsw,.str.58.181,missing or ambiguous image VAR,,,
+604,intel_pmu_lbr_init_hsw,.str.59.180,missing or ambiguous image VAR,,,
+604,intel_pmu_lbr_init_hsw,.str.60.179,missing or ambiguous image VAR,,,
+604,intel_pmu_lbr_init_hsw,.str.64.197,missing or ambiguous image VAR,,,
+604,intel_pmu_lbr_init_hsw,,original per-CPU storage,,,
+604,intel_pmu_lbr_init_hsw,.str.27.11308,source initializer only,,,
+604,intel_pmu_lbr_init_hsw,.str.60.8185,source initializer only,,,
+604,intel_pmu_lbr_init_hsw,.str.23.712,source initializer only,,,
+604,intel_pmu_lbr_init_hsw,.str.61.199,source initializer only,,,
+604,intel_pmu_lbr_init_hsw,.str.51.188,source initializer only,,,
+604,intel_pmu_lbr_init_hsw,.str.20.745,source initializer only,,,
+604,intel_pmu_lbr_init_hsw,.str.53.186,source initializer only,,,
+604,intel_pmu_lbr_init_hsw,.str.54.185,source initializer only,,,
+604,intel_pmu_lbr_init_hsw,.str.55.184,source initializer only,,,
+604,intel_pmu_lbr_init_hsw,.str.56.183,source initializer only,,,
+604,intel_pmu_lbr_init_hsw,.str.57.182,source initializer only,,,
+604,intel_pmu_lbr_init_hsw,.str.58.181,source initializer only,,,
+604,intel_pmu_lbr_init_hsw,.str.59.180,source initializer only,,,
+604,intel_pmu_lbr_init_hsw,.str.60.179,source initializer only,,,
+604,intel_pmu_lbr_init_hsw,.str.64.197,source initializer only,,,
+605,intel_pmu_lbr_init_skl,x86_pmu,typed kernel symbol,77646,77645,77645
+605,intel_pmu_lbr_init_skl,hsw_lbr_sel_map,typed kernel symbol,60347,2885,26625
+605,intel_pmu_lbr_init_skl,.str.6.613,missing or ambiguous image VAR,,,
+605,intel_pmu_lbr_init_skl,__per_cpu_offset,typed kernel symbol,34203,4180,26896
+605,intel_pmu_lbr_init_skl,pmu,typed kernel symbol,67360,67359,67359
+605,intel_pmu_lbr_init_skl,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+605,intel_pmu_lbr_init_skl,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+605,intel_pmu_lbr_init_skl,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+605,intel_pmu_lbr_init_skl,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+605,intel_pmu_lbr_init_skl,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+605,intel_pmu_lbr_init_skl,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+605,intel_pmu_lbr_init_skl,.str.27.11308,missing or ambiguous image VAR,,,
+605,intel_pmu_lbr_init_skl,.str.60.8185,missing or ambiguous image VAR,,,
+605,intel_pmu_lbr_init_skl,events_attr,typed kernel symbol,57890,2803,26614
+605,intel_pmu_lbr_init_skl,.str.23.712,missing or ambiguous image VAR,,,
+605,intel_pmu_lbr_init_skl,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+605,intel_pmu_lbr_init_skl,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+605,intel_pmu_lbr_init_skl,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+605,intel_pmu_lbr_init_skl,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+605,intel_pmu_lbr_init_skl,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+605,intel_pmu_lbr_init_skl,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+605,intel_pmu_lbr_init_skl,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+605,intel_pmu_lbr_init_skl,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+605,intel_pmu_lbr_init_skl,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+605,intel_pmu_lbr_init_skl,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+605,intel_pmu_lbr_init_skl,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+605,intel_pmu_lbr_init_skl,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+605,intel_pmu_lbr_init_skl,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+605,intel_pmu_lbr_init_skl,.str.61.199,missing or ambiguous image VAR,,,
+605,intel_pmu_lbr_init_skl,.str.51.188,missing or ambiguous image VAR,,,
+605,intel_pmu_lbr_init_skl,.str.20.745,missing or ambiguous image VAR,,,
+605,intel_pmu_lbr_init_skl,.str.53.186,missing or ambiguous image VAR,,,
+605,intel_pmu_lbr_init_skl,.str.54.185,missing or ambiguous image VAR,,,
+605,intel_pmu_lbr_init_skl,.str.55.184,missing or ambiguous image VAR,,,
+605,intel_pmu_lbr_init_skl,.str.56.183,missing or ambiguous image VAR,,,
+605,intel_pmu_lbr_init_skl,.str.57.182,missing or ambiguous image VAR,,,
+605,intel_pmu_lbr_init_skl,.str.58.181,missing or ambiguous image VAR,,,
+605,intel_pmu_lbr_init_skl,.str.59.180,missing or ambiguous image VAR,,,
+605,intel_pmu_lbr_init_skl,.str.60.179,missing or ambiguous image VAR,,,
+605,intel_pmu_lbr_init_skl,.str.64.197,missing or ambiguous image VAR,,,
+605,intel_pmu_lbr_init_skl,,original per-CPU storage,,,
+605,intel_pmu_lbr_init_skl,.str.27.11308,source initializer only,,,
+605,intel_pmu_lbr_init_skl,.str.60.8185,source initializer only,,,
+605,intel_pmu_lbr_init_skl,.str.23.712,source initializer only,,,
+605,intel_pmu_lbr_init_skl,.str.61.199,source initializer only,,,
+605,intel_pmu_lbr_init_skl,.str.51.188,source initializer only,,,
+605,intel_pmu_lbr_init_skl,.str.20.745,source initializer only,,,
+605,intel_pmu_lbr_init_skl,.str.53.186,source initializer only,,,
+605,intel_pmu_lbr_init_skl,.str.54.185,source initializer only,,,
+605,intel_pmu_lbr_init_skl,.str.55.184,source initializer only,,,
+605,intel_pmu_lbr_init_skl,.str.56.183,source initializer only,,,
+605,intel_pmu_lbr_init_skl,.str.57.182,source initializer only,,,
+605,intel_pmu_lbr_init_skl,.str.58.181,source initializer only,,,
+605,intel_pmu_lbr_init_skl,.str.59.180,source initializer only,,,
+605,intel_pmu_lbr_init_skl,.str.60.179,source initializer only,,,
+605,intel_pmu_lbr_init_skl,.str.64.197,source initializer only,,,
+608,intel_pmu_lbr_init_knl,x86_pmu,typed kernel symbol,77646,77645,77645
+608,intel_pmu_lbr_init_knl,snb_lbr_sel_map,typed kernel symbol,71819,2885,26625
+609,intel_pmu_lbr_init,x86_pmu,typed kernel symbol,77646,77645,77645
+609,intel_pmu_lbr_init,boot_cpu_data,typed kernel symbol,40790,54081,54081
+609,intel_pmu_lbr_init,lbr_from_quirk_key,typed kernel symbol,63099,72166,72166
+609,intel_pmu_lbr_init,x86_lbr_mispred,typed kernel symbol,77614,72166,72166
+609,intel_pmu_lbr_init,x86_lbr_cycles,typed kernel symbol,77613,72166,72166
+611,intel_pmu_arch_lbr_reset,x86_pmu,typed kernel symbol,77646,77645,77645
+611,intel_pmu_arch_lbr_reset,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+611,intel_pmu_arch_lbr_reset,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+611,intel_pmu_arch_lbr_reset,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+615,intel_pmu_arch_lbr_save,x86_pmu,typed kernel symbol,77646,77645,77645
+615,intel_pmu_arch_lbr_save,__tracepoint_read_msr,typed kernel symbol,36141,75211,75211
+615,intel_pmu_arch_lbr_save,lbr_from_quirk_key,typed kernel symbol,63099,72166,72166
+615,intel_pmu_arch_lbr_save,__tpstrtab_read_msr,typed kernel symbol,35472,1800,26545
+615,intel_pmu_arch_lbr_save,__SCK__tp_func_read_msr,typed kernel symbol,24625,72156,72156
+616,intel_pmu_arch_lbr_restore,x86_pmu,typed kernel symbol,77646,77645,77645
+616,intel_pmu_arch_lbr_restore,lbr_from_quirk_key,typed kernel symbol,63099,72166,72166
+616,intel_pmu_arch_lbr_restore,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+616,intel_pmu_arch_lbr_restore,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+616,intel_pmu_arch_lbr_restore,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+618,x86_perf_get_lbr,x86_pmu,typed kernel symbol,77646,77645,77645
+620,p4_pmu_handle_irq,x86_pmu,typed kernel symbol,77646,77645,77645
+620,p4_pmu_handle_irq,__per_cpu_offset,typed kernel symbol,34203,4180,26896
+620,p4_pmu_handle_irq,__tracepoint_read_msr,typed kernel symbol,36141,75211,75211
+620,p4_pmu_handle_irq,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+620,p4_pmu_handle_irq,__tpstrtab_read_msr,typed kernel symbol,35472,1800,26545
+620,p4_pmu_handle_irq,__SCK__tp_func_read_msr,typed kernel symbol,24625,72156,72156
+620,p4_pmu_handle_irq,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+620,p4_pmu_handle_irq,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+620,p4_pmu_handle_irq,,original per-CPU storage,,,
+621,p4_pmu_disable_all,x86_pmu,typed kernel symbol,77646,77645,77645
+621,p4_pmu_disable_all,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+621,p4_pmu_disable_all,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+621,p4_pmu_disable_all,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+622,p4_pmu_enable_all,x86_pmu,typed kernel symbol,77646,77645,77645
+625,p4_pmu_set_period,x86_pmu,typed kernel symbol,77646,77645,77645
+625,p4_pmu_set_period,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+625,p4_pmu_set_period,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+625,p4_pmu_set_period,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+625,p4_pmu_set_period,,original per-CPU storage,,,
+633,p6_pmu_init,x86_pmu,typed kernel symbol,77646,77645,77645
+633,p6_pmu_init,p6_pmu,no persistent allocation,,,
+633,p6_pmu_init,boot_cpu_data,typed kernel symbol,40790,54081,54081
+633,p6_pmu_init,p6_pmu_init.__quirk,no persistent allocation,,,
+633,p6_pmu_init,hw_cache_event_ids,typed kernel symbol,60430,2796,26612
+633,p6_pmu_init,p6_hw_cache_event_ids,no persistent allocation,,,
+633,p6_pmu_init,.str.647,missing or ambiguous image VAR,,,
+633,p6_pmu_init,p6_event_constraints,physical layout mismatch,,,
+633,p6_pmu_init,intel_p6_formats_attr,typed kernel symbol,61413,2928,26645
+633,p6_pmu_init,format_attr_event.648,missing or ambiguous image VAR,,,
+633,p6_pmu_init,format_attr_umask.649,missing or ambiguous image VAR,,,
+633,p6_pmu_init,format_attr_edge.650,missing or ambiguous image VAR,,,
+633,p6_pmu_init,format_attr_pc.651,missing or ambiguous image VAR,,,
+633,p6_pmu_init,format_attr_inv.652,missing or ambiguous image VAR,,,
+633,p6_pmu_init,format_attr_cmask.653,missing or ambiguous image VAR,,,
+633,p6_pmu_init,.str.31.17407,missing or ambiguous image VAR,,,
+633,p6_pmu_init,.str.10.766,missing or ambiguous image VAR,,,
+633,p6_pmu_init,.str.24.21478,missing or ambiguous image VAR,,,
+633,p6_pmu_init,.str.71.8286,missing or ambiguous image VAR,,,
+633,p6_pmu_init,.str.14.760,missing or ambiguous image VAR,,,
+633,p6_pmu_init,.str.16.757,missing or ambiguous image VAR,,,
+633,p6_pmu_init,format_attr_event.648,source initializer only,,,
+633,p6_pmu_init,format_attr_umask.649,source initializer only,,,
+633,p6_pmu_init,format_attr_edge.650,source initializer only,,,
+633,p6_pmu_init,format_attr_pc.651,source initializer only,,,
+633,p6_pmu_init,format_attr_inv.652,source initializer only,,,
+633,p6_pmu_init,format_attr_cmask.653,source initializer only,,,
+633,p6_pmu_init,.str.31.17407,source initializer only,,,
+633,p6_pmu_init,.str.10.766,source initializer only,,,
+633,p6_pmu_init,.str.24.21478,source initializer only,,,
+633,p6_pmu_init,.str.71.8286,source initializer only,,,
+633,p6_pmu_init,.str.14.760,source initializer only,,,
+633,p6_pmu_init,.str.16.757,source initializer only,,,
+649,pt_event_init,pt_pmu,typed kernel symbol,68719,68718,68718
+649,pt_event_init,kmalloc_caches,typed kernel symbol,62615,8301,26024
+649,pt_event_init,active_events,typed kernel symbol,39381,68,68
+649,pt_event_init,x86_pmu,typed kernel symbol,77646,77645,77645
+649,pt_event_init,.str.713,missing or ambiguous image VAR,,,
+649,pt_event_init,.str.1.714,missing or ambiguous image VAR,,,
+649,pt_event_init,.str.2.715,missing or ambiguous image VAR,,,
+649,pt_event_init,.str.3.716,missing or ambiguous image VAR,,,
+649,pt_event_init,.str.4.697,missing or ambiguous image VAR,,,
+649,pt_event_init,.str.5.717,missing or ambiguous image VAR,,,
+649,pt_event_init,.str.6.718,missing or ambiguous image VAR,,,
+649,pt_event_init,.str.7.719,missing or ambiguous image VAR,,,
+649,pt_event_init,.str.8.720,missing or ambiguous image VAR,,,
+649,pt_event_init,.str.9.721,missing or ambiguous image VAR,,,
+649,pt_event_init,.str.10.722,missing or ambiguous image VAR,,,
+649,pt_event_init,.str.11.723,missing or ambiguous image VAR,,,
+649,pt_event_init,.str.12.724,missing or ambiguous image VAR,,,
+649,pt_event_init,.str.13.725,missing or ambiguous image VAR,,,
+649,pt_event_init,.str.14.726,missing or ambiguous image VAR,,,
+649,pt_event_init,.str.15.727,missing or ambiguous image VAR,,,
+649,pt_event_init,.str.16.728,missing or ambiguous image VAR,,,
+649,pt_event_init,.str.17.729,missing or ambiguous image VAR,,,
+649,pt_event_init,pt_caps,source initializer only,,,
+649,pt_event_init,.str.713,source initializer only,,,
+649,pt_event_init,.str.1.714,source initializer only,,,
+649,pt_event_init,.str.2.715,source initializer only,,,
+649,pt_event_init,.str.3.716,source initializer only,,,
+649,pt_event_init,.str.4.697,source initializer only,,,
+649,pt_event_init,.str.5.717,source initializer only,,,
+649,pt_event_init,.str.6.718,source initializer only,,,
+649,pt_event_init,.str.7.719,source initializer only,,,
+649,pt_event_init,.str.8.720,source initializer only,,,
+649,pt_event_init,.str.9.721,source initializer only,,,
+649,pt_event_init,.str.10.722,source initializer only,,,
+649,pt_event_init,.str.11.723,source initializer only,,,
+649,pt_event_init,.str.12.724,source initializer only,,,
+649,pt_event_init,.str.13.725,source initializer only,,,
+649,pt_event_init,.str.14.726,source initializer only,,,
+649,pt_event_init,.str.15.727,source initializer only,,,
+649,pt_event_init,.str.16.728,source initializer only,,,
+649,pt_event_init,.str.17.729,source initializer only,,,
+672,pt_event_destroy,active_events,typed kernel symbol,39381,68,68
+672,pt_event_destroy,x86_pmu,typed kernel symbol,77646,77645,77645
+697,zhaoxin_pmu_handle_irq,__tracepoint_read_msr,typed kernel symbol,36141,75211,75211
+697,zhaoxin_pmu_handle_irq,x86_pmu,typed kernel symbol,77646,77645,77645
+697,zhaoxin_pmu_handle_irq,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+697,zhaoxin_pmu_handle_irq,__tpstrtab_read_msr,typed kernel symbol,35472,1800,26545
+697,zhaoxin_pmu_handle_irq,__SCK__tp_func_read_msr,typed kernel symbol,24625,72156,72156
+697,zhaoxin_pmu_handle_irq,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+697,zhaoxin_pmu_handle_irq,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+699,zhaoxin_pmu_enable_all,x86_pmu,typed kernel symbol,77646,77645,77645
+699,zhaoxin_pmu_enable_all,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+699,zhaoxin_pmu_enable_all,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+699,zhaoxin_pmu_enable_all,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+700,zhaoxin_pmu_enable_event,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+700,zhaoxin_pmu_enable_event,x86_pmu,typed kernel symbol,77646,77645,77645
+700,zhaoxin_pmu_enable_event,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+700,zhaoxin_pmu_enable_event,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+700,zhaoxin_pmu_enable_event,pmu,typed kernel symbol,67360,67359,67359
+700,zhaoxin_pmu_enable_event,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+700,zhaoxin_pmu_enable_event,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+700,zhaoxin_pmu_enable_event,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+700,zhaoxin_pmu_enable_event,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+700,zhaoxin_pmu_enable_event,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+700,zhaoxin_pmu_enable_event,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+700,zhaoxin_pmu_enable_event,.str.27.11308,missing or ambiguous image VAR,,,
+700,zhaoxin_pmu_enable_event,.str.60.8185,missing or ambiguous image VAR,,,
+700,zhaoxin_pmu_enable_event,events_attr,typed kernel symbol,57890,2803,26614
+700,zhaoxin_pmu_enable_event,.str.23.712,missing or ambiguous image VAR,,,
+700,zhaoxin_pmu_enable_event,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+700,zhaoxin_pmu_enable_event,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+700,zhaoxin_pmu_enable_event,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+700,zhaoxin_pmu_enable_event,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+700,zhaoxin_pmu_enable_event,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+700,zhaoxin_pmu_enable_event,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+700,zhaoxin_pmu_enable_event,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+700,zhaoxin_pmu_enable_event,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+700,zhaoxin_pmu_enable_event,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+700,zhaoxin_pmu_enable_event,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+700,zhaoxin_pmu_enable_event,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+700,zhaoxin_pmu_enable_event,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+700,zhaoxin_pmu_enable_event,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+700,zhaoxin_pmu_enable_event,.str.61.199,missing or ambiguous image VAR,,,
+700,zhaoxin_pmu_enable_event,.str.51.188,missing or ambiguous image VAR,,,
+700,zhaoxin_pmu_enable_event,.str.20.745,missing or ambiguous image VAR,,,
+700,zhaoxin_pmu_enable_event,.str.53.186,missing or ambiguous image VAR,,,
+700,zhaoxin_pmu_enable_event,.str.54.185,missing or ambiguous image VAR,,,
+700,zhaoxin_pmu_enable_event,.str.55.184,missing or ambiguous image VAR,,,
+700,zhaoxin_pmu_enable_event,.str.56.183,missing or ambiguous image VAR,,,
+700,zhaoxin_pmu_enable_event,.str.57.182,missing or ambiguous image VAR,,,
+700,zhaoxin_pmu_enable_event,.str.58.181,missing or ambiguous image VAR,,,
+700,zhaoxin_pmu_enable_event,.str.59.180,missing or ambiguous image VAR,,,
+700,zhaoxin_pmu_enable_event,.str.60.179,missing or ambiguous image VAR,,,
+700,zhaoxin_pmu_enable_event,.str.64.197,missing or ambiguous image VAR,,,
+700,zhaoxin_pmu_enable_event,.str.27.11308,source initializer only,,,
+700,zhaoxin_pmu_enable_event,.str.60.8185,source initializer only,,,
+700,zhaoxin_pmu_enable_event,.str.23.712,source initializer only,,,
+700,zhaoxin_pmu_enable_event,.str.61.199,source initializer only,,,
+700,zhaoxin_pmu_enable_event,.str.51.188,source initializer only,,,
+700,zhaoxin_pmu_enable_event,.str.20.745,source initializer only,,,
+700,zhaoxin_pmu_enable_event,.str.53.186,source initializer only,,,
+700,zhaoxin_pmu_enable_event,.str.54.185,source initializer only,,,
+700,zhaoxin_pmu_enable_event,.str.55.184,source initializer only,,,
+700,zhaoxin_pmu_enable_event,.str.56.183,source initializer only,,,
+700,zhaoxin_pmu_enable_event,.str.57.182,source initializer only,,,
+700,zhaoxin_pmu_enable_event,.str.58.181,source initializer only,,,
+700,zhaoxin_pmu_enable_event,.str.59.180,source initializer only,,,
+700,zhaoxin_pmu_enable_event,.str.60.179,source initializer only,,,
+700,zhaoxin_pmu_enable_event,.str.64.197,source initializer only,,,
+701,zhaoxin_pmu_disable_event,__tracepoint_write_msr,typed kernel symbol,36235,75211,75211
+701,zhaoxin_pmu_disable_event,x86_pmu,typed kernel symbol,77646,77645,77645
+701,zhaoxin_pmu_disable_event,__tpstrtab_write_msr,typed kernel symbol,35566,2618,26590
+701,zhaoxin_pmu_disable_event,__SCK__tp_func_write_msr,typed kernel symbol,24719,72156,72156
+701,zhaoxin_pmu_disable_event,pmu,typed kernel symbol,67360,67359,67359
+701,zhaoxin_pmu_disable_event,x86_pmu_attr_groups,typed kernel symbol,77651,2325,26586
+701,zhaoxin_pmu_disable_event,x86_pmu_attr_group,typed kernel symbol,77650,40482,40482
+701,zhaoxin_pmu_disable_event,x86_pmu_format_group,typed kernel symbol,77676,40482,40482
+701,zhaoxin_pmu_disable_event,x86_pmu_events_group,typed kernel symbol,77673,40482,40482
+701,zhaoxin_pmu_disable_event,x86_pmu_caps_group,typed kernel symbol,77657,40482,40482
+701,zhaoxin_pmu_disable_event,x86_pmu_attrs,typed kernel symbol,77652,2809,26616
+701,zhaoxin_pmu_disable_event,.str.27.11308,missing or ambiguous image VAR,,,
+701,zhaoxin_pmu_disable_event,.str.60.8185,missing or ambiguous image VAR,,,
+701,zhaoxin_pmu_disable_event,events_attr,typed kernel symbol,57890,2803,26614
+701,zhaoxin_pmu_disable_event,.str.23.712,missing or ambiguous image VAR,,,
+701,zhaoxin_pmu_disable_event,x86_pmu_caps_attrs,typed kernel symbol,77656,2809,26616
+701,zhaoxin_pmu_disable_event,dev_attr_rdpmc,typed kernel symbol,54745,54847,54847
+701,zhaoxin_pmu_disable_event,event_attr_CPU_CYCLES,typed kernel symbol,57150,66722,66722
+701,zhaoxin_pmu_disable_event,event_attr_INSTRUCTIONS,typed kernel symbol,57151,66722,66722
+701,zhaoxin_pmu_disable_event,event_attr_CACHE_REFERENCES,typed kernel symbol,57149,66722,66722
+701,zhaoxin_pmu_disable_event,event_attr_CACHE_MISSES,typed kernel symbol,57148,66722,66722
+701,zhaoxin_pmu_disable_event,event_attr_BRANCH_INSTRUCTIONS,typed kernel symbol,57145,66722,66722
+701,zhaoxin_pmu_disable_event,event_attr_BRANCH_MISSES,typed kernel symbol,57146,66722,66722
+701,zhaoxin_pmu_disable_event,event_attr_BUS_CYCLES,typed kernel symbol,57147,66722,66722
+701,zhaoxin_pmu_disable_event,event_attr_STALLED_CYCLES_FRONTEND,typed kernel symbol,57154,66722,66722
+701,zhaoxin_pmu_disable_event,event_attr_STALLED_CYCLES_BACKEND,typed kernel symbol,57153,66722,66722
+701,zhaoxin_pmu_disable_event,event_attr_REF_CPU_CYCLES,typed kernel symbol,57152,66722,66722
+701,zhaoxin_pmu_disable_event,dev_attr_max_precise,typed kernel symbol,54687,54847,54847
+701,zhaoxin_pmu_disable_event,.str.61.199,missing or ambiguous image VAR,,,
+701,zhaoxin_pmu_disable_event,.str.51.188,missing or ambiguous image VAR,,,
+701,zhaoxin_pmu_disable_event,.str.20.745,missing or ambiguous image VAR,,,
+701,zhaoxin_pmu_disable_event,.str.53.186,missing or ambiguous image VAR,,,
+701,zhaoxin_pmu_disable_event,.str.54.185,missing or ambiguous image VAR,,,
+701,zhaoxin_pmu_disable_event,.str.55.184,missing or ambiguous image VAR,,,
+701,zhaoxin_pmu_disable_event,.str.56.183,missing or ambiguous image VAR,,,
+701,zhaoxin_pmu_disable_event,.str.57.182,missing or ambiguous image VAR,,,
+701,zhaoxin_pmu_disable_event,.str.58.181,missing or ambiguous image VAR,,,
+701,zhaoxin_pmu_disable_event,.str.59.180,missing or ambiguous image VAR,,,
+701,zhaoxin_pmu_disable_event,.str.60.179,missing or ambiguous image VAR,,,
+701,zhaoxin_pmu_disable_event,.str.64.197,missing or ambiguous image VAR,,,
+701,zhaoxin_pmu_disable_event,.str.27.11308,source initializer only,,,
+701,zhaoxin_pmu_disable_event,.str.60.8185,source initializer only,,,
+701,zhaoxin_pmu_disable_event,.str.23.712,source initializer only,,,
+701,zhaoxin_pmu_disable_event,.str.61.199,source initializer only,,,
+701,zhaoxin_pmu_disable_event,.str.51.188,source initializer only,,,
+701,zhaoxin_pmu_disable_event,.str.20.745,source initializer only,,,
+701,zhaoxin_pmu_disable_event,.str.53.186,source initializer only,,,
+701,zhaoxin_pmu_disable_event,.str.54.185,source initializer only,,,
+701,zhaoxin_pmu_disable_event,.str.55.184,source initializer only,,,
+701,zhaoxin_pmu_disable_event,.str.56.183,source initializer only,,,
+701,zhaoxin_pmu_disable_event,.str.57.182,source initializer only,,,
+701,zhaoxin_pmu_disable_event,.str.58.181,source initializer only,,,
+701,zhaoxin_pmu_disable_event,.str.59.180,source initializer only,,,
+701,zhaoxin_pmu_disable_event,.str.60.179,source initializer only,,,
+701,zhaoxin_pmu_disable_event,.str.64.197,source initializer only,,,
+703,zhaoxin_get_event_constraints,x86_pmu,typed kernel symbol,77646,77645,77645
+703,zhaoxin_get_event_constraints,unconstrained,typed kernel symbol,76031,57487,57487
+2342,ibt_setup,.str.36.24377,missing or ambiguous image VAR,,,
+2342,ibt_setup,.str.1.2960,missing or ambiguous image VAR,,,
+2342,ibt_setup,ibt_fatal,source layout mismatch,,,
+3478,wq_nice_store,wq_pool_mutex,typed kernel symbol,77433,64413,64413
+3478,wq_nice_store,print_type_format_s8,source layout mismatch,,,
+3478,wq_nice_store,init_task,typed kernel symbol,60982,72935,72935
+3478,wq_nice_store,init_stack,missing or ambiguous image VAR,,,
+3478,wq_nice_store,init_mm,typed kernel symbol,60929,64038,64038
+3478,wq_nice_store,init_struct_pid,typed kernel symbol,60979,67111,67111
+3478,wq_nice_store,init_signals,typed kernel symbol,60970,71568,71568
+3478,wq_nice_store,init_cred,typed kernel symbol,60880,54169,54169
+3478,wq_nice_store,init_fs,typed kernel symbol,60901,59047,59047
+3478,wq_nice_store,init_files,typed kernel symbol,60898,58333,58333
+3478,wq_nice_store,init_nsproxy,typed kernel symbol,60936,64906,64906
+3478,wq_nice_store,init_sighand,typed kernel symbol,60968,71559,71559
+3478,wq_nice_store,__top_init_kernel_stack,missing or ambiguous image VAR,,,
+3478,wq_nice_store,init_top_pgt,missing or ambiguous image VAR,,,
+3478,wq_nice_store,init_user_ns,typed kernel symbol,60994,76511,76511
+3478,wq_nice_store,init_pid_ns,typed kernel symbol,60944,67122,67122
+3478,wq_nice_store,root_user,typed kernel symbol,70216,76532,76532
+3478,wq_nice_store,init_ucounts,typed kernel symbol,60988,75942,75942
+3478,wq_nice_store,init_groups,typed kernel symbol,60908,59952,59952
+3478,wq_nice_store,init_uts_ns,missing or ambiguous image VAR,,,
+3478,wq_nice_store,init_uts_ns,source initializer only,,,
+3484,wq_affinity_strict_store,print_type_format_s8,source layout mismatch,,,
+3484,wq_affinity_strict_store,wq_pool_mutex,typed kernel symbol,77433,64413,64413
+3484,wq_affinity_strict_store,init_task,typed kernel symbol,60982,72935,72935
+3484,wq_affinity_strict_store,init_stack,missing or ambiguous image VAR,,,
+3484,wq_affinity_strict_store,init_mm,typed kernel symbol,60929,64038,64038
+3484,wq_affinity_strict_store,init_struct_pid,typed kernel symbol,60979,67111,67111
+3484,wq_affinity_strict_store,init_signals,typed kernel symbol,60970,71568,71568
+3484,wq_affinity_strict_store,init_cred,typed kernel symbol,60880,54169,54169
+3484,wq_affinity_strict_store,init_fs,typed kernel symbol,60901,59047,59047
+3484,wq_affinity_strict_store,init_files,typed kernel symbol,60898,58333,58333
+3484,wq_affinity_strict_store,init_nsproxy,typed kernel symbol,60936,64906,64906
+3484,wq_affinity_strict_store,init_sighand,typed kernel symbol,60968,71559,71559
+3484,wq_affinity_strict_store,__top_init_kernel_stack,missing or ambiguous image VAR,,,
+3484,wq_affinity_strict_store,init_top_pgt,missing or ambiguous image VAR,,,
+3484,wq_affinity_strict_store,init_user_ns,typed kernel symbol,60994,76511,76511
+3484,wq_affinity_strict_store,init_pid_ns,typed kernel symbol,60944,67122,67122
+3484,wq_affinity_strict_store,root_user,typed kernel symbol,70216,76532,76532
+3484,wq_affinity_strict_store,init_ucounts,typed kernel symbol,60988,75942,75942
+3484,wq_affinity_strict_store,init_groups,typed kernel symbol,60908,59952,59952
+3484,wq_affinity_strict_store,init_uts_ns,missing or ambiguous image VAR,,,
+3484,wq_affinity_strict_store,init_uts_ns,source initializer only,,,
+3488,max_active_store,print_type_format_s8,source layout mismatch,,,

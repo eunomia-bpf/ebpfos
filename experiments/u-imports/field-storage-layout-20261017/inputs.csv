@@ -1,0 +1,12 @@
+path,bytes,sha256,borrowed
+/workspaces/repository/.build/u-field-layout-20261017/before-kernel-globals.so,805304,fb6c84249f8055adc6af65a908c2bc538f927dcd34d7fc95cad552e62237f693,0
+/workspaces/repository/.build/u-field-layout-20261017/after-kernel-globals.so,805304,21a3b95d43edc6ed7d1d88f7a0678046703b662108818406711b1b061fd34752,0
+/workspaces/repository/.build/u-field-layout-20261017/before-types.so,2370968,c06efb7e663d7a89a5e570b4ba44f2b2add9aa93be758dbf70ab5cf4ad8daea5,0
+/workspaces/repository/.build/u-field-layout-20261017/after-types.so,2370968,7dae87d2d49491043bae6d3bec91ef5e935d4ca7791f4010e90f42601fffe9f2,0
+/workspaces/repository/.build/u-field-layout-20261017/field-tool,2808392,acb51bdce6c8506b9744cea7c1b5f71501e51ed8308eafb8d883d4cdf3b622cb,0
+/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/prepared/linked.bc,145108612,0fb2aafa416ddc4ef682b708758fac2557074528caf640fa659d41400acaee02,1
+/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0,1
+/workspaces/canonical/wk-live-20261017/admission/image/vmlinux,77205144,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd,1
+/workspaces/canonical/wk-live-20261017/admission/image/arch/x86/boot/bzImage,3437568,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced,1
+/workspaces/repository/results/rt-cpu-arrivals-20261017-01/execution-image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0,1
+/workspaces/repository/results/rt-cpu-arrivals-20261017-01/execution-image/bzImage,3445760,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83,1

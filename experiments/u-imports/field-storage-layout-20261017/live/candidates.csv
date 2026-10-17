@@ -1,0 +1,45 @@
+function,source_file,emitted,linked,newly_linked,updated,retained_first,retained_second,offered_update,offered_update_accepted,stage,load_first,load_second,cold_link,eligible,offered_cold_link,first_only_cold_link,second_only_cold_link,reason
+x86_pmu_dead_cpu,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+x86_pmu_prepare_cpu,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+x86_pmu_starting_cpu,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+perf_get_x86_pmu_capability,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+perf_get_hw_event_config,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+x86_perf_get_lbr,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+x86_pmu_dying_cpu,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+is_visible,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+x86_pmu_disable,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+x86_pmu_max_precise,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+x86_pmu_disable_all,,False,False,False,False,False,False,False,,native-boundary,,,,,,,,LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+perf_events_lapic_init,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+perf_check_microcode,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+arch_perf_update_userpage,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+amd_pmu_test_overflow_topbit,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+amd_pmu_v2_enable_event,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+amd_pmu_limit_period,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+amd_branches_is_visible,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+amd_pmu_lbr_enable_all,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41272 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+check_msr,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41241 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+amd_pmu_lbr_disable_all,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41272 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+acr_is_visible,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+default_is_visible,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+evtsel_ext_is_visible,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+umask2_show,,True,False,False,False,False,False,False,,,-13,-13,-13,0,,,,;  @ core.c:5534 | 43: (5d) if r0 != r1 goto pc+21       ; R0=0xff0000000000 R1=0xff0000000000 | ;  @ core.c:5535 | 44: (72) *(u8 *)(r6 +17) = 10 | R6 invalid mem access 'mem_or_null' | processed 37 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lbr_is_visible,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+exra_is_visible,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+mem_is_visible,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+td_is_visible,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+intel_pmu_has_pebs_counter_group,,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""intel_pmu_has_pebs_counter_group"", ""status"": ""emitted_native_contract_argument_0""}]"
+intel_pmu_large_pebs_flags,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+__x86_pmu_enable_event.422,,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""__x86_pmu_enable_event.422"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""__x86_pmu_enable_event.422"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}]}]"
+intel_pmu_check_period,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+intel_pmu_aux_output_match,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+x86_pmu_disable_event,,False,False,False,False,False,False,False,,emit,,,,,,,,"[{""function"": ""x86_pmu_disable_event"", ""status"": ""no_entry_trace_site""}]"
+pebs_update_adaptive_cfg,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+intel_pmu_lbr_reset_32,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+intel_pmu_lbr_reset_64,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+intel_pmu_lbr_restore,,False,False,False,False,False,False,False,,image-link,,,,,,,,image-link: CPU root use needs symbolic source emission
+intel_pmu_lbr_reset,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+intel_pmu_lbr_enable_all,,False,False,False,False,False,False,False,,native-boundary,,,,,,,,LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR
+intel_pmu_arch_lbr_reset,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41272 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p4_pmu_disable_all,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41271 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+zhaoxin_pmu_enable_all,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,

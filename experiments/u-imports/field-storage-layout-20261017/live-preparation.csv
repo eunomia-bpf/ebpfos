@@ -1,0 +1,45 @@
+function,status,stage,reason,object,fields
+__x86_pmu_enable_event.422,native,emit,emit: 1,,
+acr_is_visible,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/412/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/412/component/fields.tsv
+amd_branches_is_visible,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/257/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/257/component/fields.tsv
+amd_pmu_lbr_disable_all,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/292/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/292/component/fields.tsv
+amd_pmu_lbr_enable_all,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/291/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/291/component/fields.tsv
+amd_pmu_limit_period,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/252/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/252/component/fields.tsv
+amd_pmu_test_overflow_topbit,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/238/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/238/component/fields.tsv
+amd_pmu_v2_enable_event,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/243/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/243/component/fields.tsv
+arch_perf_update_userpage,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/223/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/223/component/fields.tsv
+check_msr,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/388/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/388/component/fields.tsv
+default_is_visible,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/405/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/405/component/fields.tsv
+evtsel_ext_is_visible,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/414/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/414/component/fields.tsv
+exra_is_visible,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/426/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/426/component/fields.tsv
+intel_pmu_arch_lbr_reset,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/611/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/611/component/fields.tsv
+intel_pmu_aux_output_match,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/479/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/479/component/fields.tsv
+intel_pmu_check_period,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/478/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/478/component/fields.tsv
+intel_pmu_has_pebs_counter_group,native,emit,native-entry: emitted_native_contract_argument_0,,
+intel_pmu_large_pebs_flags,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/432/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/432/component/fields.tsv
+intel_pmu_lbr_enable_all,native,native-boundary,native-boundary: -6,,
+intel_pmu_lbr_reset,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/581/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/581/component/fields.tsv
+intel_pmu_lbr_reset_32,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/579/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/579/component/fields.tsv
+intel_pmu_lbr_reset_64,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/580/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/580/component/fields.tsv
+intel_pmu_lbr_restore,native,image-link,image-link: 7,,
+is_visible,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/170/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/170/component/fields.tsv
+lbr_is_visible,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/418/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/418/component/fields.tsv
+mem_is_visible,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/428/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/428/component/fields.tsv
+p4_pmu_disable_all,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/621/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/621/component/fields.tsv
+pebs_update_adaptive_cfg,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/541/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/541/component/fields.tsv
+perf_check_microcode,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/222/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/222/component/fields.tsv
+perf_events_lapic_init,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/218/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/218/component/fields.tsv
+perf_get_hw_event_config,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/230/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/230/component/fields.tsv
+perf_get_x86_pmu_capability,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/229/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/229/component/fields.tsv
+td_is_visible,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/429/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/429/component/fields.tsv
+umask2_show,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/417/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/417/component/fields.tsv
+x86_perf_get_lbr,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/618/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/618/component/fields.tsv
+x86_pmu_dead_cpu,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/166/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/166/component/fields.tsv
+x86_pmu_disable,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/173/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/173/component/fields.tsv
+x86_pmu_disable_all,native,native-boundary,native-boundary: -6,,
+x86_pmu_disable_event,native,emit,native-entry: no_entry_trace_site,,
+x86_pmu_dying_cpu,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/168/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/168/component/fields.tsv
+x86_pmu_max_precise,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/197/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/197/component/fields.tsv
+x86_pmu_prepare_cpu,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/165/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/165/component/fields.tsv
+x86_pmu_starting_cpu,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/167/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/167/component/fields.tsv
+zhaoxin_pmu_enable_all,emitted,,,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/699/component/component.o,/workspaces/repository/.build/u-field-layout-20261017/live-prepare/699/component/fields.tsv

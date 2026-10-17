@@ -134,3 +134,11 @@ The [producer-contract batch](../../experiments/u-imports/inferred-bound-contrac
 therefore enables no field-read promotion. Its load-only reachability callers
 retain their existing explicit precondition guards; they are never activation
 adapters or executed source paths.
+
+Stored callback descriptions may retain a nominal forward enum when no enum
+value is embedded in that pointer slot. The real kernel allocation still
+requires its complete enclosing record and persistent VAR; direct enum data
+and actual call ABIs remain complete checks. This [storage batch](../../experiments/u-imports/field-storage-layout-20261017/analysis.md)
+removes181 layout stops and links32 new names through the common framework.
+It derives no field invariant: every writer, initializer and phase must still
+satisfy the property before a read can assume it.

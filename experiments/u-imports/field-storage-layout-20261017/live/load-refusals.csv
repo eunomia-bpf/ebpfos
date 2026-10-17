@@ -1,0 +1,25 @@
+arm,function,copy,load_rc,log,checked_function,instruction,operation,call_target,diagnostic,processed,instruction_limit
+compiled,amd_pmu_lbr_enable_all,first,-2,results/u-field-layout-20261017/live-run-current/kvm/compiled/amd_pmu_lbr_enable_all-first.verifier.gz,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+compiled,amd_pmu_lbr_enable_all,second,-2,results/u-field-layout-20261017/live-run-current/kvm/compiled/amd_pmu_lbr_enable_all-second.verifier.gz,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+compiled,check_msr,first,-2,results/u-field-layout-20261017/live-run-current/kvm/compiled/check_msr-first.verifier.gz,,,,,kfunc btf_id 41241 is not registered as a KOperation,0,1000000
+compiled,check_msr,second,-2,results/u-field-layout-20261017/live-run-current/kvm/compiled/check_msr-second.verifier.gz,,,,,kfunc btf_id 41241 is not registered as a KOperation,0,1000000
+compiled,amd_pmu_lbr_disable_all,first,-2,results/u-field-layout-20261017/live-run-current/kvm/compiled/amd_pmu_lbr_disable_all-first.verifier.gz,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+compiled,amd_pmu_lbr_disable_all,second,-2,results/u-field-layout-20261017/live-run-current/kvm/compiled/amd_pmu_lbr_disable_all-second.verifier.gz,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+compiled,umask2_show,first,-13,results/u-field-layout-20261017/live-run-current/kvm/compiled/umask2_show-first.verifier.gz,umask2_show,44,*(u8 *)(r6 +17) = 10,,R6 invalid mem access 'mem_or_null',37,1000000
+compiled,umask2_show,second,-13,results/u-field-layout-20261017/live-run-current/kvm/compiled/umask2_show-second.verifier.gz,umask2_show,44,*(u8 *)(r6 +17) = 10,,R6 invalid mem access 'mem_or_null',37,1000000
+compiled,intel_pmu_arch_lbr_reset,first,-2,results/u-field-layout-20261017/live-run-current/kvm/compiled/intel_pmu_arch_lbr_reset-first.verifier.gz,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+compiled,intel_pmu_arch_lbr_reset,second,-2,results/u-field-layout-20261017/live-run-current/kvm/compiled/intel_pmu_arch_lbr_reset-second.verifier.gz,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+compiled,p4_pmu_disable_all,first,-2,results/u-field-layout-20261017/live-run-current/kvm/compiled/p4_pmu_disable_all-first.verifier.gz,,,,,kfunc btf_id 41271 is not registered as a KOperation,0,1000000
+compiled,p4_pmu_disable_all,second,-2,results/u-field-layout-20261017/live-run-current/kvm/compiled/p4_pmu_disable_all-second.verifier.gz,,,,,kfunc btf_id 41271 is not registered as a KOperation,0,1000000
+failure,amd_pmu_lbr_enable_all,first,-2,results/u-field-layout-20261017/live-run-current/kvm/failure/amd_pmu_lbr_enable_all-first.verifier.gz,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+failure,amd_pmu_lbr_enable_all,second,-2,results/u-field-layout-20261017/live-run-current/kvm/failure/amd_pmu_lbr_enable_all-second.verifier.gz,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+failure,check_msr,first,-2,results/u-field-layout-20261017/live-run-current/kvm/failure/check_msr-first.verifier.gz,,,,,kfunc btf_id 41241 is not registered as a KOperation,0,1000000
+failure,check_msr,second,-2,results/u-field-layout-20261017/live-run-current/kvm/failure/check_msr-second.verifier.gz,,,,,kfunc btf_id 41241 is not registered as a KOperation,0,1000000
+failure,amd_pmu_lbr_disable_all,first,-2,results/u-field-layout-20261017/live-run-current/kvm/failure/amd_pmu_lbr_disable_all-first.verifier.gz,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+failure,amd_pmu_lbr_disable_all,second,-2,results/u-field-layout-20261017/live-run-current/kvm/failure/amd_pmu_lbr_disable_all-second.verifier.gz,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+failure,umask2_show,first,-13,results/u-field-layout-20261017/live-run-current/kvm/failure/umask2_show-first.verifier.gz,umask2_show,44,*(u8 *)(r6 +17) = 10,,R6 invalid mem access 'mem_or_null',37,1000000
+failure,umask2_show,second,-13,results/u-field-layout-20261017/live-run-current/kvm/failure/umask2_show-second.verifier.gz,umask2_show,44,*(u8 *)(r6 +17) = 10,,R6 invalid mem access 'mem_or_null',37,1000000
+failure,intel_pmu_arch_lbr_reset,first,-2,results/u-field-layout-20261017/live-run-current/kvm/failure/intel_pmu_arch_lbr_reset-first.verifier.gz,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+failure,intel_pmu_arch_lbr_reset,second,-2,results/u-field-layout-20261017/live-run-current/kvm/failure/intel_pmu_arch_lbr_reset-second.verifier.gz,,,,,kfunc btf_id 41272 is not registered as a KOperation,0,1000000
+failure,p4_pmu_disable_all,first,-2,results/u-field-layout-20261017/live-run-current/kvm/failure/p4_pmu_disable_all-first.verifier.gz,,,,,kfunc btf_id 41271 is not registered as a KOperation,0,1000000
+failure,p4_pmu_disable_all,second,-2,results/u-field-layout-20261017/live-run-current/kvm/failure/p4_pmu_disable_all-second.verifier.gz,,,,,kfunc btf_id 41271 is not registered as a KOperation,0,1000000

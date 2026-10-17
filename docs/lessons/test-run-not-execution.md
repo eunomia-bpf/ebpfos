@@ -148,3 +148,16 @@ scheduler body's execution status. Both attempts stay in the cited raw run.
 
 
 The [October16 destructive-dispatch controls](../../experiments/p-asm-files/native-destructive-dispatch-20261016/analysis.md) first omit BPF_F_EBPFOS_COMPONENT and then set syscall test repeat=1. The former refuses load; the latter loads but returns EINVAL before invocation. Use the actual component interface and syscall default repeat=0; unchanged BPF bytes then execute the invalid-target failure path. The separate middle boot supplies16,384 native userspace pairs, while the final boot supplies checked-call execution and the capability refusal. Neither is original scheduler activation evidence.
+
+## October 17: an unreachable terminal trap still marked the program
+
+The [field-storage replay/CSVs](../../experiments/u-imports/field-storage-layout-20261017/analysis.md)
+admits its private period fixture, then records actual `rc=-1,errno=1` at
+test-run. `bpf_prog_test_run` refuses `kop_terminal_effect` programs before
+invocation, even when this caller's non-NULL private objects make the source
+trap unreachable. Inlining the private call and ordinary LLVM optimization
+remove that unreachable branch before code generation; no bytecode or kernel
+check is changed. The corrected native/BPF guests match256 full8-KiB buffers.
+The failed invocation remains unexecuted evidence, and a larger serial export
+that timed out supplies no completed comparison. Production source bodies
+and the32 in-place links retain their ordinary checks.
