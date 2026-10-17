@@ -1,0 +1,2 @@
+before_phase,before_stale_rc,after_phase,after_rc,old_publisher_pid,new_publisher_pid,compiler_pid,compiler_interrupted,new_KVM_calls
+scoped compiler/verifier running; verdicts pending,1,scoped compiler/verifier running; verdicts pending,pending,3494110,3525254,3450340,False,0

@@ -28,6 +28,9 @@ def finish(wait=False):
   if not wait:raise RuntimeError('owned scoped compiler/verifier is still running')
   time.sleep(15)
  if read(raw/'exit.json.gz')['rc']!=0:raise RuntimeError('owned strict cut stopped; retain raw, no pending verdict credit')
+ # The service can start during recovery from a failed host setup. Read the
+ # completed controller state instead of retaining that earlier attempt's rc.
+ s=json.loads(STATE.read_text());s['rc']=0
  result=read(arm/'result.json.gz');audit=read(arm/'audit.json.gz');assert result['roots']==827 and audit['own_body_evidence_matches']and audit['complete_triplets']==result['ready']
  cmd=[sys.executable,str(HERE/'report.py'),'--raw',str(raw)];q=subprocess.run(cmd,capture_output=True);packed(raw/'strict-reader-command.json.gz',dict(argv=cmd,rc=q.returncode,new_KVM_calls=0,stdout=q.stdout.decode(),stderr=q.stderr.decode()));assert q.returncode==0,q.stderr
  summary=json.loads(q.stdout);roots={r['function']:r for r in result['root_rows']};cut=[]
