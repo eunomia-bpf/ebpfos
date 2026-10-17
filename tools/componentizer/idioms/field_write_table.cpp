@@ -26,6 +26,7 @@
 #include "image_global_pointer_cells.h"
 #include "container_argument_contracts.h"
 #include "source_argument_storage.h"
+#include "source_access_storage.h"
 #include "embedded_writer_fields.h"
 #include "native_returned_storage.h"
 #include "../plan/asm_lifter.h"
@@ -213,6 +214,7 @@ struct Binding {
 // BTF and the compiler's physical storage matcher (including real padding).
 static ebpfos::ImageTypes *StorageTypes;
 static DenseMap<GlobalVariable *,ebpfos::Address> OriginalStorageRoots;
+static std::unique_ptr<ebpfos::SourceAccessStorage> SourceAccesses;
 // A constructor may allocate untyped bytes but return one exact object through
 // its original record-pointer prototype. Recover that declared storage layout
 // for its writes. This is not an allocation, alias, bounds, lifetime or non-null
@@ -965,7 +967,8 @@ static std::vector<Binding> loadedInductionBindings(Value *destination,Function 
   return result;
 }
 static std::vector<Binding> loadingBindings(Value *destination, Function &function,
-    const btf_type *signature, const ebpfos::BTF &image, bool bounded=false) {
+    const btf_type *signature, const ebpfos::BTF &image, bool bounded=false,
+    unsigned accessBytes=0) {
   SmallPtrSet<Value *,16> joins;
   auto result=loadingBindingsImpl(destination,function,signature,image,bounded,joins);
   if(result.empty() && bounded) {
@@ -979,6 +982,15 @@ static std::vector<Binding> loadingBindings(Value *destination, Function &functi
     if(source.root)result.push_back(source);
   }
   if(result.empty() && !bounded)result=loadedInductionBindings(destination,function,signature,image);
+  // A source access may survive capture after its pointer's declared origin
+  // has been erased. This names only this instruction's write coordinates,
+  // never an all-writer fact or a capability for the captured pointer.
+  if(result.empty() && !bounded && accessBytes && SourceAccesses)
+    for(auto address:SourceAccesses->writes(destination,accessBytes)) {
+      Binding binding;binding.root=address.object;binding.offset=address.offset;
+      binding.origin="source_aggregate_access";binding.reason="";
+      binding.unresolvedStorage=true;result.push_back(std::move(binding));
+    }
   return result;
 }
 
@@ -1666,6 +1678,8 @@ int main(int argc,char **argv) {
   ebpfos::ImageTypes storage(Image.c_str(),module->getDataLayout());
   StorageTypes=&storage;
   const auto &image=storage.image;
+  SourceAccesses=std::make_unique<ebpfos::SourceAccessStorage>(*module,storage,
+      [&](Type *type,unsigned id){return x86_effects::matchesStorage(storage,type,id);});
   if (!image.data) { errs()<<image.error<<'\n'; return 1; }
   // Keep original IDs: deduplication would renumber the kernel's types.
   if (btf__pointer_size(image.data)!=module->getDataLayout().getPointerSize(0)) {
@@ -1847,7 +1861,7 @@ int main(int argc,char **argv) {
       if (loadTable && bytes && (sourceBytes || (value &&
           (value->getType()->isIntegerTy() || value->getType()->isPointerTy()))) &&
           !isa<AllocaInst>(getUnderlyingObject(destination))) {
-        auto bindings=loadingBindings(destination,function,signature,image);
+        auto bindings=loadingBindings(destination,function,signature,image,false,bytes);
         auto embedded=embeddedWriterBindings(destination,function,signature,image,bytes);
         bindings.insert(bindings.end(),embedded.begin(),embedded.end());
         for (auto binding:bindings) {

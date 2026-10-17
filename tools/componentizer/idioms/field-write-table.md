@@ -43,6 +43,15 @@ matching their lowered destination. C typedef aliases compare through their
 underlying layouts while qualifiers and pointer tags retain their checks.
 [Source-write group and differential records](../../../experiments/u-imports/source-cpu-write-authority-20261014/analysis.md).
 
+An outlined worker may also retain an explicit aggregate GEP after its pointer
+passes through an erased capture frame. For loading declarations only, match
+that aggregate against its complete source debug declaration and the actual
+native physical layout, then describe this store's constant in-object span.
+Conflicting or missing declarations, changed layouts and foreign address spaces
+remain unresolved. The active worker owns the row; no caller permission is
+copied. This supplies no pointer capability, all-writer closure or read fact.
+[Complete storage-group comparison and controls](../../../experiments/u-imports/source-access-authority-20261017/analysis.md).
+
 Direct argument fields and exact loaded pointer-field chains are supported.
 No pointer trust, nullability, ownership or lifetime is invented. Pointer
 representations, unions, bitfields, padding, dynamic offsets, erased addresses

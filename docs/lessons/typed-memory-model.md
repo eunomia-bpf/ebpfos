@@ -1,5 +1,7 @@
 # Repeated narrow contracts signaled a memory-model gap
 
+The [capture-source write comparison](../../experiments/u-imports/source-access-authority-20261017/analysis.md) recovers47 exact worker-owned declarations from complete source aggregate GEPs,advancing13 of77 bodies with no admission or loss. Their captured pointers still need the verifier's actual write/lifetime proof. Keep this source-layout fallback out of all-writer inference; a declared field is not a live linked-node capability.
+
 The [discarded union-store restriction](../../experiments/u-imports/union-store-negative-20261017/analysis.md) shows why accepting scalar union representation writes is not evidence of a pointer safety defect. The actual reload remains scalar and its dereference refuses. Rejecting every alternate pointer view loses11 of20 admitted real bodies without justifying a stronger read fact. Preserve valid representation writes and distinguish field permission, stored-value checks and actual read facts before changing the verifier. The candidate was discarded; the initial control oracle is explicitly corrected.
 
 The [mixed packet/object correction](../../experiments/u-imports/sized-object-contracts-20261017/analysis.md)

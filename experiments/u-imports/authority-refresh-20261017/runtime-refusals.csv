@@ -1,0 +1,3 @@
+function,module,status,stage,reason,diagnostic
+init_file,fs,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""init_file"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""init_file"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+post_alloc_hook,mm,native,emit,native-entry: no_entry_trace_site,{}
