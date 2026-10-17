@@ -19,3 +19,8 @@ and is not credited to this test repair. Original failure and corrected logs,
 commands and fixture outputs are retained under the raw root; the adjacent
 [CSV](regressions.csv) records the final paired checks. Replaceable-in-place
 gain **0**; inserted runtime checks **0**.
+
+The build path above is now retired after the product push; its exact before
+and after source/tools/fixtures remain in the current raw `build.tar.gz`, with
+member identities recorded in [archives.csv](archives.csv). The original
+failure and corrected host logs remain under the current raw root.

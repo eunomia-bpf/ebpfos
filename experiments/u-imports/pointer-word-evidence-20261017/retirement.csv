@@ -1,0 +1,3 @@
+path,files,logical_bytes,allocated_bytes,removed
+.build/u-pointer-word-evidence-20261017,7805,177869180,199921664,1
+results/u-symbolic-field-effects-20261017,74,30158461,30420992,1

@@ -147,3 +147,15 @@ bytes** (226,496,512 allocated). All3,776 archive members matched; the pushed
 SHA was rechecked and inventory persisted before either deletion. Zero U build
 trees remain; current compressed source/tools/metadata/controls and unchanged
 32-name source handoff stay. [Inventory](retirement.csv).
+
+The raw root `results/u-symbolic-field-effects-20261017/` and its archive are
+now **retired**, after this analysis/CSV and the successor product were pushed.
+All thirteen after metadata tables survive exactly as the successor's before
+tables in `results/u-pointer-word-evidence-20261017/build.tar.gz`; the older
+before tables/tool snapshots/logs are not independently available. Committed
+analysis/CSV retain their recorded measurements. The unchanged 32-name source,
+authority and private-differential-summary packet moved to the successor's
+`previous-live-handoff/`; historical live KVM transcripts remain unavailable.
+[Successor analysis](../pointer-word-evidence-20261017/analysis.md),
+[table equality](../pointer-word-evidence-20261017/preceding-metadata.csv) and
+[retirement](../pointer-word-evidence-20261017/retirement.csv).

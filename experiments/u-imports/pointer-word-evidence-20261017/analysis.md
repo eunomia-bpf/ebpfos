@@ -63,8 +63,7 @@ One older CPU-store suite remains a **known failure in both arms**: it expects
 `unknown_base` to be absent, but the existing analysis describes its destination.
 All five output tables are byte-identical before/after. That exclusion is not
 waived and the suite is not counted as passing. The first legacy bounded-pair
-assertion and the initial missing-baseline argument diagnostics are also
-retained, followed by the corrected invocations. [Open controls](known-controls.csv).
+assertion is retained, followed by the corrected adapted invocation. [Open controls](known-controls.csv).
 
 [Saved WK stops](saved-stops.csv) are historical, not fresh loads. Six affected
 names in the completed prefix still stop at storage, source assembly or native
@@ -78,3 +77,10 @@ not new loop completion evidence.
 The unchanged prior 32-name source/authority/private-differential-summary packet
 is retained under `previous-live-handoff/` with [hashes](retained-handoff.csv).
 It grants no new gain; its original live KVM transcripts remain retired.
+
+After `9c98c0e9c` reached origin/main, the member-checked build and the preceding
+symbolic-field raw directory were retired: **7,879 files / 208,027,641 logical
+bytes** (230,342,656 allocated). The pushed archive SHA was rechecked and the
+inventory was fsynced before deleting either explicit owned root. Zero U build
+trees remain. Current compressed source/tools/metadata/checks and the unchanged
+32-name source packet stay under this report's raw root. [Inventory](retirement.csv).
