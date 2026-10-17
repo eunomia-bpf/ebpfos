@@ -3,12 +3,12 @@
 <!-- WK REAL ENTRY -->
 | Scope | Linked in place | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| kernel/sched | **251/827** | Unmeasured on current image | Unmeasured |
+| kernel/sched | **255/827** | Unmeasured on current image | Unmeasured |
 | VFS core fs/*.c | **13/1,684** | Unmeasured on current image | Unmeasured |
-| Whole image | **354/20,965** | Unmeasured on current image | Unmeasured |
+| Whole image | **358/20,965** | Unmeasured on current image | Unmeasured |
 | BusyBox paths | **134/1,012** | Unmeasured on current image | Unmeasured |
 
-RT integrates2 scheduler logic/0 wrappers on new8517 image744c;all354 restore,5,226 bytes match.352 prior object/field pairs exact;24 IR inputs differ. Older8fea replay measured65 scheduler/12 VFS/154 whole/119 BusyBox fixed-window entries;those hits do not transfer. [Current coherent cohort/physical readback](../../docs/history/wk-runs/wk-runtime-progress-20261015/linked354-readback.md);[prior actual entry counters](../eval/linked352/analysis.md).
+RT adds4 scheduler logic/0 wrappers on new8518 imageaa83;all358 restore under one journal,3,580 entry-byte checks pass.338 prior triples exact;16 graphs differ. Earlier8fea replay measured65 scheduler/12 VFS/154 whole/119 BusyBox fixed-window entries;hits do not transfer. [Current cohort/physical readback](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-234507-linked255/analysis.md);[earlier counters](../eval/linked352/analysis.md).
 <!-- END WK REAL ENTRY -->
 
 <!-- WK HUB BOARD -->
@@ -17,21 +17,20 @@ Six scoped native hub bodies in image `fb4facfe88af` retain a fixed compiled/own
 
 Target **kernel/sched:** **813 compiled /323 own-body admitted /81 closure-complete** of827;delta **+1/+17/0** (`4dd5ebe17`,aeda image). Own gains17 logic/0 wrappers/0 losses. First stops17 newly admitted/20 advanced(19 dependency,1 stack)/0 regressed.518 verdict reuses/293 fresh;115.71min misses the one-hour target. [All flags/deltas/closure](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/joined-readback.md). Incremental827-only refresh `f976c2d8d` is active: [setup](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261017T022753Z/setup.md). Compiler-only checkpoint: **814/827** (1 gains/0 losses); own-body/closure pending. [CSV](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261017T022753Z/sched-compile/analysis.md). Next serialized cut uses744c/8517 bindings;[actual registration/queue](../../docs/history/wk-runs/wk-runtime-progress-20261015/linked354-scheduler-refresh.md).
 
-**564 compiled-but-unlinked:**355 named rejects/94 unchecked/115 own-admitted runtime obligations. Actual named verifier leaders:
+**558 compiled-but-unlinked:**353 named rejects/94 unchecked/111 own-admitted runtime obligations. Actual named verifier leaders:
 
 | Normalized cause | Named rejects | Owners |
 |---|---:|---|
 | Native pointee must be scalar/scalar-only struct | 77 | P/V |
 | Must be referenced or trusted | 31 | U/V |
 | Invalid scalar memory access | 22 | U/V |
-| Map write forbidden | 20 | U/V |
+| Map write forbidden | 18 | U/V |
 | Pointer-store destination not writable | 16 | U/V |
 | Dependency not compiled | 0 | P/U/V/SC |
 | Inline assembly | 0 | P |
 | Unimplemented opcode | 0 | U |
 
-[Every class/owner](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-234507-linked249/verifier-stops.md). Pointee77 includes8 logic/69 instrumentation;trust31 is logic. Extent67 means4 named/63 unchecked;entry42 is a linking obligation. Complete [cause-first frontier](scheduler-frontier.md) retains dependency-not-compiled6,assembly0,opcode0. Uncompiled `wake_q_add` blocks536/564 overlapping roots(U/V);`do_idle`2(U),`housekeeping_setup`2(P). Eight new unlinked own admissions have actual CPU symbolic-source refusals(P/U),**0 new links**;[716 real providers](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/entry-arrival.md).
-
+[Every class/PC/owner](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-234507-linked255/verifier-stops.md). Pointee77 splits8 logic/69 instrumentation;trust31 is logic. Extent67 is4 named/63 unchecked;entry42 is linking. Full [cause-first frontier](scheduler-frontier.md) retains dependency6/asm0/opcode0. Uncompiled `wake_q_add` blocks530/558 overlapping roots(U/V). Six new links remove2 primary map-write rejects and4 ABI obligations;no duplicate source-admission credit. Earlier8 own-admission entry offers retain their dated9fee CPU-source refusal,0 links;[actual716 providers](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/entry-arrival.md).
 
 Active BusyBox `20261017T030348Z`: compiler `6790ae2fb`, image `aeda2428a840`; compilation/own-body/closure pending. [Launch/CSV](../../docs/history/wk-runs/wk-busybox-open-scope-20261017T030348Z.md). Preceding admitted eBPF support retained; configuration/limits unchanged.
 

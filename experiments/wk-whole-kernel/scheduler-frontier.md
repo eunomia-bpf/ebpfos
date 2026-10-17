@@ -1,9 +1,6 @@
 # Scheduler verification/link frontier — immediate route review
 
-**Named verifier stops, ranked separately:**77 pointee(P/V),31 trust(U/V),22 scalar access(U/V),20 map write(U/V),16 nonwritable pointer store(U/V). These355 actual named rejections exclude94 unchecked bodies and115 runtime obligations. Extent67 is4 named/63 unchecked;entry42 isown-admitted linking. [All normalized named classes/owners/logic breakdown](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-234507-linked249/verifier-stops.md).
-
-
-**Linked in place:249/827. Compiled but unlinked:564.** Largest coherent switch:352 total/249 scheduler/134 BusyBox/13 VFS. Latest complete WK234507 remains813 compiled/323 own/81 closed;runtime's9 new links are all logic,0 wrappers. The gap partitions355 named rejects/94 unchecked/115 own-admitted runtime obligations. [Every current class/name/owner](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-234507-linked249/analysis.md). P's2-function switch is separate,not added to352. Current image8fea hasno individual-hit/call-cost measurement;EV339 hits belong to the earlier9fee image.
+**Linked in place:255/827 scheduler;358 whole-image.** The last complete813/323/81 census leaves **558 compiled but unlinked:353 named rejects/94 unchecked/111 runtime obligations**. Named leaders are77 pointee(P/V),31 trust(U/V),22 scalar access(U/V),18 map write(U/V),16 nonwritable pointer store(U/V). Extent67 comprises4 named/63 unchecked;entry42 is linking. [Every actual named stop/PC/owner](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-234507-linked255/verifier-stops.md). Six newly linked logic functions remove2 map-write rejects and4 ABI obligations;zero wrapper gains. Current aa83/8518-image hits and per-call prices remain unmeasured. [Exact runtime and gap join](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-234507-linked255/analysis.md).
 
 ## One generic class per lane
 
@@ -53,7 +50,7 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block543 potenti
 | ownership: # must be referenced or trusted | 32 | 31/0/1 | U / V |
 | btf_prototype: arg## fixed memory cannot erase typed write authority | 26 | 11/10/5 | U / V |
 | pointer_provenance: # invalid mem access 'scalar' | 22 | 22/0/0 | U / V |
-| memory_write_authority: write into map forbidden, value_size=# off=# size=# | 20 | 20/0/0 | U / V |
+| memory_write_authority: write into map forbidden, value_size=# off=# size=# | 18 | 18/0/0 | U / V |
 | other: pointer store: destination is not writable | 16 | 16/0/0 | U / V |
 | other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_ | 15 | 15/0/0 | U / V |
 | btf_prototype: Caller passes invalid args into func## ('<symbol>') | 13 | 3/10/0 | P / V |
@@ -72,7 +69,6 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block543 potenti
 | lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region | 6 | 6/0/0 | WK |
 | other: # is ptr___btf_global_storage_7554 invalid variable offset: off=#, var_off=(#; #) | 6 | 6/0/0 | U / V |
 | return_abi: At subprogram exit the register # is not a scalar value (ptr_) | 6 | 6/0/0 | P / V |
-| link: compiled call source ABI mismatch | 5 | 0/0/5 | SCH / P / V; SCH / U |
 | other: # is ptr_root_domain invalid variable offset: off=#, var_off=(#; #) | 5 | 5/0/0 | U / V |
 | other: # is ptr_sched_dl_entity invalid negative access: off=-# | 5 | 5/0/0 | U / V |
 | other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_ | 5 | 4/0/1 | U / V |
@@ -102,6 +98,7 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block543 potenti
 | other: kernel function kfree args## pointer type UNKNOWN  is not supported | 2 | 2/0/0 | U / V |
 | other: pointer store: immediate is not a nullable null pointer | 2 | 2/0/0 | U / V |
 | btf_metadata: pointer store: incompatible BTF pointee | 1 | 1/0/0 | U / V |
+| link: compiled call source ABI mismatch | 1 | 0/0/1 | SCH / P / V |
 | link: emit refused (rc 1; retained detail unavailable) | 1 | 0/0/1 | WK / RT |
 | link: tracing attach policy refusal | 1 | 0/0/1 | RT / P |
 | memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size # | 1 | 1/0/0 | U / V |
@@ -125,7 +122,7 @@ Uncompiled internal __schedule,sched_balance_rq,wake_q_add each block543 potenti
 | inline assembly | 0 | 0/0/0 | P |
 | unimplemented opcode | 0 | 0/0/0 | U |
 
-The current full table sums564;it does not count unchecked bodies as named verifier rejections. “No diagnostic” rows remain visible rather than invented causes. Source compilation and image identities,actual global callee bodies,raw receipts and unchanged budget caveat remain in the [completed census](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T221501Z/joined-readback.md). Historical2048 subprograms differs from upstream256. Raw `results/wk-sched-compiler-refresh-20261016T211428Z/sched/` is cited by the completed analysis/CSVs;this route review only reaggregates those committed rows and adds0 compiler/KVM/link/timing calls or new raw run. Scheduler per-call prices remain unmeasured;the separate filesystem/UART measurements keep their own scopes.
+The current full table sums558;it does not count unchecked bodies as named verifier rejections. “No diagnostic” rows remain visible rather than invented causes. Source compilation and image identities,actual global callee bodies,raw receipts and unchanged budget caveat remain in the [completed census](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T221501Z/joined-readback.md). Historical2048 subprograms differs from upstream256. Raw `results/wk-sched-compiler-refresh-20261016T211428Z/sched/` is cited by the completed analysis/CSVs;this route review only reaggregates those committed rows and adds0 compiler/KVM/link/timing calls or new raw run. Scheduler per-call prices remain unmeasured;the separate filesystem/UART measurements keep their own scopes.
 
 211428 removes the duplicate-storage helper link stop for force_compatible_cpus_allowed_ptr;guest libbpf now refuses its missing compiled __schedule binding before named checking. Dependency37→38,duplicate-symbol1→0;0 own/closure/link gains. [Current exact gap/counts](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/analysis.md).
 

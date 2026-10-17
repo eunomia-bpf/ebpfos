@@ -1,0 +1,619 @@
+callee,functions_blocked,owner,state,cause
+MP_bus_info,530,actual callee/binding owner,not compiled,dependency not compiled
+MP_ioapic_info,530,actual callee/binding owner,not compiled,dependency not compiled
+MP_lintsrc_info,530,actual callee/binding owner,not compiled,dependency not compiled
+MP_processor_info,530,actual callee/binding owner,not compiled,dependency not compiled
+___ratelimit,530,actual callee/binding owner,not compiled,dependency not compiled
+__apic_intr_mode_select,530,actual callee/binding owner,not compiled,dependency not compiled
+__bpf_trace_console,530,actual callee/binding owner,not compiled,dependency not compiled
+__bpf_trace_contention_begin,530,actual callee/binding owner,not compiled,dependency not compiled
+__bpf_trace_contention_end,530,actual callee/binding owner,not compiled,dependency not compiled
+__bpf_trace_free_vmap_area_noflush,530,actual callee/binding owner,not compiled,dependency not compiled
+__bpf_trace_kfree,530,actual callee/binding owner,not compiled,dependency not compiled
+__bpf_trace_kmalloc,530,actual callee/binding owner,not compiled,dependency not compiled
+__bpf_trace_kmem_cache_free,530,actual callee/binding owner,not compiled,dependency not compiled
+__bpf_trace_ma_read,530,actual callee/binding owner,not compiled,dependency not compiled
+__bpf_trace_mmap_lock,530,actual callee/binding owner,not compiled,dependency not compiled
+__bpf_trace_mmap_lock_acquire_returned,530,actual callee/binding owner,not compiled,dependency not compiled
+__bpf_trace_msr_trace_class,530,actual callee/binding owner,not compiled,dependency not compiled
+__bpf_trace_purge_vmap_area_lazy,530,actual callee/binding owner,not compiled,dependency not compiled
+__bpf_trace_workqueue_activate_work,530,actual callee/binding owner,not compiled,dependency not compiled
+__bpf_trace_workqueue_queue_work,530,actual callee/binding owner,not compiled,dependency not compiled
+__clocksource_register_scale,530,actual callee/binding owner,not compiled,dependency not compiled
+__clocksource_update_freq_scale,530,actual callee/binding owner,not compiled,dependency not compiled
+__console_unlock,530,actual callee/binding owner,not compiled,dependency not compiled
+__const_udelay,530,actual callee/binding owner,not compiled,dependency not compiled
+__die_body,530,actual callee/binding owner,not compiled,dependency not compiled
+__die_header,530,actual callee/binding owner,not compiled,dependency not compiled
+__do_trace_console,530,actual callee/binding owner,not compiled,dependency not compiled
+__do_trace_contention_begin.5500,530,actual callee/binding owner,not compiled,dependency not compiled
+__do_trace_contention_end.5501,530,actual callee/binding owner,not compiled,dependency not compiled
+__do_trace_free_vmap_area_noflush,530,actual callee/binding owner,not compiled,dependency not compiled
+__do_trace_purge_vmap_area_lazy,530,actual callee/binding owner,not compiled,dependency not compiled
+__do_trace_workqueue_activate_work,530,actual callee/binding owner,not compiled,dependency not compiled
+__do_trace_workqueue_queue_work,530,actual callee/binding owner,not compiled,dependency not compiled
+__down_trylock_console_sem,530,actual callee/binding owner,not compiled,dependency not compiled
+__e820__range_add,530,actual callee/binding owner,not compiled,dependency not compiled
+__early_ioremap,530,actual callee/binding owner,not compiled,dependency not compiled
+__early_set_fixmap,530,actual callee/binding owner,not compiled,dependency not compiled
+__ebpfos_bound_apic_call_send_IPI_mask,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_bound_apic_call_send_IPI_self,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_bound_tp_func_console,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_bound_tp_func_contention_begin,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_bound_tp_func_contention_end,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_bound_tp_func_free_vmap_area_noflush,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_bound_tp_func_kfree,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_bound_tp_func_kmalloc,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_bound_tp_func_kmem_cache_free,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_bound_tp_func_ma_read,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_bound_tp_func_mmap_lock_acquire_returned,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_bound_tp_func_mmap_lock_released,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_bound_tp_func_mmap_lock_start_locking,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_bound_tp_func_purge_vmap_area_lazy,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_bound_tp_func_read_msr,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_bound_tp_func_workqueue_activate_work,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_bound_tp_func_workqueue_queue_work,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_callback_206,530,actual callee/binding owner,not compiled,dependency not compiled
+__ebpfos_callback_25,530,actual callee/binding owner,not compiled,dependency not compiled
+__ebpfos_cpu_native____perf_sw_event,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_native_member__raw_spin_unlock,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_native_member_prandom_u32_state,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_null_apic_call_send_IPI_mask,530,actual callee/binding owner,not compiled,dependency not compiled
+__ebpfos_null_apic_call_send_IPI_self,530,actual callee/binding owner,not compiled,dependency not compiled
+__ebpfos_read_32_a4,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_read_32_a4_volatile,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_read_32_a64,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_read_32_a8,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_read_32_a8_volatile,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_read_64_a16,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_read_64_a16_volatile,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_read_64_a1_volatile,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_read_64_a32,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_read_64_a64,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_read_64_a8,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_read_64_a8.1,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_read_64_a8_volatile,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_read_8_a8,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_storage_native____ratelimit,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__flush_work,530,actual callee/binding owner,not compiled,dependency not compiled
+__ioapic_write_entry,530,actual callee/binding owner,not compiled,dependency not compiled
+__ioremap_caller,530,actual callee/binding owner,not compiled,dependency not compiled
+__irq_resolve_mapping,530,actual callee/binding owner,not compiled,dependency not compiled
+__irq_set_handler,530,actual callee/binding owner,not compiled,dependency not compiled
+__kmalloc_cache_noprof,530,actual callee/binding owner,not compiled,dependency not compiled
+__kmalloc_large_node_noprof,530,actual callee/binding owner,not compiled,dependency not compiled
+__kmalloc_node_noprof,530,actual callee/binding owner,not compiled,dependency not compiled
+__kmalloc_noprof,530,actual callee/binding owner,not compiled,dependency not compiled
+__memblock_find_range_bottom_up,530,actual callee/binding owner,not compiled,dependency not compiled
+__memblock_find_range_top_down,530,actual callee/binding owner,not compiled,dependency not compiled
+__memblock_reserve,530,actual callee/binding owner,not compiled,dependency not compiled
+__nbcon_atomic_flush_pending,530,actual callee/binding owner,not compiled,dependency not compiled
+__nbcon_atomic_flush_pending_con,530,actual callee/binding owner,not compiled,dependency not compiled
+__next_mem_range,530,actual callee/binding owner,not compiled,dependency not compiled
+__next_mem_range_rev,530,actual callee/binding owner,not compiled,dependency not compiled
+__percpu_down_read,530,actual callee/binding owner,not compiled,dependency not compiled
+__probestub_console,530,actual callee/binding owner,not compiled,dependency not compiled
+__probestub_contention_begin,530,actual callee/binding owner,not compiled,dependency not compiled
+__probestub_contention_end,530,actual callee/binding owner,not compiled,dependency not compiled
+__probestub_free_vmap_area_noflush,530,actual callee/binding owner,not compiled,dependency not compiled
+__probestub_kfree,530,actual callee/binding owner,not compiled,dependency not compiled
+__probestub_kmalloc,530,actual callee/binding owner,not compiled,dependency not compiled
+__probestub_kmem_cache_free,530,actual callee/binding owner,not compiled,dependency not compiled
+__probestub_ma_read,530,actual callee/binding owner,not compiled,dependency not compiled
+__probestub_mmap_lock_acquire_returned,530,actual callee/binding owner,not compiled,dependency not compiled
+__probestub_mmap_lock_released,530,actual callee/binding owner,not compiled,dependency not compiled
+__probestub_mmap_lock_start_locking,530,actual callee/binding owner,not compiled,dependency not compiled
+__probestub_purge_vmap_area_lazy,530,actual callee/binding owner,not compiled,dependency not compiled
+__probestub_read_msr,530,actual callee/binding owner,not compiled,dependency not compiled
+__probestub_workqueue_activate_work,530,actual callee/binding owner,not compiled,dependency not compiled
+__probestub_workqueue_queue_work,530,actual callee/binding owner,not compiled,dependency not compiled
+__purge_vmap_area_lazy,530,actual callee/binding owner,not compiled,dependency not compiled
+__queue_work,530,actual callee/binding owner,not compiled,dependency not compiled
+__rb_erase_color,530,actual callee/binding owner,not compiled,dependency not compiled
+__rb_insert_augmented,530,actual callee/binding owner,not compiled,dependency not compiled
+__register_nmi_handler,530,actual callee/binding owner,not compiled,dependency not compiled
+__setup_APIC_LVTT,530,actual callee/binding owner,not compiled,dependency not compiled
+__static_call_update,530,actual callee/binding owner,not compiled,dependency not compiled
+__trace_trigger_soft_disabled,530,actual callee/binding owner,not compiled,dependency not compiled
+__traceiter_console,530,actual callee/binding owner,not compiled,dependency not compiled
+__traceiter_contention_begin,530,actual callee/binding owner,not compiled,dependency not compiled
+__traceiter_contention_end,530,actual callee/binding owner,not compiled,dependency not compiled
+__traceiter_free_vmap_area_noflush,530,actual callee/binding owner,not compiled,dependency not compiled
+__traceiter_kfree,530,actual callee/binding owner,not compiled,dependency not compiled
+__traceiter_kmalloc,530,actual callee/binding owner,not compiled,dependency not compiled
+__traceiter_kmem_cache_free,530,actual callee/binding owner,not compiled,dependency not compiled
+__traceiter_ma_read,530,actual callee/binding owner,not compiled,dependency not compiled
+__traceiter_mmap_lock_acquire_returned,530,actual callee/binding owner,not compiled,dependency not compiled
+__traceiter_mmap_lock_released,530,actual callee/binding owner,not compiled,dependency not compiled
+__traceiter_mmap_lock_start_locking,530,actual callee/binding owner,not compiled,dependency not compiled
+__traceiter_purge_vmap_area_lazy,530,actual callee/binding owner,not compiled,dependency not compiled
+__traceiter_read_msr,530,actual callee/binding owner,not compiled,dependency not compiled
+__traceiter_workqueue_activate_work,530,actual callee/binding owner,not compiled,dependency not compiled
+__traceiter_workqueue_queue_work,530,actual callee/binding owner,not compiled,dependency not compiled
+__up,530,actual callee/binding owner,not compiled,dependency not compiled
+__vunmap_range_noflush,530,actual callee/binding owner,not compiled,dependency not compiled
+__wake_up_klogd,530,actual callee/binding owner,not compiled,dependency not compiled
+_find_first_and_bit,530,actual callee/binding owner,not compiled,dependency not compiled
+_find_next_bit,530,actual callee/binding owner,not compiled,dependency not compiled
+_find_next_zero_bit,530,actual callee/binding owner,not compiled,dependency not compiled
+_raw_spin_lock,530,actual callee/binding owner,not compiled,dependency not compiled
+_raw_spin_lock_irq,530,actual callee/binding owner,not compiled,dependency not compiled
+_raw_spin_lock_irqsave,530,actual callee/binding owner,not compiled,dependency not compiled
+_raw_spin_trylock,530,actual callee/binding owner,not compiled,dependency not compiled
+_raw_spin_unlock,530,actual callee/binding owner,not compiled,dependency not compiled
+_raw_spin_unlock_irq,530,actual callee/binding owner,not compiled,dependency not compiled
+_raw_spin_unlock_irqrestore,530,actual callee/binding owner,not compiled,dependency not compiled
+_raw_write_lock,530,actual callee/binding owner,not compiled,dependency not compiled
+_raw_write_unlock,530,actual callee/binding owner,not compiled,dependency not compiled
+ack_bad,530,actual callee/binding owner,not compiled,dependency not compiled
+ack_lapic_irq,530,actual callee/binding owner,not compiled,dependency not compiled
+acpi_generic_reduced_hw_init,530,actual callee/binding owner,not compiled,dependency not compiled
+add_taint,530,actual callee/binding owner,not compiled,dependency not compiled
+address_val,530,actual callee/binding owner,not compiled,dependency not compiled
+apic_bsp_setup,530,actual callee/binding owner,not compiled,dependency not compiled
+apic_default_calc_apicid,530,actual callee/binding owner,not compiled,dependency not compiled
+apic_install_driver,530,actual callee/binding owner,not compiled,dependency not compiled
+apic_intr_mode_init,530,actual callee/binding owner,not compiled,dependency not compiled
+apic_intr_mode_select,530,actual callee/binding owner,not compiled,dependency not compiled
+apic_mem_wait_icr_idle,530,actual callee/binding owner,not compiled,dependency not compiled
+apic_mem_wait_icr_idle_timeout,530,actual callee/binding owner,not compiled,dependency not compiled
+apic_needs_pit,530,actual callee/binding owner,not compiled,dependency not compiled
+apic_read_boot_cpu_id,530,actual callee/binding owner,not compiled,dependency not compiled
+apic_send_IPI_allbutself,530,actual callee/binding owner,not compiled,dependency not compiled
+apic_set_fixmap,530,actual callee/binding owner,not compiled,dependency not compiled
+apic_soft_disable,530,actual callee/binding owner,not compiled,dependency not compiled
+append_e820_table,530,actual callee/binding owner,not compiled,dependency not compiled
+arch_exit_to_user_mode_prepare.6674,530,actual callee/binding owner,not compiled,dependency not compiled
+arch_static_call_transform,530,actual callee/binding owner,not compiled,dependency not compiled
+asm_exc_invalid_op,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+asm_sysvec_apic_timer_interrupt,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+asm_sysvec_call_function,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+asm_sysvec_call_function_single,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+asm_sysvec_error_interrupt,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+asm_sysvec_irq_work,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+asm_sysvec_reboot,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+asm_sysvec_reschedule_ipi,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+asm_sysvec_spurious_apic_interrupt,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+asm_sysvec_thermal,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+asm_sysvec_x86_platform_ipi,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+atomic_notifier_call_chain,530,actual callee/binding owner,not compiled,dependency not compiled
+bcmp,530,actual callee/binding owner,not compiled,dependency not compiled
+bitmap_list_string,530,actual callee/binding owner,not compiled,dependency not compiled
+bitmap_string,530,actual callee/binding owner,not compiled,dependency not compiled
+bool_x86_init_noop,530,actual callee/binding owner,not compiled,dependency not compiled
+bpf_trace_run1,530,actual callee/binding owner,not compiled,dependency not compiled
+bpf_trace_run2,530,actual callee/binding owner,not compiled,dependency not compiled
+bpf_trace_run3,530,actual callee/binding owner,not compiled,dependency not compiled
+bpf_trace_run6,530,actual callee/binding owner,not compiled,dependency not compiled
+bust_spinlocks,530,actual callee/binding owner,not compiled,dependency not compiled
+calibrate_APIC_clock,530,actual callee/binding owner,not compiled,dependency not compiled
+calibrate_by_pmtimer,530,actual callee/binding owner,not compiled,dependency not compiled
+check_flush_dependency,530,actual callee/binding owner,not compiled,dependency not compiled
+check_for_real_bsp,530,actual callee/binding owner,not compiled,dependency not compiled
+check_physptr,530,actual callee/binding owner,not compiled,dependency not compiled
+check_pointer,530,actual callee/binding owner,not compiled,dependency not compiled
+check_timer,530,actual callee/binding owner,not compiled,dependency not compiled
+clear_local_APIC,530,actual callee/binding owner,not compiled,dependency not compiled
+clock,530,actual callee/binding owner,not compiled,dependency not compiled
+clockevent_i8253_init,530,actual callee/binding owner,not compiled,dependency not compiled
+clockevents_config,530,actual callee/binding owner,not compiled,dependency not compiled
+clockevents_register_device,530,actual callee/binding owner,not compiled,dependency not compiled
+console_trylock,530,actual callee/binding owner,not compiled,dependency not compiled
+console_unlock,530,actual callee/binding owner,not compiled,dependency not compiled
+construct_default_ISA_mptable,530,actual callee/binding owner,not compiled,dependency not compiled
+construct_default_ioirq_mptable,530,actual callee/binding owner,not compiled,dependency not compiled
+construct_ioapic_table,530,actual callee/binding owner,not compiled,dependency not compiled
+copy_from_kernel_nofault,530,actual callee/binding owner,not compiled,dependency not compiled
+copy_from_kernel_nofault_allowed,530,actual callee/binding owner,not compiled,dependency not compiled
+cpcompare,530,actual callee/binding owner,not compiled,dependency not compiled
+cpus_read_lock,530,actual callee/binding owner,not compiled,dependency not compiled
+cpus_read_unlock,530,actual callee/binding owner,not compiled,dependency not compiled
+ct_irq_enter,530,actual callee/binding owner,not compiled,dependency not compiled
+ct_irq_exit,530,actual callee/binding owner,not compiled,dependency not compiled
+ct_kernel_enter_state,530,actual callee/binding owner,not compiled,dependency not compiled
+ct_kernel_exit_state,530,actual callee/binding owner,not compiled,dependency not compiled
+ct_nmi_enter,530,actual callee/binding owner,not compiled,dependency not compiled
+ct_nmi_exit,530,actual callee/binding owner,not compiled,dependency not compiled
+data_alloc,530,actual callee/binding owner,not compiled,dependency not compiled
+data_push_tail,530,actual callee/binding owner,not compiled,dependency not compiled
+date_str,530,actual callee/binding owner,not compiled,dependency not compiled
+debug_locks_off,530,actual callee/binding owner,not compiled,dependency not compiled
+decay_va_pool_node,530,actual callee/binding owner,not compiled,dependency not compiled
+default_cpu_present_to_apicid,530,actual callee/binding owner,not compiled,dependency not compiled
+default_get_nmi_reason,530,actual callee/binding owner,not compiled,dependency not compiled
+default_nmi_init,530,actual callee/binding owner,not compiled,dependency not compiled
+default_pointer,530,actual callee/binding owner,not compiled,dependency not compiled
+default_send_IPI_all,530,actual callee/binding owner,not compiled,dependency not compiled
+default_send_IPI_allbutself,530,actual callee/binding owner,not compiled,dependency not compiled
+default_send_IPI_mask_allbutself_phys,530,actual callee/binding owner,not compiled,dependency not compiled
+default_send_IPI_mask_sequence_phys,530,actual callee/binding owner,not compiled,dependency not compiled
+default_send_IPI_self,530,actual callee/binding owner,not compiled,dependency not compiled
+default_send_IPI_single_phys,530,actual callee/binding owner,not compiled,dependency not compiled
+delay_loop,530,actual callee/binding owner,not compiled,dependency not compiled
+delay_with_tsc,530,actual callee/binding owner,not compiled,dependency not compiled
+delayed_work_timer_fn,530,actual callee/binding owner,not compiled,dependency not compiled
+dentry_name,530,actual callee/binding owner,not compiled,dependency not compiled
+desc_make_final,530,actual callee/binding owner,not compiled,dependency not compiled
+desc_read,530,actual callee/binding owner,not compiled,dependency not compiled
+desc_read_finalized_seq,530,actual callee/binding owner,not compiled,dependency not compiled
+desc_update_last_finalized,530,actual callee/binding owner,not compiled,dependency not compiled
+device_node_string,530,actual callee/binding owner,not compiled,dependency not compiled
+die,530,actual callee/binding owner,not compiled,dependency not compiled
+disable_8259A_irq,530,actual callee/binding owner,not compiled,dependency not compiled
+disable_smp,530,actual callee/binding owner,not compiled,dependency not compiled
+disconnect_bsp_APIC,530,actual callee/binding owner,not compiled,dependency not compiled
+dmi_setup,530,actual callee/binding owner,not compiled,dependency not compiled
+do_error_trap,530,actual callee/binding owner,not compiled,dependency not compiled
+do_no_restart_syscall,530,actual callee/binding owner,not compiled,dependency not compiled
+do_oops_enter_exit,530,actual callee/binding owner,not compiled,dependency not compiled
+do_trap,530,actual callee/binding owner,not compiled,dependency not compiled
+down_read_trylock,530,actual callee/binding owner,not compiled,dependency not compiled
+down_trylock,530,actual callee/binding owner,not compiled,dependency not compiled
+drain_vmap_area_work,530,actual callee/binding owner,not compiled,dependency not compiled
+dump_stack_lvl,530,actual callee/binding owner,not compiled,dependency not compiled
+e820__memory_setup_default,530,actual callee/binding owner,not compiled,dependency not compiled
+e820__update_table,530,actual callee/binding owner,not compiled,dependency not compiled
+early_iounmap,530,actual callee/binding owner,not compiled,dependency not compiled
+early_memremap,530,actual callee/binding owner,not compiled,dependency not compiled
+early_memremap_pgprot_adjust,530,actual callee/binding owner,not compiled,dependency not compiled
+enable_8259A_irq,530,actual callee/binding owner,not compiled,dependency not compiled
+enable_IO_APIC,530,actual callee/binding owner,not compiled,dependency not compiled
+enable_irq,530,actual callee/binding owner,not compiled,dependency not compiled
+enc_cache_flush_required_noop,530,actual callee/binding owner,not compiled,dependency not compiled
+enc_kexec_begin_noop,530,actual callee/binding owner,not compiled,dependency not compiled
+enc_kexec_finish_noop,530,actual callee/binding owner,not compiled,dependency not compiled
+enc_status_change_finish_noop,530,actual callee/binding owner,not compiled,dependency not compiled
+enc_status_change_prepare_noop,530,actual callee/binding owner,not compiled,dependency not compiled
+enc_tlb_flush_required_noop,530,actual callee/binding owner,not compiled,dependency not compiled
+escaped_string,530,actual callee/binding owner,not compiled,dependency not compiled
+event_triggers_call,530,actual callee/binding owner,not compiled,dependency not compiled
+event_triggers_post_call,530,actual callee/binding owner,not compiled,dependency not compiled
+exc_invalid_op,530,actual callee/binding owner,not compiled,native-boundary: outside module function lacks a checked native binding
+file_dentry_name,530,actual callee/binding owner,not compiled,dependency not compiled
+filter_match_preds,530,actual callee/binding owner,not compiled,dependency not compiled
+find_irq_entry,530,actual callee/binding owner,not compiled,dependency not compiled
+find_isa_irq_apic,530,actual callee/binding owner,not compiled,dependency not compiled
+find_isa_irq_pin,530,actual callee/binding owner,not compiled,dependency not compiled
+find_unlink_vmap_area,530,actual callee/binding owner,not compiled,dependency not compiled
+fixup_vdso_exception,530,actual callee/binding owner,not compiled,dependency not compiled
+flags_string,530,actual callee/binding owner,not compiled,dependency not compiled
+flush_tlb_one_user,530,actual callee/binding owner,not compiled,dependency not compiled
+format_flags,530,actual callee/binding owner,not compiled,dependency not compiled
+fourcc_string,530,actual callee/binding owner,not compiled,dependency not compiled
+free_vm_area,530,actual callee/binding owner,not compiled,dependency not compiled
+free_vmap_area_noflush,530,actual callee/binding owner,not compiled,dependency not compiled
+free_vmap_area_rb_augment_cb_rotate,530,actual callee/binding owner,not compiled,dependency not compiled
+fwnode_string,530,actual callee/binding owner,not compiled,dependency not compiled
+get_data,530,actual callee/binding owner,not compiled,dependency not compiled
+get_mpc_size,530,actual callee/binding owner,not compiled,dependency not compiled
+get_work_pool,530,actual callee/binding owner,not compiled,dependency not compiled
+handle_bug,530,actual callee/binding owner,not compiled,dependency not compiled
+handle_edge_irq,530,actual callee/binding owner,not compiled,dependency not compiled
+handle_invalid_op,530,actual callee/binding owner,not compiled,dependency not compiled
+handle_level_irq,530,actual callee/binding owner,not compiled,dependency not compiled
+has_ns_capability_noaudit,530,actual callee/binding owner,not compiled,dependency not compiled
+hex_dump_to_buffer,530,actual callee/binding owner,not compiled,dependency not compiled
+hex_range,530,actual callee/binding owner,not compiled,dependency not compiled
+hex_string,530,actual callee/binding owner,not compiled,dependency not compiled
+hpet_cfg_working,530,actual callee/binding owner,not compiled,dependency not compiled
+hpet_counting,530,actual callee/binding owner,not compiled,dependency not compiled
+hpet_disable,530,actual callee/binding owner,not compiled,dependency not compiled
+hpet_enable,530,actual callee/binding owner,not compiled,dependency not compiled
+hpet_is_pc10_damaged,530,actual callee/binding owner,not compiled,dependency not compiled
+hpet_legacy_clockevent_register,530,actual callee/binding owner,not compiled,dependency not compiled
+hpet_resume_counter,530,actual callee/binding owner,not compiled,dependency not compiled
+hpet_time_init,530,actual callee/binding owner,not compiled,dependency not compiled
+i8259A_irq_pending,530,actual callee/binding owner,not compiled,dependency not compiled
+idt_setup_apic_and_irq_gates,530,actual callee/binding owner,not compiled,dependency not compiled
+init_8259A,530,actual callee/binding owner,not compiled,dependency not compiled
+init_ISA_irqs,530,actual callee/binding owner,not compiled,dependency not compiled
+init_bsp_APIC,530,actual callee/binding owner,not compiled,dependency not compiled
+init_real_mode,530,actual callee/binding owner,not compiled,dependency not compiled
+ioapic_ack_level,530,actual callee/binding owner,not compiled,dependency not compiled
+ioapic_ir_ack_level,530,actual callee/binding owner,not compiled,dependency not compiled
+ioapic_irq_get_chip_state,530,actual callee/binding owner,not compiled,dependency not compiled
+ioapic_read_entry,530,actual callee/binding owner,not compiled,dependency not compiled
+ioapic_set_affinity,530,actual callee/binding owner,not compiled,dependency not compiled
+ioapic_write_entry,530,actual callee/binding owner,not compiled,dependency not compiled
+iommu_init_noop,530,actual callee/binding owner,not compiled,dependency not compiled
+iommu_shutdown_noop,530,actual callee/binding owner,not compiled,dependency not compiled
+iounmap,530,actual callee/binding owner,not compiled,dependency not compiled
+ip4_addr_string,530,actual callee/binding owner,not compiled,dependency not compiled
+ip4_addr_string_sa,530,actual callee/binding owner,not compiled,dependency not compiled
+ip4_string,530,actual callee/binding owner,not compiled,dependency not compiled
+ip6_addr_string,530,actual callee/binding owner,not compiled,dependency not compiled
+ip6_addr_string_sa,530,actual callee/binding owner,not compiled,dependency not compiled
+ip6_compressed_string,530,actual callee/binding owner,not compiled,dependency not compiled
+ip6_string,530,actual callee/binding owner,not compiled,dependency not compiled
+ip_addr_string,530,actual callee/binding owner,not compiled,dependency not compiled
+irq_chip_ack_parent,530,actual callee/binding owner,not compiled,dependency not compiled
+irq_chip_retrigger_hierarchy,530,actual callee/binding owner,not compiled,dependency not compiled
+irq_domain_free_irqs_common,530,actual callee/binding owner,not compiled,dependency not compiled
+irq_domain_get_irq_data,530,actual callee/binding owner,not compiled,dependency not compiled
+irq_modify_status,530,actual callee/binding owner,not compiled,dependency not compiled
+irq_set_chip,530,actual callee/binding owner,not compiled,dependency not compiled
+irq_set_handler_data,530,actual callee/binding owner,not compiled,dependency not compiled
+irq_work_claim,530,actual callee/binding owner,not compiled,dependency not compiled
+irq_work_queue,530,actual callee/binding owner,not compiled,dependency not compiled
+irqentry_enter,530,actual callee/binding owner,not compiled,dependency not compiled
+irqentry_exit,530,actual callee/binding owner,not compiled,dependency not compiled
+irqentry_exit_to_kernel_mode_preempt,530,actual callee/binding owner,not compiled,dependency not compiled
+is_ISA_range,530,actual callee/binding owner,not compiled,dependency not compiled
+is_private_mmio_noop,530,actual callee/binding owner,not compiled,dependency not compiled
+kfree,530,actual callee/binding owner,not compiled,dependency not compiled
+kmem_cache_free,530,actual callee/binding owner,not compiled,dependency not compiled
+lapic_assign_system_vectors,530,actual callee/binding owner,not compiled,dependency not compiled
+lapic_cal_handler,530,actual callee/binding owner,not compiled,dependency not compiled
+lapic_init_clockevent,530,actual callee/binding owner,not compiled,dependency not compiled
+lapic_next_event,530,actual callee/binding owner,not compiled,dependency not compiled
+lapic_timer_broadcast,530,actual callee/binding owner,not compiled,dependency not compiled
+lapic_timer_set_oneshot,530,actual callee/binding owner,not compiled,dependency not compiled
+lapic_timer_set_periodic,530,actual callee/binding owner,not compiled,dependency not compiled
+lapic_timer_shutdown,530,actual callee/binding owner,not compiled,dependency not compiled
+lapic_update_legacy_vectors,530,actual callee/binding owner,not compiled,dependency not compiled
+legacy_pic_int_noop,530,actual callee/binding owner,not compiled,dependency not compiled
+legacy_pic_irq_pending_noop,530,actual callee/binding owner,not compiled,dependency not compiled
+legacy_pic_noop,530,actual callee/binding owner,not compiled,dependency not compiled
+legacy_pic_probe,530,actual callee/binding owner,not compiled,dependency not compiled
+legacy_pic_uint_noop,530,actual callee/binding owner,not compiled,dependency not compiled
+mac_address_string,530,actual callee/binding owner,not compiled,dependency not compiled
+mach_get_cmos_time,530,actual callee/binding owner,not compiled,dependency not compiled
+mach_reboot_fixups,530,actual callee/binding owner,not compiled,dependency not compiled
+mach_set_cmos_time,530,actual callee/binding owner,not compiled,dependency not compiled
+machine_real_restart,530,actual callee/binding owner,not compiled,dependency not compiled
+make_8259A_irq,530,actual callee/binding owner,not compiled,dependency not compiled
+mask_8259A,530,actual callee/binding owner,not compiled,dependency not compiled
+mask_8259A_irq,530,actual callee/binding owner,not compiled,dependency not compiled
+mask_and_ack_8259A,530,actual callee/binding owner,not compiled,dependency not compiled
+mask_ioapic_irq,530,actual callee/binding owner,not compiled,dependency not compiled
+mask_lapic_irq,530,actual callee/binding owner,not compiled,dependency not compiled
+mc146818_get_time,530,actual callee/binding owner,not compiled,dependency not compiled
+mc146818_set_time,530,actual callee/binding owner,not compiled,dependency not compiled
+memblock_add_range,530,actual callee/binding owner,not compiled,dependency not compiled
+memblock_alloc_range_nid,530,actual callee/binding owner,not compiled,dependency not compiled
+memblock_double_array,530,actual callee/binding owner,not compiled,dependency not compiled
+memblock_find_in_range,530,actual callee/binding owner,not compiled,dependency not compiled
+memblock_find_in_range_node,530,actual callee/binding owner,not compiled,dependency not compiled
+memblock_free,530,actual callee/binding owner,not compiled,dependency not compiled
+memblock_insert_region,530,actual callee/binding owner,not compiled,dependency not compiled
+memblock_isolate_range,530,actual callee/binding owner,not compiled,dependency not compiled
+memblock_merge_regions,530,actual callee/binding owner,not compiled,dependency not compiled
+memblock_phys_alloc_range,530,actual callee/binding owner,not compiled,dependency not compiled
+memblock_phys_free,530,actual callee/binding owner,not compiled,dependency not compiled
+memblock_remove_range,530,actual callee/binding owner,not compiled,dependency not compiled
+memblock_remove_region,530,actual callee/binding owner,not compiled,dependency not compiled
+memblock_setclr_flag,530,actual callee/binding owner,not compiled,dependency not compiled
+memcmp,530,actual callee/binding owner,not compiled,dependency not compiled
+mp_alloc_timer_irq,530,actual callee/binding owner,not compiled,dependency not compiled
+mp_irqdomain_activate,530,actual callee/binding owner,not compiled,dependency not compiled
+mp_irqdomain_alloc,530,actual callee/binding owner,not compiled,dependency not compiled
+mp_irqdomain_deactivate,530,actual callee/binding owner,not compiled,dependency not compiled
+mp_irqdomain_free,530,actual callee/binding owner,not compiled,dependency not compiled
+mpparse_find_mptable,530,actual callee/binding owner,not compiled,dependency not compiled
+mpparse_get_smp_config,530,actual callee/binding owner,not compiled,dependency not compiled
+mpparse_parse_early_smp_config,530,actual callee/binding owner,not compiled,dependency not compiled
+mpparse_parse_smp_config,530,actual callee/binding owner,not compiled,dependency not compiled
+mtree_load,530,actual callee/binding owner,not compiled,dependency not compiled
+native_apic_icr_read,530,actual callee/binding owner,not compiled,dependency not compiled
+native_apic_icr_write,530,actual callee/binding owner,not compiled,dependency not compiled
+native_apic_mem_eoi,530,actual callee/binding owner,not compiled,dependency not compiled
+native_apic_mem_read,530,actual callee/binding owner,not compiled,dependency not compiled
+native_apic_mem_write,530,actual callee/binding owner,not compiled,dependency not compiled
+native_calibrate_cpu_early,530,actual callee/binding owner,not compiled,dependency not compiled
+native_calibrate_tsc,530,actual callee/binding owner,not compiled,dependency not compiled
+native_cpu_disable,530,actual callee/binding owner,not compiled,dependency not compiled
+native_init_IRQ,530,actual callee/binding owner,not compiled,dependency not compiled
+native_io_apic_read,530,actual callee/binding owner,not compiled,dependency not compiled
+native_io_delay,530,actual callee/binding owner,not compiled,dependency not compiled
+native_kick_ap,530,actual callee/binding owner,not compiled,dependency not compiled
+native_machine_emergency_restart,530,actual callee/binding owner,not compiled,dependency not compiled
+native_machine_halt,530,actual callee/binding owner,not compiled,dependency not compiled
+native_machine_power_off,530,actual callee/binding owner,not compiled,dependency not compiled
+native_machine_restart,530,actual callee/binding owner,not compiled,dependency not compiled
+native_machine_shutdown,530,actual callee/binding owner,not compiled,dependency not compiled
+native_play_dead,530,actual callee/binding owner,not compiled,dependency not compiled
+native_restore_boot_irq_mode,530,actual callee/binding owner,not compiled,dependency not compiled
+native_sched_clock,530,actual callee/binding owner,not compiled,dependency not compiled
+native_send_call_func_ipi,530,actual callee/binding owner,not compiled,dependency not compiled
+native_send_call_func_single_ipi,530,actual callee/binding owner,not compiled,dependency not compiled
+native_smp_cpus_done,530,actual callee/binding owner,not compiled,dependency not compiled
+native_smp_prepare_boot_cpu,530,actual callee/binding owner,not compiled,dependency not compiled
+native_smp_prepare_cpus,530,actual callee/binding owner,not compiled,dependency not compiled
+native_smp_send_reschedule,530,actual callee/binding owner,not compiled,dependency not compiled
+native_stop_other_cpus,530,actual callee/binding owner,not compiled,dependency not compiled
+nbcon_context_release,530,actual callee/binding owner,not compiled,dependency not compiled
+nbcon_context_try_acquire,530,actual callee/binding owner,not compiled,dependency not compiled
+nbcon_context_try_acquire_requested,530,actual callee/binding owner,not compiled,dependency not compiled
+nbcon_cpu_emergency_exit,530,actual callee/binding owner,not compiled,dependency not compiled
+nbcon_get_cpu_emergency_nesting,530,actual callee/binding owner,not compiled,dependency not compiled
+nbcon_kthreads_wake,530,actual callee/binding owner,not compiled,dependency not compiled
+netdev_bits,530,actual callee/binding owner,not compiled,dependency not compiled
+noop,530,actual callee/binding owner,not compiled,dependency not compiled
+noop_ret,530,actual callee/binding owner,not compiled,dependency not compiled
+noop_send_IPI_mask,530,actual callee/binding owner,not compiled,dependency not compiled
+noop_send_IPI_self,530,actual callee/binding owner,not compiled,dependency not compiled
+number,530,actual callee/binding owner,not compiled,dependency not compiled
+oops_begin,530,actual callee/binding owner,not compiled,dependency not compiled
+oops_end,530,actual callee/binding owner,not compiled,dependency not compiled
+oops_enter,530,actual callee/binding owner,not compiled,dependency not compiled
+oops_exit,530,actual callee/binding owner,not compiled,dependency not compiled
+paging_init,530,actual callee/binding owner,not compiled,dependency not compiled
+perf_swevent_get_recursion_context,530,actual callee/binding owner,not compiled,dependency not compiled
+perf_trace_buf_alloc,530,actual callee/binding owner,not compiled,dependency not compiled
+perf_trace_console,530,actual callee/binding owner,not compiled,dependency not compiled
+perf_trace_contention_begin,530,actual callee/binding owner,not compiled,dependency not compiled
+perf_trace_contention_end,530,actual callee/binding owner,not compiled,dependency not compiled
+perf_trace_free_vmap_area_noflush,530,actual callee/binding owner,not compiled,dependency not compiled
+perf_trace_kfree,530,actual callee/binding owner,not compiled,dependency not compiled
+perf_trace_kmalloc,530,actual callee/binding owner,not compiled,dependency not compiled
+perf_trace_kmem_cache_free,530,actual callee/binding owner,not compiled,dependency not compiled
+perf_trace_ma_read,530,actual callee/binding owner,not compiled,dependency not compiled
+perf_trace_mmap_lock,530,actual callee/binding owner,not compiled,dependency not compiled
+perf_trace_mmap_lock_acquire_returned,530,actual callee/binding owner,not compiled,dependency not compiled
+perf_trace_msr_trace_class,530,actual callee/binding owner,not compiled,dependency not compiled
+perf_trace_purge_vmap_area_lazy,530,actual callee/binding owner,not compiled,dependency not compiled
+perf_trace_workqueue_activate_work,530,actual callee/binding owner,not compiled,dependency not compiled
+perf_trace_workqueue_queue_work,530,actual callee/binding owner,not compiled,dependency not compiled
+physflat_acpi_madt_oem_check,530,actual callee/binding owner,not compiled,dependency not compiled
+physflat_get_apic_id,530,actual callee/binding owner,not compiled,dependency not compiled
+physflat_probe,530,actual callee/binding owner,not compiled,dependency not compiled
+pit_next_event,530,actual callee/binding owner,not compiled,dependency not compiled
+pit_set_periodic,530,actual callee/binding owner,not compiled,dependency not compiled
+pit_shutdown,530,actual callee/binding owner,not compiled,dependency not compiled
+pit_timer_init,530,actual callee/binding owner,not compiled,dependency not compiled
+pointer,530,actual callee/binding owner,not compiled,dependency not compiled
+prb_commit,530,actual callee/binding owner,not compiled,dependency not compiled
+prb_next_reserve_seq,530,actual callee/binding owner,not compiled,dependency not compiled
+prb_reserve,530,actual callee/binding owner,not compiled,dependency not compiled
+prb_reserve_in_last,530,actual callee/binding owner,not compiled,dependency not compiled
+print_hex_dump,530,actual callee/binding owner,not compiled,dependency not compiled
+print_vma_addr,530,actual callee/binding owner,not compiled,dependency not compiled
+printk_get_console_flush_type,530,actual callee/binding owner,not compiled,dependency not compiled
+printk_get_console_flush_type.5635,530,actual callee/binding owner,not compiled,dependency not compiled
+printk_sprint,530,actual callee/binding owner,not compiled,dependency not compiled
+probe_8259A,530,actual callee/binding owner,not compiled,dependency not compiled
+probe_roms,530,actual callee/binding owner,not compiled,dependency not compiled
+purge_vmap_node,530,actual callee/binding owner,not compiled,dependency not compiled
+put_dec,530,actual callee/binding owner,not compiled,dependency not compiled
+put_dec_full8,530,actual callee/binding owner,not compiled,dependency not compiled
+put_dec_trunc8,530,actual callee/binding owner,not compiled,dependency not compiled
+pwq_tryinc_nr_active,530,actual callee/binding owner,not compiled,dependency not compiled
+queue_work_on,530,actual callee/binding owner,not compiled,dependency not compiled
+queued_spin_lock_slowpath,530,actual callee/binding owner,not compiled,dependency not compiled
+queued_write_lock_slowpath,530,actual callee/binding owner,not compiled,dependency not compiled
+range_string,530,actual callee/binding owner,not compiled,dependency not compiled
+raw_irqentry_exit_cond_resched,530,actual callee/binding owner,not compiled,dependency not compiled
+rb_erase,530,actual callee/binding owner,not compiled,dependency not compiled
+rb_insert_color,530,actual callee/binding owner,not compiled,dependency not compiled
+rcuwait_wake_up,530,actual callee/binding owner,not compiled,dependency not compiled
+read_hpet,530,actual callee/binding owner,not compiled,dependency not compiled
+reclaim_list_global,530,actual callee/binding owner,not compiled,dependency not compiled
+remove_vm_area,530,actual callee/binding owner,not compiled,dependency not compiled
+replace_pin_at_irq_node,530,actual callee/binding owner,not compiled,dependency not compiled
+request_resource,530,actual callee/binding owner,not compiled,dependency not compiled
+request_threaded_irq,530,actual callee/binding owner,not compiled,dependency not compiled
+reserve_real_mode,530,actual callee/binding owner,not compiled,dependency not compiled
+reserve_standard_io_resources,530,actual callee/binding owner,not compiled,dependency not compiled
+resource_or_range,530,actual callee/binding owner,not compiled,dependency not compiled
+resource_string,530,actual callee/binding owner,not compiled,dependency not compiled
+restore_override_callbacks,530,actual callee/binding owner,not compiled,dependency not compiled
+restricted_pointer,530,actual callee/binding owner,not compiled,dependency not compiled
+resume_user_mode_work,530,actual callee/binding owner,not compiled,dependency not compiled
+return_to_handler,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+rewind_stack_and_make_dead,530,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+ring_buffer_lock_reserve,530,actual callee/binding owner,not compiled,dependency not compiled
+ring_buffer_record_off,530,actual callee/binding owner,not compiled,dependency not compiled
+romchecksum,530,actual callee/binding owner,not compiled,dependency not compiled
+romsignature,530,actual callee/binding owner,not compiled,dependency not compiled
+rtc_str,530,actual callee/binding owner,not compiled,dependency not compiled
+rtc_time64_to_tm,530,actual callee/binding owner,not compiled,dependency not compiled
+rtc_tm_to_time64,530,actual callee/binding owner,not compiled,dependency not compiled
+rtc_valid_tm,530,actual callee/binding owner,not compiled,dependency not compiled
+sched_clock,530,actual callee/binding owner,not compiled,dependency not compiled
+set_real_mode_permissions,530,actual callee/binding owner,not compiled,dependency not compiled
+setup_IO_APIC,530,actual callee/binding owner,not compiled,dependency not compiled
+setup_IO_APIC_irqs,530,actual callee/binding owner,not compiled,dependency not compiled
+setup_boot_APIC_clock,530,actual callee/binding owner,not compiled,dependency not compiled
+setup_default_timer_irq,530,actual callee/binding owner,not compiled,dependency not compiled
+setup_real_mode,530,actual callee/binding owner,not compiled,dependency not compiled
+should_skip_region,530,actual callee/binding owner,not compiled,dependency not compiled
+show_signal,530,actual callee/binding owner,not compiled,dependency not compiled
+siphash_1u64,530,actual callee/binding owner,not compiled,dependency not compiled
+smp_check_mpc,530,actual callee/binding owner,not compiled,dependency not compiled
+smp_dump_mptable,530,actual callee/binding owner,not compiled,dependency not compiled
+smp_prepare_cpus_common,530,actual callee/binding owner,not compiled,dependency not compiled
+smp_read_mpc,530,actual callee/binding owner,not compiled,dependency not compiled
+smp_reserve_memory,530,actual callee/binding owner,not compiled,dependency not compiled
+smp_scan_config,530,actual callee/binding owner,not compiled,dependency not compiled
+smp_set_init_udelay,530,actual callee/binding owner,not compiled,dependency not compiled
+smp_stop_nmi_callback,530,actual callee/binding owner,not compiled,dependency not compiled
+space_used,530,actual callee/binding owner,not compiled,dependency not compiled
+special_hex_number,530,actual callee/binding owner,not compiled,dependency not compiled
+startup_ioapic_irq,530,actual callee/binding owner,not compiled,dependency not compiled
+strchr,530,actual callee/binding owner,not compiled,dependency not compiled
+strcpy,530,actual callee/binding owner,not compiled,dependency not compiled
+string,530,actual callee/binding owner,not compiled,dependency not compiled
+string_escape_mem,530,actual callee/binding owner,not compiled,dependency not compiled
+string_nocheck,530,actual callee/binding owner,not compiled,dependency not compiled
+strlen,530,actual callee/binding owner,not compiled,dependency not compiled
+sync_Arb_IDs,530,actual callee/binding owner,not compiled,dependency not compiled
+tick_nohz_user_enter_prepare.6673,530,actual callee/binding owner,not compiled,dependency not compiled
+time64_str,530,actual callee/binding owner,not compiled,dependency not compiled
+time64_to_tm,530,actual callee/binding owner,not compiled,dependency not compiled
+time_and_date,530,actual callee/binding owner,not compiled,dependency not compiled
+time_str,530,actual callee/binding owner,not compiled,dependency not compiled
+timer_irq_works,530,actual callee/binding owner,not compiled,dependency not compiled
+timespec64_str,530,actual callee/binding owner,not compiled,dependency not compiled
+topo_register_apic,530,actual callee/binding owner,not compiled,dependency not compiled
+topology_register_apic,530,actual callee/binding owner,not compiled,dependency not compiled
+topology_reset_possible_cpus_up,530,actual callee/binding owner,not compiled,dependency not compiled
+trace_event_buffer_commit,530,actual callee/binding owner,not compiled,dependency not compiled
+trace_event_buffer_lock_reserve,530,actual callee/binding owner,not compiled,dependency not compiled
+trace_event_buffer_reserve,530,actual callee/binding owner,not compiled,dependency not compiled
+trace_event_raw_event_console,530,actual callee/binding owner,not compiled,dependency not compiled
+trace_event_raw_event_contention_begin,530,actual callee/binding owner,not compiled,dependency not compiled
+trace_event_raw_event_contention_end,530,actual callee/binding owner,not compiled,dependency not compiled
+trace_event_raw_event_free_vmap_area_noflush,530,actual callee/binding owner,not compiled,dependency not compiled
+trace_event_raw_event_kfree,530,actual callee/binding owner,not compiled,dependency not compiled
+trace_event_raw_event_kmalloc,530,actual callee/binding owner,not compiled,dependency not compiled
+trace_event_raw_event_kmem_cache_free,530,actual callee/binding owner,not compiled,dependency not compiled
+trace_event_raw_event_ma_read,530,actual callee/binding owner,not compiled,dependency not compiled
+trace_event_raw_event_mmap_lock,530,actual callee/binding owner,not compiled,dependency not compiled
+trace_event_raw_event_mmap_lock_acquire_returned,530,actual callee/binding owner,not compiled,dependency not compiled
+trace_event_raw_event_msr_trace_class,530,actual callee/binding owner,not compiled,dependency not compiled
+trace_event_raw_event_purge_vmap_area_lazy,530,actual callee/binding owner,not compiled,dependency not compiled
+trace_event_raw_event_workqueue_activate_work,530,actual callee/binding owner,not compiled,dependency not compiled
+trace_event_raw_event_workqueue_queue_work,530,actual callee/binding owner,not compiled,dependency not compiled
+trace_seq_putc,530,actual callee/binding owner,not compiled,dependency not compiled
+tsc_restore_sched_clock_state,530,actual callee/binding owner,not compiled,dependency not compiled
+tsc_save_sched_clock_state,530,actual callee/binding owner,not compiled,dependency not compiled
+unhandled_signal,530,actual callee/binding owner,not compiled,dependency not compiled
+unlock_ExtINT_logic,530,actual callee/binding owner,not compiled,dependency not compiled
+unmask_8259A,530,actual callee/binding owner,not compiled,dependency not compiled
+unmask_8259A_irq,530,actual callee/binding owner,not compiled,dependency not compiled
+unmask_ioapic_irq,530,actual callee/binding owner,not compiled,dependency not compiled
+unmask_lapic_irq,530,actual callee/binding owner,not compiled,dependency not compiled
+up,530,actual callee/binding owner,not compiled,dependency not compiled
+up_read,530,actual callee/binding owner,not compiled,dependency not compiled
+update_static_calls,530,actual callee/binding owner,not compiled,dependency not compiled
+uuid_string,530,actual callee/binding owner,not compiled,dependency not compiled
+vpanic,530,actual callee/binding owner,not compiled,dependency not compiled
+vprintk_emit,530,actual callee/binding owner,not compiled,dependency not compiled
+vprintk_store,530,actual callee/binding owner,not compiled,dependency not compiled
+vsnprintf,530,actual callee/binding owner,not compiled,dependency not compiled
+wake_q_add,530,U / V,not compiled,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage
+widen_string,530,actual callee/binding owner,not compiled,dependency not compiled
+wq_barrier_func,530,actual callee/binding owner,not compiled,dependency not compiled
+x86_64_probe_apic,530,actual callee/binding owner,not compiled,dependency not compiled
+x86_cluster_flags,530,actual callee/binding owner,not compiled,dependency not compiled
+x86_core_flags,530,actual callee/binding owner,not compiled,dependency not compiled
+x86_default_get_root_pointer,530,actual callee/binding owner,not compiled,dependency not compiled
+x86_default_set_root_pointer,530,actual callee/binding owner,not compiled,dependency not compiled
+x86_init_noop,530,actual callee/binding owner,not compiled,dependency not compiled
+x86_op_int_noop,530,actual callee/binding owner,not compiled,dependency not compiled
+x86_sched_itmt_flags,530,actual callee/binding owner,not compiled,dependency not compiled
+x86_wallclock_init,530,actual callee/binding owner,not compiled,dependency not compiled
+__ebpfos_read_32_a16,38,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_read_8_a1,28,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_native_member__raw_spin_lock,18,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_native_member___ebpfos_native_abi___mutex_unlock_slowpath,10,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_native_member___mutex_lock_slowpath,10,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_scalar_computation.print_cfs_rq,2,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_scalar_computation.print_cfs_rq.1,2,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__memblock_alloc_or_panic,2,actual callee/binding owner,not compiled,dependency not compiled
+do_idle,2,U,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+housekeeping_setup,2,P,not compiled,native-boundary: outside module function lacks a checked native binding
+memblock_alloc_internal,2,actual callee/binding owner,not compiled,dependency not compiled
+memblock_alloc_try_nid,2,actual callee/binding owner,not compiled,dependency not compiled
+__ebpfos_native_member_cpu_stop_queue_work,1,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_native_member_cpufreq_register_governor,1,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_native_member_finish_rcuwait,1,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_read_16_a4,1,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_read_8_a4,1,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_scalar_shift_count.perf_trace_sched_switch,1,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+__ebpfos_scalar_shift_count.trace_event_raw_event_sched_switch,1,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+cpupri_find.bounded.group2,1,actual callee/binding owner,unavailable body or binding,unavailable body or binding
+sched_clock_init_late,1,U,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+sched_show_task,1,U,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+sysrq_sched_debug_show,1,U,not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage
+wakeup_preempt_rt.bounded.group2,1,actual callee/binding owner,unavailable body or binding,unavailable body or binding
