@@ -1,0 +1,8 @@
+metric,value
+pid,2279451
+reason,operator superseded retained-callee full batch with independent checked-open census
+complete_original_rows,4089
+compiled_originals,3350
+pending_originals,16876
+prepared_rows,5300
+own_body_admission,not measured; preparation/verdict phase not reached
