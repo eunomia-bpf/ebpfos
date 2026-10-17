@@ -21,3 +21,5 @@ the reader for revised/ordered/counted results: its published scope is the
 EV snapshot only. The old planned full reader in raw storage is unfinished.
 
 Raw EV snapshot: `results/ev-eval-20261017-42/ev-handoff/`; initial failed guest: `results/ev-eval-20261017-42/diagnostic-unlock-order/`. WK owns subsequent results under `primary/`. This snapshot contains only two corrected KVM controls.
+
+WK completed the remaining policy/counter arms;see [full8-boot continuation and CSVs](../crypto-continuation/analysis.md). After both partial and complete analyses/extracts were pushed,the EV42 owned build/raw were retired per coordinator instruction. This historical two-control section is unchanged in scope;its raw paths are no longer locally available. EV39 foundation inputs remain.
