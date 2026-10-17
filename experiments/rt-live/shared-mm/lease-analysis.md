@@ -102,3 +102,5 @@ build logs and all six actual guest observations. Every archive passes full
 CRC readback. Shared SDK, images and preceding source archives remain retained
 dependencies. Completed scratch/raw copies retire only after this analysis
 and extracts are pushed; two reusable RT roots remain below3GiB.
+
+After `770aa7d72` was pushed, [retirement](lease-data/retirement.csv) removed 230 completed files / 15,360,000 allocated bytes across four owned build/raw paths. Raw directory citations above are now historical. All6,855 current canonical references, both manifests, both image pairs and four exact replay archives remain hash-identical. Seven functional CSVs reproduce byte-for-byte from extracted final observations. [Readback](lease-data/retirement-checks.csv). No live reader referenced the removed paths;no foreign path was removed. Two reusable RT roots remain below3GiB,with the independent bounded arrival run still active.

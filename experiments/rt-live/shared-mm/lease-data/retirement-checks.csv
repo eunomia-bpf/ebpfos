@@ -1,0 +1,5 @@
+check,count,result
+canonical2284 cohort plus one repaired triple,6855,hash-identical
+functional CSV replay from compact observations,7,byte-identical
+exact source/executable/initial/final observation archives,4,all CRC and SHA256 readbacks passed
+RT roots,2,retained;each below3GiB
