@@ -57,6 +57,7 @@ def main():
                                   'samples', 'costs', 'lifetimes', 'busybox', 'outcomes', 'coexistence']}
     for arm in ['native', 'compiled']:
         records = rows(a.run/arm, 'aligned.csv')
+        component=['factory-component','2'] in records
         assert not [r for r in records if r[0] in ['factory-worker-error', 'factory-control-error']]
         tags = {name: [r for r in records if r[0] == 'factory-'+name] for name in [
             'identity', 'spawn', 'control', 'created', 'policy', 'cost', 'child', 'worker', 'busybox', 'lifetime',
@@ -67,11 +68,14 @@ def main():
         programs = {}
         for r in tags['loaded']:
             version, identifier, processed, functions = map(int, r[1:])
-            assert (processed, functions) == ({1: 8, 2: 18, 3: 14}[version], 2)
+            if component:
+                assert version in [1,2] and functions==3 and processed>0
+            else:
+                assert (processed, functions) == ({1: 8, 2: 18, 3: 14}[version], 2)
             programs[version] = identifier
             tables['programs'].append(dict(arm=arm, version=version, program_id=identifier,
                                           processed_instructions=processed, functions=functions))
-        assert len(programs) == (3 if arm == 'compiled' else 0)
+        assert len(programs) == ((2 if component else 3) if arm == 'compiled' else 0)
         inodes = set()
         for group in range(2):
             identity, = [r for r in tags['identity'] if r[1] == str(group)]
@@ -134,7 +138,7 @@ def main():
             tables['busybox'].append(dict(arm=arm, group=group, pid=r[2], applet='dd',
                                          inherited_peer_file_bytes=4096, data_passed=1))
         assert len(inodes) == 1
-        assert len(tags['lifetime']) == (15 if arm == 'compiled' else 0)
+        assert len(tags['lifetime']) == ((10 if component else 15) if arm == 'compiled' else 0)
         for r in tags['lifetime']:
             phase, identifier, present, expected, passed = map(int, r[1:])
             assert phase in [0, 2, 3, 4, 5] and identifier in programs.values() and present == expected == int(phase != 5) and passed == 1

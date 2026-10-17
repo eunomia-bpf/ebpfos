@@ -31,6 +31,7 @@ def main():
     p.add_argument('--creation-views', action='store_true', help='serialize object construction against view update and rollback')
     p.add_argument('--resolve-views', action='store_true', help='resolve and verify component versions on request from a privileged peer')
     p.add_argument('--factory-views', action='store_true', help='install file-owned policy operations automatically during mmap')
+    p.add_argument('--memory-component', action='store_true', help='exercise split/remap component versions')
     a = p.parse_args()
     work, out = a.work.resolve(), a.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -76,6 +77,8 @@ def main():
             names += ['resolve_control.cpp', 'resolve_worker.c', 'resolve_courier.c', 'resolve_rejected.bpf.c', 'resolver_recovery.h']
         if a.factory_views:
             names += ['factory_control.cpp', 'factory_worker.c']
+        if a.memory_component:
+            names.append('memory_component.bpf.c')
         for name in names:
             pack(name, (HERE/name).read_bytes())
         for name in ['function_view_process.h', 'function_views.h', 'function_views.bpf.c', 'function_views_client.h']:
@@ -178,6 +181,8 @@ def main():
         if a.factory_views:
             flags.append('-DPP_FACTORY_VIEWS')
             extra_sources.append(HERE/'factory_control.cpp')
+        if a.memory_component:
+            flags.append('-DPP_MEMORY_COMPONENT')
         run('pp-control-build', ['clang++-18', '-O2', '-static', '-std=c++17', *includes, *flags,
                                 HERE/'integrated_control.cpp', HERE/'aligned_control.cpp', *extra_sources,
                                 '/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a',
@@ -223,8 +228,16 @@ def main():
             files['resolve-worker'] = work/'resolve-worker'
             files['resolve-rejected.o'] = work/'resolve-rejected.o'
         if a.factory_views:
-            run('factory-worker-build', ['gcc', '-O2', '-static', '-pthread', HERE/'factory_worker.c', '-o', work/'factory-worker'])
+            run('factory-worker-build', ['gcc', '-O2', '-static', '-pthread',
+                *(['-DPP_MEMORY_COMPONENT'] if a.memory_component else []),HERE/'factory_worker.c', '-o', work/'factory-worker'])
             files['factory-worker'] = work/'factory-worker'
+        if a.memory_component:
+            (work/'vma-types.h').write_bytes(gzip.decompress((ROOT/'results/pp-field-admission-20261016-01/vma-types.h.gz').read_bytes()))
+            pack('vma-types.h',(work/'vma-types.h').read_bytes())
+            for label,defines in [('component-allow',[]),('component-restrict',['-DCOMPONENT_RESTRICT'])]:
+                run(label+'-build',['clang-18','-target','bpf','-mcpu=v4','-O2','-g','-I',work,
+                    '-I',HERE,*defines,'-c',HERE/'memory_component.bpf.c','-o',work/(label+'.o')])
+                files[label+'.o']=work/(label+'.o')
         if a.shared_export:
             files['shared-export.o'] = a.shared_export.resolve()
         for name in ['deny.o', 'allow.o', 'aligned.o']:

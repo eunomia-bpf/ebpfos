@@ -21,6 +21,7 @@ def main():
     p.add_argument('--constructor-bitcode', type=Path)
     p.add_argument('--btf-projection', action='store_true')
     p.add_argument('--discover-owner', action='store_true')
+    p.add_argument('--memory-component', action='store_true')
     a = p.parse_args()
     if a.discover_owner and not (a.btf_projection and a.constructor_bitcode):
         p.error('--discover-owner requires --btf-projection and --constructor-bitcode')
@@ -68,6 +69,8 @@ def main():
             command.append('--btf-projection')
         if a.discover_owner:
             command.append('--discover-owner')
+        if a.memory_component:
+            command.append('--memory-component')
         subprocess.run(list(map(str, command)), check=True)
         (out/'prepare-inputs.json.gz').write_bytes(gzip.compress(json.dumps(vars(a), default=str, indent=2).encode()))
     except BaseException:

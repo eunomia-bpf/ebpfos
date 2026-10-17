@@ -37,3 +37,5 @@ struct pp_file_measure { struct pp_measure result; __u64 address; };
  * cloexec descriptor directly. mmap then installs that object's operations. */
 #define PP_FILE_CREATE 0x505009
 struct pp_file_create { __s32 source; __u32 reserved; };
+#define PP_COMPONENT_VIEW_CREATE 0x50500a
+#define PP_FILE_REMAP_MEASURE 0x50500b

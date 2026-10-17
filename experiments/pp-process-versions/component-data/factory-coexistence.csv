@@ -1,0 +1,11 @@
+arm,barrier,groups,selected_group0,selected_group1,owners
+native,0,2,1,2,files-and-vmas
+native,1,2,2,1,files-and-vmas
+native,2,2,2,1,peer-files-and-vmas
+native,3,2,,,vmas-only
+native,4,2,,,forked-vmas-only
+compiled,0,2,1,2,files-and-vmas
+compiled,1,2,2,1,files-and-vmas
+compiled,2,2,2,1,peer-files-and-vmas
+compiled,3,2,,,vmas-only
+compiled,4,2,,,forked-vmas-only

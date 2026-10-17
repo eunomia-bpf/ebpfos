@@ -16,6 +16,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ['work', 'out', 'image-run', 'baseline-image-run', 'baseline-run']:
         p.add_argument('--'+name, type=Path, required=True)
+    p.add_argument('--memory-component', action='store_true')
     a = p.parse_args()
     work, out = a.work.resolve(), a.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -59,6 +60,8 @@ def main():
                    '--rt-manager', work/'manager.o', '--scheduler-load', work/'scheduler-load', '--tools', work,
                    '--runtime', a.baseline_run, '--field-policy', work/'field.o', '--shared-export', work/'shared-export.o',
                    '--fork-views', '--factory-views']
+        if a.memory_component:
+            command.append('--memory-component')
         subprocess.run(list(map(str, command)), check=True)
         for name in ['fork-inputs.json', 'factory-inputs.json']:
             pack(name, json.dumps(vars(a), default=str, indent=2).encode())

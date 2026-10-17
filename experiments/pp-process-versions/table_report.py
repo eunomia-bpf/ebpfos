@@ -22,11 +22,16 @@ def main():
     inputs = json.loads(read(a.run, 'factory-inputs.json'))
     image = Path(inputs['image_run'])
     bindings = json.loads(gzip.decompress((image/'operations_bindings.json.gz').read_bytes()))
-    assert len(bindings) == 1
+    assert len(bindings) in [1,2]
     binding = bindings[0]
     assert binding['record'] == 'vm_operations_struct' and binding['record_bytes'] == 112
     assert binding['member'] == 'may_split' and binding['byte_offset'] == 24 and binding['pointer_bytes'] == 8
     assert binding['native_function'] == 'special_mapping_split'
+    slots=len(bindings);preserved=112-8*slots
+    if slots==2:
+        second=bindings[1]
+        assert (second['record'],second['record_bytes'],second['member'],second['byte_offset'],second['pointer_bytes'],second['native_function'])==(
+            'vm_operations_struct',112,'mremap',32,8,'special_mapping_mremap')
     native_id = binding['native_btf_id']
     facts = []
     for arm in ['native', 'compiled']:
@@ -37,10 +42,10 @@ def main():
             assert len(selected) == 4 and [int(r[2]) for r in selected] == [0, 1, 1, 2]
             assert [int(r[3]) for r in selected] == [group+1, group+1, 2-group, group+1]
             for family, row in enumerate(selected):
-                assert list(map(int, row[4:])) == [112, 1, 104, 1]
+                assert list(map(int, row[4:])) == [112, slots, preserved, 1]
                 facts.append(dict(arm=arm, group=group, family=family, phase=row[2], version=row[3],
-                                  native_btf_id=native_id, table_bytes=112, bound_slots=1,
-                                  unchanged_bytes=104, unchanged_bytes_match_original=1))
+                                  native_btf_id=native_id, table_bytes=112, bound_slots=slots,
+                                  unchanged_bytes=preserved, unchanged_bytes_match_original=1))
     for name, records in [('bindings', bindings), ('table-preservation', facts)]:
         with (a.out/(name+'.csv')).open('w', newline='') as stream:
             writer = csv.DictWriter(stream, fieldnames=list(records[0]), lineterminator='\n')

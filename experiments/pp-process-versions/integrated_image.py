@@ -28,6 +28,7 @@ def main():
     p.add_argument('--constructor-bitcode', type=Path, help='retarget the original mmap preparation store with LLVM')
     p.add_argument('--btf-projection', action='store_true', help='generate the owner path from BTF and source declarations')
     p.add_argument('--discover-owner', action='store_true', help='derive the owner association from factory source')
+    p.add_argument('--memory-component', action='store_true', help='bind split and remap exports together')
     a = p.parse_args()
     if a.discover_owner and not (a.btf_projection and a.constructor_bitcode):
         p.error('--discover-owner requires --btf-projection and --constructor-bitcode')
@@ -79,6 +80,7 @@ def main():
                                      '-lelf', '-lz', '-lzstd', '-o', native/'ops-bindings'])
             run('ops-compile', [native/'ops-bindings', '--btf', a.rt_image, '--record', 'vm_operations_struct',
                                '--bind', 'may_split=special_mapping_split', '--out', native/'operations_bindings.h',
+                               *(['--bind','mremap=special_mapping_mremap'] if a.memory_component else []),
                                '--owner-type', 'policy_file', '--owner-table', 'mapping_operations', '--owner-view', 'view',
                                '--report', native/'operations_bindings.json'])
             for name in ['operations_bindings.h', 'operations_bindings.json', 'ops-bindings']:
@@ -92,6 +94,8 @@ def main():
                     args[1:1] = ['-DPP_FIELD_POLICY']
                 if a.operations_bindings:
                     args[1:1] = ['-DPP_OPERATIONS_BINDINGS']
+                if a.memory_component:
+                    args[1:1] = ['-DPP_MEMORY_COMPONENT']
                 if a.constructor_bitcode:
                     args[1:1] = ['-DPP_CONSTRUCTOR_BINDINGS']
             run(name+'-build', args)

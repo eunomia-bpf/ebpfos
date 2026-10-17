@@ -91,3 +91,8 @@ including failure after a first slot resolves, selector closure/reuse and
 unpublished source aliasing. Wrong view/table types and overlapping owner
 storage fail C compilation. The [generated-lease KVM analysis](../../../experiments/pp-process-versions/lease-analysis.md)
 uses these helpers in the native diagnostic factory and release path.
+The [two-export KVM analysis](../../../experiments/pp-process-versions/component-analysis.md)
+binds two different callback prototypes from each verified policy graph:
+`may_split` and `mremap`. A view exporting only the first refuses construction
+without retaining its graph. Both slots use ordinary Linux callers; the
+factory and reference handling remain native diagnostics.

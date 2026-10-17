@@ -1,0 +1,14 @@
+case,rc,accepted,diagnostic
+valid,0,1,
+wrong-size,1,0,ops-projection: no supported allocation/table/publication path
+unknown-size,1,0,ops-projection: no supported allocation/table/publication path
+no-allocation-contract,1,0,ops-projection: no supported allocation/table/publication path
+global,1,0,ops-projection: no supported allocation/table/publication path
+offset,1,0,ops-projection: no supported allocation/table/publication path
+volatile,1,0,ops-projection: no supported allocation/table/publication path
+two-tables,1,0,ops-projection: ambiguous allocation/table/publication paths
+other-container,1,0,ops-projection: no supported allocation/table/publication path
+missing-factory,1,0,ops-projection: no supported allocation/table/publication path
+discovered and explicit projection IR matches,0,1,llvm-diff
+allocation-source metadata does not alter projection bitcode,0,1,separate LLVMContext; exact bytes match
+64 source-effect and refused-NULL-owner comparisons,0,1,host execution only

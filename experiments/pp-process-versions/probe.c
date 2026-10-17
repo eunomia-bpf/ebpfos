@@ -92,6 +92,9 @@ static void mapping_close(struct vm_area_struct *vma)
 {struct mapping *m=vma->vm_private_data;if(refcount_dec_and_test(&m->references)){binding_put(&m->bound);if(m->view)fput(m->view);vfree(m->pages);kfree(m);}}
 #ifdef PP_PROCESS_VIEWS
 static u32 split_native_id;
+#ifdef PP_MEMORY_COMPONENT
+static u32 remap_native_id;
+#endif
 #ifdef PP_SEPARATE_CONSUMER
 extern struct file *pp_view_peer_get(u32 descriptor);
 #endif
@@ -139,6 +142,25 @@ static int create_view(const struct pp_select *request)
   return ebpfos_function_view_open_pure(&source,1,request->version,BPF_PROG_TYPE_RAW_TRACEPOINT,types);
  }
 }
+#if defined(PP_MEMORY_COMPONENT) && defined(PP_BUILTIN)
+static noinline int native_remap_allow(struct vm_area_struct *vma)
+{asm volatile(""::"r"(vma):"memory");return 0;}
+static noinline int native_remap_shared(struct vm_area_struct *vma)
+{return !vma||!(vma->vm_flags&VM_SHARED)?-EINVAL:0;}
+static int create_component_view(const struct pp_select *request)
+{
+ struct ebpfos_function_view *view;int descriptor;
+ if(request->program>=0||request->native_function!=split_native_id||
+    request->version<1||request->version>2)return -EINVAL;
+ view=kvzalloc(struct_size(view,members,2),GFP_KERNEL);if(!view)return -ENOMEM;
+ view->count=2;view->generation=request->version;
+ view->members[0].native_function=split_native_id;
+ view->members[0].binding.address=(unsigned long)(request->version==1?native_allow:native_aligned);
+ view->members[1].native_function=remap_native_id;
+ view->members[1].binding.address=(unsigned long)(request->version==1?native_remap_allow:native_remap_shared);
+ descriptor=ebpfos_function_view_publish(view);if(descriptor<0)kvfree(view);return descriptor;
+}
+#endif
 /* A file owns both its pages and its immutable operation binding. Ordinary
  * vm_file references keep both alive through SCM_RIGHTS, fork and VMA splits;
  * a receiver's process view cannot reinterpret this object's operations.
@@ -215,6 +237,10 @@ static void policy_file_fdinfo(struct seq_file *output,struct file *file)
  const struct ebpfos_function_view_member *member=ebpfos_function_view_find(view,split_native_id);
  seq_printf(output,"policy_generation: %llu\npolicy_program: %u\n",
   view->generation,member->binding.program?member->binding.program->aux->id:0);
+#ifdef PP_MEMORY_COMPONENT
+ member=ebpfos_function_view_find(view,remap_native_id);
+ seq_printf(output,"policy_remap_program: %u\n",IS_ERR(member)?~0U:member->binding.program?member->binding.program->aux->id:0);
+#endif
 #ifdef PP_OPERATIONS_BINDINGS
  seq_printf(output,"policy_table: %zu %u %u %u\n",sizeof(owner->mapping_operations),
   ebpfos_operations_bound_slots,ebpfos_operations_preserved_bytes,
@@ -360,6 +386,27 @@ static int measure_file_mapping(struct pp_file_measure *request)
 invalid:
  mmap_read_unlock(current->mm);return -EINVAL;
 }
+#ifdef PP_MEMORY_COMPONENT
+static int measure_file_remap(struct pp_file_measure *request)
+{
+ struct vm_area_struct *vma;struct policy_file *owner;unsigned i;u64 begin;
+ int (*remap)(struct vm_area_struct *);
+ if(mmap_read_lock_killable(current->mm))return -EINTR;
+ vma=find_vma(current->mm,request->address);
+ if(!vma||vma->vm_start!=request->address||!vma->vm_file||
+    vma->vm_file->f_op->release!=policy_file_release)goto invalid;
+ owner=vma->vm_file->private_data;
+ if(vma->vm_ops!=&owner->mapping_operations||!vma->vm_ops->mremap)goto invalid;
+ remap=vma->vm_ops->mremap;
+ request->result=(struct pp_measure){.calls=1024,.tsc_khz=tsc_khz};
+ preempt_disable();begin=rdtsc_ordered();
+ for(i=0;i<request->result.calls;i++)request->result.sum+=remap(vma);
+ request->result.cycles=rdtsc_ordered()-begin;preempt_enable();
+ mmap_read_unlock(current->mm);return 0;
+invalid:
+ mmap_read_unlock(current->mm);return -EINVAL;
+}
+#endif
 #endif
 #endif
 static int pp_open(struct inode *inode,struct file *file)
@@ -371,6 +418,23 @@ static long pp_ioctl(struct file *file,unsigned command,unsigned long arg)
  struct selection *s __maybe_unused=file->private_data;struct pp_select request __maybe_unused;struct binding next __maybe_unused={};int error __maybe_unused;
 #ifdef PP_PROCESS_VIEWS
 #ifdef PP_BUILTIN
+#ifdef PP_MEMORY_COMPONENT
+ if(command==PP_COMPONENT_VIEW_CREATE){
+  struct pp_view_create create;int descriptor;
+  if(!capable(CAP_SYS_ADMIN))return -EPERM;
+  if(copy_from_user(&create,(void __user*)arg,sizeof(create)))return -EFAULT;
+  descriptor=create_component_view(&create.source);if(descriptor<0)return descriptor;
+  create.descriptor=descriptor;
+  if(copy_to_user((void __user*)arg,&create,sizeof(create))){close_fd(descriptor);return -EFAULT;}
+  return 0;
+ }
+ if(command==PP_FILE_REMAP_MEASURE){
+  struct pp_file_measure measure;
+  if(copy_from_user(&measure,(void __user*)arg,sizeof(measure)))return -EFAULT;
+  error=measure_file_remap(&measure);if(error)return error;
+  return copy_to_user((void __user*)arg,&measure,sizeof(measure))?-EFAULT:0;
+ }
+#endif
  if(command==PP_FILE_CREATE){
   struct pp_file_create create;
   if(copy_from_user(&create,(void __user*)arg,sizeof(create)))return -EFAULT;
@@ -491,8 +555,16 @@ static int __init pp_init(void){
    if(split_native_id)return -EPROTOTYPE;
    split_native_id=id;
   }
+#ifdef PP_MEMORY_COMPONENT
+  if(type && btf_type_is_func(type) && !strcmp(pp_name(types,type->name_off),"special_mapping_mremap")){
+   if(remap_native_id)return -EPROTOTYPE;remap_native_id=id;
+  }
+#endif
  }
  if(!split_native_id)return -ENOENT;
+#ifdef PP_MEMORY_COMPONENT
+ if(!remap_native_id)return -ENOENT;
+#endif
  }
 #endif
 #if defined(PP_BUILTIN) && defined(PP_PROCESS_VIEWS)

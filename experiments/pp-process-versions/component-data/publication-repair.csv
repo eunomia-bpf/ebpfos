@@ -1,0 +1,5 @@
+case,previous_constructor_rc,explicit_constructor_rc,inferred_constructor_rc,inferred_projection_rc
+scalar,0,1,1,1
+wrong-record,0,1,1,1
+dynamic,0,1,1,1
+interior,0,1,1,1

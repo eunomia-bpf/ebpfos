@@ -37,10 +37,25 @@ static unsigned description(int fd,unsigned native,unsigned *generation)
   if(sscanf(line,"policy_program: %u",&value)==1)program=value;
  }
  rewind(input);unsigned bytes,slots,preserved,passed;
+#ifdef PP_MEMORY_COMPONENT
+ unsigned remap_program=~0U;
+#endif
  while(fgets(line,sizeof(line),input))if(sscanf(line,"policy_table: %u %u %u %u",&bytes,&slots,&preserved,&passed)==4){
-  CHECK(passed==1&&bytes==112&&slots==1&&preserved==104);
+  CHECK(passed==1&&bytes==112&&slots==
+#ifdef PP_MEMORY_COMPONENT
+   2&&preserved==96
+#else
+   1&&preserved==104
+#endif
+  );
   printf("factory-table,%u,%u,%u,%u,%u,%u,1\n",group,phase,generation?*generation:0,bytes,slots,preserved);
  }
+#ifdef PP_MEMORY_COMPONENT
+ rewind(input);
+ while(fgets(line,sizeof(line),input))if(sscanf(line,"policy_remap_program: %u",&remap_program)==1)break;
+ CHECK(remap_program==program);
+ printf("factory-component-table,%u,%u,%u,%u,%u\n",group,phase,generation?*generation:0,program,remap_program);
+#endif
  fclose(input);return program;
 }
 static int construct(void *argument)
@@ -84,6 +99,28 @@ static void controls(void)
  close(readonly);close(file);CHECK(fd_count()==count);
  printf("factory-control,%u,4,-1,%d,1\n",group,EACCES);
 }
+#ifdef PP_MEMORY_COMPONENT
+static void remap_trial(unsigned object,int file,unsigned version,unsigned shared,unsigned kind)
+{
+ unsigned long length=65536;unsigned char *p=mmap(NULL,length,PROT_READ|PROT_WRITE,shared?MAP_SHARED:MAP_PRIVATE,file,0);
+ unsigned byte=8192+256*group+8*object+kind;
+ CHECK(p!=MAP_FAILED&&p[0]=='Z'&&!p[byte]);p[byte]=0xc0+group;
+ int wanted=version==2&&!shared?-EINVAL:0;
+ for(unsigned window=0;window<16;window++){
+  struct pp_file_measure sample={.address=(unsigned long)p};CHECK(!ioctl(device,PP_FILE_REMAP_MEASURE,&sample));
+  CHECK(sample.result.calls==1024&&sample.result.sum==1024*wanted);
+  printf("factory-remap-cost,%u,%u,%u,%u,%u,%u,%u,%u,%llu,%llu,%lld,%llu\n",group,phase,object,version,programs[object],shared,kind,window,
+   (unsigned long long)sample.result.calls,(unsigned long long)sample.result.cycles,(long long)sample.result.sum,(unsigned long long)sample.result.tsc_khz);
+ }
+ void *target=mmap(NULL,length,PROT_NONE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);CHECK(target!=MAP_FAILED);
+ errno=0;unsigned char *moved=mremap(p,length,length,MREMAP_MAYMOVE|MREMAP_FIXED,target);int error=errno;
+ int actual=moved==target?0:moved==MAP_FAILED?-error:1;CHECK(actual==wanted);
+ unsigned char *live=actual?p:moved;unsigned char present[16];
+ errno=0;CHECK(mincore(actual?target:p,length,present)==-1&&errno==ENOMEM);
+ CHECK(live[0]=='Z'&&live[byte]==0xc0+group);live[byte]=0;CHECK(!munmap(live,length));
+ printf("factory-remap,%u,%u,%u,%u,%u,%u,%u,%d,1\n",group,phase,object,version,programs[object],shared,kind,actual);
+}
+#endif
 static void mapping(unsigned object,int file,unsigned version)
 {
  versions[object]=version;unsigned generation=0;programs[object]=description(file,memory_id,&generation);CHECK(generation==version);
@@ -97,6 +134,9 @@ static void mapping(unsigned object,int file,unsigned version)
   unsigned long end=start+PP_ALIGNED_LENGTH,limit=(unsigned long)reservation+length;
   if(end<limit)CHECK(!munmap((void*)end,limit-end));
   maps[object][shared][kind]=p;
+#ifdef PP_MEMORY_COMPONENT
+  remap_trial(object,file,version,shared,kind);
+#endif
  }
  printf("factory-created,%u,%u,%u,%u,%u,%lu,4,0\n",group,phase,object,version,programs[object],(unsigned long)actual.st_ino);
 }

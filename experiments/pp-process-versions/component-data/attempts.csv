@@ -1,0 +1,7 @@
+raw,stage,rc,scope
+results/pp-component-host-20261017-01,preliminary host builds,0,two BPF policy objects and initial worker compile; no execution or admission credit
+results/pp-component-worker-20261017-01,final worker host build,0,disjoint per-group/object data bytes; no execution claim
+results/pp-component-control-20261017-01,controller syntax check,0,two exports in same graph; no execution claim
+results/pp-component-image-20261017-01,focused native image,0,generic C++ binding compiler accepts split and remap slots; native constructor/projection remain byte-identical
+results/pp-component-report-regression-20261017-01,historical reader regression,0,all36 previous generated tables reproduce byte-for-byte; no new execution
+"results/pp-component-kvm-20261017-01/{native,compiled}",paired real KVM,0,"two memory exports;96 split requests,32 remaps per guest; partial-view refusal and graph references checked;272 RT bindings restore"
