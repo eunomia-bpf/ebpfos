@@ -1,0 +1,16 @@
+previous_batch,previous_linked,current_batch,change,function,module,scheduler,VFS_core,BusyBox
+11,2177,12,addition,arch_asym_cpu_priority,arch/x86/kernel,False,False,False
+11,2177,12,addition,arch_mmap_rnd,arch/x86/mm,False,False,False
+11,2177,12,addition,default_abort_op,arch/x86/kernel,False,False,False
+11,2177,12,addition,get_mmap_base,arch/x86/mm,False,False,False
+11,2177,12,addition,ioapic_irq_get_chip_state,arch/x86/kernel/apic,False,False,False
+11,2177,12,addition,memtype_reserve_io,arch/x86/mm/pat,False,False,False
+11,2177,12,addition,mmap_address_hint_valid,arch/x86/mm,False,False,False
+11,2177,12,addition,mmput,kernel,False,False,False
+11,2177,12,addition,nmi_uaccess_okay,arch/x86/mm,False,False,False
+11,2177,12,addition,nr_processes,kernel,False,False,False
+11,2177,12,addition,restore_boot_irq_mode,arch/x86/kernel/apic,False,False,False
+11,2177,12,addition,sched_clear_itmt_support,arch/x86/kernel,False,False,False
+11,2177,12,addition,sched_set_itmt_core_prio,arch/x86/kernel,False,False,False
+11,2177,12,addition,sched_set_itmt_support,arch/x86/kernel,False,False,False
+11,2177,12,addition,task_size_32bit,arch/x86/mm,False,False,False

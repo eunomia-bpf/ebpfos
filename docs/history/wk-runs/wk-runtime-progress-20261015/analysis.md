@@ -1,4 +1,14 @@
-# Current accepted RT2177 cohort
+# Current accepted RT2192 cohort
+
+[RT batch12](../../../../experiments/rt-live/image-intake-analysis.md) links **2,192/20,965** canonical functions across74 modules:268/827 scheduler,97/1,684 VFS core and142/1,012 BusyBox. [Named additions](linked2192-delta.csv) retain every prior2,177 binding:15 additions,0 withdrawals,0 scheduler logic or trace-forwarder gains. New15 remain outside the historical sampler; their individual workload execution/cost is unknown.
+
+The [independent readback](linked2192-counts.csv) checks152,486 matching entry-byte observations and148,102 nonzero direct targets. Both compiled and forced-failure arms restore all2,192,with0 errors in19 journals each. Separate fresh native KVM has2 complete workload blocks;normal has231 total/2 final-cohort native-equal blocks;failure has234 total/0 final and an uncredited220-byte tail. WK executes0 new compiler/KVM calls for this receipt readback.
+
+Compiled counters reproduce16 observed names(4 scheduler/0 VFS/15 BusyBox),15 timed,with11,028 observer recursion misses. These are lower bounds. Instrumented median deltas run0..1,455ns;upper `update_curr_fair` generation2 has2 compiled/2 native samples. Different state, sample counts, guest histories and instrumentation prevent isolated binding-price or causal compiler-speedup claims. All74 module sample totals equal the sum of named function/version rows and sum once to168,267 compiled samples;failure/native have149,468/52,745 separately.
+
+Committed CSVs under `experiments/rt-live/image-intake-data/batch-12/` are the readback inputs. RT's execution evidence is `results/rt-image-intake-20261017-01/batch-12/`. WK stores its compressed reader/receipt in `results/wk-open-image-20261017T055349Z/runtime2192-{reader.py,readback.json}.gz`;no canonical input copies. [Scope rows](scopes.csv) join named canonical members,not submitted module labels. Earlier cohorts below retain their original scope.
+
+# Earlier accepted RT2177 cohort
 
 The [RT batch11](../../../../experiments/rt-live/image-intake-analysis.md) accepted cohort links **2,177/20,965** canonical originals together:268/827 scheduler,97/1,684 VFS-core and142/1,012 BusyBox. [All22 named additions](linked2177-delta.csv) retain every prior2,155 binding;no withdrawal and0 scheduler logic/trace-forwarder gains. Source-completion/native-text refusals remain checked. The22 new entries lie outside the historical sampler and retain unknown individual hits/costs;physical binding does not establish workload coverage of those names.
 

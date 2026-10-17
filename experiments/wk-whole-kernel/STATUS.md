@@ -4,12 +4,12 @@
 
 | Scope | Linked in place | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,177/20,965** | 16 observed (any wave) | Unmeasured |
+| Whole image | **2,192/20,965** | 16 observed (any wave) | Unmeasured |
 | Target kernel/sched | **268/827** | 4 observed (any wave) | Unmeasured |
 | VFS core fs/*.c | **97/1,684** | 0 observed (any wave) | Unmeasured |
 | BusyBox paths | **142/1,012** | 15 observed (any wave) | Unmeasured |
 
-[RT2177 accepted cohort](../rt-live/image-intake-analysis.md):+22/0 withdrawals;both arms restore all,0 errors.16 observed names;11,390 recursion misses. Instrumented Δ0..995ns includes a3/2-sample upper row,not binding cost. New22 individually unobserved. [Scope readback](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
+[RT2192 accepted cohort](../rt-live/image-intake-analysis.md):+15/0 withdrawals;both arms restore all,0 errors.16 observed names;11,028 recursion misses. Instrumented Δ0..1,455ns includes a2/2-sample upper row,not binding cost. New15 individually unobserved. [Scope readback](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
 <!-- END WK REAL ENTRY -->
 
 Per-process plus agent evolution: **2 bounded no-hook function loops**. [Per-task mmap agent](../eval/agent-evolution/task-agent/analysis.md):3 final KVM boots/2 processes/1 selected;5/6 legacy keeps,0/6 against prealigned native. All2,735 checks/12 graph releases pass. One kept long window1.070×native control retained. The [older memory-predicate loop](../eval/agent-evolution/analysis.md) uses a9fee TGID selector;the new loop uses per-task entries. [RT task views](../rt-live/task-views-analysis.md):2 groups/3 exports;arbitrary interior routing remains open.
