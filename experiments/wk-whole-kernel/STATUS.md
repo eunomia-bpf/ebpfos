@@ -4,12 +4,12 @@
 
 | Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,386/20,965** | ≥163 witnessed (any wave) | Unmeasured |
+| Whole image | **2,394/20,965** | ≥163 witnessed (any wave) | Unmeasured |
 | Target kernel/sched | **275/827** | ≥68 witnessed (any wave) | Unmeasured |
 | VFS core fs/*.c | **97/1,684** | ≥12 witnessed (any wave) | Unmeasured |
 | BusyBox paths | **146/1,012** | ≥125 witnessed (any wave) | Unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,382 +4 distinct scoped lane names;scheduler +4 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,382,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,391 +3 distinct scoped lane names;scheduler +3 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,391,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
 Per-process plus agent evolution: **2 bounded no-hook loops; memory component 2 exports**. **PoC8 remains unaccepted; profile variants stopped.** [Latest application](callee-closure/analysis.md):kernel/events`perf_sched_delayed`links/restores in normal/failure KVM,10 matched entry-byte checks;also RT batch24,counted once. Hits/cost unmeasured. Independent credential closure:4 compiled/3 own admitted/**0 complete-load/0 closure/0 links**. Real`cap_capable`does not discharge caller RCU lifetime(PC121/111,U);its own native trace call refuses the pointee contract(PC73,V). Five KVM boots retain both cuts. Six host union controls pass;runtime stops now follow measured-run order. [Prior timer gain](ready-scheduler/analysis.md) remains source scoped.
@@ -22,7 +22,7 @@ Open-boundary whole image: **2,797 own admitted /6,009 compiled /11,072 complete
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
-Target **kernel/sched**: frozen scope **646 compiled /323 own /323 complete objects admitted**,235 logic/42 trace-forwarders/44 tracing/2 initstubs. Latest cross-lane links:+4 logic/0 trace wrappers. **383 compiled/unlinked:225 rejected /75 not checked /83 admitted.** [Names,contexts,PCs](open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md).
+Target **kernel/sched**: frozen scope **646 compiled /323 own /323 complete objects admitted**,235 logic/42 trace-forwarders/44 tracing/2 initstubs. Latest cross-lane links:+3 logic/0 trace wrappers. **383 compiled/unlinked:225 rejected /75 not checked /83 admitted.** [Names,contexts,PCs](open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md).
 
 | Normalized compiled-gap cause | Functions | Owner |
 |---|---:|---|

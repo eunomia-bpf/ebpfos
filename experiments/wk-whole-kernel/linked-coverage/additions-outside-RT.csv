@@ -2,4 +2,3 @@ function,id,source,scheduler,VFS_core,BusyBox,kind,source_ids
 __sched_clock_gtod_offset,4866,kernel-src/kernel/sched/clock.c,True,False,False,scheduler logic and initialization,P-boundary-composition
 cond_tick_broadcast_enter,4560,kernel-src/kernel/sched/idle.c,True,False,False,scheduler logic and initialization,P-boundary-composition
 cond_tick_broadcast_exit,4561,kernel-src/kernel/sched/idle.c,True,False,False,scheduler logic and initialization,P-boundary-composition
-do_sched_yield,4535,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,U-mixed-storage-calls-20261017
