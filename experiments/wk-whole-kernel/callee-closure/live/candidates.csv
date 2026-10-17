@@ -1,0 +1,17 @@
+function,source_file,emitted,linked,newly_linked,updated,retained_first,retained_second,offered_update,offered_update_accepted,stage,load_first,load_second,cold_link,eligible,offered_cold_link,first_only_cold_link,second_only_cold_link,reason
+__x64_sys_getegid,kernel/sys.c,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__x64_sys_geteuid,kernel/sys.c,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__x64_sys_getgid,kernel/sys.c,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+__x64_sys_getuid,kernel/sys.c,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+dma_pgprot,kernel/dma/mapping.c,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+core_kernel_text,kernel/extable.c,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: no_entry_trace_site
+in_egroup_p,kernel/groups.c,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+in_lock_functions,kernel/locking/spinlock.c,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: no_entry_trace_site
+irq_work_needs_cpu,kernel/irq_work.c,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: no_entry_trace_site
+jiffies_64_to_clock_t,kernel/time/time.c,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: no_entry_trace_site
+ktime_get_boot_fast_ns,kernel/time/timekeeping.c,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: no_entry_trace_site
+ktime_get_tai_fast_ns,kernel/time/timekeeping.c,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: no_entry_trace_site
+perf_sample_event_took,kernel/events/core.c,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41180 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+perf_sched_delayed,kernel/events/core.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+running_clock,kernel/sched/build_utility.c,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: no_entry_trace_site
+sched_cpu_wait_empty,kernel/sched/core.c,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1

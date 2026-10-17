@@ -83,3 +83,5 @@ when the original body's independent check never starts.
 [typed-memory model](typed-memory-model.md),
 [source alignment versus verifier storage](source-alignment-versus-verifier-storage.md),
 [first failure attribution](first-emitted-failure-attribution.md).
+
+The [October17 WK frontier intake/CSV](../../experiments/wk-whole-kernel/callee-closure/native-binding-refusal.csv) repeats this distinction after successful source compilation:`perf_sample_event_took`reaches four real normal/forced first/second load refusals at processed0,not an opcode or pointer-verification stop. Execution-image BTF resolves41180 to the existing`bpf_ebpfos_kop_percpu_area_regstore64`;that image does not register it. The independent`perf_sched_delayed`entry links/restores successfully. No new KOperation,registration flag or unchecked substitute is introduced. Raw:`results/wk-callee-closure-20261017T162604Z/runtime-frontier/`;all instruction limits remain1,000,000.

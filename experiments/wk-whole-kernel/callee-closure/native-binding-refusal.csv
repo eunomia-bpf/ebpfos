@@ -1,0 +1,2 @@
+function,native_btf_id,native_symbol,functions_blocked,processed,limit,cause,owner,source_image
+perf_sample_event_took,41180,bpf_ebpfos_kop_percpu_area_regstore64,1,0,1000000,native binding unavailable in execution image,P,results/rt-cpu-arrivals-20261017-01/execution-image/vmlinux

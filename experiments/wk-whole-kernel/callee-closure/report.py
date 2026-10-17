@@ -42,6 +42,14 @@ def main():
     write(a.out/'first-stop-delta.csv',[dict(function=x['function'],previous_cause='ownership: # must be referenced or trusted',cause=x['cause'],previous_instruction=x['instruction'],instruction=x['instruction'],newly_admitted=0,advanced_instruction=0,comparison='different closure recipe; same image and root body; cause changed at same PC')for x in first if x['function']!='cap_capable'])
     bb={x['function']for x in csv.DictReader((Path(__file__).resolve().parents[2]/'m2-busybox-set/canonical-executed.tsv').open(),delimiter='\t')}
     write(a.out/'busybox-scope.csv',[dict(function=x['function'],canonical_BusyBox_member=x['function']in bb,own_body_admitted=x['own_body_admitted'],closure_complete=0,linked=0,scope='four selected entries; no full BusyBox census')for x in first])
+    prior_path=Path(__file__).resolve().parents[3]/'docs/history/wk-runs/wk-busybox-open-scope-20261017T030348Z-result/first-stop-functions.csv'
+    prior=next(x for x in csv.DictReader(prior_path.open())if x['function']=='cap_capable')
+    cap=next(x for x in first if x['function']=='cap_capable')
+    write(a.out/'busybox-first-stop-delta.csv',[dict(function='cap_capable',
+          previous_cause=prior['current_cause'],previous_instruction=prior['current_instruction'],
+          cause=cap['cause'],instruction=cap['instruction'],newly_admitted=0,
+          advanced_past_class=1,regressed=0,
+          comparison='one selected BusyBox member; different entry recipe; no isolated compiler attribution')])
     arms=[dict(arm=arm,**load(a.raw/'runtime'/arm/'summary.json.gz'))for arm in ['native','compiled']];assert arms[0]['errors']==0 and arms[1]['errors']==1 and arms[1]['load_failures']==4 and arms[1]['linked_in_place']==0;assert not(a.raw/'runtime/failure').exists();write(a.out/'arms.csv',arms)
     prep=load(a.raw/'prepare-frontier/functions.json.gz');write(a.out/'frontier-preparation.csv',[dict(function=x['function'],module=x['module'],status=x['status'],stage=x.get('stage',''),reason=x.get('reason',''),diagnostic=json.dumps(x.get('diagnostic',{}),sort_keys=True))for x in prep])
     print(json.dumps(dict(selected=4,compiled=4,own_body_admitted=3,complete_load_admitted=0,closure_complete=0,linked=0,KVM_boots=2,load_attempts=8,independent_frontier_emitted=sum(x['status']=='emitted'for x in prep))))

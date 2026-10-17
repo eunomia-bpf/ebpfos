@@ -11,6 +11,9 @@ class LaneUnion(unittest.TestCase):
         self.assertEqual(metrics['entry_byte_checks'],10)
         self.assertEqual(metrics['normal_restored'],metrics['failure_restored'])
         self.assertEqual(functions[0]['execution_hits'],'not measured')
+        frontier,_=coverage.checked_cohort(coverage.ROOT/'experiments/wk-whole-kernel/callee-closure/live')
+        self.assertEqual({r['function']for r in frontier},{'perf_sched_delayed'})
+        self.assertEqual(frontier[0]['execution_hits'],'not measured')
         rt=coverage.rows(coverage.ROOT/'experiments/rt-live/image-intake-data/batch-21/functions.csv')
         data=dict(ledger=rt,sources=[dict(source_id='frozenRT21')],snapshot=dict(frozenRT21=dict(functions=rt)))
         gap=coverage.scheduler_gap(data)
@@ -21,8 +24,15 @@ class LaneUnion(unittest.TestCase):
                   {'sched_set_normal','sched_setattr','sched_setattr_nocheck'}]
         self.assertEqual(len(advanced),3)
         self.assertTrue(all(r['own_body_verdict']=='admitted'and
-                            r.get('runtime_cause')=='ownership: # must be referenced or trusted'
+                            r.get('runtime_cause')=='btf_prototype: arg## modeled lifetime cannot be erased at global call'
                             for r in advanced))
+        prior=coverage.ROOT/'experiments/wk-whole-kernel/ordinary-imports/runtime-refusals.csv'
+        later=coverage.ROOT/'experiments/wk-whole-kernel/callee-closure/runtime-refusals.csv'
+        ordered=coverage.latest_runtime_refusals([prior,later])
+        self.assertEqual(ordered,coverage.latest_runtime_refusals([later,prior]))
+        for name in {'sched_set_normal','sched_setattr','sched_setattr_nocheck'}:
+            self.assertIn('wk-callee-closure-20261017T162604Z',ordered[name]['source_scope'])
+            self.assertIn('modeled lifetime',ordered[name]['cause'])
         self.assertEqual(len({r['function']for r in rt+functions+functions})-len(rt),1)
         classes=coverage.rows(source.parent/'tied-class-inputs.csv')
         visible={r['cause']for r in coverage.leading_classes(classes)}

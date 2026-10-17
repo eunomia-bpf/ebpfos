@@ -251,13 +251,28 @@ def collect():
 
 SCHEDULER=ROOT/'experiments/wk-whole-kernel/open-image/wk-open-image-20261017T055349Z/scheduler'
 
+def latest_runtime_refusals(paths=None):
+    """Use the measured run's order, not the study directory's spelling."""
+    if paths is None:
+        paths=(ROOT/'experiments/wk-whole-kernel').glob('*/runtime-refusals.csv')
+    selected={};order={}
+    for path in paths:
+        for row in rows(path):
+            scope=row['source_scope']
+            times=re.findall(r'\d{8}T\d{6}Z',scope)
+            rank=(max(times,default=''),scope,str(path))
+            name=row['function']
+            if name not in order or rank>order[name]:
+                selected[name]=row;order[name]=rank
+    return selected
+
 def scheduler_gap(data):
     """Join frozen verdicts to the same current name union used by the headline."""
     frozen=rows(SCHEDULER/'functions.csv');assert len(frozen)==827
     names={r['function']for r in data['ledger']}
     rt_source=data['sources'][0]['source_id'];rt={r['function']for r in data['snapshot'][rt_source]['functions']}
     compiled={r['function']for r in frozen if r['compiled']=='1'}
-    runtime={r['function']:r for p in sorted((ROOT/'experiments/wk-whole-kernel').glob('*/runtime-refusals.csv'))for r in rows(p)}
+    runtime=latest_runtime_refusals()
     gap=[dict(r)for r in frozen if r['function']in compiled-names]
     for r in gap:
         if r['own_body_verdict']=='admitted'and r['function']in runtime:

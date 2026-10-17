@@ -12,7 +12,7 @@
 [One named union](linked-coverage/analysis.md):RT2,382 +4 distinct scoped lane names;scheduler +4 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,382,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
-Per-process plus agent evolution: **2 bounded no-hook loops; memory component 2 exports**. **PoC8 remains unaccepted; profile variants stopped.** [Direct application](ready-scheduler/analysis.md):**+1 whole-image/+0 scheduler/+1 BusyBox**,kernel/time`__try_to_del_timer_sync`,fresh normal/failure KVM,10 matched entry-byte checks;individual hits/cost unmeasured. [Next generic ABI repair](ordinary-imports/analysis.md) emits3 scheduler logic/0 wrappers,from0;32 host controls pass. Two KVM boots then preserve3 own-body admissions but reject the real compiled`__sched_setscheduler`at native`cap_capable`(U):PC121/137 processed orPC111/128,limit1M. **0 complete-load/0 closure/0 new links**;not a finished gain route. Earlier eight pointer-result refusals and exact NULL-trap failure stay explicit.
+Per-process plus agent evolution: **2 bounded no-hook loops; memory component 2 exports**. **PoC8 remains unaccepted; profile variants stopped.** [Latest application](callee-closure/analysis.md):**+1 whole-image/+0 scheduler/+0 BusyBox**,kernel/events`perf_sched_delayed`,links/restores in normal/failure KVM,10 matched entry-byte checks;hits/cost unmeasured. Independent credential closure:4 compiled/3 own admitted/**0 complete-load/0 closure/0 links**. Real`cap_capable`does not discharge caller RCU lifetime(PC121/111,U);its own native trace call refuses the pointee contract(PC73,V). Five KVM boots retain both cuts. Six host union controls pass;runtime stops now follow measured-run order. [Prior timer gain](ready-scheduler/analysis.md) remains source scoped.
 
 [Matched component calls](../eval/agent-evolution/task-component-cost/analysis.md):5 KVM/58,640 checks/4,500 mappings/60 releases. Native/original/proposal mmap medians1.270–1.280/1.330/1.340–1.360µs;munmap3.490/2.430–2.550/3.490–3.521µs. Munmap copy/size Δ−75.747..+145.925µs;native-only shams−141.229..+249.611µs. Both native neighbors/tails retained. Whole successful syscalls;isolated binding price unmeasured. [Prior mmap-only](../eval/agent-evolution/task-entry-identical/analysis.md) remains separate.
 
@@ -29,7 +29,7 @@ Target **kernel/sched**: frozen scope **646 compiled /323 own /323 complete obje
 | Native argument pointee restriction | 81 | V |
 | Admitted; no checked link receipt | 72 | RT |
 | Reference size unknown (not checked) | 54 | V |
-| Must be referenced/trusted | 38 | U |
+| Must be referenced/trusted | 35 | U |
 | Variable BTF-pointer offset | 16 | V |
 | Destination not writable | 11 | V |
 | Negative BTF-pointer offset | 10 | V |
@@ -43,5 +43,6 @@ Target **kernel/sched**: frozen scope **646 compiled /323 own /323 complete obje
 [Prior route admitted86](open-image/wk-open-image-20261017T055349Z/scheduler/runtime-routing/analysis.md):40 entry contracts(38 wrappers/2 logic),9 missing sites,6 non-live text,2 attachment refusals;22 emitted/unmeasured. [Cause-only whole-image frontier](open-image/wk-open-image-20261017T055349Z/frontier-analysis.md), [native blockers](open-image/wk-open-image-20261017T055349Z/scheduler/native-targets.csv).
 
 Scoped open boundary BusyBox: **931 compiled /185 own /19 closure-complete of1,012**;native-set calls satisfied. First stops:13 newly admitted,2 advanced(kernel-globals),16 regressed. Overlapping blockers:do_no_restart_syscall975;console/semaphore965. Goal810 closed. [Completed scope](../../docs/history/wk-runs/wk-busybox-open-scope-20261017T030348Z-result/analysis.md). VFS core one-shot **1,518/258/94 of1,684**;[classes](../../docs/history/wk-runs/wk-vfs-core-once-20261016T063735Z/joined-readback.md).
+Latest scoped BusyBox stop(`cap_capable`only):0 newly admitted,1 advanced(fixed-memory authority@10→native pointee@73),0 regressed;entry recipes differ. [Comparison](callee-closure/busybox-first-stop-delta.csv).
 
-Cache bound:**190/200GB**,collector active. Completed builds/raw payloads retired after push/readback;latest ready-application/import-repair raws and six frozen replay inputs retained;only the active census build remains. No canonical copies. [Coverage cadence: twice daily](../eval/agent-evolution/cadence.md). Inherited verifier subprogram cap2048 versus upstream256 remains disclosed and unchanged.
+Cache bound:**190/200GB**,collector active. Completed builds/raw payloads retired after push/readback;latest import-repair/callee-closure raws and six frozen replay inputs retained;closure scratch retires after this push. No canonical copies. [Coverage cadence: twice daily](../eval/agent-evolution/cadence.md). Inherited verifier subprogram cap2048 versus upstream256 remains disclosed and unchanged.

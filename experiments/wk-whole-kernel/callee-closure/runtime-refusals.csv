@@ -1,0 +1,5 @@
+function,cause,owner,instruction,processed,stop_subprogram,source_scope
+cap_capable,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,73,76,cap_capable,/workspaces/repository/results/wk-callee-closure-20261017T162604Z/runtime/compiled
+sched_set_normal,btf_prototype: arg## modeled lifetime cannot be erased at global call,U,121,137,__sched_setscheduler,/workspaces/repository/results/wk-callee-closure-20261017T162604Z/runtime/compiled
+sched_setattr,btf_prototype: arg## modeled lifetime cannot be erased at global call,U,111,128,__sched_setscheduler,/workspaces/repository/results/wk-callee-closure-20261017T162604Z/runtime/compiled
+sched_setattr_nocheck,btf_prototype: arg## modeled lifetime cannot be erased at global call,U,111,128,__sched_setscheduler,/workspaces/repository/results/wk-callee-closure-20261017T162604Z/runtime/compiled

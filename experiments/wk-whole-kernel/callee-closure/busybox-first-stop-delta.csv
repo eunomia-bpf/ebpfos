@@ -1,0 +1,2 @@
+function,previous_cause,previous_instruction,cause,instruction,newly_admitted,advanced_past_class,regressed,comparison
+cap_capable,btf_prototype: arg## fixed memory cannot erase typed write authority,10,btf_prototype: native argument pointee must be scalar or a scalar-only struct,73,0,1,0,one selected BusyBox member; different entry recipe; no isolated compiler attribution

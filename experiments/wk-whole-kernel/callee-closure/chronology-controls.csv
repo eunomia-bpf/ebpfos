@@ -1,0 +1,4 @@
+function,legacy_cause,latest_cause,instruction,selection_independent_of_path_order,new_KVM_calls
+sched_set_normal,ownership: # must be referenced or trusted,btf_prototype: arg## modeled lifetime cannot be erased at global call,121,True,0
+sched_setattr,ownership: # must be referenced or trusted,btf_prototype: arg## modeled lifetime cannot be erased at global call,111,True,0
+sched_setattr_nocheck,ownership: # must be referenced or trusted,btf_prototype: arg## modeled lifetime cannot be erased at global call,111,True,0
