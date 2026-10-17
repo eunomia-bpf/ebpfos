@@ -7,6 +7,7 @@ ebpfos_effect_current,28,P
 __btf_verifier_log_type,26,P
 btf_type_skip_modifiers,20,P
 btf_verifier_log,19,P
+logfc,19,P
 smp_call_function_single,19,P
 bpf_verifier_log_write,18,P
 perf_event__output_id_sample,18,P
@@ -19,9 +20,10 @@ irqentry_exit,16,P
 on_each_cpu_cond_mask,16,P
 perf_output_begin,16,P
 __htab_map_lookup_elem,15,P
-__anon_inode_getfd,13,P
+__anon_inode_getfd,14,P
 btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
+do_getname_kernel,13,P
 _dev_printk,12,P
 btf_type_id_size,12,P
 kstrtobool,12,P
@@ -40,7 +42,6 @@ atomic_notifier_call_chain,10,P
 bpf_dynptr_slice_rdwr,10,P
 bpf_mark_chain_precision,10,P
 copy_from_kernel_nofault_allowed,10,P
-do_getname_kernel,10,P
 trace_create_file,10,P
 bpf_get_btf_vmlinux,9,P
 btf_show,9,P
@@ -147,8 +148,8 @@ flush_tlb_one_user,5,P
 ftrace_call_replace,5,P
 ftrace_probe_print,5,P
 ftrace_set_regex,5,P
+generic_parse_monolithic,5,P
 kill_pid_info_type,5,P
-logfc,5,P
 lookup_address_in_pgd_attr,5,P
 mas_next_range,5,P
 nbcon_context_release,5,P
@@ -162,6 +163,7 @@ reg_bounds_sync,5,P
 reg_btf_record,5,P
 register_btf_kfunc_id_set,5,P
 seq_print_ip_sym,5,P
+set_fs_pwd,5,P
 task_work_match,5,P
 trace_function,5,P
 trace_pid_list_free,5,P
@@ -219,6 +221,7 @@ btf_get_by_fd,4,P
 cap_task_fix_setuid,4,P
 check_ids,4,P
 check_mem_access,4,P
+chmod_common,4,P
 clockevents_config,4,P
 compute_scc_callchain,4,P
 d_walk,4,P
@@ -234,7 +237,6 @@ free_vm_area,4,P
 ftrace_location,4,P
 ftrace_trace_probe_callback,4,P
 futex_private_hash_get,4,P
-generic_parse_monolithic,4,P
 intel_pmu_disable_bts,4,P
 is_swbp_insn,4,P
 mark_ptr_not_null_reg,4,P
@@ -262,7 +264,7 @@ remap_vmalloc_range_partial,4,P
 remove_proc_subtree,4,P
 ring_buffer_nest_end,4,P
 scc_visit_lookup,4,P
-set_fs_pwd,4,P
+set_fs_root,4,P
 stack_trace_consume_entry,4,P
 subprog_name,4,P
 subprog_returns_void,4,P
@@ -347,7 +349,7 @@ bpf_vlog_reset,3,P
 btf_type_nosize_or_null,3,P
 build_open_flags,3,P
 check_mem_region_access,3,P
-chmod_common,3,P
+chown_common,3,P
 cleanup_mnt,3,P
 clear_irq_vector,3,P
 clockevents_handle_noop,3,P
@@ -383,6 +385,7 @@ event_trigger_print,3,P
 fasync_helper,3,P
 fd_array_map_free,3,P
 fgraph_retrieve_parent_data,3,P
+filename_linkat,3,P
 filename_renameat2,3,P
 find_lowest_rq,3,P
 fixup_vdso_exception,3,P
@@ -457,7 +460,6 @@ requeue_task_rt,3,P
 ring_buffer_wake_waiters,3,P
 scalar32_min_max_add,3,P
 scalar_min_max_add,3,P
-set_fs_root,3,P
 set_user,3,P
 show_rcu_tasks_generic_gp_kthread,3,P
 smp_call_function_many_cond,3,P
@@ -698,7 +700,6 @@ check_map_access,2,P
 check_ram_in_range_map,2,P
 check_timeout,2,P
 chip_data_update,2,P
-chown_common,2,P
 cleanup,2,P
 clear_ftrace_pids,2,P
 clear_local_APIC,2,P
@@ -802,7 +803,6 @@ fasync_remove_entry,2,P
 filemap_end_dropbehind,2,P
 filemap_get_pages,2,P
 filemap_invalidate_pages,2,P
-filename_linkat,2,P
 filename_mkdirat,2,P
 filename_rmdir,2,P
 find_canonical_prog_ctx_type,2,P
@@ -827,6 +827,9 @@ free_mem_alloc_no_barrier,2,P
 free_trace_iter_content,2,P
 free_vmap_area_noflush,2,P
 freq_invariance_enable,2,P
+fs_param_is_u32,2,P
+fscontext_alloc_log,2,P
+fscontext_create_fd,2,P
 ftrace_filter_pid_sched_switch_probe,2,P
 ftrace_func_mapper_add_ip,2,P
 ftrace_func_mapper_remove_ip,2,P
@@ -930,6 +933,7 @@ make_file_dynptr,2,P
 match_records,2,P
 math_error,2,P
 matrix_alloc_area,2,P
+may_mount,2,P
 maybe_free_verifier_state,2,P
 mayday_cursor_func,2,P
 memblock_alloc_try_nid,2,P
@@ -1130,6 +1134,7 @@ validate_page_before_insert,2,P
 verbose_invalid_scalar,2,P
 vfs_fallocate,2,P
 vfs_open_tree,2,P
+vfs_parse_monolithic_sep,2,P
 vfs_path_lookup,2,P
 vfs_readv,2,P
 vfs_statfs,2,P
@@ -2028,6 +2033,7 @@ free_resource,1,P
 free_unmap_vmap_area,1,P
 free_vm_stack_cache,1,P
 freeze_super,1,P
+fs_param_is_string,1,P
 ftrace_check_for_weak_functions,1,P
 ftrace_destroy_filter_files,1,P
 ftrace_graph_enable_direct,1,P
@@ -2572,6 +2578,7 @@ reboot_ksysfs_init,1,P
 rebuild_hashes,1,P
 receive_fd,1,P
 refcount_dec_and_mutex_lock,1,P
+refcount_inc_not_zero.15179,1,P
 regex_match_end,1,P
 regex_match_front,1,P
 regex_match_full,1,P
@@ -2897,11 +2904,14 @@ verbose_arg_track,1,P
 verify_equivalence_table,1,P
 verify_patch,1,P
 version_sysfs_builtin,1,P
+vfs_clean_context,1,P
 vfs_clone_file_range,1,P
+vfs_cmd_create,1,P
 vfs_fchown,1,P
+vfs_fsconfig_locked,1,P
 vfs_link,1,P
 vfs_move_mount,1,P
-vfs_parse_monolithic_sep,1,P
+vfs_parse_comma_sep,1,P
 vfs_removexattr,1,P
 vfs_setxattr,1,P
 vfs_truncate,1,P
