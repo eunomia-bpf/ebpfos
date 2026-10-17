@@ -1,0 +1,4 @@
+function,module,status,stage,reason
+sched_setattr,kernel/sched,emitted,,
+sched_set_normal,kernel/sched,emitted,,
+sched_setattr_nocheck,kernel/sched,emitted,,

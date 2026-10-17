@@ -1,0 +1,5 @@
+function,role,functions_blocked,owner
+cap_capable,real source dependency,3,U
+sched_set_normal,selected scheduler root,0,RT
+sched_setattr,selected scheduler root,0,RT
+sched_setattr_nocheck,selected scheduler root,0,RT
