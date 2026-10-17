@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+11785,__probestub_mm_setup_per_zone_lowmem_reserve,1,admitted,0,,,,
+11786,__traceiter_mm_page_pcpu_drain,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,36,V
+11787,__probestub_mm_page_pcpu_drain,1,admitted,0,,,,
+11788,__traceiter_mm_page_free_batched,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+11789,__probestub_mm_page_free_batched,1,admitted,0,,,,
+11790,__traceiter_mm_page_free,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+11791,__probestub_mm_page_free,1,admitted,0,,,,
+11792,__traceiter_mm_page_alloc_zone_locked,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,43,43,V
+11793,__probestub_mm_page_alloc_zone_locked,1,admitted,0,,,,
+11794,__traceiter_mm_page_alloc_extfrag,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,67,67,V
+11795,__probestub_mm_page_alloc_extfrag,1,admitted,0,,,,
+11796,__traceiter_mm_page_alloc,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,43,43,V
+11797,__probestub_mm_page_alloc,1,admitted,0,,,,
+11798,__traceiter_mm_calculate_totalreserve_pages,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+11799,__probestub_mm_calculate_totalreserve_pages,1,admitted,0,,,,
+11800,__traceiter_kmem_cache_free,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+11801,__probestub_kmem_cache_free,1,admitted,0,,,,
+11802,__traceiter_kmem_cache_alloc,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+11803,__probestub_kmem_cache_alloc,1,admitted,0,,,,
+11804,__traceiter_kmalloc,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+11805,__probestub_kmalloc,1,admitted,0,,,,
+11806,__traceiter_kfree,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,8,V
+11807,__probestub_kfree,1,admitted,0,,,,
+11808,setup_slab_nomerge,1,admitted,0,,,,
+11809,setup_slab_merge,1,admitted,0,,,,
+11810,__bpf_trace_rss_stat,1,admitted,0,,,,
+11811,__bpf_trace_mm_setup_per_zone_wmarks,1,admitted,0,,,,
+11812,__bpf_trace_mm_setup_per_zone_lowmem_reserve,1,admitted,0,,,,
+11813,__bpf_trace_mm_page_pcpu_drain,1,admitted,0,,,,
+11814,__bpf_trace_mm_page_free_batched,1,admitted,0,,,,
+11815,__bpf_trace_mm_page_free,1,admitted,0,,,,
+11816,__bpf_trace_mm_page,1,admitted,0,,,,
+11817,__bpf_trace_mm_page_alloc_extfrag,1,admitted,0,,,,
+11818,__bpf_trace_mm_page_alloc,1,admitted,0,,,,
+11819,__bpf_trace_mm_calculate_totalreserve_pages,1,admitted,0,,,,
+11820,__bpf_trace_kmem_cache_free,1,admitted,0,,,,
+11821,__bpf_trace_kmem_cache_alloc,1,admitted,0,,,,
+11822,__bpf_trace_kmalloc,1,admitted,0,,,,
+11823,__bpf_trace_kfree,1,admitted,0,,,,
+11824,kvfree_call_rcu,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+11825,kmem_dump_obj,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11826,kmem_cache_size,1,admitted,0,,,,
+11827,kmem_cache_shrink,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11828,kmem_cache_destroy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11829,slab_kmem_cache_release,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+11830,kmem_buckets_create,1,admitted,0,,,,
+11831,kmalloc_size_roundup,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",109,109,V
+11832,kfree_sensitive,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11833,__kmem_cache_create_args,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11834,slab_unmergeable,1,admitted,0,,,,
+11835,slab_args_unmergeable,1,admitted,0,,,,
+11836,slab_is_available,1,admitted,0,,,,
+11837,create_boot_cache,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11838,setup_kmalloc_cache_index_table,1,admitted,0,,,,
+11839,create_kmalloc_caches,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11840,create_kmalloc_cache,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11841,new_kmalloc_cache,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+11842,kmalloc_fix_flags,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11843,kvfree_rcu_init,1,admitted,0,,,,
+11844,si_meminfo,1,admitted,0,,,,
+11845,si_mem_available,1,admitted,-22,,,60,
+11846,__show_mem,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11847,vma_interval_tree_insert,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11848,vma_interval_tree_augment_rotate,1,admitted,0,,,,
