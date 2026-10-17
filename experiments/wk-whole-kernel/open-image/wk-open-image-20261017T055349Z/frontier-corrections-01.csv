@@ -191,3 +191,23 @@ intel_pmu_snapshot_branch_stack,391,native-boundary: native inline __wrmsrq in i
 intel_pmu_assign_event,394,native-boundary,native-boundary: outside original function lacks a checked native binding,perf_report_aux_output_id
 set_sysctl_tfa,407,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,kstrtobool;on_each_cpu_cond_mask;update_tfa_sched
 update_tfa_sched,408,native-boundary,native-boundary: outside original function lacks a checked native binding,perf_pmu_resched
+intel_pmu_enable_all,462,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__intel_pmu_enable_all
+intel_pmu_add_event,465,native-boundary,native-boundary: outside original function lacks a checked native binding,intel_pmu_lbr_add;intel_pmu_pebs_add
+intel_pmu_del_event,466,native-boundary,native-boundary: outside original function lacks a checked native binding,intel_pmu_lbr_del;intel_pmu_pebs_del
+intel_pmu_read_event,467,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__intel_pmu_enable_all;intel_pmu_disable_bts;intel_pmu_lbr_disable_all;x86_perf_event_update
+intel_pmu_set_period,468,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,x86_perf_event_set_period
+intel_pmu_update,469,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,x86_perf_event_update
+intel_pmu_sched_task,476,native-boundary,native-boundary: outside original function lacks a checked native binding,intel_pmu_lbr_sched_task;intel_pmu_pebs_sched_task
+core_pmu_enable_event,484,native-boundary,native-boundary: outside original function lacks a checked native binding,__x86_pmu_enable_event
+core_pmu_hw_config,486,native-boundary,native-boundary: outside original function lacks a checked native binding,intel_pmu_bts_config;x86_pmu_hw_config
+__initstub__kmod_bts__425_646_bts_initearly,488,native-boundary,native-boundary: outside original function lacks a checked native binding,bts_init
+bts_event_add,491,native-boundary,native-boundary: outside original function lacks a checked native binding,bts_event_start
+bts_event_del,492,native-boundary,native-boundary: outside original function lacks a checked native binding,bts_event_stop
+bts_event_start,493,native-boundary,native-boundary: outside original function lacks a checked native binding,__bts_event_start;bts_buffer_reset;perf_aux_output_begin;perf_aux_output_end
+bts_event_stop,494,native-boundary,native-boundary: outside original function lacks a checked native binding,bts_update;intel_pmu_disable_bts;perf_aux_output_end
+bts_buffer_reset,499,native-boundary,native-boundary: outside original function lacks a checked native binding,perf_aux_output_skip
+__bts_event_start,500,native-boundary,native-boundary: outside original function lacks a checked native binding,intel_pmu_enable_bts
+intel_bts_enable_local,502,native-boundary,native-boundary: outside original function lacks a checked native binding,__bts_event_start
+intel_bts_disable_local,503,native-boundary,native-boundary: outside original function lacks a checked native binding,intel_pmu_disable_bts
+intel_bts_interrupt,504,native-boundary,native-boundary: outside original function lacks a checked native binding,bts_buffer_reset;bts_update;perf_aux_output_begin;perf_aux_output_end
+arl_h_latency_data,516,native-boundary,native-boundary: outside original function lacks a checked native binding,cmt_latency_data;lnl_latency_data
