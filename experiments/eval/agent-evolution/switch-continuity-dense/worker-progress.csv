@@ -1,0 +1,8 @@
+operation,intervals,intervals_with_completed_pair,completed_pairs,minimum_pairs_per_interval,maximum_clipped_completion_gap_ns,maximum_observed_pair_ns,scope
+native-baseline,12,12,59907,4865,234735,141663,sampled progress of one pinned unselected process; no universal stall bound
+sleep-control,12,12,118072,9686,170654,147233,sampled progress of one pinned unselected process; no universal stall bound
+pre-request,36,36,179022,4090,1119915,1119725,sampled progress of one pinned unselected process; no universal stall bound
+post-request,36,36,177811,4857,268806,250996,sampled progress of one pinned unselected process; no universal stall bound
+cold-link,12,12,685,46,211365,194455,sampled progress of one pinned unselected process; no universal stall bound
+hot-switch,12,12,893,62,214175,196844,sampled progress of one pinned unselected process; no universal stall bound
+restore-native,12,12,117478,6179,380418,362198,sampled progress of one pinned unselected process; no universal stall bound

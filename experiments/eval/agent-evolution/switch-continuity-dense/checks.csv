@@ -1,0 +1,309 @@
+arm,check,actual,expected,passed
+replay-0,controller pinned CPU0,0,0,1
+replay-0,original admits,0,0,1
+replay-0,proposal admits,0,0,1
+replay-0,same export ID,35,35,1
+replay-0,open,0,0,1
+replay-0,read native,0,0,1
+replay-0,original admits,0,0,1
+replay-0,proposal admits,0,0,1
+replay-0,same export ID,35,35,1
+replay-0,open,0,0,1
+replay-0,read native,0,0,1
+replay-0,original admits,0,0,1
+replay-0,proposal admits,0,0,1
+replay-0,same export ID,35,35,1
+replay-0,open,0,0,1
+replay-0,read native,0,0,1
+replay-0,unselected child PID,55,55,1
+replay-0,child is not selected PID1,1,1,1
+replay-0,worker pinned CPU1,0,0,1
+replay-0,publication succeeds,0,0,1
+replay-0,actual entry bytes,1,1,1
+replay-0,selected RO,0,0,1
+replay-0,selected RW,0,0,1
+replay-0,selected version effect,1,1,1
+replay-0,selected content,1,1,1
+replay-0,selected release,0,0,1
+replay-0,publication succeeds,0,0,1
+replay-0,actual entry bytes,1,1,1
+replay-0,selected RO,0,0,1
+replay-0,selected RW,0,0,1
+replay-0,selected version effect,3,3,1
+replay-0,selected content,1,1,1
+replay-0,selected release,0,0,1
+replay-0,publication succeeds,0,0,1
+replay-0,actual entry bytes,1,1,1
+replay-0,selected RO,0,0,1
+replay-0,selected RW,0,0,1
+replay-0,selected version effect,1,1,1
+replay-0,selected content,1,1,1
+replay-0,selected release,0,0,1
+replay-0,publication succeeds,0,0,1
+replay-0,actual entry bytes,1,1,1
+replay-0,selected RO,0,0,1
+replay-0,selected RW,0,0,1
+replay-0,selected version effect,3,3,1
+replay-0,selected content,1,1,1
+replay-0,selected release,0,0,1
+replay-0,publication succeeds,0,0,1
+replay-0,actual entry bytes,1,1,1
+replay-0,selected RO,0,0,1
+replay-0,selected RW,0,0,1
+replay-0,selected version effect,1,1,1
+replay-0,selected content,1,1,1
+replay-0,selected release,0,0,1
+replay-0,publication succeeds,0,0,1
+replay-0,actual entry bytes,1,1,1
+replay-0,selected RO,0,0,1
+replay-0,selected RW,0,0,1
+replay-0,selected version effect,1,1,1
+replay-0,selected content,1,1,1
+replay-0,selected release,0,0,1
+replay-0,publication succeeds,0,0,1
+replay-0,actual entry bytes,1,1,1
+replay-0,selected RO,0,0,1
+replay-0,selected RW,0,0,1
+replay-0,selected version effect,1,1,1
+replay-0,selected content,1,1,1
+replay-0,selected release,0,0,1
+replay-0,publication succeeds,0,0,1
+replay-0,actual entry bytes,1,1,1
+replay-0,selected RO,0,0,1
+replay-0,selected RW,0,0,1
+replay-0,selected version effect,3,3,1
+replay-0,selected content,1,1,1
+replay-0,selected release,0,0,1
+replay-0,publication succeeds,0,0,1
+replay-0,actual entry bytes,1,1,1
+replay-0,selected RO,0,0,1
+replay-0,selected RW,0,0,1
+replay-0,selected version effect,1,1,1
+replay-0,selected content,1,1,1
+replay-0,selected release,0,0,1
+replay-0,publication succeeds,0,0,1
+replay-0,actual entry bytes,1,1,1
+replay-0,selected RO,0,0,1
+replay-0,selected RW,0,0,1
+replay-0,selected version effect,3,3,1
+replay-0,selected content,1,1,1
+replay-0,selected release,0,0,1
+replay-0,publication succeeds,0,0,1
+replay-0,actual entry bytes,1,1,1
+replay-0,selected RO,0,0,1
+replay-0,selected RW,0,0,1
+replay-0,selected version effect,1,1,1
+replay-0,selected content,1,1,1
+replay-0,selected release,0,0,1
+replay-0,publication succeeds,0,0,1
+replay-0,actual entry bytes,1,1,1
+replay-0,selected RO,0,0,1
+replay-0,selected RW,0,0,1
+replay-0,selected version effect,1,1,1
+replay-0,selected content,1,1,1
+replay-0,selected release,0,0,1
+replay-0,publication succeeds,0,0,1
+replay-0,actual entry bytes,1,1,1
+replay-0,selected RO,0,0,1
+replay-0,selected RW,0,0,1
+replay-0,selected version effect,1,1,1
+replay-0,selected content,1,1,1
+replay-0,selected release,0,0,1
+replay-0,publication succeeds,0,0,1
+replay-0,actual entry bytes,1,1,1
+replay-0,selected RO,0,0,1
+replay-0,selected RW,0,0,1
+replay-0,selected version effect,3,3,1
+replay-0,selected content,1,1,1
+replay-0,selected release,0,0,1
+replay-0,publication succeeds,0,0,1
+replay-0,actual entry bytes,1,1,1
+replay-0,selected RO,0,0,1
+replay-0,selected RW,0,0,1
+replay-0,selected version effect,1,1,1
+replay-0,selected content,1,1,1
+replay-0,selected release,0,0,1
+replay-0,publication succeeds,0,0,1
+replay-0,actual entry bytes,1,1,1
+replay-0,selected RO,0,0,1
+replay-0,selected RW,0,0,1
+replay-0,selected version effect,3,3,1
+replay-0,selected content,1,1,1
+replay-0,selected release,0,0,1
+replay-0,publication succeeds,0,0,1
+replay-0,actual entry bytes,1,1,1
+replay-0,selected RO,0,0,1
+replay-0,selected RW,0,0,1
+replay-0,selected version effect,1,1,1
+replay-0,selected content,1,1,1
+replay-0,selected release,0,0,1
+replay-0,publication succeeds,0,0,1
+replay-0,actual entry bytes,1,1,1
+replay-0,selected RO,0,0,1
+replay-0,selected RW,0,0,1
+replay-0,selected version effect,1,1,1
+replay-0,selected content,1,1,1
+replay-0,selected release,0,0,1
+replay-0,worker wait,55,55,1
+replay-0,worker exit,0,0,1
+replay-0,worker original layout,1,1,1
+replay-0,worker unmap,0,0,1
+replay-0,no dropped pulses,0,0,1
+replay-0,worker made progress,1,1,1
+replay-0,release,0,0,1
+replay-0,release,0,0,1
+replay-0,release,0,0,1
+replay-1,controller pinned CPU0,0,0,1
+replay-1,original admits,0,0,1
+replay-1,proposal admits,0,0,1
+replay-1,same export ID,35,35,1
+replay-1,open,0,0,1
+replay-1,read native,0,0,1
+replay-1,original admits,0,0,1
+replay-1,proposal admits,0,0,1
+replay-1,same export ID,35,35,1
+replay-1,open,0,0,1
+replay-1,read native,0,0,1
+replay-1,original admits,0,0,1
+replay-1,proposal admits,0,0,1
+replay-1,same export ID,35,35,1
+replay-1,open,0,0,1
+replay-1,read native,0,0,1
+replay-1,unselected child PID,63,63,1
+replay-1,child is not selected PID1,1,1,1
+replay-1,worker pinned CPU1,0,0,1
+replay-1,publication succeeds,0,0,1
+replay-1,actual entry bytes,1,1,1
+replay-1,selected RO,0,0,1
+replay-1,selected RW,0,0,1
+replay-1,selected version effect,1,1,1
+replay-1,selected content,1,1,1
+replay-1,selected release,0,0,1
+replay-1,publication succeeds,0,0,1
+replay-1,actual entry bytes,1,1,1
+replay-1,selected RO,0,0,1
+replay-1,selected RW,0,0,1
+replay-1,selected version effect,3,3,1
+replay-1,selected content,1,1,1
+replay-1,selected release,0,0,1
+replay-1,publication succeeds,0,0,1
+replay-1,actual entry bytes,1,1,1
+replay-1,selected RO,0,0,1
+replay-1,selected RW,0,0,1
+replay-1,selected version effect,1,1,1
+replay-1,selected content,1,1,1
+replay-1,selected release,0,0,1
+replay-1,publication succeeds,0,0,1
+replay-1,actual entry bytes,1,1,1
+replay-1,selected RO,0,0,1
+replay-1,selected RW,0,0,1
+replay-1,selected version effect,3,3,1
+replay-1,selected content,1,1,1
+replay-1,selected release,0,0,1
+replay-1,publication succeeds,0,0,1
+replay-1,actual entry bytes,1,1,1
+replay-1,selected RO,0,0,1
+replay-1,selected RW,0,0,1
+replay-1,selected version effect,1,1,1
+replay-1,selected content,1,1,1
+replay-1,selected release,0,0,1
+replay-1,publication succeeds,0,0,1
+replay-1,actual entry bytes,1,1,1
+replay-1,selected RO,0,0,1
+replay-1,selected RW,0,0,1
+replay-1,selected version effect,1,1,1
+replay-1,selected content,1,1,1
+replay-1,selected release,0,0,1
+replay-1,publication succeeds,0,0,1
+replay-1,actual entry bytes,1,1,1
+replay-1,selected RO,0,0,1
+replay-1,selected RW,0,0,1
+replay-1,selected version effect,1,1,1
+replay-1,selected content,1,1,1
+replay-1,selected release,0,0,1
+replay-1,publication succeeds,0,0,1
+replay-1,actual entry bytes,1,1,1
+replay-1,selected RO,0,0,1
+replay-1,selected RW,0,0,1
+replay-1,selected version effect,3,3,1
+replay-1,selected content,1,1,1
+replay-1,selected release,0,0,1
+replay-1,publication succeeds,0,0,1
+replay-1,actual entry bytes,1,1,1
+replay-1,selected RO,0,0,1
+replay-1,selected RW,0,0,1
+replay-1,selected version effect,1,1,1
+replay-1,selected content,1,1,1
+replay-1,selected release,0,0,1
+replay-1,publication succeeds,0,0,1
+replay-1,actual entry bytes,1,1,1
+replay-1,selected RO,0,0,1
+replay-1,selected RW,0,0,1
+replay-1,selected version effect,3,3,1
+replay-1,selected content,1,1,1
+replay-1,selected release,0,0,1
+replay-1,publication succeeds,0,0,1
+replay-1,actual entry bytes,1,1,1
+replay-1,selected RO,0,0,1
+replay-1,selected RW,0,0,1
+replay-1,selected version effect,1,1,1
+replay-1,selected content,1,1,1
+replay-1,selected release,0,0,1
+replay-1,publication succeeds,0,0,1
+replay-1,actual entry bytes,1,1,1
+replay-1,selected RO,0,0,1
+replay-1,selected RW,0,0,1
+replay-1,selected version effect,1,1,1
+replay-1,selected content,1,1,1
+replay-1,selected release,0,0,1
+replay-1,publication succeeds,0,0,1
+replay-1,actual entry bytes,1,1,1
+replay-1,selected RO,0,0,1
+replay-1,selected RW,0,0,1
+replay-1,selected version effect,1,1,1
+replay-1,selected content,1,1,1
+replay-1,selected release,0,0,1
+replay-1,publication succeeds,0,0,1
+replay-1,actual entry bytes,1,1,1
+replay-1,selected RO,0,0,1
+replay-1,selected RW,0,0,1
+replay-1,selected version effect,3,3,1
+replay-1,selected content,1,1,1
+replay-1,selected release,0,0,1
+replay-1,publication succeeds,0,0,1
+replay-1,actual entry bytes,1,1,1
+replay-1,selected RO,0,0,1
+replay-1,selected RW,0,0,1
+replay-1,selected version effect,1,1,1
+replay-1,selected content,1,1,1
+replay-1,selected release,0,0,1
+replay-1,publication succeeds,0,0,1
+replay-1,actual entry bytes,1,1,1
+replay-1,selected RO,0,0,1
+replay-1,selected RW,0,0,1
+replay-1,selected version effect,3,3,1
+replay-1,selected content,1,1,1
+replay-1,selected release,0,0,1
+replay-1,publication succeeds,0,0,1
+replay-1,actual entry bytes,1,1,1
+replay-1,selected RO,0,0,1
+replay-1,selected RW,0,0,1
+replay-1,selected version effect,1,1,1
+replay-1,selected content,1,1,1
+replay-1,selected release,0,0,1
+replay-1,publication succeeds,0,0,1
+replay-1,actual entry bytes,1,1,1
+replay-1,selected RO,0,0,1
+replay-1,selected RW,0,0,1
+replay-1,selected version effect,1,1,1
+replay-1,selected content,1,1,1
+replay-1,selected release,0,0,1
+replay-1,worker wait,63,63,1
+replay-1,worker exit,0,0,1
+replay-1,worker original layout,1,1,1
+replay-1,worker unmap,0,0,1
+replay-1,no dropped pulses,0,0,1
+replay-1,worker made progress,1,1,1
+replay-1,release,0,0,1
+replay-1,release,0,0,1
+replay-1,release,0,0,1

@@ -6,9 +6,9 @@
 #include <sched.h>
 
 struct Pulse {uint64_t begin,end;int cpu_before,cpu_after,rc,bad;};
-struct Pulses {unsigned stop,ready,count,overflow;int pid,affinity,final_vmas,unmap_rc;Pulse rows[131072];};
+struct Pulses {unsigned stop,ready,count,overflow;int pid,affinity,final_vmas,unmap_rc;Pulse rows[524288];};
 static int pin_cpu(int cpu){cpu_set_t set;CPU_ZERO(&set);CPU_SET(cpu,&set);return sched_setaffinity(0,sizeof(set),&set);}
-static void pulse_worker(Pulses *p){
+static void pulse_worker(Pulses *p,bool dense){
  p->pid=getpid();p->affinity=pin_cpu(1);auto a=arena();
  __atomic_store_n(&p->ready,1,__ATOMIC_RELEASE);
  while(!__atomic_load_n(&p->stop,__ATOMIC_ACQUIRE)){
@@ -16,11 +16,17 @@ static void pulse_worker(Pulses *p){
   if(mprotect(a.p+a.page,a.page,PROT_READ)||mprotect(a.p+a.page,a.page,PROT_READ|PROT_WRITE))s.rc=errno;
   s.end=ticks();s.cpu_after=sched_getcpu();s.bad=a.p[0]!=17||a.p[a.page]!=29||a.p[2*a.page]!=43;
   unsigned i=p->count;if(i<std::size(p->rows)){p->rows[i]=s;p->count=i+1;}else ++p->overflow;
-  timespec delay{0,200000};while(nanosleep(&delay,&delay)&&errno==EINTR){}
+  if(dense){
+   // A requested nanosleep did not provide sub-millisecond observations on
+   // this image. This userspace clock wait samples a different load profile;
+   // it changes neither a kernel work limit nor the component call path.
+   while(ticks()<s.begin+20000){}
+   if((p->count&31)==0)sched_yield();
+  }else{timespec delay{0,200000};while(nanosleep(&delay,&delay)&&errno==EINTR){}}
  }
  p->final_vmas=mapping_count(a.p,a.page);p->unmap_rc=munmap(a.area,5*a.page);_exit(0);
 }
-static int experiment(){
+static int experiment(bool dense){
  alarm(180);if(getpid()!=1)return 11;int errors=0;
  std::ofstream checks("/output/checks.csv"),journal("/output/journal.csv"),bytes("/output/entry-bytes.csv"),requests("/output/requests.csv"),loads("/output/loads.csv"),windows("/output/windows.csv");
  checks<<"check,actual,expected,passed\n";journal<<"step,transport_rc,result,state,descriptor,recovery\n";bytes<<"phase,module,function,version,address,word0,word1,target,matched,binding_dump\n";loads<<"copy,original_rc,proposed_rc\n";
@@ -38,7 +44,7 @@ static int experiment(){
   check("open",request(p.manager,p.r,journal,"open"),0);p.r.operation=5;p.r.probe_address=c.ip;check("read native",request(p.manager,p.r,journal,"read"),0);c.before[0]=p.r.probe_first;c.before[1]=p.r.probe_second;
  }
  auto *pulses=(Pulses*)mmap(nullptr,sizeof(Pulses),PROT_READ|PROT_WRITE,MAP_SHARED|MAP_ANONYMOUS,-1,0);if(pulses==MAP_FAILED)return 8;memset(pulses,0,sizeof(*pulses));
- pid_t child=fork();if(!child)pulse_worker(pulses);if(child<0)return 9;
+ pid_t child=fork();if(!child)pulse_worker(pulses,dense);if(child<0)return 9;
  while(!__atomic_load_n(&pulses->ready,__ATOMIC_ACQUIRE))usleep(1000);
  check("unselected child PID",pulses->pid,child);check("child is not selected PID1",child>1,1);check("worker pinned CPU1",pulses->affinity,0);
  auto wait_window=[&](int copy,int round,const char *label,unsigned microseconds){auto begin=ticks();usleep(microseconds);auto end=ticks();windows<<copy<<','<<round<<','<<label<<','<<begin<<','<<end<<'\n';windows.flush();};
@@ -57,6 +63,6 @@ static int experiment(){
  for(unsigned i=0;i<pulses->count;++i){auto &s=pulses->rows[i];samples<<i<<','<<child<<','<<s.begin<<','<<s.end<<','<<s.cpu_before<<','<<s.cpu_after<<','<<s.rc<<','<<s.bad<<'\n';if(s.rc||s.bad||s.cpu_before!=1||s.cpu_after!=1)++errors;}
  unsigned count=pulses->count;munmap(pulses,sizeof(*pulses));
  for(auto &p:pairs){p.r.operation=3;check("release",request(p.manager,p.r,journal,"release"),0);close(p.c.first);close(p.c.second);close(p.manager);}
- std::ofstream("/output/summary.json")<<"{\"errors\":"<<errors<<",\"clock\":\"CLOCK_MONOTONIC\",\"pulses\":"<<count<<",\"controller_cpu\":0,\"worker_cpu\":1}";return errors?10:0;
+ std::ofstream("/output/summary.json")<<"{\"errors\":"<<errors<<",\"clock\":\"CLOCK_MONOTONIC\",\"pulses\":"<<count<<",\"controller_cpu\":0,\"worker_cpu\":1,\"dense\":"<<dense<<"}";return errors?10:0;
 }
-int main(){int rc=experiment();{std::ofstream result("/output/controller.rc");result<<rc<<'\n';}if(getpid()==1){int fd=open("/dev/console",O_WRONLY);if(fd>=0){dup2(fd,1);dup2(fd,2);::close(fd);}execl("/bin/busybox","busybox","sh","/export-results",(char*)nullptr);}return rc;}
+int main(int argc,char **argv){bool dense=argc==2&&!strcmp(argv[1],"dense");if(argc>2||(argc==2&&!dense))return 2;int rc=experiment(dense);{std::ofstream result("/output/controller.rc");result<<rc<<'\n';}if(getpid()==1){int fd=open("/dev/console",O_WRONLY);if(fd>=0){dup2(fd,1);dup2(fd,2);::close(fd);}execl("/bin/busybox","busybox","sh","/export-results",(char*)nullptr);}return rc;}

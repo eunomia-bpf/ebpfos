@@ -1,0 +1,3 @@
+arm,controller_rc,worker_pid,controller_cpu,worker_cpu,pulses,clock,actual_clock_before,actual_clock_after
+replay-0,0,55,0,1,327339,CLOCK_MONOTONIC,tsc,tsc
+replay-1,0,63,0,1,328125,CLOCK_MONOTONIC,tsc,tsc

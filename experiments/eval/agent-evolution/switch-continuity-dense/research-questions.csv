@@ -1,0 +1,6 @@
+question,result,evidence,limit
+coverage,One previously executing ordinary memory predicate; two held processes; one selected; zero new whole-image credit,entries.csv;exports.csv,Frozen 9fee image; current census and RT cohort remain separate
+overhead,Same monotonic reader; prior matched ordinary syscall costs remain separate from current API latency and worker gaps,../matched/ordinary-call-cost.csv;switch-latency.csv;worker-distributions.csv,No isolated binding/router price or causal dense-versus-sleeping speed comparison
+switching,36 successful requests; complete worker pairs in 12/12 cold and 12/12 hot intervals,requests.csv;intervals.csv;worker-progress.csv,One sampled unselected process; not machine-wide or worst-case pause bounds
+safety,308 controller checks;36 entry checks;1966392 sentinel comparisons pass,checks.csv;entries.csv;counts.csv,Finite data continuity; not arbitrary shared-state compatibility or a state inverse
+usefulness,Existing no-hook agent proposal has separate matched workload and pressure-triggered keep/rollback evidence,../matched/workload-costs.csv;../pressure/decisions.csv,This dense continuation adds no application benefit or new agent decision
