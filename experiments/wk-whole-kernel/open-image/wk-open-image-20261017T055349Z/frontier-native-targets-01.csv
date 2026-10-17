@@ -1,24 +1,25 @@
 callee,measured_roots_refused,owner
 verbose,61,P
 trace_seq_printf,46,P
-bpf_log,29,P
+bpf_log,32,P
 resilient_queued_spin_lock_slowpath,29,P
 __btf_verifier_log_type,26,P
 btf_verifier_log,19,P
 bpf_verifier_log_write,18,P
 __bpf_prog_get,17,P
+__bpf_map_area_alloc,16,P
 irqentry_enter,16,P
 irqentry_exit,16,P
 on_each_cpu_cond_mask,16,P
-__bpf_map_area_alloc,15,P
 __htab_map_lookup_elem,15,P
+btf_type_skip_modifiers,14,P
 __anon_inode_getfd,13,P
 btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
 _dev_printk,12,P
 btf_type_id_size,12,P
-btf_type_skip_modifiers,12,P
 __bpf_dynptr_write,11,P
+bpf_map_init_from_attr,11,P
 nvidia_force_enable_hpet,11,P
 prb_next_reserve_seq,11,P
 ring_buffer_record_off,11,P
@@ -26,7 +27,6 @@ simple_read_from_buffer,11,P
 smp_call_function_single,11,P
 atomic_notifier_call_chain,10,P
 bpf_dynptr_slice_rdwr,10,P
-bpf_map_init_from_attr,10,P
 bpf_mark_chain_precision,10,P
 kstrtobool,10,P
 trace_create_file,10,P
@@ -38,6 +38,7 @@ swiotlb_bounce,9,P
 __btf_type_int_is_regular,8,P
 __htab_map_lookup_and_delete_batch,8,P
 alloc_ftrace_hash,8,P
+bpf_get_btf_vmlinux,8,P
 bpf_map_put_with_uref,8,P
 bpf_obj_free_fields,8,P
 bpf_token_capable,8,P
@@ -55,10 +56,11 @@ __trace_array_vprintk,7,P
 __wake_up_klogd,7,P
 bpf_async_cancel_and_free,7,P
 bpf_find_containing_subprog,7,P
-bpf_get_btf_vmlinux,7,P
+bpf_link_put,7,P
 bpf_map_free_internal_structs,7,P
 btf_show_name,7,P
 btf_show_start_type,7,P
+btf_type_show,7,P
 check_and_cancel_fields,7,P
 do_error_trap,7,P
 env_type_is_resolve_sink,7,P
@@ -72,9 +74,7 @@ __bpf_get_stack,6,P
 __queue_work,6,P
 alloc_and_copy_ftrace_hash,6,P
 bpf_link_free,6,P
-bpf_link_put,6,P
 btf_type_id_resolve,6,P
-btf_type_show,6,P
 console_trylock,6,P
 copy_map_value_locked,6,P
 die,6,P
@@ -89,6 +89,7 @@ ring_buffer_record_on,6,P
 stack_slot_obj_get_spi,6,P
 task_work_cancel_match,6,P
 trace_ignore_this_task,6,P
+unit_alloc,6,P
 update_cond_flag,6,P
 update_curr_dl,6,P
 __apply_to_page_range,5,P
@@ -105,6 +106,7 @@ bpf_link_get_from_fd,5,P
 bpf_patch_insn_data,5,P
 bpf_ringbuf_commit,5,P
 bpf_task_work_ctx_put,5,P
+btf_seq_show,5,P
 cpupri_set,5,P
 find_event_file,5,P
 flush_tlb_one_user,5,P
@@ -126,8 +128,8 @@ trace_function,5,P
 trace_pid_list_free,5,P
 tracing_reset_online_cpus,5,P
 try_to_take_rt_mutex,5,P
-unit_alloc,5,P
 unit_free,5,P
+unit_free_rcu,5,P
 verbose_linfo,5,P
 vruntime_eligible,5,P
 __accumulate_pelt_segments,4,P
@@ -151,7 +153,11 @@ bpf_add_kfunc_desc,4,P
 bpf_async_schedule_op,4,P
 bpf_async_update_prog_callback,4,P
 bpf_dynptr_slice,4,P
+bpf_link_cleanup,4,P
+bpf_link_prime,4,P
+bpf_link_settle,4,P
 bpf_lru_push_free,4,P
+bpf_map_get,4,P
 bpf_map_meta_free,4,P
 bpf_mem_alloc,4,P
 bpf_mem_free,4,P
@@ -160,7 +166,7 @@ bpf_task_work_cancel_and_free,4,P
 bpf_token_get_from_fd,4,P
 bpf_tracing_func_proto,4,P
 btf_find_by_name_kind,4,P
-btf_seq_show,4,P
+btf_get_by_fd,4,P
 cap_task_fix_setuid,4,P
 check_ids,4,P
 check_mem_access,4,P
@@ -195,7 +201,6 @@ subprog_returns_void,4,P
 task_seq_get_next,4,P
 trigger_data_free,4,P
 umwait_update_control_msr,4,P
-unit_free_rcu,4,P
 unlock_device_hotplug,4,P
 update_last_data_if_empty,4,P
 verifier_remove_insns,4,P
@@ -244,11 +249,8 @@ bpf_fd_array_map_clear,3,P
 bpf_get_inode,3,P
 bpf_get_stackid,3,P
 bpf_is_reg64,3,P
-bpf_link_cleanup,3,P
+bpf_ksym_add,3,P
 bpf_link_free_id,3,P
-bpf_link_prime,3,P
-bpf_link_settle,3,P
-bpf_map_get,3,P
 bpf_mem_alloc_destroy,3,P
 bpf_mem_alloc_init,3,P
 bpf_prog_inc_not_zero,3,P
@@ -260,8 +262,8 @@ bpf_task_acquire,3,P
 bpf_task_work_ctx_reset,3,P
 bpf_trampoline_update,3,P
 bpf_vlog_reset,3,P
-btf_get_by_fd,3,P
 btf_type_nosize_or_null,3,P
+btf_type_resolve_ptr,3,P
 check_mem_region_access,3,P
 clear_irq_vector,3,P
 clockevents_handle_noop,3,P
@@ -473,7 +475,6 @@ bpf_int_jit_compile,2,P
 bpf_jit_alloc_exec,2,P
 bpf_jit_blind_constants,2,P
 bpf_jit_charge_modmem,2,P
-bpf_ksym_add,2,P
 bpf_link_by_id,2,P
 bpf_link_dealloc,2,P
 bpf_link_get_curr_or_next,2,P
@@ -520,7 +521,6 @@ btf_show_end_aggr_type,2,P
 btf_show_start_aggr_type,2,P
 btf_snprintf_show,2,P
 btf_type_needs_resolve,2,P
-btf_type_resolve_ptr,2,P
 btf_verifier_log_vsi,2,P
 bts_buffer_reset,2,P
 bts_update,2,P
@@ -876,6 +876,7 @@ __bpf_prog_exit_recur,1,P
 __bpf_prog_exit_sleepable,1,P
 __bpf_prog_ret0_warn,1,P
 __bpf_prog_select_runtime,1,P
+__bpf_struct_ops_map_free,1,P
 __bpf_tramp_image_put_deferred,1,P
 __bpf_tramp_image_put_rcu_tasks,1,P
 __btf_array_show,1,P
@@ -1088,6 +1089,7 @@ bpf_clear_singular_ids,1,P
 bpf_compute_postorder,1,P
 bpf_core_add_cands,1,P
 bpf_core_find_cands,1,P
+bpf_cpumask_release,1,P
 bpf_disable_instrumentation,1,P
 bpf_dispatcher_nop_func,1,P
 bpf_dup_insn_aux_data,1,P
@@ -1198,6 +1200,9 @@ bpf_stack_slot_alive,1,P
 bpf_strnchr,1,P
 bpf_strnlen,1,P
 bpf_struct_ops_link_create,1,P
+bpf_struct_ops_map_free_image,1,P
+bpf_struct_ops_map_free_ksyms,1,P
+bpf_struct_ops_map_put_progs,1,P
 bpf_task_fd_query,1,P
 bpf_task_storage_free,1,P
 bpf_task_work_callback,1,P
@@ -1221,6 +1226,7 @@ bpf_validate_kop_single_entry,1,P
 bpf_vlog_reverse_ubuf,1,P
 bpf_wq_work,1,P
 bpf_xdp_sock_convert_ctx_access,1,P
+btf__resolve_size,1,P
 btf_alloc_id,1,P
 btf_check_all_metas,1,P
 btf_check_iter_arg,1,P
@@ -1329,6 +1335,7 @@ cpuhp_bringup_mask,1,P
 cpuhp_complete_idle_dead,1,P
 cpuhp_init_state,1,P
 cpuhp_sysfs_init,1,P
+cpumask_kfunc_init,1,P
 cpus_dont_share,1,P
 cpus_share_cache,1,P
 cpus_share_cache_shard,1,P
@@ -1656,6 +1663,7 @@ irqentry_nmi_exit,1,P
 is_acquire_function,1,P
 is_bpf_rbtree_api_kfunc,1,P
 is_errata93,1,P
+is_flex_arr,1,P
 is_live_before,1,P
 is_ptr_cast_function,1,P
 jhash,1,P
@@ -1991,6 +1999,7 @@ srcu_delay_timer,1,P
 srcu_expedite_current_cb,1,P
 srcu_invoke_callbacks,1,P
 srcu_irq_work,1,P
+sscanf,1,P
 stack_trace_consume_entry_nosched,1,P
 start_kernel,1,P
 start_poll_synchronize_rcu_expedited,1,P
