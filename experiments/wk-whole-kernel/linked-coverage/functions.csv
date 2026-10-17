@@ -447,7 +447,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 3831,__x64_sys_membarrier,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-19
 3832,__x64_sys_memfd_secret,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-19
 3804,__x64_sys_migrate_pages,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-19
-1070,__x64_sys_mmap,arch/x86,kernel-src/arch/x86/kernel/sys_x86_64.c,False,False,True,True,RT-batch-19;SCH-cpu-offset-joins;WK-EV364;WK-task-agent-component
+1070,__x64_sys_mmap,arch/x86,kernel-src/arch/x86/kernel/sys_x86_64.c,False,False,True,True,RT-batch-19;SCH-cpu-offset-joins;WK-EV364;WK-task-agent-component;WK-task-agent-live
 3838,__x64_sys_modify_ldt,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-19
 3805,__x64_sys_move_pages,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-19
 3755,__x64_sys_mq_getsetattr,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-19
@@ -463,7 +463,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 3756,__x64_sys_msgget,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-19
 3759,__x64_sys_msgrcv,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-19
 3760,__x64_sys_msgsnd,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-19
-12103,__x64_sys_munmap,mm,kernel-src/mm/mmap.c,False,False,False,True,RT-batch-19;WK-task-agent-component
+12103,__x64_sys_munmap,mm,kernel-src/mm/mmap.c,False,False,False,True,RT-batch-19;WK-task-agent-component;WK-task-agent-live
 3822,__x64_sys_name_to_handle_at,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-19
 3863,__x64_sys_nanosleep_time32,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-19
 3757,__x64_sys_old_msgctl,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-19
