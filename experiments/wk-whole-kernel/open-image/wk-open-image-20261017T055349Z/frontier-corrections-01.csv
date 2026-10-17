@@ -486,3 +486,13 @@ cpu_init_udelay,1914,native-boundary,native-boundary: outside original function 
 set_cpu_sibling_map,1917,"native-boundary: native inline variable__ffs in set_cpu_sibling_map: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,x86_match_cpu
 start_secondary,1922,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,set_cpu_online
 arch_cpuhp_cleanup_kick_cpu,1923,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,native_kick_ap
+native_cpu_disable,1945,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,apic_soft_disable
+__initstub__kmod_tsc_sync__257_121_start_sync_check_timer7,1951,native-boundary,native-boundary: outside original function lacks a checked native binding,start_sync_check_timer
+start_sync_check_timer,1952,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,tsc_sync_check_timer_fn
+pcpu_populate_pte,1961,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,populate_extra_pmd
+__initstub__kmod_mpparse__354_943_update_mp_table7,1966,native-boundary,native-boundary: outside original function lacks a checked native binding,update_mp_table
+mpparse_parse_early_smp_config,1975,native-boundary,native-boundary: outside original function lacks a checked native binding,mpparse_get_smp_config
+construct_default_ISA_mptable,1977,native-boundary,native-boundary: outside original function lacks a checked native binding,MP_lintsrc_info;MP_processor_info;construct_ioapic_table
+mpparse_parse_smp_config,1986,native-boundary,native-boundary: outside original function lacks a checked native binding,mpparse_get_smp_config
+mpparse_find_mptable,1987,native-boundary,native-boundary: outside original function lacks a checked native binding,smp_scan_config
+smp_reserve_memory,1989,native-boundary,native-boundary: outside original function lacks a checked native binding,__memblock_reserve;get_mpc_size
