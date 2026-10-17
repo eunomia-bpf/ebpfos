@@ -1794,3 +1794,5 @@ program-flag or ordinary call-path change. Each committed CSV is at most1MB.
 [replay archives](image-intake-data/batch-27/input-archives.csv).
 Cleanup before this step:pushed `20e7e629e` removed39,300 completed files/
 240,857,088 allocated bytes. This step's duplicates retire after publication.
+
+After `f330903e9` was pushed, [retirement](image-intake-data/batch-27/retirement.csv) removed 39,759 completed files/239,476,736 allocated bytes across 11 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,236 canonical cohort-plus-one-repair object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,both execution-image pairs,source/executable/refusal/rollback archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-27/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
