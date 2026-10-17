@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Select own-admitted originals across all modules from completed WK verdicts.
+
+Source archives and later compiled-unit directories supply actual IR; refreshed
+sources require the ordinary runtime preparation and kernel checks again.
+Missing inputs remain explicit, with no cohort or module allowlist.
+"""
+import argparse,csv,gzip,hashlib,io,json,re,subprocess,tarfile,zipfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+
+def packed(path, value):
+ path.parent.mkdir(parents=True,exist_ok=True)
+ path.write_bytes(gzip.compress(json.dumps(value).encode(),mtime=0))
+
+
+def source_location(unit, name):
+ text=subprocess.check_output(['llvm-dis-18',str(unit),'-o','-'],text=True)
+ lines=text.splitlines()
+ root=next((s for s in lines if s.startswith('define ') and '@'+name+'(' in s),None)
+ if root is None:raise ValueError('selected source has no actual definition')
+ dbg=re.search(r'!dbg !(\d+)',root)
+ if not dbg:return '', 'unknown'
+ metadata={s.split(' = ',1)[0][1:]:s.split(' = ',1)[1] for s in lines if re.match(r'!\d+ = ',s)}
+ node=metadata[dbg[1]];unit_ref=re.search(r'unit: !(\d+)',node)
+ if unit_ref:node=metadata[unit_ref[1]]
+ file=re.search(r'file: !(\d+)',node)
+ if not file:return '', 'unknown'
+ file=metadata[file[1]];filename=re.search(r'filename: "([^"]*)"',file);directory=re.search(r'directory: "([^"]*)"',file)
+ if not filename:return '', 'unknown'
+ full=str(Path(directory[1] if directory else '')/filename[1])
+ for marker in ['kernel-src/','/source/kernel/']:
+  if marker in full:full=full.split(marker,1)[1];break
+ return full,str(Path(full).parent)
+
+
+def intake(verdict, archives, source_runs, out, jobs=4):
+ out.mkdir(parents=True,exist_ok=True);units=out/'units';units.mkdir(exist_ok=True)
+ if verdict.is_dir():data=gzip.decompress((verdict/'per-function.jsonl.gz').read_bytes())
+ else:
+  with tarfile.open(verdict)as t:data=gzip.decompress(t.extractfile('per-function.jsonl.gz').read())
+ rows=[json.loads(line) for line in data.splitlines()]
+ selected={r['function']:r for r in rows if r.get('own_body_verdict')=='admitted' and not r.get('native_entry')}
+ available={}
+ for archive in archives:
+  with zipfile.ZipFile(archive)as z:
+   for row in json.loads(z.read('manifest.json')):
+    if row['function'] in selected and row['status']=='retained':available[row['function']]=dict(row,archive=str(archive))
+ for run in source_runs:
+  table=list(csv.DictReader(io.StringIO(gzip.decompress((run/'functions.tsv.gz').read_bytes()).decode()),delimiter='\t'))
+  for row in table:
+   unit=run/'units'/(row['id']+'.bc.gz')
+   if row['function'] in selected and unit.is_file():available[row['function']]=dict(row,unit=str(unit))
+ names=sorted(selected)
+ def capture(item):
+  index,name=item;original=selected[name];record=dict(id=index,function=name,source_own_admitted=True,verdict=str(verdict),status='missing',module='unknown',source_file='')
+  if name not in available:return record
+  row=available[name]
+  try:
+   if 'archive' in row:
+    with zipfile.ZipFile(row['archive'])as z:payload=gzip.decompress(z.read(row['member']))
+    if hashlib.sha256(payload).hexdigest()!=row['ir_sha256']:raise ValueError('retained source digest differs')
+    origin=row['archive']+':'+row['member']
+   else:payload=gzip.decompress(Path(row['unit']).read_bytes());origin=row['unit']
+   unit=units/(str(index)+'.bc');unit.write_bytes(payload)
+   file,module=source_location(unit,name)
+   record.update(status='retained',ir_sha256=hashlib.sha256(payload).hexdigest(),source=origin,source_file=file,module=module)
+  except (OSError,ValueError,subprocess.CalledProcessError,KeyError)as e:record.update(status='source_refused',reason=str(e))
+  return record
+ with ThreadPoolExecutor(max_workers=jobs)as pool:manifest=list(pool.map(capture,enumerate(names)))
+ packed(out/'manifest.json.gz',manifest)
+ counts=dict(own_admitted=len(selected),retained=sum(x['status']=='retained'for x in manifest),missing=sum(x['status']=='missing'for x in manifest),source_refused=sum(x['status']=='source_refused'for x in manifest),module_filter=False)
+ packed(out/'intake.json.gz',counts);print(json.dumps(counts),flush=True)
+ return manifest
+
+
+def main():
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--verdict',type=Path,required=True);p.add_argument('--archive',type=Path,action='append',default=[]);p.add_argument('--source-run',type=Path,action='append',default=[]);p.add_argument('--out',type=Path,required=True);p.add_argument('--jobs',type=int,default=4);a=p.parse_args()
+ intake(a.verdict,a.archive,a.source_run,a.out,a.jobs)
+if __name__=='__main__':main()

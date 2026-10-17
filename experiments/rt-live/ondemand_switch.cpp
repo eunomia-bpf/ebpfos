@@ -10,6 +10,7 @@
 #include <string>
 #include <cstring>
 #include <unistd.h>
+#include <fcntl.h>
 #include <sys/wait.h>
 #include <sys/resource.h>
 #include <signal.h>
@@ -22,6 +23,7 @@
 #include <climits>
 #include <new>
 #include "function_entries.h"
+#include "ondemand_observe.h"
 #include "../../tools/componentizer/idioms/field_authority.h"
 struct Fields {const btf *types;ebpfos_field_authority *authority;};
 static int fields(bpf_program *,bpf_prog_load_opts *opts,long cookie){
@@ -53,10 +55,19 @@ static Loaded load_attempt(const char *path,const char *target,const char *table
  }
  if(handler>=0)libbpf_unregister_prog_handler(handler);ebpfos_field_authority_close(f.authority);return out;
 }
-static void close(Loaded &p){if(p.object&&!libbpf_get_error(p.object))bpf_object__close(p.object);p={};}
+static void close(Loaded &p){if(p.object&&!libbpf_get_error(p.object))bpf_object__close(p.object);else if(p.fd>=0)::close(p.fd);p={};}
+static bool retain_program(Loaded &p){
+ if(p.fd<0||!p.object)return true;
+ // The loaded kernel program owns its BTF/maps and subprograms. Cold ELF/BTF
+ // lookup is complete; retain only the program descriptor through rollback.
+ int fd=fcntl(p.fd,F_DUPFD_CLOEXEC,0);if(fd<0)return false;
+ bpf_object__close(p.object);p.object=nullptr;p.fd=fd;return true;
+}
 static Loaded load(const char *path,const char *target,const char *table,
  const std::string &prefix,size_t log_bytes=16<<20){
- unsigned level=2,attempt=0;std::ofstream attempts(prefix+".load-attempts.csv");
+ // Successful large cohorts need concise stock logs; rejection diagnostics
+ // retain their actual checked path without serializing every accepted state.
+ unsigned level=1,attempt=0;std::ofstream attempts(prefix+".load-attempts.csv");
  attempts<<"attempt,log_level,log_capacity,log_bytes,load_rc,program_fd,retry\n";
  for(;;){
   std::vector<char> log;
@@ -125,15 +136,20 @@ static void marker(const char *path,unsigned value){
 }
 int main(int argc,char **argv){
  if(argc<4)return 2;bool native=!strcmp(argv[3],"native"),failure=!strcmp(argv[3],"failure");
- unsigned batch=RT_ENTRY_CAPACITY;std::string complete;
+ unsigned batch=RT_ENTRY_CAPACITY;std::string complete,sample_plan,sample_object;
  for(int i=4;i<argc;++i){std::string arg=argv[i];
   if(arg.rfind("--batch-size=",0)==0){char *end;auto value=strtoul(arg.c_str()+13,&end,10);if(*end||!value||value>RT_ENTRY_CAPACITY)return 2;batch=value;}
-  else if(arg.rfind("--complete=",0)==0)complete=arg.substr(11);else return 2;
+  else if(arg.rfind("--complete=",0)==0)complete=arg.substr(11);
+  else if(arg.rfind("--sample-plan=",0)==0)sample_plan=arg.substr(14);
+  else if(arg.rfind("--sample-observer=",0)==0)sample_object=arg.substr(18);else return 2;
  }
  // Loading independent objects needs descriptors only on this cold path.
  // PID1's inherited soft limit can be lower than the existing hard limit.
  struct rlimit limit{};if(getrlimit(RLIMIT_NOFILE,&limit))return 2;
- auto previous=limit.rlim_cur;limit.rlim_cur=limit.rlim_max;
+ auto previous=limit.rlim_cur;
+ // Userspace transport descriptors are independent of verifier budgets.
+ auto needed=rlim_t(RT_ENTRY_CAPACITY)*8+1024;
+ limit.rlim_max=std::max(limit.rlim_max,needed);limit.rlim_cur=limit.rlim_max;
  if(setrlimit(RLIMIT_NOFILE,&limit))return 2;
  std::ofstream("/output/fd-limits.csv")<<"soft_before,soft_after,hard\n"<<previous<<','<<limit.rlim_cur<<','<<limit.rlim_max<<'\n';
  auto *types=btf__parse("/sys/kernel/btf/vmlinux",nullptr);if(libbpf_get_error(types))return 2;
@@ -150,6 +166,9 @@ int main(int argc,char **argv){
  unsigned update_attempts=0,update_admitted=0,update_load_failures=0,update_cold_failures=0,updates_applied=0;
  unsigned admitted=0,load_failures=0,cold_failures=0,offered_cold_failures=0,duplicates=0;int errors=0;bool child_reaped=false;int status=0;
  unlink("/tmp/rt-stop");unlink("/tmp/rt-final-block");marker("/tmp/rt-active",0);
+ RtObserver observer;if(!observer.open(sample_plan,sample_object))return 2;
+ std::ofstream("/output/sample-attachments.csv")<<"function,version,slot,rc\n";
+ if(native)observer.native();
  pid_t child=fork();if(child<0)return 2;
  if(!child){setpgid(0,0);execl("/bin/busybox","busybox","sh","-c",
   "i=0; while [ ! -e /tmp/rt-stop ]; do phase=$(cat /tmp/rt-active); echo RT_WORK_BLOCK_BEGIN $i $phase; /bin/busybox sh /workload; rc=$?; echo RT_WORK_BLOCK_END $i $phase $rc; [ $rc = 0 ] || exit $rc; [ $phase != 0 ] && echo $phase > /tmp/rt-final-block; i=$((i+1)); done > /output/workload.log 2>&1",(char*)nullptr);_exit(127);}
@@ -264,6 +283,7 @@ int main(int argc,char **argv){
       if(rc)++update_cold_failures;
      }
      if(rc){updates<<attempt<<','<<(beforePublish?-1:int(c.wave))<<','<<c.name<<','<<secondObject<<','<<secondTable<<','<<update.rc<<','<<rc<<",,,,,0,"<<beforePublish<<'\n';updates.flush();close(update);}
+     else if(!retain_program(update)){close(update);++errors;}
      else{++update_admitted;generations.push_back(update);offered.push_back({existing->second,{unsigned(update.fd),id,address,secondObject,secondTable,prefix},attempt,beforePublish});}
      continue;
     }
@@ -327,6 +347,10 @@ int main(int argc,char **argv){
     outcomes<<c.module<<','<<c.name<<','<<c.first.rc<<','<<c.second.rc<<','<<rc<<','<<(!rc)<<",0,,,"<<c.retained_first<<','<<offeredCold<<','<<c.retained_second<<','<<firstOnlyCold<<','<<secondOnlyCold<<'\n';outcomes.flush();
     if(rc){close(c.first);close(c.second);continue;}
     auto *site=row->getObject("site");if(!site||!site->getInteger("trace_address")){close(c.first);close(c.second);++errors;break;}c.ip=*site->getInteger("trace_address");
+    if(!retain_program(c.first)||!retain_program(c.second)){close(c.first);close(c.second);++errors;break;}
+    c.entry.first=graphs[left]->fd;c.entry.second=graphs[right]->fd;
+    c.bindings[0].fd=graphs[left]->fd;c.bindings[1].fd=graphs[right]->fd;
+    observer.attach(c.entry.first,c.name,1);if(c.entry.second!=c.entry.first)observer.attach(c.entry.second,c.name,2);
     resident[c.name]=ready.size();pending.push_back(ready.size());ready.push_back(c);
     if(pending.size()>=batch)publish();
     if(errors||!alive())break;
@@ -357,6 +381,7 @@ int main(int argc,char **argv){
  if(failure||errors)kill(-child,SIGTERM);else marker("/tmp/rt-stop",1);
  if(!child_reaped){pid_t rc;do{rc=waitpid(child,&status,0);}while(rc<0&&errno==EINTR);child_reaped=rc==child;if(!child_reaped)++errors;}
  bool workload_ok=child_reaped&&WIFEXITED(status)&&!WEXITSTATUS(status);
+ observer.finish();
  unsigned rollback_count=0;
  for(size_t i=waves.size();i-->0;){auto &w=*waves[i];w.request.operation=4;
   int rc=request(w.manager,w.request,journal,"wave"+std::to_string(i)+(workload_ok?"-restore-native":"-workload-failure-rollback"));if(rc)++errors;else w.version=0;
@@ -368,6 +393,6 @@ int main(int argc,char **argv){
  std::map<std::string,unsigned> modules;unsigned linked_count=0,retained_count=0,retained_second_count=0;
  for(auto &c:ready){linked<<c.module<<','<<c.name<<','<<c.linked<<','<<c.first_target<<','<<c.second_target<<','<<c.ip<<'\n';if(c.linked){++linked_count;++modules[c.module];retained_count+=c.retained_first;retained_second_count+=c.retained_second;}}
  std::ofstream module_counts("/output/modules.csv");module_counts<<"module,linked_in_place\n";for(auto &item:modules)module_counts<<item.first<<','<<item.second<<'\n';
- std::ofstream("/output/summary.json")<<"{\"linked_in_place\":"<<linked_count<<",\"kernel_sched\":"<<modules["kernel/sched"]<<",\"peak_active\":"<<peak<<",\"waves\":"<<waves.size()<<",\"admitted\":"<<admitted<<",\"load_failures\":"<<load_failures<<",\"retained_residents\":"<<retained_count<<",\"retained_seconds\":"<<retained_second_count<<",\"cold_failures\":"<<cold_failures<<",\"offered_cold_failures\":"<<offered_cold_failures<<",\"duplicate_observations\":"<<duplicates<<",\"rolled_back\":"<<rollback_count<<",\"errors\":"<<errors<<",\"workload_ok\":"<<(workload_ok?"true":"false")<<",\"injected_failure\":"<<(failure?"true":"false")<<",\"update_attempts\":"<<update_attempts<<",\"update_admitted\":"<<update_admitted<<",\"update_load_failures\":"<<update_load_failures<<",\"update_cold_failures\":"<<update_cold_failures<<",\"updates_applied\":"<<updates_applied<<",\"new_timing_samples\":0}\n";
+ std::ofstream("/output/summary.json")<<"{\"linked_in_place\":"<<linked_count<<",\"kernel_sched\":"<<modules["kernel/sched"]<<",\"peak_active\":"<<peak<<",\"waves\":"<<waves.size()<<",\"admitted\":"<<admitted<<",\"load_failures\":"<<load_failures<<",\"retained_residents\":"<<retained_count<<",\"retained_seconds\":"<<retained_second_count<<",\"cold_failures\":"<<cold_failures<<",\"offered_cold_failures\":"<<offered_cold_failures<<",\"duplicate_observations\":"<<duplicates<<",\"rolled_back\":"<<rollback_count<<",\"errors\":"<<errors<<",\"workload_ok\":"<<(workload_ok?"true":"false")<<",\"injected_failure\":"<<(failure?"true":"false")<<",\"update_attempts\":"<<update_attempts<<",\"update_admitted\":"<<update_admitted<<",\"update_load_failures\":"<<update_load_failures<<",\"update_cold_failures\":"<<update_cold_failures<<",\"updates_applied\":"<<updates_applied<<",\"new_timing_samples\":"<<observer.count<<"}\n";
  for(auto &w:waves)close(w->manager);for(auto &c:ready){close(c.first);close(c.second);}for(auto &p:generations)close(p);close(resolver);return errors||(!failure&&!workload_ok)?1:0;
 }

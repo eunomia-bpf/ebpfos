@@ -1,0 +1,2 @@
+function,object,object_sha256,reason,fault_function,serial,source_admission_revoked,linked_credit
+will_become_orphaned_pgrp,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/image-intake/prepare/3921/component/component.o,067e010461e9278e238e0c157403c2df68cda6f7d897d9b1980229942ecaff06,actual JIT execution fault,will_become_orphaned_pgrp,results/rt-image-intake-20261017-01/batch-04/kvm/compiled-serial.log.gz,False,0

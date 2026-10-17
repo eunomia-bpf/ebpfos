@@ -9,7 +9,7 @@ from kvm_guest import GuestProcess
 def packed(path,data):
     path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(gzip.compress(data))
 
-def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=()):
+def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),timeout_seconds=1800):
     fs=work/(label+'-guest/fs');fs.mkdir(parents=True)
     for name in ['bin','dev','proc','sys','output','trace']:(fs/name).mkdir()
     shutil.copyfile('/bin/busybox',fs/'bin/busybox');(fs/'bin/busybox').chmod(0o755)
@@ -50,9 +50,9 @@ echo RT_COMPONENT_COMPLETE
     packed(out/(label+'-command.json.gz'),json.dumps(dict(argv=args,image_sha256=hashlib.sha256(image.read_bytes()).hexdigest())).encode())
     serial=fs.parent/'serial.log'
     with serial.open('wb') as stream:
-        process=GuestProcess(args,timeout=240,stdout=stream,stderr=subprocess.STDOUT);start=time.monotonic()
+        process=GuestProcess(args,timeout=timeout_seconds,stdout=stream,stderr=subprocess.STDOUT);start=time.monotonic()
         try:
-            while process.poll() is None and time.monotonic()-start<240:
+            while process.poll() is None and time.monotonic()-start<timeout_seconds:
                 with serial.open('rb') as source:
                     source.seek(max(0,serial.stat().st_size-8192));tail=source.read()
                 if b'RT_COMPONENT_COMPLETE' in tail:break

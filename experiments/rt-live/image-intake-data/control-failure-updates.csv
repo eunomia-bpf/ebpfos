@@ -1,0 +1,5 @@
+attempt,wave,function,object,fields,load_rc,cold_rc,prepare_rc,switch_rc,from,to,applied,before_publish
+1,0,__checkparam_dl,/4.o,/5.tsv,0,0,0,0,1,2,1,0
+2,0,__cond_resched_lock,/6.o,/7.tsv,0,0,0,0,1,2,1,0
+3,0,__checkparam_dl,/8.o,/5.tsv,-4001,-4001,,,,,0,0
+4,0,__cond_resched_lock,/9.o,/7.tsv,-4001,-4001,,,,,0,0

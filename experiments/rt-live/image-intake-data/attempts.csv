@@ -1,0 +1,6 @@
+batch,verified_new_links,linked_before_failure,controller_errors,rollback_count,status
+01,0,,,,FD exhaustion; incomplete serial export
+02,0,622,1,622,FD exhaustion; complete failure export
+03,0,,,,native export refused unsupported BusyBox tar -T
+04,0,,,,compiled guest JIT execution fault; no rollback receipt
+05,0,,,,retry in progress

@@ -1,0 +1,4 @@
+arm,complete_blocks,equal_native,partial_tail_bytes
+native,2,True,0
+compiled,5,True,0
+failure,1,True,403

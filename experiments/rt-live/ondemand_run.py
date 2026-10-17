@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Run successive ready snapshots through the same cold linker in scoped KVM."""
-import argparse,gzip,json
+import argparse,csv,gzip,hashlib,json,subprocess
 from pathlib import Path
 from component_run import guest,packed
 
@@ -28,18 +28,50 @@ def main():
  for name in ['controller','manager','build-inputs']:
   p.add_argument('--'+name,type=Path)
  p.add_argument('--snapshot',type=Path,action='append',required=True)
+ p.add_argument('--sample-history',type=Path,help='prior observed entry counts; default uses deterministic module sampling')
+ p.add_argument('--sample-size',type=int,default=0,choices=range(0,17))
+ p.add_argument('--batch-size',type=int,default=128)
+ p.add_argument('--runtime-failures',type=Path,help='actual failed differential versions; changed objects can be offered again')
  p.add_argument('--arm',choices=['native','compiled','failure'],action='append')
  p.add_argument('--workload',type=Path,default=Path(__file__).with_name('workload.sh'))
  a=p.parse_args()
+ if a.sample_size and not a.build_inputs:p.error('sampled run requires build-inputs')
  if bool(a.build_inputs)==bool(a.controller or a.manager) or (not a.build_inputs and not(a.controller and a.manager)):
   p.error('provide --build-inputs or both --controller and --manager')
  w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
  raw_snapshots=[]
  for path in a.snapshot:
   data=path.read_bytes();raw_snapshots.append(json.loads(gzip.decompress(data)if path.suffix=='.gz'else data))
+ if a.runtime_failures:
+  failed=json.loads(gzip.decompress(a.runtime_failures.read_bytes()));refusals=[]
+  for rows in raw_snapshots:
+   for row in rows:
+    if row.get('status')!='emitted':continue
+    matches=[r for r in failed if r['function']==row['function']]
+    if matches and any(hashlib.sha256(Path(row['object']).read_bytes()).hexdigest()==r['object_sha256']for r in matches):
+     refusals.append(dict(function=row['function'],reason='recorded runtime differential failed',object=row['object']))
+     row['status']='failed_differential'
+  packed(o/'runtime-refusals.json.gz',json.dumps(refusals).encode())
  if a.build_inputs:
   a.controller,a.manager=build_runtime(raw_snapshots,a.build_inputs.resolve(),w,o)
  files={'controller':a.controller.resolve(),'manager.o':a.manager.resolve(),'scheduler-load':a.scheduler_load.resolve(),'workload':a.workload.resolve()}
+ # Observation is removable and explicitly recorded, separate from direct binding.
+ by_name={row['function']:row for rows in raw_snapshots for row in rows if row['status']=='emitted'}
+ scores={}
+ if a.sample_history:
+  for row in csv.DictReader(a.sample_history.open()):
+   name=row.get('function','');scores[name]=scores.get(name,0)+int(row.get('entries')or row.get('calls')or 0)
+ ranked=sorted(by_name,key=lambda n:(-scores.get(n,0),by_name[n]['module'],n))
+ chosen=ranked[:a.sample_size] if scores else ranked[::max(1,len(ranked)//max(1,a.sample_size))][:a.sample_size]
+ plan=[dict(function=n,slot=i,result_bits=by_name[n]['site'].get('result_bits',0),scalar_differential=by_name[n]['site'].get('scalar_differential',False))for i,n in enumerate(chosen)]
+ sample_plan=w/'sample-plan.json';sample_plan.write_text(json.dumps(plan));files['sample-plan.json']=sample_plan;packed(o/'sample-plan.json.gz',sample_plan.read_bytes())
+ if a.sample_size:
+  specification=json.loads(a.build_inputs.read_text());sdk=(a.build_inputs.parent/Path(specification['sdk'])).resolve()
+  observer=w/'sample-observer.o';source=Path(__file__).resolve().parents[1]/'eval/overhead/reservoir.bpf.c'
+  argv=list(map(str,['clang-18','-target','bpf','-mcpu=v3','-g','-O2','-DRT_ENTRY_CAPACITY=16','-I'+str(sdk/'include/uapi'),'-I'+str(sdk/'tools/include'),'-I'+str(sdk/'tools/lib'),'-I/usr/include/x86_64-linux-gnu','-c',source,'-o',observer]))
+  q=subprocess.run(argv,capture_output=True);packed(o/'sample-build.json.gz',json.dumps(dict(argv=argv,rc=q.returncode)).encode()+b'\n'+q.stdout+q.stderr)
+  if q.returncode:raise RuntimeError(q.stderr.decode())
+  files['sample-observer.o']=observer
  seen={};snapshots=[];counts=[];attempts=set()
  for rows in raw_snapshots:
   for row in rows:
@@ -60,7 +92,7 @@ def main():
  for arm in a.arm or ['native','compiled','failure']:
   launch='/bin/busybox --install -s /bin\nmkdir -p /tmp\ncp /snapshot0.json /tmp/functions.json\n'
   if arm!='native':launch+='/feed > /output/feed.log 2>&1 &\nfeeder=$!\n'
-  launch+='RT_CPU_HOTPLUG=1 /bin/busybox taskset -c 0 /controller /tmp/functions.json /manager.o '+arm+(' --complete=/tmp/functions.complete'if arm!='native'else'')+' > /output/controller.log 2>&1\nrc=$?\n'
+  launch+='RT_CPU_HOTPLUG=1 /bin/busybox taskset -c 0 /controller /tmp/functions.json /manager.o '+arm+(' --complete=/tmp/functions.complete'if arm!='native'else'')+(' --sample-plan=/sample-plan.json --sample-observer=/sample-observer.o'if a.sample_size else'')+' --batch-size='+str(a.batch_size)+' > /output/controller.log 2>&1\nrc=$?\n'
   if arm!='native':launch+='kill "$feeder" 2>/dev/null\nwait "$feeder" 2>/dev/null\n'
   launch+='echo $rc > /output/controller.rc\n';packed(o/(arm+'-launch.sh.gz'),launch.encode())
   guest(w,o,(a.native_image if arm=='native'else a.image).resolve(),files,launch,arm)

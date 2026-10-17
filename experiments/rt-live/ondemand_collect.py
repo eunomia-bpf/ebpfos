@@ -128,7 +128,8 @@ def main():
         summary = json.loads(read(folder / 'summary.json.gz'))
         assert int(read(folder / 'controller.rc.gz')) == 0
         assert summary['errors'] == 0
-        assert summary['new_timing_samples'] == 0
+        sampled = records(folder / 'sampled-spans.csv.gz') if (folder / 'sampled-spans.csv.gz').exists() else []
+        assert summary['new_timing_samples'] == sum(bool(r['ns']) for r in sampled)
         assert summary['workload_ok'] == (arm != 'failure')
         loads = records(folder / 'functions.csv.gz')
         for load in loads:
@@ -307,7 +308,10 @@ def main():
         linked_in_place=n, newly_linked=n-prior[m],
         retained_first=sum(links[name]['module'] == m for name in retained),
         retained_second=sum(links[name]['module'] == m for name in retained_second),
-        updated=sum(links[name]['module'] == m for name in updated), new_timing_samples=0)
+        updated=sum(links[name]['module'] == m for name in updated),
+        new_timing_samples=sum(bool(r['ns']) and links.get(r['function'], {}).get('module') == m
+                              for r in records(kvm / 'compiled/sampled-spans.csv.gz'))
+            if (kvm / 'compiled/sampled-spans.csv.gz').exists() else 0)
         for m, n in sorted(modules.items())])
     loads = {r['function']: r for r in records(kvm / 'compiled/functions.csv.gz')}
     outcomes = []

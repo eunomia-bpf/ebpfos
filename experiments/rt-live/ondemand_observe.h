@@ -1,0 +1,57 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+// Removable measurement only. Resolved source calls do not enter this controller.
+#ifndef RT_ONDEMAND_OBSERVE_H
+#define RT_ONDEMAND_OBSERVE_H
+#include "function_entries_observe.h"
+struct RtSample {std::string name;unsigned slot,bits;bool scalar;};
+class RtObserver {
+ struct Watch {bpf_object *object;std::vector<bpf_link *> links;};
+ struct Slot {std::string name;unsigned key,version;};
+ std::vector<RtSample> plan;std::vector<Watch> watches;std::vector<Slot> slots;
+ int samples=-1,starts=-1,records=-1;std::string path;
+public:
+ unsigned long long count=0;
+ bool open(const std::string &file,const std::string &object){
+  path=object;if(file.empty())return true;auto input=llvm::MemoryBuffer::getFile(file);if(!input)return false;
+  auto parsed=llvm::json::parse((*input)->getBuffer());if(!parsed||!parsed->getAsArray())return false;
+  for(auto &item:*parsed->getAsArray()){
+   auto *r=item.getAsObject();if(!r)return false;auto name=r->getString("function");auto bits=r->getInteger("result_bits"),slot=r->getInteger("slot");auto scalar=r->getBoolean("scalar_differential");
+   if(!name||!bits||!slot||!scalar||*slot<0||*slot>=16)return false;
+   plan.push_back({name->str(),unsigned(*slot),unsigned(*bits),*scalar});
+  }return true;
+ }
+ void attach(int fd,const std::string &name,unsigned version){
+  for(auto &cfg:plan)if(cfg.name==name){
+   unsigned slot=cfg.slot+(version==2?16:0);auto *obj=bpf_object__open_file(path.c_str(),nullptr);int rc=libbpf_get_error(obj);Watch watch{obj,{}};
+   if(!rc){
+    for(auto pair:{std::make_pair("samples",samples),std::make_pair("starts",starts),std::make_pair("records",records)})if(!rc&&pair.second>=0)rc=bpf_map__reuse_fd(bpf_object__find_map_by_name(obj,pair.first),pair.second);
+    rt_observer_config config{slot,cfg.bits,cfg.scalar};bpf_map *map;
+    bpf_object__for_each_map(map,obj){size_t size=0;auto *data=bpf_map__initial_value(map,&size);if(!rc&&data&&bpf_map__is_internal(map)&&size==sizeof(config))rc=bpf_map__set_initial_value(map,&config,size);}
+    bpf_program *p;bpf_object__for_each_program(p,obj)if(!rc)rc=bpf_program__set_attach_target(p,fd,name.c_str());
+    if(!rc)rc=bpf_object__load(obj);
+    if(!rc)bpf_object__for_each_program(p,obj){auto *link=bpf_program__attach(p);rc=libbpf_get_error(link);if(rc)break;watch.links.push_back(link);}
+   }
+   std::ofstream report("/output/sample-attachments.csv",std::ios::app);report<<name<<','<<version<<','<<slot<<','<<rc<<'\n';
+   if(rc){for(auto *link:watch.links)bpf_link__destroy(link);if(obj&&!libbpf_get_error(obj))bpf_object__close(obj);continue;}
+   if(samples<0)samples=dup(bpf_map__fd(bpf_object__find_map_by_name(obj,"samples")));
+   if(starts<0)starts=dup(bpf_map__fd(bpf_object__find_map_by_name(obj,"starts")));
+   if(records<0)records=dup(bpf_map__fd(bpf_object__find_map_by_name(obj,"records")));
+   watches.push_back(watch);slots.push_back({name,slot,version});
+  }
+ }
+ void native(){for(auto &cfg:plan)attach(0,cfg.name,0);}
+ void finish(){
+  std::ofstream misses("/output/sample-misses.csv");misses<<"program_id,recursion_misses\n";
+  for(auto &w:watches){bpf_program *p;bpf_object__for_each_program(p,w.object){bpf_prog_info info{};unsigned size=sizeof(info);if(!bpf_obj_get_info_by_fd(bpf_program__fd(p),&info,&size))misses<<info.id<<','<<info.recursion_misses<<'\n';}
+   for(auto *link:w.links)bpf_link__destroy(link);bpf_object__close(w.object);}
+  watches.clear();std::ofstream spans("/output/sampled-spans.csv");spans<<"function,version,cpu,entries,total,omitted,unpaired,migrated,switched,entry_lost,sample,ns\n";
+  if(samples>=0){std::vector<rt_cell_samples> values(libbpf_num_possible_cpus());for(auto &slot:slots){if(bpf_map_lookup_elem(samples,&slot.key,values.data()))continue;
+   for(unsigned cpu=0;cpu<values.size();++cpu){auto &v=values[cpu];for(unsigned i=0;i<std::max(1u,std::min(v.count,unsigned(RT_CELL_TIMING_SAMPLES)));++i){spans<<slot.name<<','<<slot.version<<','<<cpu<<','<<v.entries<<','<<v.total<<','<<v.omitted<<','<<v.unpaired<<','<<v.migrated<<','<<v.switched<<','<<v.entry_lost<<',';if(v.count){spans<<i<<','<<v.duration[i];++count;}else spans<<',';spans<<'\n';}}}::close(samples);}
+  std::ofstream events("/output/scalar-observations.csv");events<<"function,version,cpu,index,argc,arg0,arg1,arg2,arg3,arg4,result,argument_status,result_status\n";
+  if(records>=0){rt_record_key key{},next{};bool first=true;while(!bpf_map_get_next_key(records,first?nullptr:&key,&next)){rt_scalar_event event{};key=next;first=false;if(bpf_map_lookup_elem(records,&key,&event))continue;
+    for(auto &slot:slots)if(slot.key==key.slot){events<<slot.name<<','<<slot.version<<','<<key.cpu<<','<<key.index<<','<<event.arguments_count;for(auto a:event.arguments)events<<','<<a;events<<','<<event.result<<','<<event.argument_status<<','<<event.result_status<<'\n';}}
+   ::close(records);}
+  if(starts>=0)::close(starts);
+ }
+};
+#endif
