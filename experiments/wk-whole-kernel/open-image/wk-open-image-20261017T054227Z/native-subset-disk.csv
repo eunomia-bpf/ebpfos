@@ -1,0 +1,6 @@
+metric,value
+source,.build/wk-whole-kernel/wk-busybox-open-scope-20261017T030348Z/native-subsets
+files,1915
+bytes,1383088595
+allocated_file_bytes,1389801472
+action,new whole-image mode deletes per-root native declaration after terminal compiler save; active frozen census cleaned after pushed batch only

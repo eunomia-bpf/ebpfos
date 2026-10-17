@@ -534,6 +534,8 @@ def measure(args):
                     return index,row,own_graph
                 finally:
                     state.definition=None;source.unlink(missing_ok=True);shutil.rmtree(folder)
+                    if whole_open:
+                        (build/'native-subsets'/f'{index}.def').unlink(missing_ok=True)
             with ThreadPoolExecutor(max_workers=args.jobs) as pool:
                 futures=[pool.submit(compile_one,n) for n in names]
                 try:
