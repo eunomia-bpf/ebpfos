@@ -222,3 +222,12 @@ eight Linux bodies, including `__switch_to`'s `current_task` store. No recovered
 value has the missing source NULL proof. Every destination and scalar permission
 is unchanged; initialization, all writers, CPU selection and publication still
 need checks. Hints remain inference0/Linux213/proposal1; read promotions0.
+
+The [CPU writer-root batch](../../experiments/u-imports/cpu-writer-roots-20261017/analysis.md)
+uses existing immediate per-CPU pointer annotations to retain the template role
+of loaded fields and formals when analyzing GS stores. Ordinary record types
+and qualifiers on deeper pointers supply no such role. A declaration-only
+check would discard valid VM-stat permissions; the annotation-aware rule keeps
+every existing permission while fixing the plain-pointer regression. Actual
+CPU selection, stored-value type, bounds and lifetime checks remain separate.
+The hint counts and every field value stay unchanged; reads are not promoted.

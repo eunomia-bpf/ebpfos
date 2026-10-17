@@ -1,0 +1,11 @@
+suite,cases,passed,scope,raw
+after-cpu-store,21,1,host source/BTF/binding evidence only,results/u-cpu-writer-roots-20261017/after-cpu-store.log.gz
+writer-roots,20,1,host source/BTF/binding evidence only,results/u-cpu-writer-roots-20261017/writer-roots.log.gz
+percpu-type-controls,10,1,host source/BTF/binding evidence only,results/u-cpu-writer-roots-20261017/percpu-type-controls.log.gz
+after-pointer_field_facts,55,1,host source/BTF/binding evidence only,results/u-cpu-writer-roots-20261017/after-pointer_field_facts.log.gz
+after-source_pointer_words,21,1,host source/BTF/binding evidence only,results/u-cpu-writer-roots-20261017/after-source_pointer_words.log.gz
+after-field_write_table,44,1,host source/BTF/binding evidence only,results/u-cpu-writer-roots-20261017/after-field_write_table.log.gz
+after-bulk_writer_effects,16,1,host source/BTF/binding evidence only,results/u-cpu-writer-roots-20261017/after-bulk_writer_effects.log.gz
+after-generated_field_hints,11,1,host source/BTF/binding evidence only,results/u-cpu-writer-roots-20261017/after-generated_field_hints.log.gz
+native-percpu-storage,9,1,host source/BTF/binding evidence only,results/u-cpu-writer-roots-20261017/native-percpu-storage.log.gz
+baseline CPU-store regression,21,0,expected original unknown_base mismatch;fixed suite passes without changing expectations,results/u-cpu-writer-roots-20261017/before-cpu-store.log.gz

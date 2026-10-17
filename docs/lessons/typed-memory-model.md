@@ -798,3 +798,14 @@ Recovering `__switch_to`'s pointer operand does not prove that `current_task`
 is initialized or stable. An older GS-base exclusion control still fails in
 both arms with five identical output tables; retain that open destination
 obligation rather than relabeling the suite a pass.
+
+The [CPU writer-root repair/CSVs](../../experiments/u-imports/cpu-writer-roots-20261017/analysis.md)
+fixes that GS-base regression without changing its expectations: the source
+decoder retained the segment but writer inference had treated its operand as
+an ordinary object address. Require template evidence at the source write.
+Retain existing Linux per-CPU qualifiers on loaded fields/formals as type
+obligations; a declaration-only restriction would lose183 valid permission
+rows in three VM-stat bodies. The final rule preserves all permissions and
+field values, passes the original21 controls, and still requires actual
+selection/NULL/bounds/lifetime checks. Neither a qualifier nor a writable span
+closes initialization, unknown writers or publication.

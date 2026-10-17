@@ -1,0 +1,7 @@
+role,path,bytes,sha256
+prepared_source,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/prepared/linked.bc,145108612,0fb2aafa416ddc4ef682b708758fac2557074528caf640fa659d41400acaee02
+image_BTF,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+before_tool,/workspaces/repository/.build/u-cpu-writer-roots-20261017/before-fields,2847504,476a261ab64fa79fedcde76d7e6993349b24a7239be35bfa8f2c1e46fcee155c
+after_tool,/workspaces/repository/.build/u-cpu-writer-roots-20261017/after-fields,2851688,a0357291adcc9d55b4fd5405a7050533997a979179335289933d05f61e3240f4
+kernel_global_plugin,/workspaces/repository/.build/u-cpu-writer-roots-20261017/kernel-globals.so,791392,a6704c91023c89f9f057170abb9e304eaa000efc784bc1581451fd461f4347a5
+kernel_storage_CLI,/workspaces/repository/.build/u-cpu-writer-roots-20261017/kernel-storage,2615312,b0f175261605a9d52b6b3ab6b316614ddf1a0ed50ad47ddc0930c4db93c31569

@@ -126,6 +126,13 @@ this output cannot promote read types or serve as a per-program non-null
 promise. Missing fields default nullable. Recognized source and lowered
 assembly writes both contribute; opaque assembly remains an unresolved
 writer. Whole-image analysis is needed to collect every writer.
+
+For source GS stores, the decoded operand must describe a CPU template:
+an original per-CPU symbol, or the matching immediate per-CPU pointer qualifier
+on a loaded field/global or formal. An ordinary record type cannot identify
+the selected destination. Unresolved bases remain unknown writers. This role
+does not establish the CPU instance, NULL, executable index or lifetime; the
+existing verifier checks still apply to each actual selection and write.
 [Control and whole-image analysis](../../../experiments/u-imports/pointer-field-facts-20261010.md).
 [SSA-origin correction and focused core checks](../../../experiments/u-imports/pointer-origins-20261010.md).
 

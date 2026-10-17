@@ -5,28 +5,12 @@
 #include "../idioms/percpu_symbol_types.h"
 #include "../idioms/percpu_effects.h"
 #include "../idioms/percpu_instance_expression.h"
+#include "../idioms/percpu_pointer_type.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/ValueHandle.h"
 #include "llvm/Transforms/Utils/Local.h"
 
 namespace ebpfos::native_set {
-// The stored pointer's actual image type must name a per-CPU template.
-// A scalar address, an ordinary pointer or a tag on a deeper pointer is not
-// that capability. The helper and verifier still check its loaded value.
-inline bool kernelCpuPointer(const ebpfos::BTF &image,unsigned id) {
-  auto *pointer=image.type(image.strip(id));
-  if(!pointer || !btf_is_ptr(pointer))return false;
-  id=pointer->type;
-  for(unsigned count=0;id && count<btf__type_cnt(image.data);++count) {
-    auto *type=image.type(id);if(!type)return false;
-    if(btf_is_type_tag(type)) {
-      if(image.name(id)=="percpu")return true;
-    } else if(!btf_is_typedef(type) && !btf_is_const(type) &&
-        !btf_is_volatile(type) && !btf_is_restrict(type))return false;
-    id=type->type;
-  }
-  return false;
-}
 // Select the same original CPU instance as Linux's offset-array expression.
 // The source array must already be bound to immutable native storage. Neither
 // its numeric contents nor a cast can manufacture the selected capability.

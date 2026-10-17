@@ -1,0 +1,14 @@
+function,id,compiled,own_body_verdict,stage,diagnostic,fresh_load
+__dec_node_state,,,not_in_completed_prefix,,,0
+__dec_zone_state,,,not_in_completed_prefix,,,0
+__inc_node_state,,,not_in_completed_prefix,,,0
+__inc_zone_state,,,not_in_completed_prefix,,,0
+__mod_node_page_state,,,not_in_completed_prefix,,,0
+__mod_zone_page_state,,,not_in_completed_prefix,,,0
+event_filter_pid_sched_switch_probe_post,7767,False,not_compiled,native-boundary,,0
+event_filter_pid_sched_switch_probe_pre,7766,True,not_checked,compiled,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,0
+event_filter_pid_sched_wakeup_probe_post,7769,False,not_compiled,native-boundary,"{""native_entries"":1,""native_bodies"":0,""native_calls"":0,""forwarded_user_addresses"":0,""forwarded_scalar_bounds"":0,""erased_object_inputs"":0,""cpu_instance_null_comparisons"":0,""native_addressable_memory_free"":0,""stock_helper_reads"":0,""native_deferred_initializers"":0,""native_inline_frames"":0,""native_inline_refusals"":1}",0
+event_filter_pid_sched_wakeup_probe_pre,7768,False,not_compiled,native-boundary,,0
+ftrace_filter_pid_sched_switch_probe,6993,False,not_compiled,native-boundary,,0
+ignore_task_cpu,7007,False,not_compiled,native-boundary,"{""native_entries"":1,""native_bodies"":0,""native_calls"":0,""forwarded_user_addresses"":0,""forwarded_scalar_bounds"":0,""erased_object_inputs"":0,""cpu_instance_null_comparisons"":0,""native_addressable_memory_free"":0,""stock_helper_reads"":0,""native_deferred_initializers"":0,""native_inline_frames"":0,""native_inline_refusals"":2}",0
+ignore_task_cpu.8189,7775,False,not_compiled,native-boundary,"{""native_entries"":1,""native_bodies"":0,""native_calls"":0,""forwarded_user_addresses"":0,""forwarded_scalar_bounds"":0,""erased_object_inputs"":0,""cpu_instance_null_comparisons"":0,""native_addressable_memory_free"":0,""stock_helper_reads"":0,""native_deferred_initializers"":0,""native_inline_frames"":0,""native_inline_refusals"":1}",0

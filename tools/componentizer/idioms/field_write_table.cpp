@@ -5,6 +5,7 @@
 #include "percpu_selection.h"
 #include "percpu_instance_expression.h"
 #include "percpu_store_footprint.h"
+#include "percpu_pointer_type.h"
 #include "locked_bits_footprint.h"
 #include "atomic_memory_footprint.h"
 #include "scalar_write_region.h"
@@ -73,12 +74,23 @@ struct Leaf { std::string name, reason; unsigned id=0; };
 // Decode their actual memory destination, then use the ordinary source/BTF
 // binding and leaf checks below. The instruction and its CPU selection stay
 // unchanged; pointer values still need their independent store checks.
-static std::optional<asm_lifter::MemoryMoveFootprint> sourceMemoryStore(Instruction &instruction) {
+static bool sourceCpuTemplate(Value *address,Function &function,const ebpfos::BTF &image);
+static std::optional<asm_lifter::MemoryMoveFootprint> sourceMemoryStore(
+    Instruction &instruction,const ebpfos::BTF &image) {
   auto *call=dyn_cast<CallBase>(&instruction);
   auto *assembly=call ? dyn_cast<InlineAsm>(call->getCalledOperand()):nullptr;
   asm_lifter::MemoryMoveFootprint result{};
   if (!assembly || !asm_lifter::liftMemoryMove(call,assembly,nullptr,&result) )
     return std::nullopt;
+  if (result.gs) {
+    // GS selects a CPU instance; the memory constraint is its template
+    // address, not an ordinary object pointer. A formal/loaded pointer's
+    // record type alone cannot identify the selected destination. Keep that
+    // writer unresolved until its CPU producer/instance contract is checked.
+    if (!sourceCpuTemplate(result.memory,*call->getFunction(),image))return std::nullopt;
+    // Layout, offsets, source indices and stored values are still checked by
+    // the existing binding/writer passes; a section declaration grants none.
+  }
   return result;
 }
 static std::optional<asm_lifter::LockedBitWriteFootprint> sourceLockedBitStore(Instruction &instruction) {
@@ -542,6 +554,29 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
   else if (isa<LoadInst>(getUnderlyingObject(pointer))) result.reason="dynamic_pointer_path";
   active.erase(pointer);
   return result;
+}
+
+// Existing Linux per-CPU annotations describe the template role of a loaded
+// pointer or formal. Retain that role without inventing an instance, bounds,
+// NULL or lifetime fact. Every actual selection/store still passes L1 checks.
+static bool sourceCpuTemplate(Value *address,Function &function,const ebpfos::BTF &image) {
+  Value *base=getUnderlyingObject(address);
+  if(auto *global=dyn_cast<GlobalVariable>(base))
+    return !global->getAddressSpace() && !global->isThreadLocal() &&
+        (global->getSection().starts_with(".data..percpu") || ebpfos::cpuSelectionSymbol(*global));
+  const auto *signature=prototype(function,image);
+  if(auto *formal=dyn_cast<Argument>(base))
+    return formal->getParent()==&function && signature &&
+        ebpfos::native_set::kernelCpuPointer(image,btf_params(signature)[formal->getArgNo()].type);
+  auto *load=dyn_cast<LoadInst>(base);
+  if(!load || !load->getType()->isPointerTy() || load->getType()->getPointerAddressSpace())return false;
+  SmallPtrSet<Value *,32> active;
+  auto cell=pointerBinding(load->getPointerOperand(),function,signature,image,active);
+  if(!cell.root || cell.offset<0)return false;
+  std::set<unsigned> path;
+  auto leaf=scalarLeaf(image,cell.root,cell.offset,
+      function.getParent()->getDataLayout().getPointerSize(0),path,true);
+  return leaf.reason.empty() && ebpfos::native_set::kernelCpuPointer(image,leaf.id);
 }
 
 // Match an explicit source array against its native extent at this address.
@@ -1220,7 +1255,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
       if (cpuWrite) {
         destination=cpuWrite->first;value=cpuWrite->second;bytes=cpuWrite->bytes;
         if(value)storedOperation=ebpfos::StoredIntegerOperation::Assign;
-      } else if (auto source=sourceMemoryStore(instruction)) {
+      } else if (auto source=sourceMemoryStore(instruction,image)) {
         destination=source->memory;value=source->value;bytes=source->bytes;
         storedOperation=ebpfos::StoredIntegerOperation::Assign;
       } else if (auto *store=dyn_cast<StoreInst>(&instruction)) {
@@ -1706,7 +1741,7 @@ int main(int argc,char **argv) {
       else if (auto store=ebpfos::percpuStoreFootprint(instruction,image)) {
         destination=store->first;value=store->second;sourceBytes=store->bytes;isVolatile=true;
         cpuAddress=store->address;
-      } else if (auto source=sourceMemoryStore(instruction)) {
+      } else if (auto source=sourceMemoryStore(instruction,image)) {
         destination=source->memory;value=source->value;sourceBytes=source->bytes;isVolatile=true;
       } else if(auto source=sourceLockedBitStore(instruction)) {
         destination=source->memory;sourceBytes=source->bytes;atomic=true;isVolatile=true;

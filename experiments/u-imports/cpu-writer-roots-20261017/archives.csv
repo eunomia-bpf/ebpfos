@@ -1,0 +1,2 @@
+path,bytes,sha256,regular_members,symlinks,logical_bytes,verification
+results/u-cpu-writer-roots-20261017/build.tar.gz,25506118,66b34279602b1e44f01bccab10ff24519b26c905e00426805053f0dd37668145,6110,0,184547385,every regular and symlink member matches;canonical IR/BTF/images absent

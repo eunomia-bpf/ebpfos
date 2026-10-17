@@ -1,0 +1,4 @@
+btf_id,type,field,offset,property,source,writes,unknown_writers,writer_graph_closed,read_promotion,evidence,obligation
+67061,pglist_data,_pad2_,4160,percpu,2,3,82760,0,0,linux_type_tag,check_initialization_all_writers_publication_and_replacement
+77943,zone,per_cpu_pageset,88,percpu,2,3,82760,0,0,linux_type_tag,check_initialization_all_writers_publication_and_replacement
+77943,zone,per_cpu_zonestats,96,percpu,2,3,82760,0,0,linux_type_tag,check_initialization_all_writers_publication_and_replacement

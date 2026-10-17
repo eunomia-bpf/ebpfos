@@ -1,0 +1,10 @@
+function,site,origin,argument,btf_id,type,offset,size,volatile,atomic,status,field_or_reason
+ftrace_filter_pid_sched_switch_probe,0,argument_indirect,0,0,,112,4,1,0,unresolved,missing_or_changed_prototype
+ftrace_filter_pid_sched_switch_probe,1,argument_indirect,0,0,,112,4,1,0,unresolved,missing_or_changed_prototype
+ignore_task_cpu,0,argument_indirect,0,0,,112,4,1,0,unresolved,missing_or_changed_prototype
+ignore_task_cpu,1,argument_indirect,0,0,,112,4,1,0,unresolved,missing_or_changed_prototype
+event_filter_pid_sched_switch_probe_pre,0,argument_indirect,0,0,,116,1,1,0,unresolved,missing_or_changed_prototype
+event_filter_pid_sched_switch_probe_post,0,argument_indirect,0,0,,116,1,1,0,unresolved,missing_or_changed_prototype
+event_filter_pid_sched_wakeup_probe_pre,0,argument_indirect,0,0,,116,1,1,0,unresolved,missing_or_changed_prototype
+event_filter_pid_sched_wakeup_probe_post,0,argument_indirect,0,0,,116,1,1,0,unresolved,missing_or_changed_prototype
+ignore_task_cpu.8189,0,argument_indirect,0,0,,116,1,1,0,unresolved,missing_or_changed_prototype
