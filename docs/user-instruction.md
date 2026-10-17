@@ -395,3 +395,12 @@ Coordinator plan: use type- and field-level hints, not per-call checks, as the m
 - A hint states an invariant once for a type or field: never NULL after initialization, index below nr_cpu_ids, points to a typed kernel object. It is inferred from the whole image where possible and written by hand where not.
 - Every write to that field is checked against the hint, and reads assume it. Hot read paths therefore pay nothing, and one hint unblocks every function that reads the field.
 - An inserted check is the fallback, only where there is neither a proof nor a hint, and its cost is reported.
+
+> 全部放在一个单独的文件里??? 是不是要想更好的办法?
+
+Coordinator plan: hints are not a hand-maintained file. They come from three sources:
+1. Inference over the whole image: for each field, the compiler analyses every writer. If every write after initialization stores a non-NULL value, an in-range index or a typed object, the fact is derived automatically.
+2. Annotations Linux already carries, harvested from the unmodified source: __rcu, __percpu, __counted_by, lockdep assertions, and the facts implied by BUG_ON/WARN_ON guards.
+3. Proposals from an agent or tool for whatever remains.
+
+Soundness never comes from trusting a hint. Every write to a hinted field is checked, so a wrong hint is rejected. The hint set is generated build metadata, not edited by hand.
