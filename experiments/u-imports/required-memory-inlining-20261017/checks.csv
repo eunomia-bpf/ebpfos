@@ -1,0 +1,6 @@
+check,result,raw
+required memory controls,34 paired checks / 7 inline / 10 retain,results/u-memory-extents-20261017/extent-controls-v2.log
+existing writer controls,28 paired checks / prior behavior retained,results/u-memory-extents-20261017/legacy-writers-v2.log
+object argument controls,10 passed,results/u-memory-extents-20261017/object-controls-v2.log
+complete current product,61-root final bitcode byte equal,results/u-memory-extents-20261017/integrated-v2-group.log
+field declarations,76 tables / 56 added rows have original write witnesses / lost0,results/u-memory-extents-20261017/authority-v2-verified.json

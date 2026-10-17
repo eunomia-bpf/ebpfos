@@ -35,7 +35,9 @@ inline bool typedStorageArgument(llvm::Value *value) {
   }
   return false;
 }
-inline unsigned inlineTypedMemoryWriters(llvm::Module &module) {
+// Minimum-memory contracts are exposed only after checked object inputs have
+// been composed. Early linking retains the ordinary writer behavior.
+inline unsigned inlineTypedMemoryWriters(llvm::Module &module,bool includeMinimumMemory=false) {
   using namespace llvm;
   SmallVector<CallInst *,16> selected;
   auto acyclic=[](Function *root) {
@@ -66,7 +68,11 @@ inline unsigned inlineTypedMemoryWriters(llvm::Module &module) {
           call->getArgOperand(i)->getType()->getPointerAddressSpace() ||
           !typedStorageArgument(call->getArgOperand(i)) ||
           typedStorageArgument(callee->getArg(i)))continue;
-      for(StringRef name:{"ebpfos.scalar.writer.extent","ebpfos.record.writer.extent","ebpfos.byte.writer.extent"}) {
+      // A retained minimum-memory extent uses the same fixed-memory ABI.
+      // Inline its real body too, retaining every typed field check.
+      for(StringRef name:{"ebpfos.scalar.writer.extent","ebpfos.record.writer.extent","ebpfos.byte.writer.extent",
+                          "ebpfos.required.memory.extent"}) {
+        if(name=="ebpfos.required.memory.extent" && !includeMinimumMemory)continue;
         auto attr=callee->getAttributes().getParamAttr(i,name);uint64_t bytes=0;
         writer |= attr.isStringAttribute() && !attr.getValueAsString().getAsInteger(10,bytes) && bytes;
       }

@@ -1,0 +1,12 @@
+tool,sha256,path
+image,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd,.build/u-memory-extents-20261017/image
+image.bzImage,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced,.build/u-memory-extents-20261017/image.bzImage
+driver,ae883223c2aed7e80f5b1eb7129cd83998459c534ce2757ba1b4898037f41dde,.build/u-memory-extents-20261017/driver
+loader,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294,.build/u-memory-extents-20261017/loader
+bpf-codegen,fcd76c796bdabb44aeb782a75afb73703f2613afcdd8858768ce8dbeb577ef27,.build/u-memory-extents-20261017/bpf-codegen
+field-tool,4e4907ead93d213b0ad1f9dbbd281936231738693081af647b4a3001a6cfe0c5,.build/u-memory-extents-20261017/field-tool
+result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55,.build/u-memory-extents-20261017/result-codec
+linker,7fda1cca7b28e65622cd32992c0a1b41f27c89d3e8e85332a9b5a08e6d0ce9c6,.build/u-memory-extents-20261017/linker
+before.so,833ff4b4d057cf787f1b3b4c363aa73cadb55da2e18255d82dd894edf0a37503,.build/u-memory-extents-20261017/before.so
+after-v2.so,f4131393e41b684884c05a7ddf4e1e794005862fd0d33d50b575914d81f5e845,.build/u-memory-extents-20261017/after-v2.so
+integrated-v2.so,f4131393e41b684884c05a7ddf4e1e794005862fd0d33d50b575914d81f5e845,.build/u-memory-extents-20261017/integrated-v2.so

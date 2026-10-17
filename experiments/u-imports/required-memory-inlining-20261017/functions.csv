@@ -1,0 +1,35 @@
+function,WK_class,before_own,after_own,before_pc,after_pc,before_stop,after_stop,fixed_memory_stop_removed,new_own_admission,lost_own_admission
+__getparam_dl,typed-write29,rejected,rejected,38,38,arg#0 fixed memory cannot erase typed write authority,arg#0 fixed memory cannot erase typed write authority,False,False,False
+__migrate_task,typed-write29,not_checked,not_checked,11,11,arg#0 fixed memory cannot erase typed write authority,arg#0 fixed memory cannot erase typed write authority,False,False,False
+__sched_balance_update_blocked_averages,typed-write29,rejected,rejected,8,8,arg#0 fixed memory cannot erase typed write authority,R6 invalid mem access 'trusted_ptr_or_null_',True,False,False
+__schedule,typed-write29,rejected,rejected,37,37,arg#0 fixed memory cannot erase typed write authority,arg#0 fixed memory cannot erase typed write authority,False,False,False
+__schedule_bug,typed-write29,not_checked,not_checked,2,2,arg#0 fixed memory cannot erase typed write authority,arg#0 fixed memory cannot erase typed write authority,False,False,False
+dequeue_task_dl,typed-write29,rejected,rejected,15,15,arg#0 fixed memory cannot erase typed write authority,R7 invalid mem access 'trusted_ptr_or_null_',True,False,False
+enqueue_task_dl,typed-write29,rejected,rejected,72,72,Possibly NULL pointer passed to trusted arg2,Possibly NULL pointer passed to trusted arg2,False,False,False
+find_lock_later_rq,typed-write29,not_checked,not_checked,7,7,arg#0 fixed memory cannot erase typed write authority,arg#0 fixed memory cannot erase typed write authority,False,False,False
+find_lock_lowest_rq,typed-write29,not_checked,not_checked,7,7,arg#0 fixed memory cannot erase typed write authority,arg#0 fixed memory cannot erase typed write authority,False,False,False
+migrate_task_rq_fair,typed-write29,rejected,admitted,15,98,arg#0 fixed memory cannot erase typed write authority,"R7 is ptr___btf_global_storage_7554 invalid variable offset: off=0, var_off=(0x0; 0x7c)",True,True,False
+move_queued_task,typed-write29,rejected,rejected,90,143,arg#1 fixed memory cannot erase typed write authority,At subprogram exit the register R0 is not a scalar value (trusted_ptr_),True,False,False
+prio_changed_fair,typed-write29,rejected,rejected,30,52,arg#1 fixed memory cannot erase typed write authority,R2 must be referenced or trusted,True,False,False
+push_dl_task,typed-write29,not_checked,not_checked,4,4,arg#0 fixed memory cannot erase typed write authority,arg#0 fixed memory cannot erase typed write authority,False,False,False
+push_dl_tasks,typed-write29,rejected,rejected,9,9,arg#0 fixed memory cannot erase typed write authority,arg#0 fixed memory cannot erase typed write authority,False,False,False
+put_prev_task_dl,typed-write29,not_checked,not_checked,10,10,arg#1 fixed memory cannot erase typed write authority,arg#1 fixed memory cannot erase typed write authority,False,False,False
+rt_mutex_setprio,typed-write29,not_checked,not_checked,3,3,arg#1 fixed memory cannot erase typed write authority,arg#1 fixed memory cannot erase typed write authority,False,False,False
+sched_fork,typed-write29,rejected,rejected,9,9,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",False,False,False
+sched_getaffinity,typed-write29,admitted,admitted,,,,,False,False,False
+sched_idle_set_state,typed-write29,not_checked,not_checked,3,3,arg#0 fixed memory cannot erase typed write authority,arg#0 fixed memory cannot erase typed write authority,False,False,False
+set_user_nice,typed-write29,rejected,rejected,40,66,arg#0 fixed memory cannot erase typed write authority,pointer store: stored value is untrusted or expired,True,False,False
+switched_to_fair,typed-write29,rejected,rejected,30,30,"R2 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R2 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",False,False,False
+task_tick_dl,typed-write29,rejected,rejected,14,14,arg#0 fixed memory cannot erase typed write authority,R6 invalid mem access 'trusted_ptr_or_null_',True,False,False
+task_woken_dl,typed-write29,not_checked,not_checked,7,7,arg#0 fixed memory cannot erase typed write authority,arg#0 fixed memory cannot erase typed write authority,False,False,False
+task_woken_rt,typed-write29,admitted,admitted,58,58,R6 invalid mem access 'scalar',R6 invalid mem access 'scalar',False,False,False
+thread_group_cputime_adjusted,typed-write29,rejected,rejected,17,134,arg#0 fixed memory cannot erase typed write authority,R1 must be referenced or trusted,True,False,False
+ttwu_do_activate,typed-write29,rejected,rejected,59,99,arg#1 fixed memory cannot erase typed write authority,pointer store: stored value is untrusted or expired,True,False,False
+update_curr,typed-write29,not_checked,not_checked,2,2,Caller passes invalid args into func#1 ('__wk_btf_7570646174655f63757272'),Caller passes invalid args into func#1 ('__wk_btf_7570646174655f63757272'),False,False,False
+wake_up_new_task,typed-write29,rejected,rejected,22,170,arg#0 fixed memory cannot erase typed write authority,Caller passes invalid args into func#6 ('__wk_btf_7570646174655f72715f636c6f636b'),True,False,False
+wakeup_preempt_dl,typed-write29,rejected,rejected,101,101,"R2 is ptr_task_struct invalid variable offset: off=808, var_off=(0x0; 0x1ffffff8)","R2 is ptr_task_struct invalid variable offset: off=808, var_off=(0x0; 0x1ffffff8)",False,False,False
+sched_setscheduler,admission control,admitted,admitted,146,148,R1 must be referenced or trusted,R1 must be referenced or trusted,False,False,False
+get_params,admission control,admitted,admitted,55,55,arg#0 fixed memory cannot erase typed write authority,arg#0 fixed memory cannot erase typed write authority,False,False,False
+dequeue_task_fair,admission control,admitted,admitted,92,92,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar","arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",False,False,False
+__cond_resched_rwlock_read,admission control,admitted,admitted,,,,,False,False,False
+__cond_resched_rwlock_write,admission control,admitted,admitted,,,,,False,False,False

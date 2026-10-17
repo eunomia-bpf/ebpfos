@@ -31,12 +31,24 @@ struct Subprograms : llvm::PassInfoMixin<Subprograms> {
     unsigned storageCalls=ebpfos::native_set::outlineStorageCalls(module);
     if(storageCalls)llvm::errs()<<"NATIVE_STORAGE_CALLS "<<storageCalls<<'\n';
     changed |= storageCalls!=0;
-    if(const char *image=std::getenv("EBPFOS_TYPE_BTF")) {
+    const char *image=std::getenv("EBPFOS_TYPE_BTF");
+    if(image) {
       unsigned arguments=component_link::reconcileObjectArguments(module,image);
       if(arguments)llvm::errs()<<"LINKED_OBJECT_ARGUMENTS "<<arguments<<'\n';
       // The shared analysis can also retain a nullable pointer selection as
       // control flow without adding a parameter description.
       changed=true;
+    }
+    // First retain checked object inputs. Inlining must not remove the only
+    // consumer from which a caller's existing input requirement is composed.
+    if(component_link::inlineTypedMemoryWriters(module,true)) {
+      changed=true;
+      if(image) {
+        unsigned arguments=component_link::reconcileObjectArguments(module,image);
+        if(arguments)llvm::errs()<<"INLINED_OBJECT_ARGUMENTS "<<arguments<<'\n';
+      }
+    }
+    if(image) {
       unsigned regions=component_link::retainAtomicRcuRegions(module,image);
       if(regions)llvm::errs()<<"ATOMIC_RCU_REGIONS "<<regions<<'\n';
     }
