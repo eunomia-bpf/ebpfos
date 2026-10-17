@@ -1,0 +1,17 @@
+function,version,cpu,calls
+add_wait_queue,0,0,938
+add_wait_queue,0,1,0
+add_wait_queue,0,2,0
+add_wait_queue,0,3,0
+add_wait_queue_priority,0,0,0
+add_wait_queue_priority,0,1,0
+add_wait_queue_priority,0,2,0
+add_wait_queue_priority,0,3,0
+prepare_to_wait,0,0,0
+prepare_to_wait,0,1,0
+prepare_to_wait,0,2,0
+prepare_to_wait,0,3,0
+prepare_to_wait_event,0,0,15
+prepare_to_wait_event,0,1,1
+prepare_to_wait_event,0,2,13
+prepare_to_wait_event,0,3,2

@@ -1,0 +1,5 @@
+function,version,slot,rc
+add_wait_queue,0,0,0
+add_wait_queue_priority,0,1,0
+prepare_to_wait,0,2,0
+prepare_to_wait_event,0,3,0
