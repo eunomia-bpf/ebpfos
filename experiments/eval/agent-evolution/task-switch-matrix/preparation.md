@@ -1,0 +1,3 @@
+The generic observer controller now accepts shared/separate backing and paced/unpaced sampling without changing component objects or the kernel. Host clang++-18 build succeeds; the earlier successful host build before adding actual inode/device readback remains a diagnostic receipt. No KVM execution follows from compilation. [Build extract](preparation.csv).
+
+The generalized reader reproduces all16 preceding continuity CSVs byte for byte. Raw: `results/wk-task-switch-matrix-20261017T123358Z/`, including `controller-build.json.gz`, `initial-controller-build.json.gz`, `preceding-reader-compatibility.json.gz`, source/prepared archives and the eight-arm plan. The later analysis supplies the actual KVM results.

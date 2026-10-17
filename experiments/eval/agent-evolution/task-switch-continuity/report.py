@@ -6,15 +6,15 @@ ROOT=Path(__file__).resolve().parents[4]
 spec=importlib.util.spec_from_file_location('reuse',ROOT/'experiments/eval/agent-evolution/task-agent-reuse/report.py');reuse=importlib.util.module_from_spec(spec);spec.loader.exec_module(reuse)
 def dist(values):
  v=sorted(values);return dict(samples=len(v),minimum_ns=v[0],median_ns=statistics.median(v),p99_ns=v[math.ceil(.99*len(v))-1],maximum_ns=v[-1])
-def extract(raw,out):
+def extract(raw,out,arms=('forward','reverse'),emit_analysis=True):
  out.mkdir(parents=True,exist_ok=True);tables={};intervals=[];distributions=[];tails=[];exports=[];attempts=[];all_pulses=checks=parent_units=0
  with tarfile.open(raw/'prepared-inputs.tar.gz')as prepared,tarfile.open(raw/'guest-launch-inputs.tar.gz')as guests,tarfile.open(ROOT/'results/wk-task-agent-20261017T100419Z/prepared-inputs.tar.gz')as base:
   for name in ['v0.o','v1.o','task-manager.o','fields.tsv','policy-native.o']:assert prepared.extractfile(name).read()==base.extractfile(name).read(),name
-  for arm in ['forward','reverse']:
+  for arm in arms:
    for name in ['controller','v0.o','v1.o','task-manager.o','fields.tsv']:assert prepared.extractfile(name).read()==guests.extractfile(f'guest/{arm}-guest/fs/{name}').read(),(arm,name)
- for arm in ['forward','reverse']:
-  f=raw/arm;s=json.loads(gzip.decompress((f/'summary.json.gz').read_bytes()));assert s['errors']==s['worker_errors']==int(gzip.decompress((f/'controller.rc.gz').read_bytes()))==0 and bool(s['reverse'])==(arm=='reverse')and s['selected_pid']!=s['worker_pid']and s['clock']=='CLOCK_MONOTONIC'
-  assert s['worker_maps_before']==s['worker_maps_after']>0 and s['requested_period_ns']==20000
+ for arm in arms:
+  f=raw/arm;s=json.loads(gzip.decompress((f/'summary.json.gz').read_bytes()));assert s['errors']==s['worker_errors']==int(gzip.decompress((f/'controller.rc.gz').read_bytes()))==0 and bool(s['reverse'])==arm.endswith('reverse')and s['selected_pid']!=s['worker_pid']and s['clock']=='CLOCK_MONOTONIC'
+  assert s['worker_maps_before']==s['worker_maps_after']>0 and s['requested_period_ns']in[0,20000]
   for when in ['before','after']:assert gzip.decompress((f/f'clock-{when}.gz').read_bytes()).strip()==b'tsc'
   command=json.loads(gzip.decompress((raw/(arm+'-command.json.gz')).read_bytes()));assert command['image_sha256']=='4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c'
   data={name:reuse.rows(f/(name+'.csv.gz'))for name in ['checks','requests','samples','admissions','releases']}
@@ -23,7 +23,7 @@ def extract(raw,out):
   assert all(r['passed']=='1'and r['actual']==r['expected']for r in cc)
   assert len(rr)==28 and len(ss)==48 and len(aa)==len(release)==6
   assert len({r['target']for r in aa})==6 and all(r['load_rc']=='0'and int(r['view_fd'])>0 for r in aa)and all(r['released']=='1'for r in release)and{r['program_id']for r in aa}=={r['program_id']for r in release}
-  order=['2','1','0']if arm=='reverse'else['0','1','2'];phases=['original','proposal','original-restored','native-restored'];chosen=[r for r in rr if int(r['copy'])>=0]
+  order=['2','1','0']if arm.endswith('reverse')else['0','1','2'];phases=['original','proposal','original-restored','native-restored'];chosen=[r for r in rr if int(r['copy'])>=0]
   assert[(r['copy'],int(r['round']),r['phase'])for r in chosen]==[(copy,n,phase)for copy in order for n in range(2)for phase in phases]
   for r in rr:assert r['rc']=='0'and int(r['wall_ns'])==int(r['end_ns'])-int(r['begin_ns'])>0
   assert all(int(b['begin_ns'])>int(a['end_ns'])for a,b in zip(rr,rr[1:]))
@@ -58,7 +58,7 @@ def extract(raw,out):
   rows=[r for r in intervals if r['phase']==phase];summaries.append(dict(phase=phase,windows=len(rows),windows_with_complete_pair=sum(r['complete_pairs']>0 for r in rows),complete_pairs=sum(r['complete_pairs']for r in rows),maximum_clipped_completion_gap_ns=max(r['maximum_clipped_completion_gap_ns']for r in rows),request_minimum_ns=min(int(r['wall_ns'])for r in rows),request_median_ns=statistics.median(int(r['wall_ns'])for r in rows),request_maximum_ns=max(int(r['wall_ns'])for r in rows)))
  reuse.write(out/'progress-summary.csv',summaries)
  selections=[r for r in intervals if int(r['copy'])>=0];lifecycle=[r for r in intervals if r['phase']in['cold-cohort-load','graph-retirement']]
- counts=dict(kvm_boots=2,checks=checks,failed_checks=0,loaded_bodies=12,released_graphs=12,selected_allocation_units=parent_units,native_worker_pairs=all_pulses,actual_selection_windows=len(selections),selection_windows_with_complete_pairs=sum(r['complete_pairs']>0 for r in selections),selection_windows_without_complete_pairs=sum(r['complete_pairs']==0 for r in selections),selection_completions=sum(r['completions']for r in selections),selection_windows_with_completions=sum(r['completions']>0 for r in selections),lifecycle_windows=len(lifecycle),lifecycle_windows_with_complete_pairs=sum(r['complete_pairs']>0 for r in lifecycle),new_whole_image_credit=0,new_component_demonstrations=0)
+ counts=dict(kvm_boots=len(arms),checks=checks,failed_checks=0,loaded_bodies=6*len(arms),released_graphs=6*len(arms),selected_allocation_units=parent_units,native_worker_pairs=all_pulses,actual_selection_windows=len(selections),selection_windows_with_complete_pairs=sum(r['complete_pairs']>0 for r in selections),selection_windows_without_complete_pairs=sum(r['complete_pairs']==0 for r in selections),selection_completions=sum(r['completions']for r in selections),selection_windows_with_completions=sum(r['completions']>0 for r in selections),lifecycle_windows=len(lifecycle),lifecycle_windows_with_complete_pairs=sum(r['complete_pairs']>0 for r in lifecycle),new_whole_image_credit=0,new_component_demonstrations=0)
  reuse.write(out/'counts.csv',[dict(metric=k,value=v)for k,v in counts.items()])
  reuse.write(out/'research-questions.csv',[dict(question=q,result=r,evidence=e,limit=l)for q,r,e,l in [
   ('coverage','Original/proposal graph copies re-admit and release; no new names','admissions.csv;releases.csv','No whole-image gain'),
@@ -66,6 +66,7 @@ def extract(raw,out):
   ('switching','Count actual complete worker pairs inside each request and lifecycle interval','progress-summary.csv;intervals.csv','Zero-pair windows unresolved; no machine-wide pause bound'),
   ('safety','Native child starts before any compiled view; disjoint backing pages retain contents and VMAs','checks.csv;samples.csv','Finite executions, separate mm; not arbitrary shared-state compatibility'),
   ('usefulness','Fills progress scope missing from the current mmap agent episode','progress-summary.csv;worker-tails.csv','No new agent benefit measurement')]])
+ if not emit_analysis:return counts
  table='\n'.join(f"| {r['phase']} | {r['windows_with_complete_pair']}/{r['windows']} | {r['complete_pairs']:,} | {r['request_median_ns']/1000:.3f} | {r['maximum_clipped_completion_gap_ns']/1000:.3f} |"for r in summaries)
  cadence=[r for r in distributions if r['measurement']=='actual-start-to-start-cadence'];cadence_text='; '.join(f"{r['arm']} median {r['median_ns']/1000:.3f}µs, p99 {r['p99_ns']/1000:.3f}µs, maximum {r['maximum_ns']/1000:.3f}µs"for r in cadence)
  (out/'analysis.md').write_text(f'''# Worker progress during mmap task-entry publication
