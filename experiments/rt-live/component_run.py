@@ -9,6 +9,17 @@ from kvm_guest import GuestProcess
 def packed(path,data):
     path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(gzip.compress(data))
 
+def write_serial_artifact(stream,payload,*,binary=False):
+    """Send a control-plane artifact; binary needs -monitor none -serial stdio."""
+    framed=('WK_OBJECT '+str(len(payload))+'\n').encode()+(payload if binary else payload.hex().encode())+b'\n'
+    remaining=memoryview(framed)
+    while remaining:
+        written=stream.write(remaining)
+        if not written:raise OSError('Incomplete artifact delivery')
+        remaining=remaining[written:]
+    stream.flush()
+
+
 def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),timeout_seconds=1800,retire_staging=False,on_serial=None):
     fs=work/(label+'-guest/fs');fs.mkdir(parents=True)
     for name in ['bin','dev','proc','sys','output','trace']:(fs/name).mkdir()

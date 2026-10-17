@@ -4,15 +4,15 @@ from pathlib import Path
 import argparse,gzip,importlib.util,json
 ROOT=Path(__file__).resolve().parents[4]
 spec=importlib.util.spec_from_file_location('regime',ROOT/'experiments/eval/agent-evolution/task-agent-regime/report.py');base=importlib.util.module_from_spec(spec);spec.loader.exec_module(base)
-def extract(raw,out,live_proposal=False):
- counts=base.extract(raw,out,emit_analysis=False,live_proposal=live_proposal);episodes=[];comparisons=[];components=[];native_matches=[];publication=[];cold_total=retirement_total=0
- for arm in ['forward','reverse']:
+def extract(raw,out,live_proposal=False,arms=('forward','reverse')):
+ counts=base.extract(raw,out,emit_analysis=False,live_proposal=live_proposal,arms=arms);episodes=[];comparisons=[];components=[];native_matches=[];publication=[];cold_total=retirement_total=0
+ for arm in arms:
   f=raw/arm;s=json.loads(gzip.decompress((f/'summary.json.gz').read_bytes()));assert s['matched_episodes']and s['short_circuit']
   ee=base.reuse.rows(f/'episodes.csv.gz');ss=base.reuse.rows(f/'samples.csv.gz');ww=base.reuse.rows(f/'windows.csv.gz');rr=base.reuse.rows(f/'requests.csv.gz');dd=base.reuse.rows(f/'decisions.csv.gz')
   cold=int(s['cold_end_ns'])-int(s['cold_begin_ns']);retirement=int(s['retirement_end_ns'])-int(s['retirement_begin_ns']);assert cold>0 and retirement>0
   cold_total+=cold;retirement_total+=retirement
   assert len(ee)==9
-  order=['2','1','0']if arm=='reverse'else['0','1','2'];assert[(r['copy'],r['phase'])for r in ee]==[(copy,phase)for copy in order for phase in ['native-before','agent','native-after']]
+  order=['2','1','0']if arm.endswith('reverse')else['0','1','2'];assert[(r['copy'],r['phase'])for r in ee]==[(copy,phase)for copy in order for phase in ['native-before','agent','native-after']]
   for position,copy in enumerate(order):
    e={r['phase']:r for r in ee if r['copy']==copy};w={r['phase']:r for r in ww if r['copy']==copy};d={r['client']:r for r in dd if r['copy']==copy}
    for phase,row in e.items():
@@ -50,7 +50,7 @@ def extract(raw,out,live_proposal=False):
  assert all(sum(c['charged_ns']for c in components if c['arm']==r['arm']and c['copy']==r['copy'])==r['charged_agent_ns']for r in comparisons)
  for name,data in [('episodes',episodes),('episode-comparisons',comparisons),('cost-components',components),('native-work-matches',native_matches),('publication-cost',publication)]:base.reuse.write(out/(name+'.csv'),data)
  totals=[]
- for arm in ['forward','reverse']:
+ for arm in arms:
   data=[r for r in comparisons if r['arm']==arm];totals.append(dict(arm=arm,episodes=len(data),initial_keeps=sum(r['initial_keep']for r in data),post_deployment_rollbacks=sum(r['post_deployment_rollback']for r in data),positive_signed_episodes=sum(r['signed_saving_vs_faster_native_ns']>0 for r in data),native_before_ns=sum(r['native_before_ns']for r in data),native_after_ns=sum(r['native_after_ns']for r in data),charged_agent_ns=sum(r['charged_agent_ns']for r in data),sum_signed_saving_vs_faster_native_ns=sum(r['signed_saving_vs_faster_native_ns']for r in data)))
  base.reuse.write(out/'episode-totals.csv',totals)
  build=json.loads(gzip.decompress((raw/'controller-build.json.gz').read_bytes()))

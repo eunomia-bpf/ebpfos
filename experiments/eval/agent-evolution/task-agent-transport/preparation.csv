@@ -1,0 +1,6 @@
+stage,rc,wall_ns,scope
+controller-build,0,4996263068,Host diagnostic; no KVM result yet
+composer-build,0,6419355831,Host diagnostic; no KVM result yet
+host-toolchain,0,26994669,Host diagnostic; no KVM result yet
+raw-control-disassembly,0,,Host diagnostic; no KVM result yet
+old-live-reader-readback,0,,40 emitted CSV byte-identical

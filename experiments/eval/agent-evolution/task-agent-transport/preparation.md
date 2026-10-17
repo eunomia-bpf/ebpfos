@@ -1,0 +1,5 @@
+# Matched live-delivery preparation
+
+Raw: `results/wk-task-agent-transport-20261017T135240Z/`. One controller compares the existing hex byte I/O with buffered binary I/O, on the same image and full charged agent jobs. All arms explicitly use `-monitor none -serial stdio`; proposal objects remain absent from initial guest filesystems. The generic artifact sender/receiver frames bytes only, followed by ordinary BPF verification of the real bodies. No ordinary-call path or verifier/budget change. [Host build/readback](preparation.csv). The existing decision reader gains an explicit arm list; all 40 emitted CSVs from the previous live result remain byte-identical. No KVM execution result is claimed by preparation.
+
+Four primary boots use hex-forward,binary-forward,binary-reverse,hex-reverse order; one short binary boot measures entry counts separately. The full guest wait remains charged, with host commands nested rather than summed across clocks. Fresh proposals must match byte for byte. Native work, local objective, earlier negative cold sums and copy/history variation remain visible; no production transport or causal/lifetime-profit claim.
