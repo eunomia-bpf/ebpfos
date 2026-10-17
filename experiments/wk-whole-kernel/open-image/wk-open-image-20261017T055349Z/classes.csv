@@ -1,12 +1,12 @@
 cause,functions,owner
-native-boundary,1173,V
+native-boundary,1184,V
 native-boundary: source ABI differs from matching-image FUNC_PROTO,1119,P
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",771,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,757,U
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,788,U
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",777,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,425,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,417,V
-ownership: # must be referenced or trusted,381,U
-pointer_provenance: # invalid mem access 'scalar',196,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,418,V
+ownership: # must be referenced or trusted,382,U
+pointer_provenance: # invalid mem access 'scalar',198,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),134,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",116,V
 other: pointer store: destination is not writable,113,V
@@ -29,11 +29,11 @@ pointer_provenance: Possibly NULL pointer passed to trusted arg0,26,V
 assembly: pointer exchange requires source alignment and typed pointer storage,23,V
 other: pointer store: stored value is untrusted or expired,23,V
 pointer_provenance: # invalid mem access '<symbol>',22,V
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,22,SC
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),21,V
-types: LLVM ERROR: unresolved indirect call target set before BPF code generation,20,SC
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
+memory_alignment: misaligned access off (#; #)+# size #,17,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),17,V
-memory_alignment: misaligned access off (#; #)+# size #,16,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V
 btf_metadata: pointer store: incompatible BTF pointee,15,V
 verifier_limit: The sequence of # jumps is too complex.,15,U
@@ -60,6 +60,7 @@ pointer_provenance: Possibly NULL pointer passed to trusted arg4,5,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),5,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),5,V
 assembly: typed CPU/context storage binding required,4,U
+codegen: unsupported LLVM opcode,4,U
 offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,4,V
 offset_bounds: value -# makes mem pointer be out of bounds,4,V
 other: cannot access ptr member module with moff # in struct (anon) with off # size #,4,V
@@ -71,7 +72,6 @@ assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 btf_prototype: arg## has invalid combination of tags,3,V
 btf_prototype: arg## scalar exceeds declared maximum #,3,V
 call_structure: recursive call,3,SC
-codegen: unsupported LLVM opcode,3,U
 "native-boundary: {""native_scalar_results"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",3,V
 no_diagnostic,3,V
@@ -311,6 +311,10 @@ native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user
 "native-boundary: native inline arch_atomic_inc in alloc_htab_elem: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline arch_atomic_inc in bpf_timer_cancel: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline arch_atomic_inc in dequeue_entities: refused frame: non-scalar, computationa",1,V
+"native-boundary: native inline arch_atomic_inc in ebpfos_fops_route_iter: refused frame: non-scalar, comput",1,V
+"native-boundary: native inline arch_atomic_inc in ebpfos_fops_route_llseek: refused frame: non-scalar, comp",1,V
+"native-boundary: native inline arch_atomic_inc in ebpfos_fops_route_read: refused frame: non-scalar, comput",1,V
+"native-boundary: native inline arch_atomic_inc in ebpfos_fops_route_write: refused frame: non-scalar, compu",1,V
 "native-boundary: native inline arch_atomic_inc in param_set_do_rcu_barrier: refused frame: non-scalar, comp",1,V
 "native-boundary: native inline arch_atomic_inc in rb_advance_reader: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline arch_atomic_inc in rcu_barrier_entrain: refused frame: non-scalar, computati",1,V
@@ -463,6 +467,7 @@ native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user
 "native-boundary: native inline get_current in dyn_event_release: refused frame: non-scalar, computational o",1,V
 "native-boundary: native inline get_current in dyn_events_release_all: refused frame: non-scalar, computatio",1,V
 "native-boundary: native inline get_current in early_event_add_tracer: refused frame: non-scalar, computatio",1,V
+"native-boundary: native inline get_current in ebpfos_effect_block_copy: refused frame: non-scalar, computat",1,V
 native-boundary: native inline get_current in ebpfos_executor_root_publish_ioctl: refused frame: non-scalar,1,V
 "native-boundary: native inline get_current in ebpfos_executor_root_slot_get: refused frame: non-scalar, com",1,V
 "native-boundary: native inline get_current in enable_c02_store: refused frame: non-scalar, computational or",1,V
@@ -636,6 +641,7 @@ native-boundary: native inline get_current in workqueue_unbound_housekeeping_upd
 "native-boundary: native inline get_current in ww_mutex_lock: refused frame: non-scalar, computational or mu",1,V
 "native-boundary: native inline get_current in ww_mutex_lock_interruptible: refused frame: non-scalar, compu",1,V
 "native-boundary: native inline get_current in ww_mutex_trylock: refused frame: non-scalar, computational or",1,V
+"native-boundary: native inline get_current in xa_insert: refused frame: non-scalar, computational or multi-",1,V
 "native-boundary: native inline get_current in xfpregs_get: refused frame: non-scalar, computational or mult",1,V
 "native-boundary: native inline get_current in xstateregs_get: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in yield: refused frame: non-scalar, computational or multi-bloc",1,V
