@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+11016,__probestub_start_task_reaping,1,admitted,0,,,,
+11017,__traceiter_skip_task_reaping,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+11018,__probestub_skip_task_reaping,1,admitted,0,,,,
+11019,__traceiter_reclaim_retry_zone,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,88,88,V
+11020,__probestub_reclaim_retry_zone,1,admitted,0,,,,
+11021,__traceiter_oom_score_adj_update,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+11022,__probestub_oom_score_adj_update,1,admitted,0,,,,
+11023,__traceiter_mark_victim,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+11024,__probestub_mark_victim,1,admitted,0,,,,
+11025,__traceiter_finish_task_reaping,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+11026,__probestub_finish_task_reaping,1,admitted,0,,,,
+11027,__bpf_trace_wake_reaper,1,admitted,0,,,,
+11028,__bpf_trace_start_task_reaping,1,admitted,0,,,,
+11029,__bpf_trace_skip_task_reaping,1,admitted,0,,,,
+11030,__bpf_trace_reclaim_retry_zone,1,admitted,0,,,,
+11031,__bpf_trace_oom_score_adj_update,1,admitted,0,,,,
+11032,__bpf_trace_mark_victim,1,admitted,0,,,,
+11033,__bpf_trace_finish_task_reaping,1,admitted,0,,,,
+11034,unregister_oom_notifier,1,rejected,-22,ownership: # must be referenced or trusted,9,9,U
+11035,register_oom_notifier,1,rejected,-22,ownership: # must be referenced or trusted,10,10,U
+11036,__initstub__kmod_oom_kill__563_734_oom_init4,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11037,oom_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11038,oom_reaper,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11039,__oom_reap_task_mm,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11040,find_lock_task_mm,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',20,20,V
+11041,oom_badness,1,rejected,-22,ownership: # must be referenced or trusted,84,84,U
+11042,process_shares_mm,1,admitted,0,,,,
+11043,exit_oom_victim,1,rejected,-22,ownership: # must be referenced or trusted,24,24,U
+11044,oom_killer_enable,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11045,oom_killer_disable,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11046,out_of_memory,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11047,task_will_free_mem,1,rejected,-13,memory_bounds: access beyond BTF type bounds,53,53,V
+11048,mark_oom_victim,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,,V
+11049,queue_oom_reaper,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11050,dump_header,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11051,oom_kill_process,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11052,wake_oom_reaper,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11053,__do_trace_wake_reaper,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,V
+11054,__do_trace_mark_victim,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,V
+11055,pagefault_out_of_memory,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11056,__x64_sys_process_mrelease,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11057,vfs_fadvise,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11058,generic_fadvise,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11059,copy_to_user_nofault,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+11060,copy_from_user_nofault,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+11061,copy_from_kernel_nofault,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11062,__copy_overflow,1,admitted,0,,,,
+11063,copy_to_kernel_nofault,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+11064,strncpy_from_kernel_nofault,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11065,strncpy_from_user_nofault,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,7,V
+11066,strnlen_user_nofault,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,5,V
+11067,writeback_iter,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11068,tag_pages_for_writeback,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11069,folio_wait_writeback,1,rejected,-13,pointer_provenance: # bitwise operator &= on pointer prohibited,20,20,V
+11070,folio_clear_dirty_for_io,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11071,__do_trace_wbc_writepage,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+11072,folio_mark_dirty,1,rejected,-13,pointer_provenance: # bitwise operator &= on pointer prohibited,13,13,V
+11073,__do_trace_folio_wait_writeback,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,69,69,V
+11074,wb_writeout_inc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11075,noop_dirty_folio,1,admitted,0,,,,
+11076,folio_wait_writeback_killable,1,rejected,-13,pointer_provenance: # bitwise operator &= on pointer prohibited,20,20,V
+11077,folio_wait_stable,1,rejected,-13,pointer_provenance: # bitwise operator &= on pointer prohibited,14,14,V
+11078,folio_redirty_for_writepage,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11079,filemap_dirty_folio,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
