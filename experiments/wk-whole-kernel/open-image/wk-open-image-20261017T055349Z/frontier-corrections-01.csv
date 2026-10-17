@@ -3718,3 +3718,9 @@ tracefs_reconfigure,15035,"native-boundary: native inline __preempt_count_add in
 tracefs_d_release,15039,native-boundary,native-boundary: outside original function lacks a checked native binding,eventfs_d_release
 __initstub__kmod_tracefs__425_809_tracefs_init1,15045,native-boundary,native-boundary: outside original function lacks a checked native binding,tracefs_init
 tracefs_init,15046,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,init_once.16116
+tracefs_create_dir,15050,native-boundary,native-boundary: outside original function lacks a checked native binding,__create_dir
+__create_dir,15051,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,tracefs_get_inode;tracefs_start_creating
+tracefs_remove,15055,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,remove_one
+eventfs_remount,15058,native-boundary,native-boundary: outside original function lacks a checked native binding,eventfs_set_attrs
+eventfs_get_inode,15068,native-boundary,native-boundary: outside original function lacks a checked native binding,tracefs_get_inode
+cap_ptrace_traceme,15084,"native-boundary: native inline __preempt_count_add in cap_ptrace_traceme: refused frame: non-scalar, comput",native-boundary: outside original function lacks a checked native binding,has_ns_capability
