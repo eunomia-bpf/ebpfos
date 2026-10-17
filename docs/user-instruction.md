@@ -379,3 +379,10 @@ Coordinator: yes. The usefulness experiment targets ordinary kernel code that ha
 Coordinator plan:
 - Five assistant lanes on assistant model: WK (measurement and evaluation), U (typed storage, loops, the scheduler file push), V (pointers, NULL, trust), P (native ABI, bindings, checked dispatch) and RT (on-demand linking, per-process versions).
 - No lane waits for another. Each lane pulls its own failure logs and measures its own change with its own scoped run. When it needs a piece owned by another lane, it builds the minimal generic piece itself in the shared code and notes it in the commit message.
+
+> 一些能不能进一步做一些 poc? 原型和源码是什么鬼? BTF 类型的大小??
+
+Coordinator: one fast PoC per remaining scheduler class, on representative functions first, then on the whole class:
+- P: the native prototype mismatch.
+- V: the BTF size that cannot be determined.
+- U: unbounded per-CPU offsets and fixed-memory write authority.
