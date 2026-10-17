@@ -1,21 +1,21 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,987,P
-native-boundary,593,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,591,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",469,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,990,P
+native-boundary,610,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,593,U
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",488,V
 ownership: # must be referenced or trusted,329,U
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,325,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,318,V
 other: pointer store: destination is not writable,107,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",102,V
-pointer_provenance: # invalid mem access 'scalar',96,V
+pointer_provenance: # invalid mem access 'scalar',97,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),93,V
 unresolved_symbol: unresolved extern or call binding,88,P
-other: # cannot write into rdonly_untrusted_mem,40,V
-memory_bounds: access beyond BTF type bounds,38,V
+other: # cannot write into rdonly_untrusted_mem,41,V
+memory_bounds: access beyond BTF type bounds,39,V
+other: # type=scalar expected=fp,39,V
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,38,U
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",38,V
-other: # type=scalar expected=fp,38,V
-field_authority: pointer store: field authority missing for func## type=# off=# size=#,36,U
 codegen: unsupported argument ABI,33,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",33,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",32,V
@@ -32,11 +32,12 @@ offset_bounds: value -# makes ptr_ pointer be out of bounds,15,V
 pointer_provenance: # invalid mem access '<symbol>',15,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,13,U
+ownership: Unreleased reference id=# alloc_insn=#,12,U
 assembly: pointer exchange requires source alignment and typed pointer storage,11,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,11,V
-ownership: Unreleased reference id=# alloc_insn=#,11,U
-return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),10,V
-codegen: BPF stack limit exceeded,9,U
+return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),11,V
+codegen: BPF stack limit exceeded,10,U
+btf_metadata: pointer store: incompatible BTF pointee,8,V
 other: # is not a scalar,8,V
 other: arg1 expected pointer to func,8,V
 "native-boundary: {""native_scalar_packets"":#}
@@ -48,7 +49,6 @@ memory_alignment: misaligned access off (#; #)+# size #,5,V
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,5,V
 return_abi: At subprogram exit the register # is not a scalar value (map_value),5,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),5,V
-btf_metadata: pointer store: incompatible BTF pointee,4,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,4,V
 offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,4,V
 "other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",4,V
@@ -64,6 +64,7 @@ offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbo
 "other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",3,V
 other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,3,V
 other: kernel function notifier_chain_unregister args## pointer type PTR  is not supported,3,V
+other: kernel function trace_seq_putmem_hex args## pointer type UNKNOWN  is not supported,3,V
 other: math between trusted_ptr_ pointer and # is not allowed,3,V
 pointer_provenance: # bitwise operator |= on pointer prohibited,3,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,3,V
@@ -88,6 +89,7 @@ other: kernel function kstrtoint args## pointer type INT int is not supported,2,
 other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,2,V
 other: kernel function kvfree args## pointer type UNKNOWN  is not supported,2,V
 other: kernel function sized_strscpy args## pointer type INT char is not supported,2,V
+other: kernel function trace_seq_putmem args## pointer type UNKNOWN  is not supported,2,V
 other: kernel function vfree args## pointer type UNKNOWN  is not supported,2,V
 "pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",2,V
 "pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",2,V
@@ -164,6 +166,7 @@ native-boundary: native inline __preempt_count_add in speculation_ctrl_update_cu
 "native-boundary: native inline __preempt_count_add in stop_two_cpus: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline __preempt_count_add in sysvec_reschedule_ipi: refused frame: non-scalar, com",1,V
 "native-boundary: native inline __preempt_count_add in timers_dead_cpu: refused frame: non-scalar, computati",1,V
+"native-boundary: native inline __preempt_count_add in trace_user_stack_print: refused frame: non-scalar, co",1,U
 "native-boundary: native inline __preempt_count_add in tracing_event_time_stamp: refused frame: non-scalar, ",1,V
 "native-boundary: native inline __preempt_count_add in tracing_mark_raw_write: refused frame: non-scalar, co",1,V
 "native-boundary: native inline __preempt_count_add in tracing_stats_read: refused frame: non-scalar, comput",1,V
@@ -508,7 +511,7 @@ other: kernel function kstrtouint args## pointer type INT unsigned int is not su
 other: kernel function ktime_get_update_offsets_now args## pointer type INT unsigned int is not s,1,V
 other: kernel function per_cpu_ptr_to_phys args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function tlb_remove_table args## pointer type UNKNOWN  is not supported,1,V
-other: kernel function trace_seq_putmem_hex args## pointer type UNKNOWN  is not supported,1,V
+other: kernel function trace_seq_puts args## pointer type INT char is not supported,1,V
 other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,1,V
 other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,V
 other: same insn cannot be used with different pointers,1,V
