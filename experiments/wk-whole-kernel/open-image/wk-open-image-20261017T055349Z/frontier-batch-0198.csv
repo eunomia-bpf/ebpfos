@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+12681,__kmalloc_large_noprof,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,37,37,V
+12682,__kmalloc_cache_noprof,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,36,36,V
+12683,__kmalloc_cache_node_noprof,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,39,39,V
+12684,fixup_red_left,1,admitted,0,,,,
+12685,kmem_cache_flags,1,admitted,0,,,,
+12686,flush_rcu_sheaves_on_cache,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12687,flush_rcu_sheaf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12688,rcu_free_sheaf_nobarn,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12689,__rcu_free_sheaf_prepare,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12690,flush_all_rcu_sheaves,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12691,kmem_cache_prefill_sheaf,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',27,27,V
+12692,__kmem_cache_alloc_bulk,1,rejected,-22,ownership: # must be referenced or trusted,26,26,U
+12693,__prefill_sheaf_pfmemalloc,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,34,34,U
+12694,refill_sheaf,0,not_compiled,,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,,,P
+12695,kmem_cache_return_sheaf,1,rejected,-13,other: cannot access ptr member next with moff # in struct callback_head with off # size #,16,16,V
+12696,barn_put_full_sheaf,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,4,V
+12697,kmem_cache_refill_sheaf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12698,kmem_cache_alloc_from_sheaf_noprof,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",21,21,V
+12699,kmem_cache_sheaf_size,1,admitted,0,,,,
+12700,__kfree_rcu_sheaf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12701,rcu_free_sheaf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12702,defer_free_barrier,1,admitted,0,,,,
+12703,kvfree_rcu_cb,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12704,__kmem_cache_release,1,rejected,-22,other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,9,9,V
+12705,__kmem_cache_empty,1,admitted,0,,,,
+12706,__kmem_cache_shutdown,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12707,flush_all_cpus_locked,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12708,barn_shrink,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,3,V
+12709,__kmem_obj_info,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+12710,__kmem_cache_shrink,0,not_compiled,,codegen: BPF stack limit exceeded,,,U
+12711,kmem_cache_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12712,bootstrap,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+12713,slub_cpu_setup,1,admitted,0,,,,
+12714,slub_cpu_dead,1,admitted,0,,,,
+12715,kmem_cache_init_late,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12716,do_kmem_cache_create,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12717,dmam_pool_destroy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12718,dmam_pool_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12719,dmam_pool_match,1,admitted,0,,,,
+12720,dma_pool_destroy,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12721,pools_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12722,dmam_pool_create,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12723,dma_pool_create_node,1,rejected,-22,ownership: # must be referenced or trusted,99,99,U
+12724,dma_pool_free,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+12725,dma_pool_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12726,sparse_index_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12727,sparse_index_alloc,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12728,mem_section_usage_size,1,admitted,0,,,,
+12729,section_map_size,1,admitted,0,,,,
+12730,sparse_buffer_alloc,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12731,sparse_init_early_section,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12732,sparse_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12733,memblocks_present,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12734,sparse_init_nid,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12735,sparse_usage_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12736,sparse_buffer_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12737,sparse_buffer_fini,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12738,memory_present,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12739,vmemmap_alloc_block,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12740,__earlyonly_bootmem_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12741,vmemmap_alloc_block_buf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12742,altmap_alloc_block_buf,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12743,vmemmap_verify,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12744,vmemmap_pte_populate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U

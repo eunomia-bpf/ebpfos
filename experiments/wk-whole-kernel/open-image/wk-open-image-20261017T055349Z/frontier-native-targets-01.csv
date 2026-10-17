@@ -28,6 +28,7 @@ kstrtobool,12,P
 perf_event_ctx_lock_nested,12,P
 xa_load,12,P
 __bpf_dynptr_write,11,P
+__flush_work,11,P
 bpf_iter_run_prog,11,P
 bpf_map_init_from_attr,11,P
 nvidia_force_enable_hpet,11,P
@@ -40,7 +41,6 @@ bpf_dynptr_slice_rdwr,10,P
 bpf_mark_chain_precision,10,P
 copy_from_kernel_nofault_allowed,10,P
 trace_create_file,10,P
-__flush_work,9,P
 bpf_get_btf_vmlinux,9,P
 btf_show,9,P
 console_unlock,9,P
@@ -63,6 +63,7 @@ nbcon_get_cpu_emergency_nesting,8,P
 perf_event_pid,8,P
 perf_event_tid,8,P
 rb_event_length,8,P
+rcu_barrier,8,P
 tnum_strn,8,P
 __apply_to_page_range,7,P
 __nbcon_atomic_flush_pending,7,P
@@ -86,7 +87,6 @@ memunmap,7,P
 old_ich_force_enable_hpet,7,P
 perf_output_copy,7,P
 printk_get_console_flush_type,7,P
-rcu_barrier,7,P
 reg_type_str,7,P
 trace_event_trigger_enable_disable,7,P
 __bpf_get_stack,6,P
@@ -96,6 +96,7 @@ bpf_link_free,6,P
 btf_type_id_resolve,6,P
 console_trylock,6,P
 copy_map_value_locked,6,P
+devres_remove,6,P
 die,6,P
 double_rq_lock,6,P
 ebpfos_component_gate_enter,6,P
@@ -134,7 +135,6 @@ btf_seq_show,5,P
 btf_type_resolve_ptr,5,P
 cpupri_set,5,P
 device_initialize,5,P
-devres_remove,5,P
 ebpfos_fops_route_invoke,5,P
 find_event_file,5,P
 flush_tlb_one_user,5,P
@@ -515,6 +515,7 @@ __percpu_counter_compare,2,P
 __perf_event_disable,2,P
 __perf_event_read_cpu,2,P
 __queue_map_get,2,P
+__rcu_free_sheaf_prepare,2,P
 __register_btf_kfunc_id_set,2,P
 __regset_get,2,P
 __remove_instance,2,P
@@ -677,13 +678,16 @@ devm_memremap_release,2,P
 devm_region_release,2,P
 devm_register_sys_off_handler,2,P
 disasm_kfunc_name,2,P
+dma_alloc_attrs,2,P
 dma_direct_get_required_mask,2,P
 dma_direct_max_mapping_size,2,P
 dma_direct_supported,2,P
 dma_direct_unmap_sg,2,P
 dma_free_attrs,2,P
 dma_map_phys,2,P
+dma_pool_destroy,2,P
 dma_unmap_phys,2,P
+dmam_pool_release,2,P
 dmam_release,2,P
 do_call_rcu_ttrace,2,P
 do_getpgid,2,P
@@ -844,6 +848,7 @@ matrix_alloc_area,2,P
 maybe_free_verifier_state,2,P
 mayday_cursor_func,2,P
 memblock_alloc_try_nid,2,P
+memblock_alloc_try_nid_raw,2,P
 memblock_double_array,2,P
 memblock_insert_region,2,P
 memblock_isolate_range,2,P
@@ -968,6 +973,7 @@ shrink_vma,2,P
 simple_strtol,2,P
 siphash_1u64,2,P
 smp_call_function,2,P
+sparse_index_alloc,2,P
 speculation_ctrl_update_tif,2,P
 stack_map_get_build_id_offset,2,P
 swevent_hlist_put_cpu,2,P
@@ -1203,6 +1209,7 @@ __hrtimer_get_remaining,1,P
 __inc_zone_state,1,P
 __is_kernel_percpu_address,1,P
 __kmalloc_large_noprof,1,P
+__kmem_cache_release,1,P
 __kmem_cache_shrink,1,P
 __kmem_cache_shutdown,1,P
 __lapic_update_tsc_freq,1,P
@@ -1298,6 +1305,7 @@ alloc_percpu_trace_buffer,1,P
 alloc_taint_buf,1,P
 alloc_uid,1,P
 allocate_fgraph_ops,1,P
+altmap_alloc_block_buf,1,P
 amd_get_highest_perf,1,P
 amd_ibs_init,1,P
 amd_pmu_lbr_disable_all,1,P
@@ -1338,6 +1346,7 @@ assign_managed_vector,1,P
 assign_scalar_id_before_mov,1,P
 async_schedule_node_domain,1,P
 bad_area_access_error,1,P
+barn_shrink,1,P
 bdi_set_max_bytes,1,P
 bdi_set_min_bytes,1,P
 bdi_set_strict_limit,1,P
@@ -1677,7 +1686,6 @@ dl_clear_root_domain,1,P
 dl_cpuset_cpumask_can_shrink,1,P
 dl_task_check_affinity,1,P
 dma_addressing_limited,1,P
-dma_alloc_attrs,1,P
 dma_coherent_ok,1,P
 dma_direct_alloc_pages,1,P
 dma_direct_free,1,P
@@ -1688,7 +1696,9 @@ dma_direct_need_sync,1,P
 dma_direct_sync_sg_for_cpu,1,P
 dma_direct_sync_sg_for_device,1,P
 dma_mmap_pages,1,P
+dma_pool_create_node,1,P
 dmam_match,1,P
+dmam_pool_match,1,P
 do_bpf_send_signal,1,P
 do_check,1,P
 do_check_common,1,P
@@ -1823,6 +1833,8 @@ find_microcode_in_initrd,1,P
 find_oprom,1,P
 find_vmap_area_exceed_addr_lock,1,P
 fixup_ht_bug,1,P
+flush_all_cpus_locked,1,P
+flush_rcu_sheaf,1,P
 flush_tlb_func,1,P
 fmt_reg_mask,1,P
 folio_end_dropbehind,1,P
@@ -2063,6 +2075,8 @@ kernfs_remove_by_name_ns,1,P
 kfunc_init,1,P
 kiocb_invalidate_post_direct_write,1,P
 kiocb_write_and_wait,1,P
+kmem_cache_prefill_sheaf,1,P
+kmem_cache_return_sheaf,1,P
 knc_pmu_disable_all,1,P
 knc_pmu_enable_all,1,P
 kstrtoint_from_user,1,P
@@ -2133,7 +2147,6 @@ maybe_widen_reg,1,P
 mem_init_print_info,1,P
 memblock_alloc_exact_nid_raw,1,P
 memblock_alloc_range_nid,1,P
-memblock_alloc_try_nid_raw,1,P
 memblock_discard,1,P
 memblock_is_region_memory,1,P
 memblock_remove_region,1,P
@@ -2340,6 +2353,8 @@ rcu_barrier_handler,1,P
 rcu_barrier_tasks_generic_cb,1,P
 rcu_exp_handler,1,P
 rcu_free_pool,1,P
+rcu_free_sheaf,1,P
+rcu_free_sheaf_nobarn,1,P
 rcu_free_slab,1,P
 rcu_free_wq,1,P
 rcu_gp_cleanup,1,P
@@ -2492,6 +2507,7 @@ smp_scan_config,1,P
 smp_text_poke_int3_handler,1,P
 sort_insn_array_uniq,1,P
 space_used,1,P
+sparse_buffer_alloc,1,P
 spawn_ksoftirqd,1,P
 spec_ctrl_current,1,P
 speculation_ctrl_update_current,1,P
@@ -2668,6 +2684,7 @@ vma_merge_extend,1,P
 vma_needs_dirty_tracking,1,P
 vma_state_init,1,P
 vmalloc_info_show,1,P
+vmemmap_alloc_block,1,P
 vmemmap_populate_address,1,P
 vmemmap_populate_hugepages,1,P
 vmf_insert_pfn_prot,1,P
