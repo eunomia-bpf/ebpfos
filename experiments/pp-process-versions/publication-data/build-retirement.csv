@@ -1,0 +1,4 @@
+path,regular_files,allocated_regular_file_bytes,logical_regular_file_bytes,evidence_commit,live_references,removed
+.build/pp-publication-host-20261017-01,143,12673024,12226363,297a096e5c2338aa197f3443911f8a8ef63e7925,0,1
+.build/pp-publication-image-20261017-01,2281,601497600,610303372,297a096e5c2338aa197f3443911f8a8ef63e7925,0,1
+.build/pp-publication-kvm-20261017-01,2786,488742912,479818415,297a096e5c2338aa197f3443911f8a8ef63e7925,0,1

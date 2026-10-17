@@ -81,3 +81,10 @@ changes and owner lifetime remain obligations. Constructor and factory execute
 as native diagnostics, with no constructor eBPF admission credit. General
 task-entry routing and larger/contextful components remain open. No PP kernel,
 verifier, JIT or budget change, and no whole-image compiler batch.
+
+After evidence commit `297a096e5` was pushed, all three owned build trees
+were removed with no live process references: 1,102,913,536 allocated regular-file
+bytes (1051.8 MiB), counted by unique inode rather than net filesystem
+reclamation. All 32 generated tables reproduce byte-for-byte after deletion.
+[Build retirement](publication-data/build-retirement.csv) retains the path counts;
+raw runs, borrowed inputs and foreign work remain.
