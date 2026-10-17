@@ -1,0 +1,7 @@
+arm,copy,pilot_episode_ns,agent_evaluation_episode_ns,paid_pilot_plus_agent_ns,native_evaluation_bracket_reference_ns,reference_minus_paid_pilot_and_agent_ns,scope
+forward,0,133146051,365392929,498538980,550830682.0,52291702.0,Pilot charged once per copy; excludes preloaded verification/composition and control/diagnostic episodes; descriptive reference
+forward,1,125083225,244416444,369499669,533615336.0,164115667.0,Pilot charged once per copy; excludes preloaded verification/composition and control/diagnostic episodes; descriptive reference
+forward,2,118184154,363364784,481548938,534396643.0,52847705.0,Pilot charged once per copy; excludes preloaded verification/composition and control/diagnostic episodes; descriptive reference
+reverse,0,115786240,262157583,377943823,536901402.0,158957579.0,Pilot charged once per copy; excludes preloaded verification/composition and control/diagnostic episodes; descriptive reference
+reverse,1,158241886,367690527,525932413,532909876.0,6977463.0,Pilot charged once per copy; excludes preloaded verification/composition and control/diagnostic episodes; descriptive reference
+reverse,2,158506383,263381790,421888173,527114712.5,105226539.5,Pilot charged once per copy; excludes preloaded verification/composition and control/diagnostic episodes; descriptive reference

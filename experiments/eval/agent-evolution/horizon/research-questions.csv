@@ -1,0 +1,6 @@
+question,result,evidence,limit
+coverage,One existing no-hook predicate; zero new whole-image names,loads.csv;exports.csv,Frozen9fee image; separate current census
+overhead,Whole episode includes cold publication and restoration; loop and lifecycle separately retained,episodes.csv;publication-latency.csv,No isolated function or selector price
+switching,All selected episodes restore native and check actual entry bytes,entries.csv;requests.csv,Synchronous API time; no machine-pause bound
+safety,Selected/control content and syscall completion; all fresh mappings released,checks.csv;controls.csv,Finite private-mapping contract; no general shared-state proof
+usefulness,Horizon-aware keep/skip with pilot cost and forecast misses retained,decisions.csv;comparisons.csv;paid-calibration.csv,Deterministic bounded objective; no new policy-search claim

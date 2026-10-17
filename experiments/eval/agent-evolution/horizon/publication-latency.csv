@@ -1,0 +1,3 @@
+operation,samples,minimum_ns,median_ns,maximum_ns
+cold-link,30,1200846,1292123.0,2372621
+restore-native,30,6544294,76449816.0,146583448

@@ -1,0 +1,7 @@
+arm,horizon,copies,kept,proposal_work_saving_ns_median,proposal_episode_saving_ns_median,agent_episode_saving_ns_median,forecast_sign_misses
+forward,32,3,0,33901.0,-78644710.0,-22940.5,0
+forward,8192,3,0,9538653.0,-82085050.0,-317883.0,0
+forward,262144,3,3,299623595.5,275109640.5,185826168.0,0
+reverse,32,3,0,35090.5,-98185619.5,9640.5,0
+reverse,8192,3,0,8896060.5,-14605096.0,262941.0,0
+reverse,262144,3,3,297693991.5,175637047.0,263460341.0,0

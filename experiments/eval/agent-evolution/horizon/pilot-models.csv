@@ -1,0 +1,7 @@
+arm,copy,baseline_ns_per_pair,proposed_ns_per_pair,baseline_nonwork_ns,proposed_nonwork_ns,estimated_break_even_pairs,scope
+forward,0,2242.45955,892.27,235019.5,25132230,18439.78906517237,Linear single-pilot extrapolation; no future timing guarantee
+forward,1,2009.256675,872.5316,184204.0,26893918,23497.074699438646,Linear single-pilot extrapolation; no future timing guarantee
+forward,2,1920.371225,858.32875,120408.0,23961914,22448.731158327726,Linear single-pilot extrapolation; no future timing guarantee
+reverse,0,2147.643575,879.9438,244690.0,11792241,9109.05817586029,Linear single-pilot extrapolation; no future timing guarantee
+reverse,1,2043.3121,852.49115,191879.0,59075821,49448.19118272985,Linear single-pilot extrapolation; no future timing guarantee
+reverse,2,1976.0139,884.6934,181259.5,61409440,56104.67364994977,Linear single-pilot extrapolation; no future timing guarantee

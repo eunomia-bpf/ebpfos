@@ -1,0 +1,17 @@
+metric,value
+kvm_boots,2
+selected_processes,1
+held_processes_per_boot,2
+body_loads,12
+selected_episodes,90
+control_episodes,90
+selected_pairs,6848832
+control_pairs,5760
+checks,1544
+failed_checks,0
+entry_byte_checks,180
+publication_requests,60
+decisions,18
+kept,6
+forecast_sign_misses,0
+new_whole_image_credit,0
