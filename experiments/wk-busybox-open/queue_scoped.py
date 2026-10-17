@@ -103,7 +103,7 @@ def launch(plan, repository=ROOT):
     analysis.write_text(f'''# Serialized BusyBox image rerun
 
 The preceding 1,012-root scoped check is audited and its analysis/CSV are pushed.
-This rerun consumes P's physical native ABI image with the same configuration,
+This rerun consumes the selected registered native ABI image with the same configuration,
 four CPUs, 4,096 MiB and unchanged verifier budgets. It retains each tested root
 and newly admitted support bodies from the preceding audited run as real eBPF
 global callees; registered native edges satisfy other calls.

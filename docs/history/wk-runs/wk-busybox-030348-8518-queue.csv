@@ -1,0 +1,12 @@
+metric,value
+predecessor,wk-busybox-open-scope-20261017T030348Z
+scope_originals,1012
+queued_image,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+queued_registered_interfaces,8518
+queued_metadata_entries,8518
+waiter_pid,2352298
+compiler,committed compiler changes coalesced at launch
+configuration,same4CPU/4096MiB; unchanged limits
+new_runs_now,0
+new_KVM_calls,0
+canonical_copies,0
