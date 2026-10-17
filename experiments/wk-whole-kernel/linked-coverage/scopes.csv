@@ -1,5 +1,5 @@
 scope,denominator,linked_in_place,RT_cohort,other_lane_unique_additions,observed_compiled_entries,per_call_cost_against_native,scope_note
-Whole image,20965,2379,2375,4,164,Unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort
+Whole image,20965,2386,2382,4,163,Unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort
 Target kernel/sched,827,275,271,4,68,Unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort
 VFS core fs/*.c,1684,97,97,0,12,Unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort
-BusyBox paths,1012,146,146,0,126,Unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort
+BusyBox paths,1012,146,146,0,125,Unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort

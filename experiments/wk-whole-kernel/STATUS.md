@@ -4,12 +4,12 @@
 
 | Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,379/20,965** | ≥164 witnessed (any wave) | Unmeasured |
+| Whole image | **2,386/20,965** | ≥163 witnessed (any wave) | Unmeasured |
 | Target kernel/sched | **275/827** | ≥68 witnessed (any wave) | Unmeasured |
 | VFS core fs/*.c | **97/1,684** | ≥12 witnessed (any wave) | Unmeasured |
-| BusyBox paths | **146/1,012** | ≥126 witnessed (any wave) | Unmeasured |
+| BusyBox paths | **146/1,012** | ≥125 witnessed (any wave) | Unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,375 +4 distinct scoped lane names;scheduler +4 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,375,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,382 +4 distinct scoped lane names;scheduler +4 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,382,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
 Per-process plus agent evolution: **2 bounded no-hook loops; memory component 2 exports**. **PoC8 remains unaccepted; profile variants stopped.** [Direct application](ready-scheduler/analysis.md):**+1 whole-image/+0 scheduler/+1 BusyBox**,kernel/time`__try_to_del_timer_sync`,fresh normal/failure KVM,10 matched entry-byte checks;individual hits/cost unmeasured. [Next generic ABI repair](ordinary-imports/analysis.md) emits3 scheduler logic/0 wrappers,from0;32 host controls pass. Two KVM boots then preserve3 own-body admissions but reject the real compiled`__sched_setscheduler`at native`cap_capable`(U):PC121/137 processed orPC111/128,limit1M. **0 complete-load/0 closure/0 new links**;not a finished gain route. Earlier eight pointer-result refusals and exact NULL-trap failure stay explicit.
