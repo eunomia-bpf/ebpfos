@@ -51,7 +51,7 @@ pairs differ. All loaded callee bytes match emitted.
 **What it teaches:** A fixed group size does not define the generated loop
 or its verification cost: allowing one more count bit restores iteration
 and substantially increases proof work for this fixture.
-[Lesson](../../../../../docs/lessons/px2-loop-thirtytwo-wide.md).
+[Lesson](../../../../../docs/lessons/px2-loop-thirtytwo.md#px2-loop-thirtytwo-wide).
 This extends [the eliminated-loop control](../loop-thirtytwo/README.md).
 The workload, caller masks and callee bound change together; this does not
 isolate an individual pruning decision or rank sixteen/thirty-two groups

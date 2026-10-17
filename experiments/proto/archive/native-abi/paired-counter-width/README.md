@@ -41,7 +41,7 @@ match emitted. All four globals verify independently. No limit reached
 **What it teaches:** A proven narrow counter can save native code bytes
 without reducing BPF size or measured proof work, even with fused 64-bit
 arithmetic around it. This establishes no speedup, general Linux narrowing
-rule or WK admission gain; [lesson](../../../../../docs/lessons/px2-paired-counter-width.md).
+rule or WK admission gain; [lesson](../../../../../docs/lessons/px2-loop-counter-width.md#px2-paired-counter-width).
 
 **Data/raw:** [results.csv](results.csv): eight verdicts, counts, states,
 JIT sizes, coverage, IR widths and constants, 1,956 bytes.

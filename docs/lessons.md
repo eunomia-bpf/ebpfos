@@ -517,14 +517,12 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Reducing caller work revealed the independent nullable-pointer rejection](lessons/px2-smaller-loop-reveals-nullable-global-callee.md) — A bound-35 caller finished checking before its ordinary global callee rejected the first nullable record read.
 - [Static pointer dispatch used fewer instructions but more verifier states](lessons/px2-static-pointer-dispatch-work-and-states-diverge.md) — The admitted bound-35 static control used less processed work but more total and peak states than global nonnull checking.
 - [Static pointer dispatch admits the ninth group](lessons/px2-static-pointer-dispatch-admits-ninth-group.md) — Bound 36 admits with static caller checking while the matching nonnull global caller exhausts stock work.
-- [Static pointer dispatch exhausts work at the eleventh group](lessons/px2-static-pointer-dispatch-eleventh-group-limit.md) — Bounds 41–43 admit while 44 exhausts stock work inside the dispatcher, without an invalid-memory diagnostic.
-- [Static outlined dispatch reaches the work limit at the eleventh group](lessons/px2-static-dispatch-hits-work-limit-at-eleventh-group.md) — The static fixture admits at bound 43 but rejects at 44 while the matching global form admits both under unchanged stock limits.
+- [Static outlined dispatch reaches the work limit at the eleventh group](lessons/px2-static-dispatch-hits-work-limit-at-eleventh-group.md) — The static fixture admits at bound 43 but rejects at 44 while the matching global form admits both under unchanged stock limits. Related control retained in the same record: px2-static-pointer-dispatch-eleventh-group-limit.
 - [Global record pointers exhausted caller checking before the callee](lessons/px2-global-record-pointer-caller-exhausts-work.md) — Moving record addressing into the caller lost the scalar-global work benefit before independent callee pointer validation began.
 
 - [Linux's overflow flag reversed signed ordinal pointer promotion](lessons/px2-kernel-overflow-flag-reverses-ordinal-promotion.md) — The measured kernel option restored narrow scalar address formation and increased verifier work without changing stock budgets.
 - [Wide ordinal pointer progress survived the kernel overflow flag](lessons/px2-wide-ordinal-keeps-kernel-overflow-flags.md) — A bounded signed 64-bit ordinal recovered advancing-pointer code while retaining Linux's overflow option and the same spills.
 
-- [Signed ordinal promotion depends on arithmetic compilation rules](lessons/px2-signed-ordinal-restores-pointer-progress.md) — A bounded default-overflow fixture changed pointer progress and verifier work without establishing behavior under Linux's overflow flags.
 
 - [Integer-field address observations needed value transport](lessons/integer-field-address-bits-versus-pointer-authority.md) — Exact declared integer fields permit scalar address-bit arguments while retaining destination memory and logical prototype contracts.
 - [A descriptor operand did not bound later CPU table reads](lessons/descriptor-operand-versus-later-cpu-reads.md) — Descriptor loads retain opaque reads through their published table address despite a bounded immediate operand.
@@ -599,12 +597,9 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 - [More grouping had diminishing proof-work returns and more total states](lessons/px2-loop-octets.md) — Eight-step grouping saved processed work while enlarging remainder code and increasing some state counts.
 - [A smaller grouped loop can require more stock verifier work](lessons/px2-loop-sixteen.md) — Sixteen-step grouping reversed the proof-work benefit for one static caller ordering.
-- [Disabling unrolling did not retain an optional one-iteration loop](lessons/px2-loop-thirtytwo.md) — Optimized IR and BPF contained no loop, so lower proof work did not establish improved loop handling.
-- [An extra count bit restored iteration and increased proof work](lessons/px2-loop-thirtytwo-wide.md) — Widening the defined count restored a backward jump and increased proof work while changing the tested range.
-- [Retaining both loops did not give larger groups a uniform proof benefit](lessons/px2-loop-wide-grouping.md) — At a common bound the measured grouping benefit still depended on linkage and caller order.
-- [Intermediate volatile writes changed the cost of grouping steps](lessons/px2-loop-volatile-grouping.md) — Retained stores prevented arithmetic folding and increased proof work despite fewer states.
-- [Shared volatile steps saved text but changed proof costs](lessons/px2-loop-volatile-outlining.md) — Shared steps shrank JIT text while increasing static proof work and adding unmeasured runtime calls.
-- [A larger shared effectful body reduced proof work while growing text](lessons/px2-loop-volatile-group-outlining.md) — Sharing whole groups reduced verification work but grew text relative to sharing each step.
+- [Disabling unrolling did not retain an optional one-iteration loop](lessons/px2-loop-thirtytwo.md) — Optimized IR and BPF contained no loop, so lower proof work did not establish improved loop handling. Related control retained in the same record: px2-loop-thirtytwo-wide.
+- [Retaining both loops did not give larger groups a uniform proof benefit](lessons/px2-loop-wide-grouping.md) — At a common bound the measured grouping benefit still depended on linkage and caller order. Related control retained in the same record: px2-loop-volatile-grouping.
+- [Shared volatile steps saved text but changed proof costs](lessons/px2-loop-volatile-outlining.md) — Shared steps shrank JIT text while increasing static proof work and adding unmeasured runtime calls. Related control retained in the same record: px2-loop-volatile-group-outlining.
 
 - [Explicit page-fault disabling is a count, not an interrupt-context flag](lessons/pagefault-disable-inheritance.md) — Native and compiled read controls preserved inherited nesting while distinguishing atomic context and fault-handler state.
 - [A failed native nofault copy did not retain its initialized destination](lessons/nofault-copy-error-destination.md) — The actual error path invalidated an oracle borrowed from a hand-written MOV.
@@ -613,15 +608,13 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Narrowing an equality loop's source bound did not narrow its comparison](lessons/px2-paired-byte-bound.md) — A representable source-bound cast left optimized widths, emitted bytes and proof work unchanged.
 - [Less total proof work did not mean fewer states per instruction](lessons/px2-loop-quartets.md) — Quartet grouping reduced processed work while adding remainder code and changing local state counts differently across callers.
 
-- [An admitted byte-source loop actually used a widened 64-bit counter](lessons/px2-paired-byte-up-counter.md) — Optimized progress width prevented an admitted source-byte loop from answering the retained-byte admission question.
 - [A masked byte equality loop admitted but amplified caller-context work](lessons/px2-paired-byte-equality.md) — Successful loads retained a 40.6-fold static proof-work difference for reversed caller masks.
 
 - [A generic safety comparison lacked a stated property](lessons/safety-label-without-property-scope.md) — Calling one OS mechanism safer does not say whether the claim concerns memory access, policy-output validation, permissions, lifetime or complete filesystem correctness.
 - [A loaded value could not replace the source fault status](lessons/fault-status-store-effects.md) — Valid zero and sentinel values defeated guessed success predicates while explicit status preserved the bounded store protocol.
 - [A 32-bit check bounded a different index copy](lessons/truncated-index-check-copy.md) — Source-width buffer loads repaired the real index flow while the earlier fixture mask remained limited to its closed producer.
 - [Recoverable kernel loads returned through hard-interrupt entry state](lessons/hard-interrupt-load-fixup.md) — Real hard-timer faults restored measured entry boundaries while retaining different native, typed-read and helper fault contracts.
-- [An 8-bit countdown lost admission despite a 0–31 source range](lessons/px2-paired-byte-counter.md) — Byte narrowing added a masked exit-test copy and reached the stock pending-path limit.
-- [Narrowing a paired-loop counter saved six JIT bytes with unchanged proof work](lessons/px2-paired-counter-width.md) — A 32-bit internal counter reduced native code size while retaining the measured verifier work and scalar arguments.
+- [An 8-bit countdown lost admission despite a 0–31 source range](lessons/px2-paired-byte-counter.md) — Byte narrowing added a masked exit-test copy and reached the stock pending-path limit. Related control retained in the same record: px2-paired-byte-up-counter.
 - [The negative load oracle expected the wrong verifier errno](lessons/negative-verifier-test-wrong-errno.md) — Operation-specific errors and raw diagnostics distinguished rejection from setup failure; authored checks and reported preflight stay separate.
 - [SMAP can reject an access before exception-table lookup](lessons/smap-before-exception-fixup.md) — A native NULL access oopsed before fixup lookup, so address class and entry flags belong to the access contract.
 - [A zero branch weight did not make the continuation unreachable](lessons/zero-weight-not-unreachable.md) — Valid countdown inputs traversed a continuation with zero predicted weight, so frequency metadata cannot remove source paths.
@@ -638,7 +631,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Sequence publication needed a non-sleeping writer on PREEMPT_RT](lessons/rcu-sequence-writer-preemption.md) — Short non-sleeping publication covers counters and pointers; allocation and RCU waits stay outside, with RT stress unestablished.
 - [Redirect treated a positive VFS hash return as failure](lessons/vfs-hash-negative-error-convention.md) — Signed caller predicates and qstr effects belong to the callback contract; broad suites do not identify a positive-return control.
 - [Moving a loop mask across the call did not remove caller-context work](lessons/px2-loop-mask-call-placement.md) — Equivalent arithmetic placement changed arguments and instruction widths while leaving the static proof-work gap.
-- [Narrow loop counters reduced JIT size without reducing proof work](lessons/px2-loop-counter-width.md) — Proven local 32-bit arithmetic saved four native bytes while BPF slots and measured verifier work stayed unchanged.
+- [Narrow loop counters reduced JIT size without reducing proof work](lessons/px2-loop-counter-width.md) — Proven local 32-bit arithmetic saved four native bytes while BPF slots and measured verifier work stayed unchanged. Related control retained in the same record: px2-paired-counter-width.
 - [Countdown proof cost depends on verification context](lessons/px2-loop-counter-direction.md) — Counting down reduced measured static work while increasing independent-global work with unchanged code size.
 - [Hiding backing names in readdir did not deny direct access](lessons/directory-hiding-versus-access-control.md) — A directory listing can omit a file while direct lookup still opens it.
 - [The suffix rule redirected its own backing name](lessons/redirect-rule-also-selected-backing.md) — A broad pathname transformation can apply to its own target names.
@@ -994,7 +987,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Narrowing an unmasked ordinal retained command-address construction](lessons/px2-narrow-unmasked-ordinal-keeps-address-construction.md) — Narrow scalar progress increased BPF text and processed work while reducing native text and state counts.
 - [The init oracle ran a script instead of the declared init program](lessons/init-oracle-ran-a-different-command.md) — Direct script execution repaired the host fixture; PID-1 boot and console dependencies remain separate.
 - [UART output did not establish the workload's exit result](lessons/uart-output-versus-process-exit.md) — Task-state decode controls were host diagnostics; signal termination could still look like status zero (source inference).
-- [A derived command ordinal became advancing pointer progress](lessons/px2-derived-ordinal-restores-pointer-progress.md) — Different source arithmetic converged to the same generated address progress and measured stock work.
+- [A derived command ordinal became advancing pointer progress](lessons/px2-derived-ordinal-restores-pointer-progress.md) — Different source arithmetic converged to the same generated address progress and measured stock work. Related control retained in the same record: px2-signed-ordinal-restores-pointer-progress.
 - [The model's write-return state differed from the guest](lessons/model-write-return-versus-guest-acknowledgement.md) — Replica synchronization and syscall acknowledgement differed; the abstract append/read history omitted return events.
 - [End-of-test summaries were mistaken for execution order](lessons/end-of-test-summary-versus-event-timeline.md) — Final printed order and a reused successful reply did not describe earlier conversion events.
 - [A return value did not identify the relocated callee](lessons/return-value-versus-relocated-call-target.md) — Identical old and moved bodies could produce the same scalar; the target-selection oracle limit is inferred.
@@ -1039,13 +1032,12 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 - [Repeated early diagnostics left later small archive members unreported](lessons/extract-cap-hides-later-members.md) — A capped extract omitted later summaries until retained-member rereading recovered them without hiding earlier failures.
 
-- [Sharing effectful groups helped cycles only where groups executed](lessons/px2-loop-volatile-cycles.md) — Whole-group timing improved while remainder calls retained overhead and source call counts did not explain every timing difference.
+- [Sharing effectful groups helped cycles only where groups executed](lessons/px2-loop-volatile-cycles.md) — Whole-group timing improved while remainder calls retained overhead and source call counts did not explain every timing difference. Related control retained in the same record: px2-loop-volatile-remainder-cycles.
 - [Inline remainders improved BPF timing and text versus separate helpers](lessons/px2-loop-volatile-inline-remainders.md) — Inlining remainder steps reduced measured BPF call costs but still used more text than fully inline code and showed no consistent native mixed-input gain.
 
 - [A result parser read the failed attempt after the successful load](lessons/postprocessing-wrong-saved-attempt.md) — Selecting an earlier saturated-log archive misreported completed observations until postprocessing used the actual saved attempt.
 - [A failure-only audit could not describe a successful stock load](lessons/success-row-failure-only-audit.md) — Successful rows needed their own audit path instead of absent failure fields and rejection-cause normalization.
 
-- [Sharing remainders saved measured cycles while adding text](lessons/px2-loop-volatile-remainder-cycles.md) — Smaller shared remainder bodies reduced measured call costs while growing text and slowing the no-remainder control.
 
 - [Compressed tables inside archives missed the complete table reader](lessons/nested-compressed-table-extraction.md) — Streaming nested gzip tables through the full parser retained row and outcome accounting without on-disk expansion.
 - [Public BPF call dumps used a different operand layout](lessons/px2-public-call-dump.md) — Reading a dump's subprogram ID as a relative call offset invented targets after successful KVM execution.

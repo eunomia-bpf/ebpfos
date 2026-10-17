@@ -82,7 +82,7 @@ samples, and report source accounting separately from measured events.
 
 ## Related lessons
 
-[Shared remainder bodies](px2-loop-volatile-remainder-cycles.md),
+[Shared remainder bodies](px2-loop-volatile-cycles.md#px2-loop-volatile-remainder-cycles),
 [performance attribution](performance-attribution.md),
 [native tail calls](px2-native-tailcall-comparison.md),
 [store events versus final values](store-event-versus-final-value.md).

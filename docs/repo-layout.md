@@ -81,3 +81,16 @@ pages, so the cleanup distinguishes navigation/data duplicates from uncited
 bulk rather than inferring that all old data is disposable.
 
 Batches and final before/after counts will be recorded below after validation.
+
+## Lesson consolidation
+
+Eight overlapping pairs now share their existing lesson: effectful step/group
+outlining, effectful group/remainder timing, local counter width, emitted byte
+counter width, optional-loop elimination, ordinal strength reduction, static
+dispatch work exhaustion, and scalar/volatile grouping. Each original record
+retains its complete prose, evidence, limitations and related links; distinct
+scalar/pointer and load/timing controls are not combined into one result.
+The [lesson map](repo-layout-lessons.csv) records the eight moved records and
+their stable anchors. Incoming links and the individual catalog entries were
+updated in the same commit. `docs/lessons.md` remains the entry point, its
+28-entry Must read list is unchanged, and its unrelated entries are preserved.

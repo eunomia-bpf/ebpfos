@@ -12,7 +12,7 @@ unchanged stock Linux 7.1.8 #10 in one-vCPU/4-GiB KVM.
 
 Changing only `completed < pairs` to `completed != pairs` in the source
 retained an i8 loop PHI and increment where the
-[previous upward loop](px2-paired-byte-up-counter.md) widened to i64.
+[previous upward loop](px2-paired-byte-counter.md#px2-paired-byte-up-counter) widened to i64.
 The source bound stays unsigned 32-bit, 0–31, and the recurrence/arguments
 stay 64-bit. Zero initialization, increment by one and this bound establish
 equal source work without wrapping; they do not justify changing arbitrary
@@ -67,4 +67,4 @@ Test the same callee in independent-global and static caller contexts, reversing
 
 ## Related lessons
 
-[Upward byte widening](px2-paired-byte-up-counter.md), [bound narrowing](px2-paired-byte-bound.md), [static caller bounds](px2-shared-call-loop-bounds.md), [byte countdown](px2-paired-byte-counter.md).
+[Upward byte widening](px2-paired-byte-counter.md#px2-paired-byte-up-counter), [bound narrowing](px2-paired-byte-bound.md), [static caller bounds](px2-shared-call-loop-bounds.md), [byte countdown](px2-paired-byte-counter.md).

@@ -53,4 +53,4 @@ Inspect the ELF relocation table and stock dump format before comparing instruct
 
 ## Related lessons
 
-[Volatile loop effects](px2-loop-volatile-grouping.md), [signed probe dump modes](signed-probe-dump-modes.md), [translated bytecode load modes](translated-bytecode-load-modes.md), [internal data-map lookup](internal-data-map-section-lookup.md), [instruction arrays](native-bpf-instruction-array.md).
+[Volatile loop effects](px2-loop-wide-grouping.md#px2-loop-volatile-grouping), [signed probe dump modes](signed-probe-dump-modes.md), [translated bytecode load modes](translated-bytecode-load-modes.md), [internal data-map lookup](internal-data-map-section-lookup.md), [instruction arrays](native-bpf-instruction-array.md).

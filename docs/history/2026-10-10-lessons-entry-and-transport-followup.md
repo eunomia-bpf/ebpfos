@@ -10,7 +10,7 @@ The review follows the delta chronology, primary experiment analyses, current co
 
 Concurrent changes after `fad15c6a` are outside the source review, even when their files exist locally. A removed historical document is checked at the frozen blob or its last deletion's parent, with the exact reference retained in compressed availability data. That does not assert present-day raw availability. No canonical IR, BTF or image is copied.
 
-The manual index also includes later lanes' [in-flight descriptor replacement](../lessons/px1-pipe-inflight-fd-rebind.md) and [remainder-cycle](../lessons/px2-loop-volatile-remainder-cycles.md) records. Their own analyses define their evidence scopes. Indexing them does not extend this source boundary or count them among this continuation's completed lessons.
+The manual index also includes later lanes' [in-flight descriptor replacement](../lessons/px1-pipe-inflight-fd-rebind.md) and [remainder-cycle](../lessons/px2-loop-volatile-cycles.md#px2-loop-volatile-remainder-cycles) records. Their own analyses define their evidence scopes. Indexing them does not extend this source boundary or count them among this continuation's completed lessons.
 
 ## Four further traps, one file each
 

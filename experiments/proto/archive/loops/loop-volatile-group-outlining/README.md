@@ -78,7 +78,7 @@ false. The reader uses [the stock dump format](../../../../../docs/lessons/px2-p
 and map-load work and reduces proof work here, while growing text relative
 to sharing each step. It retains some size/proof benefit versus all-inline
 code, with no measured runtime speed claim.
-[Lesson](../../../../../docs/lessons/px2-loop-volatile-group-outlining.md).
+[Lesson](../../../../../docs/lessons/px2-loop-volatile-outlining.md#px2-loop-volatile-group-outlining).
 Final values and emitted stores do not establish complete store sequences,
 fault behavior, concurrent observers or Linux/WK admission gains.
 

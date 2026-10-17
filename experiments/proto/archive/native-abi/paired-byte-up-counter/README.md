@@ -37,7 +37,7 @@ level-one logs: 101/169 bytes for static/global. Cycles/time unmeasured.
 
 **What it teaches:** The upward source loop admits after optimization
 removes its byte-width progress value. This does not establish admission
-of a retained 8-bit loop; [lesson](../../../../../docs/lessons/px2-paired-byte-up-counter.md).
+of a retained 8-bit loop; [lesson](../../../../../docs/lessons/px2-paired-byte-counter.md#px2-paired-byte-up-counter).
 No product compiler change/WK gain.
 
 **Data/raw:** [results.csv](results.csv), eight rows/1,948 bytes, records

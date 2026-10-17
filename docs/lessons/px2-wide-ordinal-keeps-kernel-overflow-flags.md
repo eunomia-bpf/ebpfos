@@ -71,6 +71,6 @@ ordinal overflow annotations from unrelated range-proved arithmetic.
 
 ## Related lessons
 
-[The flag's narrow-ordinal effect](px2-kernel-overflow-flag-reverses-ordinal-promotion.md), [wide ordinal pointer bias](px2-unmasked-ordinal-becomes-biased-pointer.md), [default-flags promotion](px2-signed-ordinal-restores-pointer-progress.md).
+[The flag's narrow-ordinal effect](px2-kernel-overflow-flag-reverses-ordinal-promotion.md), [wide ordinal pointer bias](px2-unmasked-ordinal-becomes-biased-pointer.md), [default-flags promotion](px2-derived-ordinal-restores-pointer-progress.md#px2-signed-ordinal-restores-pointer-progress).
 
 The [later annotation correction](px2-inbounds-count-omitted-constant-expressions.md) records the five fixed runtime constant operands per preceding entry and separates instructions, runtime constants and debug constants. Original instruction counts remain valid.

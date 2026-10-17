@@ -79,7 +79,7 @@ tree. Native writes user storage; BPF writes kernel map storage.
 **What it teaches:** Sharing remainder bodies reduced the measured penalty
 where remainders execute, spending text. Identical source call counts did
 not establish identical timing on whole groups.
-[Lesson](../../../../../docs/lessons/px2-loop-volatile-remainder-cycles.md).
+[Lesson](../../../../../docs/lessons/px2-loop-volatile-cycles.md#px2-loop-volatile-remainder-cycles).
 No Linux function, kernel-wide speed, store-observer/fault/concurrency proof,
 verifier change or product transformation is claimed.
 

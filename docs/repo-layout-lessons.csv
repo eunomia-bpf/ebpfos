@@ -1,0 +1,9 @@
+original,current,preserved_source_bytes
+docs/lessons/px2-loop-volatile-group-outlining.md,docs/lessons/px2-loop-volatile-outlining.md#px2-loop-volatile-group-outlining,4686
+docs/lessons/px2-loop-volatile-remainder-cycles.md,docs/lessons/px2-loop-volatile-cycles.md#px2-loop-volatile-remainder-cycles,4714
+docs/lessons/px2-paired-counter-width.md,docs/lessons/px2-loop-counter-width.md#px2-paired-counter-width,4209
+docs/lessons/px2-paired-byte-up-counter.md,docs/lessons/px2-paired-byte-counter.md#px2-paired-byte-up-counter,4130
+docs/lessons/px2-loop-thirtytwo-wide.md,docs/lessons/px2-loop-thirtytwo.md#px2-loop-thirtytwo-wide,4969
+docs/lessons/px2-signed-ordinal-restores-pointer-progress.md,docs/lessons/px2-derived-ordinal-restores-pointer-progress.md#px2-signed-ordinal-restores-pointer-progress,4864
+docs/lessons/px2-static-pointer-dispatch-eleventh-group-limit.md,docs/lessons/px2-static-dispatch-hits-work-limit-at-eleventh-group.md#px2-static-pointer-dispatch-eleventh-group-limit,4507
+docs/lessons/px2-loop-volatile-grouping.md,docs/lessons/px2-loop-wide-grouping.md#px2-loop-volatile-grouping,4753

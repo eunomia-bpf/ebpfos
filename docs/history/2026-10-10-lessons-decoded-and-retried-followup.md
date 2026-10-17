@@ -104,7 +104,7 @@ The publication snapshot has 1,190 lesson files and 1,184 index lines before
 the six manual insertions. Four missing lines refer to fixed-source lessons.
 The other two refer to later owner publications:
 [blank table separators](../lessons/blank-table-separators-are-not-records.md)
-and [the eleventh static pointer group](../lessons/px2-static-pointer-dispatch-eleventh-group-limit.md).
+and [the eleventh static pointer group](../lessons/px2-static-dispatch-hits-work-limit-at-eleventh-group.md#px2-static-pointer-dispatch-eleventh-group-limit).
 Their complete records are read for accurate index summaries only; their
 later source changes and experiments are outside the 53-commit history delta.
 Later concurrent additions are not silently counted as this fixed review.

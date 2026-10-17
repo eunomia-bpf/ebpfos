@@ -65,4 +65,4 @@ same evidence when execution itself succeeded.
 [loaded subprogram partition](loaded-subprogram-partition.md),
 [named global attribution](global-verification-attribution.md).
 
-The [shared-group control](px2-loop-volatile-group-outlining.md) uses the corrected representation and checks every reported call against loaded metadata. Its published code/proof counts remain separate from a runtime-speed measurement.
+The [shared-group control](px2-loop-volatile-outlining.md#px2-loop-volatile-group-outlining) uses the corrected representation and checks every reported call against loaded metadata. Its published code/proof counts remain separate from a runtime-speed measurement.

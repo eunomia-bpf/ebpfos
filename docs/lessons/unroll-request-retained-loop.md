@@ -37,4 +37,4 @@ Compare warnings with the final branch targets and verifier verdict. Separate in
 
 ## Related lessons
 
-[Copy-prefix effects](kernel-nofault-copy-prefix.md), [source-byte widening](px2-paired-byte-up-counter.md), [branch encoding](px2-exported-loop-branch-encoding.md).
+[Copy-prefix effects](kernel-nofault-copy-prefix.md), [source-byte widening](px2-paired-byte-counter.md#px2-paired-byte-up-counter), [branch encoding](px2-exported-loop-branch-encoding.md).

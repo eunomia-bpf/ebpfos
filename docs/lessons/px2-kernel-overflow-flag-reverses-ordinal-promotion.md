@@ -71,4 +71,4 @@ from a C type or smaller native text.
 
 ## Related lessons
 
-[Default-flags signed promotion](px2-signed-ordinal-restores-pointer-progress.md), [wide ordinals with this flag](px2-wide-ordinal-keeps-kernel-overflow-flags.md), [annotation-count scope](px2-inbounds-count-omitted-constant-expressions.md), [reported branch operands](px2-disassembly-label-removal-ate-branch-operands.md).
+[Default-flags signed promotion](px2-derived-ordinal-restores-pointer-progress.md#px2-signed-ordinal-restores-pointer-progress), [wide ordinals with this flag](px2-wide-ordinal-keeps-kernel-overflow-flags.md), [annotation-count scope](px2-inbounds-count-omitted-constant-expressions.md), [reported branch operands](px2-disassembly-label-removal-ate-branch-operands.md).

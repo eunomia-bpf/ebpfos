@@ -63,5 +63,5 @@ The [native prototype](../../experiments/proto/archive/loops/native-record-loop-
 ## Related lessons
 
 [Syscall-driven re-entry had transport/context limits](bounded-step-context-and-cost.md),
-[static pointer dispatch exhausted work at eleven groups](px2-static-pointer-dispatch-eleventh-group-limit.md),
+[static pointer dispatch exhausted work at eleven groups](px2-static-dispatch-hits-work-limit-at-eleventh-group.md#px2-static-pointer-dispatch-eleventh-group-limit),
 [byte restoration lost executable modes](cached-output-lost-executable-mode.md).

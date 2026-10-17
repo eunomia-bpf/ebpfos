@@ -60,4 +60,4 @@ Before another guest test, compare optimized bounds and emitted exit bytes. A su
 
 ## Related lessons
 
-[Retained byte equality](px2-paired-byte-equality.md), [upward widening](px2-paired-byte-up-counter.md), [zero-gain probes](zero-gain-probes.md).
+[Retained byte equality](px2-paired-byte-equality.md), [upward widening](px2-paired-byte-counter.md#px2-paired-byte-up-counter), [zero-gain probes](zero-gain-probes.md).
