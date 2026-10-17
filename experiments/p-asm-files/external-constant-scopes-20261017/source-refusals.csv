@@ -1,0 +1,3 @@
+scope,old_source_binding_eligible,new_source_binding_eligible,old_inventory_consumer_substitutes_before,old_inventory_consumer_substitutes_after,kernel_admission_claim
+stock_hidden_constant,1,0,1,0,0
+stock_function_constant,1,0,1,0,0

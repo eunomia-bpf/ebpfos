@@ -160,6 +160,10 @@ public:
           if(auto *constant=llvm::dyn_cast<clang::EnumConstantDecl>(reference->getDecl()))integer(constant->getInitVal());
           if(auto *variable=llvm::dyn_cast<clang::VarDecl>(reference->getDecl())) {
             if(variable->isStaticLocal() || (!variable->hasLocalStorage() && variable->getFormalLinkage()==clang::Linkage::Internal))indirect=true;
+            // A different translation unit can expose a constant initializer
+            // to this compiler which was unavailable to the native wrapper.
+            // Tokens and types alone do not bind that external source state.
+            if(!variable->hasLocalStorage() && variable->getType().isConstQualified())indirect=true;
             if(macro && variable->hasLocalStorage() && !locals.count(variable))indirect=true;
           }
           if(llvm::isa<clang::FunctionDecl>(reference->getDecl()) && !direct.count(reference))indirect=true;

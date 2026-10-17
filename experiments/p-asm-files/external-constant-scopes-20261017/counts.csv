@@ -1,0 +1,13 @@
+metric,value
+new_original_admissions,0
+retained_scheduler_entries_linked_together,9
+retained_scheduler_entries_lost,0
+source_eligibility_negatives_fixed,2
+stock_source_mappings_retained,4
+source_census_bodies_unchanged,61
+kernel_differential_pairs,12288
+kernel_differential_mismatches,0
+invalid_graphs_refused,11
+host_controls,40
+whole_image_batches,0
+new_timing_studies,0

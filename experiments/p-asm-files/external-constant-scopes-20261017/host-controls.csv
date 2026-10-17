@@ -1,0 +1,41 @@
+suite,control,passed
+after-controls,complete macro expansion has a configured identity,1
+after-controls,"extra statements,nonlocal returns and caller frames defer",1
+after-controls,macro dependency closure cannot hide a caller-frame builtin,1
+after-controls,function dependency closure cannot hide a caller-frame builtin,1
+after-controls,macro dependency closure cannot assume external constant state,1
+after-controls,function dependency closure cannot assume external constant state,1
+after-controls,generic macro aliases use actual registered stock targets,1
+after-controls,nested macros become explicit stock scopes,1
+after-controls,stock declarations retain the ordinary kfunc section,1
+after-controls,changed expansion stays original,1
+after-controls,unrelated later header does not change an earlier macro definition,1
+after-controls,actual expansion still checks late relevant changes,1
+after-controls,caller automatic state is never moved into a new function,1
+after-controls,absent selection preserves original operations,1
+after-controls,defined stock target retains the original expansion,1
+after-controls,unmatched semantics retain the complete expansion,1
+after-controls,lowering repeats exactly,1
+function-controls,frontend handles builtin placeholders and static-assert diagnostics,1
+function-controls,only exact scope source shapes qualify,1
+function-controls,two generic stock aliases without opcode/name cases,1
+function-controls,unregistered alternative is not a target,1
+function-controls,translation-unit local state and function addresses retain their source identity,1
+function-controls,conflicting configured inventories defer instead of first-writer choice,1
+function-controls,existing native choice remains authoritative,1
+function-controls,ambiguous stock wrappers defer,1
+function-controls,native wrapper source mismatch defers,1
+function-controls,unchanged header with different expanded inline dependency stays original,1
+function-controls,different kernel configuration defers even if direct body tokens match,1
+function-controls,resolved enum semantics survive unchanged function tokens,1
+function-controls,resolved layout semantics survive unchanged function tokens,1
+function-controls,resolved typedef semantics survive unchanged function tokens,1
+function-controls,LLVM checksum alone cannot authorize a configured source binding,1
+function-controls,legacy inventory remains nonauthorizing until regenerated,1
+function-controls,nested source scopes remain explicit stock calls,1
+function-controls,ordinary stock kfunc declarations carry their source prototype,1
+function-controls,no native preparation selection changes no calls,1
+function-controls,same prototype with a different source definition is not rebound,1
+function-controls,address-taken primitive retains its source identity,1
+function-controls,defined stock symbol cannot turn a wrapper into recursion,1
+function-controls,lowering repeats exactly,1
