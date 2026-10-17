@@ -1,0 +1,3 @@
+stage,rc,committed_CSVs_equal,retired_raw_recreated,new_KVM_calls
+before-fix,1,True,False,0
+after-fix,0,True,False,0
