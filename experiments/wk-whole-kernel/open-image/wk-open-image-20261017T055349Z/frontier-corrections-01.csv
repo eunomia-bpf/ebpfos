@@ -3256,3 +3256,12 @@ do_statx,13041,"native-boundary: {""native_entries"":#,""native_bodies"":#,""nat
 do_statx_fd,13043,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,cp_statx
 __x64_sys_statx,13044,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,do_statx;do_statx_fd
 open_exec,13054,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,do_getname_kernel
+kernel_execve,13071,"native-boundary: native inline get_current in kernel_execve: refused frame: non-scalar, computational or mu",native-boundary: outside original function lacks a checked native binding,bprm_stack_limits;do_getname_kernel
+__initstub__kmod_pipe__467_1552_init_pipe_fs5,13089,native-boundary,native-boundary: outside original function lacks a checked native binding,init_pipe_fs
+fifo_open,13108,"native-boundary: native inline get_current in fifo_open: refused frame: non-scalar, computational or multi-",native-boundary: outside original function lacks a checked native binding,wait_for_partner
+pipe_fasync,13110,"native-boundary: native inline get_current in pipe_fasync: refused frame: non-scalar, computational or mult",native-boundary: outside original function lacks a checked native binding,fasync_helper;fasync_remove_entry
+__x64_sys_pipe2,13117,native-boundary,native-boundary: outside original function lacks a checked native binding,do_pipe2
+__x64_sys_pipe,13119,native-boundary,native-boundary: outside original function lacks a checked native binding,do_pipe2
+fifo_pipe_read,13125,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,anon_pipe_read
+fifo_pipe_write,13126,"native-boundary: native inline __preempt_count_add in fifo_pipe_write: refused frame: non-scalar, computati",native-boundary: outside original function lacks a checked native binding,anon_pipe_write
+pipe_fcntl,13127,"native-boundary: native inline get_current in pipe_fcntl: refused frame: non-scalar, computational or multi",native-boundary: outside original function lacks a checked native binding,pipe_resize_ring
