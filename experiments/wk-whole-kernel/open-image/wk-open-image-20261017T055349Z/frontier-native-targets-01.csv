@@ -24,9 +24,9 @@ irqentry_enter,16,P
 irqentry_exit,16,P
 perf_output_begin,16,P
 __htab_map_lookup_elem,15,P
+kernfs_remove_by_name_ns,14,P
 btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
-kernfs_remove_by_name_ns,13,P
 kstrtobool,13,P
 simple_read_from_buffer,13,P
 _dev_printk,12,P
@@ -232,6 +232,8 @@ acpi_decode_space,4,P
 acpi_default_enumeration,4,P
 acpi_device_set_power,4,P
 acpi_ec_transaction,4,P
+acpi_get_table,4,P
+acpi_put_table,4,P
 acpi_table_parse_entries_array,4,P
 acquire_reference_state,4,P
 apic_update_irq_cfg,4,P
@@ -378,9 +380,8 @@ acpi_bus_private_data_handler,3,P
 acpi_dev_resource_memory,3,P
 acpi_ec_unmask_events,3,P
 acpi_get_gpe_status,3,P
-acpi_get_table,3,P
 acpi_get_type,3,P
-acpi_put_table,3,P
+acpi_power_get_state,3,P
 acpi_table_print_madt_entry,3,P
 acpi_walk_resources,3,P
 alloc_buffer,3,P
@@ -726,10 +727,12 @@ acpi_locate_initial_tables,2,P
 acpi_map_cpuid,2,P
 acpi_mipi_data_tag,2,P
 acpi_object_path,2,P
+acpi_power_resource_remove_dependent,2,P
 acpi_power_resources_list_free,2,P
 acpi_set_gpe,2,P
 acpi_set_gpe_wake_mask,2,P
 acpi_sysfs_add_hotplug_profile,2,P
+acpi_table_attr_init,2,P
 acpi_table_initrd_scan,2,P
 acpi_walk_dep_device_list,2,P
 add_tracer_options,2,P
@@ -1114,6 +1117,7 @@ memblock_double_array,2,P
 memblock_insert_region,2,P
 memblock_isolate_range,2,P
 memblock_merge_regions,2,P
+memcpy_fromio,2,P
 mempool_exit,2,P
 mlock_fixup,2,P
 mmdrop_async_fn,2,P
@@ -1631,6 +1635,8 @@ acpi_bus_register_early_device,1,P
 acpi_bus_scan,1,P
 acpi_check_resource_conflict,1,P
 acpi_clear_gpe,1,P
+acpi_data_show,1,P
+acpi_debug_trace,1,P
 acpi_dev_filter_resource_type,1,P
 acpi_dev_get_irqresource,1,P
 acpi_dev_get_next_consumer_dev_cb,1,P
@@ -1685,7 +1691,6 @@ acpi_parse_entries_array,1,P
 acpi_pcc_cpufreq_init,1,P
 acpi_power_add_resource_to_list,1,P
 acpi_power_get_inferred_state,1,P
-acpi_power_get_state,1,P
 acpi_power_sysfs_remove,1,P
 acpi_power_up_if_adr_present,1,P
 acpi_processor_check_duplicates,1,P
@@ -1704,6 +1709,7 @@ acpi_scan_add_dep,1,P
 acpi_scan_check_and_detach,1,P
 acpi_scan_clear_dep,1,P
 acpi_scan_clear_dep_fn,1,P
+acpi_scan_hotplug_enabled,1,P
 acpi_scan_match_handler,1,P
 acpi_scan_table_notify,1,P
 acpi_sysfs_table_handler,1,P
@@ -2130,6 +2136,7 @@ delayed_free_desc,1,P
 delayed_free_vfsmnt,1,P
 delayed_put_pid,1,P
 delayed_put_task_struct,1,P
+delete_gpe_attr_array,1,P
 destroy_mem_alloc,1,P
 destroy_session,1,P
 destroy_super_rcu,1,P
@@ -2429,6 +2436,7 @@ futex_wait_restart,1,P
 futex_wait_setup,1,P
 futex_wake_op,1,P
 fwspec_to_domain,1,P
+ged_shutdown,1,P
 generic_file_direct_write,1,P
 generic_file_mmap_prepare,1,P
 generic_file_rw_checks,1,P
@@ -2753,7 +2761,6 @@ memblock_alloc_range_nid,1,P
 memblock_discard,1,P
 memblock_is_region_memory,1,P
 memblock_remove_region,1,P
-memcpy_fromio,1,P
 memcpy_toio,1,P
 memfd_add_seals,1,P
 memfd_alloc_file,1,P

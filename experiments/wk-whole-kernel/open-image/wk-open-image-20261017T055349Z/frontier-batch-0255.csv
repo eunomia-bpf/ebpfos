@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+16336,acpi_power_sysfs_remove,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16337,acpi_power_add_resource_to_list,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,2,V
+16338,resource_in_use_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16339,acpi_device_power_add_dependent,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16340,acpi_power_resource_remove_dependent,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,30,30,V
+16341,acpi_device_power_remove_dependent,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16342,acpi_power_add_remove_device,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+16343,acpi_power_expose_hide,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',36,36,V
+16344,acpi_power_wakeup_list_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16345,acpi_device_sleep_wake,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+16346,acpi_enable_wakeup_device_power,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16347,acpi_power_on_list,1,rejected,-13,memory_bounds: access beyond BTF type bounds,14,14,V
+16348,acpi_power_off_list,1,rejected,-13,memory_bounds: access beyond BTF type bounds,14,14,V
+16349,acpi_power_off.17496,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+16350,acpi_power_on,1,admitted,0,,,,
+16351,acpi_disable_wakeup_device_power,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16352,acpi_power_get_inferred_state,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16353,acpi_power_on_resources,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,27,V
+16354,acpi_power_transition,1,rejected,-13,other: variable trusted_ptr_ access var_off=(#; #) disallowed,37,37,V
+16355,acpi_turn_off_unused_power_resources,1,rejected,-13,memory_bounds: access beyond BTF type bounds,29,29,V
+16356,acpi_power_resources_init,1,admitted,0,,,,
+16357,unregister_acpi_notifier,1,rejected,-22,ownership: # must be referenced or trusted,9,9,U
+16358,register_acpi_notifier,1,rejected,-22,ownership: # must be referenced or trusted,10,10,U
+16359,acpi_notifier_call_chain,1,rejected,-22,ownership: # must be referenced or trusted,43,43,U
+16360,acpi_bus_generate_netlink_event,1,admitted,0,,,,
+16361,__initstub__kmod_acpi__436_184_acpi_event_init5,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16362,__initstub__kmod_acpi__189_195_ged_driver_init6,1,rejected,-13,other: cannot access ptr member name with moff # in struct bus_type with off # size #,6,6,V
+16363,ged_probe,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16364,ged_remove,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16365,ged_shutdown,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',17,17,V
+16366,acpi_ged_request_interrupt,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16367,acpi_ged_irq_handler,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16368,interrupt_stats_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16369,delete_gpe_attr_array,1,admitted,-22,,,51,
+16370,acpi_gpe_set_masked_gpes,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+16371,param_set_trace_state,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16372,param_get_trace_state,1,admitted,0,,,,
+16373,param_set_trace_method_name,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16374,param_get_trace_method_name,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16375,param_get_debug_level,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16376,param_get_debug_layer,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16377,param_get_acpica_version,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16378,acpi_sysfs_table_handler,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16379,acpi_table_attr_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16380,acpi_table_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16381,acpi_gpe_apply_masked_gpes,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16382,acpi_irq_stats_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16383,acpi_global_event_handler,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+16384,counter_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16385,counter_set,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16386,get_status,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16387,acpi_sysfs_add_hotplug_profile,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16388,enabled_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16389,enabled_store,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16390,acpi_sysfs_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16391,acpi_data_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16392,pm_profile_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16393,force_remove_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16394,force_remove_store,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16395,acpi_bert_data_init,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,38,38,V
+16396,acpi_ccel_data_init,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,46,46,V
+16397,is_acpi_device_node,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16398,acpi_fwnode_device_is_available,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16399,acpi_fwnode_device_get_match_data,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),11,11,V
