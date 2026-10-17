@@ -55,6 +55,8 @@ glc_get_event_constraints,2,P
 intel_pmu_lbr_disable_all,2,P
 intel_set_tfa,2,P
 msr_event_update,2,P
+parse_omr_data_source,2,P
+pebs_update_state,2,P
 perf_aux_output_begin,2,P
 perf_ibs_pmu_init,2,P
 perf_sample_event_took,2,P
@@ -66,6 +68,7 @@ push_rt_tasks,2,P
 rto_next_cpu,2,P
 select_fallback_rq,2,P
 set_cpus_allowed_common,2,P
+smp_call_function_single,2,P
 task_rq_unlock,2,P
 wait_for_common_io,2,P
 wakeup_preempt_dl,2,P
@@ -77,6 +80,7 @@ __do_trace_emulate_vsyscall,1,P
 __emulate_vsyscall,1,P
 __getparam_dl,1,P
 __setparam_dl,1,P
+__setup_pebs_counter_group,1,P
 __update_load_avg_cfs_rq,1,P
 __wait_on_bit_lock,1,P
 __x64_sys_getcpu,1,P
@@ -115,6 +119,7 @@ find_lock_lowest_rq,1,P
 fixup_ht_bug,1,P
 force_exit_sig,1,P
 free_excl_cntrs,1,P
+get_data_src,1,P
 get_option,1,P
 get_params,1,P
 housekeeping_setup,1,P
@@ -133,16 +138,23 @@ init_vdso_image,1,P
 initcall_blacklisted,1,P
 intel_cpuc_finish,1,P
 intel_cpuc_prepare,1,P
+intel_perf_event_update_pmc,1,P
 intel_pmu_bts_config,1,P
 intel_pmu_config_acr,1,P
 intel_pmu_enable_bts,1,P
 intel_pmu_lbr_add,1,P
 intel_pmu_lbr_del,1,P
+intel_pmu_lbr_save_brstack,1,P
 intel_pmu_lbr_sched_task,1,P
 intel_pmu_pebs_add,1,P
 intel_pmu_pebs_del,1,P
 intel_pmu_pebs_late_setup,1,P
 intel_pmu_pebs_sched_task,1,P
+intel_pmu_save_and_restart,1,P
+intel_pmu_save_and_restart_reload,1,P
+intel_pmu_store_pebs_lbrs,1,P
+knc_pmu_disable_all,1,P
+knc_pmu_enable_all,1,P
 kstrtobool,1,P
 ksysfs_init,1,P
 lnl_latency_data,1,P
@@ -150,9 +162,12 @@ memblock_free,1,P
 msr_event_start,1,P
 msr_init,1,P
 mtl_get_event_constraints,1,P
+native_sched_clock_from_tsc,1,P
 not_visible,1,P
+pebs_update_adaptive_cfg,1,P
 perf_allow_kernel,1,P
 perf_aux_output_skip,1,P
+perf_event_print_debug,1,P
 perf_ibs_event_update,1,P
 perf_ibs_handle_irq,1,P
 perf_ibs_set_period,1,P
@@ -163,6 +178,7 @@ perf_pmu_resched,1,P
 perf_report_aux_output_id,1,P
 pick_earliest_pushable_dl_task,1,P
 pick_next_task_fair,1,P
+pnc_latency_data,1,P
 populate_rootfs,1,P
 preempt_schedule_common,1,P
 prepare_to_wait_exclusive,1,P
@@ -178,6 +194,7 @@ sched_setaffinity,1,P
 set_preempt_buddy,1,P
 setup_APIC_eilvt,1,P
 setup_new_dl_entity,1,P
+setup_pebs_time,1,P
 simple_strtoull,1,P
 stpcpy,1,P
 sugov_kthread_stop,1,P

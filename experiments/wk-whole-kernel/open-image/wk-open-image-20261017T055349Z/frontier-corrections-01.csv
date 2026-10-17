@@ -211,3 +211,15 @@ intel_bts_enable_local,502,native-boundary,native-boundary: outside original fun
 intel_bts_disable_local,503,native-boundary,native-boundary: outside original function lacks a checked native binding,intel_pmu_disable_bts
 intel_bts_interrupt,504,native-boundary,native-boundary: outside original function lacks a checked native binding,bts_buffer_reset;bts_update;perf_aux_output_begin;perf_aux_output_end
 arl_h_latency_data,516,native-boundary,native-boundary: outside original function lacks a checked native binding,cmt_latency_data;lnl_latency_data
+pnc_latency_data,517,native-boundary,native-boundary: outside original function lacks a checked native binding,parse_omr_data_source
+nvl_latency_data,519,native-boundary,native-boundary: outside original function lacks a checked native binding,parse_omr_data_source;pnc_latency_data
+init_debug_store_on_cpu,520,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,smp_call_function_single
+fini_debug_store_on_cpu,521,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,smp_call_function_single
+intel_get_arch_pebs_data_config,540,native-boundary,native-boundary: outside original function lacks a checked native binding,pebs_update_adaptive_cfg
+intel_pmu_pebs_add,542,native-boundary,native-boundary: outside original function lacks a checked native binding,pebs_update_state
+intel_pmu_pebs_del,545,native-boundary,native-boundary: outside original function lacks a checked native binding,pebs_update_state
+intel_pmu_pebs_event_update_no_drain,557,native-boundary: native inline variable__ffs in intel_pmu_pebs_event_update_no_drain: refused frame: non-sc,native-boundary: outside original function lacks a checked native binding,intel_pmu_save_and_restart_reload
+setup_arch_pebs_sample_data,559,"native-boundary: native inline __arch_hweight32 in setup_arch_pebs_sample_data: refused frame: non-scalar, ",native-boundary: outside original function lacks a checked native binding,__setup_pebs_counter_group;get_data_src;intel_pmu_lbr_save_brstack;intel_pmu_store_pebs_lbrs;setup_pebs_time
+setup_pebs_time,563,native-boundary,native-boundary: outside original function lacks a checked native binding,native_sched_clock_from_tsc
+__setup_pebs_counter_group,564,"native-boundary: native inline variable__ffs in __setup_pebs_counter_group: refused frame: non-scalar, comp",native-boundary: outside original function lacks a checked native binding,intel_perf_event_update_pmc
+knc_pmu_handle_irq,568,"native-boundary: native inline variable__ffs in knc_pmu_handle_irq: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,intel_pmu_save_and_restart;knc_pmu_disable_all;knc_pmu_enable_all;perf_event_print_debug
