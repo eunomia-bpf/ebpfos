@@ -1,0 +1,3 @@
+arm,btf_id,type,field,offset,writes,nulls,maybe,nonnull_candidates,initializers,unknown_writers,candidate_nonnull,effective_nullable,proof_obligation,integer_addresses
+before,34212,__percpu_layout,cpufreq_update_util_data,93256,0,1,0,0,1,82760,0,1,verify_all_writers_and_construction_publication,0
+after,34212,__percpu_layout,cpufreq_update_util_data,93256,6,4,1,2,1,82760,0,1,verify_all_writers_and_construction_publication,1

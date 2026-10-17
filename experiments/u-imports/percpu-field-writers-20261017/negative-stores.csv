@@ -1,0 +1,4 @@
+index,case,object_sha256,expected,executed,rc,cause,pc
+20,integer,e0679325475720dd2ccc866be7a47b0ed853a54094fd51dd2a1a9d4177b81126,rejected,False,-13,pointer store: immediate is not a nullable null pointer,13
+21,selected-root,756c84e5046cfad6de9b617e17e153b2b44daa8750ad702d741eb5101c3ffa19,rejected,False,-13,pointer store: incompatible BTF pointee,14
+22,template,278c97e2215d5d7a4256ea8abcb9b63858c8e03484edd15d5ee6733151804042,rejected,False,-13,pointer store: incompatible address space,15

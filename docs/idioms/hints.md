@@ -52,7 +52,11 @@ The writer census also emits `HINTS.writers.tsv` (or `--writer-bounds PATH`),
 write and initializer, the combination of observed writers of each declaring
 field, and every unresolved effect with its source function/instruction and
 affected domain. The unresolved-effect ledger reconciles the all-field and
-scalar-field counts; it does not guess a smaller alias set. A missing bound remains missing
+scalar-field counts; it does not guess a smaller alias set. When the checked
+source storage matcher can name a possible field but cannot prove its CPU
+instance or loaded destination, retain that writer with its unresolved-storage
+obligation. Its value observation cannot close the graph or promote a read;
+NULL removals and integer-form replacements must remain visible in the ledger. A missing bound remains missing
 even if another writer stores a small constant. Initializers participate in
 the maximum. These are writer evidence, not additional accepted field hints.
 

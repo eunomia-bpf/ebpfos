@@ -1,0 +1,8 @@
+path,bytes,sha256,role
+/workspaces/repository/.build/u-percpu-rcu-hints-20261017/before-fields,2851704,f89cd7546786a6c6f8ca1745dc3d089895dff15cfb6629aa9a3d8269890449f0,owned
+/workspaces/repository/.build/u-percpu-rcu-hints-20261017/after-fields,2851704,db748644e44e0ebe812b8050d1c96bcef42c594ede8e0bec7995e37337f9849a,owned
+/workspaces/repository/.build/u-percpu-rcu-hints-20261017/after-types.so,2368568,31f1bfb3286258badc19a36b675f5427f6a6d33b8241ef646a0273121b1e2f10,owned
+/workspaces/repository/.build/u-percpu-rcu-hints-20261017/after-driver,2615296,6b2a40159488b9a667ad98e745aa75e4a3988e30eb9b3c619e0fa5727d618b80,owned
+/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0,borrowed
+/workspaces/canonical/wk-live-20261017/admission/image/vmlinux,77205144,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd,borrowed
+/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/prepared/linked.bc,145108612,0fb2aafa416ddc4ef682b708758fac2557074528caf640fa659d41400acaee02,borrowed

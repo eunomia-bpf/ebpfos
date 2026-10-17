@@ -1,0 +1,3 @@
+arm,pointer_fields,pointer_writes,scalar_writers,scalar_fields,all_field_unknowns,scalar_unknowns,inferred_hints,linux_hints,proposals,promoted_reads
+before,2625,7332,173418,3812,82760,22594,0,213,1,0
+after,2787,8215,175775,3960,82760,22657,0,213,1,0

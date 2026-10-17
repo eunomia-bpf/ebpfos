@@ -968,6 +968,16 @@ static std::vector<Binding> loadingBindings(Value *destination, Function &functi
     const btf_type *signature, const ebpfos::BTF &image, bool bounded=false) {
   SmallPtrSet<Value *,16> joins;
   auto result=loadingBindingsImpl(destination,function,signature,image,bounded,joins);
+  if(result.empty() && bounded) {
+    // The all-writer ledger must retain an actual source storage write even
+    // when its CPU instance or loaded destination still needs a proof. The
+    // shared matcher identifies its possible field, not a bounded address:
+    // unresolvedStorage keeps the existing unknown-writer obligation open.
+    SmallPtrSet<Value *,32> active;
+    auto source=sourceStorageBinding(destination,image,
+        function.getParent()->getDataLayout(),active);
+    if(source.root)result.push_back(source);
+  }
   if(result.empty() && !bounded)result=loadedInductionBindings(destination,function,signature,image);
   return result;
 }

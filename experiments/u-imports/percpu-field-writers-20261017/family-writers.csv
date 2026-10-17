@@ -1,0 +1,7 @@
+function,btf_id,offset,size,field,value_obligation,field_btf_id,field_offset,canonical_field
+cpufreq_remove_update_util_hook,34212,93256,8,cpufreq_update_util_data,null,34212,93256,cpufreq_update_util_data
+cpufreq_add_update_util_hook,34212,93256,8,cpufreq_update_util_data,verify_nonnull_pointee,34212,93256,cpufreq_update_util_data
+sugov_start,34212,93256,8,cpufreq_update_util_data,integer_address_not_pointee,34212,93256,cpufreq_update_util_data
+sugov_stop,34212,93256,8,cpufreq_update_util_data,null,34212,93256,cpufreq_update_util_data
+intel_pstate_set_policy,34212,93256,8,cpufreq_update_util_data,verify_nonnull_pointee,34212,93256,cpufreq_update_util_data
+intel_pstate_clear_update_util_hook,34212,93256,8,cpufreq_update_util_data,null,34212,93256,cpufreq_update_util_data
