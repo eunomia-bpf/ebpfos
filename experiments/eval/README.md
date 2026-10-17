@@ -28,6 +28,12 @@ remain conditional; no new source policy or general state inverse. The
 largest heartbeat gap 187.119 ms remains. All 13 result CSVs are at most
 358,442 bytes. [Runner](catalog_state_run.py), [reader](catalog_state_report.py).
 The five RQs remain unchanged; no scheduler policy or whole-image batch.
+
+Result commit `3a3677e3b` is pushed. Cleanup byte-compares all 183 archived
+component/tool files before removing 8 owned guest trees (199 regular files, 152,599,066
+logical bytes). Raw data and borrowed inputs remain. After removal, the reader
+reproduces all 13 result CSVs and the primary summary exactly. [Cleanup
+extract](catalog-state-cleanup.csv).
 <!-- catalog-state-end -->
 
 <!-- catalog-call-begin -->
