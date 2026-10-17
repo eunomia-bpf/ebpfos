@@ -1,6 +1,6 @@
 callee,measured_roots_refused,owner
-irqentry_enter,14,P
-irqentry_exit,14,P
+irqentry_enter,15,P
+irqentry_exit,15,P
 _dev_printk,12,P
 nvidia_force_enable_hpet,11,P
 on_each_cpu_cond_mask,9,P
@@ -201,6 +201,7 @@ __early_make_pgtable,1,P
 __emulate_vsyscall,1,P
 __flush_tlb_all,1,P
 __getparam_dl,1,P
+__kernel_physical_mapping_init,1,P
 __lapic_update_tsc_freq,1,P
 __p4_pmu_enable_event,1,P
 __setparam_dl,1,P
@@ -220,7 +221,9 @@ acpi_locate_initial_tables,1,P
 acpi_nvs_register,1,P
 acpi_processor_ffh_cstate_probe_cpu,1,P
 acpi_reserve_initial_tables,1,P
+add_range_with_merge,1,P
 add_rtc_cmos,1,P
+adjust_range_page_size_mask,1,P
 adl_hw_config,1,P
 amd_get_highest_perf,1,P
 amd_ibs_init,1,P
@@ -251,6 +254,7 @@ calc_global_load_tick,1,P
 check_system_tsc_reliable,1,P
 check_xstate_against_struct,1,P
 check_xtile_data_against_struct,1,P
+clean_sort_range,1,P
 clear_ti_thread_flag,1,P
 clockevent_i8253_init,1,P
 clockevents_update_freq,1,P
@@ -351,6 +355,7 @@ init_hw_perf_events,1,P
 init_ia32_feat_ctl,1,P
 init_idle,1,P
 init_intel_cacheinfo,1,P
+init_range_memory_mapping,1,P
 init_rmdir,1,P
 init_rt_rq,1,P
 init_scattered_cpuid_features,1,P
@@ -411,6 +416,7 @@ load_ucode_intel_bsp,1,P
 mask_and_ack_8259A,1,P
 match_id,1,P
 memblock_alloc_try_nid,1,P
+memblock_is_region_memory,1,P
 microcode_bsp_resume,1,P
 microcode_init,1,P
 modify_user_hw_breakpoint,1,P
@@ -473,6 +479,7 @@ ptrace_report_syscall_exit,1,P
 ptrace_triggered,1,P
 read_cr0,1,P
 reload_ucode_amd,1,P
+resource_is_exclusive,1,P
 restore_ioapic_entries,1,P
 romchecksum,1,P
 romsignature,1,P
@@ -483,6 +490,7 @@ save_builtin_microcode,1,P
 save_ioapic_entries,1,P
 save_microcode_in_initrd,1,P
 save_microcode_patch,1,P
+save_mr,1,P
 sbf_init,1,P
 scan_containers,1,P
 scan_microcode,1,P
@@ -505,6 +513,7 @@ smp_scan_config,1,P
 smp_text_poke_int3_handler,1,P
 spec_ctrl_current,1,P
 speculation_ctrl_update_current,1,P
+split_mem_range,1,P
 start_kernel,1,P
 start_sync_check_timer,1,P
 stop_machine_cpuslocked,1,P
@@ -538,6 +547,7 @@ update_mp_table,1,P
 update_protect_slice,1,P
 update_tfa_sched,1,P
 uprobe_get_trap_addr,1,P
+uprobe_pre_sstep_notifier,1,P
 verify_equivalence_table,1,P
 verify_patch,1,P
 work_on_cpu_key,1,P

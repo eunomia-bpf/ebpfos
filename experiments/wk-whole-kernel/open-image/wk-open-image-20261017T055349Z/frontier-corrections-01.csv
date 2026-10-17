@@ -551,3 +551,10 @@ hpet_legacy_clockevent_register,2288,"native-boundary: {""native_entries"":#,""n
 verify_insn,2311,native-boundary,native-boundary: outside original function lacks a checked native binding,is_swbp_insn
 arch_uprobe_optimize,2312,"native-boundary: native inline get_current in arch_uprobe_optimize: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,is_swbp_insn
 arch_uprobe_analyze_insn,2313,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,insn_rip_relative
+arch_uprobe_exception_notify,2324,"native-boundary: native inline get_current in arch_uprobe_exception_notify: refused frame: non-scalar, comp",native-boundary: outside original function lacks a checked native binding,uprobe_pre_sstep_notifier
+exc_control_protection,2343,native-boundary,native-boundary: outside original function lacks a checked native binding,irqentry_enter;irqentry_exit
+init_memory_mapping,2360,native-boundary,native-boundary: outside original function lacks a checked native binding,__kernel_physical_mapping_init;add_range_with_merge;clean_sort_range;split_mem_range
+split_mem_range,2361,native-boundary,native-boundary: outside original function lacks a checked native binding,adjust_range_page_size_mask;save_mr
+adjust_range_page_size_mask,2363,native-boundary,native-boundary: outside original function lacks a checked native binding,memblock_is_region_memory
+memory_map_bottom_up,2366,native-boundary,native-boundary: outside original function lacks a checked native binding,init_range_memory_mapping
+devmem_is_allowed,2370,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,resource_is_exclusive
