@@ -80,5 +80,10 @@ are measured; no whole-image batch or kernel change is made.
 Raw inputs, paired source/header trees, tools, full graphs/field tables,
 commands, controls and actual KVM output are retained under
 `results/sch-callback-linkage-20261017-15/`; [counts](counts.csv).
-Exact inputs are archived; owned scratch retires after this report is pushed.
-Earlier runtime triples and borrowed image/build trees remain untouched.
+After handoff commit `58c985cea` was pushed, both archives passed another
+full CRC/hash readback and all3370 owned files matched archived bytes.
+The one build directory is removed; [retirement counters](retirement.csv) use
+lstat file blocks, not net filesystem reclamation. All343 earlier runtime
+source/object/authority triples remain. Raw KVM/replay evidence and borrowed
+images/builds remain untouched. Remaining SCH builds:0. U takes over;
+SCH is stopped under the five-lane limit.
