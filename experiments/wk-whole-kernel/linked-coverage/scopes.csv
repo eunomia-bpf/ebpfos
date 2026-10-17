@@ -1,5 +1,5 @@
 scope,denominator,linked_in_place,RT_cohort,other_lane_unique_additions,observed_compiled_entries,per_call_cost_against_native,scope_note
-Whole image,20965,2475,2450,25,175,1 function: sched_yield 2.21–2.26× syscall; binding unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort
-Target kernel/sched,827,286,272,14,70,1 function: sched_yield 2.21–2.26× syscall; binding unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort
+Whole image,20965,2482,2450,32,184,1 function: sched_yield 2.21–2.26× syscall; binding unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort
+Target kernel/sched,827,286,272,14,72,1 function: sched_yield 2.21–2.26× syscall; binding unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort
 VFS core fs/*.c,1684,117,116,1,14,Unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort
 BusyBox paths,1012,150,148,2,130,Unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort

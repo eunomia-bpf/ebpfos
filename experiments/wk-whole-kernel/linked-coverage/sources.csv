@@ -22,3 +22,4 @@ WK-task-agent-live,WK/EV,results/wk-task-agent-live-20261017T133652Z,experiments
 WK-task-agent-preflight,WK/EV,results/wk-task-agent-preflight-20261017T150128Z,experiments/eval/agent-evolution/task-agent-preflight/observed-entry.csv,experiments/eval/agent-evolution/task-agent-preflight/analysis.md,2,2,0,0,0,1,0
 WK-task-agent-profile-size,WK/EV,results/wk-task-agent-profile-size-20261017T152707Z,experiments/eval/agent-evolution/task-agent-profile-size/observed-entry.csv,experiments/eval/agent-evolution/task-agent-profile-size/analysis.md,2,2,0,0,0,1,0
 WK-task-agent-transport,WK/EV,results/wk-task-agent-transport-20261017T135240Z,experiments/eval/agent-evolution/task-agent-transport/observed-entry.csv,experiments/eval/agent-evolution/task-agent-transport/analysis.md,2,2,0,0,0,1,0
+RT-task-sleeping,RT,results/rt-task-sleeping-20261017-01,experiments/rt-live/task-sleeping-data/explicit-routing.csv,experiments/rt-live/task-sleeping-analysis.md,10,3,7,2,0,1,0

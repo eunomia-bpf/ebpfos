@@ -131,6 +131,10 @@ WK-task-agent-transport,graph_instances,12
 WK-task-agent-transport,graph_releases,12
 WK-task-agent-transport,controller_checks,262
 WK-task-agent-transport,native_control_hits,0
+RT-task-sleeping,linked_exports,10
+RT-task-sleeping,explicit_compiled_calls,44
+RT-task-sleeping,compiled_graph_checks,140
+RT-task-sleeping,primary_guests,6
 RT-batch-31,functions,2443
 RT-batch-31,entry_byte_checks,170290
 RT-batch-31,decoded_nonzero_targets,165404

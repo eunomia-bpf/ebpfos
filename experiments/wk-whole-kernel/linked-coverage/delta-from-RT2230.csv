@@ -10,7 +10,14 @@ addition,__percpu_rwsem_trylock,False,False,False,RT-batch-32,former RT2230 head
 addition,__register_binfmt,False,True,False,RT-batch-32,former RT2230 headline
 addition,__sched_clock_gtod_offset,True,False,False,P-boundary-composition,former RT2230 headline
 addition,__try_to_del_timer_sync,False,False,True,RT-batch-32;WK-ready-scheduler,former RT2230 headline
+addition,__x64_sys_getegid,False,False,False,RT-task-sleeping,former RT2230 headline
+addition,__x64_sys_geteuid,False,False,False,RT-task-sleeping,former RT2230 headline
+addition,__x64_sys_getgid,False,False,False,RT-task-sleeping,former RT2230 headline
+addition,__x64_sys_getuid,False,False,False,RT-task-sleeping,former RT2230 headline
 addition,__x64_sys_mmap_pgoff,False,False,False,WK-ready-entry-round2,former RT2230 headline
+addition,__x64_sys_pause,False,False,False,RT-task-sleeping,former RT2230 headline
+addition,__x64_sys_restart_syscall,False,False,False,RT-task-sleeping,former RT2230 headline
+addition,__x64_sys_time,False,False,False,RT-task-sleeping,former RT2230 headline
 addition,_raw_read_lock_bh,False,False,False,RT-batch-32,former RT2230 headline
 addition,_raw_read_lock_irq,False,False,False,RT-batch-32,former RT2230 headline
 addition,_raw_read_lock_irqsave,False,False,False,RT-batch-32,former RT2230 headline

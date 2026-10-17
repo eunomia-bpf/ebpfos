@@ -4,12 +4,12 @@
 
 | Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,475/20,965** | ≥175 witnessed (any wave) | 1 function: sched_yield 2.21–2.26× syscall; binding unmeasured |
-| Target kernel/sched | **286/827** | ≥70 witnessed (any wave) | 1 function: sched_yield 2.21–2.26× syscall; binding unmeasured |
+| Whole image | **2,482/20,965** | ≥184 witnessed (any wave) | 1 function: sched_yield 2.21–2.26× syscall; binding unmeasured |
+| Target kernel/sched | **286/827** | ≥72 witnessed (any wave) | 1 function: sched_yield 2.21–2.26× syscall; binding unmeasured |
 | VFS core fs/*.c | **117/1,684** | ≥14 witnessed (any wave) | Unmeasured |
 | BusyBox paths | **150/1,012** | ≥130 witnessed (any wave) | Unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,450 +25 distinct scoped lane names;scheduler +14 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,450,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,450 +32 distinct scoped lane names;scheduler +14 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,450,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
 Per-process and agent evolution: **2 bounded no-hook loops; 2 memory exports**. **PoC8 unaccepted; profile variants stopped** ([five questions and remaining gaps](../eval/agent-evolution/acceptance/analysis.md)). [Latest entry application](ready-entry-round3/analysis.md): **+11 whole-image /+2 VFS /+0 scheduler /+0 BusyBox**,110 entry-byte checks,1 new execution witness. [P-image cold checks](scheduler-bulk-bindings/analysis.md):12 eligible originals already linked;6 context refusals. The827-function strict bulk-binding cut is running;closure/cost/benefit claims remain separate. [Compiler checkpoint](scheduler-bulk-bindings/cut/sched-compile/analysis.md): **814/827**,0 gains/0 losses against the same prior names; compiler-only snapshot.
