@@ -2582,3 +2582,13 @@ ebpfos_fops_route_iter,10236,"native-boundary: native inline arch_atomic_inc in 
 ebpfos_fops_route_attach,10238,native-boundary,native-boundary: outside original function lacks a checked native binding,ebpfos_fops_route_attach_flags
 ebpfos_fops_route_linux_entries,10239,native-boundary,native-boundary: outside original function lacks a checked native binding,ebpfos_fops_route_release
 __initstub__kmod_koperation__581_1791_ebpfos_kprog_register7,10302,native-boundary,native-boundary: outside original function lacks a checked native binding,ebpfos_kprog_register
+__initstub__kmod_pointer_tag__534_90_ptr_tag_register7,10393,native-boundary,native-boundary: outside original function lacks a checked native binding,register_btf_kfunc_id_set
+ebpfos_component_typed_null_args,10397,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_func_null_args
+ebpfos_component_context_null_args,10398,native-boundary,native-boundary: outside original function lacks a checked native binding,btf_ctx_access;btf_distill_func_proto;btf_type_skip_modifiers
+__initstub__kmod_static_call_inline__188_523_static_call_initearly,10401,native-boundary,native-boundary: outside original function lacks a checked native binding,static_call_init
+perf_tp_event_init,10414,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,tp_perf_event_destroy
+__perf_event_header__init_id,10425,"native-boundary: native inline get_current in __perf_event_header__init_id: refused frame: non-scalar, comp",native-boundary: outside original function lacks a checked native binding,perf_event_pid;perf_event_tid
+ring_buffer_put,10429,"native-boundary: native inline arch_atomic_fetch_add in ring_buffer_put: refused frame: non-scalar, computa",native-boundary: outside original function lacks a checked native binding,rb_free_rcu
+perf_log_throttle,10436,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,perf_event__output_id_sample;perf_output_begin;perf_output_end
+perf_event__output_id_sample,10437,native-boundary,native-boundary: outside original function lacks a checked native binding,perf_output_copy
+perf_report_aux_output_id,10439,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,perf_event__output_id_sample;perf_output_begin;perf_output_end

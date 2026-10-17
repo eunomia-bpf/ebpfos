@@ -5,7 +5,7 @@ bpf_log,33,P
 resilient_queued_spin_lock_slowpath,29,P
 ebpfos_effect_current,28,P
 __btf_verifier_log_type,26,P
-btf_type_skip_modifiers,19,P
+btf_type_skip_modifiers,20,P
 btf_verifier_log,19,P
 bpf_verifier_log_write,18,P
 __bpf_prog_get,17,P
@@ -128,6 +128,7 @@ pm_qos_update_target,5,P
 push_stack,5,P
 reg_bounds_sync,5,P
 reg_btf_record,5,P
+register_btf_kfunc_id_set,5,P
 seq_print_ip_sym,5,P
 task_work_match,5,P
 trace_function,5,P
@@ -202,7 +203,6 @@ range_tree_clear,4,P
 range_tree_set,4,P
 rcu_segcblist_accelerate,4,P
 rcu_segcblist_advance,4,P
-register_btf_kfunc_id_set,4,P
 remove_proc_subtree,4,P
 ring_buffer_nest_end,4,P
 scc_visit_lookup,4,P
@@ -524,6 +524,8 @@ bpf_task_release,2,P
 bpf_task_work_cancel,2,P
 btf_bitfield_show,2,P
 btf_check_and_fixup_fields,2,P
+btf_ctx_access,2,P
+btf_distill_func_proto,2,P
 btf_find_decl_tag_value,2,P
 btf_find_struct_meta,2,P
 btf_int128_print,2,P
@@ -744,8 +746,11 @@ pcpu_freelist_populate,2,P
 pcpu_init_value,2,P
 pebs_update_state,2,P
 percpu_counter_destroy_many,2,P
+perf_event__output_id_sample,2,P
 perf_event_get,2,P
 perf_ibs_pmu_init,2,P
+perf_output_begin,2,P
+perf_output_end,2,P
 perf_sample_event_took,2,P
 pick_next_pushable_dl_task,2,P
 pick_next_pushable_task,2,P
@@ -1264,11 +1269,10 @@ btf_check_iter_arg,1,P
 btf_check_sec_info,1,P
 btf_check_subprog_call,1,P
 btf_check_type_tags,1,P
-btf_ctx_access,1,P
-btf_distill_func_proto,1,P
 btf_field_type_name,1,P
 btf_find_next_decl_tag,1,P
 btf_free_rcu,1,P
+btf_func_null_args,1,P
 btf_get_fd_by_id,1,P
 btf_integer_return,1,P
 btf_is_projection_of,1,P
@@ -1852,14 +1856,17 @@ perf_allow_kernel,1,P
 perf_aux_output_skip,1,P
 perf_event_addr_filters_sync,1,P
 perf_event_create_kernel_counter,1,P
+perf_event_pid,1,P
 perf_event_print_debug,1,P
 perf_event_set_bpf_prog,1,P
+perf_event_tid,1,P
 perf_ftrace_function_call,1,P
 perf_ibs_event_update,1,P
 perf_ibs_handle_irq,1,P
 perf_ibs_set_period,1,P
 perf_ibs_start,1,P
 perf_ibs_stop,1,P
+perf_output_copy,1,P
 perf_output_copy_aux,1,P
 perf_perm_irq_work_exit,1,P
 perf_pmu_register,1,P
@@ -1925,6 +1932,7 @@ raw_irqentry_exit_cond_resched,1,P
 rb_allocate_cpu_buffer,1,P
 rb_cpu_sync,1,P
 rb_free_cpu_buffer,1,P
+rb_free_rcu,1,P
 rb_watermark_hit,1,P
 rcu_barrier_callback,1,P
 rcu_barrier_handler,1,P
@@ -2078,6 +2086,7 @@ start_kernel,1,P
 start_poll_synchronize_rcu_expedited,1,P
 start_sync_check_timer,1,P
 states_equal,1,P
+static_call_init,1,P
 stop_machine_from_inactive_cpu,1,P
 stop_machine_yield,1,P
 stpcpy,1,P
@@ -2126,6 +2135,7 @@ tnum_mul,1,P
 tnum_step,1,P
 token_create,1,P
 topology_get_logical_id,1,P
+tp_perf_event_destroy,1,P
 trace_alloc_tgid_map,1,P
 trace_array_destroy,1,P
 trace_array_find_get,1,P
