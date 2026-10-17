@@ -1,0 +1,8 @@
+obligation,evidence,scope
+representation,"same four original source roots,O0/O2;unchanged actual task/mm/data layouts",bounded retained;no migration tested
+synchronization and lock order,original Linux policy query/time bodies and mmap locking retained,same-source regression;different stateful algorithms unproved
+ownership and lifetimes,all target producer/view descriptors close;no observers;fork/exec descendants finish;one task view restores while peer remains,64 graph-ID observations across primary native/compiled arms;only ENOENT counts as retirement
+callbacks,existing checked context/argument guards unchanged,worker/IRQ callback composition remains open
+in-flight calls,task-only selected roots remain until each group restores through native bpf entry,no deterministic sleeping selected-frame witness
+migration,source and layout unchanged,two-layout aliased-object state/effect composition remains open
+rollback,each group restores native and retires own four roots before task exit;peer four survive,binding/lifetime rollback;not undo of prior memory/time effects

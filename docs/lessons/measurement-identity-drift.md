@@ -852,3 +852,15 @@ The [canonical linked ledger](../../experiments/wk-whole-kernel/linked-coverage/
 
 
 RT's [sleepable task-entry image](../../experiments/rt-live/task-syscall-context-analysis.md) finds two identity traps. Old object descriptor41264 names ud2_terminal in its actual source BTF but percpu_add32 in the target;four initial loads stop before instruction0. Use the existing image/field relocation on source IR/authority against both actual images,then re-emit and verify;do not reuse a numeric descriptor or call that an unchanged-ELF comparison. Separately,one native control has32 false time() brackets despite equal return/write/errno:the source reads coarse xtime_sec,while the test used high-resolution realtime. The final native/compiled test brackets with CLOCK_REALTIME_COARSE and records both bounds. Preserve failed native rows and earlier setup attempts;this corrects an oracle,not kernel code or a compiler/verifier failure.
+
+
+RT's [observer-free task leases](../../experiments/rt-live/task-only-leases-analysis.md)
+separate target graph references from the selected task's lease. The prior
+four-export test retained view descriptors and compiled observers until work
+finished, so collective retirement could not isolate task ownership. Fresh
+native/compiled KVM closes all producer/view descriptors and attaches no
+compiled observers:64 graph-ID observations show independent four-graph
+retirement on each group's native restore, before either group exits. A
+separate observed regression preserves810 exact calls; those observers are
+not part of the task-only evidence. Sleeping selected frames and queued
+state/effect rollback remain open.

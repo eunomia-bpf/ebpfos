@@ -1,0 +1,5 @@
+arm,controller_rc,errors,functional_checks,BusyBox_blocks,shared_cells_checked,graph_lifetime_checks,graphs_released,observed_calls,timing_samples
+original,0,0,1032,8,8,0,0,0,0
+native,0,0,1032,8,8,32,8,0,0
+compiled,0,0,1032,8,8,32,8,0,0
+regression-compiled,0,0,1032,8,8,0,8,810,0

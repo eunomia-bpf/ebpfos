@@ -12,7 +12,7 @@
 
 static int control(Loaded &manager,rt_task_request &r){return rt_task_view_request(manager.object,&r);}
 static int select_view(Loaded &manager,int fd){return rt_task_view_select(manager.object,fd);}
-struct Shared {std::atomic<unsigned> ready{0},go{0},arrived[2]{{0},{0}},selected[2]{{0},{0}};unsigned results[2][8];};
+struct Shared {std::atomic<unsigned> ready{0},go{0},arrived[2]{{0},{0}},selected[2]{{0},{0}},release[2]{{0},{0}},restored[2]{{0},{0}};unsigned results[2][8];};
 static unsigned long long now(){timespec t{};clock_gettime(CLOCK_MONOTONIC_RAW,&t);return t.tv_sec*1000000000ull+t.tv_nsec;}
 static int exercise(unsigned group,unsigned phase,Shared *shared,bool sample,std::ofstream &checks,std::ofstream &times){
  int errors=0;
@@ -42,15 +42,21 @@ static int exercise(unsigned group,unsigned phase,Shared *shared,bool sample,std
  }
  checks.flush();times.flush();return errors;
 }
-static int group_run(unsigned group,const int *views,Shared *shared,bool native,bool observe,bool oracle=false){
+static int group_run(unsigned group,const int *views,Shared *shared,bool native,bool observe,bool oracle=false,bool task_only=false){
  setpgid(0,0);std::string prefix="/output/group"+std::to_string(group);
  std::ofstream checks(prefix+".checks.csv"),times(prefix+".cost.csv"),journal(prefix+".journal.csv");
  checks<<"pid,pgid,group,phase,kind,input,result0,result1,errno0,errno1,pass,oracle_before,oracle_after\n";times<<"pid,group,phase,function,sample,total_ns,calls,pass\n";journal<<"pid,group,phase,operation,descriptor,result\n";
  Loaded manager{};if(!oracle){manager=load("/task-manager.o",nullptr,nullptr,prefix+".manager");if(manager.rc)return 20;}
- int errors=0;++shared->ready;while(!shared->go.load())usleep(100);
+ int errors=0;
+ if(task_only){
+  int rc=oracle?0:select_view(manager,native?-1:views[group]);
+  journal<<getpid()<<','<<group<<",-1,select-task-only,"<<views[group]<<','<<rc<<'\n';errors+=rc!=0;
+  for(unsigned i=0;i<2;++i)if(views[i]>=0)::close(views[i]);
+ }
+ ++shared->ready;while(!shared->go.load())usleep(100);
  for(unsigned phase=0;phase<4;++phase){
   int fd=phase==0||native?-1:phase==1?views[group]:phase==2?(group?views[1]:-1):views[1-group];
-  int rc=oracle?0:select_view(manager,fd);journal<<getpid()<<','<<group<<','<<phase<<(oracle?",oracle-native,":",select,")<<fd<<','<<rc<<'\n';errors+=rc!=0;
+  int rc=oracle||task_only?0:select_view(manager,fd);journal<<getpid()<<','<<group<<','<<phase<<(oracle?",oracle-native,":task_only?",retained-task-view,":",select,")<<(task_only?-1:fd)<<','<<rc<<'\n';errors+=rc!=0;
   shared->selected[group].store(phase+1);while(shared->selected[1-group].load()<phase+1)usleep(100);
   if(!oracle){
   // Actual rejected selection must leave this task's previous binding intact.
@@ -71,8 +77,11 @@ static int group_run(unsigned group,const int *views,Shared *shared,bool native,
   journal<<busybox<<','<<group<<','<<phase<<",busybox-exec,-1,"<<(bbok?0:bbstatus)<<'\n';errors+=!bbok;
   shared->arrived[group].store(phase+1);while(shared->arrived[1-group].load()<phase+1)usleep(100);
  }
+ if(task_only)while(!shared->release[group].load())usleep(100);
  int rc=oracle?0:select_view(manager,-1);journal<<getpid()<<','<<group<<",4,restore,-1,"<<rc<<'\n';errors+=rc!=0;
- journal.flush();close(manager);return errors;
+ journal.flush();
+ if(task_only){shared->restored[group].store(1);while(shared->release[group].load()!=2)usleep(100);}
+ close(manager);return errors;
 }
 static int run_groups(const int *views,bool native,bool observed,bool oracle=false){
  int errors=0;
@@ -83,9 +92,40 @@ static int run_groups(const int *views,bool native,bool observed,bool oracle=fal
  for(unsigned g=0;g<2;++g)for(unsigned phase=0;phase<4;++phase)errors+=shared->results[g][phase]!=(g*100+phase+1);
  return errors;
 }
+// Observer-free task leases: no producer or view descriptor remains while
+// the groups execute, and each graph must retire before its task exits.
+static int run_task_leases(int *views,bool native,bool oracle,const std::vector<unsigned> &ids){
+ int errors=0;
+ auto *shared=new(mmap(nullptr,sizeof(Shared),PROT_READ|PROT_WRITE,MAP_SHARED|MAP_ANONYMOUS,-1,0))Shared{};
+ pid_t groups[2];
+ for(unsigned g=0;g<2;++g){groups[g]=fork();if(!groups[g])_exit(group_run(g,views,shared,native,false,oracle,true)?11:0);if(groups[g]<0)return 12;}
+ auto await=[&](auto ready){for(unsigned n=0;!ready();++n){if(n==100000)return false;usleep(100);}return true;};
+ if(!await([&]{return shared->ready.load()==2;})){for(auto pid:groups)kill(pid,SIGKILL);return 13;}
+ for(unsigned i=0;i<2;++i){if(views[i]>=0)::close(views[i]);views[i]=-1;}
+ std::ofstream leases("/output/task-leases.csv");leases<<"stage,version,program_id,expected_live,live,pass\n";
+ auto check=[&](const char *stage,bool first,bool second){
+  for(unsigned i=0;i<ids.size();++i){bool wanted=(i<4?first:second)&&!native;bool live=false,known=false;
+   for(unsigned n=0;n<1000;++n){int fd=bpf_prog_get_fd_by_id(ids[i]);if(fd>=0){::close(fd);live=true;known=true;}else{live=false;known=errno==ENOENT;}
+    if(known&&live==wanted)break;usleep(1000);
+   }
+   bool pass=known&&live==wanted;errors+=!pass;leases<<stage<<','<<(i/4)<<','<<ids[i]<<','<<wanted<<','<<live<<','<<pass<<'\n';
+  }leases.flush();
+ };
+ check("task-only",true,true);shared->go.store(1);
+ if(!await([&]{return shared->arrived[0].load()==4&&shared->arrived[1].load()==4;})){for(auto pid:groups)kill(pid,SIGKILL);return 14;}
+ check("after-fork-exec-busybox",true,true);
+ shared->release[0].store(1);if(!await([&]{return shared->restored[0].load()==1;})){for(auto pid:groups)kill(pid,SIGKILL);return 15;}
+ check("first-restored-peer-live",false,true);
+ shared->release[1].store(1);if(!await([&]{return shared->restored[1].load()==1;})){for(auto pid:groups)kill(pid,SIGKILL);return 16;}
+ check("both-restored-tasks-live",false,false);
+ shared->release[0].store(2);shared->release[1].store(2);
+ for(auto pid:groups){int status=0;if(waitpid(pid,&status,0)!=pid||!WIFEXITED(status)||WEXITSTATUS(status))++errors;}
+ for(unsigned g=0;g<2;++g)for(unsigned phase=0;phase<4;++phase)errors+=shared->results[g][phase]!=(g*100+phase+1);
+ munmap(shared,sizeof(Shared));return errors;
+}
 int main(int argc,char **argv){
  if(argc==4&&!strcmp(argv[1],"exec")){Shared shared{};std::string prefix="/output/exec-"+std::to_string(getpid());std::ofstream checks(prefix+".checks.csv"),times(prefix+".cost.csv");checks<<"pid,pgid,group,phase,kind,input,result0,result1,errno0,errno1,pass,oracle_before,oracle_after\n";times<<"pid,group,phase,function,sample,total_ns,calls,pass\n";return exercise(atoi(argv[2]),atoi(argv[3]),&shared,false,checks,times)?1:0;}
- if(argc==3&&!strcmp(argv[1],"original")){int views[2]={-1,-1};int errors=run_groups(views,true,false,true);std::ofstream("/output/summary.csv")<<"errors,groups,exports,versions,observed\n"<<errors<<",2,0,0,0\n";return errors?1:0;}
+ if(argc==3&&!strcmp(argv[1],"original")){int views[2]={-1,-1};int errors=!strcmp(argv[2],"leases")?run_task_leases(views,true,true,{}):run_groups(views,true,false,true);std::ofstream("/output/summary.csv")<<"errors,groups,exports,versions,observed\n"<<errors<<",2,0,0,0\n";return errors?1:0;}
  if(argc!=3)return 2;bool native=!strcmp(argv[1],"native"),observed=!strcmp(argv[2],"observed");
  std::ofstream admission("/output/admission.csv");admission<<"version,function,load_rc,compiled_id,native_id,target\n";
  std::ofstream journal("/output/publication.csv");journal<<"operation,version,result\n";
@@ -118,7 +158,7 @@ int main(int argc,char **argv){
  // Drop producer program descriptors before the process groups enter. Views
  // alone retain all graphs; tasks retain a selected view independently of fd.
  for(auto &version:programs)for(auto &p:version)close(p);
- errors+=run_groups(views,native,observed);
+ errors+=!strcmp(argv[2],"leases")?run_task_leases(views,native,false,program_ids):run_groups(views,native,observed);
  for(auto *link:links)bpf_link__destroy(link);
  std::ofstream calls("/output/observed.csv");calls<<"pid,slot,calls\n";
  if(counts>=0){struct Key{unsigned pid,slot;}key{},next{};bool first=true;while(!bpf_map_get_next_key(counts,first?nullptr:&key,&next)){key=next;first=false;unsigned long long n=0;if(!bpf_map_lookup_elem(counts,&key,&n))calls<<key.pid<<','<<key.slot<<','<<n<<'\n';}::close(counts);}

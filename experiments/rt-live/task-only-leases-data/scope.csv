@@ -1,0 +1,7 @@
+measure,value,scope
+primary task-entry exports,4,"two O0/O2 versions,two process groups;no new unique function"
+task-only observer-free lifetime checks,64,32 native negative control plus32 compiled;four stages
+observed regression calls,810,separate observed regression arm;not observer-free primary
+new timing samples,0,per-call costs unknown
+PoC5 accepted,0,sleeping/queued/two-layout joint state/effect composition open
+PoC6 accepted,0,different stateful scheduler algorithms and automatic invariant composition open

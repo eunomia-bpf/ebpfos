@@ -1,0 +1,3 @@
+path,bytes,sha256,members,CRC_readback
+results/rt-task-only-leases-20261017-01/inputs.zip,3046845,722c17002e9a37505fbc89d91809efb42e4c391ab92b8ee6e5a8c3b2766236d6,38,passed
+results/rt-task-only-leases-20261017-01/outputs.zip,223130,43b095e09fc7a0e660861c63af3204684e085cda15e627e0b9b9a0e33f11f468,307,passed
