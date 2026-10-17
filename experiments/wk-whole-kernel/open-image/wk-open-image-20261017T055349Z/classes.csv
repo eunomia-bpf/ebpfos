@@ -1,28 +1,28 @@
 cause,functions,owner
-native-boundary,1283,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1269,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,937,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",920,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,585,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,546,V
-ownership: # must be referenced or trusted,460,U
+native-boundary,1294,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1271,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,945,U
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",923,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,588,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,550,V
+ownership: # must be referenced or trusted,463,U
 pointer_provenance: # invalid mem access 'scalar',229,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),151,V
 other: pointer store: destination is not writable,136,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",126,V
-unresolved_symbol: unresolved extern or call binding,108,P
+unresolved_symbol: unresolved extern or call binding,110,P
 codegen: unsupported argument ABI,94,V
 memory_bounds: access beyond BTF type bounds,79,V
 other: # type=scalar expected=fp,71,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",65,V
 other: # cannot write into rdonly_untrusted_mem,57,V
-"memory_bounds: invalid access to map value, value_size=# off=# size=#",53,V
-field_authority: pointer store: field authority missing for func## type=# off=# size=#,48,U
-"memory_write_authority: write into map forbidden, value_size=# off=# size=#",47,V
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",55,V
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,49,U
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",48,V
 ownership: Unreleased reference id=# alloc_insn=#,46,U
 btf_prototype: arg## fixed memory cannot erase typed write authority,45,V
 btf_metadata: pointer store: stored value is not a BTF pointer,41,V
-"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",37,V
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",40,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,37,V
 other: # is ptr_<type> invalid negative access: off=-#,33,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,33,V
@@ -50,16 +50,16 @@ pointer_provenance: Possibly NULL pointer passed to trusted arg4,11,V
 pointer_provenance: # bitwise operator &= on pointer prohibited,10,V
 "pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",10,V
 return_abi: At subprogram exit the register # is not a scalar value (map_value),10,V
+offset_bounds: math between mem pointer and register with unbounded min value is not allowed,9,V
 "other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",9,V
 native-reconcile: unresolved compiler packet ABI at native boundary,8,V
 "other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",8,V
-offset_bounds: math between mem pointer and register with unbounded min value is not allowed,7,V
 offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,7,V
+offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,7,V
 offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,7,V
 other: pointer store: immediate is not a nullable null pointer,7,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),7,V
 btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,6,V
-offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,6,V
 "other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",6,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),6,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),6,V
@@ -72,6 +72,7 @@ codegen: unsupported LLVM opcode,4,U
 "native-boundary: {""native_scalar_results"":#}
 {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",4,V
 offset_bounds: value -# makes mem pointer be out of bounds,4,V
+"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",4,V
 other: cannot access ptr member module with moff # in struct (anon) with off # size #,4,V
 other: kernel function notifier_chain_register args## pointer type PTR  is not supported,4,V
 other: kernel function sized_strscpy args## pointer type INT char is not supported,4,V
@@ -86,7 +87,6 @@ codegen: only small returns supported,3,V
 no_diagnostic,3,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,3,V
 other: # cannot write into rdonly_mem,3,V
-"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",3,V
 other: # pointer |= pointer prohibited,3,V
 "other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",3,V
 other: kernel function kvfree args## pointer type UNKNOWN  is not supported,3,V
@@ -118,6 +118,7 @@ other: kernel function vfree args## pointer type UNKNOWN  is not supported,2,V
 other: negative offset trusted_ptr_ ptr # off=-# disallowed,2,V
 other: type_id=# offset=# size=#,2,V
 other: variable percpu_ptr_ access var_off=(#; #) disallowed,2,V
+"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",2,V
 return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),2,V
 stack: invalid write to stack # off=# size=#,2,U
 assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,1,P
@@ -288,9 +289,13 @@ native-boundary: native inline __preempt_count_add in tracing_saved_cmdlines_siz
 "native-boundary: native inline __preempt_count_add in work_grab_pending: refused frame: non-scalar, computa",1,V
 native-boundary: native inline __preempt_count_dec_and_test in __get_user_pages: refused frame: inline fram,1,V
 native-boundary: native inline __preempt_count_dec_and_test in bpf_hash_map_seq_stop: refused frame: inline,1,V
+native-boundary: native inline __preempt_count_dec_and_test in do_remap_pfn_range: refused frame: inline fr,1,V
+native-boundary: native inline __preempt_count_dec_and_test in do_swap_page: refused frame: inline frame is,1,V
 native-boundary: native inline __preempt_count_dec_and_test in ebpfos_executor_root_lease_end: refused fram,1,V
 native-boundary: native inline __preempt_count_dec_and_test in filemap_fault_recheck_pte_none: refused fram,1,V
 native-boundary: native inline __preempt_count_dec_and_test in folio_batch_move_lru: refused frame: inline ,1,V
+native-boundary: native inline __preempt_count_dec_and_test in insert_page: refused frame: inline frame is ,1,V
+native-boundary: native inline __preempt_count_dec_and_test in insert_pages: refused frame: inline frame is,1,V
 native-boundary: native inline __preempt_count_dec_and_test in move_folios_to_lru: refused frame: inline fr,1,V
 native-boundary: native inline __preempt_count_dec_and_test in nbcon_cpu_emergency_exit: refused frame: inl,1,V
 native-boundary: native inline __preempt_count_dec_and_test in perf_output_end: refused frame: inline frame,1,V
