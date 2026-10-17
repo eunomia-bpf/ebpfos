@@ -18,7 +18,7 @@ Open-boundary first stops: [Cause-only frontier, body/load PCs and missing nativ
 
 Target **kernel/sched**: all827 measured independently; **646 compiled /323 own /323 complete objects admitted**. Own admissions:235 logic/42 trace-forwarders/44 tracing/2 initstubs;new links:+5 logic/0 wrappers. [Complete scope/CSVs](open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md). Last closed cut **814/346/82**; boundary/compiler changed, so Δ−168/−23 is unisolated.
 
-**390 currently compiled but unlinked:229 named refusals /75 not checked /86 admitted without a current link receipt.** Twelve of268 resident scheduler names use previously verified artifacts that do not compile in this stricter context.
+**390 currently compiled but unlinked:229 named refusals /75 not checked /86 admitted without a current link receipt.** Twelve of268 resident scheduler names use previously verified artifacts that do not compile in this stricter context. [Route all86](open-image/wk-open-image-20261017T055349Z/scheduler/runtime-routing/analysis.md):40 argument-contract(38 wrappers/2 logic),9 no entry site,6 non-live text,2 attachment refusals;22 emitted/unmeasured without link evidence.
 
 | Normalized cause (current compiled gap) | Functions | Owner |
 |---|---:|---|

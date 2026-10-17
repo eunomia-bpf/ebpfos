@@ -1,0 +1,11 @@
+cause,functions,owner,phases,kinds
+native entry argument contract unavailable,40,P/RT,"{""preparation"": 40}","{""scheduler logic and initialization"": 2, ""trace-forwarding wrappers"": 38}"
+emitted preparation; no completed batch07 link receipt,11,RT,"{""pending or unrecorded later load"": 11}","{""scheduler logic and initialization"": 11}"
+no preparation record in inspected intake,11,RT,"{""unmeasured"": 11}","{""boot initstub wrappers"": 1, ""scheduler logic and initialization"": 10}"
+native entry has no tracing patch site,9,RT,"{""preparation"": 9}","{""scheduler logic and initialization"": 9}"
+native entry outside live core text,6,RT,"{""preparation"": 6}","{""boot initstub wrappers"": 1, ""scheduler logic and initialization"": 5}"
+entry attachment rejected before instruction verification,2,RT,"{""kernel load"": 2}","{""scheduler logic and initialization"": 2}"
+native entry ABI missing in replacement selection,2,P/RT,"{""preparation"": 2}","{""scheduler logic and initialization"": 1, ""tracepoint/perf instrumentation"": 1}"
+native entry register ABI exceeds available lowering,2,P/RT,"{""preparation"": 2}","{""trace-forwarding wrappers"": 1, ""tracepoint/perf instrumentation"": 1}"
+undefined executable operand in replacement source,2,U,"{""preparation"": 2}","{""scheduler logic and initialization"": 2}"
+native entry result contract unavailable,1,P/RT,"{""preparation"": 1}","{""scheduler logic and initialization"": 1}"
