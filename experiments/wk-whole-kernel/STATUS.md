@@ -4,21 +4,21 @@
 
 | Scope | Linked in place | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Target kernel/sched | **262/827** | 4 sampled (any wave) | Unmeasured |
-| VFS core fs/*.c | **86/1,684** | 0 sampled (any wave) | Unmeasured |
-| Whole image | **1,757/20,965** | 15 sampled (any wave) | Unmeasured |
-| BusyBox paths | **138/1,012** | 14 sampled (any wave) | Unmeasured |
+| Target kernel/sched | **263/827** | 4 sampled (any wave) | Unmeasured |
+| VFS core fs/*.c | **97/1,684** | 0 sampled (any wave) | Unmeasured |
+| Whole image | **2,140/20,965** | 15 sampled (any wave) | Unmeasured |
+| BusyBox paths | **139/1,012** | 14 sampled (any wave) | Unmeasured |
 
-[RT1757 three-arm switch](../rt-live/image-intake-analysis.md): both switched guests restore all entries,0 errors;2 normal final-cohort workload blocks match native. Samples are lower bounds;8,292 recursion misses. Instrumented body/callee Δ−10..+555ns does not isolate binding cost. [Scope readback](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
+[RT2140 three-arm switch](../rt-live/image-intake-analysis.md): both switched guests restore all entries,0 errors;2 normal final-cohort workload blocks match native. Samples are lower bounds;11,568 recursion misses. Instrumented body/callee Δ0..+890ns does not isolate binding cost. [Scope readback](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
 <!-- END WK REAL ENTRY -->
 
-Open-boundary whole image: **253 own admitted /495 compiled /640 completed of20,965**;20,325 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **276 own admitted /549 compiled /704 completed of20,965**;20,261 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 Open-boundary first stops: [Cause-only frontier, body/load PCs and missing native targets](open-image/wk-open-image-20261017T055349Z/frontier-analysis.md); actual scope refusals preserved, measured flags unchanged.
 
 Target **kernel/sched**: **814 compiled /346 own /82 closed of827**,Δ0/+36/0. Gains:35 logic/1 initstub;0 trace-forwarders/0 tracing. [812 audited KVM receipts](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261017T043830Z/analysis.md). Compiler/image changed; no single-rule attribution.
 
-**552 compiled but unlinked:348 named refusals /88 not checked /116 admitted without a current link receipt.** Runtime entry/link outcomes for the116 remain unmeasured.
+**551 compiled but unlinked:347 named refusals /88 not checked /116 admitted without a current link receipt.** Runtime entry/link outcomes for the116 remain unmeasured.
 
 | Normalized cause (gap only) | Functions | Owner |
 |---|---:|---|
@@ -33,7 +33,7 @@ Target **kernel/sched**: **814 compiled /346 own /82 closed of827**,Δ0/+36/0. G
 | Inline assembly | 0 | P |
 | Unimplemented opcode | 0 | U |
 
-[Every cause/PC/owner](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261017T043830Z/linked-gap/analysis.md). Uncompiled callees by overlapping gap reach: wake_q_add527,do_idle2,housekeeping_setup2. Real compiled global callees are required in closed cuts; no placeholders.
+[Every cause/PC/owner](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261017T043830Z/linked-gap/analysis.md). Uncompiled callees by overlapping gap reach: wake_q_add526,do_idle2,housekeeping_setup2. Real compiled global callees are required in closed cuts; no placeholders.
 
 Scoped open boundary BusyBox: **931 compiled /185 own /19 closed of1,012 (1.88%)**;Δ+2/−3/+1. First stops:13 newly admitted,2 advanced(kernel-globals),16 regressed. Overlapping blockers: do_no_restart_syscall975; console/semaphore965. Goal810 closed,791 short. [All flags/stops](../../docs/history/wk-runs/wk-busybox-open-scope-20261017T030348Z-result/analysis.md).
 
