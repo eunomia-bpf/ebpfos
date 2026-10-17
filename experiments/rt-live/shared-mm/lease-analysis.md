@@ -18,7 +18,8 @@ Only its own selection request transport and backing descriptor remain. The
 controller closes its producer views and backing file too. The two unused
 unchanged-source graphs disappear; the two selected policy graphs stay live.
 No program-count, fd-count or successful load substitutes for these actual
-program-ID lookup observations.
+program-ID lookup observations. ID disappearance does not establish the timing
+of RCU-delayed physical code-page reclamation.
 
 Group0 makes a shared file VMA and forks. The controller is a subreaper, waits
 for the group0 leader to exit, then allows its descendant to call real mmap

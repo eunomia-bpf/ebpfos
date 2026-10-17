@@ -640,3 +640,93 @@ Batch16 scratch retires after this evidence is pushed. Two reusable RT build
 roots remain below3GiB.
 
 After `fa4aaa8e0` was pushed, [retirement](image-intake-data/batch-16/retirement.csv) removed 38,801 completed files / 238,575,616 allocated bytes across 10 owned preparation,raw,dump and build paths. Raw directory citations above are now historical. All 6,855 canonical 2,284-cohort-plus-one-scoped-repair object/authority/final-IR references, both manifests, both execution-image pairs, exact source/executable/refusal/rollback replays and shared-mm archives remain hash-identical. [Readback checks](image-intake-data/batch-16/retirement-checks.csv). All retained ZIP archives passed full CRC before retirement; no live reader referenced a removed path and no foreign path was removed. Two reusable RT roots remain below3GiB.
+
+### Batch17:20 fresh arrivals plus the repaired mutex,2,305 together
+
+**Whole image linked in place:2,305 together (+21),74 modules, kernel/sched268;
+canonical BusyBox143/1,012.** One bounded32-complete-offer cut emits20 fresh
+entries;the independently repaired `mutex_spin_on_owner` ready triple adds
+one more. All21 actually link with the preceding2,284 in the same running
+guest;there are no live-load refusals. This is not a whole-image compiler or
+admission batch, and the repair adds no new WK verifier admission.
+[Functions](image-intake-data/batch-17/functions.csv),
+[modules](image-intake-data/batch-17/modules.csv),
+[offers](image-intake-data/batch-17/offer-receipts.csv).
+
+Twelve preparation refusals remain explicit: eight DMA tracing entries need
+native argument-register lowering (six to eight formals);`dma_vmap_noncontiguous`
+refuses its emitted native result contract;`rcu_spawn_core_kthreads` refuses
+physical-result-register lowering;`rcu_softirq_qs` and `rcutree_report_cpu_dead`
+retain executable-operand/poison-control dependency stops. None is substituted
+with a placeholder, hidden by bytecode rewriting or given execution credit.
+[Exact preparation diagnostics](image-intake-data/batch-17/preparation.csv),
+[candidate outcomes](image-intake-data/batch-17/candidates.csv).
+
+Separate native,normal switch and forced rollback KVM guests all export checked
+receipts. Both switched arms admit/link/restore2,305 through19 journals,zero
+controller errors;154,258 actual entry-byte checks match. Native has two
+complete BusyBox output blocks,normal279 (two at full cohort),forced281
+(zero at full cohort). Every complete body equals the separately booted native
+body. The forced arm has an incomplete384-byte tail and `workload_ok=false`;
+it receives binding restoration credit,not complete workload or semantic
+state/effect rollback credit.
+[Arms](image-intake-data/batch-17/arms.csv),
+[progress](image-intake-data/batch-17/progress.csv),
+[entry checks](image-intake-data/batch-17/entry-byte-parts.csv),
+[workload](image-intake-data/batch-17/workload.csv).
+
+The existing automatic removable sampler records368,634 instrumented spans:
+53,404 native,167,661 normal,147,569 forced. Fifteen of16 selected functions
+have actual timing rows. Normal per-function/version median deltas are
+-10..+490ns;the upper row is `update_curr_fair` version1,216 compiled/two
+native samples,median1860/1370ns,p9974552ns,maximum155003ns. These unpaired,
+state-dependent instrumented body/callee spans do not isolate binding overhead
+or establish a causal compiler gain. Empty rows,exclusions and recursion
+misses remain explicit. No new targeted timing study is run. All21 additions,
+including the repaired mutex in this combined run,are individually unsampled;
+the previous scoped8,966-entry mutex result is historical,not a hit count for
+this cohort. [Costs](image-intake-data/batch-17/sampled-costs.csv),
+[attachments](image-intake-data/batch-17/sampled-attachments.csv),
+[exclusions](image-intake-data/batch-17/sampled-exclusions.csv),
+[misses](image-intake-data/batch-17/sampled-misses.csv).
+
+The automatic scalar comparison has453 common input observations for
+`fault_in_kernel_space` (normal131/99,forced130/93),zero mismatches. The other
+2,304 individual source/effect differentials are unknown;aggregate BusyBox
+output equality is not their semantic proof.
+[Differentials](image-intake-data/batch-17/sampled-differentials.csv).
+Static inspection preserves21 roots,8,530 instruction rows and four aligned
+native caller edges,including one-hop boundaries/tail forwarders. These are
+actual machine-code dumps,not a transitive closure or execution trace.
+[Instructions](image-intake-data/batch-17/instructions.csv),
+[counts](image-intake-data/batch-17/code-counts.csv),
+[callers](image-intake-data/batch-17/native-callers.csv).
+
+All6,915 canonical object/authority/final-IR references in the current manifest
+are retained outside prunable build leaves. The repaired ready triple also
+remains at its original canonical location. Exact source/executable replays
+and compact actual controller/refusal/rollback receipts pass CRC readback.
+[Archives](image-intake-data/batch-17/input-archives.csv),
+[receipts](image-intake-data/batch-17/retained-receipts.csv).
+Raw: `results/rt-image-intake-20261017-01/batch-17/{native,compiled,failure}/`.
+All three use4 CPUs/2GiB,TSC before/after and the actual existing runtime358
+image. [Image hashes and Linux versions](image-intake-data/batch-17/images.csv)
+identify execution,not a later repository kernel gitlink. LLVM18.1.3,L1
+extensions,inherited2,048-subprogram ceiling and1,000,000 processed-instruction
+limit remain. No kernel,verifier semantics,JIT,budget,KOperation or ordinary
+selector changes.
+
+Per-process progress is the independent [task-owned lease experiment](shared-mm/lease-analysis.md)
+pushed in `770aa7d72`:45 final functional/18 lifecycle checks,four observed
+compiled calls;fork child executes after creator exit/all producer views close,
+its graph ID retires while peer stays live,and the peer manipulates the creator
+VMA afterward. ENOENT is required for disappearance;this does not establish
+physical code-page reclamation timing. No new stateful scheduler algorithm,
+IRQ/kernel-worker propagation,general mixed-state proof or joint effect rollback
+claim. The three fixed headline categories remain distinct.
+
+Cleanup already pushed in `0224cd747`:230 completed lease-test files /
+15,360,000 allocated bytes across four owned build/raw paths;all6,855 then-current
+canonical references and four exact replay archives stayed hash-identical,and
+seven functional tables reproduced byte-for-byte. Batch17 completed scratch
+retires only after this evidence is pushed. Two reusable RT roots stay below3GiB.

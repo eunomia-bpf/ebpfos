@@ -1,0 +1,5 @@
+function,caller,address,bytes,instruction
+mutex_spin_on_owner,__mutex_lock,0xffffffff8162ee93,e88868c1ff,call   ffffffff81245720 <mutex_spin_on_owner>
+mutex_spin_on_owner,__mutex_lock,0xffffffff8162f204,e81765c1ff,call   ffffffff81245720 <mutex_spin_on_owner>
+mutex_spin_on_owner,__ww_mutex_lock,0xffffffff81632ba8,e8732bc1ff,call   ffffffff81245720 <mutex_spin_on_owner>
+mutex_spin_on_owner,__ww_mutex_lock,0xffffffff81633121,e8fa25c1ff,call   ffffffff81245720 <mutex_spin_on_owner>

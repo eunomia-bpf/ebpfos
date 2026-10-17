@@ -1,0 +1,33 @@
+function,module,status,stage,reason,diagnostic
+__bpf_trace_dma_alloc_sgt,kernel/dma,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__bpf_trace_dma_alloc_sgt"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""__bpf_trace_dma_alloc_sgt"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""__bpf_trace_dma_alloc_sgt"", ""native_arguments"": 7, ""status"": ""native_register_limit""}], ""source"": ""closure-selection""}"
+__bpf_trace_dma_alloc_class,kernel/dma,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__bpf_trace_dma_alloc_class"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""__bpf_trace_dma_alloc_class"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""__bpf_trace_dma_alloc_class"", ""native_arguments"": 8, ""status"": ""native_register_limit""}], ""source"": ""closure-selection""}"
+__bpf_trace_dma_free_class,kernel/dma,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__bpf_trace_dma_free_class"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""__bpf_trace_dma_free_class"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""__bpf_trace_dma_free_class"", ""native_arguments"": 7, ""status"": ""native_register_limit""}], ""source"": ""closure-selection""}"
+__bpf_trace_dma_map,kernel/dma,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__bpf_trace_dma_map"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""__bpf_trace_dma_map"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""__bpf_trace_dma_map"", ""native_arguments"": 7, ""status"": ""native_register_limit""}], ""source"": ""closure-selection""}"
+__bpf_trace_dma_map_sg,kernel/dma,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__bpf_trace_dma_map_sg"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""__bpf_trace_dma_map_sg"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""__bpf_trace_dma_map_sg"", ""native_arguments"": 7, ""status"": ""native_register_limit""}], ""source"": ""closure-selection""}"
+__bpf_trace_dma_map_sg_err,kernel/dma,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__bpf_trace_dma_map_sg_err"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""__bpf_trace_dma_map_sg_err"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""__bpf_trace_dma_map_sg_err"", ""native_arguments"": 7, ""status"": ""native_register_limit""}], ""source"": ""closure-selection""}"
+__bpf_trace_dma_unmap,kernel/dma,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__bpf_trace_dma_unmap"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""__bpf_trace_dma_unmap"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""__bpf_trace_dma_unmap"", ""native_arguments"": 6, ""status"": ""native_register_limit""}], ""source"": ""closure-selection""}"
+__bpf_trace_dma_unmap_sg,kernel/dma,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""__bpf_trace_dma_unmap_sg"", ""reason"": ""native_entry_abi"", ""status"": ""needs_register_abi_lowering""}], ""function"": ""__bpf_trace_dma_unmap_sg"", ""status"": ""native_entry_dependency""}], ""register_refusals"": [{""function"": ""__bpf_trace_dma_unmap_sg"", ""native_arguments"": 6, ""status"": ""native_register_limit""}], ""source"": ""closure-selection""}"
+cond_synchronize_rcu,kernel/rcu,emitted,,,{}
+cond_synchronize_rcu_expedited,kernel/rcu,emitted,,,{}
+cond_synchronize_rcu_expedited_full,kernel/rcu,emitted,,,{}
+cond_synchronize_rcu_full,kernel/rcu,emitted,,,{}
+dma_direct_free_pages,kernel/dma,emitted,,,{}
+dma_vmap_noncontiguous,kernel/dma,native,emit,native-entry: emitted_native_contract_result,{}
+get_state_synchronize_rcu,kernel/rcu,emitted,,,{}
+get_state_synchronize_rcu_full,kernel/rcu,emitted,,,{}
+poll_state_synchronize_rcu,kernel/rcu,emitted,,,{}
+poll_state_synchronize_rcu_full,kernel/rcu,emitted,,,{}
+rcu_cpu_beenfullyonline,kernel/rcu,emitted,,,{}
+rcu_cpu_kthread_park,kernel/rcu,emitted,,,{}
+rcu_cpu_kthread_setup,kernel/rcu,emitted,,,{}
+rcu_cpu_online,kernel/rcu,emitted,,,{}
+rcu_cpu_stall_reset,kernel/rcu,emitted,,,{}
+rcu_exp_batches_completed,kernel/rcu,emitted,,,{}
+rcu_softirq_qs,kernel/rcu,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": ""rcu_softirq_qs"", ""function"": ""rcu_softirq_qs"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""rcu_softirq_qs"", ""function"": ""rcu_softirq_qs"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""rcu_softirq_qs"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+rcu_request_urgent_qs_task,kernel/rcu,emitted,,,{}
+rcu_spawn_core_kthreads,kernel/rcu,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""rcu_spawn_core_kthreads"", ""reason"": ""native_entry_abi"", ""status"": ""physical_result_register""}], ""function"": ""rcu_spawn_core_kthreads"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"
+rcu_watching_zero_in_eqs,kernel/rcu,emitted,,,{}
+rcutree_dead_cpu,kernel/rcu,emitted,,,{}
+rcutree_dying_cpu,kernel/rcu,emitted,,,{}
+rcutree_report_cpu_dead,kernel/rcu,native,emit,emit: 1,"{""refused"": [{""dependencies"": [{""callee"": ""rcutree_report_cpu_dead"", ""function"": ""rcutree_report_cpu_dead"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}, {""callee"": ""rcutree_report_cpu_dead"", ""function"": ""rcutree_report_cpu_dead"", ""reason"": ""undefined_executable_operand"", ""status"": ""poison_control""}], ""function"": ""rcutree_report_cpu_dead"", ""status"": ""missing_compiled_dependency""}], ""source"": ""closure-selection""}"
+swiotlb_dev_init,kernel/dma,emitted,,,{}
