@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+16400,acpi_fwnode_device_dma_supported,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16401,acpi_fwnode_device_get_dma_attr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16402,acpi_fwnode_property_present,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",10,10,V
+16403,acpi_fwnode_property_read_int_array,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+16404,acpi_fwnode_property_read_string_array,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",19,19,V
+16405,acpi_fwnode_get_name,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16406,acpi_fwnode_get_name_prefix,1,rejected,-22,ownership: # must be referenced or trusted,19,19,U
+16407,acpi_node_get_parent,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16408,acpi_get_next_present_subnode,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16409,acpi_fwnode_get_named_child_node,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16410,acpi_fwnode_get_reference_args,0,not_compiled,,codegen: unsupported argument ABI,,,V
+16411,acpi_graph_get_next_endpoint,1,rejected,-22,ownership: # must be referenced or trusted,42,42,U
+16412,acpi_graph_get_remote_endpoint,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16413,acpi_fwnode_get_parent,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16414,acpi_fwnode_graph_parse_endpoint,1,rejected,-22,ownership: # must be referenced or trusted,22,22,U
+16415,acpi_fwnode_irq_get,1,admitted,0,,,,
+16416,acpi_graph_get_child_prop_value,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,15,15,V
+16417,acpi_get_next_subnode,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16418,is_acpi_graph_node,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16419,stop_on_next,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+16420,acpi_data_get_property,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",108,108,V
+16421,acpi_parse_string_ref,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16422,acpi_get_ref_args,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16423,acpi_nondev_subnode_tag,1,admitted,0,,,,
+16424,acpi_node_prop_read,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16425,acpi_node_prop_get,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16426,is_acpi_data_node,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16427,acpi_dev_get_property,1,rejected,-22,ownership: # must be referenced or trusted,18,18,U
+16428,__acpi_node_get_property_reference,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",29,29,V
+16429,acpi_data_add_props,1,rejected,-22,ownership: # must be referenced or trusted,17,17,U
+16430,acpi_init_properties,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+16431,acpi_extract_properties,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+16432,acpi_enumerate_nondev_subnodes,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+16433,acpi_tie_nondev_subnodes,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16434,acpi_untie_nondev_subnodes,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16435,acpi_nondev_subnode_extract,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16436,acpi_free_properties,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16437,acpi_destroy_nondev_subnodes,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16438,acpi_free_device_properties,1,rejected,-13,other: pointer store: destination is not writable,17,17,V
+16439,acpi_lpat_temp_to_raw,1,admitted,0,,,,
+16440,acpi_lpat_raw_to_temp,1,admitted,0,,,,
+16441,acpi_lpat_get_conversion_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+16442,acpi_lpat_free_conversion_table,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,10,10,V
+16443,lpit_read_residency_count_address,1,admitted,0,,,,
+16444,acpi_init_lpit,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16445,low_power_idle_cpu_residency_us_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16446,lpit_read_residency_counter_us,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16447,low_power_idle_system_residency_us_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16448,acpi_init_pcc,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16449,acpi_pcc_address_space_handler,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16450,acpi_pcc_address_space_setup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16451,pcc_rx_callback,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+16452,__initstub__kmod_acpi__188_211_mrrm_init6,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16453,mrrm_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+16454,acpi_parse_mrrm,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16455,add_boot_memory_ranges,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16456,remote_region_id_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16457,local_region_id_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16458,node_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16459,length_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16460,base_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+16461,acpi_mrrm_max_mem_region,1,admitted,0,,,,
+16462,acpi_ds_get_buffer_field_arguments,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+16463,acpi_ds_execute_arguments,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U

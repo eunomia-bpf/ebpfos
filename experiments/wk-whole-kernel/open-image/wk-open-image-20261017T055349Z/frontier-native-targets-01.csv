@@ -84,6 +84,7 @@ __apply_to_page_range,7,P
 __bitmap_weight,7,P
 __nbcon_atomic_flush_pending,7,P
 __trace_array_vprintk,7,P
+acpi_handle_printk,7,P
 bpf_async_cancel_and_free,7,P
 bpf_find_containing_subprog,7,P
 bpf_link_put,7,P
@@ -117,7 +118,6 @@ __hmac_sha256_preparekey,6,P
 __queue_work,6,P
 __sha256_final,6,P
 __shmem_file_setup,6,P
-acpi_handle_printk,6,P
 alloc_and_copy_ftrace_hash,6,P
 bpf_link_free,6,P
 btf_type_id_resolve,6,P
@@ -227,6 +227,7 @@ _parse_integer,4,P
 _perf_event_disable,4,P
 _perf_event_enable,4,P
 access_process_vm,4,P
+acpi_attach_data,4,P
 acpi_debug_print,4,P
 acpi_decode_space,4,P
 acpi_default_enumeration,4,P
@@ -375,8 +376,8 @@ __wrmsr_safe_on_cpu,3,P
 __x86_pmu_enable_event,3,P
 __zone_watermark_ok,3,P
 _e820__mapped_any,3,P
-acpi_attach_data,3,P
 acpi_bus_private_data_handler,3,P
+acpi_detach_data,3,P
 acpi_dev_resource_memory,3,P
 acpi_ec_unmask_events,3,P
 acpi_get_gpe_status,3,P
@@ -707,7 +708,6 @@ acpi_bus_check_add,2,P
 acpi_bus_get_status,2,P
 acpi_bus_init_power,2,P
 acpi_create_platform_device,2,P
-acpi_detach_data,2,P
 acpi_dev_ioresource_flags,2,P
 acpi_dev_match_cb,2,P
 acpi_dev_resource_address_space,2,P
@@ -717,6 +717,7 @@ acpi_ec_put_query_handler,2,P
 acpi_enable_gpe_cond,2,P
 acpi_evaluate_reference,2,P
 acpi_execute_reg_methods,2,P
+acpi_free_device_properties,2,P
 acpi_free_pnp_ids,2,P
 acpi_get_devices,2,P
 acpi_get_object_info,2,P
@@ -726,6 +727,7 @@ acpi_irq,2,P
 acpi_locate_initial_tables,2,P
 acpi_map_cpuid,2,P
 acpi_mipi_data_tag,2,P
+acpi_nondev_subnode_tag,2,P
 acpi_object_path,2,P
 acpi_power_resource_remove_dependent,2,P
 acpi_power_resources_list_free,2,P
@@ -734,6 +736,7 @@ acpi_set_gpe_wake_mask,2,P
 acpi_sysfs_add_hotplug_profile,2,P
 acpi_table_attr_init,2,P
 acpi_table_initrd_scan,2,P
+acpi_table_parse,2,P
 acpi_walk_dep_device_list,2,P
 add_tracer_options,2,P
 alarmtimer_enqueue,2,P
@@ -1637,6 +1640,7 @@ acpi_check_resource_conflict,1,P
 acpi_clear_gpe,1,P
 acpi_data_show,1,P
 acpi_debug_trace,1,P
+acpi_destroy_nondev_subnodes,1,P
 acpi_dev_filter_resource_type,1,P
 acpi_dev_get_irqresource,1,P
 acpi_dev_get_next_consumer_dev_cb,1,P
@@ -1683,11 +1687,13 @@ acpi_mipi_check_crs_csi2,1,P
 acpi_nvs_register,1,P
 acpi_os_map_generic_address,1,P
 acpi_os_map_remove,1,P
+acpi_os_read_iomem,1,P
 acpi_os_unmap_generic_address,1,P
 acpi_osi_dmi_darwin,1,P
 acpi_osi_handler,1,P
 acpi_osi_setup_late,1,P
 acpi_parse_entries_array,1,P
+acpi_parse_mrrm,1,P
 acpi_pcc_cpufreq_init,1,P
 acpi_power_add_resource_to_list,1,P
 acpi_power_get_inferred_state,1,P
@@ -1714,9 +1720,10 @@ acpi_scan_match_handler,1,P
 acpi_scan_table_notify,1,P
 acpi_sysfs_table_handler,1,P
 acpi_table_events_fn,1,P
-acpi_table_parse,1,P
 acpi_tie_acpi_dev,1,P
+acpi_untie_nondev_subnodes,1,P
 acpi_video_bus_device_release,1,P
+add_boot_memory_ranges,1,P
 add_first_hash,1,P
 add_kfunc_in_insns,1,P
 add_next_hash,1,P
@@ -2790,6 +2797,7 @@ move_freepages_block,1,P
 mp_unmap_irq,1,P
 mremap_at,1,P
 mremap_to,1,P
+mrrm_init,1,P
 mseal_apply,1,P
 msr_event_start,1,P
 msr_init,1,P
