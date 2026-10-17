@@ -4,6 +4,8 @@
 [Counts](frontier-counts.csv), [cause-only ranking and owners](frontier-classes.csv).
 [Scheduler logic, trace-forwarding, generated tracing and initstub counts](frontier-kinds.csv)
 are measured membership counts, not gains attributable to a compiler rule; originals outside the scheduler stay separate.
+[Module and canonical BusyBox coverage](frontier-scopes.csv) keeps measured and pending functions distinct.
+Complete-object admission counts real outlined helpers and checked native imports; it does not establish an all-eBPF closure.
 Closure of a compiled image, entry execution and per-call cost are not measured by this open-boundary census.
 The real-callee closed cuts remain separate. No placeholder body or verifier-budget change is introduced.
 

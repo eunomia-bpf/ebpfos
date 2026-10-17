@@ -97,6 +97,21 @@ def render(raw):
             complete_load_admitted=sum(r.get('rc')==0 and r.get('admitted',False) for r in selected)))
     table=out/'frontier-kinds.csv'
     table.write_bytes(csv_bytes(list(kinds[0]),kinds));paths.append(table)
+    with (ROOT/'experiments/wk-module-cut/large-members.csv').open() as stream:
+        vfs={r['function'] for r in csv.DictReader(stream) if r['module']=='fs/*.c'}
+    with (ROOT/'experiments/m2-busybox-set/canonical-executed.tsv').open() as stream:
+        busybox={r['function'] for r in csv.DictReader(stream,delimiter='\t')}
+    scopes=[]
+    for label,names,total in [('kernel/sched',scheduler,827),('VFS core',vfs,1684),
+                              ('BusyBox paths',busybox,1012),('whole image',None,20965)]:
+        selected=[r for r in rows if names is None or r['function'] in names]
+        scopes.append(dict(scope=label,functions=total,measured=len(selected),
+            pending=total-len(selected),compiled=sum(bool(r['compiled']) for r in selected),
+            own_body_admitted=sum(r.get('own_body_verdict')=='admitted' for r in selected),
+            complete_load_admitted=sum(r.get('rc')==0 and r.get('admitted',False) for r in selected),
+            compiled_image_closure='not measured by open-boundary census'))
+    table=out/'frontier-scopes.csv'
+    table.write_bytes(csv_bytes(list(scopes[0]),scopes));paths.append(table)
     analysis=out/'frontier-analysis.md'
     analysis.write_text(f'''# Published own-body first stops
 
@@ -104,6 +119,8 @@ def render(raw):
 [Counts](frontier-counts.csv), [cause-only ranking and owners](frontier-classes.csv).
 [Scheduler logic, trace-forwarding, generated tracing and initstub counts](frontier-kinds.csv)
 are measured membership counts, not gains attributable to a compiler rule; originals outside the scheduler stay separate.
+[Module and canonical BusyBox coverage](frontier-scopes.csv) keeps measured and pending functions distinct.
+Complete-object admission counts real outlined helpers and checked native imports; it does not establish an all-eBPF closure.
 Closure of a compiled image, entry execution and per-call cost are not measured by this open-boundary census.
 The real-callee closed cuts remain separate. No placeholder body or verifier-budget change is introduced.
 
