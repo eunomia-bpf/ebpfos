@@ -1,2 +1,2 @@
-path,bytes,sha256,files
-results/p-cpu-util-physical-abi-20261017/inputs.zip,68525479,3fc7716f844e59b6e18959c62ef4da324c114af4afb6add4927f97af28c692b8,6426
+path,bytes,sha256,files,status
+results/p-cpu-util-physical-abi-20261017/inputs.zip,68525479,3fc7716f844e59b6e18959c62ef4da324c114af4afb6add4927f97af28c692b8,6426,retired after 90f02f2b5 analysis and CSV push

@@ -1,0 +1,100 @@
+receipt,rc,diagnostic
+native-registration-current-uapi.json.gz,1,"4_64.h:119:59: error: unknown type name 'atomic64_t'; did you mean 'atomic_t'?
+  119 | static __always_inline s64 arch_atomic64_fetch_and(s64 i, atomic64_t *v)
+      |                                                           ^~~~~~~~~~
+      |                                                           atomic_t
+/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/types.h:188:3: note: 'atomic_t' declared here
+  188 | } atomic_t;
+      |   ^
+In file included from /workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/native/native_set.c:2:
+In file included from /workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/workqueue.h:9:
+In file included from /workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/alloc_tag.h:13:
+In file included from /workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/cpumask.h:10:
+In file included from /workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/atomic.h:7:
+In file included from /workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/arch/x86/include/asm/atomic.h:174:
+/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/arch/x86/include/asm/atomic64_64.h:129:53: error: unknown type name 'atomic64_t'; did you mean 'atomic_t'?
+  129 | static __always_inline void arch_atomic64_or(s64 i, atomic64_t *v)
+      |                                                     ^~~~~~~~~~
+      |                                                     atomic_t
+/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/types.h:188:3: note: 'atomic_t' declared here
+  188 | } atomic_t;
+      |   ^
+In file included from /workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/native/native_set.c:2:
+In file included from /workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/bpf.h:11:
+In file included from /workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/workqueue.h:9:
+In file included from /workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/alloc_tag.h:13:
+In file included from /workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/cpumask.h:10:
+In file included from /workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/atomic.h:7:
+In file included from /workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/arch/x86/include/asm/atomic.h:174:
+/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/arch/x86/include/asm/atomic64_64.h:137:58: error: unknown type name 'atomic64_t'; did you mean 'atomic_t'?
+  137 | static __always_inline s64 arch_atomic64_fetch_or(s64 i, atomic64_t *v)
+      |                                                          ^~~~~~~~~~
+      |                                                          atomic_t
+/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/types.h:188:3: note: 'atomic_t' declared here
+  188 | } atomic_t;
+      |   ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+3 warnings and 20 errors generated.
+"
+native-registration.json.gz,1,"ld/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/native/native_set.c:2:
+In file included from /workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/bpf.h:22:
+In file included from /workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/kallsyms.h:13:
+In file included from /workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/mm.h:36:
+In file included from /workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/rcuwait.h:6:
+In file included from /workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/sched/signal.h:9:
+/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/sched/task.h:229:39: warning: attribute declaration must precede definition [-Wignored-attributes]
+  229 | DECLARE_LOCK_GUARD_1_ATTRS(task_lock, __acquires(&_T->alloc_lock), __releases(&(*(struct task_struct **)_T)->alloc_lock))
+      |                                       ^
+/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/compiler-context-analysis.h:301:26: note: expanded from macro '__acquires'
+  301 | #define __acquires(...)         __acquires_ctx_lock(__VA_ARGS__)
+      |                                 ^
+/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/compiler-context-analysis.h:168:35: note: expanded from macro '__acquires_ctx_lock'
+  168 | # define __acquires_ctx_lock(...) __ctx_btf_acquires(__VA_ARGS__)
+      |                                   ^
+/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+   14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))
+      |                                                 ^
+/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/sched/task.h:228:1: note: previous definition is here
+  228 | DEFINE_LOCK_GUARD_1(task_lock, struct task_struct, task_lock(_T->lock), task_unlock(_T->lock))
+      | ^
+/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/cleanup.h:561:60: note: expanded from macro 'DEFINE_LOCK_GUARD_1'
+  561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__)               \
+      |                                                                         ^
+/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:144:1: note: expanded from here
+  144 | class_task_lock_constructor
+      | ^
+/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/native/native_set.c:72:39: error: use of undeclared identifier 'BPF_TRACE_REPLACE'; did you mean 'BPF_TRAMP_REPLACE'?
+   72 |                prog->expected_attach_type != BPF_TRACE_REPLACE;
+      |                                              ^~~~~~~~~~~~~~~~~
+      |                                              BPF_TRAMP_REPLACE
+/workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/link-source/include/linux/bpf.h:1532:2: note: 'BPF_TRAMP_REPLACE' declared here
+ 1532 |         BPF_TRAMP_REPLACE, /* more than MAX */
+      |         ^
+43 warnings and 1 error generated.
+"
+kvm/compiled/feed.log.gz,1,
+kvm/compiled/controller.log.gz,1,"libbpf: prog '__wk_load_component': BPF program load failed: -EACCES
+libbpf: failed to load object '/0.o'
+libbpf: prog '__wk_load_component': BPF program load failed: -EACCES
+libbpf: failed to load object '/0.o'
+libbpf: prog '__wk_load_component': BPF program load failed: -EACCES
+libbpf: failed to load object '/0.o'
+libbpf: prog '__wk_load_component': BPF program load failed: -EACCES
+libbpf: failed to load object '/0.o'
+libbpf: prog '__wk_load_component': BPF program load failed: -EACCES
+libbpf: failed to load object '/0.o'
+libbpf: prog '__wk_load_component': BPF program load failed: -EACCES
+libbpf: failed to load object '/0.o'
+libbpf: prog '__wk_load_component': BPF program load failed: -EACCES
+libbpf: failed to load object '/0.o'
+libbpf: prog '__wk_load_component': BPF program load failed: -EACCES
+libbpf: failed to load object '/0.o'
+libbpf: prog '__wk_load_component': BPF program load failed: -EACCES
+libbpf: failed to load object '/0.o'
+libbpf: prog '__wk_load_component': BPF program load failed: -EACCES
+libbpf: failed to load object '/0.o'"

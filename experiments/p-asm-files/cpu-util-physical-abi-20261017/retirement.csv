@@ -1,3 +1,32 @@
 path,files,allocated_bytes,reason
 .build/p-native-binding-bulk-20261014/string-contracts/image-null-compose,44,333123584,pushed original pre-runtime view; common runtime image retained
 .build/p-native-binding-bulk-20261014/string-contracts/entry-intake/contextual,1565,27914240,checkpoint 68fce2cc5 analysis and CSV pushed; no active consumer
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/kvm,14,15245312,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/kvm-null,14,15290368,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/kvm-final,26,30470144,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/shared-kvm,36,45449216,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/family-kvm,5,4403200,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/component,28,14741504,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/component-units,0,0,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/source-units,5,1536000,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/source-complete-units,2,397312,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/restored,8,1527808,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/restored-fresh,8,1445888,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/cpu_util_cfs,17,3989504,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/cpu_util_cfs_boost,17,3989504,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/sched_cpu_util,17,10252288,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/sugov_get_util,17,8400896,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/effective_cpu_util,17,7794688,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/projected,68,31039488,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/new,5,1826816,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+results/p-cpu-util-physical-abi-20261017,549,75829248,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/sugov_get_util.ll,1,2498560,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/cpu_util.ll,1,3186688,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/native-original.ll,1,48574464,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/native-direct-cpu_util.ll,1,3186688,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/register-cpu_util.ll,1,2699264,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/cpu_util_cfs.ll,1,901120,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/provider-cpu_util.ll,1,3182592,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/sched_cpu_util.ll,1,2662400,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/source-group.ll,1,48357376,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/cpu-util/cpu_util_cfs_boost.ll,1,905216,90f02f2b5 analysis and CSV pushed; final replay/component/native views retained
