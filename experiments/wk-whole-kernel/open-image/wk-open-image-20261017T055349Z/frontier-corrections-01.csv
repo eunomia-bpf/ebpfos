@@ -3837,3 +3837,15 @@ sha256_blocks_ni,15495,"native-boundary: {""native_entries"":#,""native_bodies""
 sha256_blocks_avx2,15497,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,irq_fpu_usable
 sha256_blocks_avx,15498,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,irq_fpu_usable
 sha256_blocks_ssse3,15499,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,irq_fpu_usable
+devm_iounmap,15537,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,devm_ioremap_match;devm_ioremap_release;devres_remove
+devm_ioremap_wc,15540,native-boundary,native-boundary: outside original function lacks a checked native binding,__devm_ioremap
+devm_ioremap_uc,15542,native-boundary,native-boundary: outside original function lacks a checked native binding,__devm_ioremap
+devm_ioremap_resource_wc,15543,native-boundary,native-boundary: outside original function lacks a checked native binding,__devm_ioremap_resource
+devm_ioremap_resource,15545,native-boundary,native-boundary: outside original function lacks a checked native binding,__devm_ioremap_resource
+devm_ioremap,15546,native-boundary,native-boundary: outside original function lacks a checked native binding,__devm_ioremap
+devm_ioport_unmap,15547,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,devm_ioport_map_match;devm_ioport_map_release;devres_remove
+devm_ioport_map,15550,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,devm_ioport_map_release
+devm_arch_phys_wc_add,15551,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,devm_arch_phys_ac_add_release
+devm_arch_io_reserve_memtype_wc,15553,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,devm_arch_io_free_memtype_wc_release
+zlib_inflateInit2,15563,native-boundary,native-boundary: outside original function lacks a checked native binding,zlib_inflateReset
+zlib_inflate,15564,native-boundary,native-boundary: outside original function lacks a checked native binding,inflate_fast;zlib_adler32;zlib_inflate_table;zlib_updatewindow

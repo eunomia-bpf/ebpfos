@@ -64,6 +64,7 @@ bpf_obj_free_fields,8,P
 bpf_token_capable,8,P
 btf_name_valid_identifier,8,P
 call_rcu_tasks_generic,8,P
+devres_remove,8,P
 env_stack_push,8,P
 generic_file_llseek_size,8,P
 mark_reg_unknown,8,P
@@ -117,7 +118,6 @@ bpf_link_free,6,P
 btf_type_id_resolve,6,P
 console_trylock,6,P
 copy_map_value_locked,6,P
-devres_remove,6,P
 die,6,P
 double_rq_lock,6,P
 ebpfos_component_gate_enter,6,P
@@ -317,6 +317,7 @@ __bpf_ringbuf_reserve,3,P
 __bpf_strncasecmp,3,P
 __copy_xstate_to_uabi_buf,3,P
 __devm_add_action,3,P
+__devm_ioremap,3,P
 __die_body,3,P
 __die_header,3,P
 __e820__range_update,3,P
@@ -562,6 +563,7 @@ __clockevents_unbind,2,P
 __clockevents_update_freq,2,P
 __copy_siginfo_from_user,2,P
 __create_dir,2,P
+__devm_ioremap_resource,2,P
 __dma_direct_alloc_pages,2,P
 __dma_map_sg_attrs,2,P
 __do_trace_contention_begin,2,P
@@ -780,6 +782,7 @@ destroy_super_work,2,P
 destroy_unused_super,2,P
 determine_cpu_tsc_frequencies,2,P
 dev_set_name,2,P
+devm_ioport_map_release,2,P
 devm_memremap_release,2,P
 devm_region_release,2,P
 devm_register_sys_off_handler,2,P
@@ -1895,8 +1898,13 @@ destroy_super_rcu,1,P
 detect_art,1,P
 device_create,1,P
 devkmsg_emit,1,P
+devm_arch_io_free_memtype_wc_release,1,P
+devm_arch_phys_ac_add_release,1,P
 devm_bitmap_alloc,1,P
 devm_bitmap_free,1,P
+devm_ioport_map_match,1,P
+devm_ioremap_match,1,P
+devm_ioremap_release,1,P
 devm_irq_desc_release,1,P
 devm_irq_domain_remove,1,P
 devm_irq_match,1,P
@@ -2249,6 +2257,7 @@ ignore_task_cpu,1,P
 ignore_task_cpu.8189,1,P
 ilookup5_nowait,1,P
 in_task_stack,1,P
+inflate_fast,1,P
 inherit_event,1,P
 init_bsp_APIC,1,P
 init_cea_offsets,1,P
@@ -3197,6 +3206,10 @@ zap_pages,1,P
 zap_vma_for_reaping,1,P
 zen2_zenbleed_check,1,P
 zenbleed_check_cpu,1,P
+zlib_adler32,1,P
+zlib_inflateReset,1,P
+zlib_inflate_table,1,P
+zlib_updatewindow,1,P
 zone_absent_pages_in_node,1,P
 zone_spanned_pages_in_node,1,P
 zoneinfo_show_print,1,P
