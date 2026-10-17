@@ -1,0 +1,6 @@
+path,files,logical_bytes,allocated_bytes,pushed_reports
+results/u-trust-origins-20261016,1726,544182538,550465536,2
+results/u-equal-pointers-20261016,1467,846443445,851632128,1
+results/u-embedded-contracts-20261016,379,802888730,804200448,1
+results/u-core-contracts-20261016,504,815970197,817811456,1
+results/u-final-storage-20261016,529,44573880,46493696,1

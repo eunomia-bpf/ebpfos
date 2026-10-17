@@ -34,3 +34,5 @@ Early declaration-only and offset-only compiler candidates were diagnostics and 
 Prior pcpu_next_md_free_region and pcpu_chunk_refresh_hint scoped admissions stand; neither was rerun here. The zone typed CPU storage and ring nullability replacements remain unmeasured in this step. The complete build is retained in the verified archive recorded in archives.csv; its source tree is retired only after this analysis and extracts are pushed.
 
 Retirement readback, October17: after13471310b was pushed, the6899-file tree (1,429,430,923 uncompressed bytes) was removed. Its fully verified archive and raw KVM evidence remain.
+
+After the analysis and all adjacent CSV tables were pushed, its referenced older U raw directory was deleted during the [October17 disk cleanup](../nested-memory-calls-20261017/older-raw-retirement.csv). The saved verdicts and counts above remain historical measurements; those raw outputs and replay archives are no longer retained.
