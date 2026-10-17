@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+3211,zap_other_threads,1,rejected,-13,other: pointer store: destination is not writable,10,V
+3212,kill_pid_info,0,not_compiled,,native-boundary,,V
+3213,force_fatal_sig,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,21,V
+3214,force_exit_sig,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,21,V
+3215,force_sigsegv,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,V
+3216,force_sig_fault_to_task,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+3217,force_sig_fault,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+3218,send_sig_fault,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+3219,force_sig_mceerr,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+3220,force_sig_bnderr,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+3221,force_sig_pkuerr,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+3222,send_sig_perf,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+3223,force_sig_seccomp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,39,V
+3224,force_sig_ptrace_errno_trap,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+3225,force_sig_fault_trapno,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+3226,send_sig_fault_trapno,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+3227,do_notify_pidfd,1,rejected,-22,ownership: # must be referenced or trusted,18,U
+3228,do_notify_parent,1,rejected,-22,ownership: # must be referenced or trusted,25,U
+3229,ptrace_notify,0,not_compiled,,"native-boundary: native inline get_current in ptrace_notify: refused frame: non-scalar, computational or mu",,V
+3230,ptrace_do_notify,0,not_compiled,,"native-boundary: native inline get_current in ptrace_do_notify: refused frame: non-scalar, computational or",,V
+3231,ptrace_stop,0,not_compiled,,"native-boundary: native inline get_current in ptrace_stop: refused frame: non-scalar, computational or mult",,V
+3232,task_participate_group_stop,1,rejected,-13,other: pointer store: destination is not writable,18,V
+3233,do_notify_parent_cldstop,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+3234,get_signal,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+3235,__do_trace_signal_deliver,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,54,V
+3236,do_signal_stop,0,not_compiled,,"native-boundary: native inline get_current in do_signal_stop: refused frame: non-scalar, computational or m",,V
+3237,do_jobctl_trap,0,not_compiled,,"native-boundary: native inline get_current in do_jobctl_trap: refused frame: non-scalar, computational or m",,V
+3238,do_freezer_trap,1,rejected,-22,ownership: # must be referenced or trusted,33,U
+3239,ptrace_signal,0,not_compiled,,"native-boundary: native inline get_current in ptrace_signal: refused frame: non-scalar, computational or mu",,V
+3240,signal_setup_done,1,admitted,0,,,
+3241,exit_signals,1,rejected,-22,ownership: # must be referenced or trusted,36,U
+3242,__x64_sys_restart_syscall,1,admitted,0,,,
+3243,do_no_restart_syscall,1,admitted,0,,,
+3244,set_current_blocked,1,admitted,0,,,
+3245,set_user_sigmask,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+3246,__x64_sys_rt_sigprocmask,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+3247,__x64_sys_rt_sigpending,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+3248,do_sigpending,1,rejected,-22,ownership: # must be referenced or trusted,13,U
+3249,copy_siginfo_to_user,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+3250,copy_siginfo_from_user,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+3251,post_copy_siginfo_from_user,1,not_checked,-22,other: # type=scalar expected=fp,,V
+3252,__x64_sys_rt_sigtimedwait,1,rejected,-22,ownership: # must be referenced or trusted,85,U
+3253,__x64_sys_kill,0,not_compiled,,"native-boundary: native inline get_current in __x64_sys_kill: refused frame: non-scalar, computational or m",,V
+3254,kill_proc_info,0,not_compiled,,"native-boundary: native inline __preempt_count_add in kill_proc_info: refused frame: non-scalar, computatio",,V
+3255,__x64_sys_pidfd_send_signal,0,not_compiled,,"native-boundary: native inline __arch_hweight32 in __x64_sys_pidfd_send_signal: refused frame: non-scalar, ",,V
+3256,do_pidfd_send_signal,0,not_compiled,,"native-boundary: native inline get_current in do_pidfd_send_signal: refused frame: non-scalar, computationa",,V
+3257,__x64_sys_tgkill,0,not_compiled,,native-boundary,,V
+3258,do_tkill,0,not_compiled,,"native-boundary: native inline get_current in do_tkill: refused frame: non-scalar, computational or multi-b",,V
+3259,do_send_specific,0,not_compiled,,"native-boundary: native inline __preempt_count_add in do_send_specific: refused frame: non-scalar, computat",,V
+3260,__x64_sys_tkill,0,not_compiled,,native-boundary,,V
+3261,__x64_sys_rt_sigqueueinfo,0,not_compiled,,"native-boundary: native inline get_current in __x64_sys_rt_sigqueueinfo: refused frame: non-scalar, computa",,V
+3262,__copy_siginfo_from_user,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+3263,__x64_sys_rt_tgsigqueueinfo,0,not_compiled,,"native-boundary: native inline get_current in __x64_sys_rt_tgsigqueueinfo: refused frame: non-scalar, compu",,V
+3264,sigaction_compat_abi,1,admitted,0,,,
+3265,do_sigaction,0,not_compiled,,"native-boundary: native inline get_current in do_sigaction: refused frame: non-scalar, computational or mul",,V
+3266,__x64_sys_sigaltstack,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+3267,do_sigaltstack,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,V
+3268,restore_altstack,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+3269,__save_altstack,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+3270,__x64_sys_sigpending,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+3271,__x64_sys_sigprocmask,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+3272,__x64_sys_rt_sigaction,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+3273,__x64_sys_signal,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,23,V
+3274,__x64_sys_pause,1,admitted,0,,,
