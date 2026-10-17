@@ -15,3 +15,5 @@ The watcher refreshes against newly committed compiler rules, reusing identical 
 The prior closed-callee full batch022937 is superseded, with its partial evidence retained.
 
 Superseded before any root compilation or KVM: a real host control (`body-scope-control/`) demonstrates default whole-source preparation inlining outside's aggregate-return body into root before per-root checked imports. No body verdict is credited. The corrected successor disables interprocedural source-body inlining/specialization during preparation, retaining ordinary checked imports per root. The terminated setup retains commands, controls and compressed source receipts.
+
+After the setup/control analysis and key CSVs were pushed, the stopped setup raw was compacted to `results/wk-history/wk-open-image-20261017T054227Z.tar.gz` (662053 bytes), every file member checked, and the two stopped build trees removed. Raw paths above are historical archive member paths. Adjacent retirement.csv records removals. The corrected live census is [055349](../wk-open-image-20261017T055349Z/analysis.md); only022937 and055349 remain full raw directories.

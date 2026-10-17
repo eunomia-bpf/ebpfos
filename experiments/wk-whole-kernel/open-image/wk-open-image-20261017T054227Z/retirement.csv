@@ -1,0 +1,4 @@
+path,files,allocated_file_bytes,state
+.build/wk-whole-kernel/wk-open-image-20261017T054227Z,1225,360329216,removed after analysis/extract push; raw archive verified
+.build/wk-whole-kernel/open-body-preservation-control,2,1191936,removed after analysis/extract push; raw archive verified
+results/wk-open-image-20261017T054227Z,68,905216,removed after analysis/extract push; raw archive verified
