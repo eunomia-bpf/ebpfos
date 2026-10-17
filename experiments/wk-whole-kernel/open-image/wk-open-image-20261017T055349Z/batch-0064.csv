@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+3275,__x64_sys_rt_sigsuspend,1,admitted,0,,,
+3276,arch_vma_name,1,admitted,0,,,
+3277,signals_init,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",15,V
+3278,__initstub__kmod_sys__491_211_init_overflow_sysctl2,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,V
+3279,__x64_sys_setpriority,0,not_compiled,,"native-boundary: native inline get_current in __x64_sys_setpriority: refused frame: non-scalar, computation",,V
+3280,set_one_prio,0,not_compiled,,"native-boundary: native inline get_current in set_one_prio: refused frame: non-scalar, computational or mul",,V
+3281,__x64_sys_getpriority,0,not_compiled,,"native-boundary: native inline get_current in __x64_sys_getpriority: refused frame: non-scalar, computation",,V
+3282,__sys_setregid,1,rejected,-22,ownership: # must be referenced or trusted,35,U
+3283,__x64_sys_setregid,0,not_compiled,,native-boundary,,V
+3284,__sys_setgid,1,rejected,-22,ownership: # must be referenced or trusted,25,U
+3285,__x64_sys_setgid,0,not_compiled,,native-boundary,,V
+3286,__sys_setreuid,0,not_compiled,,"native-boundary: native inline get_current in __sys_setreuid: refused frame: non-scalar, computational or m",,V
+3287,set_user,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+3288,flag_nproc_exceeded,1,admitted,0,,,
+3289,__x64_sys_setreuid,0,not_compiled,,native-boundary,,V
+3290,__sys_setuid,0,not_compiled,,"native-boundary: native inline get_current in __sys_setuid: refused frame: non-scalar, computational or mul",,V
+3291,__x64_sys_setuid,0,not_compiled,,native-boundary,,V
+3292,__sys_setresuid,0,not_compiled,,"native-boundary: native inline get_current in __sys_setresuid: refused frame: non-scalar, computational or ",,V
+3293,__x64_sys_setresuid,0,not_compiled,,native-boundary,,V
+3294,__x64_sys_getresuid,1,admitted,0,,,
+3295,__sys_setresgid,1,rejected,-22,ownership: # must be referenced or trusted,88,U
+3296,__x64_sys_setresgid,0,not_compiled,,native-boundary,,V
+3297,__x64_sys_getresgid,1,admitted,0,,,
+3298,__sys_setfsuid,0,not_compiled,,"native-boundary: native inline get_current in __sys_setfsuid: refused frame: non-scalar, computational or m",,V
+3299,__x64_sys_setfsuid,0,not_compiled,,native-boundary,,V
+3300,__sys_setfsgid,1,rejected,-22,ownership: # must be referenced or trusted,39,U
+3301,__x64_sys_setfsgid,0,not_compiled,,native-boundary,,V
+3302,__x64_sys_getpid,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,11,V
+3303,__x64_sys_gettid,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,11,V
+3304,__x64_sys_getppid,1,rejected,-22,ownership: # must be referenced or trusted,24,U
+3305,__x64_sys_getuid,1,admitted,0,,,
+3306,__x64_sys_geteuid,1,admitted,0,,,
+3307,__x64_sys_getgid,1,admitted,0,,,
+3308,__x64_sys_getegid,1,admitted,0,,,
+3309,__x64_sys_times,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+3310,__x64_sys_setpgid,0,not_compiled,,"native-boundary: native inline get_current in __x64_sys_setpgid: refused frame: non-scalar, computational o",,V
+3311,__x64_sys_getpgid,0,not_compiled,,native-boundary,,V
+3312,do_getpgid,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,43,V
+3313,__x64_sys_getpgrp,0,not_compiled,,native-boundary,,V
+3314,__x64_sys_getsid,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,V
+3315,ksys_setsid,0,not_compiled,,"native-boundary: native inline get_current in ksys_setsid: refused frame: non-scalar, computational or mult",,V
+3316,__x64_sys_setsid,0,not_compiled,,native-boundary,,V
+3317,__x64_sys_newuname,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+3318,override_release,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+3319,__x64_sys_uname,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+3320,__x64_sys_olduname,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+3321,__x64_sys_sethostname,0,not_compiled,,"native-boundary: native inline get_current in __x64_sys_sethostname: refused frame: non-scalar, computation",,V
+3322,__x64_sys_gethostname,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+3323,__x64_sys_setdomainname,0,not_compiled,,"native-boundary: native inline get_current in __x64_sys_setdomainname: refused frame: non-scalar, computati",,V
+3324,__x64_sys_getrlimit,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+3325,do_prlimit,1,rejected,-22,ownership: # must be referenced or trusted,51,U
+3326,__x64_sys_old_getrlimit,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+3327,__x64_sys_prlimit64,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+3328,__x64_sys_setrlimit,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg3,27,V
+3329,getrusage,1,rejected,-22,ownership: # must be referenced or trusted,201,U
+3330,__x64_sys_getrusage,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+3331,__x64_sys_umask,1,rejected,-13,other: pointer store: destination is not writable,18,V
+3332,arch_get_shadow_stack_status,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+3333,arch_set_shadow_stack_status,1,admitted,0,,,
+3334,arch_lock_shadow_stack_status,1,admitted,0,,,
+3335,arch_prctl_get_branch_landing_pad_state,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+3336,arch_prctl_set_branch_landing_pad_state,1,admitted,0,,,
+3337,arch_prctl_lock_branch_landing_pad_state,1,admitted,0,,,
+3338,__x64_sys_prctl,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
