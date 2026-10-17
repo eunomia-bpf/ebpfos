@@ -1,0 +1,2 @@
+arm,controller_rc,functional_checks,released_graphs,clock_before,clock_after,timing_excluded,new_KVM_calls,cause
+demand-long-forward,0,1392,12,tsc-early,tsc,True,1,10-second startup wait expired and old harness still launched; before/after reader rejected

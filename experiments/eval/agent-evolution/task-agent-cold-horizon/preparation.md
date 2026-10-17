@@ -5,3 +5,5 @@ Raw:`results/wk-task-agent-cold-horizon-20261017T143328Z/`. [Host build receipts
 [Default reader readback](reader-backward-readback.csv) reproduces42 generated demand CSVs and39 transport CSVs byte-for-byte;no new KVM calls.
 
 The initial explicit-path publication stopped before committing because two ad-hoc CSV writers emitted CRLF. The retained host whitespace diagnostic and[CSV](preparation-attempts.csv) record the refusal;LF normalization repairs publication. No compiler/KVM outcome changed.
+
+[Excluded real KVM attempt](excluded-attempts.csv):the first long-forward controller completed all functional checks and12 releases,but clocksource readback changed tsc-early→tsc. Raw attempts/long-forward-clock-mismatch/ retains its commands,serial,outputs,initial source and arrived artifact. Its timings are excluded. The generic launcher now waits up to60 seconds for actual tsc and skips the controller if readiness still fails;it does not launch after a timeout. Startup remains outside episode cost and kernel/verifier limits are unchanged. The successful short-forward boot retains its original startup script.

@@ -32,14 +32,22 @@ def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=()
 /bin/busybox mount -t sysfs sysfs /sys
 /bin/busybox dmesg -n 1
 # TSC calibration may still be completing when PID1 starts.
-for attempt in 1 2 3 4 5 6 7 8 9 10; do
+attempt=0
+while [ "$attempt" -lt 60 ]; do
  current=$(/bin/busybox cat /sys/devices/system/clocksource/clocksource0/current_clocksource)
  [ "$current" = tsc ] && break
+ attempt=$((attempt + 1))
  /bin/busybox sleep 1
 done
+/bin/busybox echo "$attempt" > /output/clock-wait-seconds
 /bin/busybox cat /proc/cmdline > /output/cmdline
 /bin/busybox cat /sys/devices/system/clocksource/clocksource0/current_clocksource > /output/clock-before
+current=$(/bin/busybox cat /output/clock-before)
+if [ "$current" = tsc ]; then
 '''+launch+'''
+else
+ /bin/busybox echo "controller skipped: clocksource $current" > /output/clock-not-ready
+fi
 /bin/busybox cat /sys/devices/system/clocksource/clocksource0/current_clocksource > /output/clock-after
 /bin/busybox dmesg > /output/kernel.log
 /bin/busybox cat /proc/cpuinfo > /output/cpuinfo
