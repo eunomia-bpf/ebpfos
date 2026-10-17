@@ -1,0 +1,13 @@
+metric,value
+function_compile_attempts,0
+KVM_calls,0
+source_preparation_abort_rc,-6
+registration_entries,8518
+previous_compiler_entries,8194
+selected_compiler_entries,8290
+new_compiler_targets,96
+registry_only_alternatives,228
+source_bindings,8728
+preserved_previous_source_bindings,8418
+controls,8
+canonical_IR_BTF_image_copies,0
