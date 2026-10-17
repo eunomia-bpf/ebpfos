@@ -10,3 +10,5 @@ All 4 real stock mappings retain exact identities. Across 4 scheduler source uni
 A broader unevaluated-builtin refusal was withdrawn after it removed 2 real opening scopes. Clang marks builtin_constant_p const; its compilation-context dependence remains unresolved. This repair is a bounded restriction, not an arbitrary-C equivalence proof. Cross-call held context, hardirq/NMI and mutable-ops compatibility remain open.
 
 Raw: `results/p-scope-dependency-safety-20261017/`; executed receipts: `kvm/scope-dependency-final/`. Compressed initial failures and withdrawn source controls are diagnostics, not extra admissions or execution. Adjacent CSVs retain counts, verdicts, scope identities and exact inputs. LLVM 18.1.3, KVM Linux 7.1.8 L1.
+
+After `31547b62b8ee` and its analysis/CSVs were pushed, removed 50651136 allocated bytes of this step’s raw and scratch. Compressed source/guest replay, scope mappings and the checked family object remain in the single P build root; all 41 active thin members remain. [Retirement](retirement.csv).
