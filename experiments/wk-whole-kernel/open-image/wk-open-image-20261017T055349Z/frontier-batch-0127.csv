@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+8136,__bpf_trace_wakeup_source,1,admitted,0,,,,
+8137,__bpf_trace_suspend_resume,1,admitted,0,,,,
+8138,__bpf_trace_pstate_sample,1,admitted,0,,,,
+8139,__bpf_trace_pm_qos_update,1,admitted,0,,,,
+8140,__bpf_trace_cpu_latency_qos_request,1,admitted,0,,,,
+8141,__bpf_trace_guest_halt_poll_ns,1,admitted,0,,,,
+8142,__bpf_trace_dev_pm_qos_request,1,admitted,0,,,,
+8143,__bpf_trace_cpu_idle_miss,1,admitted,0,,,,
+8144,__bpf_trace_cpu,1,admitted,0,,,,
+8145,__bpf_trace_cpu_frequency_limits,1,admitted,0,,,,
+8146,dynevent_create,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,10,V
+8147,__initstub__kmod_trace_dynevent__428_287_init_dynamic_event5,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8148,init_dynamic_event,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8149,dyn_event_write,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8150,dyn_event_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8151,dyn_events_release_all,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8152,dyn_event_seq_start,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),42,42,V
+8153,dyn_event_seq_stop,1,admitted,0,,,,
+8154,dyn_event_seq_next,1,admitted,0,,,,
+8155,dyn_event_seq_show,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+8156,create_dyn_event,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8157,dyn_event_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8158,trace_event_dyn_try_get_ref,1,rejected,-13,other: cannot access ptr member module with moff # in struct (anon) with off # size #,21,21,V
+8159,trace_event_dyn_put_ref,1,rejected,-13,other: cannot access ptr member module with moff # in struct (anon) with off # size #,10,10,V
+8160,trace_event_dyn_busy,1,rejected,-13,other: cannot access ptr member module with moff # in struct (anon) with off # size #,6,6,V
+8161,dyn_event_register,1,admitted,0,,,,
+8162,dyn_event_create,1,admitted,0,,,,
+8163,dynevent_arg_add,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8164,dynevent_arg_pair_add,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8165,dynevent_str_add,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8166,dynevent_cmd_init,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,19,19,V
+8167,dynevent_arg_init,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',12,12,V
+8168,dynevent_arg_pair_init,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',15,15,V
+8169,print_type_u8,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8170,print_type_u16,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8171,print_type_u32,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8172,print_type_u64,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8173,print_type_s8,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8174,print_type_s16,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8175,print_type_s32,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8176,print_type_s64,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8177,print_type_x8,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8178,print_type_x16,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8179,print_type_x32,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8180,print_type_x64,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8181,print_type_char,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8182,print_type_symbol,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+8183,print_type_string,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8184,trace_probe_log_init,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,13,13,V
+8185,trace_probe_log_clear,1,rejected,-13,memory_bounds: access beyond the end of member argc (mend:#) in struct trace_probe_log with off # size #,5,5,V
+8186,trace_probe_log_set_index,1,admitted,0,,,,
+8187,__trace_probe_log_err,1,rejected,-13,other: # type=scalar expected=fp,33,33,V
+8188,traceprobe_split_symbol_offset,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",13,13,V
+8189,traceprobe_parse_event_name,1,rejected,-13,other: # type=scalar expected=fp,20,20,V
+8190,traceprobe_get_entry_data_size,1,admitted,0,,,,
+8191,store_trace_entry_data,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+8192,traceprobe_parse_probe_arg,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8193,find_fetch_type,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",20,20,V
+8194,parse_probe_arg,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8195,finalize_fetch_insn,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8196,__store_entry_arg,1,rejected,-13,other: pointer store: destination is not writable,105,105,V
+8197,traceprobe_free_probe_arg,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,10,V
+8198,traceprobe_expand_meta_args,1,rejected,-13,other: # type=scalar expected=fp,66,66,V
+8199,traceprobe_expand_dentry_args,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
