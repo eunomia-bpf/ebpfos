@@ -1,0 +1,7 @@
+arm,group,pid,wait_status,errors,rows
+native-cost,0,70,0,0,128
+native-cost,1,71,0,0,128
+compiled-cost,0,56,0,0,134
+compiled-cost,1,57,0,0,134
+compiled-observed,0,55,0,0,134
+compiled-observed,1,56,0,0,134

@@ -1,0 +1,5 @@
+attempt,boots,result
+initial,0,controller compile refusal;missing sys/syscall.h
+run1,3,setup exits13;socket transport unavailable;no workload credit
+run2,3,functional217/217 routing passes;all clock samples invalid zero;excluded
+validated,3,all792 checked observations pass;217/217 routing;positive vDSO elapsed samples

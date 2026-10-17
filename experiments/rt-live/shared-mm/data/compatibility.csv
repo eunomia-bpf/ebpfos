@@ -1,0 +1,9 @@
+obligation,result,evidence,remaining
+representation,unchanged,four real entry contracts load;identical authority table;native VMA layout retained,no live representation migration tested
+synchronization_and_lock_order,added scalar policies have no state/locks/calls,retained compiler obligation reports;36 peer VMA split/restore checks,native mmap/mprotect synchronization is assumed;all interleavings not proved
+ownership_and_lifetimes,bounded execution checks pass,real pidfd_getfd transfers;fork closes producer views;8/8 graph IDs released,physical JIT reclamation and general kernel-reference closure unproved
+callbacks,no added policy callbacks,checked scalar SSA policies are inlined;unchanged native stateful call retained,interrupt/kernel-worker selection propagation outside syscall closure unsupported
+in_flight_calls,existing self-entry boundary and immutable leases,per-task selection under native bpf;217/217 expected compiled calls including children,arbitrary interior/sleeping kernel-stack switching unsupported
+rollback,old mappings survive native restoration,retained-map checks before every next phase;both groups finally native,selector restore does not undo committed mmap effects
+migration,not exercised;layout unchanged,same native mmap/VMA representation in all four variants,two live layout versions and joint effect rollback PoC5 remain open
+shared_state,bounded common-mm compatibility observed,CLONE_VM with separate tables/groups;peer addresses read/protected;36 fork results native-equal,same-source plus two pure hint algorithms only;native allocator remains unchanged

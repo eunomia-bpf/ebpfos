@@ -1,0 +1,4 @@
+arm,operation,result,errno
+native-cost,socketpair,-1,38
+compiled-cost,socketpair,-1,38
+compiled-observed,socketpair,-1,38

@@ -1,0 +1,11 @@
+arm,version,batches,calls,median_ns,max_ns,scope
+native-cost,-1,5,80,1935.0625,2334.4375,16-call mmap+munmap+userspace-loop average;not isolated binding cost
+native-cost,0,1,16,1851.25,1851.25,16-call mmap+munmap+userspace-loop average;not isolated binding cost
+native-cost,1,1,16,1836.25,1836.25,16-call mmap+munmap+userspace-loop average;not isolated binding cost
+native-cost,2,2,32,1813.5,1833.1875,16-call mmap+munmap+userspace-loop average;not isolated binding cost
+native-cost,3,3,48,1935.0,2255.6875,16-call mmap+munmap+userspace-loop average;not isolated binding cost
+compiled-cost,-1,5,80,1890.0,2098.8125,16-call mmap+munmap+userspace-loop average;not isolated binding cost
+compiled-cost,0,1,16,2203.1875,2203.1875,16-call mmap+munmap+userspace-loop average;not isolated binding cost
+compiled-cost,1,1,16,1943.75,1943.75,16-call mmap+munmap+userspace-loop average;not isolated binding cost
+compiled-cost,2,2,32,2113.5,2248.8125,16-call mmap+munmap+userspace-loop average;not isolated binding cost
+compiled-cost,3,3,48,1742.5625,2206.875,16-call mmap+munmap+userspace-loop average;not isolated binding cost
