@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+645,event_show.670,1,admitted,0,,,
+646,__initstub__kmod_pt__457_1893_pt_init3,0,not_compiled,,native-boundary,,V
+647,pt_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+648,pt_pmu_hw_init,0,not_compiled,,native-boundary: native inline __rdmsr in pt_pmu_hw_init: refused frame: inline frame is incomplete or has ,,V
+649,pt_event_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+650,pt_event_add,0,not_compiled,,native-boundary,,V
+651,pt_event_del,0,not_compiled,,native-boundary,,V
+652,pt_event_start,0,not_compiled,,native-boundary: native inline __rdmsr in pt_event_start: refused frame: intermediate inline value escapes ,,V
+653,pt_event_stop,0,not_compiled,,native-boundary,,V
+654,pt_event_snapshot_aux,0,not_compiled,,native-boundary,,V
+655,pt_event_read,1,admitted,0,,,
+656,pt_buffer_setup_aux,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+657,pt_buffer_free_aux,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+658,pt_event_addr_filters_sync,1,rejected,-13,memory_bounds: access beyond BTF type bounds,25,V
+659,pt_event_addr_filters_validate,1,admitted,0,,,
+660,pt_buffer_fini_topa,1,admitted,0,,,
+661,topa_alloc,1,not_checked,-22,other: # is not a scalar,,V
+662,topa_insert_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+663,pt_config_stop,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,33,U
+664,pt_read_offset,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+665,pt_update_head,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,19,V
+666,pt_config_start,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,24,U
+667,pt_handle_status,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+668,pt_buffer_reset_offsets,0,not_compiled,,native-boundary,,V
+669,pt_buffer_reset_markers,0,not_compiled,,native-boundary,,V
+670,pt_config_buffer,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+671,pt_topa_entry_for_page,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,47,U
+672,pt_event_destroy,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+673,pt_timing_attr_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+674,psb_period_show,1,admitted,0,,,
+675,cyc_thresh_show,1,admitted,0,,,
+676,mtc_period_show,1,admitted,0,,,
+677,branch_show,1,admitted,0,,,
+678,ptw_show,1,admitted,0,,,
+679,noretcomp_show,1,admitted,0,,,
+680,tsc_show,1,admitted,0,,,
+681,mtc_show,1,admitted,0,,,
+682,fup_on_ptw_show,1,admitted,0,,,
+683,notnt_show,1,admitted,0,,,
+684,event_show.704,1,admitted,0,,,
+685,pwr_evt_show,1,admitted,0,,,
+686,cyc_show,1,admitted,0,,,
+687,pt_show,1,admitted,0,,,
+688,pt_cap_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+689,intel_pt_validate_cap,1,admitted,0,,,
+690,intel_pt_validate_hw_cap,1,rejected,-22,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,10,V
+691,intel_pt_interrupt,0,not_compiled,,native-boundary,,V
+692,intel_pt_handle_vmx,1,admitted,0,,,
+693,cpu_emergency_stop_pt,0,not_compiled,,native-boundary,,V
+694,is_intel_pt_event,1,admitted,0,,,
+695,zhaoxin_pmu_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+696,zhaoxin_arch_events_quirk,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+697,zhaoxin_pmu_handle_irq,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+698,zhaoxin_pmu_disable_all,1,admitted,0,,,
+699,zhaoxin_pmu_enable_all,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+700,zhaoxin_pmu_enable_event,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+701,zhaoxin_pmu_disable_event,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+702,zhaoxin_pmu_event_map,1,admitted,0,,,
+703,zhaoxin_get_event_constraints,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+704,zhaoxin_event_sysfs_show,0,not_compiled,,native-boundary,,V
+705,cmask_show.758,1,admitted,0,,,
+706,inv_show.761,1,admitted,0,,,
+707,edge_show.764,1,admitted,0,,,
+708,umask_show.767,1,admitted,0,,,
