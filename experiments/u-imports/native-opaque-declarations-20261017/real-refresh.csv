@@ -1,0 +1,3 @@
+arm,added,added_immutable_literals,module_assembly_preserved,preserved_initializers,refreshed,shared_globals,untouched_bodies
+before,0,12,True,33544,4,0,27125
+after,1,14,True,33544,4,0,27125

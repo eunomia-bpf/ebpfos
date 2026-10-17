@@ -1,0 +1,8 @@
+path,bytes,sha256
+tools/componentizer/native_set/refresh_internal_unit.cpp,14584,c97f4435188ee7785d1f9e5d8d51292e005b90c675fb5b5646e1a718f534c0c4
+tools/componentizer/native_set/test_refresh_opaque_declarations.py,3842,30bb42fbfce0f001cc0045a6a61d7b48a0367bad850ae2f4705fae875291bc56
+.build/u-store-union-overlap-20261017/refresh,174480,154e60099c08e321719649af1ae303006e2958dbfabc596ec92d65b961050947
+.build/u-store-union-overlap-20261017/before.bc,1047708,b9099095a20428d629f8806b78ed57e00caea6392bc60261725382ec4c603472
+.build/u-store-union-overlap-20261017/after.bc,1056044,f44b51c96fb1df075c50d3dd6e508ad572b2dba5bb08e48ce580a41f5b4d3cd9
+.build/u-store-union-overlap-20261017/before-native.bc,142594544,573169c40a25d672720909797ce76aa0931387ac6415efce323b5a47581fd876
+.build/u-store-union-overlap-20261017/after-native.bc,142604356,f29d1da9223f00e74f87c715770dadf77f537a6cffdd3577ed92634e42d55ba3

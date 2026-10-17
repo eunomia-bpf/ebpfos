@@ -49,6 +49,40 @@ bool abi(const Function &a,const Function &b) {
     a.isWeakForLinker() || b.isWeakForLinker() || a.hasAvailableExternallyLinkage() || b.hasAvailableExternallyLinkage())return false;
  return component_link::compiled_import::sameRegisterABI(a,b);
 }
+// Native C units may share an opaque declaration without either unit knowing
+// its layout. Match only the same file, line, tag and global declaration; a
+// name in another header, a complete/opaque pair or a local tag is insufficient.
+// This is private native-image preparation, not a compiled pointer contract.
+// All complete records, pointer qualifiers and physical ABIs still match below.
+bool sameOpaqueDeclaration(DICompositeType &a,DICompositeType &b) {
+ auto *x=a.getFile(),*y=b.getFile();
+ auto global=[](DIScope *scope){return !scope || isa<DIFile>(scope);};
+ return a.isForwardDecl() && b.isForwardDecl() && a.getElements().empty() &&
+   b.getElements().empty() && !a.getName().empty() && a.getName()==b.getName() &&
+   a.getTag()==b.getTag() && a.getSizeInBits()==0 && b.getSizeInBits()==0 &&
+   a.getLine() && a.getLine()==b.getLine() && x && y &&
+   x->getFilename()==y->getFilename() && x->getDirectory()==y->getDirectory() &&
+   x->getChecksum()==y->getChecksum() && global(a.getScope()) && global(b.getScope()) &&
+   component_link::sameSourceAnnotations(a.getAnnotations(),b.getAnnotations());
+}
+void opaqueDeclarations(DIType *a,DIType *b,
+                        std::set<std::pair<DIType *,DIType *>> &visited,
+                        std::set<std::pair<DIType *,DIType *>> &allowed) {
+ if(!a || !b || a->getTag()!=b->getTag() || !visited.emplace(a,b).second)return;
+ if(auto *x=dyn_cast<DIDerivedType>(a)) {
+  if(auto *y=dyn_cast<DIDerivedType>(b))opaqueDeclarations(x->getBaseType(),y->getBaseType(),visited,allowed);
+ } else if(auto *x=dyn_cast<DISubroutineType>(a)) {
+  auto *y=dyn_cast<DISubroutineType>(b);if(!y)return;
+  auto xs=x->getTypeArray(),ys=y->getTypeArray();if(xs.size()!=ys.size())return;
+  for(unsigned i=0;i<xs.size();++i)opaqueDeclarations(dyn_cast_or_null<DIType>(xs[i]),dyn_cast_or_null<DIType>(ys[i]),visited,allowed);
+ } else if(auto *x=dyn_cast<DICompositeType>(a)) {
+  auto *y=dyn_cast<DICompositeType>(b);if(!y)return;
+  if(sameOpaqueDeclaration(*x,*y)){allowed.emplace(x,y);return;}
+  opaqueDeclarations(x->getBaseType(),y->getBaseType(),visited,allowed);
+  auto xs=x->getElements(),ys=y->getElements();if(xs.size()!=ys.size())return;
+  for(unsigned i=0;i<xs.size();++i)opaqueDeclarations(dyn_cast<DIType>(xs[i]),dyn_cast<DIType>(ys[i]),visited,allowed);
+ }
+}
 void filterGlobals(DICompileUnit &unit,const std::set<DIGlobalVariableExpression *> &remove) {
  SmallVector<Metadata *> keep;
  for(auto *value:unit.getGlobalVariables())if(!remove.count(value))keep.push_back(value);
@@ -82,7 +116,8 @@ int main(int argc,char **argv) {
  auto sourceEqual=[](Function &a,Function &b) {
   auto *x=a.getSubprogram(),*y=b.getSubprogram();
   if(!x || !y || !x->getType() || !y->getType())return false;
-  std::set<std::pair<DIType *,DIType *>> seen;
+  std::set<std::pair<DIType *,DIType *>> seen,visited;
+  opaqueDeclarations(x->getType(),y->getType(),visited,seen);
   return component_link::sameSourceType(x->getType(),y->getType(),seen,false,true);
  };
  for(auto *f:selected) {
@@ -129,6 +164,13 @@ int main(int argc,char **argv) {
  }
  for(auto *g:sourceGlobals) {
   auto *old=base->getGlobalVariable(g->getName(),true);
+  // Compiler-local literal ordinals shift when a unit adds a diagnostic.
+  // Global unnamed_addr explicitly makes their addresses insignificant.
+  // Copy their actual immutable bytes instead of treating a spelling clash
+  // as an existing allocation. Address-significant or mutable state retains
+  // all of the allocation, initializer and confinement checks below.
+  if(g->hasLocalLinkage() && g->isConstant() && g->hasGlobalUnnamedAddr() &&
+     g->hasInitializer() && isa<ConstantDataArray>(g->getInitializer()))old=nullptr;
   if(g->hasLocalLinkage() && !oldGlobals.count(old))old=nullptr;
   if(old) {
    if(old->getValueType()!=g->getValueType() || old->isConstant()!=g->isConstant() ||
