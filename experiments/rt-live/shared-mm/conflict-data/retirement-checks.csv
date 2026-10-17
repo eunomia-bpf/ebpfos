@@ -1,0 +1,4 @@
+check,count,result
+canonical 2230 triples,6690,present and hash-identical
+compact observation functional CSV replay,10,byte-identical after extraction
+RT build roots,2,each below3GiB

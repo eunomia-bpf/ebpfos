@@ -94,3 +94,5 @@ controllers/managers, build logs, commands and all four guest observations;
 the preceding placement/task-view replay archives, SDK and execution images
 remain shared inputs. Completed raw/build copies retire only after these
 extracts and analysis are pushed. Two RT build roots remain under3GiB each.
+
+After `54d3c8043` was pushed, [retirement](conflict-data/retirement.csv) removed 1,647 completed files / 28,450,816 allocated bytes across three owned paths: both raw arms and their build/source tree. Those raw directory citations are now historical. Both exact archives and all 6,690 current canonical object/authority/final-IR references remain hash-identical; no live reader referenced the removed paths. The compact observation archive reproduces all 10 functional CSVs byte-for-byte after extraction. [Readback](conflict-data/retirement-checks.csv). Two reusable RT roots remain; the separate bounded arrival batch is active.
