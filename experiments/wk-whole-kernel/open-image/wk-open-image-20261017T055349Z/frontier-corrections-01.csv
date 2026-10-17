@@ -3957,3 +3957,14 @@ wbinvd_on_cpu,15817,native-boundary,native-boundary: outside original function l
 wbinvd_on_cpus_mask,15818,native-boundary,native-boundary: outside original function lacks a checked native binding,__wbinvd;on_each_cpu_cond_mask
 wbnoinvd_on_all_cpus,15819,native-boundary,native-boundary: outside original function lacks a checked native binding,__wbnoinvd;on_each_cpu_cond_mask
 wbnoinvd_on_cpus_mask,15821,native-boundary,native-boundary: outside original function lacks a checked native binding,__wbnoinvd;on_each_cpu_cond_mask
+do_trace_rdpmc,15838,"native-boundary: {""native_entries"":#,""stock_helper_reads"":#,""native_deferred_initializers"":#}",native-boundary: outside original function lacks a checked native binding,__do_trace_rdpmc
+dummycon_init,15864,native-boundary,native-boundary: outside original function lacks a checked native binding,vc_do_resize
+vgacon_init,15875,native-boundary,native-boundary: outside original function lacks a checked native binding,con_free_unimap;con_set_default_unimap;vc_do_resize
+vgacon_deinit,15876,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,con_free_unimap;con_set_default_unimap
+vgacon_cursor,15879,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,vgacon_set_cursor_size
+vgacon_scroll,15880,native-boundary,native-boundary: outside original function lacks a checked native binding,vga_set_mem_top
+vgacon_switch,15881,native-boundary,native-boundary: outside original function lacks a checked native binding,vgacon_doresize
+vgacon_font_set,15883,native-boundary,native-boundary: outside original function lacks a checked native binding,vgacon_adjust_height;vgacon_do_font_op
+vgacon_font_get,15884,native-boundary,native-boundary: outside original function lacks a checked native binding,vgacon_do_font_op
+vgacon_resize,15885,native-boundary,native-boundary: outside original function lacks a checked native binding,vgacon_doresize
+vgacon_set_palette,15886,native-boundary,native-boundary: outside original function lacks a checked native binding,vga_set_palette

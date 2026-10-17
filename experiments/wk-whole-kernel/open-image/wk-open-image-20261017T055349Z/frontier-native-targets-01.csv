@@ -791,6 +791,8 @@ clocksource_unbind,2,P
 close_fd,2,P
 close_pipe_on_cpu,2,P
 cmt_get_event_constraints,2,P
+con_free_unimap,2,P
+con_set_default_unimap,2,P
 copy_from_bpfptr,2,P
 copy_page_to_iter_nofault,2,P
 copy_remote_vm_str,2,P
@@ -1250,6 +1252,7 @@ user_buffer_put,2,P
 user_single_step_report,2,P
 uts_proc_notify,2,P
 validate_page_before_insert,2,P
+vc_do_resize,2,P
 verbose_invalid_scalar,2,P
 vfs_fallocate,2,P
 vfs_open_tree,2,P
@@ -1259,6 +1262,8 @@ vfs_readv,2,P
 vfs_statfs,2,P
 vfs_utimes,2,P
 vfs_writev,2,P
+vgacon_do_font_op,2,P
+vgacon_doresize,2,P
 visit_groups_merge,2,P
 vma_fs_can_writeback,2,P
 vma_set_page_prot,2,P
@@ -1427,6 +1432,7 @@ __do_trace_pm_qos_update_flags,1,P
 __do_trace_pm_qos_update_request,1,P
 __do_trace_pm_qos_update_target,1,P
 __do_trace_purge_vmap_area_lazy,1,P
+__do_trace_rdpmc,1,P
 __do_trace_sb_clear_inode_writeback,1,P
 __do_trace_sb_mark_inode_writeback,1,P
 __do_trace_set_migration_pte,1,P
@@ -3220,6 +3226,10 @@ vfs_parse_comma_sep,1,P
 vfs_removexattr,1,P
 vfs_setxattr,1,P
 vfs_truncate,1,P
+vga_set_mem_top,1,P
+vga_set_palette,1,P
+vgacon_adjust_height,1,P
+vgacon_set_cursor_size,1,P
 vm_flags_set,1,P
 vm_flags_set.13568,1,P
 vm_insert_page,1,P
