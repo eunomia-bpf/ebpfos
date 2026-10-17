@@ -1654,6 +1654,12 @@ acpi_device_hotplug,1,P
 acpi_device_update_power,1,P
 acpi_disable_gpe,1,P
 acpi_disable_wakeup_device_power,1,P
+acpi_ds_exec_begin_op,1,P
+acpi_ds_exec_end_op,1,P
+acpi_ds_load1_begin_op,1,P
+acpi_ds_load1_end_op,1,P
+acpi_ds_load2_begin_op,1,P
+acpi_ds_load2_end_op,1,P
 acpi_early_processor_osc,1,P
 acpi_early_processor_set_pdc,1,P
 acpi_ec_add_query_handler,1,P
