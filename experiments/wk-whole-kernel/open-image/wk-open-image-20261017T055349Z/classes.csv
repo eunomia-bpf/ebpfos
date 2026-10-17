@@ -1,24 +1,24 @@
 cause,functions,owner
-native-boundary,1324,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1310,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,965,U
+native-boundary,1329,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1326,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,991,U
 "native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",959,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,618,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,619,V
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,607,V
 ownership: # must be referenced or trusted,487,U
-pointer_provenance: # invalid mem access 'scalar',244,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),159,V
+pointer_provenance: # invalid mem access 'scalar',246,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),160,V
 other: pointer store: destination is not writable,140,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",132,V
 unresolved_symbol: unresolved extern or call binding,111,P
-codegen: unsupported argument ABI,97,V
-memory_bounds: access beyond BTF type bounds,82,V
+codegen: unsupported argument ABI,99,V
+memory_bounds: access beyond BTF type bounds,83,V
 other: # type=scalar expected=fp,75,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",67,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",68,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,59,U
-"memory_bounds: invalid access to map value, value_size=# off=# size=#",58,V
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",59,V
 other: # cannot write into rdonly_untrusted_mem,57,V
-"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",55,V
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",57,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,51,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",50,V
 ownership: Unreleased reference id=# alloc_insn=#,46,U
@@ -60,11 +60,11 @@ btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,7,V
 offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,7,V
 "other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",7,V
 other: pointer store: immediate is not a nullable null pointer,7,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg3,7,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),7,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),7,V
 "other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",6,V
 other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,6,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg3,6,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),6,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),6,V
 "pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",5,V
@@ -740,6 +740,7 @@ native-boundary: native inline get_current in function_stack_no_repeats_trace_ca
 "native-boundary: native inline get_current in reclaim_pages: refused frame: non-scalar, computational or mu",1,V
 "native-boundary: native inline get_current in register_ftrace_direct: refused frame: non-scalar, computatio",1,V
 "native-boundary: native inline get_current in register_ftrace_function_probe: refused frame: non-scalar, co",1,V
+"native-boundary: native inline get_current in reserve_mem_find_by_name: refused frame: non-scalar, computat",1,V
 "native-boundary: native inline get_current in ring_buffer_map: refused frame: non-scalar, computational or ",1,V
 "native-boundary: native inline get_current in ring_buffer_map_dup: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline get_current in ring_buffer_unmap: refused frame: non-scalar, computational o",1,V
