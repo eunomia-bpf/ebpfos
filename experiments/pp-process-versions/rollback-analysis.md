@@ -94,3 +94,10 @@ remain native diagnostics. Owner and final-reference contracts remain supplied;
 general lifetime proof, automatic release placement, task-entry routing and
 larger contextful components remain open. No new original Linux body admission,
 whole-image compiler batch, verifier change or budget change is claimed.
+
+After evidence commit `db4bff020` was pushed, both owned build trees
+were removed with no live process references: 490,987,520 allocated regular-file
+bytes (468.2 MiB), counted by unique inode rather than net filesystem
+reclamation. All 46 generated tables reproduce byte-for-byte after deletion.
+[Build retirement](rollback-data/build-retirement.csv) retains the path counts;
+raw runs, borrowed inputs and foreign work remain.
