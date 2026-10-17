@@ -1,0 +1,9 @@
+metric,value
+planned_original_functions,20965
+compiled_original_functions,unmeasured
+new_compiler_calls,0
+KVM_calls,0
+reason,inputs directory already created by callsite capture
+old_watcher_stopped,3324154
+new_sole_watcher,2247684
+canonical_IR_copies,0

@@ -1322,7 +1322,7 @@ def run_once(args):
     inline_input = None
     if NATIVE_SET:
         native_input = build/'inputs/native-set.def'
-        native_input.parent.mkdir(parents=True)
+        native_input.parent.mkdir(parents=True, exist_ok=True)
         native_input.write_bytes(NATIVE_SET.read_bytes())
         packed(run/'native-set.def.gz', native_input.read_bytes())
         if NATIVE_PREPARATION_SET:
