@@ -53,6 +53,19 @@ largest failure groups among the 1,012 functions. RT switches admitted
 BusyBox functions.
 
 
+## Whole-image own-body measurement (operator, 2026-10-17)
+
+Measure all 20,965 canonical original bodies independently with the latest
+compiler and the content-addressed caches. Every callee outside the measured
+original body uses its actual checked native boundary. Missing registrations,
+ABI adapters or contracts are boundary refusals; no placeholder body or
+unchecked native call substitutes for them. Compiler-generated outlining may
+retain real helper bodies, but another original Linux body cannot become eBPF
+support in this measurement. Publish each admitted original for RT as soon as
+its real KVM receipt is available and refresh after compiler rules land.
+This own-body measurement does not establish compiled closure or execution at
+the original entry; keep those results separate.
+
 ## Whole-subsystem cuts (operator, 2026-10-15)
 
 The target is the entire scheduler, `kernel/sched` (827 original functions).
