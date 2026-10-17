@@ -1,6 +1,6 @@
 # Scheduler verification/link frontier — immediate route review
 
-**Linked in place:239/827. Compiled but unlinked:573.** Largest coherent switch:338 total,239 scheduler/129 BusyBox/13 VFS core. Latest complete WK221501:812 compiled/306 own-body admitted/81 closure-complete,delta+3/−1/0. The573 partition340 named rejects/117 unchecked/116 admitted runtime obligations. Forty-nine linked names lack WK own admission under this different recipe;do not treat the cohorts as a funnel. [Exact current gap/owners/regression](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-221501/analysis.md). Earlier scoped paragraphs below retain their dated recipe/counts.
+**Linked in place:239/827. Compiled but unlinked:573.** Largest coherent switch:339 total,239 scheduler/130 BusyBox/13 VFS core. Latest complete WK221501:812 compiled/306 own-body admitted/81 closure-complete,delta+3/−1/0. The573 partition340 named rejects/117 unchecked/116 admitted runtime obligations. Forty-nine linked names lack WK own admission under this different recipe;do not treat the cohorts as a funnel. [Exact current gap/owners/regression](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-221501/analysis.md). Earlier scoped paragraphs below retain their dated recipe/counts.
 
 ## One generic class per lane
 
@@ -133,3 +133,6 @@ RT log-retry339 adds pcpu_block_update outside kernel/sched:339 total/239 schedu
 
 
 SC's complete56-function native-slot handoff covers56 ofthe116 own-admitted runtime obligations:48 prepared(38 forwarders/10 logic),8 logic refusals. The38 forwarding argument/context failures remain distinct from18 missing-site failures;the primary42 argument-contract class has4 additional logic functions outside this selection. No class removal,admission,link orentry-hit gain is measured. SC/RT slot consumption andSC/P/RT context transport remain. [Every joined name/cause/owner](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-221501/entry-padding-handoff.md).
+
+
+SCH's immutable-table rule clears the6 current PELT variable-storage-offset rejections in its paired final cohort:6 logic own admits/0 wrappers,1 complete graph,0 links. The5 other complete graphs still reject in real __do_trace_pelt_* providers atP/V scalar-only-pointee contracts. __accumulate_pelt_segments is an admitted provider buthas no native symbol in either actual admission orRT image;no entry is invented. Both intermediate/final cohorts check the same6 gains,not12. Six callback-address exports remain absent from the queued8471 catalog(P/SC source-only diagnosis). [Exact named logs/real bodies/provider/native-entry searches](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/immutable-tables-readback.md). Primary573 partition and812/306/81 stay frozen until a complete census.
