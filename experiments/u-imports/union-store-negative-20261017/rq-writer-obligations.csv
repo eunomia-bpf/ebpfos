@@ -1,0 +1,10 @@
+btf_id,type,field,offset,writes,nulls,maybe,nonnull_candidates,initializers,unknown_writers,candidate_nonnull,effective_nullable,proof_obligation,integer_addresses
+70230,rq,idle,24,1,1,1,0,1,82760,0,1,verify_all_writers_and_construction_publication,0
+70230,rq,dl_server,2432,5,5,1,0,1,82760,0,1,verify_all_writers_and_construction_publication,0
+70230,rq,stop,2440,0,1,0,0,1,82760,0,1,verify_all_writers_and_construction_publication,0
+70230,rq,next_class,2448,5,1,3,2,1,82760,0,1,verify_all_writers_and_construction_publication,0
+70230,rq,prev_mm,2464,2,2,1,0,1,82760,0,1,verify_all_writers_and_construction_publication,0
+70230,rq,rd,2568,2,2,1,0,1,82760,0,1,verify_all_writers_and_construction_publication,0
+70230,rq,sd,2576,2,2,1,0,1,82760,0,1,verify_all_writers_and_construction_publication,0
+70230,rq,balance_callback,2584,16,6,9,2,1,82760,0,1,verify_all_writers_and_construction_publication,8
+70230,rq,idle_state,2864,1,1,1,0,1,82760,0,1,verify_all_writers_and_construction_publication,0
