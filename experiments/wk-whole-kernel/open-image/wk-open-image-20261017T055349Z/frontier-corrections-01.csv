@@ -3356,3 +3356,12 @@ replace_fd,13616,"native-boundary: native inline get_current in replace_fd: refu
 receive_fd_replace,13618,native-boundary,native-boundary: outside original function lacks a checked native binding,replace_fd
 __initstub__kmod_filesystems__427_259_proc_filesystems_init6,13629,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,filesystems_proc_show
 vfs_kern_mount,13638,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,generic_parse_monolithic
+mount_subtree,13646,"native-boundary: native inline arch_atomic_inc in mount_subtree: refused frame: non-scalar, computational o",native-boundary: outside original function lacks a checked native binding,put_mnt_ns;vfs_path_lookup
+free_mnt_ns,13653,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,mnt_ns_release_rcu
+mnt_ns_release_rcu,13654,native-boundary,native-boundary: outside original function lacks a checked native binding,mnt_ns_release
+mntput_no_expire_slowpath,13658,native-boundary: native inline __preempt_count_dec_and_test in mntput_no_expire_slowpath: refused frame: in,native-boundary: outside original function lacks a checked native binding,__cleanup_mnt;cleanup_mnt
+__cleanup_mnt,13660,native-boundary,native-boundary: outside original function lacks a checked native binding,cleanup_mnt
+cleanup_mnt,13661,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,delayed_free_vfsmnt;mnt_pin_kill
+delayed_mntput,13665,native-boundary,native-boundary: outside original function lacks a checked native binding,cleanup_mnt
+mntns_put,13667,native-boundary,native-boundary: outside original function lacks a checked native binding,put_mnt_ns
+mntns_install,13668,"native-boundary: native inline get_current in mntns_install: refused frame: non-scalar, computational or mu",native-boundary: outside original function lacks a checked native binding,put_mnt_ns;set_fs_pwd;set_fs_root;vfs_path_lookup

@@ -108,6 +108,7 @@ pat_pagerange_is_ram,6,P
 perf_aux_output_end,6,P
 pidfd_get_pid,6,P
 print_verifier_state,6,P
+put_mnt_ns,6,P
 register_syscore,6,P
 ring_buffer_record_on,6,P
 rw_verify_area,6,P
@@ -253,6 +254,7 @@ remap_vmalloc_range_partial,4,P
 remove_proc_subtree,4,P
 ring_buffer_nest_end,4,P
 scc_visit_lookup,4,P
+set_fs_pwd,4,P
 stack_trace_consume_entry,4,P
 subprog_name,4,P
 subprog_returns_void,4,P
@@ -339,6 +341,7 @@ btf_type_nosize_or_null,3,P
 build_open_flags,3,P
 check_mem_region_access,3,P
 chmod_common,3,P
+cleanup_mnt,3,P
 clear_irq_vector,3,P
 clockevents_handle_noop,3,P
 copy_from_user_nofault,3,P
@@ -428,7 +431,6 @@ ptrace_access_vm,3,P
 ptrace_stop,3,P
 pull_dl_task,3,P
 pull_rt_task,3,P
-put_mnt_ns,3,P
 range_it_remove,3,P
 rb_free_aux,3,P
 rcu_barrier_entrain,3,P
@@ -444,7 +446,7 @@ requeue_task_rt,3,P
 ring_buffer_wake_waiters,3,P
 scalar32_min_max_add,3,P
 scalar_min_max_add,3,P
-set_fs_pwd,3,P
+set_fs_root,3,P
 set_user,3,P
 show_rcu_tasks_generic_gp_kthread,3,P
 smp_call_function_many_cond,3,P
@@ -1027,7 +1029,6 @@ save_aux_ptr_type,2,P
 select_collect,2,P
 select_fallback_rq,2,P
 set_cpus_allowed_common,2,P
-set_fs_root,2,P
 set_tracer_flag,2,P
 sg_alloc_table,2,P
 sg_free_table,2,P
@@ -1099,6 +1100,7 @@ uts_proc_notify,2,P
 validate_page_before_insert,2,P
 verbose_invalid_scalar,2,P
 vfs_fallocate,2,P
+vfs_path_lookup,2,P
 vfs_readv,2,P
 vfs_writev,2,P
 visit_groups_merge,2,P
@@ -1162,6 +1164,7 @@ __btf_struct_show,1,P
 __build_all_zonelists,1,P
 __check_mem_access,1,P
 __checkparam_dl,1,P
+__cleanup_mnt,1,P
 __collect_linked_regs,1,P
 __compat_vma_mmap,1,P
 __control_devkmsg,1,P
@@ -1744,6 +1747,7 @@ default_affinity_show,1,P
 defer_free_barrier,1,P
 delay_loop,1,P
 delayed_free_desc,1,P
+delayed_free_vfsmnt,1,P
 delayed_put_pid,1,P
 delayed_put_task_struct,1,P
 destroy_mem_alloc,1,P
@@ -2293,6 +2297,9 @@ mmap_init,1,P
 mmput_async_fn,1,P
 mnt_drop_write_file,1,P
 mnt_init,1,P
+mnt_ns_release,1,P
+mnt_ns_release_rcu,1,P
+mnt_pin_kill,1,P
 mnt_want_write_file,1,P
 modify_user_hw_breakpoint,1,P
 move_freepages_block,1,P
