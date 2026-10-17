@@ -2903,3 +2903,22 @@ zoneinfo_show,11571,"native-boundary: {""native_entries"":#,""native_bodies"":#,
 frag_show,11582,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,frag_show_print;walk_zones_in_node
 bdi_register_va,11588,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__do_trace_writeback_bdi_register;device_create
 strict_limit_store,11591,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bdi_set_strict_limit
+max_bytes_store,11594,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bdi_set_max_bytes
+min_bytes_store,11596,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,bdi_set_min_bytes
+max_ratio_fine_store,11598,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__bdi_set_max_ratio
+max_ratio_store,11600,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__bdi_set_max_ratio
+bdi_put,11607,"native-boundary: native inline arch_atomic_fetch_add in bdi_put: refused frame: non-scalar, computational o",native-boundary: outside original function lacks a checked native binding,percpu_counter_destroy_many
+bdi_init,11610,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,percpu_counter_destroy_many;wb_update_bandwidth_workfn;wb_workfn
+__initstub__kmod_backing_dev__599_490_bdi_class_init2,11613,native-boundary,native-boundary: outside original function lacks a checked native binding,class_register
+early_init_on_free,11616,native-boundary,native-boundary: outside original function lacks a checked native binding,kstrtobool
+early_init_on_alloc,11617,native-boundary,native-boundary: outside original function lacks a checked native binding,kstrtobool
+cmdline_parse_core,11620,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,simple_strtoull
+__initstub__kmod_mm_init__456_233_mm_compute_batch_init6,11623,native-boundary,native-boundary: outside original function lacks a checked native binding,mm_compute_batch_init
+absent_pages_in_range,11631,native-boundary,native-boundary: outside original function lacks a checked native binding,__absent_pages_in_range
+memmap_alloc,11635,native-boundary,native-boundary: outside original function lacks a checked native binding,memblock_alloc_exact_nid_raw;memblock_alloc_try_nid_raw
+page_alloc_init_late,11640,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,mem_init_print_info;memblock_discard
+memblock_free_pages,11643,native-boundary,native-boundary: outside original function lacks a checked native binding,__free_pages_core
+mm_core_init_early,11645,native-boundary,native-boundary: outside original function lacks a checked native binding,free_area_init
+memmap_init_zone_range,11651,native-boundary,native-boundary: outside original function lacks a checked native binding,init_unavailable_range;memmap_init_range
+calculate_node_totalpages,11654,native-boundary,native-boundary: outside original function lacks a checked native binding,zone_absent_pages_in_node;zone_spanned_pages_in_node
+free_area_init_core,11655,native-boundary,native-boundary: outside original function lacks a checked native binding,init_currently_empty_zone;pgdat_init_internals

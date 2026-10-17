@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+11593,max_bytes_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11594,max_bytes_store,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11595,min_bytes_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11596,min_bytes_store,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11597,max_ratio_fine_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11598,max_ratio_fine_store,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11599,max_ratio_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11600,max_ratio_store,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11601,min_ratio_fine_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11602,min_ratio_fine_store,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+11603,min_ratio_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11604,min_ratio_store,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+11605,read_ahead_kb_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11606,read_ahead_kb_store,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,33,33,V
+11607,bdi_put,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11608,bdi_dev_name,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (map_value),29,29,V
+11609,bdi_alloc,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U
+11610,bdi_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11611,wb_update_bandwidth_workfn,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+11612,__initstub__kmod_backing_dev__601_500_default_bdi_init4,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11613,__initstub__kmod_backing_dev__599_490_bdi_class_init2,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11614,bdi_get_by_id,1,rejected,-22,ownership: # must be referenced or trusted,8,8,U
+11615,bdi_set_owner,1,admitted,0,,,,
+11616,early_init_on_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11617,early_init_on_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11618,early_check_pages,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+11619,cmdline_parse_movablecore,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+11620,cmdline_parse_core,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11621,cmdline_parse_kernelcore,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+11622,__initstub__kmod_mm_init__458_245_mm_sysfs_init2,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,9,V
+11623,__initstub__kmod_mm_init__456_233_mm_compute_batch_init6,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11624,mm_compute_batch_init,1,admitted,0,,,,
+11625,mm_compute_batch,1,admitted,0,,,,
+11626,__init_single_page,1,rejected,-13,memory_bounds: access beyond BTF type bounds,17,17,V
+11627,__init_page_from_nid,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11628,init_deferred_page,1,admitted,0,,,,
+11629,memmap_init_range,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11630,overlap_memmap_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+11631,absent_pages_in_range,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11632,__absent_pages_in_range,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+11633,init_currently_empty_zone,1,rejected,-13,other: pointer store: destination is not writable,29,29,V
+11634,set_pageblock_order,1,admitted,0,,,,
+11635,memmap_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11636,get_pfn_range_for_nid,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+11637,node_map_pfn_alignment,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+11638,set_zone_contiguous,1,admitted,0,,,,
+11639,pfn_range_intersects_zones,1,rejected,-22,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,79,79,V
+11640,page_alloc_init_late,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11641,mem_init_print_info,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11642,alloc_large_system_hash,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11643,memblock_free_pages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11644,arch_setup_zero_pages,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+11645,mm_core_init_early,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11646,free_area_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11647,find_zone_movable_pfns_for_nodes,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11648,free_area_init_node,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11649,calc_nr_kernel_pages,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+11650,memmap_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+11651,memmap_init_zone_range,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11652,init_unavailable_range,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+11653,first_valid_pfn.12496,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',54,54,V
+11654,calculate_node_totalpages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11655,free_area_init_core,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+11656,pgdat_init_internals,1,not_checked,-22,"memory_bounds: invalid access to context, ctx_size=# off=# size=#",,0,V
