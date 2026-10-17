@@ -1,5 +1,7 @@
 # A frozen compiler build omitted headers and flattened their paths
 
+The [October17 complete ownership replay](../../experiments/u-imports/ownership-class-20261017/analysis.md#regression-replay-before-the-complete-class) repeats mixed-pass drift:current types/driver/field tools with older lowering passes lose do_sched_yield's typed runqueue producer. Rebuild every consumed pass from one source/header pin and test prior admissions first;the final16 paired KVM loads retain8/8. The initial16-load diagnostic is7→7 but includes one real regression plus one stale baseline-authority recovery,so equal totals alone do not establish no losses. Its full initial inputs/commands and object/verifier logs remain in results/u-ownership-class-20261017/.
+
 The [RT selected-export context repair](../../experiments/rt-live/context8459-analysis.md) repeats both preparation traps: restoring a later input archive overwrote the patched entry source, then retaining an older generated initcall selector omitted runtime registration after its source line moved318→352. The first host assembly was interrupted before KVM; the missing-registration boot refused manager loads before any switch. Copy the changed source after all restores and regenerate Linux initcall order from the actual final object. Exact old sources/selectors, failed boots and corrected assembly inputs remain in results/rt-context8459-20261016-01/.
 
 The October16 [RT resident rebind/CSVs](../../experiments/rt-live/rebind-analysis.md)
