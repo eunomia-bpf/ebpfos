@@ -1,0 +1,9 @@
+path,bytes,sha256
+/workspaces/repository/.build/u-field-writer-spans-20261017/current-fields,2851704,d7853ceb15bfe395551bdcac0add98ee179564d3f7c7340031715f971aa7b5e9
+/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/field-tool,2341664,5aed525ab47db775f07f323a70eb5496eec473b6465b9789974f4cc8069909b4
+/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/driver,2215144,71c1d72e3098abf2466a6c2a1ef3056c2badab1c777e9f0a3b40ab11b92bf448
+/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/loader,3614512,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/bpf-codegen,65112,7af8b7ce51f5a91cb5f31d89004bde200f48cb31810faf56ce8abdeb44882e65
+/workspaces/canonical/wk-live-20261017/admission/image/vmlinux,77205144,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd
+/workspaces/canonical/wk-live-20261017/admission/image/arch/x86/boot/bzImage,3437568,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced
+/workspaces/repository/results/u-field-writer-spans-20261017/input-snapshot.jsonl.gz,1556751,ac73aa3cef5c7836b97a8433f77ed108e213d9b23374b7a33fc76472e18d75e3

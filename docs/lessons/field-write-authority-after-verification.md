@@ -1,5 +1,16 @@
 # Field-write authority was available only after verification
 
+The [current source-span application](../../experiments/u-imports/field-writer-spans-20261017/analysis.md)
+checks the related frozen-tool problem: already-landed source-write rules
+were absent from the loading declarations of51 published failures. Updating
+those declarations before load, with executable bytes unchanged, advances19
+and admits13; three core admissions retain identical authority. Source spans
+do not override value or bounds checks: set_load_weight then rejects the
+eight-byte copy across inv_weight and padding, and list-container/lifetime
+refusals remain. Preserve the actual field table with the executable verdict;
+neither a newer compiler source tree nor an old permission union proves it.
+Eight withdrawn trace declarations are kept withdrawn rather than merged back.
+
 The [scheduler array-write comparison](../../experiments/u-imports/scheduler-array-writes-20261015/analysis.md)
 reconstructs the exact lost `init_rt_rq` object from WK's retained input.
 Splitting a fixed-array GEP into its address and element steps had hidden all

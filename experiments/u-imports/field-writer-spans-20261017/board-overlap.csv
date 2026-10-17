@@ -1,0 +1,14 @@
+function,already_linked,new_admission,new_live_credit_this_step
+__intel_pmu_pebs_enable,0,1,0
+__ns_tree_gen_id,0,1,0
+fpstate_init_user,0,1,0
+intel_pebs_aliases_core2,0,1,0
+intel_pebs_aliases_ivb,0,1,0
+intel_pebs_aliases_skl,0,1,0
+intel_pebs_aliases_snb,0,1,0
+parse_boot_params,0,1,0
+pe_prog_is_valid_access,0,1,0
+perf_event_aux_pause,0,1,0
+pt_config_start,0,1,0
+pt_config_stop,0,1,0
+simple_ioremap_prepare,0,1,0
