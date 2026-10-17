@@ -1,0 +1,2 @@
+actual_image,btf_id,BTF_kind,function,refusal,resolution,native_fallback,new_KOperation_added
+results/rt-cpu-arrivals-20261017-01/execution-image/vmlinux,41179,12,bpf_ebpfos_kop_percpu_area_regstore32,not registered as a KOperation,actual ELF BTF via existing SDK libbpf;bpftool unavailable,1,0

@@ -732,3 +732,102 @@ seven functional tables reproduced byte-for-byte. Batch17 completed scratch
 retires only after this evidence is pushed. Two reusable RT roots stay below3GiB.
 
 After `e69c2094c` was pushed, [retirement](image-intake-data/batch-17/retirement.csv) removed 38,660 completed files / 232,026,112 allocated bytes across 10 owned preparation,raw,dump and build paths. Raw directory citations above are now historical. All 6,918 canonical 2,305-cohort-plus-one-scoped-repair object/authority/final-IR references, both manifests, both execution-image pairs, exact source/executable/refusal/rollback replays and shared-mm archives remain hash-identical. [Readback checks](image-intake-data/batch-17/retirement-checks.csv). All retained ZIP archives passed full CRC before retirement; no live reader referenced a removed path and no foreign path was removed. Two reusable RT roots remain below3GiB.
+
+### Batch18:26 arrivals,2,331 linked together
+
+**Whole image linked in place:2,331 together (+26),75 modules,kernel/sched268;
+canonical BusyBox144/1,012.** The additional canonical member is
+`clockevents_program_event`. This is one bounded32-complete-offer preparation
+cut from completed WK verdicts,not a whole-image compiler/admission run.
+Twenty-eight emit and26 actually link alongside the preceding2,305.
+[Functions](image-intake-data/batch-18/functions.csv),
+[modules](image-intake-data/batch-18/modules.csv),
+[offers](image-intake-data/batch-18/offer-receipts.csv).
+
+Four preparation refusals retain their real entry constraints:two
+`__initstub__kmod_syscall_common` trace-init bodies and `init_timer_cpus` are
+outside live core text;`exit_to_user_mode_loop` has no entry trace site.
+No freed initialization text is made eligible and no per-function entry patch
+is invented. [Preparation](image-intake-data/batch-18/preparation.csv),
+[candidates](image-intake-data/batch-18/candidates.csv).
+
+Two emitted bodies refuse real load in both copies/both switched arms (eight
+raw refusal rows). `unwind_deferred_request` refuses actual BTF41179,
+`bpf_ebpfos_kop_percpu_area_regstore32`,because that existing operation is not
+registered as a KOperation in this execution image. Its name is read from the
+actual ELF BTF through the retained SDK libbpf after the host lacks bpftool.
+`unwind_user_next_common` refuses a sleepable global called in a non-sleepable
+program,after three processed instructions. Both keep native fallbacks.
+No new KOperation,registration workaround,context relaxation or verifier-budget
+increase is introduced. [Load causes](image-intake-data/batch-18/live-load-causes.csv),
+[raw-log extract](image-intake-data/batch-18/load-refusals.csv),
+[actual refused binding](image-intake-data/batch-18/refused-binding.csv).
+
+Separate native,normal switch and forced rollback KVM boots export checked
+receipts. Both switched arms admit/link/restore2,331 through20 journals,zero
+controller errors;168,468 actual entry-byte checks match. Native has two complete
+BusyBox output blocks,normal314 (two at full cohort),forced306 (zero at full
+cohort). Every complete body equals the separate native body. The forced
+arm's incomplete26-byte tail and `workload_ok=false` remain explicit:binding
+restoration receives credit,not complete workload or semantic effect rollback.
+[Arms](image-intake-data/batch-18/arms.csv),
+[progress](image-intake-data/batch-18/progress.csv),
+[byte checks](image-intake-data/batch-18/entry-byte-parts.csv),
+[workload](image-intake-data/batch-18/workload.csv).
+
+The existing automatic removable sampler records370,556 instrumented spans:
+53,972 native,168,134 normal,148,450 forced. Fifteen of16 selected functions
+have timing samples. Normal per-function/version median deltas are -10..+985ns;
+the upper row is `update_curr_fair` version1,254 compiled/two native samples,
+median1780/795ns,p9928960ns,maximum116793ns. These unpaired,state-dependent
+instrumented body/callee spans do not isolate binding overhead or establish a
+causal gain. Empty rows,exclusions and recursion misses remain in the extracts.
+No new targeted timing study is run. All26 additions are individually unsampled
+and have unknown hit/cost counts. [Costs](image-intake-data/batch-18/sampled-costs.csv),
+[attachments](image-intake-data/batch-18/sampled-attachments.csv),
+[exclusions](image-intake-data/batch-18/sampled-exclusions.csv),
+[misses](image-intake-data/batch-18/sampled-misses.csv).
+
+There are433 common scalar-input observations for `fault_in_kernel_space`
+(normal131/99,forced107/96),zero mismatches;the other2,330 individual
+source/effect differentials remain unknown. Aggregate workload equality does
+not establish their semantic compatibility.
+[Differentials](image-intake-data/batch-18/sampled-differentials.csv).
+Static inspection preserves26 roots,16,513 instruction rows and66 aligned
+native caller edges,including one-hop boundaries/tail forwarders. These are
+actual code dumps,not a complete transitive closure or execution trace.
+[Instructions](image-intake-data/batch-18/instructions-parts.csv),
+[counts](image-intake-data/batch-18/code-counts.csv),
+[callers](image-intake-data/batch-18/native-callers.csv).
+
+All6,993 canonical object/authority/final-IR references are retained outside
+prunable build leaves. Exact source/executable replays and actual compact
+load/refusal/controller/rollback receipts pass full CRC readback.
+[Archives](image-intake-data/batch-18/input-archives.csv),
+[receipts](image-intake-data/batch-18/retained-receipts.csv).
+Raw: `results/rt-image-intake-20261017-01/batch-18/{native,compiled,failure}/`.
+All three use4 CPUs/2GiB,TSC before/after and the same actual runtime358 image.
+[Image hashes and Linux versions](image-intake-data/batch-18/images.csv) identify
+execution,not the repository's later kernel gitlink. LLVM18.1.3,L1 extensions,
+inherited2,048-subprogram ceiling and1,000,000 processed-instruction limit stay
+unchanged. No kernel,verifier semantics,JIT,budget,KOperation or ordinary-call
+selector changes.
+
+Per-process progress is separately pushed in `63e746749`:
+[the metadata-driven two-export memory component](shared-mm/component-analysis.md)
+loads mmap+munmap in four immutable views/eight bodies per compiled guest.
+Three component KVM guests pass45 functional/36 lifecycle checks,eight actual
+compiled calls,and eight invalid-second-export refusals after valid first
+input. Both graphs survive creator exit/fork inheritance and retire while the
+peer pair remains live. Three fresh single-export regressions pass45/18/four
+calls;seven historical tables remain byte-identical. No timings,unique source
+coverage,sleeping-frame proof,kernel-worker/IRQ propagation,stateful scheduler
+algorithm or joint layout/effect rollback claim. The fixed headline categories
+remain distinct.
+
+Cleanup already pushed in `2e60fef52`:276 completed component files /15,597,568
+allocated bytes across four owned build/raw paths;all6,918 then-current
+canonical references and two exact six-guest archives stayed hash-identical.
+Fifteen component/single-export tables reproduce byte-for-byte. Batch18 completed
+scratch retires only after this evidence is pushed;two reusable RT roots remain
+below3GiB.

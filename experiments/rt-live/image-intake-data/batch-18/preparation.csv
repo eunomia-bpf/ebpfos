@@ -1,0 +1,33 @@
+function,module,status,stage,reason,diagnostic
+__initstub__kmod_syscall_common__445_42_trace_init_flags_sys_enterearly,kernel/entry,native,emit,native-entry: outside_live_core_text,{}
+__futex_queue,kernel/futex,emitted,,,{}
+__initstub__kmod_syscall_common__447_66_trace_init_flags_sys_exitearly,kernel/entry,native,emit,native-entry: outside_live_core_text,{}
+clockevents_program_event,kernel/time,emitted,,,{}
+clockevents_shutdown,kernel/time,emitted,,,{}
+clockevents_switch_state,kernel/time,emitted,,,{}
+clocksource_watchdog_kthread,kernel/time,emitted,,,{}
+exit_to_user_mode_loop,kernel/entry,native,emit,native-entry: no_entry_trace_site,{}
+filter_irq_stacks,kernel,emitted,,,{}
+futex_do_wait,kernel/futex,emitted,,,{}
+futex_exit_recursive,kernel/futex,emitted,,,{}
+futex_mm_init,kernel/futex,emitted,,,{}
+futex_q_lock,kernel/futex,emitted,,,{}
+futex_q_unlock,kernel/futex,emitted,,,{}
+hrtimers_prepare_cpu,kernel/time,emitted,,,{}
+init_timer_cpus,kernel/time,native,emit,native-entry: outside_live_core_text,{}
+msleep_interruptible,kernel/time,emitted,,,{}
+schedule_timeout_idle,kernel/time,emitted,,,{}
+schedule_timeout_interruptible,kernel/time,emitted,,,{}
+schedule_timeout_killable,kernel/time,emitted,,,{}
+schedule_timeout_uninterruptible,kernel/time,emitted,,,{}
+sync_hw_clock,kernel/time,emitted,,,{}
+timer_delete_sync,kernel/time,emitted,,,{}
+timer_delete_sync_try,kernel/time,emitted,,,{}
+timer_shutdown_sync,kernel/time,emitted,,,{}
+trace_syscall_exit,kernel/entry,emitted,,,{}
+unwind_deferred_request,kernel/unwind,emitted,,,{}
+unwind_deferred_task_work,kernel/unwind,emitted,,,{}
+unwind_user_next_common,kernel/unwind,emitted,,,{}
+update_vsyscall_tz,kernel/time,emitted,,,{}
+usleep_range_state,kernel/time,emitted,,,{}
+watchdog_check_skew_remote,kernel/time,emitted,,,{}

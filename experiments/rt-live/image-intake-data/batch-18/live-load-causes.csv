@@ -1,0 +1,9 @@
+arm,function,copy,actual_final_refusal,checked_function,instruction,operation,processed,instruction_limit,native_fallback,linked_credit
+compiled,unwind_deferred_request,first,kfunc btf_id 41179 is not registered as a KOperation,,,,0,1000000,1,0
+compiled,unwind_deferred_request,second,kfunc btf_id 41179 is not registered as a KOperation,,,,0,1000000,1,0
+compiled,unwind_user_next_common,first,sleepable global function unwind_user_next_common() called in non-sleepable prog,,4,call pc+2,3,1000000,1,0
+compiled,unwind_user_next_common,second,sleepable global function unwind_user_next_common() called in non-sleepable prog,,4,call pc+2,3,1000000,1,0
+failure,unwind_deferred_request,first,kfunc btf_id 41179 is not registered as a KOperation,,,,0,1000000,1,0
+failure,unwind_deferred_request,second,kfunc btf_id 41179 is not registered as a KOperation,,,,0,1000000,1,0
+failure,unwind_user_next_common,first,sleepable global function unwind_user_next_common() called in non-sleepable prog,,4,call pc+2,3,1000000,1,0
+failure,unwind_user_next_common,second,sleepable global function unwind_user_next_common() called in non-sleepable prog,,4,call pc+2,3,1000000,1,0
