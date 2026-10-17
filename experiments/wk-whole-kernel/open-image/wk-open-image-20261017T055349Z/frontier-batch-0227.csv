@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+14537,proc_kill_sb,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,12,V
+14538,proc_fs_context_free,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,10,V
+14539,proc_parse_param,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14540,proc_get_tree,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14541,proc_reconfigure,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14542,proc_apply_options,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,4,V
+14543,proc_fill_super,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+14544,proc_root_readdir,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',16,16,V
+14545,proc_root_lookup,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,24,V
+14546,proc_root_getattr,1,rejected,-22,ownership: # must be referenced or trusted,29,29,U
+14547,early_proc_mem_force_override,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+14548,proc_nochmod_setattr,1,rejected,-22,ownership: # must be referenced or trusted,20,20,U
+14549,proc_mem_open,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,23,V
+14550,mem_lseek,1,admitted,0,,,,
+14551,task_dump_owner,1,admitted,0,,,,
+14552,proc_pid_evict_inode,1,rejected,-22,ownership: # must be referenced or trusted,15,15,U
+14553,proc_pid_make_inode,1,rejected,-13,other: cannot access ptr member lookup with moff # in struct inode_operations with off # size #,34,34,V
+14554,pid_getattr,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',19,19,V
+14555,has_pid_permissions,1,admitted,0,,,,
+14556,pid_update_inode,1,admitted,0,,,,
+14557,pid_delete_dentry,1,admitted,0,,,,
+14558,proc_fill_cache,0,not_compiled,,codegen: unsupported argument ABI,,,V
+14559,tgid_pidfd_to_pid,1,admitted,0,,,,
+14560,proc_tgid_base_readdir,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,12,V
+14561,proc_pident_readdir,0,not_compiled,,codegen: unsupported argument ABI,,,V
+14562,proc_pident_instantiate,1,rejected,-22,ownership: # must be referenced or trusted,21,21,U
+14563,pid_revalidate,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,29,29,V
+14564,proc_pid_personality,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+14565,proc_pid_limits,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+14566,proc_pid_syscall,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+14567,proc_cwd_link,1,rejected,-22,ownership: # must be referenced or trusted,24,24,U
+14568,proc_root_link,1,rejected,-22,ownership: # must be referenced or trusted,24,24,U
+14569,proc_exe_link,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',19,19,V
+14570,proc_pid_wchan,0,not_compiled,,codegen: BPF stack limit exceeded,,,U
+14571,proc_pid_stack,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+14572,proc_oom_score,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+14573,timerslack_ns_write,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,10,V
+14574,timerslack_ns_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14575,timerslack_ns_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+14576,oom_score_adj_read,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+14577,oom_score_adj_write,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,10,V
+14578,__set_oom_adj,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+14579,__do_trace_oom_score_adj_update,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+14580,oom_adj_read,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+14581,oom_adj_write,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,10,V
+14582,lock_trace,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+14583,proc_pid_get_link,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,37,37,V
+14584,proc_pid_readlink,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+14585,call_proc_get_link,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+14586,mem_read,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,9,V
+14587,mem_write,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,9,V
+14588,mem_open,1,admitted,0,,,,
+14589,mem_release,1,rejected,-13,memory_alignment: misaligned access off (#; #)+# size #,13,13,V
+14590,mem_rw,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+14591,proc_pid_cmdline_read,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+14592,comm_write,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,10,V
+14593,comm_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14594,comm_show,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,16,16,V
+14595,sched_write,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,10,V
+14596,sched_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14597,sched_show,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',15,15,V
+14598,proc_single_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+14599,proc_single_show,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+14600,auxv_read,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P

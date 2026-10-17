@@ -6,8 +6,8 @@ resilient_queued_spin_lock_slowpath,29,P
 ebpfos_effect_current,28,P
 __btf_verifier_log_type,26,P
 btf_type_skip_modifiers,20,P
+logfc,20,P
 btf_verifier_log,19,P
-logfc,19,P
 smp_call_function_single,19,P
 bpf_verifier_log_write,18,P
 do_getname_kernel,18,P
@@ -24,11 +24,11 @@ perf_output_begin,16,P
 __htab_map_lookup_elem,15,P
 btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
+simple_read_from_buffer,13,P
 _dev_printk,12,P
 btf_type_id_size,12,P
 kstrtobool,12,P
 perf_event_ctx_lock_nested,12,P
-simple_read_from_buffer,12,P
 xa_load,12,P
 __bpf_dynptr_write,11,P
 __flush_work,11,P
@@ -1732,6 +1732,7 @@ clocksource_done_booting,1,P
 cmt_latency_data,1,P
 coerce_reg_to_size,1,P
 collect_events,1,P
+comm_show,1,P
 compound_section_tail_page,1,P
 cond_local_irq_disable,1,P
 cond_local_irq_enable,1,P
@@ -2539,8 +2540,11 @@ printk_set_kthreads_ready,1,P
 printk_sprint,1,P
 probe_sched_switch,1,P
 probe_sched_wakeup,1,P
+proc_apply_options,1,P
 proc_clear_tty,1,P
+proc_fill_super,1,P
 proc_put_link,1,P
+proc_single_show,1,P
 process_fetch_insn_bottom,1,P
 process_srcu,1,P
 prog_array_map_clear_deferred,1,P
@@ -2686,6 +2690,7 @@ sched_init_domains,1,P
 sched_init_granularity,1,P
 sched_set_stop_task,1,P
 sched_setaffinity,1,P
+sched_show,1,P
 schedule_timeout_killable,1,P
 scrub_special_slot,1,P
 search_extable,1,P
@@ -2834,6 +2839,7 @@ tick_suspend_broadcast,1,P
 timekeeping_resume,1,P
 timekeeping_suspend,1,P
 timerqueue_add,1,P
+timerslack_ns_show,1,P
 tlb_remove_table_rcu,1,P
 tlb_remove_table_smp_sync,1,P
 tnt_get_event_constraints,1,P
