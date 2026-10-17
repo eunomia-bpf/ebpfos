@@ -4,12 +4,12 @@
 
 | Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,576/20,965** | ≥190 witnessed (any wave) | 2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured |
-| Target kernel/sched | **286/827** | ≥72 witnessed (any wave) | 2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured |
-| VFS core fs/*.c | **166/1,684** | ≥15 witnessed (any wave) | Unmeasured |
+| Whole image | **2,583/20,965** | ≥191 witnessed (any wave) | 2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured |
+| Target kernel/sched | **287/827** | ≥73 witnessed (any wave) | 2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured |
+| VFS core fs/*.c | **169/1,684** | ≥15 witnessed (any wave) | Unmeasured |
 | BusyBox paths | **153/1,012** | ≥133 witnessed (any wave) | Unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,484 +92 distinct scoped lane names;scheduler +14 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,484,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,484 +99 distinct scoped lane names;scheduler +15 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,484,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
 Per-process:**11-export derived view /two process groups**([RT](../rt-live/task-derive-analysis.md));earlier agent demonstrations:**2 bounded loops /2 memory exports**,separate cohort. **PoC8 stopped,unaccepted**([gaps](../eval/agent-evolution/acceptance/analysis.md)). Latest [entry intake](ready-entry-round7/analysis.md):+2 whole/+2 VFS,20 checked entry words;initial known-object fault remains failed. [Library intake](ready-entry-round6/analysis.md):55 source admissions,52 missing sites/3 argument contracts,0 new links.
@@ -24,12 +24,12 @@ All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
 unverified: hint-able 2,322 / not hint-able 2,710 / unknown 559; hint ceiling 2,322 additional (conditional upper bound; later stops censored). [Classification](../../docs/history/wk-runs/wk-open-image-hint-triage-20261017/analysis.md).
 
-Target **kernel/sched**: strict827-function cut **814 compiled /366 own /82 closure-complete**,declared native boundary satisfied. [Actual counts/kinds/delta](scheduler-bulk-bindings/analysis.md). Own gain/loss:21/1 logic,0/0 trace wrappers (compiler/image changed). **528 compiled/unlinked:330 rejected /87 not checked /111 admitted.** [Current source/entry causes](scheduler-bulk-bindings/gap/analysis.md).
+Target **kernel/sched**: strict827-function cut **814 compiled /366 own /82 closure-complete**,declared native boundary satisfied. [Actual counts/kinds/delta](scheduler-bulk-bindings/analysis.md). Own gain/loss:21/1 logic,0/0 trace wrappers (compiler/image changed). **527 compiled/unlinked:330 rejected /87 not checked /110 admitted.** [Current source/entry causes](scheduler-bulk-bindings/gap/analysis.md).
 
 | Normalized compiled-gap cause | Functions | Owner |
 |---|---:|---|
 | Native argument pointee restriction | 88 | P / V |
-| Admitted; no checked link receipt | 84 | RT |
+| Admitted; no checked link receipt | 83 | RT |
 | Reference size unknown (not checked) | 57 | P / V |
 | Must be referenced/trusted | 34 | U / V |
 | btf_metadata: pointer store: stored value is not a BTF pointer | 19 | U / V |

@@ -689,7 +689,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4074,switched_to_dl,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,71,71,U / V,False,False
 3899,switched_to_fair,1,admitted,-13,,,58,,True,True
 4023,switched_to_rt,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,47,47,U / V,False,False
-3897,switching_from_fair,1,admitted,0,,,,,False,False
+3897,switching_from_fair,1,admitted,0,,,,,True,False
 4174,switching_to_idle,1,admitted,0,,,,,True,True
 4361,switching_to_stop,1,admitted,0,,,,,True,True
 4299,sysrq_sched_debug_show,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U,False,False

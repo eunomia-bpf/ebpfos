@@ -1,6 +1,6 @@
 cause,functions,owner,verdict_scope
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,88,P / V,"{""rejected"": 88}"
-runtime: admitted body; no current coherent link receipt,84,RT,"{""admitted"": 84}"
+runtime: admitted body; no current coherent link receipt,83,RT,"{""admitted"": 83}"
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,57,P / V,"{""not_checked"": 57}"
 ownership: # must be referenced or trusted,34,U / V,"{""rejected"": 34}"
 btf_metadata: pointer store: stored value is not a BTF pointer,19,U / V,"{""rejected"": 19}"

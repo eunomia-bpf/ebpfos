@@ -812,6 +812,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 1931,arch_thaw_secondary_cpus_begin,arch/x86/kernel,kernel-src/arch/x86/kernel/smpboot.c,False,False,False,False,RT-batch-35
 1932,arch_thaw_secondary_cpus_end,arch/x86/kernel,kernel-src/arch/x86/kernel/smpboot.c,False,False,False,False,RT-batch-35
 1911,arch_update_cpu_topology,arch/x86/kernel,kernel-src/arch/x86/kernel/smpboot.c,False,False,False,False,RT-batch-35
+2319,arch_uprobe_abort_xol,arch/x86/kernel,kernel-src/arch/x86/kernel/uprobes.c,False,False,False,False,U-object-layout-application-20261017
 10805,arch_uprobe_ignore,kernel/events,kernel-src/kernel/events/uprobes.c,False,False,False,False,RT-batch-35
 2296,arch_uprobe_init_state,arch/x86/kernel,kernel-src/arch/x86/kernel/uprobes.c,False,False,False,False,RT-batch-35
 2316,arch_uprobe_xol_was_trapped,arch/x86/kernel,kernel-src/arch/x86/kernel/uprobes.c,False,False,False,False,RT-batch-35
@@ -1378,6 +1379,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 11907,folio_add_pins,mm,kernel-src/mm/gup.c,False,False,False,False,RT-batch-35
 10928,folio_end_private_2,mm,kernel-src/mm/filemap.c,False,False,False,False,RT-batch-35
 10927,folio_end_read,mm,kernel-src/mm/filemap.c,False,False,False,False,RT-batch-35
+11228,folio_invalidate,mm,kernel-src/mm/truncate.c,False,False,False,False,U-object-layout-application-20261017
 12256,folio_not_mapped,mm,kernel-src/mm/rmap.c,False,False,False,False,RT-batch-35
 12252,folio_remove_rmap_pmd,mm,kernel-src/mm/rmap.c,False,False,False,False,RT-batch-35
 12253,folio_remove_rmap_pud,mm,kernel-src/mm/rmap.c,False,False,False,False,RT-batch-35
@@ -2280,11 +2282,13 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 6134,swiotlb_max_mapping_size,kernel/dma,kernel-src/kernel/dma/swiotlb.c,False,False,False,False,RT-batch-35
 6116,swiotlb_size_or_default,kernel/dma,kernel-src/kernel/dma/swiotlb.c,False,False,False,False,RT-batch-35
 4477,switched_to_fair,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,False,False,RT-batch-35;SCH-cpu-offset-joins;WK-EV364
+4475,switching_from_fair,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,False,True,U-object-layout-application-20261017
 4752,switching_to_idle,kernel/sched,kernel-src/kernel/sched/idle.c,True,False,False,False,RT-batch-35;SCH-cpu-offset-joins;WK-EV364
 4939,switching_to_stop,kernel/sched,kernel-src/kernel/sched/stop_task.c,True,False,False,False,RT-batch-35;SCH-cpu-offset-joins;WK-EV364
 19498,synaptics_detect,drivers/input/mouse,kernel-src/drivers/input/mouse/synaptics.c,False,False,False,False,RT-batch-35
 19528,synaptics_init_smbus,drivers/input/mouse,kernel-src/drivers/input/mouse/synaptics.c,False,False,False,False,RT-batch-35
 14198,sync_filesystem,fs,kernel-src/fs/sync.c,False,True,False,False,RT-batch-35;WK-ready-entry-round4
+14201,sync_fs_one_sb,fs,kernel-src/fs/sync.c,False,True,False,False,U-object-layout-application-20261017
 6465,sync_hw_clock,kernel/time,kernel-src/kernel/time/ntp.c,False,False,False,False,RT-batch-35
 14200,sync_inodes_one_sb,fs,kernel-src/fs/sync.c,False,True,False,False,RT-batch-35
 14108,sync_lazytime,fs,kernel-src/fs/fs-writeback.c,False,True,True,True,RT-batch-35;WK-ready-entry-round4
@@ -2462,7 +2466,9 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 17899,vc_is_sel,drivers/tty/vt,kernel-src/drivers/tty/vt/selection.c,False,False,False,False,RT-batch-35
 18092,vcs_scr_readw,drivers/tty/vt,kernel-src/drivers/tty/vt/vt.c,False,False,False,False,RT-batch-35
 1769,verify_equivalence_table,arch/x86/kernel/cpu/microcode,kernel-src/arch/x86/kernel/cpu/microcode/amd.c,False,False,False,False,RT-batch-35
+14399,vfs_fileattr_get,fs,kernel-src/fs/file_attr.c,False,True,False,False,U-object-layout-application-20261017
 13007,vfs_getattr,fs,kernel-src/fs/stat.c,False,True,False,False,RT-batch-35
+13831,vfs_listxattr,fs,kernel-src/fs/xattr.c,False,True,False,False,U-object-layout-application-20261017
 13325,vfs_pressure_ratio,fs,kernel-src/fs/dcache.c,False,True,False,False,RT-batch-35
 13019,vfs_statx_path,fs,kernel-src/fs/stat.c,False,True,True,True,RT-batch-35;SCH-cpu-offset-joins;WK-EV364
 13628,vfsmount_to_propagation_flags,fs,kernel-src/fs/namespace.c,False,True,False,False,WK-ready-entry-round4
@@ -2483,6 +2489,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 11433,vma_is_shmem,mm,kernel-src/mm/shmem.c,False,False,False,False,RT-batch-35;WK-ready-mm
 12113,vma_is_special_mapping,mm,kernel-src/mm/mmap.c,False,False,False,False,RT-batch-35
 11504,vma_is_stack_for_current,mm,kernel-src/mm/util.c,False,False,False,False,RT-batch-35
+12428,vma_mmu_pagesize,mm,kernel-src/mm/vma.c,False,False,False,False,U-object-layout-application-20261017
 12037,vma_pgtable_walk_begin,mm,kernel-src/mm/memory.c,False,False,False,False,RT-batch-35
 12038,vma_pgtable_walk_end,mm,kernel-src/mm/memory.c,False,False,False,False,RT-batch-35
 11553,vmstat_cpu_dead,mm,kernel-src/mm/vmstat.c,False,False,False,False,RT-batch-35

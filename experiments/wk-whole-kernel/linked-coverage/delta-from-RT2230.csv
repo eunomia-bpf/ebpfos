@@ -63,6 +63,7 @@ addition,amd_pmu_test_overflow_topbit,False,False,False,RT-batch-35;U-field-stor
 addition,amd_pmu_v2_enable_event,False,False,False,RT-batch-35;U-field-storage-layout-20261017,former RT2230 headline
 addition,arch_cpuhp_kick_ap_alive,False,False,False,U-ownership-class-20261017,former RT2230 headline
 addition,arch_perf_update_userpage,False,False,False,RT-batch-35;U-field-storage-layout-20261017,former RT2230 headline
+addition,arch_uprobe_abort_xol,False,False,False,U-object-layout-application-20261017,former RT2230 headline
 addition,atomic_dec_and_mutex_lock,False,False,False,P-native-conditional-20261017,former RT2230 headline
 addition,bpf_cpumask_any_distribute,False,False,False,RT-batch-35,former RT2230 headline
 addition,bpf_cpumask_weight,False,False,False,RT-batch-35,former RT2230 headline
@@ -121,6 +122,7 @@ addition,filemap_invalidate_unlock_two,False,False,False,RT-batch-35,former RT22
 addition,filter_irq_stacks,False,False,False,RT-batch-35,former RT2230 headline
 addition,folio_end_private_2,False,False,False,RT-batch-35,former RT2230 headline
 addition,folio_end_read,False,False,False,RT-batch-35,former RT2230 headline
+addition,folio_invalidate,False,False,False,U-object-layout-application-20261017,former RT2230 headline
 addition,folio_unlock,False,False,False,RT-batch-35,former RT2230 headline
 addition,fpstate_init_user,False,False,False,U-field-writer-spans-20261017,former RT2230 headline
 addition,free_anon_bdev,False,True,False,WK-ready-entry-round4,former RT2230 headline
@@ -296,7 +298,9 @@ addition,super_s_dev_set,False,True,False,RT-batch-35,former RT2230 headline
 addition,super_s_dev_test,False,True,False,RT-batch-35,former RT2230 headline
 addition,super_trylock_shared,False,True,False,WK-ready-entry-round4,former RT2230 headline
 addition,swiotlb_dev_init,False,False,False,RT-batch-35,former RT2230 headline
+addition,switching_from_fair,True,False,False,U-object-layout-application-20261017,former RT2230 headline
 addition,sync_filesystem,False,True,False,RT-batch-35;WK-ready-entry-round4,former RT2230 headline
+addition,sync_fs_one_sb,False,True,False,U-object-layout-application-20261017,former RT2230 headline
 addition,sync_hw_clock,False,False,False,RT-batch-35,former RT2230 headline
 addition,sync_lazytime,False,True,True,RT-batch-35;WK-ready-entry-round4,former RT2230 headline
 addition,task_tick_dl,True,False,False,P-cold-entry-selection-20261017,former RT2230 headline
@@ -325,10 +329,13 @@ addition,uprobe_get_trap_addr,False,False,False,RT-batch-35,former RT2230 headli
 addition,uprobe_pre_sstep_notifier,False,False,False,RT-batch-35,former RT2230 headline
 addition,uprobe_unregister_sync,False,False,False,RT-batch-35,former RT2230 headline
 addition,usleep_range_state,False,False,False,RT-batch-35,former RT2230 headline
+addition,vfs_fileattr_get,False,True,False,U-object-layout-application-20261017,former RT2230 headline
+addition,vfs_listxattr,False,True,False,U-object-layout-application-20261017,former RT2230 headline
 addition,vfsmount_to_propagation_flags,False,True,False,WK-ready-entry-round4,former RT2230 headline
 addition,vma_is_anon_shmem,False,False,False,RT-batch-35;WK-ready-mm,former RT2230 headline
 addition,vma_is_shmem,False,False,False,RT-batch-35;WK-ready-mm,former RT2230 headline
 addition,vma_is_stack_for_current,False,False,False,RT-batch-35,former RT2230 headline
+addition,vma_mmu_pagesize,False,False,False,U-object-layout-application-20261017,former RT2230 headline
 addition,vmstat_cpu_down_prep,False,False,False,RT-batch-35,former RT2230 headline
 addition,wait_for_completion_io,True,False,False,P-cold-entry-selection-20261017,former RT2230 headline
 addition,wait_for_completion_io_timeout,True,False,False,P-cold-entry-selection-20261017,former RT2230 headline
