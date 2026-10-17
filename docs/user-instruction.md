@@ -411,3 +411,26 @@ Coordinator analysis and plan:
 - Linking scales; we limited it to the scheduler and BusyBox cohort. The whole image already has about 3,270 functions that verified on their own (the last full run, with real eBPF callees), yet only 364 are linked in place.
 - The step now: run one whole-image verification with the open boundary and the latest compiler, then link every function that passes, in batches at switch points, with automatic differential checks and sampled per-call cost. The in-place count should move from hundreds to thousands.
 - Verification is the real limit on scale. The lever there is whole-image hint inference (one fact per field unblocks every reader), not per-class fixes.
+
+> 是不是一个 os 上面, 两个进程可以有不一样的任意 os 组件? 这个是不是 novel 的?
+
+> 去让一个临时 assistant 查一下相关工作，不需要回答我. 然后你思考一下完整的我们这么多天以来的事件, 看看我们是不是真的朝这个做, 而不是绕路? — 然后进一步改进计划
+
+Coordinator review of 2026-10-01..17:
+- What advanced for real:
+  - Compilation of unmodified source (about 88% of the image).
+  - The runtime: live switching, layout migration, rollback, on-demand linking at a function's own entry, per-call cost near native for simple functions.
+  - The first evaluation and usefulness results.
+- The detour was the metric. The headline changed six times: closure-complete, BusyBox closure, open boundary, whole module, in place, on demand. Each change reset the target, while the real constraint stayed the same from day one: verifier admission, around 15%.
+- The operator's original goal (2026-10-01): the whole OS dynamically composable and replaceable, different processes able to run different OS components, and agents evolving the OS. Coverage serves that goal but is not the goal itself.
+
+Improved plan (fixed north star, no more metric changes): on one running Linux kernel, any kernel component can be replaced live, per process, by a version derived automatically from unmodified source and verified, and agents use this to evolve the OS.
+- Three headline numbers, kept fixed:
+  1. Functions replaceable in place across the whole image.
+  2. Per-call cost distribution against native.
+  3. Per-process and agent-evolution demonstrations.
+- Lanes:
+  - RT: per-process versions as a first-class mechanism. Two process groups run different versions of one component while sharing kernel state. A version may change behaviour but keeps the data layout and the field-level invariants; a layout change goes through migration.
+  - WK: the five research questions plus the agent-evolution loop. An agent proposes a component change; it is verified, switched in for chosen processes, measured, and kept or rolled back. WK also measures coverage, twice a day rather than hourly.
+  - U and V: coverage through inferred and harvested field-level hints across the whole image, checked at writes. No small per-class fixes.
+  - P: boundary contracts beyond the ABI. Locking, RCU, reference counts and execution context are derived for calls into native code. This answers the strongest related-work critique and covers the shared-state question for per-process versions.
