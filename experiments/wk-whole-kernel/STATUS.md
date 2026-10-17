@@ -1,5 +1,7 @@
 # Whole-image batch
 
+Open-boundary whole image: all20,965 originals **pending**; [live analysis/RT list](open-image/wk-open-image-20261017T054227Z/analysis.md). Latest committed compiler;checked native callees;P9 caches;4CPU/4GiB,limits unchanged.
+
 <!-- WK REAL ENTRY -->
 | Scope | Linked in place | Running at real entry, fixed/any phase | Per-call cost against native |
 |---|---:|---:|---|
@@ -37,6 +39,6 @@ BusyBox: current root compilation **931/1,012,+2/0**; own/closure pending. Last 
 
 VFS one-shot **1,518 compiled /258 own /94 closed of1,684**;dependency349/ABI219/storage98. Uncompiled ___d_drop blocks446,free_vfsmnt378,alloc_vfsmnt181. [Data](../../docs/history/wk-runs/wk-vfs-core-once-20261016T063735Z/joined-readback.md).
 
-Whole-image last complete **17,720 compiled /3,996 own /2,017 closed of20,965**,Δ−427/+299/−1,228. Causes:dependency9,344,indirect2,092,pointee615,extent486,inline-asm22,opcode0. [Complete table](../../docs/history/wk-runs/wk-20261015T143402Z.md). Active022937: **2,812 compiled/3,536 completed originals**,17,429 pending; auxiliary/native declarations separate,own/closure pending. [Frozen cutoff](../../docs/history/wk-runs/wk-full022937-compile-20261017T051825Z/analysis.md),[packet ABI cause correction](../../docs/history/wk-runs/wk-full022937-compile-20261017T051825Z/native-packet-causes/analysis.md).
+Whole-image last complete **17,720 compiled /3,996 own /2,017 closed of20,965**,Δ−427/+299/−1,228. Causes:dependency9,344,indirect2,092,pointee615,extent486,inline-asm22,opcode0. [Complete table](../../docs/history/wk-runs/wk-20261015T143402Z.md). Superseded022937: **2,812 compiled/3,536 completed originals**,17,429 pending; auxiliary/native declarations separate,own/closure pending. [Frozen cutoff](../../docs/history/wk-runs/wk-full022937-compile-20261017T051825Z/analysis.md),[packet ABI cause correction](../../docs/history/wk-runs/wk-full022937-compile-20261017T051825Z/native-packet-causes/analysis.md).
 
 Collector **189.99/200GB,bounded at05:18UTC**,watcher active. Two full raw directories. Removed6,693 pushed cost-study build/runner files; [inventory](../eval/linked364-costs/retirement.csv). Compressed evidence stays;no canonical copies. Limits unchanged;[inherited2048 versus upstream256 cap](../../docs/history/wk-runs/wk-subprogram-limit-readback-20261016T0033Z.md),[stock/L1 pair](../../docs/history/wk-runs/wk-l1-delta-20261011T003008Z.md). EV usefulness remains separately measured in [eight crypto boots/five questions](../eval/crypto-continuation/analysis.md).
