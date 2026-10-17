@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+12745,vmemmap_pmd_populate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12746,vmemmap_pud_populate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12747,vmemmap_p4d_populate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12748,vmemmap_pgd_populate,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12749,vmemmap_populate_basepages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12750,vmemmap_populate_address,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12751,vmemmap_wrprotect_hvo,1,rejected,-13,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",36,36,V
+12752,vmemmap_populate_hugepages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12753,__populate_section_memmap,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12754,vmemmap_populate_compound_pages,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12755,compound_section_tail_page,1,rejected,-13,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",22,22,V
+12756,sparse_init_subsection_map,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',46,46,V
+12757,early_ioremap_debug_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12758,__initstub__kmod_early_ioremap__438_105_check_early_ioremap_leak7,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12759,early_memremap_pgprot_adjust,1,admitted,0,,,,
+12760,early_ioremap_reset,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12761,early_ioremap_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+12762,early_iounmap,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12763,early_ioremap,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12764,__early_ioremap,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12765,early_memremap,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12766,early_memremap_ro,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12767,copy_from_early_mem,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12768,early_memunmap,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12769,memfd_alloc_folio,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,10,V
+12770,memfd_add_seals,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12771,memfd_wait_for_pins,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12772,memfd_folio_has_extra_refs,1,admitted,0,,,,
+12773,memfd_get_seals,1,admitted,0,,,,
+12774,memfd_fcntl,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12775,memfd_check_seals_mmap,1,admitted,0,,,,
+12776,memfd_alloc_file,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12777,__x64_sys_memfd_create,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12778,execmem_vmap,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,30,30,V
+12779,execmem_alloc,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12780,execmem_alloc_rw,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),9,9,V
+12781,execmem_free,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+12782,execmem_is_rox,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",13,13,V
+12783,execmem_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12784,__execmem_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+12785,vfs_truncate,1,rejected,-22,ownership: # must be referenced or trusted,35,35,U
+12786,do_truncate,1,admitted,0,,,,
+12787,vfs_fallocate,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12788,file_start_write,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',22,22,V
+12789,file_end_write,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',23,23,V
+12790,stream_open,1,admitted,0,,,,
+12791,nonseekable_open,1,admitted,0,,,,
+12792,kernel_file_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12793,do_dentry_open,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',14,14,V
+12794,generic_file_open,1,admitted,0,,,,
+12795,finish_open,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+12796,finish_no_open,1,admitted,0,,,,
+12797,filp_open,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12798,file_open_name,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12799,build_open_flags,1,admitted,0,,,,
+12800,filp_close,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+12801,filp_flush,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+12802,file_path,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,14,V
+12803,file_open_root,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12804,dentry_open,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,25,25,U
+12805,ksys_truncate,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12806,__x64_sys_truncate,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+12807,do_ftruncate,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',15,15,V
+12808,ksys_ftruncate,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P

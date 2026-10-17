@@ -3140,3 +3140,26 @@ sparse_index_init,12726,native-boundary,native-boundary: outside original functi
 memory_present,12738,native-boundary,native-boundary: outside original function lacks a checked native binding,sparse_index_alloc
 __earlyonly_bootmem_alloc,12740,native-boundary,native-boundary: outside original function lacks a checked native binding,memblock_alloc_try_nid_raw
 vmemmap_alloc_block_buf,12741,native-boundary,native-boundary: outside original function lacks a checked native binding,altmap_alloc_block_buf;sparse_buffer_alloc;vmemmap_alloc_block
+vmemmap_populate_basepages,12749,native-boundary,native-boundary: outside original function lacks a checked native binding,vmemmap_populate_address
+vmemmap_populate_hugepages,12752,native-boundary,native-boundary: outside original function lacks a checked native binding,vmemmap_alloc_block_buf;vmemmap_check_pmd;vmemmap_p4d_populate;vmemmap_pgd_populate;vmemmap_populate_address;vmemmap_pud_populate;vmemmap_set_pmd
+__populate_section_memmap,12753,native-boundary,native-boundary: outside original function lacks a checked native binding,vmemmap_populate;vmemmap_populate_compound_pages
+vmemmap_populate_compound_pages,12754,native-boundary,native-boundary: outside original function lacks a checked native binding,compound_section_tail_page;vmemmap_populate_address
+early_ioremap,12763,native-boundary,native-boundary: outside original function lacks a checked native binding,__early_ioremap
+early_memremap,12765,native-boundary,native-boundary: outside original function lacks a checked native binding,__early_ioremap;early_memremap_pgprot_adjust
+early_memremap_ro,12766,native-boundary,native-boundary: outside original function lacks a checked native binding,__early_ioremap;early_memremap_pgprot_adjust
+copy_from_early_mem,12767,native-boundary,native-boundary: outside original function lacks a checked native binding,early_iounmap;early_memremap
+early_memunmap,12768,native-boundary,native-boundary: outside original function lacks a checked native binding,early_iounmap
+memfd_add_seals,12770,"native-boundary: native inline arch_atomic_inc in memfd_add_seals: refused frame: non-scalar, computational",native-boundary: outside original function lacks a checked native binding,memfd_wait_for_pins
+memfd_wait_for_pins,12771,"native-boundary: native inline variable__ffs in memfd_wait_for_pins: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,memfd_folio_has_extra_refs;schedule_timeout_killable;xas_clear_mark;xas_find_marked;xas_pause
+memfd_fcntl,12774,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,memfd_add_seals
+memfd_alloc_file,12776,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__shmem_file_setup
+__x64_sys_memfd_create,12777,"native-boundary: native inline get_current in __x64_sys_memfd_create: refused frame: non-scalar, computatio",native-boundary: outside original function lacks a checked native binding,memfd_alloc_file
+execmem_init,12783,native-boundary,native-boundary: outside original function lacks a checked native binding,__execmem_init
+vfs_fallocate,12787,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,file_end_write;file_start_write
+kernel_file_open,12792,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,alloc_empty_file_noaccount
+filp_open,12797,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,do_getname_kernel
+file_open_name,12798,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,build_open_flags
+file_open_root,12803,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,build_open_flags
+ksys_truncate,12805,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,vfs_truncate
+__x64_sys_truncate,12806,native-boundary,native-boundary: outside original function lacks a checked native binding,ksys_truncate
+ksys_ftruncate,12808,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,do_ftruncate
