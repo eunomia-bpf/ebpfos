@@ -1,0 +1,3 @@
+path,regular_files,allocated_file_bytes,removed
+.build/wk-whole-kernel/wk-linked364-costs-20261017T051226Z,6692,968609792,True
+.build/wk-whole-kernel/wk-linked364-costs-20261017T051226Z-run.py,1,12288,True
