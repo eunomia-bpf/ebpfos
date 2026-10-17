@@ -471,3 +471,6 @@ The [RT export-resolution preparation](../../experiments/rt-live/export-symbol-a
 
 
 The [fixed-object publication/CSVs](../../experiments/p-asm-files/native-object-formals-20261016/analysis.md) stopped before committing because Python csv.DictWriter default CRLF rows fail git diff --check as trailing whitespace. Emit LF explicitly and normalize only the owned extracts; retain the same private-index path/hunk isolation on retry. No foreign index entries or worktree contents were changed.
+
+
+The [October17 source-context publication/CSVs](../../experiments/p-asm-files/native-context-contracts-20261017/analysis.md) commits successfully but another lane advances HEAD before the publisher compares cached raw diffs. Those diffs are relative to HEAD,so they cannot establish preservation across a concurrent commit. The publisher stops before replacing the live index. Reconcile only the30 owned paths from the committed tree and compare unrelated index entries by their stored mode/blob/stage,not a changing HEAD-relative diff;foreign entries remain exact. The verified commit is pushed before raw retirement. Future publication uses a compare-and-swap HEAD update and retries against the new committed tree rather than overwriting concurrent work.
