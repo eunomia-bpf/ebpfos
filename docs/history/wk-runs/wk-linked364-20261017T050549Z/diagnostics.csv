@@ -1,0 +1,3 @@
+stage,observed,compiler_calls,KVM_calls,corrected
+initial launch path selection,runtime364 image path does not exist; selected cohort number is not image provenance,0,0,borrow actual retained runtime358 aa83 image
+archive source selection,5 of5 required source files found in runtime-source prefix; older source prefix still finds5 of5,0,0,generic source/runtime-source member selection

@@ -29,3 +29,8 @@ Inspect the actual tar member root before translating a source path, and validat
 ## Related lessons
 
 [Archive relocation](archive-relocation.md), [nested guest logs](nested-guest-log-archives.md), [publication before retirement](raw-retention-before-data-publication.md), and [canonical inputs](canonical-inputs-tmp.md).
+
+
+## Runtime input archives retain different source roots,October17
+
+The [364-entry coverage setup and diagnostics](../history/wk-runs/wk-linked364-20261017T050549Z/analysis.md) encounters runtime-source/ in the actual RT cpu-offers inputs.zip,where the earlier CPU-arrivals runtime-inputs.zip uses source/. The generic observation reader now selects an existing exact member under either recorded root before its existing image-input fallback. Host checks read all5 required source files from both actual archives. No source body is invented,and archive selection does not establish execution. The launcher also initially guessed runtime364 from cohort364,although the actual unchanged aa83 image remains under runtime358;that failed before QEMU. The corrected launch borrows the real image and retains its measured hash rather than manufacturing a cohort-derived image path.

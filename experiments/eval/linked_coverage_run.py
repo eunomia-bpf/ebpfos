@@ -47,8 +47,9 @@ def main():
                      'experiments/rt-live/workload.sh', 'tools/componentizer/idioms/field_authority.h']:
             path = source / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            member = 'source/' + name
-            if member in z.namelist():
+            member = next((prefix + name for prefix in ['source/', 'runtime-source/']
+                           if prefix + name in z.namelist()), None)
+            if member is not None:
                 path.write_bytes(z.read(member))
             else:
                 with zipfile.ZipFile(a.handoff / 'image-inputs.zip') as image_inputs:

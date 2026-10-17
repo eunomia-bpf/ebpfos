@@ -1,0 +1,16 @@
+metric,value
+name,wk-linked364-20261017T050549Z
+raw,/workspaces/repository/results/wk-linked364-20261017T050549Z
+build,/workspaces/repository/.build/wk-whole-kernel/wk-linked364-20261017T050549Z
+output,/workspaces/repository/docs/history/wk-runs/wk-linked364-20261017T050549Z
+functions,364
+scheduler,261
+busybox,134
+cpus,4
+memory_mib,2048
+arms,compiled-counted only
+new_links,0
+entry_hits,pending
+per_call_cost,unmeasured
+canonical_copies,0
+image,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
