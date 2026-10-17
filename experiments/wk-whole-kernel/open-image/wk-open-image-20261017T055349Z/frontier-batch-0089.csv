@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+5702,call_rcu_tasks_rude,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5703,rcu_tasks_be_rude,1,admitted,0,,,,
+5704,show_rcu_tasks_classic_gp_kthread,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5705,rcu_unexpedite_gp,1,admitted,0,,,,
+5706,rcu_tasks_torture_stats_print,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5707,rcu_tasks_torture_stats_print_generic,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5708,rcu_tasks_rude_torture_stats_print,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5709,rcu_tasks_rude_get_gp_data,1,admitted,0,,,,
+5710,rcu_tasks_get_gp_data,1,admitted,0,,,,
+5711,rcu_inkernel_boot_has_ended,1,admitted,0,,,,
+5712,rcu_gp_is_normal,1,admitted,0,,,,
+5713,rcu_gp_is_expedited,1,admitted,0,,,,
+5714,rcu_expedite_gp,1,admitted,0,,,,
+5715,rcu_barrier_tasks,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5716,rcu_barrier_tasks_generic_cb,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+5717,rcu_async_should_hurry,1,admitted,0,,,,
+5718,rcu_async_relax,1,admitted,0,,,,
+5719,rcu_async_hurry,1,admitted,0,,,,
+5720,get_rcu_tasks_rude_gp_kthread,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),5,5,V
+5721,get_rcu_tasks_gp_kthread,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),5,5,V
+5722,get_completed_synchronize_rcu,1,admitted,0,,,,
+5723,finish_rcuwait,1,admitted,0,,,,
+5724,do_trace_rcu_torture_read,1,admitted,0,,,,
+5725,__initstub__kmod_update__574_1591_rcu_init_tasks_generic1,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5726,rcu_spawn_tasks_kthread,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5727,rcu_spawn_tasks_kthread_generic,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5728,rcu_tasks_kthread,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5729,call_rcu_tasks_generic_timer,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+5730,rcu_tasks_pregp_step,1,admitted,0,,,,
+5731,rcu_tasks_pertask,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5732,rcu_tasks_postscan,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5733,check_all_holdout_tasks,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5734,rcu_tasks_postgp,1,admitted,0,,,,
+5735,rcu_tasks_is_holdout,1,admitted,0,,,,
+5736,tasks_rcu_exit_srcu_stall,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5737,__initstub__kmod_update__480_280_rcu_set_runtime_mode1,1,admitted,0,,,,
+5738,rcu_end_inkernel_boot,1,admitted,0,,,,
+5739,rcu_test_sync_prims,1,admitted,0,,,,
+5740,rcu_early_boot_tests,1,admitted,0,,,,
+5741,exit_tasks_rcu_start,1,rejected,-22,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,36,36,V
+5742,exit_tasks_rcu_finish,1,rejected,-22,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,17,17,V
+5743,show_rcu_tasks_gp_kthreads,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5744,tasks_cblist_init_generic,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5745,cblist_init_generic,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5746,rcu_tasks_invoke_cbs_wq,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+5747,rcupdate_announce_bootup_oddness,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5748,rcu_tasks_bootup_oddness,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5749,rcu_sync_init,1,rejected,-13,memory_bounds: access beyond BTF type bounds,15,15,V
+5750,rcu_sync_enter,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,V
+5751,rcu_sync_func,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,9,9,V
+5752,rcu_sync_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5753,rcu_sync_dtor,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5754,synchronize_srcu_expedited,1,admitted,0,,,,
+5755,__synchronize_srcu,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,40,40,V
+5756,check_init_srcu_struct,1,rejected,-22,ownership: # must be referenced or trusted,23,23,U
+5757,srcu_gp_start_if_needed,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5758,raw_spin_lock_irqsave_sdp_contention,1,rejected,-22,ownership: # must be referenced or trusted,32,32,U
+5759,srcu_schedule_cbs_sdp,1,rejected,-22,ownership: # must be referenced or trusted,32,32,U
+5760,srcu_funnel_exp_start,1,rejected,-13,other: pointer store: destination is not writable,87,87,V
+5761,raw_spin_lock_irqsave_ssp_contention,1,rejected,-22,ownership: # must be referenced or trusted,20,20,U
+5762,raw_spin_lock_irqsave_check_contention,1,rejected,-13,other: pointer store: destination is not writable,22,22,V
+5763,init_srcu_struct_fields,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5764,process_srcu,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+5765,srcu_irq_work,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
