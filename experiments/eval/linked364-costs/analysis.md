@@ -36,4 +36,6 @@ Raw `results/wk-linked364-costs-20261017T051226Z/` retains actual commands, comp
 
 Costs of other scheduler functions, VFS functions and the full BusyBox trace remain unmeasured. The earlier full-cohort counted replay remains the [coverage measurement](../linked364/analysis.md). Changed-policy usefulness retains the separate [crypto experiment's scope](../crypto-continuation/analysis.md).
 
-Afterthe analysis/extracts werepushed andthe executed-tools archive matched,removed this finished build andfrozen runner withno open file users. [Removal](retirement.csv). Allocated totals includehardlinks anddo notclaimphysical freed space. Compressed runtime evidence andcanonical artifacts remain.
+After the analysis/extracts were pushed and the executed-tools archive matched, removed this finished build and frozen runner with no open file users. [Removal](retirement.csv). Allocated totals include hardlinks and do not claim physical freed space. Compressed runtime evidence andcanonical artifacts remain.
+
+The existing collector’s completed05:18UTC sweep reports189,993,873,408 allocated bytes against200,000,000,000,bounded=true;the live watcher continues. [Collector extract](collector.csv). This timestamped storage result is separate from the KVM timing measurements.
