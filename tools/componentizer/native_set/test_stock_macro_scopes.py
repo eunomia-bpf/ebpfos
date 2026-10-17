@@ -19,6 +19,9 @@ header=w/'scopes.h';header.write_text('''extern void opaque_begin(void);extern v
 #define scope_return() do {return;} while(0)
 #define scope_shadow() do {observe(shared);} while(0)
 #define scope_frame() do {observe((unsigned long)__builtin_frame_address(0));} while(0)
+static __attribute__((always_inline)) inline void frame_leaf(void){observe((unsigned long)__builtin_frame_address(0));}
+static __attribute__((always_inline)) inline void frame_middle(void){frame_leaf();}
+#define scope_hidden_frame() do {frame_middle();} while(0)
 ''')
 (w/'stock.c').write_text('''#include "scopes.h"
 void stock_begin(void){scope_begin();}
@@ -27,6 +30,8 @@ void stock_extra(void){scope_begin();opaque_end();}
 void stock_return(void){scope_return();}
 void stock_shadow(void){scope_shadow();}
 void stock_frame(void){scope_frame();}
+void stock_hidden_frame(void){scope_hidden_frame();}
+void stock_function_frame(void){frame_middle();}
 ''')
 run('native',['clang-18','-O1','-g','-fvisibility=hidden','-emit-llvm','-c',w/'stock.c','-o',w/'native.bc'])
 run('object',['llc-18','-filetype=obj',w/'native.bc','-o',w/'native.o'])
@@ -36,13 +41,15 @@ run('facts',['clang-18','-fsyntax-only',*front,'-Xclang','-plugin-arg-ebpfos-sou
 facts={x['function']:x for x in json.loads((w/'source.json').read_text())}
 check('complete macro expansion has a configured identity',facts['stock_begin']['forwarding_scope']['kind']=='macro'and len(facts['stock_begin']['forwarding_scope']['configured_body_sha256'])==64)
 check('extra statements,nonlocal returns and caller frames defer',facts['stock_extra']['forwarding_scope']is None and facts['stock_return']['forwarding_scope']is None and facts['stock_frame']['forwarding_scope']is None)
+check('macro dependency closure cannot hide a caller-frame builtin',facts['stock_hidden_frame']['forwarding_scope']is None)
+check('function dependency closure cannot hide a caller-frame builtin',not facts['stock_function_frame']['forwarding_scope']['configured_body_sha256'])
 data=(w/'native.btf').read_bytes();_,_,_,h,off,size,no,ns=struct.unpack_from('<HBBIIIII',data);names=data[h+no:h+no+ns];at=h+off;i=1;ids={}
 while at<h+off+size:
  name,info,typ=struct.unpack_from('<III',data,at);kind=info>>24&31;n=info&65535
  if kind==12:ids[names[name:].split(b'\0',1)[0].decode()]=i
  widths={1:4,2:0,3:12,4:12*n,5:12*n,6:8*n,7:0,8:0,9:0,10:0,11:0,12:0,13:8*n,14:4,15:12*n,16:0,17:4,18:0,19:12*n};at+=12+widths[kind];i+=1
-selected=['stock_begin','stock_end','stock_extra','stock_return','stock_shadow','stock_frame'];pairs=','.join('{'+str(ids[n])+',0}'for n in selected)
-(w/'metadata.c').write_text('struct p{unsigned id,flags;};struct s{unsigned count,flags;struct p p[6];};const struct s data __asm__("__BTF_ID__set8__scopes") __attribute__((section(".BTF_ids"),used))={6,1,{'+pairs+'}};')
+selected=['stock_begin','stock_end','stock_extra','stock_return','stock_shadow','stock_frame','stock_hidden_frame','stock_function_frame'];pairs=','.join('{'+str(ids[n])+',0}'for n in selected)
+(w/'metadata.c').write_text('struct p{unsigned id,flags;};struct s{unsigned count,flags;struct p p['+str(len(selected))+'];};const struct s data __asm__("__BTF_ID__set8__scopes") __attribute__((section(".BTF_ids"),used))={'+str(len(selected))+',1,{'+pairs+'}};')
 run('metadata',['clang-18','-c',w/'metadata.c','-o',w/'metadata.o']);run('types',['llvm-objcopy-18','--add-section','.BTF='+str(w/'native.btf'),w/'native.o',w/'typed.o']);run('image',['ld.lld-18','-r',w/'typed.o',w/'metadata.o','-o',w/'image.o'])
 (w/'empty.def').write_text('')
 run('aliases',[a.tools/'stock-scope-aliases',w/'native.bc',w/'image.o',w/'empty.def',w/'aliases.json',w/'report.json',w/'source.json'])

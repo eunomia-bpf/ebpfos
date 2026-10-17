@@ -143,7 +143,10 @@ public:
         }
         bool VisitCallExpr(clang::CallExpr *call) {
           auto *callee=call->getDirectCallee();if(!callee){indirect=true;return true;}
-          if(macro && callee->getBuiltinID() && !context.BuiltinInfo.isConst(callee->getBuiltinID()))indirect=true;
+          // An inline dependency can observe its eventual caller's frame too.
+          // Apply this restriction to every cached function body, so neither
+          // function nor macro forwarding can hide it one call edge deeper.
+          if(callee->getBuiltinID() && !context.BuiltinInfo.isConst(callee->getBuiltinID()))indirect=true;
           direct.insert(call->getCallee()->IgnoreParenImpCasts());
           if(callee->getStorageClass()==clang::SC_Static || callee->isInlineSpecified())calls.insert(callee->getCanonicalDecl());
           return true;

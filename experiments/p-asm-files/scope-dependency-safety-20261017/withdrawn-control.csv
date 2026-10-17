@@ -1,0 +1,2 @@
+proposal,source_aliases_before,source_aliases_after,lost_source_opening_scopes,original_admission_delta,landed,reason
+refuse all unevaluated builtins,4,2,preempt_disable;rcu_read_lock,unmeasured,0,builtin_constant_p is also used by real per-CPU arithmetic;const is not a complete context-independence proof

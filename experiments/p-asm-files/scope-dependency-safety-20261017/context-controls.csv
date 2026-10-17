@@ -1,0 +1,15 @@
+mode,context,expected_admission,admitted,executed
+0,outside_rcu,0,0,0
+1,inside_rcu,1,1,1
+2,acquire_after_unlock,0,0,0
+3,reference_after_unlock,1,1,1
+4,nested_outer_rcu,1,1,1
+5,relock_expired_pointer,0,0,0
+6,release_borrow,0,0,0
+7,release_twice,0,0,0
+8,release_interior,0,0,0
+9,leaked_reference,0,0,0
+10,leaked_preempt,0,0,0
+11,unmatched_preempt_enable,0,0,0
+12,nested_preempt_leak,0,0,0
+13,sleep_inside_preempt,0,0,0

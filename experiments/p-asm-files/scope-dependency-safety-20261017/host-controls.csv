@@ -1,0 +1,39 @@
+suite,control,passed
+verified-macro-controls,complete macro expansion has a configured identity,1
+verified-macro-controls,"extra statements,nonlocal returns and caller frames defer",1
+verified-macro-controls,macro dependency closure cannot hide a caller-frame builtin,1
+verified-macro-controls,function dependency closure cannot hide a caller-frame builtin,1
+verified-macro-controls,generic macro aliases use actual registered stock targets,1
+verified-macro-controls,nested macros become explicit stock scopes,1
+verified-macro-controls,stock declarations retain the ordinary kfunc section,1
+verified-macro-controls,changed expansion stays original,1
+verified-macro-controls,unrelated later header does not change an earlier macro definition,1
+verified-macro-controls,actual expansion still checks late relevant changes,1
+verified-macro-controls,caller automatic state is never moved into a new function,1
+verified-macro-controls,absent selection preserves original operations,1
+verified-macro-controls,defined stock target retains the original expansion,1
+verified-macro-controls,unmatched semantics retain the complete expansion,1
+verified-macro-controls,lowering repeats exactly,1
+verified-function-controls,frontend handles builtin placeholders and static-assert diagnostics,1
+verified-function-controls,only exact scope source shapes qualify,1
+verified-function-controls,two generic stock aliases without opcode/name cases,1
+verified-function-controls,unregistered alternative is not a target,1
+verified-function-controls,translation-unit local state and function addresses retain their source identity,1
+verified-function-controls,conflicting configured inventories defer instead of first-writer choice,1
+verified-function-controls,existing native choice remains authoritative,1
+verified-function-controls,ambiguous stock wrappers defer,1
+verified-function-controls,native wrapper source mismatch defers,1
+verified-function-controls,unchanged header with different expanded inline dependency stays original,1
+verified-function-controls,different kernel configuration defers even if direct body tokens match,1
+verified-function-controls,resolved enum semantics survive unchanged function tokens,1
+verified-function-controls,resolved layout semantics survive unchanged function tokens,1
+verified-function-controls,resolved typedef semantics survive unchanged function tokens,1
+verified-function-controls,LLVM checksum alone cannot authorize a configured source binding,1
+verified-function-controls,legacy inventory remains nonauthorizing until regenerated,1
+verified-function-controls,nested source scopes remain explicit stock calls,1
+verified-function-controls,ordinary stock kfunc declarations carry their source prototype,1
+verified-function-controls,no native preparation selection changes no calls,1
+verified-function-controls,same prototype with a different source definition is not rebound,1
+verified-function-controls,address-taken primitive retains its source identity,1
+verified-function-controls,defined stock symbol cannot turn a wrapper into recursion,1
+verified-function-controls,lowering repeats exactly,1
