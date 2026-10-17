@@ -1328,3 +1328,5 @@ outside prunable build leaves. Previous cleanup `4e332f302` removed37,815 owned
 files/212,193,280 allocated bytes after the Batch22 push,retaining7,017 canonical
 references. This batch's completed scratch retires after its evidence push;
 two reusable RT roots remain below3GiB.
+
+After `89cbbe9b3` was pushed, [retirement](image-intake-data/batch-23/retirement.csv) removed 40,610 completed files/258,977,792 allocated bytes across 11 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,128 canonical cohort-plus-one-repair object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,both execution-image pairs,source/executable/refusal/rollback archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-23/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
