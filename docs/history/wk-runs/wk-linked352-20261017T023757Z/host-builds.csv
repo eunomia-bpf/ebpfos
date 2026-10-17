@@ -1,0 +1,6 @@
+build,return_code,raw
+bench-build.log.gz,0,results/wk-linked352-20261017T023757Z/bench-build.log.gz
+controller-build.log.gz,0,results/wk-linked352-20261017T023757Z/controller-build.log.gz
+hits.o-build.log.gz,0,results/wk-linked352-20261017T023757Z/hits.o-build.log.gz
+invalid.o-build.log.gz,0,results/wk-linked352-20261017T023757Z/invalid.o-build.log.gz
+manager.o-build.log.gz,0,results/wk-linked352-20261017T023757Z/manager.o-build.log.gz

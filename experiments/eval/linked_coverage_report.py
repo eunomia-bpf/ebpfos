@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 
 HERE = Path(__file__).resolve().parent
+OUTPUT = HERE
 
 
 def text(base, name):
@@ -23,7 +24,8 @@ def rows(base, name):
 def write(category, name, data):
     if not data:
         return
-    path = HERE / category / ('linked-coverage-' + name + '.csv')
+    path = OUTPUT / category / ('linked-coverage-' + name + '.csv')
+    path.parent.mkdir(parents=True, exist_ok=True)
     with path.open('w') as f:
         writer = csv.DictWriter(f, fieldnames=list(data[0]), lineterminator='\n')
         writer.writeheader()
@@ -32,9 +34,13 @@ def write(category, name, data):
 
 
 def main():
+    global OUTPUT
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--raw', type=Path, required=True)
+    p.add_argument('--output-root', type=Path, help='write a separate cohort without replacing historical tables')
+    p.add_argument('--arm', action='append', choices=['native-counted', 'compiled-counted'])
     a = p.parse_args()
+    OUTPUT = a.output_root or HERE
     labels = {r['function']: r for r in rows(a.raw, 'cohort-labels.csv')}
     prior = {r['function'] for r in csv.DictReader((HERE / 'coverage/catalog-cohort-entries.csv').open())}
     entries = {name: dict(function=name, module=r['module'],
@@ -48,7 +54,8 @@ def main():
     data = {n: [] for n in ['completions', 'checks', 'entries', 'admissions', 'attempts',
                             'requests', 'jobs', 'hits', 'attachments', 'misses', 'calls', 'probes', 'observer-loss']}
     outputs = defaultdict(set)
-    for arm in ['native-counted', 'compiled-counted']:
+    arms = a.arm or ['native-counted', 'compiled-counted']
+    for arm in arms:
         base = a.raw / arm
         s = json.loads(text(base, 'summary.json'))
         assert int(text(base, 'controller.rc')) == s['errors'] == 0
@@ -132,11 +139,18 @@ def main():
             source_functions_fixed_census=827 if module == 'kernel/sched' else '',
             canonical_BusyBox_members=sum(r['canonical_BusyBox_member'] for r in rs),
             new_to_eval_cohort=sum(r['new_to_eval_cohort'] for r in rs),
-            native_fixed_observed=sum(r['native_fixed_calls'] > 0 for r in rs),
+            native_fixed_observed=(sum(r['native_fixed_calls'] > 0 for r in rs)
+                                   if 'native-counted' in arms else ''),
             compiled_fixed_observed=sum(r['first_fixed_calls'] + r['second_fixed_calls'] > 0 for r in rs),
             compiled_any_observed=sum(r['first_all_calls'] + r['second_all_calls'] > 0 for r in rs),
-            native_busybox_observed=sum(r['native_busybox_calls'] > 0 for r in rs),
+            native_busybox_observed=(sum(r['native_busybox_calls'] > 0 for r in rs)
+                                     if 'native-counted' in arms else ''),
             compiled_busybox_observed=sum(r['first_busybox_calls'] + r['second_busybox_calls'] > 0 for r in rs)))
+    if 'native-counted' not in arms:
+        for row in entries.values():
+            for key in row:
+                if key.startswith('native_'):
+                    row[key] = ''
     candidates = [dict(**r, changed_policy_benefit='not_measured_in_this_cohort',
                        existing_agent_proposal=int(r['function'] == 'is_mergeable_anon_vma'))
                   for r in entries.values() if r['module'] != 'kernel/sched']
@@ -149,7 +163,7 @@ def main():
     write('coverage', 'modules', modules)
     write('usefulness', 'ordinary', candidates)
     observed = [r for r in entries.values() if r['first_fixed_calls'] + r['second_fixed_calls'] > 0]
-    summary = dict(guests=2, jobs=len(data['jobs']), installed=len(labels), modules=len(modules),
+    summary = dict(guests=len(arms), jobs=len(data['jobs']), installed=len(labels), modules=len(modules),
         installed_canonical=sum(r['canonical_BusyBox_member'] for r in entries.values()),
         compiled_fixed_observed=len(observed),
         compiled_fixed_canonical=sum(r['canonical_BusyBox_member'] for r in observed),

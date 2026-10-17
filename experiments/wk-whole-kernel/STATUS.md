@@ -9,6 +9,7 @@
 | BusyBox paths | **134/1,012** | Unmeasured on current image | Unmeasured |
 
 RT adds9 scheduler logic/0 wrappers;all352 restore and5,206 byte checks match. Scheduler split204 logic/42 instrumentation/3 forwarders. Current8fea image differs from EV339's9fee;older hits/prices do not transfer. P's separate2-function pair is not added. [Actual linked cohort](../../docs/history/wk-runs/wk-runtime-progress-20261015/linked352-readback.md).
+Current-image entry-counter replay is active on all352 linked bodies;hits remain pending. [Executed setup/builds](../../docs/history/wk-runs/wk-linked352-20261017T023757Z/analysis.md).
 <!-- END WK REAL ENTRY -->
 
 Target **kernel/sched:** **813 compiled /323 own-body admitted /81 closure-complete** of827;delta **+1/+17/0** (`4dd5ebe17`,aeda image). Own gains17 logic/0 wrappers/0 losses. First stops17 newly admitted/20 advanced(19 dependency,1 stack)/0 regressed.518 verdict reuses/293 fresh;115.71min misses the one-hour target. [All flags/deltas/closure](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/joined-readback.md). Incremental827-only refresh `f976c2d8d` is active: [setup](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261017T022753Z/setup.md).

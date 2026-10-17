@@ -9,6 +9,7 @@ import argparse
 import csv
 import gzip
 import json
+import os
 from pathlib import Path
 import shlex
 import subprocess
@@ -25,6 +26,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ['handoff', 'foundation-run', 'image', 'sdk', 'work', 'out']:
         p.add_argument('--' + name, type=Path, required=True)
+    p.add_argument('--arm', action='append', choices=['native-counted', 'compiled-counted'],
+                   help='select an observation arm; default runs both')
     a = p.parse_args()
     work, out = a.work.resolve(), a.out.resolve()
     inputs, source = work / 'inputs', work / 'source'
@@ -41,22 +44,38 @@ def main():
                      'experiments/rt-live/workload.sh', 'tools/componentizer/idioms/field_authority.h']:
             path = source / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(z.read('source/' + name))
+            member = 'source/' + name
+            if member in z.namelist():
+                path.write_bytes(z.read(member))
+            else:
+                with zipfile.ZipFile(a.handoff / 'image-inputs.zip') as image_inputs:
+                    path.write_bytes(image_inputs.read('frozen/' + name))
         for index, row in enumerate(rows):
             item = dict(row)
             for key, filename in [('object', 'component.o'), ('fields', 'fields.tsv')]:
                 name = 'artifact-' + str(index) + '-' + filename
-                (inputs / name).write_bytes(z.read('canonical-triples/' + row['function'] + '/' + filename))
+                original = Path(row[key]).resolve()
+                if original.is_file():
+                    os.link(original, inputs / name)
+                else:
+                    member = 'canonical-triples/' + row['function'] + '/' + filename
+                    if member not in z.namelist():
+                        member = 'offered-triples/' + row['function'] + '/' + filename
+                    (inputs / name).write_bytes(z.read(member))
                 item[key] = '/' + name
             functions.append(item)
-    with zipfile.ZipFile(a.handoff / 'controller-build-inputs.zip') as z:
-        for name in ['field_authority.o', 'field_authority_load.o', 'libbpf.a']:
-            member = next(n for n in z.namelist() if n.endswith('/' + name))
-            (inputs / name).write_bytes(z.read(member))
+    controller_inputs = a.handoff / 'controller-build-inputs.zip'
+    if controller_inputs.is_file():
+        with zipfile.ZipFile(controller_inputs) as z:
+            for name in ['field_authority.o', 'field_authority_load.o', 'libbpf.a']:
+                member = next(n for n in z.namelist() if n.endswith('/' + name))
+                (inputs / name).write_bytes(z.read(member))
     with tarfile.open(a.foundation_run / 'executed-tools.tar.gz', 'r|gz') as t:
         for m in t:
-            if m.isfile() and m.name == 'inputs/scheduler-load':
-                (inputs / 'scheduler-load').write_bytes(t.extractfile(m).read())
+            if m.isfile() and (m.name == 'inputs/scheduler-load' or
+                    (not controller_inputs.is_file() and m.name in
+                     ['inputs/field_authority.o', 'inputs/field_authority_load.o', 'inputs/libbpf.a'])):
+                (inputs / Path(m.name).name).write_bytes(t.extractfile(m).read())
     own = ['controller.cpp', 'bench.c', 'invalid.bpf.c', 'coverage/hits.bpf.c']
     own += [str(p.relative_to(ROOT / 'experiments/eval'))
             for p in sorted((ROOT / 'experiments/eval').rglob('*.h'))]
@@ -98,8 +117,8 @@ def main():
                                             ROOT / 'experiments/rt-live/component_run.py',
                                             ROOT / 'tools/kvm_guest.py'}):
             t.add(path, arcname=str(path).lstrip('/'), recursive=False)
-    canonical = {r['function'] for r in csv.DictReader((ROOT / 'docs/history/wk-runs/'
-                 'wk-20261013T184705Z-busybox-worklist/paths-01.csv').open())}
+    canonical = {r['function'] for r in csv.DictReader(
+        (ROOT / 'experiments/m2-busybox-set/canonical-executed.tsv').open(), delimiter='\t')}
     packed(out / 'cohort-labels.csv.gz', ('function,module,canonical_BusyBox_member\n' + ''.join(
         r['function'] + ',' + r['module'] + ',' + str(int(r['function'] in canonical)) + '\n'
         for r in rows)).encode())
@@ -111,7 +130,7 @@ def main():
            new_policy=False, new_timing_study=False, capacity=len(rows)), indent=2).encode())
     files = {p.name: p for p in inputs.iterdir() if p.is_file()
              and p.name not in ['field_authority.o', 'field_authority_load.o', 'libbpf.a']}
-    for arm in ['native-counted', 'compiled-counted']:
+    for arm in a.arm or ['native-counted', 'compiled-counted']:
         mode = arm.split('-')[0]
         launch = ('/bin/busybox --install -s /bin\nmkdir -p /tmp\n'
                   'RT_CPU_HOTPLUG=1 EV_PROGRESS=1 EV_JOB_COUNTS=1 '

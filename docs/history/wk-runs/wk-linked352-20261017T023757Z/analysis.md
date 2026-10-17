@@ -1,0 +1,9 @@
+# Current352-function entry coverage: setup
+
+The existing linked-in-place352-function cohort is selected on its actual8fea image,including249 scheduler/134 canonical BusyBox members. One **compiled-counted** four-CPU/2GiB KVM arm loads two independent copies of the existing compiled bodies and observes real entry calls under fixed workloads. Entry hits,admissions,checks and completion are **pending**. No native-counter arm or timing comparison is selected;native hit counts and per-call cost remain unmeasured. [Setup CSV](setup.csv).
+
+Raw `results/wk-linked352-20261017T023757Z/` retains launch,executed reader,host build outputs and eventual compressed guest logs. Objects/field tables are consumed from the actual RT manifest or its retained offered triples;source is retained RT loader/manager code. The archived EV39 loader objects are reused;its libbpf bytes equal the exact RT reader archive(4362853a27e9). The generic observation runner supports either retained handoff layout and explicit arm selection;no compiler,verifier or product call-path rule is changed. Canonical IR/BTF/images are borrowed in place.
+
+This does not transfer339-function historical hit counts or credit new links. The full-image and827-only scheduler compiler runs continue independently. The completed readback will publish every function's entry/return observations,observer loss,admission and entry-byte checks before scratch retirement.
+
+Allfive actual static/controller/BPF observer host builds pass withcapacity352. [Executed build return codes](host-builds.csv). This is diagnostic host evidence;the KVM arm is active and has no completed execution claim yet. The runner borrows the actual RT offered-body paths and uses its image-input archive for the retained authority header;the older handoff layout remains supported.
