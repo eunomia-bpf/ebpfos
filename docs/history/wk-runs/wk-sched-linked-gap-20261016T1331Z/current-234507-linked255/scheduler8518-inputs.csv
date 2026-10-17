@@ -1,0 +1,7 @@
+role,path,bytes,sha256,copies,action
+ELF,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0,0,original renamed; old RT path is symlink
+boot,/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,3445760,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83,0,original renamed; old RT path is symlink
+definition,/workspaces/canonical/wk-live-20261017/runtime358/compiler.def,804553,064e892234b58a4032a99875cdece768f8b9e6eb0dae4575e2d34c5a607089a7,1,control text from retained image-inputs.zip:registration.def
+metadata,/workspaces/canonical/wk-live-20261017/runtime358/candidate-definition.json.gz,174069,32a74dc353463cebcfd593041735384f423336dd83548029e8f63a5d74ee4295,0,derived by existing C++ metadata reader
+configuration,/workspaces/canonical/wk-live-20261017/runtime358/image/.config,51154,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,0,borrowed original by symlink
+native frame input,/workspaces/canonical/wk-live-20261017/runtime358/image/kernel/ebpfos/native_inline.o,232832,2ecc8ab4c8660057b2cd85a6fd31ace7728f9aa322920f2b4b9694ed3d6b0629,0,borrowed original by symlink; matches actual new image archive

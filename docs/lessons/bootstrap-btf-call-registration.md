@@ -222,3 +222,6 @@ The October17 [RT native direct integration/CSVs](../../experiments/rt-live/nati
 
 
 The [8517-image scheduler queue/CSV](../history/wk-runs/wk-runtime-progress-20261015/linked354-scheduler-refresh.md) distinguishes compiler-definition metadata8252 entries from8517 actual live registrations;the preceding values were8194/8459,and both deltas are58. A host equality assertion confused these counters. Preserve the actual metadata andcite the matching-image KVM registration result rather than inventing265 entries orreusing the oldboot log. The follow-up canreference the published RT execution after its rawserial isretired;17 host controls cover that path without another registration boot.
+
+
+The [8518-image queue and exact input CSV](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-234507-linked255/scheduler8518-queue.md) repeats this distinction: the matching registration control text emits8518 metadata entries,266 more than the preceding queued definition, while actual live registrations rise only8517→8518. Equal current totals do not make the counters interchangeable. The actual image archive also confirms the reused native frame input byte hash; no canonical frame IR is extracted again.

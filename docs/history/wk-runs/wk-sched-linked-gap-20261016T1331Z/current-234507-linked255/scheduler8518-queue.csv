@@ -1,0 +1,18 @@
+metric,value
+active_run,wk-sched-compiler-refresh-20261017T022753Z
+active_image,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced
+queued_image,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+queued_registered_interfaces,8518
+queued_compiler_metadata_entries,8518
+preceding_queued_registered_interfaces,8517
+preceding_queued_metadata_entries,8252
+changed_metadata_entries,266
+changed_live_registrations,1
+configuration,unchanged; inherited exact retained configuration
+limits,unchanged; historical2048 cap versus upstream256
+matching_native_inline_sha256,2ecc8ab4c8660057b2cd85a6fd31ace7728f9aa322920f2b4b9694ed3d6b0629
+registration_report,/workspaces/repository/experiments/rt-live/cpu-arrivals-analysis.md
+observer_pid,2350736
+new_scheduler_runs_now,0
+canonical_image_copies,0
+definition_control_text_copies,1
