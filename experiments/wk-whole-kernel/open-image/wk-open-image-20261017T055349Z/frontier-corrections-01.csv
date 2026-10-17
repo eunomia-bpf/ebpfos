@@ -835,3 +835,19 @@ devm_register_restart_handler,4033,native-boundary,native-boundary: outside orig
 devm_register_reboot_notifier,4034,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,devm_unregister_reboot_notifier
 devm_register_power_off_handler,4036,native-boundary,native-boundary: outside original function lacks a checked native binding,devm_register_sys_off_handler
 __initstub__kmod_reboot__471_1417_reboot_ksysfs_init7,4037,native-boundary,native-boundary: outside original function lacks a checked native binding,reboot_ksysfs_init
+force_store,4044,"native-boundary: native inline get_current in force_store: refused frame: non-scalar, computational or mult",native-boundary: outside original function lacks a checked native binding,kstrtobool
+hw_protection_store,4048,"native-boundary: native inline get_current in hw_protection_store: refused frame: non-scalar, computational",native-boundary: outside original function lacks a checked native binding,hw_protection_action_parse
+do_kernel_restart,4051,native-boundary,native-boundary: outside original function lacks a checked native binding,atomic_notifier_call_chain
+do_kernel_power_off,4052,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,atomic_notifier_call_chain;legacy_pm_power_off
+__x64_sys_reboot,4054,"native-boundary: native inline get_current in __x64_sys_reboot: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,kernel_halt;kernel_restart
+ctrl_alt_del,4055,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,kill_pid_info_type
+deferred_cad,4056,native-boundary,native-boundary: outside original function lacks a checked native binding,kernel_restart
+current_is_async,4057,"native-boundary: native inline get_current in current_is_async: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,async_run_entry_fn
+__async_schedule_node_domain,4065,"native-boundary: native inline arch_atomic_inc in __async_schedule_node_domain: refused frame: non-scalar, ",native-boundary: outside original function lacks a checked native binding,async_run_entry_fn
+async_schedule_node,4066,native-boundary,native-boundary: outside original function lacks a checked native binding,async_schedule_node_domain
+__initstub__kmod_ucount__186_362_user_namespace_sysctl_init4,4086,native-boundary,native-boundary: outside original function lacks a checked native binding,user_namespace_sysctl_init
+user_namespace_sysctl_init,4087,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,setup_userns_sysctls
+setup_userns_sysctls,4088,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,set_is_seen.4661
+retire_userns_sysctls,4092,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,unregister_sysctl_table
+regset_get_alloc,4104,native-boundary,native-boundary: outside original function lacks a checked native binding,__regset_get
+regset_get,4106,native-boundary,native-boundary: outside original function lacks a checked native binding,__regset_get
