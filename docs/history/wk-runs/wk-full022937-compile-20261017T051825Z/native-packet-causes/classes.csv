@@ -1,0 +1,22 @@
+normalized_cause,functions,owner,scope
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,614,U,same frozen703 completed original compiler stops
+native-boundary: source ABI differs from matching-image FUNC_PROTO,42,P,same frozen703 completed original compiler stops
+assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P,same frozen703 completed original compiler stops
+codegen: unsupported argument ABI,8,V,same frozen703 completed original compiler stops
+codegen: BPF stack limit exceeded,7,U,same frozen703 completed original compiler stops
+assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P,same frozen703 completed original compiler stops
+assembly: typed CPU/context storage binding required,3,U,same frozen703 completed original compiler stops
+assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,2,P,same frozen703 completed original compiler stops
+native-reconcile: unresolved compiler packet ABI at native boundary,2,V,same frozen703 completed original compiler stops
+assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,1,P,same frozen703 completed original compiler stops
+assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,1,P,same frozen703 completed original compiler stops
+assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,1,P,same frozen703 completed original compiler stops
+assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,P,same frozen703 completed original compiler stops
+assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,V,same frozen703 completed original compiler stops
+"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,P,same frozen703 completed original compiler stops
+assembly: pointer exchange requires source alignment and typed pointer storage,1,V,same frozen703 completed original compiler stops
+codegen: aggregate returns are not supported,1,V,same frozen703 completed original compiler stops
+codegen: only small returns supported,1,V,same frozen703 completed original compiler stops
+inline assembly,0,P,specific assembly/opcode stops remain separate above
+unimplemented opcode,0,U,specific assembly/opcode stops remain separate above
+dependency not compiled,pending,P / U / V / SC,whole-image load/closure not completed

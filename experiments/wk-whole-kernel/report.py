@@ -196,6 +196,11 @@ def cause(row):
     elif stage == 'native_catalog': text = 'referenced kernel BTF ID is not a function'
     elif stage == 'btf_prototype' and 'must point to scalar, or struct with scalar' in text:
         text = 'native argument pointee must be scalar or a scalar-only struct'
+    elif re.fullmatch(r'(?:LLVM ERROR: )?native-set \S+: '
+                      r'unresolved compiler packet ABI at native boundary', text.strip()):
+        # Normalize before the bounded display text can truncate the common
+        # reason at different positions for different native target names.
+        text = 'unresolved compiler packet ABI at native boundary'
     elif stage == 'pointer_provenance' and 'nonzero byte count requires a non-NULL buffer' in text:
         text = 'nonzero byte count requires a non-NULL buffer'
     else:

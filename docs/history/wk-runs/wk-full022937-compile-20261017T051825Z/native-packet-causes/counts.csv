@@ -1,0 +1,12 @@
+metric,value
+frozen_prepared_rows,4747
+frozen_originals,3536
+compiled_originals,2812
+compiler_failed_originals,703
+affected_originals,2
+former_labels,2
+normalized_causes,1
+changed_compilation_flags,0
+new_compiler_calls,0
+new_KVM_calls,0
+new_links,0

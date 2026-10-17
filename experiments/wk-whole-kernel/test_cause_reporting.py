@@ -28,6 +28,23 @@ class SavedReportClock(unittest.TestCase):
 
 
 class LinkedCompilerCauses(unittest.TestCase):
+    def test_native_packet_targets_do_not_truncate_and_split_the_shared_cause(self):
+        rows = [dict(compiled=False, compiler_stage='native-reconcile',
+                     compiler_message='LLVM ERROR: native-set __ebpfos_bound_tp_func_' + name +
+                     ': unresolved compiler packet ABI at native boundary')
+                for name in ['cpuhp_multi_enter', 'signal_generate']]
+        before = copy.deepcopy(rows)
+        expected = 'native-reconcile: unresolved compiler packet ABI at native boundary'
+        self.assertEqual({cause(row) for row in rows}, {expected})
+        for row in rows:
+            label, diagnostic = compiler_cause(row, row['compiler_message'] + '\nstack trace\n')
+            self.assertEqual(label, expected)
+            self.assertEqual(diagnostic, row['compiler_message'])
+        self.assertEqual(rows, before)
+        other = dict(rows[0], compiler_message=rows[0]['compiler_message'].replace(
+                     'at native boundary', 'has a different source signature'))
+        self.assertNotEqual(cause(other), expected)
+
     def test_pointer_exchange_opcodes_share_the_typed_storage_stop(self):
         rows=[dict(compiled=False,compiler_cause='assembly: opcode='+opcode+
                    '; pointer exchange requires source alignment and typed pointer storage')

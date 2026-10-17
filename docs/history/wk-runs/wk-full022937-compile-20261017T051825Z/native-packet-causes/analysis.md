@@ -1,0 +1,7 @@
+# Normalize the actual native packet ABI cause before clipping text
+
+Two original trace bodies stop at the same **unresolved compiler packet ABI at native boundary** requirement. Their target names previously occupied different lengths in the90-character display window, so the shared reason was clipped at different positions and ranked as two one-function causes. The report now recognizes the complete known diagnostic before clipping and ranks one two-function cause. Full target-specific diagnostics remain unchanged. [Both actual stops](functions.csv), [all703 frozen original compiler stops](classes.csv), [counts](counts.csv).
+
+This reuses exactly the preceding4,747 prepared rows(3,536 canonical originals,2,812 compiled), not a later moving checkpoint. Every function ID, compilation/native flag, stage and instruction count is independently unchanged. The two real native-reconcile logs name __do_trace_cpuhp_multi_enter and __do_trace_signal_generate. It adds zero compiler, KVM, admission or linking calls; load/closure phases remain pending. Exact pattern matching preserves other native packet/source-signature refusals. All23 cause-report controls pass.
+
+Raw `results/wk-20261017T022937Z/compile/{2854,3170}/native-reconcile.gz` retains the complete actual errors; `compile-readback-20261017T051825Z/native-packet-causes/` retains this executed reader and compressed changed-row receipt. Canonical IR/BTF/images and the running compiler snapshot are untouched. The normalized label changes reporting only, with no verifier/compiler behavior or budget change.
