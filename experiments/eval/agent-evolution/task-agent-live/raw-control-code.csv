@@ -1,0 +1,2 @@
+functions,direct_calls,tls_operands,scope
+1,0,0,Diagnostic raw-control functions; clone assembly trampoline and parent libc excluded

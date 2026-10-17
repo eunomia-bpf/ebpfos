@@ -1,0 +1,6 @@
+question,result,evidence,limit
+coverage,Both original export names re-admit in each immutable component view; zero new names,admissions.csv;exports.csv,No coverage-epoch change or new no-hook component
+overhead,"Guest clock includes native profiling, live proposal compilation/upload, admission, decision episodes and retirement",episode-comparisons.csv;cost-components.csv,"Installed compiler/harness, KVM startup/common setup excluded; no isolated ordinary-call price"
+switching,Actual keep/refuse/monitor/rollback on one selected task while shared-mm control stays native,requests.csv;models.csv;samples.csv,Sequential task work; API latency is not a machine-wide pause
+safety,"Shared private marker, separate groups, byte/address/VMA/retry counts and graph release all checked",sharing.csv;checks.csv;releases.csv,Native mm owner retained; no concurrent VMA interleavings or general compatibility proof
+usefulness,"Actual native retries select bounded scalar template after boot; fresh body arrives, admits, is kept/refused and later rolled back",episode-totals.csv;episode-comparisons.csv,Fixed template heuristic and scripted workload change; no LLM search or general OS evolution proof

@@ -3,7 +3,7 @@
 from pathlib import Path
 import argparse,datetime,gzip,importlib.util,json,shutil,tarfile,subprocess,re,zipfile,time,shlex
 ROOT=Path(__file__).resolve().parents[4];HERE=Path(__file__).resolve().parent;BASE=ROOT/'results/wk-task-agent-20261017T100419Z'
-ARMS=['forward','reverse','observed']
+ARMS=['forward','reverse','observed','default-control']
 spec=importlib.util.spec_from_file_location('task_run',ROOT/'experiments/eval/agent-evolution/task-agent/run.py');task=importlib.util.module_from_spec(spec);spec.loader.exec_module(task)
 def raw_control_readback(w,r):
  nm=subprocess.check_output(['llvm-nm-18','--defined-only',str(w/'controller')],text=True)
@@ -34,10 +34,15 @@ def finish_preparation(w,r):
  flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','bitwriter','transformutils'],text=True))
  task.command(r,'composer-build',['clang++-18','-O1',*flags,'-std=c++17',w/'source/tools/componentizer/component_link/call_argument_policy.cpp','-o',w/'composer'])
  task.command(r,'host-toolchain',['clang-18','--version'])
- task.packed(r/'plan.json.gz',json.dumps(dict(boots=3,arms=ARMS,primary_timing_boots=2,diagnostic_observed_boots=1,exports_per_view=2,views=6,real_graphs_per_boot=12,copies=3,orders=[[0,1,2],[2,1,0]],native_episode_units=[1048576,65536,65536,64],native_episode_modes=['L','N','N','L'],shared_mm=True,clone_flags='CLONE_VM|SIGCHLD',separate_process_groups=True,control='raw syscalls only; held native control; 64 units per window; no concurrent mmap work',qualification='three strict passing 4096-unit trials and measured cost gate; stop only after a failed conjunct',live_proposal=True,charge='native profile, live host composition/transfer wait and admission once to first copy; qualification/work/monitor/restore; final graph retirement once to last copy',excluded='installed composer and harness build, KVM startup, common backing/clone setup, native oracle windows',canonical_copies=0,cpus=4,memory_mib=2048)).encode())
+ task.packed(r/'plan.json.gz',json.dumps(dict(boots=4,default_transport_control_boots=1,arms=ARMS,primary_timing_boots=2,diagnostic_observed_boots=1,exports_per_view=2,views=6,real_graphs_per_boot=12,copies=3,orders=[[0,1,2],[2,1,0]],native_episode_units=[1048576,65536,65536,64],native_episode_modes=['L','N','N','L'],shared_mm=True,clone_flags='CLONE_VM|SIGCHLD',separate_process_groups=True,control='raw syscalls only; held native control; 64 units per window; no concurrent mmap work',qualification='three strict passing 4096-unit trials and measured cost gate; stop only after a failed conjunct',live_proposal=True,charge='native profile, live host composition/transfer wait and admission once to first copy; qualification/work/monitor/restore; final graph retirement once to last copy',excluded='installed composer and harness build, KVM startup, common backing/clone setup, native oracle windows',canonical_copies=0,cpus=4,memory_mib=2048)).encode())
  with tarfile.open(r/'prepared-inputs.tar.gz','w:gz')as t:
   for name in ['controller','policy.c','policy-native.o','task-manager.o','fields.tsv','v0.o','composer','munmap.o','munmap-fields.tsv','observer.o','versions.json']:t.add(w/name,arcname=name)
- task.source_archive(w,r);print(ROOT/'.build/wk-whole-kernel/task-agent-live-current.json',flush=True)
+ freeze_transport(w,r);task.source_archive(w,r);print(ROOT/'.build/wk-whole-kernel/task-agent-live-current.json',flush=True)
+def freeze_transport(w,r):
+ # Freeze the actually used orchestration along with compilation sources.
+ for file in [HERE/'run.py',HERE/'report.py',ROOT/'experiments/rt-live/component_run.py',ROOT/'tools/kvm_guest.py']:
+  target=w/'source'/file.relative_to(ROOT);target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(file,target)
+
 def arrival(w,r,arm):
  buffer=bytearray();handled=False
  def receive(process,data):
@@ -62,6 +67,16 @@ def arrival(w,r,arm):
     for file in sorted(work.iterdir()):t.add(file,arcname=file.name)
  return receive
 
+def default_control(w,r):
+ folder=w/'default-control-inputs';folder.mkdir()
+ names=['controller','task-manager.o','fields.tsv','v0.o','v1.o','munmap.o','munmap-fields.tsv','observer.o','versions.json']
+ with tarfile.open(ROOT/'results/wk-task-component-cost-20261017T131417Z/prepared-inputs.tar.gz')as t:
+  for name in names:(folder/name).write_bytes(t.extractfile(name).read())
+ with tarfile.open(r/'default-control-inputs.tar.gz','w:gz')as t:
+  for name in names:t.add(folder/name,arcname=name)
+ task.guest(w/'guest',r,task.IMAGE,{n:folder/n for n in names},'/controller forward observed > /output/controller.log 2>&1\necho $? > /output/controller.rc\n','default-control',memory_mib=2048,timeout_seconds=300)
+ assert int(gzip.decompress((r/'default-control/controller.rc.gz').read_bytes()))==0
+
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--prepare',action='store_true');p.add_argument('--finish-preparation',action='store_true');p.add_argument('--state',type=Path);p.add_argument('--arm',choices=ARMS);a=p.parse_args()
  if a.prepare:prepare();return
@@ -69,7 +84,9 @@ def main():
   if not a.state:p.error('--state required')
   s=json.loads(a.state.read_text());finish_preparation(Path(s['build']),Path(s['raw']));return
  if not a.state or not a.arm:p.error('--state and --arm required')
- s=json.loads(a.state.read_text());w=Path(s['build']);r=Path(s['raw']);order=a.arm;flag='';files={n:w/n for n in ['controller','task-manager.o','fields.tsv','v0.o','munmap.o','munmap-fields.tsv','observer.o','versions.json']};task.guest(w/'guest',r,task.IMAGE,files,f'/controller {order}{flag} > /output/controller.log 2>&1\necho $? > /output/controller.rc\n',a.arm,memory_mib=2048,timeout_seconds=300,on_serial=arrival(w,r,a.arm))
+ s=json.loads(a.state.read_text());w=Path(s['build']);r=Path(s['raw']);
+ if a.arm=='default-control':default_control(w,r);return
+ order=a.arm;flag='';files={n:w/n for n in ['controller','task-manager.o','fields.tsv','v0.o','munmap.o','munmap-fields.tsv','observer.o','versions.json']};task.guest(w/'guest',r,task.IMAGE,files,f'/controller {order}{flag} > /output/controller.log 2>&1\necho $? > /output/controller.rc\n',a.arm,memory_mib=2048,timeout_seconds=300,on_serial=arrival(w,r,a.arm))
  rc=int(gzip.decompress((r/a.arm/'controller.rc.gz').read_bytes()));print(a.arm,'controller rc',rc,flush=True)
  if rc:raise SystemExit(rc)
 if __name__=='__main__':main()

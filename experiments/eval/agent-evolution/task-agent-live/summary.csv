@@ -1,0 +1,3 @@
+arm,initial_keeps,initial_refusals,post_deployment_rollbacks,monitor_keeps,qualification_ns,cold_load_ns,checks,loaded,released
+forward,2,1,2,0,4304216540,3128998443,1383,12,12
+reverse,2,1,2,0,3612766148,2460501394,1383,12,12

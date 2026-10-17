@@ -1,0 +1,7 @@
+phase,clock,wall_ns,charged_to_agent,note
+controller-build,host monotonic,4840645473,False,Diagnostic harness build; not component source composition
+native-oracle-episodes,guest CLOCK_MONOTONIC,120080473499,False,Measurement controls; actual complete work remains in the raw counts
+native-profile-live-proposal-admission,guest CLOCK_MONOTONIC,5589499837,True,"Guest clock charges profile, wait for host compilation/serial delivery, and real admission once to first copy"
+final-graph-retirement,guest CLOCK_MONOTONIC,5023892,True,"Once per boot, allocated to last consumed copy"
+component-source-composition,guest CLOCK_MONOTONIC,,True,Nested within charged guest wait; host diagnostic wall never added again
+KVM-startup-and-common-backing-clone-setup,,,False,Outside measured episode; shared address-space setup is not priced; no lifetime-profit claim

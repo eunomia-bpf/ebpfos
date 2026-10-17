@@ -43,10 +43,19 @@ def extract(raw,out):
  counts.update(primary_kvm_boots=primary['kvm_boots'],primary_checks=primary['checks'],primary_allocation_units=primary['allocation_units'],diagnostic_kvm_boots=1,diagnostic_checks=diagnostic['checks'],diagnostic_allocation_units=diagnostic['allocation_units'],observed_compiled_mmap_calls=diagnostic['mmap_calls'],observed_compiled_munmap_calls=diagnostic['munmap_calls'])
  counts['kvm_boots']+=1;counts['checks']+=diagnostic['checks'];counts['allocation_units']+=diagnostic['allocation_units'];counts['mmap_calls']+=diagnostic['all_mmap_calls'];counts['loaded_bodies']+=12;counts['released_graphs']+=12
  write(out/'counts.csv',[dict(metric=k,value=v)for k,v in counts.items()])
+ control=default_control(raw,out)
+ counts['live_loop_checks']=counts['checks'];counts['live_loop_releases']=counts['released_graphs']
+ counts['default_transport_checks']=control['checks'];counts['default_transport_mappings']=control['mappings'];counts['default_transport_releases']=control['releases']
+ counts['kvm_boots']+=1;counts['checks']+=control['checks'];counts['loaded_bodies']+=12;counts['released_graphs']+=control['releases']
  live=live_checks(raw,out)
  counts['native_profile_units']=sum(r['profile_units']for r in live)
  counts['native_profile_mmap_calls']=sum(r['profile_mmap_calls']for r in live)
+ counts['total_completed_allocation_units']=counts['allocation_units']+counts['native_profile_units']+counts['default_transport_mappings']
+ counts['total_mmap_calls_with_profile_and_control']=counts['mmap_calls']+counts['native_profile_mmap_calls']+counts['default_transport_mappings']
  counts['live_source_compositions']=len(live)
+ controls=raw/'reader-controls.json.gz'
+ if controls.exists():
+  checks=json.loads(gzip.decompress(controls.read_bytes()));assert all(r['rejected']for r in checks);write(out/'reader-controls.csv',checks)
  write(out/'counts.csv',[dict(metric=k,value=v)for k,v in counts.items()])
  for name in ['episode-comparisons','legacy-comparisons']:
   data=rows(out/(name+'.csv'))
@@ -82,13 +91,13 @@ Every native-before, agent and native-after episode completes identical L/N/N/L 
 
 {counts['initial_keeps']}/6 initial keeps, {counts['post_deployment_rollbacks']} actual later rollbacks and {counts['positive_signed_episodes']}/6 positive charged episode differences; signed per-boot sums against each faster native neighbor: {sums}. All refusals and negative outcomes remain. Fixed neighbor order, JIT copy placement, execution history and shared-host contention prevent causal or future-profit conclusions. The earlier reversed [shared-mm negative sum](../task-agent-shared-mm/analysis.md) and [preloaded component result](../task-agent-component/analysis.md) remain independent observations.
 
-**One guest CLOCK_MONOTONIC charges the cold phase:** native profiling and preparation, waiting while the host compiles and serially delivers the proposal, and real graph admission. The three adjacent intervals in [live-arrival.csv](live-arrival.csv) sum exactly to cold wall. This is charged once to the first consumed copy; final graph retirement once to the last. Host compiler command walls are diagnostics **nested inside the wait**, never added across clocks. Qualification, useful work, monitoring, restoration, checks and reporting between each actual agent episode's bounds are charged without double-counting. [Cost partition](cost-components.csv), [episode comparisons](episode-comparisons.csv), [phase scope](phase-scope.csv). Installed compiler/harness builds, KVM startup and common backing/CLONE_VM setup remain excluded; native oracle episodes are measurement overhead. Thus even this expanded charge is not end-to-end agent-lifetime profit.
+**One guest CLOCK_MONOTONIC charges the cold phase:** native profiling and preparation, waiting while the host compiles and serially delivers the proposal, and real graph admission. The three adjacent intervals in [live-arrival.csv](live-arrival.csv) sum exactly to cold wall. This is charged once to the first consumed copy; final graph retirement once to the last. Host compiler command walls are diagnostics **nested inside the wait**, never added across clocks. The wait includes the polled QEMU/ASCII-serial delivery path; it is not a compiler-only or production delivery price. Qualification, useful work, monitoring, restoration, checks and reporting between each actual agent episode's bounds are charged without double-counting. [Cost partition](cost-components.csv), [episode comparisons](episode-comparisons.csv), [phase scope](phase-scope.csv). Installed compiler/harness builds, KVM startup and common backing/CLONE_VM setup remain excluded; native oracle episodes are measurement overhead. Thus even this expanded charge is not end-to-end agent-lifetime profit.
 
-All {counts['checks']:,} execution checks pass; {counts['allocation_units']:,} matched/diagnostic allocation units are separate from the {counts['native_profile_units']:,} charged native profiling units. All 36 actual graph instances admit and release. A separate short observed boot witnesses {diagnostic['mmap_calls']} compiled mmap and {diagnostic['munmap_calls']} compiled munmap calls, all twelve exact slots on the selected PID, with no native-control hits. Its timings do not enter benefit tables. [Entry counts](observed-entry.csv), [releases](releases.csv), [observed releases](observed-releases.csv). Proposal bytes read back from guest output equal the actual freshly compiled object; old foundational originals, authority files and unchanged munmap remain exact. [Live arrival](live-arrival.csv), [compilation](live-compilation.csv).
+All {counts['checks']:,} execution checks pass; {counts['allocation_units']:,} matched/diagnostic allocation units are separate from the {counts['native_profile_units']:,} charged native profiling units. All 36 live-loop graph instances admit and release; a fourth KVM runs the old preloaded short cost controller through the default launcher without a serial callback, adding 12 diagnostic admissions/releases and 36 mappings. [Default transport control](default-transport.csv). A separate short observed boot witnesses {diagnostic['mmap_calls']} compiled mmap and {diagnostic['munmap_calls']} compiled munmap calls, all twelve exact slots on the selected PID, with no native-control hits. Its timings do not enter benefit tables. [Entry counts](observed-entry.csv), [releases](releases.csv), [observed releases](observed-releases.csv). Proposal bytes read back from guest output equal the actual freshly compiled object; old foundational originals, authority files and unchanged munmap remain exact. [Live arrival](live-arrival.csv), [compilation](live-compilation.csv).
 
 [Five research questions](research-questions.csv) keep coverage, ordinary-call cost, switching, safety and usefulness distinct. Whole-image link gains and new original no-hook algorithm demonstrations are zero; the existing memory component now completes an in-guest-profile → host-source-composition → verifier → per-process switch → measure → keep/rollback loop without a reboot. [Matched ordinary mmap/munmap costs](../task-component-cost/analysis.md) and [predicate progress tails](../task-switch-matrix/analysis.md) remain separate measurements. [Selection API duration](publication-cost.csv) is not ordinary-call cost or a machine-wide pause bound. Native Linux retains memory permissions, locking and lifetime ownership. Finite checks do not prove arbitrary policy/shared-state correctness or all-eBPF closure. No verifier/JIT/kernel/budget change; inherited 2048 subprograms versus upstream 256 and million-instruction limit remain disclosed.
 
-Replay `run.py --prepare`, then `--state STATE --arm forward`, `reverse`, `observed`; archive the initial guest launch inputs and extract with `report.py --raw RAW --out OUT`. Compressed raw includes actual source, prepared initial objects, derived arrival objects/IR, host command receipts, serial, verifier metadata and all measurements; no canonical IR/BTF/image copy. [Attempts](attempts.csv).
+Replay `run.py --prepare`, then `--state STATE --arm forward`, `reverse`, `observed`; archive the initial guest launch inputs and extract with `report.py --raw RAW --out OUT`. Compressed raw includes actual source, prepared initial objects, derived arrival objects/IR, host command receipts, serial, verifier metadata and all measurements; no canonical IR/BTF/image copy. [Attempts](attempts.csv). Host reader controls, when present in [reader-controls.csv](reader-controls.csv), falsify arrived object bytes or remove the first cold charge and must refuse extraction; they add no KVM result.
 ''')
  receipt=raw/'retirement.json.gz'
  if receipt.exists():
@@ -116,6 +125,21 @@ def component_checks(raw,out):
     assert all(r[k]==matching[0][k]for k in ['load_rc','compiled_id','native_id','target'])
  write(out/'component-views.csv',records)
 
+def default_control(raw,out):
+ f=raw/'default-control';s=json.loads(gzip.decompress((f/'summary.json.gz').read_bytes()));assert int(gzip.decompress((f/'controller.rc.gz').read_bytes()))==s['errors']==0 and s['observed']and not s['reverse']and not s['sham']
+ for when in ['before','after']:assert gzip.decompress((f/f'clock-{when}.gz').read_bytes()).strip()==b'tsc'
+ command=json.loads(gzip.decompress((raw/'default-control-command.json.gz').read_bytes()));assert command['image_sha256']=='4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c'
+ checks=rows(f/'checks.csv.gz');assert all(r['passed']=='1'and r['actual']==r['expected']for r in checks)
+ samples=rows(f/'samples.csv.gz');aa=rows(f/'admission.csv.gz');admitted=rows(f/'admissions.csv.gz');release=rows(f/'releases.csv.gz');actual=rows(f/'observed.csv.gz');assert len(samples)==36 and len(aa)==len(admitted)==len(release)==len(actual)==12
+ assert {r['program_id']for r in admitted}=={r['program_id']for r in release}and all(r['released']=='1'for r in release)
+ for r in samples:assert r['errno']==r['content_errors']==r['unmap_rc']=='0'and r['maps_before']==r['maps_after']and r['argument']==r['result']and int(r['pid'])==s['pid']
+ for r in aa:
+  seen=[x for x in actual if x['slot']==r['slot']];assert len(seen)==1 and seen[0]['calls']=='3'and int(seen[0]['pid'])==s['pid']
+ with tarfile.open(raw/'default-control-inputs.tar.gz')as prepared,tarfile.open(raw/'guest-launch-inputs.tar.gz')as guests,tarfile.open(ROOT/'results/wk-task-component-cost-20261017T131417Z/prepared-inputs.tar.gz')as old:
+  for name in prepared.getnames():assert prepared.extractfile(name).read()==old.extractfile(name).read()==guests.extractfile('guest/default-control-guest/fs/'+name).read()
+ result=dict(checks=len(checks),mappings=len(samples),releases=len(release),compiled_mmap_hits=18,compiled_munmap_hits=18,on_serial=False,scope='Old short controller through default transport; no benefit or cost estimate')
+ write(out/'default-transport.csv',[result]);return result
+
 def live_checks(raw,out):
  records=[];profiles=[];commands=[]
  with tarfile.open(raw/'prepared-inputs.tar.gz')as prepared,tarfile.open(raw/'guest-launch-inputs.tar.gz')as guests:
@@ -142,6 +166,8 @@ def live_checks(raw,out):
    if arm!='observed':assert b<c<int(rows(f/'episodes.csv.gz')[0]['begin_ns'])
    records.append(dict(arm=arm,profile_pid=s['selected_pid'],evaluation_pid=s['selected_pid'],proposal_preloaded=False,arrived_bytes=len(body),arrived_equals_compiled=True,profile_and_preparation_ns=b-a,live_compose_and_transfer_wait_ns=c-b,admission_ns=d-c,total_cold_ns=d-a,host_nested_ns=delivery['host_end_ns']-delivery['host_begin_ns'],profile_units=8192,profile_mmap_calls=12288,clock=s['clock'],scope='One guest clock partitions cold phase; host clocks nested and not summed'))
  write(out/'native-profile.csv',profiles);write(out/'live-arrival.csv',records);write(out/'live-compilation.csv',commands)
+ attempts=rows(out/'attempts.csv')
+ attempts.extend([dict(stage='KVM',arm='observed',rc=0,new_source_compositions=1,image_sha256='4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c',clock='CLOCK_MONOTONIC',actual_before='tsc',actual_after='tsc'),dict(stage='KVM',arm='default-control',rc=0,new_source_compositions=0,image_sha256='4ef3acb80f7487bdcdb7d29b26ae2fd1288bae04d8332f98b935861ff806ba0c',clock='CLOCK_MONOTONIC',actual_before='tsc',actual_after='tsc')]);write(out/'attempts.csv',attempts)
  return records
 
 def observed_control(raw,out):

@@ -1,0 +1,7 @@
+view,copy,version,exports,functions,one_immutable_view
+0,0,0,2,__x64_sys_mmap;__x64_sys_munmap,True
+1,0,1,2,__x64_sys_mmap;__x64_sys_munmap,True
+2,1,0,2,__x64_sys_mmap;__x64_sys_munmap,True
+3,1,1,2,__x64_sys_mmap;__x64_sys_munmap,True
+4,2,0,2,__x64_sys_mmap;__x64_sys_munmap,True
+5,2,1,2,__x64_sys_mmap;__x64_sys_munmap,True

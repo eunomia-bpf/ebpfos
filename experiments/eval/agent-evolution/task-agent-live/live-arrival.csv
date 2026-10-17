@@ -1,0 +1,4 @@
+arm,profile_pid,evaluation_pid,proposal_preloaded,arrived_bytes,arrived_equals_compiled,profile_and_preparation_ns,live_compose_and_transfer_wait_ns,admission_ns,total_cold_ns,host_nested_ns,profile_units,profile_mmap_calls,clock,scope
+forward,55,55,False,11264,True,361292657,1790748936,976956850,3128998443,109977309,8192,12288,CLOCK_MONOTONIC,One guest clock partitions cold phase; host clocks nested and not summed
+reverse,65,65,False,11264,True,332911907,1614935571,512653916,2460501394,110028547,8192,12288,CLOCK_MONOTONIC,One guest clock partitions cold phase; host clocks nested and not summed
+observed,55,55,False,11264,True,328421176,1568213912,763018550,2659653638,106029485,8192,12288,CLOCK_MONOTONIC,One guest clock partitions cold phase; host clocks nested and not summed

@@ -1,0 +1,3 @@
+control,rejected,new_KVM_calls,scope
+wrong-arrived-body,True,0,Host extraction only; genuine raw untouched
+removed-first-cold-charge,True,0,Host extraction only; genuine raw untouched
