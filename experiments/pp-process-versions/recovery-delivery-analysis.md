@@ -131,3 +131,5 @@ diagnostics and arrival input/failure records. Both new ZIPs pass full CRC;
 the shared835-member PP bundle remains a replay dependency. Guest staging is
 retired after each boot;owned completed raw/build paths retire only after this
 analysis and CSVs are pushed. Two reusable RT roots remain below3GiB.
+
+After `2566bc9ac` was pushed, [retirement](recovery-delivery-data/retirement.csv) removed 4,348 completed files/434,929,664 allocated bytes across seven owned build/raw/reader/preparation paths. The inventory was persisted before deletion and each completion retained. Raw directory citations above are historical. All 7,005 canonical cohort/repair object-authority-final-IR references, both manifests, runtime quarantine, both image pairs, the shared PP input bundle and preceding PP/shared-memory archives remain hash-identical. Compact observations reproduce 27 recovery and retained regression CSVs byte-for-byte, preserving earlier subset scopes. Both exact new archives pass CRC and SHA256. [Readback](recovery-delivery-data/retirement-checks.csv). No live reader or foreign path was removed; two reusable RT roots remain below3GiB.
