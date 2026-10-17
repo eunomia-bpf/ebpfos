@@ -1488,3 +1488,26 @@ trace_seq_to_user,7479,native-boundary,native-boundary: outside original functio
 trace_seq_path,7485,native-boundary,native-boundary: outside original function lacks a checked native binding,seq_buf_path
 trace_seq_hex_dump,7486,native-boundary,native-boundary: outside original function lacks a checked native binding,seq_buf_hex_dump
 destroy_session,7493,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__reset_stat_session;tracefs_remove
+tracing_stat_open,7495,"native-boundary: native inline get_current in tracing_stat_open: refused frame: non-scalar, computational o",native-boundary: outside original function lacks a checked native binding,__reset_stat_session;insert_stat
+tracing_stat_release,7496,"native-boundary: native inline get_current in tracing_stat_release: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,__reset_stat_session
+unregister_stat_tracer,7503,"native-boundary: native inline get_current in unregister_stat_tracer: refused frame: non-scalar, computatio",native-boundary: outside original function lacks a checked native binding,destroy_session
+trace_vprintk,7504,native-boundary,native-boundary: outside original function lacks a checked native binding,__trace_array_vprintk
+__trace_array_vprintk,7505,"native-boundary: native inline get_current in __trace_array_vprintk: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,get_trace_buf;ring_buffer_nest_end
+trace_vbprintk,7507,"native-boundary: native inline get_current in trace_vbprintk: refused frame: non-scalar, computational or m",native-boundary: outside original function lacks a checked native binding,__trace_array_vprintk;get_trace_buf;ring_buffer_nest_end;vbin_printf
+trace_array_printk,7510,native-boundary,native-boundary: outside original function lacks a checked native binding,__trace_array_vprintk
+trace_array_init_printk,7511,native-boundary,native-boundary: outside original function lacks a checked native binding,alloc_percpu_trace_buffer
+__trace_puts,7512,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__trace_array_puts
+__trace_array_puts,7513,"native-boundary: native inline __preempt_count_add in __trace_array_puts: refused frame: non-scalar, comput",native-boundary: outside original function lacks a checked native binding,ring_buffer_nest_end
+__trace_printk,7514,native-boundary,native-boundary: outside original function lacks a checked native binding,__trace_array_vprintk
+__trace_bputs,7515,"native-boundary: native inline __preempt_count_add in __trace_bputs: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,__trace_array_puts;ring_buffer_nest_end
+__trace_bprintk,7516,native-boundary,native-boundary: outside original function lacks a checked native binding,trace_vbprintk
+__initstub__kmod_trace_printk__448_824_init_trace_printk_function_export5,7518,native-boundary,native-boundary: outside original function lacks a checked native binding,init_trace_printk_function_export
+init_trace_printk_function_export,7519,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,trace_create_file
+__ftrace_vprintk,7525,native-boundary,native-boundary: outside original function lacks a checked native binding,__trace_array_vprintk
+__ftrace_vbprintk,7526,native-boundary,native-boundary: outside original function lacks a checked native binding,trace_vbprintk
+trace_array_vprintk,7531,native-boundary,native-boundary: outside original function lacks a checked native binding,__trace_array_vprintk
+trace_array_printk_buf,7532,native-boundary,native-boundary: outside original function lacks a checked native binding,__trace_array_vprintk
+trace_pid_write,7539,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,trace_get_user;trace_pid_list_alloc;trace_pid_list_free
+trace_pid_list_alloc,7545,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,pid_list_refill_irq
+tracing_stop_sched_switch,7555,"native-boundary: native inline get_current in tracing_stop_sched_switch: refused frame: non-scalar, computa",native-boundary: outside original function lacks a checked native binding,probe_sched_switch;probe_sched_wakeup
+trace_create_savedcmd,7558,native-boundary,native-boundary: outside original function lacks a checked native binding,allocate_cmdlines_buffer
