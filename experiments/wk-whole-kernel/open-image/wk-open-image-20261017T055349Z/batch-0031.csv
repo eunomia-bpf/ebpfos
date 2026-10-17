@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+1158,__UNIQUE_ID_ich_force_enable_hpet_353,0,not_compiled,,native-boundary,,V
+1159,__UNIQUE_ID_ich_force_enable_hpet_351,0,not_compiled,,native-boundary,,V
+1160,__UNIQUE_ID_ich_force_enable_hpet_349,0,not_compiled,,native-boundary,,V
+1161,__UNIQUE_ID_ich_force_enable_hpet_347,0,not_compiled,,native-boundary,,V
+1162,__UNIQUE_ID_ich_force_enable_hpet_345,0,not_compiled,,native-boundary,,V
+1163,__UNIQUE_ID_ich_force_enable_hpet_343,0,not_compiled,,native-boundary,,V
+1164,__UNIQUE_ID_ich_force_enable_hpet_341,0,not_compiled,,native-boundary,,V
+1165,__UNIQUE_ID_ich_force_enable_hpet_339,0,not_compiled,,native-boundary,,V
+1166,__UNIQUE_ID_ich_force_enable_hpet_337,0,not_compiled,,native-boundary,,V
+1167,__UNIQUE_ID_force_disable_hpet_msi_403,1,admitted,0,,,
+1168,__UNIQUE_ID_e6xx_force_enable_hpet_401,0,not_compiled,,native-boundary,,V
+1169,__UNIQUE_ID_ati_force_enable_hpet_377,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1170,force_hpet_resume,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1171,early_platform_quirks,1,admitted,0,,,
+1172,__initstub__kmod_kdebugfs__326_195_arch_kdebugfs_init3,1,rejected,-13,other: pointer store: immediate is not a nullable null pointer,4,V
+1173,setup_noreplace_smp,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1174,debug_alt,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",12,V
+1175,__initstub__kmod_alternative__429_2474_free_smp_locks3,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1176,BUG_func,1,admitted,0,,,
+1177,text_poke_apply_relocation,1,admitted,0,,,
+1178,__apply_relocation,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+1179,optimize_nops,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1180,apply_alternatives,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1181,analyze_patch_site,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+1182,prep_patch_site,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1183,patch_site,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+1184,apply_retpolines,1,admitted,0,,,
+1185,apply_returns,1,admitted,0,,,
+1186,is_endbr,1,admitted,0,,,
+1187,apply_seal_endbr,0,not_compiled,,native-boundary,,V
+1188,poison_endbr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1189,apply_fineibt,1,admitted,0,,,
+1190,alternatives_smp_module_add,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1191,text_poke_memcpy,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+1192,__text_poke,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1193,text_poke_memset,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+1194,alternatives_smp_module_del,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,30,V
+1195,alternatives_enable_smp,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1196,alternatives_text_reserved,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,201,U
+1197,__alt_reloc_selftest,1,admitted,0,,,
+1198,alternative_instructions,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1199,int3_selftest,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1200,alt_reloc_selftest,1,admitted,0,,,
+1201,int3_exception_notify,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+1203,text_poke_early,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+1204,text_poke,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+1205,text_poke_kgdb,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+1206,text_poke_copy_locked,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+1207,text_poke_copy,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+1208,text_poke_set,0,not_compiled,,"native-boundary: native inline get_current in text_poke_set: refused frame: non-scalar, computational or mu",,V
+1209,smp_text_poke_sync_each_cpu,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+1210,do_sync_core,1,admitted,0,,,
+1211,smp_text_poke_int3_handler,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",59,V
+1212,smp_text_poke_batch_finish,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1213,smp_text_poke_batch_add,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1214,smp_text_poke_single,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+1215,pit_timer_init,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+1216,encode_dr7,1,admitted,0,,,
+1217,decode_dr7,1,admitted,0,,,
+1218,arch_install_hw_breakpoint,0,not_compiled,,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,,P
+1219,arch_uninstall_hw_breakpoint,0,not_compiled,,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,,P
+1220,arch_bp_generic_fields,1,admitted,0,,,
+1221,arch_check_bp_in_kernelspace,1,admitted,0,,,
+1222,hw_breakpoint_arch_parse,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
