@@ -1,0 +1,3 @@
+PoC,accepted,closed_UTC,fixed_deadline_UTC,remaining_obligation,next_action
+5,False,2026-10-17T21:14:43Z,2026-10-17T21:26:00Z,no joint queued-descendant/two-layout/effect inverse closure,bounded verified-arrival application;no weakened acceptance
+6,False,2026-10-17T21:14:43Z,2026-10-17T21:26:00Z,no two stateful algorithms with kernel worker/IRQ shared-writer invariant closure,bounded verified-arrival application;no weakened acceptance

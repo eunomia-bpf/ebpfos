@@ -133,3 +133,16 @@ Build/raw duplicates retire only after the analysis and extracts are pushed.
 After `16dbf159c` and the runtime step were pushed, [retirement](task-derive-data/retirement.csv) removed 458 completed owned files/55,554,048 allocated bytes across 3 build/raw/dump paths. This inventories owned allocated blocks, not net filesystem recovery (some tools were hardlinked). Every expanded raw file was byte-checked against `outputs.zip` before deletion. All 7,412 canonical common/repair/prior-task/new-task references and 7,460 retained paths, including four execution-image pairs and native/replay archives, remain hash-identical. All retained ZIP CRC readbacks pass. [Checks](task-derive-data/retirement-checks.csv). No live reader or foreign path was removed. Two reusable RT build roots remain, each below3GiB. Raw directory citations above are historical; exact execution output is retained in the archives.
 
 The initial compiled snapshot also confirms22 explicit calls across20 group/export cells;all prior observer-map counters stay identical after detach,while the new munmap counter records1. [Source routing](task-derive-data/base-routing.csv). Three retained diagnostic executable duplicates were additionally byte-checked against `inputs.zip` and retired. Total completed retirement is now461 files/69,697,536 allocated bytes. These are owned allocated-block inventories,not net filesystem recovery. Exact diagnostic binaries remain in the input archive. The small cold replay also retains report/retirement recipes.
+
+## Current acceptance attempt closed without acceptance
+
+At2026-10-17T21:14:43Z,before the fixed21:26 UTC deadline,RT closes the
+current PoC5/6 attempt without accepting either criterion. PoC5 still lacks
+joint queued-descendant,two-layout migration and effect-inverse closure. PoC6
+still lacks two different stateful algorithms with source-derived common writer
+invariants and kernel-worker/IRQ compatibility. Existing functional and graph
+lifetime results above remain bounded evidence;their criteria are unchanged.
+[Disposition](task-derive-data/acceptance-timebox.csv). The next bounded
+verified-arrival application proceeds independently;no coverage gain is credited
+to an unaccepted compatibility rule. This disposition adds no execution or cost
+claim. Raw decision:`results/rt-image-intake-20261017-01/batch-34/acceptance-disposition.json.gz`.
