@@ -1,0 +1,3 @@
+case,command,rc,whitespace_diagnostics,parsed_cells_equal,executable_products_changed
+default_CRLF,git diff --no-index --check /dev/null /workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/publication-default_CRLF.csv,3,26,True,False
+normalized_LF,git diff --no-index --check /dev/null /workspaces/repository/.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/publication-normalized_LF.csv,1,0,True,False

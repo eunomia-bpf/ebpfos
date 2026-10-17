@@ -438,7 +438,7 @@ repeats this boundary: staging rejects CRLF before commit. The following
 receipt lookup also stops before any push. Explicit LF preserves all 2,129
 parsed data records; the corrected explicit-path commit is pushed.
 `results/sc-erased-producers-20261014/publication-check-repair.json.gz`
-retains the comparison. The producer/admission data are unchanged.
+retains the comparison. The producer/admission data are unchanged. The [October17 native-entry publication check](../../experiments/p-asm-files/native-entry-coalesce-20261017/publication.csv) reproduces the same default-CSV CRLF refusal; LF keeps the parsed cells and executable products unchanged. The guarded check stopped the first dependent commit, and the corrected explicit-path publication succeeded.
 
 ## Result retirement receipts cover a narrower scope, 2026-10-14
 
