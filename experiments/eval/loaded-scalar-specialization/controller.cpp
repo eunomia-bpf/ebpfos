@@ -4,7 +4,7 @@
 #include <sched.h>
 struct TrialShared {std::atomic<unsigned> ready[2]{{0},{0}},done[2]{{0},{0}},go{0},failed{0};};
 static uint64_t ns(){timespec t{};if(clock_gettime(CLOCK_MONOTONIC,&t))_exit(70);return uint64_t(t.tv_sec)*1000000000+t.tv_nsec;}
-static int chrt(const std::string &path){pid_t p=fork();if(!p){int fd=open(path.c_str(),O_CREAT|O_WRONLY|O_TRUNC,0600);if(fd<0||dup2(fd,1)<0||dup2(fd,2)<0)_exit(71);::close(fd);execl("/bin/busybox","busybox","chrt","-m",nullptr);_exit(72);}int status=0;if(p<0||waitpid(p,&status,0)!=p)return -1;std::ofstream("/output/children.csv",std::ios::app)<<path<<','<<p<<'\n';return WIFEXITED(status)?WEXITSTATUS(status):128+WTERMSIG(status);}
+static int chrt(const std::string &path){pid_t p=fork();if(!p){int fd=open(path.c_str(),O_CREAT|O_WRONLY|O_TRUNC,0600);if(fd<0||dup2(fd,1)<0||dup2(fd,2)<0)_exit(71);::close(fd);execl("/ld-linux-x86-64.so.2","ld-linux-x86-64.so.2","--library-path","/","/chrt","-m",nullptr);_exit(72);}int status=0;if(p<0||waitpid(p,&status,0)!=p)return -1;std::ofstream("/output/children.csv",std::ios::app)<<path<<','<<p<<'\n';return WIFEXITED(status)?WEXITSTATUS(status):128+WTERMSIG(status);}
 static int worker(unsigned group,bool compiled,bool reverse,TrialShared *s,rt_task_component_views &component){
  if(setpgid(0,0))return 20;cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET(group,&affinity);if(sched_setaffinity(0,sizeof(affinity),&affinity))return 21;
  auto manager=compiled&&group==0?load("/task-manager.o",nullptr,nullptr,"/output/worker-manager"):Loaded{};if(compiled&&group==0&&manager.rc)return 22;

@@ -33,6 +33,8 @@ def prepare():
     p=BUILD/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(z.read(n))
   for tool,member in [('image-link','compiler-tools/image-link-current'),('field-relocate','compiler-tools/field-relocate-current')]:
    p=BUILD/tool;p.write_bytes(z.read(member));p.chmod(0o755)
+ for name,origin in [('chrt','/usr/bin/chrt'),('libc.so.6','/usr/lib/x86_64-linux-gnu/libc.so.6'),('ld-linux-x86-64.so.2','/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2')]:
+  (BUILD/name).write_bytes(Path(origin).read_bytes())
  flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','bitwriter','transformutils'],text=True))
  (BUILD/'guarded_specialize.cpp').write_bytes((ROOT/'tools/componentizer/component_link/guarded_specialize.cpp').read_bytes())
  command(raw,'specialize-build',['clang++-18','-O1',*flags,'-std=c++17',BUILD/'guarded_specialize.cpp','-o',BUILD/'specialize'])
@@ -56,15 +58,16 @@ def run(arm):
  state=json.loads(STATE.read_text());raw=Path(state['raw']);label=arm
  if(raw/'kvm'/label).exists():raise RuntimeError('Preserve actual attempt')
  sys.path.insert(0,str(ROOT/'experiments/rt-live'));from component_run import guest
- files={n:BUILD/n for n in ['controller','v0.o','v1.o','fields.tsv','task-components.json']};files.update({n:BUILD/'users'/n for n in ['task-manager.o','observer.o']})
- launch=f'/bin/busybox --install -s /bin\n/controller {arm} > /output/controller.log 2>&1\necho $? > /output/controller.rc\n'
+ files={n:BUILD/n for n in ['controller','v0.o','v1.o','fields.tsv','task-components.json','chrt','libc.so.6','ld-linux-x86-64.so.2']};files.update({n:BUILD/'users'/n for n in ['task-manager.o','observer.o']})
+ mode='native'if arm.startswith('native')else arm
+ launch=f'/bin/busybox --install -s /bin\n/ld-linux-x86-64.so.2 --library-path / /chrt --version > /output/application-version\n/controller {mode} > /output/controller.log 2>&1\necho $? > /output/controller.rc\n'
  packed(raw/(label+'-launch.sh.gz'),launch.encode());start=time.monotonic_ns()
  guest(BUILD/'guests'/label,raw/'kvm',IMAGE,files,launch,label,retire_staging=True,timeout_seconds=600)
  p=raw/'kvm'/label/'controller.rc.gz';rc=int(gzip.decompress(p.read_bytes()))if p.exists()else None
  packed(raw/(label+'-attempt.json.gz'),json.dumps(dict(arm=arm,controller_rc=rc,host_guest_wall_ns=time.monotonic_ns()-start)).encode());print(label,'rc',rc,flush=True)
  if rc:raise SystemExit(1)
 if __name__=='__main__':
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--prepare',action='store_true');p.add_argument('--arm',choices=['native','forward','reverse','counted']);a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--prepare',action='store_true');p.add_argument('--arm',choices=['native','native-util','forward','reverse','counted']);a=p.parse_args()
  if a.prepare:prepare()
  elif a.arm:run(a.arm)
  else:p.error('choose --prepare or --arm')
