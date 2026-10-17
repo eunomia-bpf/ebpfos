@@ -1,0 +1,4 @@
+family,execution,complete_pairs,differences
+promoted direct/reordered/registered C fields with alias/NULL/embedded callers,KVM userspace C,24576,0
+retained user-copy,KVM kernel BPF/native,4096,0
+retained RCU/reference,KVM kernel BPF/native,24576,0

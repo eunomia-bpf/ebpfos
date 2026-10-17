@@ -162,10 +162,20 @@ static bool exportPromotedFields(Module &module,Function &body,Function &source,
     const ebpfos::native_set::List &list,StringRef sourceName,StringRef nativeName,
     DIBuilder &debug,std::ofstream &fragment,json::Object &row) {
   auto *scope=body.getSubprogram(),*sourceScope=source.getSubprogram();
+  // A registered C body export has its own debug scope name. The explicit
+  // source binding may identify that entry only with the complete unchanged
+  // logical prototype and the same configured source location. A spelling
+  // prefix, equal machine registers or a same-named record is insufficient.
+  bool sourceIdentity=scope && sourceScope && scope->getName()==sourceScope->getName();
+  if(!sourceIdentity && scope && sourceScope && scope->getName()==nativeName &&
+      sourceScope->getName()==sourceName) {
+    std::set<std::pair<DIType *,DIType *>> seen;
+    sourceIdentity=component_link::sameSourceType(scope->getType(),sourceScope->getType(),seen);
+  }
   if(!scope || !sourceScope || !scope->getType() || !sourceScope->getType() ||
       module.getDataLayoutStr()!=source.getParent()->getDataLayoutStr() ||
       module.getTargetTriple()!=source.getParent()->getTargetTriple() ||
-      !sameFile(scope->getFile(),sourceScope->getFile()) || scope->getName()!=sourceScope->getName() ||
+      !sameFile(scope->getFile(),sourceScope->getFile()) || !sourceIdentity ||
       scope->getLine()!=sourceScope->getLine() || body.isVarArg() || source.isVarArg() ||
       body.getReturnType()!=source.getReturnType() || !primitive(body.getReturnType(),true) ||
       body.arg_size()>5 || source.arg_size()>5 || body.getAddressSpace() || source.getAddressSpace() ||

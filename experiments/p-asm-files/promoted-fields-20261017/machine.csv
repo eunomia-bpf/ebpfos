@@ -1,0 +1,191 @@
+function,address,instruction
+__ebpfos_native_abi_can_align_down,ffffffff81347a95,endbr64
+__ebpfos_native_abi_can_align_down,ffffffff81347a99,"nopl	(%rax,%rax)"
+__ebpfos_native_abi_can_align_down,ffffffff81347a9e,"movq	%rdx, %rcx"
+__ebpfos_native_abi_can_align_down,ffffffff81347aa1,"andq	$-0x200000, %rcx # imm = 0xFFE00000"
+__ebpfos_native_abi_can_align_down,ffffffff81347aa8,"cmpb	$0x0, 0x31(%rdi)"
+__ebpfos_native_abi_can_align_down,ffffffff81347aac,"movq	(%rsi), %rdi"
+__ebpfos_native_abi_can_align_down,ffffffff81347aaf,je	0xffffffff81347abc <__ebpfos_native_abi_can_align_down+0x27>
+__ebpfos_native_abi_can_align_down,ffffffff81347ab1,"movb	$0x1, %al"
+__ebpfos_native_abi_can_align_down,ffffffff81347ab3,"movq	%rdi, %rdx"
+__ebpfos_native_abi_can_align_down,ffffffff81347ab6,"cmpq	%rdi, %rcx"
+__ebpfos_native_abi_can_align_down,ffffffff81347ab9,jb	0xffffffff81347ac1 <__ebpfos_native_abi_can_align_down+0x2c>
+__ebpfos_native_abi_can_align_down,ffffffff81347abb,retq
+__ebpfos_native_abi_can_align_down,ffffffff81347abc,"cmpq	%rdx, %rdi"
+__ebpfos_native_abi_can_align_down,ffffffff81347abf,jne	0xffffffff81347aea <__ebpfos_native_abi_can_align_down+0x55>
+__ebpfos_native_abi_can_align_down,ffffffff81347ac1,pushq	%rax
+__ebpfos_native_abi_can_align_down,ffffffff81347ac2,"movq	0x10(%rsi), %rdi"
+__ebpfos_native_abi_can_align_down,ffffffff81347ac6,"movq	%rsp, %rsi"
+__ebpfos_native_abi_can_align_down,ffffffff81347ac9,"movq	%rcx, (%rsi)"
+__ebpfos_native_abi_can_align_down,ffffffff81347acc,"movq	0x88(%rdi), %rax"
+__ebpfos_native_abi_can_align_down,ffffffff81347ad3,"addq	$0x40, %rdi"
+__ebpfos_native_abi_can_align_down,ffffffff81347ad7,decq	%rdx
+__ebpfos_native_abi_can_align_down,ffffffff81347ada,callq	0xffffffff8125db10 <mt_find>
+__ebpfos_native_abi_can_align_down,ffffffff81347adf,"testq	%rax, %rax"
+__ebpfos_native_abi_can_align_down,ffffffff81347ae2,sete	%al
+__ebpfos_native_abi_can_align_down,ffffffff81347ae5,"addq	$0x8, %rsp"
+__ebpfos_native_abi_can_align_down,ffffffff81347ae9,retq
+__ebpfos_native_abi_can_align_down,ffffffff81347aea,"xorl	%eax, %eax"
+__ebpfos_native_abi_can_align_down,ffffffff81347aec,retq
+__ebpfos_native_abi_entity_lag,ffffffff813a22b0,endbr64
+__ebpfos_native_abi_entity_lag,ffffffff813a22b4,"nopl	(%rax,%rax)"
+__ebpfos_native_abi_entity_lag,ffffffff813a22b9,"movq	%rdx, %rcx"
+__ebpfos_native_abi_entity_lag,ffffffff813a22bc,"movq	0x40(%rdi), %r8"
+__ebpfos_native_abi_entity_lag,ffffffff813a22c0,"movq	0x50(%rdi), %rax"
+__ebpfos_native_abi_entity_lag,ffffffff813a22c4,"leaq	-0x10(%r8), %rdx"
+__ebpfos_native_abi_entity_lag,ffffffff813a22c8,"testq	%r8, %r8"
+__ebpfos_native_abi_entity_lag,ffffffff813a22cb,"cmoveq	%r8, %rdx"
+__ebpfos_native_abi_entity_lag,ffffffff813a22cf,"testq	%rax, %rax"
+__ebpfos_native_abi_entity_lag,ffffffff813a22d2,je	0xffffffff813a22e3 <__ebpfos_native_abi_entity_lag+0x33>
+__ebpfos_native_abi_entity_lag,ffffffff813a22d4,"cmpb	$0x0, 0x58(%rax)"
+__ebpfos_native_abi_entity_lag,ffffffff813a22d8,je	0xffffffff813a22e3 <__ebpfos_native_abi_entity_lag+0x33>
+__ebpfos_native_abi_entity_lag,ffffffff813a22da,"movq	0x90(%rax), %rax"
+__ebpfos_native_abi_entity_lag,ffffffff813a22e1,jmp	0xffffffff813a22e5 <__ebpfos_native_abi_entity_lag+0x35>
+__ebpfos_native_abi_entity_lag,ffffffff813a22e3,"xorl	%eax, %eax"
+__ebpfos_native_abi_entity_lag,ffffffff813a22e5,"testq	%rdx, %rdx"
+__ebpfos_native_abi_entity_lag,ffffffff813a22e8,je	0xffffffff813a22f5 <__ebpfos_native_abi_entity_lag+0x45>
+__ebpfos_native_abi_entity_lag,ffffffff813a22ea,"movq	0x40(%rdx), %rdx"
+__ebpfos_native_abi_entity_lag,ffffffff813a22ee,"cmpq	%rdx, %rax"
+__ebpfos_native_abi_entity_lag,ffffffff813a22f1,"cmovbeq	%rdx, %rax"
+__ebpfos_native_abi_entity_lag,ffffffff813a22f5,"addq	$0x3d0900, %rax # imm = 0x3D0900"
+__ebpfos_native_abi_entity_lag,ffffffff813a22fb,"movq	(%rsi), %rdi"
+__ebpfos_native_abi_entity_lag,ffffffff813a22fe,"movq	0x78(%rsi), %rsi"
+__ebpfos_native_abi_entity_lag,ffffffff813a2302,"cmpq	$0x100000, %rdi # imm = 0x100000"
+__ebpfos_native_abi_entity_lag,ffffffff813a2309,jne	0xffffffff813a2326 <__ebpfos_native_abi_entity_lag+0x76>
+__ebpfos_native_abi_entity_lag,ffffffff813a230b,"movq	%rax, %rdx"
+__ebpfos_native_abi_entity_lag,ffffffff813a230e,negq	%rdx
+__ebpfos_native_abi_entity_lag,ffffffff813a2311,"subq	%rsi, %rcx"
+__ebpfos_native_abi_entity_lag,ffffffff813a2314,"cmpq	%rdx, %rcx"
+__ebpfos_native_abi_entity_lag,ffffffff813a2317,"cmovgq	%rcx, %rdx"
+__ebpfos_native_abi_entity_lag,ffffffff813a231b,"cmpq	%rax, %rcx"
+__ebpfos_native_abi_entity_lag,ffffffff813a231e,"cmovgeq	%rax, %rdx"
+__ebpfos_native_abi_entity_lag,ffffffff813a2322,"movq	%rdx, %rax"
+__ebpfos_native_abi_entity_lag,ffffffff813a2325,retq
+__ebpfos_native_abi_entity_lag,ffffffff813a2326,"shlq	$0x14, %rax"
+__ebpfos_native_abi_entity_lag,ffffffff813a232a,"xorl	%edx, %edx"
+__ebpfos_native_abi_entity_lag,ffffffff813a232c,divq	%rdi
+__ebpfos_native_abi_entity_lag,ffffffff813a232f,jmp	0xffffffff813a230b <__ebpfos_native_abi_entity_lag+0x5b>
+__ebpfos_native_abi_update_protect_slice,ffffffff813a2420,endbr64
+__ebpfos_native_abi_update_protect_slice,ffffffff813a2424,"movq	0x40(%rdi), %rax"
+__ebpfos_native_abi_update_protect_slice,ffffffff813a2428,"movq	0x50(%rdi), %rdx"
+__ebpfos_native_abi_update_protect_slice,ffffffff813a242c,"leaq	-0x10(%rax), %rcx"
+__ebpfos_native_abi_update_protect_slice,ffffffff813a2430,"testq	%rax, %rax"
+__ebpfos_native_abi_update_protect_slice,ffffffff813a2433,"cmoveq	%rax, %rcx"
+__ebpfos_native_abi_update_protect_slice,ffffffff813a2437,"movq	$-0x1, %rax"
+__ebpfos_native_abi_update_protect_slice,ffffffff813a243e,"testq	%rdx, %rdx"
+__ebpfos_native_abi_update_protect_slice,ffffffff813a2441,je	0xffffffff813a2450 <__ebpfos_native_abi_update_protect_slice+0x30>
+__ebpfos_native_abi_update_protect_slice,ffffffff813a2443,"cmpb	$0x0, 0x58(%rdx)"
+__ebpfos_native_abi_update_protect_slice,ffffffff813a2447,je	0xffffffff813a2450 <__ebpfos_native_abi_update_protect_slice+0x30>
+__ebpfos_native_abi_update_protect_slice,ffffffff813a2449,"movq	0x90(%rdx), %rax"
+__ebpfos_native_abi_update_protect_slice,ffffffff813a2450,"testq	%rcx, %rcx"
+__ebpfos_native_abi_update_protect_slice,ffffffff813a2453,je	0xffffffff813a2460 <__ebpfos_native_abi_update_protect_slice+0x40>
+__ebpfos_native_abi_update_protect_slice,ffffffff813a2455,"movq	0x38(%rcx), %rcx"
+__ebpfos_native_abi_update_protect_slice,ffffffff813a2459,"cmpq	%rcx, %rax"
+__ebpfos_native_abi_update_protect_slice,ffffffff813a245c,"cmovaeq	%rcx, %rax"
+__ebpfos_native_abi_update_protect_slice,ffffffff813a2460,"movq	0x88(%rsi), %rcx"
+__ebpfos_native_abi_update_protect_slice,ffffffff813a2467,"movq	(%rsi), %r8"
+__ebpfos_native_abi_update_protect_slice,ffffffff813a246a,"movq	0x78(%rsi), %rdi"
+__ebpfos_native_abi_update_protect_slice,ffffffff813a246e,"cmpq	$0x100000, %r8  # imm = 0x100000"
+__ebpfos_native_abi_update_protect_slice,ffffffff813a2475,jne	0xffffffff813a2489 <__ebpfos_native_abi_update_protect_slice+0x69>
+__ebpfos_native_abi_update_protect_slice,ffffffff813a2477,"addq	%rdi, %rax"
+__ebpfos_native_abi_update_protect_slice,ffffffff813a247a,"cmpq	%rcx, %rax"
+__ebpfos_native_abi_update_protect_slice,ffffffff813a247d,"cmovnsq	%rcx, %rax"
+__ebpfos_native_abi_update_protect_slice,ffffffff813a2481,"movq	%rax, 0x88(%rsi)"
+__ebpfos_native_abi_update_protect_slice,ffffffff813a2488,retq
+__ebpfos_native_abi_update_protect_slice,ffffffff813a2489,"shlq	$0x14, %rax"
+__ebpfos_native_abi_update_protect_slice,ffffffff813a248d,"xorl	%edx, %edx"
+__ebpfos_native_abi_update_protect_slice,ffffffff813a248f,divq	%r8
+__ebpfos_native_abi_update_protect_slice,ffffffff813a2492,jmp	0xffffffff813a2477 <__ebpfos_native_abi_update_protect_slice+0x57>
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a2494,endbr64
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a2498,"nopl	(%rax,%rax)"
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a249d,"movq	%rdx, %rcx"
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24a0,"andq	$-0x200000, %rcx # imm = 0xFFE00000"
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24a7,"movq	(%rsi), %r8"
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24aa,"testb	%dil, %dil"
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24ad,je	0xffffffff813a24ba <__ebpfos_native_loads___ebpfos_native_abi_can_align_down+0x26>
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24af,"movb	$0x1, %al"
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24b1,"movq	%r8, %rdx"
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24b4,"cmpq	%r8, %rcx"
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24b7,jb	0xffffffff813a24bf <__ebpfos_native_loads___ebpfos_native_abi_can_align_down+0x2b>
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24b9,retq
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24ba,"cmpq	%rdx, %r8"
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24bd,jne	0xffffffff813a24e8 <__ebpfos_native_loads___ebpfos_native_abi_can_align_down+0x54>
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24bf,pushq	%rax
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24c0,"movq	0x10(%rsi), %rdi"
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24c4,"movq	%rsp, %rsi"
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24c7,"movq	%rcx, (%rsi)"
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24ca,"movq	0x88(%rdi), %rax"
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24d1,"addq	$0x40, %rdi"
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24d5,decq	%rdx
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24d8,callq	0xffffffff8125db10 <mt_find>
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24dd,"testq	%rax, %rax"
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24e0,sete	%al
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24e3,"addq	$0x8, %rsp"
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24e7,retq
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24e8,"xorl	%eax, %eax"
+__ebpfos_native_loads___ebpfos_native_abi_can_align_down,ffffffff813a24ea,retq
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a24f0,endbr64
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a24f4,"nopl	(%rax,%rax)"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a24f9,"leaq	-0x10(%rdi), %r8"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a24fd,"testq	%rdi, %rdi"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a2500,"cmoveq	%rdi, %r8"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a2504,"testq	%rsi, %rsi"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a2507,je	0xffffffff813a2518 <__ebpfos_native_loads___ebpfos_native_abi_entity_lag+0x28>
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a2509,"cmpb	$0x0, 0x58(%rsi)"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a250d,je	0xffffffff813a2518 <__ebpfos_native_loads___ebpfos_native_abi_entity_lag+0x28>
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a250f,"movq	0x90(%rsi), %rax"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a2516,jmp	0xffffffff813a251a <__ebpfos_native_loads___ebpfos_native_abi_entity_lag+0x2a>
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a2518,"xorl	%eax, %eax"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a251a,"testq	%r8, %r8"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a251d,je	0xffffffff813a252a <__ebpfos_native_loads___ebpfos_native_abi_entity_lag+0x3a>
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a251f,"movq	0x40(%r8), %rsi"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a2523,"cmpq	%rsi, %rax"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a2526,"cmovbeq	%rsi, %rax"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a252a,"addq	$0x3d0900, %rax # imm = 0x3D0900"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a2530,"movq	(%rdx), %rdi"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a2533,"movq	0x78(%rdx), %rsi"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a2537,"cmpq	$0x100000, %rdi # imm = 0x100000"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a253e,jne	0xffffffff813a255b <__ebpfos_native_loads___ebpfos_native_abi_entity_lag+0x6b>
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a2540,"movq	%rax, %rdx"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a2543,negq	%rdx
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a2546,"subq	%rsi, %rcx"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a2549,"cmpq	%rdx, %rcx"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a254c,"cmovgq	%rcx, %rdx"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a2550,"cmpq	%rax, %rcx"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a2553,"cmovgeq	%rax, %rdx"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a2557,"movq	%rdx, %rax"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a255a,retq
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a255b,"shlq	$0x14, %rax"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a255f,"xorl	%edx, %edx"
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a2561,divq	%rdi
+__ebpfos_native_loads___ebpfos_native_abi_entity_lag,ffffffff813a2564,jmp	0xffffffff813a2540 <__ebpfos_native_loads___ebpfos_native_abi_entity_lag+0x50>
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a2570,endbr64
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a2574,"movq	%rdx, %rcx"
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a2577,"leaq	-0x10(%rdi), %rdx"
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a257b,"testq	%rdi, %rdi"
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a257e,"cmoveq	%rdi, %rdx"
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a2582,"movq	$-0x1, %rax"
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a2589,"testq	%rsi, %rsi"
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a258c,je	0xffffffff813a259b <__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice+0x2b>
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a258e,"cmpb	$0x0, 0x58(%rsi)"
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a2592,je	0xffffffff813a259b <__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice+0x2b>
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a2594,"movq	0x90(%rsi), %rax"
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a259b,"testq	%rdx, %rdx"
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a259e,je	0xffffffff813a25ab <__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice+0x3b>
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a25a0,"movq	0x38(%rdx), %rdx"
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a25a4,"cmpq	%rdx, %rax"
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a25a7,"cmovaeq	%rdx, %rax"
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a25ab,"movq	0x88(%rcx), %rsi"
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a25b2,"movq	(%rcx), %r8"
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a25b5,"movq	0x78(%rcx), %rdi"
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a25b9,"cmpq	$0x100000, %r8  # imm = 0x100000"
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a25c0,jne	0xffffffff813a25d4 <__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice+0x64>
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a25c2,"addq	%rdi, %rax"
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a25c5,"cmpq	%rsi, %rax"
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a25c8,"cmovnsq	%rsi, %rax"
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a25cc,"movq	%rax, 0x88(%rcx)"
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a25d3,retq
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a25d4,"shlq	$0x14, %rax"
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a25d8,"xorl	%edx, %edx"
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a25da,divq	%r8
+__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,ffffffff813a25dd,jmp	0xffffffff813a25c2 <__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice+0x52>

@@ -1,0 +1,4 @@
+function,native_symbol,id,flags,prototype_id
+can_align_down,__ebpfos_native_loads___ebpfos_native_abi_can_align_down,78298,64,78299
+entity_lag,__ebpfos_native_loads___ebpfos_native_abi_entity_lag,78300,64,78301
+update_protect_slice,__ebpfos_native_loads___ebpfos_native_abi_update_protect_slice,78302,64,78303

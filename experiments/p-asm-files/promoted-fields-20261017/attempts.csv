@@ -1,0 +1,6 @@
+attempt,result,raw
+full registration used as source selection,duplicate source alias refuses before exports,attempt-registration-not-selection.*
+renamed scope only,host controls pass;real class still1/208 projected,census-after.*
+ineffective negative mutation,assertion catches unchanged input;final mutation count checked,attempt-ineffective-negative-mutation.*
+one caller reordered,second caller contradicts position;final control reorders both,attempt-reorder-missed-second-caller.*
+machine padding,final counts bounded by actual ELF symbol sizes;97 to93 instructions,native-machine.*

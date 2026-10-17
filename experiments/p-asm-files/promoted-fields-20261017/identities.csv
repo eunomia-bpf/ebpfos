@@ -1,0 +1,12 @@
+role,path,bytes,sha256
+tested-source,tools/componentizer/component_link/promoted_pointer_debug.h,19123,8f4671fd86599442007ba961a69240c2e86c3e9f0d0787d7f85ea88b2403f2c9
+tested-source,tools/componentizer/native_set/export_scalar_loads.cpp,26343,a9b44890fb4352b720c4e817ceaad86de0b3d4ba5e89bcf4c07c0ef8c8bc000b
+tested-source,tools/componentizer/native_set/test_promoted_pointer_fields.py,10552,c2579391b3cbd1111423f947bd63a5ca303918c829e27c8a6a56e754b811b807
+exporter,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/promoted-fields/export-loads-composed,209304,91bd6964dd6dab6e94b2a93485e0b70e4a19730576a9615859740d004cf21716
+C-family,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/promoted-fields/family-final/family,797400,2773098d21b8876a32695256591fb9e19f3c3d785a20eb38d02a64b4f419166a
+native-module,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/promoted-fields/native-composed.bc,139887696,b054671497d5ea205c104b20bcdac52f2727adc9d1ab7d3284bce0dc900b78c2
+kernel-image,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/promoted-fields/image/vmlinux,77828480,544237b427e5b2b08d335dce1a483fed8d7f2a8122ed4cd41adb9ae5bc906c1d
+boot-image,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/promoted-fields/image/arch/x86/boot/bzImage,3453952,caa89adc0ec73e23e95d2a05b92e87caf70cb3d03f2e22d229071e3f8a00d369
+compiler-selection,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/promoted-fields/compiler-after.def,859395,9cb21072200424bede45a56c234bfd736d3d864c50dd234315717d5e2a5ede90
+native-registry,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/promoted-fields/contracts.def,804918,5cde0d832d564f30205a5fc73e3457a371aee95a84dc514a7093be21a8af8c62
+retained-component,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/component/component.o,1870096,2c0eba2ec195424272f5f4de617555b090e6476dc1c20914ed2476502577e631

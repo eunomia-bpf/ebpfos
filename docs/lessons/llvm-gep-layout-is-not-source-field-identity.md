@@ -187,3 +187,6 @@ visits retain key overlaps, overruns and missing source identities. The
 100-producer paired query removes 748 false edges, with all sets still open
 and operands/attributes unchanged; five new and 86 existing host controls pass.
 Raw: `results/sc-key-span-domains-20261014/`. No KVM or admission follows.
+
+
+The same [promoted-field composition/CSVs](../../experiments/p-asm-files/promoted-fields-20261017/analysis.md) finds reassociated rq GEPs addressing cfs_rq fields directly from their parent. Match the exact complete embedded source subobject and fixed displacement for every real caller;unknown layouts,unions,overlap,volatile/atomic observations and conflicting callers still refuse. This recovers representation only,never trust,lifetime or write authority.31 controls and24,576 complete KVM userspace C return/store pairs pass,including aliased/NULL values and embedded callers. One negative initially changed no metadata,and a reorder changed only the first caller;the assertions catch both,with final mutations and every caller retained in raw.

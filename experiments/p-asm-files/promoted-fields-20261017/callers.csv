@@ -1,0 +1,6 @@
+function,id,before_compiled,after_compiled,admitted,verdict_scope,before_stop,after_stop,instruction
+dequeue_entities,4503,0,1,0,descriptor_preflight,LLVM ERROR: native-set entity_lag: source ABI differs from matching-image FUNC_PROTO,kfunc btf_id 41264 is not registered as a KOperation,
+move_page_tables,12162,0,1,0,body_verifier,LLVM ERROR: native-set can_align_down: source ABI differs from matching-image FUNC_PROTO,R2 must be referenced or trusted,25
+requeue_delayed_entity,4522,0,1,0,descriptor_preflight,LLVM ERROR: native-set entity_lag: source ABI differs from matching-image FUNC_PROTO,kfunc btf_id 41264 is not registered as a KOperation,
+reweight_task_fair,4485,0,1,0,body_verifier,LLVM ERROR: native-set entity_lag: source ABI differs from matching-image FUNC_PROTO,Possibly NULL pointer passed to trusted arg0,45
+wakeup_preempt_fair,4468,0,1,0,body_verifier,LLVM ERROR: native-set update_protect_slice: source ABI differs from matching-image FUNC_PROTO,pointer store: destination is not writable,151

@@ -1,0 +1,2 @@
+compiled_id,actual_symbol,stale_id,image_selects_area_family,source_kernel,action
+41264,bpf_ebpfos_kop_percpu_add32,False,True,c2c1b1a72fe5580056ada036aece5a8e821ef0c5,retained descriptor preflight refusal;no registration or bytecode weakening

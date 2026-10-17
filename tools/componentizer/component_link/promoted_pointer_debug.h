@@ -162,6 +162,38 @@ class PointerSourceDescriptions {
     }
     return selected ? pointerField(selected->getBaseType(), offset - selected->getOffsetInBits(), strides, seen) : nullptr;
   }
+  // GEP reassociation can address an embedded record's field directly from
+  // its parent. Recover only that exact complete subobject at a fixed offset;
+  // this supplies representation, not a bound, trust or lifetime fact.
+  static bool embeddedObject(llvm::DIType *outer,llvm::DIType *object,uint64_t offset,
+                             bool zeroBased,llvm::SmallPtrSetImpl<llvm::DIType *> &seen) {
+    using namespace llvm;
+    outer=unqualified(outer);object=unqualified(object);
+    if(!outer || !object || !seen.insert(outer).second)return false;
+    std::set<std::pair<DIType *,DIType *>> pairs;
+    if(!offset && sameSourceType(object,outer,pairs,zeroBased,true))return true;
+    auto *record=dyn_cast<DICompositeType>(outer);
+    uint64_t bits=object->getSizeInBits();
+    if(!record || record->isForwardDecl() || !record->getAnnotations().empty() || !bits ||
+        offset>record->getSizeInBits() || bits>record->getSizeInBits()-offset)return false;
+    if(record->getTag()==dwarf::DW_TAG_array_type) {
+      auto *element=unqualified(record->getBaseType());
+      uint64_t stride=element?element->getSizeInBits():0;
+      return stride && embeddedObject(element,object,offset%stride,zeroBased,seen);
+    }
+    if(record->getTag()!=dwarf::DW_TAG_structure_type && record->getTag()!=dwarf::DW_TAG_class_type)return false;
+    DIDerivedType *selected=nullptr;
+    for(DINode *node:record->getElements()) {
+      auto *member=dyn_cast<DIDerivedType>(node);
+      if(!member || member->getTag()!=dwarf::DW_TAG_member)continue;
+      uint64_t start=member->getOffsetInBits(),size=member->getSizeInBits();
+      if(offset<start || offset-start>size || bits>size-(offset-start))continue;
+      if(selected || member->isBitField() || !member->getAnnotations().empty())return false;
+      selected=member;
+    }
+    return selected && embeddedObject(selected->getBaseType(),object,
+                                      offset-selected->getOffsetInBits(),zeroBased,seen);
+  }
   llvm::DIType *loadedType(llvm::Value *value, llvm::SmallPtrSetImpl<llvm::Value *> &active) {
     using namespace llvm;
     if (!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace() ||
@@ -307,10 +339,10 @@ public:
         offset+=displacement.getZExtValue();base=gep->getPointerOperand();
       }
       auto found=source.find(base);
-      std::set<std::pair<DIType *,DIType *>> pairs;
-      if (offset!=byteOffset || !found->second ||
-          !sameSourceType(unqualified(object),unqualified(found->second),pairs,
-                          zeroBasedSourceArrays(*function),true))return nullptr;
+      SmallPtrSet<DIType *,8> objects;
+      if(offset<byteOffset || offset-byteOffset>UINT64_MAX/8 || !found->second ||
+          !embeddedObject(found->second,object,(offset-byteOffset)*8,
+                          zeroBasedSourceArrays(*function),objects))return nullptr;
     }
     return field;
   }
