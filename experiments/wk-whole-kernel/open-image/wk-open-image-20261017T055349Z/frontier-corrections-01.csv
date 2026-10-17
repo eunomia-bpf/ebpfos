@@ -3849,3 +3849,35 @@ devm_arch_phys_wc_add,15551,"native-boundary: {""native_entries"":#,""native_bod
 devm_arch_io_reserve_memtype_wc,15553,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,devm_arch_io_free_memtype_wc_release
 zlib_inflateInit2,15563,native-boundary,native-boundary: outside original function lacks a checked native binding,zlib_inflateReset
 zlib_inflate,15564,native-boundary,native-boundary: outside original function lacks a checked native binding,inflate_fast;zlib_adler32;zlib_inflate_table;zlib_updatewindow
+zlib_inflateIncomp,15568,native-boundary,native-boundary: outside original function lacks a checked native binding,zlib_adler32;zlib_updatewindow
+zlib_inflate_blob,15569,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,zlib_inflate;zlib_inflateReset
+LZ4_decompress_safe_usingDict,15573,native-boundary,native-boundary: outside original function lacks a checked native binding,LZ4_decompress_safe;LZ4_decompress_safe_forceExtDict;LZ4_decompress_safe_withPrefix64k;LZ4_decompress_safe_withSmallPrefix
+LZ4_decompress_safe_continue,15579,native-boundary,native-boundary: outside original function lacks a checked native binding,LZ4_decompress_safe;LZ4_decompress_safe_forceExtDict;LZ4_decompress_safe_withPrefix64k;LZ4_decompress_safe_withSmallPrefix
+LZ4_decompress_fast_usingDict,15580,native-boundary,native-boundary: outside original function lacks a checked native binding,LZ4_decompress_fast;LZ4_decompress_fast_extDict
+LZ4_decompress_fast_continue,15583,native-boundary,native-boundary: outside original function lacks a checked native binding,LZ4_decompress_fast;LZ4_decompress_fast_extDict
+zstd_init_dstream,15586,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_initDCtx_internal
+zstd_init_dctx,15587,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_initDCtx_internal
+zstd_get_frame_header,15588,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_getFrameHeader_advanced
+zstd_get_error_name,15589,native-boundary,native-boundary: outside original function lacks a checked native binding,ERR_getErrorString
+zstd_free_dctx,15592,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_freeDCtx
+zstd_find_frame_compressed_size,15593,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_findFrameSizeInfo
+zstd_decompress_stream,15596,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_decompressStream
+zstd_create_ddict_byreference,15599,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_createDDict_advanced
+zstd_create_dctx_advanced,15600,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_createDCtx_advanced
+HUF_decompress1X2_DCtx_wksp,15604,native-boundary,native-boundary: outside original function lacks a checked native binding,HUF_decompress1X2_usingDTable_internal;HUF_readDTableX2_wksp
+HUF_decompress1X2_usingDTable_internal,15605,native-boundary,native-boundary: outside original function lacks a checked native binding,HUF_decompress1X2_usingDTable_internal_bmi2
+HUF_decompress1X_DCtx_wksp,15608,native-boundary,native-boundary: outside original function lacks a checked native binding,HUF_decompress1X1_DCtx_wksp;HUF_decompress1X2_DCtx_wksp;HUF_selectDecoder
+HUF_decompress1X1_DCtx_wksp,15609,native-boundary,native-boundary: outside original function lacks a checked native binding,HUF_decompress1X1_usingDTable_internal;HUF_readDTableX1_wksp
+HUF_decompress1X1_usingDTable_internal,15610,native-boundary,native-boundary: outside original function lacks a checked native binding,HUF_decompress1X1_usingDTable_internal_bmi2
+HUF_decompress1X_usingDTable,15612,native-boundary,native-boundary: outside original function lacks a checked native binding,HUF_decompress1X1_usingDTable_internal;HUF_decompress1X2_usingDTable_internal
+HUF_decompress4X_usingDTable,15613,native-boundary,native-boundary: outside original function lacks a checked native binding,HUF_decompress4X1_usingDTable_internal;HUF_decompress4X2_usingDTable_internal
+HUF_decompress4X2_usingDTable_internal,15614,native-boundary,native-boundary: outside original function lacks a checked native binding,BIT_initDStream;HUF_decompress4X2_usingDTable_internal_bmi2;HUF_decompress4X2_usingDTable_internal_fast
+HUF_decompress4X1_usingDTable_internal,15615,native-boundary,native-boundary: outside original function lacks a checked native binding,BIT_initDStream;HUF_decompress4X1_usingDTable_internal_bmi2;HUF_decompress4X1_usingDTable_internal_fast
+HUF_decompress4X1_usingDTable_internal_bmi2,15616,native-boundary,native-boundary: outside original function lacks a checked native binding,BIT_initDStream
+HUF_decompress4X1_usingDTable_internal_fast,15618,native-boundary,native-boundary: outside original function lacks a checked native binding,HUF_DecompressFastArgs_init
+HUF_decompress4X2_usingDTable_internal_bmi2,15620,native-boundary,native-boundary: outside original function lacks a checked native binding,BIT_initDStream
+HUF_decompress4X_hufOnly_wksp,15622,native-boundary,native-boundary: outside original function lacks a checked native binding,HUF_decompress4X1_usingDTable_internal;HUF_decompress4X2_usingDTable_internal;HUF_readDTableX1_wksp;HUF_readDTableX2_wksp;HUF_selectDecoder
+ZSTD_initDDict_internal,15627,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,ZSTD_loadDEntropy
+ZSTD_createDDict,15629,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_createDDict_advanced
+ZSTD_createDDict_byReference,15630,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_createDDict_advanced
+ZSTD_initStaticDDict,15631,native-boundary,native-boundary: outside original function lacks a checked native binding,ZSTD_initDDict_internal
