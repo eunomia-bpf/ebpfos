@@ -1,39 +1,39 @@
 cause,functions,owner
-native-boundary,1710,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1553,P
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1318,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1163,U
+native-boundary,1719,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1560,P
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1331,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1168,U
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,792,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,780,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,788,V
 ownership: # must be referenced or trusted,730,U
 pointer_provenance: # invalid mem access 'scalar',354,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),254,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),255,V
 other: pointer store: destination is not writable,183,V
-codegen: unsupported argument ABI,157,V
+codegen: unsupported argument ABI,159,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",144,V
 unresolved_symbol: unresolved extern or call binding,117,P
-other: # type=scalar expected=fp,113,V
+other: # type=scalar expected=fp,114,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",112,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,98,U
-memory_bounds: access beyond BTF type bounds,97,V
+memory_bounds: access beyond BTF type bounds,98,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",94,V
-"memory_write_authority: write into map forbidden, value_size=# off=# size=#",81,V
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",82,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,80,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",79,V
 other: # cannot write into rdonly_untrusted_mem,77,V
 ownership: Unreleased reference id=# alloc_insn=#,64,U
-btf_metadata: pointer store: stored value is not a BTF pointer,55,V
+btf_metadata: pointer store: stored value is not a BTF pointer,56,V
 other: # is ptr_<type> invalid negative access: off=-#,53,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,52,V
 "other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",51,V
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,46,SC
-pointer_provenance: Possibly NULL pointer passed to trusted arg0,44,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg0,45,V
 pointer_provenance: # invalid mem access '<symbol>',37,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),31,V
 verifier_limit: The sequence of # jumps is too complex.,31,U
 assembly: pointer exchange requires source alignment and typed pointer storage,30,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg2,29,V
 other: pointer store: stored value is untrusted or expired,28,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg2,28,V
 memory_alignment: misaligned access off (#; #)+# size #,27,V
 codegen: BPF stack limit exceeded,25,U
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),25,V
@@ -49,10 +49,10 @@ btf_metadata: pointer store: incompatible BTF pointee,16,V
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,16,U
 offset_bounds: value -# makes ptr_ pointer be out of bounds,16,V
 offset_bounds: value -# makes mem pointer be out of bounds,15,V
+return_abi: At subprogram exit the register # is not a scalar value (map_value),15,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),15,V
 native-reconcile: unresolved compiler packet ABI at native boundary,14,V
 other: pointer store: immediate is not a nullable null pointer,14,V
-return_abi: At subprogram exit the register # is not a scalar value (map_value),14,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),14,V
 assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,13,V
@@ -604,6 +604,8 @@ native-boundary: native inline arch_atomic_inc in compat_only_sysfs_link_entry_t
 "native-boundary: native inline get_current in acpi_os_unmap_iomem: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline get_current in acpi_processor_ffh_cstate_probe: refused frame: non-scalar, c",1,V
 "native-boundary: native inline get_current in acpi_register_gsi_ioapic: refused frame: non-scalar, computat",1,V
+"native-boundary: native inline get_current in acpi_scan_add_dep: refused frame: non-scalar, computational o",1,V
+"native-boundary: native inline get_current in acpi_scan_clear_dep_fn: refused frame: non-scalar, computatio",1,V
 "native-boundary: native inline get_current in acpi_unregister_gsi_ioapic: refused frame: non-scalar, comput",1,V
 "native-boundary: native inline get_current in acpi_wakeup_device_init: refused frame: non-scalar, computati",1,V
 "native-boundary: native inline get_current in alloc_file_pseudo_noaccount: refused frame: non-scalar, compu",1,V
