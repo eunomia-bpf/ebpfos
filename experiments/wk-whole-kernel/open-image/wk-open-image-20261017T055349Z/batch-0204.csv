@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+13065,class_fd_prepare_destructor,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,V
+13066,__do_trace_task_rename,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,48,V
+13067,__register_binfmt,1,admitted,0,,,
+13068,__initstub__kmod_exec__755_2003_init_fs_exec_sysctls5,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,V
+13069,proc_dointvec_minmax_coredump,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+13070,path_noexec,1,admitted,0,,,
+13071,kernel_execve,0,not_compiled,,"native-boundary: native inline get_current in kernel_execve: refused frame: non-scalar, computational or mu",,V
+13072,alloc_bprm,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+13073,count_strings_kernel,1,admitted,0,,,
+13074,bprm_stack_limits,1,admitted,0,,,
+13075,copy_strings_kernel,1,rejected,-13,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",44,V
+13076,bprm_execve,1,rejected,-13,other: pointer store: destination is not writable,16,V
+13077,free_bprm,1,rejected,-13,other: pointer store: destination is not writable,20,V
+13078,__do_trace_sched_process_exec,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,54,V
+13079,__x64_sys_execve,1,rejected,-13,other: # type=scalar expected=fp,13,V
+13080,do_execveat_common,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+13081,count,1,not_checked,-22,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,,V
+13082,copy_strings,1,not_checked,-22,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,,V
+13083,__x64_sys_execveat,1,rejected,-13,other: # type=scalar expected=fp,18,V
+13084,pipe_unlock,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+13085,pipe_lock,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+13086,generic_pipe_buf_try_steal,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,V
+13087,generic_pipe_buf_release,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',11,V
+13088,generic_pipe_buf_get,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,V
+13089,__initstub__kmod_pipe__467_1552_init_pipe_fs5,0,not_compiled,,native-boundary,,V
+13090,init_pipe_fs,1,rejected,-22,ownership: # must be referenced or trusted,16,U
+13091,proc_dopipe_max_size,0,not_compiled,,codegen: unsupported argument ABI,,V
+13092,do_proc_uint_conv_pipe_maxsz,1,admitted,0,,,
+13093,pipefs_init_fs_context,1,rejected,-13,other: cannot access ptr member d_revalidate with moff # in struct dentry_operations with off # s,11,V
+13094,pipefs_dname,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+13095,pipe_double_lock,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+13096,account_pipe_buffers,1,admitted,0,,,
+13097,too_many_pipe_buffers_soft,1,admitted,0,,,
+13098,too_many_pipe_buffers_hard,1,admitted,0,,,
+13099,pipe_is_unprivileged_user,1,rejected,-22,ownership: # must be referenced or trusted,13,U
+13100,alloc_pipe_info,1,rejected,-13,other: pointer store: destination is not writable,16,V
+13101,free_pipe_info,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+13102,create_pipe_files,1,rejected,-22,ownership: # must be referenced or trusted,17,U
+13103,put_pipe_info,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+13104,anon_pipe_read,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,28,V
+13105,anon_pipe_write,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,27,V
+13106,pipe_poll,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,SC
+13107,pipe_ioctl,1,rejected,-13,memory_alignment: misaligned access off (#; #)+# size #,71,V
+13108,fifo_open,0,not_compiled,,"native-boundary: native inline get_current in fifo_open: refused frame: non-scalar, computational or multi-",,V
+13109,pipe_release,1,rejected,-13,memory_alignment: misaligned access off (#; #)+# size #,38,V
+13110,pipe_fasync,0,not_compiled,,"native-boundary: native inline get_current in pipe_fasync: refused frame: non-scalar, computational or mult",,V
+13111,wait_for_partner,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,V
+13112,anon_pipe_put_page,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+13113,anon_pipe_buf_release,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+13114,anon_pipe_buf_try_steal,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',10,V
+13115,do_pipe_flags,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,16,V
+13116,__do_pipe_flags,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,18,V
+13117,__x64_sys_pipe2,0,not_compiled,,native-boundary,,V
+13118,do_pipe2,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+13119,__x64_sys_pipe,0,not_compiled,,native-boundary,,V
+13120,pipe_wait_readable,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+13121,pipe_wait_writable,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+13122,round_pipe_size,1,admitted,0,,,
+13123,pipe_resize_ring,1,not_checked,-13,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",,V
+13124,get_pipe_info,1,admitted,0,,,
+13125,fifo_pipe_read,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+13126,fifo_pipe_write,0,not_compiled,,"native-boundary: native inline __preempt_count_add in fifo_pipe_write: refused frame: non-scalar, computati",,V
+13127,pipe_fcntl,0,not_compiled,,"native-boundary: native inline get_current in pipe_fcntl: refused frame: non-scalar, computational or multi",,V
+13128,vfs_unlink,1,rejected,-22,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,89,U
