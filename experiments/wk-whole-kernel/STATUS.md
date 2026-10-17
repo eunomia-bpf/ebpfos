@@ -4,12 +4,12 @@
 
 | Scope | Linked in place (lane union) | Running at real entry | Per-call cost against native |
 |---|---:|---|---|
-| Whole image | **2,378/20,965** | ≥163 witnessed (any wave) | Unmeasured |
-| Target kernel/sched | **274/827** | ≥67 witnessed (any wave) | Unmeasured |
+| Whole image | **2,379/20,965** | ≥164 witnessed (any wave) | Unmeasured |
+| Target kernel/sched | **275/827** | ≥68 witnessed (any wave) | Unmeasured |
 | VFS core fs/*.c | **97/1,684** | ≥12 witnessed (any wave) | Unmeasured |
 | BusyBox paths | **146/1,012** | ≥126 witnessed (any wave) | Unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,375 +3 distinct scoped lane names;scheduler +3 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,375,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,375 +4 distinct scoped lane names;scheduler +4 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,375,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
 Per-process plus agent evolution: **2 bounded no-hook loops; memory component 2 exports**. **PoC8 remains unaccepted; profile variants stopped.** [Direct application](ready-scheduler/analysis.md):**+1 whole-image/+0 scheduler/+1 BusyBox**,kernel/time`__try_to_del_timer_sync`,fresh normal/failure KVM,10 matched entry-byte checks;individual hits/cost unmeasured. [Next generic ABI repair](ordinary-imports/analysis.md) emits3 scheduler logic/0 wrappers,from0;32 host controls pass. Two KVM boots then preserve3 own-body admissions but reject the real compiled`__sched_setscheduler`at native`cap_capable`(U):PC121/137 processed orPC111/128,limit1M. **0 complete-load/0 closure/0 new links**;not a finished gain route. Earlier eight pointer-result refusals and exact NULL-trap failure stay explicit.
@@ -22,14 +22,14 @@ Open-boundary whole image: **2,731 own admitted /5,807 compiled /10,752 complete
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
-Target **kernel/sched**: frozen scope **646 compiled /323 own /323 complete objects admitted**,235 logic/42 trace-forwarders/44 tracing/2 initstubs. Latest cross-lane links:+3 logic/0 trace wrappers. **384 compiled/unlinked:226 rejected /75 not checked /83 admitted.** [Names,contexts,PCs](open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md).
+Target **kernel/sched**: frozen scope **646 compiled /323 own /323 complete objects admitted**,235 logic/42 trace-forwarders/44 tracing/2 initstubs. Latest cross-lane links:+4 logic/0 trace wrappers. **383 compiled/unlinked:225 rejected /75 not checked /83 admitted.** [Names,contexts,PCs](open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md).
 
 | Normalized compiled-gap cause | Functions | Owner |
 |---|---:|---|
 | Native argument pointee restriction | 81 | V |
 | Admitted; no checked link receipt | 72 | RT |
 | Reference size unknown (not checked) | 54 | V |
-| Must be referenced/trusted | 39 | U |
+| Must be referenced/trusted | 38 | U |
 | Variable BTF-pointer offset | 16 | V |
 | Destination not writable | 11 | V |
 | Negative BTF-pointer offset | 10 | V |

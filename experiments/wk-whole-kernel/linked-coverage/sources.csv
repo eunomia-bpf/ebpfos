@@ -1,6 +1,7 @@
 source_id,lane,source_run,function_table,analysis,linked_functions,overlap_prior,added_to_union,scheduler_functions,VFS_functions,BusyBox_functions,new_KVM_calls
 RT-batch-23,RT,results/rt-image-intake-20261017-01/batch-23,experiments/rt-live/image-intake-data/batch-23/functions.csv,experiments/rt-live/image-intake-analysis.md,2375,0,2375,271,97,146,0
 U-field-storage-layout-20261017,U,results/u-field-layout-20261017,experiments/u-imports/field-storage-layout-20261017/live/functions.csv,experiments/u-imports/field-storage-layout-20261017/analysis.md,32,32,0,0,0,0,0
+U-mixed-storage-calls-20261017,U,results/u-mixed-storage-calls-20261017/live-run-receipts,experiments/u-imports/mixed-storage-calls-20261017/live/compiled-linked.csv,experiments/u-imports/mixed-storage-calls-20261017/analysis.md,1,0,1,1,0,0,0
 U-sized-object-contracts-20261017,U,results/u-scheduler-ownership-20261017/live-run-current,experiments/u-imports/sized-object-contracts-20261017/live/compiled-linked.csv,experiments/u-imports/sized-object-contracts-20261017/analysis.md,3,3,0,3,0,1,0
 WK-ready-scheduler,WK,results/wk-ready-scheduler-20261017T153719Z,experiments/wk-whole-kernel/ready-scheduler/live/functions.csv,experiments/wk-whole-kernel/ready-scheduler/analysis.md,1,1,0,0,0,1,0
 P-boundary-composition,P,results/p-boundary-contract-composition-20261017,experiments/p-asm-files/boundary-contract-composition-20261017/scheduler-links.csv,experiments/p-asm-files/boundary-contract-composition-20261017/analysis.md,9,6,3,9,0,0,0

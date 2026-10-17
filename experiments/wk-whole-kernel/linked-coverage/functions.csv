@@ -1221,6 +1221,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 6505,do_proc_int_conv_userhz_jiffies,kernel/time,kernel-src/kernel/time/jiffies.c,False,False,False,False,RT-batch-23
 3086,do_proc_uint_conv,kernel,kernel-src/kernel/sysctl.c,False,False,False,False,RT-batch-23
 3084,do_proc_uint_conv_minmax,kernel,kernel-src/kernel/sysctl.c,False,False,False,False,RT-batch-23
+4535,do_sched_yield,kernel/sched,kernel-src/kernel/sched/syscalls.c,True,False,False,True,U-mixed-storage-calls-20261017
 12033,do_set_pmd,mm,kernel-src/mm/memory.c,False,False,False,False,RT-batch-23
 1208,do_sync_core,arch/x86/kernel,kernel-src/arch/x86/kernel/alternative.c,False,False,False,False,RT-batch-23
 5718,do_trace_rcu_torture_read,kernel/rcu,kernel-src/kernel/rcu/update.c,False,False,False,False,RT-batch-23

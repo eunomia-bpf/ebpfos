@@ -2,7 +2,7 @@ cause,functions,owner,verdict_scope
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,81,V,"{""rejected"": 81}"
 runtime: admitted body; no current coherent link receipt,72,RT,"{""admitted"": 72}"
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,54,V,"{""not_checked"": 54}"
-ownership: # must be referenced or trusted,39,U,"{""admitted"": 3, ""rejected"": 36}"
+ownership: # must be referenced or trusted,38,U,"{""admitted"": 3, ""rejected"": 35}"
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",16,V,"{""rejected"": 16}"
 other: pointer store: destination is not writable,11,V,"{""rejected"": 11}"
 other: # is ptr_<type> invalid negative access: off=-#,10,V,"{""rejected"": 10}"

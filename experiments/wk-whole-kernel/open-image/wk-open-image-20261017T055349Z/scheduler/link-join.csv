@@ -419,7 +419,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4538,sched_balance_softirq,1,rejected,-13,other: pointer store: destination is not writable,125,125,V,False,False
 4539,yield_to,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,False,False
 4540,yield,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P,False,False
-4541,do_sched_yield,1,rejected,-22,ownership: # must be referenced or trusted,57,57,U,False,False
+4541,do_sched_yield,1,rejected,-22,ownership: # must be referenced or trusted,57,57,U,True,False
 4542,task_cputime_adjusted,1,admitted,0,,,,,True,True
 4543,cputime_adjust,1,admitted,0,,,,,True,True
 4544,set_user_nice,1,admitted,0,,,,,True,True

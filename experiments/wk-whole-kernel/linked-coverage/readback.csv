@@ -11,6 +11,12 @@ U-field-storage-layout-20261017,decoded_nonzero_targets,256
 U-field-storage-layout-20261017,controller_errors,0
 U-field-storage-layout-20261017,normal_restored,32
 U-field-storage-layout-20261017,failure_restored,32
+U-mixed-storage-calls-20261017,functions,1
+U-mixed-storage-calls-20261017,entry_byte_checks,10
+U-mixed-storage-calls-20261017,decoded_nonzero_targets,8
+U-mixed-storage-calls-20261017,normal_restored,1
+U-mixed-storage-calls-20261017,failure_restored,1
+U-mixed-storage-calls-20261017,positive_compiled_calls,768
 U-sized-object-contracts-20261017,functions,3
 U-sized-object-contracts-20261017,entry_byte_checks,30
 U-sized-object-contracts-20261017,decoded_nonzero_targets,24

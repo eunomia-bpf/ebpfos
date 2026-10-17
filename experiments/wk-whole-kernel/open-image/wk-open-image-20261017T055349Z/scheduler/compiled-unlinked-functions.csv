@@ -227,7 +227,6 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 4532,fair_server_pick_task,1,admitted,0,,,,,,,
 4537,init_sched_fair_class,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,86,86,V,,,
 4538,sched_balance_softirq,1,rejected,-13,other: pointer store: destination is not writable,125,125,V,,,
-4541,do_sched_yield,1,rejected,-22,ownership: # must be referenced or trusted,57,57,U,,,
 4545,sched_setattr_nocheck,1,admitted,0,,,,,ownership: # must be referenced or trusted,U,/workspaces/repository/results/wk-ordinary-imports-20261017T160739Z/runtime-checked/compiled
 4549,task_rq_unlock.4934,1,admitted,0,,,,,,,
 4550,sched_dl_overflow,1,rejected,-22,ownership: # must be referenced or trusted,52,52,U,,,

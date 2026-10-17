@@ -57,6 +57,7 @@ addition,cpus_peek_for_pending_ipi,False,False,False,RT-batch-23,former RT2230 h
 addition,deactivate_task,True,False,False,RT-batch-23;U-sized-object-contracts-20261017,former RT2230 headline
 addition,default_is_visible,False,False,False,RT-batch-23;U-field-storage-layout-20261017,former RT2230 headline
 addition,dma_direct_free_pages,False,False,False,RT-batch-23,former RT2230 headline
+addition,do_sched_yield,True,False,False,U-mixed-storage-calls-20261017,former RT2230 headline
 addition,down_write_trylock,False,False,False,RT-batch-23,former RT2230 headline
 addition,enable_irq,False,False,False,RT-batch-23,former RT2230 headline
 addition,enqueue_task,True,False,False,RT-batch-23;U-sized-object-contracts-20261017,former RT2230 headline
