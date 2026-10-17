@@ -14,6 +14,7 @@ find_lowest_rq,3,P
 get_push_task,3,P
 init_dl_rq_bw_ratio,3,P
 intel_pmu_hw_config,3,P
+on_each_cpu_cond_mask,3,P
 pull_dl_task,3,P
 pull_rt_task,3,P
 requeue_task_rt,3,P
@@ -22,6 +23,7 @@ sugov_iowait_apply,3,P
 sugov_iowait_boost,3,P
 sugov_should_update_freq,3,P
 __intel_pmu_enable_all,2,P
+__intel_pmu_snapshot_branch_stack,2,P
 __migrate_task,2,P
 __sched_setaffinity,2,P
 __wait_on_bit,2,P
@@ -46,7 +48,6 @@ get_next_freq,2,P
 glc_get_event_constraints,2,P
 intel_set_tfa,2,P
 msr_event_update,2,P
-on_each_cpu_cond_mask,2,P
 perf_ibs_pmu_init,2,P
 perf_sample_event_took,2,P
 pick_next_pushable_dl_task,2,P
@@ -121,7 +122,10 @@ initcall_blacklisted,1,P
 intel_cpuc_finish,1,P
 intel_cpuc_prepare,1,P
 intel_pmu_config_acr,1,P
+intel_pmu_disable_bts,1,P
+intel_pmu_lbr_disable_all,1,P
 intel_pmu_pebs_late_setup,1,P
+kstrtobool,1,P
 ksysfs_init,1,P
 memblock_free,1,P
 msr_event_start,1,P
@@ -135,6 +139,8 @@ perf_ibs_set_period,1,P
 perf_ibs_start,1,P
 perf_ibs_stop,1,P
 perf_pmu_register,1,P
+perf_pmu_resched,1,P
+perf_report_aux_output_id,1,P
 pick_earliest_pushable_dl_task,1,P
 pick_next_task_fair,1,P
 populate_rootfs,1,P
@@ -168,6 +174,7 @@ trace_initcall_start_cb,1,P
 trace_syscall_enter,1,P
 trace_syscall_exit,1,P
 update_protect_slice,1,P
+update_tfa_sched,1,P
 user_single_step_report,1,P
 write_ok_or_segv,1,P
 x64_sys_call,1,P

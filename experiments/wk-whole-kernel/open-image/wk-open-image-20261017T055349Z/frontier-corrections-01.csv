@@ -185,3 +185,9 @@ adl_hw_config,378,native-boundary,native-boundary: outside original function lac
 mtl_get_event_constraints,380,native-boundary,native-boundary: outside original function lacks a checked native binding,cmt_get_event_constraints;glc_get_event_constraints
 arl_h_get_event_constraints,381,native-boundary,native-boundary: outside original function lacks a checked native binding,cmt_get_event_constraints;mtl_get_event_constraints
 arl_h_hw_config,382,native-boundary,native-boundary: outside original function lacks a checked native binding,adl_hw_config;intel_pmu_hw_config
+intel_pmu_disable_all,389,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,intel_pmu_disable_bts;intel_pmu_lbr_disable_all
+intel_pmu_snapshot_arch_branch_stack,390,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,__intel_pmu_snapshot_branch_stack
+intel_pmu_snapshot_branch_stack,391,native-boundary: native inline __wrmsrq in intel_pmu_snapshot_branch_stack: refused frame: inline instructi,native-boundary: outside original function lacks a checked native binding,__intel_pmu_snapshot_branch_stack
+intel_pmu_assign_event,394,native-boundary,native-boundary: outside original function lacks a checked native binding,perf_report_aux_output_id
+set_sysctl_tfa,407,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,kstrtobool;on_each_cpu_cond_mask;update_tfa_sched
+update_tfa_sched,408,native-boundary,native-boundary: outside original function lacks a checked native binding,perf_pmu_resched
