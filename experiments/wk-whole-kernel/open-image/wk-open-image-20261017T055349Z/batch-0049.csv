@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+2315,default_post_xol_op,1,rejected,-13,other: pointer store: destination is not writable,75,V
+2316,default_abort_op,1,admitted,0,,,
+2317,emulate_push_stack,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2318,branch_emulate_op,1,admitted,0,,,
+2319,branch_post_xol_op,1,admitted,0,,,
+2320,push_emulate_op,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",18,V
+2321,arch_uprobe_pre_xol,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',16,V
+2322,arch_uprobe_xol_was_trapped,1,admitted,0,,,
+2323,arch_uprobe_post_xol,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',37,V
+2324,arch_uprobe_exception_notify,0,not_compiled,,"native-boundary: native inline get_current in arch_uprobe_exception_notify: refused frame: non-scalar, comp",,V
+2325,arch_uprobe_abort_xol,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',17,V
+2326,arch_uprobe_skip_sstep,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',11,V
+2327,arch_uretprobe_hijack_return_addr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2328,arch_uretprobe_is_alive,1,admitted,0,,,
+2329,is_uprobe_at_func_entry,1,rejected,-22,other: kernel function bpf_ebpfos_x86_fault_mov32 args## pointer type INT unsigned int is not sup,26,V
+2330,perf_reg_value,1,admitted,0,,,
+2331,perf_reg_validate,1,admitted,0,,,
+2332,perf_reg_abi,1,admitted,0,,,
+2333,perf_get_regs_user,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,51,V
+2334,sched_set_itmt_support,1,admitted,0,,,
+2335,sched_clear_itmt_support,1,admitted,0,,,
+2336,arch_asym_cpu_priority,1,admitted,0,,,
+2337,sched_set_itmt_core_prio,1,admitted,0,,,
+2338,unwind_next_frame,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,15,V
+2339,unwind_get_return_address,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',11,V
+2340,__unwind_start,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',13,V
+2341,unwind_get_return_address_ptr,1,admitted,0,,,
+2342,ibt_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2343,exc_control_protection,0,not_compiled,,native-boundary,,V
+2344,do_kernel_cp_fault,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2345,vsmp_init,1,admitted,0,,,
+2346,trace_raw_output_tlb_flush,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2347,trace_event_raw_event_tlb_flush,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+2348,perf_trace_tlb_flush,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+2349,__traceiter_tlb_flush,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,30,V
+2350,__probestub_tlb_flush,1,admitted,0,,,
+2351,parse_direct_gbpages_on,1,admitted,0,,,
+2352,parse_direct_gbpages_off,1,admitted,0,,,
+2353,__bpf_trace_tlb_flush,1,admitted,0,,,
+2354,cachemode2protval,1,admitted,0,,,
+2355,x86_has_pat_wp,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",14,V
+2356,pgprot2cachemode,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",18,V
+2357,alloc_low_pages,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2358,early_alloc_pgt_buf,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2359,pfn_range_is_mapped,1,admitted,-22,,,
+2360,init_memory_mapping,0,not_compiled,,native-boundary,,V
+2361,split_mem_range,0,not_compiled,,native-boundary,,V
+2362,save_mr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2363,adjust_range_page_size_mask,0,not_compiled,,native-boundary,,V
+2364,init_mem_mapping,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2365,probe_page_size_mask,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2366,memory_map_bottom_up,0,not_compiled,,native-boundary,,V
+2367,memory_map_top_down,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+2368,init_range_memory_mapping,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2369,poking_init,1,rejected,-22,ownership: # must be referenced or trusted,47,U
+2370,devmem_is_allowed,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+2371,free_init_pages,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,35,V
+2372,free_kernel_image_pages,1,admitted,0,,,
+2373,free_initmem,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+2374,free_initrd_mem,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",15,V
+2375,arch_zone_limits_init,1,admitted,0,,,
+2376,update_cache_mode_entry,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",16,V
+2377,execmem_arch_setup,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,15,U
+2378,nonx32_setup,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",10,V
