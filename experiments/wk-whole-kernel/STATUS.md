@@ -1,6 +1,6 @@
 # Whole-image batch
 
-Open-boundary whole image: all20,965 originals **pending**; [live analysis/RT list](open-image/wk-open-image-20261017T054227Z/analysis.md). Latest committed compiler;checked native callees;P9 caches;4CPU/4GiB,limits unchanged.
+Open-boundary whole image: all20,965 originals **pending**; [live analysis/RT list](open-image/wk-open-image-20261017T055349Z/analysis.md). Latest committed compiler;checked native callees;P9 caches;4CPU/4GiB,limits unchanged.
 
 <!-- WK REAL ENTRY -->
 | Scope | Linked in place | Running at real entry, fixed/any phase | Per-call cost against native |
