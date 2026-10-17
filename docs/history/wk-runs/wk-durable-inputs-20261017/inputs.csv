@@ -1,0 +1,9 @@
+original,canonical,sha256,bytes,same_inode,copies
+/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux,/workspaces/canonical/wk-live-20261017/admission/image/vmlinux,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd,77205144,True,0
+/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/arch/x86/boot/bzImage,/workspaces/canonical/wk-live-20261017/admission/image/arch/x86/boot/bzImage,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced,3437568,True,0
+/workspaces/repository/.build/sc-l1-refresh-20261016/compiler.def,/workspaces/canonical/wk-live-20261017/admission/compiler.def,66fc105c5345336a39749dc8204ae80d17e973d828f37aa460e68ac6e06ad798,753984,True,0
+/workspaces/repository/.build/wk-whole-kernel/20261017T015712Z/inputs/native-inline.bc,/workspaces/canonical/wk-live-20261017/admission/image/kernel/ebpfos/native_inline.o,2ecc8ab4c8660057b2cd85a6fd31ace7728f9aa322920f2b4b9694ed3d6b0629,232832,True,0
+/workspaces/repository/results/rt-entry-slots-20261017-01/execution-image/vmlinux,/workspaces/canonical/wk-live-20261017/runtime/image/vmlinux,434ec05af332bdbbbc1404f5cb4e47b64a89b894794801a282eebb924dadbe00,77402072,True,0
+/workspaces/repository/results/rt-entry-slots-20261017-01/execution-image/bzImage,/workspaces/canonical/wk-live-20261017/runtime/image/arch/x86/boot/bzImage,8fea9a7618d1d4931b916468fb4d7ab09afbafcfa2c66c210f668c65067f60bd,3441664,True,0
+/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a,/workspaces/canonical/wk-live-20261017/admission/image/tools/bpf/resolve_btfids/libbpf/libbpf.a,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8,2314494,True,0
+/var/tmp/sc-native-inline-cr4-20261012/image/.config,/workspaces/canonical/wk-live-20261017/admission/image/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,51154,True,0

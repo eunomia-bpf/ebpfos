@@ -1,0 +1,4 @@
+scope,metric,value,unit,raw_source
+pending verification context,kernel_build,/workspaces/repository/.build/wk-whole-kernel/guest-refresh-inputs/wk-formatter-catalog-20261017T005847Z/image,path,identity.json.gz
+pending verification context,image_sha256,e77eaca3f9ca47414ffc1aa46bf83ea6e884ace5c69b041513eb36cf44c3bff8,image,identity.json.gz
+incomplete run,stock_admission_complete,False,boolean,no summary.json.gz

@@ -1,0 +1,14 @@
+metric,value
+compiler,d75ed8e3d3dd6faa996a97dd2242f42924dde76c
+image,e77eaca3f9ca47414ffc1aa46bf83ea6e884ace5c69b041513eb36cf44c3bff8
+baseline_compiled,813
+baseline_own_body,323
+baseline_closure,81
+registry_source,/workspaces/repository/results/wk-formatter-catalog-20261017T005847Z/registry.json.gz
+functions,827
+compiled,pending
+own_body,pending
+closure,pending
+compile_workers,4
+load_preparation_workers,4
+canonical_inputs_copied,0

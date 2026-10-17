@@ -1,0 +1,10 @@
+metric,value
+full_completed,0
+full_verdict_census,0
+scheduler_partial_rows,4421
+scheduler_partial_compiled,198
+scheduler_complete_census,0
+new_links,0
+canonical_asset_copies,0
+admission_image,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced
+runtime_image,8fea9a7618d1d4931b916468fb4d7ab09afbafcfa2c66c210f668c65067f60bd
