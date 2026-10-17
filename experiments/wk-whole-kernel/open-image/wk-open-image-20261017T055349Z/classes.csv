@@ -1,20 +1,20 @@
 cause,functions,owner
-native-boundary,1153,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1118,P
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",752,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,715,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,420,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,416,V
-ownership: # must be referenced or trusted,379,U
-pointer_provenance: # invalid mem access 'scalar',193,V
+native-boundary,1163,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1119,P
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",759,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,740,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,421,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,417,V
+ownership: # must be referenced or trusted,381,U
+pointer_provenance: # invalid mem access 'scalar',196,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),134,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",115,V
 other: pointer store: destination is not writable,113,V
 unresolved_symbol: unresolved extern or call binding,94,P
-codegen: unsupported argument ABI,81,V
+codegen: unsupported argument ABI,87,V
 memory_bounds: access beyond BTF type bounds,69,V
 other: # type=scalar expected=fp,68,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",60,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",61,V
 other: # cannot write into rdonly_untrusted_mem,54,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,42,U
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",42,V
@@ -454,6 +454,7 @@ native-boundary: native inline arch_atomic_fetch_add in put_task_struct_rcu_user
 "native-boundary: native inline get_current in dyn_events_release_all: refused frame: non-scalar, computatio",1,V
 "native-boundary: native inline get_current in early_event_add_tracer: refused frame: non-scalar, computatio",1,V
 native-boundary: native inline get_current in ebpfos_executor_root_publish_ioctl: refused frame: non-scalar,1,V
+"native-boundary: native inline get_current in ebpfos_executor_root_slot_get: refused frame: non-scalar, com",1,V
 "native-boundary: native inline get_current in enable_c02_store: refused frame: non-scalar, computational or",1,V
 "native-boundary: native inline get_current in eprobe_trigger_func: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline get_current in event_enable_func: refused frame: non-scalar, computational o",1,V
