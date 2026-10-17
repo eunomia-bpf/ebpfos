@@ -1,3 +1,5 @@
 arm,group,result,restore_ns,errors
 scan-native,0,0,40,0
 scan-native,1,0,220,0
+scan-forward,0,0,15211,0
+scan-forward,1,0,260,0

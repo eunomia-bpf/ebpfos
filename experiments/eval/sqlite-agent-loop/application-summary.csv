@@ -3,3 +3,9 @@ scan-native,0,0,trial,-1,160,1280,40525749,1315850
 scan-native,0,0,future,-1,256,2048,41617135,2105345
 scan-native,1,1,trial,-1,160,16000,9139921,47050
 scan-native,1,1,future,-1,256,25600,9114522,75264
+scan-forward,0,0,trial,-1,96,768,39878738,788736
+scan-forward,0,0,trial,0,32,256,40062132,262913
+scan-forward,0,0,trial,1,32,256,36812989,263168
+scan-forward,0,0,future,-1,256,2048,38727462,2103297
+scan-forward,1,1,trial,-1,160,16000,7856254,47364
+scan-forward,1,1,future,-1,256,25600,7822684,75776
