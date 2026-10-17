@@ -1,0 +1,13 @@
+metric,value
+scoped_function_compiles,0
+scoped_KVM_calls,0
+first_preparation_rc,-6
+corrected_full_source_preparation_rc,0
+kind_choices_restored,5
+selected_compiler_targets,8290
+previous_compiler_targets_retained,8194
+registered_targets_unchanged,8518
+controls,8
+prepared_output_bytes,131874720
+prepared_output_sha256,87d3d67e8661961e8872ba26872ef1b657ced245c9805bb1fef4e397bfb20788
+new_link_credit,0

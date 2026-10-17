@@ -1,0 +1,9 @@
+control,rc,passed
+explicit_selection,0,True
+catalog_order,0,True
+missing_selected,3,True
+changed_effect,3,True
+lost_contract,3,True
+new_contract,3,True
+unselected_ambiguity,4,True
+inline_kind,0,True

@@ -32,6 +32,9 @@ for name,before,catalog,expected in cases:
    assert 'NATIVE_FUNCTION("source", "checked_export", "KF_DESTRUCTIVE")' in outputs[name]
    assert 'NATIVE_FUNCTION("source", "source"' not in outputs[name]
    assert 'NATIVE_FUNCTION("new_source", "new_source", "0")' in outputs[name]
+  if name=='inline_kind':
+   assert 'NATIVE_FUNCTION("a", "a", "0")' in outputs[name]
+   assert 'NATIVE_INLINE_FUNCTION' not in outputs[name]
  rows.append(dict(control=name,rc=r.returncode,passed=True))
 assert outputs['explicit_selection']==outputs['catalog_order']
 (a.out/'summary.json').write_text(json.dumps(rows,indent=2))

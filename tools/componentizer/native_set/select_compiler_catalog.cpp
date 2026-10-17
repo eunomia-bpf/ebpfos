@@ -38,8 +38,9 @@ int main(int argc,char **argv) {
        contracts(previous,name)!=contracts(catalog,name)) {
       llvm::errs()<<"selected registration/effects/contracts changed: "<<name<<'\n';return 3;
     }
-    auto source=row.arguments[0];row=it->second;row.arguments[0]=source;
-    if(row.macro=="NATIVE_INLINE_FUNCTION" && source!=name)return 5;
+    // Inline matching is a compiler choice, not a registration effect. Keep
+    // the previous selection kind as well as its source ABI. A registry-only
+    // inline template need not have a complete source frame in this image.
   }
   std::map<std::string,std::set<std::string>> candidates;
   for(auto &[name,row]:catalog.entries)candidates[row.arguments[0]].insert(name);

@@ -1,0 +1,6 @@
+native,first_projection_kind,corrected_compiler_kind,reason
+__invlpgb_all,NATIVE_INLINE_FUNCTION,NATIVE_FUNCTION,preserve previous explicit compiler kind
+__tlbsync,NATIVE_INLINE_FUNCTION,NATIVE_FUNCTION,preserve previous explicit compiler kind
+invlpgb_flush_addr_nosync,NATIVE_INLINE_FUNCTION,NATIVE_FUNCTION,preserve previous explicit compiler kind
+invlpgb_flush_user_nr_nosync,NATIVE_INLINE_FUNCTION,NATIVE_FUNCTION,preserve previous explicit compiler kind
+ldmxcsr,NATIVE_INLINE_FUNCTION,NATIVE_FUNCTION,preserve previous explicit compiler kind
