@@ -101,6 +101,10 @@ Raw:`{raw.relative_to(ROOT)}/` contains exact derived objects,controller/source,
  if controls.exists():
   rows=json.loads(gzip.decompress(controls.read_bytes()));assert len(rows)==2 and all(r['rejected']for r in rows);write(out/'reader-controls.csv',rows)
   with(out/'analysis.md').open('a')as f:f.write('\nTwo host-only [reader mutation controls](reader-controls.csv) alter a final selection version or selected PID in actual receipts;both refuse extraction. They validate deployment-claim readback,not new KVM execution or verifier safety.\n')
+ receipt=raw/'retirement.json.gz'
+ if receipt.exists():
+  retired=json.loads(gzip.decompress(receipt.read_bytes()));assert retired['archives_compared']>0;write(out/'retirements.csv',retired['removed'])
+  with(out/'analysis.md').open('a')as f:f.write('\nAfter result commit`'+retired['result_commit']+'` was pushed,the completed holdout build and older native-entry-cost raw were retired. '+str(retired['archives_compared'])+' current prepared/source/guest archive members were byte-compared before build deletion;older analysis/CSV matched origin/main before raw deletion. [Retirements](retirements.csv) count regular-file allocation,not exclusive filesystem savings. Latest task-agent/holdout raw,three older frozen foundation inputs,borrowed images/SDK and the sole active census remain;no canonical inputs removed.\n')
  return counts
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();print(json.dumps(extract(a.raw.resolve(),a.out.resolve()),indent=2))
