@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+8264,irq_work_queue_on,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8265,irq_work_needs_cpu,1,admitted,0,,,,
+8266,irq_work_tick,1,admitted,0,,,,
+8267,trace_raw_output_xdp_redirect_template,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8268,trace_raw_output_xdp_exception,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8269,trace_raw_output_xdp_devmap_xmit,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8270,trace_raw_output_xdp_cpumap_kthread,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8271,trace_raw_output_xdp_cpumap_enqueue,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8272,trace_raw_output_xdp_bulk_tx,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8273,trace_raw_output_mem_disconnect,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8274,trace_raw_output_mem_connect,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8275,trace_event_raw_event_xdp_redirect_template,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+8276,perf_trace_xdp_redirect_template,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+8277,trace_event_raw_event_xdp_exception,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+8278,perf_trace_xdp_exception,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+8279,trace_event_raw_event_xdp_devmap_xmit,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+8280,perf_trace_xdp_devmap_xmit,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+8281,trace_event_raw_event_xdp_cpumap_kthread,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+8282,perf_trace_xdp_cpumap_kthread,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,12,V
+8283,trace_event_raw_event_xdp_cpumap_enqueue,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,14,V
+8284,perf_trace_xdp_cpumap_enqueue,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,14,V
+8285,trace_event_raw_event_xdp_bulk_tx,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+8286,perf_trace_xdp_bulk_tx,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+8287,trace_event_raw_event_mem_disconnect,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+8288,perf_trace_mem_disconnect,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+8289,trace_event_raw_event_mem_connect,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+8290,perf_trace_mem_connect,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+8291,trace_event_raw_event_bpf_xdp_link_attach_failed,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+8292,perf_trace_bpf_xdp_link_attach_failed,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+8293,trace_raw_output_bpf_xdp_link_attach_failed,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+8294,__traceiter_xdp_redirect_err,1,not_checked,-3,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,9,V
+8295,__probestub_xdp_redirect_err,1,admitted,0,,,,
+8296,__traceiter_xdp_redirect,1,not_checked,-3,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,9,V
+8297,__probestub_xdp_redirect,1,admitted,0,,,,
+8298,__traceiter_xdp_exception,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,37,37,V
+8299,__probestub_xdp_exception,1,admitted,0,,,,
+8300,__traceiter_xdp_devmap_xmit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,67,67,V
+8301,__probestub_xdp_devmap_xmit,1,admitted,0,,,,
+8302,__traceiter_xdp_cpumap_kthread,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,67,67,V
+8303,__probestub_xdp_cpumap_kthread,1,admitted,0,,,,
+8304,__traceiter_xdp_cpumap_enqueue,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,42,42,V
+8305,__probestub_xdp_cpumap_enqueue,1,admitted,0,,,,
+8306,__traceiter_xdp_bulk_tx,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,43,43,V
+8307,__probestub_xdp_bulk_tx,1,admitted,0,,,,
+8308,__traceiter_mem_disconnect,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+8309,__probestub_mem_disconnect,1,admitted,0,,,,
+8310,__traceiter_mem_connect,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+8311,__probestub_mem_connect,1,admitted,0,,,,
+8312,__traceiter_bpf_xdp_link_attach_failed,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+8313,__probestub_bpf_xdp_link_attach_failed,1,admitted,0,,,,
+8314,__bpf_trace_xdp_redirect_template,1,admitted,0,,,,
+8315,__bpf_trace_xdp_exception,1,admitted,0,,,,
+8316,__bpf_trace_xdp_devmap_xmit,1,admitted,0,,,,
+8317,__bpf_trace_xdp_cpumap_kthread,1,admitted,0,,,,
+8318,__bpf_trace_xdp_cpumap_enqueue,1,admitted,0,,,,
+8319,__bpf_trace_xdp_bulk_tx,1,admitted,0,,,,
+8320,__bpf_trace_mem_disconnect,1,admitted,0,,,,
+8321,__bpf_trace_mem_connect,1,admitted,0,,,,
+8322,__bpf_trace_bpf_xdp_link_attach_failed,1,admitted,0,,,,
+8323,bpf_prog_select_runtime,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8324,__bpf_prog_select_runtime,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+8325,__bpf_prog_ret0_warn,1,admitted,0,,,,
+8326,bpf_prog_alloc_jited_linfo,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',29,29,V
+8327,bpf_jit_blind_constants,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
