@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+2122,x86_vector_free_irqs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2123,x86_vector_activate,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2124,x86_vector_deactivate,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2125,__do_trace_vector_deactivate,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+2126,clear_irq_vector,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2127,reserve_irq_vector_locked,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2128,apic_update_irq_cfg,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2129,__do_trace_vector_config,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+2130,__do_trace_vector_reserve,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+2131,__do_trace_vector_clear,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+2132,apic_free_vector,1,rejected,-22,ownership: # must be referenced or trusted,45,45,U
+2133,__do_trace_vector_activate,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+2134,assign_irq_vector_any_locked,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2135,assign_managed_vector,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2136,__do_trace_vector_alloc_managed,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+2137,chip_data_update,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2138,__do_trace_vector_update,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+2139,assign_vector_locked,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2140,__do_trace_vector_alloc,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+2141,__do_trace_vector_teardown,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+2142,__do_trace_vector_setup,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+2143,__do_trace_vector_reserve_managed,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+2144,apic_ack_edge,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',9,9,V
+2145,apic_set_affinity,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2146,apic_retrigger_irq,1,rejected,-13,btf_prototype: arg## scalar exceeds declared maximum #,54,54,V
+2147,x86_vector_msi_compose_msg,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,138,138,U
+2148,apic_force_complete_move,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2149,free_moved_vector,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",37,37,V
+2150,__do_trace_vector_free_moved,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,63,63,V
+2151,__vector_schedule_cleanup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2152,apic_ack_irq,1,admitted,0,,,,
+2153,vector_cleanup_callback,1,rejected,-22,ownership: # must be referenced or trusted,15,15,U
+2154,__vector_cleanup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2155,lapic_online,1,rejected,-22,ownership: # must be referenced or trusted,8,8,U
+2156,lapic_offline,1,rejected,-22,ownership: # must be referenced or trusted,22,22,U
+2157,irq_complete_move,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+2158,vector_schedule_cleanup,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+2159,lapic_can_unplug_cpu,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2160,apic_setup_apic_calls,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2161,update_static_calls,1,rejected,-22,ownership: # must be referenced or trusted,15,15,U
+2162,apic_install_driver,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2163,restore_override_callbacks,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2164,__initstub__kmod_hw_nmi__368_60_register_nmi_cpu_backtrace_handlerearly,1,admitted,0,,,,
+2165,nmi_cpu_backtrace_handler,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2166,arch_trigger_cpumask_backtrace,1,rejected,-22,other: arg2 expected pointer to func,19,19,V
+2167,nmi_raise_cpu_backtrace,1,rejected,-22,ownership: # must be referenced or trusted,9,9,U
+2168,parse_noapic,1,admitted,0,,,,
+2169,notimercheck,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2170,disable_timer_pin_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2171,__initstub__kmod_io_apic__392_2342_ioapic_init_ops6,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2172,ioapic_suspend,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2173,ioapic_resume,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+2174,restore_ioapic_entries,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2175,ioapic_write_entry,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2176,__ioapic_write_entry,1,rejected,-22,offset_bounds: value -# makes ptr_ pointer be out of bounds,25,25,V
+2177,save_ioapic_entries,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2178,ioapic_read_entry,1,admitted,0,,,,
+2179,IO_APIC_get_PCI_irq_vector,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2180,pin_2_irq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2181,mp_map_pin_to_irq,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+2182,__acpi_get_override_irq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+2183,alloc_isa_irq_from_domain,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,10,V
+2184,mp_check_pin_attr,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+2185,mp_register_handler,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
