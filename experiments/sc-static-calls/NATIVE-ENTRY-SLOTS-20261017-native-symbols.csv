@@ -1,0 +1,14 @@
+address,function
+ffffffff813994f0,sc_slot_fixture_0
+ffffffff81399500,sc_slot_fixture_1
+ffffffff81399520,sc_slot_fixture_2
+ffffffff81399540,sc_slot_fixture_3
+ffffffff81399560,sc_slot_fixture_4
+ffffffff81399580,sc_slot_fixture_5
+ffffffff813995a0,sc_slot_fixture_6
+ffffffff813995c0,sc_slot_fixture_7
+ffffffff813995d0,sc_slot_ftrace
+ffffffff813995f0,sc_slot_unreserved
+ffffffff8139a200,sc_slot_ioctl
+ffffffff819e7f00,sc_slot_operations
+ffffffff820db5e8,sc_slot_device

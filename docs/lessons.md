@@ -115,6 +115,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [An entry patch had no caller left to observe it](lessons/native-entry-caller-was-folded.md) — LLVM folded a noinline constant-return callee in its native caller; entry-switch success did not establish that call.
+
 - [Native padding is independent of function tracing](lessons/native-entry-padding-is-not-ftrace.md) — LLVM keeps entry/prefix counters separate; its NOP encoding differs from stock text-patcher emulation.
 
 - [Function-view file types belong to one implementation](lessons/function-view-file-type-per-compilation-unit.md) — A header produced distinct file types across C units; a common owner preserves recognition and leases across producer/consumer reload.

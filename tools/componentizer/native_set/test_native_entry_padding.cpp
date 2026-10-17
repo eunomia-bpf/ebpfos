@@ -72,6 +72,34 @@ int main(int argc,char **argv) {
   check(ebpfos::native_set::publishNativeEntryReservations(module,selected));
   check(!ebpfos::native_set::publishNativeEntryReservations(module,selected));
   check(!verifyModule(module,&errs()));
+  {
+    auto *blacklist=module.getGlobalVariable("__ebpfos_native_entry_kprobe_blacklist",true);
+    check(blacklist && blacklist->getSection()=="_kprobe_blacklist" &&
+      cast<ArrayType>(blacklist->getValueType())->getNumElements()==selected.size());
+    Module consumer("consumer",c);consumer.setTargetTriple(module.getTargetTriple());
+    consumer.setDataLayout(module.getDataLayout());
+    auto *table=new GlobalVariable(consumer,ptr,true,GlobalValue::ExternalWeakLinkage,
+      nullptr,"ebpfos_native_entry_functions");
+    auto *count=new GlobalVariable(consumer,Type::getInt32Ty(c),true,
+      GlobalValue::ExternalWeakLinkage,nullptr,"ebpfos_native_entry_function_count");
+    auto *function=Function::Create(FunctionType::get(word,false),GlobalValue::ExternalLinkage,
+      "reserved",consumer);IRBuilder<> ir(BasicBlock::Create(c,"entry",function));ir.CreateRet(ir.getInt64(1));
+    check(ebpfos::native_set::reserveNativeEntryPadding(*function).empty());
+    check(ebpfos::native_set::publishNativeEntryReservations(consumer,{function}) &&
+      table->hasInitializer() && count->hasInitializer() && !table->hasExternalWeakLinkage());
+    check(!verifyModule(consumer,&errs()));
+  }
+  for(unsigned kind=0;kind<4;++kind) {
+    Module bad("consumer-collision",c);bad.setTargetTriple(module.getTargetTriple());
+    bad.setDataLayout(module.getDataLayout());
+    new GlobalVariable(bad,kind>=2?static_cast<Type *>(word):ptr,kind!=0,
+      kind==1?GlobalValue::ExternalLinkage:GlobalValue::ExternalWeakLinkage,nullptr,
+      kind==3?"ebpfos_native_entry_function_count":"ebpfos_native_entry_functions");
+    auto *function=Function::Create(FunctionType::get(word,false),GlobalValue::ExternalLinkage,
+      "reserved",bad);IRBuilder<> ir(BasicBlock::Create(c,"entry",function));ir.CreateRet(ir.getInt64(1));
+    ebpfos::native_set::reserveNativeEntryPadding(*function);auto count=bad.global_size();
+    check(!ebpfos::native_set::publishNativeEntryReservations(bad,{function}) && bad.global_size()==count);
+  }
   std::error_code error;raw_fd_ostream out(argv[1],error);if(error)return 2;WriteBitcodeToFile(module,out);
   outs()<<"native_entry_cases=8 controls="<<controls<<" kernel_execution=0\n";
 }

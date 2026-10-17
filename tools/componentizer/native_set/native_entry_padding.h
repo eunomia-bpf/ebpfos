@@ -36,9 +36,20 @@ inline std::string reserveNativeEntryPadding(llvm::Function &function) {
 inline bool publishNativeEntryReservations(llvm::Module &module,
                                            llvm::ArrayRef<llvm::Function *> functions) {
   using namespace llvm;
-  for(auto name:{"ebpfos_native_entry_functions","ebpfos_native_entry_function_count",
-                 "__ebpfos_native_entry_storage"})if(module.getNamedValue(name))return false;
   auto &context=module.getContext();auto *pointer=PointerType::getUnqual(context);
+  // The consumer can be compiled before reservations exist. Accept only its
+  // exact external-weak constant declarations, never initialized/colliding data.
+  auto declaration=[&](StringRef name,Type *type) {
+    auto *value=module.getNamedValue(name);
+    if(!value)return true;
+    auto *global=dyn_cast<GlobalVariable>(value);
+    return global && global->isDeclaration() && global->hasExternalWeakLinkage() &&
+      global->isConstant() && global->getAddressSpace()==0 && global->getValueType()==type;
+  };
+  if(!declaration("ebpfos_native_entry_functions",pointer) ||
+     !declaration("ebpfos_native_entry_function_count",Type::getInt32Ty(context)) ||
+     module.getNamedValue("__ebpfos_native_entry_storage") ||
+     module.getNamedValue("__ebpfos_native_entry_kprobe_blacklist"))return false;
   SmallVector<Constant *,64> addresses;SmallPtrSet<Function *,32> seen;
   for(auto *function:functions) {
     if(!function || function->getParent()!=&module || !seen.insert(function).second)return false;
@@ -51,10 +62,20 @@ inline bool publishNativeEntryReservations(llvm::Module &module,
   auto *array=ArrayType::get(pointer,addresses.size());
   auto *storage=new GlobalVariable(module,array,true,GlobalValue::PrivateLinkage,
     ConstantArray::get(array,addresses),"__ebpfos_native_entry_storage");
-  auto *table=new GlobalVariable(module,pointer,true,GlobalValue::ExternalLinkage,storage,
-    "ebpfos_native_entry_functions");
-  auto *count=new GlobalVariable(module,Type::getInt32Ty(context),true,GlobalValue::ExternalLinkage,
-    ConstantInt::get(Type::getInt32Ty(context),addresses.size()),"ebpfos_native_entry_function_count");
-  appendToCompilerUsed(module,{table,count});return true;
+  auto define=[&](StringRef name,Type *type,Constant *value) {
+    auto *global=module.getGlobalVariable(name);
+    if(!global)global=new GlobalVariable(module,type,true,GlobalValue::ExternalLinkage,nullptr,name);
+    global->setLinkage(GlobalValue::ExternalLinkage);global->setInitializer(value);
+    return global;
+  };
+  auto *table=define("ebpfos_native_entry_functions",pointer,storage);
+  auto *count=define("ebpfos_native_entry_function_count",Type::getInt32Ty(context),
+    ConstantInt::get(Type::getInt32Ty(context),addresses.size()));
+  // Match NOKPROBE_SYMBOL's ordinary Linux section. Prevent another text
+  // patcher from owning bytes in the same reserved instruction.
+  auto *blacklist=new GlobalVariable(module,array,false,GlobalValue::PrivateLinkage,
+    ConstantArray::get(array,addresses),"__ebpfos_native_entry_kprobe_blacklist");
+  blacklist->setSection("_kprobe_blacklist");blacklist->setAlignment(Align(8));
+  appendToCompilerUsed(module,{table,count,blacklist});return true;
 }
 }

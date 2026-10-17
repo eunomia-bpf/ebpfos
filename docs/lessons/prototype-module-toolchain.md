@@ -29,3 +29,5 @@ Inspect the actual ioctl return and dispatch path before interpreting it as comp
 ## Related lessons
 
 [px1 module compiler](px1-module-compiler.md), [px2 bpf license symbol](px2-bpf-license-symbol.md), [syscall prototype context](syscall-prototype-context.md).
+
+The [entry-slot family/CSVs](../../experiments/sc-static-calls/NATIVE-ENTRY-SLOTS-20261017.md) repeats this on October 17: literal command 2 returns success through FIGETBSZ and leaves the diagnostic result untouched. The separate native boot stops after 2 comparisons, with 1 mismatch. Private `_IOWR(0xe7,n,unsigned long long[6])` commands reach the intended handler; the final native boot completes 9,216 matching results. Raw `results/sc-slot-consumer-20261017/native/` retains the failure; the preparation extract distinguishes it from entry publication.

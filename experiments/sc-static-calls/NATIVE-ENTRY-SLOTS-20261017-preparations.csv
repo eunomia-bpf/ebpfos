@@ -1,0 +1,12 @@
+arm,outcome,evidence,detail
+fixture C compilation,setup failure,fixture-compile.json.gz,noinline macro expanded inside the attribute; __noinline__/__used__ spellings repair it
+new initcalls,setup failure,initcall-coverage-failure-record.json.gz,retained ordering did not cover two new ordinary initcalls; regenerated their current selectors
+first image preparation,setup failure,native-image-final.json.gz,helper source omitted; complete committed componentizer snapshot repairs preparation
+negative compiler control,setup failure,build-padding-controls-mixed.json.gz,conditional derived pointer types require explicit Type*
+native first boot,failed diagnostic,native/native.csv.gz,command2 was FIGETBSZ; private _IOWR commands repair dispatch
+compiled first boot,before verifier,kvm/control.log.gz,old libbpf load-options size; rebuilt matching library
+native corrected boot,9216 comparisons pass,native-corrected/native.csv.gz,private commands reach all intended handlers
+compiled corrected boot,failed generation2 output,kvm-corrected/control.log.gz,constant zeroarg result folded in native caller despite noinline
+barrier-only native build,owned build stopped; no guest,barrier-caller-IR.json.gz,call retained but PHI still propagated17; use volatile typed function pointer
+final native boot,pass,native-opaque-caller/native.csv.gz,"9216 comparisons,0 differences,0 BPF loads"
+final compiled boot,pass,kvm-final/summary.csv.gz,"nine fixture entries published with expected outputs, concurrent calls, rollback and restoration"

@@ -1,0 +1,2 @@
+path,bytes,sha256,scope
+results/sc-slot-consumer-20261017/diagnostics.tar.gz,738839568,d5b1926cc750a55e0530c1fa6d91fa0c6afc4492fbcbb538a19fb2feefbe68cb,all frozen diagnostic child files; symlinks stay links; no canonical input copies
