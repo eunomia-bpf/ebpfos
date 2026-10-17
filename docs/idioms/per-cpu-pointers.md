@@ -33,6 +33,19 @@ offset expressions are removed only when ordinary LLVM dead-code analysis
 permits it. [Core/fair paired checks](../../experiments/sch-file-link/cpu-offset-joins-20261017/analysis.md)
 retain complete admission and actual linking as separate results.
 
+Image relocation also retains the allocation of already-selected CPU bases
+through pointer PHIs and selects. It starts at actual area templates and stock
+CPU-selection calls, follows their merge users, then removes every merge with
+an unrelated input and its dependent merges. Thus grounded loop PHIs may keep
+their original selected CPU, while NULL, unknown pointers and ungrounded cycles
+establish no allocation. Existing coordinate metadata must still identify the
+area at offset zero. Each subsequent field address binds by its original
+allocation name, relative displacement, C layout and contracts. The source
+selection, NULL check and memory operation remain unchanged; no index bound,
+lifetime, non-null fact or write permission follows from this allocation
+tracking. [Eight real scheduler graphs and separate-native KVM control](../../experiments/u-imports/cpu-root-merges-20261017/analysis.md)
+retain own-body admission and real-callee refusals separately.
+
 Loaded/formal GS operands may contain variable source pointer arithmetic.
 The compiler retains that expression as the descriptor operand and peels
 only outer constant field displacements into its payload. Stock pointer

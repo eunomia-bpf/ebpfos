@@ -1,0 +1,5 @@
+attempt,boots,native_rc,bpf_rc,BTF_required,matches_used,reason
+initial optional BTF,2,0,0,False,0,BTF was dropped; diagnostic only
+formal description missing,2,0,5,True,0,BTF load refused; executor did not run cases
+corrected strict control,2,0,0,True,0,3136 matches reproduced; final runner owns primary coverage
+committed regression runner,2,0,0,True,3136,same source accessor; real Linux CPU bases; native source-layout buffers

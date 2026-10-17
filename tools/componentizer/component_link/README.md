@@ -275,6 +275,9 @@ and control flow remain. Dynamic whole-area arithmetic, escapes, incompatible
 storage and inconsistent source metadata refuse before output is opened.
 Native kfunc records also retain matching original symbols and prototypes.
 This is a compiler image relocation, not admission or real-entry activation.
+Already-selected CPU bases retain their common allocation through pointer
+PHIs and selects, including grounded loop merges; the original control flow
+and pointer checks remain. See the [allocation rule and scheduler checks](../../../docs/idioms/per-cpu-pointers.md).
 When the complete per-CPU storage graph and its variable contracts are equal,
 unclassified dynamic addresses and descriptor operands derived from the original
 template keep their source expressions. This supplies no index bound. Changed

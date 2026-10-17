@@ -1,0 +1,17 @@
+function,member,rc,log_capacity,log_bytes,log_full,final_verdict
+__x64_sys_sched_setaffinity,./6007.log-8388608.json,-28,8388608,8388607,True,False
+__x64_sys_sched_setaffinity,./6007.json,-13,16777216,12267344,False,True
+__x64_sys_sched_yield,./6008.log-8388608.json,-28,8388608,8388607,True,False
+__x64_sys_sched_yield,./6008.json,-22,16777216,11035696,False,True
+migrate_enable,./6004.log-8388608.json,-28,8388608,8388607,True,False
+migrate_enable,./6004.json,-13,16777216,11878788,False,True
+preempt_schedule,./6002.log-8388608.json,-28,8388608,8388607,True,False
+preempt_schedule,./6002.json,-22,16777216,11022393,False,True
+preempt_schedule_common,./6003.log-8388608.json,-28,8388608,8388607,True,False
+preempt_schedule_common,./6003.json,-22,16777216,15956801,False,True
+preempt_schedule_notrace,./6001.log-8388608.json,-28,8388608,8388607,True,False
+preempt_schedule_notrace,./6001.json,-22,16777216,11021524,False,True
+sched_cpu_wait_empty,./6005.log-8388608.json,-28,8388608,8388607,True,False
+sched_cpu_wait_empty,./6005.json,-22,16777216,11059503,False,True
+yield,./6006.log-8388608.json,-28,8388608,8388607,True,False
+yield,./6006.json,-22,16777216,11054591,False,True

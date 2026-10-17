@@ -5,6 +5,7 @@
 #include "cpu_descriptor_storage.h"
 #include "../native_set/call_witness.h"
 #include <llvm/IR/DIBuilder.h>
+#include <llvm/ADT/SmallPtrSet.h>
 #include <llvm/IR/DebugInfo.h>
 #include <llvm/IR/InlineAsm.h>
 #include <llvm/IR/ReplaceConstant.h>
@@ -49,8 +50,9 @@ struct Link {
  ebpfos::CpuAreaView before{}, after{};
  bool cpu = false, identicalCpuLayout = false;
  json::Array coordinates;
- unsigned instructions = 0, gepChanges = 0, descriptorChanges = 0, materializedInstructions = 0;
+ unsigned instructions = 0, gepChanges = 0, descriptorChanges = 0, materializedInstructions = 0, mergedRoots = 0;
  std::map<Instruction *, std::pair<unsigned,int64_t>> origins;
+ SmallPtrSet<Value *,32> cpuRoots;
 
  Link(Module &m, ebpfos::BTF &a, ebpfos::BTF &b, Relocations &r)
      : module(m), old(a), next(b), types(r) {
@@ -80,6 +82,38 @@ struct Link {
     origins[&i] = {unsigned(number(node->getOperand(0))), int64_t(number(node->getOperand(1)))};
    }
   }
+  // PHIs and selects retain the selected CPU address, even when different
+  // source paths obtained it with different helper calls. Track the common
+  // allocation through those merges without changing the selected value.
+  // Start at real roots, then remove merges with any unrelated input. This
+  // handles grounded loop PHIs while excluding ungrounded cycles and NULL.
+  SmallVector<Value *,32> pending;
+  for (GlobalVariable &global : module.globals())
+   if (directRoot(&global)) {cpuRoots.insert(&global);pending.push_back(&global);}
+  for (Function &f : module) for (Instruction &i : llvm::instructions(f))
+   if (directRoot(&i)) {cpuRoots.insert(&i);pending.push_back(&i);}
+  for (unsigned i=0;i<pending.size();++i) for (User *user:pending[i]->users())
+   if ((isa<PHINode>(user) || isa<SelectInst>(user)) && cpuRoots.insert(user).second)
+    pending.push_back(user);
+  SmallVector<Value *,16> invalid;
+  for (Value *value:pending) {
+   if (directRoot(value)) continue;
+   auto accepts=[&](Value *input){return cpuRoots.contains(input);};
+   bool valid=false;
+   if (auto *phi=dyn_cast<PHINode>(value)) valid=llvm::all_of(phi->incoming_values(),accepts);
+   if (auto *select=dyn_cast<SelectInst>(value))
+    valid=accepts(select->getTrueValue()) && accepts(select->getFalseValue());
+   if (!valid && cpuRoots.erase(value)) invalid.push_back(value);
+  }
+  for (unsigned i=0;i<invalid.size();++i) for (User *user:invalid[i]->users())
+   if ((isa<PHINode>(user) || isa<SelectInst>(user)) && cpuRoots.erase(user))
+    invalid.push_back(user);
+  for (Value *value:cpuRoots) if (auto *operation=dyn_cast<Instruction>(value)) {
+   mergedRoots+=!directRoot(value);
+   auto origin=origins.find(operation);
+   if (origin!=origins.end() && (!cpu || origin->second!=std::pair<unsigned,int64_t>{before.type,0}))
+    throw std::runtime_error("CPU root disagrees with source coordinate");
+  }
  }
  unsigned targetType(unsigned id) {
   // Zero is the existing unknown/void pointee marker, not an allocated
@@ -98,7 +132,7 @@ struct Link {
       {"old_offset",int64_t(offset)}, {"new_offset",int64_t(mapped->offset)}, {"width",int(width)}});
   return mapped->offset;
  }
- bool wholeRoot(Value *value) {
+ bool directRoot(Value *value) {
   if (auto *global = dyn_cast<GlobalVariable>(value)) return global->getMetadata("ebpfos.percpu.area.root");
   auto *call = dyn_cast<CallBase>(value);
   if (!call || !call->arg_size()) return false;
@@ -108,6 +142,7 @@ struct Link {
   auto *root = dyn_cast<GlobalVariable>(call->getArgOperand(0));
   return id && (id->equalsInt(153) || id->equalsInt(154)) && root && root->getMetadata("ebpfos.percpu.area.root");
  }
+ bool wholeRoot(Value *value) {return cpuRoots.contains(value);}
  void addresses() {
   // A constant-expression GEP names the same allocation as an instruction
   // GEP. Expose its instruction uses to the ordinary coordinate checks,
@@ -171,6 +206,7 @@ struct Link {
   auto check = [&](Value &root) {
    for (User *user : root.users()) {
     if (isa<GetElementPtrInst>(user) || isa<DbgInfoIntrinsic>(user)) continue;
+    if ((isa<PHINode>(user) || isa<SelectInst>(user)) && wholeRoot(user)) continue;
     if (auto *compare=dyn_cast<ICmpInst>(user)) {
      if ((compare->getOperand(0)==&root && isa<ConstantPointerNull>(compare->getOperand(1))) ||
          (compare->getOperand(1)==&root && isa<ConstantPointerNull>(compare->getOperand(0)))) continue;
@@ -446,6 +482,7 @@ int main(int argc,char **argv) {
   WriteBitcodeToFile(*module,output);
   outs()<<json::Value(json::Object{{"instructions",int(link.instructions)},
       {"materialized_instructions",int(link.materializedInstructions)},
+      {"merged_cpu_roots",int(link.mergedRoots)},
       {"changed_geps",int(link.gepChanges)},{"changed_descriptors",int(link.descriptorChanges)},
       {"coordinates",std::move(link.coordinates)}})<<'\n';
   return 0;

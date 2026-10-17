@@ -25,6 +25,16 @@ The [October 14 ACPI follow-up/CSV](../../experiments/v-verifier/OUTLINED-BYTE-W
 
 ## What happened
 
+The [October17 CPU-base merge control](../../experiments/u-imports/cpu-root-merges-20261017/analysis.md)
+first executes while libbpf drops optional invalid fixture BTF. Requiring a
+loaded BTF descriptor exposes the next fixture refusal; retaining the actual
+formal's debug description then permits BTF loading. All four emitted fixture
+forms have identical executable bytes. Only the final committed runner's
+3,136 separate-native matches count; earlier setup attempts remain separate.
+The native accessor uses source-layout buffers, while compiled code selects
+actual Linux CPU areas. This is a pointer-selection control, not scheduler
+execution or a proof of concurrent per-CPU lifetime.
+
 The [October15 typed-writer scope/CSVs](../../experiments/v-verifier/TYPED-WRITER-CONTRACTS-20261015.md) repeats the phase trap: saved `units/*.bc` are final lowered inputs, and making the driver after lowering supplies bounded memory where WK's source-linked recipe supplies a typed object. Its first78 KVM loads are diagnostic only. Recovering selected source units and placing the unchanged driver before the recorded lowering reproduces all31 fixed-memory authority stops, then advances2 and admits1 in that group (plus1 separate regression advance). Keep inside-module unresolved callees visible; an extern-only diagnostic is not a completed module closure. Raw: `results/v-typed-writer-contracts-20261015/`; no compiled entry executes.
 
 The [2026-10-02 pointer graph](../history/toolchain-before-end-state/orphaned-bindings/p-entry-root/pointer-graph.md) found `hrtimer_active`'s first load inside an 80-byte map object, but its loaded pointer was still a verifier scalar and the next dereference rejected. The [entry-root diagnostic](../history/toolchain-before-end-state/component-entry-root/README.md) explicitly limits its bounded map roots: they do not establish Linux object identity, aliases, lifetime, synchronization or state equality. Raw: `results/p-root-pointer-20261002/` and `results/p-root-merge-20261002/`.

@@ -48,7 +48,27 @@ std::unique_ptr<Module> source(LLVMContext &context,Fixture f,const std::string 
  "define i64 @body(i64 %dynamic) {\n"
  " %base = call ptr inttoptr(i64 154 to ptr)(ptr @__percpu_area), !ebpfos.btf.pointee !2\n"
  " %null = icmp eq ptr %base, null\n br i1 %null, label %bad, label %live\nbad:\n ret i64 0\nlive:\n"
- " %field = getelementptr i8, ptr "+std::string(mode=="dynamic_descriptor"?"@__percpu_area":"%base")+", i64 "+std::string(StringRef(mode).starts_with("dynamic")?"%dynamic":"16")+
+ "";
+ if(StringRef(mode).starts_with("merge")) {
+  text+=" %other = call ptr inttoptr(i64 153 to ptr)(ptr @__percpu_area, i32 0)\n"
+        " %choose = icmp eq i64 %dynamic, 0\n";
+  if(mode=="merge_select" || mode=="merge_null" || mode=="merge_unrelated" || mode=="merge_stale") {
+   if(mode=="merge_unrelated")text+=" %unrelated = inttoptr i64 %dynamic to ptr\n";
+   text+=" %merged = select i1 %choose, ptr %base, ptr "+
+       std::string(mode=="merge_null"?"null":mode=="merge_unrelated"?"%unrelated":"%other")+
+       (mode=="merge_stale"?", !ebpfos.btf.pointee !3\n":"\n");
+  } else if(mode=="merge_phi") {
+   text+=" br i1 %choose, label %left, label %right\nleft:\n br label %join\nright:\n br label %join\njoin:\n"
+         " %merged = phi ptr [ %base, %left ], [ %other, %right ]\n";
+  } else {
+   // A real loop can select the old CPU address on a later iteration.
+   text+=" br label %join\njoin:\n"
+         " %merged = phi ptr [ %base, %live ], [ %again, %back ]\n"
+         " %again = select i1 %choose, ptr %merged, ptr "+std::string(mode=="merge_cycle_null"?"null":"%other")+"\n"
+         " br i1 %choose, label %back, label %done\nback:\n br label %join\ndone:\n";
+  }
+ }
+ text+=" %field = getelementptr i8, ptr "+std::string(StringRef(mode).starts_with("merge")?"%merged":mode=="dynamic_descriptor"?"@__percpu_area":"%base")+", i64 "+std::string(StringRef(mode).starts_with("dynamic")?"%dynamic":"16")+
  (mode=="no_coordinate" || mode=="dynamic_untyped" || mode=="dynamic_descriptor"?"\n":", !ebpfos.btf.pointee !3\n")+
  " %value = load i64, ptr %field, !ebpfos.btf.access !5\n"
  " %tick = call i64 @native_tick(), !ebpfos.native.entry !4\n";
@@ -163,6 +183,13 @@ int main(int argc,char **argv) {
   bool pass=success==expected;failures+=!pass;csv<<label<<','<<expected<<','<<success<<','<<structure<<','<<pass<<'\n';
  };
  check("same_image",{},"",true);
+ check("merged_cpu_select",{32,80,3},"merge_select",true);
+ check("merged_cpu_phi",{32,80,3},"merge_phi",true);
+ check("merged_cpu_loop",{32,80,3},"merge_cycle",true);
+ check("merged_cpu_null_refuses",{32,80,3},"merge_null",false);
+ check("merged_cpu_unrelated_refuses",{32,80,3},"merge_unrelated",false);
+ check("merged_cpu_null_cycle_refuses",{32,80,3},"merge_cycle_null",false);
+ check("merged_cpu_stale_coordinate_refuses",{32,80,3},"merge_stale",false);
  check("recover_used_source_descriptor",{32,80,3},"missing_used_binding",true);
  check("explicit_descriptor_disagreement",{},"contradictory_binding",false);
  check("missing_row_is_not_ordinary_native_function",{},"ordinary_function_id",false);
