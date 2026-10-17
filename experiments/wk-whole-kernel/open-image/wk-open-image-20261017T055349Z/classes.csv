@@ -1,11 +1,11 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1039,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1048,P
 native-boundary,706,V
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,617,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",548,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",549,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,361,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,354,V
 ownership: # must be referenced or trusted,351,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,344,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,334,V
 pointer_provenance: # invalid mem access 'scalar',132,V
 other: pointer store: destination is not writable,107,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",106,V
