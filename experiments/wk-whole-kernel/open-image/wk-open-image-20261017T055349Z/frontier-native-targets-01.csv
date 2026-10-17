@@ -62,9 +62,12 @@ dattrs_equal,1,P
 dl_clear_root_domain,1,P
 dl_cpuset_cpumask_can_shrink,1,P
 dl_task_check_affinity,1,P
+do_initcalls,1,P
+driver_init,1,P
 effective_cpu_util,1,P
 enqueue_pushable_dl_task,1,P
 find_lock_lowest_rq,1,P
+get_option,1,P
 get_params,1,P
 housekeeping_setup,1,P
 init_idle,1,P
@@ -72,6 +75,8 @@ init_rt_rq,1,P
 init_sched_dl_class,1,P
 init_sched_fair_class,1,P
 init_sched_rt_class,1,P
+initcall_blacklisted,1,P
+ksysfs_init,1,P
 memblock_free,1,P
 pick_earliest_pushable_dl_task,1,P
 pick_next_task_fair,1,P
@@ -90,5 +95,8 @@ sugov_kthread_stop,1,P
 sugov_update_single_freq,1,P
 task_contending,1,P
 tell_cpu_to_push,1,P
+trace_initcall_finish_cb,1,P
+trace_initcall_level_cb,1,P
+trace_initcall_start_cb,1,P
 update_protect_slice,1,P
 yield_task_fair,1,P
