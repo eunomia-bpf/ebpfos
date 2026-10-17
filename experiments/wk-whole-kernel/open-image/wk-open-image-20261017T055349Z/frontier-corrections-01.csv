@@ -125,3 +125,13 @@ do_syscall_64,118,"native-boundary: native inline get_current in do_syscall_64: 
 ptrace_report_syscall_exit,121,"native-boundary: native inline get_current in ptrace_report_syscall_exit: refused frame: non-scalar, comput",native-boundary: outside original function lacks a checked native binding,user_single_step_report
 vdso_setup,124,native-boundary,native-boundary: outside original function lacks a checked native binding,simple_strtoull
 init_vdso_image,125,native-boundary,native-boundary: outside original function lacks a checked native binding,apply_alternatives
+__initstub__kmod_vdso64_image__119_569_init_vdso64_image4,134,native-boundary,native-boundary: outside original function lacks a checked native binding,init_vdso_image
+emulate_vsyscall_pf,142,native-boundary,native-boundary: outside original function lacks a checked native binding,__emulate_vsyscall;warn_bad_vsyscall
+__emulate_vsyscall,144,"native-boundary: native inline get_current in __emulate_vsyscall: refused frame: non-scalar, computational ",native-boundary: outside original function lacks a checked native binding,__do_trace_emulate_vsyscall;__x64_sys_getcpu;__x64_sys_gettimeofday;force_exit_sig;warn_bad_vsyscall;write_ok_or_segv
+__initstub__kmod_core__493_2280_init_hw_perf_eventsearly,157,native-boundary,native-boundary: outside original function lacks a checked native binding,init_hw_perf_events
+perf_event_nmi_handler,171,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,perf_sample_event_took
+x86_pmu_event_mapped,175,native-boundary,native-boundary: outside original function lacks a checked native binding,cr4_update_pce;on_each_cpu_cond_mask
+x86_pmu_event_unmapped,176,native-boundary,native-boundary: outside original function lacks a checked native binding,cr4_update_pce;on_each_cpu_cond_mask
+x86_pmu_add,177,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,collect_events
+hw_perf_event_destroy,193,"native-boundary: native inline arch_atomic_dec in hw_perf_event_destroy: refused frame: non-scalar, computa",native-boundary: outside original function lacks a checked native binding,x86_release_hardware
+allocate_fake_cpuc,194,"native-boundary: native inline variable__ffs in allocate_fake_cpuc: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,intel_cpuc_finish;intel_cpuc_prepare
