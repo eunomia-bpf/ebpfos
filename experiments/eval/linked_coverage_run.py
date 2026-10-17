@@ -55,12 +55,13 @@ def main():
             for key, filename in [('object', 'component.o'), ('fields', 'fields.tsv')]:
                 name = 'artifact-' + str(index) + '-' + filename
                 original = Path(row[key]).resolve()
-                if original.is_file():
+                member = 'canonical-triples/' + row['function'] + '/' + filename
+                if member in z.namelist():
+                    (inputs / name).write_bytes(z.read(member))
+                elif original.is_file():
                     os.link(original, inputs / name)
                 else:
-                    member = 'canonical-triples/' + row['function'] + '/' + filename
-                    if member not in z.namelist():
-                        member = 'offered-triples/' + row['function'] + '/' + filename
+                    member = 'offered-triples/' + row['function'] + '/' + filename
                     (inputs / name).write_bytes(z.read(member))
                 item[key] = '/' + name
             functions.append(item)
