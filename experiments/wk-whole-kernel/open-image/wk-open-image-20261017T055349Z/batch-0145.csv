@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+9288,bpf_array_get_next_key,1,admitted,0,,,
+9289,bpf_percpu_array_update,0,not_compiled,,"native-boundary: native inline __preempt_count_add in bpf_percpu_array_update: refused frame: non-scalar, c",,V
+9290,bpf_fd_array_map_lookup_elem,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",45,V
+9291,bpf_fd_array_map_update_elem,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+9292,array_map_alloc,0,not_compiled,,"native-boundary: native inline fls64 in array_map_alloc: refused frame: non-scalar, computational or multi-",,V
+9293,array_map_free,0,not_compiled,,"native-boundary: native inline variable__ffs in array_map_free: refused frame: non-scalar, computational or",,V
+9294,array_map_free_internal_structs,0,not_compiled,,native-boundary,,V
+9295,array_map_lookup_elem,1,admitted,0,,,
+9296,array_map_update_elem,0,not_compiled,,native-boundary,,V
+9297,array_map_delete_elem,1,admitted,0,,,
+9298,array_map_get_hash,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+9299,array_map_gen_lookup,1,admitted,0,,,
+9300,array_map_seq_show_elem,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+9301,array_map_check_btf,0,not_compiled,,native-boundary,,V
+9302,array_map_direct_value_addr,1,admitted,0,,,
+9303,array_map_direct_value_meta,1,admitted,0,,,
+9304,array_map_mmap,0,not_compiled,,native-boundary,,V
+9305,array_map_meta_equal,0,not_compiled,,native-boundary,,V
+9306,bpf_for_each_array_elem,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+9307,array_map_mem_usage,1,admitted,0,,,
+9308,bpf_iter_init_array_map,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+9309,bpf_iter_fini_array_map,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9310,bpf_array_map_seq_start,1,admitted,0,,,
+9311,bpf_array_map_seq_stop,0,not_compiled,,native-boundary,,V
+9312,bpf_array_map_seq_next,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,19,V
+9313,bpf_array_map_seq_show,0,not_compiled,,native-boundary,,V
+9314,__bpf_array_map_seq_show,0,not_compiled,,"native-boundary: native inline variable__ffs in __bpf_array_map_seq_show: refused frame: non-scalar, comput",,V
+9315,percpu_array_map_lookup_elem,1,admitted,0,,,
+9316,percpu_array_map_lookup_percpu_elem,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",67,V
+9317,percpu_array_map_gen_lookup,1,admitted,0,,,
+9318,percpu_array_map_seq_show_elem,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+9319,fd_array_map_alloc_check,0,not_compiled,,native-boundary,,V
+9320,prog_array_map_alloc,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9321,prog_array_map_free,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9322,prog_array_map_clear,1,rejected,-13,memory_bounds: access beyond BTF type bounds,6,V
+9323,fd_array_map_lookup_elem,1,admitted,0,,,
+9324,fd_array_map_delete_elem,0,not_compiled,,native-boundary,,V
+9325,prog_fd_array_get_ptr,0,not_compiled,,"native-boundary: native inline get_current in prog_fd_array_get_ptr: refused frame: non-scalar, computation",,V
+9326,prog_fd_array_put_ptr,1,rejected,-13,memory_alignment: misaligned access off (#; #)+# size #,24,V
+9327,prog_fd_array_sys_lookup_elem,1,admitted,0,,,
+9328,prog_array_map_seq_show_elem,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+9329,prog_array_map_poke_track,1,rejected,-13,memory_bounds: access beyond BTF type bounds,8,V
+9330,prog_array_map_poke_untrack,1,rejected,-13,memory_bounds: access beyond BTF type bounds,18,V
+9331,prog_array_map_poke_run,0,not_compiled,,native-boundary,,V
+9332,__fd_array_map_delete_elem,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+9333,fd_array_map_free,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+9334,prog_array_map_clear_deferred,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9335,bpf_fd_array_map_clear,0,not_compiled,,native-boundary,,V
+9336,perf_event_fd_array_release,0,not_compiled,,native-boundary: native inline __preempt_count_add in perf_event_fd_array_release: refused frame: non-scala,,V
+9337,perf_event_fd_array_map_free,0,not_compiled,,native-boundary,,V
+9338,perf_event_fd_array_get_ptr,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9339,perf_event_fd_array_put_ptr,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9340,__bpf_event_entry_free,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,9,V
+9341,array_of_map_alloc,0,not_compiled,,native-boundary,,V
+9342,array_of_map_free,0,not_compiled,,native-boundary,,V
+9343,array_of_map_lookup_elem,1,admitted,0,,,
+9344,array_of_map_gen_lookup,1,admitted,0,,,
+9345,pcpu_freelist_init,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,11,V
+9346,pcpu_freelist_destroy,1,rejected,-22,other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,10,V
+9347,__pcpu_freelist_push,0,not_compiled,,"native-boundary: native inline __preempt_count_add in __pcpu_freelist_push: refused frame: non-scalar, comp",,V
+9348,pcpu_freelist_push,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+9349,pcpu_freelist_populate,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+9350,__pcpu_freelist_pop,0,not_compiled,,"native-boundary: native inline variable__ffs in __pcpu_freelist_pop: refused frame: non-scalar, computation",,V
+9351,pcpu_freelist_pop,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
