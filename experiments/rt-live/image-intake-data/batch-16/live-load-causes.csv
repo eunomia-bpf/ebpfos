@@ -1,0 +1,13 @@
+arm,function,copy,actual_final_refusal,checked_function,instruction,operation,processed,instruction_limit,native_fallback,linked_credit
+compiled,irq_finalize_oneshot,first,R1 invalid mem access 'scalar',irq_finalize_oneshot,27,r1 = *(u64 *)(r1 +120),26,1000000,1,0
+compiled,irq_finalize_oneshot,second,R1 invalid mem access 'scalar',irq_finalize_oneshot,27,r1 = *(u64 *)(r1 +120),26,1000000,1,0
+compiled,irq_forced_thread_fn,first,replacement requires a scalar or void result,,,,0,1000000,1,0
+compiled,irq_forced_thread_fn,second,replacement requires a scalar or void result,,,,0,1000000,1,0
+compiled,rcu_read_unlock_strict,first,Attaching tracing programs to function 'rcu_read_unlock_strict' is rejected.,,,,0,1000000,1,0
+compiled,rcu_read_unlock_strict,second,Attaching tracing programs to function 'rcu_read_unlock_strict' is rejected.,,,,0,1000000,1,0
+failure,irq_finalize_oneshot,first,R1 invalid mem access 'scalar',irq_finalize_oneshot,27,r1 = *(u64 *)(r1 +120),26,1000000,1,0
+failure,irq_finalize_oneshot,second,R1 invalid mem access 'scalar',irq_finalize_oneshot,27,r1 = *(u64 *)(r1 +120),26,1000000,1,0
+failure,irq_forced_thread_fn,first,replacement requires a scalar or void result,,,,0,1000000,1,0
+failure,irq_forced_thread_fn,second,replacement requires a scalar or void result,,,,0,1000000,1,0
+failure,rcu_read_unlock_strict,first,Attaching tracing programs to function 'rcu_read_unlock_strict' is rejected.,,,,0,1000000,1,0
+failure,rcu_read_unlock_strict,second,Attaching tracing programs to function 'rcu_read_unlock_strict' is rejected.,,,,0,1000000,1,0

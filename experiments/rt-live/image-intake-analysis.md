@@ -546,3 +546,95 @@ completed arrival raw/build copies retire after this evidence is pushed.
 Two reusable RT roots remain below3GiB.
 
 After `281c9afaf` was pushed, [retirement](image-intake-data/batch-15/retirement.csv) removed 38,391 completed files / 224,854,016 allocated bytes across 10 owned preparation,raw,dump and build paths. Raw directory citations above are now historical. All 6,768 canonical 2,256 object/authority/final-IR references, current manifest, both execution-image pairs, exact source/executable replays, full mutex-fault archive, compact refusals/rollback receipts and shared-mm replays remain hash-identical. [Readback checks](image-intake-data/batch-15/retirement-checks.csv). No live reader referenced a removed path and no foreign path was removed. Two reusable RT build roots remain below3GiB.
+
+### Batch16:28 arrivals,2,284 linked together
+
+**Whole image linked in place:2,284 together (+28),74 modules, kernel/sched268;
+canonical BusyBox143/1,012.** The additional canonical member is
+`rcu_gp_kthread_wake`. This is one bounded32-complete-offer preparation cut
+from the last completed verdicts, with31 emitted and28 newly linked;
+there is no whole-image compiler/admission run. Existing failed exact object
+versions remain withheld. The corrected mutex body in `d2831c0c4` ran in its
+own scoped experiment and is not added to this simultaneous count.
+[Functions](image-intake-data/batch-16/functions.csv),
+[modules](image-intake-data/batch-16/modules.csv),
+[preparation](image-intake-data/batch-16/preparation.csv).
+
+One preparation refusal, `rcu_momentary_eqs`, retains
+`missing_compiled_dependency` with two executable-operand/poison-control
+source stops. Three emitted functions refuse live load in both copies and
+both switched arms (12 actual records): `irq_finalize_oneshot` fails at
+instruction27, `r1 = *(u64 *)(r1 +120)`, with scalar memory access after26
+processed instructions; `irq_forced_thread_fn` fails the scalar-or-void
+replacement-result requirement before instruction processing; tracing
+attachment to `rcu_read_unlock_strict` is rejected before instruction
+processing. Native fallbacks remain. No scalar-pointer assumption, result
+classifier relaxation or tracing/RCU restriction bypass is introduced.
+[Live refusals](image-intake-data/batch-16/live-load-causes.csv),
+[raw-log extract](image-intake-data/batch-16/load-refusals.csv).
+
+Separate native, normal switch and forced rollback KVM boots use the same
+actual runtime358 image as Batch15, with4 CPUs/2GiB. Both switched arms
+admit/link/restore2,284 bindings in19 journals, zero controller errors;
+153,880 entry-byte checks match. Native has two complete BusyBox output
+blocks, normal284 (two at full cohort), forced271 (zero at full cohort).
+Every complete body equals the separate native body. The forced arm has a
+321-byte incomplete tail, `workload_ok=false` and an intentional failure;
+this is binding rollback evidence, not full workload completion or effect
+rollback. [Arms](image-intake-data/batch-16/arms.csv),
+[progress](image-intake-data/batch-16/progress.csv),
+[entry checks](image-intake-data/batch-16/entry-byte-parts.csv),
+[workload](image-intake-data/batch-16/workload.csv).
+
+The existing automatic removable sampler records371,898 instrumented spans:
+52,044 native,172,153 normal,147,701 forced,15 timed functions out of16
+selected. Normal per-function/version median deltas are -10..+560ns;
+the upper row is `update_curr_fair` version1,223 compiled/two native
+samples, median1710/1150ns, p998580ns and maximum335097ns. These are
+unpaired, state-dependent instrumented body/callee spans, not isolated
+binding overhead or a causal improvement. Empty rows, exclusions and
+recursion misses remain in the tables. No new targeted timing study is run.
+All28 additions have no individual hit/cost samples and receive none.
+[Costs](image-intake-data/batch-16/sampled-costs.csv),
+[attachments](image-intake-data/batch-16/sampled-attachments.csv),
+[exclusions](image-intake-data/batch-16/sampled-exclusions.csv),
+[misses](image-intake-data/batch-16/sampled-misses.csv).
+
+The automatic scalar comparison finds459 common input observations for
+`fault_in_kernel_space` (normal107/128, forced131/93), zero mismatches;
+the other2,283 individual source/effect differentials remain unknown.
+Aggregate workload equality does not establish their shared-state invariants.
+[Differentials](image-intake-data/batch-16/sampled-differentials.csv).
+Static inspection preserves28 roots,9,671 instruction rows and55 aligned
+native caller edges, including one-hop boundaries/tail forwarders. These
+are machine-code dumps, not a full transitive closure or execution trace.
+[Instructions](image-intake-data/batch-16/instructions-parts.csv),
+[counts](image-intake-data/batch-16/code-counts.csv),
+[callers](image-intake-data/batch-16/native-callers.csv).
+
+All6,852 canonical object/authority/final-IR references are retained outside
+prunable build leaves. Full exact source/executable replays and actual
+refusal/rollback receipts pass ZIP CRC readback.
+[Archives](image-intake-data/batch-16/input-archives.csv),
+[receipts](image-intake-data/batch-16/retained-receipts.csv).
+Raw run: `results/rt-image-intake-20261017-01/batch-16/{native,compiled,failure}/`.
+No kernel, verifier semantics, JIT, instruction budget, KOperation or ordinary
+call-path selector changes. LLVM18.1.3 and actual runtime358 image identities
+are as recorded in Batch15 and the retained executable manifests, not the
+repository's later kernel gitlink.
+
+Per-process progress remains the bounded936-check shared-mm exact-address
+compatibility run in `54d3c8043`. The source-faithful nullable-context repair
+in `d2831c0c4` now exercises the existing automatic fault recorder end-to-end;
+its corrected root executes8,966 normal compiled entries and shrinks99→90
+JIT instructions without a timing study. Neither experiment adds a new
+scheduler-policy algorithm, general asynchronous shared-state compatibility
+proof, agent-evolution episode or joint semantic state/effect rollback claim.
+The corrected triple stays ready for the next normal arrival switch.
+
+Cleanup already pushed in `cb84b9dac`:3,831 completed nullable-context files /
+106,708,992 allocated bytes across eight owned paths retired after `d2831c0c4`;
+all6,855 current-cohort-plus-repaired-root artifact references stayed
+hash-identical, and ten extracted functional tables reproduced byte-for-byte.
+Batch16 scratch retires after this evidence is pushed. Two reusable RT build
+roots remain below3GiB.
