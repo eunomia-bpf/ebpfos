@@ -1,0 +1,4 @@
+id,function,complete_load_admitted,unit,object,load_object,fields
+1097,_e820__mapped_any,1,results/wk-open-image-20261017T055349Z/units/1097.bc.gz,results/wk-open-image-20261017T055349Z/objects/1097.o.gz,results/wk-open-image-20261017T055349Z/batches/0030/load-objects/1097.o.gz,results/wk-open-image-20261017T055349Z/batches/0030/link/1097/field-authority.tsv.gz
+1106,cpcompare,1,results/wk-open-image-20261017T055349Z/units/1106.bc.gz,results/wk-open-image-20261017T055349Z/objects/1106.o.gz,results/wk-open-image-20261017T055349Z/batches/0030/load-objects/1106.o.gz,results/wk-open-image-20261017T055349Z/batches/0030/link/1106/field-authority.tsv.gz
+1116,e820__register_nosave_regions,1,results/wk-open-image-20261017T055349Z/units/1116.bc.gz,results/wk-open-image-20261017T055349Z/objects/1116.o.gz,results/wk-open-image-20261017T055349Z/batches/0030/load-objects/1116.o.gz,results/wk-open-image-20261017T055349Z/batches/0030/link/1116/field-authority.tsv.gz

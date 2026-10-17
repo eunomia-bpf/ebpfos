@@ -1,23 +1,23 @@
 cause,functions,owner
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,280,U
-native-boundary: source ABI differs from matching-image FUNC_PROTO,208,P
-native-boundary,135,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,284,U
+native-boundary: source ABI differs from matching-image FUNC_PROTO,222,P
+native-boundary,173,V
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,119,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,91,V
 "native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",88,V
 ownership: # must be referenced or trusted,50,U
 other: pointer store: destination is not writable,22,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",19,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",20,V
 unresolved_symbol: unresolved extern or call binding,13,P
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,12,U
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,12,U
+other: # type=scalar expected=fp,11,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),10,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",10,V
 other: # is ptr_<type> invalid negative access: off=-#,10,V
+pointer_provenance: # invalid mem access 'scalar',10,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),10,V
-other: # type=scalar expected=fp,9,V
-pointer_provenance: # invalid mem access 'scalar',9,V
-memory_bounds: access beyond BTF type bounds,7,V
+memory_bounds: access beyond BTF type bounds,8,V
 btf_metadata: pointer store: stored value is not a BTF pointer,6,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,6,V
 other: # cannot write into rdonly_untrusted_mem,6,V

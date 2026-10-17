@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+1094,parse_memmap_one,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1095,__e820__range_update,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1096,e820__mapped_any,0,not_compiled,,native-boundary,,V
+1097,_e820__mapped_any,1,admitted,0,,,
+1098,__initstub__kmod_e820__435_822_e820__register_nvs_regions1,0,not_compiled,,native-boundary,,V
+1099,e820__register_nvs_regions,0,not_compiled,,native-boundary,,V
+1100,e820__mapped_raw_any,0,not_compiled,,native-boundary,,V
+1101,e820__mapped_all,0,not_compiled,,native-boundary,,V
+1102,__e820__mapped_all,1,rejected,-13,memory_bounds: access beyond BTF type bounds,22,V
+1103,e820__get_entry_type,0,not_compiled,,native-boundary,,V
+1104,e820__range_add,0,not_compiled,,native-boundary,,V
+1105,e820__update_table,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1106,cpcompare,1,admitted,0,,,
+1107,e820__range_update,0,not_compiled,,native-boundary,,V
+1108,e820__range_update_table,0,not_compiled,,native-boundary,,V
+1109,e820__update_table_print,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1110,e820__print_table,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1111,e820__setup_pci_gap,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1112,e820_search_gap,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",79,V
+1113,e820__reallocate_tables,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',100,V
+1114,e820__memory_setup_extended,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1115,append_e820_table,0,not_compiled,,native-boundary,,V
+1116,e820__register_nosave_regions,1,admitted,0,,,
+1117,e820__memblock_alloc_reserved,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1118,e820__end_of_ram_pfn,0,not_compiled,,native-boundary,,V
+1119,e820__end_ram_pfn,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1120,e820__end_of_low_ram_pfn,0,not_compiled,,native-boundary,,V
+1121,e820__finish_early_params,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1122,e820__reserve_resources,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1123,e820_type_to_string,1,not_checked,-22,other: # type=scalar expected=fp,,V
+1124,e820_type_to_iores_desc,1,not_checked,-22,other: # type=scalar expected=fp,,V
+1125,e820__reserve_resources_late,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1126,e820__memory_setup_default,0,not_compiled,,native-boundary,,V
+1127,e820__memory_setup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1128,e820__memblock_setup,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+1129,iommu_setup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1130,__initstub__kmod_pci_dma__350_189_pci_iommu_initrootfs,0,not_compiled,,native-boundary,,V
+1131,pci_iommu_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1132,pci_iommu_alloc,0,not_compiled,,native-boundary,,V
+1133,__UNIQUE_ID_vt8237_force_enable_hpet_375,0,not_compiled,,native-boundary,,V
+1134,vt8237_force_enable_hpet,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1135,__UNIQUE_ID_vt8237_force_enable_hpet_373,0,not_compiled,,native-boundary,,V
+1136,__UNIQUE_ID_vt8237_force_enable_hpet_371,0,not_compiled,,native-boundary,,V
+1137,__UNIQUE_ID_old_ich_force_enable_hpet_user_365,0,not_compiled,,native-boundary,,V
+1138,old_ich_force_enable_hpet,0,not_compiled,,native-boundary,,V
+1139,__UNIQUE_ID_old_ich_force_enable_hpet_user_363,0,not_compiled,,native-boundary,,V
+1140,__UNIQUE_ID_old_ich_force_enable_hpet_user_361,0,not_compiled,,native-boundary,,V
+1141,__UNIQUE_ID_old_ich_force_enable_hpet_user_359,0,not_compiled,,native-boundary,,V
+1142,__UNIQUE_ID_old_ich_force_enable_hpet_user_357,0,not_compiled,,native-boundary,,V
+1143,__UNIQUE_ID_old_ich_force_enable_hpet_369,0,not_compiled,,native-boundary,,V
+1144,__UNIQUE_ID_old_ich_force_enable_hpet_367,0,not_compiled,,native-boundary,,V
+1145,__UNIQUE_ID_nvidia_force_enable_hpet_399,0,not_compiled,,native-boundary,,V
+1146,nvidia_force_enable_hpet,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+1147,__UNIQUE_ID_nvidia_force_enable_hpet_397,0,not_compiled,,native-boundary,,V
+1148,__UNIQUE_ID_nvidia_force_enable_hpet_395,0,not_compiled,,native-boundary,,V
+1149,__UNIQUE_ID_nvidia_force_enable_hpet_393,0,not_compiled,,native-boundary,,V
+1150,__UNIQUE_ID_nvidia_force_enable_hpet_391,0,not_compiled,,native-boundary,,V
+1151,__UNIQUE_ID_nvidia_force_enable_hpet_389,0,not_compiled,,native-boundary,,V
+1152,__UNIQUE_ID_nvidia_force_enable_hpet_387,0,not_compiled,,native-boundary,,V
+1153,__UNIQUE_ID_nvidia_force_enable_hpet_385,0,not_compiled,,native-boundary,,V
+1154,__UNIQUE_ID_nvidia_force_enable_hpet_383,0,not_compiled,,native-boundary,,V
+1155,__UNIQUE_ID_nvidia_force_enable_hpet_381,0,not_compiled,,native-boundary,,V
+1156,__UNIQUE_ID_nvidia_force_enable_hpet_379,0,not_compiled,,native-boundary,,V
+1157,__UNIQUE_ID_ich_force_enable_hpet_355,0,not_compiled,,native-boundary,,V

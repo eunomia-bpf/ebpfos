@@ -14,7 +14,7 @@
 
 Per-process plus agent evolution: **1 bounded no-hook loop /2 processes /1 selected**;measured keep and resource-budget rollback. [Five questions and KVM data](../eval/agent-evolution/analysis.md). Typed TGID routing adds hot-path work;general routing and per-call selector price remain open. [Coverage twice daily](../eval/agent-evolution/cadence.md).
 
-Open-boundary whole image: **624 own admitted /1,120 compiled /1,920 completed of20,965**;19,045 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **627 own admitted /1,128 compiled /1,984 completed of20,965**;18,981 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 Open-boundary first stops: [Cause-only frontier, body/load PCs and missing native targets](open-image/wk-open-image-20261017T055349Z/frontier-analysis.md); actual scope refusals preserved, measured flags unchanged.
 
