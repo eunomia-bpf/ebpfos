@@ -454,3 +454,18 @@ __initstub__kmod_microcode__428_1221_save_microcode_in_initrdearly,1769,native-b
 save_microcode_in_initrd,1770,native-boundary: native inline native_cpuid in save_microcode_in_initrd: refused frame: inline frame is inc,native-boundary: outside original function lacks a checked native binding,_load_microcode_amd;find_blobs_in_containers;microcode_loader_disabled;scan_containers
 scan_containers,1772,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,verify_equivalence_table;verify_patch
 finalize_late_load_amd,1788,native-boundary,native-boundary: outside original function lacks a checked native binding,cleanup
+__acpi_map_table,1809,native-boundary,native-boundary: outside original function lacks a checked native binding,early_memremap
+__acpi_unmap_table,1810,native-boundary,native-boundary: outside original function lacks a checked native binding,early_iounmap
+acpi_boot_table_init,1815,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_locate_initial_tables;acpi_reserve_initial_tables
+acpi_register_gsi_ioapic,1829,"native-boundary: native inline get_current in acpi_register_gsi_ioapic: refused frame: non-scalar, computat",native-boundary: outside original function lacks a checked native binding,mp_map_gsi_to_irq
+acpi_unregister_gsi_ioapic,1830,"native-boundary: native inline get_current in acpi_unregister_gsi_ioapic: refused frame: non-scalar, comput",native-boundary: outside original function lacks a checked native binding,mp_map_gsi_to_irq;mp_unmap_irq
+acpi_parse_nmi_src,1835,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_table_print_madt_entry
+acpi_parse_sapic,1838,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_table_print_madt_entry;topology_register_apic
+acpi_parse_lapic,1840,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_table_print_madt_entry;topology_register_apic
+arch_reserve_mem_area,1847,native-boundary,native-boundary: outside original function lacks a checked native binding,__e820__range_add;e820__update_table_print
+amd_get_highest_perf,1850,native-boundary,native-boundary: outside original function lacks a checked native binding,cppc_get_reg_val
+amd_detect_prefcore,1852,"native-boundary: native inline variable__ffs in amd_detect_prefcore: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,amd_get_highest_perf
+cpc_read_ffh,1855,native-boundary,native-boundary: outside original function lacks a checked native binding,rdmsr_safe_on_cpu
+cpc_write_ffh,1856,native-boundary,native-boundary: outside original function lacks a checked native binding,__wrmsr_safe_on_cpu;rdmsr_safe_on_cpu;smp_call_function_single
+alloc_pgt_page,1864,native-boundary,native-boundary: outside original function lacks a checked native binding,memblock_alloc_try_nid
+free_pgt_page,1865,native-boundary,native-boundary: outside original function lacks a checked native binding,memblock_free
