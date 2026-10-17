@@ -3,14 +3,14 @@ hint-able,1,ownership: # must be referenced or trusted,717,U,717,0
 hint-able,2,pointer_provenance: # invalid mem access 'scalar',350,U,350,0
 hint-able,3,other: pointer store: destination is not writable,183,U,183,0
 hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,144,V,144,0
-hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",106,V,106,0
+hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",107,V,107,0
 hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,94,U,94,0
 hint-able,7,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",80,U,80,0
 hint-able,8,"memory_bounds: invalid access to map value, value_size=# off=# size=#",78,V,0,78
 hint-able,9,other: # cannot write into rdonly_untrusted_mem,77,U,77,0
-hint-able,10,btf_metadata: pointer store: stored value is not a BTF pointer,53,U,53,0
-not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],680,P,0,680
-not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],470,P,470,0
+hint-able,10,btf_metadata: pointer store: stored value is not a BTF pointer,54,U,54,0
+not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],684,P,0,684
+not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],472,P,472,0
 not hint-able,3,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",145,U,145,0
 not hint-able,4,unresolved_symbol: unresolved extern or call binding,115,P,0,115
 not hint-able,5,other: # type=scalar expected=fp,111,SC,74,37
