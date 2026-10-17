@@ -1,0 +1,5 @@
+scope,denominator,linked_in_place,RT_cohort,other_lane_unique_additions,observed_compiled_entries,per_call_cost_against_native,scope_note,snapshot_commit,readback_UTC,current_RT_common,includes_current_RT_cohort
+Whole image,20965,2548,2477,71,187,1 function: sched_yield 2.21–2.26× syscall; binding unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort,ca76a76f53b8def73de2266b81867da07bf7029f,2026-10-17T21:32:06Z,2477,True
+Target kernel/sched,827,286,272,14,72,1 function: sched_yield 2.21–2.26× syscall; binding unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort,ca76a76f53b8def73de2266b81867da07bf7029f,2026-10-17T21:32:06Z,2477,True
+VFS core fs/*.c,1684,164,128,36,15,Unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort,ca76a76f53b8def73de2266b81867da07bf7029f,2026-10-17T21:32:06Z,2477,True
+BusyBox paths,1012,151,149,2,131,Unmeasured,Union of named scoped KVM cohorts; not one jointly resident cohort,ca76a76f53b8def73de2266b81867da07bf7029f,2026-10-17T21:32:06Z,2477,True

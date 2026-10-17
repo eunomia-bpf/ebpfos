@@ -2478,3 +2478,7 @@ Raw:`results/rt-image-intake-20261017-01/batch-34/` and sibling
 retain units,authorities,tools,controllers,commands and all three output tarballs.
 [Images](image-intake-data/batch-34/images.csv). Current completed raw and build
 duplicates retire after this evidence push;two reusable RT roots stay.
+
+After `7371ed47a` was pushed, [retirement](image-intake-data/batch-34/retirement.csv) removed 41,288 completed files/270,213,120 allocated bytes across 12 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,493 canonical cohort-plus-one-repair-plus-task-version object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,all four execution-image pairs,source/executable/refusal/rollback and new task/native replay archives and per-process replays remain hash-identical. [Readback checks](image-intake-data/batch-34/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
+
+The [committed canonical readback](image-intake-data/batch-34/canonical-readback.csv) at2026-10-17T21:32:06Z records2,548 named linked functions and an RT common cohort of2,477. Current verified Batch34 is2,477 jointly active. Includes current RT cohort:True. The named union combines separate checked image/cohort runs;it is not a common resident count. No new compiler/KVM run supplied this table readback.
