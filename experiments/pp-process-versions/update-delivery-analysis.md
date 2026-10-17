@@ -133,3 +133,5 @@ callback edit was excluded by freezing committed guest transport. Guest staging
 is now retired after each successful scoped boot;compressed receipts remain.
 Completed owned raw/build trees retire after this analysis and CSVs are pushed;
 two reusable RT build roots remain below3GiB.
+
+After `f72526f64` was pushed, [retirement](update-delivery-data/retirement.csv) removed 6,699 completed files/574,275,584 allocated bytes across six owned build/raw/preparation paths. Raw directory citations above are historical. All 7,005 canonical cohort/repair object-authority-final-IR references, both manifests, runtime quarantine, both image pairs, the shared PP input bundle and retained PP/shared-memory archives remain hash-identical. Compact observations reproduce 37 update and regression CSVs byte-for-byte, preserving earlier subset scopes. Both exact update archives pass CRC and SHA256. [Readback](update-delivery-data/retirement-checks.csv). No live reader or foreign path was removed; two reusable RT roots remain below3GiB.

@@ -1,0 +1,6 @@
+check,count,result
+canonical2334 cohort plus one retained repair triples,7005,hash-identical
+four-guest update and retained regression CSV replay,37,byte-identical;earlier subset scopes remain distinct
+exact update input and observation archives,2,CRC and SHA256 passed
+shared PP input bundle,1,SHA256 unchanged
+RT roots,2,retained;each below3GiB
