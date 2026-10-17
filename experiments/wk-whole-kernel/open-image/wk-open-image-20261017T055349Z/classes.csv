@@ -1,22 +1,22 @@
 cause,functions,owner
-native-boundary: source ABI differs from matching-image FUNC_PROTO,869,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,879,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,510,U
-native-boundary,496,V
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",351,V
+native-boundary,501,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",368,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,299,V
+ownership: # must be referenced or trusted,287,U
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,283,V
-ownership: # must be referenced or trusted,282,U
 other: pointer store: destination is not writable,92,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",83,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",84,V
 unresolved_symbol: unresolved extern or call binding,83,P
 pointer_provenance: # invalid mem access 'scalar',80,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),78,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),79,V
 other: # cannot write into rdonly_untrusted_mem,37,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,32,U
 other: # type=scalar expected=fp,31,V
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",30,V
 codegen: unsupported argument ABI,29,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",29,V
-"memory_bounds: invalid access to map value, value_size=# off=# size=#",28,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",27,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,26,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,23,V
@@ -94,6 +94,7 @@ assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,P
 assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,V
 assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,1,P
 "assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,P
+btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,1,V
 btf_prototype: Arg## type UNION in <function>() is not supported yet.,1,V
 call_structure: recursive call,1,SC
 codegen: aggregate returns are not supported,1,V
@@ -398,6 +399,7 @@ other: kernel function _find_next_bit args## pointer type INT unsigned long is n
 other: kernel function bitmap_parselist args## pointer type INT unsigned long is not supported,1,V
 other: kernel function bpf_ebpfos_x86_fault_mov32 args## pointer type INT unsigned int is not sup,1,V
 other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,1,V
+other: kernel function kstrtoll args## pointer type INT long long is not supported,1,V
 other: kernel function ktime_get_update_offsets_now args## pointer type INT unsigned int is not s,1,V
 other: kernel function per_cpu_ptr_to_phys args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function tlb_remove_table args## pointer type UNKNOWN  is not supported,1,V
