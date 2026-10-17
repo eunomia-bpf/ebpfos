@@ -19,6 +19,7 @@ get_option,7,P
 old_ich_force_enable_hpet,7,P
 printk_get_console_flush_type,7,P
 rb_event_length,7,P
+ring_buffer_record_off,7,P
 __flush_work,6,P
 __queue_work,6,P
 alloc_and_copy_ftrace_hash,6,P
@@ -44,7 +45,6 @@ memunmap,5,P
 nbcon_context_release,5,P
 nbcon_context_try_acquire,5,P
 pm_qos_update_target,5,P
-ring_buffer_record_off,5,P
 task_work_cancel_match,5,P
 try_to_take_rt_mutex,5,P
 vruntime_eligible,5,P
@@ -143,8 +143,10 @@ rcu_segcblist_entrain,3,P
 register_ftrace_direct_cb,3,P
 remove_waiter,3,P
 requeue_task_rt,3,P
+ring_buffer_wake_waiters,3,P
 set_user,3,P
 show_rcu_tasks_generic_gp_kthread,3,P
+simple_read_from_buffer,3,P
 simple_strtoull,3,P
 smp_call_function_many_cond,3,P
 stop_machine_cpuslocked,3,P
@@ -157,6 +159,7 @@ sysfs_emit_at,3,P
 tick_handle_periodic,3,P
 timerqueue_del,3,P
 trace_create_file,3,P
+trace_seq_printf,3,P
 vt8237_force_enable_hpet,3,P
 walk_system_ram_range,3,P
 x86_event_sysfs_show,3,P
@@ -388,6 +391,8 @@ remove_hash,2,P
 reserve_irq_vector_locked,2,P
 reset_direct,2,P
 resource_is_exclusive,2,P
+ring_buffer_record_on,2,P
+ring_buffer_wait,2,P
 rt_mutex_schedule,2,P
 rt_mutex_slowlock_block,2,P
 rto_next_cpu,2,P
@@ -410,7 +415,7 @@ topology_register_apic,2,P
 trace_ignore_this_task,2,P
 trace_pid_list_free,2,P
 trace_pid_start,2,P
-trace_seq_printf,2,P
+trace_user_fault_destroy,2,P
 try_one_irq,2,P
 tsc_enable_sched_clock,2,P
 uid_hash_find,2,P
@@ -418,6 +423,7 @@ unregister_console_locked,2,P
 unregister_sysctl_table,2,P
 update_iter,2,P
 update_spec_ctrl_cond,2,P
+user_buffer_put,2,P
 user_single_step_report,2,P
 uts_proc_notify,2,P
 wait_for_common_io,2,P
@@ -443,6 +449,7 @@ __cpa_flush_tlb,1,P
 __cpuhp_remove_state_cpuslocked,1,P
 __cpuhp_state_add_instance_cpuslocked,1,P
 __cpuhp_state_remove_instance,1,P
+__create_dir,1,P
 __do_trace_alarmtimer_cancel,1,P
 __do_trace_alarmtimer_fired,1,P
 __do_trace_alarmtimer_start,1,P
@@ -516,6 +523,7 @@ __put_task_struct,1,P
 __rb_map_vma,1,P
 __release_child_resources,1,P
 __rt_mutex_start_proxy_lock,1,P
+__set_tracer_option,1,P
 __setparam_dl,1,P
 __setup_pebs_counter_group,1,P
 __sys_setfsgid,1,P
@@ -550,6 +558,8 @@ add_next_hash,1,P
 add_range_with_merge,1,P
 add_rtc_cmos,1,P
 add_sysfs_param,1,P
+add_tracer,1,P
+add_tracer_options,1,P
 adjust_historical_crosststamp,1,P
 adjust_range_page_size_mask,1,P
 adl_hw_config,1,P
@@ -592,6 +602,7 @@ bpf_task_storage_free,1,P
 bts_event_start,1,P
 bts_event_stop,1,P
 bts_init,1,P
+buffer_ref_release,1,P
 c_start,1,P
 cache_ap_offline,1,P
 cache_ap_online,1,P
@@ -616,6 +627,7 @@ check_xtile_data_against_struct,1,P
 child_wait_callback,1,P
 clean_sort_range,1,P
 clear_ti_thread_flag,1,P
+clear_tracing_err_log,1,P
 clockevent_i8253_init,1,P
 clockevents_init_sysfs,1,P
 clockevents_update_freq,1,P
@@ -737,6 +749,8 @@ emulate_vsyscall_pf,1,P
 enable_IO_APIC,1,P
 enable_percpu_irq,1,P
 enqueue_pushable_dl_task,1,P
+event_trace_add_tracer,1,P
+event_trace_del_tracer,1,P
 execdomains_proc_show,1,P
 exit_mmap,1,P
 fault_in_kernel_space,1,P
@@ -849,6 +863,7 @@ init_sigframe_size,1,P
 init_signal_sysctls,1,P
 init_stat,1,P
 init_timer_cpus,1,P
+init_tracer_tracefs,1,P
 init_tsc_clocksource,1,P
 init_unlink,1,P
 init_vdso_image,1,P
@@ -1070,7 +1085,11 @@ restore_ioapic_entries,1,P
 resume_user_mode_work,1,P
 retrigger_next_event,1,P
 ring_buffer_empty,1,P
-ring_buffer_record_on,1,P
+ring_buffer_free,1,P
+ring_buffer_free_read_page,1,P
+ring_buffer_map,1,P
+ring_buffer_map_get_reader,1,P
+ring_buffer_oldest_event_ts,1,P
 romchecksum,1,P
 romsignature,1,P
 rt_mutex_futex_unlock,1,P
@@ -1120,7 +1139,6 @@ should_flush_tlb,1,P
 sigaction_compat_abi,1,P
 sighand_ctor,1,P
 siginfo_layout,1,P
-simple_read_from_buffer,1,P
 smp_call_function,1,P
 smp_call_on_cpu_callback,1,P
 smp_scan_config,1,P
@@ -1181,6 +1199,8 @@ timekeeping_suspend,1,P
 timerqueue_add,1,P
 tnt_get_event_constraints,1,P
 topology_get_logical_id,1,P
+trace_array_create_systems,1,P
+trace_array_destroy,1,P
 trace_get_user,1,P
 trace_initcall_finish_cb,1,P
 trace_initcall_level_cb,1,P
@@ -1188,10 +1208,15 @@ trace_initcall_start_cb,1,P
 trace_page_fault_kernel,1,P
 trace_page_fault_user,1,P
 trace_pid_write,1,P
+trace_poll,1,P
 trace_reschedule_entry,1,P
 trace_reschedule_exit,1,P
 trace_syscall_enter,1,P
 trace_syscall_exit,1,P
+trace_user_fault_read,1,P
+tracefs_remove,1,P
+tracing_open_generic_tr,1,P
+tracing_resize_ring_buffer,1,P
 try_wait_for_completion,1,P
 tsc_sync_check_timer_fn,1,P
 uid_cache_init,1,P
@@ -1208,12 +1233,14 @@ uprobe_clear_state,1,P
 uprobe_get_trap_addr,1,P
 uprobe_pre_sstep_notifier,1,P
 uprobes_init,1,P
+user_buffer_init,1,P
 user_namespace_sysctl_init,1,P
 verify_equivalence_table,1,P
 verify_patch,1,P
 version_sysfs_builtin,1,P
 vmemmap_populate_address,1,P
 vmemmap_populate_hugepages,1,P
+wait_pipe_cond,1,P
 wait_rcu_exp_gp,1,P
 wake_up_all_idle_cpus,1,P
 wake_up_if_idle,1,P
@@ -1226,6 +1253,7 @@ wq_device_release,1,P
 wqattrs_equal,1,P
 write_cr0,1,P
 write_ok_or_segv,1,P
+write_raw_marker_to_buffer,1,P
 x64_sys_call,1,P
 x86_early_init_platform_quirks,1,P
 x86_fwspec_is_hpet,1,P
