@@ -23,7 +23,10 @@
  * The failed update reports the restore errno; apply_error and restore_error
  * preserve both failures. New objects keep the operations acquired at creation; this
  * is not an atomic switch of arbitrary objects or suspended kernel stacks.
- * The callback must not throw. Cancellation is deferred until after unlock.
+ * The callback must not throw. Cancellation is deferred until after unlock;
+ * a pending inverse is retained before cancellation is enabled again. Recovery
+ * arguments and object/code leases must therefore outlive the updating thread,
+ * including cancellation before that thread observes its update result.
  */
 struct rt_function_view_process {
  pthread_mutex_t update_lock;

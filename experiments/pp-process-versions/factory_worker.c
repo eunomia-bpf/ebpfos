@@ -352,6 +352,7 @@ static void rollback_updates(int existing,unsigned version,unsigned program)
 #endif
 #ifdef PP_MEMORY_COMPONENT
 #include "factory_effects.h"
+#include "factory_effect_cancel.h"
 #endif
 static void mapping(unsigned object,int file,unsigned version)
 {
@@ -441,6 +442,7 @@ int main(int argc,char **argv)
  restore_faults(first,next,group+1,programs[0]);
  successful_updates(first,next,group+1,programs[0],argv[0]);
  effect_updates(first,next,group+1,programs[0]);
+ cancel_updates(first,next,group+1,programs[0]);
  int previous=fcntl(PP_PROCESS_VIEW_FD,F_DUPFD_CLOEXEC,0);CHECK(previous>=0);
 #endif
  observe(1);token(output,'r',1);token(input,'g',0);
@@ -451,7 +453,8 @@ int main(int argc,char **argv)
  rollback_updates(second,2-group,programs[2]);CHECK(!close(missing_view));
  restore_faults(second,previous,2-group,programs[2]);
  successful_updates(second,previous,2-group,programs[2],argv[0]);
- effect_updates(second,previous,2-group,programs[2]);CHECK(!close(previous));
+ effect_updates(second,previous,2-group,programs[2]);
+ cancel_updates(second,previous,2-group,programs[2]);CHECK(!close(previous));
 #endif
  observe(3);
  struct rt_function_view_offer offer={getpid(),second,0};transfer(output,&offer,sizeof(offer),1);transfer(input,&offer,sizeof(offer),0);
