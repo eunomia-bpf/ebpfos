@@ -1,0 +1,3 @@
+check,count,result
+16 canonical references and4 image files plus2 replay archives,22,SHA256-identical;all ZIP CRC readbacks passed
+RT build roots,2,two retained

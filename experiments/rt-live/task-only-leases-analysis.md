@@ -84,3 +84,11 @@ remain in `results/rt-task-syscall-context-20261017-01/`; original Linux boots
 the retained earlier task image. [Replay archives](task-only-leases-data/archives.csv).
 Prior pushed cleanupaa11b0ce8 removed47,880 files/1,116,962,816 allocated bytes;
 current duplicates retire after this report and extracts are pushed.
+
+After c4e27fc4b was pushed, retired only this step's duplicate build and raw
+KVM trees: **344 files/15,806,464 allocated bytes**. All16 canonical
+references,four retained image files and two replay ZIPs remain SHA256-identical;
+ZIP CRC readbacks pass. Two RT build roots remain. Counts sum unique owned
+file blocks,not net filesystem reclamation.
+[Retirement](task-only-leases-data/retirement.csv),
+[readbacks](task-only-leases-data/retirement-checks.csv).
