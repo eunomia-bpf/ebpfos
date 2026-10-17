@@ -1,0 +1,6 @@
+role,source,bytes,sha256
+controller,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/runtime/controller,6881088,cf0fe53437989eb91b30a651b3e4ea19a8a04e890dc581ca181e2428a35754c3
+component.o,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/component/component.o,1870096,2c0eba2ec195424272f5f4de617555b090e6476dc1c20914ed2476502577e631
+fields.tsv,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/component/fields.tsv,2356,b9a72df8248839e4e0f5864c0237f92b99c69729afd5798656e8e378dc2811d9
+manager.o,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/runtime/function_entries.bpf.o,14304,e0f108ceba2cc8dfef767928e5f3db6d9d9e762e71a3139247d343f26447a217
+observer.o,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/runtime/function_entries_observe.bpf.o,27264,fc6f66490de9599801ce1174b440109a9505e3b73516826fc7282457375733bc
