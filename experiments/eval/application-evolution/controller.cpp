@@ -7,7 +7,11 @@
 static uint64_t cold_graph_ns=0;
 struct ApplicationShared {std::atomic<unsigned> ready[2]{{0},{0}},done[2]{{0},{0}},go{0},failed{0};};
 static uint64_t ns(){timespec t{};if(clock_gettime(CLOCK_MONOTONIC,&t))_exit(70);return uint64_t(t.tv_sec)*1000000000+t.tv_nsec;}
-static int execute(const std::string &script,const std::string &output){pid_t p=fork();if(!p){int fd=open(output.c_str(),O_CREAT|O_WRONLY|O_TRUNC,0600);if(fd<0||dup2(fd,1)<0||dup2(fd,2)<0)_exit(71);::close(fd);execl("/bin/busybox","busybox","sh","-c",script.c_str(),nullptr);_exit(72);}int status=0;if(p<0||waitpid(p,&status,0)!=p)return -1;return WIFEXITED(status)?WEXITSTATUS(status):128+WTERMSIG(status);}
+static int execute(const std::string &script,const std::string &output){pid_t p=fork();if(!p){int fd=open(output.c_str(),O_CREAT|O_WRONLY|O_TRUNC,0600);if(fd<0||dup2(fd,1)<0||dup2(fd,2)<0)_exit(71);::close(fd);execl("/bin/busybox","busybox","sh","-c",script.c_str(),nullptr);_exit(72);}int status=0;if(p<0||waitpid(p,&status,0)!=p)return -1;
+#ifdef WK_APPLICATION_CHILD_LEDGER
+ {std::ofstream ledger("/output/children.csv",std::ios::app);ledger<<output<<','<<p<<'\n';}
+#endif
+ return WIFEXITED(status)?WEXITSTATUS(status):128+WTERMSIG(status);}
 static std::string script(unsigned kind,const std::string &dir){
  std::string app="/ld-linux-x86-64.so.2 --library-path / /applications ";
  if(kind==0)return app+"memory '"+dir+"/database'";
@@ -51,6 +55,10 @@ int main(int argc,char **argv){
  auto await=[&](auto predicate){for(unsigned n=0;!predicate();++n){if(s->failed.load()||n==3000000)return false;usleep(100);}return true;};if(!await([&]{return s->ready[0].load()&&s->ready[1].load();}))return 6;for(unsigned phase=0;phase<5;++phase){s->go.store(phase+1);if(!await([&]{return s->done[0].load()>phase&&s->done[1].load()>phase;}))return 7;}
  for(pid_t child:children){int status=0;if(waitpid(child,&status,0)!=child||!WIFEXITED(status)||WEXITSTATUS(status))++errors;}
  std::ofstream counts("/output/observed.csv");counts<<"pid,slot,calls\n";if(component.counts>=0){struct Key{unsigned pid,slot;}key{},next{};bool first=true;while(!bpf_map_get_next_key(component.counts,first?nullptr:&key,&next)){key=next;first=false;unsigned long long value=0;if(!bpf_map_lookup_elem(component.counts,&key,&value))counts<<key.pid<<','<<key.slot<<','<<value<<'\n';}}
+#ifdef WK_APPLICATION_CHILD_LEDGER
+ std::ofstream input_counts("/output/policy-inputs.csv");input_counts<<"version,pid,slot,calls,read_errors,eligible_hints,changed_hints\n";
+ for(auto &p:component.programs)if(p.observer){int map=bpf_object__find_map_fd_by_name(p.observer,"inputs");if(map<0)return 29;struct Key{unsigned pid,slot;}key{},next{};struct Counts{unsigned long long calls,read_errors,eligible,changed;}value{};bool first=true;while(!bpf_map_get_next_key(map,first?nullptr:&key,&next)){key=next;first=false;if(!bpf_map_lookup_elem(map,&key,&value))input_counts<<p.version<<','<<key.pid<<','<<key.slot<<','<<value.calls<<','<<value.read_errors<<','<<value.eligible<<','<<value.changed<<'\n';}}
+#endif
  for(unsigned v=0;v<2;++v)component.detach(v);component.close_producers();std::ofstream released("/output/released.csv");released<<"version,function,program_id,live\n";for(auto &p:component.programs){int live=-1;for(unsigned n=0;n<5000;++n){live=component.alive(p);if(!live)break;usleep(1000);}released<<p.version<<','<<p.function<<','<<p.id<<','<<live<<'\n';errors+=live!=0;}
  close(manager);auto end=ns();std::ofstream("/output/summary.csv")<<"errors,compiled,counted,reverse,graphs,round_wall_ns\n"<<errors<<','<<compiled<<','<<counted<<','<<reverse<<','<<component.programs.size()<<','<<end-study_begin<<'\n';return errors?1:0;
 }

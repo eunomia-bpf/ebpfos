@@ -1,0 +1,7 @@
+question,measured,limit
+coverage,3 previously linked originals;14 successful complete global-export loads,1 target runnable per process;2 inner targets refuse task publication;0 new names
+ordinary-call overhead,"mmap+munmap pair;native4.165us,unchanged4.066-4.292us,revised4.966-5.201us",whole syscall pairs;isolated binding/stock-kernel substrate cost unmeasured
+switching,8 actual transitions;12.271-15.020us self-selection API,global pause unmeasured;post-decision native requests are shams
+safety,720 primary+4 confirmation jobs correct;4 non-syscall publications refuse;8 completed graph leases retire,bounded functional checks;not a proof of arbitrary cross-version shared-state safety
+usefulness and agent loop,2 priced mmap rounds;2 performance/cost rejections;0 keeps;0 eligible hints in60366 counted calls,3 manually proposed templates;only1 runnable target;no unsafe proposal/search claim
+per-process hot-path specialization,guarded pipe and exec original/revised bodies all verify,4 task publications ENOENT;experiment3 not completed;no compiled application speedup claim

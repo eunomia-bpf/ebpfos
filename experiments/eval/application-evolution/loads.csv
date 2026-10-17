@@ -1,0 +1,33 @@
+arm,version,function,load_rc,root_verdict,cause,compiled_id,native_id,diagnostic
+pipe-forward,0,round_pipe_size,0,admitted: complete global-export load,,3,70437,"Func#3 ('__ebpfos_scalar_computation.__ebpfos_scalar_shift_count.round_pipe_size') is safe for any args that match its prototype
+processed 410 insns (limit 1000000) max_states_per_insn 5 total_states 47 peak_states 41 mark_read 0"
+memory-forward,0,__x64_sys_mmap,-2,not checked: pre-body refusal,pre-body KOperation image binding,-1,36697,"kfunc btf_id 41264 is not registered as a KOperation
+processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+exec-forward,0,set_dumpable,-2,not checked: pre-body refusal,pre-body KOperation image binding,-1,71185,"kfunc btf_id 41264 is not registered as a KOperation
+processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+memory-linked-forward,0,__x64_sys_mmap,0,admitted: complete global-export load,,17,36697,"Func#1 ('__x64_sys_mmap') is safe for any args that match its prototype
+processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+memory-linked-forward,1,__x64_sys_mmap,0,admitted: complete global-export load,,17,36697,"Func#1 ('__x64_sys_mmap') is safe for any args that match its prototype
+processed 86 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0"
+memory-linked-reverse,0,__x64_sys_mmap,0,admitted: complete global-export load,,17,36697,"Func#1 ('__x64_sys_mmap') is safe for any args that match its prototype
+processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+memory-linked-reverse,1,__x64_sys_mmap,0,admitted: complete global-export load,,17,36697,"Func#1 ('__x64_sys_mmap') is safe for any args that match its prototype
+processed 86 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0"
+memory-linked-counted,0,__x64_sys_mmap,0,admitted: complete global-export load,,17,36697,"Func#1 ('__x64_sys_mmap') is safe for any args that match its prototype
+processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+memory-linked-counted,1,__x64_sys_mmap,0,admitted: complete global-export load,,17,36697,"Func#1 ('__x64_sys_mmap') is safe for any args that match its prototype
+processed 86 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0"
+pipe-probe,0,round_pipe_size,0,admitted: complete global-export load,,3,70437,"Func#3 ('__ebpfos_scalar_computation.__ebpfos_scalar_shift_count.round_pipe_size') is safe for any args that match its prototype
+processed 410 insns (limit 1000000) max_states_per_insn 5 total_states 47 peak_states 41 mark_read 0"
+pipe-probe,1,round_pipe_size,0,admitted: complete global-export load,,3,70437,"Func#3 ('__ebpfos_scalar_computation.__ebpfos_scalar_shift_count.round_pipe_size') is safe for any args that match its prototype
+processed 418 insns (limit 1000000) max_states_per_insn 5 total_states 48 peak_states 42 mark_read 0"
+exec-probe,0,set_dumpable,0,admitted: complete global-export load,,109,71185,"Func#2 ('set_dumpable') is safe for any args that match its prototype
+processed 75 insns (limit 1000000) max_states_per_insn 1 total_states 8 peak_states 8 mark_read 0"
+exec-probe,1,set_dumpable,0,admitted: complete global-export load,,109,71185,"Func#2 ('set_dumpable') is safe for any args that match its prototype
+processed 126 insns (limit 1000000) max_states_per_insn 1 total_states 13 peak_states 13 mark_read 0"
+memory-joined-counted,0,__x64_sys_mmap,0,admitted: complete global-export load,,17,36697,"Func#1 ('__x64_sys_mmap') is safe for any args that match its prototype
+processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+memory-joined-helper-counted,0,__x64_sys_mmap,0,admitted: complete global-export load,,17,36697,"Func#1 ('__x64_sys_mmap') is safe for any args that match its prototype
+processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+memory-joined-helper-counted,1,__x64_sys_mmap,0,admitted: complete global-export load,,17,36697,"Func#1 ('__x64_sys_mmap') is safe for any args that match its prototype
+processed 86 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0"

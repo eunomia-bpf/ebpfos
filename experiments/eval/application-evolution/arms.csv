@@ -1,0 +1,15 @@
+arm,role,controller_rc,application_jobs,complete_application_run,open_result,open_ns,guest_round_wall_ns,clock_before,clock_after
+pipe-native,initial native calibration; excluded,0,90,True,,,1943895958,tsc,tsc
+pipe-native-final,native pricing,0,90,True,,,1840210015,tsc,tsc
+pipe-forward,failed initial treatment; excluded,4,0,False,-2,125548009,,tsc,tsc
+memory-native-final,native pricing,0,90,True,,,2385114629,tsc,tsc
+memory-forward,failed initial treatment; excluded,4,0,False,-2,133395015,,tsc,tsc
+exec-native-final,native pricing,0,90,True,,,1681764347,tsc,tsc
+exec-forward,failed initial treatment; excluded,4,0,False,-2,128321375,,tsc,tsc
+memory-linked-forward,matched treatment pricing,0,90,True,0,142689835,5339537952,tsc,tsc
+memory-linked-reverse,matched treatment pricing,0,90,True,0,143865975,5468273918,tsc,tsc
+memory-linked-counted,instrumented; excluded,0,90,True,0,361272202,6567232635,tsc,tsc
+pipe-probe,independent body and task binding diagnostic; excluded,0,0,False,,,,tsc,tsc
+exec-probe,independent body and task binding diagnostic; excluded,0,0,False,,,,tsc,tsc
+memory-joined-counted,instrumented; excluded,4,0,False,-13,144730264,,tsc,tsc
+memory-joined-helper-counted,instrumented; excluded,0,90,True,0,175105928,4820137798,tsc,tsc

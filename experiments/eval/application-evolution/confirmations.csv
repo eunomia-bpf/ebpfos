@@ -1,0 +1,5 @@
+arm,version,elapsed_ns,result,output_equal
+memory-linked-forward,-1,19362823,0,1
+memory-linked-reverse,-1,19338939,0,1
+memory-linked-counted,-1,22589173,0,1
+memory-joined-helper-counted,-1,20297524,0,1

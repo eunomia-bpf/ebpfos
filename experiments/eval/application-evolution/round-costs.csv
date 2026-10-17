@@ -1,0 +1,15 @@
+arm,role,controller_rc,host_guest_invocation_wall_ns,guest_controller_round_wall_ns,guest_graph_open_ns
+pipe-native,initial native calibration; excluded,0,14234835756,1943895958,
+pipe-native-final,native pricing,0,14207433879,1840210015,
+pipe-forward,failed initial treatment; excluded,4,13212371451,,125548009
+memory-native-final,native pricing,0,17756025289,2385114629,
+memory-forward,failed initial treatment; excluded,4,12674878228,,133395015
+exec-native-final,native pricing,0,13833362409,1681764347,
+exec-forward,failed initial treatment; excluded,4,14374220078,,128321375
+memory-linked-forward,matched treatment pricing,0,19215624087,5339537952,142689835
+memory-linked-reverse,matched treatment pricing,0,17742525582,5468273918,143865975
+memory-linked-counted,instrumented; excluded,0,19823564114,6567232635,361272202
+pipe-probe,independent body and task binding diagnostic; excluded,0,18870682331,,
+exec-probe,independent body and task binding diagnostic; excluded,0,24025044111,,
+memory-joined-counted,instrumented; excluded,4,14196420877,,144730264
+memory-joined-helper-counted,instrumented; excluded,0,17228503860,4820137798,175105928

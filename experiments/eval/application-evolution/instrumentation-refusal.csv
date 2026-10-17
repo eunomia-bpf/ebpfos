@@ -1,0 +1,2 @@
+arm,program,stage,load_rc,instruction,processed,cause,root_body_admitted,pricing_credit,source
+memory-joined-counted,observe,counted-only observer load,-13,54,42,invalid bpf_context access off=0 size=8,True,False,failed-input-observer.zip; kvm/memory-joined-counted/controller.log.gz

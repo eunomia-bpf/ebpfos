@@ -1,0 +1,241 @@
+arm,role,group,phase,version,repeat,target,units,elapsed_ns,ns_per_unit,unit
+pipe-native,initial native calibration; excluded,0,0,-1,0,pipe,10000,1733537,173.3537,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,0,0,-1,1,pipe,10000,1738517,173.8517,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,0,0,-1,2,pipe,10000,1810689,181.0689,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,0,1,-1,0,pipe,10000,1754258,175.4258,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,0,1,-1,1,pipe,10000,1966382,196.6382,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,0,1,-1,2,pipe,10000,1837470,183.747,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,0,2,-1,0,pipe,10000,16804318,1680.4318,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,0,2,-1,1,pipe,10000,1706577,170.6577,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,0,2,-1,2,pipe,10000,1707827,170.7827,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,0,3,-1,0,pipe,10000,1797059,179.7059,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,0,3,-1,1,pipe,10000,1752697,175.2697,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,0,3,-1,2,pipe,10000,7885299,788.5299,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,0,4,-1,0,pipe,10000,1790198,179.0198,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,0,4,-1,1,pipe,10000,1744177,174.4177,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,0,4,-1,2,pipe,10000,1742917,174.2917,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,1,0,-1,0,pipe,10000,1755787,175.5787,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,1,0,-1,1,pipe,10000,1762848,176.2848,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,1,0,-1,2,pipe,10000,1819509,181.9509,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,1,1,-1,0,pipe,10000,1751017,175.1017,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,1,1,-1,1,pipe,10000,1791058,179.1058,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,1,1,-1,2,pipe,10000,1789378,178.9378,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,1,2,-1,0,pipe,10000,1772018,177.2018,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,1,2,-1,1,pipe,10000,1751788,175.1788,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,1,2,-1,2,pipe,10000,16219256,1621.9256,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,1,3,-1,0,pipe,10000,7797496,779.7496,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,1,3,-1,1,pipe,10000,1755747,175.5747,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,1,3,-1,2,pipe,10000,1774788,177.4788,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,1,4,-1,0,pipe,10000,1820978,182.0978,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,1,4,-1,1,pipe,10000,1814119,181.4119,F_SETPIPE_SZ syscall
+pipe-native,initial native calibration; excluded,1,4,-1,2,pipe,10000,1739087,173.9087,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,0,0,-1,0,pipe,10000,1741329,174.1329,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,0,0,-1,1,pipe,10000,1780109,178.0109,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,0,0,-1,2,pipe,10000,1807541,180.7541,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,0,1,-1,0,pipe,10000,16259432,1625.9432,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,0,1,-1,1,pipe,10000,15618578,1561.8578,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,0,1,-1,2,pipe,10000,24419254,2441.9254,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,0,2,-1,0,pipe,10000,1714908,171.4908,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,0,2,-1,1,pipe,10000,21763154,2176.3154,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,0,2,-1,2,pipe,10000,24348552,2434.8552,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,0,3,-1,0,pipe,10000,7025426,702.5426,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,0,3,-1,1,pipe,10000,6976375,697.6375,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,0,3,-1,2,pipe,10000,1981614,198.1614,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,0,4,-1,0,pipe,10000,11424144,1142.4144,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,0,4,-1,1,pipe,10000,1752179,175.2179,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,0,4,-1,2,pipe,10000,1762069,176.2069,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,1,0,-1,0,pipe,10000,1848501,184.8501,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,1,0,-1,1,pipe,10000,1778799,177.8799,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,1,0,-1,2,pipe,10000,1781739,178.1739,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,1,1,-1,0,pipe,10000,16053877,1605.3877,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,1,1,-1,1,pipe,10000,15730291,1573.0291,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,1,1,-1,2,pipe,10000,24417004,2441.7004,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,1,2,-1,0,pipe,10000,21530349,2153.0349,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,1,2,-1,1,pipe,10000,24256110,2425.611,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,1,2,-1,2,pipe,10000,1790580,179.058,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,1,3,-1,0,pipe,10000,1731499,173.1499,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,1,3,-1,1,pipe,10000,6860263,686.0263,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,1,3,-1,2,pipe,10000,6908734,690.8734,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,1,4,-1,0,pipe,10000,1740789,174.0789,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,1,4,-1,1,pipe,10000,1766540,176.654,F_SETPIPE_SZ syscall
+pipe-native-final,native pricing,1,4,-1,2,pipe,10000,11214449,1121.4449,F_SETPIPE_SZ syscall
+memory-native-final,native pricing,0,0,-1,0,memory,10000,51746374,5174.6374,mmap plus munmap syscall pair
+memory-native-final,native pricing,0,0,-1,1,memory,10000,49640578,4964.0578,mmap plus munmap syscall pair
+memory-native-final,native pricing,0,0,-1,2,memory,10000,39326343,3932.6343,mmap plus munmap syscall pair
+memory-native-final,native pricing,0,1,-1,0,memory,10000,48835754,4883.5754,mmap plus munmap syscall pair
+memory-native-final,native pricing,0,1,-1,1,memory,10000,50071505,5007.1505,mmap plus munmap syscall pair
+memory-native-final,native pricing,0,1,-1,2,memory,10000,39095950,3909.595,mmap plus munmap syscall pair
+memory-native-final,native pricing,0,2,-1,0,memory,10000,33109909,3310.9909,mmap plus munmap syscall pair
+memory-native-final,native pricing,0,2,-1,1,memory,10000,43037516,4303.7516,mmap plus munmap syscall pair
+memory-native-final,native pricing,0,2,-1,2,memory,10000,39252322,3925.2322,mmap plus munmap syscall pair
+memory-native-final,native pricing,0,3,-1,0,memory,10000,30788969,3078.8969,mmap plus munmap syscall pair
+memory-native-final,native pricing,0,3,-1,1,memory,10000,41653673,4165.3673,mmap plus munmap syscall pair
+memory-native-final,native pricing,0,3,-1,2,memory,10000,42650080,4265.008,mmap plus munmap syscall pair
+memory-native-final,native pricing,0,4,-1,0,memory,10000,30054838,3005.4838,mmap plus munmap syscall pair
+memory-native-final,native pricing,0,4,-1,1,memory,10000,43498584,4349.8584,mmap plus munmap syscall pair
+memory-native-final,native pricing,0,4,-1,2,memory,10000,41326798,4132.6798,mmap plus munmap syscall pair
+memory-native-final,native pricing,1,0,-1,0,memory,10000,38101084,3810.1084,mmap plus munmap syscall pair
+memory-native-final,native pricing,1,0,-1,1,memory,10000,55248713,5524.8713,mmap plus munmap syscall pair
+memory-native-final,native pricing,1,0,-1,2,memory,10000,64067241,6406.7241,mmap plus munmap syscall pair
+memory-native-final,native pricing,1,1,-1,0,memory,10000,31752506,3175.2506,mmap plus munmap syscall pair
+memory-native-final,native pricing,1,1,-1,1,memory,10000,52109709,5210.9709,mmap plus munmap syscall pair
+memory-native-final,native pricing,1,1,-1,2,memory,10000,53932150,5393.215,mmap plus munmap syscall pair
+memory-native-final,native pricing,1,2,-1,0,memory,10000,51532839,5153.2839,mmap plus munmap syscall pair
+memory-native-final,native pricing,1,2,-1,1,memory,10000,55195531,5519.5531,mmap plus munmap syscall pair
+memory-native-final,native pricing,1,2,-1,2,memory,10000,26244903,2624.4903,mmap plus munmap syscall pair
+memory-native-final,native pricing,1,3,-1,0,memory,10000,53161858,5316.1858,mmap plus munmap syscall pair
+memory-native-final,native pricing,1,3,-1,1,memory,10000,54208065,5420.8065,mmap plus munmap syscall pair
+memory-native-final,native pricing,1,3,-1,2,memory,10000,21675035,2167.5035,mmap plus munmap syscall pair
+memory-native-final,native pricing,1,4,-1,0,memory,10000,50518363,5051.8363,mmap plus munmap syscall pair
+memory-native-final,native pricing,1,4,-1,1,memory,10000,55238282,5523.8282,mmap plus munmap syscall pair
+memory-native-final,native pricing,1,4,-1,2,memory,10000,25322177,2532.2177,mmap plus munmap syscall pair
+exec-native-final,native pricing,0,0,-1,0,exec,10000,774257,77.4257,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,0,0,-1,1,exec,10000,802097,80.2097,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,0,0,-1,2,exec,10000,779227,77.9227,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,0,1,-1,0,exec,10000,784367,78.4367,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,0,1,-1,1,exec,10000,830258,83.0258,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,0,1,-1,2,exec,10000,779837,77.9837,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,0,2,-1,0,exec,10000,794797,79.4797,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,0,2,-1,1,exec,10000,742827,74.2827,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,0,2,-1,2,exec,10000,989162,98.9162,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,0,3,-1,0,exec,10000,778007,77.8007,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,0,3,-1,1,exec,10000,742866,74.2866,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,0,3,-1,2,exec,10000,742796,74.2796,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,0,4,-1,0,exec,10000,783627,78.3627,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,0,4,-1,1,exec,10000,791757,79.1757,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,0,4,-1,2,exec,10000,827988,82.7988,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,1,0,-1,0,exec,10000,780047,78.0047,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,1,0,-1,1,exec,10000,784367,78.4367,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,1,0,-1,2,exec,10000,776777,77.6777,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,1,1,-1,0,exec,10000,778607,77.8607,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,1,1,-1,1,exec,10000,790707,79.0707,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,1,1,-1,2,exec,10000,858849,85.8849,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,1,2,-1,0,exec,10000,916550,91.655,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,1,2,-1,1,exec,10000,776777,77.6777,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,1,2,-1,2,exec,10000,834179,83.4179,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,1,3,-1,0,exec,10000,780967,78.0967,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,1,3,-1,1,exec,10000,780257,78.0257,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,1,3,-1,2,exec,10000,785887,78.5887,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,1,4,-1,0,exec,10000,778817,77.8817,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,1,4,-1,1,exec,10000,742936,74.2936,PR_SET_DUMPABLE syscall
+exec-native-final,native pricing,1,4,-1,2,exec,10000,871779,87.1779,PR_SET_DUMPABLE syscall
+memory-linked-forward,matched treatment pricing,0,0,-1,0,memory,10000,30994151,3099.4151,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,0,0,-1,1,memory,10000,35055338,3505.5338,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,0,0,-1,2,memory,10000,37455519,3745.5519,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,0,1,0,0,memory,10000,45322697,4532.2697,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,0,1,0,1,memory,10000,42036467,4203.6467,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,0,1,0,2,memory,10000,42920106,4292.0106,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,0,2,-1,0,memory,10000,49966106,4996.6106,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,0,2,-1,1,memory,10000,51219973,5121.9973,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,0,2,-1,2,memory,10000,43963258,4396.3258,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,0,3,1,0,memory,10000,52006949,5200.6949,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,0,3,1,1,memory,10000,52211215,5221.1215,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,0,3,1,2,memory,10000,44599082,4459.9082,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,0,4,-1,0,memory,10000,44336706,4433.6706,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,0,4,-1,1,memory,10000,44228664,4422.8664,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,0,4,-1,2,memory,10000,40147767,4014.7767,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,1,0,-1,0,memory,10000,62908472,6290.8472,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,1,0,-1,1,memory,10000,30708535,3070.8535,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,1,0,-1,2,memory,10000,22560272,2256.0272,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,1,1,-1,0,memory,10000,47307249,4730.7249,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,1,1,-1,1,memory,10000,53154014,5315.4014,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,1,1,-1,2,memory,10000,43143190,4314.319,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,1,2,-1,0,memory,10000,40434913,4043.4913,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,1,2,-1,1,memory,10000,51015368,5101.5368,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,1,2,-1,2,memory,10000,53812658,5381.2658,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,1,3,-1,0,memory,10000,41839863,4183.9863,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,1,3,-1,1,memory,10000,51918098,5191.8098,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,1,3,-1,2,memory,10000,51783464,5178.3464,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,1,4,-1,0,memory,10000,38145254,3814.5254,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,1,4,-1,1,memory,10000,44931218,4493.1218,mmap plus munmap syscall pair
+memory-linked-forward,matched treatment pricing,1,4,-1,2,memory,10000,43589500,4358.95,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,0,0,-1,0,memory,10000,45432481,4543.2481,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,0,0,-1,1,memory,10000,46437486,4643.7486,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,0,0,-1,2,memory,10000,43515285,4351.5285,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,0,1,1,0,memory,10000,25341806,2534.1806,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,0,1,1,1,memory,10000,49662017,4966.2017,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,0,1,1,2,memory,10000,49972248,4997.2248,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,0,2,-1,0,memory,10000,48499107,4849.9107,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,0,2,-1,1,memory,10000,49823313,4982.3313,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,0,2,-1,2,memory,10000,45062269,4506.2269,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,0,3,0,0,memory,10000,39077361,3907.7361,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,0,3,0,1,memory,10000,46622702,4662.2702,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,0,3,0,2,memory,10000,40657566,4065.7566,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,0,4,-1,0,memory,10000,49554124,4955.4124,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,0,4,-1,1,memory,10000,48451836,4845.1836,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,0,4,-1,2,memory,10000,41777465,4177.7465,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,1,0,-1,0,memory,10000,38251083,3825.1083,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,1,0,-1,1,memory,10000,47610376,4761.0376,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,1,0,-1,2,memory,10000,56078629,5607.8629,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,1,1,-1,0,memory,10000,46390204,4639.0204,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,1,1,-1,1,memory,10000,47485022,4748.5022,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,1,1,-1,2,memory,10000,31126016,3112.6016,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,1,2,-1,0,memory,10000,47895096,4789.5096,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,1,2,-1,1,memory,10000,48251168,4825.1168,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,1,2,-1,2,memory,10000,44743977,4474.3977,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,1,3,-1,0,memory,10000,38891205,3889.1205,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,1,3,-1,1,memory,10000,46534019,4653.4019,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,1,3,-1,2,memory,10000,40295803,4029.5803,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,1,4,-1,0,memory,10000,43951720,4395.172,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,1,4,-1,1,memory,10000,45457872,4545.7872,mmap plus munmap syscall pair
+memory-linked-reverse,matched treatment pricing,1,4,-1,2,memory,10000,48805237,4880.5237,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,0,0,-1,0,memory,10000,46611520,4661.152,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,0,0,-1,1,memory,10000,20683339,2068.3339,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,0,0,-1,2,memory,10000,22280507,2228.0507,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,0,1,0,0,memory,10000,40100299,4010.0299,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,0,1,0,1,memory,10000,34003688,3400.3688,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,0,1,0,2,memory,10000,22729257,2272.9257,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,0,2,-1,0,memory,10000,40993720,4099.372,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,0,2,-1,1,memory,10000,35161595,3516.1595,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,0,2,-1,2,memory,10000,42528596,4252.8596,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,0,3,1,0,memory,10000,59894378,5989.4378,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,0,3,1,1,memory,10000,129798377,12979.8377,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,0,3,1,2,memory,10000,38358759,3835.8759,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,0,4,-1,0,memory,10000,51088444,5108.8444,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,0,4,-1,1,memory,10000,53709875,5370.9875,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,0,4,-1,2,memory,10000,38037502,3803.7502,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,1,0,-1,0,memory,10000,21611661,2161.1661,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,1,0,-1,1,memory,10000,24139899,2413.9899,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,1,0,-1,2,memory,10000,39075286,3907.5286,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,1,1,-1,0,memory,10000,30233090,3023.309,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,1,1,-1,1,memory,10000,35851790,3585.179,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,1,1,-1,2,memory,10000,45673048,4567.3048,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,1,2,-1,0,memory,10000,46568500,4656.85,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,1,2,-1,1,memory,10000,42678909,4267.8909,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,1,2,-1,2,memory,10000,32392771,3239.2771,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,1,3,-1,0,memory,10000,39394072,3939.4072,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,1,3,-1,1,memory,10000,74873855,7487.3855,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,1,3,-1,2,memory,10000,71611350,7161.135,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,1,4,-1,0,memory,10000,37432657,3743.2657,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,1,4,-1,1,memory,10000,50321995,5032.1995,mmap plus munmap syscall pair
+memory-linked-counted,instrumented; excluded,1,4,-1,2,memory,10000,52653330,5265.333,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,0,0,-1,0,memory,10000,22635475,2263.5475,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,0,0,-1,1,memory,10000,19757042,1975.7042,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,0,0,-1,2,memory,10000,18414843,1841.4843,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,0,1,0,0,memory,10000,57123739,5712.3739,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,0,1,0,1,memory,10000,47771804,4777.1804,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,0,1,0,2,memory,10000,23516694,2351.6694,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,0,2,-1,0,memory,10000,56095737,5609.5737,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,0,2,-1,1,memory,10000,40093957,4009.3957,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,0,2,-1,2,memory,10000,21465760,2146.576,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,0,3,1,0,memory,10000,54529882,5452.9882,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,0,3,1,1,memory,10000,53272285,5327.2285,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,0,3,1,2,memory,10000,28712217,2871.2217,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,0,4,-1,0,memory,10000,53144832,5314.4832,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,0,4,-1,1,memory,10000,50485943,5048.5943,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,0,4,-1,2,memory,10000,22505182,2250.5182,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,1,0,-1,0,memory,10000,25598570,2559.857,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,1,0,-1,1,memory,10000,20996489,2099.6489,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,1,0,-1,2,memory,10000,20683822,2068.3822,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,1,1,-1,0,memory,10000,27313347,2731.3347,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,1,1,-1,1,memory,10000,42734145,4273.4145,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,1,1,-1,2,memory,10000,41383165,4138.3165,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,1,2,-1,0,memory,10000,21008429,2100.8429,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,1,2,-1,1,memory,10000,47124200,4712.42,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,1,2,-1,2,memory,10000,41040977,4104.0977,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,1,3,-1,0,memory,10000,34566096,3456.6096,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,1,3,-1,1,memory,10000,46784423,4678.4423,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,1,3,-1,2,memory,10000,42464459,4246.4459,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,1,4,-1,0,memory,10000,28876211,2887.6211,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,1,4,-1,1,memory,10000,42916717,4291.6717,mmap plus munmap syscall pair
+memory-joined-helper-counted,instrumented; excluded,1,4,-1,2,memory,10000,45387882,4538.7882,mmap plus munmap syscall pair

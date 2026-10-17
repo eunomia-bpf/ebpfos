@@ -1,0 +1,9 @@
+arm,version,function,program_id,live
+memory-linked-forward,0,__x64_sys_mmap,6,0
+memory-linked-forward,1,__x64_sys_mmap,8,0
+memory-linked-reverse,0,__x64_sys_mmap,6,0
+memory-linked-reverse,1,__x64_sys_mmap,8,0
+memory-linked-counted,0,__x64_sys_mmap,6,0
+memory-linked-counted,1,__x64_sys_mmap,10,0
+memory-joined-helper-counted,0,__x64_sys_mmap,6,0
+memory-joined-helper-counted,1,__x64_sys_mmap,11,0

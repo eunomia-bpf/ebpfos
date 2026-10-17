@@ -1,0 +1,721 @@
+arm,role,group,pid,phase,version,kind,repeat,begin_ns,end_ns,elapsed_ns,result,output_equal,actual_version
+pipe-native,initial native calibration; excluded,0,59,0,-1,memory,0,1820138388,1848527053,28388665,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,0,-1,pipe,0,1849403142,1877377079,27973937,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,0,-1,exec,0,1878068174,2287213234,409145060,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,0,-1,memory,1,2288625924,2312933533,24307609,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,0,-1,pipe,1,2314144989,2326962542,12817553,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,0,-1,exec,1,2327589606,2408648195,81058589,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,0,-1,memory,2,2409326440,2429154633,19828193,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,0,-1,pipe,2,2429886128,2442139870,12253742,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,0,-1,exec,2,2442722062,2499987684,57265622,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,1,0,memory,0,2512278347,2529528215,17249868,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,1,0,pipe,0,2530234590,2544245169,14010579,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,1,0,exec,0,2544892502,2617773978,72881476,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,1,0,memory,1,2618379131,2636277652,17898521,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,1,0,pipe,1,2636987988,2650199319,13211331,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,1,0,exec,1,2650840743,2717056126,66215383,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,1,0,memory,2,2717681099,2735484419,17803320,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,1,0,pipe,2,2736330877,2748445746,12114869,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,1,0,exec,2,2749070549,2810793896,61723347,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,2,-1,memory,0,2824137961,2842051863,17913902,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,2,-1,pipe,0,2842880751,2855520501,12639750,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,2,-1,exec,0,2856245116,2922241374,65996258,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,2,-1,memory,1,2922910129,2947022863,24112734,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,2,-1,pipe,1,2947728468,2959969829,12241361,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,2,-1,exec,1,2960694055,3022975174,62281119,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,2,-1,memory,2,3023597487,3044673167,21075680,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,2,-1,pipe,2,3045488784,3058436930,12948146,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,2,-1,exec,2,3059079104,3121916335,62837231,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,3,1,memory,0,3148142544,3165781181,17638637,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,3,1,pipe,0,3166492666,3178391670,11899004,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,3,1,exec,0,3179023313,3239938323,60915010,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,3,1,memory,1,3240656928,3259895679,19238751,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,3,1,pipe,1,3260629484,3273319505,12690021,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,3,1,exec,1,3273944579,3335431431,61486852,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,3,1,memory,2,3336056764,3353582518,17525754,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,3,1,pipe,2,3354257322,3366303269,12045947,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,3,1,exec,2,3366948033,3429444157,62496124,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,4,-1,memory,0,3452126031,3471144456,19018425,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,4,-1,pipe,0,3471845141,3484987742,13142601,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,4,-1,exec,0,3485622405,3548252992,62630587,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,4,-1,memory,1,3548934386,3569697469,20763083,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,4,-1,pipe,1,3570501936,3583056994,12555058,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,4,-1,exec,1,3583680428,3646013307,62332879,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,4,-1,memory,2,3646604039,3668242861,21638822,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,4,-1,pipe,2,3669022688,3681222658,12199970,0,1,-1
+pipe-native,initial native calibration; excluded,0,59,4,-1,exec,2,3681930593,3744626721,62696128,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,0,-1,pipe,0,1820142388,1842693649,22551261,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,0,-1,exec,0,1843381854,1967070323,123688469,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,0,-1,memory,0,1967787618,2009974248,42186630,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,0,-1,pipe,1,2014001614,2149589077,135587463,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,0,-1,exec,1,2170998004,2339536891,168538887,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,0,-1,memory,1,2340257126,2361350136,21093010,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,0,-1,pipe,2,2362084862,2374455456,12370594,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,0,-1,exec,2,2375602220,2442496438,66894218,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,0,-1,memory,2,2443123991,2463157988,20033997,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,1,-1,pipe,0,2516076508,2527217145,11140637,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,1,-1,exec,0,2527786357,2592675952,64889595,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,1,-1,memory,0,2593363967,2611429892,18065925,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,1,-1,pipe,1,2612172768,2624252876,12080108,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,1,-1,exec,1,2624851049,2684619404,59768355,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,1,-1,memory,1,2685255458,2703401705,18146247,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,1,-1,pipe,2,2704448777,2716498464,12049687,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,1,-1,exec,2,2717137788,2779100640,61962852,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,1,-1,memory,2,2779698483,2798850141,19151658,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,2,-1,pipe,0,2824173662,2836482604,12308942,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,2,-1,exec,0,2837100018,2898862055,61762037,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,2,-1,memory,0,2899573781,2920611720,21037939,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,2,-1,pipe,1,2921312354,2932688307,11375953,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,2,-1,exec,1,2934116378,2995100249,60983871,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,2,-1,memory,1,2995719192,3023532246,27813054,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,2,-1,pipe,2,3024424435,3036535373,12110938,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,2,-1,exec,2,3037112395,3097058125,59945730,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,2,-1,memory,2,3097703848,3115707102,18003254,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,3,-1,pipe,0,3152216321,3164580085,12363764,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,3,-1,exec,0,3165208128,3227467517,62259389,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,3,-1,memory,0,3228168472,3247453923,19285451,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,3,-1,pipe,1,3248258530,3259387198,11128668,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,3,-1,exec,1,3260089133,3321531054,61441921,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,3,-1,memory,1,3322211008,3340374226,18163218,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,3,-1,pipe,2,3341072751,3352300820,11228069,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,3,-1,exec,2,3352886173,3415108871,62222698,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,3,-1,memory,2,3415786185,3434301990,18515805,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,4,-1,pipe,0,3452140831,3463433522,11292691,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,4,-1,exec,0,3464085256,3526001207,61915951,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,4,-1,memory,0,3526674501,3547283191,20608690,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,4,-1,pipe,1,3548194030,3559762347,11568317,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,4,-1,exec,1,3560413211,3619534393,59121182,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,4,-1,memory,1,3620201417,3638252932,18051515,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,4,-1,pipe,2,3638951787,3650605886,11654099,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,4,-1,exec,2,3651197748,3710626556,59428808,0,1,-1
+pipe-native,initial native calibration; excluded,1,60,4,-1,memory,2,3711336042,3729797385,18461343,0,1,-1
+pipe-native-final,native pricing,0,59,0,-1,memory,0,1840190168,1897625976,57435808,0,1,-1
+pipe-native-final,native pricing,0,59,0,-1,pipe,0,1898334612,1932734887,34400275,0,1,-1
+pipe-native-final,native pricing,0,59,0,-1,exec,0,1933618917,2078474851,144855934,0,1,-1
+pipe-native-final,native pricing,0,59,0,-1,memory,1,2079258078,2102942246,23684168,0,1,-1
+pipe-native-final,native pricing,0,59,0,-1,pipe,1,2103876866,2116468797,12591931,0,1,-1
+pipe-native-final,native pricing,0,59,0,-1,exec,1,2117141222,2218367194,101225972,0,1,-1
+pipe-native-final,native pricing,0,59,0,-1,memory,2,2219068200,2237164613,18096413,0,1,-1
+pipe-native-final,native pricing,0,59,0,-1,pipe,2,2237902289,2250092401,12190112,0,1,-1
+pipe-native-final,native pricing,0,59,0,-1,exec,2,2250705834,2308146433,57440599,0,1,-1
+pipe-native-final,native pricing,0,59,1,0,memory,0,2324122898,2341950375,17827477,0,1,-1
+pipe-native-final,native pricing,0,59,1,0,pipe,0,2342630040,2354508544,11878504,0,1,-1
+pipe-native-final,native pricing,0,59,1,0,exec,0,2355129988,2419267566,64137578,0,1,-1
+pipe-native-final,native pricing,0,59,1,0,memory,1,2419837968,2446333058,26495090,0,1,-1
+pipe-native-final,native pricing,0,59,1,0,pipe,1,2447229898,2459342028,12112130,0,1,-1
+pipe-native-final,native pricing,0,59,1,0,exec,1,2460053253,2526967883,66914630,0,1,-1
+pipe-native-final,native pricing,0,59,1,0,memory,2,2527586516,2547630943,20044427,0,1,-1
+pipe-native-final,native pricing,0,59,1,0,pipe,2,2548378769,2561576923,13198154,0,1,-1
+pipe-native-final,native pricing,0,59,1,0,exec,2,2562287699,2624473903,62186204,0,1,-1
+pipe-native-final,native pricing,0,59,2,-1,memory,0,2688132379,2706139120,18006741,0,1,-1
+pipe-native-final,native pricing,0,59,2,-1,pipe,0,2706866856,2719950367,13083511,0,1,-1
+pipe-native-final,native pricing,0,59,2,-1,exec,0,2720700454,2783980632,63280178,0,1,-1
+pipe-native-final,native pricing,0,59,2,-1,memory,1,2784707398,2802753170,18045772,0,1,-1
+pipe-native-final,native pricing,0,59,2,-1,pipe,1,2803471806,2816104137,12632331,0,1,-1
+pipe-native-final,native pricing,0,59,2,-1,exec,1,2816856084,2878864894,62008810,0,1,-1
+pipe-native-final,native pricing,0,59,2,-1,memory,2,2879419086,2897085729,17666643,0,1,-1
+pipe-native-final,native pricing,0,59,2,-1,pipe,2,2897803865,2910392516,12588651,0,1,-1
+pipe-native-final,native pricing,0,59,2,-1,exec,2,2911030780,2971932035,60901255,0,1,-1
+pipe-native-final,native pricing,0,59,3,1,memory,0,3032097854,3068635167,36537313,0,1,-1
+pipe-native-final,native pricing,0,59,3,1,pipe,0,3069576578,3085593465,16016887,0,1,-1
+pipe-native-final,native pricing,0,59,3,1,exec,0,3086403843,3146130432,59726589,0,1,-1
+pipe-native-final,native pricing,0,59,3,1,memory,1,3146805607,3165251808,18446201,0,1,-1
+pipe-native-final,native pricing,0,59,3,1,pipe,1,3166034415,3178362070,12327655,0,1,-1
+pipe-native-final,native pricing,0,59,3,1,exec,1,3179067515,3241091726,62024211,0,1,-1
+pipe-native-final,native pricing,0,59,3,1,memory,2,3241703629,3260327314,18623685,0,1,-1
+pipe-native-final,native pricing,0,59,3,1,pipe,2,3261047340,3273318513,12271173,0,1,-1
+pipe-native-final,native pricing,0,59,3,1,exec,2,3273922656,3336063309,62140653,0,1,-1
+pipe-native-final,native pricing,0,59,4,-1,memory,0,3364143974,3382620245,18476271,0,1,-1
+pipe-native-final,native pricing,0,59,4,-1,pipe,0,3383355502,3395758528,12403026,0,1,-1
+pipe-native-final,native pricing,0,59,4,-1,exec,0,3396448943,3458858352,62409409,0,1,-1
+pipe-native-final,native pricing,0,59,4,-1,memory,1,3459568598,3478288655,18720057,0,1,-1
+pipe-native-final,native pricing,0,59,4,-1,pipe,1,3479066622,3491816476,12749854,0,1,-1
+pipe-native-final,native pricing,0,59,4,-1,exec,1,3492553752,3556331252,63777500,0,1,-1
+pipe-native-final,native pricing,0,59,4,-1,memory,2,3557058778,3575458977,18400199,0,1,-1
+pipe-native-final,native pricing,0,59,4,-1,pipe,2,3576424599,3588421056,11996457,0,1,-1
+pipe-native-final,native pricing,0,59,4,-1,exec,2,3589124771,3651277365,62152594,0,1,-1
+pipe-native-final,native pricing,1,60,0,-1,pipe,0,1840109716,1873432068,33322352,0,1,-1
+pipe-native-final,native pricing,1,60,0,-1,exec,0,1875624536,2026347411,150722875,0,1,-1
+pipe-native-final,native pricing,1,60,0,-1,memory,0,2026977325,2045198020,18220695,0,1,-1
+pipe-native-final,native pricing,1,60,0,-1,pipe,1,2046392747,2059349385,12956638,0,1,-1
+pipe-native-final,native pricing,1,60,0,-1,exec,1,2059930438,2139934439,80004001,0,1,-1
+pipe-native-final,native pricing,1,60,0,-1,memory,1,2140767697,2159410372,18642675,0,1,-1
+pipe-native-final,native pricing,1,60,0,-1,pipe,2,2160756562,2173387123,12630561,0,1,-1
+pipe-native-final,native pricing,1,60,0,-1,exec,2,2174770874,2241864997,67094123,0,1,-1
+pipe-native-final,native pricing,1,60,0,-1,memory,2,2242480531,2264210215,21729684,0,1,-1
+pipe-native-final,native pricing,1,60,1,-1,pipe,0,2324119808,2336467103,12347295,0,1,-1
+pipe-native-final,native pricing,1,60,1,-1,exec,0,2337125358,2403855693,66730335,0,1,-1
+pipe-native-final,native pricing,1,60,1,-1,memory,0,2404576999,2422467647,17890648,0,1,-1
+pipe-native-final,native pricing,1,60,1,-1,pipe,1,2423164222,2435607589,12443367,0,1,-1
+pipe-native-final,native pricing,1,60,1,-1,exec,1,2436253364,2502680942,66427578,0,1,-1
+pipe-native-final,native pricing,1,60,1,-1,memory,1,2503336157,2523581837,20245680,0,1,-1
+pipe-native-final,native pricing,1,60,1,-1,pipe,2,2524677692,2536634558,11956866,0,1,-1
+pipe-native-final,native pricing,1,60,1,-1,exec,2,2537363074,2605196814,67833740,0,1,-1
+pipe-native-final,native pricing,1,60,1,-1,memory,2,2605910500,2624073624,18163124,0,1,-1
+pipe-native-final,native pricing,1,60,2,-1,pipe,0,2688091268,2700796091,12704823,0,1,-1
+pipe-native-final,native pricing,1,60,2,-1,exec,0,2701470826,2765310627,63839801,0,1,-1
+pipe-native-final,native pricing,1,60,2,-1,memory,0,2766011832,2784710018,18698186,0,1,-1
+pipe-native-final,native pricing,1,60,2,-1,pipe,1,2785569048,2797144665,11575617,0,1,-1
+pipe-native-final,native pricing,1,60,2,-1,exec,1,2797748859,2862068380,64319521,0,1,-1
+pipe-native-final,native pricing,1,60,2,-1,memory,1,2862794876,2880981901,18187025,0,1,-1
+pipe-native-final,native pricing,1,60,2,-1,pipe,2,2881730358,2893182333,11451975,0,1,-1
+pipe-native-final,native pricing,1,60,2,-1,exec,2,2893756105,2955752865,61996760,0,1,-1
+pipe-native-final,native pricing,1,60,2,-1,memory,2,2956554683,2975181398,18626715,0,1,-1
+pipe-native-final,native pricing,1,60,3,-1,pipe,0,3028159077,3042807543,14648466,0,1,-1
+pipe-native-final,native pricing,1,60,3,-1,exec,0,3044156733,3114713733,70557000,0,1,-1
+pipe-native-final,native pricing,1,60,3,-1,memory,0,3115378018,3135892374,20514356,0,1,-1
+pipe-native-final,native pricing,1,60,3,-1,pipe,1,3136916537,3153441125,16524588,0,1,-1
+pipe-native-final,native pricing,1,60,3,-1,exec,1,3154360895,3219356932,64996037,0,1,-1
+pipe-native-final,native pricing,1,60,3,-1,memory,1,3220117089,3239031930,18914841,0,1,-1
+pipe-native-final,native pricing,1,60,3,-1,pipe,2,3239970771,3252260304,12289533,0,1,-1
+pipe-native-final,native pricing,1,60,3,-1,exec,2,3253019511,3312950005,59930494,0,1,-1
+pipe-native-final,native pricing,1,60,3,-1,memory,2,3313616010,3331603420,17987410,0,1,-1
+pipe-native-final,native pricing,1,60,4,-1,pipe,0,3364127374,3375958087,11830713,0,1,-1
+pipe-native-final,native pricing,1,60,4,-1,exec,0,3376740265,3438760385,62020120,0,1,-1
+pipe-native-final,native pricing,1,60,4,-1,memory,0,3439455970,3457695526,18239556,0,1,-1
+pipe-native-final,native pricing,1,60,4,-1,pipe,1,3458410782,3470161594,11750812,0,1,-1
+pipe-native-final,native pricing,1,60,4,-1,exec,1,3470770407,3531336905,60566498,0,1,-1
+pipe-native-final,native pricing,1,60,4,-1,memory,1,3532090932,3550059362,17968430,0,1,-1
+pipe-native-final,native pricing,1,60,4,-1,pipe,2,3551371881,3563496651,12124770,0,1,-1
+pipe-native-final,native pricing,1,60,4,-1,exec,2,3564178456,3625034281,60855825,0,1,-1
+pipe-native-final,native pricing,1,60,4,-1,memory,2,3625690245,3643791468,18101223,0,1,-1
+memory-native-final,native pricing,0,65,0,-1,memory,0,4868078199,4915176664,47098465,0,1,-1
+memory-native-final,native pricing,0,65,0,-1,pipe,0,4916538407,4946804228,30265821,0,1,-1
+memory-native-final,native pricing,0,65,0,-1,exec,0,4948684260,5083546357,134862097,0,1,-1
+memory-native-final,native pricing,0,65,0,-1,memory,1,5085506700,5111074721,25568021,0,1,-1
+memory-native-final,native pricing,0,65,0,-1,pipe,1,5112104489,5126827697,14723208,0,1,-1
+memory-native-final,native pricing,0,65,0,-1,exec,1,5128264781,5219075494,90810713,0,1,-1
+memory-native-final,native pricing,0,65,0,-1,memory,2,5219787076,5240753170,20966094,0,1,-1
+memory-native-final,native pricing,0,65,0,-1,pipe,2,5241716826,5254579093,12862267,0,1,-1
+memory-native-final,native pricing,0,65,0,-1,exec,2,5255251775,5325409929,70158154,0,1,-1
+memory-native-final,native pricing,0,65,1,0,memory,0,5477029068,5496074369,19045301,0,1,-1
+memory-native-final,native pricing,0,65,1,0,pipe,0,5496884873,5509241142,12356269,0,1,-1
+memory-native-final,native pricing,0,65,1,0,exec,0,5509924573,5577222559,67297986,0,1,-1
+memory-native-final,native pricing,0,65,1,0,memory,1,5577886180,5597099345,19213165,0,1,-1
+memory-native-final,native pricing,0,65,1,0,pipe,1,5597874938,5610103524,12228586,0,1,-1
+memory-native-final,native pricing,0,65,1,0,exec,1,5610745085,5687694524,76949439,0,1,-1
+memory-native-final,native pricing,0,65,1,0,memory,2,5688522828,5706879818,18356990,0,1,-1
+memory-native-final,native pricing,0,65,1,0,pipe,2,5707638841,5720169132,12530291,0,1,-1
+memory-native-final,native pricing,0,65,1,0,exec,2,5720894464,5786425240,65530776,0,1,-1
+memory-native-final,native pricing,0,65,2,-1,memory,0,5932097379,5952942701,20845322,0,1,-1
+memory-native-final,native pricing,0,65,2,-1,pipe,0,5953714894,5966075993,12361099,0,1,-1
+memory-native-final,native pricing,0,65,2,-1,exec,0,5966749264,6030356808,63607544,0,1,-1
+memory-native-final,native pricing,0,65,2,-1,memory,1,6031015579,6048996533,17980954,0,1,-1
+memory-native-final,native pricing,0,65,2,-1,pipe,1,6049747595,6062023703,12276108,0,1,-1
+memory-native-final,native pricing,0,65,2,-1,exec,1,6062680354,6122732337,60051983,0,1,-1
+memory-native-final,native pricing,0,65,2,-1,memory,2,6123319197,6141646727,18327530,0,1,-1
+memory-native-final,native pricing,0,65,2,-1,pipe,2,6142355238,6154241229,11885991,0,1,-1
+memory-native-final,native pricing,0,65,2,-1,exec,2,6154881570,6215690966,60809396,0,1,-1
+memory-native-final,native pricing,0,65,3,1,memory,0,6368086279,6385632305,17546026,0,1,-1
+memory-native-final,native pricing,0,65,3,1,pipe,0,6386323537,6399047311,12723774,0,1,-1
+memory-native-final,native pricing,0,65,3,1,exec,0,6399716803,6461811231,62094428,0,1,-1
+memory-native-final,native pricing,0,65,3,1,memory,1,6462368200,6486917965,24549765,0,1,-1
+memory-native-final,native pricing,0,65,3,1,pipe,1,6487612666,6500276150,12663484,0,1,-1
+memory-native-final,native pricing,0,65,3,1,exec,1,6500929821,6562301467,61371646,0,1,-1
+memory-native-final,native pricing,0,65,3,1,memory,2,6562888697,6587629705,24741008,0,1,-1
+memory-native-final,native pricing,0,65,3,1,pipe,2,6588593811,6602373893,13780082,0,1,-1
+memory-native-final,native pricing,0,65,3,1,exec,2,6603063925,6662778123,59714198,0,1,-1
+memory-native-final,native pricing,0,65,4,-1,memory,0,6812125704,6830982162,18856458,0,1,-1
+memory-native-final,native pricing,0,65,4,-1,pipe,0,6831744135,6843931880,12187745,0,1,-1
+memory-native-final,native pricing,0,65,4,-1,exec,0,6844636462,6906577518,61941056,0,1,-1
+memory-native-final,native pricing,0,65,4,-1,memory,1,6907146138,6925236723,18090585,0,1,-1
+memory-native-final,native pricing,0,65,4,-1,pipe,1,6925994546,6938022599,12028053,0,1,-1
+memory-native-final,native pricing,0,65,4,-1,exec,1,6938667420,6998535290,59867870,0,1,-1
+memory-native-final,native pricing,0,65,4,-1,memory,2,6999094470,7017529381,18434911,0,1,-1
+memory-native-final,native pricing,0,65,4,-1,pipe,2,7018189472,7031070719,12881247,0,1,-1
+memory-native-final,native pricing,0,65,4,-1,exec,2,7031726830,7092365584,60638754,0,1,-1
+memory-native-final,native pricing,1,66,0,-1,pipe,0,4868075889,4890139742,22063853,0,1,-1
+memory-native-final,native pricing,1,66,0,-1,exec,0,4890786513,5033376810,142590297,0,1,-1
+memory-native-final,native pricing,1,66,0,-1,memory,0,5034011810,5078118115,44106305,0,1,-1
+memory-native-final,native pricing,1,66,0,-1,pipe,1,5078823967,5090715858,11891891,0,1,-1
+memory-native-final,native pricing,1,66,0,-1,exec,1,5091284367,5161636725,70352358,0,1,-1
+memory-native-final,native pricing,1,66,0,-1,memory,1,5162319036,5191213204,28894168,0,1,-1
+memory-native-final,native pricing,1,66,0,-1,pipe,2,5192415844,5205636267,13220423,0,1,-1
+memory-native-final,native pricing,1,66,0,-1,exec,2,5206247848,5285278152,79030304,0,1,-1
+memory-native-final,native pricing,1,66,0,-1,memory,2,5286261378,5306917647,20656269,0,1,-1
+memory-native-final,native pricing,1,66,1,-1,pipe,0,5476947407,5490057348,13109941,0,1,-1
+memory-native-final,native pricing,1,66,1,-1,exec,0,5490693989,5557357724,66663735,0,1,-1
+memory-native-final,native pricing,1,66,1,-1,memory,0,5558097936,5576733421,18635485,0,1,-1
+memory-native-final,native pricing,1,66,1,-1,pipe,1,5577434283,5589954284,12520001,0,1,-1
+memory-native-final,native pricing,1,66,1,-1,exec,1,5590566504,5657710178,67143674,0,1,-1
+memory-native-final,native pricing,1,66,1,-1,memory,1,5658369529,5676799980,18430451,0,1,-1
+memory-native-final,native pricing,1,66,1,-1,pipe,2,5677534802,5689596296,12061494,0,1,-1
+memory-native-final,native pricing,1,66,1,-1,exec,2,5690208976,5754142466,63933490,0,1,-1
+memory-native-final,native pricing,1,66,1,-1,memory,2,5754843007,5772809281,17966274,0,1,-1
+memory-native-final,native pricing,1,66,2,-1,pipe,0,5932090269,5946115636,14025367,0,1,-1
+memory-native-final,native pricing,1,66,2,-1,exec,0,5946720316,6009387524,62667208,0,1,-1
+memory-native-final,native pricing,1,66,2,-1,memory,0,6010188438,6029757658,19569220,0,1,-1
+memory-native-final,native pricing,1,66,2,-1,pipe,1,6030603992,6043235005,12631013,0,1,-1
+memory-native-final,native pricing,1,66,2,-1,exec,1,6044120420,6108159401,64038981,0,1,-1
+memory-native-final,native pricing,1,66,2,-1,memory,1,6108859543,6127615100,18755557,0,1,-1
+memory-native-final,native pricing,1,66,2,-1,pipe,2,6128363172,6139808595,11445423,0,1,-1
+memory-native-final,native pricing,1,66,2,-1,exec,2,6140494987,6204583819,64088832,0,1,-1
+memory-native-final,native pricing,1,66,2,-1,memory,2,6205284201,6223775193,18490992,0,1,-1
+memory-native-final,native pricing,1,66,3,-1,pipe,0,6368081719,6381869621,13787902,0,1,-1
+memory-native-final,native pricing,1,66,3,-1,exec,0,6382532483,6446275169,63742686,0,1,-1
+memory-native-final,native pricing,1,66,3,-1,memory,0,6447035401,6477480775,30445374,0,1,-1
+memory-native-final,native pricing,1,66,3,-1,pipe,1,6478231378,6489920645,11689267,0,1,-1
+memory-native-final,native pricing,1,66,3,-1,exec,1,6490569606,6555554393,64984787,0,1,-1
+memory-native-final,native pricing,1,66,3,-1,memory,1,6556525530,6576245392,19719862,0,1,-1
+memory-native-final,native pricing,1,66,3,-1,pipe,2,6577257340,6588980577,11723237,0,1,-1
+memory-native-final,native pricing,1,66,3,-1,exec,2,6589642669,6652840915,63198246,0,1,-1
+memory-native-final,native pricing,1,66,3,-1,memory,2,6653578758,6671892847,18314089,0,1,-1
+memory-native-final,native pricing,1,66,4,-1,pipe,0,6812084053,6825077992,12993939,0,1,-1
+memory-native-final,native pricing,1,66,4,-1,exec,0,6825703043,6889203485,63500442,0,1,-1
+memory-native-final,native pricing,1,66,4,-1,memory,0,6889898876,6908415259,18516383,0,1,-1
+memory-native-final,native pricing,1,66,4,-1,pipe,1,6909214662,6920852429,11637767,0,1,-1
+memory-native-final,native pricing,1,66,4,-1,exec,1,6921408838,6985695063,64286225,0,1,-1
+memory-native-final,native pricing,1,66,4,-1,memory,1,6986398465,7004933938,18535473,0,1,-1
+memory-native-final,native pricing,1,66,4,-1,pipe,2,7005638690,7019329631,13690941,0,1,-1
+memory-native-final,native pricing,1,66,4,-1,exec,2,7019990092,7084536102,64546010,0,1,-1
+memory-native-final,native pricing,1,66,4,-1,memory,2,7085281994,7103827417,18545423,0,1,-1
+exec-native-final,native pricing,0,59,0,-1,memory,0,1848105173,1870525873,22420700,0,1,-1
+exec-native-final,native pricing,0,59,0,-1,pipe,0,1871598226,1906480939,34882713,0,1,-1
+exec-native-final,native pricing,0,59,0,-1,exec,0,1908317969,2026724328,118406359,0,1,-1
+exec-native-final,native pricing,0,59,0,-1,memory,1,2027504015,2046910149,19406134,0,1,-1
+exec-native-final,native pricing,0,59,0,-1,pipe,1,2047883541,2060583648,12700107,0,1,-1
+exec-native-final,native pricing,0,59,0,-1,exec,1,2061812465,2146077187,84264722,0,1,-1
+exec-native-final,native pricing,0,59,0,-1,memory,2,2146814513,2177008854,30194341,0,1,-1
+exec-native-final,native pricing,0,59,0,-1,pipe,2,2178531907,2190698553,12166646,0,1,-1
+exec-native-final,native pricing,0,59,0,-1,exec,2,2191303726,2266371137,75067411,0,1,-1
+exec-native-final,native pricing,0,59,1,0,memory,0,2312092346,2349129476,37037130,0,1,-1
+exec-native-final,native pricing,0,59,1,0,pipe,0,2349876812,2361676340,11799528,0,1,-1
+exec-native-final,native pricing,0,59,1,0,exec,0,2362394296,2428926730,66532434,0,1,-1
+exec-native-final,native pricing,0,59,1,0,memory,1,2429569444,2447363023,17793579,0,1,-1
+exec-native-final,native pricing,0,59,1,0,pipe,1,2448201382,2462988055,14786673,0,1,-1
+exec-native-final,native pricing,0,59,1,0,exec,1,2463690600,2527563587,63872987,0,1,-1
+exec-native-final,native pricing,0,59,1,0,memory,2,2528522298,2548748940,20226642,0,1,-1
+exec-native-final,native pricing,0,59,1,0,pipe,2,2549566768,2561309184,11742416,0,1,-1
+exec-native-final,native pricing,0,59,1,0,exec,2,2561915538,2623522275,61606737,0,1,-1
+exec-native-final,native pricing,0,59,2,-1,memory,0,2632305437,2650097586,17792149,0,1,-1
+exec-native-final,native pricing,0,59,2,-1,pipe,0,2650882983,2662966757,12083774,0,1,-1
+exec-native-final,native pricing,0,59,2,-1,exec,0,2663617271,2725336330,61719059,0,1,-1
+exec-native-final,native pricing,0,59,2,-1,memory,1,2725929903,2745113953,19184050,0,1,-1
+exec-native-final,native pricing,0,59,2,-1,pipe,1,2745904430,2758001375,12096945,0,1,-1
+exec-native-final,native pricing,0,59,2,-1,exec,1,2758634638,2821173866,62539228,0,1,-1
+exec-native-final,native pricing,0,59,2,-1,memory,2,2821823660,2839683170,17859510,0,1,-1
+exec-native-final,native pricing,0,59,2,-1,pipe,2,2840616921,2853210696,12593775,0,1,-1
+exec-native-final,native pricing,0,59,2,-1,exec,2,2853847130,2913604036,59756906,0,1,-1
+exec-native-final,native pricing,0,59,3,1,memory,0,2928189775,2947102308,18912533,0,1,-1
+exec-native-final,native pricing,0,59,3,1,pipe,0,2947768213,2959025719,11257506,0,1,-1
+exec-native-final,native pricing,0,59,3,1,exec,0,2959653393,3021825222,62171829,0,1,-1
+exec-native-final,native pricing,0,59,3,1,memory,1,3022505007,3040684574,18179567,0,1,-1
+exec-native-final,native pricing,0,59,3,1,pipe,1,3041404460,3053693709,12289249,0,1,-1
+exec-native-final,native pricing,0,59,3,1,exec,1,3054324072,3117347070,63022998,0,1,-1
+exec-native-final,native pricing,0,59,3,1,memory,2,3117932683,3135997948,18065265,0,1,-1
+exec-native-final,native pricing,0,59,3,1,pipe,2,3136928798,3148878170,11949372,0,1,-1
+exec-native-final,native pricing,0,59,3,1,exec,2,3149569295,3212144493,62575198,0,1,-1
+exec-native-final,native pricing,0,59,4,-1,memory,0,3224190606,3241903623,17713017,0,1,-1
+exec-native-final,native pricing,0,59,4,-1,pipe,0,3242648800,3254907208,12258408,0,1,-1
+exec-native-final,native pricing,0,59,4,-1,exec,0,3255545922,3317445215,61899293,0,1,-1
+exec-native-final,native pricing,0,59,4,-1,memory,1,3318045198,3335913539,17868341,0,1,-1
+exec-native-final,native pricing,0,59,4,-1,pipe,1,3336874010,3348985034,12111024,0,1,-1
+exec-native-final,native pricing,0,59,4,-1,exec,1,3349641709,3416559492,66917783,0,1,-1
+exec-native-final,native pricing,0,59,4,-1,memory,2,3417140625,3435300402,18159777,0,1,-1
+exec-native-final,native pricing,0,59,4,-1,pipe,2,3436081929,3448299196,12217267,0,1,-1
+exec-native-final,native pricing,0,59,4,-1,exec,2,3449113124,3513252756,64139632,0,1,-1
+exec-native-final,native pricing,1,60,0,-1,pipe,0,1848079062,1900152631,52073569,0,1,-1
+exec-native-final,native pricing,1,60,0,-1,exec,0,1901371347,2022420854,121049507,0,1,-1
+exec-native-final,native pricing,1,60,0,-1,memory,0,2023042167,2084924900,61882733,0,1,-1
+exec-native-final,native pricing,1,60,0,-1,pipe,1,2085863811,2098196760,12332949,0,1,-1
+exec-native-final,native pricing,1,60,0,-1,exec,1,2098866125,2177473784,78607659,0,1,-1
+exec-native-final,native pricing,1,60,0,-1,memory,1,2178039066,2196385087,18346021,0,1,-1
+exec-native-final,native pricing,1,60,0,-1,pipe,2,2197066462,2209737269,12670807,0,1,-1
+exec-native-final,native pricing,1,60,0,-1,exec,2,2210450935,2284786499,74335564,0,1,-1
+exec-native-final,native pricing,1,60,0,-1,memory,2,2285393022,2302912805,17519783,0,1,-1
+exec-native-final,native pricing,1,60,1,-1,pipe,0,2312106116,2323804172,11698056,0,1,-1
+exec-native-final,native pricing,1,60,1,-1,exec,0,2324982008,2395902858,70920850,0,1,-1
+exec-native-final,native pricing,1,60,1,-1,memory,0,2396611114,2420625069,24013955,0,1,-1
+exec-native-final,native pricing,1,60,1,-1,pipe,1,2421411466,2433664564,12253098,0,1,-1
+exec-native-final,native pricing,1,60,1,-1,exec,1,2434264477,2494591256,60326779,0,1,-1
+exec-native-final,native pricing,1,60,1,-1,memory,1,2497296665,2514998282,17701617,0,1,-1
+exec-native-final,native pricing,1,60,1,-1,pipe,2,2515674057,2528448456,12774399,0,1,-1
+exec-native-final,native pricing,1,60,1,-1,exec,2,2529071550,2589884399,60812849,0,1,-1
+exec-native-final,native pricing,1,60,1,-1,memory,2,2590551674,2609258513,18706839,0,1,-1
+exec-native-final,native pricing,1,60,2,-1,pipe,0,2632168204,2643351278,11183074,0,1,-1
+exec-native-final,native pricing,1,60,2,-1,exec,0,2643915110,2704411143,60496033,0,1,-1
+exec-native-final,native pricing,1,60,2,-1,memory,0,2705006896,2722481608,17474712,0,1,-1
+exec-native-final,native pricing,1,60,2,-1,pipe,1,2723159183,2734911460,11752277,0,1,-1
+exec-native-final,native pricing,1,60,2,-1,exec,1,2735511643,2799553123,64041480,0,1,-1
+exec-native-final,native pricing,1,60,2,-1,memory,1,2800363741,2818156870,17793129,0,1,-1
+exec-native-final,native pricing,1,60,2,-1,pipe,2,2818858555,2831205885,12347330,0,1,-1
+exec-native-final,native pricing,1,60,2,-1,exec,2,2831806778,2890878680,59071902,0,1,-1
+exec-native-final,native pricing,1,60,2,-1,memory,2,2891488403,2909630480,18142077,0,1,-1
+exec-native-final,native pricing,1,60,3,-1,pipe,0,2928115703,2939455541,11339838,0,1,-1
+exec-native-final,native pricing,1,60,3,-1,exec,0,2940078145,3002517790,62439645,0,1,-1
+exec-native-final,native pricing,1,60,3,-1,memory,0,3003132383,3021162367,18029984,0,1,-1
+exec-native-final,native pricing,1,60,3,-1,pipe,1,3021905234,3033769863,11864629,0,1,-1
+exec-native-final,native pricing,1,60,3,-1,exec,1,3034391157,3098035688,63644531,0,1,-1
+exec-native-final,native pricing,1,60,3,-1,memory,1,3098714873,3116436250,17721377,0,1,-1
+exec-native-final,native pricing,1,60,3,-1,pipe,2,3117094505,3128420882,11326377,0,1,-1
+exec-native-final,native pricing,1,60,3,-1,exec,2,3128994825,3191890420,62895595,0,1,-1
+exec-native-final,native pricing,1,60,3,-1,memory,2,3192744279,3210775793,18031514,0,1,-1
+exec-native-final,native pricing,1,60,4,-1,pipe,0,3224092074,3236074926,11982852,0,1,-1
+exec-native-final,native pricing,1,60,4,-1,exec,0,3236688469,3299273618,62585149,0,1,-1
+exec-native-final,native pricing,1,60,4,-1,memory,0,3299911612,3317573318,17661706,0,1,-1
+exec-native-final,native pricing,1,60,4,-1,pipe,1,3318293963,3330099062,11805099,0,1,-1
+exec-native-final,native pricing,1,60,4,-1,exec,1,3330681144,3394667983,63986839,0,1,-1
+exec-native-final,native pricing,1,60,4,-1,memory,1,3395339098,3413383812,18044714,0,1,-1
+exec-native-final,native pricing,1,60,4,-1,pipe,2,3414114748,3426722574,12607826,0,1,-1
+exec-native-final,native pricing,1,60,4,-1,exec,2,3427351868,3490356365,63004497,0,1,-1
+exec-native-final,native pricing,1,60,4,-1,memory,2,3491000699,3509125536,18124837,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,0,-1,memory,0,6416725247,6504966460,88241213,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,0,-1,pipe,0,6506239877,6534854498,28614621,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,0,-1,exec,0,6537140796,6656742538,119601742,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,0,-1,memory,1,6657778291,6678210676,20432385,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,0,-1,pipe,1,6679206298,6692770777,13564479,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,0,-1,exec,1,6694120866,6786900976,92780110,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,0,-1,memory,2,6789107753,6855404957,66297204,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,0,-1,pipe,2,6858951423,6905710561,46759138,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,0,-1,exec,2,6908317767,7114942095,206624328,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,1,0,memory,0,7288221392,7312262105,24040713,0,1,0
+memory-linked-forward,matched treatment pricing,0,63,1,0,pipe,0,7313249957,7327335777,14085820,0,1,0
+memory-linked-forward,matched treatment pricing,0,63,1,0,exec,0,7328348099,7407628220,79280121,0,1,0
+memory-linked-forward,matched treatment pricing,0,63,1,0,memory,1,7409044431,7427567646,18523215,0,1,0
+memory-linked-forward,matched treatment pricing,0,63,1,0,pipe,1,7428649819,7441681827,13032008,0,1,0
+memory-linked-forward,matched treatment pricing,0,63,1,0,exec,1,7442601297,7511472586,68871289,0,1,0
+memory-linked-forward,matched treatment pricing,0,63,1,0,memory,2,7512400036,7531069064,18669028,0,1,0
+memory-linked-forward,matched treatment pricing,0,63,1,0,pipe,2,7532151507,7545935522,13784015,0,1,0
+memory-linked-forward,matched treatment pricing,0,63,1,0,exec,2,7546863251,7610068600,63205349,0,1,0
+memory-linked-forward,matched treatment pricing,0,63,2,-1,memory,0,7764100137,7782084911,17984774,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,2,-1,pipe,0,7783136903,7795836824,12699921,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,2,-1,exec,0,7796776834,7864289565,67512731,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,2,-1,memory,1,7865163223,7887250715,22087492,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,2,-1,pipe,1,7888431610,7901684273,13252663,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,2,-1,exec,1,7902634903,7967996998,65362095,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,2,-1,memory,2,7968963928,7993507152,24543224,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,2,-1,pipe,2,7994601535,8008245646,13644111,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,2,-1,exec,2,8009169956,8075643914,66473958,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,3,1,memory,0,8229173259,8249188006,20014747,0,1,1
+memory-linked-forward,matched treatment pricing,0,63,3,1,pipe,0,8250236839,8263825719,13588880,0,1,1
+memory-linked-forward,matched treatment pricing,0,63,3,1,exec,0,8264850910,8333542266,68691356,0,1,1
+memory-linked-forward,matched treatment pricing,0,63,3,1,memory,1,8336532060,8359245875,22713815,0,1,1
+memory-linked-forward,matched treatment pricing,0,63,3,1,pipe,1,8360325498,8375662715,15337217,0,1,1
+memory-linked-forward,matched treatment pricing,0,63,3,1,exec,1,8376793629,8463105821,86312192,0,1,1
+memory-linked-forward,matched treatment pricing,0,63,3,1,memory,2,8464324227,8488323229,23999002,0,1,1
+memory-linked-forward,matched treatment pricing,0,63,3,1,pipe,2,8489348291,8503238127,13889836,0,1,1
+memory-linked-forward,matched treatment pricing,0,63,3,1,exec,2,8504243379,8571326300,67082921,0,1,1
+memory-linked-forward,matched treatment pricing,0,63,4,-1,memory,0,8728110485,8748904689,20794204,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,4,-1,pipe,0,8749985762,8763461770,13476008,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,4,-1,exec,0,8764458841,8831729626,67270785,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,4,-1,memory,1,8832873721,8857177629,24303908,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,4,-1,pipe,1,8858172731,8870401092,12228361,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,4,-1,exec,1,8871286281,8937092585,65806304,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,4,-1,memory,2,8938026075,8956411487,18385412,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,4,-1,pipe,2,8957365757,8969918695,12552938,0,1,-1
+memory-linked-forward,matched treatment pricing,0,63,4,-1,exec,2,8970771043,9030830855,60059812,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,0,-1,pipe,0,6420122079,6459208043,39085964,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,0,-1,exec,0,6461345269,6581763439,120418170,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,0,-1,memory,0,6583163888,6660096590,76932702,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,0,-1,pipe,1,6661217074,6674335544,13118470,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,0,-1,exec,1,6675172692,6762253940,87081248,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,0,-1,memory,1,6763288892,6799237449,35948557,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,0,-1,pipe,2,6803645893,6854364845,50718952,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,0,-1,exec,2,6858873151,7088569182,229696031,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,0,-1,memory,2,7092256621,7157727158,65470537,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,1,-1,pipe,0,7288293364,7301974216,13680852,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,1,-1,exec,0,7302760323,7369454786,66694463,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,1,-1,memory,0,7370937137,7391975966,21038829,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,1,-1,pipe,1,7393109051,7407119800,14010749,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,1,-1,exec,1,7408319475,7473085597,64766122,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,1,-1,memory,1,7474070218,7507751657,33681439,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,1,-1,pipe,2,7508932222,7521269755,12337533,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,1,-1,exec,2,7522146364,7587459788,65313424,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,1,-1,memory,2,7588730935,7608472506,19741571,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,2,-1,pipe,0,7761443080,7775600052,14156972,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,2,-1,exec,0,7776750617,7841148141,64397524,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,2,-1,memory,0,7842078201,7862252891,20174690,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,2,-1,pipe,1,7863259133,7876197399,12938266,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,2,-1,exec,1,7877087108,7941628475,64541367,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,2,-1,memory,1,7942664327,7963177165,20512838,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,2,-1,pipe,2,7964584065,7977230485,12646420,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,2,-1,exec,2,7978246206,8045607414,67361208,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,2,-1,memory,2,8046591805,8066287625,19695820,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,3,-1,pipe,0,8229490726,8242676427,13185701,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,3,-1,exec,0,8243544676,8312842474,69297798,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,3,-1,memory,0,8313794635,8335568709,21774074,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,3,-1,pipe,1,8338362239,8353051282,14689043,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,3,-1,exec,1,8353868070,8440275974,86407904,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,3,-1,memory,1,8441207904,8463034259,21826355,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,3,-1,pipe,2,8464310426,8477588310,13277884,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,3,-1,exec,2,8478458998,8544588429,66129431,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,3,-1,memory,2,8545574500,8564729479,19154979,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,4,-1,pipe,0,8728088665,8742371490,14282825,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,4,-1,exec,0,8743284909,8811010934,67726025,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,4,-1,memory,0,8812070557,8830496920,18426363,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,4,-1,pipe,1,8831468161,8843678921,12210760,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,4,-1,exec,1,8845453629,8910989898,65536269,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,4,-1,memory,1,8911900027,8930226838,18326811,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,4,-1,pipe,2,8931211399,8943931041,12719642,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,4,-1,exec,2,8944887711,9008274074,63386363,0,1,-1
+memory-linked-forward,matched treatment pricing,1,64,4,-1,memory,2,9009142092,9027137486,17995394,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,0,-1,memory,0,4956921890,5061331911,104410021,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,0,-1,pipe,0,5062749800,5083639092,20889292,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,0,-1,exec,0,5085109533,5195782310,110672777,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,0,-1,memory,1,5196903879,5217484681,20580802,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,0,-1,pipe,1,5218537227,5232495770,13958543,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,0,-1,exec,1,5233428412,5307916828,74488416,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,0,-1,memory,2,5308796719,5339032674,30235955,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,0,-1,pipe,2,5340279957,5353002877,12722920,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,0,-1,exec,2,5353841846,5425026338,71184492,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,1,1,memory,0,5572092054,5591084740,18992686,0,1,1
+memory-linked-reverse,matched treatment pricing,0,59,1,1,pipe,0,5592270271,5605184268,12913997,0,1,1
+memory-linked-reverse,matched treatment pricing,0,59,1,1,exec,0,5606621668,5673864763,67243095,0,1,1
+memory-linked-reverse,matched treatment pricing,0,59,1,1,memory,1,5674764984,5693085958,18320974,0,1,1
+memory-linked-reverse,matched treatment pricing,0,59,1,1,pipe,1,5694058871,5707728474,13669603,0,1,1
+memory-linked-reverse,matched treatment pricing,0,59,1,1,exec,1,5708737409,5772677950,63940541,0,1,1
+memory-linked-reverse,matched treatment pricing,0,59,1,1,memory,2,5773520109,5792414662,18894553,0,1,1
+memory-linked-reverse,matched treatment pricing,0,59,1,1,pipe,2,5793510150,5806635024,13124874,0,1,1
+memory-linked-reverse,matched treatment pricing,0,59,1,1,exec,2,5807571616,5874700148,67128532,0,1,1
+memory-linked-reverse,matched treatment pricing,0,59,2,-1,memory,0,6024104114,6042939976,18835862,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,2,-1,pipe,0,6043954321,6057297152,13342831,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,2,-1,exec,0,6058311637,6120520139,62208502,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,2,-1,memory,1,6121348617,6139788385,18439768,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,2,-1,pipe,1,6140925044,6153367415,12442371,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,2,-1,exec,1,6154274656,6217202502,62927846,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,2,-1,memory,2,6218030481,6236895243,18864762,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,2,-1,pipe,2,6237935069,6250365229,12430160,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,2,-1,exec,2,6251286831,6314162805,62875974,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,3,0,memory,0,6469014440,6492203782,23189342,0,1,0
+memory-linked-reverse,matched treatment pricing,0,59,3,0,pipe,0,6493160675,6504872420,11711745,0,1,0
+memory-linked-reverse,matched treatment pricing,0,59,3,0,exec,0,6505740500,6567349351,61608851,0,1,0
+memory-linked-reverse,matched treatment pricing,0,59,3,0,memory,1,6568245972,6586479522,18233550,0,1,0
+memory-linked-reverse,matched treatment pricing,0,59,3,0,pipe,1,6587360953,6599685849,12324896,0,1,0
+memory-linked-reverse,matched treatment pricing,0,59,3,0,exec,1,6600565579,6660534343,59968764,0,1,0
+memory-linked-reverse,matched treatment pricing,0,59,3,0,memory,2,6661337881,6681348383,20010502,0,1,0
+memory-linked-reverse,matched treatment pricing,0,59,3,0,pipe,2,6682363198,6695205232,12842034,0,1,0
+memory-linked-reverse,matched treatment pricing,0,59,3,0,exec,2,6696150145,6757532217,61382072,0,1,0
+memory-linked-reverse,matched treatment pricing,0,59,4,-1,memory,0,6896143011,6916413742,20270731,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,4,-1,pipe,0,6917352324,6930644374,13292050,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,4,-1,exec,0,6931503114,6994798322,63295208,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,4,-1,memory,1,6995640582,7014296897,18656315,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,4,-1,pipe,1,7015334243,7027946229,12611986,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,4,-1,exec,1,7028920972,7091197986,62277014,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,4,-1,memory,2,7092294984,7109977055,17682071,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,4,-1,pipe,2,7110936879,7122837500,11900621,0,1,-1
+memory-linked-reverse,matched treatment pricing,0,59,4,-1,exec,2,7123696670,7185194376,61497706,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,0,-1,pipe,0,4956768485,5000068312,43299827,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,0,-1,exec,0,5002019270,5121083527,119064257,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,0,-1,memory,0,5122685213,5197481369,74796156,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,0,-1,pipe,1,5198757753,5211569466,12811713,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,0,-1,exec,1,5212447137,5295160937,82713800,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,0,-1,memory,1,5296179082,5314368901,18189819,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,0,-1,pipe,2,5315245992,5327492495,12246503,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,0,-1,exec,2,5328690547,5394097338,65406791,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,0,-1,memory,2,5395036681,5414611168,19574487,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,1,-1,pipe,0,5572426395,5588438039,16011644,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,1,-1,exec,0,5589298349,5667767942,78469593,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,1,-1,memory,0,5668769277,5687292597,18523320,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,1,-1,pipe,1,5688423137,5701081484,12658347,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,1,-1,exec,1,5701938844,5767034045,65095201,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,1,-1,memory,1,5767956206,5787830234,19874028,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,1,-1,pipe,2,5788832038,5801317690,12485652,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,1,-1,exec,2,5802345406,5869124985,66779579,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,1,-1,memory,2,5870093039,5890445382,20352343,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,2,-1,pipe,0,6024280241,6039149075,14868834,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,2,-1,exec,0,6040061546,6102420283,62358737,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,2,-1,memory,0,6103353875,6121906087,18552212,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,2,-1,pipe,1,6122860190,6134689209,11829019,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,2,-1,exec,1,6135524558,6199194279,63669721,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,2,-1,memory,1,6200155743,6218684423,18528680,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,2,-1,pipe,2,6219651837,6231967953,12316116,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,2,-1,exec,2,6232843093,6295954915,63111822,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,2,-1,memory,2,6297068314,6315633266,18564952,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,3,-1,pipe,0,6468794212,6481633886,12839674,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,3,-1,exec,0,6482464815,6553022595,70557780,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,3,-1,memory,0,6553982818,6572530980,18548162,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,3,-1,pipe,1,6573459382,6584814765,11355383,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,3,-1,exec,1,6585619882,6645565645,59945763,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,3,-1,memory,1,6646412725,6664280153,17867428,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,3,-1,pipe,2,6665189454,6676807356,11617902,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,3,-1,exec,2,6677620974,6740235179,62614205,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,3,-1,memory,2,6741095439,6758897095,17801656,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,4,-1,pipe,0,6892417022,6905197414,12780392,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,4,-1,exec,0,6906046183,6967362584,61316401,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,4,-1,memory,0,6968308966,6991413295,23104329,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,4,-1,pipe,1,6992428690,7004736516,12307826,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,4,-1,exec,1,7005626337,7067630291,62003954,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,4,-1,memory,1,7068718099,7087186077,18467978,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,4,-1,pipe,2,7088198752,7100653733,12454981,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,4,-1,exec,2,7101511562,7161356712,59845150,0,1,-1
+memory-linked-reverse,matched treatment pricing,1,60,4,-1,memory,2,7162236412,7181242369,19005957,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,0,-1,memory,0,5368648707,5510783841,142135134,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,0,-1,pipe,0,5513467173,5541535134,28067961,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,0,-1,exec,0,5544950913,5668733671,123782758,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,0,-1,memory,1,5669863187,5689638106,19774919,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,0,-1,pipe,1,5690624279,5703259871,12635592,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,0,-1,exec,1,5704897719,5781202318,76304599,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,0,-1,memory,2,5782224171,5821285516,39061345,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,0,-1,pipe,2,5822631828,5835109547,12477719,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,0,-1,exec,2,5836067099,5917988547,81921448,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,1,0,memory,0,6016265325,6050740323,34474998,0,1,0
+memory-linked-counted,instrumented; excluded,0,59,1,0,pipe,0,6053322103,6078119778,24797675,0,1,0
+memory-linked-counted,instrumented; excluded,0,59,1,0,exec,0,6081603069,6284189913,202586844,0,1,0
+memory-linked-counted,instrumented; excluded,0,59,1,0,memory,1,6285644007,6374897585,89253578,0,1,0
+memory-linked-counted,instrumented; excluded,0,59,1,0,pipe,1,6378889508,6410579942,31690434,0,1,0
+memory-linked-counted,instrumented; excluded,0,59,1,0,exec,1,6413698974,6593365168,179666194,0,1,0
+memory-linked-counted,instrumented; excluded,0,59,1,0,memory,2,6598062987,6666817970,68754983,0,1,0
+memory-linked-counted,instrumented; excluded,0,59,1,0,pipe,2,6668384526,6684670874,16286348,0,1,0
+memory-linked-counted,instrumented; excluded,0,59,1,0,exec,2,6685664587,6781313153,95648566,0,1,0
+memory-linked-counted,instrumented; excluded,0,59,2,-1,memory,0,6888731522,6912142824,23411302,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,2,-1,pipe,0,6913238950,6926675971,13437021,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,2,-1,exec,0,6928112644,7003163444,75050800,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,2,-1,memory,1,7004102665,7033796314,29693649,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,2,-1,pipe,1,7035126704,7048917094,13790390,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,2,-1,exec,1,7049827865,7119183762,69355897,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,2,-1,memory,2,7120465742,7139353260,18887518,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,2,-1,pipe,2,7140377753,7153364234,12986481,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,2,-1,exec,2,7154260335,7220140401,65880066,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,3,1,memory,0,7360372441,7379624197,19251756,0,1,1
+memory-linked-counted,instrumented; excluded,0,59,3,1,pipe,0,7380666261,7393559100,12892839,0,1,1
+memory-linked-counted,instrumented; excluded,0,59,3,1,exec,0,7394467991,7478291454,83823463,0,1,1
+memory-linked-counted,instrumented; excluded,0,59,3,1,memory,1,7480125516,7507476940,27351424,0,1,1
+memory-linked-counted,instrumented; excluded,0,59,3,1,pipe,1,7508482243,7529444179,20961936,0,1,1
+memory-linked-counted,instrumented; excluded,0,59,3,1,exec,1,7530583105,7623160361,92577256,0,1,1
+memory-linked-counted,instrumented; excluded,0,59,3,1,memory,2,7624900201,7649902471,25002270,0,1,1
+memory-linked-counted,instrumented; excluded,0,59,3,1,pipe,2,7651010226,7667381076,16370850,0,1,1
+memory-linked-counted,instrumented; excluded,0,59,3,1,exec,2,7668387689,7789142857,120755168,0,1,1
+memory-linked-counted,instrumented; excluded,0,59,4,-1,memory,0,8028457603,8082676660,54219057,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,4,-1,pipe,0,8085253629,8101128667,15875038,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,4,-1,exec,0,8102263913,8181018178,78754265,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,4,-1,memory,1,8181884189,8201231257,19347068,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,4,-1,pipe,1,8202337453,8216158763,13821310,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,4,-1,exec,1,8217091484,8290537576,73446092,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,4,-1,memory,2,8291461178,8310513489,19052311,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,4,-1,pipe,2,8311577124,8324593996,13016872,0,1,-1
+memory-linked-counted,instrumented; excluded,0,59,4,-1,exec,2,8325560568,8399561753,74001185,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,0,-1,pipe,0,5372116348,5413877735,41761387,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,0,-1,exec,0,5421786129,5569474251,147688122,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,0,-1,memory,0,5570408023,5640075867,69667844,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,0,-1,pipe,1,5641511160,5656225341,14714181,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,0,-1,exec,1,5657406049,5745343457,87937408,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,0,-1,memory,1,5746363870,5765914383,19550513,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,0,-1,pipe,2,5766959398,5780179084,13219686,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,0,-1,exec,2,5781060284,5852337236,71276952,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,0,-1,memory,2,5853536644,5873755562,20218918,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,1,-1,pipe,0,6020082293,6041555551,21473258,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,1,-1,exec,0,6042401911,6243257315,200855404,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,1,-1,memory,0,6245369054,6283818955,38449901,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,1,-1,pipe,1,6285098524,6320728470,35629946,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,1,-1,exec,1,6322138263,6507003287,184865024,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,1,-1,memory,1,6508176504,6553430903,45254399,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,1,-1,pipe,2,6556274368,6581293348,25018980,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,1,-1,exec,2,6582663330,6710195325,127531995,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,1,-1,memory,2,6711150748,6734341615,23190867,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,2,-1,pipe,0,6888120558,6906059763,17939205,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,2,-1,exec,0,6907296852,6992911146,85614294,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,2,-1,memory,0,6993882799,7013112494,19229695,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,2,-1,pipe,1,7014065076,7027110089,13045013,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,2,-1,exec,1,7027960538,7096536197,68575659,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,2,-1,memory,1,7097510170,7122888238,25378068,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,2,-1,pipe,2,7123871431,7136307359,12435928,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,2,-1,exec,2,7137156039,7204626322,67470283,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,2,-1,memory,2,7205575714,7224826400,19250686,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,3,-1,pipe,0,7364135618,7377734473,13598855,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,3,-1,exec,0,7378561733,7443251032,64689299,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,3,-1,memory,0,7444191523,7467010512,22818989,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,3,-1,pipe,1,7468283352,7483543275,15259923,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,3,-1,exec,1,7484489327,7585820516,101331189,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,3,-1,memory,1,7587270469,7611241805,23971336,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,3,-1,pipe,2,7612350440,7629081668,16731228,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,3,-1,exec,2,7630036170,7742365753,112329583,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,3,-1,memory,2,7743890229,7775093392,31203163,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,4,-1,pipe,0,8028438163,8052344617,23906454,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,4,-1,exec,0,8053291059,8137601592,84310533,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,4,-1,memory,0,8138656727,8168464928,29808201,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,4,-1,pipe,1,8169637215,8182900012,13262797,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,4,-1,exec,1,8183784843,8261941294,78156451,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,4,-1,memory,1,8262938967,8286219036,23280069,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,4,-1,pipe,2,8287220130,8300306353,13086223,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,4,-1,exec,2,8301224074,8369285041,68060967,0,1,-1
+memory-linked-counted,instrumented; excluded,1,60,4,-1,memory,2,8370340536,8390485293,20144757,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,0,-1,memory,0,4664350025,4777685163,113335138,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,0,-1,pipe,0,4779634385,4806263618,26629233,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,0,-1,exec,0,4808916586,4934002320,125085734,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,0,-1,memory,1,4935321219,4961523262,26202043,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,0,-1,pipe,1,4962865611,4975091579,12225968,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,0,-1,exec,1,4975880606,5049111657,73231051,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,0,-1,memory,2,5050107049,5068757256,18650207,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,0,-1,pipe,2,5069731198,5081375312,11644114,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,0,-1,exec,2,5082342603,5160169825,77827222,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,1,0,memory,0,5232144788,5251987662,19842874,0,1,0
+memory-joined-helper-counted,instrumented; excluded,0,59,1,0,pipe,0,5253152538,5266640023,13487485,0,1,0
+memory-joined-helper-counted,instrumented; excluded,0,59,1,0,exec,0,5267634484,5334750792,67116308,0,1,0
+memory-joined-helper-counted,instrumented; excluded,0,59,1,0,memory,1,5335666572,5354949593,19283021,0,1,0
+memory-joined-helper-counted,instrumented; excluded,0,59,1,0,pipe,1,5356472577,5370008762,13536185,0,1,0
+memory-joined-helper-counted,instrumented; excluded,0,59,1,0,exec,1,5370883002,5433128952,62245950,0,1,0
+memory-joined-helper-counted,instrumented; excluded,0,59,1,0,memory,2,5434061603,5456380851,22319248,0,1,0
+memory-joined-helper-counted,instrumented; excluded,0,59,1,0,pipe,2,5457427534,5470320346,12892812,0,1,0
+memory-joined-helper-counted,instrumented; excluded,0,59,1,0,exec,2,5471231785,5534008078,62776293,0,1,0
+memory-joined-helper-counted,instrumented; excluded,0,59,2,-1,memory,0,5676280398,5703722478,27442080,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,2,-1,pipe,0,5704976505,5718806398,13829893,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,2,-1,exec,0,5719736638,5781341725,61605087,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,2,-1,memory,1,5782227224,5807957097,25729873,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,2,-1,pipe,1,5809087011,5822254699,13167688,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,2,-1,exec,1,5823113448,5884493130,61379682,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,2,-1,memory,2,5885473421,5904321223,18847802,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,2,-1,pipe,2,5905372496,5917976532,12604036,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,2,-1,exec,2,5918944783,5982478432,63533649,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,3,1,memory,0,6108360084,6127449382,19089298,0,1,1
+memory-joined-helper-counted,instrumented; excluded,0,59,3,1,pipe,0,6128558466,6141072519,12514053,0,1,1
+memory-joined-helper-counted,instrumented; excluded,0,59,3,1,exec,0,6141975769,6205537549,63561780,0,1,1
+memory-joined-helper-counted,instrumented; excluded,0,59,3,1,memory,1,6206366167,6224982184,18616017,0,1,1
+memory-joined-helper-counted,instrumented; excluded,0,59,3,1,pipe,1,6226028957,6238767275,12738318,0,1,1
+memory-joined-helper-counted,instrumented; excluded,0,59,3,1,exec,1,6239688095,6302848066,63159971,0,1,1
+memory-joined-helper-counted,instrumented; excluded,0,59,3,1,memory,2,6303741066,6322725811,18984745,0,1,1
+memory-joined-helper-counted,instrumented; excluded,0,59,3,1,pipe,2,6323779324,6336754267,12974943,0,1,1
+memory-joined-helper-counted,instrumented; excluded,0,59,3,1,exec,2,6337685328,6401621516,63936188,0,1,1
+memory-joined-helper-counted,instrumented; excluded,0,59,4,-1,memory,0,6548168520,6568403922,20235402,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,4,-1,pipe,0,6569480215,6582141802,12661587,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,4,-1,exec,0,6583102293,6645865655,62763362,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,4,-1,memory,1,6646849757,6665863033,19013276,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,4,-1,pipe,1,6666922186,6680382330,13460144,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,4,-1,exec,1,6681298380,6743190003,61891623,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,4,-1,memory,2,6744272567,6763206651,18934084,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,4,-1,pipe,2,6764323195,6778580337,14257142,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,0,59,4,-1,exec,2,6779630320,6842356821,62726501,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,0,-1,pipe,0,4664518939,4707998189,43479250,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,0,-1,exec,0,4711301391,4845278131,133976740,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,0,-1,memory,0,4846346504,4865383780,19037276,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,0,-1,pipe,1,4866435513,4881010652,14575139,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,0,-1,exec,1,4882132966,4961291607,79158641,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,0,-1,memory,1,4962316779,4983854650,21537871,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,0,-1,pipe,2,4984952374,4997920008,12967634,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,0,-1,exec,2,4998769246,5066134059,67364813,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,0,-1,memory,2,5066971657,5085196856,18225199,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,1,-1,pipe,0,5232079017,5243983727,11904710,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,1,-1,exec,0,5244928018,5312944755,68016737,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,1,-1,memory,0,5313949147,5332170315,18221168,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,1,-1,pipe,1,5333252609,5345278712,12026103,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,1,-1,exec,1,5346106900,5407239246,61132346,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,1,-1,memory,1,5408217958,5426373065,18155107,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,1,-1,pipe,2,5427308075,5439687746,12379671,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,1,-1,exec,2,5440595406,5500579107,59983701,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,1,-1,memory,2,5501522747,5519866958,18344211,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,2,-1,pipe,0,5676083084,5688848023,12764939,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,2,-1,exec,0,5690230113,5750062361,59832248,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,2,-1,memory,0,5750993361,5768881802,17888441,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,2,-1,pipe,1,5769869014,5782390168,12521154,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,2,-1,exec,1,5783279067,5843631097,60352030,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,2,-1,memory,1,5844674429,5862996450,18322021,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,2,-1,pipe,2,5863962221,5875858831,11896610,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,2,-1,exec,2,5876788141,5936630560,59842419,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,2,-1,memory,2,5937559050,5955526703,17967653,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,3,-1,pipe,0,6112170378,6125161992,12991614,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,3,-1,exec,0,6125993080,6188545737,62552657,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,3,-1,memory,0,6189437947,6207303567,17865620,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,3,-1,pipe,1,6208362221,6219523335,11161114,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,3,-1,exec,1,6220436865,6281050390,60613525,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,3,-1,memory,1,6282005061,6300817892,18812831,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,3,-1,pipe,2,6301782223,6313656003,11873780,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,3,-1,exec,2,6314499011,6374508853,60009842,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,3,-1,memory,2,6375414183,6393306984,17892801,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,4,-1,pipe,0,6552075395,6564219150,12143755,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,4,-1,exec,0,6565075989,6624796895,59720906,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,4,-1,memory,0,6625755366,6643674538,17919172,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,4,-1,pipe,1,6644659409,6656395636,11736227,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,4,-1,exec,1,6657227944,6715850795,58622851,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,4,-1,memory,1,6716954630,6734836201,17881571,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,4,-1,pipe,2,6736096358,6748648823,12552465,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,4,-1,exec,2,6749515031,6807875787,58360756,0,1,-1
+memory-joined-helper-counted,instrumented; excluded,1,60,4,-1,memory,2,6809026463,6827680060,18653597,0,1,-1

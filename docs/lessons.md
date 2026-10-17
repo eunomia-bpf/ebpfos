@@ -975,6 +975,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Measurement
 
+- [Opaque fentry argument observations](lessons/opaque-fentry-argument-observation.md) — A working count-only probe did not authorize direct access to an incomplete argument; a checked stock helper supplied the counted-only observation.
+
 - [Differential request words were mislabeled as call arguments](lessons/differential-request-words-versus-call-arguments.md) — An extract shifted names across transport words and omitted caller masks, misdescribing the domain of a matching four-argument comparison.
 - [Native continuation cost depends on work and loop organization](lessons/px2-native-continuation-size-and-cost.md) — Direct-call steps amortized state work differently across workloads, and fewer entries did not always reduce cycles.
 - [Unmapped user pages were counted as physically reclaimed](lessons/unmapped-user-pages-versus-physical-reclamation.md) — August retirement counted poisoning and failed old-address probes; it did not measure final physical-page release.

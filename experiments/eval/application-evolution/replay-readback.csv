@@ -1,0 +1,6 @@
+check,actual,passed,new_KVM_calls
+derived compressed replay members byte equal,85,True,0
+actual guest tables reproduce byte for byte,16,True,0
+pricing controller byte equal after conditional instrumentation,1,True,0
+independent online decision recomputation,2,True,0
+host compiler controls; 41010 native effect pairs,6,True,0

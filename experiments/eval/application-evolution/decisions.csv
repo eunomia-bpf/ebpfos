@@ -1,0 +1,5 @@
+arm,role,pid,faster_all_native_and_original_brackets,minimum_saving_ns,remaining_jobs,guest_qualification_ns,setup_fits,keep,selection_ns,result,policy
+memory-linked-forward,matched treatment pricing,63,0,0,100,2896774130,0,0,13270,0,all3_repeats_5percent_and_guest_cost
+memory-linked-reverse,matched treatment pricing,59,0,0,100,2527700830,0,0,14021,0,all3_repeats_5percent_and_guest_cost
+memory-linked-counted,instrumented; excluded,59,0,0,100,3546144226,0,0,13990,0,all3_repeats_5percent_and_guest_cost
+memory-joined-helper-counted,instrumented; excluded,59,0,0,100,2490462156,0,0,15191,0,all3_repeats_5percent_and_guest_cost

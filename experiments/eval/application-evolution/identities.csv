@@ -1,0 +1,13 @@
+role,path,bytes,sha256
+execution-image,results/rt-task-sleeping-20261017-01/execution-image/bzImage,3453952,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f
+native BTF,results/rt-task-sleeping-20261017-01/execution-image/vmlinux,78124376,0b77bd998940bfb8c4def76d8b08e734ea70b85f0ba237247f0178693d7a879a
+pricing controller,.build/wk-application-evolution-current/controller,6976616,0f81b0d1c8cdc71f8f51bcbad75ed31f83668213974b329a9778355b3efce080
+counted controller,.build/wk-application-evolution-current/controller-counted,6980752,dfdb79c4b2c77eaa87ebe66fdc19c3da83090e634bd50cd118f84f80e7d6a164
+input observer,.build/wk-application-evolution-current/observer-inputs.o,12848,f6942456c65e5987729b7978486026d67340170e82cf43d8e43ab12f08fe38c8
+SQLite library,.build/wk-application-evolution-current/libsqlite3.so.0,1468440,eac351cf84d688d1f9235e6165bd57555b31a491cd2f65e0dca67daa69036370
+memory version0,.build/wk-application-evolution-current/memory/v0.o,10904,569ffd9f47f9a6ebf51c4783fce9e1804a827cc37dd293bd8ea22aa0c63d8cef
+memory version1,.build/wk-application-evolution-current/memory/v1.o,11224,e3e7611ac3bfb787a0359c0e8eb23f667dca312b06d268ea9041a8911acc807b
+pipe version0,.build/wk-application-evolution-current/pipe/v0.o,7544,8b5b635f4c5ee4fcd7b424feffb92e08d8fe2c739344f66cf8e3e2fdb866f2f5
+pipe version1,.build/wk-application-evolution-current/pipe/v1.o,7600,2f23b52c0fc5daab8a0fe8a0622134be124c0680ba8de610bf1f67303a87fe86
+exec version0,.build/wk-application-evolution-current/exec/v0.o,213704,67b2c891e6d0fd19d3e5788ce74a42a0caee8b57c688e39e431905cfafaebc08
+exec version1,.build/wk-application-evolution-current/exec/v1.o,215088,28138b04e4c854af221cb6bd443fbe7554ab5b21efa9711b0d88f227b557e936

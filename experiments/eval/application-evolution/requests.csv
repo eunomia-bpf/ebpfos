@@ -1,0 +1,81 @@
+arm,role,group,pid,phase,version,begin_ns,end_ns,elapsed_ns,result,actual_selection_api
+pipe-native,initial native calibration; excluded,0,59,0,-1,1820114627,1820114687,60,0,False
+pipe-native,initial native calibration; excluded,0,59,1,0,2512163544,2512163604,60,0,False
+pipe-native,initial native calibration; excluded,0,59,2,-1,2824127241,2824127301,60,0,False
+pipe-native,initial native calibration; excluded,0,59,3,1,3148131514,3148131584,70,0,False
+pipe-native,initial native calibration; excluded,0,59,4,-1,3452113840,3452113900,60,0,False
+pipe-native,initial native calibration; excluded,1,60,0,-1,1820124917,1820124977,60,0,False
+pipe-native,initial native calibration; excluded,1,60,1,-1,2516062427,2516062477,50,0,False
+pipe-native,initial native calibration; excluded,1,60,2,-1,2824124951,2824125001,50,0,False
+pipe-native,initial native calibration; excluded,1,60,3,-1,3152162650,3152162770,120,0,False
+pipe-native,initial native calibration; excluded,1,60,4,-1,3452127741,3452127791,50,0,False
+pipe-native-final,native pricing,0,59,0,-1,1840099326,1840099396,70,0,False
+pipe-native-final,native pricing,0,59,1,0,2324105598,2324105658,60,0,False
+pipe-native-final,native pricing,0,59,2,-1,2688118779,2688118839,60,0,False
+pipe-native-final,native pricing,0,59,3,1,3032082654,3032082714,60,0,False
+pipe-native-final,native pricing,0,59,4,-1,3364123464,3364123534,70,0,False
+pipe-native-final,native pricing,1,60,0,-1,1840088586,1840088656,70,0,False
+pipe-native-final,native pricing,1,60,1,-1,2324065037,2324065277,240,0,False
+pipe-native-final,native pricing,1,60,2,-1,2688070228,2688070458,230,0,False
+pipe-native-final,native pricing,1,60,3,-1,3028146406,3028146666,260,0,False
+pipe-native-final,native pricing,1,60,4,-1,3364091753,3364091813,60,0,False
+memory-native-final,native pricing,0,65,0,-1,4868065619,4868065669,50,0,False
+memory-native-final,native pricing,0,65,1,0,5477005858,5477005918,60,0,False
+memory-native-final,native pricing,0,65,2,-1,5932078569,5932078629,60,0,False
+memory-native-final,native pricing,0,65,3,1,6368063278,6368063338,60,0,False
+memory-native-final,native pricing,0,65,4,-1,6812103963,6812104023,60,0,False
+memory-native-final,native pricing,1,66,0,-1,4868060649,4868060699,50,0,False
+memory-native-final,native pricing,1,66,1,-1,5476927066,5476927126,60,0,False
+memory-native-final,native pricing,1,66,2,-1,5932067299,5932067369,70,0,False
+memory-native-final,native pricing,1,66,3,-1,6368063058,6368063128,70,0,False
+memory-native-final,native pricing,1,66,4,-1,6812064543,6812064603,60,0,False
+exec-native-final,native pricing,0,59,0,-1,1848081462,1848081532,70,0,False
+exec-native-final,native pricing,0,59,1,0,2312077826,2312077896,70,0,False
+exec-native-final,native pricing,0,59,2,-1,2632291616,2632291676,60,0,False
+exec-native-final,native pricing,0,59,3,1,2928177295,2928177365,70,0,False
+exec-native-final,native pricing,0,59,4,-1,3224177436,3224177506,70,0,False
+exec-native-final,native pricing,1,60,0,-1,1848066142,1848066372,230,0,False
+exec-native-final,native pricing,1,60,1,-1,2312089976,2312090036,60,0,False
+exec-native-final,native pricing,1,60,2,-1,2632157033,2632157103,70,0,False
+exec-native-final,native pricing,1,60,3,-1,2928104013,2928104083,70,0,False
+exec-native-final,native pricing,1,60,4,-1,3224078974,3224079194,220,0,False
+memory-linked-forward,matched treatment pricing,0,63,0,-1,6416081443,6416423840,342397,0,True
+memory-linked-forward,matched treatment pricing,0,63,1,0,7288073959,7288088600,14641,0,True
+memory-linked-forward,matched treatment pricing,0,63,2,-1,7764068556,7764083576,15020,0,True
+memory-linked-forward,matched treatment pricing,0,63,3,1,8229143698,8229158179,14481,0,True
+memory-linked-forward,matched treatment pricing,0,63,4,-1,8728081625,8728094685,13060,0,True
+memory-linked-forward,matched treatment pricing,1,64,0,-1,6420064458,6420064698,240,0,False
+memory-linked-forward,matched treatment pricing,1,64,1,-1,7288274704,7288274944,240,0,False
+memory-linked-forward,matched treatment pricing,1,64,2,-1,7761386139,7761386189,50,0,False
+memory-linked-forward,matched treatment pricing,1,64,3,-1,8229470255,8229470315,60,0,False
+memory-linked-forward,matched treatment pricing,1,64,4,-1,8728073925,8728073985,60,0,False
+memory-linked-reverse,matched treatment pricing,0,59,0,-1,4956457644,4956610989,153345,0,True
+memory-linked-reverse,matched treatment pricing,0,59,1,1,5572062653,5572075873,13220,0,True
+memory-linked-reverse,matched treatment pricing,0,59,2,-1,6024066023,6024080714,14691,0,True
+memory-linked-reverse,matched treatment pricing,0,59,3,0,6468951778,6468964268,12490,0,True
+memory-linked-reverse,matched treatment pricing,0,59,4,-1,6896102719,6896114990,12271,0,True
+memory-linked-reverse,matched treatment pricing,1,60,0,-1,4956061470,4956061530,60,0,False
+memory-linked-reverse,matched treatment pricing,1,60,1,-1,5572388894,5572389124,230,0,False
+memory-linked-reverse,matched treatment pricing,1,60,2,-1,6024256630,6024256840,210,0,False
+memory-linked-reverse,matched treatment pricing,1,60,3,-1,6468776362,6468776532,170,0,False
+memory-linked-reverse,matched treatment pricing,1,60,4,-1,6892402211,6892402271,60,0,False
+memory-linked-counted,instrumented; excluded,0,59,0,-1,5368110965,5368344180,233215,0,True
+memory-linked-counted,instrumented; excluded,0,59,1,0,6016236774,6016250075,13301,0,True
+memory-linked-counted,instrumented; excluded,0,59,2,-1,6888354913,6888367763,12850,0,True
+memory-linked-counted,instrumented; excluded,0,59,3,1,7360344240,7360357721,13481,0,True
+memory-linked-counted,instrumented; excluded,0,59,4,-1,8028158456,8028181597,23141,0,True
+memory-linked-counted,instrumented; excluded,1,60,0,-1,5372062776,5372062956,180,0,False
+memory-linked-counted,instrumented; excluded,1,60,1,-1,6020064363,6020064553,190,0,False
+memory-linked-counted,instrumented; excluded,1,60,2,-1,6888086277,6888086337,60,0,False
+memory-linked-counted,instrumented; excluded,1,60,3,-1,7364116618,7364116688,70,0,False
+memory-linked-counted,instrumented; excluded,1,60,4,-1,8028399622,8028399682,60,0,False
+memory-joined-helper-counted,instrumented; excluded,0,59,0,-1,4664079939,4664090849,10910,0,True
+memory-joined-helper-counted,instrumented; excluded,0,59,1,0,5232113568,5232129898,16330,0,True
+memory-joined-helper-counted,instrumented; excluded,0,59,2,-1,5676248417,5676264258,15841,0,True
+memory-joined-helper-counted,instrumented; excluded,0,59,3,1,6108331734,6108347194,15460,0,True
+memory-joined-helper-counted,instrumented; excluded,0,59,4,-1,6548136699,6548151249,14550,0,True
+memory-joined-helper-counted,instrumented; excluded,1,60,0,-1,4664062679,4664062739,60,0,False
+memory-joined-helper-counted,instrumented; excluded,1,60,1,-1,5232059357,5232059417,60,0,False
+memory-joined-helper-counted,instrumented; excluded,1,60,2,-1,5676066343,5676066403,60,0,False
+memory-joined-helper-counted,instrumented; excluded,1,60,3,-1,6112152057,6112152117,60,0,False
+memory-joined-helper-counted,instrumented; excluded,1,60,4,-1,6552057975,6552058035,60,0,False

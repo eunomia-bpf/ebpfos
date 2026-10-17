@@ -42,6 +42,11 @@ def prepare(resume=False):
  sdk=ROOT/'.build/rt-scheduler-frontier-20261015-07';source=BUILD/'users/source/experiments/rt-live'
  argv=['clang++-18','-static','-O2','-std=c++17','-DRT_ENTRY_CAPACITY=16','-DRT_TASK_EXPORTS=16','-DRT_INDEPENDENT_OBJECTS',*['-I'+str(sdk/'kernel-source'/p)for p in ['include/uapi','tools/include','tools/lib']],'-I/usr/lib/llvm-18/include','-I'+str(source),BUILD/'controller.cpp',sdk/'tools/field_authority.o',sdk/'tools/field_authority_load.o',sdk/'libbpf/libbpf.a','-L/usr/lib/llvm-18/lib','-lLLVMSupport','-lLLVMDemangle','-lrt','-ldl','-lm','-lz','-lzstd','-ltinfo','-lxml2','-lelf','-lz','-lzstd','-o',BUILD/'controller']
  command(raw,'controller-build',argv)
+ (BUILD/'probe.cpp').write_bytes((HERE/'probe.cpp').read_bytes())
+ command(raw,'probe-build',[str(BUILD/'probe.cpp')if str(x)==str(BUILD/'controller.cpp')else str(BUILD/'probe')if str(x)==str(BUILD/'controller')else x for x in argv])
+ counted=[str(BUILD/'controller-counted')if str(x)==str(BUILD/'controller')else x for x in argv];counted.insert(1,'-DWK_APPLICATION_CHILD_LEDGER');command(raw,'input-counter-controller-build',counted)
+ (BUILD/'observe.bpf.c').write_bytes((HERE/'observe.bpf.c').read_bytes())
+ command(raw,'helper-input-observer-build',['clang-18','-target','bpf','-mcpu=v4','-O2','-g',*['-I'+str(sdk/'kernel-source'/p)for p in ['include/uapi','tools/include','tools/lib']],'-I/usr/include/x86_64-linux-gnu','-c',BUILD/'observe.bpf.c','-o',BUILD/'observer-inputs.o'])
  flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','bitwriter','transformutils'],text=True))
  for name in ['guarded_specialize.cpp','call_argument_policy.cpp']:
   p=BUILD/'source'/name;p.parent.mkdir(exist_ok=True)
@@ -76,15 +81,16 @@ def run(target,arm):
  files={n:w/n for n in ['controller','applications','libsqlite3.so.0','libc.so.6','libm.so.6','ld-linux-x86-64.so.2']}
  files.update({n:w/'users'/n for n in ['task-manager.o','observer.o']});files.update({n:w/target/n for n in ['v0.o','v1.o','fields.tsv','task-components.json']})
  mode='native'if arm.startswith('native')else'counted'if arm.endswith('counted')else'compiled';order='reverse'if arm.endswith('reverse')else'forward'
+ if arm.startswith('joined-'):files['controller']=w/'controller-counted';files['observer.o']=w/'observer-inputs.o'
  if arm=='probe':files['controller']=w/'probe';launch=f'/controller {TARGETS[target][0]} > /output/controller.log 2>&1\necho $? > /output/controller.rc\n'
  else:launch=f'/bin/busybox --install -s /bin\n/controller {mode} {order} {target} {TARGETS[target][0]} > /output/controller.log 2>&1\necho $? > /output/controller.rc\n'
  packed(raw/(label+'-launch.sh.gz'),launch.encode());start=time.monotonic_ns();print('starting '+label,flush=True)
  guest(w/'guests'/label,raw/'kvm',IMAGE,files,launch,label,retire_staging=True,timeout_seconds=600)
  end=time.monotonic_ns();p=raw/'kvm'/label/'controller.rc.gz';rc=int(gzip.decompress(p.read_bytes()))if p.exists()else None
- packed(raw/(label+'-attempt.json.gz'),json.dumps(dict(target=target,arm=arm,controller_rc=rc,host_guest_round_wall_ns=end-start,pricing_eligible=rc==0)).encode());print(label,'rc',rc,flush=True)
+ packed(raw/(label+'-attempt.json.gz'),json.dumps(dict(target=target,arm=arm,controller_rc=rc,host_guest_round_wall_ns=end-start,completed_controller=rc==0,pricing_eligible=rc==0 and arm not in ['native','probe','counted','linked-counted','joined-counted'])).encode());print(label,'rc',rc,flush=True)
  if rc:raise SystemExit(1)
 if __name__=='__main__':
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--prepare',action='store_true');p.add_argument('--resume-host',action='store_true');p.add_argument('--target',choices=TARGETS);p.add_argument('--arm',choices=['native','native-final','forward','reverse','counted','linked-forward','linked-reverse','linked-counted','probe']);a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--prepare',action='store_true');p.add_argument('--resume-host',action='store_true');p.add_argument('--target',choices=TARGETS);p.add_argument('--arm',choices=['native','native-final','forward','reverse','counted','linked-forward','linked-reverse','linked-counted','joined-counted','joined-helper-counted','probe']);a=p.parse_args()
  if a.prepare or a.resume_host:prepare(a.resume_host)
  elif a.target and a.arm:run(a.target,a.arm)
  else:p.error('choose --prepare or --target/--arm')

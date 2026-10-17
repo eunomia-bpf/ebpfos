@@ -1,0 +1,15 @@
+metric,value
+actual_KVM_boots,14
+failed_initial_guests,3
+failed_input_observer_guests,1
+correct_primary_application_jobs,720
+correct_confirmation_jobs,4
+complete_global_export_loads,14
+prebody_image_refusals,2
+non_syscall_task_publication_refusals,4
+priced_evolution_rounds,2
+priced_kept,0
+counted_mmap_calls,60366
+eligible_hints,0
+changed_hints,0
+whole_image_new_names,0
