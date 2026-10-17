@@ -7,3 +7,5 @@ Against `no baseline`: None compile gains,None losses. 0 rows restore terminal c
 Raw: `results/wk-scheduler-bulk-bindings-20261017T184208Z/sched/root-compile-checkpoint.json.gz` and the adjacent compressed compiler logs. This extractor adds zero compiler/KVM calls and copies no canonical input. This scoped batch continues beyond root compilation. The snapshot predates verifier joining, so it does not infer admission, closure, real-entry execution, or per-call costs. The dependency row is explicitly pending rather than zero.
 
 [Host readback](readback.csv) regenerates all four extracts byte-for-byte from the compressed complete checkpoint,with zero new compiler/KVM calls. The compressed readback receipt remains next to that checkpoint.
+
+The [descriptive prior-cut comparison](compile-delta.csv) joins the exact same827 original names against `wk-sched-compiler-refresh-20261017T043830Z`:814 before/814 now,0 compilation gains and0 losses. The compiler and image/native boundary differ;this is not isolated rule attribution,and own-body/closure deltas remain pending.
