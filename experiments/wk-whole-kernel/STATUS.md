@@ -16,24 +16,24 @@ Open-boundary whole image: **323 own admitted /648 compiled /832 completed of20,
 
 Open-boundary first stops: [Cause-only frontier, body/load PCs and missing native targets](open-image/wk-open-image-20261017T055349Z/frontier-analysis.md); actual scope refusals preserved, measured flags unchanged.
 
-Target **kernel/sched**: **814 compiled /346 own /82 closed of827**,Δ0/+36/0. Gains:35 logic/1 initstub;0 trace-forwarders/0 tracing. [812 audited KVM receipts](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261017T043830Z/analysis.md). Compiler/image changed; no single-rule attribution.
+Target **kernel/sched**: all827 measured independently; **646 compiled /323 own /323 complete objects admitted**. Own admissions:235 logic/42 trace-forwarders/44 tracing/2 initstubs. [Complete scope/CSVs](open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md). Last closed cut **814/346/82**; boundary/compiler changed, so Δ−168/−23 is unisolated.
 
-**551 compiled but unlinked:347 named refusals /88 not checked /116 admitted without a current link receipt.** Runtime entry/link outcomes for the116 remain unmeasured.
+**395 currently compiled but unlinked:229 named refusals /75 not checked /91 admitted without a current link receipt.** Twelve of263 resident scheduler names use previously verified artifacts that do not compile in this stricter context.
 
-| Normalized cause (gap only) | Functions | Owner |
+| Normalized cause (current compiled gap) | Functions | Owner |
 |---|---:|---|
-| Admitted; current link receipt absent | 116 | RT |
-| Native argument pointee restriction | 89 | P/V |
-| Reference type size unknown | 57 | P/V |
-| Must be referenced or trusted | 35 | U/V |
-| Invalid scalar memory access | 25 | U/V |
-| Variable BTF-pointer offset | 20 | U/V |
-| Stored value lacks BTF pointer type | 17 | U/V |
-| Dependency not compiled | 6 | P/U/V/SC |
+| Admitted; current link receipt absent | 91 | RT |
+| Native argument pointee restriction | 81 | V |
+| Reference type size unknown | 54 | V |
+| Must be referenced or trusted | 39 | U/V |
+| Variable BTF-pointer offset | 16 | V |
+| Destination not writable | 11 | V |
+| Negative BTF-pointer offset | 10 | V |
+| Dependency not compiled | 0 | P/U/V/SC |
 | Inline assembly | 0 | P |
 | Unimplemented opcode | 0 | U |
 
-[Every cause/PC/owner](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261017T043830Z/linked-gap/analysis.md). Uncompiled callees by overlapping gap reach: wake_q_add526,do_idle2,housekeeping_setup2. Real compiled global callees are required in closed cuts; no placeholders.
+[Every cause/PC/owner](open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md). Uncompiled:113 missing native bindings/59 source ABI/7 storage/2 typed atomic-assembly. [Native targets by measured callers](open-image/wk-open-image-20261017T055349Z/scheduler/native-targets.csv); closure still needs real compiled callees, no placeholders.
 
 Scoped open boundary BusyBox: **931 compiled /185 own /19 closed of1,012 (1.88%)**;Δ+2/−3/+1. First stops:13 newly admitted,2 advanced(kernel-globals),16 regressed. Overlapping blockers: do_no_restart_syscall975; console/semaphore965. Goal810 closed,791 short. [All flags/stops](../../docs/history/wk-runs/wk-busybox-open-scope-20261017T030348Z-result/analysis.md).
 

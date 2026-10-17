@@ -1,0 +1,3 @@
+metric,previous,current,context_gained,context_lost,net,isolated_rule_attribution
+compiled,814,646,0,168,-168,False
+own_body_admitted,346,323,19,42,-23,False

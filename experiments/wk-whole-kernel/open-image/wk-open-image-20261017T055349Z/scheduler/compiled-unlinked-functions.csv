@@ -1,0 +1,396 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+4140,trace_event_raw_event_sched_wakeup_template,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+4142,trace_event_raw_event_sched_wake_idle_without_ipi,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+4143,perf_trace_sched_wake_idle_without_ipi,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+4144,trace_event_raw_event_sched_switch,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+4145,perf_trace_sched_switch,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+4146,trace_event_raw_event_sched_stat_runtime,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+4147,perf_trace_sched_stat_runtime,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+4148,trace_event_raw_event_sched_process_wait,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+4149,perf_trace_sched_process_wait,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+4150,trace_event_raw_event_sched_process_template,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+4151,perf_trace_sched_process_template,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+4152,trace_event_raw_event_sched_process_fork,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+4153,perf_trace_sched_process_fork,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+4154,trace_event_raw_event_sched_process_exit,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+4155,perf_trace_sched_process_exit,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+4156,trace_event_raw_event_sched_process_exec,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,9,V
+4157,perf_trace_sched_process_exec,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,9,V
+4158,trace_event_raw_event_sched_prepare_exec,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+4159,perf_trace_sched_prepare_exec,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+4160,trace_event_raw_event_sched_pi_setprio,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+4161,perf_trace_sched_pi_setprio,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+4162,trace_event_raw_event_sched_migrate_task,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+4163,perf_trace_sched_migrate_task,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+4164,trace_event_raw_event_sched_kthread_work_queue_work,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+4165,perf_trace_sched_kthread_work_queue_work,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+4166,trace_event_raw_event_sched_kthread_work_execute_start,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+4167,perf_trace_sched_kthread_work_execute_start,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+4168,trace_event_raw_event_sched_kthread_work_execute_end,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+4169,perf_trace_sched_kthread_work_execute_end,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+4170,trace_event_raw_event_sched_kthread_stop_ret,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+4171,perf_trace_sched_kthread_stop_ret,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+4172,trace_event_raw_event_sched_kthread_stop,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+4173,perf_trace_sched_kthread_stop,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,4,V
+4174,trace_event_raw_event_ipi_send_cpumask,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,9,V
+4175,perf_trace_ipi_send_cpumask,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,9,V
+4176,trace_event_raw_event_ipi_send_cpu,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+4177,perf_trace_ipi_send_cpu,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+4178,__traceiter_sched_waking,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+4180,__traceiter_sched_wakeup_new,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+4182,__traceiter_sched_wakeup,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+4184,__traceiter_sched_wake_idle_without_ipi,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+4186,__traceiter_sched_wait_task,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+4188,__traceiter_sched_util_est_se_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,27,V
+4190,__traceiter_sched_util_est_cfs_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+4192,__traceiter_sched_update_nr_running_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,34,34,V
+4194,__traceiter_sched_switch,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+4196,__traceiter_sched_stat_runtime,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+4198,__traceiter_sched_set_state_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+4200,__traceiter_sched_set_need_resched_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,36,V
+4202,__traceiter_sched_process_wait,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+4204,__traceiter_sched_process_free,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+4206,__traceiter_sched_process_fork,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+4208,__traceiter_sched_process_exit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+4210,__traceiter_sched_process_exec,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,37,37,V
+4212,__traceiter_sched_prepare_exec,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+4214,__traceiter_sched_pi_setprio,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+4216,__traceiter_sched_overutilized_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+4218,__traceiter_sched_migrate_task,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,V
+4220,__traceiter_sched_kthread_work_queue_work,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+4222,__traceiter_sched_kthread_work_execute_start,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+4224,__traceiter_sched_kthread_work_execute_end,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+4226,__traceiter_sched_kthread_stop_ret,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+4228,__traceiter_sched_kthread_stop,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+4230,__traceiter_sched_exit_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+4232,__traceiter_sched_entry_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+4234,__traceiter_sched_dl_update_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,38,V
+4236,__traceiter_sched_dl_throttle_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,38,V
+4238,__traceiter_sched_dl_server_stop_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,38,V
+4240,__traceiter_sched_dl_server_start_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,38,V
+4242,__traceiter_sched_dl_replenish_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,38,V
+4244,__traceiter_sched_cpu_capacity_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,29,29,V
+4246,__traceiter_sched_compute_energy_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,62,62,V
+4247,__probestub_sched_compute_energy_tp,1,admitted,0,,,,
+4248,__traceiter_pelt_se_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,27,V
+4250,__traceiter_pelt_rt_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,29,29,V
+4252,__traceiter_pelt_irq_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,29,29,V
+4254,__traceiter_pelt_hw_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,29,29,V
+4256,__traceiter_pelt_dl_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,29,29,V
+4258,__traceiter_pelt_cfs_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,V
+4260,__traceiter_ipi_send_cpumask,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+4262,__traceiter_ipi_send_cpu,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,11,V
+4266,__bpf_trace_sched_wakeup_template,1,admitted,0,,,,
+4267,__bpf_trace_sched_wake_idle_without_ipi,1,admitted,0,,,,
+4268,__bpf_trace_sched_process_template,1,admitted,0,,,,
+4269,__bpf_trace_sched_util_est_se_tp,1,admitted,0,,,,
+4270,__bpf_trace_sched_util_est_cfs_tp,1,admitted,0,,,,
+4271,__bpf_trace_sched_update_nr_running_tp,1,admitted,0,,,,
+4272,__bpf_trace_sched_switch,1,admitted,0,,,,
+4273,__bpf_trace_sched_stat_runtime,1,admitted,0,,,,
+4274,__bpf_trace_sched_set_need_resched_tp,1,admitted,0,,,,
+4275,__bpf_trace_sched_process_wait,1,admitted,0,,,,
+4276,__bpf_trace_sched_process_fork,1,admitted,0,,,,
+4277,__bpf_trace_sched_process_exit,1,admitted,0,,,,
+4278,__bpf_trace_sched_process_exec,1,admitted,0,,,,
+4279,__bpf_trace_sched_prepare_exec,1,admitted,0,,,,
+4280,__bpf_trace_sched_pi_setprio,1,admitted,0,,,,
+4281,__bpf_trace_sched_overutilized_tp,1,admitted,0,,,,
+4282,__bpf_trace_sched_migrate_task,1,admitted,0,,,,
+4283,__bpf_trace_sched_kthread_work_queue_work,1,admitted,0,,,,
+4284,__bpf_trace_sched_kthread_work_execute_start,1,admitted,0,,,,
+4285,__bpf_trace_sched_kthread_work_execute_end,1,admitted,0,,,,
+4286,__bpf_trace_sched_kthread_stop_ret,1,admitted,0,,,,
+4287,__bpf_trace_sched_kthread_stop,1,admitted,0,,,,
+4288,__bpf_trace_sched_exit_tp,1,admitted,0,,,,
+4289,__bpf_trace_sched_entry_tp,1,admitted,0,,,,
+4290,__bpf_trace_sched_dl_update_tp,1,admitted,0,,,,
+4291,__bpf_trace_sched_dl_throttle_tp,1,admitted,0,,,,
+4292,__bpf_trace_sched_dl_server_stop_tp,1,admitted,0,,,,
+4293,__bpf_trace_sched_dl_server_start_tp,1,admitted,0,,,,
+4294,__bpf_trace_sched_dl_replenish_tp,1,admitted,0,,,,
+4295,__bpf_trace_sched_cpu_capacity_tp,1,admitted,0,,,,
+4296,__bpf_trace_sched_compute_energy_tp,1,admitted,0,,,,
+4297,__bpf_trace_pelt_se_tp,1,admitted,0,,,,
+4298,__bpf_trace_pelt_rt_tp,1,admitted,0,,,,
+4299,__bpf_trace_pelt_irq_tp,1,admitted,0,,,,
+4300,__bpf_trace_pelt_hw_tp,1,admitted,0,,,,
+4301,__bpf_trace_pelt_dl_tp,1,admitted,0,,,,
+4302,__bpf_trace_pelt_cfs_tp,1,admitted,0,,,,
+4303,__bpf_trace_ipi_send_cpumask,1,admitted,0,,,,
+4304,__bpf_trace_ipi_send_cpu,1,admitted,0,,,,
+4307,__do_trace_sched_waking,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+4308,__do_trace_sched_wakeup,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+4309,___task_rq_lock,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),52,52,V
+4311,wakeup_preempt,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',25,25,V
+4315,ttwu_do_activate,1,admitted,0,,,,
+4316,activate_task,1,rejected,-22,ownership: # must be referenced or trusted,28,28,U
+4317,__do_trace_sched_migrate_task,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,V
+4319,set_cpus_allowed_force,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+4320,sched_change_begin,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',34,34,V
+4321,sched_change_end,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',9,9,V
+4322,__resched_curr,1,rejected,-22,ownership: # must be referenced or trusted,37,37,U
+4323,__do_trace_sched_set_need_resched_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,55,55,V
+4324,__do_trace_ipi_send_cpu,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+4325,__do_trace_sched_wake_idle_without_ipi,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,V
+4327,set_cpus_allowed_ptr,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,13,V
+4329,_task_rq_lock,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),59,59,V
+4331,push_cpu_stop,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+4333,move_queued_task,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),92,92,V
+4334,task_rq_unlock,1,admitted,0,,,,
+4337,__do_trace_sched_entry_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,46,46,V
+4339,do_set_cpus_allowed,1,rejected,-22,ownership: # must be referenced or trusted,28,28,U
+4340,put_prev_set_next_task,1,rejected,-13,other: pointer store: stored value is untrusted or expired,21,21,V
+4341,__do_trace_sched_switch,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,60,60,V
+4342,finish_task_switch,1,rejected,-22,ownership: # must be referenced or trusted,147,147,U
+4343,__do_trace_sched_exit_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,46,46,V
+4344,__migrate_task,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,12,V
+4346,preempt_schedule_notrace,1,admitted,0,,,,
+4348,preempt_schedule_common,1,admitted,0,,,,
+4349,migrate_enable,1,admitted,0,,,,
+4350,___migrate_enable,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,14,V
+4351,migrate_disable,1,admitted,0,,,,
+4352,kick_process,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,40,40,V
+4355,default_wake_function,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,18,18,V
+4358,__do_trace_sched_set_state_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,61,61,V
+4359,__initstub__kmod_core__1269_8858_migration_initearly,1,admitted,0,,,,
+4369,wake_up_q,1,rejected,-13,other: pointer store: destination is not writable,11,11,V
+4373,set_load_weight,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,231,231,U
+4376,enqueue_task,1,rejected,-22,ownership: # must be referenced or trusted,21,21,U
+4377,dequeue_task,1,rejected,-22,ownership: # must be referenced or trusted,20,20,U
+4378,deactivate_task,1,rejected,-22,ownership: # must be referenced or trusted,25,25,U
+4380,wait_task_inactive,1,admitted,0,,,,
+4381,__do_trace_sched_wait_task,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+4383,dup_user_cpus_ptr,1,rejected,-22,ownership: # must be referenced or trusted,25,25,U
+4384,release_user_cpus_ptr,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,12,12,V
+4389,sched_ttwu_pending,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+4395,task_call_func,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+4396,cpu_curr_snapshot,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),56,56,V
+4398,sched_fork,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,9,9,V
+4399,__sched_fork,1,not_checked,-22,other: # is not a scalar,,2,V
+4400,sched_cgroup_fork,1,admitted,0,,,,
+4404,wake_up_new_task,1,admitted,0,,,,
+4405,__do_trace_sched_wakeup_new,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+4406,splice_balance_callbacks,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),16,16,V
+4407,balance_push,1,rejected,-13,other: pointer store: destination is not writable,88,88,V
+4409,__balance_callbacks,1,rejected,-13,other: pointer store: destination is not writable,21,21,V
+4410,balance_callbacks,1,rejected,-22,ownership: # must be referenced or trusted,15,15,U
+4411,_raw_spin_rq_lock_irqsave,1,admitted,0,,,,
+4412,schedule_tail,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,39,39,V
+4418,sched_exec,1,rejected,-22,other: arg1 expected pointer to func,69,69,V
+4419,task_sched_runtime,1,admitted,0,,,,
+4421,do_task_dead,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,60,60,V
+4425,__setscheduler_class,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),17,17,V
+4429,rt_mutex_setprio,1,rejected,-13,other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,114,114,V
+4430,__do_trace_sched_pi_setprio,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,47,47,V
+4434,show_state_filter,1,rejected,-13,memory_bounds: access beyond BTF type bounds,28,28,V
+4438,set_rq_online,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",32,32,V
+4439,set_rq_offline,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",67,67,V
+4440,sched_cpu_activate,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",73,73,V
+4442,sched_cpu_deactivate,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",29,29,V
+4444,sched_cpu_wait_empty,1,admitted,0,,,,
+4449,dump_cpu_task,1,rejected,-22,ownership: # must be referenced or trusted,46,46,U
+4451,__do_trace_sched_update_nr_running_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,51,51,V
+4454,sched_init_granularity,1,admitted,0,,,,
+4458,__pick_root_entity,1,admitted,0,,,,
+4459,__pick_first_entity,1,admitted,0,,,,
+4460,__pick_last_entity,1,admitted,0,,,,
+4462,init_entity_runnable_average,1,rejected,-13,memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,17,17,V
+4469,pick_task_fair,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),42,42,V
+4470,pick_next_task_fair,1,admitted,0,,,,
+4471,put_prev_task_fair,1,rejected,-22,ownership: # must be referenced or trusted,63,63,U
+4472,set_next_task_fair,1,rejected,-22,ownership: # must be referenced or trusted,83,83,U
+4473,select_task_rq_fair,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",76,76,V
+4478,task_tick_fair,1,rejected,-22,ownership: # must be referenced or trusted,59,59,U
+4481,switching_from_fair,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',14,14,V
+4482,switched_from_fair,1,rejected,-22,ownership: # must be referenced or trusted,50,50,U
+4488,update_curr,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+4489,update_se,1,rejected,-13,other: pointer store: destination is not writable,19,19,V
+4491,__do_trace_sched_stat_runtime,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,V
+4492,entity_lag,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,9,V
+4493,__dequeue_entity,1,rejected,-13,other: pointer store: stored value is untrusted or expired,50,50,V
+4494,__enqueue_entity,1,rejected,-22,other: arg2 expected pointer to func,380,380,V
+4495,min_vruntime_cb_rotate,1,admitted,0,,,,
+4496,update_load_avg,1,rejected,-13,memory_bounds: access beyond BTF type bounds,22,22,V
+4497,attach_entity_load_avg,1,rejected,-13,memory_bounds: access beyond BTF type bounds,96,96,V
+4498,set_task_max_allowed_capacity,1,rejected,-13,memory_bounds: access beyond BTF type bounds,36,36,V
+4499,__do_trace_pelt_cfs_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+4501,detach_entity_load_avg,1,rejected,-13,memory_bounds: access beyond BTF type bounds,122,122,V
+4502,__do_trace_sched_util_est_se_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,V
+4504,remove_entity_load_avg,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,9,9,V
+4505,sched_balance_find_dst_cpu,1,rejected,-7,verifier_limit: BPF program is too large. Processed # insn,822,822,U
+4507,select_idle_core,1,admitted,0,,,,
+4508,cpu_util,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,8,V
+4509,__sched_balance_update_blocked_averages,1,rejected,-22,ownership: # must be referenced or trusted,39,39,U
+4510,sched_balance_rq,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,12,V
+4511,update_group_capacity,1,rejected,-13,other: pointer store: destination is not writable,37,37,V
+4512,sched_use_asym_prio,1,not_checked,-22,other: # type=scalar expected=fp,,6,V
+4514,detach_task,1,rejected,-22,ownership: # must be referenced or trusted,34,34,U
+4516,active_load_balance_cpu_stop,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+4517,__do_trace_sched_cpu_capacity_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,46,46,V
+4519,set_preempt_buddy,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,4,V
+4520,update_protect_slice,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,6,V
+4521,__do_trace_sched_util_est_cfs_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+4524,update_curr_common,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+4532,fair_server_pick_task,1,admitted,0,,,,
+4537,init_sched_fair_class,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,86,86,V
+4538,sched_balance_softirq,1,rejected,-13,other: pointer store: destination is not writable,125,125,V
+4541,do_sched_yield,1,rejected,-22,ownership: # must be referenced or trusted,57,57,U
+4545,sched_setattr_nocheck,1,admitted,0,,,,
+4549,task_rq_unlock.4934,1,admitted,0,,,,
+4550,sched_dl_overflow,1,rejected,-22,ownership: # must be referenced or trusted,52,52,U
+4552,dl_rq_change_utilization,1,rejected,-22,ownership: # must be referenced or trusted,56,56,U
+4553,sched_set_normal,1,admitted,0,,,,
+4555,_sched_setscheduler,1,not_checked,-22,other: # type=scalar expected=fp,,11,V
+4558,idle_inject_timer_fn,1,admitted,0,,,,
+4562,cpu_idle_poll,1,admitted,0,,,,
+4564,trace_cpu_idle,1,admitted,0,,,,
+4565,__do_trace_cpu_idle,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,50,V
+4566,cond_tick_broadcast_enter,1,admitted,0,,,,
+4567,cond_tick_broadcast_exit,1,admitted,0,,,,
+4568,__initstub__kmod_build_policy__875_58_sched_dl_sysctl_init7,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,9,V
+4569,__initstub__kmod_build_policy__858_65_sched_rt_sysctl_init7,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,9,V
+4572,sched_dl_global_validate,1,rejected,-13,other: pointer store: destination is not writable,105,105,V
+4575,sched_idle_set_state,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,3,V
+4580,pick_task_idle,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),12,12,V
+4588,pick_next_pushable_task,1,admitted,0,,,,
+4590,get_push_task,1,rejected,-13,other: pointer store: destination is not writable,20,20,V
+4598,pick_task_rt,1,admitted,0,,,,
+4604,rq_offline_rt,1,rejected,-13,other: pointer store: destination is not writable,21,21,V
+4610,update_curr_rt,1,rejected,-22,ownership: # must be referenced or trusted,17,17,U
+4613,move_queued_task_locked,1,admitted,0,,,,
+4616,__accumulate_pelt_segments,1,admitted,0,,,,
+4617,__do_trace_pelt_rt_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,46,46,V
+4618,requeue_task_rt,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,5,V
+4619,dequeue_pushable_task,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,25,25,V
+4620,enqueue_pushable_task,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",64,64,V
+4622,enqueue_top_rt_rq,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+4623,init_sched_rt_class,1,admitted,0,,,,
+4625,cpudl_find,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",178,178,V
+4628,cpudl_heapify_up,1,rejected,-22,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,18,18,V
+4630,cpudl_init,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,16,16,V
+4631,cpudl_cleanup,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,10,10,V
+4633,__do_trace_pelt_se_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,V
+4636,__do_trace_pelt_cfs_tp.4967,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,V
+4638,__do_trace_pelt_dl_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,46,46,V
+4643,wakeup_preempt_dl,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",101,101,V
+4645,pick_task_dl,1,rejected,-13,memory_bounds: access beyond BTF type bounds,27,27,V
+4649,migrate_task_rq_dl,1,rejected,-22,ownership: # must be referenced or trusted,84,84,U
+4661,update_curr_dl,1,rejected,-22,ownership: # must be referenced or trusted,21,21,U
+4662,update_curr_dl_se,1,rejected,-13,other: negative offset trusted_ptr_ ptr # off=-# disallowed,77,77,V
+4664,__do_trace_sched_dl_replenish_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,57,57,V
+4665,start_dl_timer,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,13,13,V
+4666,__do_trace_sched_dl_throttle_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,57,57,V
+4668,dequeue_pushable_dl_task,1,rejected,-13,other: pointer store: destination is not writable,76,76,V
+4669,replenish_dl_new_period,1,admitted,0,,,,
+4670,__do_trace_sched_dl_update_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,57,57,V
+4671,task_non_contending,1,rejected,-22,ownership: # must be referenced or trusted,133,133,U
+4673,pick_earliest_pushable_dl_task,1,admitted,0,,,,
+4676,pick_next_pushable_dl_task,1,admitted,0,,,,
+4678,enqueue_pushable_dl_task,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",92,92,V
+4680,__do_trace_sched_dl_server_stop_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,57,57,V
+4682,task_contending,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,18,18,V
+4684,setup_new_dl_entity,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,14,14,V
+4691,thread_group_cputime,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',29,29,V
+4694,thread_group_cputime_adjusted,1,rejected,-22,ownership: # must be referenced or trusted,29,29,U
+4698,dl_server_update_idle,1,rejected,-22,ownership: # must be referenced or trusted,24,24,U
+4699,dl_server_update,1,rejected,-22,ownership: # must be referenced or trusted,21,21,U
+4700,dl_server_start,1,rejected,-22,ownership: # must be referenced or trusted,33,33,U
+4701,__do_trace_sched_dl_server_start_tp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,57,57,V
+4702,dl_server_init,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,18,18,V
+4703,sched_init_dl_servers,1,rejected,-13,no_diagnostic,8,8,V
+4704,dl_server_apply_params,1,rejected,-22,ownership: # must be referenced or trusted,59,59,U
+4705,__dl_server_attach_root,1,rejected,-22,ownership: # must be referenced or trusted,27,27,U
+4707,init_sched_dl_class,1,admitted,0,,,,
+4708,dl_add_task_root_domain,1,rejected,-22,ownership: # must be referenced or trusted,125,125,U
+4712,init_dl_entity,1,rejected,-22,other: arg1 expected pointer to func,18,18,V
+4714,inactive_task_timer,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,10,10,V
+4717,dl_cpuset_cpumask_can_shrink,1,rejected,-22,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,92,92,V
+4719,dl_bw_manage,1,rejected,-22,ownership: # must be referenced or trusted,36,36,U
+4723,can_nice,1,rejected,-22,ownership: # must be referenced or trusted,29,29,U
+4724,__x64_sys_nice,1,rejected,-22,ownership: # must be referenced or trusted,45,45,U
+4727,idle_task,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),9,9,V
+4729,sched_setattr,1,admitted,0,,,,
+4734,find_get_task,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),54,54,V
+4750,__x64_sys_sched_rr_get_interval,1,rejected,-13,other: # type=scalar expected=fp,100,100,V
+4762,sched_debug_setup,1,admitted,0,,,,
+4766,woken_wake_function,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,23,23,V
+4767,wake_up_var,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+4768,__wake_up_bit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,36,V
+4769,__wake_up_common_lock,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+4770,__wake_up_common,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,13,V
+4771,wake_up_bit,1,rejected,-13,pointer_provenance: # pointer arithmetic with <<= operator prohibited,15,15,V
+4772,wake_bit_function,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,26,26,V
+4775,wait_for_common,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,60,60,V
+4781,wait_for_common_io,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,5,V
+4788,swake_up_locked,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,17,17,V
+4789,swake_up_all,1,rejected,-22,lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,21,21,U
+4794,remove_wait_queue,1,rejected,-22,lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,15,15,U
+4796,prepare_to_wait_event,1,rejected,-22,lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,38,38,U
+4797,prepare_to_wait,1,rejected,-22,lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,38,38,U
+4801,__wait_on_bit,1,admitted,0,,,,
+4807,local_clock_noinstr,1,admitted,0,,,,
+4808,init_wait_var_entry,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,6,V
+4809,var_wake_function,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,26,26,V
+4810,init_wait_entry,1,rejected,-13,btf_metadata: pointer store: incompatible BTF pointee,12,12,V
+4811,autoremove_wake_function,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,18,18,V
+4812,housekeeping_test_cpu,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",33,33,V
+4814,housekeeping_cpumask,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",19,19,V
+4815,housekeeping_any_cpu,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",29,29,V
+4816,housekeeping_affine,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",32,32,V
+4821,cpufreq_add_update_util_hook,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,37,37,V
+4826,bit_waitqueue,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),30,30,V
+4831,add_wait_queue_priority,1,rejected,-22,lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,27,27,U
+4833,add_wait_queue,1,rejected,-22,lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,27,27,U
+4834,__wake_up_sync_key,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+4835,__wake_up_sync,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg4,12,12,V
+4836,__wake_up_locked_sync_key,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+4837,__wake_up_locked_key,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+4838,__wake_up_locked,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg4,15,15,V
+4839,__wake_up,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+4840,__var_waitqueue,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),21,21,V
+4844,__initstub__kmod_build_utility__840_950_schedutil_gov_init1,1,admitted,0,,,,
+4847,sugov_start,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,21,21,V
+4848,sugov_stop,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,78,78,V
+4849,sugov_limits,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,20,20,V
+4854,sugov_should_update_freq,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",25,25,V
+4857,get_next_freq,1,rejected,-22,ownership: # must be referenced or trusted,37,37,U
+4858,sugov_kthread_stop,1,rejected,-22,ownership: # must be referenced or trusted,24,24,U
+4859,sugov_work,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+4860,sugov_irq_work,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+4861,sugov_tunables_free,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+4863,rate_limit_us_store,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,7,V
+4871,sched_clock_init,1,admitted,0,,,,
+4872,__sched_clock_gtod_offset,1,admitted,0,,,,
+4874,running_clock,1,admitted,0,,,,
+4877,cpufreq_default_governor,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),4,4,V
+4879,dirty_sched_domain_sysctl,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",23,23,V
+4887,get_avenrun,1,admitted,0,,,,
+4895,wait_bit_init,1,admitted,0,,,,
+4896,__wake_up_on_current_cpu,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+4897,__wake_up_pollfree,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,16,16,V
+4899,cpupri_find_fitness,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,61,61,U
+4900,cpupri_set,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",71,71,V
+4901,cpupri_init,1,rejected,-13,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",8,8,V
+4902,cpupri_cleanup,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,10,V
+4905,rq_attach_root,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",54,54,V
+4906,free_rootdomain,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+4908,sched_put_rd,1,rejected,-22,other: arg1 expected pointer to func,20,20,V
+4909,init_defrootdomain,1,admitted,0,,,,
+4912,sched_update_asym_prefer_cpu,1,rejected,-13,other: pointer store: destination is not writable,137,137,V
+4914,tl_smt_mask,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),14,14,V
+4916,tl_cls_mask,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),14,14,V
+4918,tl_mc_mask,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),14,14,V
+4919,tl_pkg_mask,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),10,10,V
+4920,set_sched_topology,1,admitted,0,,,,
+4921,alloc_sched_domains,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),9,9,V
+4922,free_sched_domains,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,10,V
+4923,sched_init_domains,1,rejected,-22,ownership: # must be referenced or trusted,29,29,U
+4924,asym_cpu_capacity_scan,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,9,9,U
+4928,destroy_sched_domain,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,2,V
+4929,destroy_sched_domains_rcu,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,10,10,V
+4930,free_asym_cap_entry,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+4932,dattrs_equal,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,67,67,V
+4933,housekeeping_update,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U
+4940,pick_task_stop,1,admitted,0,,,,
+4941,put_prev_task_stop,1,rejected,-22,ownership: # must be referenced or trusted,19,19,U
