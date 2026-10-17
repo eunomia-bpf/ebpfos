@@ -1,21 +1,21 @@
 cause,functions,owner
-native-boundary,1550,V
+native-boundary,1565,V
 native-boundary: source ABI differs from matching-image FUNC_PROTO,1482,P
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1250,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1267,V
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1130,U
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,769,V
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,736,V
 ownership: # must be referenced or trusted,716,U
 pointer_provenance: # invalid mem access 'scalar',349,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),238,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),241,V
 other: pointer store: destination is not writable,183,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",142,V
-codegen: unsupported argument ABI,135,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",144,V
+codegen: unsupported argument ABI,137,V
 unresolved_symbol: unresolved extern or call binding,115,P
 other: # type=scalar expected=fp,111,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",106,V
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,94,U
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",94,V
-field_authority: pointer store: field authority missing for func## type=# off=# size=#,93,U
 memory_bounds: access beyond BTF type bounds,93,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,80,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",80,V
@@ -31,7 +31,7 @@ pointer_provenance: Possibly NULL pointer passed to trusted arg0,44,V
 pointer_provenance: # invalid mem access '<symbol>',37,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),31,V
 assembly: pointer exchange requires source alignment and typed pointer storage,30,V
-verifier_limit: The sequence of # jumps is too complex.,29,U
+verifier_limit: The sequence of # jumps is too complex.,30,U
 other: pointer store: stored value is untrusted or expired,28,V
 memory_alignment: misaligned access off (#; #)+# size #,27,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,25,V
@@ -88,7 +88,9 @@ other: # cannot write into rdonly_mem,4,V
 other: cannot access ptr member module with moff # in struct (anon) with off # size #,4,V
 other: kernel function notifier_chain_register args## pointer type PTR  is not supported,4,V
 other: kernel function sized_strscpy args## pointer type INT char is not supported,4,V
+other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,4,V
 return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),4,V
+verifier_limit: BPF program is too large. Processed # insn,4,U
 assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P
 btf_prototype: arg## has invalid combination of tags,3,V
 btf_prototype: arg## scalar exceeds declared maximum #,3,V
@@ -105,10 +107,8 @@ other: kernel function kstrtouint args## pointer type INT unsigned int is not su
 other: kernel function notifier_chain_unregister args## pointer type PTR  is not supported,3,V
 other: kernel function path_from_stashed args## pointer type PTR  is not supported,3,V
 other: kernel function trace_seq_putmem_hex args## pointer type UNKNOWN  is not supported,3,V
-other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,3,V
 pointer_provenance: # #-bit pointer arithmetic prohibited,3,V
 pointer_provenance: # bitwise operator |= on pointer prohibited,3,V
-verifier_limit: BPF program is too large. Processed # insn,3,U
 assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,P
 assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,2,P
 assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
@@ -142,6 +142,7 @@ assembly: opcode=OUT8ir; function reads incoming state not bound by its caller A
 assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,1,P
 "assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1,P
 "assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,P
+assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,P
 global_linkage: callback function not static,1,V
 "lock_state: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",1,U
 lock_state: cannot access ptr member s_qcop with moff # in struct super_block with off # size #,1,U
