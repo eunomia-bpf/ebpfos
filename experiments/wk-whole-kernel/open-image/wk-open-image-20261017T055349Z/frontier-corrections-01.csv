@@ -4267,3 +4267,37 @@ acpi_idle_lpi_enter,17288,native-boundary,native-boundary: outside original func
 acpi_idle_enter,17289,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_idle_do_entry;acpi_idle_enter_bm
 acpi_idle_enter_s2idle,17291,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_idle_do_entry;acpi_idle_enter_bm
 acpi_idle_do_entry,17293,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_processor_ffh_cstate_enter;acpi_safe_halt;io_idle
+acpi_idle_bm_check,17296,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_read_bit_register
+acpi_processor_power_exit,17297,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,cpuidle_unregister_device
+acpi_processor_tstate_has_changed,17299,native-boundary,native-boundary: outside original function lacks a checked native binding,__acpi_processor_set_throttling;acpi_processor_get_platform_limit
+acpi_processor_get_platform_limit,17300,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_evaluate_integer;acpi_handle_printk
+acpi_processor_set_throttling,17303,native-boundary,native-boundary: outside original function lacks a checked native binding,__acpi_processor_set_throttling
+acpi_processor_reevaluate_tstate,17304,native-boundary,native-boundary: outside original function lacks a checked native binding,__acpi_processor_set_throttling;acpi_processor_get_throttling
+acpi_processor_get_throttling,17305,"native-boundary: native inline get_current in acpi_processor_get_throttling: refused frame: non-scalar, com",native-boundary: outside original function lacks a checked native binding,work_on_cpu_key
+acpi_processor_register_performance,17313,native-boundary: native inline get_current in acpi_processor_register_performance: refused frame: non-scala,native-boundary: outside original function lacks a checked native binding,acpi_processor_get_performance_info
+acpi_processor_preregister_performance,17316,native-boundary: native inline get_current in acpi_processor_preregister_performance: refused frame: non-sc,native-boundary: outside original function lacks a checked native binding,acpi_processor_get_psd
+acpi_processor_ppc_has_changed,17321,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_processor_get_platform_limit.21027;acpi_processor_ppc_ost;cpufreq_update_limits
+acpi_processor_ppc_exit,17325,"native-boundary: native inline variable__ffs in acpi_processor_ppc_exit: refused frame: non-scalar, computa",native-boundary: outside original function lacks a checked native binding,freq_qos_remove_request
+container_device_attach,17327,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_container_offline;acpi_container_release;dev_set_name;device_initialize
+check_offline,17332,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_scan_is_offline
+thermal_acpi_passive_trip_temp,17333,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_trip_temp
+acpi_trip_temp,17334,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_evaluate_integer
+thermal_acpi_hot_trip_temp,17335,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_trip_temp
+thermal_acpi_critical_trip_temp,17336,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_trip_temp
+thermal_acpi_active_trip_temp,17337,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_trip_temp
+acpi_passive_trip_temp,17338,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_trip_temp
+acpi_hot_trip_temp,17339,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_trip_temp
+acpi_critical_trip_temp,17340,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_trip_temp
+acpi_active_trip_temp,17341,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_trip_temp
+acpi_thermal_remove,17344,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_thermal_free_thermal_zone;acpi_thermal_notify;acpi_thermal_unregister_thermal_zone
+acpi_thermal_notify,17345,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_thermal_adjust_trip;thermal_zone_for_each_trip
+acpi_thermal_unregister_thermal_zone,17346,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_thermal_zone_sysfs_remove;thermal_zone_device_set_mode;thermal_zone_device_unregister
+acpi_thermal_zone_sysfs_remove,17348,native-boundary,native-boundary: outside original function lacks a checked native binding,kernfs_remove_by_name_ns
+acpi_thermal_adjust_trip,17349,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_handle_printk;acpi_trip_temp;get_active_temp;thermal_zone_set_trip_temp;update_trip_devices
+get_active_temp,17350,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_trip_temp
+update_trip_devices,17351,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,acpi_evaluate_reference;acpi_handle_printk
+acpi_thermal_init_trip,17352,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_evaluate_integer;acpi_trip_temp;get_active_temp;update_trip_devices
+acpi_thermal_get_temperature,17353,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_evaluate_integer
+acpi_thermal_check_fn,17354,"native-boundary: native inline get_current in acpi_thermal_check_fn: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,thermal_zone_device_update
+thermal_get_temp,17356,native-boundary,native-boundary: outside original function lacks a checked native binding,acpi_thermal_get_temperature
+acpi_thermal_zone_device_critical,17359,native-boundary,native-boundary: outside original function lacks a checked native binding,__hw_protection_trigger;_dev_emerg
