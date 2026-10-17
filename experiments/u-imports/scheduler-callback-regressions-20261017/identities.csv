@@ -1,0 +1,13 @@
+role,path,bytes,sha256
+linker-before,.build/u-scheduler-callback-regressions-20261017/compiler/linker-before,598872,2988d55a4d9f2f20a0ff8ba8c28d23e993e102a410ca158c4cff56e6cc5d25a6
+linker-after,.build/u-scheduler-callback-regressions-20261017/compiler/linker-after,598968,2430bdfa5dcf3c974a4682a3b141fb919a386a3677c4da8921336ddee962b321
+linker-next,.build/u-scheduler-callback-regressions-20261017/compiler/linker-next,599048,3a08cbaa99ac2e039db77c83d15b0228e9f94ecdf24722f209cdd1c55016d887
+driver,.build/u-scheduler-callback-regressions-20261017/compiler/driver,2177368,ae883223c2aed7e80f5b1eb7129cd83998459c534ce2757ba1b4898037f41dde
+bpf-codegen,.build/u-scheduler-callback-regressions-20261017/compiler/bpf-codegen,65112,fcd76c796bdabb44aeb782a75afb73703f2613afcdd8858768ce8dbeb577ef27
+field-tool,.build/u-scheduler-callback-regressions-20261017/compiler/field-tool,2312344,4e4907ead93d213b0ad1f9dbbd281936231738693081af647b4a3001a6cfe0c5
+loader,.build/u-scheduler-callback-regressions-20261017/compiler/loader,3614512,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+result-codec,.build/u-scheduler-callback-regressions-20261017/compiler/result-codec,1765760,ac36ce71f0091ca55fb4d64dc264d393a268c50a9214ca534bad4c11c1656608
+vmlinux,/workspaces/canonical/wk-live-20261017/admission/image/vmlinux,77205144,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd
+bzImage,/workspaces/canonical/wk-live-20261017/admission/image/arch/x86/boot/bzImage,3437568,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced
+inputs.zip,/workspaces/repository/results/sch-callback-linkage-20261017-15/inputs.zip,239718234,a1f010c0f23e66094d2405bd5c4eef9aac06f6112d5397d63a4ca045edff7b23
+manifest-inputs.zip,/workspaces/repository/results/sch-callback-linkage-20261017-15/manifest-inputs.zip,38336838,05484a8697ca3a171814e7854e424b7cef560f416e5a3ae94b02544aa927a748

@@ -1,0 +1,64 @@
+arm,section,before_bytes,after_bytes,equal,first_different_bytes,different_overlapping_bytes
+manifest,,0,0,True,[],0
+manifest,.BTF,484481,484481,False,"[22284, 25476, 25548, 25880, 25892, 25964, 26012, 26024, 26120, 26828, 26840, 26852]",972
+manifest,.BTF.ext,37032,37032,True,[],0
+manifest,.debug_abbrev,3692,3692,True,[],0
+manifest,.debug_addr,5632,5632,True,[],0
+manifest,.debug_info,3253541,3253541,True,[],0
+manifest,.debug_line,184179,184179,True,[],0
+manifest,.debug_line_str,9749,9749,True,[],0
+manifest,.debug_loclists,20302,20302,True,[],0
+manifest,.debug_names,244,244,True,[],0
+manifest,.debug_rnglists,3338,3338,True,[],0
+manifest,.debug_str,75228,75228,True,[],0
+manifest,.debug_str_offsets,21428,21428,True,[],0
+manifest,.ebpfos.exceptions,7770,7770,True,[],0
+manifest,.eh_frame,1872,1872,True,[],0
+manifest,.rel.BTF,912,912,True,[],0
+manifest,.rel.BTF.ext,37424,37424,True,[],0
+manifest,.rel.debug_addr,11248,11248,True,[],0
+manifest,.rel.debug_info,2361952,2361952,True,[],0
+manifest,.rel.debug_line,129216,129216,True,[],0
+manifest,.rel.debug_names,192,192,True,[],0
+manifest,.rel.debug_str_offsets,85680,85680,True,[],0
+manifest,.rel.eh_frame,928,928,True,[],0
+manifest,.rel.text,5376,5376,True,[],0
+manifest,.relsyscall,32,32,True,[],0
+manifest,.rodata.str1.1,95,95,True,[],0
+manifest,.strtab,8991,8991,True,[],0
+manifest,.symtab,19464,19464,True,[],0
+manifest,.text,45744,45744,True,[],0
+manifest,license,4,4,True,[],0
+manifest,syscall,56,56,True,[],0
+initial,,0,0,True,[],0
+initial,.BTF,484481,484427,False,"[12, 16, 20, 748, 2768, 2769, 5772, 5773, 5844, 5845, 6276, 6288]",44540
+initial,.BTF.ext,37032,37032,False,"[480, 488, 496, 512]",4
+initial,.bss.wkarg0,,0,False,[],0
+initial,.debug_abbrev,3692,3692,True,[],0
+initial,.debug_addr,5632,5632,True,[],0
+initial,.debug_info,3253541,3253536,False,"[3135767, 3136330, 3136337, 3136339, 3136340, 3136341, 3136342, 3136343, 3136344, 3136345, 3136346, 3136347]",106802
+initial,.debug_line,184179,184179,False,[184175],1
+initial,.debug_line_str,9749,9749,True,[],0
+initial,.debug_loclists,20302,20302,True,[],0
+initial,.debug_names,244,244,False,[60],1
+initial,.debug_rnglists,3338,3338,True,[],0
+initial,.debug_str,75228,75228,True,[],0
+initial,.debug_str_offsets,21428,21428,True,[],0
+initial,.ebpfos.exceptions,7770,7770,True,[],0
+initial,.eh_frame,1872,1872,False,[1856],1
+initial,.rel.BTF,912,896,False,"[0, 12, 16, 28, 32, 44, 48, 60, 64, 76, 80, 92]",117
+initial,.rel.BTF.ext,37424,37424,True,[],0
+initial,.rel.debug_addr,11248,11248,True,[],0
+initial,.rel.debug_info,2361952,2361952,False,"[12, 28, 44, 60, 76, 92, 108, 124, 140, 156, 172, 188]",153138
+initial,.rel.debug_line,129216,129216,False,"[12, 28, 44, 60, 76, 92, 108, 124, 140, 156, 172, 188]",8020
+initial,.rel.debug_names,192,192,False,"[12, 28, 44, 60, 76, 92, 108, 124, 140, 156, 172, 188]",12
+initial,.rel.debug_str_offsets,85680,85680,False,"[12, 28, 44, 60, 76, 92, 108, 124, 140, 156, 172, 188]",5355
+initial,.rel.eh_frame,928,928,True,[],0
+initial,.rel.text,5376,5376,False,"[12, 44, 60, 76, 92, 108, 124, 140, 156, 172, 188, 204]",338
+initial,.relsyscall,32,32,False,"[12, 13, 16, 28]",4
+initial,.rodata.str1.1,95,95,True,[],0
+initial,.strtab,8991,9004,False,"[525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536]",7692
+initial,.symtab,19464,19488,False,"[24, 72, 96, 120, 144, 168, 192, 216, 240, 264, 288, 312]",1412
+initial,.text,45744,45744,True,[],0
+initial,license,4,4,True,[],0
+initial,syscall,56,40,False,"[17, 20, 21, 22, 23, 24, 25, 32, 33, 36, 37, 38]",13
