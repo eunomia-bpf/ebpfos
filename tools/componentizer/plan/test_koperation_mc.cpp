@@ -71,6 +71,25 @@ int main() {
   std::string failure = toString(result.takeError());
   if (failure.find("unresolved fixups") == std::string::npos) return 1;
 
+  // Source effect analysis can reason about a symbolic load, but concrete
+  // KOperation encoding/binding must still reject that unresolved address.
+  MCInst symbolicRead;
+  symbolicRead.setOpcode(opcode("MOV64rm"));
+  symbolicRead.addOperand(MCOperand::createReg(reg("RAX")));
+  symbolicRead.addOperand(MCOperand::createReg(reg("RIP")));
+  symbolicRead.addOperand(MCOperand::createImm(1));
+  symbolicRead.addOperand(MCOperand::createReg(0));
+  symbolicRead.addOperand(MCOperand::createExpr(
+      MCSymbolRefExpr::create(context.getOrCreateSymbol("source_data"),context)));
+  symbolicRead.addOperand(MCOperand::createReg(0));
+  auto symbolicEncoded=koperation_data::encodeInstruction(symbolicRead,*info,*emitter,*subtarget);
+  if(symbolicEncoded)return 1;
+  if(toString(symbolicEncoded.takeError()).find("unresolved fixups")==std::string::npos)return 1;
+  koperation_data::EncodingStreamer strict(context,*info,*target);
+  strict.emitInstruction(symbolicRead,*subtarget);
+  if(!strict.unresolved || !strict.instructions.empty())return 1;
+  std::cout << "SYMBOLIC_READ_CONCRETE_BINDING_REJECTED\n";
+
   // Pointer/tag binding selects the existing mask by concrete AND encoding.
   // It never accepts a different width, scratch register or mask by name.
   auto tagInstruction = [&](StringRef name, StringRef scratch, int64_t mask) {

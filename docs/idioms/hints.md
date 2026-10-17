@@ -203,3 +203,12 @@ The [control-flow batch](../../experiments/u-imports/field-return-control-202610
 withdraws52 unsupported field values and3 mapped values, recovers173 numeric
 results/2 formals, and promotes no reads. Every writer and phase obligation
 remains; an enumerated normal return is not object initialization or stability.
+
+The [symbolic-data effect proof](../../experiments/u-imports/symbolic-field-effects-20261017/analysis.md)
+checks the trailing 32/64-bit operand's MC fixup layout and exact decoded opcode
+before accepting a symbolic read/address instruction for source effects.
+Concrete binding still rejects unresolved symbols; literal/layout/control/store
+refusals remain. This discharges2,503 false writer obligations/restores14
+sequential values without changing any writer, authority, field qualifier or
+read fact. Current-task/list initialization, every writer, alias/lifetime and
+publication/replacement remain separate obligations; inferred hints still0.

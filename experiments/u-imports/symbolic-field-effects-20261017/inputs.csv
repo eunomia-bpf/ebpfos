@@ -1,0 +1,5 @@
+role,path,bytes,sha256
+prepared_source,/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261017T055349Z/prepared/linked.bc,145108612,0fb2aafa416ddc4ef682b708758fac2557074528caf640fa659d41400acaee02
+image_BTF,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+before_tool,/workspaces/repository/.build/u-symbolic-field-effects-20261017/before-fields,2834008,60ed5a20e38c808d8dcb59758947e19463df94413e7b0de2db01a93f70b079a5
+after_tool,/workspaces/repository/.build/u-symbolic-field-effects-20261017/after-fields,2842696,fbcd276aa10f1fef7cb54c4d50db01e40ab19c1a6648c711d8ad67a5b8a5d624

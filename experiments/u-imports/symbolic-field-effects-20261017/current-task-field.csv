@@ -1,0 +1,2 @@
+btf_id,type,field,offset,writes,nulls,maybe,nonnull_candidates,initializers,unknown_writers,candidate_nonnull,effective_nullable,proof_obligation,integer_addresses
+34212,__percpu_layout,current_task,81952,1,0,2,0,1,82760,0,1,verify_all_writers_and_construction_publication,1

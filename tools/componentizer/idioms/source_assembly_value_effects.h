@@ -3,8 +3,51 @@
 #include "../plan/asm_inline_constraints.h"
 #include "../plan/mc_instruction_stream.h"
 #include "llvm/MC/MCDisassembler/MCDisassembler.h"
+#include "llvm/MC/MCAsmBackend.h"
+#include "llvm/MC/MCFixupKindInfo.h"
 
 namespace ebpfos {
+namespace source_assembly_detail {
+// Effect analysis only: unresolved data operands never become executable
+// bytes or KOperation bindings. Inherit the strict stream's directive/section
+// refusals, while keeping this analysis's placeholder bytes separate from its
+// concrete instruction inventory (which remains empty).
+struct ValueStreamer final : koperation_data::EncodingStreamer {
+  llvm::MCAsmBackend &backend;
+  llvm::MCDisassembler &decoder;
+  llvm::SmallVector<uint8_t> effectBytes;
+  ValueStreamer(llvm::MCContext &context,const llvm::MCInstrInfo &info,
+      const llvm::Target &target,llvm::MCAsmBackend &backend,
+      llvm::MCDisassembler &decoder):EncodingStreamer(context,info,target),
+      backend(backend),decoder(decoder) {}
+  void emitInstruction(const llvm::MCInst &instruction,
+      const llvm::MCSubtargetInfo &subtarget) override {
+    using namespace llvm;
+    SmallVector<char> encoded;SmallVector<MCFixup> fixups;
+    emitter->encodeInstruction(instruction,encoded,fixups,subtarget);
+    if(!fixups.empty()) {
+      // X86 displacement/immediate data fields occupy a trailing, whole
+      // 32/64-bit operand. No opcode/prefix bit may be relocated. The original
+      // MC opcode and the complete decoded placeholder must agree exactly.
+      if(fixups.size()!=1){unresolved=true;return;}
+      const auto &fixup=fixups.front();const auto &kind=backend.getFixupKindInfo(fixup.getKind());
+      if(kind.TargetOffset || (kind.TargetSize!=32 && kind.TargetSize!=64) ||
+          (kind.Flags&~MCFixupKindInfo::FKF_IsPCRel) ||
+          uint64_t(fixup.getOffset())+kind.TargetSize/8!=encoded.size()) {
+        unresolved=true;return;
+      }
+      SmallVector<uint8_t> bytes;
+      for(unsigned char byte:encoded)bytes.push_back(byte);
+      MCInst decoded;uint64_t size=0;
+      if(decoder.getInstruction(decoded,size,bytes,0,nulls())!=MCDisassembler::Success ||
+          size!=bytes.size() || decoded.getOpcode()!=instruction.getOpcode()) {
+        unresolved=true;return;
+      }
+    }
+    for(unsigned char byte:encoded)effectBytes.push_back(byte);
+  }
+};
+} // namespace source_assembly_detail
 // Prove absence of synchronous source-memory assignments, not absence of
 // ordering, faults, publication, CPU-state or lifetime obligations. Preserve
 // the original assembly, constraints and attributes. Unknown effects refuse.
@@ -49,17 +92,18 @@ inline bool sourceAssemblyPreservesValues(llvm::CallBase &call) {
   MCContext context(triple,info.get(),registers.get(),subtarget.get(),&sources,&options);
   auto objectInfo=std::unique_ptr<MCObjectFileInfo>(target->createMCObjectFileInfo(context,false));
   context.setObjectFileInfo(objectInfo.get());
-  koperation_data::EncodingStreamer stream(context,*instructions,*target);
+  auto backend=std::unique_ptr<MCAsmBackend>(target->createMCAsmBackend(*subtarget,*registers,options));
+  auto decoder=std::unique_ptr<MCDisassembler>(target->createMCDisassembler(*subtarget,context));
+  if(!backend || !decoder)return false;
+  source_assembly_detail::ValueStreamer stream(context,*instructions,*target,*backend,*decoder);
   auto parser=std::unique_ptr<MCAsmParser>(createMCAsmParser(sources,context,stream,*info));
   auto targetParser=std::unique_ptr<MCTargetAsmParser>(target->createMCAsmParser(*subtarget,*parser,*instructions,options));
   parser->setTargetParser(*targetParser);
-  // Do not discard bytes, relocations, alignment, alternate sections or
-  // exception continuations while establishing a complete instruction stream.
+  // Symbolic data operands change no opcode or instruction boundary. All
+  // literal bytes, layout directives, alternate sections, explicit relocations
+  // and exception continuations still prevent a complete effect proof.
   if(parser->Run(false) || stream.unresolved || !stream.literalBytes.empty())return false;
-  SmallVector<uint8_t> bytes;
-  for(const auto &instruction:stream.instructions)bytes.append(instruction.bytes);
-  auto decoder=std::unique_ptr<MCDisassembler>(target->createMCDisassembler(*subtarget,context));
-  if(!decoder)return false;
+  const auto &bytes=stream.effectBytes;
   for(uint64_t offset=0;offset<bytes.size();) {
     MCInst instruction;uint64_t size=0;
     if(decoder->getInstruction(instruction,size,ArrayRef<uint8_t>(bytes).drop_front(offset),offset,nulls())

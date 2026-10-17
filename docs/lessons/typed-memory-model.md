@@ -780,3 +780,12 @@ for control closure: it can overwrite a return slot through a derived stack
 address without defining RSP. The final conservative proof refuses that case;
 no stack-corrupting control executes. This changes source evidence, not typed
 store semantics or lifetime/publication obligations.
+
+The [symbolic field-effect comparison/CSVs](../../experiments/u-imports/symbolic-field-effects-20261017/analysis.md)
+distinguishes unresolved data operands from unknown machine effects. A complete
+read-only opcode proof can discharge the former while concrete KOperation
+binding still refuses the address. Do not weaken the concrete encoder or drop
+layout/section/explicit-relocation directives to obtain that proof. Restored
+wait-entry self-links remain sequential values, not initialized/lifetime or
+all-writer read contracts. The current-task record still exposes unresolved
+values and remains nullable despite fewer false assembly-writer obligations.

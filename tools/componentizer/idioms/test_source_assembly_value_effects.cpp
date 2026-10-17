@@ -4,7 +4,8 @@
 #include "llvm/IR/Verifier.h"
 #include <cassert>
 using namespace llvm;
-int main() {
+int main(int argc,char **argv) {
+  bool previous=argc==2 && llvm::StringRef(argv[1])=="--before";
   LLVMContext context;Module module("source-effects",context);
   module.setTargetTriple("x86_64-pc-linux-gnu");
   auto *signature=FunctionType::get(Type::getVoidTy(context),false);
@@ -34,6 +35,17 @@ int main() {
       "std", ".byte 0x90", ".byte 0x48,0x89,0x03", ".zero 8",
       ".p2align 4; nop", ".pushsection .other,\"ax\"; nop; .popsection",
       ".long unknown", ".reloc 0,R_X86_64_NONE,unknown\n nop", "invalid_opcode"})check(text,false);
+  for(StringRef text:{"movq source_symbol(%rip),%rax", "movq %gs:source_symbol(%rip),%rax",
+      "movq %gs:source_symbol,%rax", "movq source_symbol,%rax",
+      "movabsq $$source_symbol,%rax", "leaq source_symbol(%rip),%rax",
+      "testq %rax,source_symbol(%rip)", "addq source_symbol(%rip),%rax",
+      "cmpq source_symbol(%rip),%rax"})check(text,!previous);
+  for(StringRef text:{"movq %rax,source_symbol(%rip)", "incq source_symbol(%rip)",
+      "xchgq %rax,source_symbol(%rip)", "callq source_symbol", "jmp source_symbol",
+      "leaq source_symbol(%rip),%rsp", "movabsq $$source_symbol,%rsp",
+      "movw $$source_symbol,%ax", "movb $$source_symbol,%al",
+      "cmpl $$0,source_symbol(%rip)", "movq $$0,source_symbol(%rip)",
+      ".reloc 0,R_X86_64_NONE,source_symbol\n nop"})check(text,false);
   // Actual indirect constraints, never a register alternative chosen by hand.
   auto *memorySignature=FunctionType::get(builder.getVoidTy(),{builder.getPtrTy()},false);
   auto *memory=InlineAsm::get(memorySignature,"cmpq $$0,$0","*m,~{flags}",true);

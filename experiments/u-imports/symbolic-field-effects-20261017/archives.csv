@@ -1,0 +1,2 @@
+path,bytes,sha256,regular_members,symlinks,logical_bytes,verification
+results/u-symbolic-field-effects-20261017/build.tar.gz,22889584,0f2bd7cf108ce0b1c94e2c72488761385b65592241f5bdcac031b05a0970deec,3776,0,178803628,every regular and symlink member matches;canonical IR/BTF/images absent

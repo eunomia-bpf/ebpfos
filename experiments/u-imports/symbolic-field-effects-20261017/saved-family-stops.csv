@@ -1,0 +1,9 @@
+function,id,compiled,own_body_verdict,stage,diagnostic,fresh_load
+__futex_queue,6655,True,admitted,compiled,,0
+__switch_to,744,False,not_compiled,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,0
+common_cpu_up,1920,True,not_checked,compiled,arg#1 fixed memory cannot erase typed write authority,0
+hrtimer_setup_sleeper_on_stack,6364,False,not_compiled,native-boundary,"{""native_entries"":5,""native_bodies"":0,""native_calls"":2,""forwarded_user_addresses"":0,""forwarded_scalar_bounds"":0,""erased_object_inputs"":0,""cpu_instance_null_comparisons"":0,""native_addressable_memory_free"":0,""stock_helper_reads"":0,""native_deferred_initializers"":1,""native_inline_frames"":0,""native_inline_refusals"":1}",0
+init_wait_entry,4810,True,rejected,compiled,pointer store: incompatible BTF pointee,0
+init_wait_var_entry,4808,True,not_checked,compiled,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,0
+inode_bit_waitqueue,,,not_in_completed_prefix,,,0
+poll_initwait,,,not_in_completed_prefix,,,0

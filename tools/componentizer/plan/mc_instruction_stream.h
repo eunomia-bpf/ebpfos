@@ -40,7 +40,7 @@ inline Expected<EncodedInstruction> encodeInstruction(
 
 // Encode while the parser's MCContext (and any MCExpr operands) is alive.
 // Relocations are not native instructions bound to a concrete ABI.
-struct EncodingStreamer final : MCStreamer {
+struct EncodingStreamer : MCStreamer {
   const MCInstrInfo &info;
   std::unique_ptr<MCCodeEmitter> emitter;
   std::vector<EncodedInstruction> instructions;
