@@ -248,6 +248,7 @@ add_range_with_merge,1,P
 add_rtc_cmos,1,P
 adjust_range_page_size_mask,1,P
 adl_hw_config,1,P
+alloc_taint_buf,1,P
 amd_get_highest_perf,1,P
 amd_ibs_init,1,P
 amd_pmu_lbr_disable_all,1,P
@@ -312,6 +313,7 @@ create_setup_data_nodes,1,P
 cyc2ns_init_boot_cpu,1,P
 cyc2ns_init_secondary_cpus,1,P
 dattrs_equal,1,P
+debug_locks_off,1,P
 decode_branch_type,1,P
 delay_loop,1,P
 detect_art,1,P
@@ -324,6 +326,7 @@ do_initcalls,1,P
 do_int3,1,P
 do_int3_user,1,P
 do_kern_addr_fault,1,P
+do_oops_enter_exit,1,P
 do_sigbus,1,P
 do_sync_core,1,P
 do_user_addr_fault,1,P
@@ -346,6 +349,7 @@ emit_stx,1,P
 emulate_vsyscall_pf,1,P
 enable_IO_APIC,1,P
 enqueue_pushable_dl_task,1,P
+execdomains_proc_show,1,P
 exit_mmap,1,P
 fault_in_kernel_space,1,P
 ffh_cstate_init,1,P
@@ -468,6 +472,7 @@ memblock_is_region_memory,1,P
 microcode_bsp_resume,1,P
 microcode_init,1,P
 mm_free_global_asid,1,P
+mmap_init,1,P
 mmput_async_fn,1,P
 modify_user_hw_breakpoint,1,P
 mp_unmap_irq,1,P
@@ -479,6 +484,7 @@ native_calibrate_cpu,1,P
 native_calibrate_cpu_early,1,P
 native_kick_ap,1,P
 native_sched_clock_from_tsc,1,P
+nbcon_get_cpu_emergency_nesting,1,P
 nmi_cpu_backtrace,1,P
 nmi_handle,1,P
 not_visible,1,P
@@ -535,6 +541,7 @@ read_cr0,1,P
 reload_ucode_amd,1,P
 resource_is_exclusive,1,P
 restore_ioapic_entries,1,P
+ring_buffer_record_off,1,P
 romchecksum,1,P
 romsignature,1,P
 rt_task_fits_capacity,1,P
@@ -566,6 +573,7 @@ setup_default_timer_irq,1,P
 setup_new_dl_entity,1,P
 setup_pebs_time,1,P
 should_flush_tlb,1,P
+sighand_ctor,1,P
 simple_strtoull,1,P
 smp_scan_config,1,P
 smp_text_poke_int3_handler,1,P
@@ -582,8 +590,10 @@ stpcpy,1,P
 sugov_kthread_stop,1,P
 sugov_update_single_freq,1,P
 swiotlb_init_remap,1,P
+sys_info_parse_param,1,P
 syscall_get_nr,1,P
 syscall_user_dispatch,1,P
+sysfs_add_file_to_group,1,P
 task_contending,1,P
 task_work_cancel_match,1,P
 task_work_match,1,P
