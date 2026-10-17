@@ -1,0 +1,25 @@
+stage,arm,kind,group,phase,flags,errno,constructor_calls,passed
+after,native,pending recovery,0,0,0,130,0,1
+after,native,pending recovery,0,0,1,130,0,1
+after,native,pending recovery,1,0,0,130,0,1
+after,native,pending recovery,1,0,1,130,0,1
+after,native,pending recovery,1,1,0,130,0,1
+after,native,pending recovery,0,1,0,130,0,1
+after,native,pending recovery,0,1,1,130,0,1
+after,native,pending recovery,1,1,1,130,0,1
+after,native,NULL delivery,1,0,,22,0,1
+after,native,NULL delivery,0,0,,22,0,1
+after,native,NULL delivery,1,1,,22,0,1
+after,native,NULL delivery,0,1,,22,0,1
+after,compiled,pending recovery,0,0,0,130,0,1
+after,compiled,pending recovery,0,0,1,130,0,1
+after,compiled,pending recovery,1,0,0,130,0,1
+after,compiled,pending recovery,1,0,1,130,0,1
+after,compiled,pending recovery,1,1,0,130,0,1
+after,compiled,pending recovery,1,1,1,130,0,1
+after,compiled,pending recovery,0,1,0,130,0,1
+after,compiled,pending recovery,0,1,1,130,0,1
+after,compiled,NULL delivery,0,0,,22,0,1
+after,compiled,NULL delivery,1,0,,22,0,1
+after,compiled,NULL delivery,0,1,,22,0,1
+after,compiled,NULL delivery,1,1,,22,0,1

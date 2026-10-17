@@ -1,0 +1,2 @@
+scope,owner_bytes,selected_offset,result_bytes,owner_representation_changed,Linux_layout_changed
+x86_64 native bootstrap C owner; separate persistent result,88,40,8,0,0

@@ -299,6 +299,12 @@ static void restore_faults(int existing,int incoming,unsigned version,unsigned p
   CHECK(owner.recovery_fd>=0&&owner.apply_error==ECANCELED&&owner.restore_error==EBADF);
   CHECK(fd_count()==count+1);int backup=owner.recovery_fd;
   errno=0;CHECK(rt_function_view_create(&owner,counted_constructor,&fault)==-1&&errno==EOWNERDEAD&&!fault.entered);
+#ifdef RT_FUNCTION_VIEW_RESULT_DELIVERY
+  struct rt_function_view_result delivery={-1,EINPROGRESS};errno=0;
+  CHECK(rt_function_view_create_delivered(&owner,counted_constructor,&fault,&delivery)==-1&&errno==EOWNERDEAD&&!fault.entered);
+  CHECK(delivery.value==-1&&delivery.error==EOWNERDEAD);
+  printf("factory-delivery-pending,%u,%u,%u,%d,1\n",group,phase,flags,delivery.error);
+#endif
   errno=0;CHECK(rt_function_view_update_prepared(&owner,counted_prepare,&fault,unchanged,NULL)==-1&&errno==EOWNERDEAD&&!fault.entered);
   check_policy(existing,version,program,flags,0,"factory-pending");
   errno=0;CHECK(rt_function_view_recover(&owner)==-1&&errno==EBADF&&owner.recovery_fd==backup);
@@ -353,6 +359,7 @@ static void rollback_updates(int existing,unsigned version,unsigned program)
 #ifdef PP_MEMORY_COMPONENT
 #include "factory_effects.h"
 #include "factory_effect_cancel.h"
+#include "factory_delivery.h"
 #endif
 static void mapping(unsigned object,int file,unsigned version)
 {
@@ -443,6 +450,7 @@ int main(int argc,char **argv)
  successful_updates(first,next,group+1,programs[0],argv[0]);
  effect_updates(first,next,group+1,programs[0]);
  cancel_updates(first,next,group+1,programs[0]);
+ delivery_updates(group+1,programs[0]);
  int previous=fcntl(PP_PROCESS_VIEW_FD,F_DUPFD_CLOEXEC,0);CHECK(previous>=0);
 #endif
  observe(1);token(output,'r',1);token(input,'g',0);
@@ -454,7 +462,8 @@ int main(int argc,char **argv)
  restore_faults(second,previous,2-group,programs[2]);
  successful_updates(second,previous,2-group,programs[2],argv[0]);
  effect_updates(second,previous,2-group,programs[2]);
- cancel_updates(second,previous,2-group,programs[2]);CHECK(!close(previous));
+ cancel_updates(second,previous,2-group,programs[2]);
+ delivery_updates(2-group,programs[2]);CHECK(!close(previous));
 #endif
  observe(3);
  struct rt_function_view_offer offer={getpid(),second,0};transfer(output,&offer,sizeof(offer),1);transfer(input,&offer,sizeof(offer),0);

@@ -1,0 +1,5 @@
+stage,arm,cases,cancelled_threads,deferred,asynchronous,successful_objects,failed_constructors_cleaned,delivered_successful_objects,unclaimed_before_manual_reap,delivered_failure_errnos,cleanup_owner_checks,inherited_child_object_calls,total_split_checks,total_remap_checks,pending_delivery_refusals,null_delivery_refusals,final_descriptor_imbalance,failures,new_timing_samples
+before,native,32,32,16,16,16,16,0,16,0,32,16,576,544,0,0,0,0,0
+before,compiled,32,32,16,16,16,16,0,16,0,32,16,576,544,0,0,0,0,0
+after,native,32,32,16,16,16,16,16,0,16,32,16,576,544,8,4,0,0,0
+after,compiled,32,32,16,16,16,16,16,0,16,32,16,576,544,8,4,0,0,0

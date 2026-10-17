@@ -1,0 +1,8 @@
+obligation,checked_contract,evidence_scope
+representation,owner88 selected40 unchanged; separate result8; Linux layouts unchanged,actual native C layout and unchanged component representation
+synchronization,delivery under existing owner with cancellation disabled; cleanup reacquires released owner,all64 final cancellation cases; no lock-order proof beyond this owner
+ownership,surviving main-thread storage receives object/result before cancellation; explicit final close,32 final file descriptors; forked children use methods after parent descriptors close
+callbacks,constructor cleans actual partial file on failure; failed result and errno delivered,32 final EIO outcomes; no automatic inverse or arbitrary callback discovery
+in-flight calls,threads may disappear after completed construction; object leases outlive them,"deferred/asynchronous cancellation, inherited child methods; kernel workers/IRQ unclosed"
+migration and rollback,no changed owner/Linux layouts; pending selector recovery blocks construction and delivers EOWNERDEAD,16 final pending refusals; all previous effect/migration/cancellation regressions retained
+call path,only cold constructor result publication changes,four executable policy sections identical; no timing or isolated overhead claim

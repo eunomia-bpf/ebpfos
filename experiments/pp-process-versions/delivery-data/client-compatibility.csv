@@ -1,0 +1,6 @@
+client,compiler,rc,scope
+creation_worker.c,gcc,0,host syntax with unchanged cold owner and generic result-delivery API
+process_updates_worker.c,gcc,0,host syntax with unchanged cold owner and generic result-delivery API
+resolve_worker.c,gcc,0,host syntax with unchanged cold owner and generic result-delivery API
+factory_worker.c,gcc,0,host syntax with unchanged cold owner and generic result-delivery API
+evolve_worker.cpp,clang++-18,0,host syntax with unchanged cold owner and generic result-delivery API
