@@ -1,5 +1,9 @@
 # Evaluation, 2026-10-17
 
+<!-- wk-crypto-continuation -->
+WK completed EV42's remaining six arms:all8 primary boots pass,with339 installed per compiled boot and0 new runtime links. Actual encryption/authentication/decryption pair costs fall46–55%/30%/6.7% for explicitly unlocked64B/1KiB/16KiB state updates;locked zero-hit and0.836–2.002 unchanged-copy controls remain. Selected-predicate counters,52/60 switch intersections,30 active faulty-load refusals and complete release/COW/authentication checks cover the five research questions. [Full scope,limits and all CSVs](crypto-continuation/analysis.md). This is conditional ordinary-code usefulness,not a kernel per-call compiler price or general application speedup. The source handoff below remains a historical two-control cohort. Pushed EV42 raw/build and41 older EV raw directories are retired;EV39 remains an active compiler/runtime input foundation.
+<!-- end wk-crypto-continuation -->
+
 <!-- crypto-handoff-begin -->
 EV closed; WK owns the continuation (2026-10-17). Two corrected crypto-control
 KVM boots pass 20 fixed jobs/368,640 measured authenticated-encryption pairs,

@@ -16,3 +16,4 @@ guest_CPUs,4
 guest_memory_MiB,4096
 canonical_IR_copies,0
 old_verdicts_relabelled,0
+EV_measurement_line_preservation,passed
