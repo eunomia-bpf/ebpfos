@@ -1,0 +1,6 @@
+member,line_in_preview,record,key,value
+pp-owner-discovery-20261016-04/debug.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/pp-owner-host-20261016-01/ops-projection-debug"", ""--input"", ""/workspaces/repository/.build/pp-owner-host-20261016-01/original.bc"", ""--function"", ""generic_file_mmap_prepare"", ""--table"", ""generic_file_vm_ops"", ""--btf"", ""results/rt-export-symbol-20261016-01/execution-image/vmlinux"", ""--owner-btf"", ""/workspaces/repository/.build/pp-owner-host-20261016-01/owner.btf"", ""--owner-source"", ""/workspaces/repository/.build/pp-owner-host-20261016-01/native/probe.bc"", ""--factory"", ""create_policy_file"", ""--name"", ""pp_factory_operations"", ""--out"", ""/workspaces/repository/.build/pp-owner-host-20261016-01/debug.bc"", ""--report"", ""/workspaces/repository/.build/pp-owner-host-20261016-01/debug.json""], ""rc"": 1}"
+pp-owner-discovery-20261016-04/debug.log.gz,1,json_log_field,rc,1
+pp-owner-discovery-20261016-04:artifact-counts,0,json,regular_files,4
+pp-owner-discovery-20261016-04:artifact-counts,0,json,member_bytes,1337493
+pp-owner-discovery-20261016-04:artifact-counts,0,json,extensions..gz,4

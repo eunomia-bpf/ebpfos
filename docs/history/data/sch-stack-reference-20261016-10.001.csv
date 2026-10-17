@@ -1,0 +1,1764 @@
+member,line_in_preview,record,key,value
+sch-stack-reference-20261016-10/sched_balance_softirq-late-globals.json.gz,0,json,argv.length,6
+sch-stack-reference-20261016-10/sched_balance_softirq-late-globals.json.gz,0,json,argv[0],opt-18
+sch-stack-reference-20261016-10/sched_balance_softirq-late-globals.json.gz,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/kernel-globals.so
+sch-stack-reference-20261016-10/sched_balance_softirq-late-globals.json.gz,0,json,argv[2],"-passes=ebpfos-native-kernel-globals,verify"
+sch-stack-reference-20261016-10/sched_balance_softirq-late-globals.json.gz,0,json,argv[3],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/joined.bc
+sch-stack-reference-20261016-10/sched_balance_softirq-late-globals.json.gz,0,json,argv[4],-o
+sch-stack-reference-20261016-10/sched_balance_softirq-late-globals.json.gz,0,json,argv[5],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/late-globals.bc
+sch-stack-reference-20261016-10/sched_balance_softirq-late-globals.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/sched_balance_softirq-late-globals.json.gz,0,json,seconds,1.632614583708346
+sch-stack-reference-20261016-10/sched_balance_softirq-late-globals.json.gz,0,json,stdout,"{""bindings"":[{""comparisons"":1,""status"":""original CPU instance NULL comparisons""}],""native_kernel_storage"":true}
+"
+sch-stack-reference-20261016-10/sched_balance_softirq-late-globals.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/cleanup-edge-after-host.json.gz,0,json,argv.length,11
+sch-stack-reference-20261016-10/cleanup-edge-after-host.json.gz,0,json,argv[0],clang-18
+sch-stack-reference-20261016-10/cleanup-edge-after-host.json.gz,0,json,argv[1],-target
+sch-stack-reference-20261016-10/cleanup-edge-after-host.json.gz,0,json,argv[2],x86_64-linux-gnu
+sch-stack-reference-20261016-10/cleanup-edge-after-host.json.gz,0,json,argv[3],-O0
+sch-stack-reference-20261016-10/cleanup-edge-after-host.json.gz,0,json,argv[4],-shared
+sch-stack-reference-20261016-10/cleanup-edge-after-host.json.gz,0,json,argv[5],-fPIC
+sch-stack-reference-20261016-10/cleanup-edge-after-host.json.gz,0,json,argv[6],"-Wl,-Bsymbolic"
+sch-stack-reference-20261016-10/cleanup-edge-after-host.json.gz,0,json,argv[7],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-after.bc
+sch-stack-reference-20261016-10/cleanup-edge-after-host.json.gz,0,json,argv[8],/workspaces/repository/results/sch-stack-reference-20261016-10/fixture.c
+sch-stack-reference-20261016-10/cleanup-edge-after-host.json.gz,0,json,argv[9],-o
+sch-stack-reference-20261016-10/cleanup-edge-after-host.json.gz,0,json,argv[10],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cleanup-edge-after.so
+sch-stack-reference-20261016-10/cleanup-edge-after-host.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/cleanup-edge-after-host.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/cleanup-edge-after-host.json.gz,0,json,stderr,"warning: overriding the module target triple with x86_64-unknown-linux-gnu [-Woverride-module]
+1 warning generated.
+"
+sch-stack-reference-20261016-10/sched_balance_softirq-after-reconcile.json.gz,0,json,argv.length,6
+sch-stack-reference-20261016-10/sched_balance_softirq-after-reconcile.json.gz,0,json,argv[0],opt-18
+sch-stack-reference-20261016-10/sched_balance_softirq-after-reconcile.json.gz,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/types-after.so
+sch-stack-reference-20261016-10/sched_balance_softirq-after-reconcile.json.gz,0,json,argv[2],"-passes=ebpfos-native-reconcile,verify"
+sch-stack-reference-20261016-10/sched_balance_softirq-after-reconcile.json.gz,0,json,argv[3],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/joined.bc
+sch-stack-reference-20261016-10/sched_balance_softirq-after-reconcile.json.gz,0,json,argv[4],-o
+sch-stack-reference-20261016-10/sched_balance_softirq-after-reconcile.json.gz,0,json,argv[5],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/after/body.bc
+sch-stack-reference-20261016-10/sched_balance_softirq-after-reconcile.json.gz,0,json,environment.EBPFOS_TYPE_BTF,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/sched_balance_softirq-after-reconcile.json.gz,0,json,environment.EBPFOS_NATIVE_SET,/workspaces/repository/.build/sch-stack-reference-20261016-10/preparation-native.def
+sch-stack-reference-20261016-10/sched_balance_softirq-after-reconcile.json.gz,0,json,environment.EBPFOS_CHECKED_CALLSITE_TYPES,/workspaces/repository/.build/sch-stack-reference-20261016-10/source-callsite-types.json
+sch-stack-reference-20261016-10/sched_balance_softirq-after-reconcile.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/sched_balance_softirq-after-reconcile.json.gz,0,json,seconds,1.7383267972618341
+sch-stack-reference-20261016-10/sched_balance_softirq-after-reconcile.json.gz,0,json,stdout,"{""native_entries"":25,""native_bodies"":0,""native_calls"":66,""forwarded_user_addresses"":0,""forwarded_scalar_bounds"":0,""erased_object_inputs"":0,""cpu_instance_null_comparisons"":1,""native_addressable_memory_free"":2,""stock_helper_reads"":0,""native_deferred_initializers"":0,""native_inline_frames"":0,""native_inline_refusals"":0}
+"
+sch-stack-reference-20261016-10/sched_balance_softirq-after-reconcile.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/retirement.json.gz,0,json,path,.build/sch-stack-reference-20261016-10
+sch-stack-reference-20261016-10/retirement.json.gz,0,json,files,1647
+sch-stack-reference-20261016-10/retirement.json.gz,0,json,logical_bytes,893404641
+sch-stack-reference-20261016-10/retirement.json.gz,0,json,allocated_file_bytes,897003520
+sch-stack-reference-20261016-10/retirement.json.gz,0,json,evidence_commit,b1cc2ca818ad1b31ecf20a28ee7681c599c8cc12
+sch-stack-reference-20261016-10/retirement.json.gz,0,json,remote_contains_commit,1
+sch-stack-reference-20261016-10/retirement.json.gz,0,json,full_crc_readbacks,2
+sch-stack-reference-20261016-10/retirement.json.gz,0,json,all_file_contents_compared,1
+sch-stack-reference-20261016-10/retirement.json.gz,0,json,actual_image_archive_hashes_match,1
+sch-stack-reference-20261016-10/retirement.json.gz,0,json,raw_results_retained,1
+sch-stack-reference-20261016-10/retirement.json.gz,0,json,remaining_SCH_build_trees,0
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,.length,3
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,[0].function,sched_balance_softirq
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,[0].argv.length,3
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,[0].argv[0],llvm-diff-18
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,[0].argv[1],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/before/body.bc
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/after/body.bc
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,[0].rc,1
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,[0].stdout,
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,[0].stderr,"in function sched_balance_softirq:
+  in block %4 / %4:
+    <   %10 = sext i32 %9 to i64, !dbg !99267
+    <   %11 = getelementptr [8 x i64], ptr @__per_cpu_offset, i64 0, i64 %10, !dbg !99267
+    <   %12 = load i64, ptr %11, align 8, !dbg !99267
+"
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,[1].function,yield_to
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,[1].argv.length,3
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,[1].argv[0],llvm-diff-18
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,[1].argv[1],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/before/body.bc
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/after/body.bc
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,[1].rc,0
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,[1].stdout,
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,[1].stderr,
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,[2].function,housekeeping_affine
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,[2].argv.length,3
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,[2].argv[0],llvm-diff-18
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,[2].argv[1],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/before/body.bc
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,[2].argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/after/body.bc
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,[2].rc,0
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,[2].stdout,
+sch-stack-reference-20261016-10/ir-comparison.json.gz,0,json,[2].stderr,
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,.length,1
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].argv.length,21
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].argv[0],clang++-18
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].argv[1],/workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/tools/componentizer/btf_type_pass.cpp
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].argv[2],-o
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].argv[3],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/types-after.so
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].argv[4],-I/usr/lib/llvm-18/include
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].argv[5],-std=c++17
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].argv[6],-fno-exceptions
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].argv[7],-funwind-tables
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].argv[8],-D_GNU_SOURCE
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].argv[9],-D__STDC_CONSTANT_MACROS
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].argv[10],-D__STDC_FORMAT_MACROS
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].argv[11],-D__STDC_LIMIT_MACROS
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].argv[12],-L/usr/lib/llvm-18/lib
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].argv[13],-lLLVM-18
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].argv[14],-O2
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].argv[15],-shared
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].argv[16],-fPIC
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].argv[17],"-Wl,-z,defs"
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].argv[18],-l:libbpf.so.1
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].argv[19],-lelf
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].argv[20],-lz
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].rc,1
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].seconds,3.2241670172661543
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].stdout,
+sch-stack-reference-20261016-10/build-after.json.gz,0,json,[0].stderr,"In file included from /workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/tools/componentizer/btf_type_pass.cpp:4:
+In file included from /workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/tools/componentizer/btf_image_types.h:5:
+/workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/tools/componentizer/btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
+    4 | #include <bpf/btf.h>
+      |          ^~~~~~~~~~~
+1 error generated.
+"
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,.length,1
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].argv.length,21
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].argv[0],clang++-18
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].argv[1],/workspaces/repository/.build/sch-stack-reference-20261016-10/source-before/tools/componentizer/btf_type_pass.cpp
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].argv[2],-o
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].argv[3],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/types-before.so
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].argv[4],-I/usr/lib/llvm-18/include
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].argv[5],-std=c++17
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].argv[6],-fno-exceptions
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].argv[7],-funwind-tables
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].argv[8],-D_GNU_SOURCE
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].argv[9],-D__STDC_CONSTANT_MACROS
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].argv[10],-D__STDC_FORMAT_MACROS
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].argv[11],-D__STDC_LIMIT_MACROS
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].argv[12],-L/usr/lib/llvm-18/lib
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].argv[13],-lLLVM-18
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].argv[14],-O2
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].argv[15],-shared
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].argv[16],-fPIC
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].argv[17],"-Wl,-z,defs"
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].argv[18],-l:libbpf.so.1
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].argv[19],-lelf
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].argv[20],-lz
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].rc,1
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].seconds,3.06992691103369
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].stdout,
+sch-stack-reference-20261016-10/build-before.json.gz,0,json,[0].stderr,"In file included from /workspaces/repository/.build/sch-stack-reference-20261016-10/source-before/tools/componentizer/btf_type_pass.cpp:4:
+In file included from /workspaces/repository/.build/sch-stack-reference-20261016-10/source-before/tools/componentizer/btf_image_types.h:5:
+/workspaces/repository/.build/sch-stack-reference-20261016-10/source-before/tools/componentizer/btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
+    4 | #include <bpf/btf.h>
+      |          ^~~~~~~~~~~
+1 error generated.
+"
+sch-stack-reference-20261016-10/cleanup-edge-before-host.json.gz,0,json,argv.length,11
+sch-stack-reference-20261016-10/cleanup-edge-before-host.json.gz,0,json,argv[0],clang-18
+sch-stack-reference-20261016-10/cleanup-edge-before-host.json.gz,0,json,argv[1],-target
+sch-stack-reference-20261016-10/cleanup-edge-before-host.json.gz,0,json,argv[2],x86_64-linux-gnu
+sch-stack-reference-20261016-10/cleanup-edge-before-host.json.gz,0,json,argv[3],-O0
+sch-stack-reference-20261016-10/cleanup-edge-before-host.json.gz,0,json,argv[4],-shared
+sch-stack-reference-20261016-10/cleanup-edge-before-host.json.gz,0,json,argv[5],-fPIC
+sch-stack-reference-20261016-10/cleanup-edge-before-host.json.gz,0,json,argv[6],"-Wl,-Bsymbolic"
+sch-stack-reference-20261016-10/cleanup-edge-before-host.json.gz,0,json,argv[7],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-before.bc
+sch-stack-reference-20261016-10/cleanup-edge-before-host.json.gz,0,json,argv[8],/workspaces/repository/results/sch-stack-reference-20261016-10/fixture.c
+sch-stack-reference-20261016-10/cleanup-edge-before-host.json.gz,0,json,argv[9],-o
+sch-stack-reference-20261016-10/cleanup-edge-before-host.json.gz,0,json,argv[10],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cleanup-edge-before.so
+sch-stack-reference-20261016-10/cleanup-edge-before-host.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/cleanup-edge-before-host.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/cleanup-edge-before-host.json.gz,0,json,stderr,"warning: overriding the module target triple with x86_64-unknown-linux-gnu [-Woverride-module]
+1 warning generated.
+"
+sch-stack-reference-20261016-10/late-source-check-after-host.json.gz,0,json,argv.length,11
+sch-stack-reference-20261016-10/late-source-check-after-host.json.gz,0,json,argv[0],clang-18
+sch-stack-reference-20261016-10/late-source-check-after-host.json.gz,0,json,argv[1],-target
+sch-stack-reference-20261016-10/late-source-check-after-host.json.gz,0,json,argv[2],x86_64-linux-gnu
+sch-stack-reference-20261016-10/late-source-check-after-host.json.gz,0,json,argv[3],-O0
+sch-stack-reference-20261016-10/late-source-check-after-host.json.gz,0,json,argv[4],-shared
+sch-stack-reference-20261016-10/late-source-check-after-host.json.gz,0,json,argv[5],-fPIC
+sch-stack-reference-20261016-10/late-source-check-after-host.json.gz,0,json,argv[6],"-Wl,-Bsymbolic"
+sch-stack-reference-20261016-10/late-source-check-after-host.json.gz,0,json,argv[7],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-late-source-check-after.bc
+sch-stack-reference-20261016-10/late-source-check-after-host.json.gz,0,json,argv[8],/workspaces/repository/results/sch-stack-reference-20261016-10/fixture.c
+sch-stack-reference-20261016-10/late-source-check-after-host.json.gz,0,json,argv[9],-o
+sch-stack-reference-20261016-10/late-source-check-after-host.json.gz,0,json,argv[10],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/late-source-check-after.so
+sch-stack-reference-20261016-10/late-source-check-after-host.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/late-source-check-after-host.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/late-source-check-after-host.json.gz,0,json,stderr,"warning: ignoring debug info with an invalid version (0) in /workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-late-source-check-after.bc
+warning: overriding the module target triple with x86_64-unknown-linux-gnu [-Woverride-module]
+1 warning generated.
+"
+sch-stack-reference-20261016-10/retirement-inventory.json.gz,0,json,.length,1647
+sch-stack-reference-20261016-10/yield_to-before-codegen.json.gz,0,json,argv.length,7
+sch-stack-reference-20261016-10/yield_to-before-codegen.json.gz,0,json,argv[0],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/bpf-codegen
+sch-stack-reference-20261016-10/yield_to-before-codegen.json.gz,0,json,argv[1],-mtriple=bpf
+sch-stack-reference-20261016-10/yield_to-before-codegen.json.gz,0,json,argv[2],-mcpu=v4
+sch-stack-reference-20261016-10/yield_to-before-codegen.json.gz,0,json,argv[3],-filetype=obj
+sch-stack-reference-20261016-10/yield_to-before-codegen.json.gz,0,json,argv[4],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/before/driver.bc
+sch-stack-reference-20261016-10/yield_to-before-codegen.json.gz,0,json,argv[5],-o
+sch-stack-reference-20261016-10/yield_to-before-codegen.json.gz,0,json,argv[6],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/before/program.o
+sch-stack-reference-20261016-10/yield_to-before-codegen.json.gz,0,json,environment.EBPFOS_TYPE_BTF,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/yield_to-before-codegen.json.gz,0,json,environment.EBPFOS_NATIVE_SET,/workspaces/repository/.build/sch-stack-reference-20261016-10/preparation-native.def
+sch-stack-reference-20261016-10/yield_to-before-codegen.json.gz,0,json,environment.EBPFOS_CHECKED_CALLSITE_TYPES,/workspaces/repository/.build/sch-stack-reference-20261016-10/source-callsite-types.json
+sch-stack-reference-20261016-10/yield_to-before-codegen.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/yield_to-before-codegen.json.gz,0,json,seconds,5.181298024952412
+sch-stack-reference-20261016-10/yield_to-before-codegen.json.gz,0,json,stdout,"bpf_natural_spills yield_to slots=2
+bpf_natural_spills cpu_util slots=3
+bpf_natural_spills need_active_balance slots=1
+bpf_natural_spills sched_balance_rq slots=22
+bpf_natural_spills __do_trace_sched_dl_replenish_tp slots=1
+bpf_natural_spills __do_trace_sched_dl_throttle_tp slots=1
+bpf_natural_spills __do_trace_sched_dl_update_tp slots=1
+bpf_natural_spills __do_trace_sched_set_need_resched_tp slots=1
+bpf_natural_spills __do_trace_sched_switch slots=1
+bpf_natural_spills __update_load_avg_cfs_rq slots=2
+bpf_natural_spills update_rt_rq_load_avg slots=1
+bpf_natural_spills update_dl_rq_load_avg slots=1
+bpf_natural_spills __schedule slots=1
+bpf_natural_spills pick_next_entity slots=2
+bpf_natural_spills dequeue_entities slots=5
+bpf_natural_spills __update_load_avg_se slots=4
+bpf_natural_spills enqueue_dl_entity slots=1
+bpf_natural_spills replenish_dl_entity slots=1
+bpf_natural_spills cpudl_heapify_up slots=1
+bpf_natural_spills double_rq_lock slots=2
+"
+sch-stack-reference-20261016-10/yield_to-before-codegen.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/housekeeping_affine-late-globals.json.gz,0,json,argv.length,6
+sch-stack-reference-20261016-10/housekeeping_affine-late-globals.json.gz,0,json,argv[0],opt-18
+sch-stack-reference-20261016-10/housekeeping_affine-late-globals.json.gz,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/kernel-globals.so
+sch-stack-reference-20261016-10/housekeeping_affine-late-globals.json.gz,0,json,argv[2],"-passes=ebpfos-native-kernel-globals,verify"
+sch-stack-reference-20261016-10/housekeeping_affine-late-globals.json.gz,0,json,argv[3],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/joined.bc
+sch-stack-reference-20261016-10/housekeeping_affine-late-globals.json.gz,0,json,argv[4],-o
+sch-stack-reference-20261016-10/housekeeping_affine-late-globals.json.gz,0,json,argv[5],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/late-globals.bc
+sch-stack-reference-20261016-10/housekeeping_affine-late-globals.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/housekeeping_affine-late-globals.json.gz,0,json,seconds,6.485105042345822
+sch-stack-reference-20261016-10/housekeeping_affine-late-globals.json.gz,0,json,stdout,"{""bindings"":[{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.97.4822""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.98.4823""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.42.25288""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.29.3376""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.12.4974""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.11.4975""},{""status"":""missing or ambiguous image VAR"",""symbol"":""__func__.select_fallback_rq""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.93.4815""}],""native_kernel_storage"":true}
+"
+sch-stack-reference-20261016-10/housekeeping_affine-late-globals.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,.length,1
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].argv.length,22
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].argv[0],clang++-18
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].argv[1],-I/workspaces/repository/.build/sch-stack-reference-20261016-10/source-before/kernel/tools/lib
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/source-before/tools/componentizer/btf_type_pass.cpp
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].argv[3],-o
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].argv[4],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/types-before.so
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].argv[5],-I/usr/lib/llvm-18/include
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].argv[6],-std=c++17
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].argv[7],-fno-exceptions
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].argv[8],-funwind-tables
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].argv[9],-D_GNU_SOURCE
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].argv[10],-D__STDC_CONSTANT_MACROS
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].argv[11],-D__STDC_FORMAT_MACROS
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].argv[12],-D__STDC_LIMIT_MACROS
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].argv[13],-L/usr/lib/llvm-18/lib
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].argv[14],-lLLVM-18
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].argv[15],-O2
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].argv[16],-shared
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].argv[17],-fPIC
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].argv[18],"-Wl,-z,defs"
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].argv[19],-l:libbpf.so.1
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].argv[20],-lelf
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].argv[21],-lz
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].rc,0
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].seconds,65.03591750469059
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].stdout,
+sch-stack-reference-20261016-10/build-fixed-before.json.gz,0,json,[0].stderr,
+sch-stack-reference-20261016-10/sched_balance_softirq-before-codegen.json.gz,0,json,argv.length,7
+sch-stack-reference-20261016-10/sched_balance_softirq-before-codegen.json.gz,0,json,argv[0],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/bpf-codegen
+sch-stack-reference-20261016-10/sched_balance_softirq-before-codegen.json.gz,0,json,argv[1],-mtriple=bpf
+sch-stack-reference-20261016-10/sched_balance_softirq-before-codegen.json.gz,0,json,argv[2],-mcpu=v4
+sch-stack-reference-20261016-10/sched_balance_softirq-before-codegen.json.gz,0,json,argv[3],-filetype=obj
+sch-stack-reference-20261016-10/sched_balance_softirq-before-codegen.json.gz,0,json,argv[4],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/before/driver.bc
+sch-stack-reference-20261016-10/sched_balance_softirq-before-codegen.json.gz,0,json,argv[5],-o
+sch-stack-reference-20261016-10/sched_balance_softirq-before-codegen.json.gz,0,json,argv[6],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/before/program.o
+sch-stack-reference-20261016-10/sched_balance_softirq-before-codegen.json.gz,0,json,environment.EBPFOS_TYPE_BTF,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/sched_balance_softirq-before-codegen.json.gz,0,json,environment.EBPFOS_NATIVE_SET,/workspaces/repository/.build/sch-stack-reference-20261016-10/preparation-native.def
+sch-stack-reference-20261016-10/sched_balance_softirq-before-codegen.json.gz,0,json,environment.EBPFOS_CHECKED_CALLSITE_TYPES,/workspaces/repository/.build/sch-stack-reference-20261016-10/source-callsite-types.json
+sch-stack-reference-20261016-10/sched_balance_softirq-before-codegen.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/sched_balance_softirq-before-codegen.json.gz,0,json,seconds,2.119815554469824
+sch-stack-reference-20261016-10/sched_balance_softirq-before-codegen.json.gz,0,json,stdout,"bpf_natural_spills sched_balance_softirq slots=2
+bpf_natural_spills __do_trace_sched_set_need_resched_tp slots=1
+bpf_natural_spills cpu_util slots=3
+bpf_natural_spills need_active_balance slots=1
+bpf_natural_spills sched_balance_rq slots=22
+bpf_natural_spills __update_load_avg_cfs_rq slots=2
+bpf_natural_spills update_rt_rq_load_avg slots=1
+bpf_natural_spills update_dl_rq_load_avg slots=1
+"
+sch-stack-reference-20261016-10/sched_balance_softirq-before-codegen.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/sched_balance_softirq-before-reconcile.json.gz,0,json,argv.length,6
+sch-stack-reference-20261016-10/sched_balance_softirq-before-reconcile.json.gz,0,json,argv[0],opt-18
+sch-stack-reference-20261016-10/sched_balance_softirq-before-reconcile.json.gz,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/types-before.so
+sch-stack-reference-20261016-10/sched_balance_softirq-before-reconcile.json.gz,0,json,argv[2],"-passes=ebpfos-native-reconcile,verify"
+sch-stack-reference-20261016-10/sched_balance_softirq-before-reconcile.json.gz,0,json,argv[3],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/joined.bc
+sch-stack-reference-20261016-10/sched_balance_softirq-before-reconcile.json.gz,0,json,argv[4],-o
+sch-stack-reference-20261016-10/sched_balance_softirq-before-reconcile.json.gz,0,json,argv[5],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/before/body.bc
+sch-stack-reference-20261016-10/sched_balance_softirq-before-reconcile.json.gz,0,json,environment.EBPFOS_TYPE_BTF,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/sched_balance_softirq-before-reconcile.json.gz,0,json,environment.EBPFOS_NATIVE_SET,/workspaces/repository/.build/sch-stack-reference-20261016-10/preparation-native.def
+sch-stack-reference-20261016-10/sched_balance_softirq-before-reconcile.json.gz,0,json,environment.EBPFOS_CHECKED_CALLSITE_TYPES,/workspaces/repository/.build/sch-stack-reference-20261016-10/source-callsite-types.json
+sch-stack-reference-20261016-10/sched_balance_softirq-before-reconcile.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/sched_balance_softirq-before-reconcile.json.gz,0,json,seconds,1.8377468092367053
+sch-stack-reference-20261016-10/sched_balance_softirq-before-reconcile.json.gz,0,json,stdout,"{""native_entries"":25,""native_bodies"":0,""native_calls"":66,""forwarded_user_addresses"":0,""forwarded_scalar_bounds"":0,""erased_object_inputs"":0,""native_addressable_memory_free"":2,""stock_helper_reads"":0,""native_deferred_initializers"":0,""native_inline_frames"":0,""native_inline_refusals"":0}
+"
+sch-stack-reference-20261016-10/sched_balance_softirq-before-reconcile.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/sched_balance_softirq-dce.json.gz,0,json,argv.length,5
+sch-stack-reference-20261016-10/sched_balance_softirq-dce.json.gz,0,json,argv[0],opt-18
+sch-stack-reference-20261016-10/sched_balance_softirq-dce.json.gz,0,json,argv[1],"-passes=function(dce),verify"
+sch-stack-reference-20261016-10/sched_balance_softirq-dce.json.gz,0,json,argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/joined.bc
+sch-stack-reference-20261016-10/sched_balance_softirq-dce.json.gz,0,json,argv[3],-o
+sch-stack-reference-20261016-10/sched_balance_softirq-dce.json.gz,0,json,argv[4],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/dce-joined.bc
+sch-stack-reference-20261016-10/sched_balance_softirq-dce.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/sched_balance_softirq-dce.json.gz,0,json,seconds,1.5668837642297149
+sch-stack-reference-20261016-10/sched_balance_softirq-dce.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/sched_balance_softirq-dce.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/yield_to-before-driver.json.gz,0,json,argv.length,9
+sch-stack-reference-20261016-10/yield_to-before-driver.json.gz,0,json,argv[0],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/driver
+sch-stack-reference-20261016-10/yield_to-before-driver.json.gz,0,json,argv[1],--input
+sch-stack-reference-20261016-10/yield_to-before-driver.json.gz,0,json,argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/before/body.bc
+sch-stack-reference-20261016-10/yield_to-before-driver.json.gz,0,json,argv[3],--entry
+sch-stack-reference-20261016-10/yield_to-before-driver.json.gz,0,json,argv[4],yield_to
+sch-stack-reference-20261016-10/yield_to-before-driver.json.gz,0,json,argv[5],--btf
+sch-stack-reference-20261016-10/yield_to-before-driver.json.gz,0,json,argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sch-stack-reference-20261016-10/yield_to-before-driver.json.gz,0,json,argv[7],--out
+sch-stack-reference-20261016-10/yield_to-before-driver.json.gz,0,json,argv[8],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/before/driver.bc
+sch-stack-reference-20261016-10/yield_to-before-driver.json.gz,0,json,environment.EBPFOS_TYPE_BTF,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/yield_to-before-driver.json.gz,0,json,environment.EBPFOS_NATIVE_SET,/workspaces/repository/.build/sch-stack-reference-20261016-10/preparation-native.def
+sch-stack-reference-20261016-10/yield_to-before-driver.json.gz,0,json,environment.EBPFOS_CHECKED_CALLSITE_TYPES,/workspaces/repository/.build/sch-stack-reference-20261016-10/source-callsite-types.json
+sch-stack-reference-20261016-10/yield_to-before-driver.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/yield_to-before-driver.json.gz,0,json,seconds,4.19348322134465
+sch-stack-reference-20261016-10/yield_to-before-driver.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/yield_to-before-driver.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,argv.length,20
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,argv[0],clang++-18
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,argv[1],-I/workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/kernel/tools/lib
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/tools/componentizer/native_set/test_cpu_instance_nulls.cpp
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,argv[3],-o
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,argv[4],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/test-cpu-null-late
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,argv[5],-I/usr/lib/llvm-18/include
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,argv[6],-std=c++17
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,argv[7],-fno-exceptions
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,argv[8],-funwind-tables
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,argv[9],-D_GNU_SOURCE
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,argv[10],-D__STDC_CONSTANT_MACROS
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,argv[11],-D__STDC_FORMAT_MACROS
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,argv[12],-D__STDC_LIMIT_MACROS
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,argv[13],-L/usr/lib/llvm-18/lib
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,argv[14],-lLLVM-18
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,argv[15],-O2
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,argv[16],-UNDEBUG
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,argv[17],-l:libbpf.so.1
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,argv[18],-lelf
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,argv[19],-lz
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,seconds,16.15903207100928
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/controls-pointer-build.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/yield_to-after-reconcile.json.gz,0,json,argv.length,6
+sch-stack-reference-20261016-10/yield_to-after-reconcile.json.gz,0,json,argv[0],opt-18
+sch-stack-reference-20261016-10/yield_to-after-reconcile.json.gz,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/types-after.so
+sch-stack-reference-20261016-10/yield_to-after-reconcile.json.gz,0,json,argv[2],"-passes=ebpfos-native-reconcile,verify"
+sch-stack-reference-20261016-10/yield_to-after-reconcile.json.gz,0,json,argv[3],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/joined.bc
+sch-stack-reference-20261016-10/yield_to-after-reconcile.json.gz,0,json,argv[4],-o
+sch-stack-reference-20261016-10/yield_to-after-reconcile.json.gz,0,json,argv[5],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/after/body.bc
+sch-stack-reference-20261016-10/yield_to-after-reconcile.json.gz,0,json,environment.EBPFOS_TYPE_BTF,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/yield_to-after-reconcile.json.gz,0,json,environment.EBPFOS_NATIVE_SET,/workspaces/repository/.build/sch-stack-reference-20261016-10/preparation-native.def
+sch-stack-reference-20261016-10/yield_to-after-reconcile.json.gz,0,json,environment.EBPFOS_CHECKED_CALLSITE_TYPES,/workspaces/repository/.build/sch-stack-reference-20261016-10/source-callsite-types.json
+sch-stack-reference-20261016-10/yield_to-after-reconcile.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/yield_to-after-reconcile.json.gz,0,json,seconds,5.341494360007346
+sch-stack-reference-20261016-10/yield_to-after-reconcile.json.gz,0,json,stdout,"{""native_entries"":73,""native_bodies"":0,""native_calls"":201,""forwarded_user_addresses"":0,""forwarded_scalar_bounds"":0,""erased_object_inputs"":0,""cpu_instance_null_comparisons"":0,""native_addressable_memory_free"":2,""stock_helper_reads"":0,""native_deferred_initializers"":0,""native_inline_frames"":0,""native_inline_refusals"":0}
+"
+sch-stack-reference-20261016-10/yield_to-after-reconcile.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/storage-controls.log,1,observation,text,13 array storage controls passed
+sch-stack-reference-20261016-10/yield_to-before-reconcile.json.gz,0,json,argv.length,6
+sch-stack-reference-20261016-10/yield_to-before-reconcile.json.gz,0,json,argv[0],opt-18
+sch-stack-reference-20261016-10/yield_to-before-reconcile.json.gz,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/types-before.so
+sch-stack-reference-20261016-10/yield_to-before-reconcile.json.gz,0,json,argv[2],"-passes=ebpfos-native-reconcile,verify"
+sch-stack-reference-20261016-10/yield_to-before-reconcile.json.gz,0,json,argv[3],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/joined.bc
+sch-stack-reference-20261016-10/yield_to-before-reconcile.json.gz,0,json,argv[4],-o
+sch-stack-reference-20261016-10/yield_to-before-reconcile.json.gz,0,json,argv[5],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/before/body.bc
+sch-stack-reference-20261016-10/yield_to-before-reconcile.json.gz,0,json,environment.EBPFOS_TYPE_BTF,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/yield_to-before-reconcile.json.gz,0,json,environment.EBPFOS_NATIVE_SET,/workspaces/repository/.build/sch-stack-reference-20261016-10/preparation-native.def
+sch-stack-reference-20261016-10/yield_to-before-reconcile.json.gz,0,json,environment.EBPFOS_CHECKED_CALLSITE_TYPES,/workspaces/repository/.build/sch-stack-reference-20261016-10/source-callsite-types.json
+sch-stack-reference-20261016-10/yield_to-before-reconcile.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/yield_to-before-reconcile.json.gz,0,json,seconds,5.148730488494039
+sch-stack-reference-20261016-10/yield_to-before-reconcile.json.gz,0,json,stdout,"{""native_entries"":73,""native_bodies"":0,""native_calls"":201,""forwarded_user_addresses"":0,""forwarded_scalar_bounds"":0,""erased_object_inputs"":0,""native_addressable_memory_free"":2,""stock_helper_reads"":0,""native_deferred_initializers"":0,""native_inline_frames"":0,""native_inline_refusals"":0}
+"
+sch-stack-reference-20261016-10/yield_to-before-reconcile.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,.length,2
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].argv.length,22
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].argv[0],clang++-18
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].argv[1],-I/workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/kernel/tools/lib
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/tools/componentizer/btf_type_pass.cpp
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].argv[3],-o
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].argv[4],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/types-after.so
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].argv[5],-I/usr/lib/llvm-18/include
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].argv[6],-std=c++17
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].argv[7],-fno-exceptions
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].argv[8],-funwind-tables
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].argv[9],-D_GNU_SOURCE
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].argv[10],-D__STDC_CONSTANT_MACROS
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].argv[11],-D__STDC_FORMAT_MACROS
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].argv[12],-D__STDC_LIMIT_MACROS
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].argv[13],-L/usr/lib/llvm-18/lib
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].argv[14],-lLLVM-18
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].argv[15],-O2
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].argv[16],-shared
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].argv[17],-fPIC
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].argv[18],"-Wl,-z,defs"
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].argv[19],-l:libbpf.so.1
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].argv[20],-lelf
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].argv[21],-lz
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].rc,0
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].seconds,66.73534500133246
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].stdout,
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[0].stderr,
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].argv.length,22
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].argv[0],clang++-18
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].argv[1],-I/workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/kernel/tools/lib
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/tools/componentizer/native_set/kernel_global_storage_pass.cpp
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].argv[3],-o
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].argv[4],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/kernel-globals-after.so
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].argv[5],-I/usr/lib/llvm-18/include
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].argv[6],-std=c++17
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].argv[7],-fno-exceptions
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].argv[8],-funwind-tables
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].argv[9],-D_GNU_SOURCE
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].argv[10],-D__STDC_CONSTANT_MACROS
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].argv[11],-D__STDC_FORMAT_MACROS
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].argv[12],-D__STDC_LIMIT_MACROS
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].argv[13],-L/usr/lib/llvm-18/lib
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].argv[14],-lLLVM-18
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].argv[15],-O2
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].argv[16],-shared
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].argv[17],-fPIC
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].argv[18],"-Wl,-z,defs"
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].argv[19],-l:libbpf.so.1
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].argv[20],-lelf
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].argv[21],-lz
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].rc,0
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].seconds,33.41517270822078
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].stdout,
+sch-stack-reference-20261016-10/build-fixed-after.json.gz,0,json,[1].stderr,
+sch-stack-reference-20261016-10/housekeeping_affine-before-codegen.json.gz,0,json,argv.length,7
+sch-stack-reference-20261016-10/housekeeping_affine-before-codegen.json.gz,0,json,argv[0],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/bpf-codegen
+sch-stack-reference-20261016-10/housekeeping_affine-before-codegen.json.gz,0,json,argv[1],-mtriple=bpf
+sch-stack-reference-20261016-10/housekeeping_affine-before-codegen.json.gz,0,json,argv[2],-mcpu=v4
+sch-stack-reference-20261016-10/housekeeping_affine-before-codegen.json.gz,0,json,argv[3],-filetype=obj
+sch-stack-reference-20261016-10/housekeeping_affine-before-codegen.json.gz,0,json,argv[4],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/before/driver.bc
+sch-stack-reference-20261016-10/housekeeping_affine-before-codegen.json.gz,0,json,argv[5],-o
+sch-stack-reference-20261016-10/housekeeping_affine-before-codegen.json.gz,0,json,argv[6],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/before/program.o
+sch-stack-reference-20261016-10/housekeeping_affine-before-codegen.json.gz,0,json,environment.EBPFOS_TYPE_BTF,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/housekeeping_affine-before-codegen.json.gz,0,json,environment.EBPFOS_NATIVE_SET,/workspaces/repository/.build/sch-stack-reference-20261016-10/preparation-native.def
+sch-stack-reference-20261016-10/housekeeping_affine-before-codegen.json.gz,0,json,environment.EBPFOS_CHECKED_CALLSITE_TYPES,/workspaces/repository/.build/sch-stack-reference-20261016-10/source-callsite-types.json
+sch-stack-reference-20261016-10/housekeeping_affine-before-codegen.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/housekeeping_affine-before-codegen.json.gz,0,json,seconds,7.005956316366792
+sch-stack-reference-20261016-10/housekeeping_affine-before-codegen.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/housekeeping_affine-before-codegen.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/late-unbound-offsets-after-host.json.gz,0,json,argv.length,11
+sch-stack-reference-20261016-10/late-unbound-offsets-after-host.json.gz,0,json,argv[0],clang-18
+sch-stack-reference-20261016-10/late-unbound-offsets-after-host.json.gz,0,json,argv[1],-target
+sch-stack-reference-20261016-10/late-unbound-offsets-after-host.json.gz,0,json,argv[2],x86_64-linux-gnu
+sch-stack-reference-20261016-10/late-unbound-offsets-after-host.json.gz,0,json,argv[3],-O0
+sch-stack-reference-20261016-10/late-unbound-offsets-after-host.json.gz,0,json,argv[4],-shared
+sch-stack-reference-20261016-10/late-unbound-offsets-after-host.json.gz,0,json,argv[5],-fPIC
+sch-stack-reference-20261016-10/late-unbound-offsets-after-host.json.gz,0,json,argv[6],"-Wl,-Bsymbolic"
+sch-stack-reference-20261016-10/late-unbound-offsets-after-host.json.gz,0,json,argv[7],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-late-unbound-offsets-after.bc
+sch-stack-reference-20261016-10/late-unbound-offsets-after-host.json.gz,0,json,argv[8],/workspaces/repository/results/sch-stack-reference-20261016-10/fixture.c
+sch-stack-reference-20261016-10/late-unbound-offsets-after-host.json.gz,0,json,argv[9],-o
+sch-stack-reference-20261016-10/late-unbound-offsets-after-host.json.gz,0,json,argv[10],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/late-unbound-offsets-after.so
+sch-stack-reference-20261016-10/late-unbound-offsets-after-host.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/late-unbound-offsets-after-host.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/late-unbound-offsets-after-host.json.gz,0,json,stderr,"warning: ignoring debug info with an invalid version (0) in /workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-late-unbound-offsets-after.bc
+warning: overriding the module target triple with x86_64-unknown-linux-gnu [-Woverride-module]
+1 warning generated.
+"
+sch-stack-reference-20261016-10/housekeeping_affine-before-reconcile.json.gz,0,json,argv.length,6
+sch-stack-reference-20261016-10/housekeeping_affine-before-reconcile.json.gz,0,json,argv[0],opt-18
+sch-stack-reference-20261016-10/housekeeping_affine-before-reconcile.json.gz,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/types-before.so
+sch-stack-reference-20261016-10/housekeeping_affine-before-reconcile.json.gz,0,json,argv[2],"-passes=ebpfos-native-reconcile,verify"
+sch-stack-reference-20261016-10/housekeeping_affine-before-reconcile.json.gz,0,json,argv[3],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/joined.bc
+sch-stack-reference-20261016-10/housekeeping_affine-before-reconcile.json.gz,0,json,argv[4],-o
+sch-stack-reference-20261016-10/housekeeping_affine-before-reconcile.json.gz,0,json,argv[5],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/before/body.bc
+sch-stack-reference-20261016-10/housekeeping_affine-before-reconcile.json.gz,0,json,environment.EBPFOS_TYPE_BTF,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/housekeeping_affine-before-reconcile.json.gz,0,json,environment.EBPFOS_NATIVE_SET,/workspaces/repository/.build/sch-stack-reference-20261016-10/preparation-native.def
+sch-stack-reference-20261016-10/housekeeping_affine-before-reconcile.json.gz,0,json,environment.EBPFOS_CHECKED_CALLSITE_TYPES,/workspaces/repository/.build/sch-stack-reference-20261016-10/source-callsite-types.json
+sch-stack-reference-20261016-10/housekeeping_affine-before-reconcile.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/housekeeping_affine-before-reconcile.json.gz,0,json,seconds,6.804914336651564
+sch-stack-reference-20261016-10/housekeeping_affine-before-reconcile.json.gz,0,json,stdout,"{""native_entries"":87,""native_bodies"":0,""native_calls"":257,""forwarded_user_addresses"":0,""forwarded_scalar_bounds"":0,""erased_object_inputs"":0,""native_addressable_memory_free"":2,""stock_helper_reads"":0,""native_deferred_initializers"":0,""native_inline_frames"":0,""native_inline_refusals"":0}
+"
+sch-stack-reference-20261016-10/housekeeping_affine-before-reconcile.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/sched_balance_softirq-after-codegen.json.gz,0,json,argv.length,7
+sch-stack-reference-20261016-10/sched_balance_softirq-after-codegen.json.gz,0,json,argv[0],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/bpf-codegen
+sch-stack-reference-20261016-10/sched_balance_softirq-after-codegen.json.gz,0,json,argv[1],-mtriple=bpf
+sch-stack-reference-20261016-10/sched_balance_softirq-after-codegen.json.gz,0,json,argv[2],-mcpu=v4
+sch-stack-reference-20261016-10/sched_balance_softirq-after-codegen.json.gz,0,json,argv[3],-filetype=obj
+sch-stack-reference-20261016-10/sched_balance_softirq-after-codegen.json.gz,0,json,argv[4],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/after/driver.bc
+sch-stack-reference-20261016-10/sched_balance_softirq-after-codegen.json.gz,0,json,argv[5],-o
+sch-stack-reference-20261016-10/sched_balance_softirq-after-codegen.json.gz,0,json,argv[6],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/after/program.o
+sch-stack-reference-20261016-10/sched_balance_softirq-after-codegen.json.gz,0,json,environment.EBPFOS_TYPE_BTF,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/sched_balance_softirq-after-codegen.json.gz,0,json,environment.EBPFOS_NATIVE_SET,/workspaces/repository/.build/sch-stack-reference-20261016-10/preparation-native.def
+sch-stack-reference-20261016-10/sched_balance_softirq-after-codegen.json.gz,0,json,environment.EBPFOS_CHECKED_CALLSITE_TYPES,/workspaces/repository/.build/sch-stack-reference-20261016-10/source-callsite-types.json
+sch-stack-reference-20261016-10/sched_balance_softirq-after-codegen.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/sched_balance_softirq-after-codegen.json.gz,0,json,seconds,1.9182790173217654
+sch-stack-reference-20261016-10/sched_balance_softirq-after-codegen.json.gz,0,json,stdout,"bpf_natural_spills sched_balance_softirq slots=3
+bpf_natural_spills __do_trace_sched_set_need_resched_tp slots=1
+bpf_natural_spills cpu_util slots=3
+bpf_natural_spills need_active_balance slots=1
+bpf_natural_spills sched_balance_rq slots=22
+bpf_natural_spills __update_load_avg_cfs_rq slots=2
+bpf_natural_spills update_rt_rq_load_avg slots=1
+bpf_natural_spills update_dl_rq_load_avg slots=1
+"
+sch-stack-reference-20261016-10/sched_balance_softirq-after-codegen.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/late-mutable-offsets-before-host.json.gz,0,json,argv.length,11
+sch-stack-reference-20261016-10/late-mutable-offsets-before-host.json.gz,0,json,argv[0],clang-18
+sch-stack-reference-20261016-10/late-mutable-offsets-before-host.json.gz,0,json,argv[1],-target
+sch-stack-reference-20261016-10/late-mutable-offsets-before-host.json.gz,0,json,argv[2],x86_64-linux-gnu
+sch-stack-reference-20261016-10/late-mutable-offsets-before-host.json.gz,0,json,argv[3],-O0
+sch-stack-reference-20261016-10/late-mutable-offsets-before-host.json.gz,0,json,argv[4],-shared
+sch-stack-reference-20261016-10/late-mutable-offsets-before-host.json.gz,0,json,argv[5],-fPIC
+sch-stack-reference-20261016-10/late-mutable-offsets-before-host.json.gz,0,json,argv[6],"-Wl,-Bsymbolic"
+sch-stack-reference-20261016-10/late-mutable-offsets-before-host.json.gz,0,json,argv[7],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-late-mutable-offsets-before.bc
+sch-stack-reference-20261016-10/late-mutable-offsets-before-host.json.gz,0,json,argv[8],/workspaces/repository/results/sch-stack-reference-20261016-10/fixture.c
+sch-stack-reference-20261016-10/late-mutable-offsets-before-host.json.gz,0,json,argv[9],-o
+sch-stack-reference-20261016-10/late-mutable-offsets-before-host.json.gz,0,json,argv[10],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/late-mutable-offsets-before.so
+sch-stack-reference-20261016-10/late-mutable-offsets-before-host.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/late-mutable-offsets-before-host.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/late-mutable-offsets-before-host.json.gz,0,json,stderr,"warning: ignoring debug info with an invalid version (0) in /workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-late-mutable-offsets-before.bc
+warning: overriding the module target triple with x86_64-unknown-linux-gnu [-Woverride-module]
+1 warning generated.
+"
+sch-stack-reference-20261016-10/late-offset-tag-before-host.json.gz,0,json,argv.length,11
+sch-stack-reference-20261016-10/late-offset-tag-before-host.json.gz,0,json,argv[0],clang-18
+sch-stack-reference-20261016-10/late-offset-tag-before-host.json.gz,0,json,argv[1],-target
+sch-stack-reference-20261016-10/late-offset-tag-before-host.json.gz,0,json,argv[2],x86_64-linux-gnu
+sch-stack-reference-20261016-10/late-offset-tag-before-host.json.gz,0,json,argv[3],-O0
+sch-stack-reference-20261016-10/late-offset-tag-before-host.json.gz,0,json,argv[4],-shared
+sch-stack-reference-20261016-10/late-offset-tag-before-host.json.gz,0,json,argv[5],-fPIC
+sch-stack-reference-20261016-10/late-offset-tag-before-host.json.gz,0,json,argv[6],"-Wl,-Bsymbolic"
+sch-stack-reference-20261016-10/late-offset-tag-before-host.json.gz,0,json,argv[7],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-late-offset-tag-before.bc
+sch-stack-reference-20261016-10/late-offset-tag-before-host.json.gz,0,json,argv[8],/workspaces/repository/results/sch-stack-reference-20261016-10/fixture.c
+sch-stack-reference-20261016-10/late-offset-tag-before-host.json.gz,0,json,argv[9],-o
+sch-stack-reference-20261016-10/late-offset-tag-before-host.json.gz,0,json,argv[10],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/late-offset-tag-before.so
+sch-stack-reference-20261016-10/late-offset-tag-before-host.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/late-offset-tag-before-host.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/late-offset-tag-before-host.json.gz,0,json,stderr,"warning: ignoring debug info with an invalid version (0) in /workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-late-offset-tag-before.bc
+warning: overriding the module target triple with x86_64-unknown-linux-gnu [-Woverride-module]
+1 warning generated.
+"
+sch-stack-reference-20261016-10/late-physical-layout-after-host.json.gz,0,json,argv.length,11
+sch-stack-reference-20261016-10/late-physical-layout-after-host.json.gz,0,json,argv[0],clang-18
+sch-stack-reference-20261016-10/late-physical-layout-after-host.json.gz,0,json,argv[1],-target
+sch-stack-reference-20261016-10/late-physical-layout-after-host.json.gz,0,json,argv[2],x86_64-linux-gnu
+sch-stack-reference-20261016-10/late-physical-layout-after-host.json.gz,0,json,argv[3],-O0
+sch-stack-reference-20261016-10/late-physical-layout-after-host.json.gz,0,json,argv[4],-shared
+sch-stack-reference-20261016-10/late-physical-layout-after-host.json.gz,0,json,argv[5],-fPIC
+sch-stack-reference-20261016-10/late-physical-layout-after-host.json.gz,0,json,argv[6],"-Wl,-Bsymbolic"
+sch-stack-reference-20261016-10/late-physical-layout-after-host.json.gz,0,json,argv[7],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-late-physical-layout-after.bc
+sch-stack-reference-20261016-10/late-physical-layout-after-host.json.gz,0,json,argv[8],/workspaces/repository/results/sch-stack-reference-20261016-10/fixture.c
+sch-stack-reference-20261016-10/late-physical-layout-after-host.json.gz,0,json,argv[9],-o
+sch-stack-reference-20261016-10/late-physical-layout-after-host.json.gz,0,json,argv[10],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/late-physical-layout-after.so
+sch-stack-reference-20261016-10/late-physical-layout-after-host.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/late-physical-layout-after-host.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/late-physical-layout-after-host.json.gz,0,json,stderr,"warning: ignoring debug info with an invalid version (0) in /workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-late-physical-layout-after.bc
+warning: overriding the module target triple with x86_64-unknown-linux-gnu [-Woverride-module]
+1 warning generated.
+"
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,argv.length,20
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,argv[0],clang++-18
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,argv[1],-I/workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/kernel/tools/lib
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/tools/componentizer/native_set/test_cpu_instance_nulls.cpp
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,argv[3],-o
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,argv[4],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/test-cpu-null-late
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,argv[5],-I/usr/lib/llvm-18/include
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,argv[6],-std=c++17
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,argv[7],-fno-exceptions
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,argv[8],-funwind-tables
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,argv[9],-D_GNU_SOURCE
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,argv[10],-D__STDC_CONSTANT_MACROS
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,argv[11],-D__STDC_FORMAT_MACROS
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,argv[12],-D__STDC_LIMIT_MACROS
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,argv[13],-L/usr/lib/llvm-18/lib
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,argv[14],-lLLVM-18
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,argv[15],-O2
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,argv[16],-UNDEBUG
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,argv[17],-l:libbpf.so.1
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,argv[18],-lelf
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,argv[19],-lz
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,rc,1
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,seconds,7.638889470137656
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/controls-build.json.gz,0,json,stderr,"/workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/tools/componentizer/native_set/test_cpu_instance_nulls.cpp:37:3: error: no matching function for call to 'btf__add_datasec_var_info'
+   37 |   btf__add_datasec_var_info(raw,offsetsSection,offsetsVariable,0,64);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~
+/workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/kernel/tools/lib/bpf/btf.h:266:16: note: candidate function not viable: requires 4 arguments, but 5 were provided
+  266 | LIBBPF_API int btf__add_datasec_var_info(struct btf *btf, int var_type_id,
+      |                ^                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  267 |                                          __u32 offset, __u32 byte_sz);
+      |                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+"
+sch-stack-reference-20261016-10/yield_to-late-globals.json.gz,0,json,argv.length,6
+sch-stack-reference-20261016-10/yield_to-late-globals.json.gz,0,json,argv[0],opt-18
+sch-stack-reference-20261016-10/yield_to-late-globals.json.gz,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/kernel-globals.so
+sch-stack-reference-20261016-10/yield_to-late-globals.json.gz,0,json,argv[2],"-passes=ebpfos-native-kernel-globals,verify"
+sch-stack-reference-20261016-10/yield_to-late-globals.json.gz,0,json,argv[3],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/joined.bc
+sch-stack-reference-20261016-10/yield_to-late-globals.json.gz,0,json,argv[4],-o
+sch-stack-reference-20261016-10/yield_to-late-globals.json.gz,0,json,argv[5],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/late-globals.bc
+sch-stack-reference-20261016-10/yield_to-late-globals.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/yield_to-late-globals.json.gz,0,json,seconds,5.929907591082156
+sch-stack-reference-20261016-10/yield_to-late-globals.json.gz,0,json,stdout,"{""bindings"":[{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.97.4822""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.98.4823""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.42.25288""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.29.3376""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.12.4974""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.11.4975""}],""native_kernel_storage"":true}
+"
+sch-stack-reference-20261016-10/yield_to-late-globals.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/publication-retirement.json.gz,0,json,commit,161485c59ba46d70f38f917468c32c5903edebd7
+sch-stack-reference-20261016-10/publication-retirement.json.gz,0,json,paths.length,3
+sch-stack-reference-20261016-10/publication-retirement.json.gz,0,json,paths[0],docs/implementation.md
+sch-stack-reference-20261016-10/publication-retirement.json.gz,0,json,paths[1],experiments/sch-file-link/late-cpu-nulls-20261016/analysis.md
+sch-stack-reference-20261016-10/publication-retirement.json.gz,0,json,paths[2],experiments/sch-file-link/late-cpu-nulls-20261016/retirement.csv
+sch-stack-reference-20261016-10/publication-retirement.json.gz,0,json,result,"[main 161485c59] SCH: retire897MB after paired CPU-comparison evidence; linked239 unchanged
+ 3 files changed, 5 insertions(+), 1 deletion(-)
+ create mode 100644 experiments/sch-file-link/late-cpu-nulls-20261016/retirement.csv
+"
+sch-stack-reference-20261016-10/missing-nonnull-edge-after-host.json.gz,0,json,argv.length,11
+sch-stack-reference-20261016-10/missing-nonnull-edge-after-host.json.gz,0,json,argv[0],clang-18
+sch-stack-reference-20261016-10/missing-nonnull-edge-after-host.json.gz,0,json,argv[1],-target
+sch-stack-reference-20261016-10/missing-nonnull-edge-after-host.json.gz,0,json,argv[2],x86_64-linux-gnu
+sch-stack-reference-20261016-10/missing-nonnull-edge-after-host.json.gz,0,json,argv[3],-O0
+sch-stack-reference-20261016-10/missing-nonnull-edge-after-host.json.gz,0,json,argv[4],-shared
+sch-stack-reference-20261016-10/missing-nonnull-edge-after-host.json.gz,0,json,argv[5],-fPIC
+sch-stack-reference-20261016-10/missing-nonnull-edge-after-host.json.gz,0,json,argv[6],"-Wl,-Bsymbolic"
+sch-stack-reference-20261016-10/missing-nonnull-edge-after-host.json.gz,0,json,argv[7],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-unguarded-after.bc
+sch-stack-reference-20261016-10/missing-nonnull-edge-after-host.json.gz,0,json,argv[8],/workspaces/repository/results/sch-stack-reference-20261016-10/fixture.c
+sch-stack-reference-20261016-10/missing-nonnull-edge-after-host.json.gz,0,json,argv[9],-o
+sch-stack-reference-20261016-10/missing-nonnull-edge-after-host.json.gz,0,json,argv[10],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/missing-nonnull-edge-after.so
+sch-stack-reference-20261016-10/missing-nonnull-edge-after-host.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/missing-nonnull-edge-after-host.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/missing-nonnull-edge-after-host.json.gz,0,json,stderr,"warning: overriding the module target triple with x86_64-unknown-linux-gnu [-Woverride-module]
+1 warning generated.
+"
+sch-stack-reference-20261016-10/codec.json.gz,0,json,argv.length,8
+sch-stack-reference-20261016-10/codec.json.gz,0,json,argv[0],clang++-18
+sch-stack-reference-20261016-10/codec.json.gz,0,json,argv[1],-O2
+sch-stack-reference-20261016-10/codec.json.gz,0,json,argv[2],-static
+sch-stack-reference-20261016-10/codec.json.gz,0,json,argv[3],/workspaces/repository/results/sch-stack-reference-20261016-10/capture-codec.cpp
+sch-stack-reference-20261016-10/codec.json.gz,0,json,argv[4],-lzstd
+sch-stack-reference-20261016-10/codec.json.gz,0,json,argv[5],-lz
+sch-stack-reference-20261016-10/codec.json.gz,0,json,argv[6],-o
+sch-stack-reference-20261016-10/codec.json.gz,0,json,argv[7],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/result-codec
+sch-stack-reference-20261016-10/codec.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/codec.json.gz,0,json,source_sha256,f0e8b3781bdc07125d7a394753ccaba1f47109955bbe303ac8fc33c197680610
+sch-stack-reference-20261016-10/codec.json.gz,0,json,binary_sha256,ac36ce71f0091ca55fb4d64dc264d393a268c50a9214ca534bad4c11c1656608
+sch-stack-reference-20261016-10/codec.json.gz,0,json,roundtrip_bytes,71555004
+sch-stack-reference-20261016-10/codec.json.gz,0,json,encoded_bytes,1324544
+sch-stack-reference-20261016-10/codec.json.gz,0,json,decoded_identical,true
+sch-stack-reference-20261016-10/codec.json.gz,0,json,compression_level,9
+sch-stack-reference-20261016-10/codec.json.gz,0,json,window_log,27
+sch-stack-reference-20261016-10/codec.json.gz,0,json,long_distance_matching,1
+sch-stack-reference-20261016-10/codec.json.gz,0,json,scope,completed-log transport only; no change to loader/verifier/objects
+sch-stack-reference-20261016-10/housekeeping_affine-before-driver.json.gz,0,json,argv.length,9
+sch-stack-reference-20261016-10/housekeeping_affine-before-driver.json.gz,0,json,argv[0],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/driver
+sch-stack-reference-20261016-10/housekeeping_affine-before-driver.json.gz,0,json,argv[1],--input
+sch-stack-reference-20261016-10/housekeeping_affine-before-driver.json.gz,0,json,argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/before/body.bc
+sch-stack-reference-20261016-10/housekeeping_affine-before-driver.json.gz,0,json,argv[3],--entry
+sch-stack-reference-20261016-10/housekeeping_affine-before-driver.json.gz,0,json,argv[4],housekeeping_affine
+sch-stack-reference-20261016-10/housekeeping_affine-before-driver.json.gz,0,json,argv[5],--btf
+sch-stack-reference-20261016-10/housekeeping_affine-before-driver.json.gz,0,json,argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sch-stack-reference-20261016-10/housekeeping_affine-before-driver.json.gz,0,json,argv[7],--out
+sch-stack-reference-20261016-10/housekeeping_affine-before-driver.json.gz,0,json,argv[8],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/before/driver.bc
+sch-stack-reference-20261016-10/housekeeping_affine-before-driver.json.gz,0,json,environment.EBPFOS_TYPE_BTF,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/housekeeping_affine-before-driver.json.gz,0,json,environment.EBPFOS_NATIVE_SET,/workspaces/repository/.build/sch-stack-reference-20261016-10/preparation-native.def
+sch-stack-reference-20261016-10/housekeeping_affine-before-driver.json.gz,0,json,environment.EBPFOS_CHECKED_CALLSITE_TYPES,/workspaces/repository/.build/sch-stack-reference-20261016-10/source-callsite-types.json
+sch-stack-reference-20261016-10/housekeeping_affine-before-driver.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/housekeeping_affine-before-driver.json.gz,0,json,seconds,6.203503196127713
+sch-stack-reference-20261016-10/housekeeping_affine-before-driver.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/housekeeping_affine-before-driver.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/late-source-check-before-host.json.gz,0,json,argv.length,11
+sch-stack-reference-20261016-10/late-source-check-before-host.json.gz,0,json,argv[0],clang-18
+sch-stack-reference-20261016-10/late-source-check-before-host.json.gz,0,json,argv[1],-target
+sch-stack-reference-20261016-10/late-source-check-before-host.json.gz,0,json,argv[2],x86_64-linux-gnu
+sch-stack-reference-20261016-10/late-source-check-before-host.json.gz,0,json,argv[3],-O0
+sch-stack-reference-20261016-10/late-source-check-before-host.json.gz,0,json,argv[4],-shared
+sch-stack-reference-20261016-10/late-source-check-before-host.json.gz,0,json,argv[5],-fPIC
+sch-stack-reference-20261016-10/late-source-check-before-host.json.gz,0,json,argv[6],"-Wl,-Bsymbolic"
+sch-stack-reference-20261016-10/late-source-check-before-host.json.gz,0,json,argv[7],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-late-source-check-before.bc
+sch-stack-reference-20261016-10/late-source-check-before-host.json.gz,0,json,argv[8],/workspaces/repository/results/sch-stack-reference-20261016-10/fixture.c
+sch-stack-reference-20261016-10/late-source-check-before-host.json.gz,0,json,argv[9],-o
+sch-stack-reference-20261016-10/late-source-check-before-host.json.gz,0,json,argv[10],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/late-source-check-before.so
+sch-stack-reference-20261016-10/late-source-check-before-host.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/late-source-check-before-host.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/late-source-check-before-host.json.gz,0,json,stderr,"warning: ignoring debug info with an invalid version (0) in /workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-late-source-check-before.bc
+warning: overriding the module target triple with x86_64-unknown-linux-gnu [-Woverride-module]
+1 warning generated.
+"
+sch-stack-reference-20261016-10/controls-final.log,1,observation,text,LLVM ERROR: BTF and LLVM pointer storage sizes differ
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,argv.length,21
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,argv[0],clang++-18
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,argv[1],-I/workspaces/repository/.build/sch-stack-reference-20261016-10/source-before/kernel/tools/lib
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,argv[2],-I/workspaces/repository/.build/sch-stack-reference-20261016-10/source-before/tools/componentizer
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,argv[3],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/storage-arrays.cpp
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,argv[4],-o
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,argv[5],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/test-storage-arrays
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,argv[6],-I/usr/lib/llvm-18/include
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,argv[7],-std=c++17
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,argv[8],-fno-exceptions
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,argv[9],-funwind-tables
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,argv[10],-D_GNU_SOURCE
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,argv[11],-D__STDC_CONSTANT_MACROS
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,argv[12],-D__STDC_FORMAT_MACROS
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,argv[13],-D__STDC_LIMIT_MACROS
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,argv[14],-L/usr/lib/llvm-18/lib
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,argv[15],-lLLVM-18
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,argv[16],-O2
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,argv[17],-UNDEBUG
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,argv[18],-l:libbpf.so.1
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,argv[19],-lelf
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,argv[20],-lz
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,seconds,5.458633529953659
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/storage-controls-build.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/sched_balance_softirq-before-driver.json.gz,0,json,argv.length,9
+sch-stack-reference-20261016-10/sched_balance_softirq-before-driver.json.gz,0,json,argv[0],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/driver
+sch-stack-reference-20261016-10/sched_balance_softirq-before-driver.json.gz,0,json,argv[1],--input
+sch-stack-reference-20261016-10/sched_balance_softirq-before-driver.json.gz,0,json,argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/before/body.bc
+sch-stack-reference-20261016-10/sched_balance_softirq-before-driver.json.gz,0,json,argv[3],--entry
+sch-stack-reference-20261016-10/sched_balance_softirq-before-driver.json.gz,0,json,argv[4],sched_balance_softirq
+sch-stack-reference-20261016-10/sched_balance_softirq-before-driver.json.gz,0,json,argv[5],--btf
+sch-stack-reference-20261016-10/sched_balance_softirq-before-driver.json.gz,0,json,argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sch-stack-reference-20261016-10/sched_balance_softirq-before-driver.json.gz,0,json,argv[7],--out
+sch-stack-reference-20261016-10/sched_balance_softirq-before-driver.json.gz,0,json,argv[8],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/before/driver.bc
+sch-stack-reference-20261016-10/sched_balance_softirq-before-driver.json.gz,0,json,environment.EBPFOS_TYPE_BTF,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/sched_balance_softirq-before-driver.json.gz,0,json,environment.EBPFOS_NATIVE_SET,/workspaces/repository/.build/sch-stack-reference-20261016-10/preparation-native.def
+sch-stack-reference-20261016-10/sched_balance_softirq-before-driver.json.gz,0,json,environment.EBPFOS_CHECKED_CALLSITE_TYPES,/workspaces/repository/.build/sch-stack-reference-20261016-10/source-callsite-types.json
+sch-stack-reference-20261016-10/sched_balance_softirq-before-driver.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/sched_balance_softirq-before-driver.json.gz,0,json,seconds,1.8167078075930476
+sch-stack-reference-20261016-10/sched_balance_softirq-before-driver.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/sched_balance_softirq-before-driver.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/late-mutable-offsets-after-host.json.gz,0,json,argv.length,11
+sch-stack-reference-20261016-10/late-mutable-offsets-after-host.json.gz,0,json,argv[0],clang-18
+sch-stack-reference-20261016-10/late-mutable-offsets-after-host.json.gz,0,json,argv[1],-target
+sch-stack-reference-20261016-10/late-mutable-offsets-after-host.json.gz,0,json,argv[2],x86_64-linux-gnu
+sch-stack-reference-20261016-10/late-mutable-offsets-after-host.json.gz,0,json,argv[3],-O0
+sch-stack-reference-20261016-10/late-mutable-offsets-after-host.json.gz,0,json,argv[4],-shared
+sch-stack-reference-20261016-10/late-mutable-offsets-after-host.json.gz,0,json,argv[5],-fPIC
+sch-stack-reference-20261016-10/late-mutable-offsets-after-host.json.gz,0,json,argv[6],"-Wl,-Bsymbolic"
+sch-stack-reference-20261016-10/late-mutable-offsets-after-host.json.gz,0,json,argv[7],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-late-mutable-offsets-after.bc
+sch-stack-reference-20261016-10/late-mutable-offsets-after-host.json.gz,0,json,argv[8],/workspaces/repository/results/sch-stack-reference-20261016-10/fixture.c
+sch-stack-reference-20261016-10/late-mutable-offsets-after-host.json.gz,0,json,argv[9],-o
+sch-stack-reference-20261016-10/late-mutable-offsets-after-host.json.gz,0,json,argv[10],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/late-mutable-offsets-after.so
+sch-stack-reference-20261016-10/late-mutable-offsets-after-host.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/late-mutable-offsets-after-host.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/late-mutable-offsets-after-host.json.gz,0,json,stderr,"warning: ignoring debug info with an invalid version (0) in /workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-late-mutable-offsets-after.bc
+warning: overriding the module target triple with x86_64-unknown-linux-gnu [-Woverride-module]
+1 warning generated.
+"
+sch-stack-reference-20261016-10/late-physical-layout-before-host.json.gz,0,json,argv.length,11
+sch-stack-reference-20261016-10/late-physical-layout-before-host.json.gz,0,json,argv[0],clang-18
+sch-stack-reference-20261016-10/late-physical-layout-before-host.json.gz,0,json,argv[1],-target
+sch-stack-reference-20261016-10/late-physical-layout-before-host.json.gz,0,json,argv[2],x86_64-linux-gnu
+sch-stack-reference-20261016-10/late-physical-layout-before-host.json.gz,0,json,argv[3],-O0
+sch-stack-reference-20261016-10/late-physical-layout-before-host.json.gz,0,json,argv[4],-shared
+sch-stack-reference-20261016-10/late-physical-layout-before-host.json.gz,0,json,argv[5],-fPIC
+sch-stack-reference-20261016-10/late-physical-layout-before-host.json.gz,0,json,argv[6],"-Wl,-Bsymbolic"
+sch-stack-reference-20261016-10/late-physical-layout-before-host.json.gz,0,json,argv[7],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-late-physical-layout-before.bc
+sch-stack-reference-20261016-10/late-physical-layout-before-host.json.gz,0,json,argv[8],/workspaces/repository/results/sch-stack-reference-20261016-10/fixture.c
+sch-stack-reference-20261016-10/late-physical-layout-before-host.json.gz,0,json,argv[9],-o
+sch-stack-reference-20261016-10/late-physical-layout-before-host.json.gz,0,json,argv[10],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/late-physical-layout-before.so
+sch-stack-reference-20261016-10/late-physical-layout-before-host.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/late-physical-layout-before-host.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/late-physical-layout-before-host.json.gz,0,json,stderr,"warning: ignoring debug info with an invalid version (0) in /workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-late-physical-layout-before.bc
+warning: overriding the module target triple with x86_64-unknown-linux-gnu [-Woverride-module]
+1 warning generated.
+"
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,.length,1
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].argv.length,22
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].argv[0],clang++-18
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].argv[1],-I/workspaces/repository/.build/sch-stack-reference-20261016-10/source-before/kernel/tools/lib
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/source-before/tools/componentizer/btf_type_pass.cpp
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].argv[3],-o
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].argv[4],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/types-before.so
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].argv[5],-I/usr/lib/llvm-18/include
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].argv[6],-std=c++17
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].argv[7],-fno-exceptions
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].argv[8],-funwind-tables
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].argv[9],-D_GNU_SOURCE
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].argv[10],-D__STDC_CONSTANT_MACROS
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].argv[11],-D__STDC_FORMAT_MACROS
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].argv[12],-D__STDC_LIMIT_MACROS
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].argv[13],-L/usr/lib/llvm-18/lib
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].argv[14],-lLLVM-18
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].argv[15],-O2
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].argv[16],-shared
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].argv[17],-fPIC
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].argv[18],"-Wl,-z,defs"
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].argv[19],-l:libbpf.so.1
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].argv[20],-lelf
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].argv[21],-lz
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].rc,1
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].seconds,15.23251729272306
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].stdout,
+sch-stack-reference-20261016-10/build-headers-before.json.gz,0,json,[0].stderr,"/workspaces/repository/.build/sch-stack-reference-20261016-10/source-before/tools/componentizer/btf_type_pass.cpp:166:44: error: use of undeclared identifier 'matchesStorage'; did you mean 'x86_effects::matchesStorage'?
+/workspaces/repository/.build/sch-stack-reference-20261016-10/source-before/tools/componentizer/btf_type_pass.cpp:177:44: error: use of undeclared identifier 'matchesStorage'; did you mean 'x86_effects::matchesStorage'?
+/workspaces/repository/.build/sch-stack-reference-20261016-10/source-before/tools/componentizer/btf_type_pass.cpp:188:8: error: no matching function for call to 'matches'
+/workspaces/repository/.build/sch-stack-reference-20261016-10/source-before/tools/componentizer/btf_type_pass.cpp:186:13: note: candidate function not viable: no known conversion from 'Type *' to 'Function &' for 2nd argument
+/workspaces/repository/.build/sch-stack-reference-20261016-10/source-before/tools/componentizer/btf_type_pass.cpp:2043:21: error: use of undeclared identifier 'constantAddress'; did you mean 'x86_effects::constantAddress'?
+fatal error: too many errors emitted, stopping now [-ferror-limit=]"
+sch-stack-reference-20261016-10/housekeeping_affine-after-driver.json.gz,0,json,argv.length,9
+sch-stack-reference-20261016-10/housekeeping_affine-after-driver.json.gz,0,json,argv[0],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/driver
+sch-stack-reference-20261016-10/housekeeping_affine-after-driver.json.gz,0,json,argv[1],--input
+sch-stack-reference-20261016-10/housekeeping_affine-after-driver.json.gz,0,json,argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/after/body.bc
+sch-stack-reference-20261016-10/housekeeping_affine-after-driver.json.gz,0,json,argv[3],--entry
+sch-stack-reference-20261016-10/housekeeping_affine-after-driver.json.gz,0,json,argv[4],housekeeping_affine
+sch-stack-reference-20261016-10/housekeeping_affine-after-driver.json.gz,0,json,argv[5],--btf
+sch-stack-reference-20261016-10/housekeeping_affine-after-driver.json.gz,0,json,argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sch-stack-reference-20261016-10/housekeeping_affine-after-driver.json.gz,0,json,argv[7],--out
+sch-stack-reference-20261016-10/housekeeping_affine-after-driver.json.gz,0,json,argv[8],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/after/driver.bc
+sch-stack-reference-20261016-10/housekeeping_affine-after-driver.json.gz,0,json,environment.EBPFOS_TYPE_BTF,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/housekeeping_affine-after-driver.json.gz,0,json,environment.EBPFOS_NATIVE_SET,/workspaces/repository/.build/sch-stack-reference-20261016-10/preparation-native.def
+sch-stack-reference-20261016-10/housekeeping_affine-after-driver.json.gz,0,json,environment.EBPFOS_CHECKED_CALLSITE_TYPES,/workspaces/repository/.build/sch-stack-reference-20261016-10/source-callsite-types.json
+sch-stack-reference-20261016-10/housekeeping_affine-after-driver.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/housekeeping_affine-after-driver.json.gz,0,json,seconds,6.422031209804118
+sch-stack-reference-20261016-10/housekeeping_affine-after-driver.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/housekeeping_affine-after-driver.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/publication-rule.json.gz,0,json,commit,b1cc2ca818ad1b31ecf20a28ee7681c599c8cc12
+sch-stack-reference-20261016-10/publication-rule.json.gz,0,json,paths.length,17
+sch-stack-reference-20261016-10/publication-rule.json.gz,0,json,paths[0],docs/idioms/memory-model.md
+sch-stack-reference-20261016-10/publication-rule.json.gz,0,json,paths[1],docs/implementation.md
+sch-stack-reference-20261016-10/publication-rule.json.gz,0,json,paths[2],experiments/sch-file-link/late-cpu-nulls-20261016/analysis.md
+sch-stack-reference-20261016-10/publication-rule.json.gz,0,json,paths[3],experiments/sch-file-link/late-cpu-nulls-20261016/archives.csv
+sch-stack-reference-20261016-10/publication-rule.json.gz,0,json,paths[4],experiments/sch-file-link/late-cpu-nulls-20261016/controls.csv
+sch-stack-reference-20261016-10/publication-rule.json.gz,0,json,paths[5],experiments/sch-file-link/late-cpu-nulls-20261016/counts.csv
+sch-stack-reference-20261016-10/publication-rule.json.gz,0,json,paths[6],experiments/sch-file-link/late-cpu-nulls-20261016/files.csv
+sch-stack-reference-20261016-10/publication-rule.json.gz,0,json,paths[7],experiments/sch-file-link/late-cpu-nulls-20261016/functions.csv
+sch-stack-reference-20261016-10/publication-rule.json.gz,0,json,paths[8],experiments/sch-file-link/late-cpu-nulls-20261016/host-controls.csv
+sch-stack-reference-20261016-10/publication-rule.json.gz,0,json,paths[9],experiments/sch-file-link/late-cpu-nulls-20261016/ir-comparison.csv
+sch-stack-reference-20261016-10/publication-rule.json.gz,0,json,paths[10],experiments/sch-file-link/late-cpu-nulls-20261016/loader-receipts.csv
+sch-stack-reference-20261016-10/publication-rule.json.gz,0,json,paths[11],experiments/sch-file-link/late-cpu-nulls-20261016/mutable-records.csv
+sch-stack-reference-20261016-10/publication-rule.json.gz,0,json,paths[12],experiments/sch-file-link/late-cpu-nulls-20261016/tools.csv
+sch-stack-reference-20261016-10/publication-rule.json.gz,0,json,paths[13],tools/componentizer/btf_type_pass.cpp
+sch-stack-reference-20261016-10/publication-rule.json.gz,0,json,paths[14],tools/componentizer/native_set/bound_cpu_nulls.h
+sch-stack-reference-20261016-10/publication-rule.json.gz,0,json,paths[15],tools/componentizer/native_set/test_cpu_instance_nulls.cpp
+sch-stack-reference-20261016-10/publication-rule.json.gz,0,json,paths[16],tools/componentizer/native_set/typed_kernel_globals.h
+sch-stack-reference-20261016-10/publication-rule.json.gz,0,json,result,"[main b1cc2ca81] SCH to U/V/SC/P/RT/WK: reuse checked CPU NULL tests after source checks; linked239 unchanged
+ 17 files changed, 280 insertions(+), 32 deletions(-)
+ create mode 100644 experiments/sch-file-link/late-cpu-nulls-20261016/analysis.md
+ create mode 100644 experiments/sch-file-link/late-cpu-nulls-20261016/archives.csv
+ create mode 100644 experiments/sch-file-link/late-cpu-nulls-20261016/controls.csv
+ create mode 100644 experiments/sch-file-link/late-cpu-nulls-20261016/counts.csv
+ create mode 100644 experiments/sch-file-link/late-cpu-nulls-20261016/files.csv
+ create mode 100644 experiments/sch-file-link/late-cpu-nulls-20261016/functions.csv
+ create mode 100644 experiments/sch-file-link/late-cpu-nulls-20261016/host-controls.csv
+ create mode 100644 experiments/sch-file-link/late-cpu-nulls-20261016/ir-comparison.csv
+ create mode 100644 experiments/sch-file-link/late-cpu-nulls-20261016/loader-receipts.csv
+ create mode 100644 experiments/sch-file-link/late-cpu-nulls-20261016/mutable-records.csv
+ create mode 100644 experiments/sch-file-link/late-cpu-nulls-20261016/tools.csv
+ create mode 100644 tools/componentizer/native_set/bound_cpu_nulls.h
+"
+sch-stack-reference-20261016-10/late-source-layout-before-host.json.gz,0,json,argv.length,11
+sch-stack-reference-20261016-10/late-source-layout-before-host.json.gz,0,json,argv[0],clang-18
+sch-stack-reference-20261016-10/late-source-layout-before-host.json.gz,0,json,argv[1],-target
+sch-stack-reference-20261016-10/late-source-layout-before-host.json.gz,0,json,argv[2],x86_64-linux-gnu
+sch-stack-reference-20261016-10/late-source-layout-before-host.json.gz,0,json,argv[3],-O0
+sch-stack-reference-20261016-10/late-source-layout-before-host.json.gz,0,json,argv[4],-shared
+sch-stack-reference-20261016-10/late-source-layout-before-host.json.gz,0,json,argv[5],-fPIC
+sch-stack-reference-20261016-10/late-source-layout-before-host.json.gz,0,json,argv[6],"-Wl,-Bsymbolic"
+sch-stack-reference-20261016-10/late-source-layout-before-host.json.gz,0,json,argv[7],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-late-source-layout-before.bc
+sch-stack-reference-20261016-10/late-source-layout-before-host.json.gz,0,json,argv[8],/workspaces/repository/results/sch-stack-reference-20261016-10/fixture.c
+sch-stack-reference-20261016-10/late-source-layout-before-host.json.gz,0,json,argv[9],-o
+sch-stack-reference-20261016-10/late-source-layout-before-host.json.gz,0,json,argv[10],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/late-source-layout-before.so
+sch-stack-reference-20261016-10/late-source-layout-before-host.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/late-source-layout-before-host.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/late-source-layout-before-host.json.gz,0,json,stderr,"warning: ignoring debug info with an invalid version (0) in /workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-late-source-layout-before.bc
+warning: overriding the module target triple with x86_64-unknown-linux-gnu [-Woverride-module]
+1 warning generated.
+"
+sch-stack-reference-20261016-10/late-offset-tag-after-host.json.gz,0,json,argv.length,11
+sch-stack-reference-20261016-10/late-offset-tag-after-host.json.gz,0,json,argv[0],clang-18
+sch-stack-reference-20261016-10/late-offset-tag-after-host.json.gz,0,json,argv[1],-target
+sch-stack-reference-20261016-10/late-offset-tag-after-host.json.gz,0,json,argv[2],x86_64-linux-gnu
+sch-stack-reference-20261016-10/late-offset-tag-after-host.json.gz,0,json,argv[3],-O0
+sch-stack-reference-20261016-10/late-offset-tag-after-host.json.gz,0,json,argv[4],-shared
+sch-stack-reference-20261016-10/late-offset-tag-after-host.json.gz,0,json,argv[5],-fPIC
+sch-stack-reference-20261016-10/late-offset-tag-after-host.json.gz,0,json,argv[6],"-Wl,-Bsymbolic"
+sch-stack-reference-20261016-10/late-offset-tag-after-host.json.gz,0,json,argv[7],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-late-offset-tag-after.bc
+sch-stack-reference-20261016-10/late-offset-tag-after-host.json.gz,0,json,argv[8],/workspaces/repository/results/sch-stack-reference-20261016-10/fixture.c
+sch-stack-reference-20261016-10/late-offset-tag-after-host.json.gz,0,json,argv[9],-o
+sch-stack-reference-20261016-10/late-offset-tag-after-host.json.gz,0,json,argv[10],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/late-offset-tag-after.so
+sch-stack-reference-20261016-10/late-offset-tag-after-host.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/late-offset-tag-after-host.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/late-offset-tag-after-host.json.gz,0,json,stderr,"warning: ignoring debug info with an invalid version (0) in /workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-late-offset-tag-after.bc
+warning: overriding the module target triple with x86_64-unknown-linux-gnu [-Woverride-module]
+1 warning generated.
+"
+sch-stack-reference-20261016-10/yield_to-after-codegen.json.gz,0,json,argv.length,7
+sch-stack-reference-20261016-10/yield_to-after-codegen.json.gz,0,json,argv[0],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/bpf-codegen
+sch-stack-reference-20261016-10/yield_to-after-codegen.json.gz,0,json,argv[1],-mtriple=bpf
+sch-stack-reference-20261016-10/yield_to-after-codegen.json.gz,0,json,argv[2],-mcpu=v4
+sch-stack-reference-20261016-10/yield_to-after-codegen.json.gz,0,json,argv[3],-filetype=obj
+sch-stack-reference-20261016-10/yield_to-after-codegen.json.gz,0,json,argv[4],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/after/driver.bc
+sch-stack-reference-20261016-10/yield_to-after-codegen.json.gz,0,json,argv[5],-o
+sch-stack-reference-20261016-10/yield_to-after-codegen.json.gz,0,json,argv[6],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/after/program.o
+sch-stack-reference-20261016-10/yield_to-after-codegen.json.gz,0,json,environment.EBPFOS_TYPE_BTF,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/yield_to-after-codegen.json.gz,0,json,environment.EBPFOS_NATIVE_SET,/workspaces/repository/.build/sch-stack-reference-20261016-10/preparation-native.def
+sch-stack-reference-20261016-10/yield_to-after-codegen.json.gz,0,json,environment.EBPFOS_CHECKED_CALLSITE_TYPES,/workspaces/repository/.build/sch-stack-reference-20261016-10/source-callsite-types.json
+sch-stack-reference-20261016-10/yield_to-after-codegen.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/yield_to-after-codegen.json.gz,0,json,seconds,5.232760049402714
+sch-stack-reference-20261016-10/yield_to-after-codegen.json.gz,0,json,stdout,"bpf_natural_spills yield_to slots=2
+bpf_natural_spills cpu_util slots=3
+bpf_natural_spills need_active_balance slots=1
+bpf_natural_spills sched_balance_rq slots=22
+bpf_natural_spills __do_trace_sched_dl_replenish_tp slots=1
+bpf_natural_spills __do_trace_sched_dl_throttle_tp slots=1
+bpf_natural_spills __do_trace_sched_dl_update_tp slots=1
+bpf_natural_spills __do_trace_sched_set_need_resched_tp slots=1
+bpf_natural_spills __do_trace_sched_switch slots=1
+bpf_natural_spills __update_load_avg_cfs_rq slots=2
+bpf_natural_spills update_rt_rq_load_avg slots=1
+bpf_natural_spills update_dl_rq_load_avg slots=1
+bpf_natural_spills __schedule slots=1
+bpf_natural_spills pick_next_entity slots=2
+bpf_natural_spills dequeue_entities slots=5
+bpf_natural_spills __update_load_avg_se slots=4
+bpf_natural_spills enqueue_dl_entity slots=1
+bpf_natural_spills replenish_dl_entity slots=1
+bpf_natural_spills cpudl_heapify_up slots=1
+bpf_natural_spills double_rq_lock slots=2
+"
+sch-stack-reference-20261016-10/yield_to-after-codegen.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/late-unbound-offsets-before-host.json.gz,0,json,argv.length,11
+sch-stack-reference-20261016-10/late-unbound-offsets-before-host.json.gz,0,json,argv[0],clang-18
+sch-stack-reference-20261016-10/late-unbound-offsets-before-host.json.gz,0,json,argv[1],-target
+sch-stack-reference-20261016-10/late-unbound-offsets-before-host.json.gz,0,json,argv[2],x86_64-linux-gnu
+sch-stack-reference-20261016-10/late-unbound-offsets-before-host.json.gz,0,json,argv[3],-O0
+sch-stack-reference-20261016-10/late-unbound-offsets-before-host.json.gz,0,json,argv[4],-shared
+sch-stack-reference-20261016-10/late-unbound-offsets-before-host.json.gz,0,json,argv[5],-fPIC
+sch-stack-reference-20261016-10/late-unbound-offsets-before-host.json.gz,0,json,argv[6],"-Wl,-Bsymbolic"
+sch-stack-reference-20261016-10/late-unbound-offsets-before-host.json.gz,0,json,argv[7],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-late-unbound-offsets-before.bc
+sch-stack-reference-20261016-10/late-unbound-offsets-before-host.json.gz,0,json,argv[8],/workspaces/repository/results/sch-stack-reference-20261016-10/fixture.c
+sch-stack-reference-20261016-10/late-unbound-offsets-before-host.json.gz,0,json,argv[9],-o
+sch-stack-reference-20261016-10/late-unbound-offsets-before-host.json.gz,0,json,argv[10],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/late-unbound-offsets-before.so
+sch-stack-reference-20261016-10/late-unbound-offsets-before-host.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/late-unbound-offsets-before-host.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/late-unbound-offsets-before-host.json.gz,0,json,stderr,"warning: ignoring debug info with an invalid version (0) in /workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-late-unbound-offsets-before.bc
+warning: overriding the module target triple with x86_64-unknown-linux-gnu [-Woverride-module]
+1 warning generated.
+"
+sch-stack-reference-20261016-10/missing-nonnull-edge-before-host.json.gz,0,json,argv.length,11
+sch-stack-reference-20261016-10/missing-nonnull-edge-before-host.json.gz,0,json,argv[0],clang-18
+sch-stack-reference-20261016-10/missing-nonnull-edge-before-host.json.gz,0,json,argv[1],-target
+sch-stack-reference-20261016-10/missing-nonnull-edge-before-host.json.gz,0,json,argv[2],x86_64-linux-gnu
+sch-stack-reference-20261016-10/missing-nonnull-edge-before-host.json.gz,0,json,argv[3],-O0
+sch-stack-reference-20261016-10/missing-nonnull-edge-before-host.json.gz,0,json,argv[4],-shared
+sch-stack-reference-20261016-10/missing-nonnull-edge-before-host.json.gz,0,json,argv[5],-fPIC
+sch-stack-reference-20261016-10/missing-nonnull-edge-before-host.json.gz,0,json,argv[6],"-Wl,-Bsymbolic"
+sch-stack-reference-20261016-10/missing-nonnull-edge-before-host.json.gz,0,json,argv[7],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-unguarded-before.bc
+sch-stack-reference-20261016-10/missing-nonnull-edge-before-host.json.gz,0,json,argv[8],/workspaces/repository/results/sch-stack-reference-20261016-10/fixture.c
+sch-stack-reference-20261016-10/missing-nonnull-edge-before-host.json.gz,0,json,argv[9],-o
+sch-stack-reference-20261016-10/missing-nonnull-edge-before-host.json.gz,0,json,argv[10],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/missing-nonnull-edge-before.so
+sch-stack-reference-20261016-10/missing-nonnull-edge-before-host.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/missing-nonnull-edge-before-host.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/missing-nonnull-edge-before-host.json.gz,0,json,stderr,"warning: overriding the module target triple with x86_64-unknown-linux-gnu [-Woverride-module]
+1 warning generated.
+"
+sch-stack-reference-20261016-10/setup.json.gz,0,json,before_commit,2ab8bdaab7a01e65edf4aebd216f5ff980257958
+sch-stack-reference-20261016-10/setup.json.gz,0,json,archives.length,2
+sch-stack-reference-20261016-10/setup.json.gz,0,json,archives[0],/workspaces/repository/results/sch-frame-packing-20261016-09/stack-inputs.zip
+sch-stack-reference-20261016-10/setup.json.gz,0,json,archives[1],/workspaces/repository/results/sch-frame-packing-20261016-09/type-inputs.zip
+sch-stack-reference-20261016-10/setup.json.gz,0,json,roots.length,4
+sch-stack-reference-20261016-10/setup.json.gz,0,json,roots[0],___migrate_enable
+sch-stack-reference-20261016-10/setup.json.gz,0,json,roots[1],migrate_enable
+sch-stack-reference-20261016-10/setup.json.gz,0,json,roots[2],relax_compatible_cpus_allowed_ptr
+sch-stack-reference-20261016-10/setup.json.gz,0,json,roots[3],set_cpus_allowed_ptr
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,argv.length,20
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,argv[0],clang++-18
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,argv[1],-I/workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/kernel/tools/lib
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/tools/componentizer/native_set/test_cpu_instance_nulls.cpp
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,argv[3],-o
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,argv[4],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/test-cpu-null-late
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,argv[5],-I/usr/lib/llvm-18/include
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,argv[6],-std=c++17
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,argv[7],-fno-exceptions
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,argv[8],-funwind-tables
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,argv[9],-D_GNU_SOURCE
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,argv[10],-D__STDC_CONSTANT_MACROS
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,argv[11],-D__STDC_FORMAT_MACROS
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,argv[12],-D__STDC_LIMIT_MACROS
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,argv[13],-L/usr/lib/llvm-18/lib
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,argv[14],-lLLVM-18
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,argv[15],-O2
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,argv[16],-UNDEBUG
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,argv[17],-l:libbpf.so.1
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,argv[18],-lelf
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,argv[19],-lz
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,seconds,12.221126637421548
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/controls-final-build.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/yield_to-after-driver.json.gz,0,json,argv.length,9
+sch-stack-reference-20261016-10/yield_to-after-driver.json.gz,0,json,argv[0],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/driver
+sch-stack-reference-20261016-10/yield_to-after-driver.json.gz,0,json,argv[1],--input
+sch-stack-reference-20261016-10/yield_to-after-driver.json.gz,0,json,argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/after/body.bc
+sch-stack-reference-20261016-10/yield_to-after-driver.json.gz,0,json,argv[3],--entry
+sch-stack-reference-20261016-10/yield_to-after-driver.json.gz,0,json,argv[4],yield_to
+sch-stack-reference-20261016-10/yield_to-after-driver.json.gz,0,json,argv[5],--btf
+sch-stack-reference-20261016-10/yield_to-after-driver.json.gz,0,json,argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sch-stack-reference-20261016-10/yield_to-after-driver.json.gz,0,json,argv[7],--out
+sch-stack-reference-20261016-10/yield_to-after-driver.json.gz,0,json,argv[8],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/after/driver.bc
+sch-stack-reference-20261016-10/yield_to-after-driver.json.gz,0,json,environment.EBPFOS_TYPE_BTF,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/yield_to-after-driver.json.gz,0,json,environment.EBPFOS_NATIVE_SET,/workspaces/repository/.build/sch-stack-reference-20261016-10/preparation-native.def
+sch-stack-reference-20261016-10/yield_to-after-driver.json.gz,0,json,environment.EBPFOS_CHECKED_CALLSITE_TYPES,/workspaces/repository/.build/sch-stack-reference-20261016-10/source-callsite-types.json
+sch-stack-reference-20261016-10/yield_to-after-driver.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/yield_to-after-driver.json.gz,0,json,seconds,4.3748215790838
+sch-stack-reference-20261016-10/yield_to-after-driver.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/yield_to-after-driver.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/late-source-layout-after-host.json.gz,0,json,argv.length,11
+sch-stack-reference-20261016-10/late-source-layout-after-host.json.gz,0,json,argv[0],clang-18
+sch-stack-reference-20261016-10/late-source-layout-after-host.json.gz,0,json,argv[1],-target
+sch-stack-reference-20261016-10/late-source-layout-after-host.json.gz,0,json,argv[2],x86_64-linux-gnu
+sch-stack-reference-20261016-10/late-source-layout-after-host.json.gz,0,json,argv[3],-O0
+sch-stack-reference-20261016-10/late-source-layout-after-host.json.gz,0,json,argv[4],-shared
+sch-stack-reference-20261016-10/late-source-layout-after-host.json.gz,0,json,argv[5],-fPIC
+sch-stack-reference-20261016-10/late-source-layout-after-host.json.gz,0,json,argv[6],"-Wl,-Bsymbolic"
+sch-stack-reference-20261016-10/late-source-layout-after-host.json.gz,0,json,argv[7],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-late-source-layout-after.bc
+sch-stack-reference-20261016-10/late-source-layout-after-host.json.gz,0,json,argv[8],/workspaces/repository/results/sch-stack-reference-20261016-10/fixture.c
+sch-stack-reference-20261016-10/late-source-layout-after-host.json.gz,0,json,argv[9],-o
+sch-stack-reference-20261016-10/late-source-layout-after-host.json.gz,0,json,argv[10],/workspaces/repository/.build/sch-stack-reference-20261016-10/controls/late-source-layout-after.so
+sch-stack-reference-20261016-10/late-source-layout-after-host.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/late-source-layout-after-host.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/late-source-layout-after-host.json.gz,0,json,stderr,"warning: ignoring debug info with an invalid version (0) in /workspaces/repository/.build/sch-stack-reference-20261016-10/controls/cpu-late-source-layout-after.bc
+warning: overriding the module target triple with x86_64-unknown-linux-gnu [-Woverride-module]
+1 warning generated.
+"
+sch-stack-reference-20261016-10/sched_balance_softirq-after-driver.json.gz,0,json,argv.length,9
+sch-stack-reference-20261016-10/sched_balance_softirq-after-driver.json.gz,0,json,argv[0],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/driver
+sch-stack-reference-20261016-10/sched_balance_softirq-after-driver.json.gz,0,json,argv[1],--input
+sch-stack-reference-20261016-10/sched_balance_softirq-after-driver.json.gz,0,json,argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/after/body.bc
+sch-stack-reference-20261016-10/sched_balance_softirq-after-driver.json.gz,0,json,argv[3],--entry
+sch-stack-reference-20261016-10/sched_balance_softirq-after-driver.json.gz,0,json,argv[4],sched_balance_softirq
+sch-stack-reference-20261016-10/sched_balance_softirq-after-driver.json.gz,0,json,argv[5],--btf
+sch-stack-reference-20261016-10/sched_balance_softirq-after-driver.json.gz,0,json,argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sch-stack-reference-20261016-10/sched_balance_softirq-after-driver.json.gz,0,json,argv[7],--out
+sch-stack-reference-20261016-10/sched_balance_softirq-after-driver.json.gz,0,json,argv[8],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/after/driver.bc
+sch-stack-reference-20261016-10/sched_balance_softirq-after-driver.json.gz,0,json,environment.EBPFOS_TYPE_BTF,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/sched_balance_softirq-after-driver.json.gz,0,json,environment.EBPFOS_NATIVE_SET,/workspaces/repository/.build/sch-stack-reference-20261016-10/preparation-native.def
+sch-stack-reference-20261016-10/sched_balance_softirq-after-driver.json.gz,0,json,environment.EBPFOS_CHECKED_CALLSITE_TYPES,/workspaces/repository/.build/sch-stack-reference-20261016-10/source-callsite-types.json
+sch-stack-reference-20261016-10/sched_balance_softirq-after-driver.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/sched_balance_softirq-after-driver.json.gz,0,json,seconds,1.7645166013389826
+sch-stack-reference-20261016-10/sched_balance_softirq-after-driver.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/sched_balance_softirq-after-driver.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/publication-namespace.json.gz,0,json,commit,d5734cc9a13b788419c679eed7b2f8e80134cd20
+sch-stack-reference-20261016-10/publication-namespace.json.gz,0,json,paths.length,4
+sch-stack-reference-20261016-10/publication-namespace.json.gz,0,json,paths[0],docs/implementation.md
+sch-stack-reference-20261016-10/publication-namespace.json.gz,0,json,paths[1],experiments/sch-file-link/late-cpu-nulls-20261016/namespace-build.csv
+sch-stack-reference-20261016-10/publication-namespace.json.gz,0,json,paths[2],experiments/sch-file-link/late-cpu-nulls-20261016/namespace-build.md
+sch-stack-reference-20261016-10/publication-namespace.json.gz,0,json,paths[3],tools/componentizer/btf_type_pass.cpp
+sch-stack-reference-20261016-10/publication-namespace.json.gz,0,json,result,"[main d5734cc9a] SCH to U/P/WK: restore shared type-pass helper visibility; linked239 unchanged
+ 4 files changed, 17 insertions(+), 2 deletions(-)
+ create mode 100644 experiments/sch-file-link/late-cpu-nulls-20261016/namespace-build.csv
+ create mode 100644 experiments/sch-file-link/late-cpu-nulls-20261016/namespace-build.md
+"
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,argv.length,20
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,argv[0],clang++-18
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,argv[1],-I/workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/kernel/tools/lib
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/tools/componentizer/native_set/test_cpu_instance_nulls.cpp
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,argv[3],-o
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,argv[4],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/test-cpu-null-late
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,argv[5],-I/usr/lib/llvm-18/include
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,argv[6],-std=c++17
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,argv[7],-fno-exceptions
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,argv[8],-funwind-tables
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,argv[9],-D_GNU_SOURCE
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,argv[10],-D__STDC_CONSTANT_MACROS
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,argv[11],-D__STDC_FORMAT_MACROS
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,argv[12],-D__STDC_LIMIT_MACROS
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,argv[13],-L/usr/lib/llvm-18/lib
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,argv[14],-lLLVM-18
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,argv[15],-O2
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,argv[16],-UNDEBUG
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,argv[17],-l:libbpf.so.1
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,argv[18],-lelf
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,argv[19],-lz
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,seconds,11.685997616499662
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/controls-ready-build.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,.length,8
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[0].case,cleanup-edge
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[0].pairs,4608
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[0].differences,0
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[0].producer_calls_per_case,1
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[0].scope,bounded host LLVM fixture; return/call-count/cleanup effects
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[1].case,missing-nonnull-edge
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[1].pairs,9216
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[1].differences,0
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[1].producer_calls_per_case,1
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[1].scope,bounded host LLVM fixture; return/call-count/cleanup effects
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[2].case,late-source-check
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[2].pairs,9216
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[2].differences,0
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[2].producer_calls_per_case,1
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[2].scope,bounded host LLVM fixture; return/call-count/cleanup effects
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[3].case,late-mutable-offsets
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[3].pairs,9216
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[3].differences,0
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[3].producer_calls_per_case,1
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[3].scope,bounded host LLVM fixture; return/call-count/cleanup effects
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[4].case,late-unbound-offsets
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[4].pairs,9216
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[4].differences,0
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[4].producer_calls_per_case,1
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[4].scope,bounded host LLVM fixture; return/call-count/cleanup effects
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[5].case,late-source-layout
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[5].pairs,9216
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[5].differences,0
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[5].producer_calls_per_case,1
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[5].scope,bounded host LLVM fixture; return/call-count/cleanup effects
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[6].case,late-physical-layout
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[6].pairs,9216
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[6].differences,0
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[6].producer_calls_per_case,1
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[6].scope,bounded host LLVM fixture; return/call-count/cleanup effects
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[7].case,late-offset-tag
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[7].pairs,9216
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[7].differences,0
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[7].producer_calls_per_case,1
+sch-stack-reference-20261016-10/host-summary.json.gz,0,json,[7].scope,bounded host LLVM fixture; return/call-count/cleanup effects
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,.length,1
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].argv.length,22
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].argv[0],clang++-18
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].argv[1],-I/workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/kernel/tools/lib
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/tools/componentizer/btf_type_pass.cpp
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].argv[3],-o
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].argv[4],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/types-after.so
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].argv[5],-I/usr/lib/llvm-18/include
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].argv[6],-std=c++17
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].argv[7],-fno-exceptions
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].argv[8],-funwind-tables
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].argv[9],-D_GNU_SOURCE
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].argv[10],-D__STDC_CONSTANT_MACROS
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].argv[11],-D__STDC_FORMAT_MACROS
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].argv[12],-D__STDC_LIMIT_MACROS
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].argv[13],-L/usr/lib/llvm-18/lib
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].argv[14],-lLLVM-18
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].argv[15],-O2
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].argv[16],-shared
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].argv[17],-fPIC
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].argv[18],"-Wl,-z,defs"
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].argv[19],-l:libbpf.so.1
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].argv[20],-lelf
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].argv[21],-lz
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].rc,1
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].seconds,15.211025021970272
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].stdout,
+sch-stack-reference-20261016-10/build-headers-after.json.gz,0,json,[0].stderr,"/workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/tools/componentizer/btf_type_pass.cpp:167:44: error: use of undeclared identifier 'matchesStorage'; did you mean 'x86_effects::matchesStorage'?
+/workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/tools/componentizer/btf_type_pass.cpp:178:44: error: use of undeclared identifier 'matchesStorage'; did you mean 'x86_effects::matchesStorage'?
+/workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/tools/componentizer/btf_type_pass.cpp:189:8: error: no matching function for call to 'matches'
+/workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/tools/componentizer/btf_type_pass.cpp:187:13: note: candidate function not viable: no known conversion from 'Type *' to 'Function &' for 2nd argument
+/workspaces/repository/.build/sch-stack-reference-20261016-10/source-after/tools/componentizer/btf_type_pass.cpp:1987:43: error: use of undeclared identifier 'constantAddress'; did you mean 'x86_effects::constantAddress'?
+fatal error: too many errors emitted, stopping now [-ferror-limit=]"
+sch-stack-reference-20261016-10/yield_to-dce.json.gz,0,json,argv.length,5
+sch-stack-reference-20261016-10/yield_to-dce.json.gz,0,json,argv[0],opt-18
+sch-stack-reference-20261016-10/yield_to-dce.json.gz,0,json,argv[1],"-passes=function(dce),verify"
+sch-stack-reference-20261016-10/yield_to-dce.json.gz,0,json,argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/joined.bc
+sch-stack-reference-20261016-10/yield_to-dce.json.gz,0,json,argv[3],-o
+sch-stack-reference-20261016-10/yield_to-dce.json.gz,0,json,argv[4],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/dce-joined.bc
+sch-stack-reference-20261016-10/yield_to-dce.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/yield_to-dce.json.gz,0,json,seconds,4.696417642757297
+sch-stack-reference-20261016-10/yield_to-dce.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/yield_to-dce.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,.length,6
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[0].function,sched_balance_softirq
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[0].id,3959
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[0].source_file,kernel/sched/fair.c
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[0].arm,before
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[0].stage,codegen
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[0].rc,0
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[0].object_sha256,6baf1e01cd16f7001f56b7621962753572732c86380d1091eb58700791fa1135
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[0].diagnostic,"bpf_natural_spills sched_balance_softirq slots=2
+bpf_natural_spills __do_trace_sched_set_need_resched_tp slots=1
+bpf_natural_spills cpu_util slots=3
+bpf_natural_spills need_active_balance slots=1
+bpf_natural_spills sched_balance_rq slots=22
+bpf_natural_spills __update_load_avg_cfs_rq slots=2
+bpf_natural_spills update_rt_rq_load_avg slots=1
+bpf_natural_spills update_dl_rq_load_avg slots=1
+"
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[1].function,sched_balance_softirq
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[1].id,3959
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[1].source_file,kernel/sched/fair.c
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[1].arm,after
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[1].stage,codegen
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[1].rc,0
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[1].object_sha256,9a6e3ffaf11a648d79584613ed73b3389e4764c5c1900e7f8394d3ad60fc4369
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[1].diagnostic,"bpf_natural_spills sched_balance_softirq slots=3
+bpf_natural_spills __do_trace_sched_set_need_resched_tp slots=1
+bpf_natural_spills cpu_util slots=3
+bpf_natural_spills need_active_balance slots=1
+bpf_natural_spills sched_balance_rq slots=22
+bpf_natural_spills __update_load_avg_cfs_rq slots=2
+bpf_natural_spills update_rt_rq_load_avg slots=1
+bpf_natural_spills update_dl_rq_load_avg slots=1
+"
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[2].function,yield_to
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[2].id,3960
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[2].source_file,kernel/sched/syscalls.c
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[2].arm,before
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[2].stage,codegen
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[2].rc,0
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[2].object_sha256,fe70f6dcbbface8fd513cca240b395a824c749a59d209ddd6ba047da36fad9fd
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[2].diagnostic,"bpf_natural_spills yield_to slots=2
+bpf_natural_spills cpu_util slots=3
+bpf_natural_spills need_active_balance slots=1
+bpf_natural_spills sched_balance_rq slots=22
+bpf_natural_spills __do_trace_sched_dl_replenish_tp slots=1
+bpf_natural_spills __do_trace_sched_dl_throttle_tp slots=1
+bpf_natural_spills __do_trace_sched_dl_update_tp slots=1
+bpf_natural_spills __do_trace_sched_set_need_resched_tp slots=1
+bpf_natural_spills __do_trace_sched_switch slots=1
+bpf_natural_spills __update_load_avg_cfs_rq slots=2
+bpf_natural_spills update_rt_rq_load_avg slots=1
+bpf_natural_spills update_dl_rq_load_avg slots=1
+bpf_natural_spills __schedule slots=1
+bpf_natural_spills pick_next_entity slots=2
+bpf_natural_spills dequeue_entities slots=5
+bpf_natural_spills __update_load_avg_se slots=4
+bpf_natural_spills enqueue_dl_entity slots=1
+bpf_natural_spills replenish_dl_entity slots=1
+bpf_natural_spills cpudl_heapify_up slots=1
+bpf_natural_spills double_rq_lock slots=2
+"
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[3].function,yield_to
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[3].id,3960
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[3].source_file,kernel/sched/syscalls.c
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[3].arm,after
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[3].stage,codegen
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[3].rc,0
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[3].object_sha256,2001eb9b57de824ee11373661cf335bb45dcb35669a0e126ed63446f35380e4f
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[3].diagnostic,"bpf_natural_spills yield_to slots=2
+bpf_natural_spills cpu_util slots=3
+bpf_natural_spills need_active_balance slots=1
+bpf_natural_spills sched_balance_rq slots=22
+bpf_natural_spills __do_trace_sched_dl_replenish_tp slots=1
+bpf_natural_spills __do_trace_sched_dl_throttle_tp slots=1
+bpf_natural_spills __do_trace_sched_dl_update_tp slots=1
+bpf_natural_spills __do_trace_sched_set_need_resched_tp slots=1
+bpf_natural_spills __do_trace_sched_switch slots=1
+bpf_natural_spills __update_load_avg_cfs_rq slots=2
+bpf_natural_spills update_rt_rq_load_avg slots=1
+bpf_natural_spills update_dl_rq_load_avg slots=1
+bpf_natural_spills __schedule slots=1
+bpf_natural_spills pick_next_entity slots=2
+bpf_natural_spills dequeue_entities slots=5
+bpf_natural_spills __update_load_avg_se slots=4
+bpf_natural_spills enqueue_dl_entity slots=1
+bpf_natural_spills replenish_dl_entity slots=1
+bpf_natural_spills cpudl_heapify_up slots=1
+bpf_natural_spills double_rq_lock slots=2
+"
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[4].function,housekeeping_affine
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[4].id,4237
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[4].source_file,kernel/sched/isolation.c
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[4].arm,before
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[4].stage,codegen
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[4].rc,0
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[4].object_sha256,69adf5b9e2504854427a843183f5d1e7b33e513fb54b2273cf5449fd43baf215
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[4].diagnostic,"spills cpu_util slots=3
+bpf_natural_spills __do_trace_sched_dl_replenish_tp slots=1
+bpf_natural_spills __do_trace_sched_dl_throttle_tp slots=1
+bpf_natural_spills __do_trace_sched_dl_update_tp slots=1
+bpf_natural_spills __do_trace_sched_set_need_resched_tp slots=1
+bpf_natural_spills __do_trace_sched_switch slots=1
+bpf_natural_spills __update_load_avg_cfs_rq slots=2
+bpf_natural_spills update_rt_rq_load_avg slots=1
+bpf_natural_spills update_dl_rq_load_avg slots=1
+bpf_natural_spills __schedule slots=1
+bpf_natural_spills pick_next_entity slots=2
+bpf_natural_spills dequeue_entities slots=5
+bpf_natural_spills __update_load_avg_se slots=4
+bpf_natural_spills enqueue_dl_entity slots=1
+bpf_natural_spills replenish_dl_entity slots=1
+bpf_natural_spills cpudl_heapify_up slots=1
+bpf_natural_spills __set_cpus_allowed_ptr_locked slots=1
+bpf_natural_spills wait_for_common slots=3
+bpf_natural_spills prepare_to_wait_event slots=1
+bpf_natural_spills __wake_up_common_lock slots=1
+bpf_natural_spills try_to_wake_up slots=1
+bpf_natural_spills ttwu_queue_wakelist slots=1
+bpf_natural_spills select_fallback_rq slots=2
+bpf_natural_spills need_active_balance slots=1
+bpf_natural_spills sched_balance_rq slots=22
+"
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[5].function,housekeeping_affine
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[5].id,4237
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[5].source_file,kernel/sched/isolation.c
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[5].arm,after
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[5].stage,codegen
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[5].rc,0
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[5].object_sha256,aa7e741bc44d3645589f55b7570ab092b42d1db1457195b8c0d4e9faa133af59
+sch-stack-reference-20261016-10/preparations.json.gz,0,json,[5].diagnostic,"spills cpu_util slots=3
+bpf_natural_spills __do_trace_sched_dl_replenish_tp slots=1
+bpf_natural_spills __do_trace_sched_dl_throttle_tp slots=1
+bpf_natural_spills __do_trace_sched_dl_update_tp slots=1
+bpf_natural_spills __do_trace_sched_set_need_resched_tp slots=1
+bpf_natural_spills __do_trace_sched_switch slots=1
+bpf_natural_spills __update_load_avg_cfs_rq slots=2
+bpf_natural_spills update_rt_rq_load_avg slots=1
+bpf_natural_spills update_dl_rq_load_avg slots=1
+bpf_natural_spills __schedule slots=1
+bpf_natural_spills pick_next_entity slots=2
+bpf_natural_spills dequeue_entities slots=5
+bpf_natural_spills __update_load_avg_se slots=4
+bpf_natural_spills enqueue_dl_entity slots=1
+bpf_natural_spills replenish_dl_entity slots=1
+bpf_natural_spills cpudl_heapify_up slots=1
+bpf_natural_spills __set_cpus_allowed_ptr_locked slots=1
+bpf_natural_spills wait_for_common slots=3
+bpf_natural_spills prepare_to_wait_event slots=1
+bpf_natural_spills __wake_up_common_lock slots=1
+bpf_natural_spills try_to_wake_up slots=1
+bpf_natural_spills ttwu_queue_wakelist slots=1
+bpf_natural_spills select_fallback_rq slots=2
+bpf_natural_spills need_active_balance slots=1
+bpf_natural_spills sched_balance_rq slots=22
+"
+sch-stack-reference-20261016-10/housekeeping_affine-dce.json.gz,0,json,argv.length,5
+sch-stack-reference-20261016-10/housekeeping_affine-dce.json.gz,0,json,argv[0],opt-18
+sch-stack-reference-20261016-10/housekeeping_affine-dce.json.gz,0,json,argv[1],"-passes=function(dce),verify"
+sch-stack-reference-20261016-10/housekeeping_affine-dce.json.gz,0,json,argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/joined.bc
+sch-stack-reference-20261016-10/housekeeping_affine-dce.json.gz,0,json,argv[3],-o
+sch-stack-reference-20261016-10/housekeeping_affine-dce.json.gz,0,json,argv[4],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/dce-joined.bc
+sch-stack-reference-20261016-10/housekeeping_affine-dce.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/housekeeping_affine-dce.json.gz,0,json,seconds,4.877659097313881
+sch-stack-reference-20261016-10/housekeeping_affine-dce.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/housekeeping_affine-dce.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/housekeeping_affine-after-codegen.json.gz,0,json,argv.length,7
+sch-stack-reference-20261016-10/housekeeping_affine-after-codegen.json.gz,0,json,argv[0],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/bpf-codegen
+sch-stack-reference-20261016-10/housekeeping_affine-after-codegen.json.gz,0,json,argv[1],-mtriple=bpf
+sch-stack-reference-20261016-10/housekeeping_affine-after-codegen.json.gz,0,json,argv[2],-mcpu=v4
+sch-stack-reference-20261016-10/housekeeping_affine-after-codegen.json.gz,0,json,argv[3],-filetype=obj
+sch-stack-reference-20261016-10/housekeeping_affine-after-codegen.json.gz,0,json,argv[4],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/after/driver.bc
+sch-stack-reference-20261016-10/housekeeping_affine-after-codegen.json.gz,0,json,argv[5],-o
+sch-stack-reference-20261016-10/housekeeping_affine-after-codegen.json.gz,0,json,argv[6],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/after/program.o
+sch-stack-reference-20261016-10/housekeeping_affine-after-codegen.json.gz,0,json,environment.EBPFOS_TYPE_BTF,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/housekeeping_affine-after-codegen.json.gz,0,json,environment.EBPFOS_NATIVE_SET,/workspaces/repository/.build/sch-stack-reference-20261016-10/preparation-native.def
+sch-stack-reference-20261016-10/housekeeping_affine-after-codegen.json.gz,0,json,environment.EBPFOS_CHECKED_CALLSITE_TYPES,/workspaces/repository/.build/sch-stack-reference-20261016-10/source-callsite-types.json
+sch-stack-reference-20261016-10/housekeeping_affine-after-codegen.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/housekeeping_affine-after-codegen.json.gz,0,json,seconds,6.9814491998404264
+sch-stack-reference-20261016-10/housekeeping_affine-after-codegen.json.gz,0,json,stdout,
+sch-stack-reference-20261016-10/housekeeping_affine-after-codegen.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/housekeeping_affine-after-reconcile.json.gz,0,json,argv.length,6
+sch-stack-reference-20261016-10/housekeeping_affine-after-reconcile.json.gz,0,json,argv[0],opt-18
+sch-stack-reference-20261016-10/housekeeping_affine-after-reconcile.json.gz,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/types-after.so
+sch-stack-reference-20261016-10/housekeeping_affine-after-reconcile.json.gz,0,json,argv[2],"-passes=ebpfos-native-reconcile,verify"
+sch-stack-reference-20261016-10/housekeeping_affine-after-reconcile.json.gz,0,json,argv[3],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/joined.bc
+sch-stack-reference-20261016-10/housekeeping_affine-after-reconcile.json.gz,0,json,argv[4],-o
+sch-stack-reference-20261016-10/housekeeping_affine-after-reconcile.json.gz,0,json,argv[5],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/after/body.bc
+sch-stack-reference-20261016-10/housekeeping_affine-after-reconcile.json.gz,0,json,environment.EBPFOS_TYPE_BTF,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/housekeeping_affine-after-reconcile.json.gz,0,json,environment.EBPFOS_NATIVE_SET,/workspaces/repository/.build/sch-stack-reference-20261016-10/preparation-native.def
+sch-stack-reference-20261016-10/housekeeping_affine-after-reconcile.json.gz,0,json,environment.EBPFOS_CHECKED_CALLSITE_TYPES,/workspaces/repository/.build/sch-stack-reference-20261016-10/source-callsite-types.json
+sch-stack-reference-20261016-10/housekeeping_affine-after-reconcile.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/housekeeping_affine-after-reconcile.json.gz,0,json,seconds,6.423465450294316
+sch-stack-reference-20261016-10/housekeeping_affine-after-reconcile.json.gz,0,json,stdout,"{""native_entries"":87,""native_bodies"":0,""native_calls"":257,""forwarded_user_addresses"":0,""forwarded_scalar_bounds"":0,""erased_object_inputs"":0,""cpu_instance_null_comparisons"":0,""native_addressable_memory_free"":2,""stock_helper_reads"":0,""native_deferred_initializers"":0,""native_inline_frames"":0,""native_inline_refusals"":0}
+"
+sch-stack-reference-20261016-10/housekeeping_affine-after-reconcile.json.gz,0,json,stderr,
+sch-stack-reference-20261016-10/kvm-paired/field-authority.tsv.gz,0,json,rows,653660
+sch-stack-reference-20261016-10/kvm-paired/field-authority.tsv.gz,0,json,columns.length,4
+sch-stack-reference-20261016-10/kvm-paired/field-authority.tsv.gz,0,json,columns[0],function
+sch-stack-reference-20261016-10/kvm-paired/field-authority.tsv.gz,0,json,columns[1],btf_id
+sch-stack-reference-20261016-10/kvm-paired/field-authority.tsv.gz,0,json,columns[2],offset
+sch-stack-reference-20261016-10/kvm-paired/field-authority.tsv.gz,0,json,columns[3],size
+sch-stack-reference-20261016-10/kvm-paired/field-authority.tsv.gz,0,json,malformed_rows,0
+sch-stack-reference-20261016-10/kvm-paired/field-authority.tsv.gz,0,json,header_recognized,true
+sch-stack-reference-20261016-10/kvm-paired/field-authority.tsv.gz,0,json,preface.length,0
+sch-stack-reference-20261016-10/kvm-paired/field-authority.tsv.gz,0,json,schema_known,true
+sch-stack-reference-20261016-10/kvm-paired/field-authority.tsv.gz,0,json,schema_source,named header
+sch-stack-reference-20261016-10/kvm-paired/field-authority.tsv.gz,0,json,outcomes.length,0
+sch-stack-reference-20261016-10/kvm-paired/field-authority.tsv.gz,0,json,small_rows.length,0
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions.length,6
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[0].function,sched_balance_softirq
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[0].arm,before
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[0].id,1
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[0].source_id,3959
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[0].source_file,kernel/sched/fair.c
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[0].object_sha256,6baf1e01cd16f7001f56b7621962753572732c86380d1091eb58700791fa1135
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[1].function,sched_balance_softirq
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[1].arm,after
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[1].id,2
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[1].source_id,3959
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[1].source_file,kernel/sched/fair.c
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[1].object_sha256,9a6e3ffaf11a648d79584613ed73b3389e4764c5c1900e7f8394d3ad60fc4369
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[2].function,yield_to
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[2].arm,before
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[2].id,3
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[2].source_id,3960
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[2].source_file,kernel/sched/syscalls.c
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[2].object_sha256,fe70f6dcbbface8fd513cca240b395a824c749a59d209ddd6ba047da36fad9fd
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[3].function,yield_to
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[3].arm,after
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[3].id,4
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[3].source_id,3960
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[3].source_file,kernel/sched/syscalls.c
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[3].object_sha256,2001eb9b57de824ee11373661cf335bb45dcb35669a0e126ed63446f35380e4f
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[4].function,housekeeping_affine
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[4].arm,before
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[4].id,5
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[4].source_id,4237
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[4].source_file,kernel/sched/isolation.c
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[4].object_sha256,69adf5b9e2504854427a843183f5d1e7b33e513fb54b2273cf5449fd43baf215
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[5].function,housekeeping_affine
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[5].arm,after
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[5].id,6
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[5].source_id,4237
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[5].source_file,kernel/sched/isolation.c
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,functions[5].object_sha256,aa7e741bc44d3645589f55b7570ab092b42d1db1457195b8c0d4e9faa133af59
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,image,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,image_sha256,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,kernel_sha256,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,loader_sha256,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+sch-stack-reference-20261016-10/kvm-paired/inputs.json.gz,0,json,scope,SCH three scheduler callers paired late CPU null comparison reconciliation; body admission diagnostics; no entries executed
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,1.rc,-22
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,1.errno,22
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,1.stage,load
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,1.load_instructions,5700
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,1.global_functions,0
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,1.verifier_log_capacity,16777216
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,1.verifier_log_bytes,10161750
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,1.verifier_log_full,false
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,1.verifier_log_level,2
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,1.verifier_log,"func#0 @0
+func#1 @3
+func#2 @289
+func#3 @368
+math between ptr_ pointer and register with unbounded min value is not allowed
+processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,1.libbpf_log,"libbpf: elf: skipping unrecognized data section(4) .ebpfos.exceptions
+libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+libbpf: failed to load object '/objects/1.o'
+libbpf: elf: skipping unrecognized data section(4) .ebpfos.exceptions
+libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/1.o'
+"
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,2.rc,-13
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,2.errno,13
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,2.stage,load
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,2.load_instructions,5688
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,2.global_functions,0
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,2.verifier_log_capacity,16777216
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,2.verifier_log_bytes,10170648
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,2.verifier_log_full,false
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,2.verifier_log_level,2
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,2.verifier_log,"func#0 @0
+func#1 @3
+func#2 @277
+func#3 @356
+pointer store: destination is not writable
+processed 120 insns (limit 1000000) max_states_per_insn 0 total_states 9 peak_states 9 mark_read 0"
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,2.libbpf_log,"libbpf: elf: skipping unrecognized data section(4) .ebpfos.exceptions
+libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+libbpf: failed to load object '/objects/2.o'
+libbpf: elf: skipping unrecognized data section(4) .ebpfos.exceptions
+libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/2.o'
+"
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,3.rc,-22
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,3.errno,22
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,3.stage,load
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,3.load_instructions,12441
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,3.global_functions,0
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,3.verifier_log_capacity,16777216
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,3.verifier_log_bytes,15995124
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,3.verifier_log_full,false
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,3.verifier_log_level,2
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,3.verifier_log,"func#0 @0
+func#1 @7
+func#2 @129
+func#3 @182
+math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,3.libbpf_log,"libbpf: elf: skipping unrecognized data section(4) .ebpfos.exceptions
+libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+libbpf: failed to load object '/objects/3.o'
+libbpf: elf: skipping unrecognized data section(4) .ebpfos.exceptions
+libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/3.o'
+"
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,4.rc,-22
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,4.errno,22
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,4.stage,load
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,4.load_instructions,12441
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,4.global_functions,0
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,4.verifier_log_capacity,16777216
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,4.verifier_log_bytes,15995124
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,4.verifier_log_full,false
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,4.verifier_log_level,2
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,4.verifier_log,"func#0 @0
+func#1 @7
+func#2 @129
+func#3 @182
+math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,4.libbpf_log,"libbpf: elf: skipping unrecognized data section(4) .ebpfos.exceptions
+libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+libbpf: failed to load object '/objects/4.o'
+libbpf: elf: skipping unrecognized data section(4) .ebpfos.exceptions
+libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/4.o'
+"
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,5.rc,-13
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,5.errno,13
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,5.stage,load
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,5.load_instructions,14532
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,5.global_functions,0
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,5.verifier_log_capacity,33554432
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,5.verifier_log_bytes,16882900
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,5.verifier_log_full,false
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,5.verifier_log_level,2
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,5.verifier_log,"func#0 @0
+func#1 @8
+func#2 @44
+func#3 @85
+R5 is ptr_housekeeping invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)
+processed 28 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,5.libbpf_log,"libbpf: elf: skipping unrecognized data section(4) .ebpfos.exceptions
+libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/5.o'"
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,6.rc,-13
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,6.errno,13
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,6.stage,load
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,6.load_instructions,14532
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,6.global_functions,0
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,6.verifier_log_capacity,33554432
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,6.verifier_log_bytes,16882900
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,6.verifier_log_full,false
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,6.verifier_log_level,2
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,6.verifier_log,"func#0 @0
+func#1 @8
+func#2 @44
+func#3 @85
+R5 is ptr_housekeeping invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)
+processed 28 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+sch-stack-reference-20261016-10/kvm-paired/results.json.gz,0,json,6.libbpf_log,"libbpf: elf: skipping unrecognized data section(4) .ebpfos.exceptions
+libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/6.o'"
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.tsv.gz,0,json,rows,667
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.tsv.gz,0,json,columns.length,4
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.tsv.gz,0,json,columns[0],function
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.tsv.gz,0,json,columns[1],btf_id
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.tsv.gz,0,json,columns[2],offset
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.tsv.gz,0,json,columns[3],size
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.tsv.gz,0,json,malformed_rows,0
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.tsv.gz,0,json,header_recognized,true
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.tsv.gz,0,json,preface.length,0
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.tsv.gz,0,json,schema_known,true
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.tsv.gz,0,json,schema_source,named header
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.tsv.gz,0,json,outcomes.length,0
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.tsv.gz,0,json,small_rows.length,667
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.json.gz,0,json,argv.length,11
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.json.gz,0,json,argv[0],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/field-tool
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.json.gz,0,json,argv[1],--input
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.json.gz,0,json,argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/after/driver.bc
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.json.gz,0,json,argv[3],--btf
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.json.gz,0,json,argv[4],/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.json.gz,0,json,argv[5],--table
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.json.gz,0,json,argv[6],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/after/scalar.tsv
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.json.gz,0,json,argv[7],--report
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.json.gz,0,json,argv[8],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/after/sites.tsv
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.json.gz,0,json,argv[9],--load-table
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.json.gz,0,json,argv[10],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/after/fields.tsv
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.json.gz,0,json,seconds,3.2453996120020747
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.json.gz,0,json,stdout,"FIELD_WRITE_TABLE functions=104 sites=733 field_sites=247 global_sites=0 stack_sites=213 unresolved=273 functions_with_fields=44
+"
+sch-stack-reference-20261016-10/kvm-paired/link/4/field-authority.json.gz,0,json,stderr,"Per-CPU original symbols: 0 matching storage layouts
+"
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.tsv.gz,0,json,rows,727
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.tsv.gz,0,json,columns.length,4
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.tsv.gz,0,json,columns[0],function
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.tsv.gz,0,json,columns[1],btf_id
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.tsv.gz,0,json,columns[2],offset
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.tsv.gz,0,json,columns[3],size
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.tsv.gz,0,json,malformed_rows,0
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.tsv.gz,0,json,header_recognized,true
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.tsv.gz,0,json,preface.length,0
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.tsv.gz,0,json,schema_known,true
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.tsv.gz,0,json,schema_source,named header
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.tsv.gz,0,json,outcomes.length,0
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.tsv.gz,0,json,small_rows.length,727
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.json.gz,0,json,argv.length,11
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.json.gz,0,json,argv[0],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/field-tool
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.json.gz,0,json,argv[1],--input
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.json.gz,0,json,argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/before/driver.bc
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.json.gz,0,json,argv[3],--btf
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.json.gz,0,json,argv[4],/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.json.gz,0,json,argv[5],--table
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.json.gz,0,json,argv[6],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/before/scalar.tsv
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.json.gz,0,json,argv[7],--report
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.json.gz,0,json,argv[8],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/before/sites.tsv
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.json.gz,0,json,argv[9],--load-table
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.json.gz,0,json,argv[10],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/before/fields.tsv
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.json.gz,0,json,seconds,3.7918202839791775
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.json.gz,0,json,stdout,"FIELD_WRITE_TABLE functions=126 sites=892 field_sites=290 global_sites=0 stack_sites=279 unresolved=323 functions_with_fields=54
+"
+sch-stack-reference-20261016-10/kvm-paired/link/5/field-authority.json.gz,0,json,stderr,"Per-CPU original symbols: 0 matching storage layouts
+"
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.tsv.gz,0,json,rows,667
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.tsv.gz,0,json,columns.length,4
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.tsv.gz,0,json,columns[0],function
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.tsv.gz,0,json,columns[1],btf_id
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.tsv.gz,0,json,columns[2],offset
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.tsv.gz,0,json,columns[3],size
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.tsv.gz,0,json,malformed_rows,0
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.tsv.gz,0,json,header_recognized,true
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.tsv.gz,0,json,preface.length,0
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.tsv.gz,0,json,schema_known,true
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.tsv.gz,0,json,schema_source,named header
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.tsv.gz,0,json,outcomes.length,0
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.tsv.gz,0,json,small_rows.length,667
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.json.gz,0,json,argv.length,11
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.json.gz,0,json,argv[0],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/field-tool
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.json.gz,0,json,argv[1],--input
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.json.gz,0,json,argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/before/driver.bc
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.json.gz,0,json,argv[3],--btf
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.json.gz,0,json,argv[4],/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.json.gz,0,json,argv[5],--table
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.json.gz,0,json,argv[6],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/before/scalar.tsv
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.json.gz,0,json,argv[7],--report
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.json.gz,0,json,argv[8],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/before/sites.tsv
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.json.gz,0,json,argv[9],--load-table
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.json.gz,0,json,argv[10],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/yield_to/before/fields.tsv
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.json.gz,0,json,seconds,2.996683211065829
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.json.gz,0,json,stdout,"FIELD_WRITE_TABLE functions=104 sites=733 field_sites=247 global_sites=0 stack_sites=213 unresolved=273 functions_with_fields=44
+"
+sch-stack-reference-20261016-10/kvm-paired/link/3/field-authority.json.gz,0,json,stderr,"Per-CPU original symbols: 0 matching storage layouts
+"
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.tsv.gz,0,json,rows,178
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.tsv.gz,0,json,columns.length,4
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.tsv.gz,0,json,columns[0],function
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.tsv.gz,0,json,columns[1],btf_id
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.tsv.gz,0,json,columns[2],offset
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.tsv.gz,0,json,columns[3],size
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.tsv.gz,0,json,malformed_rows,0
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.tsv.gz,0,json,header_recognized,true
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.tsv.gz,0,json,preface.length,0
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.tsv.gz,0,json,schema_known,true
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.tsv.gz,0,json,schema_source,named header
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.tsv.gz,0,json,outcomes.length,0
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.tsv.gz,0,json,small_rows.length,178
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.json.gz,0,json,argv.length,11
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.json.gz,0,json,argv[0],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/field-tool
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.json.gz,0,json,argv[1],--input
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.json.gz,0,json,argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/before/driver.bc
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.json.gz,0,json,argv[3],--btf
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.json.gz,0,json,argv[4],/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.json.gz,0,json,argv[5],--table
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.json.gz,0,json,argv[6],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/before/scalar.tsv
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.json.gz,0,json,argv[7],--report
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.json.gz,0,json,argv[8],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/before/sites.tsv
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.json.gz,0,json,argv[9],--load-table
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.json.gz,0,json,argv[10],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/before/fields.tsv
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.json.gz,0,json,seconds,1.0908652413636446
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.json.gz,0,json,stdout,"FIELD_WRITE_TABLE functions=42 sites=240 field_sites=98 global_sites=0 stack_sites=75 unresolved=67 functions_with_fields=15
+"
+sch-stack-reference-20261016-10/kvm-paired/link/1/field-authority.json.gz,0,json,stderr,"Per-CPU original symbols: 0 matching storage layouts
+"
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.tsv.gz,0,json,rows,178
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.tsv.gz,0,json,columns.length,4
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.tsv.gz,0,json,columns[0],function
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.tsv.gz,0,json,columns[1],btf_id
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.tsv.gz,0,json,columns[2],offset
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.tsv.gz,0,json,columns[3],size
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.tsv.gz,0,json,malformed_rows,0
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.tsv.gz,0,json,header_recognized,true
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.tsv.gz,0,json,preface.length,0
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.tsv.gz,0,json,schema_known,true
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.tsv.gz,0,json,schema_source,named header
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.tsv.gz,0,json,outcomes.length,0
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.tsv.gz,0,json,small_rows.length,178
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.json.gz,0,json,argv.length,11
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.json.gz,0,json,argv[0],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/field-tool
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.json.gz,0,json,argv[1],--input
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.json.gz,0,json,argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/after/driver.bc
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.json.gz,0,json,argv[3],--btf
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.json.gz,0,json,argv[4],/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.json.gz,0,json,argv[5],--table
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.json.gz,0,json,argv[6],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/after/scalar.tsv
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.json.gz,0,json,argv[7],--report
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.json.gz,0,json,argv[8],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/after/sites.tsv
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.json.gz,0,json,argv[9],--load-table
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.json.gz,0,json,argv[10],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/sched_balance_softirq/after/fields.tsv
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.json.gz,0,json,seconds,1.0712719904258847
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.json.gz,0,json,stdout,"FIELD_WRITE_TABLE functions=42 sites=240 field_sites=98 global_sites=0 stack_sites=75 unresolved=67 functions_with_fields=15
+"
+sch-stack-reference-20261016-10/kvm-paired/link/2/field-authority.json.gz,0,json,stderr,"Per-CPU original symbols: 0 matching storage layouts
+"
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.tsv.gz,0,json,rows,727
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.tsv.gz,0,json,columns.length,4
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.tsv.gz,0,json,columns[0],function
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.tsv.gz,0,json,columns[1],btf_id
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.tsv.gz,0,json,columns[2],offset
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.tsv.gz,0,json,columns[3],size
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.tsv.gz,0,json,malformed_rows,0
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.tsv.gz,0,json,header_recognized,true
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.tsv.gz,0,json,preface.length,0
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.tsv.gz,0,json,schema_known,true
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.tsv.gz,0,json,schema_source,named header
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.tsv.gz,0,json,outcomes.length,0
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.tsv.gz,0,json,small_rows.length,727
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.json.gz,0,json,argv.length,11
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.json.gz,0,json,argv[0],/workspaces/repository/.build/sch-stack-reference-20261016-10/compiler/field-tool
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.json.gz,0,json,argv[1],--input
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.json.gz,0,json,argv[2],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/after/driver.bc
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.json.gz,0,json,argv[3],--btf
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.json.gz,0,json,argv[4],/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.json.gz,0,json,argv[5],--table
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.json.gz,0,json,argv[6],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/after/scalar.tsv
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.json.gz,0,json,argv[7],--report
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.json.gz,0,json,argv[8],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/after/sites.tsv
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.json.gz,0,json,argv[9],--load-table
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.json.gz,0,json,argv[10],/workspaces/repository/.build/sch-stack-reference-20261016-10/callers/housekeeping_affine/after/fields.tsv
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.json.gz,0,json,rc,0
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.json.gz,0,json,seconds,3.5528900530189276
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.json.gz,0,json,stdout,"FIELD_WRITE_TABLE functions=126 sites=892 field_sites=290 global_sites=0 stack_sites=279 unresolved=323 functions_with_fields=54
+"
+sch-stack-reference-20261016-10/kvm-paired/link/6/field-authority.json.gz,0,json,stderr,"Per-CPU original symbols: 0 matching storage layouts
+"
+sch-stack-reference-20261016-10:artifact-counts,0,json,regular_files,108
+sch-stack-reference-20261016-10:artifact-counts,0,json,member_bytes,537579987
+sch-stack-reference-20261016-10:artifact-counts,0,json,extensions..gz,88
+sch-stack-reference-20261016-10:artifact-counts,0,json,extensions..cpp,1
+sch-stack-reference-20261016-10:artifact-counts,0,json,extensions..py,13
+sch-stack-reference-20261016-10:artifact-counts,0,json,extensions..log,4
+sch-stack-reference-20261016-10:artifact-counts,0,json,extensions..zip,1
+sch-stack-reference-20261016-10:artifact-counts,0,json,extensions..c,1

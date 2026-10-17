@@ -1,0 +1,14 @@
+member,line_in_preview,record,key,value
+pp-owner-discovery-20261016-02/asan.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/pp-owner-host-20261016-01/ops-projection-asan"", ""--input"", ""/workspaces/repository/.build/pp-owner-host-20261016-01/original.bc"", ""--function"", ""generic_file_mmap_prepare"", ""--table"", ""generic_file_vm_ops"", ""--btf"", ""results/rt-export-symbol-20261016-01/execution-image/vmlinux"", ""--owner-btf"", ""/workspaces/repository/.build/pp-owner-host-20261016-01/owner.btf"", ""--owner-source"", ""/workspaces/repository/.build/pp-owner-host-20261016-01/native/probe.bc"", ""--factory"", ""create_policy_file"", ""--name"", ""pp_factory_operations"", ""--out"", ""/workspaces/repository/.build/pp-owner-host-20261016-01/asan.bc"", ""--report"", ""/workspaces/repository/.build/pp-owner-host-20261016-01/asan.json""], ""rc"": 1}"
+pp-owner-discovery-20261016-02/asan.log.gz,1,json_log_field,rc,1
+pp-owner-discovery-20261016-02/asan.log.gz,4,observation,text,==2102617==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000008 (pc 0x57eafcf2ef89 bp 0x0e568270012e sp 0x7ffd8ba3ba40 T0)
+pp-owner-discovery-20261016-02/asan.log.gz,15,observation,text,SUMMARY: AddressSanitizer: SEGV /usr/lib/llvm-18/include/llvm/IR/Value.h:255 in llvm::Value::getType() const
+pp-owner-discovery-20261016-02/asan-build.log.gz,1,observation,text,"{""argv"": [""g++"", ""-O1"", ""-g"", ""-fsanitize=address"", ""tools/componentizer/plan/ops_projection.cpp"", ""-I"", ""kernel/tools/lib"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/pp-owner-host-20261016-01/ops-projection-asan""], ""rc"": 0}"
+pp-owner-discovery-20261016-02/asan-build.log.gz,1,json_log_field,rc,0
+pp-owner-discovery-20261016-02/asan-build.log.gz,1,field,fsanitize,"address"","
+pp-owner-discovery-20261016-02/asan-build.log.gz,1,field,std,"c++17"","
+pp-owner-discovery-20261016-02/asan-build.log.gz,1,field,std,"c++17"","
+pp-owner-discovery-20261016-02/setup-notes.txt.gz,1,observation,text,Host setup notes: gdb was not installed. Clang 18 ASAN linking failed because its runtime archives were absent. The retained symbolized failure was produced by the GCC ASAN build whose exact argv and output are retained in asan-build.log.gz and asan.log.gz.
+pp-owner-discovery-20261016-02:artifact-counts,0,json,regular_files,6
+pp-owner-discovery-20261016-02:artifact-counts,0,json,member_bytes,2392433
+pp-owner-discovery-20261016-02:artifact-counts,0,json,extensions..gz,6

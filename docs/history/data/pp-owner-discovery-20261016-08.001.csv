@@ -1,0 +1,36 @@
+member,line_in_preview,record,key,value
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,argument,0
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,discovery.allocation_bytes,120
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,discovery.allocation_function,__kmalloc_cache_noprof
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,discovery.factory,create_policy_file
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,discovery.lifetime_proof,false
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,discovery.publication_byte_offset,24
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,discovery.publication_function,pp_ioctl
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,discovery.publication_line,242
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,discovery.publication_member,private_data
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,discovery.publication_record,file
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,function,pp_factory_operations
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,owner,policy_file
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,owner_bytes,120
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,root,vm_area_desc
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,steps.length,3
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,steps[0].byte_offset,8
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,steps[0].member,file
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,steps[0].operation,load pointer
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,steps[0].record,vm_area_desc
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,steps[1].byte_offset,24
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,steps[1].member,private_data
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,steps[1].operation,load pointer
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,steps[1].record,file
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,steps[2].byte_offset,8
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,steps[2].member,mapping_operations
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,steps[2].operation,record address
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,steps[2].record,policy_file
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,target,vm_operations_struct
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,target_bytes,112
+pp-owner-discovery-20261016-08/publication.json.gz,0,json,void_owner_bridge,true
+pp-owner-discovery-20261016-08/discovery.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/pp-owner-host-20261016-01/ops-projection-publish"", ""--input"", ""/workspaces/repository/.build/pp-owner-host-20261016-01/original.bc"", ""--function"", ""generic_file_mmap_prepare"", ""--table"", ""generic_file_vm_ops"", ""--btf"", ""results/rt-export-symbol-20261016-01/execution-image/vmlinux"", ""--owner-btf"", ""/workspaces/repository/.build/pp-owner-host-20261016-01/owner.btf"", ""--owner-source"", ""/workspaces/repository/.build/pp-owner-host-20261016-01/native/probe.bc"", ""--factory"", ""create_policy_file"", ""--name"", ""pp_factory_operations"", ""--out"", ""/workspaces/repository/.build/pp-owner-host-20261016-01/publication.bc"", ""--report"", ""/workspaces/repository/.build/pp-owner-host-20261016-01/publication.json""], ""rc"": 0}"
+pp-owner-discovery-20261016-08/discovery.log.gz,1,json_log_field,rc,0
+pp-owner-discovery-20261016-08:artifact-counts,0,json,regular_files,6
+pp-owner-discovery-20261016-08:artifact-counts,0,json,member_bytes,948750
+pp-owner-discovery-20261016-08:artifact-counts,0,json,extensions..gz,6
