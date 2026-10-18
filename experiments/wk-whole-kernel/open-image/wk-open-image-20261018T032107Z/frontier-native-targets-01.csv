@@ -1,8 +1,10 @@
 callee,measured_roots_refused,owner
 irqentry_enter,13,P
 irqentry_exit,13,P
+nvidia_force_enable_hpet,11,P
 atomic_notifier_call_chain,7,P
 do_error_trap,7,P
+old_ich_force_enable_hpet,7,P
 die,6,P
 double_rq_lock,6,P
 intel_get_event_constraints,6,P
@@ -29,6 +31,8 @@ x86_add_exclusive,4,P
 __amd_pmu_enable_all,3,P
 __die_body,3,P
 __die_header,3,P
+__e820__range_add,3,P
+__e820__range_update,3,P
 alloc_pebs_buffer,3,P
 amd_pmu_v2_enable_all,3,P
 cpudl_clear,3,P
@@ -60,11 +64,13 @@ sugov_get_util,3,P
 sugov_iowait_apply,3,P
 sugov_iowait_boost,3,P
 sugov_should_update_freq,3,P
+vt8237_force_enable_hpet,3,P
 x86_event_sysfs_show,3,P
 x86_pmu_disable_all,3,P
 x86_pmu_hw_config,3,P
 x86_release_hardware,3,P
 __bts_event_start,2,P
+__e820__mapped_all,2,P
 __intel_pmu_pebs_disable,2,P
 __intel_pmu_snapshot_branch_stack,2,P
 __migrate_task,2,P
@@ -73,6 +79,8 @@ __sched_setaffinity,2,P
 __setup_pebs_counter_group,2,P
 __wait_on_bit,2,P
 __x86_pmu_enable_event.422,2,P
+_dev_printk,2,P
+_e820__mapped_any,2,P
 amd_pmu_lbr_reset,2,P
 amd_pmu_v2_disable_all,2,P
 amd_pmu_wait_on_overflow,2,P
@@ -92,6 +100,8 @@ do_sched_setscheduler,2,P
 do_sched_yield,2,P
 ds_clear_cea,2,P
 ds_update_cea,2,P
+e820__end_ram_pfn,2,P
+e820__update_table,2,P
 enqueue_pushable_task,2,P
 fair_server_pick_task,2,P
 find_get_task,2,P
@@ -161,7 +171,6 @@ __do_trace_irq_work_entry,1,P
 __do_trace_irq_work_exit,1,P
 __do_trace_x86_platform_ipi_entry,1,P
 __do_trace_x86_platform_ipi_exit,1,P
-__e820__range_update,1,P
 __early_make_pgtable,1,P
 __emulate_vsyscall,1,P
 __flush_tlb_all,1,P
@@ -176,12 +185,14 @@ __x64_sys_getcpu,1,P
 __x64_sys_gettimeofday,1,P
 account_guest_time,1,P
 account_system_time,1,P
+acpi_nvs_register,1,P
 adl_hw_config,1,P
 allocate_fake_cpuc,1,P
 amd_ibs_init,1,P
 amd_pmu_lbr_disable_all,1,P
 amd_pmu_lbr_enable_all,1,P
 amd_pmu_lbr_read,1,P
+append_e820_table,1,P
 apply_alternatives,1,P
 arch_cpu_idle_prepare,1,P
 arch_exit_to_user_mode_prepare,1,P
@@ -218,7 +229,7 @@ do_int3,1,P
 do_int3_user,1,P
 driver_init,1,P
 e820__range_remove,1,P
-e820__update_table,1,P
+e820__register_nvs_regions,1,P
 early_fixup_exception,1,P
 early_initrdmem,1,P
 effective_cpu_util,1,P
@@ -306,6 +317,7 @@ not_visible,1,P
 notify_debug,1,P
 oops_enter,1,P
 parse_memmap_one,1,P
+pci_iommu_init,1,P
 pci_serr_error,1,P
 perf_allow_cpu,1,P
 perf_assign_events,1,P
@@ -369,6 +381,7 @@ start_kernel,1,P
 stpcpy,1,P
 sugov_kthread_stop,1,P
 sugov_update_single_freq,1,P
+swiotlb_init_remap,1,P
 syscall_get_nr,1,P
 syscall_user_dispatch,1,P
 task_contending,1,P
