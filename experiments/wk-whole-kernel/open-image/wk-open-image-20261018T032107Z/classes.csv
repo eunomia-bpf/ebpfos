@@ -1,15 +1,15 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,479,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,256,P
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,157,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,145,U
+native-boundary: outside original function lacks a checked native binding,484,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,278,P
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,158,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,155,U
 ownership: # must be referenced or trusted,54,U
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,38,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",28,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",29,V
 other: # type=scalar expected=fp,27,V
-other: pointer store: destination is not writable,23,V
+other: pointer store: destination is not writable,24,V
+unresolved_symbol: unresolved extern or call binding,22,P
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,21,V
-unresolved_symbol: unresolved extern or call binding,21,P
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,17,U
 memory_bounds: access beyond BTF type bounds,16,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),15,V
@@ -17,12 +17,12 @@ btf_prototype: Caller passes invalid args into func## ('<symbol>'),12,V
 other: # is ptr_<type> invalid negative access: off=-#,12,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",11,V
 btf_metadata: pointer store: stored value is not a BTF pointer,9,V
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",9,V
 other: pointer store: stored value is untrusted or expired,9,V
 pointer_provenance: # invalid mem access 'scalar',9,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",8,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,8,V
 other: # cannot write into rdonly_untrusted_mem,8,V
-"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",8,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",6,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",6,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,6,V
 other: # is not a scalar,5,V
@@ -59,11 +59,13 @@ assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,1,P
 btf_prototype: arg## scalar exceeds declared maximum #,1,V
 codegen: only small returns supported,1,V
 memory_bounds: access beyond the end of member inv_weight (mend:#) in struct load_weight with off # size ,1,V
+memory_bounds: access beyond the end of member microcode (mend:#) in struct cpuinfo_x86 with off # size #,1,V
 memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,V
 no_diagnostic,1,V
 offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V
 other: arg2 expected pointer to func,1,V
 other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
+other: invalid size of register spill,1,V
 other: kernel function kstrtoull args## pointer type INT unsigned long long is not supported,1,V
 other: kernel function per_cpu_ptr_to_phys args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function vfree args## pointer type UNKNOWN  is not supported,1,V
