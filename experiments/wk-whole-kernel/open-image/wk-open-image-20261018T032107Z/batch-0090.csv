@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+5766,srcu_invoke_callbacks,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5767,srcu_delay_timer,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+5768,init_srcu_struct_nodes,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,2,V
+5769,srcu_get_delay,1,rejected,-13,other: pointer store: destination is not writable,32,32,V
+5770,try_check_zero,1,rejected,-22,ownership: # must be referenced or trusted,28,28,U
+5771,srcu_reschedule,1,rejected,-22,ownership: # must be referenced or trusted,17,17,U
+5772,synchronize_srcu,1,rejected,-13,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",12,12,V
+5773,start_poll_synchronize_srcu,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,8,8,V
+5774,srcutorture_get_gp_data,1,admitted,0,,,,
+5775,srcu_torture_stats_print,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5776,srcu_expedite_current,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5777,srcu_expedite_current_cb,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+5778,srcu_batches_completed,1,admitted,0,,,,
+5779,srcu_barrier,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5780,srcu_barrier_one_cpu,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5781,srcu_barrier_cb,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+5782,poll_state_synchronize_srcu,1,admitted,0,,,,
+5783,init_srcu_struct_fast_updown,1,admitted,0,,,,
+5784,init_srcu_struct_fast,1,admitted,0,,,,
+5785,init_srcu_struct,1,admitted,0,,,,
+5786,get_state_synchronize_srcu,1,admitted,0,,,,
+5787,cleanup_srcu_struct,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5788,srcu_readers_active,1,admitted,0,,,,
+5789,call_srcu,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,15,15,V
+5790,__srcu_read_unlock,1,rejected,-13,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",21,21,V
+5791,__srcu_read_lock,1,rejected,-13,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",12,12,V
+5792,__srcu_check_read_flavor,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',29,29,V
+5793,__initstub__kmod_srcutree__416_2097_srcu_bootup_announceearly,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5794,srcu_bootup_announce,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5795,srcu_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5796,param_set_next_fqs_jiffies,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,25,25,V
+5797,adjust_jiffies_till_sched_qs,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5798,param_set_first_fqs_jiffies,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,23,23,V
+5799,param_set_do_rcu_barrier,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5800,param_get_do_rcu_barrier,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5801,rcu_barrier,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5802,rcu_barrier_entrain,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5803,rcu_barrier_handler,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5804,rcu_barrier_callback,1,admitted,0,,,,
+5805,rcu_sr_normal_gp_cleanup_work,1,rejected,-22,ownership: # must be referenced or trusted,24,24,U
+5806,synchronize_rcu_expedited,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5807,rcu_poll_gp_seq_start_unlocked,1,rejected,-22,ownership: # must be referenced or trusted,14,14,U
+5808,rcu_poll_gp_seq_end_unlocked,1,rejected,-22,ownership: # must be referenced or trusted,14,14,U
+5809,synchronize_rcu_normal,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5810,rcu_exp_sel_wait_wake,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5811,wait_rcu_exp_gp,1,admitted,0,,,,
+5812,sync_rcu_exp_select_node_cpus,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5813,rcu_exp_jiffies_till_stall_check,1,admitted,0,,,,
+5814,sync_rcu_exp_done_unlocked,1,admitted,0,,,,
+5815,__do_trace_rcu_stall_warning,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,48,48,V
+5816,panic_on_rcu_stall,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+5817,rcu_exp_handler,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5818,rcu_report_exp_cpu_mult,1,rejected,-22,ownership: # must be referenced or trusted,145,145,U
+5819,rcu_is_cpu_rrupt_from_idle,1,admitted,0,,,,
+5820,call_rcu_hurry,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,5,V
+5821,start_poll_synchronize_rcu_common,1,rejected,-22,ownership: # must be referenced or trusted,20,20,U
+5822,rcu_start_this_gp,1,rejected,-22,ownership: # must be referenced or trusted,23,23,U
+5823,rcu_gp_kthread_wake,1,admitted,0,,,,
+5824,call_rcu,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,16,16,V
+5825,rcu_is_watching,1,admitted,0,,,,
+5826,invoke_rcu_core,1,rejected,-22,ownership: # must be referenced or trusted,62,62,U
+5827,note_gp_changes,1,rejected,-22,ownership: # must be referenced or trusted,22,22,U
+5828,rcu_accelerate_cbs_unlocked,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+5829,rcu_force_quiescent_state,1,rejected,-22,ownership: # must be referenced or trusted,27,27,U

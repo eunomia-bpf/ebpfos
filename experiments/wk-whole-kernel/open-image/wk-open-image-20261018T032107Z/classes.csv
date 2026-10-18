@@ -1,28 +1,28 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,1088,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,803,P
+native-boundary: outside original function lacks a checked native binding,1102,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,811,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,329,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,302,V
-ownership: # must be referenced or trusted,245,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,120,V
-other: pointer store: destination is not writable,93,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,303,V
+ownership: # must be referenced or trusted,256,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,121,V
+other: pointer store: destination is not writable,94,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",88,V
-pointer_provenance: # invalid mem access 'scalar',71,V
+pointer_provenance: # invalid mem access 'scalar',72,V
 unresolved_symbol: unresolved extern or call binding,63,P
 other: # type=scalar expected=fp,50,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),46,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),49,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,44,V
+other: # cannot write into rdonly_untrusted_mem,31,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,30,U
-other: # cannot write into rdonly_untrusted_mem,29,V
-pointer_provenance: Possibly NULL pointer passed to trusted arg1,29,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,30,V
 codegen: unsupported argument ABI,27,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",27,V
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",26,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",26,V
 memory_bounds: access beyond BTF type bounds,25,V
-"memory_bounds: invalid access to map value, value_size=# off=# size=#",25,V
+btf_metadata: pointer store: stored value is not a BTF pointer,22,V
 other: # is ptr_<type> invalid negative access: off=-#,21,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",21,V
-btf_metadata: pointer store: stored value is not a BTF pointer,20,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,20,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),20,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
@@ -71,6 +71,7 @@ offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,2,V
 "other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",2,V
 other: # pointer |= pointer prohibited,2,V
 "other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",2,V
+"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",2,V
 other: arg2 expected pointer to func,2,V
 other: kernel function __ebpfos_native_unit_ae18ef8158aa___do_trace_contention_begin args## point,2,V
 other: kernel function kstrtoint args## pointer type INT int is not supported,2,V
@@ -101,6 +102,7 @@ memory_bounds: access beyond the end of member microcode (mend:#) in struct cpui
 memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,V
 offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V
 other: # cannot write into rdonly_mem,1,V
+"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,V
 other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
 other: invalid size of register spill,1,V
 other: kernel function __ebpfos_native_unit_524ff505bb9b___do_trace_contention_begin args## point,1,V
