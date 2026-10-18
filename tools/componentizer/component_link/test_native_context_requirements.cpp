@@ -24,7 +24,7 @@ int main() {
   "context_require:irq","context_require:rcu","context_require:reference",
   "context_require_shared:lock","context_exclude:lock","context_future:unmodeled"};
  for(auto *contract:contracts)for(unsigned shape=0;shape<3;++shape)
-  for(unsigned mode=0;mode<8;++mode) {
+  for(unsigned mode=0;mode<9;++mode) {
    auto *n=btf__new_empty(),*c=btf__new_empty();
    auto make=[&](btf *types,bool native) {
     int word=btf__add_int(types,"u64",8,0),input=word;
@@ -38,17 +38,21 @@ int main() {
     return btf__add_func(types,"entry",BTF_FUNC_GLOBAL,prototype);
    };
    int nf=make(n,true),cf=make(c,false);
-   if(mode==1||mode==3||mode==4||mode==6||mode==7)
+   if(mode==1||mode==3||mode==4||mode==6||mode==7||mode==8)
     assert(btf__add_decl_tag(n,contract,nf,-1)>0);
-   if(mode==2||mode==3||mode==5||mode==6||mode==7)
+   if(mode==2||mode==3||mode==5||mode==6||mode==7||mode==8)
     assert(btf__add_decl_tag(c,contract,cf,mode==5?0:-1)>0);
    if(mode==4)assert(btf__add_decl_tag(c,"context_require:other_lock",cf,-1)>0);
    if(mode==6)assert(btf__add_decl_tag(c,"context_require:additional",cf,-1)>0);
    if(mode==7)assert(btf__add_decl_tag(c,"context_require:additional",cf,0)>0);
+   if(mode==8) {
+    assert(btf__add_decl_tag(n,"context_release:additional",nf,-1)>0);
+    assert(btf__add_decl_tag(c,"context_release:additional",cf,-1)>0);
+   }
    // Non-context compiler metadata is not a calling requirement.
    assert(btf__add_decl_tag(c,"ebpfos.source.body.sha256:test",cf,-1)>0);
-   bool expected=mode==0||mode==3 ||
-                 (mode==1 && ebpfos::component_link::entryContextPrecondition(contract));
+   bool expected=mode==0 || ((mode==1||mode==3) &&
+                 ebpfos::component_link::entryContextPrecondition(contract));
    assert(cell_context_requirements(n,btf__type_by_id(n,nf),c,btf__type_by_id(c,cf))==expected);
    assert(ebpfos::component_link::entryContextRequirements(n,nf,c,cf)==expected);
    assert(ebpfos::component_link::entryTypeRefusal(n,nf,c,cf).empty()==expected);

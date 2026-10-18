@@ -1,0 +1,11 @@
+check,status,value
+compiler_kernel_context_parity,pass,270
+configured_L1_consumers_build,pass,4
+unmatched_cold_contexts_retain_refusal,pass,14
+weaker_preconditions_retain_preparation,pass,3
+plain_interface_retains_preparation,pass,1
+matching_false_transfers_now_refused,pass,2
+counterexamples_ever_installed_or_executed,no,0
+shared_auto_SDK_runtime_matches_manual_executable_sections,pass,3
+automatic_SDK_shared_KVM_regression,pass,33
+native_caller_floor_or_state_transfer_implementation_proof,unproved,0

@@ -1,0 +1,47 @@
+function,scheduler,VFS,BusyBox,prior_evidence,contracts,current_body_readmission,new_boundary_contract
+__do_once_sleepable_done,False,False,False,RT-gap-reserved-01,"[[-1, ""context_release:once_mutex""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+__do_once_sleepable_start,False,False,False,RT-gap-reserved-01,"[[-1, ""context_acquire:once_mutex""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+_raw_spin_lock,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364,"[[-1, ""context_acquire:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+_raw_spin_lock_bh,False,False,False,RT-batch-38,"[[-1, ""context_acquire:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+_raw_spin_lock_irq,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364,"[[-1, ""context_acquire:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+_raw_spin_lock_irqsave,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364,"[[-1, ""context_acquire:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+_raw_spin_trylock,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364,"[[-1, ""context_try_acquire:1:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+_raw_spin_trylock_bh,False,False,False,RT-batch-38,"[[-1, ""context_try_acquire:1:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+_raw_spin_unlock,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364,"[[-1, ""context_release:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+_raw_spin_unlock_bh,False,False,False,RT-batch-38,"[[-1, ""context_release:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+_raw_spin_unlock_irq,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364,"[[-1, ""context_release:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+_raw_spin_unlock_irqrestore,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364,"[[-1, ""context_release:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+_raw_write_lock,False,False,False,RT-batch-38,"[[-1, ""context_acquire:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+_raw_write_lock_bh,False,False,False,RT-batch-38,"[[-1, ""context_acquire:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+_raw_write_lock_irq,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364,"[[-1, ""context_acquire:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+_raw_write_lock_irqsave,False,False,False,RT-batch-38,"[[-1, ""context_acquire:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+_raw_write_lock_nested,False,False,False,RT-batch-38,"[[-1, ""context_acquire:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+_raw_write_trylock,False,False,False,RT-batch-38,"[[-1, ""context_try_acquire:1:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+_raw_write_unlock,False,False,False,RT-batch-38,"[[-1, ""context_release:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+_raw_write_unlock_bh,False,False,False,RT-batch-38,"[[-1, ""context_release:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+_raw_write_unlock_irq,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364,"[[-1, ""context_release:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+_raw_write_unlock_irqrestore,False,False,False,RT-batch-38,"[[-1, ""context_release:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+atomic_dec_and_mutex_lock,False,False,False,P-native-conditional-20261017,"[[-1, ""context_try_acquire:1:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+cache_disable,False,False,False,RT-gap-batch-02,"[[-1, ""context_acquire:cache_disable_lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+cache_enable,False,False,False,RT-gap-batch-02,"[[-1, ""context_release:cache_disable_lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+console_list_lock,False,False,False,RT-batch-38,"[[-1, ""context_acquire:&console_mutex""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+console_list_unlock,False,False,False,RT-batch-38,"[[-1, ""context_release:&console_mutex""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+console_srcu_read_lock,False,False,False,RT-batch-38,"[[-1, ""context_acquire:&console_srcu""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+double_rq_lock,True,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364,"[[-1, ""context_acquire:__rq_lockp(rq1), __rq_lockp(rq2)""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+down_write,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364,"[[-1, ""context_acquire:sem""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+down_write_killable,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364,"[[-1, ""context_try_acquire:0:sem""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+down_write_trylock,False,False,False,RT-batch-38,"[[-1, ""context_try_acquire:1:sem""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+fpid_stop,False,False,False,RT-gap-reserved-02,"[[-1, ""context_release:RCU""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+futex_cleanup_begin,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364,"[[-1, ""context_acquire:&tsk->futex_exit_mutex""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+lru_note_cost_unlock_irq,False,False,False,RT-batch-38,"[[-1, ""context_release:lruvec->lru_lock""], [-1, ""context_release:rcu""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+mutex_lock,False,False,False,RT-batch-38,"[[-1, ""context_acquire:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+mutex_lock_interruptible,False,False,False,RT-batch-38,"[[-1, ""context_try_acquire:0:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+mutex_lock_io,False,False,False,RT-batch-38,"[[-1, ""context_acquire:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+mutex_unlock,False,False,False,RT-batch-38,"[[-1, ""context_release:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+p_stop,False,False,False,RT-gap-reserved-02,"[[-1, ""context_release:RCU""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+r_stop,False,False,False,RT-batch-38,"[[-1, ""context_release:resource_lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+raw_spin_rq_lock_nested,True,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364,"[[-1, ""context_acquire:__rq_lockp(rq)""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+raw_spin_rq_trylock,True,False,False,P-scope-intake-20261018;RT-batch-38;SCH-cpu-offset-joins;WK-EV364,"[[-1, ""context_try_acquire:1:__rq_lockp(rq)""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+refcount_dec_and_lock,False,False,False,RT-gap-reserved-02,"[[-1, ""context_try_acquire:1:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+refcount_dec_and_lock_irqsave,False,False,False,RT-gap-reserved-02,"[[-1, ""context_try_acquire:1:lock""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses
+up_write,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364,"[[-1, ""context_release:sem""]]",not replayed;prior payloads/images are scope-specific,unproved transfer refuses

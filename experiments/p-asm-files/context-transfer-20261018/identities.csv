@@ -1,0 +1,13 @@
+role,path,sha256
+product,tools/componentizer/component_link/native_context_requirements.h,d1bfe2e31d3756c5ef5bbf352db2c0a70686d5b9c765ac32ac36ea213d916c1b
+product,tools/componentizer/component_link/test_native_context_requirements.cpp,5f2b3eddf23696a03dc70d09a2aa51a1d9b9ffa714175198c3ca222a8417ef54
+kernel-header,/workspaces/repository/kernel/kernel/ebpfos/function_context_requirements.h,3531cdc1fa73eaca8375e0684c34f405fac78277b61876dafd9d746277bfa38b
+before-ELF,/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/final-image/vmlinux,d92e281a96465f8cb00d1009b290a364418858ae134e52c5e47a4f8f6d986a1f
+after-ELF,/workspaces/repository/.build/p-context-transfer-image-20261018/image/vmlinux,81c6b47740f4271496b53a6d9da461f01212ac330cae85eb28c5a8d67fd5043b
+before-image,/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/final-image/arch/x86/boot/bzImage,be4349b848d2f47d43dd98212249f35ffcd4eafea5a74bbbc591f65ecb2ee4be
+after-image,/workspaces/repository/.build/p-context-transfer-image-20261018/image/arch/x86/boot/bzImage,68bcde363c4b5fa73d6c14d51fc7b6bc7dd0ebb4d17cae3289d344ec6c3215ac
+after-entry-planner,/workspaces/repository/.build/p-native-binding-bulk-20261014/context-transfer-20261018/after-runtime-tools/entry-points-emitted,ecb45d244648b6a6f278d0e090fe05678d3d9fb498bbf8a4a5c552e0bfe103b9
+after-register-entry,/workspaces/repository/.build/p-native-binding-bulk-20261014/context-transfer-20261018/after-runtime-tools/register-entry-tested,e4bd7bde72dfbf0533495e40b7803dc08f74e7e65c6eb2cf8b6306bab4abd70f
+source-orchestrator,/workspaces/repository/.build/p-native-binding-bulk-20261014/context-transfer-20261018/framework/runtime/source.py,1e238cfeed2064db6d485cf86d9b7040fa83f582469837ab7d32b4d8461013d2
+shared-runtime-orchestrator,/workspaces/repository/.build/p-native-binding-bulk-20261014/context-transfer-20261018/framework/runtime/pipeline.py,2d98eef71c676c132e2b6ec1ccae2835b29e8b4203a21660b2a7158d41f90f42
+product,experiments/rt-live/entry_build.py,375f0b7fa7aa1d5d543f84bf4751081c6a45c4c401eaec13b2ec930d3a03e8b0

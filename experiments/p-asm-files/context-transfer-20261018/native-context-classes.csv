@@ -1,0 +1,6 @@
+source_contract_class,native_function_tags,status
+context_acquire,40,unsupported_transfer_refused
+context_release,45,unsupported_transfer_refused
+context_require,20,precondition_only
+context_require_shared,3,precondition_only
+context_try_acquire,26,unsupported_transfer_refused
