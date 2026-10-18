@@ -118,3 +118,18 @@ image remains at the cited retained path. Expanded owned duplicates retire only
 after this analysis and CSVs are pushed.
 [Archives](link-interface-data/archives.csv),
 [image](link-interface-data/replay-image.csv).
+
+After execution commit `a5b14badc` reached origin/main,cleanup removed **2,497
+owned expanded files /85,032,960 allocated bytes summed by path**. This is not
+net filesystem reclamation. Four replay ZIPs pass CRC;all six retained archive
+and image paths keep identical hashes. Archive readback recovers673 passing
+final named/native checks,the two passing legacy batch arms,45 observed calls,
+all24 compiled command responses,and all three initial failed checks. The two
+incomplete launches and uncredited provisional workload remain archived. One
+RT toolkit/input root remains289 files,190,100,816 logical bytes/191,172,608
+allocated path bytes,under3GB.
+[Removed](link-interface-data/cleanup.csv),
+[retained](link-interface-data/retained.csv),
+[readback](link-interface-data/post-retirement-readback.csv),
+[initial failures](link-interface-data/initial-post-retirement-failures.csv),
+[remaining tree](link-interface-data/remaining-builds.csv).

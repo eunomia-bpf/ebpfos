@@ -2461,7 +2461,8 @@ The [original tracefs callback](native-entry/tracefs-analysis.md), with [reprodu
 
 ## Named-function link/unlink command
 
-The existing on-demand controller now exposes a resident JSON-lines interface.
+On the existing L1-enabled kernel,the on-demand controller now exposes a
+resident JSON-lines interface.
 Use the same generated ready catalog as the batch linker: one row per function,
 with `function`, `module`, `status: "emitted"`, `object` and `fields`. Paths refer
 to files inside the running kernel's environment. This catalog locates candidates;
