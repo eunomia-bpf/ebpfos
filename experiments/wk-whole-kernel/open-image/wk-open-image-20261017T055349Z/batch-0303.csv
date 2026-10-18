@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+19408,input_ff_flush,0,not_compiled,,"native-boundary: native inline get_current in input_ff_flush: refused frame: non-scalar, computational or m",,V
+19409,erase_effect,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",23,V
+19410,input_ff_event,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',58,V
+19411,input_ff_erase,0,not_compiled,,"native-boundary: native inline get_current in input_ff_erase: refused frame: non-scalar, computational or m",,V
+19412,input_ff_destroy,1,rejected,-22,ownership: # must be referenced or trusted,36,U
+19413,input_ff_create,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19414,touchscreen_set_mt_pos,1,admitted,0,,,
+19415,touchscreen_report_pos,1,admitted,0,,,
+19416,touchscreen_parse_properties,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19417,touchscreen_set_params,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19418,touch_overlay_sync_frame,1,rejected,-13,memory_bounds: access beyond BTF type bounds,24,V
+19419,touch_overlay_process_contact,1,rejected,-13,memory_bounds: access beyond BTF type bounds,36,V
+19420,touch_overlay_mapped_touchscreen,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,32,U
+19421,touch_overlay_map,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19422,touch_overlay_get_touchscreen_abs,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,39,U
+19423,vivaldi_function_row_physmap_show,0,not_compiled,,native-boundary,,V
+19424,atkbd_exit,0,not_compiled,,native-boundary,,V
+19425,atkbd_connect,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19426,atkbd_reconnect,0,not_compiled,,"native-boundary: native inline get_current in atkbd_reconnect: refused frame: non-scalar, computational or ",,V
+19427,atkbd_disconnect,1,rejected,-13,other: # type=scalar expected=fp,16,V
+19428,atkbd_cleanup,1,rejected,-13,other: # type=scalar expected=fp,15,V
+19429,atkbd_attr_is_visible,1,admitted,0,,,
+19430,atkbd_do_show_function_row_physmap,0,not_compiled,,native-boundary,,V
+19431,atkbd_do_show_err_count,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19432,atkbd_do_show_softraw,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19433,atkbd_do_set_softraw,0,not_compiled,,native-boundary,,V
+19434,atkbd_set_softraw,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19435,atkbd_attr_set_helper,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+19436,atkbd_set_device_attrs,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19437,atkbd_event,0,not_compiled,,native-boundary,,V
+19438,atkbd_schedule_event_work,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",26,V
+19439,atkbd_do_show_softrepeat,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19440,atkbd_do_set_softrepeat,0,not_compiled,,native-boundary,,V
+19441,atkbd_set_softrepeat,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19442,atkbd_do_show_set,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19443,atkbd_do_set_set,0,not_compiled,,native-boundary,,V
+19444,atkbd_set_set,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19445,atkbd_select_set,1,admitted,0,,,
+19446,atkbd_reset_state,1,admitted,0,,,
+19447,atkbd_activate,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19448,atkbd_set_keycode_table,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19449,atkbd_do_show_scroll,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19450,atkbd_do_set_scroll,0,not_compiled,,native-boundary,,V
+19451,atkbd_set_scroll,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19452,atkbd_do_show_force_release,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19453,atkbd_do_set_force_release,0,not_compiled,,native-boundary,,V
+19454,atkbd_set_force_release,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,33,U
+19455,atkbd_do_show_extra,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19456,atkbd_do_set_extra,0,not_compiled,,native-boundary,,V
+19457,atkbd_set_extra,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19458,atkbd_probe,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19459,atkbd_set_leds,1,admitted,0,,,
+19460,atkbd_set_repeat_rate,1,rejected,-13,other: pointer store: destination is not writable,135,V
+19461,atkbd_pre_receive_byte,1,admitted,0,,,
+19462,atkbd_receive_byte,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19463,atkbd_event_work,0,not_compiled,,"native-boundary: native inline get_current in atkbd_event_work: refused frame: non-scalar, computational or",,V
+19464,__initstub__kmod_atkbd__343_1956_atkbd_init6,0,not_compiled,,native-boundary,,V
+19465,psmouse_exit,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19466,psmouse_connect,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19467,psmouse_reconnect,1,admitted,0,,,
+19468,psmouse_fast_reconnect,1,admitted,0,,,
+19469,psmouse_disconnect,1,rejected,-13,other: # type=scalar expected=fp,28,V
+19470,psmouse_cleanup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19471,psmouse_attr_show_helper,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V

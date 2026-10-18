@@ -1,28 +1,28 @@
 cause,functions,owner
-native-boundary,2083,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,2020,P
+native-boundary,2094,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,2036,P
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1730,V
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1728,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1721,V
-ownership: # must be referenced or trusted,895,U
+ownership: # must be referenced or trusted,896,U
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,870,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,836,V
-pointer_provenance: # invalid mem access 'scalar',428,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),342,V
-other: pointer store: destination is not writable,218,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,837,V
+pointer_provenance: # invalid mem access 'scalar',429,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),343,V
+other: pointer store: destination is not writable,219,V
 codegen: unsupported argument ABI,181,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",171,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",173,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",136,V
-other: # type=scalar expected=fp,132,V
-memory_bounds: access beyond BTF type bounds,122,V
+other: # type=scalar expected=fp,135,V
+memory_bounds: access beyond BTF type bounds,124,V
 unresolved_symbol: unresolved extern or call binding,118,P
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,108,U
 other: # cannot write into rdonly_untrusted_mem,108,V
-field_authority: pointer store: field authority missing for func## type=# off=# size=#,107,U
 btf_metadata: pointer store: stored value is not a BTF pointer,104,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",100,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",93,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,86,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",81,V
-ownership: Unreleased reference id=# alloc_insn=#,72,U
+ownership: Unreleased reference id=# alloc_insn=#,74,U
 other: # is ptr_<type> invalid negative access: off=-#,61,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,60,V
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,53,SC
@@ -668,6 +668,8 @@ native-boundary: native inline get_current in acpi_processor_register_performanc
 "native-boundary: native inline get_current in arch_prctl_spec_ctrl_set: refused frame: non-scalar, computat",1,V
 "native-boundary: native inline get_current in arch_uprobe_exception_notify: refused frame: non-scalar, comp",1,V
 "native-boundary: native inline get_current in arch_uprobe_optimize: refused frame: non-scalar, computationa",1,V
+"native-boundary: native inline get_current in atkbd_event_work: refused frame: non-scalar, computational or",1,V
+"native-boundary: native inline get_current in atkbd_reconnect: refused frame: non-scalar, computational or ",1,V
 native-boundary: native inline get_current in attribute_container_device_trigger_safe: refused frame: non-s,1,V
 "native-boundary: native inline get_current in attribute_container_register: refused frame: non-scalar, comp",1,V
 "native-boundary: native inline get_current in attribute_container_remove_device: refused frame: non-scalar,",1,V
@@ -858,6 +860,8 @@ native-boundary: native inline get_current in function_stack_no_repeats_trace_ca
 "native-boundary: native inline get_current in init_chdir: refused frame: non-scalar, computational or multi",1,V
 "native-boundary: native inline get_current in init_chroot: refused frame: non-scalar, computational or mult",1,V
 "native-boundary: native inline get_current in input_close_device: refused frame: non-scalar, computational ",1,V
+"native-boundary: native inline get_current in input_ff_erase: refused frame: non-scalar, computational or m",1,V
+"native-boundary: native inline get_current in input_ff_flush: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in input_register_handle: refused frame: non-scalar, computation",1,V
 "native-boundary: native inline get_current in input_release_device: refused frame: non-scalar, computationa",1,V
 "native-boundary: native inline get_current in instance_mkdir: refused frame: non-scalar, computational or m",1,V
