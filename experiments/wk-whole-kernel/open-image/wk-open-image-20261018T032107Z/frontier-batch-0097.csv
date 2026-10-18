@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+6214,mktime64,1,admitted,0,,,,
+6215,jiffies_to_timespec64,1,admitted,0,,,,
+6216,jiffies_to_clock_t,1,admitted,0,,,,
+6217,jiffies_64_to_clock_t,1,admitted,0,,,,
+6218,jiffies64_to_nsecs,1,admitted,0,,,,
+6219,jiffies64_to_msecs,1,admitted,0,,,,
+6220,get_timespec64,1,admitted,0,,,,
+6221,get_old_timespec32,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6222,__get_old_timespec32,1,admitted,0,,,,
+6223,get_old_itimerspec32,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6224,get_itimerspec64,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6225,clock_t_to_jiffies,1,admitted,0,,,,
+6226,__usecs_to_jiffies,1,admitted,0,,,,
+6227,__msecs_to_jiffies,1,admitted,0,,,,
+6228,__x64_sys_time,1,admitted,0,,,,
+6229,__x64_sys_stime,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6230,__x64_sys_gettimeofday,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+6231,do_sys_settimeofday64,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+6232,__x64_sys_settimeofday,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+6233,__x64_sys_adjtimex,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+6234,nsec_to_clock_t,1,admitted,0,,,,
+6235,trace_raw_output_timer_start,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6236,trace_raw_output_timer_class,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6237,trace_raw_output_timer_expire_entry,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6238,trace_raw_output_timer_base_idle,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6239,trace_raw_output_itimer_state,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6240,trace_raw_output_itimer_expire,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6241,trace_raw_output_hrtimer_start,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6242,trace_raw_output_hrtimer_setup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6243,trace_raw_output_hrtimer_rearm,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6244,trace_raw_output_hrtimer_class,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6245,trace_raw_output_hrtimer_expire_entry,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+6246,trace_event_raw_event_timer_start,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,V
+6247,perf_trace_timer_start,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,37,37,V
+6248,trace_event_raw_event_timer_expire_entry,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,V
+6249,perf_trace_timer_expire_entry,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,36,36,V
+6250,trace_event_raw_event_timer_class,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,41,41,V
+6251,perf_trace_timer_class,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,33,33,V
+6252,trace_event_raw_event_timer_base_idle,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,V
+6253,perf_trace_timer_base_idle,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,37,37,V
+6254,trace_event_raw_event_itimer_state,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,56,56,V
+6255,perf_trace_itimer_state,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,49,49,V
+6256,trace_event_raw_event_itimer_expire,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,48,48,V
+6257,perf_trace_itimer_expire,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,41,41,V
+6258,trace_event_raw_event_hrtimer_start,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,V
+6259,perf_trace_hrtimer_start,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,42,42,V
+6260,trace_event_raw_event_hrtimer_setup,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,V
+6261,perf_trace_hrtimer_setup,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,41,41,V
+6262,trace_event_raw_event_hrtimer_rearm,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,V
+6263,perf_trace_hrtimer_rearm,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,37,37,V
+6264,trace_event_raw_event_hrtimer_expire_entry,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,V
+6265,perf_trace_hrtimer_expire_entry,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,37,37,V
+6266,trace_event_raw_event_hrtimer_class,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,41,41,V
+6267,perf_trace_hrtimer_class,1,rejected,-22,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,33,33,V
+6268,__traceiter_timer_start,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+6269,__probestub_timer_start,1,admitted,0,,,,
+6270,__traceiter_timer_init,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,27,V
+6271,__probestub_timer_init,1,admitted,0,,,,
+6272,__traceiter_timer_expire_exit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,27,V
+6273,__probestub_timer_expire_exit,1,admitted,0,,,,
+6274,__traceiter_timer_expire_entry,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+6275,__probestub_timer_expire_entry,1,admitted,0,,,,
+6276,__traceiter_timer_cancel,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,27,V
+6277,__probestub_timer_cancel,1,admitted,0,,,,
