@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+18320,mem_serial_in,1,admitted,0,,,
+18321,hub6_serial_in,1,admitted,0,,,
+18322,no_serial_out,1,admitted,0,,,
+18323,io_serial_out,1,admitted,0,,,
+18324,mem32be_serial_out,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,24,V
+18325,mem32_serial_out,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,22,V
+18326,mem16_serial_out,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,22,V
+18327,mem_serial_out,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,20,V
+18328,hub6_serial_out,1,admitted,0,,,
+18329,serial8250_default_handle_irq,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18330,serial8250_handle_irq,1,rejected,-22,ownership: # must be referenced or trusted,16,U
+18331,serial8250_handle_irq_locked,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18332,serial8250_rx_chars,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18333,serial8250_modem_status,1,rejected,-22,ownership: # must be referenced or trusted,67,U
+18334,serial8250_read_char,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18335,uart_handle_break,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,15,V
+18336,serial8250_rpm_put,1,admitted,0,,,
+18337,serial8250_rpm_get,1,admitted,0,,,
+18338,serial8250_init_port,1,rejected,-13,other: cannot access ptr member tx_empty with moff # in struct uart_ops with off # size #,9,V
+18339,serial8250_tx_empty,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18340,serial8250_get_mctrl,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,11,V
+18341,serial8250_start_tx,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18342,serial8250_throttle,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,11,V
+18343,serial8250_unthrottle,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,11,V
+18344,serial8250_stop_rx,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18345,serial8250_enable_ms,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18346,serial8250_break_ctl,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18347,serial8250_startup,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18348,serial8250_shutdown,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18349,serial8250_flush_buffer,1,admitted,0,,,
+18350,serial8250_set_termios,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18351,serial8250_set_ldisc,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18352,serial8250_pm,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18353,serial8250_type,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",15,V
+18354,serial8250_release_port,0,not_compiled,,native-boundary,,V
+18355,serial8250_request_port,0,not_compiled,,native-boundary,,V
+18356,serial8250_config_port,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18357,serial8250_verify_port,1,admitted,0,,,
+18358,serial8250_request_std_resource,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18359,autoconfig_read_divisor_id,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,V
+18360,size_fifo,0,not_compiled,,codegen: BPF stack limit exceeded,,U
+18361,serial_icr_read,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,19,V
+18362,serial8250_clear_fifos,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,18,V
+18363,serial8250_release_std_resource,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,V
+18364,rx_trig_bytes_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18365,rx_trig_bytes_store,0,not_compiled,,"native-boundary: native inline get_current in rx_trig_bytes_store: refused frame: non-scalar, computational",,V
+18366,serial8250_do_pm,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18367,serial8250_do_set_ldisc,1,rejected,-22,ownership: # must be referenced or trusted,32,U
+18368,serial8250_do_shutdown,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18369,serial8250_do_startup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+18370,serial8250_tx_threshold_handle_irq,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18371,wait_for_xmitr,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18372,wait_for_lsr,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,55,U
+18373,serial8250_fifo_wait_for_lsr_thre,0,not_compiled,,native-boundary,,V
+18374,serial8250_em485_stop_tx,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18375,serial8250_em485_start_tx,1,admitted,0,,,
+18376,serial8250_em485_destroy,1,rejected,-22,ownership: # must be referenced or trusted,11,U
+18377,serial8250_em485_config,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+18378,serial8250_em485_handle_stop_tx,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18379,serial8250_em485_handle_start_tx,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18380,serial8250_do_set_mctrl,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18381,serial8250_do_set_divisor,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18382,serial8250_do_get_mctrl,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+18383,serial8250_clear_and_reinit_fifos,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V

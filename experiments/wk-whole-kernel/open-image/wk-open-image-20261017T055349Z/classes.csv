@@ -1,23 +1,23 @@
 cause,functions,owner
-native-boundary,1983,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1809,P
+native-boundary,1986,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1813,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1710,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1585,V
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,834,V
-ownership: # must be referenced or trusted,818,U
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1597,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,842,V
+ownership: # must be referenced or trusted,822,U
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,813,V
 pointer_provenance: # invalid mem access 'scalar',388,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),277,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),291,V
 other: pointer store: destination is not writable,198,V
 codegen: unsupported argument ABI,169,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",161,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",162,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",128,V
 other: # type=scalar expected=fp,122,V
 unresolved_symbol: unresolved extern or call binding,118,P
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,106,U
 memory_bounds: access beyond BTF type bounds,104,V
+other: # cannot write into rdonly_untrusted_mem,102,V
 btf_metadata: pointer store: stored value is not a BTF pointer,99,V
-other: # cannot write into rdonly_untrusted_mem,98,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",98,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",84,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,81,V
@@ -29,10 +29,10 @@ pointer_provenance: Possibly NULL pointer passed to trusted arg1,54,V
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,50,SC
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,45,V
 pointer_provenance: # invalid mem access '<symbol>',42,V
-verifier_limit: The sequence of # jumps is too complex.,33,U
+verifier_limit: The sequence of # jumps is too complex.,34,U
+codegen: BPF stack limit exceeded,31,U
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),31,V
 assembly: pointer exchange requires source alignment and typed pointer storage,30,V
-codegen: BPF stack limit exceeded,30,U
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,29,V
 other: pointer store: stored value is untrusted or expired,29,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,29,V
@@ -972,6 +972,7 @@ native-boundary: native inline get_current in function_stack_no_repeats_trace_ca
 "native-boundary: native inline get_current in rt_mutex_wait_proxy_lock: refused frame: non-scalar, computat",1,V
 "native-boundary: native inline get_current in rwsem_down_read_slowpath: refused frame: non-scalar, computat",1,V
 "native-boundary: native inline get_current in rwsem_down_write_slowpath: refused frame: non-scalar, computa",1,V
+"native-boundary: native inline get_current in rx_trig_bytes_store: refused frame: non-scalar, computational",1,V
 "native-boundary: native inline get_current in sched_init_smp: refused frame: non-scalar, computational or m",1,V
 "native-boundary: native inline get_current in send_break: refused frame: non-scalar, computational or multi",1,V
 "native-boundary: native inline get_current in send_signal_locked: refused frame: non-scalar, computational ",1,V
@@ -1212,6 +1213,7 @@ other: cannot access ptr member open with moff # in struct vm_operations_struct 
 other: cannot access ptr member owner with moff # in struct consw with off # size #,1,V
 other: cannot access ptr member procname with moff # in struct ctl_table with off # size #,1,V
 other: cannot access ptr member rb_left with moff # in struct rb_node with off # size #,1,V
+other: cannot access ptr member tx_empty with moff # in struct uart_ops with off # size #,1,V
 other: invalid size of register spill,1,V
 other: kernel function __bitmap_set args## pointer type INT unsigned long is not supported,1,V
 other: kernel function __do_once_start args## pointer type INT _Bool is not supported,1,V
