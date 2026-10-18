@@ -8,7 +8,8 @@
 #include <fstream>
 using namespace llvm;
 int main(int argc,char **argv) {
-  assert(argc==2);std::string directory=argv[1];
+  assert(argc==2 || (argc==3 && StringRef(argv[2])=="--before"));
+  bool previous=argc==3;std::string directory=argv[1];
   std::ofstream(directory+"/native.def")<<"NATIVE_FUNCTION(native_probe, native_probe, 0)\n";
   setenv("EBPFOS_NATIVE_SET",(directory+"/native.def").c_str(),1);
   struct Case {const char *name;bool accepted;};
@@ -32,11 +33,17 @@ int main(int argc,char **argv) {
       {"checked-formal",true},{"nullable-formal",true},{"unmarked-formal",false},
       {"untrusted-formal",false},{"readonly-formal",false},{"offset-formal",false},
       {"wrong-type-formal",false},{"missing-source-formal",false},{"local-formal",false},
-      {"loaded-formal",false},{"interior-formal",false},{"null-formal",false},
-      {"inconsistent-formal",false},{"signature-formal",false},{"only-formal",false}};
+      {"loaded-formal",false},{"interior-formal",false},{"null-formal",true},
+      {"inconsistent-formal",false},{"signature-formal",false},{"only-formal",false},
+      {"selected-array",true},{"selected-array-gep",true},{"selected-array-phi",true},
+      {"selected-array-nested",true},{"selected-array-null",false},
+      {"selected-array-loaded",false},{"selected-array-integer",false},
+      {"selected-array-one-past",false},{"selected-array-unaligned",false},
+      {"selected-array-cycle",false}};
   std::puts("case,expected,outlined");
   for(auto test:cases) {
-    StringRef mode=test.name;bool literal=mode.contains("literal"),formal=mode.contains("formal");
+    StringRef mode=test.name;if(previous && (mode.starts_with("selected-array") || mode=="null-formal"))test.accepted=false;
+    bool literal=mode.contains("literal"),formal=mode.contains("formal");
     bool firstLiteral=mode=="literal-first";
     bool paired=mode=="same-literal" || mode=="different-literals" || mode=="different-attributes-literal";
     btf *image=btf__new_empty();assert(image);
@@ -45,13 +52,13 @@ int main(int argc,char **argv) {
     unsigned record=btf__add_struct(image,"record",8);assert(!btf__add_field(image,"value",i64,0,0));
     unsigned pointer=btf__add_ptr(image,record),object=record,offset=0;
     if(mode=="embedded") {object=btf__add_struct(image,"outer",16);assert(!btf__add_field(image,"prefix",i64,0,0));assert(!btf__add_field(image,"record",record,64,0));offset=8;}
-    if(mode=="array-element" || mode=="nested-array") {object=btf__add_array(image,i32,record,3);offset=8;}
+    if(mode=="array-element" || mode=="nested-array" || mode.starts_with("selected-array")) {object=btf__add_array(image,i32,record,3);offset=8;}
     if(mode=="nested-array") {unsigned array=object;object=btf__add_struct(image,"outer",32);assert(!btf__add_field(image,"prefix",i64,0,0));assert(!btf__add_field(image,"records",array,64,0));offset=16;}
     if(mode=="typedef")object=btf__add_typedef(image,"record_alias",record);
     if(mode=="qualified-record")object=btf__add_const(image,record);
     if(mode=="pointer-cell")object=pointer;
     if(mode=="union") {object=btf__add_union(image,"overlay",8);assert(!btf__add_field(image,"record",record,0,0));}
-    if(mode=="array-element" || mode=="nested-array") {
+    if(mode=="array-element" || mode=="nested-array" || mode.starts_with("selected-array")) {
       unsigned array=object;auto bytes=btf__resolve_size(image,array);
       object=btf__add_struct(image,"__btf_global_storage_fixture",bytes);
       assert(!btf__add_field(image,"__value",array,0,0));
@@ -110,6 +117,29 @@ int main(int argc,char **argv) {
     if(mode=="one-past")address="%address=getelementptr i8,ptr @kernel_storage,i64 8\n";
     if(mode=="variable-offset")address="%address=getelementptr i8,ptr @kernel_storage,i64 %n\n";
     if(mode=="loaded")address="%address=load ptr,ptr @kernel_storage\n";
+    if(mode.starts_with("selected-array")) {
+      std::string first="getelementptr (i8,ptr @kernel_storage,i64 0)";
+      std::string second="getelementptr (i8,ptr @kernel_storage,i64 8)";
+      std::string prefix="%condition=icmp ne i64 %n,0\n";
+      if(mode=="selected-array-null")second="null";
+      if(mode=="selected-array-integer")second="inttoptr (i64 7 to ptr)";
+      if(mode=="selected-array-one-past")second="getelementptr (i8,ptr @kernel_storage,i64 24)";
+      if(mode=="selected-array-unaligned")second="getelementptr (i8,ptr @kernel_storage,i64 1)";
+      if(mode=="selected-array-loaded") {prefix+="%loaded=load ptr,ptr @kernel_storage\n";second="%loaded";}
+      address=prefix+"%address=select i1 %condition,ptr "+first+",ptr "+second+"\n";
+      if(mode=="selected-array-gep")address=prefix+
+          "%base=select i1 %condition,ptr "+first+",ptr "+second+"\n%address=getelementptr i8,ptr %base,i64 8\n";
+      if(mode=="selected-array-nested")address=prefix+
+          "%more=icmp ult i64 %n,3\n%base=select i1 %more,ptr "+first+",ptr "+second+
+          "\n%address=select i1 %condition,ptr %base,ptr "+second+"\n";
+      if(mode=="selected-array-phi")address=prefix+
+          "br i1 %condition,label %first,label %second\nfirst: br label %join\nsecond: br label %join\njoin:\n"
+          "%address=phi ptr ["+first+",%first],["+second+",%second]\n";
+      if(mode=="selected-array-cycle")address="entry:\n"+prefix+
+          "br label %loop\nloop:\n%address=phi ptr [@kernel_storage,%entry],[%address,%loop]\n"
+          "br i1 %condition,label %loop,label %use\nuse:\n";
+    }
+
     if(mode=="null")address="%address=inttoptr i64 0 to ptr\n";
     if(mode=="scalar")address="%address=inttoptr i64 17 to ptr\n";
     std::string companion="%companion";
@@ -188,8 +218,10 @@ int main(int argc,char **argv) {
       auto &inner=cast<CallInst>(forward->getEntryBlock().front());
       assert(inner.getCalledFunction()==declaration && inner.getArgOperand(firstLiteral ? 1:0)==forward->getArg(0));
       assert(!site->getMetadata("ebpfos.native.entry") && inner.getMetadata("ebpfos.native.entry")==tag);
-      assert(forward->getSubprogram()->getRetainedNodes().size()==(formal ? 2u:1u));
-      if(formal)assert(inner.getArgOperand(1)==forward->getArg(1) && site->getArgOperand(1)==module->getFunction("root")->getArg(1));
+      assert(forward->getSubprogram()->getRetainedNodes().size()==(formal && mode!="null-formal" ? 2u:1u));
+      if(formal && mode!="null-formal")assert(inner.getArgOperand(1)==forward->getArg(1) && site->getArgOperand(1)==module->getFunction("root")->getArg(1));
+      if(mode=="null-formal")assert(isa<ConstantPointerNull>(inner.getArgOperand(1)) &&
+          inner.arg_size()==2 && forward->arg_size()==1 && site->arg_size()==1);
       if(literal)assert(inner.getArgOperand(firstLiteral ? 0:1)==module->getNamedGlobal("literal") && forward->arg_size()==1);
       if(mode=="memory-effects-literal") {
         assert(!site->getFnAttr(Attribute::Memory).isValid());

@@ -56,8 +56,10 @@ inline std::optional<std::pair<llvm::GlobalVariable *,uint64_t>> directGlobalSto
 inline bool persistentKernelStorage(ImageTypes &types,llvm::Value *value,unsigned target,
     const llvm::SmallPtrSetImpl<const btf_type *> &allocated,
     const StaticDataIdentities &identities) {
-  auto storage=directGlobalStorage(value,types.layout);if(!storage)return false;
-  auto [global,offset]=*storage;
+  return allStorageAlternatives(value,types.layout,[&](Value *base,int64_t displacement) {
+  auto *global=dyn_cast<GlobalVariable>(base);
+  if(displacement<0 || !global || !directGlobalStorage(base,types.layout))return false;
+  uint64_t offset=displacement;
   // Share the earlier source/native extent, layout, declaration and local
   // symbol checks. A .ksyms spelling alone establishes none of those facts.
   unsigned root=boundNativeAllocation(*global,types,allocated,identities);
@@ -91,6 +93,7 @@ inline bool persistentKernelStorage(ImageTypes &types,llvm::Value *value,unsigne
     return false;
   };
   return match(match,root,offset);
+  });
 }
 // Keep an immutable literal operand in the outlined body. It stays the same
 // allocation and native-call operand, rather than becoming a trusted formal.
@@ -155,8 +158,11 @@ inline unsigned outlineStorageCalls(llvm::Module &module) {
     for(Instruction &instruction:instructions(function))if(auto *call=dyn_cast<CallInst>(&instruction)) {
       bool pointer=false;
       for(Value *argument:call->args())if(argument->getType()->isPointerTy()) {
-        bool object=directCpuStorage(argument,module.getDataLayout()) ||
-            directGlobalStorage(argument,module.getDataLayout()).has_value();
+        bool object=allStorageAlternatives(argument,module.getDataLayout(),
+            [&](Value *base,int64_t offset) {
+          return offset>=0 && (directCpuStorage(base,module.getDataLayout()) ||
+              directGlobalStorage(base,module.getDataLayout()).has_value());
+        });
         pointer |= object;
       }
       if(pointer && call->getCalledFunction() && existingKoperationMetadata(*call,"ebpfos.native.entry"))
@@ -234,6 +240,14 @@ inline unsigned outlineStorageCalls(llvm::Module &module) {
               countType && btf_is_int(countType) && countType->size*8==count->getBitWidth();
           if(!valid)break;
           buffers[i]=count->getZExtValue();captures[i+1]=count;continue;
+        }
+        // Keep a source NULL constant at the native call. Capturing it
+        // supplies no object, non-null or lifetime fact; the original native
+        // prototype still checks this literal in the independently verified
+        // forwarder. Sized buffers above retain their caller span checks.
+        if(physical->isPointerTy() && !physical->getPointerAddressSpace() &&
+            type && btf_is_ptr(type) && isa<ConstantPointerNull>(call->getArgOperand(i))) {
+          captures[i]=call->getArgOperand(i);continue;
         }
         if(readonlyLiteral(call->getArgOperand(i))) {
           auto *scalar=record && btf_is_const(record) ? types.image.type(record->type):nullptr;

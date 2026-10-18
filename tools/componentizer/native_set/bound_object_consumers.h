@@ -2,8 +2,47 @@
 #pragma once
 #include "global_object_uses.h"
 #include "../idioms/percpu_area_types.h"
+#include "llvm/ADT/DenseMap.h"
 
 namespace ebpfos::native_set {
+// Check every actual address in an acyclic source selection. The leaf proof
+// still establishes the allocation, exact member, qualifiers and lifetime;
+// a selection itself supplies none of those facts. Keep the original value
+// and its condition/edges, and never re-read a pointer or select a CPU here.
+// Cycles, variable offsets, NULL and loaded pointers stay with their ordinary
+// consumers unless the leaf proof can independently establish them.
+template<class LeafProof>
+inline bool allStorageAlternatives(llvm::Value *value,const llvm::DataLayout &layout,
+                                   LeafProof leaf) {
+  using namespace llvm;
+  if(layout.getPointerSizeInBits(0)!=64 || layout.getIndexSizeInBits(0)!=64 ||
+      layout.isNonIntegralAddressSpace(0))return false;
+  DenseMap<std::pair<Value *,int64_t>,bool> checked;
+  SmallPtrSet<Value *,16> active;
+  auto visit=[&](auto &&self,Value *value,int64_t offset)->bool {
+    if(!value || !value->getType()->isPointerTy() ||
+        value->getType()->getPointerAddressSpace())return false;
+    auto key=std::pair{value,offset};
+    if(auto found=checked.find(key);found!=checked.end())return found->second;
+    if(!active.insert(value).second)return false;
+    bool valid=false;
+    if(auto *gep=dyn_cast<GEPOperator>(value)) {
+      APInt delta(64,0);int64_t combined=0;
+      if(gep->accumulateConstantOffset(layout,delta) &&
+          !__builtin_add_overflow(offset,delta.getSExtValue(),&combined))
+        valid=self(self,gep->getPointerOperand(),combined);
+    } else if(auto *choice=dyn_cast<SelectInst>(value)) {
+      valid=self(self,choice->getTrueValue(),offset) &&
+          self(self,choice->getFalseValue(),offset);
+    } else if(auto *phi=dyn_cast<PHINode>(value)) {
+      valid=phi->getNumIncomingValues()!=0;
+      for(Value *incoming:phi->incoming_values())
+        valid &= self(self,incoming,offset);
+    } else valid=leaf(value,offset);
+    active.erase(value);checked[key]=valid;return valid;
+  };
+  return visit(visit,value,0);
+}
 // This names a permanent native allocation, never a loaded pointer. The
 // global-call contract checks the actual address/member at every call; the
 // native consumer is independently checked inside the existing forwarder.
@@ -58,7 +97,7 @@ inline bool boundNativeMember(llvm::Value &value,unsigned target,ImageTypes &typ
     const StaticDataIdentities &identities) {
   using namespace llvm;
   if(!value.getType()->isPointerTy() || value.getType()->getPointerAddressSpace())return false;
-  int64_t offset=0;Value *base=GetPointerBaseWithConstantOffset(&value,offset,types.layout);
+  return allStorageAlternatives(&value,types.layout,[&](Value *base,int64_t offset) {
   if(offset<0)return false;
   unsigned root=0;
   if(auto *global=dyn_cast<GlobalVariable>(base))
@@ -79,6 +118,7 @@ inline bool boundNativeMember(llvm::Value &value,unsigned target,ImageTypes &typ
     root=boundNativeAllocation(*global,types,allocated,identities,true);
   }
   return root && embeddedStructAtOffset(types,root,target,offset);
+  });
 }
 inline unsigned forwardBoundObjectConsumers(llvm::Module &module,ImageTypes &types,
                                             const char *imagePath) {

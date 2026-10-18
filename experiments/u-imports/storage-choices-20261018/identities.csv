@@ -1,0 +1,12 @@
+artifact,sha256,bytes
+/workspaces/canonical/wk-live-20261017/admission/image/vmlinux,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd,77205144
+/workspaces/canonical/wk-live-20261017/admission/image/arch/x86/boot/bzImage,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced,3437568
+/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def,0269a316ca96e63d39773747a767b3d498dd03322e7fe807caff7a5ec0aed562,846100
+.build/u-storage-choices-20261018/types-before.so,735625025eb5d69189f26cfafb5e0e1fcfe19e7f661bdb5623d199a396239d99,2382560
+.build/u-storage-choices-20261018/types-after.so,1a23ec18b918a53466c2ddf195a5e9936eba26aa5c0c6d902fe6243e1cb8b1f4,2387912
+.build/u-storage-choices-20261018/subprograms-before.so,f69eca9899b9c861e22a814dbbc65b7638f3c3691d4a3fca7902dea45aa84a66,769336
+.build/u-storage-choices-20261018/subprograms-after.so,e6880d5600c3b78e5a30773cdc80101aafb3320ffba8d3c23824028c8054a259,779296
+.build/u-storage-choices-20261018/tables-integration.so,43d99319cde83b03aff8f89a4e76dbcf81e0eb7313afbc11e14138e64d4f889e,242464
+.build/u-storage-choices-20261018/driver-committed,236d2fed9b546f89b27718b1d589eea3ef5f6d99be3cafca6627e6561e2dccae,2620672
+.build/u-storage-choices-20261018/types-final.so,b70f58aeb97e12c5fa6b49bc54008a2ae026bd2f543586617833bb008363927a,2387912
+.build/u-storage-choices-20261018/subprograms-final.so,ecd0efd1ed47c84001d1030ca2c17720f6e439235af621b6d5e5ea67577b5e5b,779296

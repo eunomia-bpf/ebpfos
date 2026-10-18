@@ -1,0 +1,9 @@
+function,id,own_body_verdict,rc,global_root_verified,receipt,basis
+activate_task,4316,admitted,0,True,1,retained verified original ELF; not recompiled by this rule
+deactivate_task,4378,admitted,0,True,2,retained verified original ELF; not recompiled by this rule
+dequeue_task,4377,admitted,0,True,3,retained verified original ELF; not recompiled by this rule
+enqueue_task,4376,admitted,0,True,4,retained verified original ELF; not recompiled by this rule
+nr_running,4413,admitted,0,True,5,retained verified original ELF; not recompiled by this rule
+do_sched_yield,4541,admitted,0,True,6,retained verified original ELF; not recompiled by this rule
+init_rt_rq,4581,admitted,0,True,7,retained verified original ELF; not recompiled by this rule
+init_sched_rt_class,4623,admitted,0,True,8,retained verified original ELF; not recompiled by this rule

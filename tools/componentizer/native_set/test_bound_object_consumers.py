@@ -17,6 +17,7 @@ from test_elf_types import sections
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--tool',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--baseline',action='store_true')
     a=p.parse_args();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True);commands=[]
     def run(label,argv):
         argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True)
@@ -27,6 +28,7 @@ struct other {unsigned long value;void *next;};
 struct root {unsigned long prefix;struct item member;struct item *loaded;};
 struct __percpu_layout {unsigned long prefix;struct item member;};
 struct root state;
+struct root second_state;
 struct root init_state __attribute__((section(".init.data")));
 struct __percpu_layout __percpu_area __attribute__((section(".data..percpu")));
 __attribute__((btf_decl_tag("bpf_kfunc"))) long consume(struct item *p){return p->value;}
@@ -62,6 +64,17 @@ __attribute__((btf_decl_tag("bpf_kfunc"),btf_decl_tag("context_acquire:p"))) voi
     cases=[
         ('global_whole','return whole(&state);',True),
         ('global_member','return consume(&state.member);',True),
+        ('selected_whole','return whole(n ? &state : &second_state);',True),
+        ('selected_member','return consume(n ? &state.member : &second_state.member);',True),
+        ('selected_member_after','return consume(&(n ? &state : &second_state)->member);',True),
+        ('selected_context','lock(n ? &state.member : &second_state.member);return 0;',True),
+        ('selected_loaded','return consume(n ? &state.member : state.loaded);',False),
+        ('selected_null','return consume(n ? &state.member : 0);',False),
+        ('selected_integer','return consume(n ? &state.member : (struct item *)17);',False),
+        ('selected_init','return consume(n ? &state.member : &init_state.member);',False),
+        ('selected_other_nominal','return different((struct other *)(n ? &state.member : &second_state.member));',False),
+        ('selected_variable_offset','return consume((struct item *)((char *)(n ? &state : &second_state)+(n&8)));',False),
+
         ('context_member','lock(&state.member);return 0;',True),
         ('current_cpu','struct __percpu_layout *p=((void *(*)(void *))154)(&__percpu_area);return consume(&p->member);',True),
         ('remote_cpu','struct __percpu_layout *p=((void *(*)(void *,unsigned))153)(&__percpu_area,(unsigned)n);return p ? consume(&p->member) : 0;',True),
@@ -73,11 +86,12 @@ __attribute__((btf_decl_tag("bpf_kfunc"),btf_decl_tag("context_acquire:p"))) voi
     ]
     results=[]
     for label,body,expected in cases:
+        if a.baseline and label.startswith('selected_'):expected=False
         folder=out/label;folder.mkdir(exist_ok=True);(folder/'source.c').write_text(declarations+'long caller(unsigned long n){'+body+'}\n')
         run(label+'-source',['clang-18','-target','bpf','-O1','-g','-emit-llvm','-c',folder/'source.c','-o',folder/'source.bc'])
         text=run(label+'-dis',['llvm-dis-18',folder/'source.bc','-o','-']);metadata=[]
         nextid=max(map(int,re.findall(r'^!(\d+) =',text,re.M)))+1
-        for name in ['state','init_state','__percpu_area']:
+        for name in ['state','second_state','init_state','__percpu_area']:
             match=re.search(r'^@'+name+r' =.*$',text,re.M)
             if not match:continue
             line=match[0];line=re.sub(r' = .*?global .*?(?=, (?:section|align))',' = external global %struct.'+('__percpu_layout'if name=='__percpu_area'else'root'),line)
@@ -96,11 +110,11 @@ __attribute__((btf_decl_tag("bpf_kfunc"),btf_decl_tag("context_acquire:p"))) voi
         count=int(re.search(r'calls=(\d+)',output)[1]);assert bool(count)==expected,(label,output)
         after=run(label+'-after',['llvm-dis-18',folder/'after.bc','-o','-'])
         if expected:assert re.search(r'define linkonce_odr .*@__ebpfos_native_member_',after),label
-        if label=='context_member':assert '!"context_acquire:p"'in after and 'name: "p", arg: 1'in after
+        if label in ('context_member','selected_context') and expected:assert '!"context_acquire:p"'in after and 'name: "p", arg: 1'in after
         repeat=run(label+'-repeat',[a.tool.resolve(),folder/'after.bc',image,folder/'repeat.bc']);assert 'calls=0'in repeat
         assert hashlib.sha256(source.read_bytes()).hexdigest()==before
         results.append(dict(case=label,changed_calls=count,expected=expected,source_unchanged=True))
-    (out/'summary.json').write_text(json.dumps(results,indent=2));print('BOUND_OBJECT_CONSUMERS cases=10 positive=5 negative=5 idempotent=1')
+    (out/'summary.json').write_text(json.dumps(results,indent=2));print('BOUND_OBJECT_CONSUMERS cases='+str(len(results))+' idempotent=1')
 
 
 if __name__=='__main__':main()
