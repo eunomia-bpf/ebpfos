@@ -1,0 +1,8 @@
+scope,table,bytes,byte_identical
+older NULL repair,causes.csv,549,True
+older NULL repair,context.csv,632,True
+older NULL repair,counts.csv,529,True
+older NULL repair,functions.csv,3230,True
+older NULL repair,interfaces.csv,346327,True
+older NULL repair,pairs.csv,1440,True
+older NULL repair,subprograms.csv,1460,True
