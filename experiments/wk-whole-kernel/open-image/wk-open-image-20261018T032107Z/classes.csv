@@ -1,22 +1,22 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,1117,P
+native-boundary: outside original function lacks a checked native binding,1146,P
 native-boundary: source ABI differs from matching-image FUNC_PROTO,843,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,329,U
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,316,V
 ownership: # must be referenced or trusted,266,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,129,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,130,V
 other: pointer store: destination is not writable,94,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",88,V
+unresolved_symbol: unresolved extern or call binding,77,P
 pointer_provenance: # invalid mem access 'scalar',72,V
 other: # type=scalar expected=fp,68,V
-unresolved_symbol: unresolved extern or call binding,64,P
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),50,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,44,V
 other: # cannot write into rdonly_untrusted_mem,38,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,30,U
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",30,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,30,V
-codegen: unsupported argument ABI,27,V
+codegen: unsupported argument ABI,29,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",27,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",26,V
 btf_metadata: pointer store: stored value is not a BTF pointer,25,V
