@@ -69,7 +69,11 @@ set. The P image used for the initial bulk replay has a larger native catalog
 but lacks the task-view service. Neither image supplies both sides of this
 cut. The shared diagnostic classifier now calls these native-call permission
 failures explicitly;`do_mlock` in a name no longer mislabels them lock-state
-failures. All17 final refusals retain their source reason and errno. No filter,
+failures. All17 final refusals retain their source reason and the later runtime refusal
+errno as separate stages. The16 refused verification rows retain their actual
+messages but their numeric verifier errno was not extracted before raw
+retirement;it is explicitly not retained,not inferred from the catalog
+-ENOENT acknowledgement. No filter,
 registration,ABI,authority or verifier-budget check is loosened. The next image
 integration needs the existing task substrate and the declared registered
 native dependencies together;reusing an admission from the other image cannot
@@ -90,3 +94,14 @@ JIT,interpreter,code cache or timing study is introduced.
 
 The common source-union readback is**3,402 linked/244 witnessed**,unchanged by
 this task step. [Current readback](task-domain-20261018-01-data/current-union.csv).
+
+After `8ca85a0f6` pushed the evidence,retirement removes the current owned build
+and raw roots:3,301 files/76,091,392 summed allocated path bytes (not measured
+net freed space). No replay archive is retained. The completed table readback
+remains23 offered,7 admitted,6 selected,96 calls and1,056 checks;common coverage
+remains3,402/244 witnessed and**RT build trees0**. The compact refusal table now
+separates verification origin from runtime catalog errno;the unextracted numeric
+verifier errno is explicitly unavailable.
+[Attempts](task-domain-20261018-01-data/attempts.csv),
+[retirement](task-domain-20261018-01-data/retirement.csv),
+[post-deletion readback](task-domain-20261018-01-data/post-retirement.csv).

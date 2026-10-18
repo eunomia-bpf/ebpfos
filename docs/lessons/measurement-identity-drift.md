@@ -912,3 +912,7 @@ entries execute with96 witnessed calls;headline gain0. A successful admission
 on the other image is not permission to link on this one. The common source
 command now carries an explicit real native-inline input through both stages;
 no image capability,registration or verifier check is inferred from a path.
+Keep the earlier verifier message and later catalog refusal errno in separate
+fields;the runtime -ENOENT cannot stand in for the verifier errno. The first
+extract omitted that numeric verifier field before raw retirement;it remains
+explicitly unavailable rather than reconstructed from a different stage.
