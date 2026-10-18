@@ -104,3 +104,19 @@ and five guest outputs are retired:3,031 owned files/43,950,080 allocated bytes
 summed by path. Its three CRC replay ZIPs and image remain hash-identical;
 608 lifecycle receipts read back. This cleanup is committed with this step.
 [Diagnostic retirement](file-fork-debug-data/cleanup.csv).
+
+After owner-fix execution commit `b54b2b324` pushed,cleanup removed **2,379
+owned expanded files /40,275,968 allocated bytes summed by path** from this
+scoped build and four guest outputs. This is not net filesystem reclamation.
+Three ZIPs pass CRC;all14 retained archive/image/inherited triple paths keep
+identical hashes. Archive readback recovers24,192 passing final child checks,
+18 owner-fork and96 exit lifecycle receipts,with all ten pre-fix failed checks
+preserved. The unchanged canonical reader still accepts31 exports,3,518 calls
+and410 graph checks. Together with the preceding diagnostic retirement,this
+turn pruned5,410 owned files. One RT input/toolkit root remains289 files,
+190,100,816 logical bytes/191,172,608 allocated path bytes,under3GB.
+[Removed](file-owner-fork-data/cleanup.csv),
+[retained](file-owner-fork-data/retained.csv),
+[final readback](file-owner-fork-data/post-retirement-readback.csv),
+[pre-fix failure readback](file-owner-fork-data/before-post-retirement-failures.csv),
+[remaining tree](file-owner-fork-data/remaining-builds.csv).

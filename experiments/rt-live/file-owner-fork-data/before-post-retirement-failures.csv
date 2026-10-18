@@ -1,0 +1,11 @@
+group,round,kind,result,expected,pass
+0,0,ownerfork-copied-owner-refused,0,-18,0
+0,0,ownerfork-parent-fd-kept,0,1,0
+0,0,ownerfork-copied-owner-refused,0,-18,0
+0,0,ownerfork-parent-fd-kept,0,1,0
+0,0,ownerfork-parent-rollback,-9,0,0
+1,0,ownerfork-copied-owner-refused,0,-18,0
+1,0,ownerfork-parent-fd-kept,0,1,0
+1,0,ownerfork-copied-owner-refused,0,-18,0
+1,0,ownerfork-parent-fd-kept,0,1,0
+1,0,ownerfork-parent-rollback,-9,0,0
