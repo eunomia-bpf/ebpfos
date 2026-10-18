@@ -1,0 +1,4 @@
+scope,before,gain,after,functions
+whole image,3568,2,3570,__ns_common_init;put_pipe_info
+kernel/sched,299,0,299,
+BusyBox canonical1012,170,1,171,put_pipe_info

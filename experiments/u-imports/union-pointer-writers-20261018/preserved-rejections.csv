@@ -1,0 +1,21 @@
+function,before_pc,after_pc,before_stop,after_stop
+__d_instantiate,52,52,pointer store: field authority missing for func#2 type=54519 off=176 size=8,pointer store: stored value is untrusted or expired
+__cpuhp_setup_state_cpuslocked,100,100,pointer store: field authority missing for func#1 type=26945 off=3256 size=8,pointer store: stored value is not a BTF pointer
+add_page_to_zone_llist,17,17,pointer store: field authority missing for func#1 type=65164 off=8 size=8,cannot access ptr member next with moff 0 in struct llist_node with off 0 size 1
+folio_move_anon_rmap,12,12,pointer store: field authority missing for func#1 type=58580 off=24 size=8,pointer store: stored value is not a BTF pointer
+init_special_inode,46,46,pointer store: field authority missing for func#2 type=61031 off=304 size=8,cannot access ptr member owner with moff 0 in struct file_operations with off 0 size 1
+intel_pmu_lbr_init_nhm,7,7,pointer store: field authority missing for func#1 type=77645 off=600 size=8,pointer store: incompatible BTF pointee
+intel_pmu_lbr_init_knl,7,7,pointer store: field authority missing for func#1 type=77645 off=600 size=8,pointer store: incompatible BTF pointee
+intel_pmu_lbr_init_hsw,7,7,pointer store: field authority missing for func#1 type=77645 off=600 size=8,pointer store: incompatible BTF pointee
+intel_pmu_lbr_init_skl,7,7,pointer store: field authority missing for func#1 type=77645 off=600 size=8,pointer store: incompatible BTF pointee
+intel_pmu_lbr_init_snb,7,7,pointer store: field authority missing for func#1 type=77645 off=600 size=8,pointer store: incompatible BTF pointee
+iov_iter_bvec,22,22,pointer store: field authority missing for func#1 type=61775 off=16 size=8,pointer store: stored value is not a BTF pointer
+iov_iter_folio_queue,44,44,pointer store: field authority missing for func#1 type=61775 off=16 size=8,pointer store: stored value is not a BTF pointer
+iov_iter_init,22,22,pointer store: field authority missing for func#1 type=61775 off=16 size=8,pointer store: incompatible address space
+iov_iter_kvec,22,22,pointer store: field authority missing for func#1 type=61775 off=16 size=8,pointer store: incompatible address space
+iov_iter_restore,50,50,pointer store: field authority missing for func#1 type=61775 off=16 size=8,pointer store: stored value is not a BTF pointer
+iov_iter_xarray,43,43,pointer store: field authority missing for func#2 type=61775 off=16 size=8,pointer store: incompatible address space
+nsfs_init_inode,31,31,pointer store: field authority missing for func#2 type=61031 off=304 size=8,cannot access ptr member owner with moff 0 in struct file_operations with off 0 size 1
+perf_output_skip,23,23,pointer store: field authority missing for func#1 type=66705 off=40 size=8,pointer store: stored value is not a BTF pointer
+tasklet_init,15,15,pointer store: field authority missing for func#1 type=72974 off=24 size=8,pointer store: stored value is not a BTF pointer
+tasklet_setup,12,12,pointer store: field authority missing for func#1 type=72974 off=24 size=8,pointer store: stored value is not a BTF pointer

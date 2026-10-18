@@ -1,0 +1,21 @@
+arm,group,cause,functions
+before,field-authority,admitted,4
+before,field-authority,field_authority,66
+before,field-authority,kernel-globals,1
+before,field-authority,return_abi,1
+before,field-authority,types,9
+before,regression/hub control,admitted,34
+before,regression/hub control,other,1
+before,regression/hub control,types,2
+before,regression/hub control,unresolved_symbol,2
+after,field-authority,admitted,7
+after,field-authority,btf_metadata,13
+after,field-authority,field_authority,43
+after,field-authority,kernel-globals,1
+after,field-authority,other,7
+after,field-authority,return_abi,1
+after,field-authority,types,9
+after,regression/hub control,admitted,34
+after,regression/hub control,other,1
+after,regression/hub control,types,2
+after,regression/hub control,unresolved_symbol,2

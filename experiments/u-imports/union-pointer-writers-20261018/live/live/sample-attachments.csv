@@ -1,0 +1,9 @@
+function,version,slot,rc
+__icl_update_topdown_event,1,0,0
+cache_ap_offline,1,1,0
+intel_perf_event_update_pmc,1,2,0
+ntp_adjtimex,1,3,0
+perf_swevent_event,1,4,0
+put_pipe_info,1,5,0
+reserve_evntsel_nmi,1,6,0
+set_cpu_possible,1,7,0

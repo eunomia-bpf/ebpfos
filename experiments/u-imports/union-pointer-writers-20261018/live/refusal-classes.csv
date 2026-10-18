@@ -1,0 +1,153 @@
+category,functions
+pointer store: stored value is not a BTF pointer,8
+pointer store: incompatible BTF pointee,5
+native-entry: outside_live_core_text,4
+pointer store: field authority missing for func#1 type=76773 off=200 size=8,3
+pointer store: incompatible address space,3
+missing_source_or_native_entry,2
+pointer store: field authority missing for func#1 type=58580 off=80 size=4,2
+cannot access ptr member owner with moff 0 in struct file_operations with off 0 size 1,2
+pointer store: field authority missing for func#1 type=70103 off=7 size=1,2
+"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in __resched_curr: void (i32) line=90
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":5,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":4,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",1
+pointer store: field authority missing for func#1 type=63173 off=40 size=8,1
+native-entry: no_entry_trace_site,1
+"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+void_result_abi finish_task_switch
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in finish_task_switch: void (ptr) line=5019
+unresolved indirect call in finish_task_switch: void (ptr) line=5282
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":1,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":11,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":1,""koperation_pointer_results"":3,""loop_pointer_values"":1,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":20,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",1
+pointer store: field authority missing for func#1 type=24266 off=0 size=1,1
+pointer store: field authority missing for func#1 type=24266 off=30232 size=4,1
+pointer store: stored value is untrusted or expired,1
+pointer store: field authority missing for func#1 type=25877 off=0 size=1,1
+"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in __ns_ref_active_get: ptr (ptr) line=104
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":2,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",1
+"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in __ns_ref_active_put: ptr (ptr) line=104
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":2,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",1
+"R1 type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",1
+"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=1 calls=1 parameter_projections=0 address_values=0
+unresolved indirect call in __wait_rcu_gp.bounded.step: void (ptr, ptr) line=1
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",1
+pointer store: field authority missing for func#3 type=71219 off=8 size=4,1
+pointer store: field authority missing for func#3 type=71237 off=8 size=4,1
+pointer store: field authority missing for func#1 type=64359 off=24 size=4,1
+pointer store: field authority missing for func#2 type=27175 off=0 size=1,1
+pointer store: field authority missing for func#1 type=38356 off=0 size=8,1
+libbpf: failed to find BTF for extern 'desc_read_finalized_seq' [42] section: -2,1
+pointer store: field authority missing for func#1 type=39894 off=72 size=8,1
+cannot access ptr member next with moff 0 in struct llist_node with off 0 size 1,1
+pointer store: field authority missing for func#1 type=40046 off=0 size=8,1
+pointer store: field authority missing for func#3 type=34212 off=88232 size=8,1
+pointer store: field authority missing for func#1 type=41642 off=8 size=8,1
+pointer store: field authority missing for func#1 type=41643 off=16 size=8,1
+pointer store: field authority missing for func#1 type=34212 off=137256 size=8,1
+pointer store: field authority missing for func#1 type=34212 off=150944 size=4,1
+pointer store: field authority missing for func#1 type=58224 off=72 size=8,1
+pointer store: field authority missing for func#1 type=58224 off=64 size=8,1
+native-entry: emitted_native_contract_argument_1,1
+"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in finish_clean_context: i32 (ptr) line=559
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":2,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",1
+At subprogram exit the register R0 is not a scalar value (ptr_),1
+pointer store: field authority missing for func#1 type=64038 off=0 size=4,1
+pointer store: field authority missing for func#3 type=58580 off=0 size=8,1
+physical_result_register,1
+pointer store: field authority missing for func#1 type=34212 off=100052 size=2,1
+pointer store: field authority missing for func#3 type=58580 off=80 size=4,1
+pointer store: field authority missing for func#1 type=66471 off=8 size=8,1
+pointer store: field authority missing for func#1 type=68258 off=575 size=1,1
+pointer store: field authority missing for func#1 type=77645 off=620 size=2,1
+pointer store: field authority missing for func#1 type=53698 off=4016 size=8,1
+pointer store: field authority missing for func#1 type=53698 off=4024 size=8,1
+pointer store: field authority missing for func#1 type=61775 off=16 size=1,1
+"bpf_full_fence_function irq_work_single sites=1 scratch_bytes=4
+bpf_full_fences lowered=1 functions=1 scratch_bytes=4
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in irq_work_single: void (ptr) line=221
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":3,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",1
+pointer store: field authority missing for func#1 type=64178 off=72 size=8,1
+libbpf: failed to find BTF for extern 'pcpu_block_update' [37] section: -2,1
+cold_link:entry_check,1
+program_load:return_abi,1
+pointer store: field authority missing for func#1 type=67061 off=1024 size=8,1
+"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in remote_function: i32 (ptr) line=95
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":1,""koperation_pointer_results"":1,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":6,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",1
+"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in replace_page_cache_folio: void (ptr) line=844
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":4,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":17,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":18,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",1
+native-entry: emitted_native_contract_argument_0,1
+pointer store: field authority missing for func#1 type=71559 off=0 size=4,1
+pointer store: field authority missing for func#1 type=71333 off=615 size=1,1
+"Per-CPU original symbols: 1 matching storage layouts
+{""bindings"":[{""status"":""typed kernel symbol"",""storage"":26896,""storage_view"":true,""symbol"":""__per_cpu_offset"",""value"":4180,""var"":34203},{""status"":""missing or ambiguous image VAR"",""symbol"":""jiffies""},{""selected_instances"":1,""status"":""original per-CPU storage"",""template_addresses"":1}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""jiffies""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/u-field-array-bounds-20261018/after-tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/u-field-array-bounds-20261018/after-work/compile/6332/constant-data.bc -o /workspaces/repository/.build/u-field-array-bounds-20261018/after-work/compile/6332/kernel-globals.bc
+ #0 0x000077ff68bdf3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000077ff68bdd4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000077ff68bdfb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000077ff679e9330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000077ff67a42b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000077ff679e927e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000077ff679cc8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000077ff68b370c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000077ff68b36efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000077ff6551983a (/workspaces/repository/.build/u-field-array-bounds-20261018/after-tools/kernel-globals.so+0x3083a)
+#10 0x000077ff68d67261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005ef6ab6d1a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005ef6ab6de411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000077ff679ce1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000077ff679ce28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005ef6ab6cb705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",1
+pointer store: field authority missing for func#1 type=64084 off=32 size=2,1
+pointer store: field authority missing for func#2 type=64084 off=32 size=2,1
+pointer store: field authority missing for func#1 type=61031 off=520 size=8,1
+"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in vfs_clean_context: void (ptr) line=538
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":7,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":8,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",1
+native-entry: replacement_result_not_scalar_or_void,1
+pointer store: field authority missing for func#1 type=59009 off=140 size=4,1
+program_load:btf_prototype,1
+"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in x86_early_init_platform_quirks: void () line=34
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""preserved_scalar_store_widths"":7}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",1

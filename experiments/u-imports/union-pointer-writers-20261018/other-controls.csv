@@ -1,0 +1,5 @@
+test,checks,passed
+union representation boundaries,15,1
+source pointer value accounting,21,1
+source scalar facts retained,120,1
+prior admission regressions,38,1

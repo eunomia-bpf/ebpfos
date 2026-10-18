@@ -1,0 +1,7 @@
+input,sha256,bytes
+.build/wk-whole-kernel/wk-open-image-20261018T152115Z/native.bc,dd3307f813d55ef207e4cdf29d1fde6889c1ed89ec9acea541dced1d6a2b9017,141270120
+.build/wk-whole-kernel/wk-open-image-20261018T152115Z/inputs/native-inline.bc,2ecc8ab4c8660057b2cd85a6fd31ace7728f9aa322920f2b4b9694ed3d6b0629,232832
+/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0,77518520
+/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83,3445760
+/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def,0269a316ca96e63d39773747a767b3d498dd03322e7fe807caff7a5ec0aed562,846100
+/workspaces/canonical/wk-live-20261017/runtime358/selected-candidate-definition-v2.json.gz,f659a19e73cb4c6107f58aa254d5a45b8d9350c85ac5f04720e89ac623e83f02,168596
