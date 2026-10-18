@@ -8,6 +8,10 @@ from fault_feedback import record_fault
 def sample_functions(by_name, scores, size, arrivals=None):
  """Sample automatically; a new-arrival cut covers modules round-robin."""
  names=by_name if arrivals is None else arrivals
+ # Patch space does not grant instrumentation permission. In particular,
+ # notrace preemption paths can recurse before a BPF observer's own guard.
+ # Keep these functions eligible for direct publication, but unobserved.
+ names=[n for n in names if by_name[n].get('site',{}).get('entry_site_kind')!='reserved_instruction']
  ranked=sorted(names,key=lambda n:(-scores.get(n,0),by_name[n]['module'],n))
  if arrivals is None:
   return ranked[:size]if scores else ranked[::max(1,len(ranked)//max(1,size))][:size]
@@ -100,6 +104,11 @@ def main():
    linked={r['function']for r in csv.DictReader(stream)if r.get('linked')in ['1','true','True']}
   arrivals=(set(by_name)if arrivals is None else arrivals)&linked
  chosen=sample_functions(by_name,scores,a.sample_size,arrivals)
+ packed(o/'sample-exclusions.json.gz',json.dumps([
+  dict(function=n,reason='reservation_is_not_instrumentation_permission')
+  for n in sorted(by_name)
+  if by_name[n].get('site',{}).get('entry_site_kind')=='reserved_instruction'
+ ]).encode())
  plan=[dict(function=n,slot=i,result_bits=by_name[n]['site'].get('result_bits',0),scalar_differential=by_name[n]['site'].get('scalar_differential',False))for i,n in enumerate(chosen)]
  sample_plan=w/'sample-plan.json';sample_plan.write_text(json.dumps(plan));files['sample-plan.json']=sample_plan;packed(o/'sample-plan.json.gz',sample_plan.read_bytes())
  if a.sample_size:

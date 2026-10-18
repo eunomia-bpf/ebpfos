@@ -1,0 +1,4 @@
+case,passed
+no_reservation_observer,True
+hot_reserved_stays_unsampled,True
+ordinary_arrival_remains_sampled,True

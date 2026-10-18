@@ -1,0 +1,16 @@
+module,prior_linked,linked_in_place,newly_linked,retained_first,retained_second,updated,new_timing_samples
+arch/x86/events/intel,0,2,2,0,0,0,0
+arch/x86/kernel,0,9,9,0,0,0,0
+arch/x86/kernel/apic,0,1,1,0,0,0,0
+arch/x86/kernel/cpu,0,4,4,0,0,0,0
+init,0,1,1,0,0,0,0
+kernel,0,4,4,0,0,0,0
+kernel/bpf,0,5,5,0,0,0,0
+kernel/entry,0,1,1,0,0,0,0
+kernel/events,0,3,3,0,0,0,0
+kernel/locking,0,1,1,0,0,0,0
+kernel/rcu,0,1,1,0,0,0,0
+kernel/sched,0,2,2,0,0,0,0
+kernel/time,0,5,5,0,0,0,0
+kernel/trace,0,46,46,0,0,0,0
+lib,0,23,23,0,0,0,0

@@ -456,3 +456,58 @@ After the reservation feature evidence was pushed, its image build scratch
 retired1,660 owned files/2,027,606,016 allocated bytes. The replay archive and
 both executable images retain identical SHA256s; archives pass CRC.
 [Image cleanup](link-gap-data/reserved-01/image-cleanup.csv).
+
+
+## reserved-02: 108 more scoped links
+
+The cut offers128,retains9 entry/preparation checks
+and11 runtime refusals,and links108 in both switched KVM arms.
+All108 restore;2232 matching target-byte checks and errors0. Complete
+BusyBox bodies match native:2 native,15 normal
+(2 after final publication),12 forced. The forced
+366-byte tail receives no complete-body credit.
+[Functions](link-gap-data/reserved-02/functions.csv),
+[outcomes](link-gap-data/reserved-02/link-outcomes.csv),
+[arms](link-gap-data/reserved-02/arms.csv),
+[workload](link-gap-data/reserved-02/workload.csv).
+
+Frozen-stage cumulative union:3020;current named ledger:3,035,
+including concurrent lane additions. This is a distinct scoped cohort;the
+common RT2,518 cohort remains unchanged. Automatic sampling:0 native spans,
+zero compiled spans;all new costs and individual differentials remain unmeasured. Instrumented spans include callees and
+observer work;they do not isolate binding overhead.
+[Headline](link-gap-data/reserved-02/headline-current.csv),
+[cost distributions](link-gap-data/reserved-02/sampled-costs.csv),
+[scalar comparisons](link-gap-data/reserved-02/sampled-differentials.csv).
+Raw: `results/rt-link-gap-20261018-01/reserved-02/`;CRC-checked replay archives
+and accepted canonical triples remain.
+
+After the preceding evidence push,reserved-05 retired4248 owned expanded
+files/83529728 allocated bytes;all96 retained paths remain
+identical and2 ZIPs pass CRC.
+[Cleanup](link-gap-data/reserved-05/cleanup.csv),
+[retained inputs](link-gap-data/reserved-05/retained.csv).
+
+
+## Preserve native notrace permission when sampling reserved entries
+
+The first reserved02 compiled boot panicked with recursive BPF trampoline /
+preempt_schedule_thunk frames while patching text. Its observer selection
+included preempt_schedule_common, whose native source explicitly forbids
+tracing because tracer preemption can recursively enter it. Its reserved NOP
+supplies patch space without fentry instrumentation permission. The entire
+failed boot and source remain under reserved02/observer-failure-runtime and
+in the replay archives; it contributes no accepted links or differential.
+
+The generic automatic sampler now excludes all reserved-instruction entries
+from observation while leaving publication candidates untouched. The empty
+sample-plan extractor writes empty typed CSVs and keeps function costs unknown.
+Three selection controls pass. Replaying the same119 emitted objects and
+image with this rule links108, retains11 real load refusals, restores108
+in both switched boots, and matches complete BusyBox bodies to native. This
+establishes that these108 can run with direct binding without the unsafe
+observer. It supplies no per-call cost for reserved entries.
+[Observer exclusions](link-gap-data/reserved-02/observer-exclusions.csv),
+[controls](link-gap-data/reserved-02/observer-controls.csv),
+[actual functions](link-gap-data/reserved-02/functions.csv). No per-function
+exception, verifier change or new call-path dispatcher was added.
