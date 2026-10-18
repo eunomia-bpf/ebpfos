@@ -27,7 +27,7 @@ Earlier [SQLite](../eval/sqlite-agent-loop/analysis.md),[pipe/exec](../eval/pipe
 
 [Round delta](../../docs/history/wk-runs/wk-round-20261018T0301Z/analysis.md):**+36linked**(RT arrivals34,P printk2),+2witnesses. Exact named/source snapshots in CSV;secondary intersections update above.
 
-Open-boundary whole image: **4,362 own admitted /11,094 compiled /20,965 completed of20,965**;0 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: all20,965 originals **pending**; [live analysis/RT list](open-image/wk-open-image-20261018T032107Z/analysis.md). Latest committed compiler;checked native callees;P9 caches;4CPU/4GiB,limits unchanged.
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 
