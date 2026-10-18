@@ -1,0 +1,3 @@
+role,path,bytes,sha256,files,symlinks
+raw execution output,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/entry-rcu-composition-output.tar.gz,9307377,0015e67be6b4913126c27dc020a02eef9978b3258efb93e3efe506a6844be031,683,0
+owned retired scratch,.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/entry-rcu-composition-replay.tar.gz,439862844,eecb04bf3118ee3152834f6c6fe2ea161873770310c38d2dac570da0ec4a9109,298,457
