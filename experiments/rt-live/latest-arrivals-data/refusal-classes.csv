@@ -1,0 +1,6 @@
+category,functions
+native-entry: no_entry_trace_site,29
+native-entry: replacement_result_not_scalar_or_void,7
+native-entry: emitted_native_contract_argument_0,3
+runtime_targets_unestablished,3
+poison_control,1

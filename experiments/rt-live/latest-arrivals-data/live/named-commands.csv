@@ -1,0 +1,5 @@
+command,operation,errno,recovery_errno,recovery_pending,partial,active
+0,link_all,0,0,False,True,"[""is_string_insn"", ""read_current_timer""]"
+1,unlink,0,0,False,False,[]
+2,rollback,0,0,False,False,"[""is_string_insn"", ""read_current_timer""]"
+3,rollback,0,0,False,False,[]
