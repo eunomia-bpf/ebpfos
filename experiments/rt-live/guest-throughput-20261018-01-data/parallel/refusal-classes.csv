@@ -1,0 +1,10 @@
+category,functions
+program_load:program_context,249
+cold_link:execution_context,34
+program_load:koperation_registration,7
+program_load:btf_prototype,5
+cold_link:entry_check,2
+program_load:return_abi,2
+program_load:offset_bounds,1
+program_load:other,1
+program_load:ownership,1

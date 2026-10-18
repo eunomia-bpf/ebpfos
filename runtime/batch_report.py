@@ -18,6 +18,16 @@ def refusal_detail(stage,reason,logs):
   return ';'.join(dict.fromkeys(messages)),stage+':'+','.join(sorted({diag.classify(message)for message in messages}))
  return reason,stage+':'+reason
 
+def throughput(report,offered,prepared,linked,new):
+ """Separate repeated activation rate from unique headline growth."""
+ if any(not r['ok']for r in report['arms']):raise ValueError('failed guest pair has no checked throughput')
+ seconds=report['wall_seconds']
+ if seconds<=0:raise ValueError('nonpositive guest wall interval')
+ return dict(guest_jobs=report['jobs'],guests=len(report['arms']),wall_seconds=seconds,
+             offered=offered,prepared=prepared,linked_here=linked,new_linked=new,
+             linked_revalidations_per_hour=linked*3600/seconds,
+             new_linked_per_hour=new*3600/seconds,scope=report['scope'])
+
 def report(manifest,prepared,run,out,baseline,previous=()):
  out.mkdir(parents=True,exist_ok=True);source=read(manifest);ready=read(prepared)
  # The collector needs the exact prepared catalog, not inferred admissions.
@@ -65,6 +75,9 @@ def report(manifest,prepared,run,out,baseline,previous=()):
  for path in previous:names.update(r['function']for r in rows(path))
  new=linked-names
  write(out/'headline.csv',[dict(previous_union=len(names),new_count=len(new),new_names=';'.join(sorted(new)),linked_union=len(names|linked),offered=len(source),prepared=sum(r['status']=='emitted'for r in ready),linked_here=len(linked),refused=len(source)-len(linked),scope='checked named-cohort union; not simultaneous whole-image activation')])
+ timing=run/'guest-throughput.json.gz'
+ if timing.exists():
+  write(out/'throughput.csv',[throughput(read(timing),len(source),sum(r['status']=='emitted'for r in ready),len(linked),len(new))])
  checks=[]
  for arm in ['native','compiled']:
   status=list(csv.DictReader(gzip.decompress((run/arm/'workload-status.csv.gz').read_bytes()).decode().splitlines()))

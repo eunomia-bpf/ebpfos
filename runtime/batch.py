@@ -7,6 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 RT=ROOT/"experiments/rt-live"
 sys.path.insert(0,str(RT))
 from runtime.pipeline import guest,packed
+from runtime.guest_pool import run_guests
 from fault_feedback import record_fault
 
 def sample_functions(by_name, scores, size, arrivals=None):
@@ -98,6 +99,7 @@ def main():
  p.add_argument('--sample-linked-from',type=Path,help='choose measurement candidates from a preceding linked-functions CSV; does not filter publication')
  p.add_argument('--count-only',action='store_true',help='use removable entry counters without timing or scalar observations')
  p.add_argument('--batch-size',type=int,default=128)
+ p.add_argument('--guest-jobs',type=int,choices=[1,2],default=2,help='independent native/compiled boots in parallel; all differential and rollback checks remain')
  p.add_argument('--runtime-failures',type=Path,help='actual failed differential versions; changed objects can be offered again')
  p.add_argument('--retire-staging',action='store_true',help='remove duplicate guest staging after each fully exported and checked arm')
  p.add_argument('--arm',choices=['native','compiled','failure'],action='append')
@@ -202,12 +204,18 @@ def main():
    p.error('unsupported named command')
   command_file=w/'commands.jsonl';command_file.write_text(''.join(json.dumps(command)+'\n'for command in commands));files[command_file.name]=command_file
   packed(o/'named-commands.jsonl.gz',command_file.read_bytes())
-  for arm in ['native','compiled']:
+  def run_arm(arm):
    selected=commands if arm=='compiled'else[]
    launch=named_launch(bool(selected),a.sample_size>0)
    packed(o/(arm+'-launch.sh.gz'),launch.encode())
-   guest(w,o,(a.native_image if arm=='native'else a.image).resolve(),files,launch,arm,retire_staging=a.retire_staging)
-   check_named(o,arm,selected)
+   try:
+    guest(w,o,(a.native_image if arm=='native'else a.image).resolve(),files,launch,arm,retire_staging=a.retire_staging)
+   except RuntimeError:
+    feedback=record_fault(o/(arm+'-serial.log.gz'),feedback_snapshots,a.runtime_failures)
+    packed(o/(arm+'-fault-feedback.json.gz'),json.dumps(feedback).encode())
+    raise
+  run_guests(['native','compiled'],run_arm,jobs=a.guest_jobs,receipt=o/'guest-throughput.json.gz')
+  for arm in ['native','compiled']:check_named(o,arm,commands if arm=='compiled'else[])
   return
  for arm in a.arm or ['native','compiled','failure']:
   launch='/bin/busybox --install -s /bin\nmkdir -p /tmp\ncp /snapshot0.json /tmp/functions.json\n'

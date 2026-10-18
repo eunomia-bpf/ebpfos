@@ -39,6 +39,20 @@ baseline `{"baseline":[{"function":"existing_name"}]}`. Repeated
 `--previous-linked FUNCTIONS.csv` includes earlier batches. The
 [1,453-offer gap](../rt-live/gap-analysis.md) uses this entry point throughout.
 Probe-free batches leave calls and per-call costs unmeasured.
+Named `batch` runs its independent native and compiled guests concurrently
+by default (`--guest-jobs 2`, each4 vCPUs/2GiB). `run` accepts the same option
+for global/task plans. `--guest-jobs 1` serializes the boots for comparison or
+resource isolation. Both arms must finish before differential readback; a
+failure retains both terminal outcomes and earns no checked throughput.
+`report-batch` writes `throughput.csv`: the guest staging/boot/execution/export
+wall interval excludes compilation and preparation, and repeated linked
+activations are reported separately from unique new links per hour. This is
+batch throughput,not per-call cost. The named service already offers all
+emitted names at one request; `--batch-size` controls only the legacy transport.
+Every object's live admission,entry/context checks and rollback checks remain;
+the common whole-workload differential runs at each switch point rather than
+starting a separate guest per function. Unobserved individual function
+differentials remain unmeasured.
 Reports parse verifier diagnostics for actual admission refusals;later native
 entry/link refusals retain their acknowledged stage,reason and errno. A
 successful candidate verifier log is not a link-failure explanation.

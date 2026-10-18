@@ -1,0 +1,5 @@
+check,tests,passed
+guest_pool,5,1
+batch_report,8,1
+named_cohort,3,1
+source_pipeline,3,1

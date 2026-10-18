@@ -1,6 +1,6 @@
 """Successful admission logs must not replace a real later-stage refusal."""
 import unittest
-from runtime.batch_report import refusal_detail
+from runtime.batch_report import refusal_detail,throughput
 
 class BatchReportTests(unittest.TestCase):
  def test_cold_abi_refusal_retains_its_actual_reason(self):
@@ -17,5 +17,14 @@ class BatchReportTests(unittest.TestCase):
   self.assertNotEqual(category,'program_load:not_verified_current_image')
  def test_absent_verifier_log_preserves_actual_loader_outcome(self):
   self.assertEqual(refusal_detail('program_load','not_verified_current_image',[]),('not_verified_current_image','program_load:not_verified_current_image'))
+ def test_native_result_refusal_is_not_an_instruction_statistic(self):
+  log='replacement requires a scalar or void result\nprocessed 0 insns (limit 1000000) max_states_per_insn 0\n'
+  self.assertEqual(refusal_detail('program_load','not_verified_current_image',[log]),('replacement requires a scalar or void result','program_load:return_abi'))
+ def test_revalidated_functions_are_not_headline_growth(self):
+  report=throughput(dict(jobs=2,arms=[dict(ok=True),dict(ok=True)],wall_seconds=60,scope='guest interval'),100,80,40,0)
+  self.assertEqual(report['linked_revalidations_per_hour'],2400)
+  self.assertEqual(report['new_linked_per_hour'],0)
+ def test_failed_pair_cannot_report_successful_throughput(self):
+  with self.assertRaises(ValueError):throughput(dict(jobs=2,arms=[dict(ok=False)],wall_seconds=60,scope='guest interval'),100,80,40,3)
 
 if __name__=='__main__':unittest.main()

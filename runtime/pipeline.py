@@ -117,6 +117,7 @@ def dispatch(module,arguments):
 def run_plan(arguments):
     parser=argparse.ArgumentParser(description="Run named global or caller-task sessions, then compare declared workload outputs with a separate native boot.")
     for name in ['plan','work','out']:parser.add_argument('--'+name,type=Path,required=True)
+    parser.add_argument('--guest-jobs',type=int,choices=[1,2],default=2,help='parallel independent native/compiled boots; compare only after both finish')
     a=parser.parse_args(arguments);plan=json.loads(a.plan.read_text());base=a.plan.resolve().parent
     def path(value):return (base/value).resolve()
     work=a.work.resolve();out=a.out.resolve();work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
@@ -142,8 +143,10 @@ def run_plan(arguments):
         lines += ['echo "$session_failed" > /output/launch.rc']if arm=='compiled'and sessions else ['echo $? > /output/launch.rc']
         return '\n'.join(lines)+'\n'
     packed(out/'plan.json.gz',json.dumps(plan).encode())
-    for arm in ['native','compiled']:
+    def run_arm(arm):
         guest(work,out,path(plan['image']),files,launch(arm),arm,memory_mib=plan.get('memory_mib',2048),timeout_seconds=plan.get('timeout_seconds',600),retire_staging=True)
+    from runtime.guest_pool import run_guests
+    run_guests(['native','compiled'],run_arm,jobs=a.guest_jobs,receipt=out/'guest-throughput.json.gz')
     check_plan(plan,out)
 
 

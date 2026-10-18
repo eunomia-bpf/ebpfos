@@ -55,7 +55,7 @@ def classify(text):
         ('unbounded|min value is negative|max value is outside|out of bounds', 'offset_bounds'),
         ('infinite loop|back-edge|loop is not bounded', 'loop_bound'),
         ('too large|too many|too complex|complexity', 'verifier_limit'),
-        ('return value not void or scalar|At subprogram exit.*not a scalar', 'return_abi'),
+        ('return value not void or scalar|replacement requires a scalar or void result|At subprogram exit.*not a scalar', 'return_abi'),
         ('arg#|argument|Caller passes invalid args|prototype|return type|btf.*func', 'btf_prototype'),
         ('unreleased|reference|ref_obj', 'ownership'), ('lock', 'lock_state'),
         ('subprog|call stack|call depth|recursive', 'call_structure'),
@@ -95,7 +95,7 @@ def verifier_failure(text):
         r"^kernel func \S+ requires RCU critical section protection\b|"
         r"^R\d+ tried to subtract pointer from scalar\b|"
         r"^kernel btf_id\s*\d+ is not a function\b|"
-        r"return value not void or scalar|\bR\d+ !read_ok\b|invalid|cannot", re.I)
+        r"return value not void or scalar|replacement requires a scalar or void result|\bR\d+ !read_ok\b|invalid|cannot", re.I)
     for line in lines[last_instruction_line + 1:]:
         if line.lstrip().startswith((';', 'libbpf: elf: skipping')): continue
         if pattern.search(line) and not re.match(r'^\s*\d+:', line):

@@ -1,0 +1,567 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+0,ZSTD_freeDStream,lib/zstd/decompress,emitted,1,linked,linked,linked,0,
+1,__UNIQUE_ID_nvidia_force_enable_hpet_379,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+2,__UNIQUE_ID_nvidia_force_enable_hpet_381,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+3,__UNIQUE_ID_nvidia_force_enable_hpet_383,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+4,__UNIQUE_ID_nvidia_force_enable_hpet_385,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+5,__UNIQUE_ID_nvidia_force_enable_hpet_387,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+6,__UNIQUE_ID_nvidia_force_enable_hpet_389,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+7,__UNIQUE_ID_nvidia_force_enable_hpet_391,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+8,__UNIQUE_ID_nvidia_force_enable_hpet_393,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+9,__UNIQUE_ID_nvidia_force_enable_hpet_395,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+10,__UNIQUE_ID_nvidia_force_enable_hpet_397,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+11,__UNIQUE_ID_nvidia_force_enable_hpet_399,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+12,__UNIQUE_ID_old_ich_force_enable_hpet_367,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+13,__UNIQUE_ID_old_ich_force_enable_hpet_369,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+14,__UNIQUE_ID_old_ich_force_enable_hpet_user_357,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+15,__UNIQUE_ID_old_ich_force_enable_hpet_user_359,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+16,__UNIQUE_ID_old_ich_force_enable_hpet_user_361,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+17,__UNIQUE_ID_old_ich_force_enable_hpet_user_363,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+18,__UNIQUE_ID_old_ich_force_enable_hpet_user_365,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+19,__UNIQUE_ID_vt8237_force_enable_hpet_371,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+20,__UNIQUE_ID_vt8237_force_enable_hpet_373,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+21,__UNIQUE_ID_vt8237_force_enable_hpet_375,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+22,__clockevents_update_freq,kernel/time,emitted,1,linked,linked,linked,0,
+23,__cpa_flush_all,arch/x86/mm/pat,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate47.verifier.gz
+24,__cpuhp_remove_state,kernel,emitted,0,program_load,sleepable global function __cpuhp_remove_state() called in non-sleepable prog,program_load:program_context,-22,candidate48.verifier.gz
+25,__cpuhp_state_add_instance,kernel,emitted,0,program_load,sleepable global function __cpuhp_state_add_instance() called in non-sleepable prog,program_load:program_context,-22,candidate49.verifier.gz
+26,__die,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+27,__dma_need_sync,kernel/dma,emitted,1,linked,linked,linked,0,
+28,__execute_only_pkey,arch/x86/mm,emitted,1,linked,linked,linked,0,
+29,__file_ref_put,fs,emitted,1,linked,linked,linked,0,
+30,__futex_wake_mark,kernel/futex,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate58.verifier.gz
+31,__getparam_dl,kernel/sched,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate60.verifier.gz
+32,__hmac_sha256_final,lib/crypto,emitted,0,program_load,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,program_load:offset_bounds,-22,candidate62.verifier.gz
+33,__lapic_update_tsc_freq,arch/x86/kernel/apic,emitted,1,linked,linked,linked,0,
+34,__note_gp_changes,kernel/rcu,emitted,1,linked,linked,linked,0,
+35,__perf_event_header__init_id,kernel/events,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate67.verifier.gz
+36,__queue_delayed_work,kernel,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate69.verifier.gz
+37,__rt_mutex_futex_trylock,kernel/locking,emitted,1,linked,linked,linked,0,
+38,__rt_mutex_futex_unlock,kernel/locking,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate73.verifier.gz
+39,__simple_recursive_removal,fs,emitted,0,program_load,sleepable global function __simple_recursive_removal() called in non-sleepable prog,program_load:program_context,-22,candidate75.verifier.gz
+40,__spurious_interrupt,arch/x86/kernel/apic,emitted,1,linked,linked,linked,0,
+41,__swiotlb_sync_single_for_cpu,kernel/dma,emitted,1,linked,linked,linked,0,
+42,__swiotlb_sync_single_for_device,kernel/dma,emitted,1,linked,linked,linked,0,
+43,__switch_to_xtra,arch/x86/kernel,emitted,0,program_load,kfunc btf_id 41393 is not registered as a KOperation,program_load:koperation_registration,-2,candidate82.verifier.gz
+44,__sysvec_call_function,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+45,__sysvec_irq_work,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+46,__sysvec_spurious_apic_interrupt,arch/x86/kernel/apic,emitted,1,linked,linked,linked,0,
+47,__x64_sys_fallocate,fs,emitted,0,program_load,sleepable global function __x64_sys_fallocate() called in non-sleepable prog,program_load:program_context,-22,candidate89.verifier.gz
+48,__x64_sys_fchown,fs,emitted,0,program_load,sleepable global function __x64_sys_fchown() called in non-sleepable prog,program_load:program_context,-22,candidate90.verifier.gz
+49,__x64_sys_fdatasync,fs,emitted,0,program_load,sleepable global function __x64_sys_fdatasync() called in non-sleepable prog,program_load:program_context,-22,candidate91.verifier.gz
+50,__x64_sys_fsync,fs,emitted,0,program_load,sleepable global function __x64_sys_fsync() called in non-sleepable prog,program_load:program_context,-22,candidate92.verifier.gz
+51,__x64_sys_ftruncate,fs,emitted,0,program_load,sleepable global function __x64_sys_ftruncate() called in non-sleepable prog,program_load:program_context,-22,candidate93.verifier.gz
+52,__x64_sys_getpgid,kernel,emitted,1,linked,linked,linked,0,
+53,__x64_sys_mlock,mm,emitted,0,program_load,sleepable global function __x64_sys_mlock() called in non-sleepable prog,program_load:program_context,-22,candidate96.verifier.gz
+54,__x64_sys_mlock2,mm,emitted,0,program_load,sleepable global function __x64_sys_mlock2() called in non-sleepable prog,program_load:program_context,-22,candidate97.verifier.gz
+55,__x64_sys_mprotect,mm,emitted,0,program_load,sleepable global function __x64_sys_mprotect() called in non-sleepable prog,program_load:program_context,-22,candidate98.verifier.gz
+56,__x64_sys_pkey_mprotect,mm,emitted,0,program_load,sleepable global function __x64_sys_pkey_mprotect() called in non-sleepable prog,program_load:program_context,-22,candidate99.verifier.gz
+57,__x64_sys_readahead,mm,emitted,0,program_load,sleepable global function __x64_sys_readahead() called in non-sleepable prog,program_load:program_context,-22,candidate100.verifier.gz
+58,__x64_sys_setfsgid,kernel,emitted,0,program_load,sleepable global function __x64_sys_setfsgid() called in non-sleepable prog,program_load:program_context,-22,candidate101.verifier.gz
+59,__x64_sys_setfsuid,kernel,emitted,0,program_load,sleepable global function __x64_sys_setfsuid() called in non-sleepable prog,program_load:program_context,-22,candidate102.verifier.gz
+60,__x64_sys_setgid,kernel,emitted,0,program_load,sleepable global function __x64_sys_setgid() called in non-sleepable prog,program_load:program_context,-22,candidate103.verifier.gz
+61,__x64_sys_setregid,kernel,emitted,0,program_load,sleepable global function __x64_sys_setregid() called in non-sleepable prog,program_load:program_context,-22,candidate104.verifier.gz
+62,__x64_sys_setresgid,kernel,emitted,0,program_load,sleepable global function __x64_sys_setresgid() called in non-sleepable prog,program_load:program_context,-22,candidate105.verifier.gz
+63,__x64_sys_setresuid,kernel,emitted,0,program_load,sleepable global function __x64_sys_setresuid() called in non-sleepable prog,program_load:program_context,-22,candidate106.verifier.gz
+64,__x64_sys_setreuid,kernel,emitted,0,program_load,sleepable global function __x64_sys_setreuid() called in non-sleepable prog,program_load:program_context,-22,candidate107.verifier.gz
+65,__x64_sys_settimeofday,kernel/time,emitted,0,program_load,sleepable global function __x64_sys_settimeofday() called in non-sleepable prog,program_load:program_context,-22,candidate108.verifier.gz
+66,__x64_sys_setuid,kernel,emitted,0,program_load,sleepable global function __x64_sys_setuid() called in non-sleepable prog,program_load:program_context,-22,candidate109.verifier.gz
+67,__x64_sys_sync_file_range,fs,emitted,0,program_load,sleepable global function __x64_sys_sync_file_range() called in non-sleepable prog,program_load:program_context,-22,candidate110.verifier.gz
+68,__x64_sys_sync_file_range2,fs,emitted,0,program_load,sleepable global function __x64_sys_sync_file_range2() called in non-sleepable prog,program_load:program_context,-22,candidate111.verifier.gz
+69,__x64_sys_tgkill,kernel,emitted,0,program_load,sleepable global function __x64_sys_tgkill() called in non-sleepable prog,program_load:program_context,-22,candidate112.verifier.gz
+70,__x64_sys_tkill,kernel,emitted,0,program_load,sleepable global function __x64_sys_tkill() called in non-sleepable prog,program_load:program_context,-22,candidate113.verifier.gz
+71,_perf_event_refresh,kernel/events,emitted,1,linked,linked,linked,0,
+72,_perf_event_reset,kernel/events,emitted,1,linked,linked,linked,0,
+73,account_process_tick,kernel/sched,emitted,1,linked,linked,linked,0,
+74,account_system_time,kernel/sched,emitted,1,linked,linked,linked,0,
+75,acpi_battery_refresh,drivers/acpi,emitted,0,program_load,sleepable global function acpi_battery_refresh() called in non-sleepable prog,program_load:program_context,-22,candidate122.verifier.gz
+76,acpi_check_address_range,drivers/acpi/acpica,emitted,0,program_load,sleepable global function acpi_check_address_range() called in non-sleepable prog,program_load:program_context,-22,candidate123.verifier.gz
+77,acpi_decode_space,drivers/acpi,emitted,1,linked,linked,linked,0,
+78,acpi_dev_free_resource_list,drivers/acpi,emitted,0,program_load,sleepable global function acpi_dev_free_resource_list() called in non-sleepable prog,program_load:program_context,-22,candidate126.verifier.gz
+79,acpi_dev_resource_io,drivers/acpi,emitted,1,linked,linked,linked,0,
+80,acpi_device_fix_up_power,drivers/acpi,emitted,0,program_load,sleepable global function acpi_device_fix_up_power() called in non-sleepable prog,program_load:program_context,-22,candidate129.verifier.gz
+81,acpi_device_setup_files,drivers/acpi,emitted,0,program_load,sleepable global function acpi_device_setup_files() called in non-sleepable prog,program_load:program_context,-22,candidate130.verifier.gz
+82,acpi_ec_start,drivers/acpi,emitted,0,program_load,sleepable global function acpi_ec_start() called in non-sleepable prog,program_load:program_context,-22,candidate131.verifier.gz
+83,acpi_ev_finish_gpe,drivers/acpi/acpica,emitted,1,linked,linked,linked,0,
+84,acpi_generic_device_attach,drivers/acpi,emitted,0,program_load,sleepable global function acpi_generic_device_attach() called in non-sleepable prog,program_load:program_context,-22,candidate134.verifier.gz
+85,acpi_hw_read_port,drivers/acpi/acpica,emitted,1,linked,linked,linked,0,
+86,acpi_idle_bm_check,drivers/acpi,emitted,0,program_load,sleepable global function acpi_idle_bm_check() called in non-sleepable prog,program_load:program_context,-22,candidate137.verifier.gz
+87,acpi_idle_rescan_dead_smt_siblings,drivers/acpi,emitted,0,program_load,sleepable global function acpi_idle_rescan_dead_smt_siblings() called in non-sleepable prog,program_load:program_context,-22,candidate138.verifier.gz
+88,acpi_power_off,drivers/acpi,emitted,0,program_load,sleepable global function acpi_power_off() called in non-sleepable prog,program_load:program_context,-22,candidate139.verifier.gz
+89,acpi_power_up_if_adr_present,drivers/acpi,emitted,0,program_load,sleepable global function acpi_power_up_if_adr_present() called in non-sleepable prog,program_load:program_context,-22,candidate140.verifier.gz
+90,acpi_processor_reevaluate_tstate,drivers/acpi,emitted,0,program_load,sleepable global function acpi_processor_reevaluate_tstate() called in non-sleepable prog,program_load:program_context,-22,candidate141.verifier.gz
+91,acpi_processor_set_throttling,drivers/acpi,emitted,0,program_load,sleepable global function acpi_processor_set_throttling() called in non-sleepable prog,program_load:program_context,-22,candidate142.verifier.gz
+92,acpi_processor_tstate_has_changed,drivers/acpi,emitted,0,program_load,sleepable global function acpi_processor_tstate_has_changed() called in non-sleepable prog,program_load:program_context,-22,candidate143.verifier.gz
+93,acpi_processor_unregister_idle_driver,drivers/acpi,emitted,0,program_load,sleepable global function acpi_processor_unregister_idle_driver() called in non-sleepable prog,program_load:program_context,-22,candidate144.verifier.gz
+94,acpi_reboot,drivers/acpi,emitted,0,program_load,sleepable global function acpi_reboot() called in non-sleepable prog,program_load:program_context,-22,candidate145.verifier.gz
+95,acpi_scan_add_handler_with_hotplug,drivers/acpi,emitted,0,program_load,sleepable global function acpi_scan_add_handler_with_hotplug() called in non-sleepable prog,program_load:program_context,-22,candidate146.verifier.gz
+96,acpi_sleep_state_supported,drivers/acpi,emitted,0,program_load,sleepable global function acpi_sleep_state_supported() called in non-sleepable prog,program_load:program_context,-22,candidate147.verifier.gz
+97,adjust_jiffies_till_sched_qs,kernel/rcu,emitted,1,linked,linked,linked,0,
+98,adl_hw_config,arch/x86/events/intel,emitted,0,program_load,sleepable global function adl_hw_config() called in non-sleepable prog,program_load:program_context,-22,candidate150.verifier.gz
+99,alarm_cancel,kernel/time,emitted,1,linked,linked,linked,0,
+100,alarmtimer_enqueue,kernel/time,emitted,1,linked,linked,linked,0,
+101,alloc_chrdev_region,fs,emitted,0,program_load,sleepable global function alloc_chrdev_region() called in non-sleepable prog,program_load:program_context,-22,candidate155.verifier.gz
+102,alps_command_mode_read_reg,drivers/input/mouse,emitted,0,program_load,sleepable global function alps_command_mode_read_reg() called in non-sleepable prog,program_load:program_context,-22,candidate156.verifier.gz
+103,alps_command_mode_write_reg,drivers/input/mouse,emitted,0,program_load,sleepable global function alps_command_mode_write_reg() called in non-sleepable prog,program_load:program_context,-22,candidate157.verifier.gz
+104,alps_poll,drivers/input/mouse,emitted,0,program_load,sleepable global function alps_poll() called in non-sleepable prog,program_load:program_context,-22,candidate158.verifier.gz
+105,alps_set_abs_params_v7,drivers/input/mouse,emitted,0,program_load,sleepable global function alps_set_abs_params_v7() called in non-sleepable prog,program_load:program_context,-22,candidate159.verifier.gz
+106,alps_set_slot,drivers/input/mouse,emitted,0,program_load,sleepable global function alps_set_slot() called in non-sleepable prog,program_load:program_context,-22,candidate160.verifier.gz
+107,amd_detect_prefcore,arch/x86/kernel/acpi,emitted,0,program_load,sleepable global function amd_detect_prefcore() called in non-sleepable prog,program_load:program_context,-22,candidate161.verifier.gz
+108,amd_e400_c1e_apic_setup,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+109,amd_event_sysfs_show,arch/x86/events/amd,emitted,1,linked,linked,linked,0,
+110,amd_get_highest_perf,arch/x86/kernel/acpi,emitted,0,program_load,sleepable global function amd_get_highest_perf() called in non-sleepable prog,program_load:program_context,-22,candidate166.verifier.gz
+111,amd_pmu_disable_all,arch/x86/events/amd,emitted,1,linked,linked,linked,0,
+112,amd_pmu_enable_all,arch/x86/events/amd,emitted,1,linked,linked,linked,0,
+113,amd_pmu_enable_event,arch/x86/events/amd,emitted,1,linked,linked,linked,0,
+114,amd_pmu_lbr_sched_task,arch/x86/events/amd,emitted,1,linked,linked,linked,0,
+115,amd_pmu_v2_disable_all,arch/x86/events/amd,emitted,1,linked,linked,linked,0,
+116,amd_pmu_v2_enable_all,arch/x86/events/amd,emitted,0,program_load,kfunc btf_id 41393 is not registered as a KOperation,program_load:koperation_registration,-2,candidate177.verifier.gz
+117,amd_pstate_change_mode_without_dvr_change,drivers/cpufreq,emitted,0,program_load,sleepable global function amd_pstate_change_mode_without_dvr_change() called in non-sleepable prog,program_load:program_context,-22,candidate178.verifier.gz
+118,amd_pstate_fast_switch,drivers/cpufreq,emitted,0,program_load,sleepable global function amd_pstate_fast_switch() called in non-sleepable prog,program_load:program_context,-22,candidate179.verifier.gz
+119,amd_pstate_set_driver,drivers/cpufreq,emitted,1,linked,linked,linked,0,
+120,amd_pstate_target,drivers/cpufreq,emitted,0,program_load,sleepable global function amd_pstate_target() called in non-sleepable prog,program_load:program_context,-22,candidate182.verifier.gz
+121,amd_pstate_verify,drivers/cpufreq,emitted,0,program_load,sleepable global function amd_pstate_verify() called in non-sleepable prog,program_load:program_context,-22,candidate183.verifier.gz
+122,anon_transport_class_unregister,drivers/base,emitted,0,program_load,sleepable global function anon_transport_class_unregister() called in non-sleepable prog,program_load:program_context,-22,candidate184.verifier.gz
+123,apic_soft_disable,arch/x86/kernel/apic,emitted,1,linked,linked,linked,0,
+124,arch_cpu_rescan_dead_smt_siblings,arch/x86/kernel,emitted,0,program_load,sleepable global function arch_cpu_rescan_dead_smt_siblings() called in non-sleepable prog,program_load:program_context,-22,candidate187.verifier.gz
+125,arch_cpuhp_cleanup_dead_cpu,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+126,arch_freq_get_on_cpu,arch/x86/kernel/cpu,emitted,0,program_load,sleepable global function arch_freq_get_on_cpu() called in non-sleepable prog,program_load:program_context,-22,candidate190.verifier.gz
+127,arch_prctl_spec_ctrl_set,arch/x86/kernel/cpu,emitted,1,linked,linked,linked,0,
+128,arch_report_meminfo,arch/x86/mm/pat,emitted,1,linked,linked,linked,0,
+129,arl_h_hw_config,arch/x86/events/intel,emitted,0,program_load,sleepable global function arl_h_hw_config() called in non-sleepable prog,program_load:program_context,-22,candidate195.verifier.gz
+130,arl_h_latency_data,arch/x86/events/intel,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate196.verifier.gz
+131,array_map_meta_equal,kernel/bpf,emitted,1,linked,linked,linked,0,
+132,attribute_container_add_class_device,drivers/base,emitted,0,program_load,sleepable global function attribute_container_add_class_device() called in non-sleepable prog,program_load:program_context,-22,candidate200.verifier.gz
+133,attribute_container_class_device_del,drivers/base,emitted,0,program_load,sleepable global function attribute_container_class_device_del() called in non-sleepable prog,program_load:program_context,-22,candidate201.verifier.gz
+134,available_policies_show,drivers/thermal,emitted,0,program_load,sleepable global function available_policies_show() called in non-sleepable prog,program_load:program_context,-22,candidate202.verifier.gz
+135,bad_area_nosemaphore,arch/x86/mm,emitted,0,program_load,sleepable global function bad_area_nosemaphore() called in non-sleepable prog,program_load:program_context,-22,candidate203.verifier.gz
+136,balance_dl,kernel/sched,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate204.verifier.gz
+137,balance_rt,kernel/sched,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate206.verifier.gz
+138,battery_hook_unregister,drivers/acpi,emitted,0,program_load,sleepable global function battery_hook_unregister() called in non-sleepable prog,program_load:program_context,-22,candidate208.verifier.gz
+139,bdi_set_max_bytes,mm,emitted,1,linked,linked,linked,0,
+140,bdi_set_max_ratio,mm,emitted,1,linked,linked,linked,0,
+141,bdi_set_max_ratio_no_scale,mm,emitted,1,linked,linked,linked,0,
+142,bp_constraints_is_locked,kernel/events,emitted,1,linked,linked,linked,0,
+143,bp_perf_event_destroy,kernel/events,emitted,0,program_load,sleepable global function bp_perf_event_destroy() called in non-sleepable prog,program_load:program_context,-22,candidate217.verifier.gz
+144,bpf_core_types_are_compat,kernel/bpf,emitted,0,program_load,sleepable global function bpf_core_types_are_compat() called in non-sleepable prog,program_load:program_context,-22,candidate218.verifier.gz
+145,bpf_iter_ksym_seq_show,kernel,emitted,0,program_load,sleepable global function bpf_iter_ksym_seq_show() called in non-sleepable prog,program_load:program_context,-22,candidate219.verifier.gz
+146,bpf_iter_ksym_seq_stop,kernel,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate220.verifier.gz
+147,bpf_iter_map_show_fdinfo,kernel/bpf,emitted,1,linked,linked,linked,0,
+148,bpf_ktime_get_coarse_ns,kernel/bpf,emitted,1,linked,linked,linked,0,
+149,bpf_strcasecmp,kernel/bpf,emitted,1,linked,linked,linked,0,
+150,bpf_strcasestr,kernel/bpf,emitted,1,linked,linked,linked,0,
+151,bpf_strchr,kernel/bpf,emitted,1,linked,linked,linked,0,
+152,bpf_strcmp,kernel/bpf,emitted,1,linked,linked,linked,0,
+153,bpf_strlen,kernel/bpf,emitted,1,linked,linked,linked,0,
+154,bpf_strncasecmp,kernel/bpf,emitted,1,linked,linked,linked,0,
+155,bpf_strncasestr,kernel/bpf,emitted,1,linked,linked,linked,0,
+156,bpf_strnstr,kernel/bpf,emitted,1,linked,linked,linked,0,
+157,bpf_strstr,kernel/bpf,emitted,1,linked,linked,linked,0,
+158,bpf_sys_close,kernel/bpf,emitted,0,program_load,sleepable global function bpf_sys_close() called in non-sleepable prog,program_load:program_context,-22,candidate243.verifier.gz
+159,bpf_vlog_finalize,kernel/bpf,emitted,0,program_load,sleepable global function bpf_vlog_finalize() called in non-sleepable prog,program_load:program_context,-22,candidate244.verifier.gz
+160,branch_type_fused,arch/x86/events,emitted,1,linked,linked,linked,0,
+161,bringup_hibernate_cpu,kernel,emitted,0,program_load,sleepable global function bringup_hibernate_cpu() called in non-sleepable prog,program_load:program_context,-22,candidate247.verifier.gz
+162,bts_event_del,arch/x86/events/intel,emitted,0,program_load,sleepable global function bts_event_del() called in non-sleepable prog,program_load:program_context,-22,candidate248.verifier.gz
+163,bts_event_destroy,arch/x86/events/intel,emitted,0,program_load,sleepable global function bts_event_destroy() called in non-sleepable prog,program_load:program_context,-22,candidate249.verifier.gz
+164,can_vma_merge_left,mm,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate250.verifier.gz
+165,can_vma_merge_right,mm,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate252.verifier.gz
+166,check_hw_exists,arch/x86/events,emitted,0,program_load,kfunc btf_id 41362 is not registered as a KOperation,program_load:koperation_registration,-2,candidate254.verifier.gz
+167,check_offline,drivers/acpi,emitted,0,program_load,sleepable global function check_offline() called in non-sleepable prog,program_load:program_context,-22,candidate255.verifier.gz
+168,class_destroy,drivers/base,emitted,0,program_load,sleepable global function class_destroy() called in non-sleepable prog,program_load:program_context,-22,candidate256.verifier.gz
+169,clockevents_config_and_register,kernel/time,emitted,1,linked,linked,linked,0,
+170,clockevents_update_freq,kernel/time,emitted,1,linked,linked,linked,0,
+171,clocksource_unregister,kernel/time,emitted,0,program_load,sleepable global function clocksource_unregister() called in non-sleepable prog,program_load:program_context,-22,candidate261.verifier.gz
+172,component_add,drivers/base,emitted,0,program_load,sleepable global function component_add() called in non-sleepable prog,program_load:program_context,-22,candidate262.verifier.gz
+173,component_add_typed,drivers/base,emitted,0,program_load,sleepable global function component_add_typed() called in non-sleepable prog,program_load:program_context,-22,candidate263.verifier.gz
+174,con_clear_unimap,drivers/tty/vt,emitted,0,program_load,sleepable global function con_clear_unimap() called in non-sleepable prog,program_load:program_context,-22,candidate264.verifier.gz
+175,con_put_char,drivers/tty/vt,emitted,0,program_load,sleepable global function con_put_char() called in non-sleepable prog,program_load:program_context,-22,candidate265.verifier.gz
+176,console_call_setup,kernel/printk,emitted,0,program_load,sleepable global function console_call_setup() called in non-sleepable prog,program_load:program_context,-22,candidate266.verifier.gz
+177,console_prepend_dropped,kernel/printk,emitted,1,linked,linked,linked,0,
+178,console_prepend_replay,kernel/printk,emitted,1,linked,linked,linked,0,
+179,console_resume,kernel/printk,emitted,0,program_load,sleepable global function console_resume() called in non-sleepable prog,program_load:program_context,-22,candidate271.verifier.gz
+180,core_pmu_enable_event,arch/x86/events/intel,emitted,1,linked,linked,linked,0,
+181,core_pmu_hw_config,arch/x86/events/intel,emitted,0,program_load,sleepable global function core_pmu_hw_config() called in non-sleepable prog,program_load:program_context,-22,candidate274.verifier.gz
+182,cpc_read_ffh,arch/x86/kernel/acpi,emitted,0,program_load,sleepable global function cpc_read_ffh() called in non-sleepable prog,program_load:program_context,-22,candidate275.verifier.gz
+183,cppc_get_auto_act_window,drivers/acpi,emitted,0,program_load,sleepable global function cppc_get_auto_act_window() called in non-sleepable prog,program_load:program_context,-22,candidate276.verifier.gz
+184,cppc_get_auto_sel,drivers/acpi,emitted,0,program_load,sleepable global function cppc_get_auto_sel() called in non-sleepable prog,program_load:program_context,-22,candidate277.verifier.gz
+185,cppc_get_desired_perf,drivers/acpi,emitted,0,program_load,sleepable global function cppc_get_desired_perf() called in non-sleepable prog,program_load:program_context,-22,candidate278.verifier.gz
+186,cppc_get_epp_perf,drivers/acpi,emitted,0,program_load,sleepable global function cppc_get_epp_perf() called in non-sleepable prog,program_load:program_context,-22,candidate279.verifier.gz
+187,cppc_get_highest_perf,drivers/acpi,emitted,0,program_load,sleepable global function cppc_get_highest_perf() called in non-sleepable prog,program_load:program_context,-22,candidate280.verifier.gz
+188,cppc_get_nominal_perf,drivers/acpi,emitted,0,program_load,sleepable global function cppc_get_nominal_perf() called in non-sleepable prog,program_load:program_context,-22,candidate281.verifier.gz
+189,cppc_get_perf_limited,drivers/acpi,emitted,0,program_load,sleepable global function cppc_get_perf_limited() called in non-sleepable prog,program_load:program_context,-22,candidate282.verifier.gz
+190,cppc_perf_ctrs_in_pcc,drivers/acpi,emitted,1,linked,linked,linked,0,
+191,cppc_set_auto_act_window,drivers/acpi,emitted,0,program_load,sleepable global function cppc_set_auto_act_window() called in non-sleepable prog,program_load:program_context,-22,candidate285.verifier.gz
+192,cppc_set_auto_sel,drivers/acpi,emitted,0,program_load,sleepable global function cppc_set_auto_sel() called in non-sleepable prog,program_load:program_context,-22,candidate286.verifier.gz
+193,cppc_set_enable,drivers/acpi,emitted,0,program_load,sleepable global function cppc_set_enable() called in non-sleepable prog,program_load:program_context,-22,candidate287.verifier.gz
+194,cppc_set_epp,drivers/acpi,emitted,0,program_load,sleepable global function cppc_set_epp() called in non-sleepable prog,program_load:program_context,-22,candidate288.verifier.gz
+195,cppc_set_perf_limited,drivers/acpi,emitted,0,program_load,sleepable global function cppc_set_perf_limited() called in non-sleepable prog,program_load:program_context,-22,candidate289.verifier.gz
+196,cpu_clock_event_add,kernel/events,emitted,1,linked,linked,linked,0,
+197,cpu_clock_event_del,kernel/events,emitted,1,linked,linked,linked,0,
+198,cpu_clock_event_init,kernel/events,emitted,1,linked,linked,linked,0,
+199,cpu_clock_event_read,kernel/events,emitted,1,linked,linked,linked,0,
+200,cpu_clock_event_start,kernel/events,emitted,1,linked,linked,linked,0,
+201,cpu_clock_event_stop,kernel/events,emitted,1,linked,linked,linked,0,
+202,cpu_has_cpufreq,drivers/acpi,emitted,0,program_load,sleepable global function cpu_has_cpufreq() called in non-sleepable prog,program_load:program_context,-22,candidate302.verifier.gz
+203,cpu_latency_qos_add_request,kernel/power,emitted,0,program_load,sleepable global function cpu_latency_qos_add_request() called in non-sleepable prog,program_load:program_context,-22,candidate303.verifier.gz
+204,cpu_latency_qos_update_request,kernel/power,emitted,0,program_load,sleepable global function cpu_latency_qos_update_request() called in non-sleepable prog,program_load:program_context,-22,candidate304.verifier.gz
+205,cpu_map_shared_cache,drivers/base,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate305.verifier.gz
+206,cpu_startup_entry,kernel/sched,emitted,0,program_load,sleepable global function cpu_startup_entry() called in non-sleepable prog,program_load:program_context,-22,candidate307.verifier.gz
+207,cpu_up,kernel,emitted,0,program_load,sleepable global function cpu_up() called in non-sleepable prog,program_load:program_context,-22,candidate308.verifier.gz
+208,cpufreq_generic_frequency_table_verify,drivers/cpufreq,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate309.verifier.gz
+209,cpufreq_generic_suspend,drivers/cpufreq,emitted,0,program_load,sleepable global function cpufreq_generic_suspend() called in non-sleepable prog,program_load:program_context,-22,candidate311.verifier.gz
+210,cpufreq_get,drivers/cpufreq,emitted,0,program_load,sleepable global function cpufreq_get() called in non-sleepable prog,program_load:program_context,-22,candidate312.verifier.gz
+211,cpufreq_get_hw_max_freq,drivers/cpufreq,emitted,0,program_load,sleepable global function cpufreq_get_hw_max_freq() called in non-sleepable prog,program_load:program_context,-22,candidate313.verifier.gz
+212,cpufreq_quick_get_max,drivers/cpufreq,emitted,0,program_load,sleepable global function cpufreq_quick_get_max() called in non-sleepable prog,program_load:program_context,-22,candidate314.verifier.gz
+213,cpufreq_ready_for_eas,drivers/cpufreq,emitted,0,program_load,sleepable global function cpufreq_ready_for_eas() called in non-sleepable prog,program_load:program_context,-22,candidate315.verifier.gz
+214,cpufreq_update_policy,drivers/cpufreq,emitted,0,program_load,sleepable global function cpufreq_update_policy() called in non-sleepable prog,program_load:program_context,-22,candidate316.verifier.gz
+215,cpuhp_cpufreq_online,drivers/cpufreq,emitted,0,program_load,sleepable global function cpuhp_cpufreq_online() called in non-sleepable prog,program_load:program_context,-22,candidate317.verifier.gz
+216,cpuidle_pause,drivers/cpuidle,emitted,0,program_load,sleepable global function cpuidle_pause() called in non-sleepable prog,program_load:program_context,-22,candidate318.verifier.gz
+217,cpuidle_pause_and_lock,drivers/cpuidle,emitted,0,program_load,sleepable global function cpuidle_pause_and_lock() called in non-sleepable prog,program_load:program_context,-22,candidate319.verifier.gz
+218,cpuidle_unregister,drivers/cpuidle,emitted,0,program_load,sleepable global function cpuidle_unregister() called in non-sleepable prog,program_load:program_context,-22,candidate320.verifier.gz
+219,cpumask_store,kernel,emitted,0,program_load,sleepable global function cpumask_store() called in non-sleepable prog,program_load:program_context,-22,candidate321.verifier.gz
+220,ct_irq_enter_irqson,kernel,emitted,1,linked,linked,linked,0,
+221,ct_irq_exit_irqson,kernel,emitted,1,linked,linked,linked,0,
+222,cypress_detect,drivers/input/mouse,emitted,0,program_load,sleepable global function cypress_detect() called in non-sleepable prog,program_load:program_context,-22,candidate326.verifier.gz
+223,dbg_release_bp_slot,kernel/events,emitted,1,linked,linked,linked,0,
+224,dbg_reserve_bp_slot,kernel/events,emitted,0,program_load,sleepable global function dbg_reserve_bp_slot() called in non-sleepable prog,program_load:program_context,-22,candidate329.verifier.gz
+225,decode_irq_flags,drivers/pnp/pnpacpi,emitted,1,linked,linked,linked,0,
+226,defer_console_output,kernel/printk,emitted,1,linked,linked,linked,0,
+227,dequeue_task_dl,kernel/sched,emitted,1,linked,linked,linked,0,
+228,device_link_del,drivers/base,emitted,0,program_load,sleepable global function device_link_del() called in non-sleepable prog,program_load:program_context,-22,candidate336.verifier.gz
+229,device_register,drivers/base,emitted,0,program_load,sleepable global function device_register() called in non-sleepable prog,program_load:program_context,-22,candidate337.verifier.gz
+230,devm_is_action_added,drivers/base,emitted,0,program_load,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate338.verifier.gz
+231,devmem_is_allowed,arch/x86/mm,emitted,1,linked,linked,linked,0,
+232,devpts_ptmx_path,fs/devpts,emitted,0,program_load,sleepable global function devpts_ptmx_path() called in non-sleepable prog,program_load:program_context,-22,candidate341.verifier.gz
+233,devpts_show_options,fs/devpts,emitted,1,linked,linked,linked,0,
+234,die,arch/x86/kernel,emitted,0,program_load,sleepable global function die() called in non-sleepable prog,program_load:program_context,-22,candidate344.verifier.gz
+235,die_addr,arch/x86/kernel,emitted,0,program_load,sleepable global function die_addr() called in non-sleepable prog,program_load:program_context,-22,candidate345.verifier.gz
+236,disable_local_APIC,arch/x86/kernel/apic,emitted,1,linked,linked,linked,0,
+237,disable_percpu_nmi,kernel/irq,emitted,1,linked,linked,linked,0,
+238,dma_direct_max_mapping_size,kernel/dma,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate350.verifier.gz
+239,dma_flags,drivers/pnp/pnpacpi,emitted,0,cold_link,entry_check,cold_link:entry_check,-91,candidate352.verifier.gz
+240,dma_get_required_mask,kernel/dma,emitted,1,linked,linked,linked,0,
+241,dma_map_resource,kernel/dma,emitted,1,linked,linked,linked,0,
+242,dma_map_sg_attrs,kernel/dma,emitted,1,linked,linked,linked,0,
+243,dma_max_mapping_size,kernel/dma,emitted,1,linked,linked,linked,0,
+244,dma_opt_mapping_size,kernel/dma,emitted,1,linked,linked,linked,0,
+245,dma_set_coherent_mask,kernel/dma,emitted,1,linked,linked,linked,0,
+246,dma_unmap_page_attrs,kernel/dma,emitted,1,linked,linked,linked,0,
+247,dma_unmap_resource,kernel/dma,emitted,1,linked,linked,linked,0,
+248,do_flush_tlb_all,arch/x86/mm,emitted,1,linked,linked,linked,0,
+249,do_timer,kernel/time,emitted,1,linked,linked,linked,0,
+250,do_trace_rdpmc,arch/x86/lib,emitted,1,linked,linked,linked,0,
+251,down_interruptible,kernel/locking,emitted,0,program_load,sleepable global function down_interruptible() called in non-sleepable prog,program_load:program_context,-22,candidate376.verifier.gz
+252,down_killable,kernel/locking,emitted,0,program_load,sleepable global function down_killable() called in non-sleepable prog,program_load:program_context,-22,candidate377.verifier.gz
+253,drain_all_pages,mm,emitted,0,program_load,sleepable global function drain_all_pages() called in non-sleepable prog,program_load:program_context,-22,candidate378.verifier.gz
+254,drain_vmap_area_work,mm,emitted,0,program_load,sleepable global function drain_vmap_area_work() called in non-sleepable prog,program_load:program_context,-22,candidate379.verifier.gz
+255,driver_deferred_probe_check_state,drivers/base,emitted,1,linked,linked,linked,0,
+256,dump_kernel_offset,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+257,e820__get_entry_type,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+258,enable_percpu_nmi,kernel/irq,emitted,1,linked,linked,linked,0,
+259,end_local_APIC_setup,arch/x86/kernel/apic,emitted,1,linked,linked,linked,0,
+260,entity_eligible,kernel/sched,emitted,1,linked,linked,linked,0,
+261,err_broadcast,kernel/time,emitted,1,linked,linked,linked,0,
+262,filemap_invalidate_pages,mm,emitted,0,program_load,sleepable global function filemap_invalidate_pages() called in non-sleepable prog,program_load:program_context,-22,candidate394.verifier.gz
+263,fill_mg_cmtime,fs,emitted,1,linked,linked,linked,0,
+264,finalize_late_load_amd,arch/x86/kernel/cpu/microcode,emitted,0,program_load,sleepable global function finalize_late_load_amd() called in non-sleepable prog,program_load:program_context,-22,candidate397.verifier.gz
+265,find_next_ancestor,fs/kernfs,emitted,0,program_load,replacement requires a scalar or void result,program_load:return_abi,-22,candidate398.verifier.gz
+266,fix_up_power_if_applicable,drivers/acpi,emitted,0,program_load,sleepable global function fix_up_power_if_applicable() called in non-sleepable prog,program_load:program_context,-22,candidate399.verifier.gz
+267,flush_all_rcu_sheaves,mm,emitted,0,program_load,sleepable global function flush_all_rcu_sheaves() called in non-sleepable prog,program_load:program_context,-22,candidate400.verifier.gz
+268,flush_rcu_work,kernel,emitted,0,program_load,sleepable global function flush_rcu_work() called in non-sleepable prog,program_load:program_context,-22,candidate401.verifier.gz
+269,flush_tlb_one_kernel,arch/x86/mm,emitted,1,linked,linked,linked,0,
+270,flush_work,kernel,emitted,0,program_load,sleepable global function flush_work() called in non-sleepable prog,program_load:program_context,-22,candidate404.verifier.gz
+271,fn_boot_it,drivers/tty/vt,emitted,0,program_load,sleepable global function fn_boot_it() called in non-sleepable prog,program_load:program_context,-22,candidate405.verifier.gz
+272,fn_enter,drivers/tty/vt,emitted,0,program_load,sleepable global function fn_enter() called in non-sleepable prog,program_load:program_context,-22,candidate406.verifier.gz
+273,fn_lastcons,drivers/tty/vt,emitted,1,linked,linked,linked,0,
+274,fn_null,drivers/tty/vt,emitted,1,linked,linked,linked,0,
+275,folio_end_dropbehind,mm,emitted,0,program_load,sleepable global function folio_end_dropbehind() called in non-sleepable prog,program_load:program_context,-22,candidate411.verifier.gz
+276,folio_end_writeback,mm,emitted,0,program_load,sleepable global function folio_end_writeback() called in non-sleepable prog,program_load:program_context,-22,candidate412.verifier.gz
+277,folio_end_writeback_no_dropbehind,mm,emitted,0,program_load,sleepable global function folio_end_writeback_no_dropbehind() called in non-sleepable prog,program_load:program_context,-22,candidate413.verifier.gz
+278,force_hpet_resume,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+279,force_page_cache_ra,mm,emitted,0,program_load,sleepable global function force_page_cache_ra() called in non-sleepable prog,program_load:program_context,-22,candidate416.verifier.gz
+280,fpu_sync_fpstate,arch/x86/kernel/fpu,emitted,1,linked,linked,linked,0,
+281,fred_sysvec_reschedule_ipi,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+282,freq_invariance_enable,arch/x86/kernel/cpu,emitted,1,linked,linked,linked,0,
+283,freq_invariance_set_perf_ratio,arch/x86/kernel/cpu,emitted,1,linked,linked,linked,0,
+284,futex_hash_allocate_default,kernel/futex,emitted,0,program_load,sleepable global function futex_hash_allocate_default() called in non-sleepable prog,program_load:program_context,-22,candidate425.verifier.gz
+285,futex_hash_prctl,kernel/futex,emitted,0,program_load,sleepable global function futex_hash_prctl() called in non-sleepable prog,program_load:program_context,-22,candidate426.verifier.gz
+286,fwnode_links_purge,drivers/base,emitted,0,program_load,sleepable global function fwnode_links_purge() called in non-sleepable prog,program_load:program_context,-22,candidate427.verifier.gz
+287,ged_remove,drivers/acpi,emitted,0,program_load,sleepable global function ged_remove() called in non-sleepable prog,program_load:program_context,-22,candidate428.verifier.gz
+288,generic_file_readonly_mmap_prepare,mm,emitted,1,linked,linked,linked,0,
+289,get_params,kernel/sched,emitted,1,linked,linked,linked,0,
+290,get_prio_dl,kernel/sched,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate433.verifier.gz
+291,give_up_console,drivers/tty/vt,emitted,0,program_load,sleepable global function give_up_console() called in non-sleepable prog,program_load:program_context,-22,candidate435.verifier.gz
+292,group_send_sig_info,kernel,emitted,0,program_load,sleepable global function group_send_sig_info() called in non-sleepable prog,program_load:program_context,-22,candidate436.verifier.gz
+293,has_capability_noaudit,kernel,emitted,1,linked,linked,linked,0,
+294,helper_multiple_ref_obj_use,kernel/bpf,emitted,0,cold_link,entry_check,cold_link:entry_check,-91,candidate439.verifier.gz
+295,hmac_sha224,lib/crypto,emitted,1,linked,linked,linked,0,
+296,hmac_sha224_final,lib/crypto,emitted,1,linked,linked,linked,0,
+297,hmac_sha256,lib/crypto,emitted,1,linked,linked,linked,0,
+298,hmac_sha256_final,lib/crypto,emitted,1,linked,linked,linked,0,
+299,hsw_hw_config,arch/x86/events/intel,emitted,0,program_load,sleepable global function hsw_hw_config() called in non-sleepable prog,program_load:program_context,-22,candidate449.verifier.gz
+300,hw_breakpoint_add,kernel/events,emitted,1,linked,linked,linked,0,
+301,hw_breakpoint_del,kernel/events,emitted,1,linked,linked,linked,0,
+302,hw_perf_event_destroy,arch/x86/events,emitted,0,program_load,sleepable global function hw_perf_event_destroy() called in non-sleepable prog,program_load:program_context,-22,candidate454.verifier.gz
+303,hw_perf_lbr_event_destroy,arch/x86/events,emitted,0,program_load,sleepable global function hw_perf_lbr_event_destroy() called in non-sleepable prog,program_load:program_context,-22,candidate455.verifier.gz
+304,hybrid_refresh_cpu_capacity_scaling,drivers/cpufreq,emitted,0,program_load,sleepable global function hybrid_refresh_cpu_capacity_scaling() called in non-sleepable prog,program_load:program_context,-22,candidate456.verifier.gz
+305,hybrid_update_capacity,drivers/cpufreq,emitted,0,program_load,sleepable global function hybrid_update_capacity() called in non-sleepable prog,program_load:program_context,-22,candidate457.verifier.gz
+306,i8042_enable_mux_ports,drivers/input/serio,emitted,1,linked,linked,linked,0,
+307,i8042_panic_blink,drivers/input/serio,emitted,1,linked,linked,linked,0,
+308,i8042_set_mux_mode,drivers/input/serio,emitted,1,linked,linked,linked,0,
+309,i8042_shutdown,drivers/input/serio,emitted,1,linked,linked,linked,0,
+310,iget_failed,fs,emitted,0,program_load,sleepable global function iget_failed() called in non-sleepable prog,program_load:program_context,-22,candidate466.verifier.gz
+311,init_dl_rq,kernel/sched,emitted,1,linked,linked,linked,0,
+312,input_event,drivers/input,emitted,0,program_load,sleepable global function input_event() called in non-sleepable prog,program_load:program_context,-22,candidate469.verifier.gz
+313,insert_resource,kernel,emitted,1,linked,linked,linked,0,
+314,intel_event_sysfs_show,arch/x86/events/intel,emitted,1,linked,linked,linked,0,
+315,intel_get_arch_pebs_data_config,arch/x86/events/intel,emitted,1,linked,linked,linked,0,
+316,intel_microcode_sanity_check,arch/x86/kernel/cpu/microcode,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate476.verifier.gz
+317,intel_pmu_add_event,arch/x86/events/intel,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate477.verifier.gz
+318,intel_pmu_assign_event,arch/x86/events/intel,emitted,1,linked,linked,linked,0,
+319,intel_pmu_del_event,arch/x86/events/intel,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate481.verifier.gz
+320,intel_pmu_enable_acr,arch/x86/events/intel,emitted,1,linked,linked,linked,0,
+321,intel_pmu_pebs_add,arch/x86/events/intel,emitted,1,linked,linked,linked,0,
+322,intel_pmu_pebs_del,arch/x86/events/intel,emitted,1,linked,linked,linked,0,
+323,intel_pmu_set_period,arch/x86/events/intel,emitted,1,linked,linked,linked,0,
+324,intel_pstate_cpu_offline,drivers/cpufreq,emitted,0,program_load,sleepable global function intel_pstate_cpu_offline() called in non-sleepable prog,program_load:program_context,-22,candidate491.verifier.gz
+325,intel_pstate_update_policies,drivers/cpufreq,emitted,0,program_load,sleepable global function intel_pstate_update_policies() called in non-sleepable prog,program_load:program_context,-22,candidate492.verifier.gz
+326,intel_pstate_verify_cpu_policy,drivers/cpufreq,emitted,1,linked,linked,linked,0,
+327,intel_pstste_sched_itmt_work_fn,drivers/cpufreq,emitted,0,program_load,sleepable global function intel_pstste_sched_itmt_work_fn() called in non-sleepable prog,program_load:program_context,-22,candidate495.verifier.gz
+328,intel_tfa_commit_scheduling,arch/x86/events/intel,emitted,1,linked,linked,linked,0,
+329,internal_add_timer,kernel/time,emitted,1,linked,linked,linked,0,
+330,intlog10,lib/math,emitted,1,linked,linked,linked,0,
+331,invalidate_inode_pages2,mm,emitted,0,program_load,sleepable global function invalidate_inode_pages2() called in non-sleepable prog,program_load:program_context,-22,candidate502.verifier.gz
+332,ioapic_suspend,arch/x86/kernel/apic,emitted,1,linked,linked,linked,0,
+333,iomem_is_exclusive,kernel,emitted,1,linked,linked,linked,0,
+334,irq_enter,kernel,emitted,1,linked,linked,linked,0,
+335,irq_matrix_remove_reserved,kernel/irq,emitted,1,linked,linked,linked,0,
+336,irq_set_msi_desc,kernel/irq,emitted,1,linked,linked,linked,0,
+337,is_acpi_data_node,drivers/acpi,emitted,1,linked,linked,linked,0,
+338,is_acpi_device_node,drivers/acpi,emitted,1,linked,linked,linked,0,
+339,is_software_node,drivers/base,emitted,1,linked,linked,linked,0,
+340,is_trap_insn,kernel/events,emitted,1,linked,linked,linked,0,
+341,k_cons,drivers/tty/vt,emitted,1,linked,linked,linked,0,
+342,k_csi,drivers/tty/vt,emitted,0,program_load,sleepable global function k_csi() called in non-sleepable prog,program_load:program_context,-22,candidate523.verifier.gz
+343,k_dead,drivers/tty/vt,emitted,0,program_load,sleepable global function k_dead() called in non-sleepable prog,program_load:program_context,-22,candidate524.verifier.gz
+344,k_dead2,drivers/tty/vt,emitted,0,program_load,sleepable global function k_dead2() called in non-sleepable prog,program_load:program_context,-22,candidate525.verifier.gz
+345,k_lowercase,drivers/tty/vt,emitted,1,linked,linked,linked,0,
+346,k_meta,drivers/tty/vt,emitted,0,program_load,sleepable global function k_meta() called in non-sleepable prog,program_load:program_context,-22,candidate528.verifier.gz
+347,k_unicode,drivers/tty/vt,emitted,0,program_load,sleepable global function k_unicode() called in non-sleepable prog,program_load:program_context,-22,candidate529.verifier.gz
+348,kbd_update_leds_helper,drivers/tty/vt,emitted,0,program_load,sleepable global function kbd_update_leds_helper() called in non-sleepable prog,program_load:program_context,-22,candidate530.verifier.gz
+349,kd_sound_helper,drivers/tty/vt,emitted,0,program_load,sleepable global function kd_sound_helper() called in non-sleepable prog,program_load:program_context,-22,candidate531.verifier.gz
+350,kernel_text_address,kernel,emitted,1,linked,linked,linked,0,
+351,kernfs_break_active_protection,fs/kernfs,emitted,1,linked,linked,linked,0,
+352,kill_pid_info,kernel,emitted,0,program_load,sleepable global function kill_pid_info() called in non-sleepable prog,program_load:program_context,-22,candidate536.verifier.gz
+353,kill_proc_info,kernel,emitted,0,program_load,sleepable global function kill_proc_info() called in non-sleepable prog,program_load:program_context,-22,candidate537.verifier.gz
+354,kmem_cache_shrink,mm,emitted,0,program_load,sleepable global function kmem_cache_shrink() called in non-sleepable prog,program_load:program_context,-22,candidate538.verifier.gz
+355,kswapd_clear_hopeless,mm,emitted,1,linked,linked,linked,0,
+356,kswapd_try_clear_hopeless,mm,emitted,1,linked,linked,linked,0,
+357,kthread_mod_delayed_work,kernel,emitted,1,linked,linked,linked,0,
+358,kthread_queue_delayed_work,kernel,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate545.verifier.gz
+359,ktime_get_clock_ts64,kernel/time,emitted,1,linked,linked,linked,0,
+360,lapic_shutdown,arch/x86/kernel/apic,emitted,1,linked,linked,linked,0,
+361,lapic_timer_set_oneshot,arch/x86/kernel/apic,emitted,1,linked,linked,linked,0,
+362,lapic_timer_set_periodic,arch/x86/kernel/apic,emitted,1,linked,linked,linked,0,
+363,lcm,lib/math,emitted,1,linked,linked,linked,0,
+364,lcm_not_zero,lib/math,emitted,1,linked,linked,linked,0,
+365,load_trampoline_pgtable,arch/x86/realmode,emitted,0,program_load,kfunc btf_id 41301 is not registered as a KOperation,program_load:koperation_registration,-2,candidate559.verifier.gz
+366,lru_add_drain_cpu_zone,mm,emitted,0,program_load,sleepable global function lru_add_drain_cpu_zone() called in non-sleepable prog,program_load:program_context,-22,candidate560.verifier.gz
+367,mask_and_ack_8259A,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+368,memory_block_size_bytes,arch/x86/mm,emitted,1,linked,linked,linked,0,
+369,microcode_bsp_syscore_resume,arch/x86/kernel/cpu/microcode,emitted,1,linked,linked,linked,0,
+370,mmap_action_prepare,mm,emitted,1,linked,linked,linked,0,
+371,msr_event_add,arch/x86/events,emitted,1,linked,linked,linked,0,
+372,msr_event_del,arch/x86/events,emitted,1,linked,linked,linked,0,
+373,msr_event_stop,arch/x86/events,emitted,1,linked,linked,linked,0,
+374,n_tty_receive_char_flow_ctrl,drivers/tty,emitted,0,program_load,sleepable global function n_tty_receive_char_flow_ctrl() called in non-sleepable prog,program_load:program_context,-22,candidate575.verifier.gz
+375,n_tty_receive_signal_char,drivers/tty,emitted,0,program_load,sleepable global function n_tty_receive_signal_char() called in non-sleepable prog,program_load:program_context,-22,candidate576.verifier.gz
+376,native_cpu_disable,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+377,native_machine_shutdown,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+378,nbcon_get_default_prio,kernel/printk,emitted,0,program_load,replacement requires a scalar or void result,program_load:return_abi,-22,candidate581.verifier.gz
+379,nbcon_reacquire_nobuf,kernel/printk,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate582.verifier.gz
+380,nmi_cpu_backtrace_handler,arch/x86/kernel/apic,emitted,1,linked,linked,linked,0,
+381,no_tty,drivers/tty,emitted,0,program_load,sleepable global function no_tty() called in non-sleepable prog,program_load:program_context,-22,candidate586.verifier.gz
+382,noirqdebug_setup,kernel/irq,emitted,1,linked,linked,linked,0,
+383,nr_free_buffer_pages,mm,emitted,1,linked,linked,linked,0,
+384,nvl_latency_data,arch/x86/events/intel,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate591.verifier.gz
+385,oom_killer_enable,mm,emitted,1,linked,linked,linked,0,
+386,oops_begin,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+387,pci_biosrom_size,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+388,pcpu_chunk_refresh_hint,mm,emitted,1,linked,linked,linked,0,
+389,perf_event_fd_array_map_free,kernel/bpf,emitted,0,program_load,sleepable global function perf_event_fd_array_map_free() called in non-sleepable prog,program_load:program_context,-22,candidate601.verifier.gz
+390,perf_event_read_local,kernel/events,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate602.verifier.gz
+391,perf_ibs_nmi_handler,arch/x86/events/amd,emitted,0,program_load,sleepable global function perf_ibs_nmi_handler() called in non-sleepable prog,program_load:program_context,-22,candidate604.verifier.gz
+392,perf_output_end,kernel/events,emitted,1,linked,linked,linked,0,
+393,pfnmap_untrack,arch/x86/mm/pat,emitted,1,linked,linked,linked,0,
+394,place_entity,kernel/sched,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate609.verifier.gz
+395,platform_add_devices,drivers/base,emitted,0,program_load,sleepable global function platform_add_devices() called in non-sleepable prog,program_load:program_context,-22,candidate611.verifier.gz
+396,platform_device_del,drivers/base,emitted,0,program_load,sleepable global function platform_device_del() called in non-sleepable prog,program_load:program_context,-22,candidate612.verifier.gz
+397,platform_device_release_full,drivers/base,emitted,0,program_load,sleepable global function platform_device_release_full() called in non-sleepable prog,program_load:program_context,-22,candidate613.verifier.gz
+398,pm_set_vt_switch,drivers/tty/vt,emitted,0,program_load,sleepable global function pm_set_vt_switch() called in non-sleepable prog,program_load:program_context,-22,candidate614.verifier.gz
+399,pnc_latency_data,arch/x86/events/intel,emitted,1,linked,linked,linked,0,
+400,pnp_activate_dev,drivers/pnp,emitted,0,program_load,sleepable global function pnp_activate_dev() called in non-sleepable prog,program_load:program_context,-22,candidate617.verifier.gz
+401,pnp_disable_dev,drivers/pnp,emitted,0,program_load,sleepable global function pnp_disable_dev() called in non-sleepable prog,program_load:program_context,-22,candidate618.verifier.gz
+402,pnp_init_resources,drivers/pnp,emitted,0,program_load,sleepable global function pnp_init_resources() called in non-sleepable prog,program_load:program_context,-22,candidate619.verifier.gz
+403,pnp_register_dma_resource,drivers/pnp,emitted,0,program_load,sleepable global function pnp_register_dma_resource() called in non-sleepable prog,program_load:program_context,-22,candidate620.verifier.gz
+404,power_supply_battery_info_get_prop,drivers/power/supply,emitted,1,linked,linked,linked,0,
+405,power_supply_show_property,drivers/power/supply,emitted,0,program_load,sleepable global function power_supply_show_property() called in non-sleepable prog,program_load:program_context,-22,candidate623.verifier.gz
+406,prepare_percpu_nmi,kernel/irq,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate624.verifier.gz
+407,print_cfs_rq,kernel/sched,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate626.verifier.gz
+408,print_dl_rq,kernel/sched,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate628.verifier.gz
+409,print_rt_rq,kernel/sched,emitted,1,linked,linked,linked,0,
+410,printk_legacy_allow_panic_sync,kernel/printk,emitted,1,linked,linked,linked,0,
+411,probe_8259A,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+412,proc_oom_score,fs/proc,emitted,1,linked,linked,linked,0,
+413,proc_sys_read,fs/proc,emitted,0,program_load,sleepable global function proc_sys_read() called in non-sleepable prog,program_load:program_context,-22,candidate638.verifier.gz
+414,proc_sys_write,fs/proc,emitted,0,program_load,sleepable global function proc_sys_write() called in non-sleepable prog,program_load:program_context,-22,candidate639.verifier.gz
+415,processor_get_cur_state,drivers/acpi,emitted,0,program_load,sleepable global function processor_get_cur_state() called in non-sleepable prog,program_load:program_context,-22,candidate640.verifier.gz
+416,processor_get_max_state,drivers/acpi,emitted,0,program_load,sleepable global function processor_get_max_state() called in non-sleepable prog,program_load:program_context,-22,candidate641.verifier.gz
+417,pt_event_add,arch/x86/events/intel,emitted,0,program_load,sleepable global function pt_event_add() called in non-sleepable prog,program_load:program_context,-22,candidate642.verifier.gz
+418,pt_event_del,arch/x86/events/intel,emitted,0,program_load,sleepable global function pt_event_del() called in non-sleepable prog,program_load:program_context,-22,candidate643.verifier.gz
+419,ptrace_fill_bp_fields,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+420,pty_install,drivers/tty,emitted,0,program_load,sleepable global function pty_install() called in non-sleepable prog,program_load:program_context,-22,candidate646.verifier.gz
+421,pty_show_fdinfo,drivers/tty,emitted,1,linked,linked,linked,0,
+422,pty_unix98_install,drivers/tty,emitted,0,program_load,sleepable global function pty_unix98_install() called in non-sleepable prog,program_load:program_context,-22,candidate649.verifier.gz
+423,put_prev_task_dl,kernel/sched,emitted,1,linked,linked,linked,0,
+424,put_queue_utf8,drivers/tty/vt,emitted,0,program_load,sleepable global function put_queue_utf8() called in non-sleepable prog,program_load:program_context,-22,candidate652.verifier.gz
+425,putconsxy,drivers/tty/vt,emitted,1,linked,linked,linked,0,
+426,queue_work_node,kernel,emitted,1,linked,linked,linked,0,
+427,queue_work_on,kernel,emitted,1,linked,linked,linked,0,
+428,ramfs_show_options,fs/ramfs,emitted,1,linked,linked,linked,0,
+429,random_write_iter,drivers/char,emitted,1,linked,linked,linked,0,
+430,rb_free_aux,kernel/events,emitted,0,program_load,sleepable global function rb_free_aux() called in non-sleepable prog,program_load:program_context,-22,candidate663.verifier.gz
+431,rcu_accelerate_cbs,kernel/rcu,emitted,1,linked,linked,linked,0,
+432,rcu_accelerate_cbs_unlocked,kernel/rcu,emitted,1,linked,linked,linked,0,
+433,rcu_advance_cbs,kernel/rcu,emitted,1,linked,linked,linked,0,
+434,rcu_init_geometry,kernel/rcu,emitted,1,linked,linked,linked,0,
+435,rcu_sync_dtor,kernel/rcu,emitted,0,program_load,sleepable global function rcu_sync_dtor() called in non-sleepable prog,program_load:program_context,-22,candidate672.verifier.gz
+436,rdmsrq_safe_on_cpu,arch/x86/lib,emitted,0,program_load,sleepable global function rdmsrq_safe_on_cpu() called in non-sleepable prog,program_load:program_context,-22,candidate673.verifier.gz
+437,recalc_sigpending,kernel,emitted,1,linked,linked,linked,0,
+438,register_btf_fmodret_id_set,kernel/bpf,emitted,0,program_load,sleepable global function register_btf_fmodret_id_set() called in non-sleepable prog,program_load:program_context,-22,candidate676.verifier.gz
+439,register_btf_kfunc_id_set,kernel/bpf,emitted,0,program_load,sleepable global function register_btf_kfunc_id_set() called in non-sleepable prog,program_load:program_context,-22,candidate677.verifier.gz
+440,release_child_resources,kernel,emitted,1,linked,linked,linked,0,
+441,rt_mutex_futex_trylock,kernel/locking,emitted,1,linked,linked,linked,0,
+442,rt_mutex_slowtrylock,kernel/locking,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate682.verifier.gz
+443,sched_set_fifo,kernel/sched/build_policy.c,emitted,1,linked,linked,linked,0,
+444,sched_set_fifo_low,kernel/sched/build_policy.c,emitted,1,linked,linked,linked,0,
+445,sched_set_fifo_secondary,kernel/sched/build_policy.c,emitted,1,linked,linked,linked,0,
+446,sched_setscheduler,kernel/sched/build_policy.c,emitted,1,linked,linked,linked,0,
+447,sched_setscheduler_nocheck,kernel/sched/build_policy.c,emitted,1,linked,linked,linked,0,
+448,sel_loadlut,drivers/tty/vt,emitted,0,program_load,sleepable global function sel_loadlut() called in non-sleepable prog,program_load:program_context,-22,candidate694.verifier.gz
+449,select_task_rq_dl,kernel/sched,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate695.verifier.gz
+450,select_task_rq_rt,kernel/sched,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate697.verifier.gz
+451,serial8250_fifo_wait_for_lsr_thre,drivers/tty/serial/8250,emitted,1,linked,linked,linked,0,
+452,serial8250_remove,drivers/tty/serial/8250,emitted,0,program_load,sleepable global function serial8250_remove() called in non-sleepable prog,program_load:program_context,-22,candidate701.verifier.gz
+453,serial8250_resume,drivers/tty/serial/8250,emitted,0,program_load,sleepable global function serial8250_resume() called in non-sleepable prog,program_load:program_context,-22,candidate702.verifier.gz
+454,serial_putc,drivers/tty/serial/8250,emitted,1,linked,linked,linked,0,
+455,set_cpus_allowed_fair,kernel/sched,emitted,1,linked,linked,linked,0,
+456,set_memory_enc_stop_conversion,arch/x86/mm/pat,emitted,0,program_load,sleepable global function set_memory_enc_stop_conversion() called in non-sleepable prog,program_load:program_context,-22,candidate707.verifier.gz
+457,set_pages_uc,arch/x86/mm/pat,emitted,0,program_load,sleepable global function set_pages_uc() called in non-sleepable prog,program_load:program_context,-22,candidate708.verifier.gz
+458,set_tsc_mode,arch/x86/kernel,emitted,0,program_load,kfunc btf_id 41301 is not registered as a KOperation,program_load:koperation_registration,-2,candidate709.verifier.gz
+459,set_vesa_blanking,drivers/tty/vt,emitted,0,program_load,sleepable global function set_vesa_blanking() called in non-sleepable prog,program_load:program_context,-22,candidate710.verifier.gz
+460,sha224,lib/crypto,emitted,1,linked,linked,linked,0,
+461,sha224_final,lib/crypto,emitted,1,linked,linked,linked,0,
+462,sha256,lib/crypto,emitted,1,linked,linked,linked,0,
+463,sha256_final,lib/crypto,emitted,1,linked,linked,linked,0,
+464,shmem_cppc_enable,drivers/cpufreq,emitted,0,program_load,sleepable global function shmem_cppc_enable() called in non-sleepable prog,program_load:program_context,-22,candidate719.verifier.gz
+465,shmem_get_epp,drivers/cpufreq,emitted,0,program_load,sleepable global function shmem_get_epp() called in non-sleepable prog,program_load:program_context,-22,candidate720.verifier.gz
+466,shmem_show_options,mm,emitted,1,linked,linked,linked,0,
+467,shrinker_register,mm,emitted,0,program_load,sleepable global function shrinker_register() called in non-sleepable prog,program_load:program_context,-22,candidate723.verifier.gz
+468,simple_rmdir,fs,emitted,0,program_load,sleepable global function simple_rmdir() called in non-sleepable prog,program_load:program_context,-22,candidate724.verifier.gz
+469,smp_kick_mwait_play_dead,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+470,smp_shutdown_nonboot_cpus,kernel,emitted,0,program_load,sleepable global function smp_shutdown_nonboot_cpus() called in non-sleepable prog,program_load:program_context,-22,candidate727.verifier.gz
+471,software_node_unregister,drivers/base,emitted,0,program_load,sleepable global function software_node_unregister() called in non-sleepable prog,program_load:program_context,-22,candidate728.verifier.gz
+472,speculation_ctrl_update,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+473,speculation_ctrl_update_current,arch/x86/kernel,emitted,1,linked,linked,linked,0,
+474,start_poll_synchronize_rcu_expedited_full,kernel/rcu,emitted,1,linked,linked,linked,0,
+475,start_tty,drivers/tty,emitted,1,linked,linked,linked,0,
+476,statmount_mnt_idmap,fs,emitted,0,program_load,"R1 type=mem_or_null expected=ptr_, trusted_ptr_, rcu_ptr_",program_load:other,-13,candidate737.verifier.gz
+477,store_hwp_dynamic_boost,drivers/cpufreq,emitted,0,program_load,sleepable global function store_hwp_dynamic_boost() called in non-sleepable prog,program_load:program_context,-22,candidate738.verifier.gz
+478,store_scaling_max_freq,drivers/cpufreq,emitted,0,program_load,sleepable global function store_scaling_max_freq() called in non-sleepable prog,program_load:program_context,-22,candidate739.verifier.gz
+479,store_scaling_min_freq,drivers/cpufreq,emitted,0,program_load,sleepable global function store_scaling_min_freq() called in non-sleepable prog,program_load:program_context,-22,candidate740.verifier.gz
+480,synaptics_init_absolute,drivers/input/mouse,emitted,0,program_load,sleepable global function synaptics_init_absolute() called in non-sleepable prog,program_load:program_context,-22,candidate741.verifier.gz
+481,synaptics_init_relative,drivers/input/mouse,emitted,0,program_load,sleepable global function synaptics_init_relative() called in non-sleepable prog,program_load:program_context,-22,candidate742.verifier.gz
+482,synaptics_mode_cmd,drivers/input/mouse,emitted,0,program_load,sleepable global function synaptics_mode_cmd() called in non-sleepable prog,program_load:program_context,-22,candidate743.verifier.gz
+483,synaptics_query_hardware,drivers/input/mouse,emitted,0,program_load,sleepable global function synaptics_query_hardware() called in non-sleepable prog,program_load:program_context,-22,candidate744.verifier.gz
+484,synaptics_reset,drivers/input/mouse,emitted,0,program_load,sleepable global function synaptics_reset() called in non-sleepable prog,program_load:program_context,-22,candidate745.verifier.gz
+485,synaptics_send_cmd,drivers/input/mouse,emitted,0,program_load,sleepable global function synaptics_send_cmd() called in non-sleepable prog,program_load:program_context,-22,candidate746.verifier.gz
+486,sync_overcommit_as,mm,emitted,1,linked,linked,linked,0,
+487,target_store,kernel,emitted,0,program_load,sleepable global function target_store() called in non-sleepable prog,program_load:program_context,-22,candidate749.verifier.gz
+488,task_clock_event_add,kernel/events,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate750.verifier.gz
+489,task_clock_event_del,kernel/events,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate752.verifier.gz
+490,task_clock_event_init,kernel/events,emitted,1,linked,linked,linked,0,
+491,task_clock_event_read,kernel/events,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate756.verifier.gz
+492,task_clock_event_start,kernel/events,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate758.verifier.gz
+493,task_clock_event_stop,kernel/events,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate760.verifier.gz
+494,task_tick_dl,kernel/sched,emitted,1,linked,linked,linked,0,
+495,task_vma_seq_show,kernel/bpf,emitted,0,program_load,sleepable global function task_vma_seq_show() called in non-sleepable prog,program_load:program_context,-22,candidate764.verifier.gz
+496,tasklet_action,kernel,emitted,1,linked,linked,linked,0,
+497,tasklet_hi_action,kernel,emitted,1,linked,linked,linked,0,
+498,thermal_cdev_update,drivers/thermal,emitted,0,program_load,sleepable global function thermal_cdev_update() called in non-sleepable prog,program_load:program_context,-22,candidate769.verifier.gz
+499,thermal_cdev_update_nocheck,drivers/thermal,emitted,0,program_load,sleepable global function thermal_cdev_update_nocheck() called in non-sleepable prog,program_load:program_context,-22,candidate770.verifier.gz
+500,thermal_thresholds_exit,drivers/thermal,emitted,0,program_load,sleepable global function thermal_thresholds_exit() called in non-sleepable prog,program_load:program_context,-22,candidate771.verifier.gz
+501,thermal_thresholds_flush,drivers/thermal,emitted,0,program_load,sleepable global function thermal_thresholds_flush() called in non-sleepable prog,program_load:program_context,-22,candidate772.verifier.gz
+502,thermal_zone_device_disable,drivers/thermal,emitted,0,program_load,sleepable global function thermal_zone_device_disable() called in non-sleepable prog,program_load:program_context,-22,candidate773.verifier.gz
+503,thermal_zone_device_enable,drivers/thermal,emitted,0,program_load,sleepable global function thermal_zone_device_enable() called in non-sleepable prog,program_load:program_context,-22,candidate774.verifier.gz
+504,thermal_zone_device_update,drivers/thermal,emitted,0,program_load,sleepable global function thermal_zone_device_update() called in non-sleepable prog,program_load:program_context,-22,candidate775.verifier.gz
+505,thermal_zone_set_trips,drivers/thermal,emitted,1,linked,linked,linked,0,
+506,tick_broadcast_update_freq,kernel/time,emitted,1,linked,linked,linked,0,
+507,tick_periodic,kernel/time,emitted,0,program_load,sleepable global function tick_periodic() called in non-sleepable prog,program_load:program_context,-22,candidate780.verifier.gz
+508,tick_resume,kernel/time,emitted,1,linked,linked,linked,0,
+509,timekeeping_syscore_resume,kernel/time,emitted,1,linked,linked,linked,0,
+510,timekeeping_syscore_suspend,kernel/time,emitted,1,linked,linked,linked,0,
+511,timer_delete,kernel/time,emitted,1,linked,linked,linked,0,
+512,timer_list_show,kernel/time,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate789.verifier.gz
+513,timer_shutdown,kernel/time,emitted,1,linked,linked,linked,0,
+514,to_utf8,drivers/tty/vt,emitted,0,program_load,sleepable global function to_utf8() called in non-sleepable prog,program_load:program_context,-22,candidate792.verifier.gz
+515,trace_syscall_enter,kernel/entry,emitted,1,linked,linked,linked,0,
+516,tracefs_d_release,fs/tracefs,emitted,0,program_load,sleepable global function tracefs_d_release() called in non-sleepable prog,program_load:program_context,-22,candidate795.verifier.gz
+517,tracefs_show_options,fs/tracefs,emitted,1,linked,linked,linked,0,
+518,transport_class_register,drivers/base,emitted,0,program_load,sleepable global function transport_class_register() called in non-sleepable prog,program_load:program_context,-22,candidate798.verifier.gz
+519,transport_class_unregister,drivers/base,emitted,0,program_load,sleepable global function transport_class_unregister() called in non-sleepable prog,program_load:program_context,-22,candidate799.verifier.gz
+520,transport_destroy_classdev,drivers/base,emitted,0,program_load,sleepable global function transport_destroy_classdev() called in non-sleepable prog,program_load:program_context,-22,candidate800.verifier.gz
+521,tty_buffer_flush_work,drivers/tty,emitted,0,program_load,sleepable global function tty_buffer_flush_work() called in non-sleepable prog,program_load:program_context,-22,candidate801.verifier.gz
+522,tty_buffer_request_room,drivers/tty,emitted,0,program_load,sleepable global function tty_buffer_request_room() called in non-sleepable prog,program_load:program_context,-22,candidate802.verifier.gz
+523,tty_port_destroy,drivers/tty,emitted,0,program_load,sleepable global function tty_port_destroy() called in non-sleepable prog,program_load:program_context,-22,candidate803.verifier.gz
+524,uart_unregister_driver,drivers/tty/serial,emitted,0,program_load,sleepable global function uart_unregister_driver() called in non-sleepable prog,program_load:program_context,-22,candidate804.verifier.gz
+525,unblank_screen,drivers/tty/vt,emitted,0,program_load,sleepable global function unblank_screen() called in non-sleepable prog,program_load:program_context,-22,candidate805.verifier.gz
+526,univ8250_console_setup,drivers/tty/serial/8250,emitted,0,program_load,R1 must be referenced or trusted,program_load:ownership,-22,candidate806.verifier.gz
+527,unregister_console,kernel/printk,emitted,0,program_load,sleepable global function unregister_console() called in non-sleepable prog,program_load:program_context,-22,candidate807.verifier.gz
+528,update_deadline,kernel/sched,emitted,1,linked,linked,linked,0,
+529,update_per_cpu_data_slice_size,drivers/base,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate810.verifier.gz
+530,update_region,drivers/tty/vt,emitted,1,linked,linked,linked,0,
+531,update_stibp_msr,arch/x86/kernel/cpu,emitted,1,linked,linked,linked,0,
+532,update_user_maps,drivers/tty/vt,emitted,0,program_load,sleepable global function update_user_maps() called in non-sleepable prog,program_load:program_context,-22,candidate816.verifier.gz
+533,user_enable_block_step,arch/x86/kernel,emitted,0,program_load,sleepable global function user_enable_block_step() called in non-sleepable prog,program_load:program_context,-22,candidate817.verifier.gz
+534,user_enable_single_step,arch/x86/kernel,emitted,0,program_load,sleepable global function user_enable_single_step() called in non-sleepable prog,program_load:program_context,-22,candidate818.verifier.gz
+535,vc_init,drivers/tty/vt,emitted,0,program_load,sleepable global function vc_init() called in non-sleepable prog,program_load:program_context,-22,candidate819.verifier.gz
+536,vcs_scr_writew,drivers/tty/vt,emitted,1,linked,linked,linked,0,
+537,vfs_get_fsid,fs,emitted,1,linked,linked,linked,0,
+538,vgacon_cursor,drivers/video/console,emitted,1,linked,linked,linked,0,
+539,vgacon_resize,drivers/video/console,emitted,1,linked,linked,linked,0,
+540,vm_area_unmap_pages,mm,emitted,1,linked,linked,linked,0,
+541,vma_needs_dirty_tracking,mm,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate830.verifier.gz
+542,vmf_insert_mixed,mm,emitted,0,program_load,sleepable global function vmf_insert_mixed() called in non-sleepable prog,program_load:program_context,-22,candidate832.verifier.gz
+543,vmf_insert_mixed_mkwrite,mm,emitted,0,program_load,sleepable global function vmf_insert_mixed_mkwrite() called in non-sleepable prog,program_load:program_context,-22,candidate833.verifier.gz
+544,vt_kdsetmode,drivers/tty/vt,emitted,0,program_load,sleepable global function vt_kdsetmode() called in non-sleepable prog,program_load:program_context,-22,candidate834.verifier.gz
+545,vt_move_to_console,drivers/tty/vt,emitted,0,program_load,sleepable global function vt_move_to_console() called in non-sleepable prog,program_load:program_context,-22,candidate835.verifier.gz
+546,vunmap_range,mm,emitted,1,linked,linked,linked,0,
+547,vunmap_range_noflush,mm,emitted,1,linked,linked,linked,0,
+548,wait_for_completion_io,kernel/sched,emitted,0,program_load,sleepable global function wait_for_completion_io() called in non-sleepable prog,program_load:program_context,-22,candidate840.verifier.gz
+549,wait_for_completion_io_timeout,kernel/sched,emitted,0,program_load,sleepable global function wait_for_completion_io_timeout() called in non-sleepable prog,program_load:program_context,-22,candidate841.verifier.gz
+550,wait_for_initramfs,init,emitted,0,program_load,sleepable global function wait_for_initramfs() called in non-sleepable prog,program_load:program_context,-22,candidate842.verifier.gz
+551,wake_up_all_idle_cpus,kernel,emitted,1,linked,linked,linked,0,
+552,wake_up_klogd,kernel/printk,emitted,1,linked,linked,linked,0,
+553,workqueue_unbound_housekeeping_update,kernel,emitted,0,program_load,sleepable global function workqueue_unbound_housekeeping_update() called in non-sleepable prog,program_load:program_context,-22,candidate847.verifier.gz
+554,x86_init_rdrand,arch/x86/kernel/cpu,emitted,1,linked,linked,linked,0,
+555,x86_match_min_microcode_rev,arch/x86/kernel/cpu,emitted,1,linked,linked,linked,0,
+556,x86_pmu_amd_ibs_dying_cpu,arch/x86/events/amd,emitted,0,program_load,kfunc btf_id 41363 is not registered as a KOperation,program_load:koperation_registration,-2,candidate852.verifier.gz
+557,x86_pmu_amd_ibs_starting_cpu,arch/x86/events/amd,emitted,0,program_load,kfunc btf_id 41363 is not registered as a KOperation,program_load:koperation_registration,-2,candidate853.verifier.gz
+558,x86_pmu_enable_event,arch/x86/events,emitted,1,linked,linked,linked,0,
+559,x86_vector_deactivate,arch/x86/kernel/apic,emitted,1,linked,linked,linked,0,
+560,x86_vector_select,arch/x86/kernel/apic,emitted,1,linked,linked,linked,0,
+561,yield,kernel/sched,emitted,0,program_load,sleepable global function yield() called in non-sleepable prog,program_load:program_context,-22,candidate860.verifier.gz
+562,zap_special_vma_range,mm,emitted,0,program_load,sleepable global function zap_special_vma_range() called in non-sleepable prog,program_load:program_context,-22,candidate861.verifier.gz
+563,zenbleed_check_cpu,arch/x86/kernel/cpu,emitted,1,linked,linked,linked,0,
+564,zhaoxin_event_sysfs_show,arch/x86/events/zhaoxin,emitted,1,linked,linked,linked,0,
+565,zone_pcp_disable,mm,emitted,0,program_load,sleepable global function zone_pcp_disable() called in non-sleepable prog,program_load:program_context,-22,candidate866.verifier.gz
