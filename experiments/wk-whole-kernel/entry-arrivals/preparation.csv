@@ -1,0 +1,7 @@
+function,status,stage,reason,diagnostic
+close_pipe_on_cpu,native,emit,native-entry: no_entry_trace_site,{}
+__set_tracer_option,native,emit,native-entry: no_entry_trace_site,{}
+ftrace_ops_assist_func,native,emit,native-entry: no_entry_trace_site,{}
+tp_rcu_cond_sync,emitted,,,{}
+uts_proc_notify,emitted,,,{}
+trace_init_global_iter,native,emit,native-entry: no_entry_trace_site,{}
