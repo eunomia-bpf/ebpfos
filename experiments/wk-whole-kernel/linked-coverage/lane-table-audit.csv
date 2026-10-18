@@ -2,6 +2,7 @@ function_table,flag,linked_names,already_in_union,withheld_earlier_P_contexts,un
 experiments/p-asm-files/binding-class-20261018/headline.csv,linked_together,143,143,,
 experiments/p-asm-files/binding-class-20261018/live/candidates.csv,linked,143,143,,
 experiments/p-asm-files/binding-class-20261018/live/functions.csv,linked,143,143,,
+experiments/p-asm-files/binding-final-20261018/live/functions.csv,linked,14,14,,
 experiments/p-asm-files/binding-latest-20261018/live/functions.csv,linked,22,22,,
 experiments/p-asm-files/binding-next-20261018/headline.csv,linked_together,7,7,,
 experiments/p-asm-files/binding-next-20261018/live/functions.csv,linked,7,7,,

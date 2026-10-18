@@ -1,0 +1,7 @@
+metric,value
+canonical_roots,20965
+verdict_cache_reused,6864
+named_root_admissions,4573
+subprogram_records,12260
+new_compiler_calls_from_reader,0
+new_KVM_calls_from_reader,0

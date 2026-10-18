@@ -1,0 +1,23 @@
+normalized_cause,functions,owner
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",15,V
+offset_bounds: math between mem pointer and register with unbounded min value is not allowed,14,V
+offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,9,V
+offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,5,V
+pointer_provenance: # invalid mem access 'scalar',5,V
+ownership: # must be referenced or trusted,4,U
+pointer_provenance: Possibly NULL pointer passed to trusted arg4,4,V
+"offset_bounds: # unbounded memory access, make sure to bounds check any such access",4,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",4,V
+offset_bounds: value -# makes trusted_ptr_ pointer be out of bounds,2,V
+other: # cannot write into rdonly_untrusted_mem,2,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg2,1,V
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,1,V
+btf_metadata: pointer store: stored value is not a BTF pointer,1,V
+offset_bounds: value -# makes mem pointer be out of bounds,1,V
+other: # is ptr_<type> invalid negative access: off=-#,1,V
+pointer_provenance: # invalid mem access 'mem_or_null',1,V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,1,V
+"lock_state: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",1,U
+other: kernel function kfree args## pointer type UNKNOWN  is not supported,1,V
+other: # type=scalar expected=fp,1,V
+offset_bounds: value -# makes ptr_ pointer be out of bounds,1,V

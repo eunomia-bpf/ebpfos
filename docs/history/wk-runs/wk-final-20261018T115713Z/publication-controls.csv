@@ -1,0 +1,3 @@
+case,before_git_mutations,after_git_mutations,new_commits,scope
+unchanged phase repeated one second later,add;push;add;push,add;push,0,temporary local repository
+full publisher host suite,not applicable,11 methods pass,temporary test histories only,rate limits; explicit paths; push retry; shared-file ownership

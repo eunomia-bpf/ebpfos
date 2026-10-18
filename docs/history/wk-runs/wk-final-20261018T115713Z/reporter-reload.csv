@@ -1,0 +1,5 @@
+script,previous_pid,reloaded_pid,reason,compiler_supervisor_restarted
+publication.py,516233,929868,adopt no-change-flush mutation interval,False
+linked_coverage.py,516235,929869,adopt no-change-flush mutation interval,False
+hint_triage.py,516237,929870,adopt no-change-flush mutation interval,False
+open_image_frontier.py,674212,929871,adopt no-change-flush mutation interval,False

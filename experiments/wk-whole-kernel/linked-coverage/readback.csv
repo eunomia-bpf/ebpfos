@@ -297,6 +297,13 @@ P-binding-class-20261018,decoded_nonzero_targets,1144
 P-binding-class-20261018,controller_errors,0
 P-binding-class-20261018,normal_restored,143
 P-binding-class-20261018,failure_restored,143
+P-binding-final-20261018,functions,14
+P-binding-final-20261018,entry_byte_checks,70
+P-binding-final-20261018,decoded_nonzero_targets,28
+P-binding-final-20261018,controller_errors,0
+P-binding-final-20261018,normal_restored,14
+P-binding-final-20261018,named_workload_windows,6
+P-binding-final-20261018,forced_failure_guests,0
 P-binding-latest-20261018,functions,22
 P-binding-latest-20261018,entry_byte_checks,110
 P-binding-latest-20261018,decoded_nonzero_targets,44

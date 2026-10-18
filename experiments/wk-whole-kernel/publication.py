@@ -127,6 +127,9 @@ def _flush(root, path, state, now, completed_run=None):
         if not published(root, paths):
             raise RuntimeError('WK selected evidence has not been pushed')
         state['paths'] = {}
+        # A completed no-change flush also holds the shared mutation interval.
+        # Otherwise unchanged reporters stage/push again on every watch tick.
+        state['last'] = now
         save(path, state)
     return True
 

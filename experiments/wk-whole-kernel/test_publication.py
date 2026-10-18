@@ -151,5 +151,18 @@ class Publication(unittest.TestCase):
         self.assertTrue(publication.flush(self.root,now=self.previous+3600))
         self.assertEqual(self.count(),3)
 
+    def test_unchanged_phase_does_not_repeat_git_mutations_after_cooldown(self):
+        actual=publication.git
+        mutations=[]
+        def observe(root,*args):
+            if args[0] in ['add','commit','push']:mutations.append(args[0])
+            return actual(root,*args)
+        with patch.object(publication,'git',side_effect=observe):
+            self.assertTrue(publication.submit(self.root,['initial'],now=self.previous+1800))
+            self.assertEqual(mutations,['add','push'])
+            self.assertTrue(publication.submit(self.root,['initial'],now=self.previous+1801))
+            self.assertEqual(mutations,['add','push'])
+        self.assertEqual(self.count(),1)
+
 
 if __name__=='__main__':unittest.main()

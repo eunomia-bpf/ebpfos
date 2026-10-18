@@ -1,0 +1,1000 @@
+function,id,cause,owner,own_body_verdict,load_rc,own_PC,load_PC,failed_subprogram
+set_secondary_fwnode,18492,other: pointer store: immediate is not a nullable null pointer,V,rejected,-13,7,7,set_secondary_fwnode
+set_primary_fwnode,18493,other: pointer store: stored value is untrusted or expired,V,rejected,-13,15,15,set_primary_fwnode
+__device_link_del,18498,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+cleanup_glue_dir,18499,ownership: # must be referenced or trusted,U,rejected,-22,16,16,cleanup_glue_dir
+device_link_release_fn,18501,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+device_online,18509,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,rejected,-13,45,45,device_online
+device_for_each_child,18512,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,7,
+dev_printk_emit,18519,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,50,50,dev_printk_emit
+kill_device,18523,other: pointer store: destination is not writable,V,rejected,-13,14,14,kill_device
+get_device,18524,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),V,rejected,-22,20,20,get_device
+get_dev_from_fwnode,18525,other: pointer store: destination is not writable,V,rejected,-13,13,13,get_dev_from_fwnode
+fwnode_links_purge_consumers,18527,other: pointer store: destination is not writable,V,rejected,-13,35,35,fwnode_links_purge_consumers
+devm_attr_group_remove,18529,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,20,20,devm_attr_group_remove
+device_store_ulong,18531,memory_bounds: access beyond BTF type bounds,V,rejected,-13,29,29,device_store_ulong
+device_store_int,18532,memory_bounds: access beyond BTF type bounds,V,rejected,-13,36,36,device_store_int
+device_set_of_node_from_dev,18538,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,-13,10,10,device_set_of_node_from_dev
+device_remove_groups,18542,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,11,11,device_remove_groups
+device_initialize,18547,ownership: # must be referenced or trusted,U,rejected,-22,15,15,device_initialize
+klist_children_get,18549,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+klist_children_put,18550,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+dev_set_name,18551,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,45,45,dev_set_name
+fw_devlink_link_device,18556,ownership: # must be referenced or trusted,U,rejected,-22,14,14,fw_devlink_link_device
+fw_devlink_unblock_consumers,18557,memory_bounds: access beyond BTF type bounds,V,rejected,-13,32,32,fw_devlink_unblock_consumers
+fw_devlink_parse_fwtree,18558,call_structure: recursive call,SC,not_checked,-22,,,
+__fw_devlink_link_to_consumers,18559,memory_bounds: access beyond BTF type bounds,V,rejected,-13,17,17,__fw_devlink_link_to_consumers
+__fw_devlink_link_to_suppliers,18560,call_structure: recursive call,SC,not_checked,-22,,,
+fwnode_is_ancestor_of,18562,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,49,49,fwnode_is_ancestor_of
+__fw_devlink_relax_cycles,18563,call_structure: recursive call,SC,not_checked,-22,,,
+fwnode_get_next_parent_dev,18564,other: pointer store: destination is not writable,V,rejected,-13,31,31,fwnode_get_next_parent_dev
+fwnode_init_without_drv,18566,other: pointer store: destination is not writable,V,rejected,-13,13,13,fwnode_init_without_drv
+device_link_init_status,18568,other: # type=scalar expected=fp,V,not_checked,-22,,7,
+devices_kset_move_last,18570,ownership: # must be referenced or trusted,U,rejected,-22,11,11,devices_kset_move_last
+class_dir_release,18571,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+class_dir_child_ns_type,18572,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+device_release,18573,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+device_namespace,18574,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,7,7,device_namespace
+device_get_ownership,18575,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,11,11,device_get_ownership
+dev_attr_store,18577,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,9,
+devices_kset_move_after,18580,ownership: # must be referenced or trusted,U,rejected,-22,17,17,devices_kset_move_after
+devices_kset_move_before,18581,ownership: # must be referenced or trusted,U,rejected,-22,17,17,devices_kset_move_before
+device_match_type,18582,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+device_match_of_node,18583,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+device_match_name,18584,other: # type=scalar expected=fp,V,rejected,-13,39,39,device_match_name
+device_match_fwnode,18585,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+device_link_wait_removal,18590,ownership: # must be referenced or trusted,U,rejected,-22,8,8,device_link_wait_removal
+device_find_child,18596,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,7,
+device_create_release,18600,other: kernel function kfree args## pointer type UNKNOWN  is not supported,V,rejected,-22,7,7,device_create_release
+device_create_file,18601,ownership: # must be referenced or trusted,U,rejected,-22,11,11,device_create_file
+device_create_bin_file,18602,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-3,,4,
+device_add_groups,18605,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,12,12,device_add_groups
+dev_warn_probe,18606,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,52,52,dev_warn_probe
+dev_err_probe,18609,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,52,52,dev_err_probe
+dev_driver_string,18610,return_abi: At subprogram exit the register # is not a scalar value (map_value),V,rejected,-22,49,49,dev_driver_string
+root_device_release,18618,other: kernel function kfree args## pointer type UNKNOWN  is not supported,V,rejected,-22,7,7,root_device_release
+device_links_supplier_sync_state_resume,18620,ownership: # must be referenced or trusted,U,rejected,-22,50,50,device_links_supplier_sync_state_resume
+__device_links_queue_sync_state,18621,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,rejected,-13,60,60,__device_links_queue_sync_state
+device_links_flush_sync_list,18622,other: pointer store: destination is not writable,V,rejected,-13,18,18,device_links_flush_sync_list
+__fwnode_link_add,18628,memory_bounds: access beyond BTF type bounds,V,rejected,-13,21,21,__fwnode_link_add
+fwnode_links_purge_suppliers,18630,other: # is ptr_<type> invalid negative access: off=-#,V,rejected,-13,31,31,fwnode_links_purge_suppliers
+fw_devlink_refresh_fwnode,18631,other: pointer store: destination is not writable,V,rejected,-13,15,15,fw_devlink_refresh_fwnode
+fw_devlink_pickup_dangling_consumers,18632,ownership: # must be referenced or trusted,U,rejected,-22,27,27,fw_devlink_pickup_dangling_consumers
+__fw_devlink_pickup_dangling_consumers,18633,call_structure: recursive call,SC,not_checked,-22,,,
+device_links_read_unlock,18635,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,rejected,-22,18,18,device_links_read_unlock
+device_pm_move_to_tail,18638,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+device_links_force_bind,18641,memory_bounds: access beyond BTF type bounds,V,rejected,-13,29,29,device_links_force_bind
+device_links_no_driver,18645,memory_bounds: access beyond BTF type bounds,V,rejected,-13,28,28,device_links_no_driver
+__device_links_no_driver,18646,memory_bounds: access beyond BTF type bounds,V,rejected,-13,15,15,__device_links_no_driver
+device_links_driver_cleanup,18647,memory_bounds: access beyond BTF type bounds,V,rejected,-13,30,30,device_links_driver_cleanup
+device_links_busy,18648,memory_bounds: access beyond BTF type bounds,V,rejected,-13,28,28,device_links_busy
+device_links_unbind_consumers,18649,memory_bounds: access beyond BTF type bounds,V,rejected,-13,28,28,device_links_unbind_consumers
+fw_devlink_no_driver,18652,other: # is ptr_<type> invalid negative access: off=-#,V,rejected,-13,9,9,fw_devlink_no_driver
+virtual_device_parent,18658,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",V,rejected,-13,14,14,virtual_device_parent
+device_get_devnode,18659,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,68,68,device_get_devnode
+dev_uevent_name,18662,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+subsys_virtual_register,18666,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",V,rejected,-13,19,19,subsys_virtual_register
+bus_to_subsys,18669,ownership: # must be referenced or trusted,U,rejected,-22,12,12,bus_to_subsys
+system_root_device_release,18670,other: kernel function kfree args## pointer type UNKNOWN  is not supported,V,rejected,-22,7,7,system_root_device_release
+bus_unregister,18671,ownership: # must be referenced or trusted,U,rejected,-22,14,14,bus_unregister
+bus_find_device,18675,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,8,
+bus_rescan_devices_helper,18676,other: pointer store: destination is not writable,V,rejected,-13,26,26,bus_rescan_devices_helper
+bus_create_file,18679,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,rejected,-13,18,18,bus_create_file
+klist_devices_get,18680,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+klist_devices_put,18681,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+add_probe_files,18682,ownership: # must be referenced or trusted,U,rejected,-22,9,9,add_probe_files
+remove_probe_files,18683,ownership: # must be referenced or trusted,U,rejected,-22,10,10,remove_probe_files
+bus_release,18684,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+bus_attr_show,18685,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,6,
+bus_attr_store,18686,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,9,
+subsys_system_register,18687,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,15,15,subsys_system_register
+subsys_interface_unregister,18688,ownership: # must be referenced or trusted,U,rejected,-22,9,9,subsys_interface_unregister
+subsys_interface_register,18689,ownership: # must be referenced or trusted,U,rejected,-22,9,9,subsys_interface_register
+driver_find,18690,ownership: # must be referenced or trusted,U,rejected,-22,19,19,driver_find
+device_reprobe,18691,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,rejected,-13,14,14,device_reprobe
+bus_sort_breadthfirst,18693,memory_bounds: access beyond BTF type bounds,V,rejected,-13,35,35,bus_sort_breadthfirst
+bus_for_each_dev,18695,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,8,
+bus_get_kset,18697,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),V,rejected,-22,12,12,bus_get_kset
+bus_get_dev_root,18698,other: pointer store: destination is not writable,V,rejected,-13,17,17,bus_get_dev_root
+bus_for_each_drv,18699,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,8,
+bus_probe_device,18704,ownership: # must be referenced or trusted,U,rejected,-22,11,11,bus_probe_device
+uevent_store.22475,18710,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,16,16,uevent_store.22475
+driver_release,18711,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+drv_attr_show,18712,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,6,
+drv_attr_store,18713,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,9,
+bus_notify,18715,ownership: # must be referenced or trusted,U,rejected,-22,15,15,bus_notify
+deferred_probe_exit,18719,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+deferred_probe_timeout_setup,18721,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+deferred_probe_work_func,18723,memory_bounds: access beyond BTF type bounds,V,rejected,-13,32,32,deferred_probe_work_func
+driver_deferred_probe_add,18727,other: pointer store: stored value is untrusted or expired,V,rejected,-13,35,35,driver_deferred_probe_add
+driver_allows_async_probing,18728,other: kernel function parse_option_str args## pointer type INT char is not supported,V,rejected,-22,16,16,driver_allows_async_probing
+__driver_attach_async_helper,18729,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,5,
+__device_driver_lock,18730,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+driver_probe_device,18731,pointer_provenance: Possibly NULL pointer passed to trusted arg4,V,admitted,-13,,48,__ebpfos_storage_native___wake_up_common_lock
+__device_driver_unlock,18732,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+driver_deferred_probe_trigger,18734,ownership: # must be referenced or trusted,U,rejected,-22,70,70,driver_deferred_probe_trigger
+device_unbind_cleanup,18740,other: kernel function kfree args## pointer type UNKNOWN  is not supported,V,rejected,-22,28,28,device_unbind_cleanup
+driver_deferred_probe_del,18741,other: pointer store: destination is not writable,V,rejected,-13,32,32,driver_deferred_probe_del
+state_synced_store,18743,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",V,rejected,-13,19,19,state_synced_store
+device_release_driver,18744,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,rejected,-13,9,9,device_release_driver
+device_release_driver_internal,18745,ownership: # must be referenced or trusted,U,rejected,-22,75,75,device_release_driver_internal
+device_driver_attach,18747,ownership: # must be referenced or trusted,U,rejected,-22,14,14,device_driver_attach
+deferred_probe_extend_timeout,18759,ownership: # must be referenced or trusted,U,rejected,-22,21,21,deferred_probe_extend_timeout
+driver_probe_done,18760,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+device_initial_probe,18761,ownership: # must be referenced or trusted,U,rejected,-22,11,11,device_initial_probe
+device_driver_detach,18762,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,rejected,-13,11,11,device_driver_detach
+unregister_syscore,18764,other: pointer store: destination is not writable,V,rejected,-13,26,26,unregister_syscore
+driver_unregister,18767,ownership: # must be referenced or trusted,U,rejected,-22,12,12,driver_unregister
+driver_for_each_device,18771,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,9,
+driver_find_device,18772,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,9,
+driver_create_file,18773,ownership: # must be referenced or trusted,U,rejected,-22,14,14,driver_create_file
+driver_add_groups,18774,ownership: # must be referenced or trusted,U,rejected,-22,15,15,driver_add_groups
+driver_remove_groups,18775,ownership: # must be referenced or trusted,U,rejected,-22,14,14,driver_remove_groups
+class_unregister,18777,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,16,16,class_unregister
+class_to_subsys,18778,ownership: # must be referenced or trusted,U,rejected,-22,12,12,class_to_subsys
+klist_class_dev_get,18781,memory_bounds: access beyond BTF type bounds,V,rejected,-13,6,6,klist_class_dev_get
+klist_class_dev_put,18782,memory_bounds: access beyond BTF type bounds,V,rejected,-13,7,7,klist_class_dev_put
+class_release,18783,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+class_child_ns_type,18784,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+class_attr_show,18785,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,6,
+class_attr_store,18786,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,9,
+class_interface_unregister,18788,ownership: # must be referenced or trusted,U,rejected,-22,11,11,class_interface_unregister
+class_dev_iter_next,18790,memory_bounds: access beyond BTF type bounds,V,rejected,-13,14,14,class_dev_iter_next
+class_dev_iter_exit,18791,ownership: # must be referenced or trusted,U,rejected,-22,10,10,class_dev_iter_exit
+class_interface_register,18792,ownership: # must be referenced or trusted,U,rejected,-22,10,10,class_interface_register
+class_for_each_device,18793,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,8,
+class_find_device,18794,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,8,
+class_create_file_ns,18796,ownership: # must be referenced or trusted,U,rejected,-22,23,23,class_create_file_ns
+class_create_release,18798,other: kernel function kfree args## pointer type UNKNOWN  is not supported,V,rejected,-22,7,7,class_create_release
+class_compat_unregister,18799,ownership: # must be referenced or trusted,U,rejected,-22,11,11,class_compat_unregister
+class_compat_register,18801,ownership: # must be referenced or trusted,U,rejected,-22,12,12,class_compat_register
+class_compat_create_link,18802,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,22,22,class_compat_create_link
+classes_init,18803,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",V,rejected,-13,6,6,classes_init
+platform_unregister_drivers,18804,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,V,admitted,-22,,63,platform_unregister_drivers.bounded.step
+platform_get_resource_byname,18807,other: # type=scalar expected=fp,V,rejected,-13,75,75,platform_get_resource_byname
+platform_get_resource,18808,verifier_limit: The sequence of # jumps is too complex.,U,rejected,-7,62,62,platform_get_resource
+platform_get_mem_or_io,18809,verifier_limit: The sequence of # jumps is too complex.,U,rejected,-7,55,55,platform_get_mem_or_io
+__platform_match,18816,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,10,10,__platform_match
+platform_match,18817,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,4,
+platform_remove,18820,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+platform_shutdown,18821,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+platform_device_add_resources,18833,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,99,99,platform_device_add_resources
+platform_device_add_data,18834,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,7,
+platform_device_release,18837,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+platform_device_put,18839,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__platform_driver_register,18847,other: cannot access ptr member name with moff # in struct bus_type with off # size #,V,rejected,-13,9,9,__platform_driver_register
+is_bound_to_driver,18849,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+early_platform_cleanup,18851,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+get_cpu_device,18853,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),V,rejected,-22,30,30,get_cpu_device
+cpu_is_hotpluggable,18859,other: # is ptr_<type> invalid negative access: off=-#,V,rejected,-13,31,31,cpu_is_hotpluggable
+device_create_release.22633,18861,other: kernel function kfree args## pointer type UNKNOWN  is not supported,V,rejected,-22,7,7,device_create_release.22633
+unregister_cpu,18862,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,rejected,-13,22,22,unregister_cpu
+arch_unregister_cpu,18866,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,rejected,-13,22,22,arch_unregister_cpu
+firmware_init,18877,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",V,rejected,-13,5,5,firmware_init
+kobj_map,18879,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,10,
+kobj_unmap,18880,other: pointer store: destination is not writable,V,rejected,-13,34,34,kobj_unmap
+kobj_lookup,18881,other: pointer store: destination is not writable,V,rejected,-13,34,34,kobj_lookup
+kobj_map_init,18882,ownership: # must be referenced or trusted,U,rejected,-22,18,18,kobj_map_init
+dr_node_release,18888,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,4,
+release_nodes,18891,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,13,13,release_nodes
+devres_group_free,18895,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+add_dr,18897,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",V,rejected,-13,24,24,add_dr
+devres_free,18899,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,2,
+devres_add,18904,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,4,
+devm_action_release,18907,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,5,
+dr_node_free,18912,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+devm_kmalloc_match,18917,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+devm_kasprintf,18920,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,50,50,devm_kasprintf
+devm_pages_release,18923,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+devm_percpu_release,18928,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,13,13,devm_percpu_release
+devm_action_free,18930,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+devres_node_init,18931,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,-13,12,12,devres_node_init
+devres_set_node_dbginfo,18932,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,-13,12,12,devres_set_node_dbginfo
+devres_node_remove,18933,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",V,rejected,-13,69,69,devres_node_remove
+devres_release_all,18934,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,rejected,-13,29,29,devres_release_all
+attribute_container_unregister,18935,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,-13,42,42,attribute_container_unregister
+internal_container_klist_get,18937,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+internal_container_klist_put,18938,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+attribute_container_find_class_device,18939,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,24,24,attribute_container_find_class_device
+attribute_container_classdev_to_container,18940,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+attribute_container_release,18942,other: kernel function kfree args## pointer type UNKNOWN  is not supported,V,rejected,-22,9,9,attribute_container_release
+attribute_container_add_attrs,18943,other: # is ptr_<type> invalid negative access: off=-#,V,rejected,-13,7,7,attribute_container_add_attrs
+do_attribute_container_device_trigger_safe,18948,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,rejected,-13,67,67,do_attribute_container_device_trigger_safe
+attribute_container_device_trigger,18949,memory_bounds: access beyond BTF type bounds,V,rejected,-13,31,31,attribute_container_device_trigger
+transport_setup_classdev,18952,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,9,
+transport_configure,18959,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,9,
+cpu_capacity_sysctl_add,18967,ownership: # must be referenced or trusted,U,rejected,-22,35,35,cpu_capacity_sysctl_add
+topology_add_dev,18971,ownership: # must be referenced or trusted,U,rejected,-22,36,36,topology_add_dev
+topology_remove_dev,18972,ownership: # must be referenced or trusted,U,rejected,-22,35,35,topology_remove_dev
+container_offline,18994,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+fwnode_property_read_u8_array,18995,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,19,19,fwnode_property_read_u8_array
+fwnode_property_read_int_array,18996,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,13,
+fwnode_property_read_u64_array,18997,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,19,19,fwnode_property_read_u64_array
+fwnode_property_read_u32_array,18998,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,19,19,fwnode_property_read_u32_array
+fwnode_property_read_u16_array,18999,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,19,19,fwnode_property_read_u16_array
+fwnode_property_read_string_array,19000,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,37,37,fwnode_property_read_string_array
+fwnode_property_read_bool,19002,ownership: # must be referenced or trusted,U,rejected,-22,50,50,fwnode_property_read_bool
+fwnode_property_present,19003,ownership: # must be referenced or trusted,U,rejected,-22,50,50,fwnode_property_present
+fwnode_property_get_reference_args,19006,ownership: # must be referenced or trusted,U,rejected,-22,99,99,fwnode_property_get_reference_args
+fwnode_name_eq,19007,other: # cannot write into rdonly_mem,V,rejected,-13,28,28,fwnode_name_eq
+fwnode_irq_get,19009,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+fwnode_iomap,19010,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),V,rejected,-22,26,26,fwnode_iomap
+fwnode_handle_get,19011,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),V,rejected,-22,22,22,fwnode_handle_get
+fwnode_graph_parse_endpoint,19012,pointer_provenance: # invalid mem access '<symbol>',V,rejected,-13,4,4,fwnode_graph_parse_endpoint
+fwnode_graph_get_port_parent,19014,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),V,rejected,-22,56,56,fwnode_graph_get_port_parent
+fwnode_graph_get_remote_port,19015,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),V,rejected,-22,27,27,fwnode_graph_get_remote_port
+fwnode_get_next_parent,19016,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),V,rejected,-22,39,39,fwnode_get_next_parent
+fwnode_graph_get_remote_endpoint,19017,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),V,rejected,-22,21,21,fwnode_graph_get_remote_endpoint
+fwnode_get_parent,19023,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),V,rejected,-22,21,21,fwnode_get_parent
+fwnode_get_nth_parent,19024,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),V,rejected,-22,63,63,fwnode_get_nth_parent
+fwnode_get_next_child_node,19025,ownership: # must be referenced or trusted,U,rejected,-22,47,47,fwnode_get_next_child_node
+fwnode_get_next_available_child_node,19026,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),V,rejected,-22,44,44,fwnode_get_next_available_child_node
+fwnode_get_named_child_node,19028,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),V,rejected,-22,25,25,fwnode_get_named_child_node
+fwnode_get_name,19029,return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),V,rejected,-22,21,21,fwnode_get_name
+fwnode_get_child_node_count,19030,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,rejected,-13,8,8,fwnode_get_child_node_count
+fwnode_device_is_available,19032,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+fwnode_count_parents,19033,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+device_property_read_u8_array,19038,ownership: # must be referenced or trusted,U,rejected,-22,23,23,device_property_read_u8_array
+device_property_read_u64_array,19039,ownership: # must be referenced or trusted,U,rejected,-22,23,23,device_property_read_u64_array
+device_property_read_u32_array,19040,ownership: # must be referenced or trusted,U,rejected,-22,23,23,device_property_read_u32_array
+device_property_read_u16_array,19041,ownership: # must be referenced or trusted,U,rejected,-22,23,23,device_property_read_u16_array
+device_property_present,19045,ownership: # must be referenced or trusted,U,rejected,-22,13,13,device_property_present
+device_get_next_child_node,19048,ownership: # must be referenced or trusted,U,rejected,-22,12,12,device_get_next_child_node
+device_get_named_child_node,19049,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,12,12,device_get_named_child_node
+device_get_match_data,19050,ownership: # must be referenced or trusted,U,rejected,-22,22,22,device_get_match_data
+device_get_dma_attr,19051,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,10,10,device_get_dma_attr
+device_dma_supported,19052,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,10,10,device_dma_supported
+__dev_fwnode_const,19053,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),V,rejected,-22,7,7,__dev_fwnode_const
+__dev_fwnode,19054,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),V,rejected,-22,7,7,__dev_fwnode
+fwnode_get_name_prefix,19055,return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_or_null),V,rejected,-22,21,21,fwnode_get_name_prefix
+cpu_cache_sysfs_exit,19060,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,rejected,-13,48,48,cpu_cache_sysfs_exit
+free_cache_attributes,19061,memory_bounds: access beyond BTF type bounds,V,rejected,-13,39,39,free_cache_attributes
+last_level_cache_is_valid,19063,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,rejected,-13,18,18,last_level_cache_is_valid
+cache_get_priv_group,19065,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+get_cpu_cacheinfo,19080,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),V,rejected,-22,6,6,get_cpu_cacheinfo
+software_node_get_reference_args,19096,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,49,49,software_node_get_reference_args
+property_entry_get,19101,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,33,33,property_entry_get
+software_node_to_swnode,19102,ownership: # must be referenced or trusted,U,rejected,-22,13,13,software_node_to_swnode
+property_entry_find,19104,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,13,13,property_entry_find
+property_entry_free_data,19112,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,88,88,property_entry_free_data
+software_node_fwnode,19113,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),V,rejected,-22,13,13,software_node_fwnode
+software_node_find_by_name,19114,ownership: # must be referenced or trusted,U,rejected,-22,16,16,software_node_find_by_name
+faux_device_destroy,19125,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+faux_device_release,19127,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+faux_probe,19129,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+faux_remove,19130,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+faux_bus_init,19132,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+auxiliary_match,19134,memory_bounds: access beyond BTF type bounds,V,rejected,-13,9,9,auxiliary_match
+auxiliary_bus_probe,19136,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+auxiliary_bus_remove,19137,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+auxiliary_bus_shutdown,19138,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+auxiliary_match_id,19139,other: # type=scalar expected=fp,V,rejected,-13,24,24,auxiliary_match_id
+auxiliary_driver_unregister,19140,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,13,13,auxiliary_driver_unregister
+auxiliary_device_destroy,19142,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+auxiliary_device_release,19144,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+auxiliary_bus_init,19148,ownership: # must be referenced or trusted,U,rejected,-22,5,5,auxiliary_bus_init
+devtmpfs_create_node,19150,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,32,32,devtmpfs_create_node
+devtmpfs_submit_req,19151,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,not_checked,-13,,4,
+devtmpfs_delete_node,19152,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,rejected,-13,29,29,devtmpfs_delete_node
+devtmpfs_get_tree,19155,ownership: # must be referenced or trusted,U,rejected,-22,20,20,devtmpfs_get_tree
+trace_event_raw_event_devres,19169,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,9,
+perf_trace_devres,19170,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,10,
+__probestub_devres_log,19172,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__bpf_trace_devres,19173,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+serio_exit,19174,ownership: # must be referenced or trusted,U,rejected,-22,5,5,serio_exit
+serio_disconnect_port,19177,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,rejected,-13,29,29,serio_disconnect_port
+serio_reconnect_subtree,19179,ownership: # must be referenced or trusted,U,rejected,-22,10,10,serio_reconnect_subtree
+serio_remove_duplicate_events,19180,ownership: # must be referenced or trusted,U,rejected,-22,20,20,serio_remove_duplicate_events
+serio_destroy_port,19181,ownership: # must be referenced or trusted,U,rejected,-22,7,7,serio_destroy_port
+serio_remove_pending_events,19182,ownership: # must be referenced or trusted,U,rejected,-22,15,15,serio_remove_pending_events
+serio_driver_probe,19185,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+serio_driver_remove,19186,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+serio_shutdown,19187,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+serio_match_port,19189,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+bind_mode_store,19191,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,18,18,bind_mode_store
+serio_unregister_driver,19194,other: kernel function serio_remove_pending_events args## pointer type UNKNOWN  is not supported,V,rejected,-22,24,24,serio_unregister_driver
+serio_unregister_child_port,19195,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,25,25,serio_unregister_child_port
+serio_rescan,19196,other: kernel function serio_queue_event args## pointer type UNKNOWN  is not supported,V,rejected,-22,9,9,serio_rescan
+serio_reconnect,19198,other: kernel function serio_queue_event args## pointer type UNKNOWN  is not supported,V,rejected,-22,9,9,serio_reconnect
+serio_interrupt,19200,other: kernel function serio_queue_event args## pointer type UNKNOWN  is not supported,V,rejected,-22,47,47,serio_interrupt
+serio_release_port,19203,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+serio_set_bind_mode,19206,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,21,21,serio_set_bind_mode
+i8042_kbd_bind_notifier,19219,other: # is ptr_<type> invalid negative access: off=-#,V,rejected,-13,18,18,i8042_kbd_bind_notifier
+i8042_pnp_id_to_string,19221,"memory_bounds: invalid access to map value, value_size=# off=# size=#",V,not_checked,-22,,4,
+i8042_command,19228,ownership: # must be referenced or trusted,U,rejected,-22,16,16,i8042_command
+i8042_free_irqs,19233,other: kernel function free_irq args## pointer type UNKNOWN  is not supported,V,rejected,-22,15,15,i8042_free_irqs
+i8042_start,19241,ownership: # must be referenced or trusted,U,rejected,-22,11,11,i8042_start
+i8042_stop,19242,ownership: # must be referenced or trusted,U,rejected,-22,9,9,i8042_stop
+i8042_remove_filter,19248,ownership: # must be referenced or trusted,U,rejected,-22,15,15,i8042_remove_filter
+i8042_install_filter,19250,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,4,
+serport_exit,19256,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,V,rejected,-22,12,12,serport_exit
+serport_ldisc_open,19257,ownership: # must be referenced or trusted,U,rejected,-22,15,15,serport_ldisc_open
+serport_ldisc_close,19258,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,10,10,serport_ldisc_close
+serport_ldisc_ioctl,19260,other: # cannot write into rdonly_untrusted_mem,V,rejected,-13,27,27,serport_ldisc_ioctl
+serport_ldisc_hangup,19261,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,12,12,serport_ldisc_hangup
+serport_ldisc_receive,19262,other: # type=scalar expected=fp,V,rejected,-13,30,30,serport_ldisc_receive
+serport_ldisc_write_wakeup,19263,other: # type=scalar expected=fp,V,rejected,-13,11,11,serport_ldisc_write_wakeup
+serport_serio_write,19264,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,11,11,serport_serio_write
+serport_serio_open,19265,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,11,11,serport_serio_open
+serport_serio_close,19266,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,12,12,serport_serio_close
+ps2_sliced_command,19269,other: pointer store: destination is not writable,V,rejected,-13,28,28,ps2_sliced_command
+__ps2_command,19270,ownership: # must be referenced or trusted,U,rejected,-22,28,28,__ps2_command
+ps2_do_sendbyte,19271,ownership: # must be referenced or trusted,U,rejected,-22,48,48,ps2_do_sendbyte
+ps2_adjust_timeout,19272,ownership: # must be referenced or trusted,U,rejected,-22,26,26,ps2_adjust_timeout
+ps2_sendbyte,19273,ownership: # must be referenced or trusted,U,rejected,-22,20,20,ps2_sendbyte
+ps2_interrupt,19275,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,27,27,ps2_interrupt
+ps2_handle_response,19276,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,rejected,-13,17,17,ps2_handle_response
+ps2_init,19277,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,-13,13,13,ps2_init
+ps2_end_command,19278,other: pointer store: destination is not writable,V,rejected,-13,22,22,ps2_end_command
+ps2_drain,19279,other: pointer store: destination is not writable,V,rejected,-13,34,34,ps2_drain
+ps2_command,19280,other: pointer store: destination is not writable,V,rejected,-13,30,30,ps2_command
+ps2_begin_command,19281,other: pointer store: destination is not writable,V,rejected,-13,21,21,ps2_begin_command
+input_proc_exit,19283,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",V,rejected,-13,10,10,input_proc_exit
+input_unregister_handler,19285,ownership: # must be referenced or trusted,U,rejected,-22,36,36,input_unregister_handler
+input_unregister_handle,19286,other: pointer store: destination is not writable,V,rejected,-13,12,12,input_unregister_handle
+devm_input_device_unregister,19288,ownership: # must be referenced or trusted,U,rejected,-22,12,12,devm_input_device_unregister
+devm_input_device_match,19289,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__input_unregister_device,19290,other: # is ptr_<type> invalid negative access: off=-#,V,rejected,-13,49,49,__input_unregister_device
+input_event_dispose,19292,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,rejected,-13,68,68,input_event_dispose
+input_handle_abs_event,19295,other: pointer store: destination is not writable,V,rejected,-13,24,24,input_handle_abs_event
+input_set_abs_params,19300,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,rejected,-13,75,75,input_set_abs_params
+input_dev_toggle,19303,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__input_release_device,19305,other: pointer store: destination is not writable,V,rejected,-13,11,11,__input_release_device
+input_handle_events_filter,19310,memory_bounds: access beyond the end of member type (mend:#) in struct input_value with off # size #,V,rejected,-13,49,49,input_handle_events_filter
+input_handle_events_default,19311,loop_bound: infinite loop detected at insn #,U,rejected,-22,75,75,input_handle_events_default
+input_default_setkeycode,19316,other: # cannot write into rdonly_untrusted_mem,V,rejected,-13,194,194,input_default_setkeycode
+input_open_device,19317,other: pointer store: destination is not writable,V,rejected,-13,17,17,input_open_device
+input_handler_for_each_handle,19319,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,7,
+input_grab_device,19320,other: pointer store: destination is not writable,V,rejected,-13,17,17,input_grab_device
+input_get_timestamp,19321,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),V,rejected,-22,20,20,input_get_timestamp
+input_get_keycode,19323,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+devm_input_device_release,19326,ownership: # must be referenced or trusted,U,rejected,-22,12,12,devm_input_device_release
+input_flush_device,19327,other: pointer store: destination is not writable,V,rejected,-13,19,19,input_flush_device
+input_enable_softrepeat,19329,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,-13,17,17,input_enable_softrepeat
+input_copy_abs,19331,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,24,24,input_copy_abs
+input_dev_release,19335,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+input_dev_show_cap_sw,19341,other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,V,rejected,-22,20,20,input_dev_show_cap_sw
+input_dev_show_cap_ff,19342,other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,V,rejected,-22,20,20,input_dev_show_cap_ff
+input_dev_show_cap_snd,19343,other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,V,rejected,-22,20,20,input_dev_show_cap_snd
+input_dev_show_cap_led,19344,other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,V,rejected,-22,20,20,input_dev_show_cap_led
+input_dev_show_cap_msc,19345,other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,V,rejected,-22,20,20,input_dev_show_cap_msc
+input_dev_show_cap_abs,19346,other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,V,rejected,-22,20,20,input_dev_show_cap_abs
+input_dev_show_cap_rel,19347,other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,V,rejected,-22,20,20,input_dev_show_cap_rel
+input_dev_show_cap_key,19348,other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,V,rejected,-22,20,20,input_dev_show_cap_key
+input_dev_show_cap_ev,19349,other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,V,rejected,-22,20,20,input_dev_show_cap_ev
+input_dev_show_properties,19356,other: kernel function input_print_bitmap args## pointer type INT unsigned long is not supported,V,rejected,-22,20,20,input_dev_show_properties
+input_proc_init,19364,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",V,rejected,-13,8,8,input_proc_init
+input_proc_handlers_open,19365,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,13,13,input_proc_handlers_open
+input_handlers_seq_start,19366,other: # cannot write into rdonly_untrusted_mem,V,rejected,-13,56,56,input_handlers_seq_start
+input_seq_stop,19367,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+input_handlers_seq_next,19368,other: # cannot write into rdonly_untrusted_mem,V,rejected,-13,25,25,input_handlers_seq_next
+input_proc_devices_open,19370,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,13,13,input_proc_devices_open
+input_devices_seq_start,19372,other: # cannot write into rdonly_untrusted_mem,V,rejected,-13,45,45,input_devices_seq_start
+input_devices_seq_next,19373,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+input_ff_effect_from_user,19376,btf_prototype: arg## byte buffer cannot erase provenance or typed write authority,V,rejected,-13,18,18,input_ff_effect_from_user
+input_event_from_user,19378,btf_prototype: arg## byte buffer cannot erase provenance or typed write authority,V,rejected,-13,13,13,input_event_from_user
+input_mt_report_slot_state,19384,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,V,rejected,-22,19,19,input_mt_report_slot_state
+input_mt_init_slots,19385,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,91,91,input_mt_init_slots
+input_mt_get_slot_by_key,19386,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,V,rejected,-22,89,89,input_mt_get_slot_by_key
+input_mt_destroy_slots,19388,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,12,12,input_mt_destroy_slots
+adjust_dual,19390,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",V,rejected,-13,277,277,adjust_dual
+input_dev_poller_work,19393,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+input_dev_poller_queue_work,19394,ownership: # must be referenced or trusted,U,rejected,-22,53,53,input_dev_poller_queue_work
+input_dev_poller_start,19400,ownership: # must be referenced or trusted,U,rejected,-22,18,18,input_dev_poller_start
+input_dev_set_poll_interval,19406,other: # is ptr_<type> invalid negative access: off=-#,V,rejected,-13,16,16,input_dev_set_poll_interval
+input_ff_upload,19407,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,rejected,-13,90,90,input_ff_upload
+erase_effect,19409,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,rejected,-13,23,23,erase_effect
+input_ff_event,19410,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,rejected,-13,44,44,input_ff_event
+input_ff_destroy,19412,ownership: # must be referenced or trusted,U,rejected,-22,36,36,input_ff_destroy
+touch_overlay_sync_frame,19418,memory_bounds: access beyond BTF type bounds,V,rejected,-13,18,18,touch_overlay_sync_frame
+touch_overlay_process_contact,19419,memory_bounds: access beyond BTF type bounds,V,rejected,-13,21,21,touch_overlay_process_contact
+touch_overlay_mapped_touchscreen,19420,ownership: Unreleased reference id=# alloc_insn=#,U,rejected,-22,32,32,touch_overlay_mapped_touchscreen
+touch_overlay_get_touchscreen_abs,19422,ownership: Unreleased reference id=# alloc_insn=#,U,rejected,-22,39,39,touch_overlay_get_touchscreen_abs
+atkbd_disconnect,19427,other: # type=scalar expected=fp,V,rejected,-13,16,16,atkbd_disconnect
+atkbd_cleanup,19428,other: # type=scalar expected=fp,V,rejected,-13,15,15,atkbd_cleanup
+atkbd_attr_set_helper,19435,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,9,
+atkbd_schedule_event_work,19438,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,rejected,-13,30,30,atkbd_schedule_event_work
+atkbd_reset_state,19446,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+atkbd_set_force_release,19454,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+atkbd_set_leds,19459,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+atkbd_set_repeat_rate,19460,other: pointer store: destination is not writable,V,rejected,-13,135,135,atkbd_set_repeat_rate
+atkbd_pre_receive_byte,19461,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+psmouse_disconnect,19469,other: # type=scalar expected=fp,V,rejected,-13,28,28,psmouse_disconnect
+psmouse_attr_show_helper,19471,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,6,
+psmouse_attr_set_helper,19472,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,9,
+psmouse_set_int_attr,19474,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,V,rejected,-22,30,30,psmouse_set_int_attr
+psmouse_attr_set_resolution,19477,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+psmouse_attr_set_rate,19478,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+psmouse_protocol_by_name,19481,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,17,17,psmouse_protocol_by_name
+psmouse_initialize,19484,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+psmouse_set_state,19485,ownership: # must be referenced or trusted,U,rejected,-22,15,15,psmouse_set_state
+ps2bare_detect,19486,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,-13,14,14,ps2bare_detect
+thinking_detect,19487,other: pointer store: destination is not writable,V,rejected,-13,96,96,thinking_detect
+genius_detect,19488,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,rejected,-13,22,22,genius_detect
+intellimouse_detect,19489,other: pointer store: destination is not writable,V,rejected,-13,56,56,intellimouse_detect
+cortron_detect,19491,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,-13,13,13,cortron_detect
+psmouse_try_protocol,19494,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+psmouse_set_rate,19495,verifier_limit: The sequence of # jumps is too complex.,U,rejected,-7,34,34,psmouse_set_rate
+psmouse_set_scale,19497,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,rejected,-13,14,14,psmouse_set_scale
+psmouse_poll,19498,other: kernel function ps2_command args## pointer type INT unsigned char is not supported,V,rejected,-22,12,12,psmouse_poll
+psmouse_set_maxproto,19508,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,10,10,psmouse_set_maxproto
+psmouse_from_serio,19511,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+synaptics_module_init,19517,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+synaptics_pt_start,19532,other: # type=scalar expected=fp,V,rejected,-13,19,19,synaptics_pt_start
+synaptics_pt_stop,19533,other: # type=scalar expected=fp,V,rejected,-13,19,19,synaptics_pt_stop
+synaptics_pt_open,19534,other: # type=scalar expected=fp,V,rejected,-13,18,18,synaptics_pt_open
+synaptics_pt_close,19535,other: # type=scalar expected=fp,V,rejected,-13,19,19,synaptics_pt_close
+synaptics_report_buttons,19538,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,28,28,synaptics_report_buttons
+alps_rpt_cmd,19563,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,rejected,-13,36,36,alps_rpt_cmd
+alps_flush_packet,19565,other: # is ptr_<type> invalid negative access: off=-#,V,rejected,-13,9,9,alps_flush_packet
+alps_set_abs_params_st,19568,other: pointer store: destination is not writable,V,rejected,-13,57,57,alps_set_abs_params_st
+alps_hw_init_dolphin_v1,19578,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,rejected,-13,10,10,alps_hw_init_dolphin_v1
+alps_get_otp_values_ss4_v2,19592,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,rejected,-13,18,18,alps_get_otp_values_ss4_v2
+alps_command_mode_set_addr,19594,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,rejected,-13,18,18,alps_command_mode_set_addr
+alps_set_abs_params_mt_common,19595,other: pointer store: destination is not writable,V,rejected,-13,57,57,alps_set_abs_params_mt_common
+alps_get_pkt_id_ss4_v2,19596,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__alps_command_mode_write_reg,19600,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,22,22,__alps_command_mode_write_reg
+alps_trackstick_enter_extended_mode_v3_v6,19603,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,rejected,-13,11,11,alps_trackstick_enter_extended_mode_v3_v6
+alps_monitor_mode_send_word,19604,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,30,30,alps_monitor_mode_send_word
+alps_process_bitmap,19606,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,V,rejected,-22,336,336,alps_process_bitmap
+byd_detect,19613,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,-13,62,62,byd_detect
+byd_reset_touchpad,19615,ownership: # must be referenced or trusted,U,rejected,-22,150,150,byd_reset_touchpad
+byd_report_input,19620,"memory_bounds: invalid access to map value, value_size=# off=# size=#",V,not_checked,-22,,4,
+ps2pp_set_resolution,19625,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,rejected,-13,38,38,ps2pp_set_resolution
+trackpoint_disconnect,19631,ownership: # must be referenced or trusted,U,rejected,-22,17,17,trackpoint_disconnect
+trackpoint_sync,19633,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+trackpoint_is_dt_capable,19634,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,11,11,trackpoint_is_dt_capable
+trackpoint_set_int_attr,19638,other: # cannot write into rdonly_untrusted_mem,V,rejected,-13,48,48,trackpoint_set_int_attr
+trackpoint_update_bit,19639,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+cypress_set_rate,19646,other: # cannot write into rdonly_untrusted_mem,V,rejected,-13,20,20,cypress_set_rate
+rtc_tm_to_ktime,19654,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+mc146818_set_time,19658,ownership: # must be referenced or trusted,U,rejected,-22,38,38,mc146818_set_time
+mc146818_get_time_callback,19660,other: pointer store: destination is not writable,V,rejected,-13,14,14,mc146818_get_time_callback
+power_supply_changed,19667,ownership: # must be referenced or trusted,U,rejected,-22,23,23,power_supply_changed
+power_supply_unreg_notifier,19669,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+power_supply_set_property_direct,19671,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,29,29,power_supply_set_property_direct
+power_supply_set_property,19672,memory_bounds: access beyond BTF type bounds,V,rejected,-13,30,30,power_supply_set_property
+power_supply_dev_release,19678,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+psy_for_each_psy_cb,19688,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,3,
+__power_supply_is_supplied_by,19689,other: # type=scalar expected=fp,V,rejected,-13,133,133,__power_supply_is_supplied_by
+power_supply_reg_notifier,19690,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+power_supply_powers,19692,ownership: # must be referenced or trusted,U,rejected,-22,16,16,power_supply_powers
+__power_supply_is_system_supplied,19695,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,23,23,__power_supply_is_system_supplied
+power_supply_get_maintenance_charging_setting,19700,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+power_supply_get_drvdata,19701,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),V,rejected,-22,7,7,power_supply_get_drvdata
+power_supply_match_device_fwnode,19703,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+power_supply_match_device_by_name,19705,other: # type=scalar expected=fp,V,rejected,-13,37,37,power_supply_match_device_by_name
+power_supply_find_ocv2cap_table,19707,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+power_supply_external_power_changed,19708,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+devm_power_supply_put,19716,memory_alignment: misaligned access off (#; #)+# size #,V,rejected,-13,18,18,devm_power_supply_put
+power_supply_ext_has_property,19718,ownership: Unreleased reference id=# alloc_insn=#,U,rejected,-22,185,185,power_supply_ext_has_property
+power_supply_property_is_writeable,19719,memory_bounds: access beyond BTF type bounds,V,rejected,-13,18,18,power_supply_property_is_writeable
+power_supply_match_string,19723,other: # type=scalar expected=fp,V,rejected,-13,29,29,power_supply_match_string
+power_supply_charge_behaviour_parse,19725,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",V,rejected,-13,26,26,power_supply_charge_behaviour_parse
+power_supply_sysfs_add_extension,19732,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",V,rejected,-13,17,17,power_supply_sysfs_add_extension
+power_supply_sysfs_remove_extension,19733,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",V,rejected,-13,22,22,power_supply_sysfs_remove_extension
+trace_event_raw_event_thermal_zone_trip,19737,other: # type=scalar expected=fp,V,rejected,-13,57,57,trace_event_raw_event_thermal_zone_trip
+perf_trace_thermal_zone_trip,19738,other: # type=scalar expected=fp,V,rejected,-13,42,42,perf_trace_thermal_zone_trip
+trace_event_raw_event_thermal_temperature,19739,other: # type=scalar expected=fp,V,rejected,-13,49,49,trace_event_raw_event_thermal_temperature
+perf_trace_thermal_temperature,19740,other: # type=scalar expected=fp,V,rejected,-13,34,34,perf_trace_thermal_temperature
+trace_event_raw_event_cdev_update,19741,other: # type=scalar expected=fp,V,rejected,-13,64,64,trace_event_raw_event_cdev_update
+perf_trace_cdev_update,19742,other: # type=scalar expected=fp,V,rejected,-13,51,51,perf_trace_cdev_update
+__traceiter_thermal_zone_trip,19744,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,35,35,__traceiter_thermal_zone_trip
+__traceiter_thermal_temperature,19746,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,25,25,__traceiter_thermal_temperature
+__traceiter_cdev_update,19748,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,30,30,__traceiter_cdev_update
+__bpf_trace_thermal_zone_trip,19750,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__bpf_trace_thermal_temperature,19751,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__bpf_trace_cdev_update,19752,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+move_trip_to_sorted_list,19754,other: pointer store: destination is not writable,V,rejected,-13,13,13,move_trip_to_sorted_list
+thermal_zone_get_crit_temp,19756,verifier_limit: The sequence of # jumps is too complex.,U,rejected,-7,49,49,thermal_zone_get_crit_temp
+thermal_zone_device_set_polling,19759,ownership: # must be referenced or trusted,U,rejected,-22,50,50,thermal_zone_device_set_polling
+__do_trace_thermal_temperature,19760,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,44,44,__do_trace_thermal_temperature
+__do_trace_thermal_zone_trip,19761,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,55,55,__do_trace_thermal_zone_trip
+thermal_zone_device_type,19764,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),V,rejected,-22,8,8,thermal_zone_device_type
+thermal_zone_device_priv,19775,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),V,rejected,-22,7,7,thermal_zone_device_priv
+thermal_zone_device,19780,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),V,rejected,-22,8,8,thermal_zone_device
+thermal_cooling_device_update,19785,other: kernel function __ebpfos_checked_destructive_status_p11275 args## pointer type INT unsigne,V,rejected,-22,67,67,thermal_cooling_device_update
+thermal_governor_update_tz,19797,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+for_each_thermal_governor,19801,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,5,
+for_each_thermal_cooling_device,19802,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,5,
+for_each_thermal_zone,19803,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,5,
+thermal_zone_get_by_id,19804,other: # is ptr_<type> invalid negative access: off=-#,V,rejected,-13,34,34,thermal_zone_get_by_id
+offset_store,19817,memory_bounds: access beyond BTF type bounds,V,rejected,-13,17,17,offset_store
+slope_store,19819,memory_bounds: access beyond BTF type bounds,V,rejected,-13,17,17,slope_store
+integral_cutoff_store,19821,memory_bounds: access beyond BTF type bounds,V,rejected,-13,17,17,integral_cutoff_store
+k_d_store,19823,memory_bounds: access beyond BTF type bounds,V,rejected,-13,17,17,k_d_store
+k_i_store,19825,memory_bounds: access beyond BTF type bounds,V,rejected,-13,17,17,k_i_store
+k_pu_store,19827,memory_bounds: access beyond BTF type bounds,V,rejected,-13,17,17,k_pu_store
+k_po_store,19829,memory_bounds: access beyond BTF type bounds,V,rejected,-13,17,17,k_po_store
+sustainable_power_store,19831,memory_bounds: access beyond BTF type bounds,V,rejected,-13,17,17,sustainable_power_store
+thermal_zone_destroy_device_groups,19837,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,12,12,thermal_zone_destroy_device_groups
+thermal_cooling_device_setup_sysfs,19838,other: cannot access ptr member __value with moff # in struct __btf_global_storage_4031 with off ,V,rejected,-13,8,8,thermal_cooling_device_setup_sysfs
+weight_store,19847,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,9,
+thermal_zone_for_each_trip,19848,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,6,
+for_each_thermal_trip,19849,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,7,
+thermal_trip_type_name,19850,return_abi: At subprogram exit the register # is not a scalar value (map_value),V,rejected,-22,21,21,thermal_trip_type_name
+thermal_trip_is_bound_to_cdev,19856,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+get_tz_trend,19857,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__thermal_zone_get_temp,19858,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__do_trace_cdev_update,19860,unresolved_symbol: unresolved extern or call binding,P,not_checked,-2,,,
+__thermal_thresholds_flush,19865,other: pointer store: destination is not writable,V,rejected,-13,20,20,__thermal_thresholds_flush
+thermal_thresholds_handle,19867,ownership: Unreleased reference id=# alloc_insn=#,U,rejected,-22,395,395,thermal_thresholds_handle
+__thermal_thresholds_cmp,19869,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+thermal_thresholds_for_each,19871,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,6,
+__do_trace_thermal_zone_trip.24068,19873,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,55,55,__do_trace_thermal_zone_trip.24068
+int_pln_enable_setup,19874,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+thermal_clear_package_intr_status,19875,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+thermal_throttle_offline,19879,ownership: # must be referenced or trusted,U,rejected,-22,58,58,thermal_throttle_offline
+get_therm_status,19884,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+therm_lvt_init,19893,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__do_trace_cpu_frequency_limits,19898,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,44,44,__do_trace_cpu_frequency_limits
+__do_trace_cpu_frequency,19905,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,54,54,__do_trace_cpu_frequency
+get_governor_parent_kobj,19907,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),V,rejected,-22,28,28,get_governor_parent_kobj
+cpufreq_cpu_get,19911,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,rejected,-13,34,34,cpufreq_cpu_get
+cpufreq_unregister_governor,19915,other: # is ptr_<type> invalid negative access: off=-#,V,rejected,-13,21,21,cpufreq_unregister_governor
+cpufreq_policy_put_kobj,19924,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,not_checked,-13,,2,
+cpufreq_notifier_min,19927,ownership: # must be referenced or trusted,U,rejected,-22,20,20,cpufreq_notifier_min
+cpufreq_notifier_max,19928,ownership: # must be referenced or trusted,U,rejected,-22,20,20,cpufreq_notifier_max
+cpufreq_sysfs_release,19938,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+store_scaling_setspeed,19940,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+show,19956,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,6,
+store,19957,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,9,
+cpufreq_get_driver_data,19968,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),V,rejected,-22,8,8,cpufreq_get_driver_data
+cpufreq_get_current_driver,19969,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),V,rejected,-22,5,5,cpufreq_get_current_driver
+cpufreq_driver_fast_switch,19977,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,126,126,cpufreq_driver_fast_switch
+cpufreq_cpu_policy,19980,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),V,rejected,-22,13,13,cpufreq_cpu_policy
+cpufreq_cpu_get_raw,19981,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,rejected,-13,23,23,cpufreq_cpu_get_raw
+cpufreq_core_init,19985,ownership: # must be referenced or trusted,U,rejected,-22,9,9,cpufreq_core_init
+cpufreq_stop_governor,19989,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+cpufreq_driver_adjust_perf,19992,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+cpufreq_table_index_unsorted,19995,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+cpufreq_frequency_table_verify,19997,memory_bounds: access beyond BTF type bounds,V,rejected,-13,25,25,cpufreq_frequency_table_verify
+cpufreq_frequency_table_get_index,19998,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+cpufreq_frequency_table_cpuinfo,19999,memory_bounds: access beyond BTF type bounds,V,rejected,-13,13,13,cpufreq_frequency_table_cpuinfo
+__initstub__kmod_cpufreq_performance__220_44_cpufreq_gov_performance_init1,20006,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+cpufreq_fallback_governor,20007,return_abi: At subprogram exit the register # is not a scalar value (ptr_),V,rejected,-22,4,4,cpufreq_fallback_governor
+governor_show,20008,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,6,
+governor_store,20009,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,9,
+gov_attr_set_put,20010,other: pointer store: destination is not writable,V,rejected,-13,28,28,gov_attr_set_put
+gov_attr_set_get,20012,other: pointer store: destination is not writable,V,rejected,-13,29,29,gov_attr_set_get
+__do_trace_amd_pstate_cppc_req2,20032,unresolved_symbol: unresolved extern or call binding,P,not_checked,-2,,,
+amd_pstate_update_min_max_limit,20033,other: # cannot write into rdonly_untrusted_mem,V,rejected,-13,44,44,amd_pstate_update_min_max_limit
+amd_pstate_update,20048,unresolved_symbol: unresolved extern or call binding,P,not_checked,-2,,,
+amd_prefcore_param,20050,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,8,8,amd_prefcore_param
+amd_dynamic_epp_param,20051,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,10,10,amd_dynamic_epp_param
+amd_pstate_update_status,20055,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,41,41,amd_pstate_update_status
+floor_freq_visibility,20064,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+amd_pstate_get_mode_string,20075,return_abi: At subprogram exit the register # is not a scalar value (map_value),V,rejected,-22,28,28,amd_pstate_get_mode_string
+amd_pstate_get_current_attrs,20076,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),V,rejected,-22,8,8,amd_pstate_get_current_attrs
+trace_event_raw_event_amd_pstate_perf,20089,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,101,101,trace_event_raw_event_amd_pstate_perf
+perf_trace_amd_pstate_perf,20090,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,V,rejected,-22,93,93,perf_trace_amd_pstate_perf
+trace_event_raw_event_amd_pstate_epp_perf,20091,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,85,85,trace_event_raw_event_amd_pstate_epp_perf
+perf_trace_amd_pstate_epp_perf,20092,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,V,rejected,-22,78,78,perf_trace_amd_pstate_epp_perf
+trace_event_raw_event_amd_pstate_cppc_req2,20093,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,53,53,trace_event_raw_event_amd_pstate_cppc_req2
+perf_trace_amd_pstate_cppc_req2,20094,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,V,rejected,-22,46,46,perf_trace_amd_pstate_cppc_req2
+__traceiter_amd_pstate_perf,20098,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,111,111,__traceiter_amd_pstate_perf
+__probestub_amd_pstate_perf,20099,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__traceiter_amd_pstate_epp_perf,20100,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,95,95,__traceiter_amd_pstate_epp_perf
+__probestub_amd_pstate_epp_perf,20101,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__traceiter_amd_pstate_cppc_req2,20102,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,45,45,__traceiter_amd_pstate_cppc_req2
+__bpf_trace_amd_pstate_perf,20104,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__bpf_trace_amd_pstate_epp_perf,20105,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__bpf_trace_amd_pstate_cppc_req2,20106,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+set_power_ctl_ee_state,20118,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+hybrid_set_cpu_capacity,20128,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,rejected,-13,34,34,hybrid_set_cpu_capacity
+intel_pstate_disable_hwp_interrupt,20130,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__do_trace_cpu_frequency.24353,20132,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,50,50,__do_trace_cpu_frequency.24353
+intel_cpufreq_trace,20137,unresolved_symbol: unresolved extern or call binding,P,not_checked,-2,,,
+intel_pstate_clear_update_util_hook,20147,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,18,18,intel_pstate_clear_update_util_hook
+intel_pstate_update_util_hwp,20148,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,8,
+__do_trace_pstate_sample,20150,unresolved_symbol: unresolved extern or call binding,P,not_checked,-2,,,
+atom_get_max_pstate,20158,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+atom_get_min_pstate,20159,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+atom_get_turbo_pstate,20160,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+airmont_get_scaling,20161,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+atom_get_vid,20163,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+silvermont_get_scaling,20164,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+hwp_check_dec,20170,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+intel_pstate_no_acpi_pcch,20201,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,rejected,-13,8,8,intel_pstate_no_acpi_pcch
+intel_pstate_has_acpi_ppc,20202,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,73,73,intel_pstate_has_acpi_ppc
+cpuidle_play_dead,20218,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,rejected,-13,21,21,cpuidle_play_dead
+cpuidle_use_deepest_state,20219,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+find_deepest_state,20223,"memory_bounds: invalid access to map value, value_size=# off=# size=#",V,not_checked,-22,,7,
+trace_cpu_idle.24437,20224,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+trace_cpu_idle_miss,20226,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__do_trace_cpu_idle_miss,20227,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,61,61,__do_trace_cpu_idle_miss
+__do_trace_cpu_idle.24438,20228,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,50,50,__do_trace_cpu_idle.24438
+cpuidle_select,20229,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+cpuidle_reflect,20231,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+cpuidle_poll_time,20232,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,V,admitted,-22,,101,cpuidle_poll_time.bounded.step
+cpuidle_get_driver,20237,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),V,rejected,-22,38,38,cpuidle_get_driver
+cpuidle_setup_broadcast_timer,20238,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+cpuidle_get_cpu_driver,20240,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),V,rejected,-22,11,11,cpuidle_get_cpu_driver
+cpuidle_driver_state_disabled,20241,ownership: # must be referenced or trusted,U,rejected,-22,31,31,cpuidle_driver_state_disabled
+cpuidle_add_interface,20246,ownership: # must be referenced or trusted,U,rejected,-22,4,4,cpuidle_add_interface
+cpuidle_remove_interface,20251,ownership: # must be referenced or trusted,U,rejected,-22,9,9,cpuidle_remove_interface
+cpuidle_state_sysfs_release,20253,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+store_state_disable,20258,ownership: # must be referenced or trusted,U,rejected,-22,26,26,store_state_disable
+cpuidle_state_show,20267,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,6,
+cpuidle_state_store,20268,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,12,
+cpuidle_remove_device_sysfs,20269,ownership: # must be referenced or trusted,U,rejected,-22,70,70,cpuidle_remove_device_sysfs
+cpuidle_sysfs_release,20271,ownership: # must be referenced or trusted,U,rejected,-22,9,9,cpuidle_sysfs_release
+cpuidle_show,20272,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,6,
+cpuidle_store,20273,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,9,
+cpuidle_remove_sysfs,20274,ownership: # must be referenced or trusted,U,rejected,-22,14,14,cpuidle_remove_sysfs
+ladder_enable_device,20276,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,rejected,-13,101,101,ladder_enable_device
+ladder_select_state,20277,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,V,rejected,-22,291,291,ladder_select_state
+acpi_pmtmr_register_suspend_resume_callback,20283,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,4,
+acpi_pm_suspend,20287,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,21,21,acpi_pm_suspend
+acpi_pm_resume,20288,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,21,21,acpi_pm_resume
+hid_close_report,20302,other: kernel function kfree args## pointer type UNKNOWN  is not supported,V,rejected,-22,28,28,hid_close_report
+fetch_item,20310,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,V,rejected,-22,22,22,fetch_item
+hid_parser_reserved,20315,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+hid_concatenate_last_usage_page,20317,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,not_checked,-13,,2,
+hid_register_report,20319,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,rejected,-13,39,39,hid_register_report
+report_descriptor_read,20322,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,V,rejected,-22,133,133,report_descriptor_read
+hid_parse_report,20335,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,95,95,hid_parse_report
+hid_hw_raw_request,20342,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+hid_hw_output_report,20343,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+hid_find_field,20346,ownership: Unreleased reference id=# alloc_insn=#,U,rejected,-22,214,214,hid_find_field
+hid_destroy_device,20347,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,21,21,hid_destroy_device
+hid_check_keys_pressed,20349,ownership: Unreleased reference id=# alloc_insn=#,U,rejected,-22,152,152,hid_check_keys_pressed
+hid_alloc_report_buf,20353,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),V,rejected,-22,24,24,hid_alloc_report_buf
+__hid_hw_raw_request,20360,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__hid_hw_output_report,20361,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+hidinput_report_event,20365,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,16,16,hidinput_report_event
+hidinput_get_led_field,20366,ownership: Unreleased reference id=# alloc_insn=#,U,rejected,-22,189,189,hidinput_get_led_field
+hidinput_disconnect,20367,other: pointer store: destination is not writable,V,rejected,-13,19,19,hidinput_disconnect
+hidinput_count_leds,20368,ownership: Unreleased reference id=# alloc_insn=#,U,rejected,-22,269,269,hidinput_count_leds
+hidinput_locate_usage,20380,verifier_limit: The sequence of # jumps is too complex.,U,rejected,-7,114,114,hidinput_locate_usage
+hid_report_release_tool,20383,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,rejected,-13,19,19,hid_report_release_tool
+hid_quirks_exit,20386,other: # is ptr_<type> invalid negative access: off=-#,V,rejected,-13,36,36,hid_quirks_exit
+msg_submit,20396,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,rejected,-13,29,29,msg_submit
+mbox_clean_and_put_channel,20401,other: pointer store: immediate is not a nullable null pointer,V,rejected,-13,11,11,mbox_clean_and_put_channel
+fw_mbox_index_xlate,20407,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+mbox_client_peek_data,20409,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+mbox_chan_received_data,20412,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,4,
+pcc_chan_reg_read,20428,other: # type=scalar expected=fp,V,rejected,-13,67,67,pcc_chan_reg_read
+pcc_chan_reg_write,20432,other: # cannot write into rdonly_untrusted_mem,V,rejected,-13,23,23,pcc_chan_reg_write
+parse_pcc_subspace,20433,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+argv_free,20435,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",V,rejected,-13,8,8,argv_free
+freader_init_from_file,20436,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,11,
+freader_init_from_mem,20437,pointer_provenance: # invalid mem access '<symbol>',V,rejected,-13,9,9,freader_init_from_mem
+freader_fetch,20438,ownership: # must be referenced or trusted,U,rejected,-22,45,45,freader_fetch
+freader_get_folio,20439,other: pointer store: destination is not writable,V,rejected,-13,30,30,freader_get_folio
+freader_cleanup,20440,other: pointer store: destination is not writable,V,rejected,-13,16,16,freader_cleanup
+build_id_parse_nofault,20441,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,16,16,build_id_parse_nofault
+__build_id_parse,20442,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,47,47,__build_id_parse
+parse_build_id,20443,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,not_checked,-13,,12,
+build_id_parse,20444,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,16,16,build_id_parse
+build_id_parse_file,20445,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,15,15,build_id_parse_file
+build_id_parse_buf,20446,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,36,36,build_id_parse_buf
+next_arg,20447,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,92,92,next_arg
+parse_option_str,20451,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,31,31,parse_option_str
+cpumask_local_spread,20452,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+cpumask_any_distribute,20453,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+atomic_dec_and_raw_lock,20455,ownership: # must be referenced or trusted,U,rejected,-22,32,32,atomic_dec_and_raw_lock
+atomic_dec_and_lock,20456,ownership: # must be referenced or trusted,U,rejected,-22,32,32,atomic_dec_and_lock
+_atomic_dec_and_raw_lock_irqsave,20457,ownership: # must be referenced or trusted,U,rejected,-22,35,35,_atomic_dec_and_raw_lock_irqsave
+_atomic_dec_and_lock_irqsave,20458,ownership: # must be referenced or trusted,U,rejected,-22,35,35,_atomic_dec_and_lock_irqsave
+get_bits,20464,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,46,46,get_bits
+nofill,20465,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+nofill.24771,20468,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+nofill.24791,20471,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+peek_old_byte,20475,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+write_byte,20476,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,not_checked,-13,,5,
+rc_do_normalize,20480,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,not_checked,-13,,2,
+parse_header,20481,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+handle_zstd_error,20487,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",V,rejected,-13,32,32,handle_zstd_error
+dump_stack_lvl,20488,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,rejected,-13,93,93,dump_stack_lvl
+dump_stack,20490,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",V,rejected,-13,5,5,dump_stack
+dump_stack_set_arch_desc,20491,other: kernel function vsnprintf args## pointer type INT char is not supported,V,rejected,-22,41,41,dump_stack_set_arch_desc
+show_regs_print_info,20492,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+cmp_ex_sort,20495,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+swap_ex,20496,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+search_extable,20497,ownership: Unreleased reference id=# alloc_insn=#,U,rejected,-22,398,398,search_extable
+fprop_global_init,20498,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+fprop_new_period,20500,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+fprop_local_init_percpu,20501,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__fprop_add_percpu,20503,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+fprop_reflect_period_percpu,20504,other: # type=scalar expected=fp,V,not_checked,-22,,6,
+fprop_fraction_percpu,20505,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+idr_remove,20508,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,rejected,-13,12,12,idr_remove
+idr_get_next_ul,20509,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,30,30,idr_get_next_ul
+idr_get_next,20510,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),V,rejected,-22,20,20,idr_get_next
+idr_for_each,20511,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,7,
+idr_find,20512,ownership: # must be referenced or trusted,U,rejected,-22,13,13,idr_find
+idr_alloc_u32,20513,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,12,
+idr_alloc_cyclic,20514,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,13,
+idr_alloc,20515,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,13,
+ida_free,20516,ownership: # must be referenced or trusted,U,rejected,-22,20,20,ida_free
+ida_find_first_range,20517,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",V,rejected,-13,45,45,ida_find_first_range
+ida_destroy,20518,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,20,20,ida_destroy
+current_is_single_threaded,20520,other: # is ptr_<type> invalid negative access: off=-#,V,rejected,-13,50,50,current_is_single_threaded
+klist_remove,20521,ownership: # must be referenced or trusted,U,rejected,-22,12,12,klist_remove
+klist_put,20522,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,19,19,klist_put
+klist_dec_and_del,20523,other: pointer store: destination is not writable,V,rejected,-13,25,25,klist_dec_and_del
+klist_prev,20524,ownership: # must be referenced or trusted,U,rejected,-22,11,11,klist_prev
+klist_node_attached,20525,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+klist_next,20526,ownership: # must be referenced or trusted,U,rejected,-22,11,11,klist_next
+klist_iter_init_node,20527,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+klist_iter_init,20528,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+klist_iter_exit,20529,ownership: # must be referenced or trusted,U,rejected,-22,10,10,klist_iter_exit
+klist_init,20530,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,-13,12,12,klist_init
+klist_del,20531,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+klist_add_tail,20532,btf_metadata: pointer store: incompatible BTF pointee,V,rejected,-13,13,13,klist_add_tail
+klist_add_head,20533,btf_metadata: pointer store: incompatible BTF pointee,V,rejected,-13,13,13,klist_add_head
+klist_add_behind,20534,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,-13,19,19,klist_add_behind
+klist_add_before,20535,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,-13,19,19,klist_add_before
+kset_unregister,20536,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+kobject_del,20537,ownership: # must be referenced or trusted,U,rejected,-22,14,14,kobject_del
+kobj_kset_leave,20540,ownership: # must be referenced or trusted,U,rejected,-22,12,12,kobj_kset_leave
+kobject_get,20543,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),V,rejected,-22,23,23,kobject_get
+kobject_namespace,20544,ownership: # must be referenced or trusted,U,rejected,-22,22,22,kobject_namespace
+kset_find_obj,20545,other: # is ptr_<type> invalid negative access: off=-#,V,rejected,-13,19,19,kset_find_obj
+kobject_get_unless_zero,20546,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),V,rejected,-22,38,38,kobject_get_unless_zero
+kobject_set_name,20548,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,48,48,kobject_set_name
+kset_release,20549,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,2,
+kset_get_ownership,20550,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,17,17,kset_get_ownership
+kobj_attr_show,20551,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,9,
+kobj_attr_store,20552,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,12,
+kobject_get_path,20555,other: # type=scalar expected=fp,V,rejected,-13,35,35,kobject_get_path
+kobject_init_and_add,20557,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,62,62,kobject_init_and_add
+dynamic_kobj_release,20562,other: kernel function kfree args## pointer type UNKNOWN  is not supported,V,rejected,-22,7,7,dynamic_kobj_release
+kobj_ns_ops,20565,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,7,7,kobj_ns_ops
+kobject_get_ownership,20566,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-22,,38,
+kset_init,20567,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+kobj_child_ns_ops,20570,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),V,rejected,-22,22,22,kobj_child_ns_ops
+add_uevent_var,20573,offset_bounds: value -# makes mem pointer be out of bounds,V,rejected,-22,52,52,add_uevent_var
+kobject_uevent,20575,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,rejected,-13,13,13,kobject_uevent
+logic_pio_unregister_range,20578,other: pointer store: destination is not writable,V,rejected,-13,25,25,logic_pio_unregister_range
+find_io_range_by_fwnode,20579,memory_bounds: access beyond BTF type bounds,V,rejected,-13,27,27,find_io_range_by_fwnode
+trace_event_raw_event_ma_write,20586,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,10,
+perf_trace_ma_write,20587,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,11,
+trace_event_raw_event_ma_read,20588,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,43,43,trace_event_raw_event_ma_read
+perf_trace_ma_read,20589,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,V,rejected,-22,35,35,perf_trace_ma_read
+trace_event_raw_event_ma_op,20590,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,43,43,trace_event_raw_event_ma_op
+perf_trace_ma_op,20591,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,V,rejected,-22,35,35,perf_trace_ma_op
+__traceiter_ma_write,20592,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,11,
+__probestub_ma_write,20593,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__traceiter_ma_read,20594,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,31,31,__traceiter_ma_read
+__probestub_ma_read,20595,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__traceiter_ma_op,20596,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,31,31,__traceiter_ma_op
+__probestub_ma_op,20597,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__bpf_trace_ma_write,20598,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__bpf_trace_ma_read,20599,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__bpf_trace_ma_op,20600,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+mtree_store_range,20601,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,27,
+__do_trace_ma_write,20602,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,9,
+mas_store_gfp,20603,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,6,
+mas_wr_preallocate,20604,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,4,
+mas_nomem,20605,ownership: # must be referenced or trusted,U,rejected,-22,22,22,mas_nomem
+mas_update_gap,20608,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,25,25,mas_update_gap
+__do_trace_ma_op,20609,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,48,48,__do_trace_ma_op
+mas_wr_walk_index,20611,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,not_checked,-13,,2,
+mas_ascend,20612,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,-13,56,56,mas_ascend
+multi_src_setup,20613,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,not_checked,-13,,8,
+cp_data_write,20615,"memory_bounds: invalid access to map value, value_size=# off=# size=#",V,not_checked,-22,,2,
+cp_dst_to_slots,20616,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,not_checked,-13,,10,
+cp_is_new_root,20617,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,not_checked,-13,,3,
+push_data_sib,20619,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,not_checked,-13,,8,
+mas_find_child,20621,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,87,87,mas_find_child
+mtree_range_walk,20624,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,56,56,mtree_range_walk
+mte_dead_walk,20625,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,19,19,mte_dead_walk
+mas_wr_walk_descend,20626,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,not_checked,-13,,2,
+mas_wr_store_type,20628,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,not_checked,-13,,2,
+mtree_store,20629,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,24,
+mtree_load,20630,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,40,40,mtree_load
+__do_trace_ma_read,20631,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,48,48,__do_trace_ma_read
+mtree_insert_range,20632,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,27,
+mtree_erase,20634,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,48,48,mtree_erase
+mas_erase,20635,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,-13,36,36,mas_erase
+mtree_destroy,20639,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+mtree_alloc_rrange,20641,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,11,
+mas_empty_area_rev,20642,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,-13,48,48,mas_empty_area_rev
+mtree_alloc_range,20643,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,11,
+mas_empty_area,20644,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,-13,44,44,mas_empty_area
+mas_skip_node,20645,pointer_provenance: # #-bit pointer arithmetic prohibited,V,rejected,-13,22,22,mas_skip_node
+mas_alloc_cyclic,20647,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,9,
+mas_prev,20649,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,15,15,mas_prev
+mas_prev_setup,20650,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+mas_prev_slot,20651,pointer_provenance: # #-bit pointer arithmetic prohibited,V,rejected,-13,21,21,mas_prev_slot
+mas_state_walk,20652,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,-13,23,23,mas_state_walk
+mas_prev_node,20653,pointer_provenance: # #-bit pointer arithmetic prohibited,V,rejected,-13,54,54,mas_prev_node
+mas_walk,20654,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,rejected,-13,39,39,mas_walk
+mas_next,20656,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,15,15,mas_next
+mas_next_setup,20657,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+mas_next_slot,20658,pointer_provenance: # #-bit pointer arithmetic prohibited,V,rejected,-13,24,24,mas_next_slot
+mas_next_node,20659,pointer_provenance: # #-bit pointer arithmetic prohibited,V,rejected,-13,40,40,mas_next_node
+mt_find_after,20660,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),V,rejected,-22,32,32,mt_find_after
+mt_find,20661,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,44,44,mt_find
+mas_store_prealloc,20662,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,3,
+mas_store,20663,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,3,
+mas_prev_range,20664,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,15,15,mas_prev_range
+mas_preallocate,20665,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,6,
+mas_pause,20666,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+mas_next_range,20667,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,15,15,mas_next_range
+mas_find_rev,20668,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,15,15,mas_find_rev
+mas_find_rev_setup,20669,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+mas_find_range_rev,20670,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,15,15,mas_find_range_rev
+mas_find_range,20671,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),V,rejected,-22,89,89,mas_find_range
+mas_find,20672,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),V,rejected,-22,90,90,mas_find
+maple_tree_init,20674,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",V,rejected,-13,16,16,maple_tree_init
+__memcat_p,20675,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,15,15,__memcat_p
+objpool_fini_percpu_slots,20679,pointer_provenance: # invalid mem access 'scalar',V,admitted,-13,,65,objpool_fini_percpu_slots.bounded.step
+plist_add,20683,other: # is ptr_<type> invalid negative access: off=-#,V,rejected,-13,23,23,plist_add
+plist_del,20684,other: # is ptr_<type> invalid negative access: off=-#,V,rejected,-13,20,20,plist_del
+plist_requeue,20685,other: # is ptr_<type> invalid negative access: off=-#,V,rejected,-13,48,48,plist_requeue
+radix_tree_tagged,20686,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+radix_tree_tag_set,20687,other: # cannot write into rdonly_untrusted_mem,V,rejected,-13,89,89,radix_tree_tag_set
+radix_tree_tag_get,20688,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+radix_tree_tag_clear,20689,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,53,53,radix_tree_tag_clear
+node_tag_clear,20690,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,V,rejected,-22,48,48,node_tag_clear
+radix_tree_replace_slot,20691,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,25,
+__radix_tree_replace,20692,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,26,
+delete_node,20693,other: cannot access ptr member next with moff # in struct list_head with off # size #,V,rejected,-22,92,92,delete_node
+radix_tree_node_rcu_free,20694,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,rejected,-13,9,9,radix_tree_node_rcu_free
+radix_tree_preload,20695,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__radix_tree_preload,20696,ownership: # must be referenced or trusted,U,rejected,-22,63,63,__radix_tree_preload
+radix_tree_next_chunk,20697,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,87,87,radix_tree_next_chunk
+radix_tree_maybe_preload,20698,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+radix_tree_lookup_slot,20699,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,rejected,-13,36,36,radix_tree_lookup_slot
+__radix_tree_lookup,20700,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,22,22,__radix_tree_lookup
+radix_tree_lookup,20701,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,rejected,-13,33,33,radix_tree_lookup
+radix_tree_iter_resume,20702,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+radix_tree_iter_delete,20703,ownership: # must be referenced or trusted,U,rejected,-22,39,39,radix_tree_iter_delete
+__radix_tree_delete,20704,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,V,rejected,-22,74,74,__radix_tree_delete
+radix_tree_insert,20705,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,26,
+radix_tree_extend,20706,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,rejected,-13,70,70,radix_tree_extend
+radix_tree_node_alloc,20707,ownership: # must be referenced or trusted,U,rejected,-22,80,80,radix_tree_node_alloc
+radix_tree_gang_lookup_tag_slot,20708,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,62,62,radix_tree_gang_lookup_tag_slot
+radix_tree_gang_lookup_tag,20709,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,rejected,-13,58,58,radix_tree_gang_lookup_tag
+radix_tree_gang_lookup,20710,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,52,52,radix_tree_gang_lookup
+radix_tree_delete_item,20711,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,54,54,radix_tree_delete_item
+radix_tree_delete,20712,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,rejected,-13,32,32,radix_tree_delete
+idr_preload,20713,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+idr_destroy,20714,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,43,43,idr_destroy
+radix_tree_iter_replace,20715,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,27,
+radix_tree_iter_tag_clear,20716,ownership: # must be referenced or trusted,U,rejected,-22,41,41,radix_tree_iter_tag_clear
+idr_get_free,20717,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,rejected,-13,116,116,idr_get_free
+radix_tree_node_ctor,20719,pointer_provenance: # invalid mem access '<symbol>',V,rejected,-13,4,4,radix_tree_node_ctor
+radix_tree_cpu_dead,20720,other: pointer store: stored value is untrusted or expired,V,rejected,-13,17,17,radix_tree_cpu_dead
+rb_replace_node_rcu,20722,pointer_provenance: # invalid mem access '<symbol>',V,rejected,-13,13,13,rb_replace_node_rcu
+rb_replace_node,20723,pointer_provenance: # invalid mem access '<symbol>',V,rejected,-13,13,13,rb_replace_node
+rb_prev,20724,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+rb_next_postorder,20725,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,12,12,rb_next_postorder
+rb_next,20726,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+rb_insert_color,20727,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,15,15,rb_insert_color
+rb_first_postorder,20728,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+rb_erase_linked,20729,other: pointer store: destination is not writable,V,rejected,-13,30,30,rb_erase_linked
+rb_erase,20730,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,50,50,rb_erase
+__rb_insert_augmented,20731,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,21,21,__rb_insert_augmented
+__rb_erase_color,20732,other: pointer store: stored value is untrusted or expired,V,rejected,-13,25,25,__rb_erase_color
+seq_buf_puts,20733,other: # type=scalar expected=fp,V,rejected,-13,73,73,seq_buf_puts
+seq_buf_putc,20734,other: # cannot write into rdonly_untrusted_mem,V,rejected,-13,24,24,seq_buf_putc
+seq_buf_printf,20735,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,46,46,seq_buf_printf
+seq_buf_vprintf,20736,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,25,25,seq_buf_vprintf
+seq_buf_print_seq,20738,other: # cannot write into rdonly_untrusted_mem,V,rejected,-13,121,121,seq_buf_print_seq
+seq_buf_bprintf,20739,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,28,28,seq_buf_bprintf
+seq_buf_putmem,20740,other: # cannot write into rdonly_untrusted_mem,V,rejected,-13,102,102,seq_buf_putmem
+seq_buf_putmem_hex,20741,other: # cannot write into rdonly_untrusted_mem,V,rejected,-13,103,103,seq_buf_putmem_hex
+seq_buf_path,20742,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,27,27,seq_buf_path
+siphash_4u64,20745,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+siphash_3u64,20746,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+siphash_3u32,20747,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+siphash_2u64,20748,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+siphash_1u64,20749,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+siphash_1u32,20750,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+hsiphash_4u32,20751,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+hsiphash_3u32,20752,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+hsiphash_2u32,20753,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+hsiphash_1u32,20754,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__siphash_unaligned,20755,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,7,
+__hsiphash_unaligned,20756,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,7,
+memcmp,20758,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+strspn,20759,ownership: Unreleased reference id=# alloc_insn=#,U,rejected,-22,96,96,strspn
+strsep,20760,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,21,21,strsep
+strrchr,20761,ownership: Unreleased reference id=# alloc_insn=#,U,rejected,-22,68,68,strrchr
+strpbrk,20762,ownership: Unreleased reference id=# alloc_insn=#,U,rejected,-22,77,77,strpbrk
+strnlen,20764,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+strncpy,20765,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,7,
+strncmp,20766,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+strnchr,20767,verifier_limit: The sequence of # jumps is too complex.,U,rejected,-7,35,35,strnchr
+strncat,20768,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,7,
+strncasecmp,20769,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+strlen,20770,ownership: Unreleased reference id=# alloc_insn=#,U,rejected,-22,85,85,strlen
+strlcat,20771,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,7,
+strcspn,20772,ownership: Unreleased reference id=# alloc_insn=#,U,rejected,-22,96,96,strcspn
+strcpy,20773,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,rejected,-13,23,23,strcpy
+strcmp,20774,loop_bound: infinite loop detected at insn #,U,rejected,-22,52,52,strcmp
+strchrnul,20775,loop_bound: infinite loop detected at insn #,U,rejected,-22,33,33,strchrnul
+strchr,20776,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,37,37,strchr
+strcat,20777,ownership: Unreleased reference id=# alloc_insn=#,U,rejected,-22,37,37,strcat
+strcasecmp,20778,ownership: Unreleased reference id=# alloc_insn=#,U,rejected,-22,39,39,strcasecmp
+stpcpy,20779,return_abi: At subprogram exit the register # is not a scalar value (mem),V,rejected,-22,34,34,stpcpy
+sized_strscpy,20780,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,28,28,sized_strscpy
+memscan,20781,verifier_limit: The sequence of # jumps is too complex.,U,rejected,-7,38,38,memscan
+memchr_inv,20782,verifier_limit: BPF program is too large. Processed # insn,U,rejected,-7,88,88,memchr_inv
+memchr,20783,verifier_limit: The sequence of # jumps is too complex.,U,rejected,-7,25,25,memchr
+strnchrnul,20785,verifier_limit: The sequence of # jumps is too complex.,U,rejected,-7,39,39,strnchrnul
+__initstub__kmod_sys_info__340_136_sys_info_sysctl_init4,20786,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",V,rejected,-13,9,9,__initstub__kmod_sys_info__340_136_sys_info_sysctl_init4
+sys_info_parse_param,20788,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,10,10,sys_info_parse_param
+sys_info,20789,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,rejected,-13,22,22,sys_info
+timerqueue_linked_add,20790,memory_bounds: access beyond BTF type bounds,V,rejected,-13,20,20,timerqueue_linked_add
+timerqueue_iterate_next,20791,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+timerqueue_del,20792,other: pointer store: stored value is untrusted or expired,V,rejected,-13,43,43,timerqueue_del
+timerqueue_add,20793,pointer_provenance: # invalid mem access '<symbol>',V,rejected,-13,11,11,timerqueue_add
+vsscanf,20797,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,73,73,vsscanf
+simple_strntoll,20798,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,23,23,simple_strntoll
+vsprintf,20800,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,16,16,vsprintf
+widen_string,20829,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,33,33,widen_string
+ip6_string,20843,return_abi: At subprogram exit the register # is not a scalar value (mem),V,rejected,-22,471,471,ip6_string
+put_dec_trunc8,20845,return_abi: At subprogram exit the register # is not a scalar value (mem),V,rejected,-22,538,538,put_dec_trunc8
+put_dec_full8,20850,return_abi: At subprogram exit the register # is not a scalar value (mem),V,rejected,-22,509,509,put_dec_full8
+vscnprintf,20851,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,20,20,vscnprintf
+sscanf,20853,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,45,45,sscanf
+sprintf,20854,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,46,46,sprintf
+snprintf,20855,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,50,50,snprintf
+simple_strtoull,20856,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,14,14,simple_strtoull
+simple_strtoll,20858,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,14,14,simple_strtoll
+simple_strntoul,20860,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,16,16,simple_strntoul
+scnprintf,20861,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,52,52,scnprintf
+fill_ptr_key,20864,other: kernel function crng_make_state args## pointer type INT unsigned char is not supported,V,rejected,-22,24,24,fill_ptr_key
+minmax_subwin_update,20869,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+xas_create,20872,pointer_provenance: # invalid mem access '<symbol>',V,rejected,-13,259,259,xas_create
+xas_free_nodes,20875,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,16,16,xas_free_nodes
+xas_set_mark,20876,pointer_provenance: # bitwise operator &= on pointer prohibited,V,rejected,-13,15,15,xas_set_mark
+xas_clear_mark,20877,pointer_provenance: # bitwise operator &= on pointer prohibited,V,rejected,-13,15,15,xas_clear_mark
+xas_start,20878,pointer_provenance: # bitwise operator &= on pointer prohibited,V,rejected,-13,9,9,xas_start
+xas_alloc,20879,pointer_provenance: # bitwise operator &= on pointer prohibited,V,rejected,-13,14,14,xas_alloc
+xas_pause,20880,pointer_provenance: # bitwise operator &= on pointer prohibited,V,rejected,-13,10,10,xas_pause
+xas_nomem,20881,other: pointer store: destination is not writable,V,rejected,-13,16,16,xas_nomem
+xas_get_mark,20882,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+xas_find_marked,20883,other: math between untrusted_ptr_ pointer and # is not allowed,V,rejected,-22,20,20,xas_find_marked
+xas_find,20885,pointer_provenance: # bitwise operator &= on pointer prohibited,V,rejected,-13,14,14,xas_find
+xas_destroy,20886,other: pointer store: destination is not writable,V,rejected,-13,11,11,xas_destroy
+xas_create_range,20887,pointer_provenance: # bitwise operator &= on pointer prohibited,V,rejected,-13,21,21,xas_create_range
+__xas_nomem,20890,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,not_checked,-13,,5,
+__xa_set_mark,20892,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,30,30,__xa_set_mark
+xa_load,20893,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,37,37,xa_load
+xa_erase,20898,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),V,rejected,-22,42,42,xa_erase
+__xa_erase,20899,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,28,28,__xa_erase
+xa_destroy,20900,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,44,44,xa_destroy
+xa_delete_node,20901,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,rejected,-22,38,38,xa_delete_node
+__xas_prev,20904,pointer_provenance: # bitwise operator &= on pointer prohibited,V,rejected,-13,9,9,__xas_prev
+__xas_next,20905,pointer_provenance: # bitwise operator &= on pointer prohibited,V,rejected,-13,9,9,__xas_next
+__xa_alloc_cyclic,20908,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,29,
+cmdline_find_option,20911,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,rejected,-13,180,180,cmdline_find_option
+copy_mc_to_kernel,20912,other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,V,not_checked,-22,,,
+copy_mc_to_user,20914,unresolved_symbol: unresolved extern or call binding,P,not_checked,-2,,,
+csum_partial,20919,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,8,
+csum_partial_copy_nocheck,20920,unresolved_symbol: unresolved extern or call binding,P,not_checked,-2,,,
+__const_udelay,20925,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+delay_halt,20926,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+__delay,20932,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+use_tpause_delay,20934,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,-13,6,6,use_tpause_delay
+read_current_timer,20936,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+inat_get_opcode_attribute,20937,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,rejected,-13,10,10,inat_get_opcode_attribute
+inat_get_last_prefix_id,20938,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,rejected,-13,10,10,inat_get_last_prefix_id
+inat_get_group_attribute,20940,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,rejected,-13,69,69,inat_get_group_attribute
+insn_get_code_seg_params,20947,pointer_provenance: # invalid mem access 'scalar',V,rejected,-13,33,33,insn_get_code_seg_params
+insn_get_modrm_reg_ptr,20950,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+get_eff_addr_reg,20952,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,not_checked,-13,,8,
+get_eff_addr_modrm,20955,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,not_checked,-13,,8,
+get_reg_offset,20956,"memory_bounds: invalid access to map value, value_size=# off=# size=#",V,not_checked,-22,,5,
+is_string_insn,20957,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+insn_fetch_from_user,20959,pointer_provenance: nonzero byte count requires a non-NULL buffer,V,rejected,-13,27,27,insn_fetch_from_user
+insn_fetch_from_user_inatomic,20960,unresolved_symbol: unresolved extern or call binding,P,not_checked,-2,,,
+insn_decode_mmio,20962,runtime: complete object admitted; no checked link receipt,RT,admitted,0,,,
+insn_is_nop,20963,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,rejected,-13,15,15,insn_is_nop
+insn_init,20964,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,9,
+insn_get_prefixes,20965,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",V,rejected,-13,80,80,insn_get_prefixes
+insn_get_sib,20969,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,-13,32,32,insn_get_sib
+insn_get_displacement,20970,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,-13,45,45,insn_get_displacement
+insn_get_immediate,20971,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,-13,110,110,insn_get_immediate
+__get_immptr,20972,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,-13,21,21,__get_immptr
+__get_immv32,20973,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,-13,40,40,__get_immv32
+__get_immv,20974,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,-13,76,76,__get_immv
+insn_decode,20976,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,9,
+arch_wb_cache_pmem,20979,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,not_checked,-22,,5,
+__memcpy_flushcache,20980,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,-13,,7,

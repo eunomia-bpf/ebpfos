@@ -65,3 +65,5 @@ bounded extracts are pushed; the retirement plan removes this build and the
 older global framework raw only after pushed readback.
 
 [Compressed archive](archive-summary.csv) retains 47,443 derived-input, source and raw members with full CRC readback. [Independent replay](independent-readback.csv) reproduces all 14 primary tables with zero compiler/KVM calls. [Retirement plan](retirement-plan.csv) and the older-raw readback preserve this build and older global raw until their analyses and extracts are pushed.
+
+After pushed analysis and CSV readback, [retirement](retirement.csv) removes 45,277,184 allocated regular-file bytes of this owned build and older framework-evolution raw. All primary tables replay after deletion. Latest two full scoped payloads are framework-task-evolution and framework-task-crypto; older payloads remain ZIP-only. Canonical inputs and the active census remain untouched.

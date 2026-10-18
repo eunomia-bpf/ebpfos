@@ -1670,6 +1670,8 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 2530,flush_tlb_local,arch/x86/mm,kernel-src/arch/x86/mm/tlb.c,False,False,False,False,RT-batch-38
 2529,flush_tlb_one_kernel,arch/x86/mm,kernel-src/arch/x86/mm/tlb.c,False,False,False,False,P-binding-class-20261018
 17952,fn_compose,drivers/tty/vt,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,False,RT-batch-38
+17944,fn_lastcons,drivers/tty/vt,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,False,P-binding-final-20261018
+17938,fn_null,drivers/tty/vt,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,False,P-binding-final-20261018
 17942,fn_show_state,drivers/tty/vt,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,False,RT-batch-38
 19538,focaltech_set_rate,drivers/input/mouse,kernel-src/drivers/input/mouse/focaltech.c,False,False,False,False,RT-batch-38
 19537,focaltech_set_resolution,drivers/input/mouse,kernel-src/drivers/input/mouse/focaltech.c,False,False,False,False,RT-batch-38
@@ -1849,9 +1851,12 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 425,hybrid_td_is_visible,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,RT-batch-38
 423,hybrid_tsx_is_visible,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,RT-batch-38
 19229,i8042_aux_write,drivers/input,kernel-src/drivers/input/serio/i8042.c,False,False,True,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
+19223,i8042_enable_mux_ports,drivers/input/serio,kernel-src/drivers/input/serio/i8042.c,False,False,False,False,P-binding-final-20261018
 19233,i8042_lock_chip,drivers/input/serio,kernel-src/drivers/input/serio/i8042.c,False,False,False,False,RT-gap-batch-03;RT-gap-batch-03-cost
 19238,i8042_panic_blink,drivers/input/serio,kernel-src/drivers/input/serio/i8042.c,False,False,False,False,P-variadic-bulk-20261018
 19202,i8042_pnp_exit,drivers/input/serio,kernel-src/drivers/input/serio/i8042-acpipnpio.h,False,False,False,False,RT-gap-batch-03;RT-gap-batch-03-cost
+19213,i8042_set_mux_mode,drivers/input/serio,kernel-src/drivers/input/serio/i8042.c,False,False,False,False,P-binding-final-20261018
+19209,i8042_shutdown,drivers/input/serio,kernel-src/drivers/input/serio/i8042.c,False,False,False,False,P-binding-final-20261018
 19218,i8042_toggle_aux,drivers/input/serio,kernel-src/drivers/input/serio/i8042.c,False,False,False,False,RT-gap-batch-03;RT-gap-batch-03-cost
 19231,i8042_unlock_chip,drivers/input/serio,kernel-src/drivers/input/serio/i8042.c,False,False,False,False,RT-gap-batch-03;RT-gap-batch-03-cost
 19216,i8042_wait_write,drivers/input,kernel-src/drivers/input/serio/i8042.c,False,False,True,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
@@ -1955,6 +1960,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 393,intel_pmu_v6_addr_offset,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,RT-gap-reserved-02
 20129,intel_pstate_cpu_exit,drivers/cpufreq,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,False,RT-batch-38
 20123,intel_pstate_update_perf_limits,drivers/cpufreq,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,False,RT-batch-38
+20122,intel_pstate_verify_cpu_policy,drivers/cpufreq,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,False,P-binding-final-20261018
 692,intel_pt_handle_vmx,arch/x86/events/intel,kernel-src/arch/x86/events/intel/pt.c,False,False,False,False,RT-batch-38
 371,intel_tfa_commit_scheduling,arch/x86/events/intel,kernel-src/arch/x86/events/intel/core.c,False,False,False,False,P-binding-class-20261018
 6312,internal_add_timer,kernel/time,kernel-src/kernel/time/timer.c,False,False,True,True,P-binding-class-20261018;RT-batch-38;SCH-cpu-offset-joins;WK-EV364
@@ -2054,6 +2060,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 6210,jiffies_to_clock_t,kernel/time,kernel-src/kernel/time/time.c,False,False,False,False,RT-batch-38
 6209,jiffies_to_timespec64,kernel/time,kernel-src/kernel/time/time.c,False,False,False,False,RT-batch-38
 17926,k_ascii,drivers/tty/vt,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,False,RT-batch-38
+17922,k_cons,drivers/tty/vt,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,False,P-binding-final-20261018
 17927,k_lock,drivers/tty/vt,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,False,RT-gap-batch-04
 17928,k_lowercase,drivers/tty/vt,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,False,P-variadic-bulk-20261018
 17908,kbd_match,drivers/tty/vt,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,False,RT-batch-38
@@ -2448,6 +2455,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 5776,poll_state_synchronize_srcu,kernel/rcu,kernel-src/kernel/rcu/srcutree.c,False,False,False,False,RT-batch-38
 4457,post_init_entity_util_avg,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 19693,power_supply_battery_bti_in_range,drivers/power/supply,kernel-src/drivers/power/supply/power_supply_core.c,False,False,False,False,RT-batch-38
+19669,power_supply_battery_info_get_prop,drivers/power/supply,kernel-src/drivers/power/supply/power_supply_core.c,False,False,False,False,P-binding-final-20261018
 19659,power_supply_battery_info_has_prop,drivers/power/supply,kernel-src/drivers/power/supply/power_supply_core.c,False,False,False,False,RT-batch-38
 19677,power_supply_ocv2cap_simple,drivers/power/supply,kernel-src/drivers/power/supply/power_supply_core.c,False,False,False,False,RT-batch-38
 19675,power_supply_put,drivers/power/supply,kernel-src/drivers/power/supply/power_supply_core.c,False,False,False,False,RT-gap-batch-05
@@ -2531,6 +2539,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 13623,put_filesystem,fs,kernel-src/fs/filesystems.c,False,True,False,False,RT-batch-38
 4640,put_prev_task_dl,kernel/sched,kernel-src/kernel/sched/deadline.c,True,False,False,False,P-binding-class-20261018
 4748,put_prev_task_idle,kernel/sched,kernel-src/kernel/sched/idle.c,True,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
+18091,putconsxy,drivers/tty/vt,kernel-src/drivers/tty/vt/vt.c,False,False,False,False,P-binding-final-20261018
 3442,queue_delayed_work_on,kernel,kernel-src/kernel/workqueue.c,False,False,False,False,WK-open-entry-wave
 9383,queue_stack_map_alloc_check,kernel/bpf,kernel-src/kernel/bpf/queue_stack_maps.c,False,False,False,False,RT-gap-reserved-02
 9389,queue_stack_map_delete_elem,kernel/bpf,kernel-src/kernel/bpf/queue_stack_maps.c,False,False,False,False,RT-gap-reserved-02
@@ -2547,6 +2556,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 18430,random_online_cpu,drivers/char,kernel-src/drivers/char/random.c,False,False,False,True,RT-gap-batch-05
 18426,random_prepare_cpu,drivers/char,kernel-src/drivers/char/random.c,False,False,False,False,RT-gap-batch-05
 18433,random_read_iter,drivers/char,kernel-src/drivers/char/random.c,False,False,False,False,RT-batch-38
+18434,random_write_iter,drivers/char,kernel-src/drivers/char/random.c,False,False,False,False,P-binding-final-20261018
 11506,randomize_page,mm,kernel-src/mm/util.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 11505,randomize_stack_top,mm,kernel-src/mm/util.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 9875,range_tree_find,kernel/bpf,kernel-src/kernel/bpf/range_tree.c,False,False,False,False,RT-batch-38
@@ -2766,6 +2776,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 18370,serial8250_console_exit,drivers/tty/serial/8250,kernel-src/drivers/tty/serial/8250/8250_port.c,False,False,False,False,RT-batch-38
 18373,serial8250_early_in,drivers/tty/serial/8250,kernel-src/drivers/tty/serial/8250/8250_early.c,False,False,False,False,RT-batch-38
 18359,serial8250_em485_start_tx,drivers/tty/serial/8250,kernel-src/drivers/tty/serial/8250/8250_port.c,False,False,False,False,RT-gap-batch-05
+18357,serial8250_fifo_wait_for_lsr_thre,drivers/tty/serial/8250,kernel-src/drivers/tty/serial/8250/8250_port.c,False,False,False,False,P-binding-final-20261018
 18333,serial8250_flush_buffer,drivers/tty/serial/8250,kernel-src/drivers/tty/serial/8250/8250_port.c,False,False,False,False,RT-batch-38
 18284,serial8250_pnp_exit,drivers/tty/serial/8250,kernel-src/drivers/tty/serial/8250/8250_pnp.c,False,False,False,False,RT-gap-batch-05
 18321,serial8250_rpm_get,drivers/tty/serial/8250,kernel-src/drivers/tty/serial/8250/8250_port.c,False,False,False,False,RT-batch-38
@@ -2782,6 +2793,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 18225,serial_ctrl_unregister_port,drivers/tty/serial,kernel-src/drivers/tty/serial/serial_ctrl.c,False,False,False,False,RT-gap-batch-05
 18239,serial_port_probe,drivers/tty/serial,kernel-src/drivers/tty/serial/serial_port.c,False,False,False,False,RT-batch-38
 18240,serial_port_remove,drivers/tty/serial,kernel-src/drivers/tty/serial/serial_port.c,False,False,False,False,RT-batch-38
+18377,serial_putc,drivers/tty/serial/8250,kernel-src/drivers/tty/serial/8250/8250_early.c,False,False,False,False,P-binding-final-20261018
 19185,serio_close,drivers/input/serio,kernel-src/drivers/input/serio/serio.c,False,False,False,False,RT-gap-batch-05
 19172,serio_disconnect_driver,drivers/input/serio,kernel-src/drivers/input/serio/serio.c,False,False,False,False,RT-gap-batch-05
 19183,serio_open,drivers/input/serio,kernel-src/drivers/input/serio/serio.c,False,False,False,False,RT-gap-batch-05
@@ -3154,6 +3166,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4527,update_max_interval,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4633,update_other_load_avgs,kernel/sched,kernel-src/kernel/sched/pelt.c,True,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 6331,update_process_times,kernel/time,kernel-src/kernel/time/timer.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
+17986,update_region,drivers/tty/vt,kernel-src/drivers/tty/vt/vt.c,False,False,False,False,P-binding-final-20261018
 4382,update_rq_avg_idle,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4304,update_rq_clock,kernel/sched,kernel-src/kernel/sched/core.c,True,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 1556,update_srbds_msr,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/bugs.c,False,False,False,False,RT-batch-38
@@ -3180,6 +3193,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 17984,vc_font_size,drivers/tty/vt,kernel-src/drivers/tty/vt/vt.c,False,False,False,False,RT-batch-38
 17899,vc_is_sel,drivers/tty/vt,kernel-src/drivers/tty/vt/selection.c,False,False,False,False,RT-batch-38
 18092,vcs_scr_readw,drivers/tty/vt,kernel-src/drivers/tty/vt/vt.c,False,False,False,False,RT-batch-38
+18093,vcs_scr_writew,drivers/tty/vt,kernel-src/drivers/tty/vt/vt.c,False,False,False,False,P-binding-final-20261018
 1769,verify_equivalence_table,arch/x86/kernel/cpu/microcode,kernel-src/arch/x86/kernel/cpu/microcode/amd.c,False,False,False,False,RT-batch-38
 14399,vfs_fileattr_get,fs,kernel-src/fs/file_attr.c,False,True,False,False,U-object-layout-application-20261017
 14243,vfs_get_fsid,fs,kernel-src/fs/statfs.c,False,True,False,False,P-binding-next-20261018;P-live-prototype-bulk-20261018

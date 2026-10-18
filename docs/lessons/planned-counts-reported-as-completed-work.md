@@ -21,3 +21,6 @@ The source-task constants were deleted; failed service evidence remained failed.
 ## Notice it early
 
 Force a stop after the first operation and compare terminal counts with the raw event stream. Distinguish expected, attempted and completed counts.
+
+
+The [completed whole-image census](../history/wk-runs/wk-final-20261018T115713Z/analysis.md) corrects a preview-to-push count lag: the user-facing WK summary retained3,296 linked/239 witnesses,while the actual09d6f0328 ledger already contains3,322/240. Its shared publisher included later P/RT receipts before committing. Against7c28337ab,29 new names and3 new witnesses are already published;they are not new links from the final census readback. The adjacent linked-delta-since-7c andsource-breakdown CSVs use the pushed endpoint. Distinguish the earlier preview,last published ledger andnew verifier results when reporting a concurrent batch. No execution or compiler verdict changes.

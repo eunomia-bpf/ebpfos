@@ -532,3 +532,6 @@ working source after excluding the preserved foreign cleanup hunk. Verify the
 actual resulting tree against the intended edit before publishing; substring
 presence alone cannot establish that a deletion applied. No new KVM claim or
 change to the recorded admission/link results follows from this correction.
+
+
+The [completed-census publisher controls](../history/wk-runs/wk-final-20261018T115713Z/publication-controls.csv) catch another mutation flood after a quiet interval:two unchanged submissions one second apart perform add/push twice,even though neither creates a commit. The no-change branch cleared the queue without updating the interval timestamp. It now records the completed flush time,so the next tick performs no Git mutation. All11 temporary-repository controls pass;actual before/after outputs are compressed as `publication-noop-{before,after}.json.gz` under `results/wk-open-image-20261018T032107Z/`. The four reporting processes reload under their publication lock to adopt the changed imports;the compiler supervisor andcache collector stay untouched. This is additional index/push rate control,not a new execution or verifier result.

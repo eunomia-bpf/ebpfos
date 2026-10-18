@@ -1,0 +1,5 @@
+kind,measured,newly_admitted,regressed
+trace-forwarding wrappers,42,0,0
+tracepoint/perf instrumentation,173,0,0
+boot initstub wrappers,8,0,0
+scheduler logic and initialization,604,14,5

@@ -48,6 +48,7 @@ WK-ready-entry-round7,WK,results/wk-ready-entry-round7-20261017T213730Z,experime
 WK-ready-mm,WK,results/wk-ready-mm-20261017T172339Z,experiments/wk-whole-kernel/ready-mm/live/functions.csv,experiments/wk-whole-kernel/ready-mm/analysis.md,9,9,0,0,0,0,0
 WK-ready-scheduler,WK,results/wk-ready-scheduler-20261017T153719Z,experiments/wk-whole-kernel/ready-scheduler/live/functions.csv,experiments/wk-whole-kernel/ready-scheduler/analysis.md,1,1,0,0,0,1,0
 P-binding-class-20261018,P,results/p-binding-class-20261018,experiments/p-asm-files/binding-class-20261018/live/functions.csv,experiments/p-asm-files/binding-class-20261018/analysis.md,143,7,136,10,0,8,0
+P-binding-final-20261018,P,results/p-binding-final-20261018,experiments/p-asm-files/binding-final-20261018/live/functions.csv,experiments/p-asm-files/binding-final-20261018/analysis.md,14,0,14,0,0,0,0
 P-binding-latest-20261018,P,results/p-binding-latest-20261018,experiments/p-asm-files/binding-latest-20261018/live/functions.csv,experiments/p-asm-files/binding-latest-20261018/analysis.md,22,0,22,0,0,0,0
 P-binding-next-20261018,P,results/p-binding-next-20261018,experiments/p-asm-files/binding-next-20261018/live/functions.csv,experiments/p-asm-files/binding-next-20261018/analysis.md,7,0,7,0,3,1,0
 P-binding-tail-20261018,P,results/p-binding-tail-20261018,experiments/p-asm-files/binding-tail-20261018/live/functions.csv,experiments/p-asm-files/binding-tail-20261018/analysis.md,37,1,36,0,0,2,0
