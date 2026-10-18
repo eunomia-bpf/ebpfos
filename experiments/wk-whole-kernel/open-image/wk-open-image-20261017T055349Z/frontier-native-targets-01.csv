@@ -8,12 +8,12 @@ ebpfos_effect_current,28,P
 kernfs_put,28,P
 smp_call_function_single,28,P
 __btf_verifier_log_type,26,P
+kernfs_remove_by_name_ns,25,P
 acpi_os_printf,22,P
 atomic_notifier_call_chain,21,P
 logfc,21,P
 acpi_evaluate_integer,20,P
 btf_type_skip_modifiers,20,P
-kernfs_remove_by_name_ns,20,P
 on_each_cpu_cond_mask,20,P
 btf_verifier_log,19,P
 bpf_verifier_log_write,18,P
@@ -22,13 +22,13 @@ kernfs_put_active,18,P
 perf_event__output_id_sample,18,P
 perf_output_end,18,P
 __bpf_prog_get,17,P
+kstrtobool,17,P
 mas_prev,17,P
 __anon_inode_getfd,16,P
 __bpf_map_area_alloc,16,P
 _dev_printk,16,P
 irqentry_enter,16,P
 irqentry_exit,16,P
-kstrtobool,16,P
 perf_output_begin,16,P
 __htab_map_lookup_elem,15,P
 __flush_work,14,P
@@ -39,6 +39,7 @@ btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
 simple_read_from_buffer,13,P
 btf_type_id_size,12,P
+device_for_each_child,12,P
 perf_event_ctx_lock_nested,12,P
 simple_strtoull,12,P
 xa_load,12,P
@@ -47,6 +48,8 @@ acpi_dev_for_one_check,11,P
 acpi_trip_temp,11,P
 bpf_iter_run_prog,11,P
 bpf_map_init_from_attr,11,P
+dev_set_name,11,P
+device_initialize,11,P
 get_option,11,P
 nvidia_force_enable_hpet,11,P
 prb_next_reserve_seq,11,P
@@ -56,14 +59,11 @@ __folio_batch_add_and_move,10,P
 bpf_dynptr_slice_rdwr,10,P
 bpf_mark_chain_precision,10,P
 copy_from_kernel_nofault_allowed,10,P
-device_for_each_child,10,P
 trace_create_file,10,P
 __tty_insert_flip_string_flags,9,P
 bpf_get_btf_vmlinux,9,P
 btf_show,9,P
 cppc_get_reg_val,9,P
-dev_set_name,9,P
-device_initialize,9,P
 generic_file_llseek_size,9,P
 htab_map_hash,9,P
 lookup_one_common,9,P
@@ -156,6 +156,7 @@ ring_buffer_record_on,6,P
 set_cursor,6,P
 stack_slot_obj_get_spi,6,P
 sx_hashfn,6,P
+sysfs_emit_at,6,P
 sysfs_notify,6,P
 task_work_cancel_match,6,P
 trace_ignore_this_task,6,P
@@ -218,7 +219,6 @@ seq_print_ip_sym,5,P
 serial_base_port_set_tx,5,P
 set_fs_pwd,5,P
 strcpy,5,P
-sysfs_emit_at,5,P
 task_work_match,5,P
 trace_function,5,P
 trace_pid_list_free,5,P
@@ -1247,6 +1247,7 @@ kfifo_copy_to_user,2,P
 kfifo_out_copy_r,2,P
 kill_proc_info,2,P
 kobj_ns_drop,2,P
+kobject_add,2,P
 kpage_read,2,P
 kstrdup_quotable,2,P
 kstrtos16,2,P
@@ -1665,6 +1666,7 @@ __cpuhp_state_remove_instance,1,P
 __d_free,1,P
 __d_free_external,1,P
 __dec_zone_state,1,P
+__dev_printk,1,P
 __do_trace_alarmtimer_cancel,1,P
 __do_trace_alarmtimer_fired,1,P
 __do_trace_alarmtimer_start,1,P
@@ -2500,12 +2502,14 @@ destroy_super_rcu,1,P
 detect_art,1,P
 device_check_offline,1,P
 device_find_child,1,P
+device_link_init_status,1,P
 device_link_release_fn,1,P
 device_match_acpi_dev,1,P
 device_match_devt,1,P
 devkmsg_emit,1,P
 devm_arch_io_free_memtype_wc_release,1,P
 devm_arch_phys_ac_add_release,1,P
+devm_attr_group_remove,1,P
 devm_battery_hook_unregister,1,P
 devm_bitmap_alloc,1,P
 devm_bitmap_free,1,P
@@ -2812,6 +2816,7 @@ futex_wait_requeue_pi,1,P
 futex_wait_restart,1,P
 futex_wait_setup,1,P
 futex_wake_op,1,P
+fwnode_links_purge_consumers,1,P
 fwnode_property_read_bool,1,P
 fwspec_to_domain,1,P
 ged_shutdown,1,P
@@ -3069,6 +3074,7 @@ knc_pmu_disable_all,1,P
 knc_pmu_enable_all,1,P
 kobj_ns_current_may_mount,1,P
 kobj_ns_grab_current,1,P
+kobject_rename,1,P
 kstrtoint_from_user,1,P
 kstrtos8,1,P
 kswapd_clear_hopeless,1,P
@@ -3750,6 +3756,8 @@ syscall_get_nr,1,P
 syscall_user_dispatch,1,P
 sysfs_group_change_owner,1,P
 sysfs_groups_change_owner,1,P
+sysfs_remove_file_self,1,P
+sysfs_rename_link_ns,1,P
 t_next.8193,1,P
 t_probe_next,1,P
 t_show.8201,1,P

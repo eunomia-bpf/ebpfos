@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+18512,device_for_each_child,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+18513,waiting_for_supplier_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18514,removable_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18515,uevent_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18516,uevent_store,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18517,_dev_err,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18518,__dev_printk,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18519,dev_printk_emit,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,50,V
+18520,dev_vprintk_emit,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18521,dev_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18522,put_device,1,admitted,0,,,,
+18523,kill_device,1,rejected,-13,other: pointer store: destination is not writable,14,14,V
+18524,get_device,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),20,20,V
+18525,get_dev_from_fwnode,1,rejected,-13,other: pointer store: destination is not writable,13,13,V
+18526,fw_devlink_purge_absent_suppliers,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18527,fwnode_links_purge_consumers,1,rejected,-13,other: pointer store: destination is not writable,35,35,V
+18528,devm_device_add_group,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18529,devm_attr_group_remove,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,20,20,V
+18530,device_unregister,1,admitted,0,,,,
+18531,device_store_ulong,1,rejected,-13,memory_bounds: access beyond BTF type bounds,29,29,V
+18532,device_store_int,1,rejected,-13,memory_bounds: access beyond BTF type bounds,36,36,V
+18533,device_store_bool,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18534,device_show_ulong,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18535,device_show_string,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18536,device_show_int,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18537,device_show_bool,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18538,device_set_of_node_from_dev,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,10,10,V
+18539,device_set_node,1,admitted,0,,,,
+18540,device_rename,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18541,device_remove_of_node,1,admitted,0,,,,
+18542,device_remove_groups,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,11,11,V
+18543,device_remove_file_self,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18544,device_remove_file,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18545,device_remove_bin_file,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18546,device_register,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18547,device_initialize,1,rejected,-22,ownership: # must be referenced or trusted,15,15,U
+18548,device_add,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18549,klist_children_get,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+18550,klist_children_put,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+18551,dev_set_name,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,V
+18552,get_device_parent,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18553,device_add_class_symlinks,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18554,device_add_attrs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18555,device_create_sys_dev_entry,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18556,fw_devlink_link_device,1,rejected,-22,ownership: # must be referenced or trusted,14,14,U
+18557,fw_devlink_unblock_consumers,1,rejected,-13,memory_bounds: access beyond BTF type bounds,32,32,V
+18558,fw_devlink_parse_fwtree,1,not_checked,-22,call_structure: recursive call,,,SC
+18559,__fw_devlink_link_to_consumers,1,rejected,-13,memory_bounds: access beyond BTF type bounds,17,17,V
+18560,__fw_devlink_link_to_suppliers,1,not_checked,-22,call_structure: recursive call,,,SC
+18561,fw_devlink_create_devlink,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18562,fwnode_is_ancestor_of,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',19,19,V
+18563,__fw_devlink_relax_cycles,1,not_checked,-22,call_structure: recursive call,,,SC
+18564,fwnode_get_next_parent_dev,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',11,11,V
+18565,device_link_add,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18566,fwnode_init_without_drv,1,rejected,-13,other: pointer store: destination is not writable,13,13,V
+18567,device_is_dependent,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18568,device_link_init_status,1,not_checked,-22,other: # type=scalar expected=fp,,7,V
+18569,device_reorder_to_tail,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18570,devices_kset_move_last,1,rejected,-22,ownership: # must be referenced or trusted,11,11,U
+18571,class_dir_release,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+18572,class_dir_child_ns_type,1,admitted,0,,,,
+18573,device_release,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+18574,device_namespace,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,5,V
+18575,device_get_ownership,1,not_checked,-22,btf_prototype: arg## fixed memory cannot erase typed write authority,,38,V
