@@ -1,8 +1,8 @@
 before_group,after_group,paired_changes,distinct_functions,current_unverified_functions,scope
 hint-able,admitted,2,2,0,"Historical paired recipes; selected population,not a predictive admission rate"
-hint-able,hint-able,6,6,1,"Historical paired recipes; selected population,not a predictive admission rate"
+hint-able,hint-able,6,6,2,"Historical paired recipes; selected population,not a predictive admission rate"
 hint-able,not hint-able,2,2,0,"Historical paired recipes; selected population,not a predictive admission rate"
 hint-able,unknown,1,1,1,"Historical paired recipes; selected population,not a predictive admission rate"
 not hint-able,admitted,14,14,0,"Historical paired recipes; selected population,not a predictive admission rate"
 not hint-able,hint-able,10,10,2,"Historical paired recipes; selected population,not a predictive admission rate"
-not hint-able,not hint-able,31,31,18,"Historical paired recipes; selected population,not a predictive admission rate"
+not hint-able,not hint-able,31,31,21,"Historical paired recipes; selected population,not a predictive admission rate"
