@@ -1,0 +1,9 @@
+function,source_id,batch,compiled,current_own_verdict
+activate_task,4316,3,1,admitted
+task_rq_unlock,4334,3,1,rejected
+enqueue_task,4376,3,1,admitted
+dequeue_task,4377,4,1,admitted
+deactivate_task,4378,4,1,admitted
+switching_from_fair,4481,5,1,admitted
+__cond_resched_lock,4363,3,1,admitted
+nr_running,4413,4,1,admitted

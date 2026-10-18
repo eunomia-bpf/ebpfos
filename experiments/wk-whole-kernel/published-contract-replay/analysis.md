@@ -1,0 +1,5 @@
+# Published-interface replay: preparation
+
+Raw:`results/wk-published-contract-replay-20261018T035329Z/`. Eight already-compiled scheduler originals,including the five gained admissions,task_rq_unlock loss and two stable controls,are prepared with the same frozen e98bb compiler tools. Both arms use each exact final lowered unit. The diagnostic prediction arm omits --published-contracts;the authoritative arm preserves the source-published interface. Original bodies and real helpers remain. This is load-only;it executes no kernel function or application,adds no linked credit,and establishes no all-eBPF closure.
+
+The same runtime358 image,4 CPUs/4GiB and unchanged limits are used. No canonical IR/BTF/image copy,new source-lowering compile,verifier rule,JIT change or budget increase. This test may reproduce a weaker diagnostic contract but will not apply it as a fix or turn its admission into a published-source result. Actual host BTF graph/tag comparisons and body diffs are extracted next;KVM verdicts stay pending.
