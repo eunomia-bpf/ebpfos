@@ -1,0 +1,5 @@
+arm,image_sha256,vcpus,memory_MiB,clock,scope
+counted,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f,4,2048,CLOCK_MONOTONIC_RAW,same retained L1 image; inherited limits unchanged; task selection
+native-after,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f,4,2048,CLOCK_MONOTONIC_RAW,same retained L1 image; inherited limits unchanged; task selection
+native-before,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f,4,2048,CLOCK_MONOTONIC_RAW,same retained L1 image; inherited limits unchanged; task selection
+priced,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f,4,2048,CLOCK_MONOTONIC_RAW,same retained L1 image; inherited limits unchanged; task selection

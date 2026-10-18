@@ -1,0 +1,2 @@
+function,original_compiles,emissions,canonical_copies,KVM_calls,mechanism
+__x64_sys_dup3,0,0,0,0,existing public rollback of the last unlink; actual descriptor lease retained

@@ -1,0 +1,12 @@
+stage,elapsed_ns,clock,scope
+counted-host.json.gz,17517915037,CLOCK_MONOTONIC_RAW,complete host guest-launch/export duration
+native-after-host.json.gz,15547083318,CLOCK_MONOTONIC_RAW,complete host guest-launch/export duration
+native-before-host.json.gz,16543386827,CLOCK_MONOTONIC_RAW,complete host guest-launch/export duration
+priced-host.json.gz,16586590608,CLOCK_MONOTONIC_RAW,complete host guest-launch/export duration
+proposal-emit.log.gz,27200030,CLOCK_MONOTONIC_RAW,actual current preparation command
+proposal-opt.log.gz,27995100,CLOCK_MONOTONIC_RAW,actual current preparation command
+proposal.log.gz,21675360,CLOCK_MONOTONIC_RAW,actual current preparation command
+specializer-build.log.gz,6513051809,CLOCK_MONOTONIC_RAW,actual current preparation command
+workload-build.log.gz,192311750,CLOCK_MONOTONIC_RAW,actual current preparation command
+setup,17999029567,CLOCK_MONOTONIC_RAW,"current preparation plus charged prior shared runtime/client construction; historical source/image preparation and current boot/counted transport excluded; overlaps command/guest stages, do not sum again"
+observed-round,186873293809,CLOCK_MONOTONIC_RAW,"observed host wall from retained preparation origin through four guest runs and first report; includes host analysis/edit gaps; excludes proposal drafting before prepare.py; overlaps command/guest stages, do not sum again"

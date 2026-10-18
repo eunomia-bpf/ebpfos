@@ -1,0 +1,2 @@
+function,selector,constant,original_body_compiles,derived_emissions,canonical_copies,KVM_calls
+__x64_sys_dup3,load:2,0,0,1,0,0

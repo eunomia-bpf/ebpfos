@@ -1,0 +1,15 @@
+id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evidence_sources
+17944,fn_lastcons,drivers/tty/vt,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,False,P-binding-final-20261018
+17938,fn_null,drivers/tty/vt,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,False,P-binding-final-20261018
+19223,i8042_enable_mux_ports,drivers/input/serio,kernel-src/drivers/input/serio/i8042.c,False,False,False,False,P-binding-final-20261018
+19213,i8042_set_mux_mode,drivers/input/serio,kernel-src/drivers/input/serio/i8042.c,False,False,False,False,P-binding-final-20261018
+19209,i8042_shutdown,drivers/input/serio,kernel-src/drivers/input/serio/i8042.c,False,False,False,False,P-binding-final-20261018
+20122,intel_pstate_verify_cpu_policy,drivers/cpufreq,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,False,P-binding-final-20261018
+17922,k_cons,drivers/tty/vt,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,False,P-binding-final-20261018
+19669,power_supply_battery_info_get_prop,drivers/power/supply,kernel-src/drivers/power/supply/power_supply_core.c,False,False,False,False,P-binding-final-20261018
+18091,putconsxy,drivers/tty/vt,kernel-src/drivers/tty/vt/vt.c,False,False,False,False,P-binding-final-20261018
+18434,random_write_iter,drivers/char,kernel-src/drivers/char/random.c,False,False,False,False,P-binding-final-20261018
+18357,serial8250_fifo_wait_for_lsr_thre,drivers/tty/serial/8250,kernel-src/drivers/tty/serial/8250/8250_port.c,False,False,False,False,P-binding-final-20261018
+18377,serial_putc,drivers/tty/serial/8250,kernel-src/drivers/tty/serial/8250/8250_early.c,False,False,False,False,P-binding-final-20261018
+17986,update_region,drivers/tty/vt,kernel-src/drivers/tty/vt/vt.c,False,False,False,False,P-binding-final-20261018
+18093,vcs_scr_writew,drivers/tty/vt,kernel-src/drivers/tty/vt/vt.c,False,False,False,False,P-binding-final-20261018

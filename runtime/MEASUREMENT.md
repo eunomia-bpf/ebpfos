@@ -193,3 +193,13 @@ verification/materialization. [Task-scoped application trial](../experiments/eva
 retains one generated guarded mmap proposal,SQLite jobs,a co-running native peer,
 actual PID membership and rejection-controlled future work. It adds no original
 linked name or general shared-state compatibility result.
+
+For a single unchanged task candidate, set `"resident_reuse": true` and omit
+explicit `phases` and `evolution`. Cold preflight verifies and links once, then
+unlinks. Each measured compiled phase uses the existing public `rollback`
+operation to select that saved resident view; its following native phase
+unlinks again. The reader checks the same candidate bindings throughout and
+reports `resident_select` separately from `verify_materialize_link`, restoration
+and native noops. These are complete API/IPC/journal walls, not isolated pause
+or binding-only cost. Multiple proposed versions require explicit version
+selection and are refused by this measurement mode.

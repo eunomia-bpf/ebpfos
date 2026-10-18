@@ -1,0 +1,15 @@
+path,allocated_regular_file_bytes,removed
+.build/wk-whole-kernel/wk-framework-task-resident-cost-20261018T123622Z,12091392,False
+results/wk-framework-task-crypto-20261018T113312Z/archive-intake.json.gz,4096,False
+results/wk-framework-task-crypto-20261018T113312Z/consumed-inputs.zip,5955584,False
+results/wk-framework-task-crypto-20261018T113312Z/counted-host.json.gz,4096,False
+results/wk-framework-task-crypto-20261018T113312Z/host-large-field-refusal.json.gz,4096,False
+results/wk-framework-task-crypto-20261018T113312Z/host-regressions.json.gz,4096,False
+results/wk-framework-task-crypto-20261018T113312Z/independent-reader.json.gz,4096,False
+results/wk-framework-task-crypto-20261018T113312Z/kvm,196636672,False
+results/wk-framework-task-crypto-20261018T113312Z/launch-plan.json.gz,4096,False
+results/wk-framework-task-crypto-20261018T113312Z/native-before-host.json.gz,4096,False
+results/wk-framework-task-crypto-20261018T113312Z/per-function-verdicts.csv.gz,4096,False
+results/wk-framework-task-crypto-20261018T113312Z/read-only-entry-scope.json.gz,4096,False
+results/wk-framework-task-crypto-20261018T113312Z/running-kernel-task-views.c.gz,4096,False
+results/wk-framework-task-crypto-20261018T113312Z/setup.json.gz,4096,False

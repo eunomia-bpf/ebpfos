@@ -692,3 +692,28 @@ loaded-object versus named-own-body distinction, and the absent pricing arms;
 a scope flag does not establish internal-helper routing or shared-state
 compatibility. Raw `results/wk-framework-task-crypto-20261018T113312Z/` and
 adjacent refusals/entry-scope CSVs retain this evidence.
+
+The [shared task file study](../../experiments/eval/framework-task-file/analysis.md)
+retains a second concrete warning about faster-neighbor comparisons:its priced
+proposal's complete tar jobs are7.37% worse,while native-only proposal-labelled
+application intervals are1.050–1.178× the faster native labels andunchanged-labelled
+intervals reach1.398×. The always-native peer also drifts. The conservative
+keep/reject decision remains reproducible,but those phase/order effects cannot
+be attributed to the guarded source transformation or binding. Its328,240 PID-joined
+entries include six untimed descriptor controls per job;only two source-level
+dup3 calls prepare each timed tar pipeline. Preserve whole-job engagement,
+application timers andsteady syscall windows separately. Raw:
+`results/wk-framework-task-file-20261018T122751Z/`,with adjacent application contrasts,
+PID attribution anddecision CSVs.
+
+The [resident task-cost run](../../experiments/eval/framework-task-resident-cost/analysis.md)
+prices the existing public rollback path instead of another catalog offer.
+Each resident boot has one actual root load and12 selections of that same
+checked candidate;the prior file-version protocol loads ten roots per resident
+boot because every offered catalog is a fresh verification/materialization.
+Its priced cold first-command204.742ms includes service initialization;
+that wall andwarm32.501µs median are separate API/IPC/journal
+measurements,not comparable labels for one switch operation or an isolated
+pause. Candidate bindings andone-load count are checked in the reader;
+multiple-version reuse refuses. Raw:`results/wk-framework-task-resident-cost-20261018T123622Z/`,
+with adjacent load,binding andcommand-cost CSVs.

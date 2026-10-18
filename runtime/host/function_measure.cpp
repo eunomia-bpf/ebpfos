@@ -92,6 +92,11 @@ int main(int argc,char **argv){
  }else phases={{"native",""},{"compiled",argv[2]},{"native",""}};
  bool extended=plan->getArray("phases"),reverse=plan->getBoolean("reverse_rounds").value_or(false);
  auto *evolution=plan->getObject("evolution");
+ // In the single-candidate task protocol, unlink saves that exact resident
+ // view. Rollback can select it again without offering/loading another body.
+ // Multiple offered variants need explicit version selection instead.
+ bool resident_reuse=plan->getBoolean("resident_reuse").value_or(false);
+ if(resident_reuse&&(!task||extended||evolution))return 2;
  if(evolution&&!extended)return 2;
  uint64_t known_cost=0;
  if(evolution){auto file=evolution->getString("known_cost_file");if(!file)return 2;std::ifstream in(file->str());if(!(in>>known_cost))return 2;}
@@ -140,7 +145,7 @@ int main(int argc,char **argv){
   auto order=phases;if(reverse&&round%2)std::reverse(order.begin(),order.end());
   for(unsigned phase=0;phase<order.size()&&!errors;++phase){
    auto &selected=order[phase];bool linked=!native&&!selected.catalog.empty();
-   if(!native&&!server.command(linked?"link":"unlink",names,linked,linked&&extended?selected.catalog:"")){errors++;break;}
+   if(!native&&!server.command(linked?(resident_reuse?"rollback":"link"):"unlink",names,linked,linked&&extended?selected.catalog:"")){errors++;break;}
    for(auto &v:*workloads){auto *w=v.getAsObject();if(!w)return 2;if(!work(*w,round,phase,linked,selected.name,samples,warmups,true)){errors++;break;}}
   }
  }

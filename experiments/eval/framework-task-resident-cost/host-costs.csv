@@ -1,0 +1,7 @@
+stage,elapsed_ns,clock,scope
+counted-host.json.gz,17112796587,CLOCK_MONOTONIC_RAW,complete host guest-launch/export duration
+native-after-host.json.gz,13582819458,CLOCK_MONOTONIC_RAW,complete host guest-launch/export duration
+native-before-host.json.gz,18075875438,CLOCK_MONOTONIC_RAW,complete host guest-launch/export duration
+priced-host.json.gz,14629860128,CLOCK_MONOTONIC_RAW,complete host guest-launch/export duration
+setup,3180030500,CLOCK_MONOTONIC_RAW,"actual current intake/client-build/plan/image-readback preparation wall; historical construction excluded; overlaps command/guest stages, do not sum again"
+observed-round,199141622858,CLOCK_MONOTONIC_RAW,"observed current preparation origin through four completed guest runs; includes host control/report-development gaps, excludes earlier proposal drafting; overlaps command/guest stages, do not sum again"

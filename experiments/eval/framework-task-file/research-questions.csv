@@ -1,0 +1,6 @@
+question,result,evidence,limitation
+coverage,0 new linked originals; already witnessed target,summary.csv,separate whole-image census and named ledger
+overhead,matched probe-free syscall windows1.076x original/1.060x proposal,application-contrasts.csv,whole syscall; no isolated binding cost
+switching,median verify/materialize/link20.740ms; restore204.454us,measurement-command-costs.csv,API/IPC/journal walls; isolated pause unmeasured
+safety,20 named root verdicts;14400 differential controls;0 peer compiled hits,per-subprogram.csv;checks.csv;measurement-task-engagement.csv,bounded executions; no proof of general shared-state compatibility
+usefulness/agent evolution,one proposal rejected;100 priced future jobs native;0 stable application gain,measurement-decisions.csv;future-execution.csv,"ordinary source specialization, not adaptive search; native phase drift visible"

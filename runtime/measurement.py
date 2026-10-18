@@ -32,6 +32,8 @@ def table_rows(out,name):
 def report(raw,out):
  out.mkdir(parents=True,exist_ok=True)
  with zipfile.ZipFile(raw/'consumed-inputs.zip')as z:plan=json.loads(z.read('build/plan.json'))
+ if plan.get('resident_reuse') and (plan.get('scope')!='task' or 'phases'in plan or plan.get('evolution')):
+  raise ValueError('resident reuse requires the single-candidate task protocol')
  if 'phases'in plan or plan.get('scope')=='task':
   plan.setdefault('phases',[{'name':'native'},{'name':'compiled','catalog':'initial'},{'name':'native'}])
   return report_versions(raw,out,plan)
@@ -135,15 +137,24 @@ def report_versions(raw,out,plan):
   if not native:
    cc=rows(boot/'command-times.csv.gz');replies=[json.loads(l)for l in gzip.decompress((boot/'command-replies.jsonl.gz').read_bytes()).decode().splitlines()]
    assert len(cc)==len(replies)==2*sum('catalog'in p for p in plan['phases'])+plan['rounds']*len(plan['phases'])+(2 if evolution else 0)
-   last=set()
+   last=set();resident_binding=None;reuse=plan.get('resident_reuse',False)
    for c,r in zip(cc,replies):
     assert c['clock']==clock and c['errno']=='0'and c['partial']=='0'and c['recovery_pending']=='0'and c['active_matches']=='1'
     assert r['errno']==0 and not r['partial']and not r['recovery_pending']
-    assert set(r['active'])==(set(plan['functions'])if c['operation']=='link'else set())
+    active=c['operation']=='link'or(reuse and c['operation']=='rollback')
+    assert c['operation']in(['link','unlink','rollback']if reuse else['link','unlink'])
+    assert set(r['active'])==(set(plan['functions'])if active else set())
+    if reuse and active:
+     binding=sorted((v['function'],v['candidate'])for v in r['bindings'])
+     if resident_binding is None:resident_binding=binding
+     else:assert binding==resident_binding, 'warm selection changed the resident candidate'
     assert int(c['end_ns'])-int(c['begin_ns'])==int(c['elapsed_ns'])>0
-    kind='verify_materialize_link'if c['operation']=='link'else('restore'if last else'native_noop')if task else'restore_or_native_noop'
+    kind='resident_select'if reuse and c['operation']=='rollback'else'verify_materialize_link'if c['operation']=='link'else('restore'if last else'native_noop')if task else'restore_or_native_noop'
     commands.append(dict(arm=boot.name,kind=kind,**c));last=set(r['active'])
    if task:
+    if reuse:
+     assert sum(c['operation']=='link'for c in cc)==1
+     assert sum(c['operation']=='rollback'for c in cc)==plan['rounds']
     journal=rows(boot/'server/task-journal.csv.gz');assert journal and all(int(r['result'])>=0 for r in journal)
     selects=[r for r in journal if r['step']=='select'];assert selects and selects[-1]['exports']=='0'and all(r['pending']=='0'for r in selects)
    else:
@@ -156,7 +167,9 @@ def report_versions(raw,out,plan):
  for arm in sorted({r['arm']for r in commands}):
   for kind in sorted({r['kind']for r in commands if r['arm']==arm}):
    values=[int(r['elapsed_ns'])for r in commands if r['arm']==arm and r['kind']==kind]
-   costs.append(dict(arm=arm,kind=kind,requests=len(values),median_ns=statistics.median(values),min_ns=min(values),max_ns=max(values),scope='actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause'))
+   scope='resident task-view selection plus IPC/journal; no fresh program load; not isolated pause'if plan.get('resident_reuse')and kind=='resident_select'else'actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause'
+   if plan.get('resident_reuse')and kind=='verify_materialize_link':scope='first command including service initialization, verify/materialize/link and IPC/journal; not isolated verifier cost'
+   costs.append(dict(arm=arm,kind=kind,requests=len(values),median_ns=statistics.median(values),min_ns=min(values),max_ns=max(values),scope=scope))
  for name,data in [('measurement-jobs',jobs),('measurement-commands',commands),('measurement-runs',runs),('measurement-phases',groups),('measurement-contrasts',contrasts),('measurement-command-costs',costs),('measurement-decisions',decisions),('measurement-task-engagement',engagement),('measurement-peers',peers)]:table(out,name,data)
  return dict(boots=len(runs),jobs=len(jobs),commands=len(commands),keeps=sum(r['keep']=='1'for r in decisions),new_linked_names=0)
 

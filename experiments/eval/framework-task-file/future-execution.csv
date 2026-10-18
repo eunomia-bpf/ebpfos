@@ -1,0 +1,5 @@
+arm,jobs,selection,compiled_jobs,scope
+counted,100,native,0,actual future execution under recorded decision; no counterfactual profit
+native-after,100,native,0,actual future execution under recorded decision; no counterfactual profit
+native-before,100,native,0,actual future execution under recorded decision; no counterfactual profit
+priced,100,native,0,actual future execution under recorded decision; no counterfactual profit

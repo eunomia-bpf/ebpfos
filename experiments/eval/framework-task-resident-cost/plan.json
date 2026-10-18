@@ -1,0 +1,30 @@
+{
+  "scope": "task",
+  "resident_reuse": true,
+  "native_peer": true,
+  "functions": [
+    "__x64_sys_dup3"
+  ],
+  "clock": "CLOCK_MONOTONIC_RAW",
+  "rounds": 12,
+  "samples": 4,
+  "warmups": 1,
+  "workloads": [
+    {
+      "name": "tar",
+      "argv": [
+        "/workload",
+        "tar",
+        "@OUTPUT@"
+      ]
+    },
+    {
+      "name": "pairs",
+      "argv": [
+        "/workload",
+        "pairs",
+        "@OUTPUT@"
+      ]
+    }
+  ]
+}

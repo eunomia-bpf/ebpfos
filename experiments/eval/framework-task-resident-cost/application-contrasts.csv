@@ -1,0 +1,17 @@
+arm,role,workload,variant,windows,paired_ratio_median,scope
+counted,selected,tar,compiled,48,1.0696672420840847,same-round faster native neighbor; peer always native
+counted,selected,pairs,compiled,48,1.483112120124639,same-round faster native neighbor; peer always native
+counted,native-peer,tar,compiled,48,1.104458612993441,same-round faster native neighbor; peer always native
+counted,native-peer,pairs,compiled,48,1.0279864937957401,same-round faster native neighbor; peer always native
+native-after,selected,tar,compiled,48,1.0118502055577467,same-round faster native neighbor; peer always native
+native-after,selected,pairs,compiled,48,1.0152294559147796,same-round faster native neighbor; peer always native
+native-after,native-peer,tar,compiled,48,1.0219086439140588,same-round faster native neighbor; peer always native
+native-after,native-peer,pairs,compiled,48,1.0211886629988958,same-round faster native neighbor; peer always native
+native-before,selected,tar,compiled,48,1.084076578237602,same-round faster native neighbor; peer always native
+native-before,selected,pairs,compiled,48,1.0226856169909149,same-round faster native neighbor; peer always native
+native-before,native-peer,tar,compiled,48,1.0677393523938061,same-round faster native neighbor; peer always native
+native-before,native-peer,pairs,compiled,48,1.014111813305037,same-round faster native neighbor; peer always native
+priced,selected,tar,compiled,48,1.044480159928478,same-round faster native neighbor; peer always native
+priced,selected,pairs,compiled,48,1.0424483154302853,same-round faster native neighbor; peer always native
+priced,native-peer,tar,compiled,48,1.0217326192397067,same-round faster native neighbor; peer always native
+priced,native-peer,pairs,compiled,48,1.017104849069612,same-round faster native neighbor; peer always native

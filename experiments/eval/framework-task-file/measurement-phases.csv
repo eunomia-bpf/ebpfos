@@ -1,0 +1,25 @@
+arm,workload,variant,jobs,median_ns,min_ns,max_ns,scope
+counted,tar,native,48,4396383.0,2949839,19957980,complete subprocess wall; probe-free pricing is a separate arm
+counted,tar,original,16,4099157.0,2987510,6013200,complete subprocess wall; probe-free pricing is a separate arm
+counted,tar,proposal,16,4332871.5,2778595,5557091,complete subprocess wall; probe-free pricing is a separate arm
+counted,pairs,native,48,2038320.5,1633342,14182284,complete subprocess wall; probe-free pricing is a separate arm
+counted,pairs,original,16,2332151.5,1965759,3313766,complete subprocess wall; probe-free pricing is a separate arm
+counted,pairs,proposal,16,2207299.0,1941769,4564071,complete subprocess wall; probe-free pricing is a separate arm
+native-after,tar,native,48,3136416.0,2255204,24779684,complete subprocess wall; probe-free pricing is a separate arm
+native-after,tar,original,16,3284413.5,2347245,8713180,complete subprocess wall; probe-free pricing is a separate arm
+native-after,tar,proposal,16,2853720.5,2225383,7475606,complete subprocess wall; probe-free pricing is a separate arm
+native-after,pairs,native,48,1442598.5,1221283,3510619,complete subprocess wall; probe-free pricing is a separate arm
+native-after,pairs,original,16,1313675.5,1172443,1835926,complete subprocess wall; probe-free pricing is a separate arm
+native-after,pairs,proposal,16,1352266.0,1211304,2903667,complete subprocess wall; probe-free pricing is a separate arm
+native-before,tar,native,48,4022905.5,2493640,12517200,complete subprocess wall; probe-free pricing is a separate arm
+native-before,tar,original,16,4026025.0,2971029,13451690,complete subprocess wall; probe-free pricing is a separate arm
+native-before,tar,proposal,16,3876967.5,2823587,11687454,complete subprocess wall; probe-free pricing is a separate arm
+native-before,pairs,native,48,1742639.5,1243325,5155653,complete subprocess wall; probe-free pricing is a separate arm
+native-before,pairs,original,16,1904813.5,1222874,4788576,complete subprocess wall; probe-free pricing is a separate arm
+native-before,pairs,proposal,16,1727319.5,1232674,4532251,complete subprocess wall; probe-free pricing is a separate arm
+priced,tar,native,48,3451239.0,2785242,6983639,complete subprocess wall; probe-free pricing is a separate arm
+priced,tar,original,16,3721739.0,2856173,6607793,complete subprocess wall; probe-free pricing is a separate arm
+priced,tar,proposal,16,3424578.5,2833452,5139996,complete subprocess wall; probe-free pricing is a separate arm
+priced,pairs,native,48,1780503.0,1640030,3852821,complete subprocess wall; probe-free pricing is a separate arm
+priced,pairs,original,16,1878210.5,1695362,3262400,complete subprocess wall; probe-free pricing is a separate arm
+priced,pairs,proposal,16,1895970.5,1701011,3761530,complete subprocess wall; probe-free pricing is a separate arm

@@ -607,11 +607,11 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 3972,sched_set_fifo,1,admitted,-22,,,141,,True,False
 3970,sched_set_fifo_low,1,admitted,-22,,,141,,True,False
 4147,sched_set_fifo_secondary,1,admitted,-22,,,141,,True,False
-3969,sched_set_normal,1,admitted,-22,,,121,,False,False
+3969,sched_set_normal,1,admitted,-22,,,121,,True,False
 3803,sched_set_stop_task,1,rejected,-13,other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,22,22,WK,False,False
 4159,sched_setaffinity,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',17,17,U / V,False,False
-4145,sched_setattr,1,admitted,-22,,,109,,False,False
-3961,sched_setattr_nocheck,1,admitted,-22,,,109,,False,False
+4145,sched_setattr,1,admitted,-22,,,109,,True,False
+3961,sched_setattr_nocheck,1,admitted,-22,,,109,,True,False
 4144,sched_setscheduler,1,admitted,-22,,,146,,True,False
 4146,sched_setscheduler_nocheck,1,admitted,-22,,,146,,True,False
 3761,sched_show_task,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,131,131,P / V,False,False
