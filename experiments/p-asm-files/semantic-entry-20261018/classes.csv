@@ -1,0 +1,14 @@
+arm,phase,cause,functions,registered_native_boundaries
+before,verify,scope_transfer,3,31
+before,verify,native_call_permission,4,31
+before,compile,native-boundary,15,31
+before,compile,types,3,31
+before,compile,kernel-globals,4,31
+before,verify,unresolved_symbol,4,31
+after,verify,native_call_permission,3,31
+after,verify,scope_transfer,3,31
+after,verify,btf_prototype,1,31
+after,compile,native-boundary,15,31
+after,compile,types,3,31
+after,compile,kernel-globals,4,31
+after,verify,unresolved_symbol,4,31

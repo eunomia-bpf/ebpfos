@@ -1,0 +1,7 @@
+metric,value
+evidence_pushed,d33a0de74c34b3191133c9929d41f8b0eb9e15f0
+removed_paths,15467
+allocated_path_bytes,258981888
+net_freed_bytes,not inferred from hardlinks
+retained_archive,.build/p-native-binding-bulk-20261014/frame-boundaries-20261018/receipts.tar.gz
+archive_sha256,038408bbb36f0acf006b98fe9255cbbca4cbd4a1dc8ec61d92414f2040d3eee4

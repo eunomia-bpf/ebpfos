@@ -1,0 +1,27 @@
+metric,value
+source_selected,33
+compiled_per_arm,11
+admitted_per_arm,0
+source_advanced,0
+source_lost,0
+source_preemption_transfer_stops,3
+unmatched_cold_preparations_fixed,14
+weaker_contract_controls,3
+false_transfer_acceptance_failures,2
+native_source_call_edges,65
+closed_native_caller_floors,0
+native_context_functions_before,104
+native_context_functions_after,124
+changed_native_declaration_functions,23
+registered_native_boundaries,31
+existing_linked_together,33
+new_unique_links,0
+new_scheduler_links,0
+byte_checks,165
+equal_workload_windows,6
+per_call_cost,not measured
+acceptance,FAILED
+started_utc,2026-10-18 21:16:45
+stopped_utc,2026-10-18 22:02:10
+six_hour_deadline_utc,2026-10-19 03:16:45
+timebox_used,45m25s;stopped on failed negative test

@@ -45,7 +45,8 @@ inline bool stableFunctionAnnotations(llvm::Function &body,
     if(!kind || kind->getString()!="btf_decl_tag" || !value)return false;
     StringRef tag=value->getString();
     if(!tag.consume_front("context_acquire:") && !tag.consume_front("context_release:") &&
-        !tag.consume_front("context_try_acquire:"))return false;
+        !tag.consume_front("context_try_acquire:") && !tag.consume_front("context_require:") &&
+        !tag.consume_front("context_require_shared:") && !tag.consume_front("context_exclude:"))return false;
     // Escaped or non-ASCII identifiers need a different lexer; do not mistake
     // an unsupported spelling for a global instead of an erased formal.
     for(unsigned char c:tag)if(c>=128 || c=='\\')return false;

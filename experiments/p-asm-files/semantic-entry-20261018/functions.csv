@@ -1,0 +1,942 @@
+function,before_compiled,after_compiled,before_admitted,after_admitted,before_stage,after_stage,before_stop,after_stop
+___task_rq_lock,True,True,False,False,ready,ready,terminal effect cannot be used inside bpf_preempt_disable-ed region,terminal effect cannot be used inside bpf_preempt_disable-ed region
+__balance_push_cpu_stop,False,False,False,False,native-boundary,native-boundary,"native inline __preempt_count_sub in __balance_push_cpu_stop: unavailable image boundary keeps original source instructions
+native inline arch_atomic_fetch_add in __balance_push_cpu_stop: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set __ebpfos_native_abi___migrate_task: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4402/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4402/native-boundary.bc
+ #0 0x000075ee9b6693bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000075ee9b6674f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000075ee9b669b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000075ee9a473330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000075ee9a4ccb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000075ee9a47327e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000075ee9a4568ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000075ee9b5c10c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000075ee97c7f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x000075ee97c6dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x000075ee9b7f1261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x0000615fa9fdca1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x0000615fa9fe9411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000075ee9a4581ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000075ee9a45828b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x0000615fa9fd6705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","native inline __preempt_count_sub in __balance_push_cpu_stop: unavailable image boundary keeps original source instructions
+native inline arch_atomic_fetch_add in __balance_push_cpu_stop: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set __ebpfos_native_abi___migrate_task: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4402/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4402/native-boundary.bc
+ #0 0x000072de37b243bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000072de37b224f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000072de37b24b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000072de3692e330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000072de36987b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000072de3692e27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000072de369118ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000072de37a7c0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000072de3427f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x000072de3426dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x000072de37cac261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00006137ea100a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00006137ea10d411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000072de369131ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000072de3691328b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00006137ea0fa705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+__sched_clock_work,False,False,False,False,native-boundary,native-boundary,"native inline variable__ffs in __sched_clock_work: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4864/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4864/native-boundary.bc
+ #0 0x000070adda0de3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000070adda0dc4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000070adda0deb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000070add8ee8330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000070add8f41b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000070add8ee827e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000070add8ecb8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000070adda0360c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000070add687ecbc (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x000070add686dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x000070adda266261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000062b4fd1daa1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000062b4fd1e7411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000070add8ecd1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000070add8ecd28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000062b4fd1d4705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","native inline variable__ffs in __sched_clock_work: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4864/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4864/native-boundary.bc
+ #0 0x000075ce39ff73bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000075ce39ff54f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000075ce39ff7b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000075ce38e01330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000075ce38e5ab2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000075ce38e0127e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000075ce38de48ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000075ce39f4f0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000075ce3667ecbc (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x000075ce3666dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x000075ce3a17f261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x0000613608923a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x0000613608930411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000075ce38de61ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000075ce38de628b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000061360891d705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+__sched_setscheduler,False,False,False,False,native-boundary,native-boundary,"LLVM ERROR: native-set __ebpfos_native_abi_task_rq_unlock: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4540/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4540/native-boundary.bc
+ #0 0x0000764aa55d53bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x0000764aa55d34f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x0000764aa55d5b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x0000764aa43df330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x0000764aa4438b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x0000764aa43df27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x0000764aa43c28ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x0000764aa552d0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x0000764aa1c7f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x0000764aa1c6dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x0000764aa575d261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x0000630e0e79ca1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x0000630e0e7a9411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x0000764aa43c41ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x0000764aa43c428b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x0000630e0e796705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","LLVM ERROR: native-set __ebpfos_native_abi_task_rq_unlock: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4540/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4540/native-boundary.bc
+ #0 0x00007506eca5f3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007506eca5d4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007506eca5fb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007506eb869330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007506eb8c2b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007506eb86927e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007506eb84c8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007506ec9b70c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007506e907f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x00007506e906dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x00007506ecbe7261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00006232e28a6a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00006232e28b3411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007506eb84e1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007506eb84e28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00006232e28a0705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+__schedule,False,False,False,False,native-boundary,native-boundary,"native inline __preempt_count_sub in __schedule: unavailable image boundary keeps original source instructions
+native inline arch_atomic_inc in __schedule: unavailable image boundary keeps original source instructions
+native inline arch_atomic_inc in __schedule: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set __SCT__tp_func_sched_entry_tp: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4330/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4330/native-boundary.bc
+ #0 0x000075cf1c8a03bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000075cf1c89e4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000075cf1c8a0b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000075cf1b6aa330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000075cf1b703b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000075cf1b6aa27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000075cf1b68d8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000075cf1c7f80c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000075cf1907f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x000075cf1906dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x000075cf1ca28261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000057aa22f6fa1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000057aa22f7c411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000075cf1b68f1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000075cf1b68f28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000057aa22f69705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","native inline __preempt_count_sub in __schedule: unavailable image boundary keeps original source instructions
+native inline arch_atomic_inc in __schedule: unavailable image boundary keeps original source instructions
+native inline arch_atomic_inc in __schedule: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set __SCT__tp_func_sched_entry_tp: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4330/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4330/native-boundary.bc
+ #0 0x00007900487cb3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007900487c94f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007900487cbb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007900475d5330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000079004762eb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007900475d527e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007900475b88ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007900487230c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x0000790044e7f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x0000790044e6dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x0000790048953261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x0000616f8eb68a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x0000616f8eb75411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007900475ba1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007900475ba28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x0000616f8eb62705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+__set_cpus_allowed_ptr_locked,False,False,False,False,native-boundary,native-boundary,"native inline get_current in __set_cpus_allowed_ptr_locked: unavailable image boundary keeps original source instructions
+native inline arch_atomic_fetch_add in __set_cpus_allowed_ptr_locked: unavailable image boundary keeps original source instructions
+native inline arch_atomic_fetch_add in __set_cpus_allowed_ptr_locked: unavailable image boundary keeps original source instructions
+native inline arch_atomic_fetch_add in __set_cpus_allowed_ptr_locked: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set __ebpfos_native_abi_task_rq_unlock: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4324/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4324/native-boundary.bc
+ #0 0x0000729917eef3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x0000729917eed4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x0000729917eefb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x0000729916cf9330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x0000729916d52b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x0000729916cf927e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x0000729916cdc8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x0000729917e470c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000072991467f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x000072991466dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x0000729918077261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005e55105eea1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005e55105fb411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x0000729916cde1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x0000729916cde28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005e55105e8705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","native inline get_current in __set_cpus_allowed_ptr_locked: unavailable image boundary keeps original source instructions
+native inline arch_atomic_fetch_add in __set_cpus_allowed_ptr_locked: unavailable image boundary keeps original source instructions
+native inline arch_atomic_fetch_add in __set_cpus_allowed_ptr_locked: unavailable image boundary keeps original source instructions
+native inline arch_atomic_fetch_add in __set_cpus_allowed_ptr_locked: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set __ebpfos_native_abi_task_rq_unlock: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4324/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4324/native-boundary.bc
+ #0 0x000072e015e2d3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000072e015e2b4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000072e015e2db00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000072e014c37330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000072e014c90b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000072e014c3727e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000072e014c1a8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000072e015d850c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000072e01247f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x000072e01246dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x000072e015fb5261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000064abda2dca1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000064abda2e9411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000072e014c1c1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000072e014c1c28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000064abda2d6705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+_raw_spin_rq_lock_irqsave,True,True,False,False,ready,ready,calling kernel function native_save_fl is not allowed,calling kernel function native_save_fl is not allowed
+_task_rq_lock,True,True,False,False,ready,ready,calling kernel function _raw_spin_lock_irqsave is not allowed,Caller passes invalid args into func#1 ('__wk_btf_5f7461736b5f72715f6c6f636b')
+balance_push,True,True,False,False,ready,ready,libbpf: failed to find BTF for extern 'kthread_is_per_cpu' [696] section: -2,libbpf: failed to find BTF for extern 'kthread_is_per_cpu' [697] section: -2
+dl_bw_manage,True,True,False,False,ready,ready,libbpf: failed to find BTF for extern 'arch_scale_cpu_capacity' [31] section: -2,libbpf: failed to find BTF for extern 'arch_scale_cpu_capacity' [31] section: -2
+dl_cpuset_cpumask_can_shrink,True,True,False,False,ready,ready,libbpf: failed to find BTF for extern 'arch_scale_cpu_capacity' [15] section: -2,libbpf: failed to find BTF for extern 'arch_scale_cpu_capacity' [15] section: -2
+do_sched_yield,False,False,False,False,types,types,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in do_sched_yield: void (ptr) line=1343
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in do_sched_yield: void (ptr) line=1343
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+double_rq_lock,True,True,False,False,ready,ready,BPF_EXIT instruction in main prog cannot be used inside bpf_preempt_disable-ed region,BPF_EXIT instruction in main prog cannot be used inside bpf_preempt_disable-ed region
+init_idle,False,False,False,False,native-boundary,native-boundary,"native inline __preempt_count_sub in init_idle: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set sprintf: source ABI differs from matching-image FUNC_PROTO
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4429/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4429/native-boundary.bc
+ #0 0x00007f8e8ed143bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007f8e8ed124f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007f8e8ed14b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007f8e8db1e330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007f8e8db77b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007f8e8db1e27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007f8e8db018ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007f8e8ec6c0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007f8e8b47ecbc (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x00007f8e8b46dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x00007f8e8ee9c261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005ac87d668a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005ac87d675411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007f8e8db031ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007f8e8db0328b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005ac87d662705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","native inline __preempt_count_sub in init_idle: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set sprintf: source ABI differs from matching-image FUNC_PROTO
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4429/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4429/native-boundary.bc
+ #0 0x00007e701d66e3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007e701d66c4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007e701d66eb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007e701c478330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007e701c4d1b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007e701c47827e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007e701c45b8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007e701d5c60c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007e7019c7ecbc (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x00007e7019c6dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x00007e701d7f6261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000059aba0afaa1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000059aba0b07411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007e701c45d1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007e701c45d28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000059aba0af4705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+migration_cpu_stop,False,False,False,False,native-boundary,native-boundary,"native inline __preempt_count_sub in migration_cpu_stop: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set __ebpfos_native_abi___migrate_task: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4326/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4326/native-boundary.bc
+ #0 0x0000758bfa3153bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x0000758bfa3134f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x0000758bfa315b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x0000758bf911f330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x0000758bf9178b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x0000758bf911f27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x0000758bf91028ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x0000758bfa26d0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x0000758bf6a7f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x0000758bf6a6dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x0000758bfa49d261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x0000568a6d31ea1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x0000568a6d32b411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x0000758bf91041ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x0000758bf910428b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x0000568a6d318705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","native inline __preempt_count_sub in migration_cpu_stop: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set __ebpfos_native_abi___migrate_task: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4326/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4326/native-boundary.bc
+ #0 0x000076193b45c3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000076193b45a4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000076193b45cb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000076193a266330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000076193a2bfb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000076193a26627e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000076193a2498ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000076193b3b40c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x0000761937a7f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x0000761937a6dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x000076193b5e4261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x0000591573cf8a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x0000591573d05411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000076193a24b1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000076193a24b28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x0000591573cf2705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+move_queued_task,False,False,False,False,types,types,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+pointer_result_abi move_queued_task
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in move_queued_task: i1 (ptr, ptr, i32) line=2197
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":1,""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":7,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":10,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+pointer_result_abi move_queued_task
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in move_queued_task: i1 (ptr, ptr, i32) line=2197
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":1,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":7,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":10,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+play_idle_precise,False,False,False,False,native-boundary,native-boundary,"native inline get_current in play_idle_precise: unavailable image boundary keeps original source instructions
+native inline get_current in play_idle_precise: unavailable image boundary keeps original source instructions
+native inline get_current in play_idle_precise: unavailable image boundary keeps original source instructions
+native inline get_current in play_idle_precise: unavailable image boundary keeps original source instructions
+native inline get_current in play_idle_precise: unavailable image boundary keeps original source instructions
+native inline get_current in play_idle_precise: unavailable image boundary keeps original source instructions
+native inline get_current in play_idle_precise: unavailable image boundary keeps original source instructions
+native inline get_current in play_idle_precise: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set __ebpfos_native_abi_do_idle: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4551/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4551/native-boundary.bc
+ #0 0x000073b5318003bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000073b5317fe4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000073b531800b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000073b53060a330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000073b530663b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000073b53060a27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000073b5305ed8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000073b5317580c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000073b52de7f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x000073b52de6dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x000073b531988261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x0000627f87bfaa1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x0000627f87c07411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000073b5305ef1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000073b5305ef28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x0000627f87bf4705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","native inline get_current in play_idle_precise: unavailable image boundary keeps original source instructions
+native inline get_current in play_idle_precise: unavailable image boundary keeps original source instructions
+native inline get_current in play_idle_precise: unavailable image boundary keeps original source instructions
+native inline get_current in play_idle_precise: unavailable image boundary keeps original source instructions
+native inline get_current in play_idle_precise: unavailable image boundary keeps original source instructions
+native inline get_current in play_idle_precise: unavailable image boundary keeps original source instructions
+native inline get_current in play_idle_precise: unavailable image boundary keeps original source instructions
+native inline get_current in play_idle_precise: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set __ebpfos_native_abi_do_idle: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4551/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4551/native-boundary.bc
+ #0 0x00007adbf9ad33bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007adbf9ad14f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007adbf9ad3b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007adbf88dd330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007adbf8936b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007adbf88dd27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007adbf88c08ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007adbf9a2b0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007adbf627f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x00007adbf626dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x00007adbf9c5b261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005d8933501a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005d893350e411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007adbf88c21ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007adbf88c228b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005d89334fb705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+preempt_schedule_irq,False,False,False,False,kernel-globals,kernel-globals,"Per-CPU initializer violates field obligation: current_task
+Per-CPU original symbols: 1 matching storage layouts
+{""bindings"":[],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4418/constant-data.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4418/kernel-globals.bc
+ #0 0x00007ac802c393bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007ac802c374f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007ac802c39b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007ac801a43330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007ac801a9cb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007ac801a4327e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007ac801a268ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007ac802b910c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007ac802b90efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007ac7ff5747aa (/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/kernel-globals.so+0x307aa)
+#10 0x00007ac802dc1261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000058e64c7daa1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000058e64c7e7411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007ac801a281ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007ac801a2828b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000058e64c7d4705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","Per-CPU initializer violates field obligation: current_task
+Per-CPU original symbols: 1 matching storage layouts
+{""bindings"":[],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4418/constant-data.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4418/kernel-globals.bc
+ #0 0x0000725c3f17e3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x0000725c3f17c4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x0000725c3f17eb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x0000725c3df88330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x0000725c3dfe1b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x0000725c3df8827e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x0000725c3df6b8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x0000725c3f0d60c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x0000725c3f0d5efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x0000725c3bab97aa (/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/kernel-globals.so+0x307aa)
+#10 0x0000725c3f306261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005f7239316a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005f7239323411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x0000725c3df6d1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x0000725c3df6d28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005f7239310705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+pull_dl_task,False,False,False,False,native-boundary,native-boundary,"native inline variable__ffs in pull_dl_task: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set __ebpfos_native_abi_get_push_task: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4666/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4666/native-boundary.bc
+ #0 0x0000709b2d7553bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x0000709b2d7534f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x0000709b2d755b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x0000709b2c55f330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x0000709b2c5b8b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x0000709b2c55f27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x0000709b2c5428ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x0000709b2d6ad0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x0000709b29e7f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x0000709b29e6dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x0000709b2d8dd261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005904a023fa1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005904a024c411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x0000709b2c5441ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x0000709b2c54428b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005904a0239705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","native inline variable__ffs in pull_dl_task: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set __ebpfos_native_abi_get_push_task: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4666/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4666/native-boundary.bc
+ #0 0x00007c1de7ab23bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007c1de7ab04f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007c1de7ab2b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007c1de68bc330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007c1de6915b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007c1de68bc27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007c1de689f8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007c1de7a0a0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007c1de427f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x00007c1de426dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x00007c1de7c3a261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x0000590f7ea6aa1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x0000590f7ea77411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007c1de68a11ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007c1de68a128b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x0000590f7ea64705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+pull_rt_task,False,False,False,False,native-boundary,native-boundary,"native inline variable__ffs in pull_rt_task: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set __ebpfos_native_abi_get_push_task: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4605/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4605/native-boundary.bc
+ #0 0x000075bb83c813bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000075bb83c7f4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000075bb83c81b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000075bb82a8b330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000075bb82ae4b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000075bb82a8b27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000075bb82a6e8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000075bb83bd90c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000075bb8027f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x000075bb8026dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x000075bb83e09261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005620b298fa1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005620b299c411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000075bb82a701ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000075bb82a7028b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005620b2989705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","native inline variable__ffs in pull_rt_task: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set __ebpfos_native_abi_get_push_task: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4605/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4605/native-boundary.bc
+ #0 0x00007e4dfcf413bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007e4dfcf3f4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007e4dfcf41b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007e4dfbd4b330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007e4dfbda4b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007e4dfbd4b27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007e4dfbd2e8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007e4dfce990c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007e4df967f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x00007e4df966dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x00007e4dfd0c9261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005894c0360a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005894c036d411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007e4dfbd301ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007e4dfbd3028b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005894c035a705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+push_cpu_stop,False,False,False,False,types,types,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in push_cpu_stop: ptr (ptr, ptr) line=2704
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":1,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":7,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in push_cpu_stop: ptr (ptr, ptr) line=2704
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":1,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":7,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+push_rt_task,False,False,False,False,native-boundary,native-boundary,"native inline arch_atomic_fetch_add in push_rt_task: unavailable image boundary keeps original source instructions
+native inline arch_atomic_fetch_add in push_rt_task: unavailable image boundary keeps original source instructions
+native inline arch_atomic_fetch_add in push_rt_task: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set __ebpfos_native_abi_find_lowest_rq: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4580/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4580/native-boundary.bc
+ #0 0x000072dfe22b33bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000072dfe22b14f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000072dfe22b3b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000072dfe10bd330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000072dfe1116b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000072dfe10bd27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000072dfe10a08ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000072dfe220b0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000072dfdea7f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x000072dfdea6dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x000072dfe243b261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000058ef5233aa1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000058ef52347411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000072dfe10a21ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000072dfe10a228b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000058ef52334705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","native inline arch_atomic_fetch_add in push_rt_task: unavailable image boundary keeps original source instructions
+native inline arch_atomic_fetch_add in push_rt_task: unavailable image boundary keeps original source instructions
+native inline arch_atomic_fetch_add in push_rt_task: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set __ebpfos_native_abi_find_lowest_rq: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4580/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4580/native-boundary.bc
+ #0 0x00007f33c58133bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007f33c58114f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007f33c5813b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007f33c461d330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007f33c4676b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007f33c461d27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007f33c46008ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007f33c576b0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007f33c1e7f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x00007f33c1e6dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x00007f33c599b261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005de08002fa1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005de08003c411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007f33c46021ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007f33c460228b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005de080029705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+raw_spin_rq_lock_nested,True,True,False,False,ready,ready,BPF_EXIT instruction in main prog cannot be used inside bpf_preempt_disable-ed region,BPF_EXIT instruction in main prog cannot be used inside bpf_preempt_disable-ed region
+raw_spin_rq_trylock,True,True,False,False,ready,ready,calling kernel function _raw_spin_trylock is not allowed,calling kernel function _raw_spin_trylock is not allowed
+rt_mutex_schedule,False,False,False,False,kernel-globals,kernel-globals,"Per-CPU initializer violates field obligation: current_task
+Per-CPU original symbols: 1 matching storage layouts
+{""bindings"":[],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4421/constant-data.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4421/kernel-globals.bc
+ #0 0x000071ea649ab3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000071ea649a94f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000071ea649abb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000071ea637b5330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000071ea6380eb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000071ea637b527e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000071ea637988ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000071ea649030c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000071ea64902efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000071ea612e67aa (/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/kernel-globals.so+0x307aa)
+#10 0x000071ea64b33261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000062371a47da1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000062371a48a411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000071ea6379a1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000071ea6379a28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000062371a477705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","Per-CPU initializer violates field obligation: current_task
+Per-CPU original symbols: 1 matching storage layouts
+{""bindings"":[],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4421/constant-data.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4421/kernel-globals.bc
+ #0 0x00007f4e8d9a33bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007f4e8d9a14f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007f4e8d9a3b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007f4e8c7ad330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007f4e8c806b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007f4e8c7ad27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007f4e8c7908ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007f4e8d8fb0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007f4e8d8faefd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007f4e8a2de7aa (/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/kernel-globals.so+0x307aa)
+#10 0x00007f4e8db2b261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005718edf35a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005718edf42411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007f4e8c7921ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007f4e8c79228b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005718edf2f705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+sched_balance_rq,False,False,False,False,native-boundary,native-boundary,"native inline variable__ffs in sched_balance_rq: unavailable image boundary keeps original source instructions
+native inline variable__ffs in sched_balance_rq: unavailable image boundary keeps original source instructions
+native inline variable__ffs in sched_balance_rq: unavailable image boundary keeps original source instructions
+native inline variable__ffs in sched_balance_rq: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set cpu_util: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4504/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4504/native-boundary.bc
+ #0 0x000075d2a603a3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000075d2a60384f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000075d2a603ab00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000075d2a4e44330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000075d2a4e9db2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000075d2a4e4427e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000075d2a4e278ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000075d2a5f920c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000075d2a267f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x000075d2a266dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x000075d2a61c2261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000055f354a14a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000055f354a21411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000075d2a4e291ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000075d2a4e2928b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000055f354a0e705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","native inline variable__ffs in sched_balance_rq: unavailable image boundary keeps original source instructions
+native inline variable__ffs in sched_balance_rq: unavailable image boundary keeps original source instructions
+native inline variable__ffs in sched_balance_rq: unavailable image boundary keeps original source instructions
+native inline variable__ffs in sched_balance_rq: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set cpu_util: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4504/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4504/native-boundary.bc
+ #0 0x00007bafa05b83bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007bafa05b64f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007bafa05b8b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007baf9f3c2330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007baf9f41bb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007baf9f3c227e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007baf9f3a58ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007bafa05100c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007baf9cc7f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x00007baf9cc6dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x00007bafa0740261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005dccd3771a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005dccd377e411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007baf9f3a71ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007baf9f3a728b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005dccd376b705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+sched_dl_do_global,False,False,False,False,native-boundary,native-boundary,"native inline variable__ffs in sched_dl_do_global: unavailable image boundary keeps original source instructions
+native inline variable__ffs in sched_dl_do_global: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set __ebpfos_native_abi_init_dl_rq_bw_ratio: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4567/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4567/native-boundary.bc
+ #0 0x0000780ee0a8b3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x0000780ee0a894f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x0000780ee0a8bb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x0000780edf895330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x0000780edf8eeb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x0000780edf89527e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x0000780edf8788ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x0000780ee09e30c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x0000780edd07f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x0000780edd06dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x0000780ee0c13261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000064ce7e836a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000064ce7e843411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x0000780edf87a1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x0000780edf87a28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000064ce7e830705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","native inline variable__ffs in sched_dl_do_global: unavailable image boundary keeps original source instructions
+native inline variable__ffs in sched_dl_do_global: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set __ebpfos_native_abi_init_dl_rq_bw_ratio: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4567/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4567/native-boundary.bc
+ #0 0x00007ac4dee563bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007ac4dee544f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007ac4dee56b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007ac4ddc60330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007ac4ddcb9b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007ac4ddc6027e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007ac4ddc438ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007ac4dedae0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007ac4db47f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x00007ac4db46dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x00007ac4defde261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x0000585b7b73ca1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x0000585b7b749411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007ac4ddc451ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007ac4ddc4528b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x0000585b7b736705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+sched_dl_global_validate,True,True,False,False,ready,ready,libbpf: failed to find BTF for extern 'to_ratio' [8] section: -2,libbpf: failed to find BTF for extern 'to_ratio' [8] section: -2
+sched_tick,False,False,False,False,kernel-globals,kernel-globals,"Per-CPU initializer violates field obligation: current_task
+Per-CPU original symbols: 3 matching storage layouts
+{""bindings"":[{""status"":""typed kernel symbol"",""storage"":24369,""storage_view"":true,""symbol"":""__per_cpu_offset"",""value"":4154,""var"":26522},{""status"":""typed kernel symbol"",""storage"":55788,""storage_view"":false,""symbol"":""housekeeping_overridden"",""value"":55788,""var"":43942},{""status"":""typed kernel symbol"",""storage"":23381,""storage_view"":true,""symbol"":""sysctl_sched_features"",""value"":59773,""var"":56296},{""status"":""typed kernel symbol"",""storage"":23987,""storage_view"":true,""symbol"":""sysctl_resched_latency_warn_ms"",""value"":44993,""var"":56291},{""status"":""typed kernel symbol"",""storage"":23987,""storage_view"":true,""symbol"":""sysctl_resched_latency_warn_once"",""value"":44993,""var"":56292},{""status"":""typed kernel symbol"",""storage"":24159,""storage_view"":true,""symbol"":""cpu_resched_latency.warned_once"",""value"":33028,""var"":37547},{""status"":""typed kernel symbol"",""storage"":24006,""storage_view"":true,""symbol"":""system_state"",""value"":56435,""var"":56434},{""selected_instances"":1,""status"":""original per-CPU storage"",""template_addresses"":1}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4414/constant-data.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4414/kernel-globals.bc
+ #0 0x00007b5330ae93bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007b5330ae74f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007b5330ae9b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007b532f8f3330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007b532f94cb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007b532f8f327e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007b532f8d68ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007b5330a410c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007b5330a40efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007b532d4247aa (/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/kernel-globals.so+0x307aa)
+#10 0x00007b5330c71261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005ce372dcfa1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005ce372ddc411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007b532f8d81ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007b532f8d828b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005ce372dc9705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","Per-CPU initializer violates field obligation: current_task
+Per-CPU original symbols: 3 matching storage layouts
+{""bindings"":[{""status"":""typed kernel symbol"",""storage"":24706,""storage_view"":true,""symbol"":""__per_cpu_offset"",""value"":4151,""var"":26856},{""status"":""typed kernel symbol"",""storage"":56187,""storage_view"":false,""symbol"":""housekeeping_overridden"",""value"":56187,""var"":44313},{""status"":""typed kernel symbol"",""storage"":23719,""storage_view"":true,""symbol"":""sysctl_sched_features"",""value"":60175,""var"":56697},{""status"":""typed kernel symbol"",""storage"":24324,""storage_view"":true,""symbol"":""sysctl_resched_latency_warn_ms"",""value"":45367,""var"":56692},{""status"":""typed kernel symbol"",""storage"":24324,""storage_view"":true,""symbol"":""sysctl_resched_latency_warn_once"",""value"":45367,""var"":56693},{""status"":""typed kernel symbol"",""storage"":24500,""storage_view"":true,""symbol"":""cpu_resched_latency.warned_once"",""value"":33363,""var"":37906},{""status"":""typed kernel symbol"",""storage"":24343,""storage_view"":true,""symbol"":""system_state"",""value"":56836,""var"":56835},{""selected_instances"":1,""status"":""original per-CPU storage"",""template_addresses"":1}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4414/constant-data.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4414/kernel-globals.bc
+ #0 0x00007ff725fe43bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007ff725fe24f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007ff725fe4b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007ff724dee330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007ff724e47b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007ff724dee27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007ff724dd18ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007ff725f3c0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007ff725f3befd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007ff72291f7aa (/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/kernel-globals.so+0x307aa)
+#10 0x00007ff72616c261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x0000640430156a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x0000640430163411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007ff724dd31ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007ff724dd328b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x0000640430150705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+schedule,False,False,False,False,kernel-globals,kernel-globals,"Per-CPU initializer violates field obligation: current_task
+Per-CPU original symbols: 1 matching storage layouts
+{""bindings"":[],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4329/constant-data.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4329/kernel-globals.bc
+ #0 0x0000730489cc43bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x0000730489cc24f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x0000730489cc4b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x0000730488ace330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x0000730488b27b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x0000730488ace27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x0000730488ab18ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x0000730489c1c0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x0000730489c1befd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007304865ff7aa (/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/kernel-globals.so+0x307aa)
+#10 0x0000730489e4c261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005e90c2ea8a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005e90c2eb5411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x0000730488ab31ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x0000730488ab328b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005e90c2ea2705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","Per-CPU initializer violates field obligation: current_task
+Per-CPU original symbols: 1 matching storage layouts
+{""bindings"":[],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4329/constant-data.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4329/kernel-globals.bc
+ #0 0x00007f9ccd8003bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007f9ccd7fe4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007f9ccd800b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007f9ccc60a330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007f9ccc663b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007f9ccc60a27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007f9ccc5ed8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007f9ccd7580c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007f9ccd757efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007f9cca13b7aa (/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/kernel-globals.so+0x307aa)
+#10 0x00007f9ccd988261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x0000652a66aa7a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x0000652a66ab4411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007f9ccc5ef1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007f9ccc5ef28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x0000652a66aa1705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+schedule_preempt_disabled,True,True,False,False,ready,ready,calling kernel function schedule is not allowed,calling kernel function schedule is not allowed
+schedule_tail,False,False,False,False,native-boundary,native-boundary,"native inline get_current in schedule_tail: unavailable image boundary keeps original source instructions
+native inline get_current in schedule_tail: unavailable image boundary keeps original source instructions
+native inline get_current in schedule_tail: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set __SCT__tp_func_sched_exit_tp: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4406/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4406/native-boundary.bc
+ #0 0x00007b592f5ac3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007b592f5aa4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007b592f5acb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007b592e3b6330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007b592e40fb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007b592e3b627e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007b592e3998ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007b592f5040c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007b592bc7f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x00007b592bc6dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x00007b592f734261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005746d2ce9a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005746d2cf6411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007b592e39b1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007b592e39b28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005746d2ce3705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","native inline get_current in schedule_tail: unavailable image boundary keeps original source instructions
+native inline get_current in schedule_tail: unavailable image boundary keeps original source instructions
+native inline get_current in schedule_tail: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set __SCT__tp_func_sched_exit_tp: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4406/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4406/native-boundary.bc
+ #0 0x00007f93eecc83bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007f93eecc64f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007f93eecc8b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007f93edad2330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007f93edb2bb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007f93edad227e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007f93edab58ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007f93eec200c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007f93eb47f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x00007f93eb46dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x00007f93eee50261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000058e6b3eada1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000058e6b3eba411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007f93edab71ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007f93edab728b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000058e6b3ea7705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+try_to_wake_up,False,False,False,False,native-boundary,native-boundary,"native inline __preempt_count_add in try_to_wake_up: unavailable image boundary keeps original source instructions
+native inline get_current in try_to_wake_up: unavailable image boundary keeps original source instructions
+native inline arch_atomic_dec in try_to_wake_up: unavailable image boundary keeps original source instructions
+native inline __preempt_count_sub in try_to_wake_up: unavailable image boundary keeps original source instructions
+native inline __preempt_count_dec_and_test in try_to_wake_up: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set __SCT__tp_func_sched_wakeup: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4300/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/before/compile/4300/native-boundary.bc
+ #0 0x00007b6d07d2f3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007b6d07d2d4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007b6d07d2fb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007b6d06b39330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007b6d06b92b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007b6d06b3927e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007b6d06b1c8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007b6d07c870c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007b6d0447f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x00007b6d0446dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x00007b6d07eb7261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x0000571aabf02a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x0000571aabf0f411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007b6d06b1e1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007b6d06b1e28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x0000571aabefc705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+","native inline __preempt_count_add in try_to_wake_up: unavailable image boundary keeps original source instructions
+native inline get_current in try_to_wake_up: unavailable image boundary keeps original source instructions
+native inline arch_atomic_dec in try_to_wake_up: unavailable image boundary keeps original source instructions
+native inline __preempt_count_sub in try_to_wake_up: unavailable image boundary keeps original source instructions
+native inline __preempt_count_dec_and_test in try_to_wake_up: unavailable image boundary keeps original source instructions
+LLVM ERROR: native-set __SCT__tp_func_sched_wakeup: missing or ambiguous matching-image FUNC
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/compiler-tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4300/source-control.bc -o /workspaces/repository/.build/p-native-binding-bulk-20261014/semantic-entry-20261018/after/compile/4300/native-boundary.bc
+ #0 0x00007537904173bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007537904154f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x0000753790417b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000075378f221330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000075378f27ab2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000075378f22127e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000075378f2048ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000075379036f0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000075378ca7f3e9 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x000075378ca6dbbd llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x000075379059f261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005aea3f810a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005aea3f81d411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000075378f2061ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000075378f20628b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005aea3f80a705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"

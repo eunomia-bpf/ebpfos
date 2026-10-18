@@ -1,0 +1,43 @@
+check,result,value
+compiler_kernel_context_parity,pass,240
+projection_controls,pass,"{
+  ""status"": ""PASS"",
+  ""controls"": 27,
+  ""host_cases"": 12288,
+  ""checks"": [
+    ""unused pointer and scalar removed without filling call arguments"",
+    ""original instructions intact; entry has no missing-value call"",
+    ""4096 generic host result-and-store comparisons"",
+    ""live source contract remapped"",
+    ""unused readonly effect is preserved by having no executable uses"",
+    ""removed explicit pointer contract refused"",
+    ""removed explicit scalar contract refused"",
+    ""live context contract preserved after projection"",
+    ""erased context argument refuses"",
+    ""context_require live argument survives projection"",
+    ""context_require erased argument refuses"",
+    ""context_require_shared live argument survives projection"",
+    ""context_require_shared erased argument refuses"",
+    ""context_exclude live argument survives projection"",
+    ""context_exclude erased argument refuses"",
+    ""unknown function contract refuses"",
+    ""removed LLVM nonnull contract refused"",
+    ""removed LLVM byval contract refused"",
+    ""removed LLVM string contract refused"",
+    ""missing live debug mapping refused"",
+    ""unsupported record register type refused"",
+    ""undeclared function refused"",
+    ""symbol collision refused"",
+    ""exact C Boolean debug conversion retains the live bit"",
+    ""8192 generic host Boolean result-and-store comparisons"",
+    ""different conversion width refuses"",
+    ""signed Boolean conversion refuses""
+  ]
+}
+"
+source_requirements_and_executable_graphs,pass,"{""retained_source_requirements"": 3, ""unchanged_function_graphs"": 3, ""verifier_capabilities_added"": 0}
+"
+unmatched_native_contexts_refused,pass,14
+weaker_native_preconditions,pass,3
+matching_false_lock_transfer_is_refused,FAIL,0/2 refused;both cold-prepared;never installed or executed
+closed_native_caller_floors,unproved,0

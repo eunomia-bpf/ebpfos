@@ -1,0 +1,125 @@
+function,before,after,has_new_declaration,scope_proof
+__bpf_prog_enter,"[[-1, ""context_acquire:RCU""]]","[[-1, ""context_acquire:RCU""]]",False,False
+__bpf_prog_enter_lsm_cgroup,"[[-1, ""context_acquire:RCU""]]","[[-1, ""context_acquire:RCU""]]",False,False
+__bpf_prog_enter_recur,"[[-1, ""context_acquire:RCU""]]","[[-1, ""context_acquire:RCU""]]",False,False
+__bpf_prog_enter_recur_rcu,[],"[[-1, ""context_require_shared:RCU""]]",True,False
+__bpf_prog_exit,"[[-1, ""context_release:RCU""]]","[[-1, ""context_release:RCU""]]",False,False
+__bpf_prog_exit_lsm_cgroup,"[[-1, ""context_release:RCU""]]","[[-1, ""context_release:RCU""]]",False,False
+__bpf_prog_exit_recur,"[[-1, ""context_release:RCU""]]","[[-1, ""context_release:RCU""]]",False,False
+__bpf_prog_exit_recur_rcu,[],"[[-1, ""context_require_shared:RCU""]]",True,False
+__cond_resched_lock,[],"[[-1, ""context_require:lock""]]",True,False
+__cond_resched_rwlock_read,[],"[[-1, ""context_require_shared:lock""]]",True,False
+__cond_resched_rwlock_write,[],"[[-1, ""context_require:lock""]]",True,False
+__do_once_done,"[[-1, ""context_release:once_lock""]]","[[-1, ""context_release:once_lock""]]",False,False
+__do_once_sleepable_done,"[[-1, ""context_release:once_mutex""]]","[[-1, ""context_release:once_mutex""]]",False,False
+__do_once_sleepable_start,"[[-1, ""context_acquire:once_mutex""]]","[[-1, ""context_acquire:once_mutex""]]",False,False
+__do_once_start,"[[-1, ""context_acquire:once_lock""]]","[[-1, ""context_acquire:once_lock""]]",False,False
+__migrate_task,[],"[[-1, ""context_require:__rq_lockp(rq)""]]",True,False
+__mutex_lock,"[[-1, ""context_try_acquire:0:lock""]]","[[-1, ""context_try_acquire:0:lock""]]",False,False
+__mutex_lock_interruptible_slowpath,"[[-1, ""context_try_acquire:0:lock""]]","[[-1, ""context_try_acquire:0:lock""]]",False,False
+__mutex_lock_killable_slowpath,"[[-1, ""context_try_acquire:0:lock""]]","[[-1, ""context_try_acquire:0:lock""]]",False,False
+__mutex_lock_slowpath,"[[-1, ""context_acquire:lock""]]","[[-1, ""context_acquire:lock""]]",False,False
+__mutex_remove_waiter,[],"[[-1, ""context_require:&lock->wait_lock""]]",True,False
+__mutex_unlock_slowpath,"[[-1, ""context_release:lock""]]","[[-1, ""context_release:lock""]]",False,False
+__rt_mutex_slowtrylock,[],"[[-1, ""context_require:&lock->wait_lock""]]",True,False
+__rt_mutex_start_proxy_lock,[],"[[-1, ""context_require:&lock->wait_lock""]]",True,False
+__set_cpus_allowed_ptr_locked,"[[-1, ""context_release:__rq_lockp(rq), &p->pi_lock""]]","[[-1, ""context_release:__rq_lockp(rq), &p->pi_lock""]]",False,False
+__start,"[[-1, ""context_acquire:RCU""]]","[[-1, ""context_acquire:RCU""]]",False,False
+__ww_mutex_check_waiters,[],"[[-1, ""context_require:&lock->wait_lock""]]",True,False
+__ww_mutex_lock_interruptible_slowpath,"[[-1, ""context_try_acquire:0:lock""]]","[[-1, ""context_try_acquire:0:lock""]]",False,False
+__ww_mutex_lock_slowpath,"[[-1, ""context_try_acquire:0:lock""]]","[[-1, ""context_try_acquire:0:lock""]]",False,False
+__ww_mutex_wound,[],"[[-1, ""context_require:&lock->wait_lock""]]",True,False
+__xas_nomem,[],"[[-1, ""context_require:xas->xa->xa_lock""]]",True,False
+_atomic_dec_and_lock_irqsave,"[[-1, ""context_try_acquire:1:lock""]]","[[-1, ""context_try_acquire:1:lock""]]",False,False
+_atomic_dec_and_raw_lock_irqsave,"[[-1, ""context_try_acquire:1:lock""]]","[[-1, ""context_try_acquire:1:lock""]]",False,False
+_raw_spin_lock,"[[-1, ""context_acquire:lock""]]","[[-1, ""context_acquire:lock""]]",False,False
+_raw_spin_lock_bh,"[[-1, ""context_acquire:lock""]]","[[-1, ""context_acquire:lock""]]",False,False
+_raw_spin_lock_irq,"[[-1, ""context_acquire:lock""]]","[[-1, ""context_acquire:lock""]]",False,False
+_raw_spin_lock_irqsave,"[[-1, ""context_acquire:lock""]]","[[-1, ""context_acquire:lock""]]",False,False
+_raw_spin_rq_lock_irqsave,"[[-1, ""context_acquire:__rq_lockp(rq)""]]","[[-1, ""context_acquire:__rq_lockp(rq)""]]",False,False
+_raw_spin_trylock,"[[-1, ""context_try_acquire:1:lock""]]","[[-1, ""context_try_acquire:1:lock""]]",False,False
+_raw_spin_trylock_bh,"[[-1, ""context_try_acquire:1:lock""]]","[[-1, ""context_try_acquire:1:lock""]]",False,False
+_raw_spin_unlock,"[[-1, ""context_release:lock""]]","[[-1, ""context_release:lock""]]",False,False
+_raw_spin_unlock_bh,"[[-1, ""context_release:lock""]]","[[-1, ""context_release:lock""]]",False,False
+_raw_spin_unlock_irq,"[[-1, ""context_release:lock""]]","[[-1, ""context_release:lock""]]",False,False
+_raw_spin_unlock_irqrestore,"[[-1, ""context_release:lock""]]","[[-1, ""context_release:lock""]]",False,False
+_raw_write_lock,"[[-1, ""context_acquire:lock""]]","[[-1, ""context_acquire:lock""]]",False,False
+_raw_write_lock_bh,"[[-1, ""context_acquire:lock""]]","[[-1, ""context_acquire:lock""]]",False,False
+_raw_write_lock_irq,"[[-1, ""context_acquire:lock""]]","[[-1, ""context_acquire:lock""]]",False,False
+_raw_write_lock_irqsave,"[[-1, ""context_acquire:lock""]]","[[-1, ""context_acquire:lock""]]",False,False
+_raw_write_lock_nested,"[[-1, ""context_acquire:lock""]]","[[-1, ""context_acquire:lock""]]",False,False
+_raw_write_trylock,"[[-1, ""context_try_acquire:1:lock""]]","[[-1, ""context_try_acquire:1:lock""]]",False,False
+_raw_write_unlock,"[[-1, ""context_release:lock""]]","[[-1, ""context_release:lock""]]",False,False
+_raw_write_unlock_bh,"[[-1, ""context_release:lock""]]","[[-1, ""context_release:lock""]]",False,False
+_raw_write_unlock_irq,"[[-1, ""context_release:lock""]]","[[-1, ""context_release:lock""]]",False,False
+_raw_write_unlock_irqrestore,"[[-1, ""context_release:lock""]]","[[-1, ""context_release:lock""]]",False,False
+_task_rq_lock,"[[-1, ""context_acquire:&p->pi_lock""]]","[[-1, ""context_acquire:&p->pi_lock""]]",False,False
+atomic_dec_and_lock,"[[-1, ""context_try_acquire:1:lock""]]","[[-1, ""context_try_acquire:1:lock""]]",False,False
+atomic_dec_and_mutex_lock,"[[-1, ""context_try_acquire:1:lock""]]","[[-1, ""context_try_acquire:1:lock""]]",False,False
+atomic_dec_and_raw_lock,"[[-1, ""context_try_acquire:1:lock""]]","[[-1, ""context_try_acquire:1:lock""]]",False,False
+balance_push,[],"[[-1, ""context_require:__rq_lockp(rq)""]]",True,False
+cache_disable,"[[-1, ""context_acquire:cache_disable_lock""]]","[[-1, ""context_acquire:cache_disable_lock""]]",False,False
+cache_enable,"[[-1, ""context_release:cache_disable_lock""]]","[[-1, ""context_release:cache_disable_lock""]]",False,False
+close_pdeo,"[[-1, ""context_release:&pde->pde_unload_lock""]]","[[-1, ""context_release:&pde->pde_unload_lock""]]",False,False
+console_list_lock,"[[-1, ""context_acquire:&console_mutex""]]","[[-1, ""context_acquire:&console_mutex""]]",False,False
+console_list_unlock,"[[-1, ""context_release:&console_mutex""]]","[[-1, ""context_release:&console_mutex""]]",False,False
+console_srcu_read_lock,"[[-1, ""context_acquire:&console_srcu""]]","[[-1, ""context_acquire:&console_srcu""]]",False,False
+console_srcu_read_unlock,"[[-1, ""context_release:&console_srcu""]]","[[-1, ""context_release:&console_srcu""]]",False,False
+dentry_unlink_inode,"[[-1, ""context_release:dentry->d_inode->i_lock""], [-1, ""context_release:dentry->d_lockref.lock""]]","[[-1, ""context_release:dentry->d_inode->i_lock""], [-1, ""context_release:dentry->d_lockref.lock""]]",False,False
+do_dup2,"[[-1, ""context_release:&files->file_lock""]]","[[-1, ""context_release:&files->file_lock""]]",False,False
+do_freezer_trap,"[[-1, ""context_release:&get_current()->sighand->siglock""]]","[[-1, ""context_release:&get_current()->sighand->siglock""]]",False,False
+do_signal_stop,"[[-1, ""context_release:&get_current()->sighand->siglock""]]","[[-1, ""context_release:&get_current()->sighand->siglock""]]",False,False
+double_rq_lock,"[[-1, ""context_acquire:__rq_lockp(rq1), __rq_lockp(rq2)""]]","[[-1, ""context_acquire:__rq_lockp(rq1), __rq_lockp(rq2)""]]",False,False
+down_write,"[[-1, ""context_acquire:sem""]]","[[-1, ""context_acquire:sem""]]",False,False
+down_write_killable,"[[-1, ""context_try_acquire:0:sem""]]","[[-1, ""context_try_acquire:0:sem""]]",False,False
+down_write_trylock,"[[-1, ""context_try_acquire:1:sem""]]","[[-1, ""context_try_acquire:1:sem""]]",False,False
+downgrade_write,"[[-1, ""context_release:sem""]]","[[-1, ""context_release:sem""]]",False,False
+expand_files,"[[-1, ""context_acquire:files->file_lock""], [-1, ""context_release:files->file_lock""]]","[[-1, ""context_acquire:files->file_lock""], [-1, ""context_release:files->file_lock""]]",False,False
+finish_dput,"[[-1, ""context_release:RCU""], [-1, ""context_release:dentry->d_lockref.lock""]]","[[-1, ""context_release:RCU""], [-1, ""context_release:dentry->d_lockref.lock""]]",False,False
+finish_task_switch,"[[-1, ""context_release:__rq_lockp(__this_rq())""]]","[[-1, ""context_release:__rq_lockp(__this_rq())""]]",False,False
+fnpid_start,"[[-1, ""context_acquire:RCU""]]","[[-1, ""context_acquire:RCU""]]",False,False
+fpid_start,"[[-1, ""context_acquire:RCU""]]","[[-1, ""context_acquire:RCU""]]",False,False
+fpid_stop,"[[-1, ""context_release:RCU""]]","[[-1, ""context_release:RCU""]]",False,False
+ftrace_arch_code_modify_post_process,"[[-1, ""context_release:&text_mutex""]]","[[-1, ""context_release:&text_mutex""]]",False,False
+ftrace_arch_code_modify_prepare,"[[-1, ""context_acquire:&text_mutex""]]","[[-1, ""context_acquire:&text_mutex""]]",False,False
+futex_cleanup_begin,"[[-1, ""context_acquire:&tsk->futex_exit_mutex""]]","[[-1, ""context_acquire:&tsk->futex_exit_mutex""]]",False,False
+futex_q_lockptr_lock,"[[-1, ""context_acquire:q->lock_ptr""]]","[[-1, ""context_acquire:q->lock_ptr""]]",False,False
+inode_sleep_on_writeback,"[[-1, ""context_release:inode->i_lock""]]","[[-1, ""context_release:inode->i_lock""]]",False,False
+kernfs_drain,"[[-1, ""context_acquire:&kernfs_root(kn)->kernfs_rwsem""], [-1, ""context_release:&kernfs_root(kn)->kernfs_rwsem""]]","[[-1, ""context_acquire:&kernfs_root(kn)->kernfs_rwsem""], [-1, ""context_release:&kernfs_root(kn)->kernfs_rwsem""]]",False,False
+lock_hrtimer_base,"[[-1, ""context_acquire:&timer->base->lock""]]","[[-1, ""context_acquire:&timer->base->lock""]]",False,False
+lock_task_sighand,"[[-1, ""context_try_acquire:1:&task->sighand->siglock""]]","[[-1, ""context_try_acquire:1:&task->sighand->siglock""]]",False,False
+lock_timer_base,"[[-1, ""context_acquire:timer->base->lock""]]","[[-1, ""context_acquire:timer->base->lock""]]",False,False
+lockref_put_or_lock,"[[-1, ""context_try_acquire:0:&lockref->lock""]]","[[-1, ""context_try_acquire:0:&lockref->lock""]]",False,False
+lru_note_cost_unlock_irq,"[[-1, ""context_release:lruvec->lru_lock""], [-1, ""context_release:rcu""]]","[[-1, ""context_release:lruvec->lru_lock""], [-1, ""context_release:rcu""]]",False,False
+mas_find_child,[],"[[-1, ""context_require:mas->tree->ma_lock""]]",True,False
+mas_nomem,[],"[[-1, ""context_require:mas->tree->ma_lock""]]",True,False
+move_queued_task,[],"[[-1, ""context_require:__rq_lockp(rq)""]]",True,False
+mutex_lock,"[[-1, ""context_acquire:lock""]]","[[-1, ""context_acquire:lock""]]",False,False
+mutex_lock_interruptible,"[[-1, ""context_try_acquire:0:lock""]]","[[-1, ""context_try_acquire:0:lock""]]",False,False
+mutex_lock_io,"[[-1, ""context_acquire:lock""]]","[[-1, ""context_acquire:lock""]]",False,False
+mutex_trylock,"[[-1, ""context_try_acquire:1:lock""]]","[[-1, ""context_try_acquire:1:lock""]]",False,False
+mutex_unlock,"[[-1, ""context_release:lock""]]","[[-1, ""context_release:lock""]]",False,False
+np_start,"[[-1, ""context_acquire:RCU""]]","[[-1, ""context_acquire:RCU""]]",False,False
+p_start,"[[-1, ""context_acquire:RCU""]]","[[-1, ""context_acquire:RCU""]]",False,False
+p_stop,"[[-1, ""context_release:RCU""]]","[[-1, ""context_release:RCU""]]",False,False
+pick_next_task_fair,[],"[[-1, ""context_require:__rq_lockp(rq)""]]",True,False
+ps2_do_sendbyte,"[[-1, ""context_acquire:&ps2dev->serio->lock""], [-1, ""context_release:&ps2dev->serio->lock""]]","[[-1, ""context_acquire:&ps2dev->serio->lock""], [-1, ""context_release:&ps2dev->serio->lock""]]",False,False
+ptrace_stop,"[[-1, ""context_acquire:&get_current()->sighand->siglock""], [-1, ""context_release:&get_current()->sighand->siglock""]]","[[-1, ""context_acquire:&get_current()->sighand->siglock""], [-1, ""context_release:&get_current()->sighand->siglock""]]",False,False
+r_start,"[[-1, ""context_acquire:resource_lock""]]","[[-1, ""context_acquire:resource_lock""]]",False,False
+r_stop,"[[-1, ""context_release:resource_lock""]]","[[-1, ""context_release:resource_lock""]]",False,False
+raw_spin_rq_lock_nested,"[[-1, ""context_acquire:__rq_lockp(rq)""]]","[[-1, ""context_acquire:__rq_lockp(rq)""]]",False,False
+raw_spin_rq_trylock,"[[-1, ""context_try_acquire:1:__rq_lockp(rq)""]]","[[-1, ""context_try_acquire:1:__rq_lockp(rq)""]]",False,False
+rcu_report_exp_cpu_mult,"[[-1, ""context_release:rnp->lock""]]","[[-1, ""context_release:rnp->lock""]]",False,False
+rcu_report_qs_rnp,"[[-1, ""context_release:rnp->lock""]]","[[-1, ""context_release:rnp->lock""]]",False,False
+refcount_dec_and_lock,"[[-1, ""context_try_acquire:1:lock""]]","[[-1, ""context_try_acquire:1:lock""]]",False,False
+refcount_dec_and_lock_irqsave,"[[-1, ""context_try_acquire:1:lock""]]","[[-1, ""context_try_acquire:1:lock""]]",False,False
+refcount_dec_and_mutex_lock,"[[-1, ""context_try_acquire:1:lock""]]","[[-1, ""context_try_acquire:1:lock""]]",False,False
+remove_waiter,[],"[[-1, ""context_require:&lock->wait_lock""]]",True,False
+schedule_tail,"[[-1, ""context_release:__rq_lockp(__this_rq())""]]","[[-1, ""context_release:__rq_lockp(__this_rq())""]]",False,False
+shadow_lru_isolate,[],"[[-1, ""context_require:lru->lock""]]",True,False
+to_shrink_list,[],"[[-1, ""context_require:&dentry->d_lockref.lock""]]",True,False
+up_write,"[[-1, ""context_release:sem""]]","[[-1, ""context_release:sem""]]",False,False
+ww_mutex_lock,"[[-1, ""context_try_acquire:0:lock""]]","[[-1, ""context_require:ctx""], [-1, ""context_try_acquire:0:lock""]]",True,False
+ww_mutex_lock_interruptible,"[[-1, ""context_try_acquire:0:lock""]]","[[-1, ""context_require:ctx""], [-1, ""context_try_acquire:0:lock""]]",True,False
+ww_mutex_trylock,"[[-1, ""context_try_acquire:1:lock""]]","[[-1, ""context_require:ctx""], [-1, ""context_try_acquire:1:lock""]]",True,False
+ww_mutex_unlock,"[[-1, ""context_release:lock""]]","[[-1, ""context_release:lock""]]",False,False

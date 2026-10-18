@@ -73,6 +73,10 @@ int main(void) { for(unsigned long i=0;i<4096;i++) { struct box a={i},b={i};
         tagged=subprocess.check_output(['llvm-dis-18',w/'output.bc','-o','-'],text=True)
         assert 'annotations:' in next(line for line in tagged.splitlines() if 'distinct !DISubprogram(name: "__ebpfos_native_live_helper",' in line)
         check('erased context argument refuses',body=function_annotation(ir,'context_release:unused'))
+        for kind in ['context_require','context_require_shared','context_exclude']:
+            check(kind+' live argument survives projection',
+                  body=function_annotation(ir,kind+':live'),exported=True)
+            check(kind+' erased argument refuses',body=function_annotation(ir,kind+':unused'))
         check('unknown function contract refuses',body=function_annotation(ir,'unknown_contract'))
         check('removed LLVM nonnull contract refused',body=ir.replace('ptr nocapture readnone %0','ptr nocapture nonnull readnone %0'))
         check('removed LLVM byval contract refused',body=ir.replace('ptr nocapture readnone %0','ptr nocapture byval(i64) readnone %0'))

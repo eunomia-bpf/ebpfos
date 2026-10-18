@@ -10,6 +10,7 @@
 #include <string>
 #include "native_scalar_record_abi.h"
 #include "native_register_prefix.h"
+#include "native_context_requirements.h"
 
 namespace ebpfos::component_link {
 inline bool entryLayout(const btf *a, unsigned ai, const btf *b, unsigned bi,
@@ -131,6 +132,7 @@ inline std::string entryTypeRefusal(const btf *native, unsigned ni,
       btf_vlen(c) != BTF_FUNC_GLOBAL ||
       std::strcmp(btf__name_by_offset(native, n->name_off),
                   btf__name_by_offset(compiled, c->name_off))) return "function";
+  if(!entryContextRequirements(native,ni,compiled,ci))return "context_contract";
   n = btf__type_by_id(native, n->type);c = btf__type_by_id(compiled, c->type);
   if (!n || !c || !btf_is_func_proto(n) || !btf_is_func_proto(c)) return "arity";
   if (!entryRegisterType(native, n->type, compiled, c->type, false)) return "result";

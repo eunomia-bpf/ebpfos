@@ -1,0 +1,10 @@
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| Preserve source context declarations; reject stronger unmatched preconditions or changed transfers | Advanced0/admitted0/lost0;new scheduler links0;33 existing links retain | KVM:14 mismatches now refuse;3 weaker contracts pass;33→0→33→0,165 byte checks,6 equal BusyBox windows |
+| PoC #2 acceptance | **FAILED** | Two matching false lock-transfer declarations still cold-prepare;never installed or executed |
+
+[Controls](after-final-cold-controls.csv),[counterexamples](false-transfers-cold-controls.csv),[source33](functions.csv),[classes](classes.csv),[live readback](live/readback.csv). Both source arms compile11/33 and admit0 with the same31 actual native registrations;3 stops are preemption transfers. This is not a comparison against the older8518-binding image. Four native source units yield[65 caller edges](native-callers.csv),but no closed caller-floor proof. Lock/IRQ/RCU/reference ownership and task/hardirq/NMI composition remain unproved. The attempt stopped after45m25s on the failed negative,within its six-hour limit;return to entry ABI.
+
+Kernel `1e49a814c`/`3787b8681` retains required/shared/excluded contexts and checks the common cold entry before record fast paths;the compiler mirrors it and preserves formals. [Native metadata](native-contexts.csv)104→124 functions;all[31 registration flags](native-registrations.csv)retain. [Checks](checks.csv):240 host parity/27 projection controls;3 source requirements retain identical executable graphs. Fifteen[JIT root slices](jit-parity.csv)are byte-identical;cost and individual-body execution are unmeasured. Matching declarations are interface checks,not implementation or held-context proofs.
+
+Raw:`results/p-semantic-entry-20261018/`. Initial missing relative header,live-orchestrator diagnostic and premature replay failure are retained and uncredited. No new verifier rule,KOperation,whole-image eBPF batch or timing study. Retired15467 pushed frame-diagnostic paths/258981888 allocated path bytes;hardlink net savings not inferred ([record](../frame-boundaries-20261018/retirement.csv)).
