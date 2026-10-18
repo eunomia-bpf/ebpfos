@@ -1,0 +1,6 @@
+path,sha256,bytes
+/workspaces/repository/.build/u-entry-storage-20261018/before-compiler/types.so,c92612c7626aba0168fc2aa4d3ad483adcb5670857cc8e0d197c6fa1eb2a6c34,2392120
+/workspaces/repository/.build/u-entry-storage-20261018/types-final.so,cf7d15df17537905efb0e83ba7ff6652126c7af9c64246fb46a0246554298d90,2671808
+/workspaces/repository/.build/u-entry-storage-20261018/loader,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294,3614512
+/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0,77518520
+/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83,3445760
