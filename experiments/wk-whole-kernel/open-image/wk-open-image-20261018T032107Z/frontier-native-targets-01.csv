@@ -374,6 +374,7 @@ logfc,3,P
 longest_prefix_match,3,P
 lookup_nulls_elem_raw,3,P
 mark_wakeup_next_waiter,3,P
+memblock_free,3,P
 mempool_alloc_from_pool,3,P
 microcode_loader_disabled,3,P
 page_cache_ra_order,3,P
@@ -495,6 +496,7 @@ __futex_pivot_hash,2,P
 __futex_wait,2,P
 __g_next,2,P
 __get_old_timespec32,2,P
+__get_pfnblock_flags_mask,2,P
 __get_random_u32_below,2,P
 __hrtimer_get_next_event,2,P
 __htab_lru_percpu_map_update_elem,2,P
@@ -839,7 +841,7 @@ math_error,2,P
 matrix_alloc_area,2,P
 maybe_free_verifier_state,2,P
 mayday_cursor_func,2,P
-memblock_free,2,P
+memblock_alloc_try_nid,2,P
 mempool_exit,2,P
 mmdrop_async_fn,2,P
 mmput_async,2,P
@@ -866,6 +868,7 @@ pcpu_free_pages,2,P
 pcpu_freelist_init,2,P
 pcpu_freelist_populate,2,P
 pcpu_get_pages,2,P
+pcpu_init_md_blocks,2,P
 pcpu_init_value,2,P
 pcpu_mem_zalloc,2,P
 pebs_update_state,2,P
@@ -954,6 +957,7 @@ show_signal,2,P
 shrink_folio_list,2,P
 shrink_node,2,P
 simple_strtol,2,P
+siphash_1u64,2,P
 speculation_ctrl_update_tif,2,P
 stack_map_get_build_id_offset,2,P
 swevent_hlist_put_cpu,2,P
@@ -1179,8 +1183,10 @@ __hrtimer_get_remaining,1,P
 __inc_zone_state,1,P
 __intel_pmu_pebs_enable,1,P
 __intel_shared_reg_get_constraints,1,P
+__is_kernel_percpu_address,1,P
 __kmalloc_large_noprof,1,P
 __lapic_update_tsc_freq,1,P
+__memblock_alloc_or_panic,1,P
 __mod_node_page_state,1,P
 __oom_reap_task_mm,1,P
 __percpu_counter_limited_add,1,P
@@ -2100,7 +2106,6 @@ maybe_kfree_parameter,1,P
 maybe_widen_reg,1,P
 mem_init_print_info,1,P
 memblock_alloc_exact_nid_raw,1,P
-memblock_alloc_try_nid,1,P
 memblock_alloc_try_nid_raw,1,P
 memblock_discard,1,P
 memblock_is_region_memory,1,P
@@ -2160,7 +2165,6 @@ pci_serr_error,1,P
 pcpu_balance_free,1,P
 pcpu_free_vm_areas,1,P
 pcpu_get_vm_areas,1,P
-pcpu_init_md_blocks,1,P
 percpu_counter_sync,1,P
 percpu_is_read_locked,1,P
 percpu_ref_exit,1,P
