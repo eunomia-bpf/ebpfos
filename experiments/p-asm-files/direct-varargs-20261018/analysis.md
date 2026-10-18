@@ -9,3 +9,5 @@ Apply to every38 matching call in all30 original functions;0→8 compile,0→4 v
 Completed WK census:11,094/20,965 compile. Leading compiler stops:bindings5,411;prototypes2,296;storage1,776;codegen201;indirect54. Leading load stops:trust936;pointee929;unknown-size894. [All phase classes/owners](phase-classes.csv),[fixed snapshot](phase-snapshot.csv). These historical counts are not a new whole-image run.
 
 Raw:`results/p-direct-varargs-20261018/`;frozen WK e98bb0237fc3,LLVM18.1.3,L1 Linux7.1.8. The ABI family runs native C versus transformed native C in KVM userspace;actual original BPF verdicts and live entry witnesses are separate. [Identities](identities.csv),[failed setup attempts](diagnostics.csv). PoCs2/4 remain unaccepted. No new timing,KOperation,verifier change,canonical copy or separate whole-image batch. Raw retires after evidence push.
+
+After evidence push `fe8f43336cb0`,full member/link/hash readback precedes deletion of3060 scratch/raw files and83 links. Four prepared components and intake units remain;canonical inputs stay in place. [Archives/retirement](retirement.csv). Allocation is summed per path,not net freed disk.
