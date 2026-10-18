@@ -1,0 +1,2 @@
+check,result,scope
+C++ snapshot source client syntax,0,host diagnostic only;full controller rebuilt and exercised in KVM

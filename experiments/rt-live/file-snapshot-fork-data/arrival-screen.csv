@@ -1,0 +1,3 @@
+function,source,reason,submitted,new_coverage
+__x64_sys_flock,kernel-src/kernel/sys_ni.c,configured ENOSYS body;does not extend real file locking/advice,0,0
+__x64_sys_fadvise64,kernel-src/kernel/sys_ni.c,configured ENOSYS body;does not extend real file locking/advice,0,0

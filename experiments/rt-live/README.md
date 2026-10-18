@@ -404,3 +404,11 @@ Rebuild clients and initialize fresh records; old live boolean records require
 draining rather than reuse. Keep the creator alive and callers in its PID
 namespace;this is not durable ownership transfer or protection from arbitrary
 shared descriptor mutation outside the API.
+
+The cold `rt_file_snapshot` inverse belongs to its capturing task. Fork copies
+may not restore or recapture that journal (`EXDEV`); their destructors leave
+the parent's shared descriptor pin alone. Use a fresh child snapshot for a new
+lease. A copied pin in a private FD table remains until exec/exit. Keep the
+creator alive in its PID namespace, serialize operations and quiesce all
+aliases. Rebuild with fresh objects; this is not live-journal migration or
+ownership transfer. [Reproduced failure and KVM repair](file-snapshot-fork-analysis.md).

@@ -1,0 +1,7 @@
+group,kind,child_pid,child_tid,result,expected,parent_fd_open,bytes_untouched,parent_restore,repair_used,aliases_restored,status,pass
+0,copied-restore,83,83,0,-18,1,0,0,0,1,0,0
+0,copied-destroy,84,84,0,0,0,1,-9,1,1,0,0
+0,fresh-snapshot,85,85,0,0,1,1,0,0,1,0,1
+1,copied-restore,80,80,0,-18,1,0,0,0,1,0,0
+1,copied-destroy,81,81,0,0,0,1,-9,1,1,0,0
+1,fresh-snapshot,86,86,0,0,1,1,0,0,1,0,1

@@ -1,0 +1,5 @@
+role,cases,foreign_inverse_rejections,unauthorized_shared_byte_restores,parent_pins_lost,parent_restore_failures,diagnostic_repairs,fresh_snapshots_passed,scope
+before,6,0,2,2,2,2,2,actual cold snapshot API in every arm;excluded from kernel differential credit
+original,6,2,0,0,0,0,2,actual cold snapshot API in every arm;excluded from kernel differential credit
+compiled,6,2,0,0,0,0,2,actual cold snapshot API in every arm;excluded from kernel differential credit
+leases,6,2,0,0,0,0,2,actual cold snapshot API in every arm;excluded from kernel differential credit

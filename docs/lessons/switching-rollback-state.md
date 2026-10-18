@@ -153,3 +153,17 @@ records,do not reuse a live old encoding. A live creator and unchanged PID
 namespace are required;arbitrary shared-FD mutation outside the API and durable
 ownership transfer remain outside this contract. No ordinary-call guard or
 verifier change is added. Raw:`results/rt-file-owner-fork-20261018-01/`.
+
+
+The [RT snapshot fork regression](../../experiments/rt-live/file-snapshot-fork-analysis.md)
+repeats the shared-FD ownership trap in a separate inverse class:guarding the
+outer effect/code owner does not protect a directly used or destroyed copied
+snapshot. A pre-fix CLONE_FILES boot records two unauthorized shared-byte
+restores,two closed parent pins and two EBADF parent restores. Bind cold
+capture/restore/release to the capturing live task;foreign destructors leave
+the shared pin alone,fresh child snapshots own separate pins. Three final
+KVM boots retain all parent pins/bytes with no repair. Private-FD fork copies
+retain their inherited CLOEXEC pin until exec/exit;there is no ownership
+transfer,live-record migration or process-death inverse. All aliases/writers
+still need quiescence and completed inverse prefixes must remain stable.
+Raw:`results/rt-file-snapshot-fork-20261018-01/`.

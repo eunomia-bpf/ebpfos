@@ -1,0 +1,8 @@
+obligation,contract,evidence_and_limit
+representation,kernel/task/file/mm layouts and all78 target/field/manager/observer/manifest inputs unchanged,"private snapshot gains capturing-TID ownership;fresh objects/source rebuild required,no live old-record migration"
+synchronization_lock_order,serialize capture/restore/flag writers;all aliases and writers quiescent during inverse;completed prefix stable across retries,"parent waits for CLONE_FILES child;two actual shared aliases/inode per case;unchanged Linux locking,not general concurrency proof"
+ownership_lifetimes,only capturing task may restore/recapture/release its duplicate;foreign destructor skips close;fresh child snapshot owns independent pin,"before:two unauthorized inverse writes,two closed parent pins,two EBADF restores;after every final boot:two EXDEV,two harmless copied destructors,two fresh snapshots work"
+callbacks,"original field contracts and native boundaries,existing eager/demand same-source policies","23 witnessed names,31 exports/group;not two independently implemented stateful algorithms"
+in_flight_calls,existing immutable per-task leases and syscall switch boundary unchanged,24 old-helper/main-policy handovers and410 graph checks41→31→0 pass
+migration_rollback,code restoration and effect inverse remain separate;fresh journal only;keep live creator in same PID namespace,prior EFBIG/O_APPEND/completed-prefix/lost-reply code recovery passes;no process-death recovery or durable identity/ownership transfer
+scope,"cold native-bootstrap snapshot;cooperating API users,owned descriptors excluded from arbitrary external mutation","private-FD fork inherited pin retained until exec/exit;no hot-call guard;generalPoC5/6 remain unaccepted,earlier memcpy fault unresolved"

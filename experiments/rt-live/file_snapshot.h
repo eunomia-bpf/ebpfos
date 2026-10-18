@@ -5,6 +5,7 @@
 #include <climits>
 #include <fcntl.h>
 #include <sys/stat.h>
+#include <sys/syscall.h>
 #include <unistd.h>
 #include <vector>
 /* Cold, caller-owned byte/length inverse for one regular file. The caller
@@ -20,18 +21,26 @@
  * every attempt refuses that mode before changing length or bytes. Serialize
  * flag writers with each capture/restore; flags may change between attempts.
  * A failed restore retains both the descriptor and its completed byte prefix.
+ * Capture, restore and descriptor release belong to the capturing task. A
+ * fork-copied journal refuses EXDEV before restore/recapture and its destructor
+ * leaves the parent's shared descriptor untouched. A child may capture a fresh
+ * journal. In a private FD table an inherited pin remains until exec/exit;
+ * there is no ownership transfer. Keep the creator alive in its PID namespace.
+ * Rebuild clients and use fresh objects; this changes the private class representation.
  */
 class rt_file_snapshot {
  int descriptor_=-1;
+ int task_id_=0;
  std::vector<unsigned char> bytes_;
  size_t restored_=0;
 public:
  rt_file_snapshot()=default;
  rt_file_snapshot(const rt_file_snapshot&)=delete;
  rt_file_snapshot&operator=(const rt_file_snapshot&)=delete;
- ~rt_file_snapshot(){if(descriptor_>=0)::close(descriptor_);}
+ ~rt_file_snapshot(){if(descriptor_>=0&&syscall(SYS_gettid)==task_id_)::close(descriptor_);}
  int capture(int descriptor,size_t maximum){
-  if(descriptor_>=0)return -EBUSY;
+  long task=syscall(SYS_gettid);if(task<0)return -errno;
+  if(descriptor_>=0)return task_id_==task?-EBUSY:-EXDEV;
   int fd=fcntl(descriptor,F_DUPFD_CLOEXEC,0);if(fd<0)return -errno;
   auto refuse=[&](int rc){::close(fd);bytes_.clear();return rc;};
   int flags=fcntl(fd,F_GETFL);if(flags<0)return refuse(-errno);
@@ -47,10 +56,12 @@ public:
    if(n<0){if(errno==EINTR)continue;return refuse(-errno);}
    if(!n)return refuse(-EIO);cursor+=n;
   }
-  descriptor_=fd;restored_=0;return 0;
+  descriptor_=fd;task_id_=task;restored_=0;return 0;
  }
  int restore(){
   if(descriptor_<0)return -EINVAL;
+  long task=syscall(SYS_gettid);if(task<0)return -errno;
+  if(task_id_!=task)return -EXDEV;
   int flags=fcntl(descriptor_,F_GETFL);if(flags<0)return -errno;
   if(flags&O_APPEND)return -EOPNOTSUPP;
   struct stat st{};if(fstat(descriptor_,&st))return -errno;
