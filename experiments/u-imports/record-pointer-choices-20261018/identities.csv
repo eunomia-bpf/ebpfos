@@ -1,0 +1,14 @@
+path,bytes,sha256
+/workspaces/repository/tools/componentizer/idioms/finite_global_loads.h,15955,7700f7c63a13ff3533b5a56be4e9eee9beada5374a5c1cfafc65dad7b1007644
+/workspaces/repository/tools/componentizer/idioms/test_record_pointer_choices.py,8189,49ffbb620e4abbbbda4d33a8672b5fba3694dc9f31c497645b770c054fae4a68
+/workspaces/repository/.build/u-record-pointer-choices-20261018/tables-before.so,242464,43d99319cde83b03aff8f89a4e76dbcf81e0eb7313afbc11e14138e64d4f889e
+/workspaces/repository/.build/u-record-pointer-choices-20261018/tables-after-final.so,251672,7539ba86c5b18501e069af9d98e6aaa62cebb5f3b3c0408221cec55b730d54b5
+/workspaces/repository/.build/u-record-pointer-choices-20261018/loader,3614512,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+/workspaces/repository/.build/u-record-pointer-choices-20261018/before-compiler/driver,2220688,bcf7b5280f30ca4257bad52c5000d230eb2d4b61cfb9608cede545a9d4d0f55b
+/workspaces/repository/.build/u-record-pointer-choices-20261018/before-compiler/field-tool,2462656,68193fadcc3a1293a894e2e6e543e0cf65ea47561edb2df585806428134bbc14
+/workspaces/repository/.build/u-record-pointer-choices-20261018/before-compiler/bpf-codegen,65112,7af8b7ce51f5a91cb5f31d89004bde200f48cb31810faf56ce8abdeb44882e65
+/workspaces/canonical/wk-live-20261017/admission/image/vmlinux,77205144,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd
+/workspaces/canonical/wk-live-20261017/admission/image/arch/x86/boot/bzImage,3437568,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced
+/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,3445760,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def,846100,0269a316ca96e63d39773747a767b3d498dd03322e7fe807caff7a5ec0aed562

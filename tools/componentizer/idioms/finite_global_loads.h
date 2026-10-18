@@ -177,8 +177,108 @@ inline unsigned lowerFiniteArrayLoads(llvm::Function &function, bool local) {
   }
   return plans.size();
 }
+// Select a real pointer cell inside a complete mutable global record. The
+// declared array can be only a prefix of that allocation: keep every byte
+// position reachable in the complete object, including later fields. Neither
+// an array bound nor a loaded pointer's type supplies an allocation fact.
+inline unsigned lowerFiniteRecordPointerLoads(llvm::Function &function) {
+  using namespace llvm;
+  const auto &layout=function.getParent()->getDataLayout();
+  if(layout.getPointerSizeInBits(0)!=64 || layout.getIndexSizeInBits(0)!=64 ||
+      layout.isNonIntegralAddressSpace(0))return 0;
+  struct Plan {
+    LoadInst *load;GlobalVariable *global;Value *index;
+    uint64_t displacement,stride,first,count;
+  };
+  SmallVector<Plan,8> plans;
+  for(Instruction &instruction:instructions(function)) {
+    auto *load=dyn_cast<LoadInst>(&instruction);
+    if(!load || !load->getType()->isPointerTy() || load->isAtomic() ||
+        load->getType()->getPointerAddressSpace() || load->getPointerAddressSpace())continue;
+    Value *base=load->getPointerOperand();APInt displacement(64,0);
+    MapVector<Value *,APInt> terms;unsigned depth=0;bool valid=true;
+    while(auto *gep=dyn_cast<GEPOperator>(base)) {
+      APInt delta(64,0);MapVector<Value *,APInt> part;
+      if(++depth>32 || gep->getPointerAddressSpace() ||
+          !gep->collectOffset(layout,64,part,delta)) {valid=false;break;}
+      displacement+=delta;
+      for(auto &[index,scale]:part) {
+        auto [found,inserted]=terms.try_emplace(index,APInt(64,0));
+        found->second+=scale;
+      }
+      base=gep->getPointerOperand();
+    }
+    auto *global=dyn_cast<GlobalVariable>(base);
+    if(!valid || !depth || !global || global->isConstant() ||
+        !global->hasDefinitiveInitializer() || global->isThreadLocal() ||
+        global->getAddressSpace() || global->getSection().contains("percpu") ||
+        !global->getValueType()->isStructTy() || terms.size()!=1)continue;
+    auto [index,scale]=*terms.begin();
+    // A byte GEP can retain its source word scaling as ordinary i64
+    // arithmetic. Factor only full-width operations, whose modular domain
+    // is the same as the GEP; a narrow multiply/shift cannot be moved across
+    // its subsequent extension.
+    for(unsigned step=0;step<16 && index->getType()->isIntegerTy(64);++step) {
+      auto *binary=dyn_cast<BinaryOperator>(index);if(!binary)break;
+      Value *input=binary->getOperand(0);
+      auto *amount=dyn_cast<ConstantInt>(binary->getOperand(1));
+      if(binary->getOpcode()==Instruction::Mul && !amount) {
+        amount=dyn_cast<ConstantInt>(input);input=binary->getOperand(1);
+      }
+      if(!amount)break;
+      if(binary->getOpcode()==Instruction::Shl && amount->getZExtValue()<64)
+        scale=scale.shl(amount->getZExtValue());
+      else if(binary->getOpcode()==Instruction::Mul)scale*=amount->getValue();
+      else break;
+      index=input;
+    }
+    if(!index->getType()->isIntegerTy() || index->getType()->getIntegerBitWidth()>64 ||
+        isa<Constant>(index) || scale.isNegative() || !scale.isPowerOf2())continue;
+    uint64_t stride=scale.getZExtValue();
+    auto allocation=layout.getTypeAllocSize(global->getValueType());
+    uint64_t first=displacement.getZExtValue()&(stride-1);
+    if(allocation.isScalable() || allocation.getFixedValue()<8 ||
+        first>allocation.getFixedValue()-8)continue;
+    uint64_t count=(allocation.getFixedValue()-8-first)/stride+1;
+    if(count>32)continue;
+    plans.push_back({load,global,index,displacement.getZExtValue(),stride,first,count});
+  }
+  for(auto plan:plans) {
+    auto *load=plan.load;IRBuilder<> builder(load);
+    builder.SetCurrentDebugLocation(load->getDebugLoc());
+    unsigned shift=Log2_64(plan.stride);
+    // GEP sign-extends an index, then computes its byte offset modulo the
+    // pointer index width. Preserve wrapped and negative source positions.
+    Value *index=builder.CreateSExtOrTrunc(plan.index,builder.getInt64Ty());
+    if(shift)index=builder.CreateAnd(index,ConstantInt::get(function.getContext(),
+        APInt::getLowBitsSet(64,64-shift)),"record.cell.index");
+    auto *before=load->getParent();auto *after=before->splitBasicBlock(load,"record.read.result");
+    before->getTerminator()->eraseFromParent();
+    auto *phi=PHINode::Create(load->getType(),plan.count,"record.read.pointer",&*after->begin());
+    phi->setDebugLoc(load->getDebugLoc());
+    auto *fallback=BasicBlock::Create(function.getContext(),"record.read.cell",&function,after);
+    builder.SetInsertPoint(before);auto *dispatch=builder.CreateSwitch(index,fallback,plan.count-1);
+    for(uint64_t i=0;i<plan.count;++i) {
+      uint64_t offset=plan.first+i*plan.stride;
+      auto *cell=i?BasicBlock::Create(function.getContext(),"record.read.cell",&function,after):fallback;
+      APInt sourceIndex=(APInt(64,offset)-APInt(64,plan.displacement)).lshr(shift);
+      if(i)dispatch->addCase(ConstantInt::get(function.getContext(),sourceIndex),cell);
+      builder.SetInsertPoint(cell);auto *read=cast<LoadInst>(load->clone());
+      read->setOperand(0,builder.CreateGEP(builder.getInt8Ty(),plan.global,builder.getInt64(offset)));
+      builder.Insert(read,"record.read");builder.CreateBr(after);phi->addIncoming(read,cell);
+    }
+    // All defined source reads select their exact address. Only a read
+    // outside the complete allocation takes an otherwise arbitrary default.
+    auto *oldAddress=dyn_cast<Instruction>(load->getPointerOperand());
+    load->replaceAllUsesWith(phi);load->eraseFromParent();
+    if(oldAddress)RecursivelyDeleteTriviallyDeadInstructions(oldAddress);
+    errs()<<"finite_record_pointer_load "<<function.getName()<<" cells="<<plan.count<<'\n';
+  }
+  return plans.size();
+}
 inline unsigned lowerFiniteGlobalLoads(llvm::Function &function) {
-  return lowerFiniteArrayLoads(function, false);
+  unsigned records=lowerFiniteRecordPointerLoads(function);
+  return records+lowerFiniteArrayLoads(function, false);
 }
 // LLVM can select OR(frame-address, scaled-index) for an aligned stack
 // array, even with an already bounded index. Stock BPF forbids pointer OR.

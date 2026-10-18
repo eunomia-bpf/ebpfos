@@ -1,0 +1,9 @@
+function,own,rc,processed
+activate_task,admitted,0,57
+deactivate_task,admitted,0,53
+dequeue_task,admitted,0,51
+enqueue_task,admitted,0,52
+nr_running,admitted,0,38
+do_sched_yield,admitted,0,74
+init_rt_rq,admitted,0,46
+init_sched_rt_class,admitted,0,37

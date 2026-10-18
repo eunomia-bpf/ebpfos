@@ -1,0 +1,30 @@
+check,metric,value
+controls-final,cases,24
+controls-final,pairs,185
+controls-final,repeat_stable,true
+controls-final,native_unchanged,true
+controls-final,all_allocation_positions_retained,true
+controls-final,new_runtime_checks,0
+constant-field-regressions,projected_fields,3
+constant-field-regressions,exclusions,14
+constant-field-regressions,host_pairs,36
+constant-field-regressions,NULL_preserved,true
+constant-field-regressions,idempotent,true
+constant-field-regressions,native_unchanged,true
+pointer-storage-regressions,pointer_loads,7
+pointer-storage-regressions,host_pairs,102
+pointer-storage-regressions,exclusions,"[""mixed"", ""padding"", ""capacity"", ""mutable"", ""weak"", ""tls"", ""external_init"", ""undef"", ""poison"", ""function"", ""inttoptr"", ""volatile"", ""atomic"", ""partial"", ""unaligned"", ""unaligned_constant"", ""address_space"", ""pointer_space""]"
+pointer-storage-regressions,differences,0
+pointer-storage-regressions,repeat_stable,true
+pointer-storage-regressions,native_unchanged,true
+scalar-field-regressions,host_paired_cases,61
+scalar-field-regressions,differences,0
+scalar-field-regressions,field_widths,"[8, 16, 32, 64]"
+scalar-field-regressions,record_strides,"[16, 24]"
+scalar-field-regressions,exclusions,4
+scalar-field-regressions,wrapped_cross_field_case,true
+differential,cases,2048
+differential,differences,0
+differential,tail_cases,409
+differential,wrap_variants,8
+differential,baseline_rejected,true
