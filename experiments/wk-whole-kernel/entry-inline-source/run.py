@@ -78,5 +78,5 @@ def collect(s,w,raw):
  command(raw,'collect-result',['python3',w/'source/experiments/rt-live/ondemand_collect.py','--run',raw,'--out',HERE/'live','--baseline',w/'baseline.json','--prepared',w/'ready.json','--candidates',w/'intake/manifest.json.gz','--busybox',w/'busybox.csv'])
  s['entry_phase']='actual shared entry receipts collected';STATE.write_text(json.dumps(s))
 if __name__=='__main__':
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('step',choices=['prepare','run','collect']);a=p.parse_args();s=json.loads(STATE.read_text());w=Path(s['build'])/'entry';raw=Path(s['raw'])/'entry'
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('step',choices=['prepare','run','collect']);a=p.parse_args();s=json.loads(STATE.read_text());w=Path(s['build'])/s.get('work_stage','entry');raw=Path(s['raw'])/s.get('work_stage','entry')
  {'prepare':prepare,'run':runtime,'collect':collect}[a.step](s,w,raw)

@@ -1,0 +1,3 @@
+function,status,stage,reason,diagnostic
+x86_pmu_disable_all,native,native-boundary,native-boundary: -6,{}
+intel_pmu_lbr_enable_all,native,native-boundary,native-boundary: -6,{}

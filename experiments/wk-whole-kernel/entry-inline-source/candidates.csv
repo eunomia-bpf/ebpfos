@@ -1,3 +1,5 @@
-id,function,batch,instructions,section,source_unit_sha256,complete_source_load_admitted,prior_materialized_entry_attempt,source,BusyBox,previous_stop,previous_owner,changed_input
-206,x86_pmu_disable_all,16,250,.text,28c7eca5dd8041b9822ef3c74c04e962d139b7aa4c2c8ab10364babec0bd94f7,True,False,kernel-src/arch/x86/events/core.c,False,LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,WK,retained native inline definitions supplied
-591,intel_pmu_lbr_enable_all,22,95,.text,d625e975a3b89b21580a429523c1826310a2fd896bc219a4373dc7970bebd9ed,True,False,kernel-src/arch/x86/events/intel/lbr.c,False,LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,WK,retained native inline definitions supplied
+id,function,instructions,batch,section,source,BusyBox,source_unit_sha256,complete_source_load_admitted,prior_materialized_entry_attempt
+6496,current_clocksource_store,19,101,.text,kernel-src/kernel/time/clocksource.c,False,d93328c45717dcc1f14fb8b68c2e12d63536f0634493723874202afae3f6ae13,True,False
+6534,timecounter_init,31,102,.text,kernel-src/kernel/time/timecounter.c,False,730a4c243c2b801caf56de9c705d3fcfc8eae5e198fff722ac21ab19827aa0c0,True,False
+6584,clockevents_tick_resume,17,102,.text,kernel-src/kernel/time/clockevents.c,False,f9a2c442c247220327e0effd3691676ee66f93a8ad0d29ea7b3c30e7466b13ee,True,False
+6685,get_pi_state,31,104,.text,kernel-src/kernel/futex/pi.c,False,2c20f666d3c476462562026ff633841bff298b264037b3cb57d5b9609d934f02,True,False
