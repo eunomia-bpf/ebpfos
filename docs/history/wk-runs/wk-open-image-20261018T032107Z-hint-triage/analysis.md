@@ -4,20 +4,19 @@ Through published batch **53**: **3,456/20,965 completed;1,938 compiled;1,124 ow
 
 | Group | Current first stops | Only this group observed* | Also another group in historical checks* | Owners |
 |---|---:|---:|---:|---|
-| hint-able | 328 | 325 | 3 | U:183;V:145 |
-| not hint-able | 458 | 453 | 5 | P:275;P/V:28;SC:7;U:96;V:42;WK/V:10 |
+| hint-able | 286 | 283 | 3 | U:183;V:103 |
+| not hint-able | 500 | 495 | 5 | P:275;P/V:28;P/WK:42;SC:7;U:96;V:42;WK/V:10 |
 | unknown | 28 | 27 | 1 | U:11;V:17 |
 
 *“Only observed” is a statement about saved evidence,not proof that this is the function's sole remaining blocker. All functions stop at a first failing obligation;unvisited instructions and unexamined bodies remain censored. Proven exclusive-blocker counts are **unmeasured for all three groups**,not zero. Historical checks use separate compiler/image/entry recipes;they identify observed masking and mixed obligations,not a causal change in the current program. The longitudinal supplement is limited to committed`experiments/proto/archive/typed-memory/*/changed-bodies.csv`tables;it is not an exhaustive search of all past experiments. Every current unverified census function is classified regardless of historical coverage. [Group counts](groups.csv),[lane totals](lanes.csv),[historical changed-stop chains](historical-stop-chains-01.csv),[counted transitions](masking-summary.csv). This selected historical population cannot supply an unbiased success-rate multiplier. [Semantic normalization readback](../wk-open-image-hint-triage-20261017/semantic-normalization-readback.csv) checks the same4676 batch221 originals:316 labels and0 owners change after removing incidental symbol/type-driven lock categories,with0 group or verdict changes. [Every correction](../wk-open-image-hint-triage-20261017/semantic-normalization.csv);the earlier source/tables remain compressed.
 
-[Actual argument/caller triage](producer-triage.csv) inspects60 saved STRUCT-pointee or generic caller stops. 36 receive a proved actual frame pointer at a native call and move unknown→not hint-able(P):local pointer-bearing record transport needs ABI/code shape work. Generic caller refusals additionally retain their immediately preceding executed-call explanation. Address-space/object representation and argument ABI failures stay separate from conditional range/permission facts;ambiguous type candidates remain unknown. No load-driver PC becomes an own-body PC. `expected=fp` means frame pointer(P/V),while `expected pointer to func` remains callback linkage(SC). This changes0 compilation,verdict,PC or link flags. Topological listings,prototype preambles and stale argument states supply no evidence. [Earlier same-batch readback](../wk-open-image-hint-triage-20261017/producer-triage-readback.csv) retains the initial99 corrections;the [caller/frame readback](../wk-entry-contract-triage-20261018/analysis.md) records the next complete saved-log analysis.
+[Actual argument/caller triage](producer-triage.csv) inspects103 saved STRUCT-pointee, generic caller or possibly-NULL stops. 36 receive a proved actual frame pointer at a native call and move unknown→not hint-able(P):local pointer-bearing record transport needs ABI/code shape work. 42 have an executed immediate-zero argument at the failing native call and move hint-able→not hint-able(P/WK):a non-NULL hint would be false;repair the checked boundary composition. Generic caller refusals additionally retain their immediately preceding executed-call explanation. Address-space/object representation and argument ABI failures stay separate from conditional range/permission facts;ambiguous type candidates remain unknown. No load-driver PC becomes an own-body PC. `expected=fp` means frame pointer(P/V),while `expected pointer to func` remains callback linkage(SC). This changes0 compilation,verdict,PC or link flags. Topological listings,prototype preambles and stale argument states supply no evidence. [Earlier same-batch readback](../wk-open-image-hint-triage-20261017/producer-triage-readback.csv) retains the initial99 corrections;the [caller/frame readback](../wk-entry-contract-triage-20261018/analysis.md) records the next complete saved-log analysis.
 
 ## hint-able: top ten normalized stops
 
 | Cause | Functions | Owner | Own rejected /not checked |
 |---|---:|---|---|
 | ownership: # must be referenced or trusted | 73 | U | 73/0 |
-| pointer_provenance: Possibly NULL pointer passed to trusted arg# | 43 | V | 43/0 |
 | other: pointer store: destination is not writable | 26 | U | 26/0 |
 | offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al | 23 | V | 23/0 |
 | pointer_provenance: # invalid mem access 'scalar' | 22 | U | 22/0 |
@@ -26,6 +25,7 @@ Through published batch **53**: **3,456/20,965 completed;1,938 compiled;1,124 ow
 | other: # cannot write into rdonly_untrusted_mem | 16 | U | 16/0 |
 | memory_bounds: invalid access to map value, value_size=# off=# size=# | 14 | V | 0/14 |
 | btf_metadata: pointer store: stored value is not a BTF pointer | 13 | U | 13/0 |
+| memory_write_authority: write into map forbidden, value_size=# off=# size=# | 9 | U | 9/0 |
 
 ## not hint-able: top ten normalized stops
 
@@ -34,13 +34,13 @@ Through published batch **53**: **3,456/20,965 completed;1,938 compiled;1,124 ow
 | btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN] | 133 | P | 133/0 |
 | unresolved_symbol: unresolved extern or call binding | 48 | P | 0/48 |
 | typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #) | 47 | U | 47/0 |
+| pointer_provenance: Possibly NULL pointer passed to trusted arg# | 42 | P/WK | 42/0 |
 | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN] | 38 | P | 0/38 |
 | btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT] | 36 | P | 36/0 |
 | other: # type=scalar expected=fp | 28 | P/V | 19/9 |
 | memory_bounds: access beyond BTF type bounds | 17 | U | 17/0 |
 | return_abi: At subprogram exit the register # is not a scalar value (ptr_) | 17 | V | 17/0 |
 | typed_pointer_offset: # is ptr_<type> invalid negative access: off=-# | 12 | U | 12/0 |
-| caller_contract: BTF object/offset requirement not met | 10 | WK/V | 0/10 |
 
 ## unknown: top ten normalized stops
 
@@ -54,7 +54,7 @@ Through published batch **53**: **3,456/20,965 completed;1,938 compiled;1,124 ow
 
 ## Ceiling and what remains unknown
 
-**Hint ceiling: at most328 additional own-body admissions among the classified hint-able frontier**,or at most1,452/1,938 own admissions including those already admitted,conditional on every required fact being valid,proved and transported,and no later non-hint-able stop. This is an optimistic conditional ceiling,not an expected gain. It would be incorrect to say all328 would verify. The data provides no positive guaranteed gain:the defensible range is0..328. If every unknown also turns out hint-able,the looser additional ceiling is356. [Ceiling scenarios](ceiling.csv).
+**Hint ceiling: at most286 additional own-body admissions among the classified hint-able frontier**,or at most1,410/1,938 own admissions including those already admitted,conditional on every required fact being valid,proved and transported,and no later non-hint-able stop. This is an optimistic conditional ceiling,not an expected gain. It would be incorrect to say all286 would verify. The data provides no positive guaranteed gain:the defensible range is0..286. If every unknown also turns out hint-able,the looser additional ceiling is314. [Ceiling scenarios](ceiling.csv).
 
 This accounts for sequential masking by leaving downstream outcomes unknown rather than summing past hint gains or declaring exclusive blockers. The saved paired experiments show real NULL→callback ABI,range/code shape→write-authority,andNULL→untrusted/expired transitions,including advances with zero admissions. The “only observed” column is useful for prioritization but is not substituted for the upper bound;old non-hint-able stops may already be fixed in today's different recipe. The remaining experiment is matched staged discharge of actual proved facts and re-verification of each newly exposed stop,without weakening checks or changing budgets.
 
