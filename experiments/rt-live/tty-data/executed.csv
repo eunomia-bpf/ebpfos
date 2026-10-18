@@ -1,0 +1,5 @@
+function,compiled_calls,root,cost,semantic_differential
+tty_lock,67,drivers/tty,not measured,whole workload only
+tty_lock_interruptible,67,drivers/tty,not measured,whole workload only
+tty_unlock,134,drivers/tty,not measured,whole workload only
+tty_unlock_slave,67,drivers/tty,not measured,whole workload only

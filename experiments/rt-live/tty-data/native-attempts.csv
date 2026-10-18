@@ -1,0 +1,3 @@
+attempt,controller_rc,scope
+initial console baud changes,1,native only;no compiled selection;workload failed
+supported ttyS0 idempotent9600 and save/restore,0,final native/compiled/forced complete output equal
