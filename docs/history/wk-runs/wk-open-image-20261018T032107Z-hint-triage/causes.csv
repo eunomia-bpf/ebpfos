@@ -1,13 +1,13 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,311,U,311,0
-hint-able,2,other: pointer store: destination is not writable,101,U,101,0
-hint-able,3,pointer_provenance: # invalid mem access 'scalar',73,U,73,0
+hint-able,1,ownership: # must be referenced or trusted,313,U,313,0
+hint-able,2,other: pointer store: destination is not writable,102,U,102,0
+hint-able,3,pointer_provenance: # invalid mem access 'scalar',75,U,75,0
 hint-able,4,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,60,V,60,0
 hint-able,5,other: # cannot write into rdonly_untrusted_mem,41,U,41,0
-hint-able,6,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",34,V,34,0
-hint-able,7,"memory_bounds: invalid access to map value, value_size=# off=# size=#",33,V,0,33
-hint-able,8,btf_metadata: pointer store: stored value is not a BTF pointer,32,U,32,0
-hint-able,9,field_authority: pointer store: field authority missing for func## type=# off=# size=#,32,U,32,0
+hint-able,6,"memory_bounds: invalid access to map value, value_size=# off=# size=#",34,V,0,34
+hint-able,7,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",34,V,34,0
+hint-able,8,field_authority: pointer store: field authority missing for func## type=# off=# size=#,33,U,33,0
+hint-able,9,btf_metadata: pointer store: stored value is not a BTF pointer,32,U,32,0
 hint-able,10,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",31,U,31,0
 hint-able,11,offset_bounds: value -# makes ptr_ pointer be out of bounds,15,V,15,0
 hint-able,12,pointer_provenance: # invalid mem access '<symbol>',14,V,14,0
@@ -31,17 +31,17 @@ hint-able,29,other: # cannot write into rdonly_mem,1,U,1,0
 hint-able,30,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,U,1,0
 hint-able,31,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,V,1,0
 hint-able,32,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",1,V,1,0
-not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],232,P,232,0
+not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],233,P,233,0
 not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],113,P,113,0
 not hint-able,3,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],112,P,0,112
-not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",99,U,99,0
-not hint-able,5,unresolved_symbol: unresolved extern or call binding,88,P,0,88
-not hint-able,6,other: # type=scalar expected=fp,78,P/V,63,15
+not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",100,U,100,0
+not hint-able,5,unresolved_symbol: unresolved extern or call binding,89,P,0,89
+not hint-able,6,other: # type=scalar expected=fp,80,P/V,64,16
 not hint-able,7,pointer_provenance: Possibly NULL pointer passed to trusted arg#,69,P/WK,69,0
 not hint-able,8,caller_contract: BTF object/offset requirement not met,43,WK/V,0,43
 not hint-able,9,memory_bounds: access beyond BTF type bounds,39,U,39,0
 not hint-able,10,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee FUNC_PROTO],34,P,0,34
-not hint-able,11,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",27,V,0,27
+not hint-able,11,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",29,V,0,29
 not hint-able,12,return_abi: At subprogram exit the register # is not a scalar value (ptr_),23,V,23,0
 not hint-able,13,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,23,U,23,0
 not hint-able,14,native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,21,P,21,0
@@ -51,11 +51,11 @@ not hint-able,17,return_abi: At subprogram exit the register # is not a scalar v
 not hint-able,18,native_argument: kernel function <symbol> args## pointer type PTR  is not supported,10,P,10,0
 not hint-able,19,return_abi: At subprogram exit the register # is not a scalar value (map_value),5,V,5,0
 not hint-able,20,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),5,V,5,0
-not hint-able,21,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee PTR],4,P,4,0
-not hint-able,22,other: math between trusted_ptr_ pointer and # is not allowed,4,U,4,0
-not hint-able,23,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),4,V,4,0
-not hint-able,24,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),4,V,4,0
-not hint-able,25,verifier_limit: The sequence of # jumps is too complex.,4,U,4,0
+not hint-able,21,verifier_limit: The sequence of # jumps is too complex.,5,U,5,0
+not hint-able,22,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee PTR],4,P,4,0
+not hint-able,23,other: math between trusted_ptr_ pointer and # is not allowed,4,U,4,0
+not hint-able,24,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),4,V,4,0
+not hint-able,25,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),4,V,4,0
 not hint-able,26,native_argument: kernel function <symbol> args## pointer type INT char is not supported,3,P,3,0
 not hint-able,27,native_argument: kernel function <symbol> args## pointer type INT unsigned int is not supported,3,P,3,0
 not hint-able,28,native_argument: kernel function <symbol> args## pointer type INT unsigned long is not supported,3,P,3,0
@@ -82,17 +82,18 @@ not hint-able,48,other: invalid size of register spill,1,U,1,0
 not hint-able,49,other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,1,P,0,1
 not hint-able,50,other: negative offset trusted_ptr_ ptr # off=-# disallowed,1,U,1,0
 not hint-able,51,other: variable ? access var_off=(#; #) disallowed,1,U,0,1
-not hint-able,52,pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,U,1,0
-not hint-able,53,pointer_provenance: # tried to subtract pointer from scalar,1,U,1,0
-not hint-able,54,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),1,V,1,0
-not hint-able,55,stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U,0,1
-not hint-able,56,verifier_limit: BPF program is too large. Processed # insn,1,U,1,0
-unknown,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],22,V,22,0
+not hint-able,52,pointer_provenance: # bitwise operator &= on pointer prohibited,1,U,1,0
+not hint-able,53,pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,U,1,0
+not hint-able,54,pointer_provenance: # tried to subtract pointer from scalar,1,U,1,0
+not hint-able,55,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),1,V,1,0
+not hint-able,56,stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U,0,1
+not hint-able,57,verifier_limit: BPF program is too large. Processed # insn,1,U,1,0
+unknown,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],26,V,26,0
 unknown,2,other: pointer store: stored value is untrusted or expired,20,U,20,0
-unknown,3,other: # is not a scalar,8,V,3,5
-unknown,4,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",4,V,4,0
-unknown,5,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",4,V,4,0
-unknown,6,btf_metadata: pointer store: incompatible BTF pointee,3,U,3,0
+unknown,3,other: # is not a scalar,9,V,3,6
+unknown,4,btf_metadata: pointer store: incompatible BTF pointee,4,U,4,0
+unknown,5,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",4,V,4,0
+unknown,6,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",4,V,4,0
 unknown,7,no_diagnostic,3,V,3,0
 unknown,8,caller_contract: BTF type candidate matching failure,1,V,0,1
 unknown,9,pointer_provenance: dereference of modified percpu_ptr_ ptr # off=# disallowed,1,V,1,0
