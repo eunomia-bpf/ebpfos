@@ -1,0 +1,8 @@
+check,count,result
+retained original labels and equal source pairs,1576,pass
+before complete-load admissions,11,pass
+final complete-load admissions,11,pass
+retained complete raw load triplets,16,pass
+separate-native full-buffer differential histories,2048,pass
+compiler storage observations and constant-copy counters,41,pass
+owned build trees remaining,0,pass

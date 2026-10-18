@@ -42,3 +42,8 @@ new_linked_scheduler,0
 new_linked_BusyBox,0
 common_entry_offers,2
 common_entry_emitted,0
+owned_regular_files_retired,24767
+owned_links_retired,95
+owned_logical_bytes_retired,1476422489
+owned_allocated_bytes_retired,1555554304
+owned_build_trees_remaining,0
