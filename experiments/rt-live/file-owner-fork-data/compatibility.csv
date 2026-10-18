@@ -1,0 +1,8 @@
+obligation,contract,evidence_and_limit
+representation,"kernel/task/file/mm layouts,original BTF contracts and all78 execution inputs unchanged","cold owner keeps20-byte layout;initialized encoding changes to creating TID;fresh source initialization required,no live old-journal reuse"
+synchronization_lock_order,one private owner per task;serialize manager use and exclude asynchronous cancellation during operations,CLONE_FILES aliases tested with parent waiting;Linux locking unchanged;not arbitrary-thread lock-order inference
+ownership_lifetimes,refuse copied-owner use before selection or fd release;fresh child owners may own distinct duplicated leases,"before:four parent descriptors lost,two EBADF rollbacks;after each compiled boot:four EXDEV,two fresh owners work,no diagnostic repairs"
+callbacks,same source mmap policies and native boundary algorithms;no new per-function adapter,"31 exports/group,23 witnessed;I/O stubs configured ENOSYS;not independent replacement stateful algorithms"
+in_flight_calls,existing native bpf entry switch boundary and immutable per-task leases,24 old-helper/main-policy handovers across final three boots pass;410 graph checks end41→31→0
+migration_rollback,field/effect inverses and code restoration remain separate;owner stays with creating live task in same PID namespace,parent rollback succeeds after refused copy;prior EFBIG/O_APPEND/lost-reply and fork-effect checks pass;no durable identity/ownership transfer/death recovery
+scope,cooperating API callers;owned descriptors may not be closed/replaced outside API,not protection against arbitrary shared-fd mutation or forged user records;original memcpy fault unrelated and unresolved after bounded non-reproduction

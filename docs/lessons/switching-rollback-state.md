@@ -138,3 +138,18 @@ The [13-export file/memory follow-up](../../experiments/rt-live/file-effects-ana
 
 
 The [15-export task-policy follow-up](../../experiments/rt-live/personality-analysis.md) exercises a direct compiled write to current->personality alongside shared OFDs/pages and independently split descriptor tables. Native/observed/probe-free KVM match3,819 child and12 supervisor observations per compiled arm. Fork children inherit then change only their own field; both parents retain distinct UNAME26 policies. Binding restoration preserves that policy and uname effect until an explicit native personality restoration. All150 target-lifetime checks pass25→15→0 while workers remain alive. This reinforces the existing code/state distinction for a task-owned field; it supplies no automatically inferred inverse or different-algorithm compatibility proof.
+
+## Code-owner copies with a shared FD table, 2026-10-18
+
+[RT's code-owner regression/CSVs](../../experiments/rt-live/file-owner-fork-analysis.md)
+extends the earlier effect-journal ownership trap. CLONE_FILES gives a child
+private journal bytes but the same descriptor table. The old close/commit API
+releases four parent-owned view descriptors;two parent rollbacks return EBADF.
+The fixed cold API checks its creating TID before selection or descriptor
+release. Each compiled final boot refuses four copies with EXDEV while two
+fresh child-owned lifecycles and parent recovery work. The existing word
+changes0/1 to0/TID without growing20-byte layout;rebuild and freshly initialize
+records,do not reuse a live old encoding. A live creator and unchanged PID
+namespace are required;arbitrary shared-FD mutation outside the API and durable
+ownership transfer remain outside this contract. No ordinary-call guard or
+verifier change is added. Raw:`results/rt-file-owner-fork-20261018-01/`.

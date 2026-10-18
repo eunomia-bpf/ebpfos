@@ -204,13 +204,13 @@ static int rollback_child(unsigned g,int backing,RollbackControl *s,Channel *cha
      check(p,"legacy-close-private-lease",late.current>=0,1);
      check(p,"legacy-close-reply-failure",unjournaled_close_control(late,write_only.object),-EPERM);
      check(p,"legacy-close-reports-idle",late.active,0);
-     check(p,"legacy-close-still-initialized",late.initialized,1);
+     check(p,"legacy-close-still-initialized",!!late.initialized,1);
      probe("legacy-close-native-query",-1);if(late.current>=0)::close(late.current);
      check(p,"restore-before-close-trial",rt_task_view_select(manager.object,owner.current),0);
      int previous=owner.current;
      check(p,"close-reply-failure",rt_task_view_owner_close(&owner,write_only.object),-EPERM);
      check(p,"close-recovery-pending",owner.active,1);
-     check(p,"close-still-initialized",owner.initialized,1);
+     check(p,"close-still-initialized",!!owner.initialized,1);
      check(p,"close-native-candidate",owner.current,-1);
      check(p,"close-backup-retained",owner.previous,previous);
      check(p,"close-backup-fd-live",fcntl(previous,F_GETFD)>=0,1);

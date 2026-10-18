@@ -1065,3 +1065,10 @@ The [October18 RCU metadata build/CSVs](../../experiments/p-asm-files/entry-rcu-
 
 
 The [October18 bulk native-selection controls/diagnostics](../../experiments/p-asm-files/live-prototype-bulk-20261018/analysis.md) repeats system pahole1.25 refusing `--btf_features` with rc64. These FUNC-only host controls need no VAR/global_var feature,so plain `-J` encodes the same required original prototypes. No kernel image was re-encoded with this tool;the native-image builder retains linked image BTF. Keep the initial host refusal distinct from the22 corrected metadata controls and actual KVM evidence.
+
+
+The [RT code-owner client check](../../experiments/rt-live/file-owner-fork-analysis.md)
+first omits RT_INDEPENDENT_OBJECTS and the retained SQLite header,then refuses
+in host syntax before KVM. Restoring that configured mode and archived header
+passes full-client syntax;public C/C++ header clients pass too. Keep the refused
+argv/output as host preparation evidence,not a verifier or runtime refusal.

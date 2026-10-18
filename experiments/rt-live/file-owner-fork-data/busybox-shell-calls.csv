@@ -1,0 +1,9 @@
+group,pid,function,calls
+0,145,__x64_sys_rt_sigsuspend,24
+0,145,__x64_sys_getuid,1
+0,145,__x64_sys_arch_prctl,1
+0,145,__x64_sys_exit_group,1
+1,143,__x64_sys_exit_group,1
+1,143,__x64_sys_rt_sigsuspend,22
+1,143,__x64_sys_arch_prctl,1
+1,143,__x64_sys_getuid,1

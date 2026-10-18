@@ -38,3 +38,12 @@ both exact input cohorts/SDK/source/compiler tools and all five guest outputs.
 The prior execution image stays at its cited retained path. Expanded owned
 build/guest duplicates retire after this analysis and CSVs are pushed.
 [Archives](file-fork-debug-data/archives.csv).
+
+After diagnostic commit `59ca0db9a` pushed,cleanup removed3,031 owned
+expanded files/43,950,080 allocated bytes summed by path.
+All five retained archive/image hashes stay identical;three ZIP CRC checks
+and608 passing lifecycle receipts read back. This is not net filesystem
+reclamation. The active owner-fork step and retained RT toolkit stay in the
+same build root,under3GB. [Removed](file-fork-debug-data/cleanup.csv),
+[retained](file-fork-debug-data/retained.csv),
+[readback](file-fork-debug-data/post-retirement-readback.csv).

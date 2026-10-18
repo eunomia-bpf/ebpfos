@@ -1,0 +1,7 @@
+group,kind,parent_tid,child_pid,child_tid,result,expected,parent_fd_open,parent_rollback,repair_used,status,pass
+0,copied-close,60,70,70,0,-18,0,0,1,0,0
+0,copied-commit,60,72,72,0,-18,0,-9,1,0,0
+0,fresh-owner,60,75,75,0,0,1,0,0,0,1
+1,copied-close,61,71,71,0,-18,0,0,1,0,0
+1,copied-commit,61,73,73,0,-18,0,-9,1,0,0
+1,fresh-owner,61,74,74,0,0,1,0,0,0,1

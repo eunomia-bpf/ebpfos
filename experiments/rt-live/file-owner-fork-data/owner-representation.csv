@@ -1,0 +1,2 @@
+before_bytes,after_bytes,field,before_encoding,after_encoding,scope
+20,20,initialized,0/1,0/creating TID,fresh records after source rebuild;not live old-journal compatibility or migration

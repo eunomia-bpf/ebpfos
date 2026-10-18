@@ -1,0 +1,5 @@
+check,result,scope
+legacy-client-wrong-mode-missing-header,1,host refusal;no KVM/verifier credit
+legacy-client-configured-mode-retained-sqlite-header,0,full source syntax only;not SQLite KVM re-execution
+owner-header-clang-18,0,source client;sizeof owner20 asserted
+owner-header-clang++-18,0,source client;sizeof owner20 asserted

@@ -13,6 +13,7 @@
 #include <pthread.h>
 #include <asm/prctl.h>
 #include "file_handover.h"
+#include "file_owner_fork.h"
 struct SplitShared {
  std::atomic<unsigned> start{0},selected[2]{{0},{0}},sources_closed{0},split{0},resize_ready[2]{{0},{0}},shrunk{0},fault_checked[2]{{0},{0}},grown{0};
  std::atomic<unsigned> selection_stage{0},suspend_ready[2]{{0},{0}},exits_done[2]{{0},{0}};
@@ -106,6 +107,7 @@ static int split_child(unsigned g,int command,int backing,int original,int targe
  errno=0;check(0,"threadbase-iopl-disabled",syscall(SYS_iopl,0)==-1&&errno==ENOSYS,1);
  split_handover(g,backing,compiled,manager.object,&owner,handover_candidate,check);
  if(handover_candidate>=0)::close(handover_candidate);
+ split_owner_fork(g,compiled,manager.object,&owner,check);
  unsigned long initial=policy_query();check(0,"initial-policy",initial,0);unsigned long policy=g?0:uname26;
  struct stat a{},b{};if(fstat(backing,&a)||fstat(original,&b))return 26;
  for(unsigned round=0;round<split_rounds;++round){

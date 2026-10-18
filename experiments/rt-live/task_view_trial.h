@@ -3,6 +3,7 @@
 #define RT_TASK_VIEW_TRIAL_H
 #include <fcntl.h>
 #include <unistd.h>
+#include <sys/syscall.h>
 #include "task_views_client.h"
 /* Cold native bootstrap ownership for the CALLING task's selection. One private
  * owner per task; never share its bookkeeping across tasks. Initialize
@@ -11,6 +12,12 @@
  * asynchronous cancellation, signal-handler writers, fork/exec and nonlocal
  * exits during an operation. Ordinary component calls never consult this state.
  * Owned descriptors must not be closed/replaced outside this API.
+ * The existing initialized word is zero or the creating TID. A copied owner
+ * refuses EXDEV before selection or descriptor release, including CLONE_FILES
+ * children whose descriptor table still belongs to the parent. Keep the creator
+ * alive and callers in its PID namespace;this is not durable identity/transfer.
+ * Rebuild clients and initialize fresh records;do not reuse an old live boolean
+ * initialized record with this implementation. The 20-byte layout is unchanged.
  *
  * A trial pins the previous graph independently of producer fds and the task's
  * new selection. Failed restoration keeps BOTH leases and the pending trial;
@@ -22,19 +29,27 @@
  * even if the request failed before execution. Commit discards the backup. Neither operation
  * infers compatibility or undoes effects of calls made during the trial. */
 struct rt_task_view_owner {int current,previous,active,initialized,published;};
+/* Cold operations only;ordinary component calls never read this identity. */
+static inline int rt_task_view_owner_check(const struct rt_task_view_owner *owner)
+{
+ if(!owner->initialized)return -EINVAL;
+ long task=syscall(SYS_gettid);if(task<0)return -errno;
+ return owner->initialized==task?0:-EXDEV;
+}
 #define RT_TASK_VIEW_OWNER_INITIALIZER {-1,-1,0,0,0}
 static inline int rt_task_view_owner_init(struct rt_task_view_owner *owner,
  struct bpf_object *manager)
 {
- if(owner->initialized)return -EBUSY;
+ long task=syscall(SYS_gettid);if(task<0)return -errno;
+ if(owner->initialized)return owner->initialized==task?-EBUSY:-EXDEV;
  int rc=rt_task_view_select(manager,-1);if(rc)return rc;
- owner->current=owner->previous=-1;owner->active=owner->published=0;owner->initialized=1;
+ owner->current=owner->previous=-1;owner->active=owner->published=0;owner->initialized=task;
  return 0;
 }
 static inline int rt_task_view_trial_begin(struct rt_task_view_owner *owner,
  struct bpf_object *manager,int candidate)
 {
- if(!owner->initialized)return -EINVAL;
+ int access=rt_task_view_owner_check(owner);if(access)return access;
  if(owner->active)return -EBUSY;
  if(candidate < -1)return -EBADF;
  /* Pin the incoming fd before any other allocation can reuse a closed number.
@@ -49,7 +64,8 @@ static inline int rt_task_view_trial_begin(struct rt_task_view_owner *owner,
 static inline int rt_task_view_trial_finish(struct rt_task_view_owner *owner,
  struct bpf_object *manager,int keep)
 {
- if(!owner->initialized||!owner->active)return -EINVAL;
+ int access=rt_task_view_owner_check(owner);if(access)return access;
+ if(!owner->active)return -EINVAL;
  if(keep&&!owner->published)return -EOWNERDEAD;
  if(!keep){
   owner->published=0;
@@ -68,7 +84,7 @@ static inline int rt_task_view_owner_choose(struct rt_task_view_owner *owner,
 static inline int rt_task_view_owner_close(struct rt_task_view_owner *owner,
  struct bpf_object *manager)
 {
- if(!owner->initialized)return -EINVAL;
+ int access=rt_task_view_owner_check(owner);if(access)return access;
  if(owner->active)return -EBUSY;
  /* A failed reply can follow a successful selection. Keep the old lease and
   * a pending journal until native selection is acknowledged or rolled back. */

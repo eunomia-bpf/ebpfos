@@ -396,3 +396,11 @@ never consult this owner. See its serialization/lifetime contract,
 [SQLite rollback controls](policy-conflict/rollback-analysis.md) and the
 [old-header close regression](policy-conflict/close-analysis.md).
 It does not infer shared-state compatibility or undo application effects.
+The [shared-FD copied-owner regression](file-owner-fork-analysis.md) adds a cold
+creating-task check before any selection or descriptor release. A copied owner
+refuses EXDEV; a child may initialize its own fresh owner. The20-byte record
+keeps its layout, but initialized is now0 or the creating TID rather than0/1.
+Rebuild clients and initialize fresh records; old live boolean records require
+draining rather than reuse. Keep the creator alive and callers in its PID
+namespace;this is not durable ownership transfer or protection from arbitrary
+shared descriptor mutation outside the API.

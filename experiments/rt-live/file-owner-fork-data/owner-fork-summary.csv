@@ -1,0 +1,5 @@
+role,cases,copied_operations,foreign_rejections,fresh_owner_successes,parent_descriptors_lost,failed_parent_rollbacks,diagnostic_repairs,scope
+before,6,4,0,2,4,2,4,actual compiled-view owner operations
+original,6,4,4,2,0,0,0,native controller stubs;no owner proof
+compiled,6,4,4,2,0,0,0,actual compiled-view owner operations
+leases,6,4,4,2,0,0,0,actual compiled-view owner operations

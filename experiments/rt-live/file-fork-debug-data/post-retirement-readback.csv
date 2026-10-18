@@ -1,0 +1,6 @@
+role,lifecycle_cases,errors
+original-A,32,0
+leases-A,32,0
+leases-B,32,0
+original-stress,256,0
+leases-stress,256,0
