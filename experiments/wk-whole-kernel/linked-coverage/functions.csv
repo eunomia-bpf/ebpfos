@@ -2527,6 +2527,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 19760,thermal_zone_device_id,drivers/thermal,kernel-src/drivers/thermal/thermal_core.c,False,False,False,False,RT-batch-38
 19839,thermal_zone_get_offset,drivers/thermal,kernel-src/drivers/thermal/thermal_helpers.c,False,False,False,False,RT-batch-38
 19838,thermal_zone_get_slope,drivers/thermal,kernel-src/drivers/thermal/thermal_helpers.c,False,False,False,False,RT-batch-38
+19837,thermal_zone_get_temp,drivers/thermal,kernel-src/drivers/thermal/thermal_helpers.c,False,False,False,False,RT-gap-batch-06
 19836,thermal_zone_trip_id,drivers/thermal,kernel-src/drivers/thermal/thermal_trip.c,False,False,False,False,RT-batch-38
 6598,tick_assert_timekeeping_handover,kernel/time,kernel-src/kernel/time/tick-common.c,False,False,False,False,RT-batch-38
 6588,tick_broadcast_oneshot_control,kernel/time,kernel-src/kernel/time/tick-common.c,False,False,False,False,RT-batch-38
@@ -2552,6 +2553,8 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4397,to_ratio,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 13089,too_many_pipe_buffers_hard,fs,kernel-src/fs/pipe.c,False,True,False,False,RT-batch-38
 13088,too_many_pipe_buffers_soft,fs,kernel-src/fs/pipe.c,False,True,False,False,RT-batch-38
+18957,topology_is_visible,drivers/base,kernel-src/drivers/base/topology.c,False,False,False,True,RT-gap-batch-06
+18975,topology_set_cpu_scale,drivers/base,kernel-src/drivers/base/topology.c,False,False,False,False,RT-gap-batch-06
 14450,total_mapping_size,fs,kernel-src/fs/binfmt_elf.c,False,True,False,False,WK-ready-entry-round4
 19399,touchscreen_report_pos,drivers/input,kernel-src/drivers/input/touchscreen.c,False,False,False,False,RT-batch-38
 19398,touchscreen_set_mt_pos,drivers/input,kernel-src/drivers/input/touchscreen.c,False,False,False,False,RT-batch-38
@@ -2561,6 +2564,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 15029,tracefs_d_delete,fs/tracefs,kernel-src/fs/tracefs/inode.c,False,False,False,False,RT-batch-38
 15028,tracefs_d_revalidate,fs/tracefs,kernel-src/fs/tracefs/inode.c,False,False,True,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 15048,tracefs_initialized,fs/tracefs,kernel-src/fs/tracefs/inode.c,False,False,False,False,RT-batch-38
+19619,trackpoint_is_attr_visible,drivers/input/mouse,kernel-src/drivers/input/mouse/trackpoint.c,False,False,False,False,RT-gap-batch-06
 19616,trackpoint_power_on_reset,drivers/input/mouse,kernel-src/drivers/input/mouse/trackpoint.c,False,False,False,False,RT-batch-38
 19614,trackpoint_reconnect,drivers/input/mouse,kernel-src/drivers/input/mouse/trackpoint.c,False,False,False,False,RT-batch-38
 2299,tramp_mremap,arch/x86/kernel,kernel-src/arch/x86/kernel/uprobes.c,False,False,False,False,RT-batch-38
@@ -2615,9 +2619,16 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 17661,tty_vhangup_session,drivers/tty,kernel-src/drivers/tty/tty_io.c,False,False,False,False,RT-batch-38
 17608,tty_write_lock,drivers/tty,kernel-src/drivers/tty/tty_io.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 20173,turbo_is_disabled,drivers/cpufreq,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,False,RT-batch-38
+18234,uart_add_one_port,drivers/tty/serial,kernel-src/drivers/tty/serial/serial_port.c,False,False,False,False,RT-gap-batch-06
+18174,uart_change_port,drivers/tty/serial,kernel-src/drivers/tty/serial/serial_core.c,False,False,False,False,RT-gap-batch-06
 18153,uart_flush_chars,drivers/tty,kernel-src/drivers/tty/serial/serial_core.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 18189,uart_get_divisor,drivers/tty/serial,kernel-src/drivers/tty/serial/serial_core.c,False,False,False,False,RT-batch-38
 18184,uart_match_port,drivers/tty/serial,kernel-src/drivers/tty/serial/serial_core.c,False,False,False,False,RT-batch-38
+18233,uart_read_and_validate_port_properties,drivers/tty/serial,kernel-src/drivers/tty/serial/serial_port.c,False,False,False,False,RT-gap-batch-06
+18231,uart_read_port_properties,drivers/tty/serial,kernel-src/drivers/tty/serial/serial_port.c,False,False,False,False,RT-gap-batch-06
+18230,uart_remove_one_port,drivers/tty/serial,kernel-src/drivers/tty/serial/serial_port.c,False,False,False,False,RT-gap-batch-06
+18127,uart_update_timeout,drivers/tty/serial,kernel-src/drivers/tty/serial/serial_core.c,False,False,False,False,RT-gap-batch-06
+18125,uart_xchar_out,drivers/tty/serial,kernel-src/drivers/tty/serial/serial_core.c,False,False,False,False,RT-gap-batch-06
 18123,ucs_recompose,drivers/tty/vt,kernel-src/drivers/tty/vt/ucs.c,False,False,False,False,RT-batch-38
 3646,uevent_filter,kernel,kernel-src/kernel/params.c,False,False,False,False,RT-batch-38
 3203,unhandled_signal,kernel,kernel-src/kernel/signal.c,False,False,False,False,RT-batch-38
@@ -2625,8 +2636,12 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 12408,unlink_file_vma_batch_final,mm,kernel-src/mm/vma.c,False,False,False,False,RT-batch-38
 12405,unlink_file_vma_batch_init,mm,kernel-src/mm/vma.c,False,False,False,False,RT-batch-38
 15009,unload_nls,fs/nls,kernel-src/fs/nls/nls_base.c,False,False,False,False,RT-batch-38
+18641,unlock_device_hotplug,drivers/base,kernel-src/drivers/base/core.c,False,False,False,False,RT-gap-batch-06
 13444,unlock_two_nondirectories,fs,kernel-src/fs/inode.c,False,True,False,False,RT-batch-38
+2104,unlock_vector_lock,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/vector.c,False,False,False,True,RT-gap-batch-06
 11990,unmap_mapping_range,mm,kernel-src/mm/memory.c,False,False,False,False,RT-batch-38
+1034,unmask_8259A,arch/x86/kernel,kernel-src/arch/x86/kernel/i8259.c,False,False,False,False,RT-gap-batch-06
+1032,unmask_8259A_irq,arch/x86/kernel,kernel-src/arch/x86/kernel/i8259.c,False,False,False,False,RT-gap-batch-06
 2232,unmask_lapic_irq,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/io_apic.c,False,False,False,False,RT-batch-38
 11883,unpin_folio,mm,kernel-src/mm/gup.c,False,False,False,False,RT-batch-38
 11881,unpin_user_folio,mm,kernel-src/mm/gup.c,False,False,False,False,RT-batch-38
@@ -2730,6 +2745,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 3515,workqueue_set_min_active,kernel,kernel-src/kernel/workqueue.c,False,False,False,False,RT-batch-38
 3480,wq_sysfs_is_visible,kernel,kernel-src/kernel/workqueue.c,False,False,False,False,RT-batch-38
 3379,wqattrs_equal,kernel,kernel-src/kernel/workqueue.c,False,False,False,False,RT-batch-38
+18385,write_iter_null,drivers/char,kernel-src/drivers/char/mem.c,False,False,False,False,RT-gap-batch-06
 14097,writeback_inodes_sb,fs,kernel-src/fs/fs-writeback.c,False,True,False,False,RT-batch-38
 14091,writeback_inodes_sb_nr,fs,kernel-src/fs/fs-writeback.c,False,True,False,False,RT-batch-38
 11107,writeback_set_ratelimit,mm,kernel-src/mm/page-writeback.c,False,False,False,False,RT-batch-38

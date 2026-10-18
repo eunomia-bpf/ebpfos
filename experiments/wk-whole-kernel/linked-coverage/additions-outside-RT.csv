@@ -253,7 +253,22 @@ switching_from_fair,4475,kernel-src/kernel/sched/fair.c,True,False,False,schedul
 sync_fs_one_sb,14201,kernel-src/fs/sync.c,False,True,False,other module,U-object-layout-application-20261017
 task_tick_dl,4649,kernel-src/kernel/sched/deadline.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017
 test_keyed_super,12955,kernel-src/fs/super.c,False,True,False,other module,WK-ready-entry-round4
+thermal_zone_get_temp,19837,kernel-src/drivers/thermal/thermal_helpers.c,False,False,False,other module,RT-gap-batch-06
+topology_is_visible,18957,kernel-src/drivers/base/topology.c,False,False,False,other module,RT-gap-batch-06
+topology_set_cpu_scale,18975,kernel-src/drivers/base/topology.c,False,False,False,other module,RT-gap-batch-06
 total_mapping_size,14450,kernel-src/fs/binfmt_elf.c,False,True,False,other module,WK-ready-entry-round4
+trackpoint_is_attr_visible,19619,kernel-src/drivers/input/mouse/trackpoint.c,False,False,False,other module,RT-gap-batch-06
+uart_add_one_port,18234,kernel-src/drivers/tty/serial/serial_port.c,False,False,False,other module,RT-gap-batch-06
+uart_change_port,18174,kernel-src/drivers/tty/serial/serial_core.c,False,False,False,other module,RT-gap-batch-06
+uart_read_and_validate_port_properties,18233,kernel-src/drivers/tty/serial/serial_port.c,False,False,False,other module,RT-gap-batch-06
+uart_read_port_properties,18231,kernel-src/drivers/tty/serial/serial_port.c,False,False,False,other module,RT-gap-batch-06
+uart_remove_one_port,18230,kernel-src/drivers/tty/serial/serial_port.c,False,False,False,other module,RT-gap-batch-06
+uart_update_timeout,18127,kernel-src/drivers/tty/serial/serial_core.c,False,False,False,other module,RT-gap-batch-06
+uart_xchar_out,18125,kernel-src/drivers/tty/serial/serial_core.c,False,False,False,other module,RT-gap-batch-06
+unlock_device_hotplug,18641,kernel-src/drivers/base/core.c,False,False,False,other module,RT-gap-batch-06
+unlock_vector_lock,2104,kernel-src/arch/x86/kernel/apic/vector.c,False,False,False,other module,RT-gap-batch-06
+unmask_8259A,1034,kernel-src/arch/x86/kernel/i8259.c,False,False,False,other module,RT-gap-batch-06
+unmask_8259A_irq,1032,kernel-src/arch/x86/kernel/i8259.c,False,False,False,other module,RT-gap-batch-06
 unregister_acpi_notifier,16341,kernel-src/drivers/acpi/event.c,False,False,False,other module,U-ownership-extension-20261017
 unregister_die_notifier,3945,kernel-src/kernel/notifier.c,False,False,False,other module,U-ownership-extension-20261017
 unregister_oom_notifier,11026,kernel-src/mm/oom_kill.c,False,False,False,other module,U-ownership-extension-20261017
@@ -267,4 +282,5 @@ vfsmount_to_propagation_flags,13628,kernel-src/fs/namespace.c,False,True,False,o
 vma_mmu_pagesize,12428,kernel-src/mm/vma.c,False,False,False,other module,U-object-layout-application-20261017
 wait_for_completion_io,4776,kernel-src/kernel/sched/completion.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017
 wait_for_completion_io_timeout,4774,kernel-src/kernel/sched/completion.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017
+write_iter_null,18385,kernel-src/drivers/char/mem.c,False,False,False,other module,RT-gap-batch-06
 yield,4534,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017

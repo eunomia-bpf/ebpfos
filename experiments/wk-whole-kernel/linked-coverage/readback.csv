@@ -41,6 +41,12 @@ RT-gap-batch-05,decoded_nonzero_targets,192
 RT-gap-batch-05,controller_errors,0
 RT-gap-batch-05,normal_restored,24
 RT-gap-batch-05,failure_restored,24
+RT-gap-batch-06,functions,16
+RT-gap-batch-06,entry_byte_checks,160
+RT-gap-batch-06,decoded_nonzero_targets,128
+RT-gap-batch-06,controller_errors,0
+RT-gap-batch-06,normal_restored,16
+RT-gap-batch-06,failure_restored,16
 RT-gap-reserved-01,functions,90
 RT-gap-reserved-01,entry_byte_checks,1476
 RT-gap-reserved-01,decoded_nonzero_targets,1296

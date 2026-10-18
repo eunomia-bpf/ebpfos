@@ -2,7 +2,7 @@
 
 <!-- WK REAL ENTRY -->
 
-**Whole image: 2,787/20,965 functions linked in place.** ≥208 witnessed at real entry across waves. Cost: 2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured; prctl 1.02–1.04× syscall; binding unmeasured; getrusage 2.01–2.06× (changed 1.01–1.07×) syscall; binding unmeasured; dup3 task-view 1.04–1.73× syscall (file/pipe); binding unmeasured; dup3 global-direct 1.02–1.11× syscall (file/pipe); binding unmeasured; old graphs retained.
+**Whole image: 2,803/20,965 functions linked in place.** ≥210 witnessed at real entry across waves. Cost: 2 measured syscalls: 0.99–2.26× (priority_max unstable); binding unmeasured; prctl 1.02–1.04× syscall; binding unmeasured; getrusage 2.01–2.06× (changed 1.01–1.07×) syscall; binding unmeasured; dup3 task-view 1.04–1.73× syscall (file/pipe); binding unmeasured; dup3 global-direct 1.02–1.11× syscall (file/pipe); binding unmeasured; old graphs retained.
 
 Secondary cuts (intersections of the whole-image union):
 
@@ -12,7 +12,7 @@ Secondary cuts (intersections of the whole-image union):
 | VFS core fs/*.c | 173/1,684 | ≥17 witnessed (any wave) | prctl 1.02–1.04× syscall; binding unmeasured; dup3 task-view 1.04–1.73× syscall (file/pipe); binding unmeasured; dup3 global-direct 1.02–1.11× syscall (file/pipe); binding unmeasured; old graphs retained |
 | BusyBox paths | 153/1,012 | ≥133 witnessed (any wave) | prctl 1.02–1.04× syscall; binding unmeasured; getrusage 2.01–2.06× (changed 1.01–1.07×) syscall; binding unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,518 +269 distinct scoped lane names;scheduler +15 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,518,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,518 +285 distinct scoped lane names;scheduler +15 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,518,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
 Per-process:[15-export/two-group task-field policy](../rt-live/personality-analysis.md);[ledger readback](../../docs/history/wk-runs/wk-resident-personality-20261018/analysis.md):25 graphs,266 personality calls,+1 witnessed name,0new links. Memory specialization below. **PoC8 stopped/unaccepted** ([gaps](../eval/agent-evolution/acceptance/analysis.md)).
@@ -25,7 +25,7 @@ Earlier [SQLite](../eval/sqlite-agent-loop/analysis.md),[pipe/exec](../eval/pipe
 
 [File/pipe costs](../eval/dup3-direct-costs/analysis.md):global direct unchanged dup3 **1.022–1.111×native**;select/restore API+journal1.223/105.835ms,not pause.6 graphs deliberately retained. Earlier [task route](../eval/dup3-entry-costs/analysis.md):1.038–1.731×;its separate direct-retirement preflight stays failed. Binding/pause unmeasured;0new names.
 
-[Round delta](../../docs/history/wk-runs/wk-open-image-completed-20261018/analysis.md):**+35linked**, +3witnesses versus last round;exact names/source runs in CSV. Secondary intersections update above.
+[Round delta](../../docs/history/wk-runs/wk-refresh-checkpoint-20261018T0345Z/analysis.md):**+90linked/+4witnesses**. Refresh first384 matched:compiled328→328,own166→170;5gains/1losses;task_rq_unlock trust regression retained.
 
 Completed open census: **11,094 compiled /4,362 own /4,294 full loads of20,965**;[all328 batches independently replayed](../../docs/history/wk-runs/wk-open-image-completed-20261018/analysis.md). All-eBPF closure unmeasured.
 
