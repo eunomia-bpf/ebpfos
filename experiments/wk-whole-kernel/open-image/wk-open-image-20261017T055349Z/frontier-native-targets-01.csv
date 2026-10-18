@@ -1,9 +1,9 @@
 callee,measured_roots_refused,owner
 verbose,61,P
+smp_call_function_single,47,P
 trace_seq_printf,46,P
 kernfs_remove_by_name_ns,44,P
 bpf_log,33,P
-smp_call_function_single,32,P
 console_unlock,31,P
 resilient_queued_spin_lock_slowpath,29,P
 ebpfos_effect_current,28,P
@@ -64,13 +64,13 @@ bpf_dynptr_slice_rdwr,10,P
 bpf_mark_chain_precision,10,P
 copy_from_kernel_nofault_allowed,10,P
 cppc_get_reg_val,10,P
+cpufreq_cpu_get,10,P
 psmouse_reset,10,P
 sysfs_emit_at,10,P
 trace_create_file,10,P
 __tty_insert_flip_string_flags,9,P
 bpf_get_btf_vmlinux,9,P
 btf_show,9,P
-cpufreq_cpu_get,9,P
 generic_file_llseek_size,9,P
 htab_map_hash,9,P
 lookup_one_common,9,P
@@ -214,6 +214,7 @@ btf_seq_show,5,P
 btf_type_resolve_ptr,5,P
 class_find_device,5,P
 con_free_unimap,5,P
+cpufreq_set_policy,5,P
 cpupri_set,5,P
 ebpfos_fops_route_invoke,5,P
 fasync_helper,5,P
@@ -235,6 +236,7 @@ perf_event_update_time,5,P
 pfn_modify_allowed,5,P
 pm_qos_update_target,5,P
 push_stack,5,P
+rdmsr_safe_on_cpu,5,P
 reg_bounds_sync,5,P
 reg_btf_record,5,P
 register_btf_kfunc_id_set,5,P
@@ -339,7 +341,6 @@ compute_scc_callchain,4,P
 con_release_unimap,4,P
 con_set_default_unimap,4,P
 cpc_read,4,P
-cpufreq_set_policy,4,P
 cpuidle_get_driver,4,P
 d_walk,4,P
 dbg_pnp_show_option,4,P
@@ -354,6 +355,7 @@ event_function_call,4,P
 find_vma_prev,4,P
 folio_lock_anon_vma_read,4,P
 free_vm_area,4,P
+freq_qos_remove_request,4,P
 ftrace_location,4,P
 ftrace_trace_probe_callback,4,P
 futex_private_hash_get,4,P
@@ -398,7 +400,6 @@ range_tree_clear,4,P
 range_tree_set,4,P
 rcu_segcblist_accelerate,4,P
 rcu_segcblist_advance,4,P
-rdmsr_safe_on_cpu,4,P
 redirected_tty_write,4,P
 remap_pfn_range,4,P
 remap_vmalloc_range_partial,4,P
@@ -434,6 +435,7 @@ verifier_remove_insns,4,P
 vmemmap_populate_address,4,P
 wait_on_new_inode,4,P
 walk_res_desc,4,P
+x86_match_cpu,4,P
 xas_pause,4,P
 zap_vma_range,4,P
 zone_set_pageset_high_and_batch,4,P
@@ -612,7 +614,6 @@ fpu_sync_fpstate,3,P
 free_func_state,3,P
 free_htab_elem,3,P
 free_vmap_area_rb_augment_cb_rotate,3,P
-freq_qos_remove_request,3,P
 freq_qos_update_request,3,P
 ftrace_check_record,3,P
 ftrace_ops_assist_func,3,P
@@ -628,6 +629,7 @@ get_push_task,3,P
 get_work_pool,3,P
 hrtimer_update_next_event,3,P
 htab_map_update_elem_in_place,3,P
+hybrid_update_capacity,3,P
 init_dl_rq_bw_ratio,3,P
 input_inject_event,3,P
 input_mt_init_slots,3,P
@@ -635,6 +637,8 @@ input_mt_report_finger_count,3,P
 input_mt_report_slot_state,3,P
 input_mt_sync_frame,3,P
 intel_pmu_hw_config,3,P
+intel_pstate_disable_hwp_interrupt,3,P
+intel_pstate_get_hwp_cap,3,P
 internal_add_timer,3,P
 invalidate_inode_pages2_range,3,P
 iterate_dir,3,P
@@ -746,7 +750,6 @@ wait_for_lsr,3,P
 walk_system_ram_range,3,P
 writeback_single_inode,3,P
 x86_event_sysfs_show,3,P
-x86_match_cpu,3,P
 x86_perf_event_update,3,P
 xas_find_marked,3,P
 xattr_permission,3,P
@@ -833,6 +836,7 @@ __init_extra_mapping,2,P
 __input_release_device,2,P
 __insert_resource,2,P
 __intel_pmu_snapshot_branch_stack,2,P
+__intel_pstate_update_max_freq,2,P
 __kernfs_fh_to_dentry,2,P
 __kmalloc_large_noprof,2,P
 __kmem_cache_shrink,2,P
@@ -939,6 +943,7 @@ acpi_processor_ppc_has_changed,2,P
 acpi_processor_register_idle_driver,2,P
 acpi_processor_setup_cpuidle_dev,2,P
 acpi_processor_tstate_has_changed,2,P
+acpi_processor_unregister_performance,2,P
 acpi_quirk_skip_acpi_ac_and_battery,2,P
 acpi_set_gpe,2,P
 acpi_set_gpe_wake_mask,2,P
@@ -1103,6 +1108,7 @@ copy_from_bpfptr,2,P
 copy_page_to_iter_nofault,2,P
 copy_remote_vm_str,2,P
 copy_to_user_nofault,2,P
+core_get_max_pstate,2,P
 cp_in_range16,2,P
 cp_in_range32,2,P
 cp_statx,2,P
@@ -1312,6 +1318,8 @@ hrtimer_nanosleep,2,P
 htab_elem_free,2,P
 htab_free_elems,2,P
 hw_protection_action_parse,2,P
+hybrid_set_cpu_capacity,2,P
+hybrid_update_cpu_capacity_scaling,2,P
 i8042_controller_reset,2,P
 i8042_pnp_id_to_string,2,P
 idr_destroy,2,P
@@ -1336,6 +1344,12 @@ instance_hash,2,P
 intel_collect_cpu_info,2,P
 intel_cpufreq_update_pstate,2,P
 intel_pmu_lbr_disable_all,2,P
+intel_pstate_clear_update_util_hook,2,P
+intel_pstate_get_epp,2,P
+intel_pstate_hwp_enable,2,P
+intel_pstate_set_pstate,2,P
+intel_pstate_update_perf_limits,2,P
+intel_pstate_verify_cpu_policy,2,P
 intel_set_tfa,2,P
 invalid_mkclean_vma,2,P
 invert_screen,2,P
@@ -1557,6 +1571,7 @@ rt_mutex_slowlock_block,2,P
 rto_next_cpu,2,P
 save_aux_ptr_type,2,P
 scan_positives,2,P
+sched_clear_itmt_support,2,P
 select_collect,2,P
 select_fallback_rq,2,P
 seq_put_hex_ll,2,P
@@ -1924,6 +1939,7 @@ __getparam_dl,1,P
 __group_cpus_evenly,1,P
 __hrtimer_get_remaining,1,P
 __inc_zone_state,1,P
+__intel_pstate_cpu_init,1,P
 __is_kernel_percpu_address,1,P
 __isig,1,P
 __kmem_cache_release,1,P
@@ -2135,6 +2151,7 @@ acpi_processor_ppc_exit,1,P
 acpi_processor_ppc_init,1,P
 acpi_processor_ppc_ost,1,P
 acpi_processor_reevaluate_tstate,1,P
+acpi_processor_register_performance,1,P
 acpi_processor_set_pdc,1,P
 acpi_processor_thermal_exit,1,P
 acpi_processor_thermal_init,1,P
@@ -2282,6 +2299,7 @@ arch_bp_generic_fields,1,P
 arch_check_bp_in_kernelspace,1,P
 arch_cpu_idle_prepare,1,P
 arch_early_ioapic_init,1,P
+arch_enable_hybrid_capacity_scale,1,P
 arch_exit_to_user_mode_prepare,1,P
 arch_exit_to_user_mode_prepare.6674,1,P
 arch_ftrace_match_adjust,1,P
@@ -2637,6 +2655,7 @@ copy_vma,1,P
 core_sys_select,1,P
 cpc_read_ffh,1,P
 cpc_write_ffh,1,P
+cppc_get_perf_caps,1,P
 cppc_perf_ctrs_in_pcc_cpu,1,P
 cppc_set_epp_perf,1,P
 cppc_set_perf,1,P
@@ -2667,6 +2686,7 @@ cpufreq_init_governor,1,P
 cpufreq_parse_policy,1,P
 cpufreq_policy_free,1,P
 cpufreq_quick_get,1,P
+cpufreq_register_driver,1,P
 cpufreq_register_notifier,1,P
 cpufreq_register_tsc_scaling,1,P
 cpufreq_set_cur_state,1,P
@@ -3154,6 +3174,8 @@ hub6_serial_in,1,P
 hub6_serial_out,1,P
 hw_breakpoint_arch_parse,1,P
 hw_breakpoint_parse,1,P
+hybrid_refresh_cpu_capacity_scaling,1,P
+hybrid_set_capacity_of_cpus,1,P
 i8042_enable_aux_port,1,P
 i8042_flush,1,P
 i8042_free_irqs,1,P
@@ -3237,6 +3259,9 @@ insert_stat,1,P
 insn_has_def32,1,P
 intel_cpuc_finish,1,P
 intel_cpuc_prepare,1,P
+intel_cpufreq_cpu_offline,1,P
+intel_cpufreq_hwp_update,1,P
+intel_cpufreq_trace,1,P
 intel_find_matching_signature,1,P
 intel_get_platform_id,1,P
 intel_init_thermal,1,P
@@ -3257,8 +3282,12 @@ intel_pmu_save_and_restart,1,P
 intel_pmu_save_and_restart_reload,1,P
 intel_pmu_store_lbr,1,P
 intel_pmu_store_pebs_lbrs,1,P
-intel_pstate_update_perf_limits,1,P
-intel_pstate_verify_cpu_policy,1,P
+intel_pstate_driver_cleanup,1,P
+intel_pstate_init,1,P
+intel_pstate_init_acpi_perf_limits,1,P
+intel_pstate_update_max_freq,1,P
+intel_pstate_update_util,1,P
+intel_pstate_update_util_hwp,1,P
 intel_set_max_freq_ratio,1,P
 intellimouse_detect,1,P
 internal_container_klist_get,1,P
@@ -3902,11 +3931,11 @@ scalar_reg_for_stack,1,P
 scale64_check_overflow,1,P
 scan_containers,1,P
 scan_microcode,1,P
-sched_clear_itmt_support,1,P
 sched_clock_init_late,1,P
 sched_init_debug,1,P
 sched_init_domains,1,P
 sched_init_granularity,1,P
+sched_set_itmt_support,1,P
 sched_set_stop_task,1,P
 sched_setaffinity,1,P
 sched_show,1,P
@@ -3965,6 +3994,7 @@ set_max_threads,1,P
 set_memory_uc,1,P
 set_one_prio,1,P
 set_pgdat_percpu_threshold,1,P
+set_power_ctl_ee_state,1,P
 set_preempt_buddy,1,P
 set_selection_kernel,1,P
 set_termios,1,P
@@ -4246,6 +4276,7 @@ tty_signal_session_leader,1,P
 tty_throttle_safe,1,P
 tty_unregister_driver,1,P
 tty_write_unlock,1,P
+turbo_is_disabled,1,P
 uart_change_port,1,P
 uart_flush_buffer,1,P
 uart_get_info,1,P
