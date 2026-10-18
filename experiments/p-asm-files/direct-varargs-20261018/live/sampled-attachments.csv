@@ -1,0 +1,17 @@
+arm,function,version,slot,rc
+native,arch_scale_freq_tick,0,0,0
+native,i8042_interrupt,0,1,0
+native,dup_mm_exe_file,0,2,0
+native,note_interrupt,0,3,0
+compiled,arch_scale_freq_tick,1,0,0
+compiled,arch_scale_freq_tick,2,16,0
+compiled,dup_mm_exe_file,1,2,0
+compiled,dup_mm_exe_file,2,18,0
+compiled,note_interrupt,1,3,0
+compiled,note_interrupt,2,19,0
+failure,arch_scale_freq_tick,1,0,0
+failure,arch_scale_freq_tick,2,16,0
+failure,dup_mm_exe_file,1,2,0
+failure,dup_mm_exe_file,2,18,0
+failure,note_interrupt,1,3,0
+failure,note_interrupt,2,19,0

@@ -1,0 +1,21 @@
+arm,function,version,samples,native_samples,median_ns,p99_ns,maximum_ns,native_median_ns,median_delta_ns,scope
+native,arch_scale_freq_tick,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,arch_scale_freq_tick,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,arch_scale_freq_tick,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,arch_scale_freq_tick,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,arch_scale_freq_tick,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,i8042_interrupt,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,i8042_interrupt,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,i8042_interrupt,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,i8042_interrupt,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,i8042_interrupt,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,dup_mm_exe_file,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,dup_mm_exe_file,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,dup_mm_exe_file,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,dup_mm_exe_file,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,dup_mm_exe_file,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,note_interrupt,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,note_interrupt,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,note_interrupt,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,note_interrupt,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,note_interrupt,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated

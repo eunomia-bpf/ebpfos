@@ -32,21 +32,25 @@ int main(int argc, char **argv) {
     ebpfos::specializeDirectNativeVarargs(*module);
     ebpfos::lowerNativeVarargs(*module); save(*module, argv[3]); return 0;
   }
-  if (argc == 4 && (StringRef(argv[1]) == "inventory" || StringRef(argv[1]) == "inventory-literal")) {
+  if (argc == 4 && (StringRef(argv[1]) == "inventory" || StringRef(argv[1]) == "inventory-literal" ||
+                    StringRef(argv[1]) == "inventory-module")) {
     json::Array rows;
-    for (auto &entry : std::filesystem::directory_iterator(argv[2])) {
-      if (entry.path().extension() != ".bc") continue;
-      LLVMContext context; auto module = load(entry.path().string(), context);
+    auto inspect = [&](const std::filesystem::path &path) {
+      LLVMContext context; auto module = load(path.string(), context);
       for (Function &function : *module) for (BasicBlock &block : function)
         for (Instruction &instruction : block) if (auto *call = dyn_cast<CallInst>(&instruction)) {
           auto *callee = call->getCalledFunction();
-          if (!callee || !callee->hasFnAttribute("ebpfos.varargs")) continue;
-          auto words = recoverVariadicWords(*call, StringRef(argv[1]) == "inventory-literal" ? 6 : 5);
-          rows.push_back(json::Object{{"unit", entry.path().filename().string()}, {"caller", function.getName().str()}, {"callee", callee->getName().str()},
+          if (!callee || (!callee->hasFnAttribute("ebpfos.varargs") && !callee->isVarArg())) continue;
+          auto words = recoverVariadicWords(*call, StringRef(argv[1]) == "inventory" ? 5 : 6);
+          rows.push_back(json::Object{{"unit", path.filename().string()}, {"caller", function.getName().str()}, {"callee", callee->getName().str()},
               {"profile", words.profile}, {"fixed", words.fixed},
-              {"arguments", unsigned(words.arguments.size())}, {"format", words.format}, {"reason", words.reason}});
+              {"arguments", unsigned(words.arguments.size())}, {"format", words.format}, {"reason", words.reason},
+              {"source", words.reason.empty() ? variadicWordSource(words) : ""}});
         }
-    }
+    };
+    if (StringRef(argv[1]) == "inventory-module") inspect(argv[2]);
+    else for (auto &entry : std::filesystem::directory_iterator(argv[2]))
+      if (entry.path().extension() == ".bc") inspect(entry.path());
     std::error_code error; raw_fd_ostream output(argv[3], error);
     if (error) report_fatal_error(Twine(error.message())); output << formatv("{0:2}\n", json::Value(std::move(rows)));
     return 0;
@@ -59,6 +63,7 @@ int main(int argc, char **argv) {
   bool literal = argc == 9 && StringRef(argv[1]) == "export-literal";
   if (argc != 9 || (!literal && StringRef(argv[1]) != "export")) {
     errs() << "usage: variadic-word-entries inventory|inventory-literal UNITS JSON\n"
+              "  inventory-module INPUT JSON\n"
               "  prepare ORIGINAL OUTPUT\n"
               "  rewrite INPUT DEF OUTPUT\n"
               "  export MEMBER SOURCE ORIGINAL PROFILES_JSON OUTPUT FRAGMENT RESULTS\n"
@@ -90,7 +95,8 @@ int main(int argc, char **argv) {
   std::set<std::pair<std::string,std::string>> profiles;
   for (auto &entry : *parsed->getAsArray()) {
     auto *row = entry.getAsObject();
-    if (!row || row->getString("callee") != StringRef(argv[3]) ||
+    if (!row || (row->getString("callee") != StringRef(argv[3]) &&
+                 row->getString("callee") != StringRef(argv[4])) ||
         !row->getString("reason") || !row->getString("reason")->empty() ||
         row->getInteger("fixed") != int64_t(original->arg_size())) continue;
     auto profile = row->getString("profile"), format = row->getString("format");

@@ -1,0 +1,5 @@
+arm,function,copy,load_rc,log,checked_function,instruction,operation,call_target,diagnostic,processed,instruction_limit
+compiled,i8042_interrupt,first,-22,/workspaces/repository/results/p-direct-varargs-20261018/entry/kvm/compiled/i8042_interrupt-first.verifier.gz,,,,,replacement requires a scalar or void result,0,1000000
+compiled,i8042_interrupt,second,-22,/workspaces/repository/results/p-direct-varargs-20261018/entry/kvm/compiled/i8042_interrupt-second.verifier.gz,,,,,replacement requires a scalar or void result,0,1000000
+failure,i8042_interrupt,first,-22,/workspaces/repository/results/p-direct-varargs-20261018/entry/kvm/failure/i8042_interrupt-first.verifier.gz,,,,,replacement requires a scalar or void result,0,1000000
+failure,i8042_interrupt,second,-22,/workspaces/repository/results/p-direct-varargs-20261018/entry/kvm/failure/i8042_interrupt-second.verifier.gz,,,,,replacement requires a scalar or void result,0,1000000

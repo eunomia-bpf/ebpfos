@@ -1,0 +1,17 @@
+arm,function,version,scalar_eligible,native_inputs,compiled_inputs,common_inputs,deterministic_native_inputs,mismatching_inputs,scope
+compiled,arch_scale_freq_tick,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,arch_scale_freq_tick,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,arch_scale_freq_tick,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,arch_scale_freq_tick,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,i8042_interrupt,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,i8042_interrupt,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,i8042_interrupt,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,i8042_interrupt,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,dup_mm_exe_file,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,dup_mm_exe_file,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,dup_mm_exe_file,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,dup_mm_exe_file,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,note_interrupt,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,note_interrupt,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,note_interrupt,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,note_interrupt,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof

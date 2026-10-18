@@ -1,0 +1,9 @@
+id,function,rc,own_verdict,triplet_exact,archive
+19298,input_set_capability,-13,rejected,True,/workspaces/repository/results/p-direct-varargs-20261018/after/kvm/0.tar.gz
+19240,i8042_interrupt,0,admitted,True,/workspaces/repository/results/p-direct-varargs-20261018/after/kvm/0.tar.gz
+17634,tty_read,-13,rejected,True,/workspaces/repository/results/p-direct-varargs-20261018/after/kvm/0.tar.gz
+2731,dup_mm_exe_file,0,admitted,True,/workspaces/repository/results/p-direct-varargs-20261018/after/kvm/0.tar.gz
+13284,kill_fasync,-13,rejected,True,/workspaces/repository/results/p-direct-varargs-20261018/after/kvm/0.tar.gz
+5441,note_interrupt,0,admitted,True,/workspaces/repository/results/p-direct-varargs-20261018/after/kvm/0.tar.gz
+11420,shmem_reserve_inode,-13,rejected,True,/workspaces/repository/results/p-direct-varargs-20261018/after/kvm/0.tar.gz
+1656,arch_scale_freq_tick,0,admitted,True,/workspaces/repository/results/p-direct-varargs-20261018/after/kvm/0.tar.gz

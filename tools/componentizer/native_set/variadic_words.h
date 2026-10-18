@@ -8,6 +8,7 @@
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/ADT/SmallPtrSet.h"
+#include "llvm/TargetParser/Triple.h"
 #include <map>
 #include <string>
 
@@ -52,8 +53,68 @@ inline bool variadicFormatMatches(llvm::StringRef format, llvm::StringRef profil
   }
   return argument == profile.size();
 }
+inline VariadicWords describeVariadicWords(VariadicWords result,
+    llvm::SmallVector<llvm::Value *> values, unsigned maximum, bool direct = false) {
+  using namespace llvm;
+  auto refuse = [&](StringRef why) { result.reason = why.str(); return result; };
+  if (values.size() > maximum) return refuse("more than " + std::to_string(maximum) + " physical C arguments");
+  for (unsigned i = result.fixed; i < values.size(); ++i) {
+    Value *value = values[i];
+    // Direct C calls retain default-promoted int operands. The fixed word
+    // interface carries their low 32 bits in an i64, as the existing SysV
+    // frame lowering does. Do not reinterpret pointers or accept FP/records.
+    if (value->getType()->isIntegerTy(64) || (direct && value->getType()->isIntegerTy(32))) result.profile += "w";
+    else if (value->getType()->isPointerTy() && value->getType()->getPointerAddressSpace() == 0) {
+      auto *global = dyn_cast<GlobalVariable>(getUnderlyingObject(value));
+      StringRef text;
+      auto *data = global && global->hasInitializer() ? dyn_cast<ConstantDataArray>(global->getInitializer()) : nullptr;
+      if (!global || !global->isConstant() || !data || !data->isCString() || !getConstantStringInfo(value, text))
+        return refuse("variadic pointer is not a constant C string");
+      result.profile += "s";
+    } else return refuse("non-word variadic argument");
+  }
+  result.arguments = std::move(values);
+  unsigned formatIndex = result.fixed - 1;
+  if (!result.arguments[formatIndex]->getType()->isPointerTy())
+    return refuse("last fixed argument is not a format pointer");
+  auto *formatGlobal = dyn_cast<GlobalVariable>(getUnderlyingObject(result.arguments[formatIndex]));
+  auto *formatData = formatGlobal && formatGlobal->hasInitializer() ?
+      dyn_cast<ConstantDataArray>(formatGlobal->getInitializer()) : nullptr;
+  StringRef format;
+  if (!formatGlobal || !formatGlobal->isConstant() || !formatData || !formatData->isCString() ||
+      !getConstantStringInfo(result.arguments[formatIndex], format)) return refuse("format is not a literal C string");
+  result.format = format.str();
+  if (!variadicFormatMatches(format, result.profile)) return refuse("format requires another argument contract");
+  return result;
+}
+inline VariadicWords recoverDirectVariadicWords(llvm::CallInst &call, unsigned maximum) {
+  using namespace llvm;
+  VariadicWords result; result.call = &call;
+  auto refuse = [&](StringRef why) { result.reason = why.str(); return result; };
+  auto *callee = call.getCalledFunction();
+  auto &layout = call.getModule()->getDataLayout();
+  Triple target(call.getModule()->getTargetTriple());
+  if (!callee || !callee->isVarArg() || !callee->arg_size() || callee->arg_size() > 4 ||
+      call.getFunctionType() != callee->getFunctionType() ||
+      callee->getCallingConv() != CallingConv::C || call.getCallingConv() != CallingConv::C ||
+      callee->getAddressSpace() || callee->hasFnAttribute(Attribute::Naked) ||
+      call.isMustTailCall() || call.hasOperandBundles() || call.arg_size() < callee->arg_size() ||
+      target.getArch() != Triple::x86_64 || !target.isOSLinux() ||
+      !layout.isLittleEndian() || layout.getPointerSizeInBits(0) != 64)
+    return refuse("unsupported direct variadic interface");
+  for (unsigned index = 0; index < call.arg_size(); ++index)
+    for (auto kind : {Attribute::ByVal, Attribute::ByRef, Attribute::InAlloca, Attribute::Preallocated,
+                      Attribute::StructRet, Attribute::InReg, Attribute::Nest, Attribute::SwiftSelf,
+                      Attribute::SwiftError})
+      if (call.paramHasAttr(index, kind) || (index < callee->arg_size() && callee->hasParamAttribute(index, kind)))
+        return refuse("unsupported direct variadic argument ABI");
+  result.fixed = callee->arg_size();
+  return describeVariadicWords(std::move(result), {call.args().begin(), call.args().end()}, maximum, true);
+}
 inline VariadicWords recoverVariadicWords(llvm::CallInst &call, unsigned maximum = 5) {
   using namespace llvm;
+  if (auto *callee = call.getCalledFunction(); callee && callee->isVarArg())
+    return recoverDirectVariadicWords(call, maximum);
   VariadicWords result; result.call = &call;
   auto refuse = [&](StringRef why) { result.reason = why.str(); return result; };
   auto *callee = call.getCalledFunction();
@@ -139,32 +200,6 @@ inline VariadicWords recoverVariadicWords(llvm::CallInst &call, unsigned maximum
     auto *base = getUnderlyingObject(values[i]);
     if (base == list || base == saved || base == overflow) return refuse("fixed argument aliases GP frame");
   }
-  if (values.size() > maximum) return refuse(maximum == 5 ? "more than five physical C arguments" :
-      "more than " + std::to_string(maximum) + " physical C arguments");
-  for (unsigned i = result.fixed; i < values.size(); ++i) {
-    Value *value = values[i];
-    if (value->getType()->isIntegerTy(64)) result.profile += "w";
-    else if ((value->getType()->isPointerTy() && value->getType()->getPointerAddressSpace() == 0)) {
-      auto *global = dyn_cast<GlobalVariable>(getUnderlyingObject(value));
-      StringRef text;
-      auto *data = global && global->hasInitializer() ? dyn_cast<ConstantDataArray>(global->getInitializer()) : nullptr;
-      if (!global || !global->isConstant() || !data || !data->isCString() || !getConstantStringInfo(value, text))
-        return refuse("variadic pointer is not a constant C string");
-      result.profile += "s";
-    } else return refuse("non-word variadic argument");
-  }
-  result.arguments = std::move(values);
-  unsigned formatIndex = result.fixed - 1;
-  if (!result.arguments[formatIndex]->getType()->isPointerTy())
-    return refuse("last fixed argument is not a format pointer");
-  auto *formatGlobal = dyn_cast<GlobalVariable>(getUnderlyingObject(result.arguments[formatIndex]));
-  auto *formatData = formatGlobal && formatGlobal->hasInitializer() ?
-      dyn_cast<ConstantDataArray>(formatGlobal->getInitializer()) : nullptr;
-  llvm::StringRef format;
-  if (!formatGlobal || !formatGlobal->isConstant() || !formatData || !formatData->isCString() ||
-      !getConstantStringInfo(result.arguments[formatIndex], format)) return refuse("format is not a literal C string");
-  result.format = format.str();
-  if (!variadicFormatMatches(format, result.profile)) return refuse("format requires another argument contract");
-  return result;
+  return describeVariadicWords(std::move(result), std::move(values), maximum);
 }
 } // namespace ebpfos::native_set

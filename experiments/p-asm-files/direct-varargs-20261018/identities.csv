@@ -1,0 +1,53 @@
+role,path,sha256
+baseline types plugin,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/types.so,c92612c7626aba0168fc2aa4d3ad483adcb5670857cc8e0d197c6fa1eb2a6c34
+candidate types plugin,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/types.so,41b43278509c221fd8c93c5e3910bcfe28ec2a921447f5974cd474e1f5487817
+ABI tool,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/variadic-word-entries,56753e3bc3ac7d57bac6b071742a4003467aadee26601109639b2d5cd0f7bf24
+source write authority,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/fields.tsv,34e7638e70d1203fd96a3da5750903eeec1df10d4b82f8798378c7cc9c4435fb
+kernel image,/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+native ELF/BTF,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+common runtime source pin,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/entry/source-pin,0105a46f5363f3d999623fd4ae3a7a61b100e858865cec24082c4400b989ed3c
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/global-bounds.so,57bcef4323a33672ac6b10cf9ad8570e69e55ada53fb46e5ddfdaa929821203a
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/stack-records.so,b864d7c31030f9413cb86dca312ba1667412150285cf52a86ae6482096c502c0
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/tables.so,b7b8a6fd1d8383a78e8a70c8752eb69ad8c568197f009f7f857f8be1f7576852
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/types.so,c92612c7626aba0168fc2aa4d3ad483adcb5670857cc8e0d197c6fa1eb2a6c34
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/memory.so,2aac277237beec94d7cd3756f8beb3dde8342acb79f70445b275ac1f61f94529
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/returns.so,b135c2936bb6dc817b2c3a3f8e624588d93af426739a4089b421e02137746634
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/fences.so,29cfe6fc67be10a76c295f50b5a771be613d4c3dbbf7d668ec8d7eece724f0bd
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/kop-bindings.so,f13b4efd0f1f44d0b0128d3610af30c8ed0ac678b7297997148758ba5c5898a3
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/loader,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/native-inline.bc,2ecc8ab4c8660057b2cd85a6fd31ace7728f9aa322920f2b4b9694ed3d6b0629
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/linker,1e04567cd1b5088ea0d619376dff1b53a773bbe0ea77ee9a22fb45cd3c5b70ae
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/asm-files.so,8de36b296b748f7118ab206151ef952a7cbc3124239bae2411631419055a8353
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/bpf-codegen,7af8b7ce51f5a91cb5f31d89004bde200f48cb31810faf56ce8abdeb44882e65
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/field_authority_load.o,2d408e270c881b7aa5d9d0ef9f7f67f5d663796623ab7f09eb9e22f5099cd12d
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/wide-integers.so,5a40192ed6fe0d0cef5c0745765106f106d176c06824f15bc959e09b3ddf22cf
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/loop-counts.so,f1352823640d8d16664852633e7da5740a550c97b7162b0d3f0605c45cb3ffe6
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/cttz.so,14fc79d0f93745866d9374beb841692b8bc0e430bdd0bbfa93e972dd5f9769f5
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/bindings.so,4540b90503c091d1a057ca486aea64343196488c766acbc9965d8939afdd59fe
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/arg-packets.so,66a135ad19b3c36d179138ec18f6373fa4ebea05109cc3549c290e18a04a688b
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/subprograms.so,8e7f8b3efe54bfe968067cdc5b94d6fe362d3b343c551d729e163e01601c75f6
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/abi.so,4674fe1b93a6608ecf4f8d23d320e5570fafd695c5f3853658326fcd088756a2
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/field_authority.o,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/result-codec,1a0ddf89047813e7cf769be7ed0e79dc48fbd2f83fdcb22e887489c5e83cc7ea
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/kernel-globals.so,4a7a81917a3bc9551505f65d69b2eb830a1d4fc1c0d96f1dae84796653ea10bd
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/units,c4c26bb3a8dba5a5482117cff48d9e116d6d1b19db7764a98fb06eb98358f13e
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/percpu-bounds.so,4ba7337fa73a182310e2c33c7722840c1b26c54ed767974c248477c80fa581c9
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/driver,bcf7b5280f30ca4257bad52c5000d230eb2d4b61cfb9608cede545a9d4d0f55b
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/assembly.so,48e86cdbf00b27d1c0cd1fa4a268cee8a0ae64acd3f1e1f3489643abdb51566e
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/source-callsite-types.json,ab2657eaf46fd8e273d86df91f2baa7734e5f9691ddd76f55c604f815a9235da
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/null-checks.so,2f9cb388bb9225b088288d5d4ff7f82d439672d9dbbbd760abe3a0213cd2e29c
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/field-tool,68193fadcc3a1293a894e2e6e543e0cf65ea47561edb2df585806428134bbc14
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+unchanged compiler tool/input,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-triage-20261018/frozen-tools/scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+tested product source,/workspaces/repository/tools/componentizer/native_set/variadic_words.h,ad338deeb654c9f3ea6af437515b5d650bba05539f8621317cdad0a0ca9fe3cd
+tested product source,/workspaces/repository/tools/componentizer/native_set/variadic_word_calls.h,25fba77df822870d6f85f908ea7cb723103e13b9df59f49b225e05c08a7a8223
+tested product source,/workspaces/repository/tools/componentizer/native_set/variadic_word_entries.cpp,999331e11cb3c2943134d972a2601fc6cbfd82507c159edf4b201bb7ad2c6f7a
+tested product source,/workspaces/repository/tools/componentizer/native_set/test_variadic_word_entries.py,ad618bae9f6dd0c9b998ae42c5c8a2f8f2b3abe8e43a8baa8372ecf80e7feee9

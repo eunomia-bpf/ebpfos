@@ -1,0 +1,8 @@
+shape,calls
+valid shape; no existing export,3906
+variadic pointer is not a constant C string,1993
+unsupported direct variadic interface,425
+more than 6 physical C arguments,258
+format is not a literal C string,126
+registered,38
+last fixed argument is not a format pointer,30

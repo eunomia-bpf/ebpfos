@@ -1,0 +1,2 @@
+function,phase,rc,processed_instructions,diagnostic,credited_link
+i8042_interrupt,common native-context load,-22,0,replacement requires a scalar or void result,False

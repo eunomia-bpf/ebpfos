@@ -186,7 +186,101 @@ __attribute__((noinline)) word entry_prefix(word value) {
     unchanged = args.out / 'unchanged.bc'
     assert run('no-binding', [args.tool, 'rewrite', unit, empty, unchanged]).strip() == '0'
     controls += 1
+    # Open-boundary extraction keeps ordinary C variadic calls instead of a
+    # prepared GP frame. The same existing exports must accept that shape.
+    direct_source = args.out / 'direct.c'
+    direct_source.write_text(source.read_text() + r'''
+word entry_promoted(word value) {
+  return collect("%d:%u",(int)value,(unsigned)value)+collect("%*.*d",7,3,(int)value);
+}
+word dynamic_format(const char *format,word value) { return collect(format,value); }
+word dynamic_text(const char *text) { return collect("%s",text); }
+word pointer_format(const void *pointer) { return collect("%p",pointer); }
+word floating(double value) { return collect("%f",value); }
+''')
+    direct_original = args.out / 'direct-original.bc'
+    run('direct-source', ['clang-18', '-O1', '-g', '-fno-pie', '-emit-llvm', '-c', direct_source, '-o', direct_original])
+    direct_units = args.out / 'direct-units'; direct_units.mkdir(exist_ok=True)
+    direct_unit = direct_units / 'entries.bc'
+    run('direct-unit', ['llvm-extract-18', '--recursive', r'--rglob=\.str.*',
+                       '--func=entry', '--func=entry_prefix', '--func=entry_promoted', direct_original, '-o', direct_unit])
+    direct_profiles = args.out / 'direct-profiles.json'
+    run('direct-inventory', [args.tool, 'inventory', direct_units, direct_profiles])
+    assert len(json.loads(direct_profiles.read_text())) == 10
+    assert all(not row['reason'] for row in json.loads(direct_profiles.read_text()))
+    direct_exported = args.out / 'direct-exported.bc'; direct_def = args.out / 'direct.def'
+    run('direct-export', [args.tool, 'export', body, '__ebpfos_direct_varargs_collect', 'collect',
+                         direct_profiles, direct_exported, direct_def, args.out / 'direct-entries.json'])
+    direct_prefix = args.out / 'direct-prefix.bc'; direct_prefix_def = args.out / 'direct-prefix.def'
+    run('direct-prefix-export', [args.tool, 'export', direct_exported, '__ebpfos_direct_varargs_collect_prefix',
+                                'collect_prefix', direct_profiles, direct_prefix, direct_prefix_def,
+                                args.out / 'direct-prefix-entries.json'])
+    direct_def.write_text(direct_def.read_text() + direct_prefix_def.read_text())
+    direct_rewritten = args.out / 'direct-rewritten.bc'
+    assert run('direct-rewrite', [args.tool, 'rewrite', direct_unit, direct_def, direct_rewritten]).strip() == '10'
+    direct_text = run('direct-ir', ['llvm-dis-18', direct_rewritten, '-o', '-'])
+    assert 'ptrtoint' not in direct_text and 'zext i32' in direct_text
+    assert 'declare i64 @collect(' not in direct_text
+    assert run('direct-idempotence', [args.tool, 'rewrite', direct_rewritten, direct_def,
+                                     args.out / 'direct-twice.bc']).strip() == '0'
+    assert run('direct-no-binding', [args.tool, 'rewrite', direct_unit, empty,
+                                    args.out / 'direct-unbound.bc']).strip() == '0'
+    direct_linked = args.out / 'direct-linked.bc'
+    direct_callers = args.out / 'direct-callers.bc'
+    run('direct-callers', ['llvm-extract-18', r'--rglob=\.str.*', '--func=entry',
+                          '--func=entry_prefix', '--func=entry_promoted', direct_rewritten, '-o', direct_callers])
+    run('direct-link', ['llvm-link-18', direct_callers, direct_prefix, '-o', direct_linked])
+    # Build two separate executables too, so this one ABI family can be run
+    # in KVM without replacing its differential with a host-only ctypes call.
+    driver = args.out / 'direct-driver.c'
+    driver.write_text(r'''
+#include <stdio.h>
+typedef unsigned long long word;
+word entry(word),entry_prefix(word),entry_promoted(word),read_sink(void);
+int main(void) {
+  for(unsigned i=0;i<4096;++i) {
+    word value=(word)i*0x9e3779b97f4a7c15ULL;
+    word a=entry(value),sa=read_sink(),b=entry_prefix(value),sb=read_sink();
+    word c=entry_promoted(value),sc=read_sink();
+    printf("%u %llu %llu %llu %llu %llu %llu\n",i,a,sa,b,sb,c,sc);
+  }
+  return 0;
+}
+''')
+    declarations, checks = [], []
+    for record in json.loads((args.out / 'direct-entries.json').read_text()):
+        tail = ','.join('word' if kind == 'w' else 'const char *' for kind in record['profile'])
+        declarations.append('extern word ' + record['native'] + '(const char *' + (',' + tail if tail else '') + ');')
+        values = ','.join('1' if kind == 'w' else '"abc"' for kind in record['profile'])
+        checks.append('if (' + record['native'] + '("%n"' + (',' + values if values else '') + ')!=(word)-22 || read_sink()!=saved) return 8;')
+    declarations.append('struct context { word effects; unsigned levels; };')
+    for record in json.loads((args.out / 'direct-prefix-entries.json').read_text()):
+        tail = ','.join('word' if kind == 'w' else 'const char *' for kind in record['profile'])
+        declarations.append('extern void ' + record['native'] + '(struct context *,int,const char *' + (',' + tail if tail else '') + ');')
+        values = ','.join('1' if kind == 'w' else '"abc"' for kind in record['profile'])
+        checks.append(record['native'] + '(&context,7,"%n"' + (',' + values if values else '') + '); if (context.effects!=23 || context.levels!=11 || read_sink()!=saved) return 9;')
+    driver.write_text(driver.read_text().replace('int main(void)', '#ifdef CANDIDATE_CONTROL\n' +
+        '\n'.join(declarations) + '\n#endif\nint main(void)').replace('  return 0;',
+        '#ifdef CANDIDATE_CONTROL\n word saved=read_sink(); struct context context={23,11};\n' +
+        '\n'.join(checks) + '\n fprintf(stderr,"GUARDS=%u FAILURES=0\\n",' + str(len(checks)) + ');\n#endif\n  return 0;'))
+    direct_outputs = []
+    for label, bitcode in [('direct-original', direct_original), ('direct-candidate', direct_linked)]:
+        obj = args.out / (label + '.o')
+        run(label + '-object', ['llc-18', '-filetype=obj', bitcode, '-o', obj])
+        run(label + '-executable', ['clang-18', '-no-pie', '-static',
+                                   *(['-DCANDIDATE_CONTROL'] if label == 'direct-candidate' else []),
+                                   driver, obj, '-o', args.out / label])
+        direct_outputs.append(run(label + '-host-diagnostic', [args.out / label]))
+    assert direct_outputs[0] == direct_outputs[1]
+    refused = args.out / 'direct-refused.bc'
+    run('direct-negative-unit', ['llvm-extract-18', r'--rglob=\.str.*',
+         '--func=dynamic_format', '--func=dynamic_text', '--func=pointer_format', '--func=floating',
+         direct_original, '-o', refused])
+    assert run('direct-negative-rewrite', [args.tool, 'rewrite', refused, direct_def,
+                                         args.out / 'direct-negative-after.bc']).strip() == '0'
+    controls += 6
     result = dict(profiles=8, host_comparisons=8192, return_and_store_differences=0,
+                  direct_sites=10, direct_host_comparisons=12288,
                   refusal_controls=controls, mismatch_controls=8, KVM=False)
     (args.out / 'result.json').write_text(json.dumps(result, indent=2))
     print(json.dumps(result))

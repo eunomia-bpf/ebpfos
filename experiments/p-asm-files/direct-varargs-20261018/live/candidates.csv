@@ -1,0 +1,5 @@
+function,source_file,emitted,linked,newly_linked,updated,retained_first,retained_second,offered_update,offered_update_accepted,stage,load_first,load_second,cold_link,eligible,offered_cold_link,first_only_cold_link,second_only_cold_link,reason
+arch_scale_freq_tick,arch/x86/kernel/cpu/aperfmperf.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+dup_mm_exe_file,kernel/fork.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+i8042_interrupt,drivers/input/serio/i8042.c,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+note_interrupt,kernel/irq/spurious.c,True,True,True,False,False,False,False,,,0,0,0,1,0,,,

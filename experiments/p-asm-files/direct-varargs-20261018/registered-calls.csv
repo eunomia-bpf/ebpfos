@@ -1,0 +1,85 @@
+arguments,callee,caller,fixed,format,profile,reason,source,native
+1,_printk,arch_scale_freq_tick,1,"4Scheduler frequency invariance went wobbly, disabling!
+",,,_printk.native_words_1_none_be8e20f1e2e683c40b8a3fb9a0ef3ade,__ebpfos_native_words__printk_1_none_be8e20f1e2e683c40b8a3fb9a0ef3ade
+4,_printk,tsc_verify_tsc_adjust,1,"4[Firmware Bug]: TSC ADJUST differs: CPU%u %lld --> %lld. Restoring
+",www,,_printk.native_words_1_www_5450606c96a1c8483677457a52ecefdc,__ebpfos_native_words__printk_1_www_5450606c96a1c8483677457a52ecefdc
+2,_printk,__sysvec_apic_timer_interrupt,1,"4Spurious LAPIC timer interrupt on cpu %d
+",w,,_printk.native_words_1_w_56e8fe1f536f53495361b58314244499,__ebpfos_native_words__printk_1_w_56e8fe1f536f53495361b58314244499
+2,_printk,__mmdrop,1,"1BUG: non-zero pgtables_bytes on freeing mm: %ld
+",w,,_printk.native_words_1_w_8bac09b4301085f8d4a8d6290a5a0f69,__ebpfos_native_words__printk_1_w_8bac09b4301085f8d4a8d6290a5a0f69
+2,_printk,dup_mm_exe_file,1,"4exe_file_deny_write_access() failed in %s
+",s,,_printk.native_words_1_s_bc0f16aaa25e70cf4b18c56bf9dd9c3c,__ebpfos_native_words__printk_1_s_bc0f16aaa25e70cf4b18c56bf9dd9c3c
+2,_printk,note_interrupt,1,"0Disabling IRQ #%d
+",w,,_printk.native_words_1_w_6070dafaecec9c44fa8eae32eaeb6c40,__ebpfos_native_words__printk_1_w_6070dafaecec9c44fa8eae32eaeb6c40
+3,_printk,schedule_timeout,1,"3%s: wrong timeout value %lx
+",sw,,_printk.native_words_1_sw_30f658d84ddeb0b031cc47bcaca9173a,__ebpfos_native_words__printk_1_sw_30f658d84ddeb0b031cc47bcaca9173a
+1,_printk,__flush_smp_call_function_queue,1,"4smp: IPI task-wakeup sent to offline CPU
+",,,_printk.native_words_1_none_f9caff85ab459352541d6e984c7ba9f4,__ebpfos_native_words__printk_1_none_f9caff85ab459352541d6e984c7ba9f4
+2,_printk,__flush_smp_call_function_queue,1,"4smp: IPI callback, unknown type %d, sent to offline CPU
+",w,,_printk.native_words_1_w_6057cca787a44febd8d219b34abbfb3e,__ebpfos_native_words__printk_1_w_6057cca787a44febd8d219b34abbfb3e
+3,_printk,shmem_reserve_inode,1,"4%s: inode number overflow on device %d, consider using inode64 mount option
+",sw,,_printk.native_words_1_sw_330621fdd2764546ee61c86362074555,__ebpfos_native_words__printk_1_sw_330621fdd2764546ee61c86362074555
+1,_printk,pcpu_alloc_noprof,1,"6percpu: limit reached, disable warning
+",,,_printk.native_words_1_none_237cea2c63c70a7c403305bd55605f50,__ebpfos_native_words__printk_1_none_237cea2c63c70a7c403305bd55605f50
+2,_printk,__zap_vma_range,1,"1unrecognized swap entry 0x%lx
+",w,,_printk.native_words_1_w_e3fc2703933cf24c3e2433ff7076401d,__ebpfos_native_words__printk_1_w_e3fc2703933cf24c3e2433ff7076401d
+4,_printk,alloc_vmap_area,1,"4vmalloc_node_range for size %lu failed: Address range restricted to %#lx - %#lx
+",www,,_printk.native_words_1_www_fa38bb715985f0334cc88d46609052d0,__ebpfos_native_words__printk_1_www_fa38bb715985f0334cc88d46609052d0
+2,_printk,alloc_empty_file,1,"6VFS: file-max limit %lu reached
+",w,,_printk.native_words_1_w_83605e28d3b0e5528d5763fff0dcc53a,__ebpfos_native_words__printk_1_w_83605e28d3b0e5528d5763fff0dcc53a
+1,_printk,kill_fasync,1,"3kill_fasync: bad magic number in fasync_struct!
+",,,_printk.native_words_1_none_0bc1d38f43809d6b5be1f1ba0b2a523d,__ebpfos_native_words__printk_1_none_0bc1d38f43809d6b5be1f1ba0b2a523d
+1,_printk,path_mount,1,"4=======================================================
+WARNING: The mand mount option has been deprecated and
+         and is ignored by this kernel. Remove the mand
+         option from the mount to silence this warning.
+=======================================================
+",,,_printk.native_words_1_none_ea93544bfd5bf13196f4ce2097305229,__ebpfos_native_words__printk_1_none_ea93544bfd5bf13196f4ce2097305229
+1,_printk,__x64_sys_fsmount,1,"4=======================================================
+WARNING: The mand mount option has been deprecated and
+         and is ignored by this kernel. Remove the mand
+         option from the mount to silence this warning.
+=======================================================
+",,,_printk.native_words_1_none_ea93544bfd5bf13196f4ce2097305229,__ebpfos_native_words__printk_1_none_ea93544bfd5bf13196f4ce2097305229
+3,_printk,load_elf_binary,1,"4pid=%d, couldn't seal address 0, ret=%d.
+",ww,,_printk.native_words_1_ww_07d98811c338edb54b4d6ceb66f5c887,__ebpfos_native_words__printk_1_ww_07d98811c338edb54b4d6ceb66f5c887
+4,_printk,__tty_fasync,1,"4(%d:%d): %s: NULL tty
+",wws,,_printk.native_words_1_wws_00fb1341a908a2fec201fec1f210712e,__ebpfos_native_words__printk_1_wws_00fb1341a908a2fec201fec1f210712e
+4,_printk,tty_release,1,"4(%d:%d): %s: NULL tty
+",wws,,_printk.native_words_1_wws_00fb1341a908a2fec201fec1f210712e,__ebpfos_native_words__printk_1_wws_00fb1341a908a2fec201fec1f210712e
+4,_printk,file_tty_write,1,"4(%d:%d): %s: NULL tty
+",wws,,_printk.native_words_1_wws_00fb1341a908a2fec201fec1f210712e,__ebpfos_native_words__printk_1_wws_00fb1341a908a2fec201fec1f210712e
+4,_printk,tty_read,1,"4(%d:%d): %s: NULL tty
+",wws,,_printk.native_words_1_wws_00fb1341a908a2fec201fec1f210712e,__ebpfos_native_words__printk_1_wws_00fb1341a908a2fec201fec1f210712e
+4,_printk,tty_poll,1,"4(%d:%d): %s: NULL tty
+",wws,,_printk.native_words_1_wws_00fb1341a908a2fec201fec1f210712e,__ebpfos_native_words__printk_1_wws_00fb1341a908a2fec201fec1f210712e
+4,_printk,tty_ioctl,1,"4(%d:%d): %s: NULL tty
+",wws,,_printk.native_words_1_wws_00fb1341a908a2fec201fec1f210712e,__ebpfos_native_words__printk_1_wws_00fb1341a908a2fec201fec1f210712e
+3,_printk,__i8042_command,1,"7i8042: [%d] %02x -> i8042 (command)
+",ww,,_printk.native_words_1_ww_1f6db6bd425c3ae9d9e8943cf3a27701,__ebpfos_native_words__printk_1_ww_1f6db6bd425c3ae9d9e8943cf3a27701
+3,_printk,__i8042_command,1,"7i8042: [%d] %02x -> i8042 (parameter)
+",ww,,_printk.native_words_1_ww_40c1411cd87b18b6988bd579e4b98ddd,__ebpfos_native_words__printk_1_ww_40c1411cd87b18b6988bd579e4b98ddd
+3,_printk,__i8042_command,1,"7i8042: [%d] %02x <- i8042 (return)
+",ww,,_printk.native_words_1_ww_8f3ac10aecc97a199621c013f66c0158,__ebpfos_native_words__printk_1_ww_8f3ac10aecc97a199621c013f66c0158
+3,_printk,i8042_interrupt,1,"7i8042: [%d] Interrupt %d, without any data
+",ww,,_printk.native_words_1_ww_2958a13ac8bdcb42ce5779d6b38046df,__ebpfos_native_words__printk_1_ww_2958a13ac8bdcb42ce5779d6b38046df
+4,_printk,i8042_handle_data,1,"7i8042: [%d] MUX error, status is %02x, data is %02x
+",www,,_printk.native_words_1_www_311efaa7fc8911af4408510e1bbd38a4,__ebpfos_native_words__printk_1_www_311efaa7fc8911af4408510e1bbd38a4
+4,_printk,input_set_capability,1,"3input: %s: invalid code %u for type %u
+",sww,,_printk.native_words_1_sww_763e24f57a512b9210ddf838d3d6f3a0,__ebpfos_native_words__printk_1_sww_763e24f57a512b9210ddf838d3d6f3a0
+4,_printk,input_set_capability,1,"3input: %s: unknown type %u (code %u)
+",sww,,_printk.native_words_1_sww_e3dbeda5b709433cf27f6ca9e5b5cc37,__ebpfos_native_words__printk_1_sww_e3dbeda5b709433cf27f6ca9e5b5cc37
+3,_dev_warn,psmouse_pre_receive_byte,2,"unknown OOB_DATA type: 0x%02x
+",w,,_dev_warn.native_words_2_w_efaf728a797842efaf31b7f4aff7f012,__ebpfos_native_words__dev_warn_2_w_efaf728a797842efaf31b7f4aff7f012
+3,_dev_warn,ps2pp_detect,2,"logips2pp: Detected unknown Logitech mouse model %d
+",w,,_dev_warn.native_words_2_w_97fe62776af09f5fe5c09cddf17039da,__ebpfos_native_words__dev_warn_2_w_97fe62776af09f5fe5c09cddf17039da
+3,_dev_err,ps2pp_detect,2,"logips2pp: failed to create smartscroll sysfs attribute, error: %d
+",w,,_dev_err.native_words_2_w_b20e5c5aafccf85de09e0dfff318a503,__ebpfos_native_words__dev_err_2_w_b20e5c5aafccf85de09e0dfff318a503
+2,_dev_warn,trackpoint_detect,2,"trackpoint: failed to get extended button data, assuming 3 buttons
+",,,_dev_warn.native_words_2_none_6a701873213f09695bee70b7998c1956,__ebpfos_native_words__dev_warn_2_none_6a701873213f09695bee70b7998c1956
+2,_dev_warn,trackpoint_detect,2,"trackpoint: got 0 in extended button data, assuming 3 buttons
+",,,_dev_warn.native_words_2_none_bb88f65a51eec6efa2307724eb519b4d,__ebpfos_native_words__dev_warn_2_none_bb88f65a51eec6efa2307724eb519b4d
+3,_dev_err,trackpoint_detect,2,"trackpoint: failed to create sysfs attributes, error: %d
+",w,,_dev_err.native_words_2_w_bc504c402cd009ae915412625295d710,__ebpfos_native_words__dev_err_2_w_bc504c402cd009ae915412625295d710
+3,_dev_warn,trackpoint_detect,2,"trackpoint: Failed to enable doubletap: %d
+",w,,_dev_warn.native_words_2_w_b3c1b0045d77cc720db07615972f61a1,__ebpfos_native_words__dev_warn_2_w_b3c1b0045d77cc720db07615972f61a1

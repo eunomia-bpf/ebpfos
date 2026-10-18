@@ -1,0 +1,16 @@
+family,metric,value
+direct-controls-4,profiles,8
+direct-controls-4,host_comparisons,8192
+direct-controls-4,return_and_store_differences,0
+direct-controls-4,direct_sites,10
+direct-controls-4,direct_host_comparisons,12288
+direct-controls-4,refusal_controls,14
+direct-controls-4,mismatch_controls,8
+direct-controls-4,KVM,False
+literal-controls,entries,9
+literal-controls,projected_calls,9
+literal-controls,host_result_store_pairs,12288
+literal-controls,differences,0
+literal-controls,controls,8
+literal-controls,repeat_changes,0
+literal-controls,KVM,False

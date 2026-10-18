@@ -50,7 +50,8 @@ inline unsigned bindVariadicWordCalls(llvm::Module &module, const List &list) {
   SmallVector<CallInst *> calls;
   for (Function &function : module) for (BasicBlock &block : function)
     for (Instruction &instruction : block) if (auto *call = dyn_cast<CallInst>(&instruction))
-      if (auto *callee = call->getCalledFunction(); callee && callee->hasFnAttribute("ebpfos.varargs"))
+      if (auto *callee = call->getCalledFunction(); callee &&
+          (callee->hasFnAttribute("ebpfos.varargs") || callee->isVarArg()))
         calls.push_back(call);
   DIBuilder debug(module, true); unsigned changed = 0;
   auto *word = debug.createBasicType("unsigned long long", 64, dwarf::DW_ATE_unsigned);
@@ -91,8 +92,9 @@ inline unsigned bindVariadicWordCalls(llvm::Module &module, const List &list) {
     auto *abi = old->getMetadata("ebpfos.source.value-abi");
     auto *signature = abi && abi->getNumOperands() == 1 ?
         dyn_cast_or_null<DISubroutineType>(abi->getOperand(0).get()) : nullptr;
-    auto types = signature ? signature->getTypeArray() : DITypeRefArray();
     auto *scope = old->getSubprogram();
+    if (!signature && old->isVarArg() && scope) signature = scope->getType();
+    auto types = signature ? signature->getTypeArray() : DITypeRefArray();
     if (!scope || types.size() != words.fixed + 2 || types[types.size()-1]) continue;
     auto *string = variadicStringType(types, words.fixed);
     if (words.profile.find('s') != std::string::npos && !string) continue;
@@ -101,7 +103,10 @@ inline unsigned bindVariadicWordCalls(llvm::Module &module, const List &list) {
     bool supported = true;
     for (unsigned i = 0; i < words.arguments.size(); ++i) {
       if (literal && i == words.fixed - 1) continue;
-      auto *value = words.arguments[i]; parameters.push_back(value->getType());
+      auto *value = words.arguments[i];
+      auto *type = i >= words.fixed && value->getType()->isIntegerTy(32) ?
+          Type::getInt64Ty(module.getContext()) : value->getType();
+      parameters.push_back(type);
       if (i < words.fixed) {
         supported &= types[i + 1] != nullptr;
         descriptions.push_back(types[i + 1]); attributes.push_back(call->getAttributes().getParamAttrs(i));
@@ -127,7 +132,12 @@ inline unsigned bindVariadicWordCalls(llvm::Module &module, const List &list) {
     IRBuilder<> builder(call); builder.SetCurrentDebugLocation(call->getDebugLoc());
     SmallVector<Value *, 8> arguments;
     for (unsigned i = 0; i < words.arguments.size(); ++i)
-      if (!literal || i != words.fixed - 1) arguments.push_back(words.arguments[i]);
+      if (!literal || i != words.fixed - 1) {
+        Value *value = words.arguments[i];
+        if (i >= words.fixed && value->getType()->isIntegerTy(32))
+          value = builder.CreateZExt(value, Type::getInt64Ty(module.getContext()));
+        arguments.push_back(value);
+      }
     auto *next = builder.CreateCall(helper, arguments);
     next->setCallingConv(CallingConv::C);
     next->setAttributes(AttributeList::get(module.getContext(), AttributeSet(),

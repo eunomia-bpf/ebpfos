@@ -1,0 +1,5 @@
+attempt,result,cause,credited
+scope import,setup stopped before compilation,importlib.util not imported explicitly,False
+direct-controls first,rewrite0;assertion refused,export profile filter accepted cloned spelling only,False
+direct-controls second,rewrite0;assertion refused,llvm-extract removed source declaration debug prototype,False
+corrected source family,pass,retain actual source type through rewrite;then extract callers,True
