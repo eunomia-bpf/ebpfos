@@ -1,17 +1,17 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,2639,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1119,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,697,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,516,V
-ownership: # must be referenced or trusted,382,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,196,V
-pointer_provenance: # invalid mem access 'scalar',185,V
+native-boundary: outside original function lacks a checked native binding,2649,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1120,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,721,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,518,V
+ownership: # must be referenced or trusted,385,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,197,V
+pointer_provenance: # invalid mem access 'scalar',186,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",125,V
-other: pointer store: destination is not writable,120,V
+other: pointer store: destination is not writable,121,V
 other: # type=scalar expected=fp,117,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),99,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),100,V
 unresolved_symbol: unresolved extern or call binding,96,P
-codegen: unsupported argument ABI,87,V
+codegen: unsupported argument ABI,89,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,77,V
 memory_bounds: access beyond BTF type bounds,75,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",72,V
@@ -19,15 +19,15 @@ other: # cannot write into rdonly_untrusted_mem,63,V
 ownership: Unreleased reference id=# alloc_insn=#,45,U
 btf_metadata: pointer store: stored value is not a BTF pointer,43,V
 "memory_bounds: invalid access to map value, value_size=# off=# size=#",43,V
-field_authority: pointer store: field authority missing for func## type=# off=# size=#,40,U
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,41,U
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",39,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,32,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,32,V
 other: # is ptr_<type> invalid negative access: off=-#,31,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",31,V
+return_abi: At subprogram exit the register # is not a scalar value (ptr_),26,V
 assembly: pointer exchange requires source alignment and typed pointer storage,25,V
 other: pointer store: stored value is untrusted or expired,25,V
-return_abi: At subprogram exit the register # is not a scalar value (ptr_),25,V
 pointer_provenance: # invalid mem access '<symbol>',22,V
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,22,SC
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),19,V
@@ -61,6 +61,7 @@ pointer_provenance: Possibly NULL pointer passed to trusted arg4,5,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),5,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),5,V
 codegen: unsupported LLVM opcode,4,U
+offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,4,V
 offset_bounds: value -# makes mem pointer be out of bounds,4,V
 offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,4,V
 other: kernel function notifier_chain_unregister args## pointer type PTR  is not supported,4,V
@@ -75,7 +76,6 @@ btf_prototype: arg## has invalid combination of tags,3,V
 btf_prototype: arg## scalar exceeds declared maximum #,3,V
 call_structure: recursive call,3,SC
 no_diagnostic,3,V
-offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,3,V
 other: # cannot write into rdonly_mem,3,V
 other: # pointer |= pointer prohibited,3,V
 other: kernel function trace_seq_putmem_hex args## pointer type UNKNOWN  is not supported,3,V
