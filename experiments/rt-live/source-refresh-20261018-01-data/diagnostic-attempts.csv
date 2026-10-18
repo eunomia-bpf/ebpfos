@@ -1,0 +1,209 @@
+attempt,function,compiled,admitted,stage,diagnostic,linked
+source,kthread_unuse_mm,0,0,native-boundary,LLVM ERROR: native inline get_current: original body is not a single fixed-argument scalar or void boundary,0
+source,disable_TSC,0,0,native-boundary,LLVM ERROR: native inline __preempt_count_add: original body is not a single fixed-argument scalar or void boundary,0
+source,set_power_ctl_ee_state,0,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,0
+source,tracing_record_cmdline,0,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,0
+source,unwind_deferred_request,0,0,native-boundary,LLVM ERROR: native inline get_current: original body is not a single fixed-argument scalar or void boundary,0
+source-declared,kthread_unuse_mm,0,0,kernel-globals,Per-CPU initializer violates field obligation: current_task,0
+source-declared,disable_TSC,0,0,kernel-globals,Per-CPU initializer violates field obligation: current_task,0
+source-declared,set_power_ctl_ee_state,0,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,0
+source-declared,tracing_record_cmdline,0,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,0
+source-declared,unwind_deferred_request,0,0,kernel-globals,Per-CPU initializer violates field obligation: current_task,0
+source-described,kthread_unuse_mm,0,0,source-intake,fatal error: error in backend: invalid source extern declaration witness,0
+source-described,disable_TSC,0,0,source-intake,fatal error: error in backend: invalid source extern declaration witness,0
+source-described,set_power_ctl_ee_state,1,0,ready,libbpf: failed to find BTF for extern 'mutex_lock': -2,0
+source-described,tracing_record_cmdline,1,0,ready,libbpf: failed to find BTF for extern 'trace_save_cmdline' [623] section: -2,0
+source-described,unwind_deferred_request,0,0,kernel-globals,Per-CPU initializer violates field obligation: current_task,0
+source-final,disable_TSC,0,0,kernel-globals,Per-CPU initializer violates field obligation: current_task,0
+source-final,kthread_unuse_mm,0,0,kernel-globals,Per-CPU initializer violates field obligation: current_task,0
+source-final,set_power_ctl_ee_state,1,0,ready,libbpf: failed to find BTF for extern 'mutex_lock': -2,0
+source-final,tracing_record_cmdline,1,0,ready,Possibly NULL pointer passed to trusted arg0,0
+source-final,unwind_deferred_request,0,0,kernel-globals,Per-CPU initializer violates field obligation: current_task,0
+source-early,disable_TSC,0,0,kernel-globals,Per-CPU initializer violates field obligation: current_task,0
+source-early,kthread_unuse_mm,0,0,kernel-globals,Per-CPU initializer violates field obligation: current_task,0
+source-early,set_power_ctl_ee_state,1,0,ready,libbpf: failed to find BTF for extern 'mutex_lock': -2,0
+source-early,tracing_record_cmdline,1,0,ready,Caller passes invalid args into func#1 ('__wk_btf_74726163696e675f7265636f72645f636d646c696e65'),0
+source-early,unwind_deferred_request,0,0,kernel-globals,Per-CPU initializer violates field obligation: current_task,0
+source-current61,intel_pmu_enable_bts,1,0,ready,kfunc btf_id 41272 is not registered as a KOperation,0
+source-current61,intel_set_tfa,1,0,ready,kernel btf_id 41264 is not a function,0
+source-current61,intel_pmu_disable_bts,1,0,ready,kernel btf_id 41264 is not a function,0
+source-current61,knc_pmu_disable_all,1,0,ready,kfunc btf_id 41272 is not registered as a KOperation,0
+source-current61,knc_pmu_enable_all,1,0,ready,kfunc btf_id 41272 is not registered as a KOperation,0
+source-current61,knc_pmu_enable_event,1,0,ready,kernel btf_id 41264 is not a function,0
+source-current61,knc_pmu_disable_event,1,0,ready,kernel btf_id 41264 is not a function,0
+source-current61,intel_pmu_lbr_disable_all,1,0,ready,kernel btf_id 41264 is not a function,0
+source-current61,p4_pmu_disable_event,1,0,ready,kernel btf_id 41264 is not a function,0
+source-current61,p6_pmu_disable_all,1,0,ready,kfunc btf_id 41272 is not registered as a KOperation,0
+source-current61,p6_pmu_enable_all,1,0,ready,kfunc btf_id 41272 is not registered as a KOperation,0
+source-current61,p6_pmu_enable_event,1,0,ready,kernel btf_id 41264 is not a function,0
+source-current61,local_touch_nmi,1,0,ready,kernel btf_id 41184 is not a function,0
+source-current61,p6_pmu_disable_event,1,0,ready,kernel btf_id 41264 is not a function,0
+source-current61,disable_TSC,0,0,kernel-globals,Per-CPU initializer violates field obligation: current_task,0
+source-current61,tsc_restore_sched_clock_state,1,0,ready,libbpf: extern (func ksym) '__ebpfos_cpu_instance_637963326e73': not found in kernel or module BTFs,0
+source-current61,set_cpuid_faulting,1,0,ready,kernel btf_id 41176 is not a function,0
+source-current61,arch_cpu_idle_enter,1,0,ready,kernel btf_id 41184 is not a function,0
+source-current61,kernel_fpu_end,1,0,ready,kernel btf_id 41185 is not a function,0
+source-current61,fpu__init_cpu_xstate,1,0,ready,kfunc btf_id 41238 is not registered as a KOperation,0
+source-current61,enable_lass,1,0,ready,kfunc btf_id 41238 is not registered as a KOperation,0
+source-current61,cr4_update_irqsoff,1,0,ready,kernel btf_id 41176 is not a function,0
+source-current61,cr4_init,1,0,ready,kernel btf_id 41180 is not a function,0
+source-current61,update_spec_ctrl_cond,1,0,ready,kernel btf_id 41176 is not a function,0
+source-current61,update_spec_ctrl,1,0,ready,kernel btf_id 41180 is not a function,0
+source-current61,umwait_cpu_offline,1,0,ready,kfunc btf_id 41272 is not registered as a KOperation,0
+source-current61,umwait_update_control_msr,1,0,ready,kfunc btf_id 41272 is not registered as a KOperation,0
+source-current61,tsx_clear_cpuid,1,0,ready,kfunc btf_id 41272 is not registered as a KOperation,0
+source-current61,tsx_disable,1,0,ready,kfunc btf_id 41272 is not registered as a KOperation,0
+source-current61,tsx_enable,1,0,ready,kfunc btf_id 41272 is not registered as a KOperation,0
+source-current61,early_init_hygon,1,0,ready,kernel btf_id 41129 is not a function,0
+source-current61,ap_starting,1,0,ready,kernel btf_id 41175 is not a function,0
+source-current61,apic_is_x2apic_enabled,1,0,ready,kernel btf_id 41241 is not a function,0
+source-current61,cr4_update_pce,1,0,ready,kernel btf_id 41176 is not a function,0
+source-current61,flush_tlb_one_user,1,0,ready,kernel btf_id 41106 is not a function,0
+source-current61,try_release_thread_stack_to_cache,1,0,ready,kernel btf_id 41167 is not a function,0
+source-current61,run_ktimerd,1,0,ready,kernel btf_id 41176 is not a function,0
+source-current61,kthread_unuse_mm,0,0,kernel-globals,Per-CPU initializer violates field obligation: current_task,0
+source-current61,unwind_deferred_request,0,0,kernel-globals,Per-CPU initializer violates field obligation: current_task,0
+source-current61,rcu_all_qs,1,0,ready,kernel btf_id 41177 is not a function,0
+source-current61,bpf_ebpfos_x86_cpuid,1,0,ready,kernel btf_id 41079 is not a function,0
+source-current61,tracing_record_cmdline,1,1,ready,,0
+source-current61,bpf_ebpfos_x86_invlpg,1,0,ready,kernel btf_id 41106 is not a function,0
+source-current61,bpf_ebpfos_x86_rdseed64,1,0,ready,kfunc btf_id 41244 is not registered as a KOperation,0
+source-current61,bpf_ebpfos_x86_rdtscp,1,0,ready,kfunc btf_id 41246 is not registered as a KOperation,0
+source-current61,bpf_ebpfos_x86_reload_cr3,1,0,ready,kernel btf_id 41257 is not a function,0
+source-current61,__wrmsr_on_cpu,1,0,ready,kernel btf_id 41264 is not a function,0
+source-current61,perf_sample_event_took,1,0,ready,kernel btf_id 41176 is not a function,0
+source-current61,msr_set_bit,0,0,load-driver,missing compiled root,0
+source-current61,msr_clear_bit,0,0,load-driver,missing compiled root,0
+source-current61,thermal_clear_package_intr_status,1,0,ready,kfunc btf_id 41272 is not registered as a KOperation,0
+source-current61,get_therm_status,1,0,ready,kernel btf_id 41242 is not a function,0
+source-current61,atom_get_max_pstate,1,0,ready,kernel btf_id 41242 is not a function,0
+source-current61,set_power_ctl_ee_state,1,0,ready,libbpf: failed to find BTF for extern 'mutex_lock': -2,0
+source-current61,atom_get_min_pstate,1,0,ready,kernel btf_id 41242 is not a function,0
+source-current61,atom_get_turbo_pstate,1,0,ready,kernel btf_id 41242 is not a function,0
+source-current61,airmont_get_scaling,1,0,ready,kernel btf_id 41242 is not a function,0
+source-current61,atom_get_vid,1,0,ready,kernel btf_id 41242 is not a function,0
+source-current61,silvermont_get_scaling,1,0,ready,kernel btf_id 41242 is not a function,0
+source-current61,hwp_check_dec,1,0,ready,kernel btf_id 41242 is not a function,0
+source-current61,is_endbr,1,0,ready,kernel btf_id 41083 is not a function,0
+source-relocated61,intel_pmu_enable_bts,1,1,ready,,see settled common receipts
+source-relocated61,intel_set_tfa,1,1,ready,,see settled common receipts
+source-relocated61,intel_pmu_disable_bts,1,1,ready,,see settled common receipts
+source-relocated61,knc_pmu_disable_all,1,1,ready,,see settled common receipts
+source-relocated61,knc_pmu_enable_all,1,1,ready,,see settled common receipts
+source-relocated61,knc_pmu_enable_event,1,1,ready,,see settled common receipts
+source-relocated61,knc_pmu_disable_event,1,1,ready,,see settled common receipts
+source-relocated61,intel_pmu_lbr_disable_all,1,1,ready,,see settled common receipts
+source-relocated61,p4_pmu_disable_event,1,1,ready,,see settled common receipts
+source-relocated61,p6_pmu_disable_all,1,1,ready,,see settled common receipts
+source-relocated61,p6_pmu_enable_all,1,1,ready,,see settled common receipts
+source-relocated61,p6_pmu_enable_event,1,1,ready,,see settled common receipts
+source-relocated61,p6_pmu_disable_event,1,1,ready,,see settled common receipts
+source-relocated61,local_touch_nmi,1,1,ready,,see settled common receipts
+source-relocated61,tsc_restore_sched_clock_state,0,0,source-image,image-link: missing native entry: __ebpfos_cpu_instance_637963326e73,see settled common receipts
+source-relocated61,disable_TSC,0,0,kernel-globals,Per-CPU initializer violates field obligation: current_task,see settled common receipts
+source-relocated61,set_cpuid_faulting,1,1,ready,,see settled common receipts
+source-relocated61,arch_cpu_idle_enter,1,1,ready,,see settled common receipts
+source-relocated61,kernel_fpu_end,1,1,ready,,see settled common receipts
+source-relocated61,fpu__init_cpu_xstate,1,1,ready,,see settled common receipts
+source-relocated61,enable_lass,1,1,ready,,see settled common receipts
+source-relocated61,cr4_update_irqsoff,1,1,ready,,see settled common receipts
+source-relocated61,cr4_init,1,1,ready,,see settled common receipts
+source-relocated61,update_spec_ctrl_cond,1,1,ready,,see settled common receipts
+source-relocated61,update_spec_ctrl,1,1,ready,,see settled common receipts
+source-relocated61,umwait_cpu_offline,1,1,ready,,see settled common receipts
+source-relocated61,umwait_update_control_msr,1,1,ready,,see settled common receipts
+source-relocated61,tsx_clear_cpuid,1,1,ready,,see settled common receipts
+source-relocated61,tsx_disable,1,1,ready,,see settled common receipts
+source-relocated61,tsx_enable,1,1,ready,,see settled common receipts
+source-relocated61,ap_starting,0,0,source-image,image-link: missing native entry: __ebpfos_native_abi_init_counter_refs,see settled common receipts
+source-relocated61,early_init_hygon,1,1,ready,,see settled common receipts
+source-relocated61,apic_is_x2apic_enabled,1,1,ready,,see settled common receipts
+source-relocated61,cr4_update_pce,1,1,ready,,see settled common receipts
+source-relocated61,flush_tlb_one_user,1,1,ready,,see settled common receipts
+source-relocated61,run_ktimerd,1,1,ready,,see settled common receipts
+source-relocated61,try_release_thread_stack_to_cache,1,1,ready,,see settled common receipts
+source-relocated61,kthread_unuse_mm,0,0,kernel-globals,Per-CPU initializer violates field obligation: current_task,see settled common receipts
+source-relocated61,unwind_deferred_request,0,0,kernel-globals,Per-CPU initializer violates field obligation: current_task,see settled common receipts
+source-relocated61,rcu_all_qs,1,1,ready,,see settled common receipts
+source-relocated61,tracing_record_cmdline,1,1,ready,,see settled common receipts
+source-relocated61,bpf_ebpfos_x86_cpuid,1,1,ready,,see settled common receipts
+source-relocated61,bpf_ebpfos_x86_invlpg,1,1,ready,,see settled common receipts
+source-relocated61,bpf_ebpfos_x86_rdseed64,1,1,ready,,see settled common receipts
+source-relocated61,bpf_ebpfos_x86_reload_cr3,1,1,ready,,see settled common receipts
+source-relocated61,bpf_ebpfos_x86_rdtscp,1,1,ready,,see settled common receipts
+source-relocated61,perf_sample_event_took,1,0,ready,pointer store: field authority missing for func#1 type=23989 off=0 size=8,see settled common receipts
+source-relocated61,__wrmsr_on_cpu,1,0,ready,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed,see settled common receipts
+source-relocated61,msr_clear_bit,0,0,load-driver,missing compiled root,see settled common receipts
+source-relocated61,msr_set_bit,0,0,load-driver,missing compiled root,see settled common receipts
+source-relocated61,thermal_clear_package_intr_status,1,1,ready,,see settled common receipts
+source-relocated61,get_therm_status,1,1,ready,,see settled common receipts
+source-relocated61,set_power_ctl_ee_state,1,0,ready,libbpf: failed to find BTF for extern 'mutex_lock': -2,see settled common receipts
+source-relocated61,atom_get_max_pstate,1,1,ready,,see settled common receipts
+source-relocated61,atom_get_min_pstate,1,1,ready,,see settled common receipts
+source-relocated61,atom_get_turbo_pstate,1,1,ready,,see settled common receipts
+source-relocated61,airmont_get_scaling,1,1,ready,,see settled common receipts
+source-relocated61,atom_get_vid,1,1,ready,,see settled common receipts
+source-relocated61,silvermont_get_scaling,1,1,ready,,see settled common receipts
+source-relocated61,hwp_check_dec,1,1,ready,,see settled common receipts
+source-relocated61,is_endbr,1,1,ready,,see settled common receipts
+source-protected61,intel_pmu_enable_bts,1,1,ready,,see settled common receipts
+source-protected61,intel_set_tfa,1,1,ready,,see settled common receipts
+source-protected61,intel_pmu_disable_bts,1,1,ready,,see settled common receipts
+source-protected61,knc_pmu_disable_all,1,1,ready,,see settled common receipts
+source-protected61,knc_pmu_enable_all,1,1,ready,,see settled common receipts
+source-protected61,knc_pmu_enable_event,1,1,ready,,see settled common receipts
+source-protected61,knc_pmu_disable_event,1,1,ready,,see settled common receipts
+source-protected61,intel_pmu_lbr_disable_all,1,1,ready,,see settled common receipts
+source-protected61,p4_pmu_disable_event,1,1,ready,,see settled common receipts
+source-protected61,p6_pmu_disable_all,1,1,ready,,see settled common receipts
+source-protected61,p6_pmu_enable_all,1,1,ready,,see settled common receipts
+source-protected61,p6_pmu_enable_event,1,1,ready,,see settled common receipts
+source-protected61,local_touch_nmi,1,1,ready,,see settled common receipts
+source-protected61,tsc_restore_sched_clock_state,0,0,source-image,image-link: missing native entry: __ebpfos_cpu_instance_637963326e73,see settled common receipts
+source-protected61,p6_pmu_disable_event,1,1,ready,,see settled common receipts
+source-protected61,disable_TSC,0,0,kernel-globals,Per-CPU initializer violates field obligation: current_task,see settled common receipts
+source-protected61,set_cpuid_faulting,1,1,ready,,see settled common receipts
+source-protected61,arch_cpu_idle_enter,1,1,ready,,see settled common receipts
+source-protected61,kernel_fpu_end,1,1,ready,,see settled common receipts
+source-protected61,fpu__init_cpu_xstate,1,1,ready,,see settled common receipts
+source-protected61,enable_lass,1,1,ready,,see settled common receipts
+source-protected61,cr4_update_irqsoff,1,1,ready,,see settled common receipts
+source-protected61,cr4_init,1,1,ready,,see settled common receipts
+source-protected61,update_spec_ctrl_cond,1,1,ready,,see settled common receipts
+source-protected61,update_spec_ctrl,1,1,ready,,see settled common receipts
+source-protected61,umwait_cpu_offline,1,1,ready,,see settled common receipts
+source-protected61,umwait_update_control_msr,1,1,ready,,see settled common receipts
+source-protected61,tsx_clear_cpuid,1,1,ready,,see settled common receipts
+source-protected61,tsx_disable,1,1,ready,,see settled common receipts
+source-protected61,tsx_enable,1,1,ready,,see settled common receipts
+source-protected61,ap_starting,0,0,source-image,image-link: missing native entry: __ebpfos_native_abi_init_counter_refs,see settled common receipts
+source-protected61,early_init_hygon,1,1,ready,,see settled common receipts
+source-protected61,apic_is_x2apic_enabled,1,1,ready,,see settled common receipts
+source-protected61,cr4_update_pce,1,1,ready,,see settled common receipts
+source-protected61,flush_tlb_one_user,1,1,ready,,see settled common receipts
+source-protected61,run_ktimerd,1,1,ready,,see settled common receipts
+source-protected61,try_release_thread_stack_to_cache,1,1,ready,,see settled common receipts
+source-protected61,kthread_unuse_mm,0,0,kernel-globals,Per-CPU initializer violates field obligation: current_task,see settled common receipts
+source-protected61,unwind_deferred_request,0,0,kernel-globals,Per-CPU initializer violates field obligation: current_task,see settled common receipts
+source-protected61,rcu_all_qs,1,1,ready,,see settled common receipts
+source-protected61,tracing_record_cmdline,1,1,ready,,see settled common receipts
+source-protected61,bpf_ebpfos_x86_cpuid,1,1,ready,,see settled common receipts
+source-protected61,bpf_ebpfos_x86_invlpg,1,1,ready,,see settled common receipts
+source-protected61,bpf_ebpfos_x86_rdseed64,1,1,ready,,see settled common receipts
+source-protected61,bpf_ebpfos_x86_rdtscp,1,1,ready,,see settled common receipts
+source-protected61,bpf_ebpfos_x86_reload_cr3,1,1,ready,,see settled common receipts
+source-protected61,perf_sample_event_took,1,0,ready,pointer store: field authority missing for func#1 type=23989 off=0 size=8,see settled common receipts
+source-protected61,__wrmsr_on_cpu,1,0,ready,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed,see settled common receipts
+source-protected61,msr_set_bit,1,1,ready,,see settled common receipts
+source-protected61,msr_clear_bit,1,1,ready,,see settled common receipts
+source-protected61,thermal_clear_package_intr_status,1,1,ready,,see settled common receipts
+source-protected61,get_therm_status,1,1,ready,,see settled common receipts
+source-protected61,set_power_ctl_ee_state,1,0,ready,libbpf: failed to find BTF for extern 'mutex_lock': -2,see settled common receipts
+source-protected61,atom_get_max_pstate,1,1,ready,,see settled common receipts
+source-protected61,atom_get_min_pstate,1,1,ready,,see settled common receipts
+source-protected61,atom_get_turbo_pstate,1,1,ready,,see settled common receipts
+source-protected61,airmont_get_scaling,1,1,ready,,see settled common receipts
+source-protected61,atom_get_vid,1,1,ready,,see settled common receipts
+source-protected61,silvermont_get_scaling,1,1,ready,,see settled common receipts
+source-protected61,hwp_check_dec,1,1,ready,,see settled common receipts
+source-protected61,is_endbr,1,1,ready,,see settled common receipts

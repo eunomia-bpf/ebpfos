@@ -1,0 +1,200 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+447,intel_set_tfa,kernel-src/arch/x86/events/intel,emitted,1,linked,linked,linked,0,
+533,intel_pmu_enable_bts,kernel-src/arch/x86/events/intel,emitted,1,linked,linked,linked,0,
+534,intel_pmu_disable_bts,kernel-src/arch/x86/events/intel,emitted,1,linked,linked,linked,0,
+569,knc_pmu_disable_all,kernel-src/arch/x86/events/intel,emitted,1,linked,linked,linked,0,
+570,knc_pmu_enable_all,kernel-src/arch/x86/events/intel,emitted,1,linked,linked,linked,0,
+571,knc_pmu_enable_event,kernel-src/arch/x86/events/intel,emitted,1,linked,linked,linked,0,
+572,knc_pmu_disable_event,kernel-src/arch/x86/events/intel,native,0,emit,native-entry: no_entry_trace_site,native-entry: no_entry_trace_site,-2,
+592,intel_pmu_lbr_disable_all,kernel-src/arch/x86/events/intel,emitted,1,linked,linked,linked,0,
+624,p4_pmu_disable_event,kernel-src/arch/x86/events/intel,native,0,emit,native-entry: no_entry_trace_site,native-entry: no_entry_trace_site,-2,
+635,p6_pmu_disable_all,kernel-src/arch/x86/events/intel,emitted,1,linked,linked,linked,0,
+636,p6_pmu_enable_all,kernel-src/arch/x86/events/intel,emitted,1,linked,linked,linked,0,
+637,p6_pmu_enable_event,kernel-src/arch/x86/events/intel,emitted,1,linked,linked,linked,0,
+638,p6_pmu_disable_event,kernel-src/arch/x86/events/intel,native,0,emit,native-entry: no_entry_trace_site,native-entry: no_entry_trace_site,-2,
+992,local_touch_nmi,kernel-src/arch/x86/kernel,emitted,1,linked,linked,linked,0,
+1258,tsc_restore_sched_clock_state,kernel-src/arch/x86/kernel,native,0,source-image,image-link: missing native entry: __ebpfos_cpu_instance_637963326e73,image-link: missing native entry: __ebpfos_cpu_instance_637963326e73,-2,
+1298,disable_TSC,kernel-src/arch/x86/kernel,native,0,kernel-globals,"Per-CPU initializer violates field obligation: current_task
+Per-CPU original symbols: 1 matching storage layouts
+{""bindings"":[],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-source-refresh-20261018-01/compiler-tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/rt-source-refresh-20261018-01/source-protected61/compile/1298/constant-data.bc -o /workspaces/repository/.build/rt-source-refresh-20261018-01/source-protected61/compile/1298/kernel-globals.bc
+ #0 0x00007cec1e6ea3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007cec1e6e84f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007cec1e6eab00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007cec1d4f4330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007cec1d54db2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007cec1d4f427e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007cec1d4d78ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007cec1e6420c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007cec1e641efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007cec1b0257aa (/workspaces/repository/.build/rt-source-refresh-20261018-01/compiler-tools/kernel-globals.so+0x307aa)
+#10 0x00007cec1e872261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x0000557b5da1fa1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x0000557b5da2c411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007cec1d4d91ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007cec1d4d928b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x0000557b5da19705 _start (/usr/lib/llvm-18/bin/opt+0x19705)","Per-CPU initializer violates field obligation: current_task
+Per-CPU original symbols: 1 matching storage layouts
+{""bindings"":[],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-source-refresh-20261018-01/compiler-tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/rt-source-refresh-20261018-01/source-protected61/compile/1298/constant-data.bc -o /workspaces/repository/.build/rt-source-refresh-20261018-01/source-protected61/compile/1298/kernel-globals.bc
+ #0 0x00007cec1e6ea3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007cec1e6e84f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007cec1e6eab00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007cec1d4f4330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007cec1d54db2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007cec1d4f427e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007cec1d4d78ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007cec1e6420c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007cec1e641efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007cec1b0257aa (/workspaces/repository/.build/rt-source-refresh-20261018-01/compiler-tools/kernel-globals.so+0x307aa)
+#10 0x00007cec1e872261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x0000557b5da1fa1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x0000557b5da2c411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007cec1d4d91ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007cec1d4d928b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x0000557b5da19705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",-2,
+1305,set_cpuid_faulting,kernel-src/arch/x86/kernel,emitted,1,linked,linked,linked,0,
+1311,arch_cpu_idle_enter,kernel-src/arch/x86/kernel,emitted,1,linked,linked,linked,0,
+1347,kernel_fpu_end,kernel-src/arch/x86/kernel/fpu,emitted,1,linked,linked,linked,0,
+1386,fpu__init_cpu_xstate,kernel-src/arch/x86/kernel/fpu,emitted,1,linked,linked,linked,0,
+1495,enable_lass,kernel-src/arch/x86/kernel/cpu,native,0,emit,native-entry: no_entry_trace_site,native-entry: no_entry_trace_site,-2,
+1497,cr4_update_irqsoff,kernel-src/arch/x86/kernel/cpu,native,0,emit,native-entry: no_entry_trace_site,native-entry: no_entry_trace_site,-2,
+1499,cr4_init,kernel-src/arch/x86/kernel/cpu,native,0,emit,native-entry: no_entry_trace_site,native-entry: no_entry_trace_site,-2,
+1557,update_spec_ctrl_cond,kernel-src/arch/x86/kernel/cpu,emitted,1,linked,linked,linked,0,
+1568,update_spec_ctrl,kernel-src/arch/x86/kernel/cpu,emitted,1,linked,linked,linked,0,
+1668,umwait_cpu_offline,kernel-src/arch/x86/kernel/cpu,emitted,1,linked,linked,linked,0,
+1671,umwait_update_control_msr,kernel-src/arch/x86/kernel/cpu,emitted,1,linked,linked,linked,0,
+1704,tsx_clear_cpuid,kernel-src/arch/x86/kernel/cpu,emitted,1,linked,linked,linked,0,
+1705,tsx_disable,kernel-src/arch/x86/kernel/cpu,emitted,1,linked,linked,linked,0,
+1706,tsx_enable,kernel-src/arch/x86/kernel/cpu,emitted,1,linked,linked,linked,0,
+1724,early_init_hygon,kernel-src/arch/x86/kernel/cpu,emitted,1,linked,linked,linked,0,
+1924,ap_starting,kernel-src/arch/x86/kernel,native,0,source-image,image-link: missing native entry: __ebpfos_native_abi_init_counter_refs,image-link: missing native entry: __ebpfos_native_abi_init_counter_refs,-2,
+2234,apic_is_x2apic_enabled,kernel-src/arch/x86/include/asm,native,0,emit,native-entry: no_entry_trace_site,native-entry: no_entry_trace_site,-2,
+2520,cr4_update_pce,kernel-src/arch/x86/mm,emitted,1,linked,linked,linked,0,
+2527,flush_tlb_one_user,kernel-src/arch/x86/mm,emitted,1,linked,linked,linked,0,
+2729,try_release_thread_stack_to_cache,kernel-src/kernel,emitted,1,linked,linked,linked,0,
+3006,run_ktimerd,kernel-src/kernel,emitted,1,linked,linked,linked,0,
+3661,kthread_unuse_mm,kernel-src/kernel,native,0,kernel-globals,"Per-CPU initializer violates field obligation: current_task
+Per-CPU original symbols: 2 matching storage layouts
+{""bindings"":[{""status"":""typed kernel symbol"",""storage"":47709,""storage_view"":false,""symbol"":""init_mm"",""value"":47709,""var"":44614}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-source-refresh-20261018-01/compiler-tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/rt-source-refresh-20261018-01/source-protected61/compile/3661/constant-data.bc -o /workspaces/repository/.build/rt-source-refresh-20261018-01/source-protected61/compile/3661/kernel-globals.bc
+ #0 0x000070efbd2ee3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000070efbd2ec4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000070efbd2eeb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000070efbc0f8330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000070efbc151b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000070efbc0f827e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000070efbc0db8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000070efbd2460c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000070efbd245efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000070efb9c297aa (/workspaces/repository/.build/rt-source-refresh-20261018-01/compiler-tools/kernel-globals.so+0x307aa)
+#10 0x000070efbd476261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005bda01800a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005bda0180d411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000070efbc0dd1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000070efbc0dd28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005bda017fa705 _start (/usr/lib/llvm-18/bin/opt+0x19705)","Per-CPU initializer violates field obligation: current_task
+Per-CPU original symbols: 2 matching storage layouts
+{""bindings"":[{""status"":""typed kernel symbol"",""storage"":47709,""storage_view"":false,""symbol"":""init_mm"",""value"":47709,""var"":44614}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-source-refresh-20261018-01/compiler-tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/rt-source-refresh-20261018-01/source-protected61/compile/3661/constant-data.bc -o /workspaces/repository/.build/rt-source-refresh-20261018-01/source-protected61/compile/3661/kernel-globals.bc
+ #0 0x000070efbd2ee3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000070efbd2ec4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000070efbd2eeb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000070efbc0f8330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000070efbc151b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000070efbc0f827e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000070efbc0db8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000070efbd2460c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000070efbd245efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000070efb9c297aa (/workspaces/repository/.build/rt-source-refresh-20261018-01/compiler-tools/kernel-globals.so+0x307aa)
+#10 0x000070efbd476261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005bda01800a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005bda0180d411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000070efbc0dd1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000070efbc0dd28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005bda017fa705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",-2,
+5862,rcu_all_qs,kernel-src/kernel/rcu,emitted,1,linked,linked,linked,0,
+6188,unwind_deferred_request,kernel-src/kernel/unwind,native,0,kernel-globals,"Per-CPU initializer violates field obligation: current_task
+Per-CPU original symbols: 3 matching storage layouts
+{""bindings"":[],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-source-refresh-20261018-01/compiler-tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/rt-source-refresh-20261018-01/source-protected61/compile/6188/constant-data.bc -o /workspaces/repository/.build/rt-source-refresh-20261018-01/source-protected61/compile/6188/kernel-globals.bc
+ #0 0x00007306758f93bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007306758f74f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007306758f9b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x0000730674703330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000073067475cb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000073067470327e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007306746e68ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007306758510c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x0000730675850efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007306722347aa (/workspaces/repository/.build/rt-source-refresh-20261018-01/compiler-tools/kernel-globals.so+0x307aa)
+#10 0x0000730675a81261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00006519f9295a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00006519f92a2411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007306746e81ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007306746e828b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00006519f928f705 _start (/usr/lib/llvm-18/bin/opt+0x19705)","Per-CPU initializer violates field obligation: current_task
+Per-CPU original symbols: 3 matching storage layouts
+{""bindings"":[],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-source-refresh-20261018-01/compiler-tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/rt-source-refresh-20261018-01/source-protected61/compile/6188/constant-data.bc -o /workspaces/repository/.build/rt-source-refresh-20261018-01/source-protected61/compile/6188/kernel-globals.bc
+ #0 0x00007306758f93bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007306758f74f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007306758f9b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x0000730674703330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000073067475cb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000073067470327e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007306746e68ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007306758510c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x0000730675850efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007306722347aa (/workspaces/repository/.build/rt-source-refresh-20261018-01/compiler-tools/kernel-globals.so+0x307aa)
+#10 0x0000730675a81261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00006519f9295a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00006519f92a2411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007306746e81ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007306746e828b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00006519f928f705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",-2,
+7564,tracing_record_cmdline,kernel-src/kernel/trace,native,0,emit,native-entry: no_entry_trace_site,native-entry: no_entry_trace_site,-2,
+10289,bpf_ebpfos_x86_cpuid,kernel-src/kernel/ebpfos,emitted,1,linked,linked,linked,0,
+10290,bpf_ebpfos_x86_invlpg,kernel-src/kernel/ebpfos,emitted,1,linked,linked,linked,0,
+10294,bpf_ebpfos_x86_rdseed64,kernel-src/kernel/ebpfos,emitted,1,linked,linked,linked,0,
+10296,bpf_ebpfos_x86_rdtscp,kernel-src/kernel/ebpfos,emitted,1,linked,linked,linked,0,
+10301,bpf_ebpfos_x86_reload_cr3,kernel-src/kernel/ebpfos,emitted,1,linked,linked,linked,0,
+10571,perf_sample_event_took,kernel-src/kernel/events,native,0,admission,pointer store: field authority missing for func#1 type=23989 off=0 size=8,pointer store: field authority missing for func#1 type=23989 off=0 size=8,-2,
+15799,__wrmsr_on_cpu,kernel-src/arch/x86/lib,native,0,admission,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed,-2,
+15840,msr_set_bit,kernel-src/arch/x86/lib,emitted,1,linked,linked,linked,0,
+15841,msr_clear_bit,kernel-src/arch/x86/lib,emitted,1,linked,linked,linked,0,
+19875,thermal_clear_package_intr_status,kernel-src/drivers/thermal/intel,emitted,1,linked,linked,linked,0,
+19884,get_therm_status,kernel-src/drivers/thermal/intel,emitted,0,cold_link,entry_check,cold_link:entry_check,-91,candidate71.verifier.gz
+20118,set_power_ctl_ee_state,kernel-src/drivers/cpufreq,native,0,admission,libbpf: failed to find BTF for extern 'mutex_lock': -2,libbpf: failed to find BTF for extern 'mutex_lock': -2,-2,
+20158,atom_get_max_pstate,kernel-src/drivers/cpufreq,emitted,1,linked,linked,linked,0,
+20159,atom_get_min_pstate,kernel-src/drivers/cpufreq,emitted,1,linked,linked,linked,0,
+20160,atom_get_turbo_pstate,kernel-src/drivers/cpufreq,emitted,1,linked,linked,linked,0,
+20161,airmont_get_scaling,kernel-src/drivers/cpufreq,emitted,1,linked,linked,linked,0,
+20163,atom_get_vid,kernel-src/drivers/cpufreq,emitted,1,linked,linked,linked,0,
+20164,silvermont_get_scaling,kernel-src/drivers/cpufreq,emitted,1,linked,linked,linked,0,
+20170,hwp_check_dec,kernel-src/drivers/cpufreq,emitted,1,linked,linked,linked,0,
+1186,is_endbr,kernel-src/arch/x86/kernel,emitted,1,linked,linked,linked,0,

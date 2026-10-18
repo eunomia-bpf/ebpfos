@@ -100,7 +100,9 @@ LLVM debug metadata. The LLVM source pass removes its temporary records before
 lowering;ordinary native allocation,layout,field and call checks still apply.
 No object is allocated from a declaration.
 
-Without a per-unit native catalog,the source command forwards its explicit
-`--native-set` into every lowering stage. A supplied per-unit catalog keeps
-its own declaration scope. This avoids silently emitting unresolved native
-calls when only the selected set is provided;all prototype checks still run.
+Without a per-unit native catalog,the source command uses its explicit
+`--native-set` before checked pointer uses and protects each measured root
+from native substitution. Other declaration lines stay unchanged. A supplied
+per-unit catalog keeps its own scope and the same root protection. Retained
+bitcode with image-local bindings also needs `--source-btf ORIGINAL_VMLINUX`;
+fresh C units use the current image directly. All prototype checks still run.

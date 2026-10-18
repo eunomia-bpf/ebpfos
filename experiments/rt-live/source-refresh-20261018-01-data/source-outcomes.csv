@@ -1,0 +1,62 @@
+function,compiled,stage,admitted,own_body_verdict,failure,global_functions,load_instructions
+intel_pmu_enable_bts,1,ready,1,admitted,,4,56
+intel_set_tfa,1,ready,1,admitted,,2,33
+intel_pmu_disable_bts,1,ready,1,admitted,,2,41
+knc_pmu_disable_all,1,ready,1,admitted,,2,32
+knc_pmu_enable_all,1,ready,1,admitted,,2,35
+knc_pmu_enable_event,1,ready,1,admitted,,5,72
+knc_pmu_disable_event,1,ready,1,admitted,,5,72
+intel_pmu_lbr_disable_all,1,ready,1,admitted,,2,48
+p4_pmu_disable_event,1,ready,1,admitted,,4,60
+p6_pmu_disable_all,1,ready,1,admitted,,2,32
+p6_pmu_enable_all,1,ready,1,admitted,,2,35
+p6_pmu_enable_event,1,ready,1,admitted,,4,59
+local_touch_nmi,1,ready,1,admitted,,2,8
+tsc_restore_sched_clock_state,0,source-image,0,not_compiled,image-link: missing native entry: __ebpfos_cpu_instance_637963326e73,,
+p6_pmu_disable_event,1,ready,1,admitted,,4,50
+disable_TSC,0,kernel-globals,0,not_compiled,Per-CPU initializer violates field obligation: current_task,,
+set_cpuid_faulting,1,ready,1,admitted,,2,57
+arch_cpu_idle_enter,1,ready,1,admitted,,2,10
+kernel_fpu_end,1,ready,1,admitted,,2,15
+fpu__init_cpu_xstate,1,ready,1,admitted,,2,72
+enable_lass,1,ready,1,admitted,,2,28
+cr4_update_irqsoff,1,ready,1,admitted,,2,28
+cr4_init,1,ready,1,admitted,,2,28
+update_spec_ctrl_cond,1,ready,1,admitted,,2,31
+update_spec_ctrl,1,ready,1,admitted,,2,26
+umwait_cpu_offline,1,ready,1,admitted,,2,24
+umwait_update_control_msr,1,ready,1,admitted,,2,24
+tsx_clear_cpuid,1,ready,1,admitted,,2,40
+tsx_disable,1,ready,1,admitted,,2,32
+tsx_enable,1,ready,1,admitted,,2,32
+ap_starting,0,source-image,0,not_compiled,image-link: missing native entry: __ebpfos_native_abi_init_counter_refs,,
+early_init_hygon,1,ready,1,admitted,,2,80
+apic_is_x2apic_enabled,1,ready,1,admitted,,2,37
+cr4_update_pce,1,ready,1,admitted,,2,55
+flush_tlb_one_user,1,ready,1,admitted,,2,9
+run_ktimerd,1,ready,1,admitted,,2,26
+try_release_thread_stack_to_cache,1,ready,1,admitted,,2,45
+kthread_unuse_mm,0,kernel-globals,0,not_compiled,Per-CPU initializer violates field obligation: current_task,,
+unwind_deferred_request,0,kernel-globals,0,not_compiled,Per-CPU initializer violates field obligation: current_task,,
+rcu_all_qs,1,ready,1,admitted,,2,60
+tracing_record_cmdline,1,ready,1,admitted,,2,25
+bpf_ebpfos_x86_cpuid,1,ready,1,admitted,,2,21
+bpf_ebpfos_x86_invlpg,1,ready,1,admitted,,2,9
+bpf_ebpfos_x86_rdseed64,1,ready,1,admitted,,2,26
+bpf_ebpfos_x86_rdtscp,1,ready,1,admitted,,2,21
+bpf_ebpfos_x86_reload_cr3,1,ready,1,admitted,,2,6
+perf_sample_event_took,1,ready,0,rejected,pointer store: field authority missing for func#1 type=23989 off=0 size=8,0,72
+__wrmsr_on_cpu,1,ready,0,rejected,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed,0,38
+msr_set_bit,1,ready,1,admitted,,2,63
+msr_clear_bit,1,ready,1,admitted,,2,64
+thermal_clear_package_intr_status,1,ready,1,admitted,,2,37
+get_therm_status,1,ready,1,admitted,,2,54
+set_power_ctl_ee_state,1,ready,0,not_checked,libbpf: failed to find BTF for extern 'mutex_lock': -2,0,0
+atom_get_max_pstate,1,ready,1,admitted,,2,37
+atom_get_min_pstate,1,ready,1,admitted,,2,37
+atom_get_turbo_pstate,1,ready,1,admitted,,2,36
+airmont_get_scaling,1,ready,1,admitted,,2,59
+atom_get_vid,1,ready,1,admitted,,2,98
+silvermont_get_scaling,1,ready,1,admitted,,2,44
+hwp_check_dec,1,ready,1,admitted,,2,34
+is_endbr,1,ready,1,admitted,,2,22

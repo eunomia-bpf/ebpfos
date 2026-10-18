@@ -1,0 +1,8 @@
+input,path,sha256
+prior diagnostic image,/workspaces/canonical/rt-instruction-context-20261018-01/vmlinux,d7e677f9982412fddde0d30d57a37632f7a8be1e229768a11feab783db89d1c4
+prior diagnostic image,/workspaces/canonical/rt-instruction-context-20261018-01/bzImage,78a334327c6956dc45638e723a5f6bcc3bf0b3ae92b71bcd1dd847c89b2101f9
+prior diagnostic image,/workspaces/canonical/rt-instruction-context-20261018-01/native-inline.o,21ddec4a1fb66ee482f508c3bebaab2f068e2ebb1234f6424f8f69248bcb5691
+declared native set,/workspaces/canonical/rt-runtime-refusal-20261018-01/native-set.def,29a5748adc484160568e26f9b7cccac12f2fdb003e4e8c17f3c66a91099f33f5
+refreshed native image,/workspaces/repository/.build/rt-source-image-20261018-01/image/vmlinux,3032448ebfc13b1c7b010129b98c0f9e86b4130231b43d7864c4416bc899b4ff
+refreshed native image,/workspaces/repository/.build/rt-source-image-20261018-01/image/arch/x86/boot/bzImage,db43154127d76c982317a5559e10e388d7a9e26949247ba45e4ed850fe364ec3
+refreshed native image,/workspaces/repository/.build/rt-source-image-20261018-01/image/kernel/ebpfos/native_inline.o,f6b3a1c5dfbafb7e28ab91232fe4794f125ff14a69f95ed3f08f954963fc1072

@@ -1,105 +1,138 @@
-# Refresh layout-stopped originals through the shared source command
+# Current-source pipeline repaired; no new linked names
 
 Raw: `results/rt-source-refresh-20261018-01/`.
 
-The current five layout stops retain an older task_struct definition:176
-members versus178 in the current image. Recompile unmodified C against that
-image's source headers rather than weakening the exact layout check. The
-source command previously replaced only the C file path;its saved Kbuild
-includes and forced headers could still select the preceding source tree.
+The final scoped61-name run compiles56, completes53 source admissions,
+prepares45 entries and links44→0→44→0. All44 original slots restore,
+220 decoded entry-byte records pass, and six workload windows match the
+separate native arm byte for byte. **New linked names:0.** The frozen
+baseline stays3,474; the current shared reader reports3,478 linked/269
+witnessed,including four concurrent additions from other work. RT adds no
+new witness. These are unions of scoped cohorts,not one jointly active image.
+No whole-image eBPF batch runs.
+[Headline](source-refresh-20261018-01-data/headline.csv),
+[readback](source-refresh-20261018-01-data/live/readback.csv),
+[current union](source-refresh-20261018-01-data/current-union.csv).
 
-The generic --source-tree option now moves saved source headers,forced
-includes,source paths and source prefix maps together,while preserving build
-configuration includes. Default replay and sibling source roots remain intact.
-A real host Clang control demonstrates stale header constant103 versus fresh
-142;two configured-tree and nine shared source/handoff controls pass. These
-are host diagnostics,not execution. The five-name current-image source/load/
-link/native differential replay is pending.
-[Controls](source-refresh-20261018-01-data/host-controls.csv).
+The five preceding task_struct layout stops use176-member source descriptions
+against178-member current headers. Unmodified C is refreshed for disable_TSC,
+kthread_unuse_mm,unwind_deferred_request,tracing_record_cmdline and
+set_power_ctl_ee_state inside the same61-name cut. Exact layout matching stays
+unchanged. The new generic --source-tree option rebases source includes,forced
+headers and prefix maps while preserving generated configuration headers.
+A real Clang control distinguishes stale constant103 from refreshed142;
+default replay and sibling roots stay intact.
+[Source outcomes](source-refresh-20261018-01-data/source-outcomes.csv),
+[header controls](source-refresh-20261018-01-data/host-controls.csv).
 
-The91 historical pointer-return runtime refusals remain unsupported:the
-replacement attach check and global-function exit checker both require scalar
-returns. No pointer is hidden in an integer and no verifier rule changes.
-The183 stronger trace-callback argument contracts also stay checked;an erased
-void-pointer prototype does not establish the required payload lifetime.
-
-The first fresh-C attempt compiles0/5:the supplied historical per-function
-native catalog selects boundaries wider than the current31-entry image. Replay
-with that image's actual declared set instead reaches storage binding for all
-five,but still compiles0. These attempts have no KVM or link credit. The latter
-exposes missing source declarations:Clang emits extern LLVM globals without
-DIGlobalVariable metadata. The binder correctly refuses to invent a C object
-contract from physical bits.
-[Attempts](source-refresh-20261018-01-data/initial-attempts.csv).
-
-A companion Clang frontend pass now retains actual file-scope extern object
-types in temporary declaration records. The existing LLVM source pass attaches
-those source types,qualifiers,BTF declaration tags and assembler linkage names
-to the extern declaration and removes the temporary records before lowering.
-It allocates no replacement object and supplies no field permission or native
-call contract. Unknown variable annotations remain unsupported;defined globals
-keep their original metadata. Real frontend controls at O0/O2/Os preserve
-identical native instructions/relocations and retain the tags;40 existing source
-retention controls and11 pipeline/tree controls pass. The next five-root KVM
-replay remains pending.
+Clang otherwise omits extern object declaration debug types. A companion
+frontend pass now retains their actual C types,qualifiers,BTF declaration tags
+and assembler linkage names. The LLVM source pass removes its temporary
+records before lowering. It allocates no object and grants no field,lifetime
+or native-call permission. Defined objects keep their own metadata,including
+extern names that alias another same-TU definition. Unknown annotations remain
+unsupported. Three O0/O2/Os controls retain identical native instructions and
+relocations;40 existing source-retention controls pass.
 [Declaration controls](source-refresh-20261018-01-data/declaration-host-controls.csv).
 
-The first declaration-enabled replay compiles two objects,but its source-
-admission guest stops before verification on unresolved native imports;no
-entry is offered. Inspection shows that the scoped command had set NATIVE_SET
-but WK's environment deliberately clears inherited native selections unless
-a per-unit catalog supplies them. The source orchestrator now explicitly
-forwards its declared set when no catalog is selected;per-unit catalogs retain
-their existing policy. One focused regression joins the11 existing controls.
+Two observed shared-pipeline bugs are repaired. An explicit native set now
+reaches the early native-boundary stage before checked pointer uses,so the
+required NULL guard precedes trace_save_cmdline. Nullable input remains
+nullable. Catalog-free compilation also uses the census path's per-root
+boundary context and graph readback:the measured root cannot disappear into
+a native import. Other declaration lines remain verbatim,and the existing
+C++ importer checks every actual prototype. Thirteen shared/tree controls pass.
+Real LLVM controls reproduce msr_set_bit body removal without protection and
+retain it with protection. The final KVM run restores both affected scalar
+roots. These fixes are landed in149ac5d67 and6e42c0680.
+[Root controls](source-refresh-20261018-01-data/root-protection.csv).
 
-Two frontend failures identify a real assembler-alias case:an extern C name
-can name another variable defined in the same TU. Its actual definition's
-metadata remains authoritative;the temporary declaration is removed without
-replacing that definition. The O0/O2/Os controls now also cover this case,with
-identical machine code and retained definition tags. The three current-task
-initializer/other storage obligations remain enforced. No new link has yet
-been credited in these diagnostic attempts.
+The next source verifier stop exposed a native-image recipe bug. The image
+contained both178- and176-member task_struct records. None of96 unreplaced
+archive objects retained that debug type; Linux's separately linked
+init/version-timestamp.o did. The shared image builder now refreshes this
+actual link input by its saved header dependencies and selects it outside the
+archive. Committed revision replay avoids changing the shared kernel checkout.
+Four host recipe controls,including real Clang layout replay,pass. The pinned
+ab1a7a3dd image builds953 configured objects and28 link/package stages with
+zero failures,and now has exactly one178-member task_struct. The image keeps
+the same31 declared native registrations. This is an incremental native Linux
+image rebuild,not a whole-image eBPF compilation/admission run. The recipe fix
+is landed in27e700567.
+[Build](source-refresh-20261018-01-data/image-build.csv),
+[types](source-refresh-20261018-01-data/image-types.csv),
+[controls](source-refresh-20261018-01-data/link-object-controls.csv),
+[inputs](source-refresh-20261018-01-data/inputs.csv).
 
-The catalog-free path also omitted the early native-boundary stage:late import
-reconciliation ran after checked pointer uses. The shared compiler now carries
-the explicit set and imports it before those checks,with per-unit catalog
-precedence preserved. The source-specific environment wrapper is removed.
-Twelve controls pass,including the actual shared compiler stage plan. In the
-preceding KVM attempt,tracing_record_cmdline reached verification but was
-refused for a possibly-null argument to trace_save_cmdline;set_power_ctl_ee_state
-was refused for unavailable mutex_lock. The other three roots still fail the
-current_task initializer obligation. No runtime link or execution is claimed
-from those source-admission diagnostics.
-[Early import controls](source-refresh-20261018-01-data/early-native-controls.csv).
+tracing_record_cmdline now completes independent global-body verification
+(25 processed instructions,two global functions). Its native machine code
+has ENDBR followed directly by a GS load,with no reserved/ftrace entry slot.
+Entry preparation correctly refuses it. This is one new source admission and
+zero new links. The five former layout stops are now three current-task
+initializer obligations,one unavailable mutex_lock binding and this independent
+patch-site refusal. The final17 refusals are:
 
-Early native import now emits the required NULL guard. The next KVM verifier
-stop is an ambiguous task_struct:the image contains both178- and176-member
-records of the same size. All96 unreplaced archive objects were inspected;
-none retains that debug type. Linux's separately linked init/version-timestamp.o
-does retain the older type,and the incremental builder had excluded it from
-its dependency scan. The builder now scans and refreshes this real link input
-using its configured recipe;the linker selects that refreshed object outside
-the archive. A recorded committed kernel revision can be replayed without
-changing the shared checkout. Four host recipe/link-input controls pass,
-including a real Clang header-layout replay. KVM validation of the rebuilt
-image remains pending. No name matching,layout or verifier guard is relaxed.
+| Class | Functions |
+|---|---:|
+| Missing entry patch site |8|
+| Current-task initializer evidence |3|
+| Missing image binding |2|
+| Missing native mutex_lock |1|
+| Pointer-store field authority |1|
+| Per-CPU pointer bounds |1|
+| Cold entry_check(-91),no finer acknowledged diagnostic |1|
 
-The repaired pinned image builds953 configured objects and28 link/package
-stages with no failures,and contains exactly one178-member task_struct. The
-five-root refresh newly admits tracing_record_cmdline's full body,but retains
-its independent no_entry_trace_site refusal. No patch site is invented.
+[Normalized classes](source-refresh-20261018-01-data/normalized-refusals.csv),
+[all61 outcomes](source-refresh-20261018-01-data/outcomes.csv).
+The91 historical pointer-result refusals still require unsupported return
+contracts;no pointer is hidden in an integer. Stronger callback payload and
+lifetime contracts stay checked. Missing native entries/caller connections
+remain separate;this run establishes no new caller coverage or own-entry
+credit for those bodies. The largest remaining scoped class is missing patch
+space;the layout experiment has not moved the linked headline and is closed
+at this result rather than counted as a completed coverage gain.
 
-A61-name integration diagnostic initially omitted --source-btf for retained
-bitcode,so image-local instruction IDs were stale. Its1 admission receives no
-link credit. The corrected relocation replay admits51 and links42→0→42→0
-with210 checked entry bytes and matching separate-native workload windows.
-Two previously linked scalar roots were removed by the explicit native list:
-msr_set_bit and msr_clear_bit. The catalog-free source path now uses the same
-per-root boundary context and root readback as the census path. It narrows
-registrations/aliases and their associated contracts for the measured root;
-all other declaration lines stay verbatim and the existing C++ reader still
-checks every import. Thirteen host controls pass. A real LLVM NativeSet control
-reproduces body removal without protection and retains it with protection.
-The final KVM revalidation follows;there is no new-link credit yet.
-[Root controls](source-refresh-20261018-01-data/root-protection.csv),
-[Image types](source-refresh-20261018-01-data/image-types.csv).
+Earlier diagnostics remain explicit. The historical broad native catalog
+first selected boundaries outside the actual31-entry image;the explicit-set
+attempt then exposed missing extern declarations and same-TU assembler aliases.
+Three five-root source-admission guests respectively stop on unresolved imports,
+a nullable native argument,and ambiguous kernel types. A larger integration
+attempt omitted retained bitcode's --source-btf relocation argument and used
+stale instruction IDs;its one admission receives no link credit. Correcting the
+argument gives51 admissions/42 settled links before root protection restores
+53/44. All208 source outcomes are retained as compact data. There are six
+source-admission boots and four native/replacement boots,ten total;the final
+result uses one source boot plus a separate runtime pair.
+[Attempts](source-refresh-20261018-01-data/diagnostic-attempts.csv),
+[boots](source-refresh-20261018-01-data/boot-counts.csv).
+
+The final command uses tools/rt.py source --through run,which delegates to the
+common tools/rt.py batch --interface named service. Both runtime guests have
+4GiB/four CPUs and use the same BusyBox/file/process workload plus CPU3
+hotplug. Native is a separate boot of the L1-enabled native Linux image with
+the original bindings,not a newly built stock kernel. Removable count-only
+sampling sees16 existing entries:four calls across two already witnessed
+functions,and fourteen sampled functions with zero calls. Twenty-eight linked
+functions are unsampled. Per-function equivalence and per-call median/tail
+cost remain unmeasured;the bounded workload comparison is not a proof of every
+function's state effects. Actual compiler binaries/plugins are recorded;the
+retained componentizer BPF codegen driver rejects --version,and is identified
+by its actual binary hash instead. Kernel verifier/JIT code,budgets and all
+prototype/layout/field guards remain unchanged in this step.
+[Commands](source-refresh-20261018-01-data/live/named-commands.csv),
+[workload](source-refresh-20261018-01-data/live/named-workload.csv),
+[positive counts](source-refresh-20261018-01-data/positive-cpu-counts.csv),
+[compiler identities](source-refresh-20261018-01-data/compiler-identities.csv).
+
+The final source command takes197.572s,including preparation and its three
+boots;its runtime guest pair takes33.924s. New linked/hour is0 in both scopes.
+Repeated44-link revalidation rates are not headline growth or sustained lane
+throughput. Earlier image rebuilding and diagnosis are outside those intervals.
+[Guest interval](source-refresh-20261018-01-data/throughput.csv),
+[command interval](source-refresh-20261018-01-data/integration-throughput.csv).
+Existing per-function quiescence and code-binding rollback journals are used.
+There is no atomic44-entry switch,forced-failure guest,application-effect
+rollback,layout migration or new per-process compatibility/usefulness result.
+PoCs5/6 remain unaccepted with their timeboxes closed. Only the next image's
+five compact inputs are retained for follow-on scoped work.
+[Next inputs](source-refresh-20261018-01-data/retained-inputs.csv).

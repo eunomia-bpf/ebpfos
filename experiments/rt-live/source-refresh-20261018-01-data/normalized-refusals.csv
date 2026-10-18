@@ -1,0 +1,8 @@
+class,functions
+missing_entry_patch_site,8
+current_task_initializer,3
+missing_image_binding,2
+store_field_authority,1
+percpu_pointer_bounds,1
+cold_link:entry_check,1
+missing_native_mutex_lock,1
