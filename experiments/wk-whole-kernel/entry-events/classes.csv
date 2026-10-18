@@ -1,0 +1,6 @@
+cause,functions,owner
+native_entry: no entry trace site,4,RT
+native_entry: argument contract unavailable,1,P/V
+assembly: inline asm,0,P
+codegen: unimplemented opcode,0,U
+dependency not compiled,0,P/U/V/SC

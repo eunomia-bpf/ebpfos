@@ -1,0 +1,6 @@
+function,offered,basis
+event_trigger_register,False,shared ordinary-entry preparer; no emitted object
+event_trigger_set_filter,False,shared ordinary-entry preparer; no emitted object
+perf_trace_buf_update,False,shared ordinary-entry preparer; no emitted object
+event_trigger_unregister,False,shared ordinary-entry preparer; no emitted object
+trace_event_get_offsets,False,shared ordinary-entry preparer; no emitted object

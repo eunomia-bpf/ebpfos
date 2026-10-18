@@ -1,0 +1,10 @@
+table,bytes,byte_identical,new_compiler_or_KVM_calls,real_runtime_receipts
+blocking-callees.csv,145,True,0,0
+busybox-first-stop-delta.csv,158,True,0,0
+classes.csv,205,True,0,0
+first-stops.csv,470,True,0,0
+headline-delta.csv,77,True,0,0
+per-function.csv,1088,True,0,0
+per-subprogram.csv,40,True,0,0
+runtime-loads.csv,207,True,0,0
+runtime-refusals.csv,768,True,0,0

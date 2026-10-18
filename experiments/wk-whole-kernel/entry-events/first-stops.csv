@@ -1,0 +1,6 @@
+function,stage,cause,owner,instruction,diagnostic
+event_trigger_register,cold preparation,native_entry: no entry trace site,RT,,{}
+event_trigger_set_filter,cold preparation,native_entry: no entry trace site,RT,,{}
+perf_trace_buf_update,cold preparation,native_entry: argument contract unavailable,P/V,,{}
+event_trigger_unregister,cold preparation,native_entry: no entry trace site,RT,,{}
+trace_event_get_offsets,cold preparation,native_entry: no entry trace site,RT,,{}

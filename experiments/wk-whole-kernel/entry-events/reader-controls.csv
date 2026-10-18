@@ -1,0 +1,5 @@
+control,passed,new_compiler_or_KVM_calls
+all observed preparations refused; no guest invented,True,0
+positive offer requires live receipts,True,0
+positive offer requires loader receipts,True,0
+10 existing body/load attribution controls,True,0

@@ -1,0 +1,6 @@
+function,status,stage,reason,diagnostic
+event_trigger_register,native,emit,native-entry: no_entry_trace_site,{}
+event_trigger_set_filter,native,emit,native-entry: no_entry_trace_site,{}
+perf_trace_buf_update,native,emit,native-entry: emitted_native_contract_argument_0,{}
+event_trigger_unregister,native,emit,native-entry: no_entry_trace_site,{}
+trace_event_get_offsets,native,emit,native-entry: no_entry_trace_site,{}

@@ -1,0 +1,6 @@
+function,stage,cause,owner,instruction,processed,stop_subprogram,source_scope
+event_trigger_register,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-entry-events-20261018T063050Z/entry/prepare
+event_trigger_set_filter,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-entry-events-20261018T063050Z/entry/prepare
+perf_trace_buf_update,cold preparation,native_entry: argument contract unavailable,P/V,,,,results/wk-entry-events-20261018T063050Z/entry/prepare
+event_trigger_unregister,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-entry-events-20261018T063050Z/entry/prepare
+trace_event_get_offsets,cold preparation,native_entry: no entry trace site,RT,,,,results/wk-entry-events-20261018T063050Z/entry/prepare

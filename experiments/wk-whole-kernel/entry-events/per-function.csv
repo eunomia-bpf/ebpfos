@@ -1,0 +1,6 @@
+function,source,scheduler,canonical_BusyBox,source_compiled,source_own_admitted,source_complete_load_admitted,entry_emitted,entry_own_verdict,complete_entry_load_verdict,all_eBPF_closure_complete,linked,cause,instruction
+event_trigger_register,kernel-src/kernel/trace/trace_events_trigger.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: no entry trace site,
+event_trigger_set_filter,kernel-src/kernel/trace/trace_events_trigger.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: no entry trace site,
+perf_trace_buf_update,kernel-src/kernel/trace/trace_event_perf.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: argument contract unavailable,
+event_trigger_unregister,kernel-src/kernel/trace/trace_events_trigger.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: no entry trace site,
+trace_event_get_offsets,kernel-src/kernel/trace/trace_events.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: no entry trace site,
