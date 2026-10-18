@@ -1,0 +1,4 @@
+group,functions,before_compiled,after_compiled,before_admitted,after_admitted,advanced,admitted,lost
+scalar pointer load,250,171,171,0,0,23,0,0
+regression/hub control,29,29,29,25,25,0,0,0
+all,279,200,200,25,25,23,0,0

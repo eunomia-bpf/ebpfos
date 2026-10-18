@@ -1,0 +1,2 @@
+records,record_bytes,native_sha256,compiled_sha256,differences,processed_instructions,scope
+2048,96,6729b29d277b8b9e7aad8272388be431be106c8d3b2b22aeaab8360969aa6dfa,6729b29d277b8b9e7aad8272388be431be106c8d3b2b22aeaab8360969aa6dfa,0,266,private record pointer-bit equality and scalar reads with source NULL checks; not original Linux execution

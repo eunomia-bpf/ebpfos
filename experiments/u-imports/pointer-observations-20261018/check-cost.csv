@@ -1,0 +1,25 @@
+root,function,before_checks,after_checks,added_checks,per_call_cycles,scope
+thread_group_cputime,__ebpfos_read_64_a8_volatile.2,0,1,1,unmeasured,final compiler IR NULL comparisons and failure edges; not executed counts
+r_start,__ebpfos_read_64_a8.1,0,1,1,unmeasured,final compiler IR NULL comparisons and failure edges; not executed counts
+irq_affinity_list_proc_write,__ebpfos_read_64_a8,0,1,1,unmeasured,final compiler IR NULL comparisons and failure edges; not executed counts
+irq_affinity_proc_write,__ebpfos_read_64_a8,0,1,1,unmeasured,final compiler IR NULL comparisons and failure edges; not executed counts
+tracing_syscall_buf_write,__ebpfos_read_64_a8,0,1,1,unmeasured,final compiler IR NULL comparisons and failure edges; not executed counts
+trace_empty,__ebpfos_read_64_a8,0,1,1,unmeasured,final compiler IR NULL comparisons and failure edges; not executed counts
+trace_probe_register_event_call,__ebpfos_read_64_a8,0,1,1,unmeasured,final compiler IR NULL comparisons and failure edges; not executed counts
+__bpf_prog_free,__ebpfos_read_64_a8,0,1,1,unmeasured,final compiler IR NULL comparisons and failure edges; not executed counts
+bpf_prog_jit_attempt_done,__ebpfos_read_64_a8,0,1,1,unmeasured,final compiler IR NULL comparisons and failure edges; not executed counts
+__bpf_prog_map_compatible,__ebpfos_read_64_a8,0,1,1,unmeasured,final compiler IR NULL comparisons and failure edges; not executed counts
+bpf_jit_prog_release_other,__ebpfos_read_64_a8,0,1,1,unmeasured,final compiler IR NULL comparisons and failure edges; not executed counts
+xol_fault,__ebpfos_read_64_a16,0,1,1,unmeasured,final compiler IR NULL comparisons and failure edges; not executed counts
+find_lock_task_mm,__ebpfos_read_64_a8_volatile,0,1,1,unmeasured,final compiler IR NULL comparisons and failure edges; not executed counts
+filemap_page_mkwrite,__ebpfos_read_64_a8,0,1,1,unmeasured,final compiler IR NULL comparisons and failure edges; not executed counts
+balance_dirty_pages_ratelimited_flags,__ebpfos_read_64_a8,0,1,1,unmeasured,final compiler IR NULL comparisons and failure edges; not executed counts
+shmem_swap_usage,__ebpfos_read_64_a8,0,1,1,unmeasured,final compiler IR NULL comparisons and failure edges; not executed counts
+shmem_statfs,__ebpfos_read_64_a16,0,1,1,unmeasured,final compiler IR NULL comparisons and failure edges; not executed counts
+shmem_file_splice_read,__ebpfos_read_64_a8,0,1,1,unmeasured,final compiler IR NULL comparisons and failure edges; not executed counts
+take_rmap_locks,__ebpfos_read_64_a8,0,1,1,unmeasured,final compiler IR NULL comparisons and failure edges; not executed counts
+drop_rmap_locks,__ebpfos_read_64_a8,0,1,1,unmeasured,final compiler IR NULL comparisons and failure edges; not executed counts
+chown_common,__ebpfos_read_64_a8,0,1,1,unmeasured,final compiler IR NULL comparisons and failure edges; not executed counts
+chown_common,__ebpfos_read_64_a8_volatile,0,1,1,unmeasured,final compiler IR NULL comparisons and failure edges; not executed counts
+chmod_common,__ebpfos_read_64_a8,0,1,1,unmeasured,final compiler IR NULL comparisons and failure edges; not executed counts
+chmod_common,__ebpfos_read_64_a8_volatile,0,1,1,unmeasured,final compiler IR NULL comparisons and failure edges; not executed counts

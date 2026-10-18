@@ -2649,16 +2649,23 @@ static unsigned readonlyChains(Module &module) {
         // independently of the pointer's other consumers. No capability follows.
         for(Instruction &use:instructions(function)) {
           auto *read=dyn_cast<LoadInst>(&use);
-          if(!read || read->isAtomic() || !read->getType()->isIntegerTy() ||
+          if(!read || read->isAtomic())continue;
+          bool pointerBits=addressBits && read->getType()->isPointerTy() &&
+              ordinarySlot(*read);
+          if(!pointerBits && (!read->getType()->isIntegerTy() ||
               (read->getType()->getIntegerBitWidth()!=8 &&
                read->getType()->getIntegerBitWidth()!=16 &&
                read->getType()->getIntegerBitWidth()!=32 &&
-               read->getType()->getIntegerBitWidth()!=64))continue;
+               read->getType()->getIntegerBitWidth()!=64)))continue;
           int64_t offset=0;
           if(GetPointerBaseWithConstantOffset(read->getPointerOperand(),offset,
               module.getDataLayout())!=load)continue;
           uint64_t bytes=sourceRecord->getSizeInBits()/8;
-          uint64_t width=read->getType()->getIntegerBitWidth()/8;
+          // A pointer representation read through bounded memory also
+          // returns ordinary address bits. Its source qualifiers must permit
+          // that observation; neither stores nor native consumers acquire a
+          // capability from the integer result of the checked reader.
+          uint64_t width=pointerBits ? 8 : read->getType()->getIntegerBitWidth()/8;
           if(offset<0 || uint64_t(offset)>bytes || width>bytes-uint64_t(offset) ||
               addressBits)
             selected.insert(read);

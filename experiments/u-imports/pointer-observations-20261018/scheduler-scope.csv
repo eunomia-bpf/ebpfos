@@ -1,0 +1,14 @@
+id,function,group,before_compiled,after_compiled,before_admitted,after_admitted,advanced,lost,before_stage,after_stage,before_pc,after_pc,before_stop,after_stop
+4321,sched_change_end,scalar pointer load,0,0,0,0,0,0,types,types,,,"direct call in sched_change_end: void (ptr, ptr, i64) line=11250
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":25,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":1,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":33,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+","direct call in sched_change_end: void (ptr, ptr, i64) line=11250
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":25,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":1,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":33,""prototypes"":0,""read_chain_loads"":7,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+4549,task_rq_unlock.4934,regression/hub control,1,1,1,1,0,0,ready,ready,,,,
+4334,task_rq_unlock,regression/hub control,1,1,1,1,0,0,ready,ready,,,,
+4399,__sched_fork,regression/hub control,1,1,0,0,0,0,ready,ready,,,R1 is not a scalar,R1 is not a scalar
+4691,thread_group_cputime,scalar pointer load,1,1,0,0,1,0,ready,ready,96,171,R7 invalid mem access 'scalar',R1 type=scalar expected=fp

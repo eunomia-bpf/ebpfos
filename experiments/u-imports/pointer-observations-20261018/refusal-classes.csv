@@ -1,0 +1,8 @@
+category,functions
+native-entry: outside_live_core_text,4
+missing_source_or_native_entry,1
+native-entry: no_entry_trace_site,1
+physical_result_register,1
+nonregister_argument,1
+cold_link:entry_check,1
+native-entry: emitted_native_contract_argument_1,1

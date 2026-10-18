@@ -1,0 +1,16 @@
+function,version,slot,rc
+msr_event_init,1,5,0
+__icl_update_topdown_event,1,0,0
+cache_ap_offline,1,1,0
+intel_perf_event_update_pmc,1,4,0
+x86_default_set_root_pointer,1,14,0
+x86_has_pat_wp,1,15,0
+set_cpu_online,1,10,0
+cpuhp_kick_ap,1,3,0
+set_cpu_possible,1,11,0
+notify_cpu_starting,1,6,0
+perf_swevent_event,1,8,0
+perf_swevent_overflow,1,9,0
+task_clock_event_update,1,12,0
+cpu_clock_event_update,1,2,0
+tty_encode_baud_rate,1,13,0
