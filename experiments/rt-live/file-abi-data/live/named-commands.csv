@@ -1,0 +1,5 @@
+command,operation,errno,recovery_errno,recovery_pending,partial,active
+0,link_all,0,0,False,True,"[""file_seek_cur_needs_f_lock"", ""generic_file_open"", ""generic_file_rw_checks"", ""pipe_lock"", ""pipe_unlock"", ""vfs_setpos""]"
+1,unlink,0,0,False,False,[]
+2,rollback,0,0,False,False,"[""file_seek_cur_needs_f_lock"", ""generic_file_open"", ""generic_file_rw_checks"", ""pipe_lock"", ""pipe_unlock"", ""vfs_setpos""]"
+3,rollback,0,0,False,False,[]

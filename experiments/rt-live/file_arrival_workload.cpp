@@ -25,6 +25,16 @@ int main(){
   check("truncate-file",ftruncate(fd,4096),0);check("seek-new-end",lseek(alias,0,SEEK_END),4096);
   auto *mapping=(unsigned char*)mmap(nullptr,4096,PROT_READ,MAP_SHARED,fd,0);check("shared-map",mapping!=MAP_FAILED,1);
   if(mapping==MAP_FAILED)return 4;check("mapped-file-data",memcmp(mapping,data,4096)==0,1);check("unmap-file",munmap(mapping,4096),0);
+  int output=open("/tmp/rt-arrival-copy",O_CREAT|O_TRUNC|O_RDWR|O_CLOEXEC,0600);check("copy-output-open",output>=0,1);if(output<0)return 8;
+  off_t source_offset=0,output_offset=0;
+  check("copy-file-range",syscall(SYS_copy_file_range,fd,&source_offset,output,&output_offset,33,0),33);
+  check("copy-source-offset",source_offset,33);check("copy-output-offset",output_offset,33);
+  check("copy-preserves-shared-cursor",lseek(alias,0,SEEK_CUR),4096);check("copy-preserves-target-cursor",lseek(output,0,SEEK_CUR),0);
+  check("copy-content-read",pread(output,readback,33,0),33);check("copy-content",memcmp(readback,data,33)==0,1);
+  int readonly=open("/tmp/rt-arrival-copy",O_RDONLY|O_CLOEXEC);check("copy-readonly-open",readonly>=0,1);if(readonly<0)return 9;
+  source_offset=0;output_offset=0;errno=0;
+  check("copy-readonly-target",syscall(SYS_copy_file_range,fd,&source_offset,readonly,&output_offset,1,0),-1);check("copy-readonly-errno",errno,EBADF);
+  check("copy-readonly-close",close(readonly),0);check("copy-output-close",close(output),0);check("copy-output-unlink",unlink("/tmp/rt-arrival-copy"),0);
   check("close-alias",close(alias),0);check("close-file",close(fd),0);check("unlink-file",unlink("/tmp/rt-arrival-file"),0);
   int pipes[2];check("pipe-create",pipe2(pipes,O_CLOEXEC),0);int writer=dup(pipes[1]);check("pipe-writer-alias",writer>=0,1);
   check("pipe-buffer-size",fcntl(pipes[0],F_GETPIPE_SZ)>=4096,1);check("pipe-set-size",fcntl(pipes[0],F_SETPIPE_SZ,4096),4096);

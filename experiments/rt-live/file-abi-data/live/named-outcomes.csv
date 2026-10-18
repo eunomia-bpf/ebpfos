@@ -1,0 +1,16 @@
+command,function,reason,stage,errno,applied,candidate
+0,vfs_setpos,linked,current_image_verified,0,True,1
+0,generic_file_open,linked,current_image_verified,0,True,1
+0,generic_file_rw_checks,linked,current_image_verified,0,True,1
+0,pipe_unlock,linked,current_image_verified,0,True,1
+0,pipe_lock,linked,current_image_verified,0,True,1
+0,get_pipe_info,not_verified_current_image,catalog,-2,False,0
+0,inode_set_ctime_to_ts,not_verified_current_image,catalog,-2,False,0
+0,file_seek_cur_needs_f_lock,linked,current_image_verified,0,True,1
+0,simple_inode_init_ts,not_verified_current_image,catalog,-2,False,0
+1,file_seek_cur_needs_f_lock,unlinked,resident,0,True,0
+1,generic_file_open,unlinked,resident,0,True,0
+1,generic_file_rw_checks,unlinked,resident,0,True,0
+1,pipe_lock,unlinked,resident,0,True,0
+1,pipe_unlock,unlinked,resident,0,True,0
+1,vfs_setpos,unlinked,resident,0,True,0

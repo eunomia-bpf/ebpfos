@@ -1,0 +1,5 @@
+run,arm,windows,checks,failed
+first,native,1,424,0
+first,compiled,5,2120,0
+copy,native,1,536,0
+copy,compiled,5,2680,0

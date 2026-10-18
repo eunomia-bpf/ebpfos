@@ -1,0 +1,7 @@
+function,calls,median_extra_ns,p99_extra_ns,scope
+file_seek_cur_needs_f_lock,0,,,count-only; no timing study
+generic_file_open,0,,,count-only; no timing study
+generic_file_rw_checks,32,,,count-only; no timing study
+pipe_lock,48,,,count-only; no timing study
+pipe_unlock,48,,,count-only; no timing study
+vfs_setpos,0,,,count-only; no timing study

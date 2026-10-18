@@ -7,6 +7,15 @@ RT's named link service. It shares the existing compiler passes, writer-table
 analysis, entry preparation, KVM transport and native differential workload.
 There is no additional linker or per-function runner.
 
+Configured unmodified C sources can use the same command. A row supplies
+`source: "/configured/source/fs/read_write.c"`, `source_build` (the matching
+Kbuild directory), and `source_command: "fs/.read_write.o.cmd"`; pass
+`--source-plugin TOOLS/source-boundaries.so`. The front end compiles each TU
+once before extracting the named originals. This can resolve a stale incoming
+record layout that relocation alone cannot fix; every body and entry still
+needs its ordinary current-image checks. The [file replay](../experiments/rt-live/file-abi-analysis.md)
+retains both the repaired layouts and new compiler/load/entry refusals.
+
 The JSON or gzipped JSON manifest is a list of records:
 
 ```json

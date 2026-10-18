@@ -1,0 +1,4 @@
+function,reason,stage,errno,applied,candidate
+get_pipe_info,not_verified_current_image,catalog,-2,False,0
+inode_set_ctime_to_ts,not_verified_current_image,catalog,-2,False,0
+simple_inode_init_ts,not_verified_current_image,catalog,-2,False,0

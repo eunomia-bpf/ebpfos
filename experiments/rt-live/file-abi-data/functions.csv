@@ -1,0 +1,35 @@
+id,function,compiled,admitted,stage,entry,refusal
+10981,mempool_free_pages,True,False,ready,not_offered,libbpf: failed to find BTF for extern '__free_pages' [39] section: -2
+11082,folio_mark_dirty_lock,True,False,ready,not_offered,libbpf: failed to find BTF for extern '__folio_lock' [122] section: -2
+11132,pagecache_get_page,True,False,ready,not_offered,Possibly NULL pointer passed to trusted arg4
+11408,shmem_file_open,True,False,ready,not_offered,libbpf: failed to find BTF for extern 'generic_file_open' [731] section: -2
+11457,shmem_alloc_inode,True,False,ready,not_offered,R1 must be referenced or trusted
+12773,memfd_get_seals,True,False,ready,not_offered,libbpf: failed to find BTF for extern 'shmem_mapping' [115] section: -2
+12775,memfd_check_seals_mmap,True,False,ready,not_offered,libbpf: failed to find BTF for extern 'shmem_mapping' [118] section: -2
+12794,generic_file_open,True,True,ready,emitted,
+12845,vfs_setpos,True,True,ready,emitted,
+12854,generic_file_rw_checks,True,True,ready,emitted,
+12858,generic_file_llseek_size,True,False,ready,not_offered,libbpf: failed to find BTF for extern 'file_seek_cur_needs_f_lock' [135] section: -2
+13084,pipe_unlock,True,True,ready,emitted,
+13085,pipe_lock,True,True,ready,emitted,
+13124,get_pipe_info,True,True,ready,native,native-entry: replacement_result_not_scalar_or_void
+13130,inode_permission,False,False,types,not_offered,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+scalar_value_abi make_vfsuid values=2
+scalar_value_abi make_vfsgid values=2
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in inode_permission: i32 (ptr, ptr, i32) line=578
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":14,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":1,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":17,""prototypes"":1,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+13385,__d_alloc,False,False,types,not_offered,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+pointer_result_abi __d_alloc
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in __d_alloc: i32 (ptr) line=1861
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":1,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":28,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+13462,inode_set_ctime_to_ts,True,True,ready,native,native_omits_used_formal
+13611,file_seek_cur_needs_f_lock,True,True,ready,emitted,
+13925,simple_inode_init_ts,True,True,ready,native,native_omits_used_formal
