@@ -12,6 +12,7 @@ RT-gap-reserved-02,RT,results/rt-link-gap-20261018-01/reserved-02,experiments/rt
 RT-gap-reserved-03,RT,results/rt-link-gap-20261018-01/reserved-03,experiments/rt-live/link-gap-data/reserved-03/functions.csv,experiments/rt-live/link-gap-analysis.md,93,0,93,0,0,0,0
 RT-gap-reserved-05,RT,results/rt-link-gap-20261018-01/reserved-05,experiments/rt-live/link-gap-data/reserved-05/functions.csv,experiments/rt-live/link-gap-analysis.md,18,0,18,0,0,0,0
 U-allocator-entry-20261018,U,results/u-record-pointer-choices-20261018,experiments/u-imports/allocator-entry-20261018/live/functions.csv,experiments/u-imports/allocator-entry-20261018/analysis.md,2,1,1,0,0,2,0
+U-entry-storage-20261018,U,results/u-entry-storage-20261018,experiments/u-imports/entry-storage-20261018/live/functions.csv,experiments/u-imports/entry-storage-20261018/analysis.md,5,5,0,2,0,2,0
 U-field-storage-layout-20261017,U,results/u-field-layout-20261017,experiments/u-imports/field-storage-layout-20261017/live/functions.csv,experiments/u-imports/field-storage-layout-20261017/analysis.md,32,32,0,0,0,0,0
 U-nominal-read-inputs-20261018,U,results/u-nominal-read-inputs-20261018,experiments/u-imports/nominal-read-inputs-20261018/live/functions.csv,experiments/u-imports/nominal-read-inputs-20261018/analysis.md,2,2,0,0,0,0,0
 U-field-writer-spans-20261017,U,results/u-field-writer-spans-20261017/ready-run-receipts,experiments/u-imports/field-writer-spans-20261017/live/compiled-linked.csv,experiments/u-imports/field-writer-spans-20261017/analysis.md,9,0,9,0,0,0,0
@@ -57,10 +58,11 @@ WK-task-agent-transport,WK/EV,results/wk-task-agent-transport-20261017T135240Z,e
 RT-task-sleeping,RT,results/rt-task-sleeping-20261017-01,experiments/rt-live/task-sleeping-data/explicit-routing.csv,experiments/rt-live/task-sleeping-analysis.md,10,3,7,2,0,1,0
 RT-task-derive,RT,results/rt-task-derive-20261017-01,experiments/rt-live/task-derive-data/derived-bindings.csv,experiments/rt-live/task-derive-analysis.md,11,11,0,2,0,1,0
 RT-file-effects,RT,results/rt-file-effects-20261018-01,experiments/rt-live/file-effects-data/compiled-bindings.csv,experiments/rt-live/file-effects-analysis.md,13,13,0,2,1,1,0
+RT-file-exit,RT,results/rt-file-exit-20261018-01,experiments/rt-live/file-exit-data/compiled-bindings.csv,experiments/rt-live/file-exit-analysis.md,28,21,7,2,7,2,0
 RT-file-flags,RT,results/rt-append-rollback-20261018-01,experiments/rt-live/file-flags-data/compiled-bindings.csv,experiments/rt-live/file-flags-analysis.md,16,16,0,2,2,1,0
 RT-file-journal,RT,results/rt-resize-journal-20261018-01,experiments/rt-live/file-journal-data/compiled-bindings.csv,experiments/rt-live/file-journal-analysis.md,16,16,0,2,2,1,0
 RT-file-resize,RT,results/rt-truncate-20261018-01,experiments/rt-live/file-resize-data/compiled-bindings.csv,experiments/rt-live/file-resize-analysis.md,16,16,0,2,2,1,0
-RT-file-sleepable,RT,results/rt-file-sleepable-20261018-01,experiments/rt-live/file-sleepable-data/compiled-bindings.csv,experiments/rt-live/file-sleepable-analysis.md,26,21,5,2,7,1,0
+RT-file-sleepable,RT,results/rt-file-sleepable-20261018-01,experiments/rt-live/file-sleepable-data/compiled-bindings.csv,experiments/rt-live/file-sleepable-analysis.md,26,26,0,2,7,1,0
 RT-memory-shared,RT,results/rt-memory-shared-20261018-01,experiments/rt-live/memory-shared-data/compiled-bindings.csv,experiments/rt-live/memory-shared-analysis.md,12,12,0,2,0,1,0
 RT-personality,RT,results/rt-personality-20261018-01,experiments/rt-live/personality-data/compiled-bindings.csv,experiments/rt-live/personality-analysis.md,15,15,0,2,1,1,0
 RT-unshare,RT,results/rt-unshare-20261018-01,experiments/rt-live/unshare-data/compiled-bindings.csv,experiments/rt-live/unshare-analysis.md,14,14,0,2,1,1,0

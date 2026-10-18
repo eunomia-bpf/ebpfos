@@ -77,6 +77,12 @@ U-allocator-entry-20261018,decoded_nonzero_targets,16
 U-allocator-entry-20261018,controller_errors,0
 U-allocator-entry-20261018,normal_restored,2
 U-allocator-entry-20261018,failure_restored,2
+U-entry-storage-20261018,functions,5
+U-entry-storage-20261018,entry_byte_checks,50
+U-entry-storage-20261018,decoded_nonzero_targets,40
+U-entry-storage-20261018,controller_errors,0
+U-entry-storage-20261018,normal_restored,5
+U-entry-storage-20261018,failure_restored,5
 U-field-storage-layout-20261017,functions,32
 U-field-storage-layout-20261017,entry_byte_checks,320
 U-field-storage-layout-20261017,decoded_nonzero_targets,256
@@ -341,6 +347,13 @@ RT-file-effects,primary_guests,3
 RT-file-effects,diagnostic_guests,0
 RT-file-effects,timing_samples,0
 RT-file-effects,native_control_rows_are_not_equivalence_proof,True
+RT-file-exit,linked_exports,28
+RT-file-exit,explicit_compiled_calls,2941
+RT-file-exit,compiled_graph_checks,380
+RT-file-exit,primary_guests,3
+RT-file-exit,diagnostic_guests,0
+RT-file-exit,timing_samples,0
+RT-file-exit,native_control_rows_are_not_equivalence_proof,True
 RT-file-flags,linked_exports,16
 RT-file-flags,explicit_compiled_calls,942
 RT-file-flags,compiled_graph_checks,156
