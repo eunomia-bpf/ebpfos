@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+1608,its_apply_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1609,bhi_apply_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1610,tsa_apply_mitigation,1,admitted,0,,,,
+1611,spec_ctrl_bhi_dis,1,admitted,0,,,,
+1612,its_return_thunk,1,admitted,0,,,,
+1613,call_depth_return_thunk,1,admitted,0,,,,
+1614,__x86_return_thunk,1,admitted,0,,,,
+1615,srso_alias_return_thunk,1,admitted,0,,,,
+1616,srso_return_thunk,1,admitted,0,,,,
+1617,retbleed_return_thunk,1,admitted,0,,,,
+1618,spec_ctrl_disable_kernel_rrsba,1,admitted,0,,,,
+1619,spectre_v2_select_rsb_mitigation,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1620,cpu_show_meltdown,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1621,cpu_show_common,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1622,cpu_show_spectre_v1,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1623,cpu_show_spectre_v2,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1624,cpu_show_spec_store_bypass,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1625,cpu_show_l1tf,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1626,cpu_show_mds,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1627,cpu_show_tsx_async_abort,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1628,cpu_show_itlb_multihit,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1629,cpu_show_srbds,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1630,cpu_show_mmio_stale_data,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1631,cpu_show_retbleed,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1632,cpu_show_spec_rstack_overflow,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1633,cpu_show_gds,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1634,cpu_show_reg_file_data_sampling,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1635,cpu_show_old_microcode,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1636,cpu_show_indirect_target_selection,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1637,cpu_show_tsa,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1638,cpu_show_vmscape,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1639,__warn_thunk,1,admitted,0,,,,
+1640,arch_set_max_freq_ratio,1,admitted,0,,,,
+1641,arch_scale_cpu_capacity,1,admitted,0,,,,
+1642,__initstub__kmod_aperfmperf__227_546_bp_init_aperfmperfearly,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1643,bp_init_aperfmperf,1,admitted,0,,,,
+1644,init_counter_refs,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,0,V
+1645,bp_init_freq_invariance,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1646,intel_set_max_freq_ratio,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1647,freq_invariance_enable,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1648,slv_set_max_freq_ratio,1,admitted,0,,,,
+1649,skx_set_max_freq_ratio,1,admitted,0,,,,
+1650,knl_set_max_freq_ratio,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,4,V
+1651,core_set_max_freq_ratio,1,admitted,0,,,,
+1652,turbo_disabled,1,admitted,0,,,,
+1653,freq_invariance_set_perf_ratio,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1654,arch_enable_hybrid_capacity_scale,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1655,arch_set_cpu_capacity,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,40,40,U
+1656,arch_scale_freq_tick,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1657,disable_freq_invariance_workfn,1,admitted,0,,,,
+1658,arch_freq_get_on_cpu,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1659,ap_init_aperfmperf,1,admitted,0,,,,
+1660,clear_cpu_cap,1,admitted,0,,,,
+1661,do_clear_cpu_cap,1,not_checked,-22,call_structure: recursive call,,,SC
+1662,setup_clear_cpu_cap,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg0,8,8,V
+1663,check_cpufeature_deps,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1664,x86_feature_name,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1665,__initstub__kmod_umwait__425_246_umwait_init6,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1666,umwait_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1667,umwait_cpu_online,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1668,umwait_cpu_offline,1,admitted,0,,,,
+1669,max_time_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1670,max_time_store,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1671,umwait_update_control_msr,1,admitted,0,,,,

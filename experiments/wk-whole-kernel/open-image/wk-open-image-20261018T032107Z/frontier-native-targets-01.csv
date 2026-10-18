@@ -3,10 +3,10 @@ irqentry_enter,13,P
 irqentry_exit,13,P
 _dev_printk,12,P
 nvidia_force_enable_hpet,11,P
+on_each_cpu_cond_mask,8,P
 atomic_notifier_call_chain,7,P
 do_error_trap,7,P
 old_ich_force_enable_hpet,7,P
-on_each_cpu_cond_mask,7,P
 die,6,P
 double_rq_lock,6,P
 intel_get_event_constraints,6,P
@@ -64,6 +64,7 @@ pt_read_offset,3,P
 pt_update_head,3,P
 pull_dl_task,3,P
 pull_rt_task,3,P
+register_syscore,3,P
 requeue_task_rt,3,P
 setup_pebs_time,3,P
 sugov_get_util,3,P
@@ -124,6 +125,7 @@ fini_debug_store_on_cpu,2,P
 fixup_vdso_exception,2,P
 flip_smm_bit,2,P
 fpstate_reset,2,P
+freq_invariance_enable,2,P
 get_next_freq,2,P
 glc_get_event_constraints,2,P
 handle_level_irq,2,P
@@ -162,7 +164,6 @@ pt_topa_entry_for_page,2,P
 ptrace_fill_bp_fields,2,P
 push_dl_tasks,2,P
 push_rt_tasks,2,P
-register_syscore,2,P
 release_bts_buffer,2,P
 release_evntsel_nmi,2,P
 release_perfctr_nmi,2,P
@@ -175,6 +176,7 @@ speculation_ctrl_update_tif,2,P
 task_rq_unlock,2,P
 tick_nohz_user_enter_prepare.841,2,P
 tsc_enable_sched_clock,2,P
+umwait_update_control_msr,2,P
 update_spec_ctrl_cond,2,P
 user_single_step_report,2,P
 wait_for_common_io,2,P
@@ -226,6 +228,7 @@ arch_bp_generic_fields,1,P
 arch_cpu_idle_prepare,1,P
 arch_exit_to_user_mode_prepare,1,P
 boot_params_ksysfs_init,1,P
+bp_init_aperfmperf,1,P
 bts_buffer_free_aux,1,P
 bts_buffer_setup_aux,1,P
 bts_event_add,1,P
@@ -257,6 +260,7 @@ cpu_init_topology,1,P
 cpu_parse_early_param,1,P
 cpu_set_bug_bits,1,P
 cpudl_find,1,P
+cpufreq_quick_get,1,P
 cpufreq_register_notifier,1,P
 cpufreq_register_tsc_scaling,1,P
 create_setup_data_node,1,P
@@ -353,6 +357,7 @@ intel_pmu_pebs_late_setup,1,P
 intel_pmu_pebs_sched_task,1,P
 intel_pmu_set_acr_caused_constr,1,P
 intel_pmu_setup_lbr_filter,1,P
+intel_set_max_freq_ratio,1,P
 intel_snb_check_microcode,1,P
 intel_start_scheduling,1,P
 intel_stop_scheduling,1,P
@@ -469,6 +474,9 @@ trace_initcall_level_cb,1,P
 trace_initcall_start_cb,1,P
 trace_syscall_enter,1,P
 trace_syscall_exit,1,P
+umwait_cpu_offline,1,P
+umwait_cpu_online,1,P
+umwait_init,1,P
 unknown_nmi_error,1,P
 unsynchronized_tsc,1,P
 update_protect_slice,1,P
