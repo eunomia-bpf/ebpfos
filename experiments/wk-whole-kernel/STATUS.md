@@ -21,25 +21,25 @@ Open-boundary whole image: **2,745 own admitted /5,665 compiled /10,176 complete
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census. Real helpers and checked native calls are retained; no placeholder bodies. P9 caches and the sole frozen e98 census continue; coverage epochs stay twice daily.
 
-Cause snapshot: **9,664 measured** ([all normalized causes](../../docs/history/wk-runs/wk-round-20261018T072056Z/cause-snapshot.csv)).
+Cause snapshot: **10,176 measured** ([all normalized causes](../../docs/history/wk-runs/wk-round-20261018T073203Z/cause-snapshot.csv)).
 
 | Normalized first cause | Functions | Owner |
 |---|---:|---|
-| native-boundary: outside original function lacks a checked native binding | 2397 | P |
-| native-boundary: source ABI differs from matching-image FUNC_PROTO | 1109 | P |
-| kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage | 528 | U |
-| btf_prototype: native argument pointee must be scalar or a scalar-only struct | 504 | V |
-| ownership: # must be referenced or trusted | 376 | U |
+| native-boundary: outside original function lacks a checked native binding | 2615 | P |
+| native-boundary: source ABI differs from matching-image FUNC_PROTO | 1119 | P |
+| kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage | 585 | U |
+| btf_prototype: native argument pointee must be scalar or a scalar-only struct | 515 | V |
+| ownership: # must be referenced or trusted | 381 | U |
 
 | Additional visible class | Functions | Owner |
 |---|---:|---|
-| inline asm | 54 | P/U/V/SC |
+| inline asm | 62 | P/U/V/SC |
 | unimplemented opcode | 0 | P/U/V/SC |
 | dependency not compiled | 0 | P/U/V/SC |
 
-[Live cause ranks](open-image/wk-open-image-20261018T032107Z/frontier-analysis.md);[missing native targets by refused roots](../../docs/history/wk-runs/wk-round-20261018T072056Z/missing-native-targets.csv). Checked-boundary omissions are not [uncompiled-callee evidence](../../docs/history/wk-runs/wk-round-20261018T072056Z/uncompiled-callees.csv).
+[Live cause ranks](open-image/wk-open-image-20261018T032107Z/frontier-analysis.md);[missing native targets by refused roots](../../docs/history/wk-runs/wk-round-20261018T073203Z/missing-native-targets.csv). Checked-boundary omissions are not [uncompiled-callee evidence](../../docs/history/wk-runs/wk-round-20261018T073203Z/uncompiled-callees.csv).
 
-unverified: hint-able 1,206 / not hint-able 1,566 / unknown 143; hint ceiling 1,206 additional (conditional upper bound; later stops censored; 10,112/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261018T032107Z-hint-triage/analysis.md).
+unverified: hint-able 1,206 / not hint-able 1,571 / unknown 143; hint ceiling 1,206 additional (conditional upper bound; later stops censored; 10,176/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261018T032107Z-hint-triage/analysis.md).
 
 [Helper-isolated exit costs](../eval/helper-exit-costs/analysis.md):23,680 checked jobs/6 successful KVM boots;20 roots admit/release,0new names. Requester RSS26.24→2.49MB. BusyBox active/native-only **1.249–1.447×→1.002–1.077×**;helper copy/neighbor1.012–1.031×. Independent-guest histories remain;raw exits noisy. Select/restore API8.495/9.125µs,not pause/binding cost. [Prior loaded-floor evidence](../eval/exit-costs/analysis.md);initial socket boot retained as failure.
 

@@ -39,9 +39,9 @@ hint-able,37,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, 
 hint-able,38,pointer_provenance: # invalid mem access 'mem_or_null',1,V,1,0
 hint-able,39,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",1,V,1,0
 not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],301,P,301,0
-not hint-able,2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],157,P,0,157
+not hint-able,2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],161,P,0,161
 not hint-able,3,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],139,P,139,0
-not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",125,U,125,0
+not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",126,U,126,0
 not hint-able,5,other: # type=scalar expected=fp,117,P/V,89,28
 not hint-able,6,unresolved_symbol: unresolved extern or call binding,96,P,0,96
 not hint-able,7,memory_bounds: access beyond BTF type bounds,75,U,75,0
