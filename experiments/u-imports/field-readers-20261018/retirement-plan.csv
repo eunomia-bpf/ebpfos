@@ -1,0 +1,3 @@
+kind,path,files,symlinks,logical_bytes,archive,status
+owned build,.build/u-field-readers-20261018,9110,77,727537047,results/u-field-readers-20261018/build.tar.gz,pending post-push full verification
+captured raw output files,results/u-field-readers-20261018;only inventory members,5093,0,179748721,results/u-field-readers-20261018/evidence.tar.gz,pending post-push full verification

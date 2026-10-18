@@ -1,0 +1,3 @@
+kind,path,prefix,files,symlinks,logical_bytes,allocated_bytes,compressed_bytes,sha256,seconds
+owned build,results/u-field-readers-20261018/build.tar.gz,u-field-readers-20261018,9110,77,727537047,751419392,357032701,3655c39470394a5202c529cd06bd2a89a7fa3fff0a0019c831251ace2769c848,41.38102449197322
+raw evidence,results/u-field-readers-20261018/evidence.tar.gz,u-field-readers-20261018-raw,5094,0,179749117,198619136,178187162,283ad05698c1b6a3b153d6d411038bfc4e435644390c120ab15b63fb66b36ee0,6.634792998433113

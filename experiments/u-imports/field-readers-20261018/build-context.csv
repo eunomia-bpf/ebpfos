@@ -1,0 +1,5 @@
+role,value
+integration clean source,0ce475e2dde5fc4ccaafd99325904f281f44d22f
+rule commit,ab924d55695b5816d08716c7e5e75e7de2415e90
+LLVM,18.1.3
+owned committed paths,all7 exact;source5/docs2 match frozen bytes
