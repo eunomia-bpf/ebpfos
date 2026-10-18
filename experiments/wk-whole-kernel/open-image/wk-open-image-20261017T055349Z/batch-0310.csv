@@ -1,0 +1,66 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+19856,thermal_trip_is_bound_to_cdev,1,rejected,-13,other: pointer store: destination is not writable,30,V
+19857,get_tz_trend,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,22,V
+19858,__thermal_zone_get_temp,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,V
+19859,__thermal_cdev_update,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19860,__do_trace_cdev_update,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,P
+19861,thermal_cdev_update,0,not_compiled,,"native-boundary: native inline get_current in thermal_cdev_update: refused frame: non-scalar, computational",,V
+19862,thermal_cdev_update_nocheck,0,not_compiled,,"native-boundary: native inline get_current in thermal_cdev_update_nocheck: refused frame: non-scalar, compu",,V
+19863,thermal_thresholds_init,1,admitted,0,,,
+19864,thermal_thresholds_flush,0,not_compiled,,native-boundary,,V
+19865,__thermal_thresholds_flush,1,rejected,-13,other: pointer store: destination is not writable,20,V
+19866,thermal_thresholds_exit,0,not_compiled,,native-boundary,,V
+19867,thermal_thresholds_handle,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,395,U
+19868,thermal_thresholds_add,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19869,__thermal_thresholds_cmp,1,admitted,0,,,
+19870,thermal_thresholds_delete,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19871,thermal_thresholds_for_each,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+19872,step_wise_manage,0,not_compiled,,"native-boundary: native inline get_current in step_wise_manage: refused frame: non-scalar, computational or",,V
+19873,__do_trace_thermal_zone_trip.24068,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,55,V
+19874,int_pln_enable_setup,1,admitted,0,,,
+19875,thermal_clear_package_intr_status,1,admitted,0,,,
+19876,__initstub__kmod_therm_throt__462_595_thermal_throttle_init_device6,0,not_compiled,,native-boundary,,V
+19877,thermal_throttle_init_device,0,not_compiled,,"native-boundary: {""native_scalar_packets"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwar",,V
+19878,thermal_throttle_online,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19879,thermal_throttle_offline,1,rejected,-22,ownership: # must be referenced or trusted,58,U
+19880,therm_throt_device_show_core_throttle_total_time_ms,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19881,therm_throt_device_show_core_throttle_max_time_ms,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19882,therm_throt_device_show_core_throttle_count,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19883,throttle_active_work,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19884,get_therm_status,1,admitted,0,,,
+19885,therm_throt_device_show_package_power_limit_count,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19886,therm_throt_device_show_package_throttle_total_time_ms,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19887,therm_throt_device_show_package_throttle_max_time_ms,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19888,therm_throt_device_show_package_throttle_count,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19889,therm_throt_device_show_core_power_limit_count,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19890,intel_thermal_interrupt,0,not_compiled,,native-boundary: native inline __rdmsr in intel_thermal_interrupt: refused frame: intermediate inline value,,V
+19891,therm_throt_process,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19892,x86_thermal_enabled,1,admitted,0,,,
+19893,therm_lvt_init,1,admitted,0,,,
+19894,intel_init_thermal,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19895,refresh_frequency_limits,0,not_compiled,,native-boundary,,V
+19896,cpufreq_set_policy,0,not_compiled,,"native-boundary: native inline variable__ffs in cpufreq_set_policy: refused frame: non-scalar, computationa",,V
+19897,__resolve_freq,0,not_compiled,,native-boundary,,V
+19898,__do_trace_cpu_frequency_limits,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,V
+19899,cpufreq_init_governor,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19900,cpufreq_start_governor,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19901,cpufreq_verify_current_freq,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19902,cpufreq_freq_transition_begin,0,not_compiled,,"native-boundary: native inline get_current in cpufreq_freq_transition_begin: refused frame: non-scalar, com",,V
+19903,cpufreq_freq_transition_end,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19904,cpufreq_notify_transition,0,not_compiled,,"native-boundary: native inline variable__ffs in cpufreq_notify_transition: refused frame: non-scalar, compu",,V
+19905,__do_trace_cpu_frequency,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,V
+19906,have_governor_per_policy,1,admitted,0,,,
+19907,get_governor_parent_kobj,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),28,V
+19908,get_cpu_idle_time,1,admitted,0,,,
+19909,disable_cpufreq,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+19910,cpufreq_update_policy,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19911,cpufreq_cpu_get,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",34,V
+19912,cpufreq_policy_refresh,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19913,cpufreq_update_limits,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19914,cpufreq_unregister_notifier,0,not_compiled,,"native-boundary: native inline get_current in cpufreq_unregister_notifier: refused frame: non-scalar, compu",,V
+19915,cpufreq_unregister_governor,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,21,V
+19916,cpufreq_unregister_driver,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+19917,show_boost,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19918,store_boost,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+19919,policy_set_boost,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
