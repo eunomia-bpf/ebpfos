@@ -99,14 +99,25 @@ intel_pebs_aliases_ivb,363,kernel-src/arch/x86/events/intel/core.c,False,False,F
 intel_pebs_aliases_skl,368,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-writer-spans-20261017
 intel_pebs_aliases_snb,362,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-writer-spans-20261017
 iput_not_last,13470,kernel-src/fs/inode.c,False,True,False,other module,WK-ready-entry-round4
+k_lock,17927,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,other module,RT-gap-batch-04
+lock_device_hotplug,18640,kernel-src/drivers/base/core.c,False,False,False,other module,RT-gap-batch-04
+lock_device_hotplug_sysfs,18492,kernel-src/drivers/base/core.c,False,False,False,other module,RT-gap-batch-04
+lock_vector_lock,2103,kernel-src/arch/x86/kernel/apic/vector.c,False,False,False,other module,RT-gap-batch-04
 m_stop,13768,kernel-src/fs/namespace.c,False,True,False,other module,WK-ready-entry-round4
+mask_8259A,1033,kernel-src/arch/x86/kernel/i8259.c,False,False,False,other module,RT-gap-batch-04
+mask_8259A_irq,1031,kernel-src/arch/x86/kernel/i8259.c,False,False,False,other module,RT-gap-batch-04
 may_open_dev,13246,kernel-src/fs/namei.c,False,True,False,other module,WK-ready-entry-round4
 may_write_xattr,13827,kernel-src/fs/xattr.c,False,True,False,other module,WK-ready-entry-round4
+misc_minor_alloc,18441,kernel-src/drivers/char/misc.c,False,False,False,other module,RT-gap-batch-04
+misc_seq_stop,18448,kernel-src/drivers/char/misc.c,False,False,False,other module,RT-gap-batch-04
+mp_irqdomain_activate,2244,kernel-src/arch/x86/kernel/apic/io_apic.c,False,False,False,other module,RT-gap-batch-04
+notify_hwp_interrupt,20187,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-gap-batch-04
 ns_match,14266,kernel-src/fs/nsfs.c,False,True,False,other module,WK-ready-entry-round4
 path_noexec,13061,kernel-src/fs/exec.c,False,True,False,other module,WK-ready-entry-round4
 perf_event_aux_pause,10415,kernel-src/kernel/events/core.c,False,False,False,other module,U-field-writer-spans-20261017
 perf_event_set_output,10630,kernel-src/kernel/events/core.c,False,False,False,other module,P-native-conditional-20261017
 pipe_double_lock,13086,kernel-src/fs/pipe.c,False,True,False,other module,U-object-writers-20261018
+platform_dev_attrs_visible,18809,kernel-src/drivers/base/platform.c,False,False,False,other module,RT-gap-batch-04
 prb_first_valid_seq,5309,kernel-src/kernel/printk/printk_ringbuffer.c,False,False,False,other module,P-sibling-parameter-contracts-20261018
 prb_next_seq,5310,kernel-src/kernel/printk/printk_ringbuffer.c,False,False,False,other module,P-sibling-parameter-contracts-20261018
 prepare_to_wait,4791,kernel-src/kernel/sched/wait.c,True,False,False,scheduler logic and initialization,U-loop-pointer-origins-20261017

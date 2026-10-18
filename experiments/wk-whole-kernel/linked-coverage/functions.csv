@@ -1720,6 +1720,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 6210,jiffies_to_clock_t,kernel/time,kernel-src/kernel/time/time.c,False,False,False,False,RT-batch-38
 6209,jiffies_to_timespec64,kernel/time,kernel-src/kernel/time/time.c,False,False,False,False,RT-batch-38
 17926,k_ascii,drivers/tty/vt,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,False,RT-batch-38
+17927,k_lock,drivers/tty/vt,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,False,RT-gap-batch-04
 17908,kbd_match,drivers/tty/vt,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,False,RT-batch-38
 3630,kernel_param_lock,kernel,kernel-src/kernel/params.c,False,False,False,False,RT-batch-38
 3629,kernel_param_unlock,kernel,kernel-src/kernel/params.c,False,False,False,False,RT-batch-38
@@ -1782,6 +1783,9 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 11859,list_lru_count_node,mm,kernel-src/mm/list_lru.c,False,False,False,False,RT-batch-38
 11858,list_lru_count_one,mm,kernel-src/mm/list_lru.c,False,False,False,False,RT-batch-38
 4800,local_clock,kernel/sched,kernel-src/kernel/sched/clock.c,True,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
+18640,lock_device_hotplug,drivers/base,kernel-src/drivers/base/core.c,False,False,False,False,RT-gap-batch-04
+18492,lock_device_hotplug_sysfs,drivers/base,kernel-src/drivers/base/core.c,False,False,False,False,RT-gap-batch-04
+2103,lock_vector_lock,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/vector.c,False,False,False,True,RT-gap-batch-04
 2837,lockdep_assert_cpus_held,kernel,kernel-src/kernel/cpu.c,False,False,False,False,RT-batch-38
 5207,log_buf_len_get,kernel/printk,kernel-src/kernel/printk/printk.c,False,False,False,False,RT-batch-38
 16427,lpit_read_residency_count_address,drivers/acpi,kernel-src/drivers/acpi/acpi_lpit.c,False,False,False,False,RT-batch-38
@@ -1801,6 +1805,8 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 11993,map_kernel_pages_prepare,mm,kernel-src/mm/memory.c,False,False,False,False,RT-batch-38
 8851,map_seq_stop,kernel/bpf,kernel-src/kernel/bpf/inode.c,False,False,False,False,RT-batch-38
 11222,mapping_evict_folio,mm,kernel-src/mm/truncate.c,False,False,False,False,RT-batch-38;WK-ready-mm
+1033,mask_8259A,arch/x86/kernel,kernel-src/arch/x86/kernel/i8259.c,False,False,False,False,RT-gap-batch-04
+1031,mask_8259A_irq,arch/x86/kernel,kernel-src/arch/x86/kernel/i8259.c,False,False,False,False,RT-gap-batch-04
 2231,mask_lapic_irq,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/io_apic.c,False,False,False,False,RT-batch-38
 16117,match_any,drivers/acpi,kernel-src/drivers/acpi/glue.c,False,False,False,False,RT-batch-38
 1064,match_id,arch/x86/kernel,kernel-src/arch/x86/kernel/probe_roms.c,False,False,False,False,RT-batch-38
@@ -1826,6 +1832,8 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 2624,memtype_reserve_io,arch/x86/mm/pat,kernel-src/arch/x86/mm/pat/memtype.c,False,False,False,False,RT-batch-38
 4468,migrate_task_rq_fair,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 12042,mincore_hugetlb,mm,kernel-src/mm/mincore.c,False,False,False,False,RT-batch-38
+18441,misc_minor_alloc,drivers/char,kernel-src/drivers/char/misc.c,False,False,False,False,RT-gap-batch-04
+18448,misc_seq_stop,drivers/char,kernel-src/drivers/char/misc.c,False,False,False,False,RT-gap-batch-04
 12045,mlock_drain_local,mm,kernel-src/mm/mlock.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 12047,mlock_drain_remote,mm,kernel-src/mm/mlock.c,False,False,False,True,RT-batch-38;WK-ready-entry-round2
 11616,mm_compute_batch,mm,kernel-src/mm/mm_init.c,False,False,False,False,RT-batch-38
@@ -1843,6 +1851,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 3444,mod_delayed_work_on,kernel,kernel-src/kernel/workqueue.c,False,False,False,False,RT-batch-38
 6324,mod_timer,kernel/time,kernel-src/kernel/time/timer.c,False,False,False,False,RT-batch-38
 6323,mod_timer_pending,kernel/time,kernel-src/kernel/time/timer.c,False,False,False,False,RT-batch-38
+2244,mp_irqdomain_activate,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/io_apic.c,False,False,False,False,RT-gap-batch-04
 2245,mp_irqdomain_deactivate,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/io_apic.c,False,False,False,False,RT-batch-38
 2242,mp_irqdomain_ioapic_idx,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/io_apic.c,False,False,False,False,RT-batch-38
 6396,msleep,kernel/time,kernel-src/kernel/time/sleep_timeout.c,False,False,False,False,RT-batch-38
@@ -1894,6 +1903,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 2071,noop_send_IPI_self,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/apic_noop.c,False,False,False,False,RT-batch-38
 2075,noop_wakeup_secondary_cpu,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/apic_noop.c,False,False,False,False,RT-batch-38
 232,not_visible,arch/x86/events,kernel-src/arch/x86/events/probe.c,False,False,False,False,RT-batch-38
+20187,notify_hwp_interrupt,drivers/cpufreq,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,False,RT-gap-batch-04
 9464,notsupp_get_next_key,kernel/bpf,kernel-src/kernel/bpf/bpf_task_storage.c,False,False,False,False,RT-batch-38
 4409,nr_context_switches,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4408,nr_context_switches_cpu,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
@@ -2013,6 +2023,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 20278,pit_set_periodic,drivers/clocksource,kernel-src/drivers/clocksource/i8253.c,False,False,False,False,RT-batch-38
 20279,pit_shutdown,drivers/clocksource,kernel-src/drivers/clocksource/i8253.c,False,False,False,False,RT-batch-38
 4517,place_entity,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
+18809,platform_dev_attrs_visible,drivers/base,kernel-src/drivers/base/platform.c,False,False,False,False,RT-gap-batch-04
 18807,platform_dma_cleanup,drivers/base,kernel-src/drivers/base/platform.c,False,False,False,False,RT-batch-38
 18806,platform_dma_configure,drivers/base,kernel-src/drivers/base/platform.c,False,False,False,False,RT-batch-38
 4011,platform_power_off_notify,kernel,kernel-src/kernel/reboot.c,False,False,False,False,RT-batch-38
