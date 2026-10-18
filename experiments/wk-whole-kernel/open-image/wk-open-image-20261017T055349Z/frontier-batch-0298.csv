@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+19088,software_node_property_present,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19089,software_node_read_int_array,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19090,software_node_read_string_array,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19091,software_node_get_name,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19092,software_node_get_name_prefix,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19093,software_node_get_parent,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19094,software_node_get_next_child,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19095,software_node_get_named_child_node,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19096,software_node_get_reference_args,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",49,49,V
+19097,software_node_graph_get_next_endpoint,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19098,software_node_graph_get_remote_endpoint,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19099,software_node_graph_get_port_parent,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19100,software_node_graph_parse_endpoint,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19101,property_entry_get,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",33,33,V
+19102,software_node_to_swnode,1,rejected,-22,ownership: # must be referenced or trusted,13,13,U
+19103,swnode_graph_find_next_port,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19104,property_entry_find,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",13,13,V
+19105,software_node_unregister_node_group,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19106,software_node_unregister,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19107,software_node_register_node_group,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19108,software_node_register,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19109,swnode_register,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19110,software_node_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19111,property_entries_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19112,property_entry_free_data,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',88,88,V
+19113,software_node_fwnode,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),13,13,V
+19114,software_node_find_by_name,1,rejected,-22,ownership: # must be referenced or trusted,16,16,U
+19115,property_entries_dup,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19116,is_software_node,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19117,fwnode_remove_software_node,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19118,fwnode_create_software_node,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19119,device_remove_software_node,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19120,software_node_notify_remove,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19121,device_create_managed_software_node,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19122,software_node_notify,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19123,device_add_software_node,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19124,software_node_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19125,faux_device_destroy,1,rejected,-22,ownership: # must be referenced or trusted,8,8,U
+19126,faux_device_create_with_groups,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19127,faux_device_release,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+19128,faux_match,1,admitted,0,,,,
+19129,faux_probe,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+19130,faux_remove,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+19131,faux_device_create,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19132,faux_bus_init,1,admitted,0,,,,
+19133,dev_is_auxiliary,1,admitted,0,,,,
+19134,auxiliary_match,1,rejected,-13,memory_bounds: access beyond BTF type bounds,9,9,V
+19135,auxiliary_uevent,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19136,auxiliary_bus_probe,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+19137,auxiliary_bus_remove,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+19138,auxiliary_bus_shutdown,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+19139,auxiliary_match_id,1,rejected,-13,other: # type=scalar expected=fp,24,24,V
+19140,auxiliary_driver_unregister,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,13,V
+19141,auxiliary_device_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19142,auxiliary_device_destroy,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,2,V
+19143,auxiliary_device_create,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19144,auxiliary_device_release,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+19145,__auxiliary_device_add,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19146,__devm_auxiliary_device_create,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19147,__auxiliary_driver_register,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19148,auxiliary_bus_init,1,rejected,-22,ownership: # must be referenced or trusted,5,5,U
+19149,mount_param,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+19150,devtmpfs_create_node,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,V
+19151,devtmpfs_submit_req,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,4,V

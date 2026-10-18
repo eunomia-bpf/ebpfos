@@ -177,6 +177,7 @@ ZSTD_DCtx_loadDictionary_advanced,5,P
 ZSTD_findFrameSizeInfo,5,P
 __bdi_set_max_ratio,5,P
 __check_reg_arg,5,P
+__devm_add_action,5,P
 __flush_tlb_all,5,P
 __futex_unqueue,5,P
 __trace_stack,5,P
@@ -185,6 +186,7 @@ __xas_next,5,P
 _get_random_bytes,5,P
 acpi_dev_pm_explicit_set,5,P
 add_ftrace_hash_entry_direct,5,P
+add_uevent_var,5,P
 advance_transaction,5,P
 avg_vruntime,5,P
 bpf_async_refcount_put,5,P
@@ -252,7 +254,6 @@ __bpf_prog_exit_sleepable_recur,4,P
 __bpf_strnstr,4,P
 __btf_verifier_log,4,P
 __check_ptr_off_reg,4,P
-__devm_add_action,4,P
 __devm_ioremap_resource,4,P
 __e820__range_add,4,P
 __file_ref_put,4,P
@@ -278,7 +279,6 @@ acpi_put_table,4,P
 acpi_table_parse_entries_array,4,P
 acpi_walk_resources,4,P
 acquire_reference_state,4,P
-add_uevent_var,4,P
 apic_update_irq_cfg,4,P
 arch_stack_walk,4,P
 attribute_container_remove_attrs,4,P
@@ -724,6 +724,7 @@ ZSTD_safecopy,2,P
 ___bpf_copy_key,2,P
 __alloc,2,P
 __anon_vma_interval_tree_augment_rotate,2,P
+__auxiliary_device_add,2,P
 __bad_area_nosemaphore,2,P
 __bitmap_andnot,2,P
 __bpf_arch_text_poke,2,P
@@ -915,6 +916,7 @@ array_map_alloc,2,P
 async_run_entry_fn,2,P
 attribute_container_add_attrs,2,P
 attribute_container_device_trigger,2,P
+auxiliary_device_init,2,P
 bad_area_nosemaphore,2,P
 base_probe,2,P
 bh_worker,2,P
@@ -1415,6 +1417,7 @@ proc_sys_fill_cache,2,P
 proc_sys_make_inode,2,P
 processor_physically_present,2,P
 propagate_precision,2,P
+property_entry_free_data,2,P
 pt_buffer_reset_markers,2,P
 pt_buffer_reset_offsets,2,P
 pt_config_buffer,2,P
@@ -1668,7 +1671,6 @@ __acct_reclaim_writeback,1,P
 __add_preferred_console,1,P
 __amd_pmu_enable_all,1,P
 __apic_intr_mode_select,1,P
-__auxiliary_device_add,1,P
 __bad_area,1,P
 __bpf_arch_ibpb,1,P
 __bpf_core_types_are_compat,1,P
@@ -2169,7 +2171,9 @@ attribute_container_device_trigger_safe,1,P
 attribute_container_register,1,P
 attribute_container_remove_device,1,P
 attribute_container_unregister,1,P
-auxiliary_device_init,1,P
+auxiliary_device_create,1,P
+auxiliary_device_destroy,1,P
+auxiliary_device_release,1,P
 bad_area_access_error,1,P
 barn_shrink,1,P
 battery_hook_register,1,P
@@ -2770,6 +2774,7 @@ fault_in_kernel_space,1,P
 fault_in_safe_writeable,1,P
 fault_in_writeable,1,P
 faux_bus_init,1,P
+faux_device_create_with_groups,1,P
 fetch_kfunc_meta,1,P
 ffh_cstate_init,1,P
 fgraph_pid_func,1,P
@@ -3528,6 +3533,7 @@ profile_class_registered,1,P
 prog_array_map_clear_deferred,1,P
 prog_assoc_struct_ops,1,P
 prog_stream_read,1,P
+property_entries_free,1,P
 pseudo_fs_fill_super,1,P
 pt_buffer_fini_topa,1,P
 pt_cap_show,1,P
@@ -3793,6 +3799,9 @@ smp_call_on_cpu_callback,1,P
 smp_scan_config,1,P
 smp_text_poke_int3_handler,1,P
 software_node_init,1,P
+software_node_register,1,P
+software_node_unregister,1,P
+software_node_unregister_node_group,1,P
 sort_insn_array_uniq,1,P
 space_used,1,P
 sparse_buffer_alloc,1,P
@@ -3838,6 +3847,7 @@ sw_perf_event_destroy,1,P
 swevent_hlist_get,1,P
 swiotlb_adjust_nareas,1,P
 swiotlb_tbl_map_single,1,P
+swnode_register,1,P
 sync_file_range,1,P
 sync_fs_one_sb,1,P
 sync_inodes_one_sb,1,P
