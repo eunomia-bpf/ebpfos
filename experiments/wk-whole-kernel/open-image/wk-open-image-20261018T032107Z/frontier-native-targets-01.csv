@@ -1,9 +1,9 @@
 callee,measured_roots_refused,owner
 irqentry_enter,16,P
 irqentry_exit,16,P
+on_each_cpu_cond_mask,14,P
 _dev_printk,12,P
 nvidia_force_enable_hpet,11,P
-on_each_cpu_cond_mask,11,P
 atomic_notifier_call_chain,7,P
 do_error_trap,7,P
 old_ich_force_enable_hpet,7,P
@@ -17,6 +17,7 @@ __intel_pmu_enable_all,5,P
 __x86_pmu_enable_event,5,P
 avg_vruntime,5,P
 cpupri_set,5,P
+flush_tlb_one_user,5,P
 ftrace_call_replace,5,P
 memunmap,5,P
 vruntime_eligible,5,P
@@ -41,6 +42,7 @@ __copy_xstate_to_uabi_buf,3,P
 __die_body,3,P
 __die_header,3,P
 __e820__range_update,3,P
+__flush_tlb_all,3,P
 __kernel_physical_mapping_init,3,P
 __raw_xsave_addr,3,P
 _e820__mapped_any,3,P
@@ -122,6 +124,7 @@ bts_event_start,2,P
 bts_event_stop,2,P
 bts_update,2,P
 cache_rendezvous_handler,2,P
+cea_map_percpu_pages,2,P
 chip_data_update,2,P
 cleanup,2,P
 clear_local_APIC,2,P
@@ -148,7 +151,6 @@ find_later_rq,2,P
 find_lock_later_rq,2,P
 fini_debug_store_on_cpu,2,P
 flip_smm_bit,2,P
-flush_tlb_one_user,2,P
 fpstate_reset,2,P
 freq_invariance_enable,2,P
 ftrace_modify_code_direct,2,P
@@ -175,6 +177,7 @@ irqchip_fwnode_get_name,2,P
 is_prefetch,2,P
 is_swbp_insn,2,P
 kernelmode_fixup_or_oops,2,P
+lookup_address_in_pgd_attr,2,P
 math_error,2,P
 memblock_free,2,P
 mp_map_gsi_to_irq,2,P
@@ -237,6 +240,9 @@ __apic_intr_mode_select,1,P
 __bad_area,1,P
 __bpf_arch_ibpb,1,P
 __checkparam_dl,1,P
+__cpa_addr,1,P
+__cpa_flush_all,1,P
+__cpa_flush_tlb,1,P
 __do_trace_call_function_entry,1,P
 __do_trace_call_function_exit,1,P
 __do_trace_emulate_vsyscall,1,P
@@ -261,7 +267,6 @@ __do_trace_x86_platform_ipi_entry,1,P
 __do_trace_x86_platform_ipi_exit,1,P
 __early_make_pgtable,1,P
 __emulate_vsyscall,1,P
-__flush_tlb_all,1,P
 __getparam_dl,1,P
 __intel_pmu_pebs_enable,1,P
 __intel_shared_reg_get_constraints,1,P
@@ -388,6 +393,7 @@ find_lock_lowest_rq,1,P
 find_microcode_in_initrd,1,P
 find_oprom,1,P
 fixup_ht_bug,1,P
+flush_tlb_func,1,P
 force_exit_sig,1,P
 forward_event_to_ibs,1,P
 fpu__exception_code,1,P
@@ -426,6 +432,7 @@ icl_get_event_constraints,1,P
 in_task_stack,1,P
 init_arch_pebs_on_cpu,1,P
 init_bsp_APIC,1,P
+init_cea_offsets,1,P
 init_hw_perf_events,1,P
 init_hybrid_pmu,1,P
 init_ia32_feat_ctl,1,P
@@ -493,6 +500,7 @@ is_errata93,1,P
 knc_pmu_disable_all,1,P
 knc_pmu_enable_all,1,P
 ksysfs_init,1,P
+l1d_flush_force_sigbus,1,P
 lapic_next_deadline,1,P
 lapic_update_legacy_vectors,1,P
 lnl_latency_data,1,P
@@ -602,11 +610,14 @@ sched_setaffinity,1,P
 send_sigtrap,1,P
 set_cpu_online,1,P
 set_cyc2ns_scale,1,P
+set_memory_uc,1,P
 set_preempt_buddy,1,P
 setup_APIC_eilvt,1,P
 setup_IO_APIC,1,P
+setup_cpu_entry_area,1,P
 setup_default_timer_irq,1,P
 setup_new_dl_entity,1,P
+should_flush_tlb,1,P
 simple_strtoull,1,P
 smp_scan_config,1,P
 smp_text_poke_int3_handler,1,P
