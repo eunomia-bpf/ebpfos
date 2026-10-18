@@ -3,11 +3,11 @@ verbose,61,P
 trace_seq_printf,46,P
 kernfs_remove_by_name_ns,44,P
 bpf_log,33,P
+smp_call_function_single,32,P
 console_unlock,31,P
 resilient_queued_spin_lock_slowpath,29,P
 ebpfos_effect_current,28,P
 kernfs_put,28,P
-smp_call_function_single,28,P
 __btf_verifier_log_type,26,P
 acpi_os_printf,22,P
 atomic_notifier_call_chain,21,P
@@ -70,6 +70,7 @@ __tty_insert_flip_string_flags,9,P
 bpf_get_btf_vmlinux,9,P
 btf_show,9,P
 cppc_get_reg_val,9,P
+cpufreq_cpu_get,9,P
 generic_file_llseek_size,9,P
 htab_map_hash,9,P
 lookup_one_common,9,P
@@ -104,6 +105,7 @@ tnum_strn,8,P
 __apply_to_page_range,7,P
 __nbcon_atomic_flush_pending,7,P
 __trace_array_vprintk,7,P
+amd_pstate_set_floor_perf,7,P
 bpf_async_cancel_and_free,7,P
 bpf_find_containing_subprog,7,P
 bpf_link_put,7,P
@@ -115,7 +117,6 @@ bus_find_device,7,P
 check_and_cancel_fields,7,P
 class_register,7,P
 class_unregister,7,P
-cpufreq_cpu_get,7,P
 do_error_trap,7,P
 do_update_region,7,P
 ebpfos_component_gate_exit,7,P
@@ -281,6 +282,7 @@ __pcpu_freelist_pop,4,P
 __power_supply_get_property,4,P
 __range_it_augment_rotate,4,P
 __text_poke,4,P
+__wrmsr_safe_on_cpu,4,P
 __ww_mutex_check_waiters,4,P
 _credit_init_bits,4,P
 _dev_emerg,4,P
@@ -396,6 +398,7 @@ range_tree_clear,4,P
 range_tree_set,4,P
 rcu_segcblist_accelerate,4,P
 rcu_segcblist_advance,4,P
+rdmsr_safe_on_cpu,4,P
 redirected_tty_write,4,P
 remap_pfn_range,4,P
 remap_vmalloc_range_partial,4,P
@@ -476,7 +479,6 @@ __unregister_chrdev_region,3,P
 __wait_on_freeing_inode,3,P
 __wbinvd,3,P
 __wq_cpumask_show,3,P
-__wrmsr_safe_on_cpu,3,P
 __x86_pmu_enable_event,3,P
 __zone_watermark_ok,3,P
 _e820__mapped_any,3,P
@@ -605,6 +607,7 @@ fpu_sync_fpstate,3,P
 free_func_state,3,P
 free_htab_elem,3,P
 free_vmap_area_rb_augment_cb_rotate,3,P
+freq_qos_remove_request,3,P
 freq_qos_update_request,3,P
 ftrace_check_record,3,P
 ftrace_ops_assist_func,3,P
@@ -676,7 +679,6 @@ rb_free_aux,3,P
 rcu_barrier_entrain,3,P
 rcu_gpnum_ovf,3,P
 rcu_segcblist_entrain,3,P
-rdmsr_safe_on_cpu,3,P
 reg_bounds_sanity_check,3,P
 register_event_command,3,P
 register_ftrace_command,3,P
@@ -960,7 +962,11 @@ alps_report_buttons,2,P
 alps_report_semi_mt_data,2,P
 alps_set_slot,2,P
 amd_fill_cpuid4_info,2,P
+amd_get_highest_perf,2,P
 amd_pmu_check_overflow,2,P
+amd_pstate_epp_update_limit,2,P
+amd_pstate_update_freq,2,P
+amd_pstate_update_min_max_limit,2,P
 apply_mlockall_flags,2,P
 apply_vma_lock_flags,2,P
 arch_cpu_rescan_dead_smt_siblings,2,P
@@ -1098,6 +1104,8 @@ cpu_cache_sysfs_exit,2,P
 cpu_map_shared_cache,2,P
 cpudl_heapify,2,P
 cpudl_heapify_up,2,P
+cpufreq_freq_transition_begin,2,P
+cpufreq_freq_transition_end,2,P
 cpufreq_notify_transition,2,P
 cpufreq_online,2,P
 cpufreq_policy_refresh,2,P
@@ -1241,7 +1249,6 @@ free_mem_alloc_no_barrier,2,P
 free_trace_iter_content,2,P
 free_vmap_area_noflush,2,P
 freq_invariance_enable,2,P
-freq_qos_remove_request,2,P
 fs_param_is_u32,2,P
 fscontext_alloc_log,2,P
 fscontext_create_fd,2,P
@@ -1455,6 +1462,7 @@ place_entity,2,P
 platform_device_release,2,P
 platform_get_irq_affinity,2,P
 platform_get_resource_byname,2,P
+platform_profile_remove,2,P
 pnp_add_id,2,P
 pnp_clean_resource_table,2,P
 pnp_device_detach,2,P
@@ -1568,6 +1576,7 @@ sg_kmalloc,2,P
 sg_miter_get_next_page,2,P
 sg_miter_next,2,P
 sg_miter_skip,2,P
+show_available_freqs,2,P
 show_signal,2,P
 shrink_folio_list,2,P
 shrink_node,2,P
@@ -2244,11 +2253,14 @@ alps_set_abs_params_st,1,P
 alps_set_abs_params_v7,1,P
 alps_setup_trackstick_v3,1,P
 altmap_alloc_block_buf,1,P
-amd_get_highest_perf,1,P
+amd_get_boost_ratio_numerator,1,P
 amd_ibs_init,1,P
 amd_pmu_lbr_disable_all,1,P
 amd_pmu_lbr_enable_all,1,P
 amd_pmu_lbr_reset,1,P
+amd_pstate_clear_dynamic_epp,1,P
+amd_pstate_set_driver,1,P
+amd_pstate_update,1,P
 anon_inode_init,1,P
 anon_pipe_read,1,P
 anon_pipe_write,1,P
@@ -2641,8 +2653,8 @@ cpu_stop_init,1,P
 cpu_vm_stats_fold,1,P
 cpudl_find,1,P
 cpufreq_add_device,1,P
-cpufreq_freq_transition_begin,1,P
-cpufreq_freq_transition_end,1,P
+cpufreq_core_init,1,P
+cpufreq_frequency_table_verify,1,P
 cpufreq_init_governor,1,P
 cpufreq_parse_policy,1,P
 cpufreq_policy_free,1,P
@@ -2652,6 +2664,7 @@ cpufreq_register_tsc_scaling,1,P
 cpufreq_set_cur_state,1,P
 cpufreq_start_governor,1,P
 cpufreq_table_index_unsorted,1,P
+cpufreq_unregister_governor,1,P
 cpuhp_bringup_cpus_parallel,1,P
 cpuhp_bringup_mask,1,P
 cpuhp_complete_idle_dead,1,P
@@ -3634,7 +3647,6 @@ platform_device_register,1,P
 platform_power_off_notify,1,P
 platform_profile_init,1,P
 platform_profile_register,1,P
-platform_profile_remove,1,P
 pmd_set_huge,1,P
 pmu_dev_release,1,P
 pnc_latency_data,1,P
@@ -3887,6 +3899,7 @@ sched_init_granularity,1,P
 sched_set_stop_task,1,P
 sched_setaffinity,1,P
 sched_show,1,P
+sched_update_asym_prefer_cpu,1,P
 schedule_timeout_killable,1,P
 screen_glyph_unicode,1,P
 scrub_special_slot,1,P

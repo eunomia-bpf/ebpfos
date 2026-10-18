@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+19984,__initstub__kmod_cpufreq__636_3073_cpufreq_core_init1,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19985,cpufreq_core_init,1,rejected,-22,ownership: # must be referenced or trusted,9,9,U
+19986,cpufreq_supports_freq_invariance,1,admitted,0,,,,
+19987,has_target_index,1,admitted,0,,,,
+19988,cpufreq_suspend,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19989,cpufreq_stop_governor,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',13,13,V
+19990,cpufreq_resume,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+19991,cpufreq_driver_test_flags,1,admitted,0,,,,
+19992,cpufreq_driver_adjust_perf,1,rejected,-22,ownership: # must be referenced or trusted,30,30,U
+19993,cpufreq_driver_has_adjust_perf,1,admitted,0,,,,
+19994,cpufreq_ready_for_eas,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19995,cpufreq_table_index_unsorted,1,admitted,0,,,,
+19996,cpufreq_generic_frequency_table_verify,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+19997,cpufreq_frequency_table_verify,1,rejected,-13,memory_bounds: access beyond BTF type bounds,25,25,V
+19998,cpufreq_frequency_table_get_index,1,admitted,0,,,,
+19999,cpufreq_frequency_table_cpuinfo,1,rejected,-13,memory_bounds: access beyond BTF type bounds,15,15,V
+20000,cpufreq_table_validate_and_sort,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20001,scaling_available_frequencies_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20002,show_available_freqs,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20003,scaling_boost_frequencies_show,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20004,cpufreq_gov_performance_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20005,cpufreq_gov_performance_limits,1,admitted,0,,,,
+20006,__initstub__kmod_cpufreq_performance__220_44_cpufreq_gov_performance_init1,1,admitted,0,,,,
+20007,cpufreq_fallback_governor,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_),4,4,V
+20008,governor_show,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,6,V
+20009,governor_store,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,9,V
+20010,gov_attr_set_put,1,rejected,-13,other: pointer store: destination is not writable,28,28,V
+20011,gov_attr_set_init,1,admitted,0,,,,
+20012,gov_attr_set_get,1,rejected,-13,other: pointer store: destination is not writable,29,29,V
+20013,msr_update_perf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20014,msr_set_epp,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20015,msr_init_perf,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20016,msr_get_epp,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20017,msr_cppc_enable,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20018,amd_pstate_param,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20019,amd_pstate_set_driver,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20020,amd_pstate_epp_cpu_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20021,amd_pstate_verify,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20022,amd_pstate_epp_set_policy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20023,amd_pstate_update_limits,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20024,amd_pstate_cpu_online,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20025,amd_pstate_cpu_offline,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20026,amd_pstate_epp_cpu_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20027,amd_pstate_suspend,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20028,amd_pstate_epp_resume,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20029,amd_pstate_set_boost,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20030,amd_pstate_epp_update_limit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20031,amd_pstate_set_floor_perf,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20032,__do_trace_amd_pstate_cppc_req2,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+20033,amd_pstate_update_min_max_limit,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,44,44,V
+20034,amd_pstate_clear_dynamic_epp,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20035,amd_pstate_init_freq,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20036,amd_pstate_init_boost_support,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20037,amd_pstate_power_supply_notifier,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20038,amd_pstate_init_floor_perf,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20039,amd_pstate_profile_probe,1,admitted,0,,,,
+20040,amd_pstate_profile_get,1,admitted,0,,,,
+20041,amd_pstate_profile_set,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20042,amd_pstate_cpu_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+20043,amd_pstate_target,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20044,amd_pstate_fast_switch,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20045,amd_pstate_cpu_exit,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20046,amd_pstate_resume,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+20047,amd_pstate_update_freq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P

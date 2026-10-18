@@ -779,3 +779,29 @@ cpufreq_quick_get_max,19964,"native-boundary: {""native_entries"":#,""native_bod
 cpufreq_quick_get,19965,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,cpufreq_cpu_get
 cpufreq_get_hw_max_freq,19967,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,cpufreq_cpu_get
 cpufreq_get,19970,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,cpufreq_cpu_get;cpufreq_verify_current_freq
+__initstub__kmod_cpufreq__636_3073_cpufreq_core_init1,19984,native-boundary,native-boundary: outside original function lacks a checked native binding,cpufreq_core_init
+cpufreq_ready_for_eas,19994,"native-boundary: native inline variable__ffs in cpufreq_ready_for_eas: refused frame: non-scalar, computati",native-boundary: outside original function lacks a checked native binding,cpufreq_cpu_get
+cpufreq_generic_frequency_table_verify,19996,native-boundary,native-boundary: outside original function lacks a checked native binding,cpufreq_frequency_table_verify
+scaling_available_frequencies_show,20001,native-boundary,native-boundary: outside original function lacks a checked native binding,show_available_freqs
+scaling_boost_frequencies_show,20003,native-boundary,native-boundary: outside original function lacks a checked native binding,show_available_freqs
+cpufreq_gov_performance_exit,20004,native-boundary,native-boundary: outside original function lacks a checked native binding,cpufreq_unregister_governor
+msr_update_perf,20013,native-boundary: native inline __wrmsrq in msr_update_perf: refused frame: inline instruction graph differs,native-boundary: outside original function lacks a checked native binding,smp_call_function_single
+msr_init_perf,20015,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,amd_get_boost_ratio_numerator;rdmsr_safe_on_cpu;smp_call_function_single
+msr_get_epp,20016,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,smp_call_function_single
+msr_cppc_enable,20017,native-boundary,native-boundary: outside original function lacks a checked native binding,__wrmsr_safe_on_cpu;smp_call_function_single
+amd_pstate_param,20018,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,amd_pstate_set_driver
+amd_pstate_verify,20021,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,cpufreq_cpu_get
+amd_pstate_epp_set_policy,20022,native-boundary,native-boundary: outside original function lacks a checked native binding,amd_pstate_epp_update_limit
+amd_pstate_update_limits,20023,native-boundary,native-boundary: outside original function lacks a checked native binding,amd_get_highest_perf;sched_update_asym_prefer_cpu
+amd_pstate_cpu_online,20024,native-boundary,native-boundary: outside original function lacks a checked native binding,amd_pstate_set_floor_perf
+amd_pstate_cpu_offline,20025,native-boundary,native-boundary: outside original function lacks a checked native binding,amd_pstate_set_floor_perf
+amd_pstate_epp_cpu_exit,20026,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,amd_pstate_clear_dynamic_epp;amd_pstate_set_floor_perf
+amd_pstate_suspend,20027,native-boundary,native-boundary: outside original function lacks a checked native binding,amd_pstate_set_floor_perf
+amd_pstate_epp_resume,20028,native-boundary,native-boundary: outside original function lacks a checked native binding,amd_pstate_epp_update_limit;amd_pstate_set_floor_perf
+amd_pstate_epp_update_limit,20030,native-boundary,native-boundary: outside original function lacks a checked native binding,amd_pstate_update_min_max_limit
+amd_pstate_clear_dynamic_epp,20034,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,platform_profile_remove
+amd_pstate_target,20043,native-boundary,native-boundary: outside original function lacks a checked native binding,amd_pstate_update_freq
+amd_pstate_fast_switch,20044,native-boundary,native-boundary: outside original function lacks a checked native binding,amd_pstate_update_freq
+amd_pstate_cpu_exit,20045,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,amd_pstate_set_floor_perf;freq_qos_remove_request
+amd_pstate_resume,20046,native-boundary,native-boundary: outside original function lacks a checked native binding,amd_pstate_set_floor_perf
+amd_pstate_update_freq,20047,native-boundary,native-boundary: outside original function lacks a checked native binding,amd_pstate_update;amd_pstate_update_min_max_limit;cpufreq_freq_transition_begin;cpufreq_freq_transition_end
