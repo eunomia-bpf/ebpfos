@@ -1,0 +1,5 @@
+arm,version,function,compiled,own_body_admitted,complete_load_admitted,all_eBPF_closure,attribution,raw
+forward,0,__x64_sys_mmap,1,1,1,not measured,named global prototype-safe marker and complete load,kvm/forward/v0-f0.verifier.gz
+forward,1,__x64_sys_mmap,1,1,1,not measured,named global prototype-safe marker and complete load,kvm/forward/v1-f0.verifier.gz
+counted,0,__x64_sys_mmap,1,1,1,not measured,named global prototype-safe marker and complete load,kvm/counted/v0-f0.verifier.gz
+counted,1,__x64_sys_mmap,1,1,1,not measured,named global prototype-safe marker and complete load,kvm/counted/v1-f0.verifier.gz

@@ -1,0 +1,2 @@
+function,selector,constant,original_emits,initial_proposal_emits,fixed_proposal_emits,host_tests,new_stack_native_pairs,existing_native_pairs,guest_runs,raw
+__x64_sys_mmap,load:0,0,1,0,1,11,740,82020,0,results/wk-mmap-offset-20261018T015049Z

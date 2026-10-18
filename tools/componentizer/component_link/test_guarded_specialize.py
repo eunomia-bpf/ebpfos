@@ -6,6 +6,8 @@ TOOL=os.environ.get('GUARDED_SPECIALIZE_TOOL')
 SOURCE='''unsigned fixture(unsigned mode,unsigned *state){unsigned value=*state;for(unsigned i=0;i<(mode&31);++i)value=(value^i)*1664525u+1013904223u;*state=value;return value+(mode^0xabcdef);} unsigned recursive(unsigned n){return n?recursive(n-1)+1:0;}
 unsigned loaded(volatile unsigned *source,unsigned *state){unsigned mode=*source;unsigned value=*state;for(unsigned i=0;i<(mode&31);++i)value=(value^i)*1664525u+1013904223u;*state=value;return value+(mode^0xabcdef);}
 unsigned external_exit(unsigned choose,volatile unsigned *source){if(!choose)return 0;return *source;}
+unsigned stack_arg(unsigned mode,unsigned *state){volatile unsigned fixed[4];fixed[0]=mode;fixed[1]=*state;*state=fixed[0]^fixed[1];return fixed[1]+mode;}
+unsigned stack_load(volatile unsigned *source,unsigned *state){unsigned mode=*source;volatile unsigned fixed[4];fixed[0]=mode;fixed[1]=*state;*state=fixed[0]^fixed[1];return fixed[1]+mode;}
 '''
 class Specialization(unittest.TestCase):
  @classmethod
@@ -40,6 +42,23 @@ class Specialization(unittest.TestCase):
   self.assertEqual(len(values)*5,41010)
  def test_pointer_argument_refuses(self):
   q,r=self.compose(index=1);self.assertNotEqual(q.returncode,0);self.assertEqual(r['refusal'],'argument is not scalar integer')
+ def test_fixed_entry_stack_emits_bpf_and_preserves_native_effects(self):
+  w=self.work
+  for root,index in [('stack_arg',0),('stack_load','load:0')]:
+   q,r=self.compose(index=index,root=root);self.assertEqual(q.returncode,0,q.stderr)
+   for base in ['input','output']:
+    subprocess.run(['opt-18','-passes=default<O2>',str(w/(base+'.bc')),'-o',str(w/(base+'-stack.bc'))],check=True)
+    subprocess.run(['llc-18','-mtriple=bpf','-mcpu=v4','-filetype=obj',str(w/(base+'-stack.bc')),'-o',str(w/(base+'-stack.o'))],check=True)
+    subprocess.run(['clang-18','-shared','-fPIC',str(w/(base+'-stack.bc')),'-o',str(w/(base+'-'+root+'.so'))],check=True)
+   functions=[getattr(ctypes.CDLL(str(w/(base+'-'+root+'.so'))),root)for base in ['input','output']]
+   for f in functions:f.argtypes=[ctypes.POINTER(ctypes.c_uint)if index=='load:0'else ctypes.c_uint,ctypes.POINTER(ctypes.c_uint)];f.restype=ctypes.c_uint
+   values=[0,1,16,17,18,31,32,0x7fffffff,0x80000000,0xffffffff];generator=0x87341
+   for i in range(64):generator=(generator*1664525+1013904223)&0xffffffff;values.append(generator)
+   for value in values:
+    for seed in [0,1,0x7fffffff,0x80000000,0xffffffff]:
+     source=ctypes.c_uint(value);states=[ctypes.c_uint(seed),ctypes.c_uint(seed)]
+     outputs=[f(ctypes.byref(source)if index=='load:0'else value,ctypes.byref(state))for f,state in zip(functions,states)]
+     self.assertEqual((outputs[0],states[0].value),(outputs[1],states[1].value));self.assertEqual(source.value,value)
  def test_out_of_width_constant_refuses(self):
   q,r=self.compose(value=1<<32);self.assertNotEqual(q.returncode,0);self.assertEqual(r['refusal'],'constant outside argument width')
  def test_missing_root_refuses(self):

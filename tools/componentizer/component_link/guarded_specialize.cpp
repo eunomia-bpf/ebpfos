@@ -16,6 +16,10 @@
 using namespace llvm;
 static bool specialize(Function *root,unsigned index,uint64_t value) {
  LLVMContext &context=root->getContext();
+ SmallVector<AllocaInst*,8> fixed;
+ for(auto &instruction:root->getEntryBlock())
+  if(auto *allocation=dyn_cast<AllocaInst>(&instruction))
+   if(allocation->isStaticAlloca())fixed.push_back(allocation);
  ValueToValueMapTy mapping;
  auto *copy=CloneFunction(root,mapping);copy->setLinkage(GlobalValue::InternalLinkage);
  copy->setName(root->getName()+".scalar.specialization");
@@ -24,7 +28,10 @@ static bool specialize(Function *root,unsigned index,uint64_t value) {
  auto *entry=BasicBlock::Create(context,"scalar.guard",root,&root->getEntryBlock());
  auto *hot=BasicBlock::Create(context,"scalar.hot",root);
  auto *general=entry->getNextNode();
- IRBuilder<> builder(entry);builder.CreateCondBr(builder.CreateICmpEQ(root->getArg(index),constant),hot,general);
+ IRBuilder<> builder(entry);auto *guard=builder.CreateCondBr(builder.CreateICmpEQ(root->getArg(index),constant),hot,general);
+ // These allocations already execute once on every original entry. Keep that
+ // property when prepending the guard; never hoist conditional/loop allocations.
+ for(auto *allocation:fixed)allocation->moveBefore(guard);
  builder.SetInsertPoint(hot);SmallVector<Value*,8> arguments;
  for(auto &arg:root->args())arguments.push_back(&arg);
  arguments[index]=constant;

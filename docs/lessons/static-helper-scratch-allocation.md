@@ -198,3 +198,10 @@ original path. Final `-05/` reaches the real uncut jump limit and matches432
 originals/864 compiled comparisons. Native and admitted step/group executable
 sections remain identical to the preceding passing pair; no storage encoding,
 source bound or verifier budget is changed.
+
+
+## A scalar-specialization guard displaced fallback storage,2026-10-18
+
+The [per-process mmap offset trial/CSVs](../../experiments/eval/mmap-offset-specialization/analysis.md) reaches BPF emission before any guest and rejects its proposed __x64_sys_mmap body with unsupported dynamic stack allocation. The existing load-continuation extractor retained the16-byte native scalar-argument packet;prepending the specialization guard then left the fallback copy's fixed alloca in newFuncRoot instead of the first entry. The generic composer now collects only isStaticAlloca allocations while their original block is still the entry,and moves those same allocations before the new guard. Clone/inlining handles its separate hot-copy storage. Conditional,loop and variable allocations are not hoisted;loads,writes,lifetimes,read order and the complete fallback remain.
+
+The actual original still emits;the same proposed source emits after the fix. A new argument/load stack regression fails BPF emission with the old tool,then the11-test suite passes with the new tool,including740 native return/write/source comparisons for the fixed-array cases and82020 earlier native pairs. All initial/final source,IR,tool and emission stderr remain compressed under results/wk-mmap-offset-20261018T015049Z/. Host emission/control success is not a verifier admission or per-process performance result;the experiment reports those separately.

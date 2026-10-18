@@ -1,0 +1,5 @@
+stage,rc,KVM_calls,raw
+initial-emit-1,1,0,initial-emit-1.json.gz
+fixed-emit-1,0,0,fixed-emit-1.json.gz
+before-fixed-stack-control,1,0,before-fixed-stack-control.json.gz
+fixed-host-controls,0,0,fixed-host-controls.json.gz

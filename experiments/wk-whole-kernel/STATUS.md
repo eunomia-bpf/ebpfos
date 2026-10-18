@@ -23,6 +23,8 @@ Per-process:**11-export derived view/two groups** ([RT](../rt-live/task-derive-a
 
 [Accounting application loop](../eval/accounting-agent-loop/analysis.md):8 KVM boots/984 jobs;benchmark27.8–36.1% faster than unchanged compiled code,**1.1–2.5% slower than native**;BusyBox no repeatable gain. **4/4 decisions reject**;600 future jobs native.400608 counted app calls,0new names. getrusage unchanged2.014–2.055×native;proposal1.011–1.068×. Global accounting component;per-process inner routing remains ENOENT.
 
+[Memory specialization preflight](../eval/mmap-offset-specialization/analysis.md):guarded zero-offset mmap now emits after a common static-alloca fix. One counted KVM:150 SQLite jobs,100642 compiled calls,zero peer/native-phase hits;both graphs retire. Actual per-process pricing pending;0new names.
+
 Open-boundary whole image: **4,151 own admitted /10,427 compiled /19,584 completed of20,965**;1,381 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
