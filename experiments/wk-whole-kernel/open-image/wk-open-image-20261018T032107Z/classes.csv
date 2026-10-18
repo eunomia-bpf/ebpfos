@@ -1,30 +1,30 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,3087,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1290,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,776,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,724,V
+native-boundary: outside original function lacks a checked native binding,3107,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1293,P
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,783,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,735,V
 ownership: # must be referenced or trusted,482,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,269,V
-pointer_provenance: # invalid mem access 'scalar',219,V
-other: pointer store: destination is not writable,144,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,274,V
+pointer_provenance: # invalid mem access 'scalar',221,V
+other: pointer store: destination is not writable,145,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",136,V
-other: # type=scalar expected=fp,128,V
+other: # type=scalar expected=fp,129,V
 offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,126,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),116,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),117,V
 unresolved_symbol: unresolved extern or call binding,113,P
 codegen: unsupported argument ABI,96,V
 memory_bounds: access beyond BTF type bounds,88,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",78,V
 other: # cannot write into rdonly_untrusted_mem,67,V
-"memory_bounds: invalid access to map value, value_size=# off=# size=#",58,V
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",59,V
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,57,U
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",54,V
 ownership: Unreleased reference id=# alloc_insn=#,49,U
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",48,V
-btf_metadata: pointer store: stored value is not a BTF pointer,46,V
+btf_metadata: pointer store: stored value is not a BTF pointer,47,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,41,V
+other: # is ptr_<type> invalid negative access: off=-#,39,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,38,V
-other: # is ptr_<type> invalid negative access: off=-#,37,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),29,V
 assembly: pointer exchange requires source alignment and typed pointer storage,27,V
 pointer_provenance: # invalid mem access '<symbol>',26,V
@@ -45,11 +45,11 @@ other: arg1 expected pointer to func,12,V
 memory_alignment: misaligned access off (#; #)+# size #,11,V
 offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,11,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,11,V
+offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,10,V
 "other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",10,V
 "pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",10,V
 return_abi: At subprogram exit the register # is not a scalar value (map_value),10,V
-offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,9,V
-native-reconcile: unresolved compiler packet ABI at native boundary,8,V
+native-reconcile: unresolved compiler packet ABI at native boundary,9,V
 offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,8,V
 "other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",8,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),8,V
@@ -97,6 +97,7 @@ assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P
 btf_prototype: Arg## type UNION in <function>() is not supported yet.,2,V
 instruction: last insn is not an exit or jmp,2,U
 "memory_bounds: invalid access to memory, mem_size=# off=-# size=#",2,V
+"offset_bounds: # unbounded memory access, make sure to bounds check any such access",2,V
 "offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",2,V
 other: arg2 expected pointer to func,2,V
 other: kernel function __ebpfos_native_unit_ae18ef8158aa___do_trace_contention_begin args## point,2,V
@@ -136,7 +137,6 @@ memory_bounds: access beyond the end of member t_offs (mend:#) in struct btf_fie
 memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,V
 memory_bounds: access beyond the end of member wd_cpu (mend:#) in struct clocksource with off # size #,1,V
 "memory_bounds: invalid access to context, ctx_size=# off=# size=#",1,V
-"offset_bounds: # unbounded memory access, make sure to bounds check any such access",1,V
 offset_bounds: invalid unbounded variable-offset write to stack #,1,V
 offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V
 offset_bounds: value -# makes percpu_ptr_ pointer be out of bounds,1,V
