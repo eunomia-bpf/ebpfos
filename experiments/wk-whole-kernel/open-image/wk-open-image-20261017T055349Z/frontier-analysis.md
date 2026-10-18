@@ -2,6 +2,7 @@
 
 **20,965 measured /11,094 compiled /4,362 own-body admitted /4,294 complete loads admitted;0 pending of20,965.**
 [Counts](frontier-counts.csv), [cause-only ranking and owners](frontier-classes.csv).
+[Compiler and compiled-load classes/owners](frontier-phases.md) partition the same measured failures;load includes unchecked open/argument failures,not only verifier rejections.
 [Scheduler logic, trace-forwarding, generated tracing and initstub counts](frontier-kinds.csv)
 are measured membership counts, not gains attributable to a compiler rule; originals outside the scheduler stay separate.
 [Module and canonical BusyBox coverage](frontier-scopes.csv) keeps measured and pending functions distinct.
