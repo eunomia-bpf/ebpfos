@@ -1,0 +1,42 @@
+module,function,linked,first_target,second_target,trace_address,newly_linked,updated,retained_first,retained_second,jit_version,canonical_BusyBox_member,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns,binding_jump_instructions,observed_scalar_input_comparisons,sampled_program_copy,per_call_scope
+drivers/acpi,acpi_ec_start,1,18446744072098939916,18446744072098940256,18446744071585465424,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/acpi,acpi_reboot,1,18446744072098941280,18446744072098941848,18446744071581811652,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/rcu,adjust_jiffies_till_sched_qs,1,18446744072098942544,18446744072098943024,18446744071582168020,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/kernel,amd_e400_c1e_apic_setup,1,18446744072098943440,18446744072098943624,18446744071582433252,True,False,False,False,2,False,2,not measured,,,1,0,,not measured
+drivers/cpufreq,amd_pstate_set_driver,1,18446744072098944848,18446744072098945176,18446744071585342432,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+arch/x86/kernel,arch_cpuhp_cleanup_dead_cpu,1,18446744072098946316,18446744072098946708,18446744071582416436,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/mm/pat,arch_report_meminfo,1,18446744072098946964,18446744072098947352,18446744071583687556,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/bpf,bpf_iter_map_show_fdinfo,1,18446744072098948692,18446744072098949004,18446744071584125140,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel,bringup_hibernate_cpu,1,18446744072098949328,18446744072098949736,18446744071583706900,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/printk,console_prepend_dropped,1,18446744072098950088,18446744072098950372,18446744071581791572,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/printk,console_prepend_replay,1,18446744072098950480,18446744072098950696,18446744071581791604,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel,cpu_up,1,18446744072098950932,18446744072098951884,18446744071585967156,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/cpufreq,cpufreq_generic_suspend,1,18446744072098952784,18446744072098953044,18446744071585228420,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/pnp/pnpacpi,decode_irq_flags,1,18446744072098953372,18446744072098953692,18446744071585440000,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+fs/devpts,devpts_show_options,1,18446744072098954972,18446744072098956248,18446744071584683860,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/base,driver_deferred_probe_check_state,1,18446744072098957428,18446744072098957712,18446744071585098868,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+arch/x86/kernel,dump_kernel_offset,1,18446744072098958924,18446744072098959116,18446744071583625396,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/kernel/apic,end_local_APIC_setup,1,18446744072098959252,18446744072098959644,18446744071582432708,True,False,False,False,2,False,2,not measured,,,1,0,,not measured
+kernel/time,err_broadcast,1,18446744072098960904,18446744072098961168,18446744071582447476,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/kernel,force_hpet_resume,1,18446744072098961332,18446744072098961804,18446744071582594900,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/kernel/cpu,freq_invariance_enable,1,18446744072098962404,18446744072098962760,18446744071586005248,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/input/serio,i8042_panic_blink,1,18446744072098964088,18446744072098965152,18446744071585137444,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/tty/vt,k_lowercase,1,18446744072098963476,18446744072098967120,18446744071585014596,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+arch/x86/kernel,mask_and_ack_8259A,1,18446744072098968052,18446744072098968912,18446744071582127204,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/mm,memory_block_size_bytes,1,18446744072098969944,18446744072098970388,18446744071583683284,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+kernel/irq,noirqdebug_setup,1,18446744072098971728,18446744072098972012,18446744071583841620,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+mm,oom_killer_enable,1,18446744072098972104,18446744072098972304,18446744071584396148,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/sched,print_rt_rq,1,18446744072098972564,18446744072098973004,18446744071582154260,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/kernel,probe_8259A,1,18446744072098973424,18446744072098973960,18446744071582109220,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+fs/proc,proc_oom_score,1,18446744072098974604,18446744072098975068,18446744071582485924,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/tty,pty_show_fdinfo,1,18446744072098975540,18446744072098975836,18446744071584998804,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+fs/ramfs,ramfs_show_options,1,18446744072098976996,18446744072098977712,18446744071584686292,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/rcu,rcu_init_geometry,1,18446744072098978296,18446744072098979000,18446744071582167828,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+mm,shmem_show_options,1,18446744072098979800,18446744072098981620,18446744071584429940,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+mm,shrinker_register,1,18446744072098983412,18446744072098983984,18446744071584427860,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/kernel,smp_kick_mwait_play_dead,1,18446744072098984456,18446744072098985040,18446744071583670980,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel,smp_shutdown_nonboot_cpus,1,18446744072098985708,18446744072098986784,18446744071583706596,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/thermal,thermal_zone_set_trips,1,18446744072098987912,18446744072098988244,18446744071585216420,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+fs/tracefs,tracefs_show_options,1,18446744072098989388,18446744072098990428,18446744071584689732,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+init,wait_for_initramfs,1,18446744072098991312,18446744072098991732,18446744071582852836,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/kernel/cpu,x86_init_rdrand,1,18446744072098992048,18446744072098992436,18446744071582427524,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured

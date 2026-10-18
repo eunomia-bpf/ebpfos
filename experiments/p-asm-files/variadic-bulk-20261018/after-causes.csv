@@ -1,0 +1,62 @@
+phase,cause,functions
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,269
+compile,native-boundary: outside original still lacks checked binding,181
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,106
+load,ownership: # must be referenced or trusted,54
+load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",18
+load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,11
+load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",11
+load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,10
+load,memory_bounds: access beyond BTF type bounds,10
+load,other: # cannot write into rdonly_untrusted_mem,8
+load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,7
+load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",7
+load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,6
+load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,5
+load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",5
+load,pointer_provenance: # invalid mem access 'scalar',4
+load,btf_metadata: pointer store: stored value is not a BTF pointer,4
+load,offset_bounds: value -# makes ptr_ pointer be out of bounds,4
+load,other: # type=scalar expected=fp,4
+load,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,3
+load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),2
+load,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,2
+load,other: pointer store: destination is not writable,2
+load,no_diagnostic,2
+load,other: # is ptr_<type> invalid negative access: off=-#,2
+load,unresolved_symbol: unresolved extern or call binding,2
+load,other: kernel function run_cmd args## pointer type INT char is not supported,2
+compile,source-image-link: CPU descriptor needs symbolic source emission,2
+load,other: kernel function hashlen_string args## pointer type UNKNOWN  is not supported,2
+load,other: # is not a scalar,1
+load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),1
+load,verifier_limit: The sequence of # jumps is too complex.,1
+load,memory_bounds: access beyond the end of member numa_level (mend:#) in struct sched_domain_topology_level ,1
+load,pointer_provenance: # tried to subtract pointer from scalar,1
+load,other: pointer store: stored value is untrusted or expired,1
+load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,1
+load,btf_prototype: arg## fixed memory cannot erase typed write authority,1
+load,other: arg1 expected pointer to func,1
+load,other: kernel function kstrtoint args## pointer type INT int is not supported,1
+load,pointer_provenance: # invalid mem access '<symbol>',1
+compile,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+load,pointer_provenance: Possibly NULL pointer passed to trusted arg3,1
+compile,"codegen: kernel-src/kernel/bpf/inode.c:#:#: in function bpf_show_options i32 (ptr, ptr): #: i64 = G",1
+compile,codegen: bpf_natural_spills register_btf_id_dtor_kfuncs slots=#,1
+load,other: cannot access ptr member alloc_inode with moff # in struct super_operations with off # siz,1
+compile,assembly-requirements: error: unlowered x86 assembly: segmented opcode=DEC64m; typed CPU/context storage binding ,1
+load,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),1
+compile,"codegen: kernel-src/drivers/acpi/scan.c:#:#: in function acpi_device_hotplug void (ptr, i32): #: i6",1
+load,btf_metadata: pointer store: incompatible BTF pointee,1
+compile,"codegen: kernel-src/drivers/acpi/ec.c:#:#: in function acpi_ec_setup i32 (ptr, ptr, i1): #: i64 = G",1
+load,stack: invalid variable-offset read from stack # var_off=(#; #) off=# size=#,1
+compile,codegen: bpf_natural_spills serial8250_config_port slots=#,1
+load,other: kernel function sized_strscpy args## pointer type INT char is not supported,1
+load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,1
+load,other: cannot access ptr member name with moff # in struct bus_type with off # size #,1
+load,other: kernel function i8042_command args## pointer type INT unsigned char is not supported,1
+load,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,1
+compile,native-reconcile: unresolved compiler packet ABI at native boundary,1
+load,verifier_limit: BPF program is too large. Processed # insn,1
+load,other: pointer store: immediate is not a nullable null pointer,1
+compile,codegen: kernel-src/include/linux/interrupt.h:#:#: in function pcc_startup i32 (ptr): #: i64 = Glob,1
