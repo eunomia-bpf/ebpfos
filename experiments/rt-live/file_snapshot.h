@@ -1,0 +1,65 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+#ifndef RT_FILE_SNAPSHOT_H
+#define RT_FILE_SNAPSHOT_H
+#include <cerrno>
+#include <climits>
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#include <vector>
+/* Cold, caller-owned byte/length inverse for one regular file. The caller
+ * quiesces ALL aliases and writers before capture and during each restore,
+ * keeps the journal alive, and serializes capture/restore. This is not a
+ * filesystem transaction: metadata, sparse allocation, PTE residency and
+ * irreversible external effects are outside its contract. No process-death
+ * recovery. Pair with task_view_effects.h for code/effect trial ownership.
+ * A duplicate pins the actual open-file description despite descriptor reuse.
+ * pread/pwrite preserve its shared cursor. Linux pwrite on O_APPEND appends;
+ * reject that mode and keep OFD flags stable until restoration completes.
+ * A failed restore retains both the descriptor and its completed byte prefix.
+ */
+class rt_file_snapshot {
+ int descriptor_=-1;
+ std::vector<unsigned char> bytes_;
+ size_t restored_=0;
+public:
+ rt_file_snapshot()=default;
+ rt_file_snapshot(const rt_file_snapshot&)=delete;
+ rt_file_snapshot&operator=(const rt_file_snapshot&)=delete;
+ ~rt_file_snapshot(){if(descriptor_>=0)::close(descriptor_);}
+ int capture(int descriptor,size_t maximum){
+  if(descriptor_>=0)return -EBUSY;
+  int fd=fcntl(descriptor,F_DUPFD_CLOEXEC,0);if(fd<0)return -errno;
+  auto refuse=[&](int rc){::close(fd);bytes_.clear();return rc;};
+  int flags=fcntl(fd,F_GETFL);if(flags<0)return refuse(-errno);
+  if(flags&O_APPEND)return refuse(-EOPNOTSUPP);
+  if((flags&O_ACCMODE)!=O_RDWR)return refuse(-EBADF);
+  struct stat st{};if(fstat(fd,&st))return refuse(-errno);
+  if(!S_ISREG(st.st_mode))return refuse(-EINVAL);
+  if(st.st_size<0||static_cast<unsigned long long>(st.st_size)>maximum)return refuse(-EFBIG);
+  try{bytes_.resize(st.st_size);}catch(...){return refuse(-ENOMEM);}
+  size_t cursor=0;while(cursor<bytes_.size()){
+   size_t count=bytes_.size()-cursor;if(count>SSIZE_MAX)count=SSIZE_MAX;
+   ssize_t n=pread(fd,bytes_.data()+cursor,count,cursor);
+   if(n<0){if(errno==EINTR)continue;return refuse(-errno);}
+   if(!n)return refuse(-EIO);cursor+=n;
+  }
+  descriptor_=fd;restored_=0;return 0;
+ }
+ int restore(){
+  if(descriptor_<0)return -EINVAL;
+  struct stat st{};if(fstat(descriptor_,&st))return -errno;
+  if(st.st_size!=static_cast<off_t>(bytes_.size())&&ftruncate(descriptor_,bytes_.size()))return -errno;
+  while(restored_<bytes_.size()){
+   size_t count=bytes_.size()-restored_;if(count>SSIZE_MAX)count=SSIZE_MAX;
+   ssize_t n=pwrite(descriptor_,bytes_.data()+restored_,count,restored_);
+   if(n<0){if(errno==EINTR)continue;return -errno;}
+   if(!n)return -EIO;restored_+=n;
+  }
+  return 0;
+ }
+ size_t restored()const{return restored_;}
+ size_t size()const{return bytes_.size();}
+ static int undo(void *argument){return static_cast<rt_file_snapshot*>(argument)->restore();}
+};
+#endif

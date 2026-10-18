@@ -1,0 +1,4 @@
+role,errors,groups,derived_exports,loaded_graphs,rounds,observed,immediate,functional_rows,scope
+original,0,2,16,0,64,0,0,3914,passing byte-prefix trial before separate length-frontier controls; no final-row credit
+compiled,0,2,16,26,64,1,0,3914,passing byte-prefix trial before separate length-frontier controls; no final-row credit
+leases,0,2,16,26,64,0,0,3914,passing byte-prefix trial before separate length-frontier controls; no final-row credit

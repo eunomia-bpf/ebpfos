@@ -1,0 +1,7 @@
+stage,group,pid,policy,expected,pass
+selected,0,56,131072,131072,1
+selected,1,57,0,0,1
+selected,2,55,0,0,1
+both-native,0,56,0,0,1
+both-native,1,57,0,0,1
+both-native,2,55,0,0,1

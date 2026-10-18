@@ -1,0 +1,27 @@
+function,version,slot,entry_calls,median_ns,tail_ns,cost_status
+__x64_sys_sched_get_priority_max,0,0,0,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_sched_get_priority_min,0,1,0,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_mmap,0,2,130,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_time,0,3,0,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_getegid,0,4,0,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_geteuid,0,5,0,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_getgid,0,6,0,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_getuid,0,7,9,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_pause,0,8,1,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_restart_syscall,0,9,0,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_sched_get_priority_max,1,16,0,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_sched_get_priority_min,1,17,0,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_mmap,1,18,130,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_time,1,19,0,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_getegid,1,20,0,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_geteuid,1,21,0,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_getgid,1,22,0,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_getuid,1,23,9,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_pause,1,24,1,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_restart_syscall,1,25,0,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_munmap,2,32,256,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_mseal,3,48,0,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_dup3,4,64,129,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_unshare,5,80,3,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_personality,6,96,266,,,not measured; exact hot objects reused; cold journal only
+__x64_sys_ftruncate,7,112,8,,,not measured; exact hot objects reused; cold journal only

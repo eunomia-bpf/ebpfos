@@ -1,0 +1,5 @@
+scope,linked_in_place,observed_compiled_entries,new_originals_this_step,status,source
+Whole image,3037,215,0,last frozen named union; no new whole-image run,file-resize-data/headline.csv
+Target kernel/sched,289,73,0,last frozen named union; no new whole-image run,file-resize-data/headline.csv
+VFS core fs/*.c,186,19,0,last frozen named union; no new whole-image run,file-resize-data/headline.csv
+BusyBox paths,156,135,0,last frozen named union; no new whole-image run,file-resize-data/headline.csv

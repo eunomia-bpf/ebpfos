@@ -1,0 +1,5 @@
+path,bytes,sha256,role
+results/rt-truncate-20261018-01/inputs.zip,162094890,df5536b8c5de31b8dbed3396e1249eaf06a6c66bea71e5bccee500a64f38c413,retained prior replay/image; dependency of this scoped run
+results/rt-truncate-20261018-01/final-inputs.zip,48035231,48633f11b56682a87ed3496da41427076a7c4a611c55974c78faa6e97f71601e,retained prior replay/image; dependency of this scoped run
+results/rt-truncate-20261018-01/execution-image/vmlinux,78194696,b808a4b372248852a71a01580c894495029b189abfea7a3888af7c02b7f1e3a3,retained prior replay/image; dependency of this scoped run
+results/rt-truncate-20261018-01/execution-image/bzImage,3453952,998491f84b6c637c8772adc11ae393e20e76bc4b05396c7c7126371ee8bedc34,retained prior replay/image; dependency of this scoped run

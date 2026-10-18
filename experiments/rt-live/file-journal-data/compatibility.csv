@@ -1,0 +1,9 @@
+obligation,contract,evidence_and_limit
+representation,same original file/inode/mm layout and typed callable contracts; no data-layout migration,26 unchanged loaded graphs;32 immutable task bindings
+synchronization_lock_order,native resize/mapping locks; caller barriers quiesce all four aliases and writers during shrink and inverse,two worker tables split before private journal ownership; no arbitrary concurrent-writer guarantee
+ownership_lifetimes,snapshot duplicates one O_RDWR regular-file OFD; caller keeps flags stable and owner alive,source descriptor closed/reused for another inode; inverse affects pinned original;26→16→0 graph IDs
+callbacks,native callbacks unchanged; caller-owned synchronous apply/undo and persistent arguments,"no asynchronous effect inference,worker or IRQ propagation"
+in_flight_calls,completed synchronous shrink/regrowth; all users quiescent during inverse,actual suspended compiled pause frames; fork copy refuses EXDEV before undo
+migration,file byte/length inverse only; preserve shared OFD cursor,"no sparse allocation,metadata,PTE-residency or kernel-layout rollback"
+rollback,arm code/effect trial before shrink; partial inverse retains completed prefix and candidate lease; commit then refuses,real EFBIG after12288 bytes; repair/retry remaining4096; native code selection only after successful inverse
+algorithms,existing eager/demand policies share original native allocator and resize implementation,not two independent replacement stateful algorithms; generalPoCs5/6 unaccepted
