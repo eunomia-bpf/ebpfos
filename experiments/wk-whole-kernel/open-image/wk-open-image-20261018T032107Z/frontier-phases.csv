@@ -1,5 +1,5 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,2397,P
+compile,native-boundary: outside original function lacks a checked native binding,2456,P
 compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1109,P
 compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,528,U
 compile,codegen: unsupported argument ABI,66,V
@@ -24,24 +24,24 @@ compile,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: ty
 compile,codegen: aggregate returns are not supported,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,504,V
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,505,V
 compiled load,ownership: # must be referenced or trusted,376,U
 compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,177,V
 compiled load,pointer_provenance: # invalid mem access 'scalar',172,V
 compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",123,V
 compiled load,other: pointer store: destination is not writable,118,V
-compiled load,other: # type=scalar expected=fp,112,V
+compiled load,other: # type=scalar expected=fp,113,V
 compiled load,unresolved_symbol: unresolved extern or call binding,96,P
 compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),92,V
 compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,77,V
 compiled load,memory_bounds: access beyond BTF type bounds,74,V
 compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",71,V
-compiled load,other: # cannot write into rdonly_untrusted_mem,59,V
+compiled load,other: # cannot write into rdonly_untrusted_mem,60,V
 compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,43,V
 compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",42,V
 compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,40,U
 compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",39,V
-compiled load,ownership: Unreleased reference id=# alloc_insn=#,37,U
+compiled load,ownership: Unreleased reference id=# alloc_insn=#,39,U
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,32,V
 compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",31,V
 compiled load,other: # is ptr_<type> invalid negative access: off=-#,30,V
