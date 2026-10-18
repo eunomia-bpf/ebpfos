@@ -1,0 +1,59 @@
+load_id,root_function,arm,function,raw_function,subprogram,verdict,message,instruction
+0,asym_cpu_capacity_scan,before,asym_cpu_capacity_scan,__wk_btf_6173796d5f6370755f63617061636974795f7363616e,1,rejected,pointer store: field authority missing for func#1 type=63173 off=40 size=8,9
+1,asym_cpu_capacity_scan,after,asym_cpu_capacity_scan,__wk_btf_6173796d5f6370755f63617061636974795f7363616e,1,rejected,pointer store: field authority missing for func#1 type=63173 off=40 size=8,9
+2,amd_pmu_lbr_reset,before,amd_pmu_lbr_reset,__wk_btf_616d645f706d755f6c62725f7265736574,1,rejected,pointer store: field authority missing for func#3 type=34212 off=88232 size=8,92
+3,amd_pmu_lbr_reset,after,amd_pmu_lbr_reset,__wk_btf_616d645f706d755f6c62725f7265736574,1,rejected,pointer store: field authority missing for func#3 type=34212 off=88232 size=8,92
+4,perf_ibs_event_update,before,perf_ibs_event_update,__wk_btf_706572665f6962735f6576656e745f757064617465,1,rejected,pointer store: field authority missing for func#1 type=66497 off=176 size=8,93
+5,perf_ibs_event_update,after,perf_ibs_event_update,__wk_btf_706572665f6962735f6576656e745f757064617465,1,admitted,,
+6,__icl_update_topdown_event,before,__icl_update_topdown_event,__wk_btf_5f5f69636c5f7570646174655f746f70646f776e5f6576656e74,1,rejected,pointer store: field authority missing for func#1 type=66497 off=176 size=8,111
+7,__icl_update_topdown_event,after,__icl_update_topdown_event,__wk_btf_5f5f69636c5f7570646174655f746f70646f776e5f6576656e74,1,admitted,,
+8,intel_perf_event_update_pmc,before,intel_perf_event_update_pmc,__wk_btf_696e74656c5f706572665f6576656e745f7570646174655f706d63,1,rejected,pointer store: field authority missing for func#1 type=66497 off=176 size=8,32
+9,intel_perf_event_update_pmc,after,intel_perf_event_update_pmc,__wk_btf_696e74656c5f706572665f6576656e745f7570646174655f706d63,1,admitted,,
+10,intel_pmu_lbr_read_32,before,intel_pmu_lbr_read_32,__wk_btf_696e74656c5f706d755f6c62725f726561645f3332,1,rejected,pointer store: field authority missing for func#1 type=53698 off=4016 size=8,97
+11,intel_pmu_lbr_read_32,after,intel_pmu_lbr_read_32,__wk_btf_696e74656c5f706d755f6c62725f726561645f3332,1,rejected,pointer store: field authority missing for func#1 type=53698 off=4016 size=8,97
+12,intel_pmu_lbr_read_64,before,intel_pmu_lbr_read_64,__wk_btf_696e74656c5f706d755f6c62725f726561645f3634,1,rejected,pointer store: field authority missing for func#1 type=53698 off=4024 size=8,273
+13,intel_pmu_lbr_read_64,after,intel_pmu_lbr_read_64,__wk_btf_696e74656c5f706d755f6c62725f726561645f3634,1,rejected,pointer store: field authority missing for func#1 type=53698 off=4024 size=8,273
+14,intel_pmu_lbr_init_core,before,intel_pmu_lbr_init_core,__wk_btf_696e74656c5f706d755f6c62725f696e69745f636f7265,1,rejected,pointer store: field authority missing for func#1 type=77645 off=568 size=8,7
+15,intel_pmu_lbr_init_core,after,intel_pmu_lbr_init_core,__wk_btf_696e74656c5f706d755f6c62725f696e69745f636f7265,1,rejected,pointer store: field authority missing for func#1 type=77645 off=568 size=8,7
+16,intel_pmu_lbr_init_nhm,before,intel_pmu_lbr_init_nhm,__wk_btf_696e74656c5f706d755f6c62725f696e69745f6e686d,1,rejected,pointer store: field authority missing for func#1 type=77645 off=600 size=8,7
+17,intel_pmu_lbr_init_nhm,after,intel_pmu_lbr_init_nhm,__wk_btf_696e74656c5f706d755f6c62725f696e69745f6e686d,1,rejected,pointer store: field authority missing for func#1 type=77645 off=600 size=8,7
+18,intel_pmu_lbr_init_snb,before,intel_pmu_lbr_init_snb,__wk_btf_696e74656c5f706d755f6c62725f696e69745f736e62,1,rejected,pointer store: field authority missing for func#1 type=77645 off=600 size=8,7
+19,intel_pmu_lbr_init_snb,after,intel_pmu_lbr_init_snb,__wk_btf_696e74656c5f706d755f6c62725f696e69745f736e62,1,rejected,pointer store: field authority missing for func#1 type=77645 off=600 size=8,7
+20,intel_pmu_lbr_init_hsw,before,intel_pmu_lbr_init_hsw,__wk_btf_696e74656c5f706d755f6c62725f696e69745f687377,1,rejected,pointer store: field authority missing for func#1 type=77645 off=600 size=8,7
+21,intel_pmu_lbr_init_hsw,after,intel_pmu_lbr_init_hsw,__wk_btf_696e74656c5f706d755f6c62725f696e69745f687377,1,rejected,pointer store: field authority missing for func#1 type=77645 off=600 size=8,7
+22,intel_pmu_lbr_init_skl,before,intel_pmu_lbr_init_skl,__wk_btf_696e74656c5f706d755f6c62725f696e69745f736b6c,1,rejected,pointer store: field authority missing for func#1 type=77645 off=600 size=8,7
+23,intel_pmu_lbr_init_skl,after,intel_pmu_lbr_init_skl,__wk_btf_696e74656c5f706d755f6c62725f696e69745f736b6c,1,rejected,pointer store: field authority missing for func#1 type=77645 off=600 size=8,7
+24,intel_pmu_lbr_init_knl,before,intel_pmu_lbr_init_knl,__wk_btf_696e74656c5f706d755f6c62725f696e69745f6b6e6c,1,rejected,pointer store: field authority missing for func#1 type=77645 off=600 size=8,7
+25,intel_pmu_lbr_init_knl,after,intel_pmu_lbr_init_knl,__wk_btf_696e74656c5f706d755f6c62725f696e69745f6b6e6c,1,rejected,pointer store: field authority missing for func#1 type=77645 off=600 size=8,7
+26,intel_pmu_lbr_init,before,intel_pmu_lbr_init,__wk_btf_696e74656c5f706d755f6c62725f696e6974,1,rejected,pointer store: field authority missing for func#1 type=77645 off=620 size=2,19
+27,intel_pmu_lbr_init,after,intel_pmu_lbr_init,__wk_btf_696e74656c5f706d755f6c62725f696e6974,1,rejected,pointer store: field authority missing for func#1 type=77645 off=620 size=2,19
+28,x86_early_init_platform_quirks,before,x86_early_init_platform_quirks,__wk_btf_7838365f6561726c795f696e69745f706c6174666f726d5f717569726b73,1,rejected,pointer store: field authority missing for func#1 type=77644 off=104 size=8,7
+29,x86_early_init_platform_quirks,after,x86_early_init_platform_quirks,__wk_btf_7838365f6561726c795f696e69745f706c6174666f726d5f717569726b73,1,rejected,pointer store: field authority missing for func#1 type=77644 off=104 size=8,7
+30,cyc2ns_init_secondary_cpus,before,cyc2ns_init_secondary_cpus,__wk_btf_637963326e735f696e69745f7365636f6e646172795f63707573,1,rejected,pointer store: field authority missing for func#1 type=34212 off=150944 size=4,69
+31,cyc2ns_init_secondary_cpus,after,cyc2ns_init_secondary_cpus,__wk_btf_637963326e735f696e69745f7365636f6e646172795f63707573,1,rejected,pointer store: field authority missing for func#1 type=34212 off=150944 size=4,69
+32,detect_art,before,detect_art,__wk_btf_6465746563745f617274,1,rejected,pointer store: field authority missing for func#1 type=52978 off=16 size=8,43
+33,detect_art,after,detect_art,__wk_btf_6465746563745f617274,1,rejected,pointer store: field authority missing for func#1 type=52978 off=16 size=8,43
+34,arch_set_cpu_capacity,before,arch_set_cpu_capacity,__wk_btf_617263685f7365745f6370755f6361706163697479,1,rejected,pointer store: field authority missing for func#1 type=40046 off=0 size=8,40
+35,arch_set_cpu_capacity,after,arch_set_cpu_capacity,__wk_btf_617263685f7365745f6370755f6361706163697479,1,rejected,pointer store: field authority missing for func#1 type=40046 off=0 size=8,40
+36,x86_default_set_root_pointer,before,x86_default_set_root_pointer,__wk_btf_7838365f64656661756c745f7365745f726f6f745f706f696e746572,1,rejected,pointer store: field authority missing for func#1 type=40806 off=112 size=1,8
+37,x86_default_set_root_pointer,after,x86_default_set_root_pointer,__wk_btf_7838365f64656661756c745f7365745f726f6f745f706f696e746572,1,rejected,pointer store: field authority missing for func#1 type=40806 off=112 size=1,8
+38,ftrace_call_replace,before,ftrace_call_replace,__wk_btf_6674726163655f63616c6c5f7265706c616365,1,rejected,pointer store: field authority missing for func#1 type=26778 off=4 size=1,26
+39,ftrace_call_replace,after,ftrace_call_replace,__wk_btf_6674726163655f63616c6c5f7265706c616365,1,rejected,pointer store: field authority missing for func#1 type=26778 off=4 size=1,26
+40,execmem_arch_setup,before,execmem_arch_setup,__wk_btf_657865636d656d5f617263685f7365747570,1,rejected,pointer store: field authority missing for func#1 type=57949 off=40 size=8,15
+41,execmem_arch_setup,after,execmem_arch_setup,__wk_btf_657865636d656d5f617263685f7365747570,1,rejected,pointer store: field authority missing for func#1 type=57949 off=40 size=8,15
+42,sighand_ctor,before,sighand_ctor,__wk_btf_73696768616e645f63746f72,1,rejected,pointer store: field authority missing for func#1 type=71559 off=0 size=4,12
+43,sighand_ctor,after,sighand_ctor,__wk_btf_73696768616e645f63746f72,1,rejected,pointer store: field authority missing for func#1 type=71559 off=0 size=4,12
+44,finish_cpu,before,finish_cpu,__wk_btf_66696e6973685f637075,1,rejected,pointer store: field authority missing for func#1 type=64038 off=0 size=4,26
+45,finish_cpu,after,finish_cpu,__wk_btf_66696e6973685f637075,1,rejected,pointer store: field authority missing for func#1 type=64038 off=0 size=4,26
+46,__cpuhp_setup_state_cpuslocked,before,__cpuhp_setup_state_cpuslocked,__wk_btf_5f5f63707568705f73657475705f73746174655f637075736c6f636b6564,1,rejected,pointer store: field authority missing for func#1 type=26945 off=3256 size=8,100
+47,__cpuhp_setup_state_cpuslocked,after,__cpuhp_setup_state_cpuslocked,__wk_btf_5f5f63707568705f73657475705f73746174655f637075736c6f636b6564,1,rejected,pointer store: field authority missing for func#1 type=26945 off=3256 size=8,100
+48,tasklet_setup,before,tasklet_setup,__wk_btf_7461736b6c65745f7365747570,1,rejected,pointer store: field authority missing for func#1 type=72974 off=24 size=8,12
+49,tasklet_setup,after,tasklet_setup,__wk_btf_7461736b6c65745f7365747570,1,rejected,pointer store: field authority missing for func#1 type=72974 off=24 size=8,12
+50,tasklet_init,before,tasklet_init,__wk_btf_7461736b6c65745f696e6974,1,rejected,pointer store: field authority missing for func#1 type=72974 off=24 size=8,15
+51,tasklet_init,after,tasklet_init,__wk_btf_7461736b6c65745f696e6974,1,rejected,pointer store: field authority missing for func#1 type=72974 off=24 size=8,15
+52,nr_running,before,nr_running,__wk_btf_6e725f72756e6e696e67,1,admitted,,
+53,nr_running,after,nr_running,__wk_btf_6e725f72756e6e696e67,1,admitted,,
+54,task_rq_unlock,before,task_rq_unlock,__wk_btf_7461736b5f72715f756e6c6f636b,1,rejected,R1 must be referenced or trusted,20
+55,task_rq_unlock,after,task_rq_unlock,__wk_btf_7461736b5f72715f756e6c6f636b,1,rejected,R1 must be referenced or trusted,20
+56,task_rq_unlock.4934,before,task_rq_unlock.4934,__wk_btf_7461736b5f72715f756e6c6f636b2e34393334,1,rejected,R1 must be referenced or trusted,20
+57,task_rq_unlock.4934,after,task_rq_unlock.4934,__wk_btf_7461736b5f72715f756e6c6f636b2e34393334,1,rejected,R1 must be referenced or trusted,20

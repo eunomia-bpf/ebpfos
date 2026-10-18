@@ -1,0 +1,11 @@
+arm,normalized_cause,functions,owner
+before,field_authority: pointer store: field authority missing for func## type=# off=# size=#,26,U
+before,ownership: # must be referenced or trusted,2,U
+before,inline asm,0,P
+before,unimplemented opcode,0,U
+before,dependency not compiled,0,SC
+after,field_authority: pointer store: field authority missing for func## type=# off=# size=#,23,U
+after,ownership: # must be referenced or trusted,2,U
+after,inline asm,0,P
+after,unimplemented opcode,0,U
+after,dependency not compiled,0,SC

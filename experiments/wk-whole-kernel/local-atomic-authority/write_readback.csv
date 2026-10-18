@@ -1,0 +1,6 @@
+function,btf_id,offset,size,exact_generated_source_row,absent_from_baseline,owning_function_only,bytecode_unchanged
+perf_ibs_event_update,66497,176,8,True,True,True,True
+perf_ibs_event_update,66497,536,8,True,True,True,True
+__icl_update_topdown_event,66497,176,8,True,True,True,True
+intel_perf_event_update_pmc,66497,176,8,True,True,True,True
+intel_perf_event_update_pmc,66497,536,8,True,True,True,True

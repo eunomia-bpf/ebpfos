@@ -1,0 +1,2 @@
+function,status,stage,reason,diagnostic
+intel_perf_event_update_pmc,emitted,,,{}
