@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+20816,restricted_pointer,0,not_compiled,,"native-boundary: native inline get_current in restricted_pointer: refused frame: non-scalar, computational ",,V
+20817,netdev_bits,0,not_compiled,,native-boundary,,V
+20818,fourcc_string,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20819,address_val,0,not_compiled,,native-boundary,,V
+20820,dentry_name,0,not_compiled,,"native-boundary: native inline __preempt_count_add in dentry_name: refused frame: non-scalar, computational",,V
+20821,time_and_date,0,not_compiled,,native-boundary,,V
+20822,clock,0,not_compiled,,native-boundary,,V
+20823,file_dentry_name,0,not_compiled,,native-boundary,,V
+20824,flags_string,0,not_compiled,,native-boundary,,V
+20825,device_node_string,0,not_compiled,,native-boundary,,V
+20826,fwnode_string,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20827,string_nocheck,0,not_compiled,,native-boundary,,V
+20828,default_pointer,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+20829,widen_string,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",33,V
+20830,fwnode_full_name_string,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20831,format_flags,0,not_compiled,,native-boundary,,V
+20832,rtc_str,0,not_compiled,,native-boundary,,V
+20833,timespec64_str,0,not_compiled,,native-boundary,,V
+20834,time64_str,0,not_compiled,,native-boundary,,V
+20835,date_str,0,not_compiled,,native-boundary,,V
+20836,time_str,0,not_compiled,,native-boundary,,V
+20837,special_hex_number,0,not_compiled,,native-boundary,,V
+20838,ip6_addr_string,0,not_compiled,,native-boundary,,V
+20839,ip4_addr_string,0,not_compiled,,codegen: unsupported argument ABI,,V
+20840,ip4_addr_string_sa,0,not_compiled,,native-boundary,,V
+20841,ip6_addr_string_sa,0,not_compiled,,native-boundary,,V
+20842,ip6_compressed_string,0,not_compiled,,native-boundary,,V
+20843,ip6_string,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (mem),471,V
+20844,ip4_string,0,not_compiled,,native-boundary,,V
+20845,put_dec_trunc8,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (mem),538,V
+20846,range_string,0,not_compiled,,native-boundary,,V
+20847,resource_string,0,not_compiled,,native-boundary,,V
+20848,hex_range,0,not_compiled,,native-boundary,,V
+20849,put_dec,0,not_compiled,,native-boundary,,V
+20850,put_dec_full8,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (mem),509,V
+20851,vscnprintf,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",20,V
+20852,vbin_printf,0,not_compiled,,codegen: only small returns supported,,V
+20853,sscanf,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",45,V
+20854,sprintf,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",46,V
+20855,snprintf,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",50,V
+20856,simple_strtoull,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,V
+20857,simple_strtoul,0,not_compiled,,native-boundary,,V
+20858,simple_strtoll,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,V
+20859,simple_strtol,0,not_compiled,,native-boundary,,V
+20860,simple_strntoul,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,16,V
+20861,scnprintf,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",52,V
+20862,bstr_printf,0,not_compiled,,codegen: only small returns supported,,V
+20863,__initstub__kmod_vsprintf__718_784_vsprintf_init_hashval4,0,not_compiled,,native-boundary,,V
+20864,fill_ptr_key,1,rejected,-22,other: kernel function crng_make_state args## pointer type INT unsigned char is not supported,24,V
+20865,num_to_str,0,not_compiled,,native-boundary,,V
+20866,ptr_to_hashval,0,not_compiled,,native-boundary,,V
+20867,hash_pointers_finalize,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+20868,minmax_running_min,0,not_compiled,,native-boundary,,V
+20869,minmax_subwin_update,1,admitted,0,,,
+20870,minmax_running_max,0,not_compiled,,native-boundary,,V
+20871,xas_store,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20872,xas_create,1,rejected,-13,pointer_provenance: # invalid mem access '<symbol>',252,V
+20873,xas_load,0,not_compiled,,native-boundary,,V
+20874,xas_init_marks,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+20875,xas_free_nodes,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',16,V
+20876,xas_set_mark,1,rejected,-13,pointer_provenance: # bitwise operator &= on pointer prohibited,15,V
+20877,xas_clear_mark,1,rejected,-13,pointer_provenance: # bitwise operator &= on pointer prohibited,15,V
+20878,xas_start,1,rejected,-13,pointer_provenance: # bitwise operator &= on pointer prohibited,9,V
+20879,xas_alloc,1,rejected,-13,pointer_provenance: # bitwise operator &= on pointer prohibited,14,V
