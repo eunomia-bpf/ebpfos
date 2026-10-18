@@ -1,0 +1,7 @@
+candidate,cause,diagnostic
+candidate1,sleepable global in nonsleepable prog,sleepable global function hidinput_reset_resume() called in non-sleepable prog
+candidate2,sleepable global in nonsleepable prog,sleepable global function hid_report_set_tool() called in non-sleepable prog
+candidate3,sleepable global in nonsleepable prog,sleepable global function mbox_bind_client() called in non-sleepable prog
+candidate4,sleepable global in nonsleepable prog,sleepable global function hid_generic_probe() called in non-sleepable prog
+candidate5,sleepable global in nonsleepable prog,sleepable global function pcc_mbox_cmd_complete_check() called in non-sleepable prog
+candidate6,sleepable global in nonsleepable prog,sleepable global function pcc_chan_reg_read_modify_write() called in non-sleepable prog

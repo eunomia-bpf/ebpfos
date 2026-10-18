@@ -1,0 +1,17 @@
+arm,cause,functions
+after,btf_prototype,24
+after,types,18
+after,unresolved_symbol,18
+after,admitted,14
+after,kernel-globals,13
+after,ownership,9
+after,memory_bounds,6
+after,btf_metadata,4
+after,pointer_provenance,3
+after,other,3
+after,native-boundary,3
+after,offset_bounds,2
+after,verifier_limit,1
+before,unresolved_symbol,87
+before,types,18
+before,kernel-globals,13

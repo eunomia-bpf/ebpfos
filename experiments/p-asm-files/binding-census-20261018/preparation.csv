@@ -1,0 +1,15 @@
+function,module,status,stage,reason
+__initstub__kmod_ladder__199_198_init_ladder2,drivers/cpuidle/governors,native,emit,native-entry: outside_live_core_text
+hidinput_reset_resume,drivers/hid,emitted,,
+hid_report_set_tool,drivers/hid,emitted,,
+hid_generic_exit,drivers/hid,native,emit,native-entry: outside_live_core_text
+mbox_bind_client,drivers/mailbox,emitted,,
+hid_generic_probe,drivers/hid,emitted,,
+pcc_mbox_cmd_complete_check,drivers/mailbox,emitted,,
+pcc_chan_reg_read_modify_write,drivers/mailbox,emitted,,
+fprop_global_destroy,lib,native,emit,native-entry: no_entry_trace_site
+fprop_local_destroy_percpu,lib,native,emit,native-entry: no_entry_trace_site
+__fprop_add_percpu_max,lib,native,emit,native-entry: no_entry_trace_site
+xas_init_marks,lib,native,emit,native-entry: no_entry_trace_site
+xa_set_mark,lib,native,emit,native-entry: no_entry_trace_site
+xa_clear_mark,lib,native,emit,native-entry: no_entry_trace_site

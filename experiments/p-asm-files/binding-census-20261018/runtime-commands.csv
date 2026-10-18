@@ -1,0 +1,5 @@
+step,op,errno,reason,active
+0,link_all,0,partial,0
+1,unlink,0,complete,0
+2,rollback,-2,no_transaction,0
+3,rollback,-2,no_transaction,0

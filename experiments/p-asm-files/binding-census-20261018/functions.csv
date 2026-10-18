@@ -1,0 +1,119 @@
+id,function,module,before_compiled,after_compiled,before_admitted,after_admitted,after_own_body,before_class,after_class,advanced,message
+20244,cpuidle_register_governor,drivers/cpuidle,False,False,False,False,False,kernel-globals,kernel-globals,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+20248,store_current_governor,drivers/cpuidle,False,False,False,False,False,kernel-globals,kernel-globals,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+20242,cpuidle_find_governor,drivers/cpuidle,True,True,False,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+20275,__initstub__kmod_ladder__199_198_init_ladder2,drivers/cpuidle/governors,True,True,False,True,True,unresolved_symbol,admitted,True,
+20280,poll_idle,drivers/cpuidle,False,False,False,False,False,kernel-globals,kernel-globals,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+20279,cpuidle_poll_state_init,drivers/cpuidle,True,True,False,False,False,unresolved_symbol,btf_metadata,True,pointer store: stored value is not a BTF pointer
+20291,clockevent_i8253_init,drivers/clocksource,False,False,False,False,False,kernel-globals,kernel-globals,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+20296,hid_exit,drivers/hid,True,True,False,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+20297,hid_bus_match,drivers/hid,True,True,False,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+20299,hid_device_probe,drivers/hid,False,False,False,False,False,types,types,False,LLVM ERROR: unresolved indirect call target set before BPF code generation
+20300,hid_device_remove,drivers/hid,False,False,False,False,False,types,types,False,LLVM ERROR: unresolved indirect call target set before BPF code generation
+20301,hid_disconnect,drivers/hid,False,False,False,False,False,types,types,False,LLVM ERROR: unresolved indirect call target set before BPF code generation
+20307,hid_hw_start,drivers/hid,False,False,False,False,False,types,types,False,LLVM ERROR: unresolved indirect call target set before BPF code generation
+20305,hid_match_device,drivers/hid,True,True,False,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'hid_match_id' [624] section: -2
+20321,new_id_store,drivers/hid,False,False,False,False,False,kernel-globals,kernel-globals,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+20320,hid_scan_main,drivers/hid,True,True,False,False,True,unresolved_symbol,offset_bounds,True,
+20325,hid_unregister_driver,drivers/hid,True,True,False,False,False,unresolved_symbol,btf_metadata,True,pointer store: stored value is not a BTF pointer
+20326,__bus_removed_driver,drivers/hid,True,True,False,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'bus_rescan_devices' [241] section: -2
+20330,__hid_input_report,drivers/hid,False,False,False,False,False,types,types,False,LLVM ERROR: unresolved indirect call target set before BPF code generation
+20337,hid_match_id,drivers/hid,True,True,False,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=24 off=24 size=2"
+20334,hid_input_array_field,drivers/hid,True,True,False,False,False,unresolved_symbol,verifier_limit,True,The sequence of 8193 jumps is too complex.
+20339,hid_hw_stop,drivers/hid,False,False,False,False,False,types,types,False,LLVM ERROR: unresolved indirect call target set before BPF code generation
+20340,hid_hw_request,drivers/hid,False,False,False,False,False,types,types,False,LLVM ERROR: unresolved indirect call target set before BPF code generation
+20350,hid_allocate_device,drivers/hid,False,False,False,False,False,kernel-globals,kernel-globals,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+20351,hid_device_release,drivers/hid,True,True,False,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+20352,hiddev_free,drivers/hid,True,True,False,False,False,unresolved_symbol,btf_prototype,True,Caller passes invalid args into func#1 ('__wk_btf_6869646465765f66726565')
+20357,__hid_register_driver,drivers/hid,True,True,False,False,False,unresolved_symbol,btf_metadata,True,pointer store: stored value is not a BTF pointer
+20358,__hid_bus_driver_added,drivers/hid,True,True,False,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=152 off=-144 size=8"
+20359,__hid_bus_reprobe_drivers,drivers/hid,False,False,False,False,False,types,types,False,LLVM ERROR: unresolved indirect call target set before BPF code generation
+20362,hidinput_reset_resume,drivers/hid,True,True,False,True,True,unresolved_symbol,admitted,True,
+20363,hidinput_change_resolution_multipliers,drivers/hid,True,True,False,False,False,unresolved_symbol,ownership,True,R2 must be referenced or trusted
+20364,__hidinput_change_resolution_multipliers,drivers/hid,False,False,False,False,False,types,types,False,LLVM ERROR: unresolved indirect call target set before BPF code generation
+20370,hidinput_led_worker,drivers/hid,False,False,False,False,False,types,types,False,LLVM ERROR: unresolved indirect call target set before BPF code generation
+20372,hidinput_open,drivers/hid,True,True,False,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT hid_device must point to scalar, or struct with scalar"
+20373,hidinput_close,drivers/hid,True,True,False,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT hid_device must point to scalar, or struct with scalar"
+20374,hidinput_setkeycode,drivers/hid,True,True,False,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT hid_device must point to scalar, or struct with scalar"
+20375,hidinput_getkeycode,drivers/hid,True,True,False,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT hid_device must point to scalar, or struct with scalar"
+20381,hidinput_hid_event,drivers/hid,True,True,False,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+20382,hid_report_set_tool,drivers/hid,True,True,False,True,True,unresolved_symbol,admitted,True,
+20387,hid_lookup_quirk,drivers/hid,False,False,False,False,False,kernel-globals,kernel-globals,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+20389,hid_generic_exit,drivers/hid,True,True,False,True,True,unresolved_symbol,admitted,True,
+20388,hid_ignore,drivers/hid,True,True,False,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'hid_match_id' [315] section: -2
+20390,hid_generic_match,drivers/hid,False,False,False,False,False,kernel-globals,kernel-globals,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+20391,hid_generic_probe,drivers/hid,True,True,False,True,True,unresolved_symbol,admitted,True,
+20392,hid_generic_reset_resume,drivers/hid,True,True,False,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'hidinput_reset_resume' [298] section: -2
+20393,__check_hid_generic,drivers/hid,True,True,False,False,False,unresolved_symbol,ownership,True,R2 must be referenced or trusted
+20394,__initstub__kmod_hid_generic__411_94_hid_generic_init6,drivers/hid,True,True,False,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+20397,tx_tick,drivers/mailbox,False,False,False,False,False,types,types,False,LLVM ERROR: unresolved indirect call target set before BPF code generation
+20402,mbox_free_channel,drivers/mailbox,False,False,False,False,False,types,types,False,LLVM ERROR: unresolved indirect call target set before BPF code generation
+20403,mbox_flush,drivers/mailbox,False,False,False,False,False,types,types,False,LLVM ERROR: unresolved indirect call target set before BPF code generation
+20406,txdone_hrtimer,drivers/mailbox,False,False,False,False,False,types,types,False,LLVM ERROR: unresolved indirect call target set before BPF code generation
+20404,mbox_controller_unregister,drivers/mailbox,True,True,False,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'hrtimer_cancel' [132] section: -2
+20413,mbox_bind_client,drivers/mailbox,True,True,False,True,True,unresolved_symbol,admitted,True,
+20414,devm_mbox_controller_register,drivers/mailbox,True,True,False,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'devres_free' [301] section: -2
+20415,__devm_mbox_controller_unregister,drivers/mailbox,True,True,False,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT mbox_controller must point to scalar, or struct with scalar"
+20417,pcc_mbox_free_channel,drivers/mailbox,True,True,False,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+20423,pcc_send_data,drivers/mailbox,True,True,False,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT pcc_chan_reg must point to scalar, or struct with scalar"
+20425,pcc_shutdown,drivers/mailbox,True,True,False,False,False,unresolved_symbol,pointer_provenance,True,R1 invalid mem access 'scalar'
+20426,pcc_last_tx_done,drivers/mailbox,True,True,False,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT pcc_chan_info must point to scalar, or struct with scalar"
+20427,pcc_mbox_cmd_complete_check,drivers/mailbox,True,True,False,True,True,unresolved_symbol,admitted,True,
+20429,pcc_chan_acknowledge,drivers/mailbox,True,True,False,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'ioread32' [39] section: -2
+20430,pcc_mbox_irq,drivers/mailbox,True,True,False,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'mbox_chan_received_data' [91] section: -2
+20434,argv_split,lib,False,False,False,False,False,kernel-globals,kernel-globals,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+20431,pcc_chan_reg_read_modify_write,drivers/mailbox,True,True,False,True,True,unresolved_symbol,admitted,True,
+20448,memparse,lib,True,True,False,False,False,unresolved_symbol,btf_prototype,True,"arg#1 pointer type PTR  must point to scalar, or struct with scalar"
+20449,get_options,lib,True,True,False,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type PTR  must point to scalar, or struct with scalar"
+20450,get_option,lib,True,True,False,False,False,unresolved_symbol,pointer_provenance,True,R7 invalid mem access 'scalar'
+20454,cpumask_any_and_distribute,lib,True,True,False,False,False,unresolved_symbol,other,True,kernel function _find_first_and_bit args#0 pointer type INT unsigned long is not supported
+20486,decompress_single,lib,False,False,False,False,False,types,types,False,LLVM ERROR: unresolved indirect call target set before BPF code generation
+20461,start_bunzip,lib,True,True,False,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'nofill' [36] section: -2
+20499,fprop_global_destroy,lib,True,True,False,True,True,unresolved_symbol,admitted,True,
+20502,fprop_local_destroy_percpu,lib,True,True,False,True,True,unresolved_symbol,admitted,True,
+20506,__fprop_add_percpu_max,lib,True,True,False,True,True,unresolved_symbol,admitted,True,
+20507,idr_replace,lib,True,True,False,False,False,unresolved_symbol,btf_prototype,True,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+20519,ida_alloc_range,lib,False,False,False,False,False,kernel-globals,kernel-globals,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+20539,__kobject_del,lib,True,True,False,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'kobject_uevent' [95] section: -2
+20607,mas_destroy,lib,True,True,False,False,False,unresolved_symbol,ownership,True,R1 must be referenced or trusted
+20610,mas_new_root,lib,True,False,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set mt_destroy_walk: source ABI differs from matching-image FUNC_PROTO
+20614,dst_setup,lib,True,True,False,False,True,unresolved_symbol,offset_bounds,True,
+20620,mas_root_expand,lib,True,True,False,False,False,unresolved_symbol,btf_prototype,True,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+20622,mt_destroy_walk,lib,True,True,False,False,False,unresolved_symbol,btf_prototype,True,arg#0 reference type('FWD maple_enode') size cannot be determined: -22
+20623,mt_free_walk,lib,True,True,False,False,False,unresolved_symbol,memory_bounds,True,access beyond struct callback_head at off 28 size 4
+20627,mas_alloc_nodes,lib,True,True,False,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'kmem_cache_sheaf_size' [42] section: -2
+20633,mtree_insert,lib,True,True,False,False,False,unresolved_symbol,btf_prototype,True,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+20636,mtree_dup,lib,True,True,False,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT ma_state must point to scalar, or struct with scalar"
+20637,mas_dup_build,lib,True,True,False,False,False,unresolved_symbol,other,True,pointer store: immediate is not a nullable null pointer
+20638,mas_dup_free,lib,True,True,False,False,False,unresolved_symbol,pointer_provenance,True,R2 32-bit pointer arithmetic prohibited
+20640,__mt_destroy,lib,True,False,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set mt_destroy_walk: source ABI differs from matching-image FUNC_PROTO
+20648,mt_prev,lib,True,True,False,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT ma_state must point to scalar, or struct with scalar"
+20655,mt_next,lib,True,True,False,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT ma_state must point to scalar, or struct with scalar"
+20678,objpool_init,lib,False,False,False,False,False,types,types,False,LLVM ERROR: unresolved indirect call target set before BPF code generation
+20673,__mt_dup,lib,True,True,False,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT ma_state must point to scalar, or struct with scalar"
+20681,objpool_fini,lib,False,False,False,False,False,kernel-globals,kernel-globals,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+20680,objpool_free,lib,False,False,False,False,False,types,types,False,LLVM ERROR: unresolved indirect call target set before BPF code generation
+20682,objpool_drop,lib,True,True,False,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'refcount_warn_saturate' [35] section: -2
+20718,radix_tree_init,lib,True,True,False,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern '__cpuhp_setup_state': -2
+20757,strstr,lib,True,True,False,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+20763,strnstr,lib,True,True,False,False,False,unresolved_symbol,memory_bounds,True,"invalid access to memory, mem_size=0 off=0 size=1"
+20784,bcmp,lib,True,True,False,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar"
+20799,simple_strntoull,lib,True,True,False,False,False,unresolved_symbol,other,True,R1 cannot write into rdonly_mem
+20816,restricted_pointer,lib,False,False,False,False,False,kernel-globals,kernel-globals,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+20818,fourcc_string,lib,False,False,False,False,False,kernel-globals,kernel-globals,False,LLVM ERROR: live Linux allocation lacks real kernel storage
+20857,simple_strtoul,lib,True,True,False,False,False,unresolved_symbol,btf_prototype,True,"arg#1 pointer type PTR  must point to scalar, or struct with scalar"
+20859,simple_strtol,lib,True,True,False,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern 'simple_strtoul' [13] section: -2
+20871,xas_store,lib,False,False,False,False,False,types,types,False,LLVM ERROR: unresolved indirect call target set before BPF code generation
+20866,ptr_to_hashval,lib,True,True,False,False,False,unresolved_symbol,ownership,True,R2 must be referenced or trusted
+20874,xas_init_marks,lib,True,True,False,True,True,unresolved_symbol,admitted,True,
+20889,__xa_store,lib,True,True,False,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern '__xas_nomem' [77] section: -2
+20891,xa_set_mark,lib,True,True,False,True,True,unresolved_symbol,admitted,True,
+20895,xa_find_after,lib,True,True,False,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT xa_state must point to scalar, or struct with scalar"
+20896,xa_find,lib,True,True,False,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT xa_state must point to scalar, or struct with scalar"
+20897,xa_extract,lib,True,False,False,False,False,unresolved_symbol,native-boundary,True,LLVM ERROR: native-set xas_next_entry: source ABI differs from matching-image FUNC_PROTO
+20902,xa_clear_mark,lib,True,True,False,True,True,unresolved_symbol,admitted,True,
+20903,__xa_clear_mark,lib,True,True,False,False,False,unresolved_symbol,btf_prototype,True,"arg#0 pointer type STRUCT xa_state must point to scalar, or struct with scalar"
+20906,__xa_insert,lib,True,True,False,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern '__xas_nomem' [79] section: -2
+20907,__xa_cmpxchg,lib,True,True,False,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern '__xas_nomem' [80] section: -2
+20909,__xa_alloc,lib,True,True,False,False,False,unresolved_symbol,unresolved_symbol,False,libbpf: failed to find BTF for extern '__xas_nomem' [82] section: -2
+20933,use_tsc_delay,arch/x86/lib,True,True,False,False,False,unresolved_symbol,btf_metadata,True,pointer store: stored value is not a BTF pointer
