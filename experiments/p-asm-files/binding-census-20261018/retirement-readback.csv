@@ -1,0 +1,10 @@
+check,value
+actual_archived_verdict_replays,171
+before_complete_loads,0
+after_complete_loads,14
+retained_hashes_checked,54
+actual_entry_sleepable_refusals,6
+empty_active_commands,4
+expected_failed_no_transaction_rollbacks,2
+native_only_equal_workload_windows,6
+raw_directory_exists,False

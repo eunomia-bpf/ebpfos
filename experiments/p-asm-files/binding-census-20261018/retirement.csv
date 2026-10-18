@@ -1,0 +1,11 @@
+metric,value
+analysis_and_extract_pushed,82fa0e53ccd3a8463baeaaccea221816b23534f6
+removed_paths,8045
+allocated_path_bytes_retired,197758976
+net_freed_bytes,not inferred from shared path allocation
+retained_payload_hashes_checked,54
+complete_admitted_triples_kept,14
+prepared_entry_pairs_kept,6
+retained_receipts,.build/p-native-binding-bulk-20261014/binding-census-20261018/receipts.tar.gz
+archive_sha256,aa88ec40f94c398b69b9b05fdc1518faa8a110fa5def6ca38ca854449b7f12e4
+one_P_build_size,814M
