@@ -1,10 +1,10 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,54,U,54,0
+hint-able,1,ownership: # must be referenced or trusted,56,U,56,0
 hint-able,2,other: pointer store: destination is not writable,24,U,24,0
 hint-able,3,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,21,V,21,0
-hint-able,4,field_authority: pointer store: field authority missing for func## type=# off=# size=#,18,U,18,0
-hint-able,5,pointer_provenance: Possibly NULL pointer passed to trusted arg#,17,V,17,0
-hint-able,6,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",13,V,13,0
+hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,19,V,19,0
+hint-able,5,field_authority: pointer store: field authority missing for func## type=# off=# size=#,18,U,18,0
+hint-able,6,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",14,V,14,0
 hint-able,7,"memory_bounds: invalid access to map value, value_size=# off=# size=#",12,V,0,12
 hint-able,8,btf_metadata: pointer store: stored value is not a BTF pointer,9,U,9,0
 hint-able,9,pointer_provenance: # invalid mem access 'scalar',9,U,9,0
@@ -25,7 +25,7 @@ hint-able,23,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ p
 not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],124,P,124,0
 not hint-able,2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],34,P,0,34
 not hint-able,3,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],30,P,30,0
-not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",29,U,29,0
+not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",30,U,30,0
 not hint-able,5,other: # type=scalar expected=fp,27,P/V,18,9
 not hint-able,6,unresolved_symbol: unresolved extern or call binding,22,P,0,22
 not hint-able,7,memory_bounds: access beyond BTF type bounds,16,U,16,0
@@ -52,7 +52,8 @@ not hint-able,27,pointer_member_access: cannot access ptr member <field> with mo
 not hint-able,28,pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,U,1,0
 not hint-able,29,pointer_provenance: # tried to subtract pointer from scalar,1,U,1,0
 not hint-able,30,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),1,V,1,0
-not hint-able,31,stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U,0,1
+not hint-able,31,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),1,V,1,0
+not hint-able,32,stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U,0,1
 unknown,1,other: pointer store: stored value is untrusted or expired,9,U,9,0
 unknown,2,other: # is not a scalar,5,V,1,4
 unknown,3,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],4,V,4,0
