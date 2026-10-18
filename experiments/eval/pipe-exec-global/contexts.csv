@@ -1,0 +1,9 @@
+arm,image_sha256,cpus,memory_MiB,actual_clock_before,actual_clock_after,pricing_clock,scope
+pipe-native,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f,4,2048,tsc,tsc,CLOCK_MONOTONIC_RAW,global; native-entry task image; inherited 2048 subprogram cap
+pipe-forward,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f,4,2048,tsc,tsc,CLOCK_MONOTONIC_RAW,global; native-entry task image; inherited 2048 subprogram cap
+pipe-reverse,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f,4,2048,tsc,tsc,CLOCK_MONOTONIC_RAW,global; native-entry task image; inherited 2048 subprogram cap
+pipe-counted,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f,4,2048,tsc,tsc,CLOCK_MONOTONIC_RAW,global; native-entry task image; inherited 2048 subprogram cap
+exec-native,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f,4,2048,tsc,tsc,CLOCK_MONOTONIC_RAW,global; native-entry task image; inherited 2048 subprogram cap
+exec-forward,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f,4,2048,tsc,tsc,CLOCK_MONOTONIC_RAW,global; native-entry task image; inherited 2048 subprogram cap
+exec-reverse,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f,4,2048,tsc,tsc,CLOCK_MONOTONIC_RAW,global; native-entry task image; inherited 2048 subprogram cap
+exec-counted,e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f,4,2048,tsc,tsc,CLOCK_MONOTONIC_RAW,global; native-entry task image; inherited 2048 subprogram cap

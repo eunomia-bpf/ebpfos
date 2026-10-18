@@ -1,0 +1,2 @@
+caller,out_of_line_round_pipe_size_references,rounding_instructions_present,counted_compiled_calls,basis
+pipe_fcntl,0,True,0,actual image disassembly and separate counted application/syscall guest; no caller entry rewrite

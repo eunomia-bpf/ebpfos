@@ -1,0 +1,11 @@
+metric,value
+successful_KVM_boots,8
+application_jobs,984
+priced_decisions,4
+kept,0
+rejected,4
+root_instances_admitted,12
+new_linked_names,0
+application_engaged_targets,1
+positive_application_calls,404
+total_counted_calls,664

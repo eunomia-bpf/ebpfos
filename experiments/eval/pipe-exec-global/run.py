@@ -24,6 +24,13 @@ def archive(raw):
    assert p.name not in ['vmlinux','bzImage'];z.write(p,str(p.relative_to(BUILD)))
   for p in HERE.glob('*'):
    if p.suffix in ['.py','.cpp']:z.write(p,'readers/'+p.name)
+  # Borrowed SDK link inputs are small rebuild/replay dependencies,not canonical
+  # IR,BTF or images. Keep their actual bytes before retiring our build tree.
+  for name in ['tools/field_authority.o','tools/field_authority_load.o','libbpf/libbpf.a']:
+   z.write(SDK/name,'sdk/'+name)
+  for directory in ['include/uapi','tools/include','tools/lib/bpf']:
+   for p in sorted((SDK/'kernel-source'/directory).rglob('*')):
+    if p.is_file()and p.suffix in ['.h','.c']:z.write(p,'sdk/kernel-source/'+str(p.relative_to(SDK/'kernel-source')))
 def prepare(resume=False):
  if resume:
   s=json.loads(STATE.read_text());raw=Path(s['raw']);pin=s['revision'];assert not(raw/'kvm').exists()
@@ -57,6 +64,7 @@ def prepare(resume=False):
  command(raw,'manager-build',['clang-18','-target','bpf','-mcpu=v3','-g','-O2',*defines,*includes,'-I/usr/include/x86_64-linux-gnu','-c',source/'function_entries.bpf.c','-o',BUILD/'manager.o'])
  command(raw,'observer-build',['clang-18','-target','bpf','-mcpu=v3','-g','-O2',*defines,*includes,'-I/usr/include/x86_64-linux-gnu','-c',source/'entry_counts.bpf.c','-o',BUILD/'observer.o'])
  command(raw,'controller-build',['clang++-18','-static','-O2','-std=c++17',*defines,*includes,'-I/usr/lib/llvm-18/include','-I'+str(source),BUILD/'controller.cpp',SDK/'tools/field_authority.o',SDK/'tools/field_authority_load.o',SDK/'libbpf/libbpf.a',*libraries,'-lelf','-lz','-lzstd','-o',BUILD/'controller'])
+ command(raw,'counted-controller-build',['clang++-18','-static','-O2','-std=c++17','-DWK_APPLICATION_COUNTS',*defines,*includes,'-I/usr/lib/llvm-18/include','-I'+str(source),BUILD/'controller.cpp',SDK/'tools/field_authority.o',SDK/'tools/field_authority_load.o',SDK/'libbpf/libbpf.a',*libraries,'-lelf','-lz','-lzstd','-o',BUILD/'controller-counted'])
  # Existing generic LLVM compiler;unchanged product source and host controls.
  (BUILD/'specialize.cpp').write_bytes(subprocess.check_output(['git','show',pin+':tools/componentizer/component_link/guarded_specialize.cpp']))
  flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','bitwriter','transformutils'],text=True))
@@ -84,6 +92,7 @@ def run(target,arm):
  if(raw/'kvm'/label).exists():raise RuntimeError('Preserve actual arm')
  sys.path.insert(0,str(BUILD/'source/experiments/rt-live'));from component_run import guest
  files={n:BUILD/n for n in ['controller','manager.o','observer.o']};files.update({n:BUILD/target/n for n in ['v0.o','v1.o','fields.tsv','site.json','sample-plan.json']})
+ if arm=='counted':files['controller']=BUILD/'controller-counted'
  launch=f'/bin/busybox --install -s /bin\n/bin/busybox mkdir -p /tmp\n/controller {target} '+('native'if arm=='native'else'counted'if arm=='counted'else'active')+' '+('reverse'if arm=='reverse'else'forward')+' > /output/controller.log 2>&1\necho $? > /output/controller.rc\n'
  pack(raw/(label+'-launch.sh.gz'),launch.encode());begin=time.monotonic_ns();guest(BUILD/'guests'/label,raw/'kvm',IMAGE,files,launch,label,retire_staging=True,timeout_seconds=600);p=raw/'kvm'/label/'controller.rc.gz';rc=int(gzip.decompress(p.read_bytes()))if p.exists()else None
  pack(raw/(label+'-attempt.json.gz'),dict(target=target,arm=arm,controller_rc=rc,host_guest_wall_ns=time.monotonic_ns()-begin));print(label,'rc',rc,flush=True)

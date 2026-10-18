@@ -1,0 +1,17 @@
+arm,function,version,cpu,calls
+pipe-counted,round_pipe_size,1,0,0
+pipe-counted,round_pipe_size,1,1,0
+pipe-counted,round_pipe_size,1,2,0
+pipe-counted,round_pipe_size,1,3,0
+pipe-counted,round_pipe_size,2,0,0
+pipe-counted,round_pipe_size,2,1,0
+pipe-counted,round_pipe_size,2,2,0
+pipe-counted,round_pipe_size,2,3,0
+exec-counted,set_dumpable,1,0,332
+exec-counted,set_dumpable,1,1,0
+exec-counted,set_dumpable,1,2,0
+exec-counted,set_dumpable,1,3,0
+exec-counted,set_dumpable,2,0,332
+exec-counted,set_dumpable,2,1,0
+exec-counted,set_dumpable,2,2,0
+exec-counted,set_dumpable,2,3,0

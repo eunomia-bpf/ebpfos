@@ -1,0 +1,5 @@
+target,function,version,active_application_windows,positive_application_windows,application_window_calls,total_counted_calls,application_engaged,scope
+pipe,round_pipe_size,1,2,0,0,0,0,separate counted guest; application plus output validation window; global scope
+pipe,round_pipe_size,2,2,0,0,0,0,separate counted guest; application plus output validation window; global scope
+exec,set_dumpable,1,2,2,202,332,1,separate counted guest; application plus output validation window; global scope
+exec,set_dumpable,2,2,2,202,332,1,separate counted guest; application plus output validation window; global scope

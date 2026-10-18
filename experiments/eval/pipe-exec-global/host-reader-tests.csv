@@ -1,0 +1,2 @@
+suite,tests,failures,scope
+test_linked_coverage.py,10,0,host receipt reader; zero new KVM calls

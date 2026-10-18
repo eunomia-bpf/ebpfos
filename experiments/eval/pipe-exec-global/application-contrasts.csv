@@ -1,0 +1,9 @@
+arm,target,version,application_median_ns,native_neighbors_median_ns,ratio_to_native_neighbors,paired_median_gain,ratio_to_unchanged,wins_against_faster_native_and_unchanged,kept,scope
+pipe-forward,pipe,1,2754994.0,2171431.5,1.2687455257050475,-0.20916492187920155,1.0,,,control only; zero compiled entry calls; no component timing attribution
+pipe-forward,pipe,2,2023338.5,2014323.0,1.0044756972938302,-0.027415807855251773,0.7344257374063247,3,0,control only; zero compiled entry calls; no component timing attribution
+pipe-reverse,pipe,1,2219532.0,1898310.0,1.169214722569022,-0.16278229032122804,1.0,,,control only; zero compiled entry calls; no component timing attribution
+pipe-reverse,pipe,2,1934330.5,2417350.5,0.8001861955889309,0.07392845372453527,0.8715037674608882,5,0,control only; zero compiled entry calls; no component timing attribution
+exec-forward,exec,1,53359213.0,53813513.5,0.9915578732840032,-0.0007605314423817511,1.0,,,global whole application; separate counted copy engaged
+exec-forward,exec,2,53026092.0,54027593.0,0.9814631571685971,0.015540249328109879,0.9937570106215772,0,0,global whole application; separate counted copy engaged
+exec-reverse,exec,1,53215216.0,52607213.0,1.0115574075364913,-0.0065212512254537724,1.0,,,global whole application; separate counted copy engaged
+exec-reverse,exec,2,52913439.5,52699035.5,1.0040684615565687,-0.005094294914302022,0.9943291313522057,0,0,global whole application; separate counted copy engaged

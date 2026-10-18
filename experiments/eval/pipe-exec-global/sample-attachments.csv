@@ -1,0 +1,5 @@
+arm,function,version,slot,rc
+pipe-counted,round_pipe_size,1,0,0
+pipe-counted,round_pipe_size,2,16,0
+exec-counted,set_dumpable,1,0,0
+exec-counted,set_dumpable,2,16,0

@@ -1,0 +1,9 @@
+arm,host_guest_wall_ns,guest_round_ns,guest_qualification_ns,scope
+pipe-native,13010054585,462492092,117583,qualification excludes fixture setup and host compilation; round excludes fixture setup
+pipe-forward,12484757904,1325673857,452998206,qualification excludes fixture setup and host compilation; round excludes fixture setup
+pipe-reverse,12006529446,1143179553,430081897,qualification excludes fixture setup and host compilation; round excludes fixture setup
+pipe-counted,11457938349,468018066,286955813,qualification excludes fixture setup and host compilation; round excludes fixture setup
+exec-native,20065390399,8603353960,119312,qualification excludes fixture setup and host compilation; round excludes fixture setup
+exec-forward,21055133385,9176284009,327528859,qualification excludes fixture setup and host compilation; round excludes fixture setup
+exec-reverse,20579680875,9037134291,336771995,qualification excludes fixture setup and host compilation; round excludes fixture setup
+exec-counted,13071508951,1586707487,327148851,qualification excludes fixture setup and host compilation; round excludes fixture setup

@@ -54,6 +54,9 @@ int main(int argc,char **argv){
   if(counted){std::ofstream("/output/sample-attachments.csv")<<"function,version,slot,rc\n";if(!observer.open("/sample-plan.json","/observer.o",true))return 21;observer.attach(c.first.fd,name,1);observer.attach(c.second.fd,name,2);std::ifstream report("/output/sample-attachments.csv");std::string line;unsigned attached=0;std::getline(report,line);while(std::getline(report,line)){if(line.size()<2||line.substr(line.size()-2)!=",0")return 21;++attached;}if(attached!=2)return 21;}
  }
  auto qualified=ns();std::ofstream("/output/qualification.csv")<<"elapsed_ns\n"<<qualified-round_begin<<'\n';
+#ifdef WK_APPLICATION_COUNTS
+ std::ofstream application_counts("/output/application-counts.csv");application_counts<<"phase,active_version,repeat,original_calls,proposed_calls\n";
+#endif
  auto select=[&](unsigned phase,unsigned desired){
   if(native)desired=0;
   if(!native&&!code(manager,r,journal,patches,c,active,"before-"+std::to_string(phase)))return false;
@@ -66,7 +69,17 @@ int main(int argc,char **argv){
   std::vector<uint64_t> inputs=pipe_target?std::vector<uint64_t>{4096,65536,0xffffffffULL}:std::vector<uint64_t>{0,1};
   for(auto input:inputs){bool pass=call_check(pipe_target,fds[0],input);checks<<phase<<','<<active<<','<<input<<','<<pass<<'\n';errors+=!pass;}checks.flush();
   for(unsigned repeat=0;repeat<cost_samples;++repeat){unsigned bad=0;auto begin=ns();for(unsigned n=0;n<cost_units;++n)bad+=pipe_target?fcntl(fds[0],F_SETPIPE_SZ,65536)!=65536:prctl(PR_SET_DUMPABLE,1,0,0,0)!=0;auto end=ns();calls<<phase<<','<<active<<','<<repeat<<','<<cost_units<<','<<end-begin<<','<<bad<<'\n';errors+=bad;}calls.flush();
-  for(unsigned repeat=0;repeat<samples;++repeat){uint64_t elapsed=0;int rc=pipe_target?tar_job(sequence++,elapsed):exec_job(elapsed);errors+=rc!=0;times[phase].push_back(elapsed);jobs<<phase<<','<<active<<','<<repeat<<','<<elapsed<<','<<rc<<",0\n";jobs.flush();}
+  for(unsigned repeat=0;repeat<samples;++repeat){
+#ifdef WK_APPLICATION_COUNTS
+   unsigned long long before[2]{},after[2]{};if(!observer.count_snapshot(1,before[0])||!observer.count_snapshot(2,before[1]))return 26;
+#endif
+   uint64_t elapsed=0;int rc=pipe_target?tar_job(sequence++,elapsed):exec_job(elapsed);errors+=rc!=0;times[phase].push_back(elapsed);jobs<<phase<<','<<active<<','<<repeat<<','<<elapsed<<','<<rc<<",0\n";jobs.flush();
+#ifdef WK_APPLICATION_COUNTS
+   if(!observer.count_snapshot(1,after[0])||!observer.count_snapshot(2,after[1]))return 27;
+   if(after[0]<before[0]||after[1]<before[1])return 28;
+   application_counts<<phase<<','<<active<<','<<repeat<<','<<after[0]-before[0]<<','<<after[1]-before[1]<<'\n';application_counts.flush();
+#endif
+  }
  }
  unsigned proposed_phase=reverse?1:3,original_phase=reverse?3:1;std::vector<double> gains;unsigned wins=0;
  for(unsigned i=0;i<samples;++i){uint64_t baseline=std::min({times[proposed_phase-1][i],times[proposed_phase+1][i],times[original_phase][i]});double gain=1.0-double(times[proposed_phase][i])/baseline;gains.push_back(gain);wins+=gain>=.05;}

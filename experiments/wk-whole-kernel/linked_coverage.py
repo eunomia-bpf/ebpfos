@@ -32,6 +32,16 @@ def write(path,data):
 
 def scoped_call_cost(label,directory=None):
     """Retain a priced syscall scope without projecting it onto the module."""
+    app=ROOT/'experiments/eval/pipe-exec-global'
+    exec_cost=None
+    if directory is None and (app/'syscall-comparisons.csv').exists():
+        engaged=rows(app/'engagement.csv')
+        if all(any(r['target']=='exec'and int(r['version'])==v and int(r['application_window_calls'])>0 for r in engaged)for v in [1,2]):
+            matched=[r for r in rows(app/'syscall-comparisons.csv')if r['target']=='exec'and r['version']=='1']
+            assert len(matched)==2 and all(r['compiled_entry_observed']=='1'for r in matched)
+            ratios=[float(r['ratio'])for r in matched]
+            exec_cost=f'prctl {min(ratios):.2f}–{max(ratios):.2f}× syscall; binding unmeasured'
+    if label in ['VFS core fs/*.c','BusyBox paths']:return exec_cost or 'Unmeasured'
     if label not in ['Whole image','Target kernel/sched']:return 'Unmeasured'
     include_specialization=directory is None
     directory=directory or ROOT/'experiments/wk-whole-kernel/sched-call-cost'
@@ -45,7 +55,8 @@ def scoped_call_cost(label,directory=None):
         overhead=rows(extra)
         assert {(r['arm'],r['baseline'])for r in overhead}=={(a,b)for a in ['forward','reverse']for b in ['before','after']}and len(overhead)==4
         ratios.extend(float(r['ratio'])for r in overhead)
-        return f'2 measured syscalls: {min(ratios):.2f}–{max(ratios):.2f}× (priority_max unstable); binding unmeasured'
+        value=f'2 measured syscalls: {min(ratios):.2f}–{max(ratios):.2f}× (priority_max unstable); binding unmeasured'
+        return value+('; '+exec_cost if exec_cost and label=='Whole image'else'')
     return f'1 function: sched_yield {min(ratios):.2f}–{max(ratios):.2f}× syscall; binding unmeasured'
 
 def leading_classes(data,limit=8):

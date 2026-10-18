@@ -1,0 +1,9 @@
+arm,target,version,syscall_ns,native_neighbor_ns,ratio,delta_ns,compiled_entry_observed,scope
+pipe-forward,pipe,1,164.0390625,164.5224609375,0.9970618088573108,-0.4833984375,0,control only; no compiled entry observed
+pipe-forward,pipe,2,187.15234375,163.150390625,1.1471155112350808,24.001953125,0,control only; no compiled entry observed
+pipe-reverse,pipe,1,182.42578125,164.21484375,1.110897024191822,18.2109375,0,control only; no compiled entry observed
+pipe-reverse,pipe,2,162.15185546875,162.19091796875,0.9997591572913624,-0.0390625,0,control only; no compiled entry observed
+exec-forward,exec,1,61.22216796875,60.162353515625,1.01761590747692,1.059814453125,1,full syscall cost; not binding-only
+exec-forward,exec,2,61.99609375,60.162353515625,1.030479862026986,1.833740234375,1,full syscall cost; not binding-only
+exec-reverse,exec,1,62.059326171875,59.708251953125,1.03937603500092,2.35107421875,1,full syscall cost; not binding-only
+exec-reverse,exec,2,62.738037109375,59.705810546875,1.050786121731308,3.0322265625,1,full syscall cost; not binding-only

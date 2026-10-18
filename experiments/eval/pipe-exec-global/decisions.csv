@@ -1,0 +1,9 @@
+arm,wins,samples,median_gain,projected_credit_ns,qualification_ns,future_jobs,keep,errors,scope
+pipe-native,0,12,-0.0520585,0,117583,100,0,0,global trial; per-process binding unavailable
+pipe-forward,3,12,-0.0274158,0,452998206,100,0,0,global trial; per-process binding unavailable
+pipe-reverse,5,12,-0.0154069,0,430081897,100,0,0,global trial; per-process binding unavailable
+pipe-counted,0,2,-0.00159954,0,286955813,2,0,0,global trial; per-process binding unavailable
+exec-native,0,12,-0.00310862,0,119312,100,0,0,global trial; per-process binding unavailable
+exec-forward,0,12,0.00418115,2.26645e+07,327528859,100,0,0,global trial; per-process binding unavailable
+exec-reverse,0,12,-0.00566995,0,336771995,100,0,0,global trial; per-process binding unavailable
+exec-counted,0,2,-0.00626873,0,327148851,2,0,0,global trial; per-process binding unavailable

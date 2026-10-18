@@ -44,6 +44,17 @@ public:
   }
  }
  void native(){for(auto &cfg:plan)attach(0,cfg.name,0);}
+ // Cold measurement readback only. It neither resets counters nor adds any
+ // operation to ordinary component calls. Callers keep timing spans separate.
+ bool count_snapshot(unsigned version,unsigned long long &value){
+  value=0;if(!countOnly||entryCounts<0)return false;
+  int cpus=libbpf_num_possible_cpus();if(cpus<=0)return false;
+  std::vector<unsigned long long> values(cpus);bool found=false;
+  for(auto &slot:slots)if(slot.version==version){
+   if(bpf_map_lookup_elem(entryCounts,&slot.key,values.data()))return false;
+   for(auto count:values)value+=count;found=true;
+  }return found;
+ }
  void finish(){
   std::ofstream misses("/output/sample-misses.csv");misses<<"program_id,recursion_misses\n";
   for(auto &w:watches){bpf_program *p;bpf_object__for_each_program(p,w.object){bpf_prog_info info{};unsigned size=sizeof(info);if(!bpf_obj_get_info_by_fd(bpf_program__fd(p),&info,&size))misses<<info.id<<','<<info.recursion_misses<<'\n';}
