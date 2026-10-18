@@ -21,23 +21,23 @@ Open-boundary whole image: **2,652 own admitted /5,481 compiled /9,728 completed
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census. Real helpers and checked native calls are retained; no placeholder bodies. P9 caches and the sole frozen e98 census continue; coverage epochs stay twice daily.
 
-Cause snapshot: **9,088 measured** ([all normalized causes](../../docs/history/wk-runs/wk-round-20261018T070229Z/cause-snapshot.csv)).
+Cause snapshot: **9,664 measured** ([all normalized causes](../../docs/history/wk-runs/wk-round-20261018T072056Z/cause-snapshot.csv)).
 
 | Normalized first cause | Functions | Owner |
 |---|---:|---|
-| native-boundary: outside original function lacks a checked native binding | 2102 | P |
-| native-boundary: source ABI differs from matching-image FUNC_PROTO | 1089 | P |
-| kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage | 506 | U |
-| btf_prototype: native argument pointee must be scalar or a scalar-only struct | 494 | V |
-| ownership: # must be referenced or trusted | 368 | U |
+| native-boundary: outside original function lacks a checked native binding | 2397 | P |
+| native-boundary: source ABI differs from matching-image FUNC_PROTO | 1109 | P |
+| kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage | 528 | U |
+| btf_prototype: native argument pointee must be scalar or a scalar-only struct | 504 | V |
+| ownership: # must be referenced or trusted | 376 | U |
 
 | Additional visible class | Functions | Owner |
 |---|---:|---|
-| Inline assembly (sum; individual causes in CSV) | 51 | P/U/V |
-| Unimplemented opcode | 0 | U |
-| Dependency not compiled | 0 | P/U/V/SC |
+| inline asm | 54 | P/U/V/SC |
+| unimplemented opcode | 0 | P/U/V/SC |
+| dependency not compiled | 0 | P/U/V/SC |
 
-[Live cause ranks](open-image/wk-open-image-20261018T032107Z/frontier-analysis.md); [missing native targets by blocked roots](../../docs/history/wk-runs/wk-round-20261018T070229Z/missing-native-targets.csv). Checked-boundary omissions are not uncompiled-callee evidence.
+[Live cause ranks](open-image/wk-open-image-20261018T032107Z/frontier-analysis.md);[missing native targets by refused roots](../../docs/history/wk-runs/wk-round-20261018T072056Z/missing-native-targets.csv). Checked-boundary omissions are not [uncompiled-callee evidence](../../docs/history/wk-runs/wk-round-20261018T072056Z/uncompiled-callees.csv).
 
 unverified: hint-able 1,174 / not hint-able 1,519 / unknown 136; hint ceiling 1,174 additional (conditional upper bound; later stops censored; 9,728/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261018T032107Z-hint-triage/analysis.md).
 
