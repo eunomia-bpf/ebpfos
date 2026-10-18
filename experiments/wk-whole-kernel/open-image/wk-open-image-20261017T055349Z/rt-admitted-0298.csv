@@ -1,0 +1,4 @@
+id,function,complete_load_admitted,unit,object,load_object,fields
+19128,faux_match,1,results/wk-open-image-20261017T055349Z/units/19128.bc.gz,results/wk-open-image-20261017T055349Z/objects/19128.o.gz,results/wk-open-image-20261017T055349Z/batches/0298/load-objects/19128.o.gz,results/wk-open-image-20261017T055349Z/batches/0298/link/19128/field-authority.tsv.gz
+19132,faux_bus_init,1,results/wk-open-image-20261017T055349Z/units/19132.bc.gz,results/wk-open-image-20261017T055349Z/objects/19132.o.gz,results/wk-open-image-20261017T055349Z/batches/0298/load-objects/19132.o.gz,results/wk-open-image-20261017T055349Z/batches/0298/link/19132/field-authority.tsv.gz
+19133,dev_is_auxiliary,1,results/wk-open-image-20261017T055349Z/units/19133.bc.gz,results/wk-open-image-20261017T055349Z/objects/19133.o.gz,results/wk-open-image-20261017T055349Z/batches/0298/load-objects/19133.o.gz,results/wk-open-image-20261017T055349Z/batches/0298/link/19133/field-authority.tsv.gz
