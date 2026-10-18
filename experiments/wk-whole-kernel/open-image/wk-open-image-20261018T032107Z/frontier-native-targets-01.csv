@@ -438,6 +438,7 @@ trace_pid_start,3,P
 trace_user_fault_destroy,3,P
 unpin_uptr_kaddr,3,P
 unregister_ftrace_function_probe_func,3,P
+vma_interval_tree_augment_rotate,3,P
 vt8237_force_enable_hpet,3,P
 walk_system_ram_range,3,P
 x86_event_sysfs_show,3,P
@@ -449,6 +450,7 @@ xstate_calculate_size,3,P
 ___bpf_copy_key,2,P
 __alloc,2,P
 __anon_inode_getfile,2,P
+__anon_vma_interval_tree_augment_rotate,2,P
 __bad_area_nosemaphore,2,P
 __bitmap_andnot,2,P
 __bitmap_weight,2,P
@@ -818,6 +820,7 @@ irq_work_claim,2,P
 irqchip_fwnode_get_name,2,P
 is_prefetch,2,P
 is_range_tree_set,2,P
+is_valid_gup_args,2,P
 iter_type_str,2,P
 kallsyms_show_value,2,P
 kernel_restart,2,P
@@ -1553,6 +1556,7 @@ check_scalar_ids,1,P
 check_stack_access_within_bounds,1,P
 check_stack_range_initialized,1,P
 check_system_tsc_reliable,1,P
+check_vma_flags,1,P
 check_xstate_against_struct,1,P
 check_xtile_data_against_struct,1,P
 child_wait_callback,1,P
@@ -1777,6 +1781,7 @@ fgraph_reserve_data,1,P
 fgraph_update_pid_func,1,P
 filemap_dirty_folio,1,P
 filemap_fault_recheck_pte_none,1,P
+filemap_get_folios_contig,1,P
 filemap_get_read_batch,1,P
 filemap_range_has_page,1,P
 filemap_range_has_writeback,1,P
@@ -1809,6 +1814,7 @@ folio_not_mapped,1,P
 folio_redirty_for_writepage,1,P
 folio_rotate_reclaimable,1,P
 folio_unmap_invalidate,1,P
+follow_pfn_pte,1,P
 force_exit_sig,1,P
 forward_event_to_ibs,1,P
 fprop_new_period,1,P
@@ -2591,6 +2597,8 @@ umwait_cpu_online,1,P
 umwait_init,1,P
 unknown_nmi_error,1,P
 unmark_stack_slots_iter,1,P
+unpin_folios,1,P
+unpin_user_pages,1,P
 unregister_wide_hw_breakpoint,1,P
 unsynchronized_tsc,1,P
 unwind_deferred_init,1,P
@@ -2621,7 +2629,7 @@ vfs_fsync_range,1,P
 vfs_parse_monolithic_sep,1,P
 vm_flags_set,1,P
 vma_end_read,1,P
-vma_interval_tree_augment_rotate,1,P
+vma_needs_dirty_tracking,1,P
 vmemmap_populate_address,1,P
 vmemmap_populate_hugepages,1,P
 vmstat_update,1,P
@@ -2639,6 +2647,7 @@ work_for_cpu_fn,1,P
 work_on_cpu_key,1,P
 worker_for_call_rcu,1,P
 workingset_eviction,1,P
+workingset_init,1,P
 workqueue_softirq_dead,1,P
 wq_barrier_func,1,P
 wq_cpu_intensive_thresh_init,1,P
