@@ -1,0 +1,4 @@
+body,instructions,bytes
+compiled-dup3,44,168
+native-dup3-allocated,13,32
+native-dup3-through-return,9,28

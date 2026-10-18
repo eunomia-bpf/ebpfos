@@ -1,0 +1,5 @@
+stage,live,expected,checks,errors
+partial-inverse-task-journals-only,23,23,23,0
+rollback-retires-unselected-peer-code,13,13,23,0
+first-native-peer-selected,13,13,23,0
+both-native-tasks-live,0,0,23,0
