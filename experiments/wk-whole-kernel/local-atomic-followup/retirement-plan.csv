@@ -1,0 +1,17 @@
+path,allocated_regular_file_bytes,regular_files,symlinks,removed,pushed_analysis_and_csv
+.build/wk-whole-kernel/scoped/local-atomic-followup,56012800,523,4,False,True
+results/wk-local-atomic-authority-20261018T080331Z/units,5050368,24,0,False,True
+results/wk-local-atomic-authority-20261018T080331Z/load-objects,0,0,48,False,True
+results/wk-local-atomic-authority-20261018T080331Z/field-analysis,589824,144,0,False,True
+results/wk-local-atomic-authority-20261018T080331Z/entry/artifacts,917504,5,0,False,True
+results/wk-entry-fresh-sites-20261018T072741Z/archive-summary.json.gz,4096,1,0,False,True
+results/wk-entry-fresh-sites-20261018T072741Z/entry,942080,203,1,False,True
+results/wk-entry-fresh-sites-20261018T072741Z/geometry-screen.py.gz,4096,1,0,False,True
+results/wk-entry-fresh-sites-20261018T072741Z/independent-attribution-controls.gz,4096,1,0,False,True
+results/wk-entry-fresh-sites-20261018T072741Z/independent-diagnostic-replay.json.gz,4096,1,0,False,True
+results/wk-entry-fresh-sites-20261018T072741Z/independent-live-collector.gz,4096,1,0,False,True
+results/wk-entry-fresh-sites-20261018T072741Z/metadata-compression-readback.json.gz,4096,1,0,False,True
+results/wk-entry-fresh-sites-20261018T072741Z/prior-linked-functions.csv.gz,53248,1,0,False,True
+results/wk-entry-fresh-sites-20261018T072741Z/retirement-plan.json.gz,4096,1,0,False,True
+results/wk-entry-fresh-sites-20261018T072741Z/retirement-reader.py.gz,4096,1,0,False,True
+results/wk-entry-fresh-sites-20261018T072741Z/selection.json.gz,4096,1,0,False,True
