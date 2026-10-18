@@ -1,0 +1,10 @@
+metric,value
+analysis_and_extract_pushed,4d581e42dc6bfbac6241a810a62dd5bc221a6c9e
+removed_paths,2399
+allocated_path_bytes_retired,89862144
+net_freed_bytes,not inferred from shared path allocation
+retained_payload_hashes_checked,29
+complete_admitted_triples_kept,7
+prepared_pairs_kept,4
+retained_receipts,.build/p-native-binding-bulk-20261014/callback-packet-20261018/receipts.tar.gz
+archive_sha256,783214a6ed5bf0eabc366548193a0e62f7ee73834f092440f0abbb05f44e2674
