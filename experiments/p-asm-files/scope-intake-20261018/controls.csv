@@ -1,0 +1,8 @@
+check,value,scope
+controls,22,host compiler only
+scope_controls,5,host compiler only
+repeat_insertions,0,host compiler only
+iterator_controls,8,host compiler only
+stock_exception,False,host compiler only
+kvm_run,False,host compiler only
+source_pipeline_tests,7,host orchestration only

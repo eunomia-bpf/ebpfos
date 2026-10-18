@@ -154,3 +154,6 @@ Final launch installs BusyBox links and creates /tmp;the final workload uses
 supported applets with sh -ec and is rerun against native. Initial failures,
 incomplete serial logs and the uncredited provisional workload remain outside
 the final cohort. None is a compiler/verifier failure or a passing applet claim.
+
+
+The [October18 source-scope intake comparison/CSVs](../../experiments/p-asm-files/scope-intake-20261018/analysis.md) withdraws automatic profile discovery after5 complete-load losses across33 real scheduler bodies. Stock scope substitution alone does not model native preemption transfers;do not add guessed cleanup or native caller floors. A required argument check can move before exact stock no-argument openers only across pure instructions in the same straight-line block. Opaque calls,memory and CFG edges stop motion;loaded pointers remain checked at use. The matched guard change advances2/admit1/lost0,links1 scheduler body with0 new names;66 actual verdicts replay. Default5 admissions/11 object bytes retain. Record explicit source profiles,resolve their paths before changing compiler cwd,and distinguish this source cut from WK optimized IR.

@@ -1,0 +1,3 @@
+command,function,reason,stage,errno,applied,candidate
+0,raw_spin_rq_trylock,linked,current_image_verified,0,True,1
+1,raw_spin_rq_trylock,unlinked,resident,0,True,0

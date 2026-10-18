@@ -1,0 +1,39 @@
+role,path,sha256
+matched plugin before,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/null-before.so,48ca96c73802b59c060ca33930fd488089c5a9260983c8d01abb26eed47f7608
+matched plugin after,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/null-after.so,73ac8989e3a32b74d207635784d86f299741592e763166031b6e13f3bec5989a
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/global-bounds.so,57bcef4323a33672ac6b10cf9ad8570e69e55ada53fb46e5ddfdaa929821203a
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/source-context.so,bedc52eba930a38be1ed91edc9efd0a80196000727c2e2d148a47838c495c0e7
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/stack-records.so,b864d7c31030f9413cb86dca312ba1667412150285cf52a86ae6482096c502c0
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/tables.so,b7b8a6fd1d8383a78e8a70c8752eb69ad8c568197f009f7f857f8be1f7576852
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/types.so,87026ea21dfff6db38d6b0bc51532b6f06537f21d912178d618da1d0096551f5
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/memory.so,2aac277237beec94d7cd3756f8beb3dde8342acb79f70445b275ac1f61f94529
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/returns.so,b135c2936bb6dc817b2c3a3f8e624588d93af426739a4089b421e02137746634
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/fences.so,29cfe6fc67be10a76c295f50b5a771be613d4c3dbbf7d668ec8d7eece724f0bd
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/kop-bindings.so,f13b4efd0f1f44d0b0128d3610af30c8ed0ac678b7297997148758ba5c5898a3
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/asm-files.so,8de36b296b748f7118ab206151ef952a7cbc3124239bae2411631419055a8353
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/wide-integers.so,5a40192ed6fe0d0cef5c0745765106f106d176c06824f15bc959e09b3ddf22cf
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/loop-counts.so,f1352823640d8d16664852633e7da5740a550c97b7162b0d3f0605c45cb3ffe6
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/cttz.so,14fc79d0f93745866d9374beb841692b8bc0e430bdd0bbfa93e972dd5f9769f5
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/bindings.so,4540b90503c091d1a057ca486aea64343196488c766acbc9965d8939afdd59fe
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/arg-packets.so,66a135ad19b3c36d179138ec18f6373fa4ebea05109cc3549c290e18a04a688b
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/subprograms.so,8e7f8b3efe54bfe968067cdc5b94d6fe362d3b343c551d729e163e01601c75f6
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/abi.so,4674fe1b93a6608ecf4f8d23d320e5570fafd695c5f3853658326fcd088756a2
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/kernel-globals.so,4a7a81917a3bc9551505f65d69b2eb830a1d4fc1c0d96f1dae84796653ea10bd
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/percpu-bounds.so,4ba7337fa73a182310e2c33c7722840c1b26c54ed767974c248477c80fa581c9
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/assembly.so,48e86cdbf00b27d1c0cd1fa4a268cee8a0ae64acd3f1e1f3489643abdb51566e
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/source-boundaries.so,83b367a664669c04c2829bd38501d1a277de751a7a568b45712018cda952267a
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/null-checks.so,2f9cb388bb9225b088288d5d4ff7f82d439672d9dbbbd760abe3a0213cd2e29c
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+actual LLVM18 compiler tools,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+actual matching L1 image,/workspaces/repository/.build/p-native-binding-bulk-20261014/binding-class-20261018/context-image-fixed/vmlinux,61231c613a6497a7179c20537bf88cf762a3109cffaf059fb08dd6b39da91f4b
+actual matching L1 image,/workspaces/repository/.build/p-native-binding-bulk-20261014/binding-class-20261018/context-image-fixed/arch/x86/boot/bzImage,5aefbb4de9dc89daf4099495165c5a761a30ba36749217e7df6ed33d29a3030e
+explicit configured stock scopes,/workspaces/repository/.build/p-native-binding-bulk-20261014/scope-intake-20261018/tools/inputs/stock-source-scopes.json,f40838d13755bc634f97401cef28107647ff3f738b7d10c1c3c7ea205a7bc685
+checked native contracts,/workspaces/repository/.build/p-native-binding-bulk-20261014/binding-class-20261018/context-final.def,01ef3f9c9fd9af73d386d515eac8316b277ac922961b00c7f9b02997306b4cf5

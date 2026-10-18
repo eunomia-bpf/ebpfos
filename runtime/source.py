@@ -36,7 +36,7 @@ def prepare_sources(args,rows):
     Bitcode manifests keep their existing behavior.
     """
     from tools.componentizer.native_set.compile_original_unit import preserve_source
-    groups={}
+    groups={};scopes=args.source_scopes.resolve()if args.source_scopes else None
     for row in rows:
         if Path(row['source']).suffix!='.c':continue
         if not args.source_plugin:raise ValueError('C sources need --source-plugin')
@@ -51,7 +51,9 @@ def prepare_sources(args,rows):
         environment=dict(os.environ,EBPFOS_NATIVE_SET=str(args.native_set),EBPFOS_TYPE_BTF=str(args.btf),
                          EBPFOS_SOURCE_ROOTS=str(roots.resolve()))
         environment.pop('EBPFOS_STOCK_SOURCE_SCOPES',None)
-        if args.source_scopes:environment['EBPFOS_STOCK_SOURCE_SCOPES']=str(args.source_scopes)
+        if scopes:
+            environment['EBPFOS_STOCK_SOURCE_SCOPES']=str(scopes)
+            packed(args.out/'source-scopes-input.json.gz',read(scopes))
         def command_run(label,argv):
             argv=list(map(str,argv));p=subprocess.run(argv,cwd=build,env=environment,capture_output=True,
                                                     timeout=180)
@@ -61,7 +63,7 @@ def prepare_sources(args,rows):
         try:
             unit=work/'source.bc'
             preserve_source(build,command,unit,args.source_plugin,command_run,source=source,
-                context_plugin=args.source_plugin.with_name('source-context.so')if args.source_scopes else None)
+                context_plugin=args.source_plugin.with_name('source-context.so')if scopes else None)
             (logs/'source.bc.gz').write_bytes(gzip.compress(unit.read_bytes()))
             extracted=work/'units'
             command_run('extract-named-sources',[args.compiler_tools/'units','--input',unit,'--out',extracted,
@@ -241,7 +243,7 @@ def main():
     parser.add_argument('--native-inline-ir',type=Path,
                         help='real retained inline definitions for both lowering and entry preparation')
     parser.add_argument('--source-scopes',type=Path,
-                        help='source-derived scope contracts; uses sibling source-context.so')
+                        help='explicit source-derived scope contracts; uses sibling source-context.so')
     parser.add_argument('--jobs',type=int,default=2)
     parser.add_argument('--memory-mib',type=int,default=4096)
     parser.add_argument('--bpf-cpu',default='v4')

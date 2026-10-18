@@ -159,6 +159,33 @@ unsigned failureExit(Module &module,ebpfos::ImageTypes &types) {
     report_fatal_error("checked NULL uses require the existing terminal UD2 descriptor");
   return id;
 }
+// Check a required argument before entering adjacent stock scopes. There is
+// no branch or optional use between these points: on every path reaching the
+// opener the same argument is required. Do not cross memory, opaque calls or
+// CFG edges, and do not infer any incoming resource state or native effect.
+Instruction *argumentGuardPoint(Instruction &use,Value *pointer,
+                               ebpfos::ImageTypes &types) {
+  if (!isa<Argument>(pointer))return &use;
+  Instruction *point=&use;
+  for (Instruction *previous=use.getPrevNode();previous;previous=previous->getPrevNode()) {
+    if (previous->isDebugOrPseudoInst())continue;
+    if (auto *call=dyn_cast<CallInst>(previous)) {
+      auto *callee=call->getCalledFunction();
+      if (!callee || !callee->isDeclaration() || callee->getSection()!=".ksyms" ||
+          (callee->getName()!="bpf_preempt_disable" && callee->getName()!="bpf_rcu_read_lock") ||
+          call->hasOperandBundles() || call->getCallingConv()!=CallingConv::C ||
+          !call->getType()->isVoidTy() || call->arg_size() || callee->isVarArg() ||
+          callee->arg_size())break;
+      auto ids=types.image.find(BTF_KIND_FUNC,callee->getName());
+      if (ids.size()!=1)break;
+      auto *proto=types.image.type(types.image.type(ids.front())->type);
+      if (!proto || !btf_is_func_proto(proto) || btf_vlen(proto) || proto->type)break;
+      point=call;
+    } else if (isa<PHINode>(previous) || previous->mayReadOrWriteMemory() ||
+               previous->mayHaveSideEffects())break;
+  }
+  return point;
+}
 struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
@@ -204,7 +231,7 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
       if (pointer)uses.push_back({&instruction,pointer});
     }
     DenseMap<Function *,std::unique_ptr<DominatorTree>> trees;
-    DenseMap<Function *,unsigned> inserted,comparisons,proven,conflicting;
+    DenseMap<Function *,unsigned> inserted,comparisons,proven,conflicting,scopeGuards;
     SmallVector<BasicBlock *,32> failureBlocks;
     unsigned count=0,conflicts=0;
     Function *exception=nullptr;bool exitResolved=false;
@@ -223,7 +250,9 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
       if (isa<ConstantPointerNull>(pointer) && contract) {
         ++conflicts;++conflicting[function];continue;
       }
-      IRBuilder<> before(use);
+      Instruction *guard=argumentGuardPoint(*use,pointer,types);
+      scopeGuards[function]+=guard!=use;
+      IRBuilder<> before(guard);
       auto *condition=before.CreateICmpEQ(pointer,ConstantPointerNull::get(cast<PointerType>(pointer->getType())),"null.use");
       if (auto *constant=dyn_cast<ConstantInt>(condition);constant && constant->isZero())continue;
       if(!exitResolved) {
@@ -234,7 +263,7 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
       unsigned abort=stockExit ? 0 : failureExit(module,types);
       comparisons[function]+=isa<ICmpInst>(condition);
       DomTreeUpdater update(*tree,DomTreeUpdater::UpdateStrategy::Eager);
-      Instruction *end=SplitBlockAndInsertIfThen(condition,use,true,nullptr,&update);
+      Instruction *end=SplitBlockAndInsertIfThen(condition,guard,true,nullptr,&update);
       IRBuilder<> failure(end);
       failureBlocks.push_back(end->getParent());
       if(stockExit) {
@@ -292,6 +321,7 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
           {"sunk_address_computations",sunk.lookup(&function)},
           {"inserted_checks",checks},{"proven_nonnull_uses",proven.lookup(&function)},
           {"null_contract_conflicts",conflicting.lookup(&function)},
+          {"argument_checks_before_scopes",scopeGuards.lookup(&function)},
           {"iterator_failure_releases",releases.lookup(&function)},
           {"unresolved_iterator_failures",unresolved.lookup(&function)},
           {"added_ir_comparisons",comparisons.lookup(&function)},

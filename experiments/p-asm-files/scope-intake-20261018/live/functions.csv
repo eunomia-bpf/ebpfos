@@ -1,0 +1,2 @@
+function,module,linked,first_target,trace_address,jit_version,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns
+raw_spin_rq_trylock,kernel/sched,1,18446744072098939208,18446744071586052500,1,0,not measured,,

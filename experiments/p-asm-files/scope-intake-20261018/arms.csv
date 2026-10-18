@@ -1,0 +1,7 @@
+arm,selected,objects,own_admitted,complete_admitted
+before,33,11,5,5
+after,33,11,0,0
+final,33,11,5,5
+guard-before,33,11,0,0
+guard-after,33,11,1,1
+guard-default,33,11,5,5

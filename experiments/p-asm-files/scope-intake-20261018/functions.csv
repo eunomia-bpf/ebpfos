@@ -1,0 +1,34 @@
+function,id,before_compiled,after_compiled,before_admitted,after_admitted,advanced,before_class,after_class,before_message,after_message
+raw_spin_rq_lock_nested,4358,True,True,False,False,True,other,other,terminal effect cannot be used inside bpf_preempt_disable-ed region,BPF_EXIT instruction in main prog cannot be used inside bpf_preempt_disable-ed region
+raw_spin_rq_trylock,4359,True,True,False,True,True,other,admitted,terminal effect cannot be used inside bpf_preempt_disable-ed region,
+double_rq_lock,4360,True,True,False,False,False,unresolved_symbol,unresolved_symbol,libbpf: failed to find BTF for extern 'raw_spin_rq_lock_nested' [692] section: -2,libbpf: failed to find BTF for extern 'raw_spin_rq_lock_nested' [692] section: -2
+___task_rq_lock,4303,True,True,False,False,False,unresolved_symbol,unresolved_symbol,libbpf: failed to find BTF for extern 'raw_spin_rq_lock_nested' [725] section: -2,libbpf: failed to find BTF for extern 'raw_spin_rq_lock_nested' [725] section: -2
+_task_rq_lock,4323,True,True,False,False,False,unresolved_symbol,unresolved_symbol,libbpf: failed to find BTF for extern 'raw_spin_rq_lock_nested' [732] section: -2,libbpf: failed to find BTF for extern 'raw_spin_rq_lock_nested' [732] section: -2
+_raw_spin_rq_lock_irqsave,4405,True,True,False,False,False,unresolved_symbol,unresolved_symbol,libbpf: failed to find BTF for extern 'raw_spin_rq_lock_nested' [695] section: -2,libbpf: failed to find BTF for extern 'raw_spin_rq_lock_nested' [695] section: -2
+push_cpu_stop,4325,False,False,False,False,False,kernel-globals,kernel-globals,,
+__set_cpus_allowed_ptr_locked,4324,False,False,False,False,False,kernel-globals,kernel-globals,,
+balance_push,4401,False,False,False,False,False,kernel-globals,kernel-globals,,
+try_to_wake_up,4300,False,False,False,False,False,types,types,,
+migration_cpu_stop,4326,False,False,False,False,False,kernel-globals,kernel-globals,,
+schedule_tail,4406,True,True,False,False,False,no_diagnostic,no_diagnostic,,
+sched_tick,4414,False,False,False,False,False,kernel-globals,kernel-globals,,
+__schedule,4330,False,False,False,False,False,kernel-globals,kernel-globals,,
+schedule,4329,True,True,False,False,False,no_diagnostic,no_diagnostic,,
+schedule_preempt_disabled,4417,True,True,False,False,False,other,other,BPF_EXIT instruction in main prog cannot be used inside bpf_preempt_disable-ed region,BPF_EXIT instruction in main prog cannot be used inside bpf_preempt_disable-ed region
+preempt_schedule_irq,4418,False,False,False,False,False,kernel-globals,kernel-globals,,
+init_idle,4429,False,False,False,False,False,native-boundary,native-boundary,,
+rt_mutex_schedule,4421,True,True,False,False,False,no_diagnostic,no_diagnostic,,
+move_queued_task,4327,False,False,False,False,False,types,types,,
+sched_balance_rq,4504,False,False,False,False,False,native-boundary,native-boundary,,
+__balance_push_cpu_stop,4402,False,False,False,False,False,kernel-globals,kernel-globals,,
+play_idle_precise,4551,False,False,False,False,False,kernel-globals,kernel-globals,,
+sched_dl_global_validate,4566,False,False,False,False,False,kernel-globals,kernel-globals,,
+sched_dl_do_global,4567,False,False,False,False,False,kernel-globals,kernel-globals,,
+push_rt_task,4580,True,True,False,False,False,unresolved_symbol,unresolved_symbol,libbpf: failed to find BTF for extern 'refcount_warn_saturate' [681] section: -2,libbpf: failed to find BTF for extern 'refcount_warn_saturate' [681] section: -2
+dl_cpuset_cpumask_can_shrink,4711,False,False,False,False,False,kernel-globals,kernel-globals,,
+dl_bw_manage,4713,False,False,False,False,False,kernel-globals,kernel-globals,,
+__sched_setscheduler,4540,False,False,False,False,False,kernel-globals,kernel-globals,,
+do_sched_yield,4535,False,False,False,False,False,kernel-globals,kernel-globals,,
+pull_rt_task,4605,False,False,False,False,False,kernel-globals,kernel-globals,,
+__sched_clock_work,4864,False,False,False,False,False,native-boundary,native-boundary,,
+pull_dl_task,4666,False,False,False,False,False,kernel-globals,kernel-globals,,

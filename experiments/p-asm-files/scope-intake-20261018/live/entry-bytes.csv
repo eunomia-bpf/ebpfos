@@ -1,0 +1,6 @@
+phase,module,function,version,trace_address,word0,word1,target,matched,dump_prefix
+link_all-raw_spin_rq_trylock,kernel/sched,raw_spin_rq_trylock,1,18446744071586052500,9892250171306651625,49564369373062629,18446744072098939208,1,/output/candidate1
+unlink-raw_spin_rq_trylock,kernel/sched,raw_spin_rq_trylock,0,18446744071586052500,9892250040012119823,49564369373062629,0,1,
+recover-raw_spin_rq_trylock,kernel/sched,raw_spin_rq_trylock,1,18446744071586052500,9892250171306651625,49564369373062629,18446744072098939208,1,/output/candidate1
+recover-raw_spin_rq_trylock,kernel/sched,raw_spin_rq_trylock,0,18446744071586052500,9892250040012119823,49564369373062629,0,1,
+shutdown-raw_spin_rq_trylock,kernel/sched,raw_spin_rq_trylock,0,18446744071586052500,9892250040012119823,49564369373062629,0,1,

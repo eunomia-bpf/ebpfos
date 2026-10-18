@@ -1,5 +1,6 @@
 """Observed authority and own-body/complete-load distinctions survive orchestration."""
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,6 +9,44 @@ from unittest.mock import patch
 from runtime import source
 
 class SourcePipelineTests(unittest.TestCase):
+    def test_source_intake_records_explicit_scopes_without_discovering_hidden_inputs(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary);image=root/'image';tools=root/'tools'
+            image.mkdir();(tools/'inputs').mkdir(parents=True)
+            args=SimpleNamespace(btf=image/'vmlinux',compiler_tools=tools,
+                source_plugin=tools/'source-boundaries.so',source_scopes=None,
+                manifest=root/'manifest.json',native_set=root/'native.def',
+                work=root/'work',out=root/'out')
+            # Profiles beside an image/toolkit do not silently change the
+            # source's preemption effects. Only the selected input is consumed.
+            profiles=[image/'stock-source-scopes.json',tools/'inputs/stock-source-scopes.json']
+            for path in profiles:path.write_text(json.dumps(dict(aliases=[])))
+            row=dict(id=1,function='member',source=str(root/'source.c'),
+                     source_build=str(root),source_command='source.cmd')
+            seen=[]
+            def preserve(build,command,output,plugin,run,**kwargs):
+                self.assertEqual(kwargs['context_plugin'],tools/'source-context.so'if args.source_scopes else None)
+                output.write_bytes(b'host-only source fixture')
+                run('preserve-source-calls',['clang','source.c'])
+            def command(argv,**kwargs):
+                seen.append(kwargs['env'].get('EBPFOS_STOCK_SOURCE_SCOPES'))
+                argv=list(map(str,argv))
+                if '--out'in argv:
+                    out=Path(argv[argv.index('--out')+1]);out.mkdir(exist_ok=True)
+                    (out/'functions-0.tsv').write_text('id\tfunction\tnative_entry\n1\tmember\t0\n')
+                    (out/'1.bc').write_bytes(b'host-only named fixture')
+                return SimpleNamespace(returncode=0,stdout=b'',stderr=b'')
+            with patch('tools.componentizer.native_set.compile_original_unit.preserve_source',side_effect=preserve),\
+                 patch.object(source.subprocess,'run',side_effect=command),\
+                 patch.dict('os.environ',{'EBPFOS_STOCK_SOURCE_SCOPES':'/unrelated/inherited-profile'}):
+                result=source.prepare_sources(args,[dict(row)])
+                self.assertFalse((args.out/'source-scopes-input.json.gz').exists())
+                args.source_scopes=Path(os.path.relpath(profiles[1]))
+                result=source.prepare_sources(args,[dict(row)])
+            self.assertNotIn('source_error',result[0])
+            self.assertEqual(seen,[None,None,str(profiles[1]),str(profiles[1])])
+            self.assertEqual(source.read(args.out/'source-scopes-input.json.gz'),dict(aliases=[]))
+
     def test_explicit_inline_input_survives_both_pipeline_phases(self):
         with tempfile.TemporaryDirectory()as temporary:
             path=Path(temporary)/'inline.bc';path.write_bytes(b'fixture')

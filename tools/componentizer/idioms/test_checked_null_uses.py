@@ -118,6 +118,55 @@ define ptr @returned_offset(ptr %p) {
 }
 '''
 
+SCOPES = r'''
+declare void @bpf_preempt_disable() section ".ksyms"
+declare void @bpf_preempt_enable() section ".ksyms"
+declare void @bpf_rcu_read_lock() section ".ksyms"
+declare void @bpf_rcu_read_unlock() section ".ksyms"
+declare void @scope_unknown()
+@scope_global = internal global i64 0
+define i64 @scope_adjacent(ptr %p) {
+  call void @bpf_preempt_disable()
+  call void @bpf_rcu_read_lock()
+  %v = load i64, ptr %p
+  call void @bpf_rcu_read_unlock()
+  call void @bpf_preempt_enable()
+  ret i64 %v
+}
+define i64 @scope_memory_barrier(ptr %p) {
+  call void @bpf_preempt_disable()
+  store volatile i64 1, ptr @scope_global
+  %v = load i64, ptr %p
+  call void @bpf_preempt_enable()
+  ret i64 %v
+}
+define i64 @scope_opaque_barrier(ptr %p) {
+  call void @bpf_preempt_disable()
+  call void @scope_unknown()
+  %v = load i64, ptr %p
+  call void @bpf_preempt_enable()
+  ret i64 %v
+}
+define i64 @scope_loaded_pointer(ptr %slot) {
+  call void @bpf_preempt_disable()
+  %p = load ptr, ptr %slot
+  %v = load i64, ptr %p
+  call void @bpf_preempt_enable()
+  ret i64 %v
+}
+define i64 @scope_optional_path(ptr %p, i1 %choose) {
+  call void @bpf_preempt_disable()
+  br i1 %choose, label %read, label %end
+read:
+  %v = load i64, ptr %p
+  br label %end
+end:
+  %result = phi i64 [0, %0], [%v, %read]
+  call void @bpf_preempt_enable()
+  ret i64 %result
+}
+'''
+
 
 def main():
     parser=argparse.ArgumentParser(__doc__)
@@ -164,6 +213,21 @@ def main():
     assert all(row['inserted_checks']==0 for row in repeat['functions']),repeat
     run('unchanged',['llvm-diff-18',args.out/'guards.bc',args.out/'repeat.bc'])
     ir=run('guard-ir',['llvm-dis-18',args.out/'guards.bc','-o','-'])
+    (args.out/'scopes.ll').write_text(SCOPES)
+    run('scope-link',['llvm-link-18',args.input,args.out/'scopes.ll','-o',args.out/'scope-input.bc'])
+    scoped=json.loads(run('scope-guards',[*command,args.out/'scope-input.bc','-o',args.out/'scope-guards.bc']))
+    scoped_rows={row['function']:row for row in scoped['functions']}
+    for name,count in dict(scope_adjacent=1,scope_memory_barrier=0,
+            scope_opaque_barrier=0,scope_loaded_pointer=1,scope_optional_path=0).items():
+        assert scoped_rows[name]['argument_checks_before_scopes']==count,(name,scoped_rows[name])
+    scope_ir=run('scope-ir',['llvm-dis-18',args.out/'scope-guards.bc','-o','-'])
+    body=re.search(r'define i64 @scope_adjacent\b.*?\n}',scope_ir,re.S)[0]
+    assert body.index('icmp eq ptr %p, null')<body.index('call void @bpf_preempt_disable()')
+    optional=re.search(r'define i64 @scope_optional_path\b.*?\n}',scope_ir,re.S)[0]
+    assert optional.index('br i1 %choose')<optional.index('icmp eq ptr %p, null')
+    scoped_again=json.loads(run('scope-repeat',[*command,args.out/'scope-guards.bc','-o',args.out/'scope-repeat.bc']))
+    assert scoped_again['checked_null_uses']==0,scoped_again
+    run('scope-unchanged',['llvm-diff-18',args.out/'scope-guards.bc',args.out/'scope-repeat.bc'])
     assert ('call void @bpf_throw('in ir)==args.expect_stock_exception
     if args.expect_stock_exception:
         assert 'i64 -14)'in ir,'exception cookie is -EFAULT'
@@ -253,7 +317,7 @@ declare void @llvm.lifetime.end.p0(i64 immarg,ptr nocapture)
         again=json.loads(run('iterator-'+name+'-repeat',[*command,out,'-o',repeat]))
         assert again['checked_null_uses']==again['iterator_failure_releases']==0,(name,again)
         run('iterator-'+name+'-unchanged',['llvm-diff-18',out,repeat])
-    print(json.dumps(dict(controls=len(expected)+len(expected_offsets),repeat_insertions=0,
+    print(json.dumps(dict(controls=len(expected)+len(expected_offsets),scope_controls=5,repeat_insertions=0,
         iterator_controls=len(cases),stock_exception=args.expect_stock_exception,kvm_run=False)))
 
 

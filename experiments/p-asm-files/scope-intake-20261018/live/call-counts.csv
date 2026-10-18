@@ -1,0 +1,5 @@
+function,version,cpu,calls
+raw_spin_rq_trylock,1,0,0
+raw_spin_rq_trylock,1,1,0
+raw_spin_rq_trylock,1,2,0
+raw_spin_rq_trylock,1,3,0

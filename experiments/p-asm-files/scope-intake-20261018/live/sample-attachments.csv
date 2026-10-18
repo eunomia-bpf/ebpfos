@@ -1,0 +1,2 @@
+function,version,slot,rc
+raw_spin_rq_trylock,1,0,0
