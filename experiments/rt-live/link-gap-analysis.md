@@ -122,3 +122,34 @@ build/raw files were retired (127,668,224 allocated bytes). All30 retained
 archive/canonical/image files remain identical and all three ZIPs pass CRC.
 [Cleanup](link-gap-data/batch-01/cleanup.csv),
 [retained evidence](link-gap-data/batch-01/retained.csv).
+
+
+## batch-03: 15 more scoped links
+
+The cut offers128,retains65 entry/preparation checks
+and48 runtime refusals,and links15 in both switched KVM arms.
+All15 restore;150 matching target-byte checks and errors0. Complete
+BusyBox bodies match native:2 native,16 normal
+(2 after final publication),13 forced. The forced
+25-byte tail receives no complete-body credit.
+[Functions](link-gap-data/batch-03/functions.csv),
+[outcomes](link-gap-data/batch-03/link-outcomes.csv),
+[arms](link-gap-data/batch-03/arms.csv),
+[workload](link-gap-data/batch-03/workload.csv).
+
+Frozen-stage cumulative union:2660;current named ledger:2,662,
+including concurrent lane additions. This is a distinct scoped cohort;the
+common RT2,518 cohort remains unchanged. Automatic sampling:2 native spans,
+zero compiled spans;all new costs and individual differentials remain unmeasured. Instrumented spans include callees and
+observer work;they do not isolate binding overhead.
+[Headline](link-gap-data/batch-03/headline-current.csv),
+[cost distributions](link-gap-data/batch-03/sampled-costs.csv),
+[scalar comparisons](link-gap-data/batch-03/sampled-differentials.csv).
+Raw: `results/rt-link-gap-20261018-01/batch-03/`;CRC-checked replay archives
+and accepted canonical triples remain.
+
+After the preceding evidence push,batch-02 retired10510 owned expanded
+files/135221248 allocated bytes;all75 retained paths remain
+identical and3 ZIPs pass CRC.
+[Cleanup](link-gap-data/batch-02/cleanup.csv),
+[retained inputs](link-gap-data/batch-02/retained.csv).

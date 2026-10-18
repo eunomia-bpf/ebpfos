@@ -1,0 +1,5 @@
+root,files,allocated_bytes
+.build/rt-whole-scheduler-20261016-01/link-gap/batch-02,2378,101781504
+results/rt-link-gap-20261018-01/batch-02/prepare,3752,15372288
+results/rt-link-gap-20261018-01/batch-02/runtime,627,2691072
+results/rt-link-gap-20261018-01/batch-02/wrong-source-image,3753,15376384

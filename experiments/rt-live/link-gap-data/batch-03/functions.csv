@@ -1,0 +1,16 @@
+module,function,linked,first_target,second_target,trace_address,newly_linked,updated,retained_first,retained_second,jit_version,canonical_BusyBox_member,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns,binding_jump_instructions,observed_scalar_input_comparisons,sampled_program_copy,per_call_scope
+drivers/base,drivers_autoprobe_store,1,18446744072098939928,18446744072098940396,18446744071582311732,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/kernel/apic,eoi_ioapic_pin,1,18446744072098940948,18446744072098941848,18446744071582232964,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/base,fwnode_link_add,1,18446744072098946608,18446744072098946860,18446744071584348388,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/cpufreq,get_cpu_idle_time,1,18446744072098947428,18446744072098947784,18446744071584475476,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/hid,hid_compare_device_paths,1,18446744072098952140,18446744072098952400,18446744071584523860,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/hid,hid_hw_close,1,18446744072098956768,18446744072098957220,18446744071584523460,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/hid,hid_hw_open,1,18446744072098957676,18446744072098958184,18446744071584523284,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/cpufreq,hwp_get_cpu_scaling,1,18446744072098958688,18446744072098959012,18446744071584501636,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/input/serio,i8042_lock_chip,1,18446744072098959208,18446744072098959400,18446744071584389796,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/input/serio,i8042_pnp_exit,1,18446744072098963684,18446744072098964048,18446744071584635920,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/input/serio,i8042_toggle_aux,1,18446744072098963144,18446744072098964488,18446744071584637840,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/input/serio,i8042_unlock_chip,1,18446744072098964684,18446744072098964948,18446744071584389668,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/kernel,i8259A_irq_pending,1,18446744072098965264,18446744072098965744,18446744071581369652,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/input,input_get_new_minor,1,18446744072098966156,18446744072098966472,18446744071584398228,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+drivers/input,input_reset_device,1,18446744072098966676,18446744072098966996,18446744071584394148,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured

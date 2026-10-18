@@ -1,0 +1,129 @@
+function,source_file,emitted,linked,newly_linked,updated,retained_first,retained_second,offered_update,offered_update_accepted,stage,load_first,load_second,cold_link,eligible,offered_cold_link,first_only_cold_link,second_only_cold_link,reason
+devm_kmalloc_match,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"2: (18) r2 = 0xffff888000367350       ; R2=map_value(ks=4,vs=1) | 4: (18) r3 = 0xffff888000367150       ; R3=map_value(ks=4,vs=1) | 6: (85) call pc+2 | arg#1 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('devm_kmalloc_match') | processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+devm_memremap_match,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"2: (18) r2 = 0xffff888000366f50       ; R2=map_value(ks=4,vs=1) | 4: (18) r3 = 0xffff888000367550       ; R3=map_value(ks=4,vs=1) | 6: (85) call pc+2 | arg#1 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('devm_memremap_match') | processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+devm_pages_release,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"0: (18) r1 = 0xffff88800015f950       ; R1=map_value(ks=4,vs=464) | 2: (18) r2 = 0xffff888000366f50       ; R2=map_value(ks=4,vs=1) | 4: (85) call pc+2 | arg#1 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('devm_pages_release') | processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+devm_region_match,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"2: (18) r2 = 0xffff888000367150       ; R2=map_value(ks=4,vs=1) | 4: (18) r3 = 0xffff888000367350       ; R3=map_value(ks=4,vs=1) | 6: (85) call pc+2 | arg#1 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('devm_region_match') | processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+devm_resource_match,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"2: (18) r2 = 0xffff888000366150       ; R2=map_value(ks=4,vs=1) | 4: (18) r3 = 0xffff888000366950       ; R3=map_value(ks=4,vs=1) | 6: (85) call pc+2 | arg#1 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('devm_resource_match') | processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+devm_unregister_sys_off_handler,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+devm_workqueue_release,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+devpts_get_priv,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+dma_pgprot,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+disable_TSC,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41180 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+dma_vmap_noncontiguous,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_result
+dmam_match,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"2: (18) r2 = 0xffff888000366f50       ; R2=map_value(ks=4,vs=1) | 4: (18) r3 = 0xffff888000366550       ; R3=map_value(ks=4,vs=1) | 6: (85) call pc+2 | arg#1 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('dmam_match') | processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+dmam_pool_match,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"2: (18) r2 = 0xffff888000366f50       ; R2=map_value(ks=4,vs=1) | 4: (18) r3 = 0xffff888000366550       ; R3=map_value(ks=4,vs=1) | 6: (85) call pc+2 | arg#1 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('dmam_pool_match') | processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+drivers_autoprobe_store,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+ds_clear_cea,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"2: (79) r2 = *(u64 *)(r1 +0)          ; R1=map_value(ks=4,vs=8) R2=scalar() | 3: (18) r1 = 0xffff888000366550       ; R1=map_value(ks=4,vs=1) | 5: (85) call pc+2 | arg#0 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('ds_clear_cea') | processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+early_init_hygon,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41241 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+ebpfos_binding_descriptor,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+ebpfos_binding_map,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+ebpfos_binding_prog,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+ebpfos_executor_root_source_validate,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+ec_parse_io_ports,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_1
+edge_show,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_2
+emulate_vsyscall_gp,,False,False,False,False,False,False,False,,native-text-variants,,,,,,,,native-text-variants: 1
+empty_dir_lookup,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_result
+environ_open,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+eoi_ioapic_pin,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+eq_show,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_2
+escr_show,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_2
+event_show,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_2
+ex_handler_bpf,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_1
+exclusive_event_installable,,True,False,False,False,False,False,False,,,-13,-13,-13,0,,,,";  @ perf_event.h:1569 | 12: (55) if r7 != 0x0 goto pc+1 14: R2=mem_or_null(id=2,sz=240) R6=mem_or_null(id=2,sz=240) R7=scalar(umin=1) R10=fp0 fp-8=mem(sz=1304) | 14: (b4) w9 = 1                       ; R9=1 | 15: (61) r1 = *(u32 *)(r7 +92) | R7 invalid mem access 'scalar' | processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+fair_server_pick_task,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+file_seek_cur_needs_f_lock,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+fd_array_map_lookup_elem,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_result
+find_equiv_id,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+finish_no_open,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+fixup_red_left,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+floor_freq_visibility,,False,False,False,False,False,False,False,,native-text-variants,,,,,,,,native-text-variants: 1
+fixup_vdso_exception,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+folio_anon_vma,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+folio_mapping,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+folio_pte_batch,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+fpu__init_cpu_xstate,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41180 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+frag_next,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_result
+free_kernel_image_pages,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"2: (18) r2 = 0xffff888004947950       ; R2=map_value(ks=4,vs=1) | 4: (18) r3 = 0xffff888004947150       ; R3=map_value(ks=4,vs=1) | 6: (85) call pc+2 | arg#1 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('free_kernel_image_pages') | processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+free_pages_exact,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"2: (79) r2 = *(u64 *)(r1 +0)          ; R1=map_value(ks=4,vs=8) R2=scalar() | 3: (18) r1 = 0xffff888004946d50       ; R1=map_value(ks=4,vs=1) | 5: (85) call pc+2 | arg#0 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('free_pages_exact') | processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+from_vfsgid,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+from_vfsuid,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+frontend_show,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_2
+func_ptr_is_kernel_text,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,";  @ whole-image-load-test:1 | 0: (18) r1 = 0xffff888004947950       ; R1=map_value(ks=4,vs=1) | 2: (85) call pc+2 | arg#0 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('func_ptr_is_kernel_text') | processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+fup_on_ptw_show,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_2
+fw_mbox_index_xlate,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+generic_encode_ino32_fh,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_1
+fwnode_link_add,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+generic_file_open,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+generic_file_rw_checks,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+generic_llseek_cookie,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+get_avenrun,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+get_cpu_idle_time,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+get_dynptr_type_flag,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+get_locked_pte,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+get_pipe_info,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+get_therm_status,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41242 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+get_topology_cpu_type,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+get_tsc_mode,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,";  @ whole-image-load-test:1 | 0: (18) r1 = 0xffff888000671350       ; R1=map_value(ks=4,vs=8) | 2: (79) r1 = *(u64 *)(r1 +0)          ; R1=scalar() | 3: (85) call pc+2 | sleepable global function get_tsc_mode() called in non-sleepable prog | processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+getconsxy,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_1
+groups_search,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+handle_xfd_event,,False,False,False,False,False,False,False,,native-text-variants,,,,,,,,native-text-variants: 1
+handle_pte_marker,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+hid_compare_device_paths,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+hid_hw_close,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+hid_hw_open,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+hid_parser_reserved,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+hrtimers_resume_local,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+hung_up_tty_compat_ioctl,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+ht_show,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_2
+hung_up_tty_fasync,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+hung_up_tty_ioctl,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+hung_up_tty_poll,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+hwp_check_dec,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41242 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+hwp_get_cpu_scaling,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+i8042_lock_chip,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+i8042_pnp_exit,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+i8042_toggle_aux,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+i8042_unlock_chip,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+i8259A_irq_pending,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+ident_pmd_init,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_1
+in_egroup_p,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+idle_inject_timer_fn,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+in_group_or_capable,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+in_tx_cp_show,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_2
+init_amd_cacheinfo,,False,False,False,False,False,False,False,,native-boundary,,,,,,,,native-boundary: -6
+in_tx_show,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_2
+init_hygon_cacheinfo,,False,False,False,False,False,False,False,,native-boundary,,,,,,,,native-boundary: -6
+init_func_state,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+init_scattered_cpuid_features,,False,False,False,False,False,False,False,,native-boundary,,,,,,,,native-boundary: -6
+input_get_new_minor,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+input_devices_seq_next,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+input_seq_stop,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"0: (18) r1 = 0xffff88800539bf50       ; R1=map_value(ks=4,vs=112) | 2: (18) r2 = 0xffff88800538c150       ; R2=map_value(ks=4,vs=1) | 4: (85) call pc+2 | arg#1 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('input_seq_stop') | processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+input_reset_device,,True,True,True,False,False,False,False,,,0,0,0,1,0,,,
+intel_find_matching_signature,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"0: (18) r1 = 0xffff888005eae350       ; R1=map_value(ks=4,vs=1) | 2: (18) r2 = 0xffff888005eae750       ; R2=map_value(ks=4,vs=12) | 4: (85) call pc+2 | arg#0 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('intel_find_matching_signature') | processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+insn_array_lookup_elem,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+intel_get_platform_id,,False,False,False,False,False,False,False,,native-boundary,,,,,,,,native-boundary: -6
+intel_pmu_disable_bts,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41272 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+intel_pmu_enable_bts,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41272 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+intel_pstate_disable_hwp_interrupt,,False,False,False,False,False,False,False,,native-text-variants,,,,,,,,native-text-variants: 1
+intel_pmu_lbr_disable_all,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41272 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+intel_pt_validate_cap,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"Func#2 ('__ebpfos_scalar_computation.intel_pt_validate_cap') is global and assumed valid. | 14: R0=scalar() | 14: (67) r0 <<= 2                     ; R0=scalar(smax=0x7ffffffffffffffc,umax=0xfffffffffffffffc,smax32=0x7ffffffc,umax32=0xfffffffc,var_off=(0x0; 0xfffffffffffffffc)) | 15: (0f) r7 += r0 | math between mem pointer and register with unbounded min value is not allowed | processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+intel_unlock_cpuid_leafs,,False,False,False,False,False,False,False,,native-boundary,,,,,,,,native-boundary: -6
+intel_set_tfa,,True,False,False,False,False,False,False,,,-2,-2,-2,0,,,,kfunc btf_id 41272 is not registered as a KOperation | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+internal_container_klist_get,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+inv_show,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_2
+invalid_folio_referenced_vma,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"0: (18) r1 = 0xffff888005c00150       ; R1=map_value(ks=4,vs=192) | 2: (18) r2 = 0xffff888005eae950       ; R2=map_value(ks=4,vs=1) | 4: (85) call pc+2 | arg#1 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('invalid_folio_referenced_vma') | processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+invalid_migration_vma,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"0: (18) r1 = 0xffff888005c00150       ; R1=map_value(ks=4,vs=192) | 2: (18) r2 = 0xffff888005eae550       ; R2=map_value(ks=4,vs=1) | 4: (85) call pc+2 | arg#1 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('invalid_migration_vma') | processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+invalid_mkclean_vma,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"0: (18) r1 = 0xffff888005c00150       ; R1=map_value(ks=4,vs=192) | 2: (18) r2 = 0xffff888005eae550       ; R2=map_value(ks=4,vs=1) | 4: (85) call pc+2 | arg#1 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('invalid_mkclean_vma') | processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+io_apic_level_ack_pending,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_argument_0
+ioapic_read_entry,,False,False,False,False,False,False,False,,emit,,,,,,,,native-entry: emitted_native_contract_result
+irq_default_primary_handler,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+irq_domain_xlate_onecell,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+irq_domain_xlate_onetwocell,,False,False,False,False,False,False,False,,emit,,,,,,,,emit: 1
+irq_finalize_oneshot,,True,False,False,False,False,False,False,,,-13,-13,-13,0,,,,";  @ internals.h:152 | 24: (79) r1 = *(u64 *)(r6 +64)        ; R1=scalar() R6=mem(sz=448) | 25: (55) if r1 != 0x0 goto pc+1 27: R1=scalar(umin=1) R6=mem(sz=448) R8=mem(sz=448,imm=164) R9=mem_or_null(id=2,sz=128) R10=fp0 fp-56=mem(sz=448,imm=40) | 27: (79) r1 = *(u64 *)(r1 +120) | R1 invalid mem access 'scalar' | processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0"
+irq_forced_secondary_handler,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+irq_forced_thread_fn,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+irq_nested_primary_handler,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+irqchip_fwnode_get_name,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+irqchip_fwnode_get_parent,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+irqd_cfg,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+is_bound_to_driver,,True,False,False,False,False,False,False,,,-22,-22,-22,0,,,,"0: (18) r1 = 0xffff888005c01550       ; R1=map_value(ks=4,vs=464) | 2: (18) r2 = 0xffff888005eaeb50       ; R2=map_value(ks=4,vs=1) | 4: (85) call pc+2 | arg#1 reference type('UNKNOWN ') size cannot be determined: -22 | Caller passes invalid args into func#1 ('is_bound_to_driver') | processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
