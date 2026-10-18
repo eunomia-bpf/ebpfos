@@ -1,0 +1,12 @@
+metric,value
+analysis_and_extract_pushed,f7e09b85e43a5f6b4e3b8815ec0489d64d843832
+removed_paths,7035
+allocated_path_bytes_retired,634408960
+net_freed_bytes,not inferred from shared path allocation
+retained_payload_hashes_checked,112
+complete_admitted_triples_kept,24
+prepared_entry_pairs_kept,18
+actual_image_payloads_kept,4
+retained_receipts,.build/p-native-binding-bulk-20261014/enum-entry-20261018/receipts.tar.gz
+archive_sha256,bef52b32fbaaaf75f59c6fc838eb98881804965331df5d1bd2727f3426feca44
+one_P_build_size,757M

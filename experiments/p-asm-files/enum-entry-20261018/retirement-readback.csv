@@ -1,0 +1,11 @@
+check,value
+actual_archived_verdict_replays,30
+functions,17
+entry_byte_checks,85
+decoded_nonzero_targets,34
+controller_errors,0
+normal_restored,17
+named_workload_windows,6
+forced_failure_guests,0
+retained_hashes_checked,112
+raw_directory_exists,False

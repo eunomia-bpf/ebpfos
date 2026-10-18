@@ -2,6 +2,33 @@ phase,cause,owner,functions
 compile,native-boundary: outside original function lacks a checked native binding,P,5483
 compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,2296
 compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,U,1603
+compile,codegen: unsupported argument ABI,V,201
+compile,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,54
+compile,codegen: BPF stack limit exceeded,U,36
+compile,assembly: pointer exchange requires source alignment and typed pointer storage,V,32
+compile,native-reconcile: unresolved compiler packet ABI at native boundary,V,14
+compile,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,P,13
+compile,assembly: typed CPU/context storage binding required,U,8
+compile,codegen: only small returns supported,V,6
+compile,codegen: unsupported LLVM opcode,U,4
+compile,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,P,3
+compile,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,P,3
+compile,codegen: unsupported dynamic stack allocation,U,3
+compile,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,P,2
+compile,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,P,2
+compile,codegen: aggregate returns are not supported,V,2
+compile,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,P,2
+compile,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,V,1
+compile,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,P,1
+compile,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,P,1
+compile,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",P,1
+compile,assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,P,1
+compile,assembly: opcode=INT3; memory instruction requires its lowering: INT3,P,1
+compile,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",P,1
+compile,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,P,1
+compile,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,P,1
+compile,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,P,1
+compile,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,P,1
 compiled but not linked,runtime: complete object admitted; no checked link receipt,RT,1456
 compiled but not linked,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,1111
 compiled but not linked,ownership: # must be referenced or trusted,U,928
