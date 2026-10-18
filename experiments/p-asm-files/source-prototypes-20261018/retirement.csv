@@ -1,0 +1,10 @@
+metric,value
+removed_files,2980
+allocated_path_bytes_retired,151527424
+net_freed_bytes,not inferred from hardlinked paths
+retained_ready_entries,5
+retained_complete_loads,8
+retained_refusal_classes,18
+P_build_roots,1
+P_build_KiB,352060
+raw_retired_after,33c5b1efd and4563475ca pushed
