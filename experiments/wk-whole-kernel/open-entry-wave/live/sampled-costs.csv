@@ -1,0 +1,21 @@
+arm,function,version,samples,native_samples,median_ns,p99_ns,maximum_ns,native_median_ns,median_delta_ns,scope
+native,x86_pmu_aux_output_match,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,x86_pmu_aux_output_match,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,x86_pmu_aux_output_match,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,x86_pmu_aux_output_match,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,x86_pmu_aux_output_match,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,amd_pmu_lbr_disable_all,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,amd_pmu_lbr_disable_all,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,amd_pmu_lbr_disable_all,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,amd_pmu_lbr_disable_all,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,amd_pmu_lbr_disable_all,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,check_msr,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,check_msr,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,check_msr,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,check_msr,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,check_msr,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+native,lapic_timer_broadcast,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,lapic_timer_broadcast,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,lapic_timer_broadcast,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,lapic_timer_broadcast,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,lapic_timer_broadcast,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated

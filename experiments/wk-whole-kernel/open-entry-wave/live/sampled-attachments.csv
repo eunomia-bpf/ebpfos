@@ -1,0 +1,13 @@
+arm,function,version,slot,rc
+native,x86_pmu_aux_output_match,0,0,0
+native,amd_pmu_lbr_disable_all,0,1,0
+native,check_msr,0,2,0
+native,lapic_timer_broadcast,0,3,0
+compiled,lapic_timer_broadcast,1,3,0
+compiled,lapic_timer_broadcast,2,19,0
+compiled,x86_pmu_aux_output_match,1,0,0
+compiled,x86_pmu_aux_output_match,2,16,0
+failure,lapic_timer_broadcast,1,3,0
+failure,lapic_timer_broadcast,2,19,0
+failure,x86_pmu_aux_output_match,1,0,0
+failure,x86_pmu_aux_output_match,2,16,0

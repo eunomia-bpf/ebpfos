@@ -1,0 +1,945 @@
+function,id,scheduler,BusyBox,before_compiled,after_compiled,before_own,after_own,before_cause,after_cause,before_own_PC,after_own_PC,before_load_PC,after_load_PC,newly_admitted,regressed
+show_irq_affinity,5591,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+irq_affinity_list_proc_open,5592,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+irq_affinity_list_proc_write,5593,0,0,1,1,not_checked,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'),pointer_provenance: # invalid mem access 'scalar',,18,10,18,0,0
+write_irq_affinity,5594,0,0,1,1,not_checked,not_checked,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,10,10,0,0
+irq_affinity_list_proc_show,5595,0,0,1,1,admitted,admitted,,,,,,,0,0
+irq_affinity_proc_open,5596,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+irq_affinity_proc_write,5597,0,0,1,1,not_checked,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'),pointer_provenance: # invalid mem access 'scalar',,18,10,18,0,0
+irq_affinity_proc_show,5598,0,0,1,1,admitted,admitted,,,,,,,0,0
+unregister_irq_proc,5599,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+unregister_handler_proc,5600,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+init_irq_proc,5601,0,0,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0
+default_affinity_open,5602,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+default_affinity_write,5603,0,0,1,1,not_checked,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'),other: # type=scalar expected=fp,,25,11,25,0,0
+default_affinity_show,5604,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+show_interrupts,5605,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+irq_fixup_move_pending,5606,0,0,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,27,27,27,27,0,0
+irq_force_complete_move,5607,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,19,19,19,19,0,0
+irq_move_masked_irq,5608,0,0,1,1,rejected,rejected,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,9,9,9,9,0,0
+__irq_move_irq,5609,0,0,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',8,8,8,8,0,0
+irq_can_move_in_process_context,5610,0,0,1,1,admitted,admitted,,,,,,,0,0
+irq_migrate_all_off_this_cpu,5611,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+irq_affinity_online_cpu,5612,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,28,28,28,28,0,0
+irq_create_affinity_masks,5613,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+default_calc_sets,5614,0,0,1,1,admitted,admitted,,,,,,,0,0
+irq_calc_affinity_vectors,5615,0,0,1,1,admitted,admitted,,,,,,,0,0
+trace_raw_output_irq_matrix_cpu,5616,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_irq_matrix_global,5617,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_irq_matrix_global_update,5618,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_event_raw_event_irq_matrix_global_update,5619,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,44,7,44,0,0
+perf_trace_irq_matrix_global_update,5620,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,36,7,36,0,0
+trace_event_raw_event_irq_matrix_global,5621,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,40,4,40,0,0
+perf_trace_irq_matrix_global,5622,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,31,4,31,0,0
+trace_event_raw_event_irq_matrix_cpu,5623,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,51,12,51,0,0
+perf_trace_irq_matrix_cpu,5624,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,43,12,43,0,0
+__traceiter_irq_matrix_reserve_managed,5625,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,42,44,42,0,0
+__probestub_irq_matrix_reserve_managed,5626,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_irq_matrix_reserve,5627,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,25,26,25,0,0
+__probestub_irq_matrix_reserve,5628,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_irq_matrix_remove_reserved,5629,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,25,26,25,0,0
+__probestub_irq_matrix_remove_reserved,5630,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_irq_matrix_remove_managed,5631,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,42,44,42,0,0
+__probestub_irq_matrix_remove_managed,5632,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_irq_matrix_online,5633,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,25,26,25,0,0
+__probestub_irq_matrix_online,5634,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_irq_matrix_offline,5635,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,25,26,25,0,0
+__probestub_irq_matrix_offline,5636,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_irq_matrix_free,5637,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,42,44,42,0,0
+__probestub_irq_matrix_free,5638,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_irq_matrix_assign_system,5639,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,30,31,30,0,0
+__probestub_irq_matrix_assign_system,5640,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_irq_matrix_assign,5641,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,42,44,42,0,0
+__probestub_irq_matrix_assign,5642,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_irq_matrix_alloc_managed,5643,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,42,44,42,0,0
+__probestub_irq_matrix_alloc_managed,5644,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_irq_matrix_alloc,5645,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,42,44,42,0,0
+__probestub_irq_matrix_alloc,5646,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_irq_matrix_cpu,5647,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_irq_matrix_global,5648,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_irq_matrix_global_update,5649,0,0,1,1,admitted,admitted,,,,,,,0,0
+irq_alloc_matrix,5650,0,0,1,1,rejected,rejected,pointer_provenance: # invalid mem access '<symbol>',pointer_provenance: # invalid mem access '<symbol>',27,27,27,27,0,0
+irq_matrix_online,5651,0,0,1,1,rejected,rejected,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,15,15,15,15,0,0
+__do_trace_irq_matrix_online,5652,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,44,44,0,0
+irq_matrix_offline,5653,0,0,1,1,rejected,rejected,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,15,15,15,15,0,0
+__do_trace_irq_matrix_offline,5654,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,44,44,0,0
+irq_matrix_assign_system,5655,0,0,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,57,57,57,57,0,0
+__do_trace_irq_matrix_assign_system,5656,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,49,49,0,0
+irq_matrix_reserve_managed,5657,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline variable__ffs in irq_matrix_reserve_managed: refused frame: non-scalar, comp",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+matrix_alloc_area,5658,0,0,1,1,not_checked,not_checked,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,7,7,0,0
+__do_trace_irq_matrix_reserve_managed,5659,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+irq_matrix_remove_managed,5660,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline variable__ffs in irq_matrix_remove_managed: refused frame: non-scalar, compu",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__do_trace_irq_matrix_remove_managed,5661,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+irq_matrix_alloc_managed,5662,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline variable__ffs in irq_matrix_alloc_managed: refused frame: non-scalar, comput",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__do_trace_irq_matrix_alloc_managed,5663,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+irq_matrix_assign,5664,0,0,1,1,rejected,rejected,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,24,24,24,24,0,0
+__do_trace_irq_matrix_assign,5665,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,60,60,60,60,0,0
+irq_matrix_reserve,5666,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+__do_trace_irq_matrix_reserve,5667,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+irq_matrix_remove_reserved,5668,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__do_trace_irq_matrix_remove_reserved,5669,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+irq_matrix_alloc,5670,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline variable__ffs in irq_matrix_alloc: refused frame: non-scalar, computational ",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__do_trace_irq_matrix_alloc,5671,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+irq_matrix_free,5672,0,0,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",31,31,31,31,0,0
+__do_trace_irq_matrix_free,5673,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,60,60,60,60,0,0
+irq_matrix_available,5674,0,0,1,1,admitted,admitted,,,,,,,0,0
+irq_matrix_reserved,5675,0,0,1,1,admitted,admitted,,,,,,,0,0
+irq_matrix_allocated,5676,0,0,1,1,admitted,admitted,,,,,,,0,0
+trace_raw_output_rcu_utilization,5677,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_rcu_stall_warning,5678,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_event_raw_event_rcu_utilization,5679,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,40,4,40,0,0
+perf_trace_rcu_utilization,5680,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,32,4,32,0,0
+trace_event_raw_event_rcu_stall_warning,5681,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,43,6,43,0,0
+perf_trace_rcu_stall_warning,5682,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,35,6,35,0,0
+__traceiter_rcu_utilization,5683,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,26,26,0,0
+__probestub_rcu_utilization,5684,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_rcu_stall_warning,5685,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,32,32,0,0
+__probestub_rcu_stall_warning,5686,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_rcu_utilization,5687,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_rcu_stall_warning,5688,0,0,1,1,admitted,admitted,,,,,,,0,0
+wakeme_after_rcu,5689,0,0,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,2,2,0,0
+synchronize_rcu_tasks_rude,5690,0,0,1,1,admitted,admitted,,,,,,,0,0
+synchronize_rcu_tasks,5691,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,28,28,28,28,0,0
+__wait_rcu_gp,5692,0,0,1,1,rejected,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,field_authority: pointer store: field authority missing for func## type=# off=# size=#,64,64,64,64,0,0
+rcu_tasks_one_gp,5693,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_tasks_invoke_cbs,5694,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline __preempt_count_add in rcu_tasks_invoke_cbs: refused frame: non-scalar, comp",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_tasks_wait_gp,5695,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+call_rcu_tasks,5696,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+call_rcu_tasks_iw_wakeup,5697,0,0,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,2,2,0,0
+call_rcu_tasks_generic,5698,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+show_rcu_tasks_rude_gp_kthread,5699,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+show_rcu_tasks_generic_gp_kthread,5700,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_tasks_rude_wait_gp,5701,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline __arch_hweight64 in rcu_tasks_rude_wait_gp: refused frame: non-scalar, compu",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+call_rcu_tasks_rude,5702,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_tasks_be_rude,5703,0,0,1,1,admitted,admitted,,,,,,,0,0
+show_rcu_tasks_classic_gp_kthread,5704,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_unexpedite_gp,5705,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_tasks_torture_stats_print,5706,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_tasks_torture_stats_print_generic,5707,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_tasks_rude_torture_stats_print,5708,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_tasks_rude_get_gp_data,5709,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_tasks_get_gp_data,5710,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_inkernel_boot_has_ended,5711,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_gp_is_normal,5712,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_gp_is_expedited,5713,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_expedite_gp,5714,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_barrier_tasks,5715,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline get_current in rcu_barrier_tasks: refused frame: non-scalar, computational o",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_barrier_tasks_generic_cb,5716,0,0,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,2,2,0,0
+rcu_async_should_hurry,5717,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_async_relax,5718,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_async_hurry,5719,0,0,1,1,admitted,admitted,,,,,,,0,0
+get_rcu_tasks_rude_gp_kthread,5720,0,0,1,1,rejected,rejected,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),5,5,5,5,0,0
+get_rcu_tasks_gp_kthread,5721,0,0,1,1,rejected,rejected,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),5,5,5,5,0,0
+get_completed_synchronize_rcu,5722,0,0,1,1,admitted,admitted,,,,,,,0,0
+finish_rcuwait,5723,0,1,1,1,admitted,admitted,,,,,,,0,0
+do_trace_rcu_torture_read,5724,0,0,1,1,admitted,admitted,,,,,,,0,0
+__initstub__kmod_update__574_1591_rcu_init_tasks_generic1,5725,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_spawn_tasks_kthread,5726,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_spawn_tasks_kthread_generic,5727,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_tasks_kthread,5728,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline variable__ffs in rcu_tasks_kthread: refused frame: non-scalar, computational",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+call_rcu_tasks_generic_timer,5729,0,0,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,2,2,0,0
+rcu_tasks_pregp_step,5730,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_tasks_pertask,5731,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline get_current in rcu_tasks_pertask: refused frame: non-scalar, computational o",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_tasks_postscan,5732,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline variable__ffs in rcu_tasks_postscan: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+check_all_holdout_tasks,5733,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_tasks_postgp,5734,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_tasks_is_holdout,5735,0,0,1,1,admitted,admitted,,,,,,,0,0
+tasks_rcu_exit_srcu_stall,5736,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+__initstub__kmod_update__480_280_rcu_set_runtime_mode1,5737,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_end_inkernel_boot,5738,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_test_sync_prims,5739,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_early_boot_tests,5740,0,0,1,1,admitted,admitted,,,,,,,0,0
+exit_tasks_rcu_start,5741,0,1,1,1,rejected,rejected,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,36,36,36,36,0,0
+exit_tasks_rcu_finish,5742,0,1,1,1,rejected,rejected,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,17,17,17,17,0,0
+show_rcu_tasks_gp_kthreads,5743,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+tasks_cblist_init_generic,5744,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+cblist_init_generic,5745,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_tasks_invoke_cbs_wq,5746,0,0,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,2,2,0,0
+rcupdate_announce_bootup_oddness,5747,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_tasks_bootup_oddness,5748,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_sync_init,5749,0,0,1,1,rejected,rejected,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,15,15,15,15,0,0
+rcu_sync_enter,5750,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,45,45,0,0
+rcu_sync_func,5751,0,0,1,1,rejected,rejected,other: # is ptr_<type> invalid negative access: off=-#,other: # is ptr_<type> invalid negative access: off=-#,9,9,9,9,0,0
+rcu_sync_exit,5752,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_sync_dtor,5753,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+synchronize_srcu_expedited,5754,0,0,1,1,admitted,admitted,,,,,,,0,0
+__synchronize_srcu,5755,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,40,40,40,40,0,0
+check_init_srcu_struct,5756,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,23,18,23,18,0,0
+srcu_gp_start_if_needed,5757,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+raw_spin_lock_irqsave_sdp_contention,5758,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,32,32,32,32,0,0
+srcu_schedule_cbs_sdp,5759,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,32,36,32,36,0,0
+srcu_funnel_exp_start,5760,0,0,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,87,79,87,79,0,0
+raw_spin_lock_irqsave_ssp_contention,5761,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,20,20,20,20,0,0
+raw_spin_lock_irqsave_check_contention,5762,0,0,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,22,22,22,22,0,0
+init_srcu_struct_fields,5763,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline variable__ffs in init_srcu_struct_fields: refused frame: non-scalar, computa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+process_srcu,5764,0,0,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,2,2,0,0
+srcu_irq_work,5765,0,0,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,2,2,0,0
+srcu_invoke_callbacks,5766,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline __preempt_count_add in srcu_invoke_callbacks: refused frame: non-scalar, com",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+srcu_delay_timer,5767,0,0,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,2,2,0,0
+init_srcu_struct_nodes,5768,0,0,1,1,not_checked,not_checked,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,2,2,0,0
+srcu_get_delay,5769,0,0,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,32,32,32,32,0,0
+try_check_zero,5770,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,20,28,20,28,0,0
+srcu_reschedule,5771,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,17,17,17,17,0,0
+synchronize_srcu,5772,0,0,1,1,rejected,rejected,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted","other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",12,12,12,12,0,0
+start_poll_synchronize_srcu,5773,0,0,1,1,rejected,rejected,pointer_provenance: Possibly NULL pointer passed to trusted arg1,pointer_provenance: Possibly NULL pointer passed to trusted arg1,8,8,8,8,0,0
+srcutorture_get_gp_data,5774,0,0,1,1,admitted,admitted,,,,,,,0,0
+srcu_torture_stats_print,5775,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+srcu_expedite_current,5776,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline get_current in srcu_expedite_current: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+srcu_expedite_current_cb,5777,0,0,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,2,2,0,0
+srcu_batches_completed,5778,0,0,1,1,admitted,admitted,,,,,,,0,0
+srcu_barrier,5779,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline get_current in srcu_barrier: refused frame: non-scalar, computational or mul",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+srcu_barrier_one_cpu,5780,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline arch_atomic_inc in srcu_barrier_one_cpu: refused frame: non-scalar, computat",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+srcu_barrier_cb,5781,0,0,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,2,2,0,0
+poll_state_synchronize_srcu,5782,0,0,1,1,admitted,admitted,,,,,,,0,0
+init_srcu_struct_fast_updown,5783,0,0,1,1,admitted,admitted,,,,,,,0,0
+init_srcu_struct_fast,5784,0,0,1,1,admitted,admitted,,,,,,,0,0
+init_srcu_struct,5785,0,0,1,1,admitted,admitted,,,,,,,0,0
+get_state_synchronize_srcu,5786,0,0,1,1,admitted,admitted,,,,,,,0,0
+cleanup_srcu_struct,5787,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+srcu_readers_active,5788,0,0,1,1,admitted,admitted,,,,,,,0,0
+call_srcu,5789,0,0,1,1,rejected,rejected,btf_metadata: pointer store: stored value is not a BTF pointer,btf_metadata: pointer store: stored value is not a BTF pointer,15,15,15,15,0,0
+__srcu_read_unlock,5790,0,0,1,1,rejected,rejected,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_","other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",21,21,21,21,0,0
+__srcu_read_lock,5791,0,0,1,1,rejected,rejected,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_","other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",12,12,12,12,0,0
+__srcu_check_read_flavor,5792,0,0,1,1,rejected,rejected,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',29,29,29,29,0,0
+__initstub__kmod_srcutree__416_2097_srcu_bootup_announceearly,5793,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+srcu_bootup_announce,5794,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+srcu_init,5795,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+param_set_next_fqs_jiffies,5796,0,0,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,25,25,25,25,0,0
+adjust_jiffies_till_sched_qs,5797,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+param_set_first_fqs_jiffies,5798,0,0,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,23,23,23,23,0,0
+param_set_do_rcu_barrier,5799,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline arch_atomic_inc in param_set_do_rcu_barrier: refused frame: non-scalar, comp",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+param_get_do_rcu_barrier,5800,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_barrier,5801,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline get_current in rcu_barrier: refused frame: non-scalar, computational or mult",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_barrier_entrain,5802,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline arch_atomic_inc in rcu_barrier_entrain: refused frame: non-scalar, computati",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_barrier_handler,5803,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_barrier_callback,5804,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_sr_normal_gp_cleanup_work,5805,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,24,24,24,24,0,0
+synchronize_rcu_expedited,5806,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline get_current in synchronize_rcu_expedited: refused frame: non-scalar, computa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_poll_gp_seq_start_unlocked,5807,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,14,14,14,14,0,0
+rcu_poll_gp_seq_end_unlocked,5808,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,14,14,14,14,0,0
+synchronize_rcu_normal,5809,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_exp_sel_wait_wake,5810,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+wait_rcu_exp_gp,5811,0,0,1,1,admitted,admitted,,,,,,,0,0
+sync_rcu_exp_select_node_cpus,5812,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline variable__ffs in sync_rcu_exp_select_node_cpus: refused frame: non-scalar, c",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_exp_jiffies_till_stall_check,5813,0,0,1,1,admitted,admitted,,,,,,,0,0
+sync_rcu_exp_done_unlocked,5814,0,0,1,1,admitted,admitted,,,,,,,0,0
+__do_trace_rcu_stall_warning,5815,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,48,48,48,48,0,0
+panic_on_rcu_stall,5816,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_exp_handler,5817,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline get_current in rcu_exp_handler: refused frame: non-scalar, computational or ",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_report_exp_cpu_mult,5818,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,145,145,145,145,0,0
+rcu_is_cpu_rrupt_from_idle,5819,0,1,1,1,admitted,admitted,,,,,,,0,0
+call_rcu_hurry,5820,0,0,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,5,5,0,0
+start_poll_synchronize_rcu_common,5821,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,20,20,20,20,0,0
+rcu_start_this_gp,5822,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,26,23,26,23,0,0
+rcu_gp_kthread_wake,5823,0,1,1,1,admitted,admitted,,,,,,,0,0
+call_rcu,5824,0,1,1,1,rejected,rejected,btf_metadata: pointer store: stored value is not a BTF pointer,btf_metadata: pointer store: stored value is not a BTF pointer,16,16,16,16,0,0
+rcu_is_watching,5825,0,0,1,1,admitted,admitted,,,,,,,0,0
+invoke_rcu_core,5826,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,62,62,62,62,0,0
+note_gp_changes,5827,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,22,22,22,22,0,0
+rcu_accelerate_cbs_unlocked,5828,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_force_quiescent_state,5829,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,27,27,27,27,0,0
+rcu_accelerate_cbs,5830,0,1,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__note_gp_changes,5831,0,1,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_advance_cbs,5832,0,1,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_gpnum_ovf,5833,0,1,1,1,admitted,admitted,,,,,,,0,0
+synchronize_rcu,5834,0,0,1,1,rejected,rejected,lock_state: kernel function rcu_poll_gp_seq_start_unlocked args## pointer type INT unsigned long is no,lock_state: kernel function rcu_poll_gp_seq_start_unlocked args## pointer type INT unsigned long is no,23,23,23,23,0,0
+start_poll_synchronize_rcu_full,5835,0,0,1,1,admitted,admitted,,,,,,,0,0
+start_poll_synchronize_rcu_expedited_full,5836,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+start_poll_synchronize_rcu_expedited,5837,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,27,27,27,27,0,0
+start_poll_synchronize_rcu,5838,0,0,1,1,admitted,admitted,,,,,,,0,0
+show_rcu_gp_kthreads,5839,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcutorture_get_gp_data,5840,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcutorture_gather_gp_seqs,5841,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcutorture_format_gp_seqs,5842,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_set_gpwrap_lag,5843,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_read_unlock_strict,5844,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_report_qs_rdp,5845,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,19,19,19,19,0,0
+rcu_report_qs_rnp,5846,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,50,50,50,50,0,0
+rcu_note_context_switch,5847,0,1,1,1,rejected,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#","memory_bounds: invalid access to memory, mem_size=# off=# size=#",16,16,16,16,0,0
+__do_trace_rcu_utilization,5848,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,44,44,0,0
+rcu_qs,5849,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,40,40,40,40,0,0
+rcu_momentary_eqs,5850,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_preempt_deferred_qs,5851,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,22,22,22,22,0,0
+rcu_jiffies_till_stall_check,5852,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_gp_slow_unregister,5853,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_gp_slow_register,5854,0,0,1,1,not_checked,rejected,btf_prototype: arg## fixed memory cannot erase typed write authority,btf_metadata: pointer store: stored value is not a BTF pointer,,7,3,7,0,0
+rcu_gp_set_torture_wait,5855,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_get_gpwrap_count,5856,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_get_gp_seq,5857,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_get_gp_kthreads_prio,5858,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_fwd_progress_check,5859,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_exp_batches_completed,5860,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_check_boost_fail,5861,0,0,1,1,rejected,rejected,offset_bounds: value -# makes ptr_ pointer be out of bounds,offset_bounds: value -# makes ptr_ pointer be out of bounds,21,21,21,21,0,0
+rcu_all_qs,5862,0,0,1,1,admitted,admitted,,,,,,,0,0
+poll_state_synchronize_rcu_full,5863,0,0,1,1,admitted,admitted,,,,,,,0,0
+poll_state_synchronize_rcu,5864,0,0,1,1,admitted,admitted,,,,,,,0,0
+get_state_synchronize_rcu_full,5865,0,0,1,1,admitted,admitted,,,,,,,0,0
+get_state_synchronize_rcu,5866,0,0,1,1,admitted,admitted,,,,,,,0,0
+get_completed_synchronize_rcu_full,5867,0,0,1,1,admitted,admitted,,,,,,,0,0
+cond_synchronize_rcu_full,5868,0,0,1,1,admitted,admitted,,,,,,,0,0
+cond_synchronize_rcu_expedited_full,5869,0,0,1,1,admitted,admitted,,,,,,,0,0
+cond_synchronize_rcu_expedited,5870,0,0,1,1,admitted,admitted,,,,,,,0,0
+cond_synchronize_rcu,5871,0,0,1,1,admitted,admitted,,,,,,,0,0
+__initstub__kmod_tree__840_1121_rcu_sysrq_initearly,5872,0,0,1,1,admitted,admitted,,,,,,,0,0
+__initstub__kmod_tree__740_159_check_cpu_stall_initearly,5873,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_panic,5874,0,0,1,1,admitted,admitted,,,,,,,0,0
+__initstub__kmod_tree__726_70_kernel_rcu_stall_sysfs_init7,5875,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_stall_count_show,5876,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+__initstub__kmod_tree__724_50_init_rcu_stall_sysctl4,5877,0,0,1,1,rejected,rejected,"memory_write_authority: write into map forbidden, value_size=# off=# size=#","memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,9,9,9,0,0
+__initstub__kmod_tree__719_4615_rcu_spawn_gp_kthreadearly,5878,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_spawn_gp_kthread,5879,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_gp_kthread,5880,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline get_current in rcu_gp_kthread: refused frame: non-scalar, computational or m",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_spawn_rnp_kthreads,5881,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_spawn_core_kthreads,5882,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_start_exp_gp_kworker,5883,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_cpu_kthread_should_run,5884,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_cpu_kthread,5885,0,0,1,1,rejected,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#","memory_bounds: invalid access to memory, mem_size=# off=# size=#",52,52,52,52,0,0
+rcu_cpu_kthread_setup,5886,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_cpu_kthread_park,5887,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_core,5888,0,1,1,1,rejected,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#","memory_bounds: invalid access to memory, mem_size=# off=# size=#",39,39,39,39,0,0
+rcu_gp_init,5889,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,11,11,11,11,0,0
+rcu_gp_fqs_loop,5890,0,1,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+rcu_gp_cleanup,5891,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,12,12,12,12,0,0
+rcu_gp_slow,5892,0,1,1,1,admitted,admitted,,,,,,,0,0
+rcu_watching_snap_recheck,5893,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_watching_snap_save,5894,0,1,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_cleanup_dead_rnp,5895,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,14,14,14,14,0,0
+rcu_softirq_qs,5896,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_watching_zero_in_eqs,5897,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_needs_cpu,5898,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_request_urgent_qs_task,5899,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_sched_clock_irq,5900,0,1,0,0,not_compiled,not_compiled,"native-boundary: native inline get_current in rcu_sched_clock_irq: refused frame: non-scalar, computational",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_stall_kick_kthreads,5901,0,1,0,0,not_compiled,not_compiled,"native-boundary: native inline arch_atomic_xchg in rcu_stall_kick_kthreads: refused frame: non-scalar, comp",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+print_cpu_stall,5902,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+print_other_cpu_stall,5903,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+print_cpu_stall_info,5904,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_dump_cpu_stacks,5905,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_check_gp_kthread_expired_fqs_timer,5906,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_check_gp_kthread_starvation,5907,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_cpu_online,5908,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcutree_prepare_cpu,5909,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_iw_handler,5910,0,0,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,2,2,0,0
+rcu_cpu_beenfullyonline,5911,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcutree_online_cpu,5912,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,13,13,13,13,0,0
+rcutree_report_cpu_starting,5913,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcutree_report_cpu_dead,5914,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcutree_migrate_callbacks,5915,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcutree_dead_cpu,5916,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcutree_dying_cpu,5917,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcutree_offline_cpu,5918,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,13,13,13,13,0,0
+rcu_scheduler_starting,5919,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+rcu_init_geometry,5920,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_init,5921,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_bootup_announce_oddness,5922,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+sanitize_kthread_prio,5923,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_init_one,5924,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_dump_rcu_node_tree,5925,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_core_si,5926,0,1,1,1,admitted,admitted,,,,,,,0,0
+sync_rcu_do_polled_gp,5927,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+rcu_boot_init_percpu_data,5928,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+strict_work_handler,5929,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_sysrq_start,5930,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_sysrq_end,5931,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_cpu_stall_reset,5932,0,0,1,1,admitted,admitted,,,,,,,0,0
+exit_rcu,5933,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_cblist_init,5934,0,0,1,1,rejected,rejected,other: cannot access ptr member head with moff # in struct rcu_cblist with off # size #,other: cannot access ptr member head with moff # in struct rcu_cblist with off # size #,7,7,7,7,0,0
+rcu_cblist_enqueue,5935,0,0,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,12,12,12,12,0,0
+rcu_cblist_flush_enqueue,5936,0,0,1,1,rejected,rejected,other: pointer store: stored value is untrusted or expired,other: pointer store: stored value is untrusted or expired,13,13,13,13,0,0
+rcu_cblist_dequeue,5937,0,0,1,1,rejected,rejected,other: pointer store: stored value is untrusted or expired,other: pointer store: stored value is untrusted or expired,11,11,11,11,0,0
+rcu_segcblist_get_seglen,5938,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_segcblist_n_segment_cbs,5939,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_segcblist_add_len,5940,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_segcblist_inc_len,5941,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_segcblist_init,5942,0,0,1,1,rejected,rejected,other: cannot access ptr member head with moff # in struct rcu_segcblist with off # size #,other: cannot access ptr member head with moff # in struct rcu_segcblist with off # size #,18,18,18,18,0,0
+rcu_segcblist_disable,5943,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_segcblist_ready_cbs,5944,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_segcblist_pend_cbs,5945,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_segcblist_first_cb,5946,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_segcblist_first_pend_cb,5947,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_segcblist_nextgp,5948,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_segcblist_enqueue,5949,0,0,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,31,31,31,31,0,0
+rcu_segcblist_entrain,5950,0,0,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,57,57,57,57,0,0
+rcu_segcblist_extract_done_cbs,5951,0,1,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,24,24,24,24,0,0
+rcu_segcblist_extract_pend_cbs,5952,0,0,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,29,29,29,29,0,0
+rcu_segcblist_insert_count,5953,0,0,1,1,admitted,admitted,,,,,,,0,0
+rcu_segcblist_insert_done_cbs,5954,0,0,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,23,23,23,23,0,0
+rcu_segcblist_insert_pend_cbs,5955,0,0,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,22,22,22,22,0,0
+rcu_segcblist_advance,5956,0,1,1,1,rejected,rejected,btf_metadata: pointer store: stored value is not a BTF pointer,btf_metadata: pointer store: stored value is not a BTF pointer,40,40,40,40,0,0
+rcu_segcblist_accelerate,5957,0,1,1,1,rejected,rejected,btf_metadata: pointer store: stored value is not a BTF pointer,btf_metadata: pointer store: stored value is not a BTF pointer,78,79,78,79,0,0
+rcu_segcblist_merge,5958,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,32,32,0,0
+trace_raw_output_dma_unmap_sg,5959,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_dma_unmap,5960,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_dma_sync_single,5961,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_dma_sync_sg,5962,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_dma_map_sg_err,5963,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_dma_map_sg,5964,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_dma_map,5965,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_dma_free_sgt,5966,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_dma_free_class,5967,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_dma_alloc_class,5968,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_dma_alloc_sgt,5969,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_event_raw_event_dma_unmap_sg,5970,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,84,13,84,0,0
+perf_trace_dma_unmap_sg,5971,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,72,13,72,0,0
+trace_event_raw_event_dma_unmap,5972,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,83,13,83,0,0
+perf_trace_dma_unmap,5973,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,73,13,73,0,0
+trace_event_raw_event_dma_sync_single,5974,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,74,13,74,0,0
+perf_trace_dma_sync_single,5975,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,64,13,64,0,0
+trace_event_raw_event_dma_sync_sg,5976,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,78,10,78,0,0
+perf_trace_dma_sync_sg,5977,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,68,10,68,0,0
+trace_event_raw_event_dma_map_sg_err,5978,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,92,13,92,0,0
+perf_trace_dma_map_sg_err,5979,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,80,13,80,0,0
+trace_event_raw_event_dma_map_sg,5980,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,92,13,92,0,0
+perf_trace_dma_map_sg,5981,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,80,13,80,0,0
+trace_event_raw_event_dma_map,5982,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,90,13,90,0,0
+perf_trace_dma_map,5983,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,81,13,81,0,0
+trace_event_raw_event_dma_free_sgt,5984,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,78,10,78,0,0
+perf_trace_dma_free_sgt,5985,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,69,10,69,0,0
+trace_event_raw_event_dma_free_class,5986,0,0,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,12,11,0,0
+perf_trace_dma_free_class,5987,0,0,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,12,12,0,0
+trace_event_raw_event_dma_alloc_sgt,5988,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,90,13,90,0,0
+perf_trace_dma_alloc_sgt,5989,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,81,13,81,0,0
+trace_event_raw_event_dma_alloc_class,5990,0,0,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,12,11,0,0
+perf_trace_dma_alloc_class,5991,0,0,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,12,12,0,0
+__traceiter_dma_unmap_sg,5992,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,67,67,67,67,0,0
+__probestub_dma_unmap_sg,5993,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_dma_unmap_phys,5994,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,62,62,62,62,0,0
+__probestub_dma_unmap_phys,5995,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_dma_sync_single_for_device,5996,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,42,42,42,42,0,0
+__probestub_dma_sync_single_for_device,5997,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_dma_sync_single_for_cpu,5998,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,42,42,42,42,0,0
+__probestub_dma_sync_single_for_cpu,5999,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_dma_sync_sg_for_device,6000,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,44,44,0,0
+__probestub_dma_sync_sg_for_device,6001,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_dma_sync_sg_for_cpu,6002,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,44,44,0,0
+__probestub_dma_sync_sg_for_cpu,6003,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_dma_map_sg_err,6004,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,80,80,80,80,0,0
+__probestub_dma_map_sg_err,6005,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_dma_map_sg,6006,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,80,80,80,80,0,0
+__probestub_dma_map_sg,6007,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_dma_map_phys,6008,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,72,72,72,72,0,0
+__probestub_dma_map_phys,6009,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_dma_free_sgt,6010,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,43,42,43,42,0,0
+__probestub_dma_free_sgt,6011,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_dma_free_pages,6012,0,0,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,12,12,0,0
+__probestub_dma_free_pages,6013,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_dma_free,6014,0,0,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,12,12,0,0
+__probestub_dma_free,6015,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_dma_alloc_sgt_err,6016,0,0,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,12,12,0,0
+__probestub_dma_alloc_sgt_err,6017,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_dma_alloc_sgt,6018,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,77,76,77,76,0,0
+__probestub_dma_alloc_sgt,6019,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_dma_alloc_pages,6020,0,0,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,12,12,0,0
+__probestub_dma_alloc_pages,6021,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_dma_alloc,6022,0,0,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,12,12,0,0
+__probestub_dma_alloc,6023,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_dma_unmap_sg,6024,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_dma_unmap,6025,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_dma_sync_single,6026,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_dma_sync_sg,6027,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_dma_map_sg_err,6028,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_dma_map_sg,6029,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_dma_map,6030,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_dma_free_sgt,6031,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_dma_free_class,6032,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_dma_alloc_class,6033,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_dma_alloc_sgt,6034,0,0,1,1,admitted,admitted,,,,,,,0,0
+dmam_free_coherent,6035,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dmam_release,6036,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dmam_match,6037,0,0,1,1,admitted,admitted,,,,,,,0,0
+dma_free_attrs,6038,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__do_trace_dma_free,6039,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+dmam_alloc_attrs,6040,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_alloc_attrs,6041,0,0,0,0,not_compiled,not_compiled,codegen: unsupported argument ABI,codegen: unsupported argument ABI,,,,,0,0
+__do_trace_dma_alloc,6042,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+dma_vunmap_noncontiguous,6043,0,0,1,1,admitted,admitted,,,,,,,0,0
+dma_vmap_noncontiguous,6044,0,0,1,1,admitted,admitted,,,,,,,0,0
+dma_unmap_sg_attrs,6045,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__do_trace_dma_unmap_sg,6046,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+dma_unmap_resource,6047,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_unmap_phys,6048,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__do_trace_dma_unmap_phys,6049,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+dma_unmap_page_attrs,6050,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_set_mask,6051,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_set_coherent_mask,6052,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_pci_p2pdma_supported,6053,0,0,1,1,admitted,admitted,,,,,,,0,0
+dma_opt_mapping_size,6054,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_need_unmap,6055,0,0,1,1,admitted,admitted,,,,,,,0,0
+dma_mmap_pages,6056,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_mmap_noncontiguous,6057,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_mmap_attrs,6058,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_max_mapping_size,6059,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_map_sgtable,6060,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__dma_map_sg_attrs,6061,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__do_trace_dma_map_sg,6062,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+__do_trace_dma_map_sg_err,6063,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+dma_map_sg_attrs,6064,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_map_resource,6065,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_map_phys,6066,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__do_trace_dma_map_phys,6067,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+dma_map_page_attrs,6068,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_get_sgtable_attrs,6069,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_get_required_mask,6070,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_get_merge_boundary,6071,0,0,1,1,admitted,admitted,,,,,,,0,0
+dma_free_pages,6072,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline fls64 in dma_free_pages: refused frame: non-scalar, computational or multi-b",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__do_trace_dma_free_pages,6073,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+dma_free_noncontiguous,6074,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline fls64 in dma_free_noncontiguous: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__do_trace_dma_free_sgt,6075,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+dma_can_mmap,6076,0,0,1,1,admitted,admitted,,,,,,,0,0
+dma_alloc_pages,6077,0,0,0,0,not_compiled,not_compiled,codegen: unsupported argument ABI,codegen: unsupported argument ABI,,,,,0,0
+__do_trace_dma_alloc_pages,6078,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+dma_alloc_noncontiguous,6079,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__do_trace_dma_alloc_sgt,6080,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+__do_trace_dma_alloc_sgt_err,6081,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+dma_addressing_limited,6082,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__dma_sync_single_for_device,6083,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__do_trace_dma_sync_single_for_device,6084,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+__dma_sync_single_for_cpu,6085,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__do_trace_dma_sync_single_for_cpu,6086,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+__dma_sync_sg_for_device,6087,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__do_trace_dma_sync_sg_for_device,6088,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+__dma_sync_sg_for_cpu,6089,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__do_trace_dma_sync_sg_for_cpu,6090,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+__dma_need_sync,6091,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_pgprot,6092,0,0,1,1,admitted,admitted,,,,,,,0,0
+dma_direct_get_required_mask,6093,0,0,1,1,rejected,rejected,ownership: Unreleased reference id=# alloc_insn=#,ownership: Unreleased reference id=# alloc_insn=#,100,100,100,100,0,0
+dma_coherent_ok,6094,0,0,1,1,rejected,rejected,ownership: Unreleased reference id=# alloc_insn=#,ownership: Unreleased reference id=# alloc_insn=#,105,105,105,105,0,0
+dma_direct_alloc,6095,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__dma_direct_alloc_pages,6096,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline fls64 in __dma_direct_alloc_pages: refused frame: non-scalar, computational ",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_direct_free,6097,0,0,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,13,13,0,0
+dma_direct_alloc_pages,6098,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_direct_free_pages,6099,0,0,1,1,admitted,admitted,,,,,,,0,0
+dma_direct_sync_sg_for_device,6100,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_direct_sync_sg_for_cpu,6101,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_direct_unmap_sg,6102,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_direct_map_sg,6103,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_direct_get_sgtable,6104,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_direct_can_mmap,6105,0,0,1,1,admitted,admitted,,,,,,,0,0
+dma_direct_mmap,6106,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_direct_supported,6107,0,0,1,1,rejected,rejected,ownership: Unreleased reference id=# alloc_insn=#,ownership: Unreleased reference id=# alloc_insn=#,110,110,110,110,0,0
+dma_direct_all_ram_mapped,6108,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+check_ram_in_range_map,6109,0,0,1,1,rejected,rejected,ownership: Unreleased reference id=# alloc_insn=#,ownership: Unreleased reference id=# alloc_insn=#,150,350,150,350,0,0
+dma_direct_max_mapping_size,6110,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dma_direct_need_sync,6111,0,0,1,1,rejected,rejected,ownership: Unreleased reference id=# alloc_insn=#,ownership: Unreleased reference id=# alloc_insn=#,302,302,302,302,0,0
+dma_direct_set_offset,6112,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_swiotlb_bounced,6113,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_event_raw_event_swiotlb_bounced,6114,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,70,10,70,0,0
+perf_trace_swiotlb_bounced,6115,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # type=scalar expected=fp,,61,10,61,0,0
+__traceiter_swiotlb_bounced,6116,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,36,36,36,0,0
+__probestub_swiotlb_bounced,6117,0,0,1,1,admitted,admitted,,,,,,,0,0
+setup_io_tlb_npages,6118,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+swiotlb_adjust_nareas,6119,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+round_up_default_nslabs,6120,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_swiotlb_bounced,6121,0,0,1,1,admitted,admitted,,,,,,,0,0
+swiotlb_size_or_default,6122,0,0,1,1,admitted,admitted,,,,,,,0,0
+swiotlb_adjust_size,6123,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+swiotlb_print_info,6124,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+swiotlb_update_mem_attributes,6125,0,0,1,1,admitted,admitted,,,,,,,0,0
+swiotlb_init_remap,6126,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+swiotlb_memblock_alloc,6127,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+swiotlb_init_io_tlb_pool,6128,0,0,1,1,not_checked,not_checked,other: # type=scalar expected=fp,other: # type=scalar expected=fp,,,12,12,0,0
+swiotlb_init,6129,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+swiotlb_init_late,6130,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+swiotlb_exit,6131,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+swiotlb_dev_init,6132,0,0,1,1,admitted,admitted,,,,,,,0,0
+swiotlb_tbl_map_single,6133,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+swiotlb_bounce,6134,0,0,1,1,rejected,rejected,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,95,99,95,99,0,0
+__swiotlb_tbl_unmap_single,6135,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__swiotlb_sync_single_for_device,6136,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__swiotlb_sync_single_for_cpu,6137,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+swiotlb_map,6138,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__do_trace_swiotlb_bounced,6139,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+swiotlb_max_mapping_size,6140,0,0,1,1,admitted,admitted,,,,,,,0,0
+is_swiotlb_allocated,6141,0,0,1,1,admitted,admitted,,,,,,,0,0
+is_swiotlb_active,6142,0,0,1,1,admitted,admitted,,,,,,,0,0
+default_swiotlb_base,6143,0,0,1,1,admitted,admitted,,,,,,,0,0
+default_swiotlb_limit,6144,0,0,1,1,admitted,admitted,,,,,,,0,0
+dma_common_find_pages,6145,0,0,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,2,2,0,0
+dma_common_pages_remap,6146,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,21,21,21,21,0,0
+dma_common_contiguous_remap,6147,0,0,1,1,rejected,rejected,pointer_provenance: # invalid mem access '<symbol>',pointer_provenance: # invalid mem access '<symbol>',38,38,38,38,0,0
+dma_common_free_remap,6148,0,0,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,5,5,0,0
+exit_to_user_mode_loop,6149,0,0,1,1,admitted,rejected,,ownership: # must be referenced or trusted,,23,,23,0,1
+irqentry_enter,6150,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline get_current in irqentry_enter: refused frame: non-scalar, computational or m",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+raw_irqentry_exit_cond_resched,6151,0,1,1,1,admitted,admitted,,,,,,,0,0
+irqentry_exit,6152,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline get_current in irqentry_exit: refused frame: non-scalar, computational or mu",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+tick_nohz_user_enter_prepare.6673,6153,0,0,1,1,admitted,admitted,,,,,,,0,0
+resume_user_mode_work,6154,0,0,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,0,0,0,0
+arch_exit_to_user_mode_prepare.6674,6155,0,0,1,1,not_checked,not_checked,other: # type=scalar expected=fp,other: # type=scalar expected=fp,,,3,3,0,0
+irqentry_exit_to_kernel_mode_preempt,6156,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+irqentry_nmi_enter,6157,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline __preempt_count_add in irqentry_nmi_enter: refused frame: non-scalar, comput",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+irqentry_nmi_exit,6158,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline __preempt_count_sub in irqentry_nmi_exit: refused frame: non-scalar, computa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+trace_raw_output_sys_exit,6159,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_sys_enter,6160,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_event_raw_event_sys_exit,6161,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,44,7,44,0,0
+perf_trace_sys_exit,6162,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,35,7,35,0,0
+trace_event_raw_event_sys_enter,6163,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,44,7,44,0,0
+perf_trace_sys_enter,6164,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,36,7,36,0,0
+__traceiter_sys_exit,6165,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,31,31,0,0
+__probestub_sys_exit,6166,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_sys_enter,6167,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,31,31,0,0
+__probestub_sys_enter,6168,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_sys_exit,6169,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_sys_enter,6170,0,0,1,1,admitted,admitted,,,,,,,0,0
+__initstub__kmod_syscall_common__447_66_trace_init_flags_sys_exitearly,6171,0,0,1,1,admitted,admitted,,,,,,,0,0
+__initstub__kmod_syscall_common__445_42_trace_init_flags_sys_enterearly,6172,0,0,1,1,admitted,admitted,,,,,,,0,0
+trace_syscall_enter,6173,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline get_current in trace_syscall_enter: refused frame: non-scalar, computational",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__do_trace_sys_enter,6174,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+trace_syscall_exit,6175,0,0,1,1,admitted,rejected,,ownership: # must be referenced or trusted,,14,,14,0,1
+__do_trace_sys_exit,6176,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+syscall_user_dispatch,6177,0,0,0,0,not_compiled,not_compiled,codegen: only small returns supported,codegen: only small returns supported,,,,,0,0
+trigger_sigsys,6178,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,31,31,0,0
+set_syscall_user_dispatch,6179,0,0,1,1,not_checked,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'),other: # type=scalar expected=fp,,28,11,28,0,0
+task_set_syscall_user_dispatch,6180,0,0,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0
+syscall_user_dispatch_get_config,6181,0,0,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0
+syscall_user_dispatch_set_config,6182,0,0,1,1,not_checked,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'),other: # type=scalar expected=fp,,36,7,36,0,0
+unwind_user,6183,0,0,1,1,rejected,rejected,other: # cannot write into rdonly_untrusted_mem,other: # cannot write into rdonly_untrusted_mem,81,81,81,81,0,0
+unwind_user_next_common,6184,0,0,1,1,admitted,admitted,,,,,,,0,0
+unwind_user_faultable,6185,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,20,20,20,20,0,0
+unwind_deferred_task_exit,6186,0,1,0,0,not_compiled,not_compiled,"native-boundary: native inline get_current in unwind_deferred_task_exit: refused frame: non-scalar, computa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+process_unwind_deferred,6187,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,42,42,42,42,0,0
+unwind_deferred_request,6188,0,0,1,1,admitted,admitted,,,,,,,0,0
+unwind_deferred_cancel,6189,0,0,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,28,28,28,28,0,0
+unwind_deferred_init,6190,0,0,1,1,rejected,rejected,pointer_provenance: # invalid mem access '<symbol>',pointer_provenance: # invalid mem access '<symbol>',11,11,11,11,0,0
+unwind_task_init,6191,0,0,1,1,rejected,rejected,btf_metadata: pointer store: stored value is not a BTF pointer,btf_metadata: pointer store: stored value is not a BTF pointer,13,13,13,13,0,0
+unwind_deferred_task_work,6192,0,0,1,1,admitted,admitted,,,,,,,0,0
+unwind_task_free,6193,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+stack_trace_snprint,6194,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+stack_trace_save_tsk,6195,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline get_current in stack_trace_save_tsk: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+stack_trace_consume_entry_nosched,6196,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # cannot write into rdonly_untrusted_mem,,53,5,53,0,0
+stack_trace_save,6197,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline get_current in stack_trace_save: refused frame: non-scalar, computational or",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+stack_trace_consume_entry,6198,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,other: # cannot write into rdonly_untrusted_mem,,26,5,26,0,0
+stack_trace_print,6199,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+filter_irq_stacks,6200,0,0,1,1,admitted,admitted,,,,,,,0,0
+stack_trace_save_regs,6201,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline get_current in stack_trace_save_regs: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+stack_trace_save_user,6202,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline get_current in stack_trace_save_user: refused frame: non-scalar, computation",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+timespec64_to_jiffies,6203,0,0,1,1,admitted,admitted,,,,,,,0,0
+timespec64_add_safe,6204,0,0,1,1,admitted,admitted,,,,,,,0,0
+set_normalized_timespec64,6205,0,1,1,1,admitted,admitted,,,,,,,0,0
+put_timespec64,6206,0,0,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0
+put_old_timespec32,6207,0,0,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0
+put_old_itimerspec32,6208,0,0,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0
+put_itimerspec64,6209,0,0,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0
+nsecs_to_jiffies,6210,0,0,1,1,admitted,admitted,,,,,,,0,0
+nsecs_to_jiffies64,6211,0,0,1,1,admitted,admitted,,,,,,,0,0
+ns_to_timespec64,6212,0,0,1,1,admitted,admitted,,,,,,,0,0
+ns_to_kernel_old_timeval,6213,0,0,1,1,admitted,admitted,,,,,,,0,0
+mktime64,6214,0,0,1,1,admitted,admitted,,,,,,,0,0
+jiffies_to_timespec64,6215,0,0,1,1,admitted,admitted,,,,,,,0,0
+jiffies_to_clock_t,6216,0,0,1,1,admitted,admitted,,,,,,,0,0
+jiffies_64_to_clock_t,6217,0,0,1,1,admitted,admitted,,,,,,,0,0
+jiffies64_to_nsecs,6218,0,0,1,1,admitted,admitted,,,,,,,0,0
+jiffies64_to_msecs,6219,0,0,1,1,admitted,admitted,,,,,,,0,0
+get_timespec64,6220,0,0,1,1,not_checked,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,,4,,1,0
+get_old_timespec32,6221,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__get_old_timespec32,6222,0,0,1,1,not_checked,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,,4,,1,0
+get_old_itimerspec32,6223,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+get_itimerspec64,6224,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+clock_t_to_jiffies,6225,0,0,1,1,admitted,admitted,,,,,,,0,0
+__usecs_to_jiffies,6226,0,0,1,1,admitted,admitted,,,,,,,0,0
+__msecs_to_jiffies,6227,0,0,1,1,admitted,admitted,,,,,,,0,0
+__x64_sys_time,6228,0,0,1,1,admitted,admitted,,,,,,,0,0
+__x64_sys_stime,6229,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__x64_sys_gettimeofday,6230,0,0,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0
+do_sys_settimeofday64,6231,0,0,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0
+__x64_sys_settimeofday,6232,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__x64_sys_adjtimex,6233,0,0,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0
+nsec_to_clock_t,6234,0,0,1,1,admitted,admitted,,,,,,,0,0
+trace_raw_output_timer_start,6235,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_timer_class,6236,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_timer_expire_entry,6237,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_timer_base_idle,6238,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_itimer_state,6239,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_itimer_expire,6240,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_hrtimer_start,6241,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_hrtimer_setup,6242,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_hrtimer_rearm,6243,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_hrtimer_class,6244,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_raw_output_hrtimer_expire_entry,6245,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+trace_event_raw_event_timer_start,6246,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,45,8,45,0,0
+perf_trace_timer_start,6247,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,37,8,37,0,0
+trace_event_raw_event_timer_expire_entry,6248,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,45,8,45,0,0
+perf_trace_timer_expire_entry,6249,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,36,8,36,0,0
+trace_event_raw_event_timer_class,6250,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,41,5,41,0,0
+perf_trace_timer_class,6251,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,33,5,33,0,0
+trace_event_raw_event_timer_base_idle,6252,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,45,8,45,0,0
+perf_trace_timer_base_idle,6253,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,37,8,37,0,0
+trace_event_raw_event_itimer_state,6254,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,56,10,56,0,0
+perf_trace_itimer_state,6255,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,49,10,49,0,0
+trace_event_raw_event_itimer_expire,6256,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,48,10,48,0,0
+perf_trace_itimer_expire,6257,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,41,10,41,0,0
+trace_event_raw_event_hrtimer_start,6258,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,49,11,49,0,0
+perf_trace_hrtimer_start,6259,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,42,11,42,0,0
+trace_event_raw_event_hrtimer_setup,6260,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,49,11,49,0,0
+perf_trace_hrtimer_setup,6261,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,41,11,41,0,0
+trace_event_raw_event_hrtimer_rearm,6262,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,45,8,45,0,0
+perf_trace_hrtimer_rearm,6263,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,37,8,37,0,0
+trace_event_raw_event_hrtimer_expire_entry,6264,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,45,8,45,0,0
+perf_trace_hrtimer_expire_entry,6265,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,37,8,37,0,0
+trace_event_raw_event_hrtimer_class,6266,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: native argument pointee must be scalar or a scalar-only struct,,41,5,41,0,0
+perf_trace_hrtimer_class,6267,0,0,1,1,not_checked,rejected,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,,33,5,33,0,0
+__traceiter_timer_start,6268,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,32,32,0,0
+__probestub_timer_start,6269,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_timer_init,6270,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,27,27,27,0,0
+__probestub_timer_init,6271,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_timer_expire_exit,6272,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,27,27,27,0,0
+__probestub_timer_expire_exit,6273,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_timer_expire_entry,6274,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,32,32,0,0
+__probestub_timer_expire_entry,6275,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_timer_cancel,6276,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,27,27,27,0,0
+__probestub_timer_cancel,6277,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_timer_base_idle,6278,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,31,31,0,0
+__probestub_timer_base_idle,6279,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_itimer_state,6280,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,36,36,36,0,0
+__probestub_itimer_state,6281,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_itimer_expire,6282,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,36,36,36,0,0
+__probestub_itimer_expire,6283,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_hrtimer_start,6284,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,38,38,38,0,0
+__probestub_hrtimer_start,6285,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_hrtimer_setup,6286,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,37,37,37,37,0,0
+__probestub_hrtimer_setup,6287,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_hrtimer_rearm,6288,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,31,31,0,0
+__probestub_hrtimer_rearm,6289,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_hrtimer_expire_exit,6290,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,27,27,27,0,0
+__probestub_hrtimer_expire_exit,6291,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_hrtimer_expire_entry,6292,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,32,32,0,0
+__probestub_hrtimer_expire_entry,6293,0,0,1,1,admitted,admitted,,,,,,,0,0
+__traceiter_hrtimer_cancel,6294,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,27,27,27,0,0
+__probestub_hrtimer_cancel,6295,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_timer_start,6296,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_timer_class,6297,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_timer_expire_entry,6298,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_timer_base_idle,6299,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_itimer_state,6300,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_itimer_expire,6301,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_hrtimer_start,6302,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_hrtimer_setup,6303,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_hrtimer_rearm,6304,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_hrtimer_class,6305,0,0,1,1,admitted,admitted,,,,,,,0,0
+__bpf_trace_hrtimer_expire_entry,6306,0,0,1,1,admitted,admitted,,,,,,,0,0
+timer_shutdown_sync,6307,0,0,1,1,admitted,admitted,,,,,,,0,0
+__try_to_del_timer_sync,6308,0,1,1,1,admitted,admitted,,,,,,,0,0
+lock_timer_base,6309,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,25,25,25,25,0,0
+detach_if_pending,6310,0,1,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",51,51,51,51,0,0
+__do_trace_timer_cancel,6311,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,45,45,0,0
+timer_shutdown,6312,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__timer_delete,6313,0,0,1,1,admitted,admitted,,,,,,,0,0
+timer_reduce,6314,0,0,1,1,admitted,admitted,,,,,,,0,0
+__mod_timer,6315,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+calc_wheel_index,6316,0,1,1,1,admitted,admitted,,,,,,,0,0
+enqueue_timer,6317,0,1,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",31,31,31,31,0,0
+internal_add_timer,6318,0,1,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__do_trace_timer_start,6319,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,50,50,50,0,0
+timer_init_key,6320,0,0,1,1,rejected,rejected,btf_metadata: pointer store: stored value is not a BTF pointer,btf_metadata: pointer store: stored value is not a BTF pointer,32,32,32,32,0,0
+__do_trace_timer_init,6321,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,45,45,0,0
+timer_delete_sync_try,6322,0,0,1,1,admitted,admitted,,,,,,,0,0
+timer_delete_sync,6323,0,0,1,1,admitted,admitted,,,,,,,0,0
+timer_delete,6324,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+round_jiffies_up_relative,6325,0,0,1,1,admitted,admitted,,,,,,,0,0
+round_jiffies_up,6326,0,0,1,1,admitted,admitted,,,,,,,0,0
+round_jiffies_relative,6327,0,0,1,1,admitted,admitted,,,,,,,0,0
+round_jiffies,6328,0,0,1,1,admitted,admitted,,,,,,,0,0
+mod_timer_pending,6329,0,0,1,1,admitted,admitted,,,,,,,0,0
+mod_timer,6330,0,0,1,1,admitted,admitted,,,,,,,0,0
+add_timer_on,6331,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+add_timer_local,6332,0,0,1,1,admitted,admitted,,,,,,,0,0
+add_timer_global,6333,0,0,1,1,admitted,admitted,,,,,,,0,0
+add_timer,6334,0,0,1,1,admitted,admitted,,,,,,,0,0
+__round_jiffies_up_relative,6335,0,0,1,1,admitted,admitted,,,,,,,0,0
+__round_jiffies_relative,6336,0,0,1,1,admitted,admitted,,,,,,,0,0
+update_process_times,6337,0,1,1,1,admitted,admitted,,,,,,,0,0
+timers_prepare_cpu,6338,0,0,1,1,rejected,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,field_authority: pointer store: field authority missing for func## type=# off=# size=#,26,26,26,26,0,0
+timers_dead_cpu,6339,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline __preempt_count_add in timers_dead_cpu: refused frame: non-scalar, computati",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+timers_init,6340,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+init_timer_cpus,6341,0,0,1,1,admitted,admitted,,,,,,,0,0
+run_timer_softirq,6342,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,20,20,20,20,0,0
+call_timer_fn,6343,0,1,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,8,8,0,0
+__do_trace_timer_expire_entry,6344,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+__do_trace_timer_expire_exit,6345,0,0,1,1,not_checked,not_checked,unresolved_symbol: unresolved extern or call binding,unresolved_symbol: unresolved extern or call binding,,,,,0,0
+ktime_add_safe,6346,0,0,1,1,admitted,admitted,,,,,,,0,0
+hrtimer_try_to_cancel,6347,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,62,57,62,57,0,0
+hrtimer_active,6348,0,1,1,1,admitted,admitted,,,,,,,0,0
+lock_hrtimer_base,6349,0,1,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,21,21,21,21,0,0
+__remove_hrtimer,6350,0,1,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__do_trace_hrtimer_cancel,6351,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,45,45,0,0
+hrtimer_update_next_event,6352,0,1,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__hrtimer_get_next_event,6353,0,1,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+hrtimer_bases_first,6354,0,0,1,1,admitted,admitted,,,,,,,0,0
+retrigger_next_event,6355,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+hrtimer_start_range_ns,6356,0,1,0,0,not_compiled,not_compiled,"native-boundary: {""native_constant_formals"":#}
+{""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forw",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__hrtimer_cb_get_time,6357,0,0,1,1,admitted,admitted,,,,,,,0,0
+__do_trace_hrtimer_start,6358,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,57,57,57,57,0,0
+remove_hrtimer,6359,0,0,1,1,not_checked,not_checked,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,4,4,0,0
+switch_hrtimer_base,6360,0,0,1,1,not_checked,not_checked,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,4,4,0,0
+enqueue_hrtimer,6361,0,0,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,40,40,40,40,0,0
+hrtimer_reprogram,6362,0,1,1,1,not_checked,not_checked,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,2,2,0,0
+hrtimer_sleeper_start_expires,6363,0,0,1,1,admitted,admitted,,,,,,,0,0
+hrtimer_setup_sleeper_on_stack,6364,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline get_current in hrtimer_setup_sleeper_on_stack: refused frame: non-scalar, co",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__do_trace_hrtimer_setup,6365,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,56,56,56,56,0,0
+hrtimer_wakeup,6366,0,0,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,2,2,0,0
+__hrtimer_setup,6367,0,1,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+hrtimer_dummy_timeout,6368,0,0,1,1,admitted,admitted,,,,,,,0,0
+hrtimer_setup_on_stack,6369,0,0,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,11,11,0,0
+hrtimer_setup,6370,0,1,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,11,11,0,0
+hrtimer_forward,6371,0,0,1,1,admitted,admitted,,,,,,,0,0
+hrtimer_cb_get_time,6372,0,0,1,1,admitted,admitted,,,,,,,0,0
+hrtimer_cancel,6373,0,0,1,1,admitted,admitted,,,,,,,0,0
+__hrtimer_get_remaining,6374,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,36,30,36,30,0,0
+clock_was_set,6375,0,0,1,1,admitted,admitted,,,,,,,0,0
+clock_was_set_delayed,6376,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,11,11,11,11,0,0
+clock_was_set_work,6377,0,0,1,1,admitted,admitted,,,,,,,0,0
+hrtimers_resume_local,6378,0,0,1,1,admitted,admitted,,,,,,,0,0
+hrtimer_run_queues,6379,0,1,1,1,rejected,rejected,other: kernel function ktime_get_update_offsets_now args## pointer type INT unsigned int is not s,other: kernel function ktime_get_update_offsets_now args## pointer type INT unsigned int is not s,25,25,25,25,0,0
+__hrtimer_run_queues,6380,0,1,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",33,37,33,37,0,0
+nanosleep_copyout,6381,0,0,1,1,rejected,rejected,other: # type=scalar expected=fp,ownership: # must be referenced or trusted,15,15,15,15,0,0
+hrtimer_nanosleep,6382,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline get_current in hrtimer_nanosleep: refused frame: non-scalar, computational o",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+do_nanosleep,6383,0,0,1,1,not_checked,not_checked,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,,5,5,0,0
+hrtimer_nanosleep_restart,6384,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__x64_sys_nanosleep,6385,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline get_current in __x64_sys_nanosleep: refused frame: non-scalar, computational",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+hrtimers_prepare_cpu,6386,0,0,1,1,admitted,admitted,,,,,,,0,0
+hrtimers_cpu_starting,6387,0,0,1,1,rejected,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,field_authority: pointer store: field authority missing for func## type=# off=# size=#,34,34,34,34,0,0
+hrtimers_cpu_dying,6388,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline variable__ffs in hrtimers_cpu_dying: refused frame: non-scalar, computationa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+hrtimers_init,6389,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+hrtimer_run_softirq,6390,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+usleep_range_state,6391,0,0,1,1,admitted,admitted,,,,,,,0,0
+schedule_hrtimeout_range_clock,6392,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,50,50,50,0,0
+schedule_timeout_uninterruptible,6393,0,0,1,1,admitted,admitted,,,,,,,0,0
+schedule_timeout,6394,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+process_timeout,6395,0,1,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,2,2,0,0
+schedule_timeout_killable,6396,0,0,1,1,admitted,admitted,,,,,,,0,0
+schedule_timeout_interruptible,6397,0,0,1,1,admitted,admitted,,,,,,,0,0
+schedule_timeout_idle,6398,0,0,1,1,admitted,admitted,,,,,,,0,0
+schedule_hrtimeout_range,6399,0,0,1,1,rejected,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#","memory_bounds: invalid access to memory, mem_size=# off=# size=#",13,13,13,13,0,0
+schedule_hrtimeout,6400,0,0,1,1,rejected,rejected,"memory_bounds: invalid access to memory, mem_size=# off=# size=#","memory_bounds: invalid access to memory, mem_size=# off=# size=#",12,12,12,12,0,0
+msleep_interruptible,6401,0,0,1,1,admitted,admitted,,,,,,,0,0
+msleep,6402,0,0,1,1,admitted,admitted,,,,,,,0,0
+timekeeping_clocksource_has_base,6403,0,0,1,1,admitted,admitted,,,,,,,0,0
+random_get_entropy_fallback,6404,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,17,17,17,17,0,0
+pvclock_gtod_unregister_notifier,6405,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,9,9,9,9,0,0
+pvclock_gtod_register_notifier,6406,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,11,11,11,11,0,0
+ktime_real_to_base_clock,6407,0,0,1,1,admitted,admitted,,,,,,,0,0
+ktime_mono_to_any,6408,0,0,1,1,admitted,admitted,,,,,,,0,0
+ktime_get_with_offset,6409,0,1,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+delta_to_ns_safe,6410,0,0,1,1,admitted,admitted,,,,,,,0,0
+ktime_get_ts64,6411,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+ktime_get_tai_fast_ns,6412,0,0,1,1,admitted,admitted,,,,,,,0,0
+ktime_get_mono_fast_ns,6413,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+dummy_clock_read,6414,0,0,1,1,admitted,admitted,,,,,,,0,0
+ktime_get_snapshot,6415,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+ktime_get_seconds,6416,0,0,1,1,admitted,admitted,,,,,,,0,0
+ktime_get_resolution_ns,6417,0,0,1,1,admitted,admitted,,,,,,,0,0
+ktime_get_real_ts64,6418,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+ktime_get_real_seconds,6419,0,0,1,1,admitted,admitted,,,,,,,0,0
+ktime_get_real_fast_ns,6420,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+ktime_get_raw_ts64,6421,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+ktime_get_raw_fast_ns,6422,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+ktime_get_raw,6423,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+ktime_get_coarse_with_offset,6424,0,0,1,1,admitted,admitted,,,,,,,0,0
+ktime_get_coarse_ts64,6425,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,34,34,34,34,0,0
+ktime_get_coarse_real_ts64,6426,0,0,1,1,admitted,admitted,,,,,,,0,0
+ktime_get_clock_ts64,6427,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+ktime_get_boot_fast_ns,6428,0,0,1,1,admitted,admitted,,,,,,,0,0
+ktime_get,6429,0,1,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+getboottime64,6430,0,0,1,1,admitted,admitted,,,,,,,0,0
+get_device_system_crosststamp,6431,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+adjust_historical_crosststamp,6432,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+scale64_check_overflow,6433,0,0,1,1,admitted,admitted,,,,,,,0,0
+do_settimeofday64,6434,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+timekeeping_forward_now,6435,0,0,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,0,0,0,0
+tk_set_wall_to_mono,6436,0,0,1,1,not_checked,not_checked,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,,,6,6,0,0
+timekeeping_update_from_shadow,6437,0,1,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__initstub__kmod_timekeeping__393_2245_timekeeping_init_ops6,6438,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+timekeeping_syscore_suspend,6439,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+timekeeping_syscore_resume,6440,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+timekeeping_resume,6441,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+tk_xtime_add,6442,0,0,1,1,not_checked,not_checked,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,2,2,0,0
+timekeeping_suspend,6443,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+timekeeper_lock_irqsave,6444,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,5,5,5,5,0,0
+timekeeper_unlock_irqrestore,6445,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,10,10,10,10,0,0
+ktime_expiry_to_cycles,6446,0,1,1,1,admitted,admitted,,,,,,,0,0
+__ktime_get_real_seconds,6447,0,0,1,1,admitted,admitted,,,,,,,0,0
+timekeeping_warp_clock,6448,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+__timekeeping_inject_offset,6449,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+timekeeping_notify,6450,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+change_clocksource,6451,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+tk_setup_internals,6452,0,0,1,1,not_checked,not_checked,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,2,2,0,0
+timekeeping_valid_for_hres,6453,0,0,1,1,admitted,admitted,,,,,,,0,0
+timekeeping_max_deferment,6454,0,0,1,1,admitted,admitted,,,,,,,0,0
+read_persistent_wall_and_boot_offset,6455,0,0,1,1,rejected,admitted,ownership: # must be referenced or trusted,,18,,18,,1,0
+timekeeping_init,6456,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+update_wall_time,6457,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+__timekeeping_advance,6458,0,1,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+ktime_get_coarse_real_ts64_mg,6459,0,1,1,1,admitted,admitted,,,,,,,0,0
+ktime_get_real_ts64_mg,6460,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+do_timer,6461,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+ktime_get_update_offsets_now,6462,0,1,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+do_adjtimex,6463,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+ktime_get_ntp_seconds,6464,0,0,1,1,admitted,admitted,,,,,,,0,0
+ntp_tick_adj_setup,6465,0,0,1,1,rejected,rejected,other: kernel function kstrtoll args## pointer type INT long long is not supported,other: kernel function kstrtoll args## pointer type INT long long is not supported,12,12,12,12,0,0
+ntp_clear,6466,0,0,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",13,13,13,13,0,0
+ntp_tick_length,6467,0,0,1,1,admitted,admitted,,,,,,,0,0
+ntp_get_next_leap,6468,0,0,1,1,admitted,admitted,,,,,,,0,0
+second_overflow,6469,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+ntp_notify_cmos_timer,6470,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,38,38,38,38,0,0
+sync_hw_clock,6471,0,0,1,1,admitted,admitted,,,,,,,0,0
+ntp_adjtimex,6472,0,0,1,1,rejected,rejected,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",32,30,32,30,0,0
+ntp_init,6473,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+sync_timer_callback,6474,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,13,13,13,13,0,0
+boot_override_clocksource,6475,0,0,1,1,rejected,rejected,other: kernel function sized_strscpy args## pointer type INT char is not supported,other: kernel function sized_strscpy args## pointer type INT char is not supported,24,24,24,24,0,0
+boot_override_clock,6476,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+clocksource_unregister,6477,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline get_current in clocksource_unregister: refused frame: non-scalar, computatio",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+clocksource_unbind,6478,0,0,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0
+clocksource_select_watchdog,6479,0,0,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0
+__clocksource_select,6480,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+__clocksource_suspend_select,6481,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+clocksource_watchdog,6482,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+cycles_to_nsec_safe,6483,0,0,1,1,admitted,admitted,,,,,,,0,0
+watchdog_check_skew,6484,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,26,30,26,30,0,0
+__clocksource_unstable,6485,0,0,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0
+watchdog_check_skew_remote,6486,0,0,1,1,admitted,admitted,,,,,,,0,0
+clocksource_watchdog_work,6487,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+clocksource_watchdog_kthread,6488,0,0,1,1,admitted,admitted,,,,,,,0,0
+__clocksource_watchdog_kthread,6489,0,0,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0
+clocks_calc_mult_shift,6490,0,0,1,1,rejected,rejected,verifier_limit: BPF program is too large. Processed # insn,verifier_limit: BPF program is too large. Processed # insn,134,134,134,134,0,0
+__initstub__kmod_clocksource__221_1562_init_clocksource_sysfs6,6491,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+init_clocksource_sysfs,6492,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+available_clocksource_show,6493,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+unbind_clocksource_store,6494,0,0,0,0,not_compiled,not_compiled,"native-boundary: native inline get_current in unbind_clocksource_store: refused frame: non-scalar, computat",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+current_clocksource_show,6495,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+current_clocksource_store,6496,0,0,1,1,admitted,admitted,,,,,148,148,0,0
+__initstub__kmod_clocksource__210_1201_clocksource_done_booting5,6497,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+clocksource_done_booting,6498,0,0,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0
+__clocksource_update_freq_scale,6499,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+__clocksource_register_scale,6500,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+clocksource_mark_unstable,6501,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,8,8,8,8,0,0
+clocksource_start_suspend_timing,6502,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+clocksource_stop_suspend_timing,6503,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+clocksource_suspend,6504,0,0,1,1,rejected,rejected,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,9,9,9,9,0,0
+clocksource_resume,6505,0,0,1,1,rejected,rejected,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,9,9,9,9,0,0
+clocksource_touch_watchdog,6506,0,0,1,1,admitted,admitted,,,,,,,0,0
+clocks_calc_max_nsecs,6507,0,0,1,1,admitted,admitted,,,,,,,0,0
+sysfs_get_uname,6508,0,0,1,1,not_checked,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,7,7,0,0
+proc_doulongvec_ms_jiffies_minmax,6509,0,0,1,1,not_checked,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,11,11,0,0
+proc_dointvec_userhz_jiffies,6510,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+do_proc_int_conv_userhz_jiffies,6511,0,0,1,1,admitted,admitted,,,,,,,0,0
+proc_dointvec_ms_jiffies,6512,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+do_proc_int_conv_ms_jiffies,6513,0,0,1,1,admitted,admitted,,,,,,,0,0
+proc_dointvec_jiffies,6514,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+do_proc_int_conv_jiffies,6515,0,0,1,1,admitted,admitted,,,,,,,0,0
+clocksource_default_clock,6516,0,0,0,0,not_compiled,not_compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,,0,0
+jiffies_read,6517,0,0,1,1,admitted,admitted,,,,,,,0,0
+register_refined_jiffies,6518,0,0,1,1,rejected,rejected,field_authority: pointer store: field authority missing for func## type=# off=# size=#,memory_bounds: access beyond the end of member wd_cpu (mend:#) in struct clocksource with off # size #,17,18,17,18,0,0
+proc_dointvec_ms_jiffies_minmax,6519,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+do_proc_int_conv_ms_jiffies_minmax,6520,0,0,1,1,admitted,admitted,,,,,,,0,0
+__initstub__kmod_timer_list__334_359_init_timer_list_procfs6,6521,0,0,1,1,rejected,rejected,"memory_write_authority: write into map forbidden, value_size=# off=# size=#","memory_write_authority: write into map forbidden, value_size=# off=# size=#",12,12,12,12,0,0
+timer_list_start,6522,0,0,0,0,not_compiled,not_compiled,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",native-boundary: outside original function lacks a checked native binding,,,,,0,0
+timer_list_stop,6523,0,0,1,1,admitted,admitted,,,,,,,0,0
+timer_list_next,6524,0,0,0,0,not_compiled,not_compiled,native-boundary,native-boundary: outside original function lacks a checked native binding,,,,,0,0
+timer_list_show,6525,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+SEQ_printf,6526,0,0,1,1,rejected,rejected,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,42,42,42,42,0,0
+print_cpu.6970,6527,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+timer_list_show_tickdevices_header,6528,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+print_tickdevice,6529,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+move_iter,6530,0,0,1,1,rejected,rejected,other: pointer store: destination is not writable,other: pointer store: destination is not writable,61,61,61,61,0,0
+sysrq_timer_list_show,6531,0,0,0,0,not_compiled,not_compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,,0,0
+time64_to_tm,6532,0,0,1,1,admitted,admitted,,,,,,,0,0
+timecounter_read,6533,0,0,1,1,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,15,15,15,15,0,0

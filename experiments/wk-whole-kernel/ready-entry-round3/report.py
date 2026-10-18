@@ -87,7 +87,10 @@ def report(raw,out):
    current=r['cause']if r else'admitted'if n in byname and byname[n]['complete_entry_load_admitted']else'not measured'
    prev=prior.get(n,{});bb.append(dict(function=n,previous_cause=prev.get('current_cause',''),previous_instruction=prev.get('current_instruction',''),current_entry_cause=current,current_entry_instruction=r['instruction']if r else'',newly_admitted=0,advanced=0,regressed=0,comparable_verifier_stages=False,scope='source verifier and cold entry stages differ; no full BusyBox remeasurement'))
  tables={'runtime-loads':loads,'per-subprogram':subprograms,'per-function':per_function,'first-stops':first,'classes':classes,'runtime-refusals':refusals,'busybox-first-stop-delta':bb,'headline-delta':[dict(function=n,new_vs_captured_union=n not in old,scheduler=candidates[n]['source'].startswith('kernel-src/kernel/sched/'),canonical_BusyBox_member=candidates[n]['BusyBox']=='True',source_run=str(scope))for n in sorted(linked)],'blocking-callees':[dict(callee='<none observed uncompiled>',functions_blocked=0,scope='actual source-admitted cold/load cut; native/ABI/attachment obligations are separate')]}
- for n,data in tables.items():write(out,n,data)
+ # A valid scope can contain no canonical BusyBox paths. Keep its schema
+ # and zero rows; do not insert a fabricated measurement.
+ empty_columns={'busybox-first-stop-delta':['function','previous_cause','previous_instruction','current_entry_cause','current_entry_instruction','newly_admitted','advanced','regressed','comparable_verifier_stages','scope']}
+ for n,data in tables.items():write(out,n,data,empty_columns.get(n)if not data else None)
  (raw/'per-function.csv.gz').write_bytes(gzip.compress((out/'per-function.csv').read_bytes(),mtime=0))
  return dict(selected=len(prepared),emitted=len(offered),offered=len(offered)-len(withheld),runtime_withheld=len(withheld),entry_own=Counter(r['entry_own_verdict']for r in byname.values()),complete_entry_loads=sum(r['complete_entry_load_admitted']for r in byname.values()),linked=len(linked),new_vs_captured_union=len(linked-old),KVM_boots=3,load_logs=len(loads),all_eBPF_closure_complete='unestablished')
 def main():

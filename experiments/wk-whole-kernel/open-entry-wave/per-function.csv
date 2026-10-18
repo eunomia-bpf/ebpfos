@@ -1,0 +1,32 @@
+function,source,scheduler,canonical_BusyBox,source_compiled,source_own_admitted,source_complete_load_admitted,entry_emitted,entry_own_verdict,complete_entry_load_verdict,all_eBPF_closure_complete,linked,cause,instruction
+__usermodehelper_set_disable_depth,kernel-src/kernel/umh.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,pointer_provenance: Possibly NULL pointer passed to trusted arg4,26
+amd_pmu_lbr_disable_all,kernel-src/arch/x86/events/amd/lbr.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,koperation_registration: kfunc btf_id # is not registered as a KOperation,
+amd_pmu_lbr_enable_all,kernel-src/arch/x86/events/amd/lbr.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,koperation_registration: kfunc btf_id # is not registered as a KOperation,
+amd_pmu_lbr_hw_config,kernel-src/arch/x86/events/amd/lbr.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+check_msr,kernel-src/arch/x86/events/intel/core.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,koperation_registration: kfunc btf_id # is not registered as a KOperation,
+cpuhp_complete_idle_dead,kernel-src/kernel/cpu.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: argument contract unavailable,
+dequeue_task,kernel-src/kernel/sched/core.c,True,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: no entry trace site,
+icl_set_topdown_event_period,kernel-src/arch/x86/events/intel/core.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+intel_pmu_arch_lbr_reset,kernel-src/arch/x86/events/intel/lbr.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,koperation_registration: kfunc btf_id # is not registered as a KOperation,
+intel_pmu_has_pebs_counter_group,kernel-src/arch/x86/events/intel/core.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: argument contract unavailable,
+intel_pmu_lbr_enable_all,kernel-src/arch/x86/events/intel/lbr.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: native inline source input missing,
+intel_pmu_lbr_restore,kernel-src/arch/x86/events/intel/lbr.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: CPU root requires symbolic source emission,
+intel_pmu_set_acr_caused_constr,kernel-src/arch/x86/events/intel/core.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: no entry trace site,
+intel_pmu_setup_lbr_filter,kernel-src/arch/x86/events/intel/lbr.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+intel_pmu_store_lbr,kernel-src/arch/x86/events/intel/lbr.c,False,False,1,1,1,True,rejected,rejected,unestablished,False,"other: # type=mem_or_null expected=ptr_, trusted_ptr_, rcu_ptr_",44
+irq_domain_associate_many,kernel-src/kernel/irq/irqdomain.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+kernel_shutdown_prepare,kernel-src/kernel/reboot.c,False,False,1,1,1,True,admitted,rejected,unestablished,False,pointer_provenance: Possibly NULL pointer passed to trusted arg2,25
+irq_domain_free_irqs_top,kernel-src/kernel/irq/irqdomain.c,False,False,1,1,1,True,admitted,rejected,unestablished,False,pointer_provenance: Possibly NULL pointer passed to trusted arg1,66
+lapic_timer_broadcast,kernel-src/arch/x86/kernel/apic/apic.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+nmi_raise_cpu_backtrace,kernel-src/arch/x86/kernel/apic/hw_nmi.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+p4_pmu_disable_all,kernel-src/arch/x86/events/intel/p4.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,koperation_registration: kfunc btf_id # is not registered as a KOperation,
+pt_config_start,kernel-src/arch/x86/events/intel/pt.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,koperation_registration: kfunc btf_id # is not registered as a KOperation,
+pt_config_stop,kernel-src/arch/x86/events/intel/pt.c,False,False,1,1,1,True,not checked,rejected,unestablished,False,koperation_registration: kfunc btf_id # is not registered as a KOperation,
+queue_delayed_work_on,kernel-src/kernel/workqueue.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+sigprocmask,kernel-src/kernel/signal.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: argument contract unavailable,
+umask2_show,kernel-src/arch/x86/events/intel/core.c,False,False,1,1,1,True,rejected,rejected,unestablished,False,pointer_provenance: # invalid mem access 'mem_or_null',36
+x86_pmu_aux_output_match,kernel-src/arch/x86/events/core.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+x86_pmu_check_period,kernel-src/arch/x86/events/core.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,
+x86_pmu_disable_all,kernel-src/arch/x86/events/core.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: native inline source input missing,
+x86_pmu_disable_event,kernel-src/arch/x86/events/intel/../perf_event.h,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: no entry trace site,
+x86_pmu_extra_regs,kernel-src/arch/x86/events/core.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,

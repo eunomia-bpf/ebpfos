@@ -1,0 +1,11 @@
+function,new_vs_captured_union,scheduler,canonical_BusyBox_member,source_run
+amd_pmu_lbr_hw_config,True,False,False,results/wk-open-entry-wave-20261018T053922Z/entry
+icl_set_topdown_event_period,True,False,False,results/wk-open-entry-wave-20261018T053922Z/entry
+intel_pmu_setup_lbr_filter,True,False,False,results/wk-open-entry-wave-20261018T053922Z/entry
+irq_domain_associate_many,True,False,False,results/wk-open-entry-wave-20261018T053922Z/entry
+lapic_timer_broadcast,True,False,False,results/wk-open-entry-wave-20261018T053922Z/entry
+nmi_raise_cpu_backtrace,True,False,False,results/wk-open-entry-wave-20261018T053922Z/entry
+queue_delayed_work_on,True,False,False,results/wk-open-entry-wave-20261018T053922Z/entry
+x86_pmu_aux_output_match,True,False,False,results/wk-open-entry-wave-20261018T053922Z/entry
+x86_pmu_check_period,True,False,False,results/wk-open-entry-wave-20261018T053922Z/entry
+x86_pmu_extra_regs,True,False,False,results/wk-open-entry-wave-20261018T053922Z/entry

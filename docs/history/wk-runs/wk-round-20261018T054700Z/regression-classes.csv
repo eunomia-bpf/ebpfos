@@ -1,0 +1,8 @@
+normalized_cause,functions,owner
+ownership: # must be referenced or trusted,6,U
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,3,V
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,2,U
+return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),1,V
+inline asm,0,P
+unimplemented opcode,0,U
+dependency not compiled,0,SC

@@ -1,0 +1,17 @@
+arm,function,version,scalar_eligible,native_inputs,compiled_inputs,common_inputs,deterministic_native_inputs,mismatching_inputs,scope
+compiled,x86_pmu_aux_output_match,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,x86_pmu_aux_output_match,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,x86_pmu_aux_output_match,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,x86_pmu_aux_output_match,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,amd_pmu_lbr_disable_all,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,amd_pmu_lbr_disable_all,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,amd_pmu_lbr_disable_all,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,amd_pmu_lbr_disable_all,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,check_msr,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,check_msr,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,check_msr,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,check_msr,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,lapic_timer_broadcast,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+compiled,lapic_timer_broadcast,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,lapic_timer_broadcast,1,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof
+failure,lapic_timer_broadcast,2,False,0,0,0,0,0,observed equal scalar inputs only; no state/effect proof

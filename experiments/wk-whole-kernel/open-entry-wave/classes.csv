@@ -1,0 +1,14 @@
+cause,functions,owner
+koperation_registration: kfunc btf_id # is not registered as a KOperation,7,P
+native_entry: argument contract unavailable,3,P/V
+native_entry: no entry trace site,3,RT
+native_entry: native inline source input missing,2,WK
+native_entry: CPU root requires symbolic source emission,1,U/P
+"other: # type=mem_or_null expected=ptr_, trusted_ptr_, rcu_ptr_",1,WK triage
+pointer_provenance: # invalid mem access 'mem_or_null',1,U/V
+pointer_provenance: Possibly NULL pointer passed to trusted arg1,1,U/V
+pointer_provenance: Possibly NULL pointer passed to trusted arg2,1,U/V
+pointer_provenance: Possibly NULL pointer passed to trusted arg4,1,U/V
+assembly: inline asm,0,P
+codegen: unimplemented opcode,0,U
+dependency not compiled,0,P/U/V/SC

@@ -9,8 +9,8 @@ dequeue_task,native,emit,native-entry: no_entry_trace_site,{}
 icl_set_topdown_event_period,emitted,,,{}
 intel_pmu_arch_lbr_reset,emitted,,,{}
 intel_pmu_has_pebs_counter_group,native,emit,native-entry: emitted_native_contract_argument_0,{}
-intel_pmu_lbr_enable_all,native,native-boundary,native-boundary: -6,{}
-intel_pmu_lbr_restore,native,image-link,image-link: 7,{}
+intel_pmu_lbr_enable_all,native,native-boundary,native-boundary: -6,"{""saved_stage_stop"": ""LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR""}"
+intel_pmu_lbr_restore,native,image-link,image-link: 7,"{""saved_stage_stop"": ""image-link: CPU root use needs symbolic source emission""}"
 intel_pmu_set_acr_caused_constr,native,emit,native-entry: no_entry_trace_site,{}
 intel_pmu_setup_lbr_filter,emitted,,,{}
 intel_pmu_store_lbr,emitted,,,{}
@@ -27,6 +27,6 @@ sigprocmask,native,emit,native-entry: emitted_native_contract_argument_1,{}
 umask2_show,emitted,,,{}
 x86_pmu_aux_output_match,emitted,,,{}
 x86_pmu_check_period,emitted,,,{}
-x86_pmu_disable_all,native,native-boundary,native-boundary: -6,{}
+x86_pmu_disable_all,native,native-boundary,native-boundary: -6,"{""saved_stage_stop"": ""LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR""}"
 x86_pmu_disable_event,native,emit,native-entry: no_entry_trace_site,{}
 x86_pmu_extra_regs,emitted,,,{}

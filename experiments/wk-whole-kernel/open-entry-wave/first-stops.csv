@@ -1,0 +1,22 @@
+function,stage,cause,owner,instruction,diagnostic
+__usermodehelper_set_disable_depth,actual entry load,pointer_provenance: Possibly NULL pointer passed to trusted arg4,U/V,26,see actual copy/arm load logs
+amd_pmu_lbr_disable_all,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,see actual copy/arm load logs
+amd_pmu_lbr_enable_all,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,see actual copy/arm load logs
+check_msr,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,see actual copy/arm load logs
+cpuhp_complete_idle_dead,cold preparation,native_entry: argument contract unavailable,P/V,,{}
+dequeue_task,cold preparation,native_entry: no entry trace site,RT,,{}
+intel_pmu_arch_lbr_reset,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,see actual copy/arm load logs
+intel_pmu_has_pebs_counter_group,cold preparation,native_entry: argument contract unavailable,P/V,,{}
+intel_pmu_lbr_enable_all,cold preparation,native_entry: native inline source input missing,WK,,"{""saved_stage_stop"": ""LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR""}"
+intel_pmu_lbr_restore,cold preparation,native_entry: CPU root requires symbolic source emission,U/P,,"{""saved_stage_stop"": ""image-link: CPU root use needs symbolic source emission""}"
+intel_pmu_set_acr_caused_constr,cold preparation,native_entry: no entry trace site,RT,,{}
+intel_pmu_store_lbr,actual entry load,"other: # type=mem_or_null expected=ptr_, trusted_ptr_, rcu_ptr_",WK triage,44,see actual copy/arm load logs
+kernel_shutdown_prepare,actual entry load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,U/V,25,see actual copy/arm load logs
+irq_domain_free_irqs_top,actual entry load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,U/V,66,see actual copy/arm load logs
+p4_pmu_disable_all,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,see actual copy/arm load logs
+pt_config_start,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,see actual copy/arm load logs
+pt_config_stop,actual entry load,koperation_registration: kfunc btf_id # is not registered as a KOperation,P,,see actual copy/arm load logs
+sigprocmask,cold preparation,native_entry: argument contract unavailable,P/V,,{}
+umask2_show,actual entry load,pointer_provenance: # invalid mem access 'mem_or_null',U/V,36,see actual copy/arm load logs
+x86_pmu_disable_all,cold preparation,native_entry: native inline source input missing,WK,,"{""saved_stage_stop"": ""LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR""}"
+x86_pmu_disable_event,cold preparation,native_entry: no entry trace site,RT,,{}

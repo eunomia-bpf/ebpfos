@@ -1,0 +1,11 @@
+module,function,linked,first_target,second_target,trace_address,newly_linked,updated,retained_first,retained_second,jit_version,canonical_BusyBox_member,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns,binding_jump_instructions,observed_scalar_input_comparisons,sampled_program_copy,per_call_scope
+arch/x86/events/amd,amd_pmu_lbr_hw_config,1,18446744072098939892,18446744072098941196,18446744071582807124,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/events/intel,icl_set_topdown_event_period,1,18446744072098942504,18446744072098943432,18446744071582815812,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/events/intel,intel_pmu_setup_lbr_filter,1,18446744072098944396,18446744072098945820,18446744071582849572,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel/irq,irq_domain_associate_many,1,18446744072098947224,18446744072098948188,18446744071583102292,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/kernel/apic,lapic_timer_broadcast,1,18446744072098949204,18446744072098949388,18446744071581708628,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+arch/x86/kernel/apic,nmi_raise_cpu_backtrace,1,18446744072098950544,18446744072098949004,18446744071581296804,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+kernel,queue_delayed_work_on,1,18446744072098950872,18446744072098951256,18446744071581258132,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/events,x86_pmu_aux_output_match,1,18446744072098951496,18446744072098951756,18446744071581219556,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+arch/x86/events,x86_pmu_check_period,1,18446744072098952908,18446744072098953444,18446744071581219652,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured
+arch/x86/events,x86_pmu_extra_regs,1,18446744072098953936,18446744072098955192,18446744071585285360,True,False,False,False,2,False,not measured,not measured,,,1,0,,not measured

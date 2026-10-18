@@ -1,0 +1,7 @@
+module,prior_linked,linked_in_place,newly_linked,retained_first,retained_second,updated,new_timing_samples
+arch/x86/events,0,3,3,0,0,0,0
+arch/x86/events/amd,0,1,1,0,0,0,0
+arch/x86/events/intel,0,2,2,0,0,0,0
+arch/x86/kernel/apic,0,2,2,0,0,0,0
+kernel,0,1,1,0,0,0,0
+kernel/irq,0,1,1,0,0,0,0
