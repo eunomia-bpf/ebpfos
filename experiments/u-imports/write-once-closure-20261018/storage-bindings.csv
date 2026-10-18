@@ -1,0 +1,682 @@
+arm,id,symbol,status,encoded,checked_loads,widened_stores
+before,12334,vmap_initialized,typed kernel symbol,0,0,0
+before,12334,vmap_zone_size,encoded value lacks checked failure exit,0,0,0
+before,12334,nr_vmap_nodes,typed kernel symbol,0,0,0
+before,12334,vmap_nodes,typed kernel symbol,0,0,0
+before,12334,single,source initializer only,0,0,0
+before,1233,tsc_unstable,encoded value lacks checked failure exit,0,0,0
+before,12314,vmalloc_base,typed kernel symbol,0,0,0
+before,12314,vmap_nodes,typed kernel symbol,0,0,0
+before,12314,vmap_zone_size,encoded value lacks checked failure exit,0,0,0
+before,12314,nr_vmap_nodes,typed kernel symbol,0,0,0
+before,12314,single,source initializer only,0,0,0
+before,7026,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+before,6612,tick_broadcast_lock,typed kernel symbol,0,0,0
+before,6612,tick_broadcast_device,typed kernel symbol,0,0,0
+before,6612,tick_broadcast_mask,typed kernel symbol,0,0,0
+before,6612,tick_broadcast_forced,encoded value lacks checked failure exit,0,0,0
+before,6612,tick_broadcast_on,typed kernel symbol,0,0,0
+before,6844,ftrace_pages_start,typed kernel symbol,0,0,0
+before,6844,ftrace_disabled,typed kernel symbol,1,0,2
+before,6844,ftrace_enabled,typed kernel symbol,0,0,0
+before,6844,ftrace_trace_function,typed kernel symbol,0,0,0
+before,6844,ftrace_ops_list,typed kernel symbol,0,0,0
+before,6844,ftrace_list_end,typed kernel symbol,0,0,0
+before,3025,.str.21,missing or ambiguous image VAR,0,0,0
+before,3025,strict_iomem_checks,typed kernel symbol,1,0,2
+before,3025,.str.22,missing or ambiguous image VAR,0,0,0
+before,6982,ftrace_lock,typed kernel symbol,0,0,0
+before,6982,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+before,6982,ftrace_pages_start,typed kernel symbol,0,0,0
+before,7013,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+before,7013,graph_lock,typed kernel symbol,0,0,0
+before,7013,ftrace_graph_notrace_hash,typed kernel symbol,0,0,0
+before,7013,ftrace_graph_seq_ops,typed kernel symbol,0,0,0
+before,7013,empty_buckets,typed kernel symbol,0,0,0
+before,7013,empty_hash,source initializer only,0,0,0
+before,18023,ignore_console_lock_warning,typed kernel symbol,0,0,0
+before,18023,console_timer,typed kernel symbol,0,0,0
+before,18023,blank_timer_expired,typed kernel symbol,1,0,1
+before,18023,ignore_poke,encoded value lacks checked failure exit,0,0,0
+before,18023,fg_console,typed kernel symbol,0,0,0
+before,18023,vc_cons,typed kernel symbol,0,0,0
+before,18023,console_blanked,typed kernel symbol,0,0,0
+before,18023,blankinterval,typed kernel symbol,0,0,0
+before,18023,blank_state,typed kernel symbol,0,0,0
+before,6959,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+before,6959,parser_lock,typed kernel symbol,0,0,0
+before,6936,empty_hash,typed kernel symbol,0,0,0
+before,6936,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+before,6936,empty_buckets,typed kernel symbol,0,0,0
+before,6489,watchdog_lock,typed kernel symbol,0,0,0
+before,6489,watchdog_list,typed kernel symbol,0,0,0
+before,6489,clocksource_list,typed kernel symbol,0,0,0
+before,6489,watchdog_running,encoded value lacks checked failure exit,0,0,0
+before,6489,watchdog_timer,typed kernel symbol,0,0,0
+before,10449,pmu_bus_running,encoded value lacks checked failure exit,0,0,0
+before,10449,dev_attr_nr_addr_filters,typed kernel symbol,0,0,0
+before,10449,__cpu_possible_mask,typed kernel symbol,0,0,0
+before,10449,__per_cpu_offset,typed kernel symbol,0,0,0
+before,10449,.str.5,missing or ambiguous image VAR,0,0,0
+before,10449,.str.5,source initializer only,0,0,0
+before,7530,buffers_allocated,encoded value lacks checked failure exit,0,0,0
+before,3082,resource_lock,typed kernel symbol,0,0,0
+before,3082,strict_iomem_checks,encoded value lacks checked failure exit,0,0,0
+before,1270,__per_cpu_offset,typed kernel symbol,0,0,0
+before,1270,tsc_unstable,encoded value lacks checked failure exit,0,0,0
+before,1270,nr_cpu_ids,typed kernel symbol,0,0,0
+before,6231,sys_tz,typed kernel symbol,0,0,0
+before,6231,do_sys_settimeofday64.firsttime,uncomposed variable contract,0,0,0
+before,18068,fg_console,typed kernel symbol,0,0,0
+before,18068,vc_cons,typed kernel symbol,0,0,0
+before,18068,vt_kmsg_redirect.kmsg_con,typed kernel symbol,0,0,0
+before,18068,ignore_poke,typed kernel symbol,1,0,1
+before,18068,console_blanked,typed kernel symbol,0,0,0
+before,12379,vmalloc_base,typed kernel symbol,0,0,0
+before,12379,vmap_area_cachep,typed kernel symbol,0,0,0
+before,12379,free_vmap_area_lock,typed kernel symbol,0,0,0
+before,12379,free_vmap_area_root,typed kernel symbol,0,0,0
+before,12379,free_vmap_area_list,typed kernel symbol,0,0,0
+before,12379,vmap_nodes,typed kernel symbol,0,0,0
+before,12379,vmap_zone_size,encoded value lacks checked failure exit,0,0,0
+before,12379,nr_vmap_nodes,typed kernel symbol,0,0,0
+before,12379,single,source initializer only,0,0,0
+before,6878,ftrace_disabled,typed kernel symbol,1,0,1
+before,6878,ftrace_enabled,typed kernel symbol,0,0,0
+before,6878,ftrace_trace_function,typed kernel symbol,0,0,0
+before,6940,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+before,7025,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+before,7025,show_ftrace_seq_ops,typed kernel symbol,0,0,0
+before,7025,ftrace_pages_start,typed kernel symbol,0,0,0
+before,7025,global_ops,typed kernel symbol,0,0,0
+before,7025,empty_hash,typed kernel symbol,0,0,0
+before,7025,empty_buckets,typed kernel symbol,0,0,0
+before,6935,empty_hash,typed kernel symbol,0,0,0
+before,6935,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+before,6935,empty_buckets,typed kernel symbol,0,0,0
+before,12348,vmalloc_base,typed kernel symbol,0,0,0
+before,12348,vmap_nodes,typed kernel symbol,0,0,0
+before,12348,vmap_zone_size,encoded value lacks checked failure exit,0,0,0
+before,12348,nr_vmap_nodes,typed kernel symbol,0,0,0
+before,12348,free_vmap_area_lock,typed kernel symbol,0,0,0
+before,12348,free_vmap_area_root,typed kernel symbol,0,0,0
+before,12348,free_vmap_area_list,typed kernel symbol,0,0,0
+before,12348,vmap_area_cachep,typed kernel symbol,0,0,0
+before,12348,__per_cpu_offset,typed kernel symbol,0,0,0
+before,12348,__default_kernel_pte_mask,typed kernel symbol,0,0,0
+before,12348,single,typed kernel symbol,0,0,0
+before,6924,ftrace_disabled,typed kernel symbol,1,0,1
+before,6924,ftrace_enabled,typed kernel symbol,0,0,0
+before,6924,ftrace_trace_function,typed kernel symbol,0,0,0
+before,2260,ftrace_poke_late,typed kernel symbol,1,0,1
+before,12360,ioremap_max_page_shift,encoded value lacks checked failure exit,0,0,0
+before,6843,ftrace_pages_start,typed kernel symbol,0,0,0
+before,6843,ftrace_disabled,typed kernel symbol,1,0,1
+before,6843,ftrace_enabled,typed kernel symbol,0,0,0
+before,6843,ftrace_trace_function,typed kernel symbol,0,0,0
+before,12289,ioremap_max_page_shift,typed kernel symbol,1,0,1
+before,1227,.str.5,missing or ambiguous image VAR,0,0,0
+before,1227,tsc_clocksource_reliable,typed kernel symbol,0,0,0
+before,1227,.str.7,missing or ambiguous image VAR,0,0,0
+before,1227,.str.8,missing or ambiguous image VAR,0,0,0
+before,1227,.str.9,missing or ambiguous image VAR,0,0,0
+before,1227,tsc_watchdog,typed kernel symbol,0,0,0
+before,1227,.str.10,missing or ambiguous image VAR,0,0,0
+before,1227,tsc_force_recalibrate,typed kernel symbol,1,0,1
+before,1227,.str.11,missing or ambiguous image VAR,0,0,0
+before,261,perf_nmi_window,encoded value lacks checked failure exit,0,0,0
+before,5160,console_locked,typed kernel symbol,1,0,1
+before,5160,console_sem,typed kernel symbol,0,0,0
+before,6937,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+before,6937,ftrace_lock,typed kernel symbol,0,0,0
+before,6937,empty_hash,typed kernel symbol,0,0,0
+before,6937,ftrace_pages_start,typed kernel symbol,0,0,0
+before,6937,show_ftrace_seq_ops,typed kernel symbol,0,0,0
+before,6937,empty_buckets,typed kernel symbol,0,0,0
+before,5155,console_locked,typed kernel symbol,1,0,1
+before,5155,console_may_schedule,typed kernel symbol,1,0,1
+before,1173,noreplace_smp,typed kernel symbol,1,0,1
+before,5181,syslog_lock,typed kernel symbol,0,0,0
+before,5181,syslog_seq,typed kernel symbol,0,0,0
+before,5181,prb,typed kernel symbol,0,0,0
+before,5181,keep_bootcon,encoded value lacks checked failure exit,0,0,0
+before,5181,console_list,typed kernel symbol,0,0,0
+before,5181,_printk_rb_static_descs,typed kernel symbol,0,0,0
+before,5181,_printk_rb_static_infos,physical layout mismatch,0,0,0
+before,5181,__log_buf,typed kernel symbol,0,0,0
+before,5181,printk_rb_static,source initializer only,0,0,0
+before,5181,_printk_rb_static_infos,source initializer only,0,0,0
+before,6478,watchdog,typed kernel symbol,0,0,0
+before,6478,curr_clocksource,typed kernel symbol,0,0,0
+before,6478,suspend_clocksource,typed kernel symbol,0,0,0
+before,6478,clocksource_list,typed kernel symbol,0,0,0
+before,6478,watchdog_lock,typed kernel symbol,0,0,0
+before,6478,watchdog_running,encoded value lacks checked failure exit,0,0,0
+before,6478,watchdog_list,typed kernel symbol,0,0,0
+before,6478,watchdog_timer,typed kernel symbol,0,0,0
+before,2817,pause_on_oops,typed kernel symbol,0,0,0
+before,2817,pause_on_oops_lock,typed kernel symbol,0,0,0
+before,2817,pause_on_oops_flag,encoded value lacks checked failure exit,0,0,0
+before,2817,do_oops_enter_exit.spin_counter,typed kernel symbol,0,0,0
+before,11563,vmstat_late_init_done,encoded value lacks checked failure exit,0,0,0
+before,11563,__per_cpu_offset,typed kernel symbol,0,0,0
+before,6932,update_ftrace_func.save_func,typed kernel symbol,0,0,0
+before,6932,ftrace_trace_function,typed kernel symbol,0,0,0
+before,6932,set_function_trace_op,typed kernel symbol,0,0,0
+before,6932,function_trace_op,typed kernel symbol,0,0,0
+before,6932,ftrace_disabled,typed kernel symbol,1,0,1
+before,6932,ftrace_enabled,typed kernel symbol,0,0,0
+before,6932,ftrace_list_end,typed kernel symbol,0,0,0
+before,1259,tsc_unstable,encoded value lacks checked failure exit,0,0,0
+before,1259,tsc_clocksource_reliable,typed kernel symbol,0,0,0
+before,1259,__max_logical_packages,typed kernel symbol,0,0,0
+before,6879,ftrace_lock,typed kernel symbol,0,0,0
+before,6879,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+before,6879,ftrace_pages_start,typed kernel symbol,0,0,0
+before,7021,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+before,7021,graph_lock,typed kernel symbol,0,0,0
+before,7021,ftrace_graph_hash,typed kernel symbol,0,0,0
+before,7021,ftrace_graph_seq_ops,typed kernel symbol,0,0,0
+before,7021,empty_buckets,typed kernel symbol,0,0,0
+before,7021,empty_hash,source initializer only,0,0,0
+before,5150,.str.41,missing or ambiguous image VAR,0,0,0
+before,5150,console_msg_format,typed kernel symbol,1,0,2
+before,5150,.str.42,missing or ambiguous image VAR,0,0,0
+before,10498,pmus_lock,typed kernel symbol,0,0,0
+before,10498,pmu_idr,typed kernel symbol,0,0,0
+before,10498,pmu_bus_running,encoded value lacks checked failure exit,0,0,0
+before,10498,__cpu_possible_mask,typed kernel symbol,0,0,0
+before,10498,__per_cpu_offset,typed kernel symbol,0,0,0
+before,10498,pmus,typed kernel symbol,0,0,0
+before,6854,empty_hash,typed kernel symbol,0,0,0
+before,6854,ftrace_disabled,typed kernel symbol,1,0,1
+before,6854,ftrace_enabled,typed kernel symbol,0,0,0
+before,6854,ftrace_trace_function,typed kernel symbol,0,0,0
+before,6854,empty_buckets,typed kernel symbol,0,0,0
+before,1239,tsc_khz,typed kernel symbol,0,0,0
+before,1239,tsc_unstable,encoded value lacks checked failure exit,0,0,0
+before,1239,clocksource_tsc_early,typed kernel symbol,0,0,0
+before,1239,clocksource_tsc,typed kernel symbol,0,0,0
+before,1239,art_base_clk,typed kernel symbol,0,0,0
+before,1239,tsc_force_recalibrate,encoded value lacks checked failure exit,0,0,0
+before,1239,tsc_irqwork,typed kernel symbol,0,0,0
+before,1239,.str.16,missing or ambiguous image VAR,0,0,0
+before,1239,.str.18,missing or ambiguous image VAR,0,0,0
+before,1239,.str.16,source initializer only,0,0,0
+before,1239,.str.18,source initializer only,0,0,0
+before,6938,ftrace_lock,typed kernel symbol,0,0,0
+before,6938,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+before,6938,ftrace_pages_start,typed kernel symbol,0,0,0
+before,10566,pmus_lock,typed kernel symbol,0,0,0
+before,10566,pmu_bus,typed kernel symbol,0,0,0
+before,10566,pmus,typed kernel symbol,0,0,0
+before,10566,pmu_bus_running,typed kernel symbol,1,0,1
+before,10566,.str.34,missing or ambiguous image VAR,0,0,0
+before,10566,pmu_dev_groups,typed kernel symbol,0,0,0
+before,10566,pmu_dev_attr_group,typed kernel symbol,0,0,0
+before,10566,pmu_dev_attrs,typed kernel symbol,0,0,0
+before,10566,dev_attr_type,typed kernel symbol,0,0,0
+before,10566,dev_attr_perf_event_mux_interval_ms,typed kernel symbol,0,0,0
+before,10566,dev_attr_nr_addr_filters,typed kernel symbol,0,0,0
+before,10566,dev_attr_cpumask,typed kernel symbol,0,0,0
+before,10566,.str.35,missing or ambiguous image VAR,0,0,0
+before,10566,.str.36,missing or ambiguous image VAR,0,0,0
+before,10566,.str.5,missing or ambiguous image VAR,0,0,0
+before,10566,.str.37,missing or ambiguous image VAR,0,0,0
+before,10566,.str.34,source initializer only,0,0,0
+before,10566,.str.35,source initializer only,0,0,0
+before,10566,.str.36,source initializer only,0,0,0
+before,10566,.str.5,source initializer only,0,0,0
+before,10566,.str.37,source initializer only,0,0,0
+before,5152,suppress_printk,typed kernel symbol,0,0,0
+before,5152,debug_non_panic_cpus,typed kernel symbol,0,0,0
+before,5152,console_irqwork_blocked,typed kernel symbol,0,0,0
+before,5152,printk_delay_msec,typed kernel symbol,0,0,0
+before,5152,console_owner_lock,typed kernel symbol,0,0,0
+before,5152,console_owner,typed kernel symbol,0,0,0
+before,5152,console_waiter,typed kernel symbol,0,0,0
+before,5152,console_may_schedule,typed kernel symbol,1,0,1
+before,7801,ftrace_events,typed kernel symbol,0,0,0
+before,7801,bootup_event_buf,no persistent allocation,0,0,0
+before,5177,console_sem,typed kernel symbol,0,0,0
+before,5177,console_locked,typed kernel symbol,1,0,1
+before,5177,console_may_schedule,typed kernel symbol,1,0,1
+before,6875,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+before,6875,ftrace_lock,typed kernel symbol,0,0,0
+before,6485,finished_booting,encoded value lacks checked failure exit,0,0,0
+before,6485,watchdog_work,typed kernel symbol,0,0,0
+before,11539,vmstat_late_init_done,typed kernel symbol,1,0,1
+before,1237,tsc_unstable,encoded value lacks checked failure exit,0,0,0
+before,18489,.str.56,missing or ambiguous image VAR,0,0,0
+before,18489,.str.57,missing or ambiguous image VAR,0,0,0
+before,18489,fw_devlink_sync_state,typed kernel symbol,1,0,1
+before,15889,vgacon_save_screen.vga_bootup_console,uncomposed variable contract,0,0,0
+before,15889,vga_si,typed kernel symbol,0,0,0
+before,15889,vga_is_gfx,typed kernel symbol,0,0,0
+before,15889,vga_vram_size,typed kernel symbol,0,0,0
+before,18024,fg_console,typed kernel symbol,0,0,0
+before,18024,vc_cons,typed kernel symbol,0,0,0
+before,18024,ignore_console_lock_warning,typed kernel symbol,0,0,0
+before,18024,console_blanked,typed kernel symbol,0,0,0
+before,18024,blank_state,typed kernel symbol,0,0,0
+before,18024,vesa_blank_mode,typed kernel symbol,0,0,0
+before,18024,console_timer,typed kernel symbol,0,0,0
+before,18024,blank_timer_expired,typed kernel symbol,1,0,1
+before,18024,vesa_off_interval,typed kernel symbol,0,0,0
+before,18024,console_blank_hook,typed kernel symbol,0,0,0
+before,6479,watchdog_lock,typed kernel symbol,0,0,0
+before,6479,watchdog,typed kernel symbol,0,0,0
+before,6479,clocksource_list,typed kernel symbol,0,0,0
+before,6479,watchdog_list,typed kernel symbol,0,0,0
+before,6479,watchdog_running,encoded value lacks checked failure exit,0,0,0
+before,6479,watchdog_timer,typed kernel symbol,0,0,0
+before,6479,__boot_cpu_id,typed kernel symbol,0,0,0
+before,4869,__sched_clock_stable_early,typed kernel symbol,1,0,1
+before,4869,sched_clock_running,typed kernel symbol,0,0,0
+before,4869,__sched_clock_stable,typed kernel symbol,0,0,0
+before,4869,sched_clock_work,typed kernel symbol,0,0,0
+before,12320,vmap_zone_size,encoded value lacks checked failure exit,0,0,0
+before,12320,nr_vmap_nodes,typed kernel symbol,0,0,0
+before,12320,vmap_nodes,typed kernel symbol,0,0,0
+before,12320,single,source initializer only,0,0,0
+before,5231,console_srcu,typed kernel symbol,0,0,0
+before,5231,console_list,typed kernel symbol,0,0,0
+before,5231,__cpu_online_mask,typed kernel symbol,0,0,0
+before,5231,oops_in_progress,typed kernel symbol,0,0,0
+before,5231,console_locked,typed kernel symbol,1,0,1
+before,5231,console_may_schedule,typed kernel symbol,1,0,1
+before,5231,console_srcu_srcu_usage,typed kernel symbol,0,0,0
+before,2264,ftrace_poke_late,encoded value lacks checked failure exit,0,0,0
+before,2815,pause_on_oops_flag,encoded value lacks checked failure exit,0,0,0
+before,12359,ioremap_max_page_shift,encoded value lacks checked failure exit,0,0,0
+before,12376,vmap_nodes,typed kernel symbol,0,0,0
+before,12376,nr_vmap_nodes,typed kernel symbol,0,0,0
+before,12376,vmap_zone_size,encoded value lacks checked failure exit,0,0,0
+before,12376,single,source initializer only,0,0,0
+before,2063,multi_checked,encoded value lacks checked failure exit,0,0,0
+before,18022,want_console,typed kernel symbol,0,0,0
+before,18022,fg_console,typed kernel symbol,0,0,0
+before,18022,vc_cons,typed kernel symbol,0,0,0
+before,18022,do_poke_blanked_console,typed kernel symbol,0,0,0
+before,18022,scrollback_delta,typed kernel symbol,0,0,0
+before,18022,blank_timer_expired,encoded value lacks checked failure exit,0,0,0
+before,18022,vt_notifier_list,typed kernel symbol,0,0,0
+before,6858,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+before,6858,ftrace_start_up,typed kernel symbol,0,0,0
+before,6858,empty_hash,typed kernel symbol,0,0,0
+before,6858,empty_buckets,typed kernel symbol,0,0,0
+before,5156,console_may_schedule,encoded value lacks checked failure exit,0,0,0
+before,5156,prb,typed kernel symbol,0,0,0
+before,5156,_printk_rb_static_descs,typed kernel symbol,0,0,0
+before,5156,_printk_rb_static_infos,physical layout mismatch,0,0,0
+before,5156,__log_buf,typed kernel symbol,0,0,0
+before,5156,printk_rb_static,source initializer only,0,0,0
+before,5156,_printk_rb_static_infos,source initializer only,0,0,0
+before,1198,noreplace_smp,encoded value lacks checked failure exit,0,0,0
+before,1198,__cpu_present_mask,typed kernel symbol,0,0,0
+before,1198,setup_max_cpus,typed kernel symbol,0,0,0
+before,1198,uniproc_patched,typed kernel symbol,0,0,0
+before,1198,.str.3,missing or ambiguous image VAR,0,0,0
+before,1198,alternatives_patched,typed kernel symbol,0,0,0
+before,7024,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+before,7024,show_ftrace_seq_ops,typed kernel symbol,0,0,0
+before,7024,ftrace_pages_start,typed kernel symbol,0,0,0
+before,7024,global_ops,typed kernel symbol,0,0,0
+before,7024,empty_hash,typed kernel symbol,0,0,0
+before,7024,empty_buckets,typed kernel symbol,0,0,0
+before,2259,ftrace_poke_late,typed kernel symbol,1,0,1
+before,12316,__num_online_cpus,typed kernel symbol,0,0,0
+before,12316,nr_vmap_nodes,typed kernel symbol,0,0,0
+before,12316,vmap_lazy_nr,typed kernel symbol,0,0,0
+before,12316,vmap_nodes,typed kernel symbol,0,0,0
+before,12316,vmap_zone_size,encoded value lacks checked failure exit,0,0,0
+before,12316,__tracepoint_free_vmap_area_noflush,typed kernel symbol,0,0,0
+before,12316,drain_vmap_work,typed kernel symbol,0,0,0
+before,12316,__tpstrtab_free_vmap_area_noflush,typed kernel symbol,0,0,0
+before,12316,__SCK__tp_func_free_vmap_area_noflush,typed kernel symbol,0,0,0
+before,12316,single,source initializer only,0,0,0
+before,7529,buffers_allocated,encoded value lacks checked failure exit,0,0,0
+before,5191,console_locked,encoded value lacks checked failure exit,0,0,0
+before,4559,__cpu_online_mask,typed kernel symbol,0,0,0
+before,4559,cpu_idle_force_poll,typed kernel symbol,0,0,0
+before,18021,blank_timer_expired,typed kernel symbol,1,0,1
+before,18021,console_work,typed kernel symbol,0,0,0
+before,2793,crash_smp_send_stop.cpus_stopped,uncomposed variable contract,0,0,0
+before,5232,console_may_schedule,typed kernel symbol,1,0,1
+before,5232,legacy_allow_panic_sync,typed kernel symbol,0,0,0
+before,6498,clocksource_mutex,typed kernel symbol,0,0,0
+before,6498,curr_clocksource,typed kernel symbol,0,0,0
+before,6498,finished_booting,typed kernel symbol,1,0,1
+after,12334,vmap_initialized,typed kernel symbol,0,0,0
+after,12334,vmap_zone_size,encoded value lacks checked failure exit,0,0,0
+after,12334,nr_vmap_nodes,typed kernel symbol,0,0,0
+after,12334,vmap_nodes,typed kernel symbol,0,0,0
+after,12334,single,source initializer only,0,0,0
+after,1233,tsc_unstable,encoded value lacks checked failure exit,0,0,0
+after,12314,vmalloc_base,typed kernel symbol,0,0,0
+after,12314,vmap_nodes,typed kernel symbol,0,0,0
+after,12314,vmap_zone_size,encoded value lacks checked failure exit,0,0,0
+after,12314,nr_vmap_nodes,typed kernel symbol,0,0,0
+after,12314,single,source initializer only,0,0,0
+after,7026,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+after,6612,tick_broadcast_lock,typed kernel symbol,0,0,0
+after,6612,tick_broadcast_device,typed kernel symbol,0,0,0
+after,6612,tick_broadcast_mask,typed kernel symbol,0,0,0
+after,6612,tick_broadcast_forced,encoded value lacks checked failure exit,0,0,0
+after,6612,tick_broadcast_on,typed kernel symbol,0,0,0
+after,6844,ftrace_pages_start,typed kernel symbol,0,0,0
+after,6844,ftrace_ops_list,typed kernel symbol,0,0,0
+after,6844,ftrace_list_end,typed kernel symbol,0,0,0
+after,3025,.str.21,missing or ambiguous image VAR,0,0,0
+after,3025,strict_iomem_checks,typed kernel symbol,1,0,2
+after,3025,.str.22,missing or ambiguous image VAR,0,0,0
+after,6982,ftrace_lock,typed kernel symbol,0,0,0
+after,6982,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+after,6982,ftrace_pages_start,typed kernel symbol,0,0,0
+after,7013,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+after,7013,graph_lock,typed kernel symbol,0,0,0
+after,7013,ftrace_graph_notrace_hash,typed kernel symbol,0,0,0
+after,7013,ftrace_graph_seq_ops,typed kernel symbol,0,0,0
+after,7013,empty_buckets,typed kernel symbol,0,0,0
+after,7013,empty_hash,source initializer only,0,0,0
+after,18023,ignore_console_lock_warning,typed kernel symbol,0,0,0
+after,18023,console_timer,typed kernel symbol,0,0,0
+after,18023,blank_timer_expired,typed kernel symbol,1,0,1
+after,18023,ignore_poke,encoded value lacks checked failure exit,0,0,0
+after,18023,fg_console,typed kernel symbol,0,0,0
+after,18023,vc_cons,typed kernel symbol,0,0,0
+after,18023,console_blanked,typed kernel symbol,0,0,0
+after,18023,blankinterval,typed kernel symbol,0,0,0
+after,18023,blank_state,typed kernel symbol,0,0,0
+after,6959,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+after,6959,parser_lock,typed kernel symbol,0,0,0
+after,6936,empty_hash,typed kernel symbol,0,0,0
+after,6936,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+after,6936,empty_buckets,typed kernel symbol,0,0,0
+after,6489,watchdog_lock,typed kernel symbol,0,0,0
+after,6489,watchdog_list,typed kernel symbol,0,0,0
+after,6489,clocksource_list,typed kernel symbol,0,0,0
+after,6489,watchdog_running,encoded value lacks checked failure exit,0,0,0
+after,6489,watchdog_timer,typed kernel symbol,0,0,0
+after,10449,pmu_bus_running,encoded value lacks checked failure exit,0,0,0
+after,10449,dev_attr_nr_addr_filters,typed kernel symbol,0,0,0
+after,10449,__cpu_possible_mask,typed kernel symbol,0,0,0
+after,10449,__per_cpu_offset,typed kernel symbol,0,0,0
+after,10449,.str.5,missing or ambiguous image VAR,0,0,0
+after,10449,.str.5,source initializer only,0,0,0
+after,7530,buffers_allocated,encoded value lacks checked failure exit,0,0,0
+after,3082,resource_lock,typed kernel symbol,0,0,0
+after,3082,strict_iomem_checks,encoded value lacks checked failure exit,0,0,0
+after,1270,__per_cpu_offset,typed kernel symbol,0,0,0
+after,1270,tsc_unstable,encoded value lacks checked failure exit,0,0,0
+after,1270,nr_cpu_ids,typed kernel symbol,0,0,0
+after,6231,sys_tz,typed kernel symbol,0,0,0
+after,6231,do_sys_settimeofday64.firsttime,uncomposed variable contract,0,0,0
+after,18068,fg_console,typed kernel symbol,0,0,0
+after,18068,vc_cons,typed kernel symbol,0,0,0
+after,18068,vt_kmsg_redirect.kmsg_con,typed kernel symbol,0,0,0
+after,18068,ignore_poke,typed kernel symbol,1,0,1
+after,18068,console_blanked,typed kernel symbol,0,0,0
+after,12379,vmalloc_base,typed kernel symbol,0,0,0
+after,12379,vmap_area_cachep,typed kernel symbol,0,0,0
+after,12379,free_vmap_area_lock,typed kernel symbol,0,0,0
+after,12379,free_vmap_area_root,typed kernel symbol,0,0,0
+after,12379,free_vmap_area_list,typed kernel symbol,0,0,0
+after,12379,vmap_nodes,typed kernel symbol,0,0,0
+after,12379,vmap_zone_size,encoded value lacks checked failure exit,0,0,0
+after,12379,nr_vmap_nodes,typed kernel symbol,0,0,0
+after,12379,single,source initializer only,0,0,0
+after,6940,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+after,7025,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+after,7025,show_ftrace_seq_ops,typed kernel symbol,0,0,0
+after,7025,ftrace_pages_start,typed kernel symbol,0,0,0
+after,7025,global_ops,typed kernel symbol,0,0,0
+after,7025,empty_hash,typed kernel symbol,0,0,0
+after,7025,empty_buckets,typed kernel symbol,0,0,0
+after,6935,empty_hash,typed kernel symbol,0,0,0
+after,6935,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+after,6935,empty_buckets,typed kernel symbol,0,0,0
+after,12348,vmalloc_base,typed kernel symbol,0,0,0
+after,12348,vmap_nodes,typed kernel symbol,0,0,0
+after,12348,vmap_zone_size,encoded value lacks checked failure exit,0,0,0
+after,12348,nr_vmap_nodes,typed kernel symbol,0,0,0
+after,12348,free_vmap_area_lock,typed kernel symbol,0,0,0
+after,12348,free_vmap_area_root,typed kernel symbol,0,0,0
+after,12348,free_vmap_area_list,typed kernel symbol,0,0,0
+after,12348,vmap_area_cachep,typed kernel symbol,0,0,0
+after,12348,__per_cpu_offset,typed kernel symbol,0,0,0
+after,12348,__default_kernel_pte_mask,typed kernel symbol,0,0,0
+after,12348,single,typed kernel symbol,0,0,0
+after,6924,ftrace_disabled,typed kernel symbol,1,0,1
+after,6924,ftrace_enabled,typed kernel symbol,0,0,0
+after,6924,ftrace_trace_function,typed kernel symbol,0,0,0
+after,2260,ftrace_poke_late,typed kernel symbol,1,0,1
+after,6843,ftrace_pages_start,typed kernel symbol,0,0,0
+after,12289,ioremap_max_page_shift,typed kernel symbol,1,0,1
+after,1227,.str.5,missing or ambiguous image VAR,0,0,0
+after,1227,tsc_clocksource_reliable,typed kernel symbol,0,0,0
+after,1227,.str.7,missing or ambiguous image VAR,0,0,0
+after,1227,.str.8,missing or ambiguous image VAR,0,0,0
+after,1227,.str.9,missing or ambiguous image VAR,0,0,0
+after,1227,tsc_watchdog,typed kernel symbol,0,0,0
+after,1227,.str.10,missing or ambiguous image VAR,0,0,0
+after,1227,tsc_force_recalibrate,typed kernel symbol,1,0,1
+after,1227,.str.11,missing or ambiguous image VAR,0,0,0
+after,261,perf_nmi_window,encoded value lacks checked failure exit,0,0,0
+after,5160,console_locked,typed kernel symbol,1,0,1
+after,5160,console_sem,typed kernel symbol,0,0,0
+after,6937,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+after,6937,ftrace_lock,typed kernel symbol,0,0,0
+after,6937,empty_hash,typed kernel symbol,0,0,0
+after,6937,ftrace_pages_start,typed kernel symbol,0,0,0
+after,6937,show_ftrace_seq_ops,typed kernel symbol,0,0,0
+after,6937,empty_buckets,typed kernel symbol,0,0,0
+after,5155,console_locked,typed kernel symbol,1,0,1
+after,5155,console_may_schedule,typed kernel symbol,1,0,1
+after,1173,noreplace_smp,typed kernel symbol,1,0,1
+after,5181,syslog_lock,typed kernel symbol,0,0,0
+after,5181,syslog_seq,typed kernel symbol,0,0,0
+after,5181,prb,typed kernel symbol,0,0,0
+after,5181,keep_bootcon,encoded value lacks checked failure exit,0,0,0
+after,5181,console_list,typed kernel symbol,0,0,0
+after,5181,_printk_rb_static_descs,typed kernel symbol,0,0,0
+after,5181,_printk_rb_static_infos,physical layout mismatch,0,0,0
+after,5181,__log_buf,typed kernel symbol,0,0,0
+after,5181,printk_rb_static,source initializer only,0,0,0
+after,5181,_printk_rb_static_infos,source initializer only,0,0,0
+after,6478,watchdog,typed kernel symbol,0,0,0
+after,6478,curr_clocksource,typed kernel symbol,0,0,0
+after,6478,suspend_clocksource,typed kernel symbol,0,0,0
+after,6478,clocksource_list,typed kernel symbol,0,0,0
+after,6478,watchdog_lock,typed kernel symbol,0,0,0
+after,6478,watchdog_running,encoded value lacks checked failure exit,0,0,0
+after,6478,watchdog_list,typed kernel symbol,0,0,0
+after,6478,watchdog_timer,typed kernel symbol,0,0,0
+after,2817,pause_on_oops,typed kernel symbol,0,0,0
+after,2817,pause_on_oops_lock,typed kernel symbol,0,0,0
+after,2817,pause_on_oops_flag,encoded value lacks checked failure exit,0,0,0
+after,2817,do_oops_enter_exit.spin_counter,typed kernel symbol,0,0,0
+after,11563,vmstat_late_init_done,encoded value lacks checked failure exit,0,0,0
+after,11563,__per_cpu_offset,typed kernel symbol,0,0,0
+after,6932,update_ftrace_func.save_func,typed kernel symbol,0,0,0
+after,6932,ftrace_trace_function,typed kernel symbol,0,0,0
+after,6932,set_function_trace_op,typed kernel symbol,0,0,0
+after,6932,function_trace_op,typed kernel symbol,0,0,0
+after,6932,ftrace_list_end,typed kernel symbol,0,0,0
+after,1259,tsc_unstable,encoded value lacks checked failure exit,0,0,0
+after,1259,tsc_clocksource_reliable,typed kernel symbol,0,0,0
+after,1259,__max_logical_packages,typed kernel symbol,0,0,0
+after,6879,ftrace_lock,typed kernel symbol,0,0,0
+after,6879,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+after,6879,ftrace_pages_start,typed kernel symbol,0,0,0
+after,7021,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+after,7021,graph_lock,typed kernel symbol,0,0,0
+after,7021,ftrace_graph_hash,typed kernel symbol,0,0,0
+after,7021,ftrace_graph_seq_ops,typed kernel symbol,0,0,0
+after,7021,empty_buckets,typed kernel symbol,0,0,0
+after,7021,empty_hash,source initializer only,0,0,0
+after,5150,.str.41,missing or ambiguous image VAR,0,0,0
+after,5150,console_msg_format,typed kernel symbol,1,0,2
+after,5150,.str.42,missing or ambiguous image VAR,0,0,0
+after,10498,pmus_lock,typed kernel symbol,0,0,0
+after,10498,pmu_idr,typed kernel symbol,0,0,0
+after,10498,pmu_bus_running,encoded value lacks checked failure exit,0,0,0
+after,10498,__cpu_possible_mask,typed kernel symbol,0,0,0
+after,10498,__per_cpu_offset,typed kernel symbol,0,0,0
+after,10498,pmus,typed kernel symbol,0,0,0
+after,6854,empty_hash,typed kernel symbol,0,0,0
+after,6854,empty_buckets,typed kernel symbol,0,0,0
+after,1239,tsc_khz,typed kernel symbol,0,0,0
+after,1239,tsc_unstable,encoded value lacks checked failure exit,0,0,0
+after,1239,clocksource_tsc_early,typed kernel symbol,0,0,0
+after,1239,clocksource_tsc,typed kernel symbol,0,0,0
+after,1239,art_base_clk,typed kernel symbol,0,0,0
+after,1239,tsc_force_recalibrate,encoded value lacks checked failure exit,0,0,0
+after,1239,tsc_irqwork,typed kernel symbol,0,0,0
+after,1239,.str.16,missing or ambiguous image VAR,0,0,0
+after,1239,.str.18,missing or ambiguous image VAR,0,0,0
+after,1239,.str.16,source initializer only,0,0,0
+after,1239,.str.18,source initializer only,0,0,0
+after,6938,ftrace_lock,typed kernel symbol,0,0,0
+after,6938,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+after,6938,ftrace_pages_start,typed kernel symbol,0,0,0
+after,10566,pmus_lock,typed kernel symbol,0,0,0
+after,10566,pmu_bus,typed kernel symbol,0,0,0
+after,10566,pmus,typed kernel symbol,0,0,0
+after,10566,pmu_bus_running,typed kernel symbol,1,0,1
+after,10566,.str.34,missing or ambiguous image VAR,0,0,0
+after,10566,pmu_dev_groups,typed kernel symbol,0,0,0
+after,10566,pmu_dev_attr_group,typed kernel symbol,0,0,0
+after,10566,pmu_dev_attrs,typed kernel symbol,0,0,0
+after,10566,dev_attr_type,typed kernel symbol,0,0,0
+after,10566,dev_attr_perf_event_mux_interval_ms,typed kernel symbol,0,0,0
+after,10566,dev_attr_nr_addr_filters,typed kernel symbol,0,0,0
+after,10566,dev_attr_cpumask,typed kernel symbol,0,0,0
+after,10566,.str.35,missing or ambiguous image VAR,0,0,0
+after,10566,.str.36,missing or ambiguous image VAR,0,0,0
+after,10566,.str.5,missing or ambiguous image VAR,0,0,0
+after,10566,.str.37,missing or ambiguous image VAR,0,0,0
+after,10566,.str.34,source initializer only,0,0,0
+after,10566,.str.35,source initializer only,0,0,0
+after,10566,.str.36,source initializer only,0,0,0
+after,10566,.str.5,source initializer only,0,0,0
+after,10566,.str.37,source initializer only,0,0,0
+after,5152,suppress_printk,typed kernel symbol,0,0,0
+after,5152,debug_non_panic_cpus,typed kernel symbol,0,0,0
+after,5152,console_irqwork_blocked,typed kernel symbol,0,0,0
+after,5152,printk_delay_msec,typed kernel symbol,0,0,0
+after,5152,console_owner_lock,typed kernel symbol,0,0,0
+after,5152,console_owner,typed kernel symbol,0,0,0
+after,5152,console_waiter,typed kernel symbol,0,0,0
+after,5152,console_may_schedule,typed kernel symbol,1,0,1
+after,7801,ftrace_events,typed kernel symbol,0,0,0
+after,7801,bootup_event_buf,no persistent allocation,0,0,0
+after,5177,console_sem,typed kernel symbol,0,0,0
+after,5177,console_locked,typed kernel symbol,1,0,1
+after,5177,console_may_schedule,typed kernel symbol,1,0,1
+after,6875,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+after,6875,ftrace_lock,typed kernel symbol,0,0,0
+after,6485,finished_booting,encoded value lacks checked failure exit,0,0,0
+after,6485,watchdog_work,typed kernel symbol,0,0,0
+after,11539,vmstat_late_init_done,typed kernel symbol,1,0,1
+after,1237,tsc_unstable,encoded value lacks checked failure exit,0,0,0
+after,18489,.str.56,missing or ambiguous image VAR,0,0,0
+after,18489,.str.57,missing or ambiguous image VAR,0,0,0
+after,18489,fw_devlink_sync_state,typed kernel symbol,1,0,1
+after,15889,vgacon_save_screen.vga_bootup_console,uncomposed variable contract,0,0,0
+after,15889,vga_si,typed kernel symbol,0,0,0
+after,15889,vga_is_gfx,typed kernel symbol,0,0,0
+after,15889,vga_vram_size,typed kernel symbol,0,0,0
+after,18024,fg_console,typed kernel symbol,0,0,0
+after,18024,vc_cons,typed kernel symbol,0,0,0
+after,18024,ignore_console_lock_warning,typed kernel symbol,0,0,0
+after,18024,console_blanked,typed kernel symbol,0,0,0
+after,18024,blank_state,typed kernel symbol,0,0,0
+after,18024,vesa_blank_mode,typed kernel symbol,0,0,0
+after,18024,console_timer,typed kernel symbol,0,0,0
+after,18024,blank_timer_expired,typed kernel symbol,1,0,1
+after,18024,vesa_off_interval,typed kernel symbol,0,0,0
+after,18024,console_blank_hook,typed kernel symbol,0,0,0
+after,6479,watchdog_lock,typed kernel symbol,0,0,0
+after,6479,watchdog,typed kernel symbol,0,0,0
+after,6479,clocksource_list,typed kernel symbol,0,0,0
+after,6479,watchdog_list,typed kernel symbol,0,0,0
+after,6479,watchdog_running,encoded value lacks checked failure exit,0,0,0
+after,6479,watchdog_timer,typed kernel symbol,0,0,0
+after,6479,__boot_cpu_id,typed kernel symbol,0,0,0
+after,4869,__sched_clock_stable_early,typed kernel symbol,1,0,1
+after,4869,sched_clock_running,typed kernel symbol,0,0,0
+after,4869,__sched_clock_stable,typed kernel symbol,0,0,0
+after,4869,sched_clock_work,typed kernel symbol,0,0,0
+after,12320,vmap_zone_size,encoded value lacks checked failure exit,0,0,0
+after,12320,nr_vmap_nodes,typed kernel symbol,0,0,0
+after,12320,vmap_nodes,typed kernel symbol,0,0,0
+after,12320,single,source initializer only,0,0,0
+after,5231,console_srcu,typed kernel symbol,0,0,0
+after,5231,console_list,typed kernel symbol,0,0,0
+after,5231,__cpu_online_mask,typed kernel symbol,0,0,0
+after,5231,oops_in_progress,typed kernel symbol,0,0,0
+after,5231,console_locked,typed kernel symbol,1,0,1
+after,5231,console_may_schedule,typed kernel symbol,1,0,1
+after,5231,console_srcu_srcu_usage,typed kernel symbol,0,0,0
+after,2264,ftrace_poke_late,encoded value lacks checked failure exit,0,0,0
+after,2815,pause_on_oops_flag,encoded value lacks checked failure exit,0,0,0
+after,12359,ioremap_max_page_shift,encoded value lacks checked failure exit,0,0,0
+after,12376,vmap_nodes,typed kernel symbol,0,0,0
+after,12376,nr_vmap_nodes,typed kernel symbol,0,0,0
+after,12376,vmap_zone_size,encoded value lacks checked failure exit,0,0,0
+after,12376,single,source initializer only,0,0,0
+after,2063,multi_checked,encoded value lacks checked failure exit,0,0,0
+after,18022,want_console,typed kernel symbol,0,0,0
+after,18022,fg_console,typed kernel symbol,0,0,0
+after,18022,vc_cons,typed kernel symbol,0,0,0
+after,18022,do_poke_blanked_console,typed kernel symbol,0,0,0
+after,18022,scrollback_delta,typed kernel symbol,0,0,0
+after,18022,blank_timer_expired,encoded value lacks checked failure exit,0,0,0
+after,18022,vt_notifier_list,typed kernel symbol,0,0,0
+after,6858,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+after,6858,ftrace_start_up,typed kernel symbol,0,0,0
+after,6858,empty_hash,typed kernel symbol,0,0,0
+after,6858,empty_buckets,typed kernel symbol,0,0,0
+after,5156,console_may_schedule,encoded value lacks checked failure exit,0,0,0
+after,5156,prb,typed kernel symbol,0,0,0
+after,5156,_printk_rb_static_descs,typed kernel symbol,0,0,0
+after,5156,_printk_rb_static_infos,physical layout mismatch,0,0,0
+after,5156,__log_buf,typed kernel symbol,0,0,0
+after,5156,printk_rb_static,source initializer only,0,0,0
+after,5156,_printk_rb_static_infos,source initializer only,0,0,0
+after,1198,noreplace_smp,encoded value lacks checked failure exit,0,0,0
+after,1198,__cpu_present_mask,typed kernel symbol,0,0,0
+after,1198,setup_max_cpus,typed kernel symbol,0,0,0
+after,1198,uniproc_patched,typed kernel symbol,0,0,0
+after,1198,.str.3,missing or ambiguous image VAR,0,0,0
+after,1198,alternatives_patched,typed kernel symbol,0,0,0
+after,7024,ftrace_disabled,encoded value lacks checked failure exit,0,0,0
+after,7024,show_ftrace_seq_ops,typed kernel symbol,0,0,0
+after,7024,ftrace_pages_start,typed kernel symbol,0,0,0
+after,7024,global_ops,typed kernel symbol,0,0,0
+after,7024,empty_hash,typed kernel symbol,0,0,0
+after,7024,empty_buckets,typed kernel symbol,0,0,0
+after,2259,ftrace_poke_late,typed kernel symbol,1,0,1
+after,12316,__num_online_cpus,typed kernel symbol,0,0,0
+after,12316,nr_vmap_nodes,typed kernel symbol,0,0,0
+after,12316,vmap_lazy_nr,typed kernel symbol,0,0,0
+after,12316,vmap_nodes,typed kernel symbol,0,0,0
+after,12316,vmap_zone_size,encoded value lacks checked failure exit,0,0,0
+after,12316,__tracepoint_free_vmap_area_noflush,typed kernel symbol,0,0,0
+after,12316,drain_vmap_work,typed kernel symbol,0,0,0
+after,12316,__tpstrtab_free_vmap_area_noflush,typed kernel symbol,0,0,0
+after,12316,__SCK__tp_func_free_vmap_area_noflush,typed kernel symbol,0,0,0
+after,12316,single,source initializer only,0,0,0
+after,7529,buffers_allocated,encoded value lacks checked failure exit,0,0,0
+after,5191,console_locked,encoded value lacks checked failure exit,0,0,0
+after,4559,__cpu_online_mask,typed kernel symbol,0,0,0
+after,4559,cpu_idle_force_poll,typed kernel symbol,0,0,0
+after,18021,blank_timer_expired,typed kernel symbol,1,0,1
+after,18021,console_work,typed kernel symbol,0,0,0
+after,2793,crash_smp_send_stop.cpus_stopped,uncomposed variable contract,0,0,0
+after,5232,console_may_schedule,typed kernel symbol,1,0,1
+after,5232,legacy_allow_panic_sync,typed kernel symbol,0,0,0
+after,6498,clocksource_mutex,typed kernel symbol,0,0,0
+after,6498,curr_clocksource,typed kernel symbol,0,0,0
+after,6498,finished_booting,typed kernel symbol,1,0,1

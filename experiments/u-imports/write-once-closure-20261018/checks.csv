@@ -1,0 +1,11 @@
+check,count,result,executed
+original host retention controls,16,pass,host
+native and named retention controls,40,pass,host
+old plugin loses named private root,1,expected assertion,host
+corrected before complete original source loads,18,3 admitted,KVM
+corrected after complete original source loads,19,3 admitted,KVM
+superseded wrong combined-TU scope loads,37,not used for paired result,KVM
+representative native inputs,2048,both BPF variants equal,separate native KVM
+representative BPF test-run calls,4096,all outputs equal native,KVM
+initialization entry offers,3,outside live core text,host entry preparation
+new in-place links,0,no credit,none

@@ -37,7 +37,10 @@ def prepare_sources(args,rows):
     for index,((build,command,source),selected)in enumerate(groups.items()):
         work=args.work/'frontend'/str(index);logs=args.out/'frontend'/str(index)
         work.mkdir(parents=True,exist_ok=True);logs.mkdir(parents=True,exist_ok=True)
-        environment=dict(os.environ,EBPFOS_NATIVE_SET=str(args.native_set),EBPFOS_TYPE_BTF=str(args.btf))
+        roots=work/'requested-functions.txt'
+        roots.write_text(''.join(row['function']+'\n'for row in selected))
+        environment=dict(os.environ,EBPFOS_NATIVE_SET=str(args.native_set),EBPFOS_TYPE_BTF=str(args.btf),
+                         EBPFOS_SOURCE_ROOTS=str(roots.resolve()))
         environment.pop('EBPFOS_STOCK_SOURCE_SCOPES',None)
         if args.source_scopes:environment['EBPFOS_STOCK_SOURCE_SCOPES']=str(args.source_scopes)
         def command_run(label,argv):

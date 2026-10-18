@@ -1,0 +1,4 @@
+function,module,status,stage,reason
+__initstub__kmod_vmstat__471_2231_vmstat_late_init7,,native,emit,native-entry: outside_live_core_text
+setup_noreplace_smp,,native,emit,native-entry: outside_live_core_text
+set_nohugeiomap,,native,emit,native-entry: outside_live_core_text

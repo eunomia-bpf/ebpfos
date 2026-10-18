@@ -1,0 +1,91 @@
+function,symbol,before,after
+do_idle,initialized,uncomposed variable contract,absent from later binding rows; no proof credit
+clear_sched_clock_stable,__sched_clock_stable_early,uncomposed variable contract,typed kernel symbol
+amd_pmu_handle_irq,perf_nmi_window,uncomposed variable contract,encoded value lacks checked failure exit
+setup_noreplace_smp,noreplace_smp,uncomposed variable contract,typed kernel symbol
+alternative_instructions,noreplace_smp,uncomposed variable contract,encoded value lacks checked failure exit
+tsc_setup,tsc_force_recalibrate,uncomposed variable contract,typed kernel symbol
+tsc_cs_tick_stable,tsc_unstable,uncomposed variable contract,encoded value lacks checked failure exit
+check_tsc_unstable,tsc_unstable,uncomposed variable contract,encoded value lacks checked failure exit
+init_tsc_clocksource,tsc_force_recalibrate,uncomposed variable contract,encoded value lacks checked failure exit
+init_tsc_clocksource,tsc_unstable,uncomposed variable contract,encoded value lacks checked failure exit
+unsynchronized_tsc,tsc_unstable,uncomposed variable contract,encoded value lacks checked failure exit
+unsynchronized_tsc,multi_checked,uncomposed variable contract,absent from later binding rows; no proof credit
+calibrate_delay_is_known,tsc_unstable,uncomposed variable contract,encoded value lacks checked failure exit
+apic_is_clustered_box,multi_checked,uncomposed variable contract,encoded value lacks checked failure exit
+mp_map_pin_to_irq,ioapic_initialized,uncomposed variable contract,absent from later binding rows; no proof credit
+ftrace_arch_code_modify_prepare,ftrace_poke_late,uncomposed variable contract,typed kernel symbol
+ftrace_arch_code_modify_post_process,ftrace_poke_late,uncomposed variable contract,typed kernel symbol
+ftrace_modify_code_direct,ftrace_poke_late,uncomposed variable contract,encoded value lacks checked failure exit
+crash_smp_send_stop,crash_smp_send_stop.cpus_stopped,uncomposed variable contract,uncomposed variable contract
+oops_may_print,pause_on_oops_flag,uncomposed variable contract,encoded value lacks checked failure exit
+do_oops_enter_exit,pause_on_oops_flag,uncomposed variable contract,encoded value lacks checked failure exit
+strict_iomem,strict_iomem_checks,uncomposed variable contract,typed kernel symbol
+resource_is_exclusive,strict_iomem_checks,uncomposed variable contract,encoded value lacks checked failure exit
+console_msg_format_setup,console_msg_format,uncomposed variable contract,typed kernel symbol
+vprintk_emit,console_may_schedule,uncomposed variable contract,typed kernel symbol
+console_trylock,console_may_schedule,uncomposed variable contract,typed kernel symbol
+console_trylock,console_locked,uncomposed variable contract,typed kernel symbol
+console_unlock,console_may_schedule,uncomposed variable contract,encoded value lacks checked failure exit
+__console_unlock,console_locked,uncomposed variable contract,typed kernel symbol
+console_lock,console_may_schedule,uncomposed variable contract,typed kernel symbol
+console_lock,console_locked,uncomposed variable contract,typed kernel symbol
+get_init_console_seq,keep_bootcon,uncomposed variable contract,encoded value lacks checked failure exit
+is_console_locked,console_locked,uncomposed variable contract,encoded value lacks checked failure exit
+console_unblank,console_may_schedule,uncomposed variable contract,typed kernel symbol
+console_unblank,console_locked,uncomposed variable contract,typed kernel symbol
+console_flush_on_panic,console_may_schedule,uncomposed variable contract,typed kernel symbol
+do_sys_settimeofday64,do_sys_settimeofday64.firsttime,uncomposed variable contract,uncomposed variable contract
+clocksource_unbind,watchdog_running,uncomposed variable contract,encoded value lacks checked failure exit
+clocksource_select_watchdog,watchdog_running,uncomposed variable contract,encoded value lacks checked failure exit
+__clocksource_unstable,finished_booting,uncomposed variable contract,encoded value lacks checked failure exit
+__clocksource_watchdog_kthread,watchdog_running,uncomposed variable contract,encoded value lacks checked failure exit
+clocksource_done_booting,finished_booting,uncomposed variable contract,typed kernel symbol
+tick_broadcast_control,tick_broadcast_forced,uncomposed variable contract,encoded value lacks checked failure exit
+__ftrace_hash_update_ipmodify,ftrace_disabled,uncomposed variable contract,absent from later binding rows; no proof credit
+__ftrace_hash_rec_update,ftrace_disabled,uncomposed variable contract,absent from later binding rows; no proof credit
+free_ftrace_hash,ftrace_disabled,uncomposed variable contract,absent from later binding rows; no proof credit
+ftrace_startup,ftrace_disabled,uncomposed variable contract,encoded value lacks checked failure exit
+ftrace_set_hash,ftrace_disabled,uncomposed variable contract,encoded value lacks checked failure exit
+alloc_and_copy_ftrace_hash,ftrace_disabled,uncomposed variable contract,absent from later binding rows; no proof credit
+match_records,ftrace_disabled,uncomposed variable contract,encoded value lacks checked failure exit
+ftrace_kill,ftrace_disabled,uncomposed variable contract,typed kernel symbol
+ftrace_modify_all_code,ftrace_disabled,uncomposed variable contract,absent from later binding rows; no proof credit
+ftrace_startup_subops,ftrace_disabled,uncomposed variable contract,encoded value lacks checked failure exit
+ftrace_shutdown_subops,ftrace_disabled,uncomposed variable contract,encoded value lacks checked failure exit
+ftrace_regex_open,ftrace_disabled,uncomposed variable contract,encoded value lacks checked failure exit
+t_start,ftrace_disabled,uncomposed variable contract,encoded value lacks checked failure exit
+t_next,ftrace_disabled,uncomposed variable contract,encoded value lacks checked failure exit
+ftrace_regex_write,ftrace_disabled,uncomposed variable contract,encoded value lacks checked failure exit
+ftrace_graph_set_hash,ftrace_disabled,uncomposed variable contract,encoded value lacks checked failure exit
+ftrace_graph_notrace_open,ftrace_disabled,uncomposed variable contract,encoded value lacks checked failure exit
+ftrace_graph_open,ftrace_disabled,uncomposed variable contract,encoded value lacks checked failure exit
+ftrace_avail_addrs_open,ftrace_disabled,uncomposed variable contract,encoded value lacks checked failure exit
+ftrace_avail_open,ftrace_disabled,uncomposed variable contract,encoded value lacks checked failure exit
+ftrace_is_dead,ftrace_disabled,uncomposed variable contract,encoded value lacks checked failure exit
+trace_printk_start_comm,buffers_allocated,uncomposed variable contract,encoded value lacks checked failure exit
+trace_printk_start_stop_comm,buffers_allocated,uncomposed variable contract,encoded value lacks checked failure exit
+event_trace_enable,buffers_allocated,uncomposed variable contract,absent from later binding rows; no proof credit
+perf_pmu_free,pmu_bus_running,uncomposed variable contract,encoded value lacks checked failure exit
+perf_pmu_register,pmu_bus_running,uncomposed variable contract,encoded value lacks checked failure exit
+perf_event_sysfs_init,pmu_bus_running,uncomposed variable contract,typed kernel symbol
+__initstub__kmod_vmstat__471_2231_vmstat_late_init7,vmstat_late_init_done,uncomposed variable contract,typed kernel symbol
+vmstat_cpu_online,vmstat_late_init_done,uncomposed variable contract,encoded value lacks checked failure exit
+set_nohugeiomap,ioremap_max_page_shift,uncomposed variable contract,typed kernel symbol
+free_vmap_block,vmap_zone_size,uncomposed variable contract,encoded value lacks checked failure exit
+free_vmap_area_noflush,vmap_zone_size,uncomposed variable contract,encoded value lacks checked failure exit
+find_unlink_vmap_area,vmap_zone_size,uncomposed variable contract,encoded value lacks checked failure exit
+find_vmap_area,vmap_zone_size,uncomposed variable contract,encoded value lacks checked failure exit
+vm_map_ram,vmap_zone_size,uncomposed variable contract,encoded value lacks checked failure exit
+vmap_page_range,ioremap_max_page_shift,uncomposed variable contract,encoded value lacks checked failure exit
+ioremap_page_range,ioremap_max_page_shift,uncomposed variable contract,absent from later binding rows; no proof credit
+find_vmap_area_exceed_addr_lock,vmap_zone_size,uncomposed variable contract,encoded value lacks checked failure exit
+pcpu_get_vm_areas,vmap_zone_size,uncomposed variable contract,encoded value lacks checked failure exit
+vgacon_save_screen,vgacon_save_screen.vga_bootup_console,uncomposed variable contract,uncomposed variable contract
+blank_screen_t,blank_timer_expired,uncomposed variable contract,typed kernel symbol
+console_callback,blank_timer_expired,uncomposed variable contract,encoded value lacks checked failure exit
+poke_blanked_console,blank_timer_expired,uncomposed variable contract,typed kernel symbol
+poke_blanked_console,ignore_poke,uncomposed variable contract,encoded value lacks checked failure exit
+do_blank_screen,blank_timer_expired,uncomposed variable contract,typed kernel symbol
+tioclinux,ignore_poke,uncomposed variable contract,typed kernel symbol
+fw_devlink_sync_state_setup,fw_devlink_sync_state,uncomposed variable contract,typed kernel symbol

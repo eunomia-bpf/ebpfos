@@ -16,6 +16,7 @@ def main():
     plugin = args.plugin.resolve()
     environment = dict(os.environ)
     environment.pop("EBPFOS_NATIVE_SET", None)
+    environment.pop("EBPFOS_SOURCE_ROOTS", None)
     with tempfile.TemporaryDirectory(prefix="native-source-retention-") as directory:
         work = Path(directory)
         source = work / "source.c"
@@ -26,12 +27,20 @@ static __attribute__((always_inline)) inline int native_selected(unsigned int in
     *output = effect(index);
     return index;
 }
-int entry(void) { return native_selected(7, (void *)0); }
+static __attribute__((always_inline)) inline int requested(unsigned int index, unsigned long long *output)
+{
+    *output = effect(index + 3);
+    return index ^ 19;
+}
+int entry(void) { return native_selected(7, (void *)0) + requested(11, (void *)0); }
 int untouched(unsigned int value) { return value * 13 + 17; }
 """)
         selection = work / "set.def"
         selection.write_text("NATIVE_FUNCTION(native_selected, native_selected, 0)\n")
         selected_environment = {**environment, "EBPFOS_NATIVE_SET": str(selection)}
+        requested = work / "requested.txt"
+        requested.write_text("requested\nnative_selected\nrequested\n")
+        requested_environment = {**environment, "EBPFOS_SOURCE_ROOTS": str(requested)}
 
         def run(command, env):
             return subprocess.check_output(list(map(str, command)), env=env, stderr=subprocess.STDOUT)
@@ -53,6 +62,23 @@ int untouched(unsigned int value) { return value * 13 + 17; }
                 assert re.search(r"call .*i32 @native_selected\(i32 [^,]*7, ptr [^)]*null\)", ir), ir
                 assert "@llvm.compiler.used" in ir
                 before = run(["llvm-dis-18", baseline, "-o", "-"], environment).decode()
+                assert not re.search(r"define [^\n]*@requested\(", before)
+                for label, selected in (("named", requested_environment),
+                                        ("combined", {**selected_environment, **requested_environment})):
+                    named = work / (label + ".bc")
+                    run([*command, "-fpass-plugin=" + str(plugin), "-o", named], selected)
+                    named_ir = run(["llvm-dis-18", named, "-o", "-"], environment).decode()
+                    assert re.search(r"define .*i32 @requested\(i32 [^,]*, ptr [^)]*\)", named_ir), named_ir
+                    assert re.search(r"call .*i32 @requested\(i32 [^,]*11, ptr [^)]*null\)", named_ir), named_ir
+                    assert re.search(r"define .*i32 @native_selected\(i32 [^,]*, ptr [^)]*\)", named_ir), named_ir
+                    one = work / (label + "-once.bc")
+                    two = work / (label + "-twice.bc")
+                    run(["opt-18", "-load-pass-plugin=" + str(plugin), "-passes=ebpfos-native-source,verify",
+                         named, "-o", one], selected)
+                    run(["opt-18", "-load-pass-plugin=" + str(plugin), "-passes=ebpfos-native-source,verify",
+                         one, "-o", two], selected)
+                    assert one.read_bytes() == two.read_bytes(), label + " named retention changed twice"
+                    count += 3
                 pattern = r"define [^\n]*@untouched\([^\n]*\).*?^}"
                 normalize = lambda body: "\n".join(
                     re.sub(r"!dbg !\d+|#\d+", "", line)
@@ -68,7 +94,7 @@ int untouched(unsigned int value) { return value * 13 + 17; }
                      once, "-o", twice], selected_environment)
                 assert once.read_bytes() == twice.read_bytes(), "retention was not idempotent"
                 count += 4
-        print(f"{count} host controls pass: constant-call ABI, absent selection, untouched body, idempotence; O2/Os and LTO")
+        print(f"{count} host controls pass: constant-call ABI, absent selection, named private roots, native/named union, untouched body, idempotence; O2/Os and LTO")
 
 
 if __name__ == "__main__":

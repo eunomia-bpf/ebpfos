@@ -10,6 +10,9 @@
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/raw_ostream.h"
+#include "llvm/Support/MemoryBuffer.h"
+#include "llvm/Support/ErrorHandling.h"
+#include <set>
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include <cstdlib>
 
@@ -19,17 +22,33 @@ namespace {
 struct NativeSourceBoundaries : PassInfoMixin<NativeSourceBoundaries> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     const char *path = std::getenv("EBPFOS_NATIVE_SET");
-    if (!path)
+    const char *roots = std::getenv("EBPFOS_SOURCE_ROOTS");
+    if (!path && !roots)
       return PreservedAnalyses::all();
-    auto list = ebpfos::native_set::read(path);
+    std::set<std::string> selected;
+    if (path)
+      for (const auto &entry : ebpfos::native_set::read(path).sources)
+        selected.insert(entry.first);
+    // Extraction occurs after optimization. Requested private definitions
+    // need the same complete source ABI as native boundaries: otherwise
+    // inlining or argument specialization can erase the named replacement.
+    if (roots) {
+      auto input = MemoryBuffer::getFile(roots);
+      if (!input)
+        report_fatal_error(Twine("cannot read requested source roots: ") + input.getError().message());
+      SmallVector<StringRef, 16> names;
+      input.get()->getBuffer().split(names, '\n');
+      for (auto name : names)
+        if (!name.trim().empty()) selected.insert(name.trim().str());
+    }
     unsigned scopes = ebpfos::native_set::lowerStockSourceScopes(module);
     unsigned retained = 0;
     SmallPtrSet<GlobalValue *, 16> used;
     SmallVector<GlobalValue *, 16> existing;
     collectUsedGlobalVariables(module, existing, true);
     used.insert(existing.begin(), existing.end());
-    for (const auto &entry : list.sources) {
-      auto *function = module.getFunction(entry.first);
+    for (const auto &name : selected) {
+      auto *function = module.getFunction(name);
       if (!function || function->isDeclaration())
         continue;
       bool changed = function->hasFnAttribute(Attribute::AlwaysInline) ||

@@ -1,0 +1,5 @@
+function,compiled,own_body_verdict,cause,instruction,owner,source
+__mod_zone_page_state,1,rejected,"other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",23,V,experiments/wk-whole-kernel/open-image/wk-open-image-20261018T032107Z/batch-0180.csv
+_prb_read_valid,0,not_compiled,native-boundary: outside original function lacks a checked native binding,,P,experiments/wk-whole-kernel/open-image/wk-open-image-20261018T032107Z/batch-0082.csv
+pcpu_chunk_refresh_hint,0,not_compiled,native-boundary: outside original function lacks a checked native binding,,P,experiments/wk-whole-kernel/open-image/wk-open-image-20261018T032107Z/batch-0182.csv
+pcpu_next_md_free_region,1,admitted,,,,experiments/wk-whole-kernel/open-image/wk-open-image-20261018T032107Z/batch-0182.csv
