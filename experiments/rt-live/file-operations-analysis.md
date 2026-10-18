@@ -177,3 +177,15 @@ paths become historical after post-push retirement.
 The five accepted relocated component/field triples also remain under
 `artifacts/`,with their actual sleepable-syscall load context.
 [Retained artifacts](file-operations-data/artifacts.csv).
+
+Post-push cleanup retired759 owned files/755,585,024 allocated
+bytes:the scoped file-growth build,expanded guest/code/assembly raw,and both
+failed constructor variants. Before retirement,assembler-inputs.zip freezes
+the generated resolver source/headers,compiled L1 units and linker configuration.
+All three replay ZIPs have unique members and pass CRC;all23 retained
+archive/image/component/dependency paths keep identical SHA256s. Post-retirement
+archive readback recovers13,794 passing final child checks,the21-export/31-graph
+views and first-candidate refusal. Two RT build roots remain.
+[Cleanup](file-operations-data/cleanup.csv),
+[retained paths](file-operations-data/retained.csv),
+[post-retirement readback](file-operations-data/cleanup-readback.csv).
