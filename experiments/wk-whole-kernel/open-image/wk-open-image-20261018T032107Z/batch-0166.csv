@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+10632,perf_bp_event,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10633,__x64_sys_perf_event_open,0,not_compiled,,codegen: unsupported argument ABI,,,V
+10634,perf_copy_attr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10635,find_lively_task_by_vpid,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),58,58,V
+10636,perf_event_set_clock,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10637,perf_check_permission,1,rejected,-22,ownership: # must be referenced or trusted,19,19,U
+10638,perf_event_set_output,1,admitted,0,,,,
+10639,perf_event_validate_size,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,141,141,U
+10640,perf_get_aux_event,1,admitted,0,,,,
+10641,perf_event__id_header_size,1,admitted,0,,,,
+10642,put_task_struct.11410,1,rejected,-22,other: arg1 expected pointer to func,26,26,V
+10643,ktime_get_boottime_ns,1,admitted,0,,,,
+10644,ktime_get_clocktai_ns,1,admitted,0,,,,
+10645,ktime_get_real_ns,1,admitted,0,,,,
+10646,perf_read,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10647,perf_poll,0,not_compiled,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,SC
+10648,perf_ioctl,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10649,perf_mmap,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10650,perf_release,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,10,V
+10651,perf_fasync,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10652,perf_mmap_rb,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10653,perf_mmap_calc_limits,1,rejected,-22,ownership: # must be referenced or trusted,85,85,U
+10654,vm_flags_set,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,2,V
+10655,map_range,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10656,perf_mmap_unaccount,1,rejected,-13,other: pointer store: destination is not writable,34,34,V
+10657,perf_mmap_close,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10658,__perf_pmu_output_stop,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10659,__perf_event_output_stop,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,35,35,V
+10660,perf_mmap_open,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',39,39,V
+10661,perf_mmap_may_split,1,admitted,0,,,,
+10662,perf_mmap_pfn_mkwrite,1,admitted,0,,,,
+10663,perf_event_modify_attr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10664,perf_event_modify_breakpoint,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10665,__perf_read_group_add,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10666,perf_event_exit_task,1,rejected,-13,other: pointer store: destination is not writable,30,30,V
+10667,perf_event_exit_task_context,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,44,44,V
+10668,perf_event_free_task,1,admitted,0,,,,
+10669,perf_event_delayed_put,1,admitted,0,,,,
+10670,perf_event_get,1,rejected,-22,ownership: # must be referenced or trusted,14,14,U
+10671,perf_get_event,1,admitted,0,,,,
+10672,perf_event_attrs,1,admitted,0,,,,
+10673,perf_event_init_task,1,rejected,-22,ownership: # must be referenced or trusted,57,57,U
+10674,inherit_task_group,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10675,inherit_event,0,not_compiled,,codegen: unsupported argument ABI,,,V
+10676,perf_event_init_cpu,1,rejected,-22,ownership: # must be referenced or trusted,34,34,U
+10677,perf_event_exit_cpu,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10678,__perf_event_exit_context,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,19,19,V
+10679,perf_event_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10680,perf_unwind_deferred_callback,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10681,perf_event_init_all_cpus,1,rejected,-13,other: cannot access ptr member heap_default with moff # in struct perf_cpu_context with off # si,128,128,V
+10682,perf_reboot,1,admitted,0,,,,
+10683,task_clock_event_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10684,task_clock_event_add,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10685,task_clock_event_del,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10686,task_clock_event_start,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10687,task_clock_event_stop,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10688,task_clock_event_read,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10689,task_clock_event_update,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,46,46,U
+10690,perf_swevent_cancel_hrtimer,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10691,perf_swevent_start_hrtimer,1,rejected,-22,other: kernel function hrtimer_start_range_ns args## expected pointer to STRUCT hrtimer but # has,21,21,V
+10692,perf_swevent_init_hrtimer,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10693,perf_swevent_hrtimer,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10694,perf_swevent_destroy_hrtimer,1,rejected,-22,ownership: # must be referenced or trusted,10,10,U
+10695,cpu_clock_event_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
