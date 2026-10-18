@@ -1,0 +1,5 @@
+# Pointer-equality source screen
+
+The largest current U ownership group has354 saved functions. A read-only LLVM query checks those plus118 unwritable pointer destinations and58 read-only writes:530 original source bodies in the sole WK run's prepared native IR. It materializes only those bodies, checks EQ/NE pointer branch edges and dominance, and searches actual dominated uses of a weaker pointer equal to an argument, allocation or call result. **Eligible equalities0; transform withheld.** There is no compiler rule, annotation, field hint, KVM, admission or in-place gain. This source query is not proof that no later compiler shape can expose an equality. No whole-image compilation/admission batch ran.
+
+Raw query source, exact command and output are under `results/u-pointer-equality-20261018/`. The first host build collided with LLVM's rank template; renaming the helper repairs that diagnostic. The query grants no trust based on pointer type or field spelling. Continue the actual typed-offset access group instead.
