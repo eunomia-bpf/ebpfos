@@ -1,0 +1,2 @@
+first_version,manifest_versions,offered_versions,eligible_versions,refused_versions,count_source,runtime_change
+8,24,16,15,1,remaining JSON manifest range;~0u default;no per-entry count configuration,cold loader only;prototype/entry/context/refusal checks unchanged

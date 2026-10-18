@@ -1,0 +1,4 @@
+function,scope
+__x64_sys_arch_prctl,FS/GS state on real syscall path;pointer/code errors;fork/pthread/exec/code rollback
+__x64_sys_ioperm,CONFIG_X86_IOPL_IOPERM=n;configured ENOSYS body only;no enabled port-I/O claim
+__x64_sys_iopl,CONFIG_X86_IOPL_IOPERM=n;configured ENOSYS body only;no enabled port-I/O claim

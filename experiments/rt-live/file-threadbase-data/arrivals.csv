@@ -1,0 +1,4 @@
+version,function,source,previous_class,load_rc,linked_in_task_view,native_entry_calls,new_whole_image_name
+21,__x64_sys_arch_prctl,results/rt-context8459-20261016-01/artifacts/__x64_sys_arch_prctl,already globally linked;not in the per-process component,0,1,490,0
+22,__x64_sys_ioperm,results/rt-image-intake-20261017-01/batch-05/artifacts/__x64_sys_ioperm,already globally linked;not in the per-process component,0,1,2,0
+23,__x64_sys_iopl,results/rt-image-intake-20261017-01/batch-05/artifacts/__x64_sys_iopl,already globally linked;not in the per-process component,0,1,2,0

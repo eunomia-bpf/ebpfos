@@ -1,0 +1,11 @@
+operation,result,detail,scope
+fields-21-whole-layout-refused,6,no unique equal native storage layout for 34212 __percpu_layout,host preparation;no KVM credit
+fields-21,0,,host preparation;no KVM credit
+fields-22,0,,host preparation;no KVM credit
+fields-23,0,,host preparation;no KVM credit
+rebase-21,0,,host preparation;no KVM credit
+rebase-22,0,,host preparation;no KVM credit
+rebase-23,0,,host preparation;no KVM credit
+emit-21,0,,host preparation;no KVM credit
+emit-22,0,,host preparation;no KVM credit
+emit-23,0,,host preparation;no KVM credit

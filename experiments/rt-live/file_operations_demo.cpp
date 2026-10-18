@@ -11,6 +11,7 @@
 #include <sys/resource.h>
 #include <linux/falloc.h>
 #include <pthread.h>
+#include <asm/prctl.h>
 struct SplitShared {
  std::atomic<unsigned> start{0},selected[2]{{0},{0}},sources_closed{0},split{0},resize_ready[2]{{0},{0}},shrunk{0},fault_checked[2]{{0},{0}},grown{0};
  std::atomic<unsigned> selection_stage{0},suspend_ready[2]{{0},{0}},exits_done[2]{{0},{0}};
@@ -44,10 +45,14 @@ struct ExitReceipt {
  std::atomic<unsigned> ready{0},thread_exited{0};
  int kind,backing;off_t offset;pid_t tid=0;
  long identity=-1,byte=-1;int joined=0,main_survived=0,asleep=0,bpf_stack=0;
+ unsigned long expected_gs=0;int gs_inherited=0,gs_changed=0,main_gs_kept=0;
 };
 static void *split_exit_thread(void *argument){
  auto &r=*(ExitReceipt*)argument;r.tid=syscall(SYS_gettid);r.identity=syscall(SYS_getuid);
  unsigned char byte=0;r.byte=pread(r.backing,&byte,1,r.offset)==1?byte:-1;
+ unsigned long inherited=0,changed=0,private_base=(unsigned long)&r;
+ r.gs_inherited=!syscall(SYS_arch_prctl,ARCH_GET_GS,&inherited)&&inherited==r.expected_gs;
+ r.gs_changed=!syscall(SYS_arch_prctl,ARCH_SET_GS,private_base)&&!syscall(SYS_arch_prctl,ARCH_GET_GS,&changed)&&changed==private_base;
  r.ready.store(1);
  if(!r.kind){r.thread_exited.store(1);syscall(SYS_exit,41);_exit(124);}
  for(;;)syscall(SYS_pause);
@@ -72,6 +77,9 @@ static int split_child(unsigned g,int command,int backing,int original,int targe
  std::vector<gid_t> original_groups(group_count);if(getgroups(group_count,original_groups.data())!=group_count)return 56;
  check(0,"setpgid",setpgid(0,0),0);check(0,"process-group",getpgrp()==getpid(),1);
  struct sigaction action{};action.sa_handler=signal_handler;sigemptyset(&action.sa_mask);if(sigaction(SIGUSR1,&action,nullptr))return 22;
+ unsigned long initial_fs=0,initial_gs=0;
+ check(0,"threadbase-native-fs",syscall(SYS_arch_prctl,ARCH_GET_FS,&initial_fs),0);
+ check(0,"threadbase-native-gs",syscall(SYS_arch_prctl,ARCH_GET_GS,&initial_gs),0);
  rt_task_view_owner owner=RT_TASK_VIEW_OWNER_INITIALIZER;
  rt_task_view_effect_trial effect=RT_TASK_VIEW_EFFECT_TRIAL_INITIALIZER;
  check(0,"select-derived",compiled?rt_task_view_select(manager.object,derived[g]):0,0);s->selected[g].store(1);
@@ -84,6 +92,15 @@ static int split_child(unsigned g,int command,int backing,int original,int targe
  component.close_producers();for(int i=0;i<2;++i)if(derived[i]>=0)::close(derived[i]);close(parent);s->sources_closed.fetch_add(1);
  if(!split_await([&]{return s->sources_closed.load()==2;}))return 24;
  errno=0;long paused=syscall(SYS_pause);check(0,"pause-interrupted",paused==-1&&errno==EINTR,1);
+ unsigned long desired_gs=(unsigned long)s+8*g,got_gs=0;
+ check(0,"threadbase-set-gs",syscall(SYS_arch_prctl,ARCH_SET_GS,desired_gs),0);
+ check(0,"threadbase-get-gs",syscall(SYS_arch_prctl,ARCH_GET_GS,&got_gs),0);check(0,"threadbase-gs-selected",got_gs==desired_gs,1);
+ errno=0;check(0,"threadbase-bad-pointer",syscall(SYS_arch_prctl,ARCH_GET_GS,(void*)1)==-1&&errno==EFAULT,1);
+ errno=0;check(0,"threadbase-bad-code",syscall(SYS_arch_prctl,-1,0)==-1&&errno==EINVAL,1);
+ // These original arch syscall bodies are configured ENOSYS implementations.
+ // Exercise their actual entries without claiming enabled port-I/O support.
+ errno=0;check(0,"threadbase-ioperm-disabled",syscall(SYS_ioperm,0,0,0)==-1&&errno==ENOSYS,1);
+ errno=0;check(0,"threadbase-iopl-disabled",syscall(SYS_iopl,0)==-1&&errno==ENOSYS,1);
  unsigned long initial=policy_query();check(0,"initial-policy",initial,0);unsigned long policy=g?0:uname26;
  struct stat a{},b{};if(fstat(backing,&a)||fstat(original,&b))return 26;
  for(unsigned round=0;round<split_rounds;++round){
@@ -97,6 +114,8 @@ static int split_child(unsigned g,int command,int backing,int original,int targe
   for(unsigned page=0;page<split_pages;++page)common[page*4096+g*64]=1+round+96*g;
   s->written[g].store(round+1,std::memory_order_release);if(!split_await([&]{return s->written[1-g].load(std::memory_order_acquire)>=round+1;}))return 28;
   if(!g){check(round,"set-shared-cursor",lseek(backing,round+1,SEEK_SET),round+1);s->cursor.store(round+1);}else if(!split_await([&]{return s->cursor.load()>=round+1;}))return 29;
+  unsigned long fs=0,gs=0;check(round,"threadbase-fs-read",syscall(SYS_arch_prctl,ARCH_GET_FS,&fs),0);check(round,"threadbase-fs-preserved",fs==initial_fs,1);
+  check(round,"threadbase-gs-read",syscall(SYS_arch_prctl,ARCH_GET_GS,&gs),0);check(round,"threadbase-gs-preserved",gs==desired_gs,1);
   uid_t ruid=-1,euid=-1,suid=-1;gid_t rgid=-1,egid=-1,sgid=-1;
   check(round,"arrival-getresuid",syscall(SYS_getresuid,&ruid,&euid,&suid),0);
   check(round,"arrival-ruid",ruid,0);check(round,"arrival-euid",euid,0);check(round,"arrival-suid",suid,0);
@@ -133,21 +152,24 @@ static int split_child(unsigned g,int command,int backing,int original,int targe
  // Exercise both noreturn contracts on a real multithreaded child. Raw
  // exit kills only the helper thread;exit_group kills a blocked helper too.
  std::ofstream exits("/output/exit-callers-g"+std::to_string(g)+".csv");
- exits<<"group,kind,iteration,pid,tid,expected_status,status,joined,main_survived,thread_asleep,bpf_stack,identity,byte,pass\n";
+ exits<<"group,kind,iteration,pid,tid,expected_status,status,joined,main_survived,thread_asleep,bpf_stack,identity,byte,gs_inherited,gs_changed,main_gs_kept,pass\n";
  for(unsigned kind=0;kind<2;++kind)for(unsigned i=0;i<8;++i){
   auto *r=new(mmap(nullptr,sizeof(ExitReceipt),PROT_READ|PROT_WRITE,MAP_SHARED|MAP_ANONYMOUS,-1,0))ExitReceipt{};
-  r->kind=kind;r->backing=backing;r->offset=1024+g*64+kind*16+i;unsigned char value=80+g*32+kind*8+i;
+  r->kind=kind;r->backing=backing;r->expected_gs=desired_gs;r->offset=1024+g*64+kind*16+i;unsigned char value=80+g*32+kind*8+i;
   check(split_rounds,"exit-shared-byte-set",pwrite(backing,&value,1,r->offset),1);
   int expected_status=17+g+kind;pid_t child=fork();
   if(!child){pthread_t thread;if(pthread_create(&thread,nullptr,split_exit_thread,r))_exit(120);
    if(!split_await([&]{return r->ready.load();}))_exit(121);
-   if(!kind){r->joined=pthread_join(thread,nullptr)==0;r->main_survived=1;_exit(expected_status);}
+   if(!kind){r->joined=pthread_join(thread,nullptr)==0;r->main_survived=1;unsigned long main_gs=0;r->main_gs_kept=!syscall(SYS_arch_prctl,ARCH_GET_GS,&main_gs)&&main_gs==r->expected_gs;_exit(expected_status);}
    std::string stat,call,stack;r->asleep=sleeping(r->tid,stat,call,stack);r->bpf_stack=stack.find("bpf_prog_")!=std::string::npos;
+   unsigned long main_gs=0;r->main_gs_kept=!syscall(SYS_arch_prctl,ARCH_GET_GS,&main_gs)&&main_gs==r->expected_gs;
    syscall(SYS_exit_group,expected_status);_exit(122);
   }
   int status=0;bool reaped=child>0&&waitpid(child,&status,0)==child;
   check(split_rounds,"exit-child-reaped",reaped,1);check(split_rounds,"exit-status",reaped&&WIFEXITED(status)?WEXITSTATUS(status):-1,expected_status);
   check(split_rounds,"exit-thread-observed",r->ready.load()&&r->tid>0,1);
+  check(split_rounds,"threadbase-helper-inherited",r->gs_inherited,1);check(split_rounds,"threadbase-helper-private",r->gs_changed,1);check(split_rounds,"threadbase-main-private",r->main_gs_kept,1);
+  unsigned long parent_gs=0;check(split_rounds,"threadbase-parent-read",syscall(SYS_arch_prctl,ARCH_GET_GS,&parent_gs),0);check(split_rounds,"threadbase-parent-private",parent_gs==desired_gs,1);
   check(split_rounds,"exit-thread-identity",r->identity,0);check(split_rounds,"exit-thread-shared-byte",r->byte,value);
   check(split_rounds,"exit-contract",kind?r->asleep:r->joined&&r->main_survived&&r->thread_exited.load(),1);
   check(split_rounds,"exit-blocked-frame",kind?r->bpf_stack==int(compiled):1,1);
@@ -155,7 +177,7 @@ static int split_child(unsigned g,int command,int backing,int original,int targe
   unsigned char after=0;check(split_rounds,"exit-effect-read",pread(backing,&after,1,r->offset),1);check(split_rounds,"exit-effect-persists",after,value);
   check(split_rounds,"exit-keeps-shared-offset",lseek(backing,0,SEEK_CUR),split_rounds);
   bool ok=reaped&&WIFEXITED(status)&&WEXITSTATUS(status)==expected_status&&r->ready.load()&&r->identity==0&&r->byte==value&&(kind?r->asleep:r->joined&&r->main_survived)&&(!kind||r->bpf_stack==int(compiled));
-  exits<<g<<','<<(kind?"exit_group":"exit")<<','<<i<<','<<child<<','<<r->tid<<','<<expected_status<<','<<(reaped&&WIFEXITED(status)?WEXITSTATUS(status):-1)<<','<<r->joined<<','<<r->main_survived<<','<<r->asleep<<','<<r->bpf_stack<<','<<r->identity<<','<<r->byte<<','<<ok<<'\n';exits.flush();
+  exits<<g<<','<<(kind?"exit_group":"exit")<<','<<i<<','<<child<<','<<r->tid<<','<<expected_status<<','<<(reaped&&WIFEXITED(status)?WEXITSTATUS(status):-1)<<','<<r->joined<<','<<r->main_survived<<','<<r->asleep<<','<<r->bpf_stack<<','<<r->identity<<','<<r->byte<<','<<r->gs_inherited<<','<<r->gs_changed<<','<<r->main_gs_kept<<','<<ok<<'\n';exits.flush();
   munmap(r,sizeof(ExitReceipt));
  }
  // Every child write must finish before either process captures a full-file
@@ -318,6 +340,9 @@ static int split_child(unsigned g,int command,int backing,int original,int targe
   check(split_rounds,"length-restore-signal",sigaction(SIGXFSZ,&old,nullptr),0);
  }
  check(split_rounds,"restore-native",compiled?rt_task_view_owner_close(&owner,manager.object):0,0);
+ unsigned long restored_gs=0;check(split_rounds,"threadbase-after-code-restore",syscall(SYS_arch_prctl,ARCH_GET_GS,&restored_gs),0);check(split_rounds,"threadbase-state-kept",restored_gs==desired_gs,1);
+ check(split_rounds,"threadbase-restore-gs",syscall(SYS_arch_prctl,ARCH_SET_GS,initial_gs),0);
+ check(split_rounds,"threadbase-final-gs-read",syscall(SYS_arch_prctl,ARCH_GET_GS,&restored_gs),0);check(split_rounds,"threadbase-final-gs",restored_gs==initial_gs,1);
  struct stat actual{};check(split_rounds,"restored-stat",fstat(target,&actual),0);check(split_rounds,"split-persists",actual.st_ino==(g?b.st_ino:a.st_ino)&&actual.st_dev==(g?b.st_dev:a.st_dev),1);
  check(split_rounds,"snapshot-restored-a",memcmp(resize_a,resize_snapshot.data(),split_bytes),0);check(split_rounds,"snapshot-restored-b",memcmp(resize_b,resize_snapshot.data(),split_bytes),0);
  check(split_rounds,"inverse-keeps-ofd-cursor",lseek(backing,0,SEEK_CUR),split_rounds);check(split_rounds,"resize-unmap-a",munmap(resize_a,split_bytes),0);check(split_rounds,"resize-unmap-b",munmap(resize_b,split_bytes),0);
@@ -330,7 +355,7 @@ int main(int argc,char **argv){
  if(argc!=2)return 2;bool compiled=strcmp(argv[1],"original")!=0,immediate=!strcmp(argv[1],"immediate"),observed=!strcmp(argv[1],"compiled")||immediate;int errors=0;
  Loaded manager{};rt_task_component_views component;int derived[2]={-1,-1};unsigned exports=0;
  if(compiled){manager=load("/task-manager.o",nullptr,nullptr,"/output/manager");if(manager.rc)return 3;
-  int rc=component.open_eligible_range(manager,"/task-components.json",8,13,LoadContext::syscall);if(rc){std::ofstream("/output/intake-error")<<rc;return 4;}
+  int rc=component.open_eligible_range(manager,"/task-components.json",8,~0u,LoadContext::syscall);if(rc){std::ofstream("/output/intake-error")<<rc;return 4;}
   rc=component.open_range(manager,"/task-components.json",0,8,immediate,true,0,LoadContext::syscall);if(rc){std::ofstream("/output/open-error")<<rc;return 4;}
   std::vector<rt_task_graph_export> base[2],updates;for(auto &p:component.programs){rt_task_graph_export e{p.id,p.native_id,p.compiled_id};if(p.version<2)base[p.version].push_back(e);else updates.push_back(e);}
   if(base[0].size()!=10||base[1].size()!=10||updates.empty())return 5;

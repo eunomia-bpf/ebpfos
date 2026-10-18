@@ -98,3 +98,17 @@ The [checked scheduler counter prototype/CSVs](../../experiments/proto/archive/t
 ## WK per-CPU layout readback, 2026-10-16
 
 The [7371-ID matching-image readback/CSV](../history/wk-runs/wk-btf-finalized-callback-image-20261016T1052Z.md) initially compared an absolute linked ELF address for __bpf_map_cookie with a section-relative catalog offset137296. That host assertion stopped before any queue mutation; it was not a layout change or verifier refusal. Subtracting the actual linked __per_cpu_start makes all241 symbol offsets/sizes match, including the159040-byte end boundary. Raw results/wk-btf-finalized-callback-image-20261016T1052Z/ retains the initial reader, explicitly labelled tool-return assertion summary and corrected executed reader. No second KVM boot follows from the comparator repair. Preserve each observation's address origin before comparing deltas; normalization of a host layout table supplies no live pointer authority.
+
+## Retained syscall declaration rebase, 2026-10-18
+
+The [RT thread-state arrival/CSVs](../../experiments/rt-live/file-threadbase-analysis.md)
+first refuses a whole synthetic `__percpu_layout` comparison before KVM.
+The existing field relocator's `--percpu-symbols` mode and IR image linker
+then agree on the exact four-byte `__preempt_count` allocation at offset81,964.
+The strict refusal stays in the raw archive; no authority prefix is emitted.
+A named allocation coordinate can stay equal while the surrounding synthetic
+layout changes. Rebase both the IR address and its source field declaration
+through the same exact symbol/width contract; neither a global layout guess
+nor a matching numeric offset alone supplies write authority. This is host
+metadata rebasing, not a live data migration. Three final KVM boots pass
+with unchanged kernel layouts and the original store/context checks.

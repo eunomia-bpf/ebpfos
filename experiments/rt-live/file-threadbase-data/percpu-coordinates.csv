@@ -1,0 +1,3 @@
+function,new_offset,old_offset,symbol,width
+__x64_sys_arch_prctl,81964,81964,__preempt_count,4
+__x64_sys_arch_prctl,81964,81964,__preempt_count,4

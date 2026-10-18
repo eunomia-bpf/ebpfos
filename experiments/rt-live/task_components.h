@@ -78,12 +78,14 @@ struct rt_task_component_views {
  // Admit independent candidate views without holding eligible neighbors behind
  // a refusal. A failed candidate publishes nothing and releases only its own
  // temporary records. The native syscall remains in each derived table.
- int open_eligible_range(Loaded &manager,const char *manifest,unsigned first,unsigned count,
+ int open_eligible_range(Loaded &manager,const char *manifest,unsigned first,unsigned count=~0u,
   LoadContext context=LoadContext::native_entry){
   auto bytes=llvm::MemoryBuffer::getFile(manifest);if(!bytes)return -ENOENT;
   auto parsed=llvm::json::parse((*bytes)->getBuffer());if(!parsed)return -EINVAL;
   auto *versions=parsed->getAsArray();
-  if(!versions||first>=versions->size()||!count||count>versions->size()-first)return -EINVAL;
+  if(!versions||first>=versions->size()||!count)return -EINVAL;
+  if(count==~0u)count=versions->size()-first;
+  if(count>versions->size()-first)return -EINVAL;
   if(!views.empty()&&views.size()!=versions->size())return -EINVAL;
   for(unsigned v=first;v<first+count;++v)if(!views.empty()&&views[v]>=0)return -EEXIST;
   std::ofstream outcomes("/output/component-intake.csv");

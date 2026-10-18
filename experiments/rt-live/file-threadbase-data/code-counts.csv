@@ -1,0 +1,7 @@
+function,body,instructions,bytes,scope
+__x64_sys_arch_prctl,jit,115,455,static root disassembly; excludes callee execution; not latency
+__x64_sys_arch_prctl,native,42,173,static root disassembly; excludes callee execution; not latency
+__x64_sys_ioperm,jit,9,29,static root disassembly; excludes callee execution; not latency
+__x64_sys_ioperm,native,4,17,static root disassembly; excludes callee execution; not latency
+__x64_sys_iopl,jit,9,29,static root disassembly; excludes callee execution; not latency
+__x64_sys_iopl,native,4,17,static root disassembly; excludes callee execution; not latency

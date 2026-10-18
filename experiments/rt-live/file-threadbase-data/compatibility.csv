@@ -1,0 +1,8 @@
+obligation,contract,checked_evidence_and_limit
+representation,unchanged task/thread/file/mm layouts and original BTF syscall prototypes,42 root loads;41 graphs bind;71 preceding execution inputs byte-identical;named per-CPU storage coordinate rebase
+synchronization_lock_order,Linux arch_prctl/exit/credential/file locking and signal rules unchanged,two groups preserve FS and distinct GS;96 child/helper GS inheritance/private-state receipts across three boots;all child writes quiesce before snapshots
+ownership_lifetimes,immutable view has one lease per task;fork/clone copies it;final task release drops it,32 children/boot preserve parent GS;410 graph checks end41→31→0
+callbacks,original arch syscall source calls existing native Linux boundary;no new callback adapter,helper/parent/BusyBox exec paths witnessed;FS never modified;GS restored after native code rollback
+in_flight_calls,task lease spans selected pause and noreturn entry;no per-call lease bookkeeping added,16 helpers/compiled boot blocked in selected pause;pending restore retains41 graphs
+migration_rollback,same layouts;thread state stays in place through code restoration,restored native GET_GS sees selected value;original GS restored;existing byte/length effect inverse and acknowledgement checks pass;no process-death inverse
+algorithm_scope,existing eager/demand mmap versions;original native arch/allocator/file logic shared,bounded compatibility controls;I/O stubs only ENOSYS;not independent replacement stateful algorithms or generalPoC5/6 acceptance
