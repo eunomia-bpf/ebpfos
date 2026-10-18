@@ -41,6 +41,12 @@ RT-gap-batch-05,decoded_nonzero_targets,192
 RT-gap-batch-05,controller_errors,0
 RT-gap-batch-05,normal_restored,24
 RT-gap-batch-05,failure_restored,24
+RT-gap-reserved-01,functions,90
+RT-gap-reserved-01,entry_byte_checks,1476
+RT-gap-reserved-01,decoded_nonzero_targets,1296
+RT-gap-reserved-01,controller_errors,0
+RT-gap-reserved-01,normal_restored,90
+RT-gap-reserved-01,failure_restored,90
 U-field-storage-layout-20261017,functions,32
 U-field-storage-layout-20261017,entry_byte_checks,320
 U-field-storage-layout-20261017,decoded_nonzero_targets,256
