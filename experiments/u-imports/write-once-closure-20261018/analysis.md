@@ -121,3 +121,11 @@ retained scheduler gap join's top three classes remain89 native pointee
 contracts,82 admitted bodies without a link receipt and32 pointer-trust stops.
 The containing WK run of this shared-source rule remains pending;no whole-image
 compile/admission batch was run by U.
+
+Compiler/framework change **eef8014e4** is pushed. Before scratch retirement,
+both compressed archives pass full member readback:5,892 build members and
+4,315 evidence members,10,207 total. No canonical input is included or removed.
+The archives retain failed/corrected source scopes,actual verifier receipts,
+frontend/control sources and native/compiled differentials;direct compressed
+source/object/authority/terminal handoffs for all three admissions remain
+available. [Archive sizes and checksums](archives.csv).
