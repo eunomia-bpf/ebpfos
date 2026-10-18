@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,owner
+17936,k_pad,0,not_compiled,,native-boundary,,V
+17937,k_dead,0,not_compiled,,native-boundary,,V
+17938,k_cons,0,not_compiled,,native-boundary,,V
+17939,k_cur,0,not_compiled,,native-boundary,,V
+17940,k_shift,0,not_compiled,,native-boundary,,V
+17941,k_meta,0,not_compiled,,native-boundary,,V
+17942,k_ascii,1,admitted,0,,,
+17943,k_lock,1,admitted,0,,,
+17944,k_lowercase,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17945,k_slock,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17946,k_dead2,0,not_compiled,,native-boundary,,V
+17947,k_brl,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+17948,k_csi,0,not_compiled,,native-boundary,,V
+17949,puts_queue,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+17950,k_brlcommit,0,not_compiled,,native-boundary,,V
+17951,handle_diacr,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17952,put_queue_utf8,0,not_compiled,,native-boundary,,V
+17953,to_utf8,0,not_compiled,,native-boundary,,V
+17954,fn_null,0,not_compiled,,native-boundary,,V
+17955,fn_enter,0,not_compiled,,native-boundary,,V
+17956,fn_show_ptregs,1,rejected,-22,ownership: # must be referenced or trusted,15,U
+17957,fn_show_mem,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg1,9,V
+17958,fn_show_state,1,admitted,0,,,
+17959,fn_send_intr,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+17960,fn_lastcons,0,not_compiled,,native-boundary,,V
+17961,fn_caps_toggle,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,17,U
+17962,fn_num,0,not_compiled,,native-boundary,,V
+17963,fn_hold,0,not_compiled,,native-boundary,,V
+17964,fn_scroll_forw,1,rejected,-22,ownership: # must be referenced or trusted,22,U
+17965,fn_scroll_back,1,rejected,-22,ownership: # must be referenced or trusted,22,U
+17966,fn_boot_it,0,not_compiled,,native-boundary,,V
+17967,fn_caps_on,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,17,U
+17968,fn_compose,1,admitted,0,,,
+17969,fn_SAK,1,rejected,-22,offset_bounds: value -# makes ptr_ pointer be out of bounds,17,V
+17970,fn_dec_console,0,not_compiled,,native-boundary,,V
+17971,fn_inc_console,0,not_compiled,,native-boundary,,V
+17972,fn_spawn_con,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+17973,fn_bare_num,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,17,U
+17974,kd_nosound,0,not_compiled,,native-boundary,,V
+17975,kbd_rate,0,not_compiled,,native-boundary,,V
+17976,kbd_rate_helper,0,not_compiled,,native-boundary,,V
+17977,vt_set_leds_compute_shiftstate,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+17978,setledstate,1,rejected,-22,ownership: # must be referenced or trusted,12,U
+17979,vt_set_led_state,0,not_compiled,,native-boundary,,V
+17980,vt_kbd_con_start,1,rejected,-22,ownership: # must be referenced or trusted,13,U
+17981,vt_kbd_con_stop,1,rejected,-22,ownership: # must be referenced or trusted,13,U
+17982,kbd_init,0,not_compiled,,"native-boundary: native inline arch_atomic_dec in kbd_init: refused frame: non-scalar, computational or mul",,V
+17983,vt_do_diacrit,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17984,vt_do_kdskbmode,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+17985,vt_do_kdskbmeta,1,rejected,-22,ownership: # must be referenced or trusted,12,U
+17986,vt_do_kbkeycode_ioctl,0,not_compiled,,"native-boundary: native inline __preempt_count_add in vt_do_kbkeycode_ioctl: refused frame: non-scalar, com",,V
+17987,getkeycode_helper,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
+17988,vt_do_kdsk_ioctl,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17989,vt_do_kdgkb_ioctl,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17990,vt_kdskbsent,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,U
+17991,vt_do_kdskled,0,not_compiled,,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",,V
+17992,vt_do_kdgkbmode,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",10,V
+17993,vt_do_kdgkbmeta,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",10,V
+17994,vt_reset_unicode,1,rejected,-22,ownership: # must be referenced or trusted,9,U
+17995,vt_get_shift_state,1,admitted,0,,,
+17996,vt_reset_keyboard,1,rejected,-22,ownership: # must be referenced or trusted,13,U
+17997,vt_get_kbd_mode_bit,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",13,V
+17998,vt_set_kbd_mode_bit,1,rejected,-22,ownership: # must be referenced or trusted,19,U
+17999,vt_clr_kbd_mode_bit,1,rejected,-22,ownership: # must be referenced or trusted,20,U
