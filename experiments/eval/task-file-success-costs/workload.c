@@ -12,8 +12,10 @@
 #include <time.h>
 #include <unistd.h>
 
+static clockid_t measured_clock=CLOCK_MONOTONIC_RAW;
+static const char *clock_name="CLOCK_MONOTONIC_RAW";
 static uint64_t now(void) {
- struct timespec t;if(clock_gettime(CLOCK_MONOTONIC_RAW,&t))exit(80);
+ struct timespec t;if(clock_gettime(measured_clock,&t))exit(80);
  return(uint64_t)t.tv_sec*1000000000+t.tv_nsec;
 }
 static long operation(unsigned k,int fd,long size) {
@@ -31,6 +33,9 @@ static unsigned char value(unsigned record,unsigned i) {
 }
 int main(int argc,char **argv) {
  if(argc!=3)return 1;
+ const char *clock=getenv("RT_MEASURE_CLOCK");
+ if(clock&&!strcmp(clock,"CLOCK_MONOTONIC")){measured_clock=CLOCK_MONOTONIC;clock_name=clock;}
+ else if(clock&&strcmp(clock,"CLOCK_MONOTONIC_RAW"))return 1;
  char base[128],path[512];snprintf(base,sizeof(base),"/tmp/file-success-%ld",(long)getpid());
  if(mkdir(base,0700)||mount("tmpfs",base,"tmpfs",0,"size=8m"))return 2;
  snprintf(path,sizeof(path),"%s/records",base);
@@ -67,6 +72,6 @@ int main(int argc,char **argv) {
  if(close(fd)||unlink(path)||umount(base)||rmdir(base))return 39;
  if(snprintf(path,sizeof(path),"%s-file-success.csv",argv[2])>=(int)sizeof(path))return 40;
  FILE *out=fopen(path,"w");if(!out)return 41;
- fprintf(out,"workload,pid,controls,records_checked,bytes_checked,timed_calls,setup_truncate,begin_ns,end_ns,elapsed_ns,errors,filesystem,clock\n%s,%ld,%u,%u,%u,%u,%u,%llu,%llu,%llu,0,tmpfs,CLOCK_MONOTONIC_RAW\n",argv[1],(long)getpid(),controls,records,bytes,calls,records?1:0,(unsigned long long)begin,(unsigned long long)end,(unsigned long long)(end-begin));
+ fprintf(out,"workload,pid,controls,records_checked,bytes_checked,timed_calls,setup_truncate,begin_ns,end_ns,elapsed_ns,errors,filesystem,clock\n%s,%ld,%u,%u,%u,%u,%u,%llu,%llu,%llu,0,tmpfs,%s\n",argv[1],(long)getpid(),controls,records,bytes,calls,records?1:0,(unsigned long long)begin,(unsigned long long)end,(unsigned long long)(end-begin),clock_name);
  return fclose(out)?42:0;
 }

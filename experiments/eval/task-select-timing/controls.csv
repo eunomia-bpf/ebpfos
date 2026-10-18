@@ -1,0 +1,8 @@
+check,observations,result,KVM_calls
+counted kernel spans within matching API commands,18,pass,0
+priced kernel spans within matching API commands,18,pass,0
+native-only boots have no kernel selection observations,2,pass,0
+default manager syscall instructions unchanged without timing macro,1296,byte-identical,0
+legacy RAW-clock primary tables unchanged,18,byte-identical,0
+timing reader and named cohort unit tests,9,pass,0
+common pipeline protocol/differential/version/recovery controls,22,pass,0

@@ -202,7 +202,36 @@ def report_versions(raw,out,plan):
    if plan.get('scope')=='task'and kind in ['restore','native_noop']:scope='restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause'
    costs.append(dict(arm=arm,kind=kind,requests=len(values),median_ns=statistics.median(values),min_ns=min(values),max_ns=max(values),scope=scope))
  for name,data in [('measurement-jobs',jobs),('measurement-commands',commands),('measurement-runs',runs),('measurement-phases',groups),('measurement-contrasts',contrasts),('measurement-command-costs',costs),('measurement-decisions',decisions),('measurement-task-engagement',engagement),('measurement-peers',peers)]:table(out,name,data)
- return dict(boots=len(runs),jobs=len(jobs),commands=len(commands),keeps=sum(r['keep']=='1'for r in decisions),new_linked_names=0)
+ result=dict(boots=len(runs),jobs=len(jobs),commands=len(commands),keeps=sum(r['keep']=='1'for r in decisions),new_linked_names=0)
+ if task:report_kernel_selection(raw,out,plan)
+ return result
+
+def report_kernel_selection(raw,out,plan):
+ """Read optional cold kfunc spans; never infer a global pause from them."""
+ data=[]
+ for boot in sorted((raw/'kvm').iterdir()):
+  if not boot.is_dir():continue
+  path=boot/'server/selection-kernel-times.csv.gz'
+  if not path.exists():continue
+  for r in rows(path):
+   assert r['clock']==plan.get('clock','CLOCK_MONOTONIC_RAW'),'mixed command and kernel timing clocks'
+   if r['observed']!='1':
+    data.append(dict(arm=boot.name,selection_ns='',clock_pair_ns='',**r));continue
+   begin,end=int(r['begin_ns']),int(r['end_ns']);a,b=int(r['clock_begin_ns']),int(r['clock_end_ns'])
+   assert 0<a<=b<=begin<=end,'invalid kernel selection clock bracket'
+   assert r['control_result']==r['kernel_result'],'kernel selection result differs from command'
+   data.append(dict(arm=boot.name,selection_ns=end-begin,clock_pair_ns=b-a,**r))
+ if not data:return
+ table(out,'measurement-kernel-selections',data)
+ costs=[]
+ for arm in sorted({r['arm']for r in data}):
+  for op in sorted({r['operation']for r in data if r['arm']==arm}):
+   pop=[r for r in data if r['arm']==arm and r['operation']==op and r['observed']=='1'and r['control_result']=='0']
+   if not pop:continue
+   for field in ['selection_ns','clock_pair_ns']:
+    values=sorted(int(r[field])for r in pop)
+    costs.append(dict(arm=arm,operation=op,window=field,samples=len(values),median_ns=statistics.median(values),p95_ns=values[min(len(values)-1,(95*len(values)+99)//100-1)],min_ns=min(values),max_ns=max(values),clock=pop[0]['clock'],scope='cold in-kernel view-selection kfunc bracket or separate clock-pair control; includes measurement overhead; not a global pause or ordinary-call price'))
+ table(out,'measurement-kernel-selection-costs',costs)
 
 def checked_task_measurement_boot(boot,plan):
  """Join real service descendants and unselected peer PIDs to removable counts."""

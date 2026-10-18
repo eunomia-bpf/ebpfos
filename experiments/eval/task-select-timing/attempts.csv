@@ -1,0 +1,6 @@
+attempt,stage,KVM_boots,result
+retired prior file image,host input discovery,0,exact image unavailable; no stale object or native-entry reuse
+getuid/getgid source relocation,shared image linker,0,both refused unmatched source storage type 72935 task_struct
+six real file bodies fresh relocation,compiler/image linker,0,6 emitted; actual current-image native entries
+common timed task manager/four arms,KVM,4,all passed; 206424 selected compiled calls; 0 peer calls
+initial broad finish-reader table selection,host readback,0,pending counts.csv has no primary-reader output; explicit primary set repaired; same four boots

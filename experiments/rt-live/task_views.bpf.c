@@ -2,6 +2,11 @@
 #include <linux/bpf.h>
 #include <bpf/bpf_helpers.h>
 #include "task_views.h"
+#ifdef RT_MEASURE_TASK_SELECT
+#include "../../runtime/include/task_select_timing.h"
+struct {__uint(type,BPF_MAP_TYPE_ARRAY);__uint(max_entries,1);
+ __type(key,__u32);__type(value,struct rt_task_select_timing);} task_sel_times SEC(".maps");
+#endif
 extern int bpf_ebpfos_task_view_open(const struct rt_function_view_source *sources,
  __u32 sources__sz, __u64 generation) __ksym;
 extern int bpf_ebpfos_task_view_select(int descriptor) __ksym;
@@ -41,7 +46,20 @@ SEC("syscall") int task_control(void *context)
   __u32 bytes=r->count*sizeof(r->sources[0]);
   if(r->count>RT_TASK_EXPORTS){r->result=-22;return 0;}
   r->result=bpf_ebpfos_task_view_open(r->sources,bytes,r->generation);
- }else if(r->operation==2)r->result=bpf_ebpfos_task_view_select(r->descriptor);
+ }else if(r->operation==2){
+#ifdef RT_MEASURE_TASK_SELECT
+  __u64 clock_begin=bpf_ktime_get_ns(),clock_end=bpf_ktime_get_ns();
+  __u64 begin=bpf_ktime_get_ns();
+#endif
+  r->result=bpf_ebpfos_task_view_select(r->descriptor);
+#ifdef RT_MEASURE_TASK_SELECT
+  __u64 end=bpf_ktime_get_ns();
+  struct rt_task_select_timing *t=bpf_map_lookup_elem(&task_sel_times,&key);
+  if(t){t->sequence++;t->begin_ns=begin;t->end_ns=end;
+   t->clock_begin_ns=clock_begin;t->clock_end_ns=clock_end;
+   t->descriptor=r->descriptor;t->result=r->result;}
+#endif
+ }
  else if(r->operation==3){
   /* Derive one flat immutable component in verified cold runtime code.
    * Keep updates separate so compaction cannot erase a duplicate witness. */

@@ -81,6 +81,7 @@ int main(int argc,char **argv){
  auto scope=plan->getString("scope").value_or("global");bool task=scope=="task";if(!task&&scope!="global")return 2;
  auto clock=plan->getString("clock").value_or("CLOCK_MONOTONIC_RAW");
  if(clock=="CLOCK_MONOTONIC"){timing_clock=CLOCK_MONOTONIC;timing_name="CLOCK_MONOTONIC";}else if(clock!="CLOCK_MONOTONIC_RAW")return 2;
+ if(setenv("RT_MEASURE_CLOCK",timing_name,1))return 3;
  auto *selection=plan->getArray("functions"),*workloads=plan->getArray("workloads");if(!selection||!workloads||workloads->empty())return 2;
  std::vector<std::string> names;for(auto &v:*selection){auto n=v.getAsString();if(!n)return 2;names.push_back(n->str());}if(names.empty())return 2;
  int rounds=plan->getInteger("rounds").value_or(0),samples=plan->getInteger("samples").value_or(0),warmups=plan->getInteger("warmups").value_or(-1);

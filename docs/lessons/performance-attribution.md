@@ -744,3 +744,16 @@ calls do not supply per-call timings or exhaustive function differentials.
 The [successful-file task measurement](../../experiments/eval/task-file-success-costs/analysis.md) retains a protocol-selection recurrence:passing the global manager to the task service can pass BPF loading (179 instructions) yet refuse task-owner initialization before any selection. Keep that failed boot and restart the complete four-arm cohort with the task-view manager;do not reuse its preceding native arm as a matched price. The shared measurement frontend must honor the normal plan’s task_manager field in task scope while retaining manager for global/legacy plans. Seven host controls and a separate standard-plan KVM check pass,with8601 compiled calls/0peer hits;that diagnostic is outside the four priced arms. Six actual roots then receive172020 compiled calls and zero unselected-peer hits. Also keep the two valid timing aggregations separate:fsync phase medians564088ns versus566504/568243ns do not replace the actual1.032648 paired-faster-native median. Successful tmpfs readback is not disk durability,and the1.132407 whole record-job ratio shows no app speedup. A sibling/native-peer plan flag also does not establish overlapping inner work:actual intervals overlap only20/40 counted and28/40 priced active windows;retain the per-job clock/PID overlap extract and give no stronger concurrency credit.
 
 The [October18 full-root closure readback](../history/wk-runs/wk-call-free-closures-20261018T1536Z/analysis.md) catches the opposite disassembly-extent error:LLVM --disassemble-symbols stops at an internal local LBB symbol,in_gate_area showing56 bytes instead of its152-byte STT_FUNC extent. Read section/start/size independently andbound ordinary disassembly to the whole extent. The separate reader reconstructs every byte for1490 actual loaded roots andrefuses the short initial view. Eight controls include a branch/local-label fixture andwide-immediate data,withno new kernel loads. Root-callee counts must use the full original function extent,excluding its load-only caller andalignment padding.
+
+The [cold kernel-selection measurement](../../experiments/eval/task-select-timing/analysis.md)
+separates 280 ns instrumented retained-view selection from its 51.306 µs API
+wall and a separate 65 ns clock-pair control. The API includes observation-map
+reads, IPC and journaling outside the kernel bracket; the bracket includes
+timing overhead and is not a global pause. Keep the control unsubtracted and
+use CLOCK_MONOTONIC consistently with bpf_ktime_get_ns, including workload
+children. All 36 actual spans fit matching command windows; 20 archived
+tables replay exactly, and the previous 18 RAW-clock tables remain unchanged.
+Default manager instructions are byte-identical when observation is disabled.
+The fresh image gives no causal comparison with the earlier API-only result,
+and the 1.039946× record-job ratio provides no application benefit. Raw:
+`results/wk-task-select-timing-20261018T2008Z/`.

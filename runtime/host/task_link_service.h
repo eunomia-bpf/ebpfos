@@ -4,6 +4,7 @@
 #include "../../experiments/rt-live/task_view_trial.h"
 #include "command_catalog.h"
 #include "selection_transport.h"
+#include "../include/task_select_timing.h"
 class RtTaskLinkService {
  using Selection=std::map<std::string,size_t>;
  struct Saved {int descriptor;Selection bindings;};
@@ -11,7 +12,19 @@ class RtTaskLinkService {
  std::vector<RtFunctionCandidate> candidates;Selection selected;
  rt_task_view_owner owner=RT_TASK_VIEW_OWNER_INITIALIZER;
  std::vector<Saved> history;RtObserver observer;bool observing=false;unsigned serial=0;
- std::ofstream journal;
+ std::ofstream journal,selection_times;
+ template<class Call>int timed_selection(bpf_object *control,const char *kind,Call call){
+  int map=bpf_object__find_map_fd_by_name(control,"task_sel_times");unsigned key=0;
+  rt_task_select_timing before{},after{};
+  bool read_before=map>=0&&!bpf_map_lookup_elem(map,&key,&before);
+  int rc=call();
+  if(map>=0){
+   bool observed=read_before&&!bpf_map_lookup_elem(map,&key,&after)&&after.sequence==before.sequence+1;
+   selection_times<<kind<<','<<observed<<','<<rc<<','<<after.sequence<<','<<after.descriptor<<','<<after.result<<','
+    <<after.begin_ns<<','<<after.end_ns<<','<<after.clock_begin_ns<<','<<after.clock_end_ns<<",CLOCK_MONOTONIC\n";selection_times.flush();
+  }
+  return rc;
+ }
  static const char *reason(int rc){return rc==-ENOENT?"missing_native_entry":rc==-EPROTOTYPE||rc==-EINVAL||rc==-ENOTUNIQ?"entry_check":rc==-EOPNOTSUPP?"execution_context":"runtime_refusal";}
  int request_view(rt_task_request &r,const std::string &label){int rc=rt_task_view_request(manager.object,&r);journal<<label<<','<<rc<<','<<owner.active<<','<<owner.current<<','<<selected.size()<<'\n';journal.flush();return rc;}
  llvm::json::Object prepare(const std::string &name,const llvm::json::Array &offers,bool refresh,size_t &position){
@@ -36,11 +49,12 @@ class RtTaskLinkService {
   int fd=next.empty()?-1:request_view(r,"compose");if(!next.empty()&&fd<0)return fd;
   // Arm the existing caller-owned journal before selection; a lost reply keeps
   // both code leases and blocks further work until explicit recovery.
-  int rc=rt_task_view_owner_choose(&owner,control,fd);if(fd>=0)::close(fd);
+  int rc=timed_selection(control,next.empty()?"restore":"select",[&]{return rt_task_view_owner_choose(&owner,control,fd);});if(fd>=0)::close(fd);
   journal<<"select,"<<rc<<','<<owner.active<<','<<owner.current<<','<<next.size()<<'\n';journal.flush();return rc;
  }
 public:
- RtTaskLinkService(const llvm::json::Array &rows,btf *types,const char *path,const char *directory):catalog(rows),native(types),output(directory),manager_path(path),journal(output+"/task-journal.csv"){
+ RtTaskLinkService(const llvm::json::Array &rows,btf *types,const char *path,const char *directory):catalog(rows),native(types),output(directory),manager_path(path),journal(output+"/task-journal.csv"),selection_times(output+"/selection-kernel-times.csv"){
+  selection_times<<"operation,observed,control_result,sequence,descriptor,kernel_result,begin_ns,end_ns,clock_begin_ns,clock_end_ns,clock\n";
   journal<<"step,result,pending,descriptor,exports\n";manager=load(path,nullptr,nullptr,output+"/task-manager");
  }
  int initialize(){return manager.rc?manager.rc:rt_task_view_owner_init(&owner,manager.object);}
@@ -53,9 +67,9 @@ public:
   error=transport.error;
   if(error){}
   else if(op=="rollback"){
-   if(owner.active)error=rt_task_view_trial_finish(&owner,transport.control,0);
+   if(owner.active)error=timed_selection(transport.control,"recover",[&]{return rt_task_view_trial_finish(&owner,transport.control,0);});
    else if(history.empty())error=-ENOENT;
-   else{auto &saved=history.back();error=rt_task_view_owner_choose(&owner,transport.control,saved.descriptor);if(!error){selected=saved.bindings;if(saved.descriptor>=0)::close(saved.descriptor);history.pop_back();}}
+   else{auto &saved=history.back();error=timed_selection(transport.control,"resident_select",[&]{return rt_task_view_owner_choose(&owner,transport.control,saved.descriptor);});if(!error){selected=saved.bindings;if(saved.descriptor>=0)::close(saved.descriptor);history.pop_back();}}
   }else if(op=="status"){}
   else if(op=="link"||op=="unlink"||op=="link_all"){
    if(owner.active)error=-EOWNERDEAD;

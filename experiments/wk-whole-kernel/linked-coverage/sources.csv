@@ -11,6 +11,8 @@ RT-gap-reserved-01,RT,results/rt-link-gap-20261018-01/reserved-01,experiments/rt
 RT-gap-reserved-02,RT,results/rt-link-gap-20261018-01/reserved-02,experiments/rt-live/link-gap-data/reserved-02/functions.csv,experiments/rt-live/link-gap-analysis.md,108,0,108,2,0,0,0
 RT-gap-reserved-03,RT,results/rt-link-gap-20261018-01/reserved-03,experiments/rt-live/link-gap-data/reserved-03/functions.csv,experiments/rt-live/link-gap-analysis.md,93,0,93,0,0,0,0
 RT-gap-reserved-05,RT,results/rt-link-gap-20261018-01/reserved-05,experiments/rt-live/link-gap-data/reserved-05/functions.csv,experiments/rt-live/link-gap-analysis.md,18,0,18,0,0,0,0
+RT-named-entry-classes-20261018-02-data,RT,results/rt-entry-classes-20261018-02,experiments/rt-live/entry-classes-20261018-02-data/live/functions.csv,experiments/rt-live/entry-classes-20261018-02-analysis.md,23,0,23,0,3,1,0
+RT-named-entry-classes-20261018-02-data-logical,RT,results/rt-entry-classes-20261018-02,experiments/rt-live/entry-classes-20261018-02-data/logical/live/functions.csv,experiments/rt-live/entry-classes-20261018-02-analysis.md,11,0,11,0,3,0,0
 RT-named-entry-contract-20261018-01-data,RT,results/rt-entry-contract-20261018-01,experiments/rt-live/entry-contract-20261018-01-data/live/functions.csv,experiments/rt-live/entry-contract-20261018-01-analysis.md,2,0,2,0,0,1,0
 RT-named-file-abi-data,RT,results/rt-file-abi-20261018-01,experiments/rt-live/file-abi-data/live/functions.csv,experiments/rt-live/file-abi-analysis.md,6,0,6,0,6,2,0
 RT-named-file-arrivals-data,RT,results/rt-file-arrivals-20261018-01,experiments/rt-live/file-arrivals-data/live/functions.csv,experiments/rt-live/file-arrivals-analysis.md,3,2,1,0,2,2,0
@@ -37,7 +39,8 @@ U-nominal-read-inputs-20261018,U,results/u-nominal-read-inputs-20261018,experime
 U-null-iterator-exits-20261018,U,results/u-null-iterator-exits-20261018,experiments/u-imports/null-iterator-exits-20261018/live/functions.csv,experiments/u-imports/null-iterator-exits-20261018/analysis.md,4,0,4,0,0,0,0
 U-opaque-storage-20261018,U,results/u-storage-types-20261018,experiments/u-imports/opaque-storage-20261018/live/functions.csv,experiments/u-imports/opaque-storage-20261018/analysis.md,13,12,1,4,0,1,0
 U-ownership-class-20261018,U,results/u-write-once-proof-20261018,experiments/u-imports/ownership-class-20261018/live/functions.csv,experiments/u-imports/ownership-class-20261018/analysis.md,1,1,0,0,0,0,0
-U-scalar-observations-20261018,U,results/u-scalar-observations-20261018,experiments/u-imports/scalar-observations-20261018/live/functions.csv,experiments/u-imports/scalar-observations-20261018/analysis.md,15,10,5,0,0,0,0
+U-pointer-observations-20261018,U,results/u-pointer-observations-20261018,experiments/u-imports/pointer-observations-20261018/live/functions.csv,experiments/u-imports/pointer-observations-20261018/analysis.md,15,10,5,0,0,0,0
+U-scalar-observations-20261018,U,results/u-scalar-observations-20261018,experiments/u-imports/scalar-observations-20261018/live/functions.csv,experiments/u-imports/scalar-observations-20261018/analysis.md,15,15,0,0,0,0,0
 U-store-widths-20261018,U,results/u-store-widths-20261018,experiments/u-imports/store-widths-20261018/live/functions.csv,experiments/u-imports/store-widths-20261018/analysis.md,8,8,0,0,0,0,0
 U-typed-words-20261018,U,results/u-typed-words-20261018,experiments/u-imports/typed-words-20261018/live/functions.csv,experiments/u-imports/typed-words-20261018/analysis.md,15,15,0,0,0,0,0
 U-write-once-fields-20261018,U,results/u-write-once-fields-20261018,experiments/u-imports/write-once-fields-20261018/live/functions.csv,experiments/u-imports/write-once-fields-20261018/analysis.md,11,11,0,0,0,0,0
@@ -87,6 +90,7 @@ P-record-registers-20261018,P,results/p-record-registers-20261018,experiments/p-
 P-scope-intake-20261018,P,results/p-scope-intake-20261018,experiments/p-asm-files/scope-intake-20261018/live/functions.csv,experiments/p-asm-files/scope-intake-20261018/analysis.md,1,1,0,1,0,0,0
 P-sibling-parameter-contracts-20261018,P,results/p-sibling-parameter-contracts-20261018,experiments/p-asm-files/sibling-parameter-contracts-20261018/live/functions.csv,experiments/p-asm-files/sibling-parameter-contracts-20261018/analysis.md,2,0,2,0,0,0,0
 P-source-prototypes-20261018,P,results/p-source-prototypes-20261018,experiments/p-asm-files/source-prototypes-20261018/live/functions.csv,experiments/p-asm-files/source-prototypes-20261018/analysis.md,5,5,0,5,0,0,0
+P-unused-tail-20261018,P,results/p-unused-tail-20261018,experiments/p-asm-files/unused-tail-20261018/live/functions.csv,experiments/p-asm-files/unused-tail-20261018/analysis.md,33,0,33,0,1,0,0
 P-variadic-bulk-20261018,P,results/p-variadic-bulk-20261018,experiments/p-asm-files/variadic-bulk-20261018/live/functions.csv,experiments/p-asm-files/variadic-bulk-20261018/analysis.md,41,33,8,1,0,0,0
 P-boundary-composition,P,results/p-boundary-contract-composition-20261017,experiments/p-asm-files/boundary-contract-composition-20261017/scheduler-links.csv,experiments/p-asm-files/boundary-contract-composition-20261017/analysis.md,9,6,3,9,0,0,0
 SCH-cpu-offset-joins,SCH,results/sch-cpu-offset-joins-20261017-14,experiments/sch-file-link/cpu-offset-joins-20261017/entry-data/functions.csv,experiments/sch-file-link/cpu-offset-joins-20261017/analysis.md,343,343,0,240,13,134,0

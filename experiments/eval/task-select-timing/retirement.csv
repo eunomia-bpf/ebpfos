@@ -1,0 +1,2 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+results/wk-named-file-costs-20261018T140548Z,older pushed inactive WK scoped raw,4280,45043712,"allocated path bytes,not unique storage or net reclamation"

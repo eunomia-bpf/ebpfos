@@ -25,3 +25,5 @@ All eight guests borrow L1 Linux 7.1.8 #6 image SHA256 `3d95e1249585bbca18e57c96
 After exact origin/main analysis/key CSV andarchive readback,[retirement](retirement.csv) removes this owned build. Actual consumed inputs/readers stay compressed;rebuildable intermediate IR isremoved. The two newest scoped raw payloads andactive census remain.
 
 [Post-retirement archived-reader replay](retirement-readback.csv) reproduces all 16 primary tables after the build is gone, with zero compiler/KVM calls. The actual log remains compressed in the cited raw.
+
+The later [cold-selection study](../task-select-timing/retirement.csv) retires this older raw after exact origin/main analysis and key-CSV readback; the newer successful-file and cold-selection payloads and active whole-image inputs remain.

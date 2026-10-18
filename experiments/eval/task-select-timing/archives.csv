@@ -1,0 +1,4 @@
+archive,bytes,CRC,canonical_copies
+results/wk-task-select-timing-20261018T2008Z/primary/consumed-inputs.zip,4927934,pass,0
+results/wk-task-select-timing-20261018T2008Z/readers.zip,9505,pass,0
+results/wk-task-select-timing-20261018T2008Z/replay-inputs.zip,12231443,pass,0

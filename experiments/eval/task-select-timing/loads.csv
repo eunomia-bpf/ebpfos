@@ -1,0 +1,13 @@
+arm,file,attempt,log_level,log_capacity,log_bytes,load_rc,program_fd,retry
+counted,candidate2.load-attempts.csv.gz,0,1,16777216,175,0,15,0
+counted,candidate3.load-attempts.csv.gz,0,1,16777216,175,0,26,0
+counted,candidate4.load-attempts.csv.gz,0,1,16777216,172,0,35,0
+counted,candidate5.load-attempts.csv.gz,0,1,16777216,171,0,44,0
+counted,candidate6.load-attempts.csv.gz,0,1,16777216,175,0,53,0
+counted,candidate7.load-attempts.csv.gz,0,1,16777216,181,0,62,0
+priced,candidate2.load-attempts.csv.gz,0,1,16777216,175,0,15,0
+priced,candidate3.load-attempts.csv.gz,0,1,16777216,175,0,18,0
+priced,candidate4.load-attempts.csv.gz,0,1,16777216,172,0,21,0
+priced,candidate5.load-attempts.csv.gz,0,1,16777216,171,0,24,0
+priced,candidate6.load-attempts.csv.gz,0,1,16777216,175,0,27,0
+priced,candidate7.load-attempts.csv.gz,0,1,16777216,181,0,30,0

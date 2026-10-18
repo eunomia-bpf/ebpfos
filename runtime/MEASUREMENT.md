@@ -1,6 +1,6 @@
 # Measure work through the named link interface
 
-`host/function_measure.cpp` is a client of the resident command interface. It owns
+`runtime/host/function_measure.cpp` is a client of the resident command interface. It owns
 no linker, verifier, entry adapter or policy. Use the same controller, manager,
 ready catalog and running image as named linking.
 
@@ -55,6 +55,20 @@ Application-owned inner timing tables may be retained separately. Command
 walls are not isolated switch pauses, and syscall/application measurements
 are not an ordinary inner-function binding price. Probe-free and observed
 arms stay separate. The default scope is global; task selection is described below.
+
+For cold task-selection timing, the existing entry builder accepts
+`--measure-task-select`. Its optional manager map brackets the selection kfunc
+with `bpf_ktime_get_ns` and records a separate consecutive-clock control.
+Use plan `CLOCK_MONOTONIC`; the client exports `RT_MEASURE_CLOCK` to workload
+children so application windows can use that same clock. The reader emits
+`measurement-kernel-selections.csv` and `measurement-kernel-selection-costs.csv`
+only when observations exist. Failed or unobserved selections receive no
+successful cost. These instrumented spans include timing overhead; do not
+subtract the clock control or label the result a global pause or ordinary-call
+price. The API wall also includes observation-map reads outside this span.
+The default manager instructions remain unchanged without the flag.
+[Four-arm KVM measurement](../experiments/eval/task-select-timing/analysis.md)
+retains kernel spans, API walls and application windows separately.
 
 The common reader `python3 tools/rt.py measure report --raw RAW --out TABLES` consumes the
 standard `component_run.guest` output under `RAW/kvm/` and the exact plan from

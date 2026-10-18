@@ -1,0 +1,6 @@
+metric,value,scope
+before_allocated_bytes,190593130496,shared bounded collector latest completed snapshot; active pins retained
+after_allocated_bytes,189999947776,shared bounded collector latest completed snapshot; active pins retained
+max_bytes,200000000000,shared bounded collector latest completed snapshot; active pins retained
+released_allocated_bytes,593182720,shared bounded collector latest completed snapshot; active pins retained
+removed_blobs,1082,shared bounded collector latest completed snapshot; active pins retained

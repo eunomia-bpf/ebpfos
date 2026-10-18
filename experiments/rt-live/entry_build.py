@@ -15,12 +15,13 @@ def entry_capacity(sites,independent):
     if not capacity:raise ValueError('empty link selection')
     return capacity
 
-def build(sites,sdk,libbpf,authority,authority_load,work,out,source=HERE,independent=False,process_views=False):
+def build(sites,sdk,libbpf,authority,authority_load,work,out,source=HERE,independent=False,process_views=False,measure_task_select=False):
     work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
     capacity=entry_capacity(sites,independent)
     defines=['-DRT_ENTRY_CAPACITY='+str(capacity),'-DRT_TASK_EXPORTS=32']
     if independent:defines.append('-DRT_INDEPENDENT_OBJECTS')
     if process_views:defines.append('-DRT_PROCESS_VIEWS')
+    if measure_task_select:defines.append('-DRT_MEASURE_TASK_SELECT')
     includes=['-I'+str(sdk/'include/uapi'),'-I'+str(sdk/'tools/include'),'-I'+str(sdk/'tools/lib')]
     def run(label,args):
         args=list(map(str,args));p=subprocess.run(args,capture_output=True)
@@ -42,6 +43,7 @@ def main():
     p.add_argument('--source',type=Path,default=HERE)
     p.add_argument('--independent',action='store_true',help='consume an on-demand function manifest and link independently loaded objects')
     p.add_argument('--process-views',action='store_true',help='include cold per-process view publication in the on-demand manager')
+    p.add_argument('--measure-task-select',action='store_true',help='observe the cold kernel selection span and clock control; adds no ordinary-call instrumentation')
     a=p.parse_args();values={name:(value.resolve()if isinstance(value,Path)else value) for name,value in vars(a).items()}
     print(json.dumps(dict(capacity=build(**values))),flush=True)
 

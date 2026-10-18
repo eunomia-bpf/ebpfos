@@ -13,18 +13,19 @@ PRIMARY_TABLES=['measurement-jobs','measurement-commands','measurement-runs',
 def report(raw,out):
  out.mkdir(parents=True,exist_ok=True);result=common(raw,out);assert result['boots']==4
  with zipfile.ZipFile(raw/'consumed-inputs.zip')as z:plan=json.loads(z.read('build/plan.json'))
+ clock=plan.get('clock','CLOCK_MONOTONIC_RAW')
  windows=[];contexts=[];programs=[];loads=[];bindings=[]
  for boot in sorted((raw/'kvm').iterdir()):
   if not boot.is_dir():continue
   launch=json.loads(gzip.decompress((raw/'kvm'/(boot.name+'-command.json.gz')).read_bytes()));argv=launch['argv']
-  contexts.append(dict(arm=boot.name,image_sha256=launch['image_sha256'],CPUs=argv[argv.index('-smp')+1],memory_MiB=argv[argv.index('-m')+1],clock='CLOCK_MONOTONIC_RAW'))
+  contexts.append(dict(arm=boot.name,image_sha256=launch['image_sha256'],CPUs=argv[argv.index('-smp')+1],memory_MiB=argv[argv.index('-m')+1],clock=clock))
   for job in rows(boot/'measurement-jobs.csv.gz'):
    for role in ['selected','native-peer']:
     prefix='job-'+job['job']+('-peer'if role=='native-peer'else'')
     sample=rows(boot/(prefix+'-file-success.csv.gz'));assert len(sample)==1;sample=sample[0]
     pid=job['pid']if role=='selected'else rows(boot/(prefix+'-receipt.csv.gz'))[0]['pid']
     assert sample['pid']==pid and sample['workload']==job['workload']
-    assert sample['clock']=='CLOCK_MONOTONIC_RAW'and sample['errors']=='0'and sample['filesystem']=='tmpfs'
+    assert sample['clock']==clock and sample['errors']=='0'and sample['filesystem']=='tmpfs'
     assert int(sample['end_ns'])-int(sample['begin_ns'])==int(sample['elapsed_ns'])>0
     record=sample['workload']=='records'
     assert sample['controls']=='12'and int(sample['records_checked'])==(64 if record else 0)
@@ -73,7 +74,7 @@ def report(raw,out):
  overlap=[]
  for (arm,job),pair in pairs.items():
   a,b=pair['selected'],pair['native-peer']
-  overlap.append(dict(arm=arm,job=job,workload=a['workload'],linked=a['linked'],warmup=a['warmup'],selected_pid=a['pid'],peer_pid=b['pid'],inner_overlap_ns=max(0,min(int(a['end_ns']),int(b['end_ns']))-max(int(a['begin_ns']),int(b['begin_ns']))),clock='CLOCK_MONOTONIC_RAW',scope='actual inner intervals; sibling launch alone does not guarantee overlap'))
+  overlap.append(dict(arm=arm,job=job,workload=a['workload'],linked=a['linked'],warmup=a['warmup'],selected_pid=a['pid'],peer_pid=b['pid'],inner_overlap_ns=max(0,min(int(a['end_ns']),int(b['end_ns']))-max(int(a['begin_ns']),int(b['begin_ns']))),clock=clock,scope='actual inner intervals; sibling launch alone does not guarantee overlap'))
  for stem,data in [('windows',windows),('contexts',contexts),('per-subprogram',programs),('loads',loads),('bindings',bindings),('window-summary',groups),('window-contrasts',contrasts),('peer-overlap',overlap),('call-counts',aggregate),('engagement',[dict(function=n,actual_compiled_entries=actual[n],expected_compiled_entries=expected[n],matches=1)for n in NAMES])]:table(out,stem,data)
  result.update(total_workload_jobs=len(windows),functional_controls=sum(int(r['controls'])for r in windows),bytes_checked=sum(int(r['bytes_checked'])for r in windows),records_checked=sum(int(r['records_checked'])for r in windows),counted_compiled_calls=sum(actual.values()),peer_compiled_calls=0,new_linked_names=0,new_witnessed_names=0)
  table(out,'summary',[result]);return result
