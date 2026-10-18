@@ -1,0 +1,8 @@
+obligation,required_contract,evidence,claim,remaining
+representation,same kernel/source C layouts; actual native and loaded BTF callable checks,same inode/size and all alias bytes in three KVM arms,bounded same-source check,different field meanings not proved
+synchronization and lock order,native memory algorithms retain Linux mmap/file locking; workload release/acquire isolates byte ownership,64 two-group rounds per arm; no overlapping unsynchronized writes,bounded interleavings,no automatically inferred cross-algorithm lock-order proof
+ownership and lifetimes,separate mm; shared real inode/pages/file table; parent exclusively owns cold descriptors,22 to 12 to 0 task-owned graph IDs after all producer/observer refs close,checked graph leases,no arbitrary worker or IRQ ownership
+callbacks,BusyBox descendants finish before retirement; no new callback registrations,six final BusyBox subprocesses complete and reap,scoped absence,queued callback compatibility remains open
+in-flight calls,pause frames return before task selection at native bpf syscall boundary,two BPF stack witnesses in each compiled arm; old graphs stay owned while deriving,checked switch boundary,not arbitrary suspended internal frames
+migration,data layouts and native memory algorithms unchanged,same file size/inode and 16 final alias bytes per arm,no migration needed in this case,layout migration remains open
+rollback,invalid final export refuses publication; restore changes bindings and keeps committed seals/data,EPROTOTYPE controls; sealed munmap EPERM after restore; all code IDs retire before exit,binding rollback checked,no inverse for committed mseal and no joint concurrent effect undo

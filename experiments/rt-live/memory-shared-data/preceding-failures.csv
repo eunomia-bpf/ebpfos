@@ -1,0 +1,11 @@
+role,kind,failed_rows,old_summary_errors
+original,dontneed-first,128,2
+original,dontneed-second,128,2
+original,unaligned-refusal,128,2
+original,invalid-advice-refusal,128,2
+original,busybox,2,2
+compiled,dontneed-first,128,2
+compiled,dontneed-second,128,2
+compiled,unaligned-refusal,128,2
+compiled,invalid-advice-refusal,128,2
+compiled,busybox,2,2

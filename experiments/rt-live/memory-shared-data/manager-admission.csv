@@ -1,0 +1,7 @@
+role,manager,processed,limit
+compiled,manager,348700,1000000
+compiled,manager-g0,348700,1000000
+compiled,manager-g1,348700,1000000
+leases,manager,348700,1000000
+leases,manager-g0,348700,1000000
+leases,manager-g1,348700,1000000

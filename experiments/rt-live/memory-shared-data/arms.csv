@@ -1,0 +1,4 @@
+role,errors,groups,base_exports,derived_exports,memory_exports,loaded_graphs,rounds,observed,functional_rows,alias_rows,lease_rows,native_image,clock_before,clock_after
+original,0,2,10,12,3,0,64,0,3378,16,0,Linux7.1.8#6,tsc,tsc
+compiled,0,2,10,12,3,22,64,1,3378,16,66,Linux7.1.8#6,tsc,tsc
+leases,0,2,10,12,3,22,64,0,3378,16,66,Linux7.1.8#6,tsc,tsc

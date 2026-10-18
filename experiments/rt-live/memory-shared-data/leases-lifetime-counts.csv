@@ -1,0 +1,4 @@
+stage,live,expected,checks,errors
+two-derived-tasks-only,22,22,22,0
+first-restored-shared-graphs-live,12,12,22,0
+both-restored-tasks-live,0,0,22,0
