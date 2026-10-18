@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+10696,cpu_clock_event_add,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10697,cpu_clock_event_del,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10698,cpu_clock_event_start,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10699,cpu_clock_event_stop,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10700,cpu_clock_event_read,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10701,cpu_clock_event_update,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,44,44,U
+10702,perf_swevent_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10703,perf_swevent_add,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",42,42,V
+10704,perf_swevent_del,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,13,13,V
+10705,swevent_hlist_get,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10706,sw_perf_event_destroy,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10707,swevent_hlist_put_cpu,1,rejected,-22,ownership: # must be referenced or trusted,35,35,U
+10708,perf_callchain_deferred_output,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10709,perf_get_aux,1,admitted,0,,,,
+10710,perf_aux_output_skip,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10711,perf_output_wakeup,1,rejected,-13,other: pointer store: destination is not writable,13,13,V
+10712,perf_aux_output_flag,1,admitted,0,,,,
+10713,perf_aux_output_end,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10714,rb_free_aux,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10715,__rb_free_aux,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10716,perf_aux_output_begin,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10717,perf_output_begin_forward,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10718,perf_output_copy,1,rejected,-13,other: # cannot write into rdonly_untrusted_mem,50,50,V
+10719,perf_output_put_handle,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10720,perf_output_begin_backward,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10721,perf_output_begin,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10722,perf_output_skip,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,23,23,U
+10723,perf_output_end,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10724,perf_output_copy_aux,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10725,rb_alloc_aux,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10726,rb_alloc,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10727,perf_mmap_alloc_page,1,not_checked,-22,other: # is not a scalar,,0,V
+10728,rb_free,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10729,perf_mmap_to_page,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10730,__initstub__kmod_callchain__436_329_init_callchain_sysctls1,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,9,V
+10731,perf_event_max_stack_handler,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10732,get_callchain_buffers,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,216,216,V
+10733,put_callchain_buffers,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10734,release_callchain_buffers_rcu,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,77,77,V
+10735,get_callchain_entry,1,rejected,-22,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,34,34,V
+10736,put_callchain_entry,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",15,15,V
+10737,get_perf_callchain,1,rejected,-13,field_authority: pointer store: field authority missing for func## type=# off=# size=#,84,84,U
+10738,unregister_wide_hw_breakpoint,1,not_checked,-22,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+10739,unregister_hw_breakpoint,1,admitted,0,,,,
+10740,register_wide_hw_breakpoint,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10741,register_user_hw_breakpoint,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10742,modify_user_hw_breakpoint,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10743,modify_user_hw_breakpoint_check,0,not_compiled,,codegen: BPF stack limit exceeded,,,U
+10744,hw_breakpoint_parse,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10745,bp_constraints_lock,1,rejected,-13,memory_bounds: access beyond BTF type bounds,15,15,V
+10746,toggle_bp_slot,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10747,__reserve_bp_slot,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10748,bp_constraints_unlock,1,rejected,-13,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",29,29,V
+10749,task_bp_pinned,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,5,V
+10750,rht_unlock,1,not_checked,-22,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,5,V
+10751,reserve_bp_slot,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10752,release_bp_slot,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10753,dbg_reserve_bp_slot,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10754,bp_constraints_is_locked,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10755,dbg_release_bp_slot,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10756,register_perf_hw_breakpoint,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10757,hw_breakpoint_is_used,1,admitted,0,,,,
+10758,init_hw_breakpoint,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10759,hw_breakpoint_event_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
