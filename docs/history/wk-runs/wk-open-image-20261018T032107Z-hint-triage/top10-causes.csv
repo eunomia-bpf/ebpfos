@@ -6,17 +6,17 @@ hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,20,
 hint-able,5,field_authority: pointer store: field authority missing for func## type=# off=# size=#,19,U,19,0
 hint-able,6,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",15,V,15,0
 hint-able,7,"memory_bounds: invalid access to map value, value_size=# off=# size=#",12,V,0,12
-hint-able,8,btf_metadata: pointer store: stored value is not a BTF pointer,9,U,9,0
+hint-able,8,btf_metadata: pointer store: stored value is not a BTF pointer,11,U,11,0
 hint-able,9,pointer_provenance: # invalid mem access 'scalar',9,U,9,0
 hint-able,10,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,8,V,8,0
 not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],124,P,124,0
 not hint-able,2,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",38,U,38,0
 not hint-able,3,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],34,P,0,34
 not hint-able,4,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],33,P,33,0
-not hint-able,5,other: # type=scalar expected=fp,27,P/V,18,9
-not hint-able,6,unresolved_symbol: unresolved extern or call binding,24,P,0,24
-not hint-able,7,memory_bounds: access beyond BTF type bounds,16,U,16,0
-not hint-able,8,return_abi: At subprogram exit the register # is not a scalar value (ptr_),15,V,15,0
+not hint-able,5,unresolved_symbol: unresolved extern or call binding,30,P,0,30
+not hint-able,6,other: # type=scalar expected=fp,27,P/V,18,9
+not hint-able,7,return_abi: At subprogram exit the register # is not a scalar value (ptr_),17,V,17,0
+not hint-able,8,memory_bounds: access beyond BTF type bounds,16,U,16,0
 not hint-able,9,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,12,U,12,0
 not hint-able,10,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",9,V,0,9
 unknown,1,other: pointer store: stored value is untrusted or expired,9,U,9,0
