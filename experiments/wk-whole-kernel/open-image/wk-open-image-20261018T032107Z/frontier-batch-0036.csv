@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+1480,parse_legacy,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,2,V
+1481,cpu_init_topology,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,V
+1482,cpu_parse_topology_ext,1,admitted,0,,,,
+1483,parse_topology_leaf,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1484,cpu_parse_topology_amd,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1485,cpu_topology_fixup_amd,1,rejected,-13,other: pointer store: destination is not writable,17,17,V
+1486,x86_nopcid_setup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1487,x86_noinvpcid_setup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1488,x86_nofsgsbase_setup,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1489,setup_setcpuid,1,admitted,0,,,,
+1490,setup_disable_pku,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1491,setup_clearcpuid,1,admitted,0,,,,
+1492,native_write_cr0,1,admitted,0,,,,
+1493,load_fixmap_gdt,1,rejected,-13,other: invalid size of register spill,7,7,V
+1494,__initstub__kmod_common__505_435_cpu_finalize_pre_userspace7,1,admitted,0,,,,
+1495,enable_lass,1,admitted,0,,,,
+1496,native_write_cr4,1,admitted,0,,,,
+1497,cr4_update_irqsoff,1,admitted,0,,,,
+1498,cr4_read_shadow,1,admitted,0,,,,
+1499,cr4_init,1,admitted,0,,,,
+1500,ibt_save,1,admitted,0,,,,
+1501,ibt_restore,1,admitted,0,,,,
+1502,cet_disable,1,admitted,0,,,,
+1503,load_direct_gdt,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1504,switch_gdt_and_percpu_base,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1505,cpu_detect_cache_sizes,1,admitted,0,,,,
+1506,get_cpu_vendor,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1507,default_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1508,cpu_detect,1,admitted,0,,,,
+1509,get_cpu_cap,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1510,get_cpu_address_sizes,1,admitted,0,,,,
+1511,x86_read_arch_cap_msr,1,admitted,0,,,,
+1512,init_cpu_devs,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1513,early_cpu_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1514,early_identify_cpu,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1515,cpu_parse_early_param,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1516,filter_cpuid_features,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1517,cpu_set_bug_bits,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1518,cpu_has_old_microcode,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1519,vulnerable_to_rfds,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1520,vulnerable_to_its,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1521,parse_set_clear_cpuid,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1522,check_null_seg_clears_base,1,admitted,0,,,,
+1523,identify_secondary_cpu,1,rejected,-13,memory_bounds: access beyond the end of member microcode (mend:#) in struct cpuinfo_x86 with off # size #,16,16,V
+1524,identify_cpu,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1525,print_cpu_info,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1526,syscall_init,1,not_checked,-2,unresolved_symbol: unresolved extern or call binding,,,P
+1527,cpu_init_exception_handling,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1528,cpu_init_replace_early_idt,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1529,cpu_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1530,arch_smt_update,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1531,arch_cpu_finalize_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+1532,identify_boot_cpu,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1533,x86_init_rdrand,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1534,x86_match_min_microcode_rev,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+1535,x86_match_cpu,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",46,46,V
+1536,vmscape_parse_cmdline,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1537,tsx_async_abort_parse_cmdline,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",16,16,V
+1538,tsa_parse_cmdline,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1539,ssb_parse_cmdline,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1540,srso_parse_cmdline,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1541,srbds_parse_cmdline,1,rejected,-13,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",14,14,V
+1542,spectre_v2_user_parse_cmdline,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+1543,spectre_v2_parse_cmdline,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
