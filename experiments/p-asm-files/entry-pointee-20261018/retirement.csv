@@ -1,0 +1,9 @@
+metric,value
+analysis_and_extract_pushed,e3767dbe147e22aeef84f674e8b2aed5b01284cd
+removed_paths,39730
+allocated_path_bytes_retired,1151651840
+net_freed_bytes,not inferred from hardlinked path allocations
+one_P_build,837M
+retained_payload_hashes,64
+archive,.build/p-native-binding-bulk-20261014/entry-pointee-20261018/receipts.tar.gz
+archive_sha256,65ce069da97b888c0beaa1652da5cee416658783cca77c713b471251ee1696ab

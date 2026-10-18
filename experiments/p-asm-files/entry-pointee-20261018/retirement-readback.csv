@@ -1,0 +1,11 @@
+check,value
+actual_archived_verdict_replays,426
+legacy_complete,214
+current_complete,18
+linked_before,2
+linked_after,4
+normal_restored,4
+entry_byte_checks,20
+equal_workload_windows,6
+retained_hashes,64
+raw_directory_exists,False
