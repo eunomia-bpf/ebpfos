@@ -17,6 +17,7 @@ btf_type_skip_modifiers,20,P
 on_each_cpu_cond_mask,20,P
 btf_verifier_log,19,P
 bpf_verifier_log_write,18,P
+device_initialize,18,P
 do_getname_kernel,18,P
 kernfs_put_active,18,P
 perf_event__output_id_sample,18,P
@@ -38,7 +39,6 @@ acpi_handle_printk,13,P
 btf_verifier_log_member,13,P
 delta_to_ns_safe,13,P
 dev_set_name,13,P
-device_initialize,13,P
 simple_read_from_buffer,13,P
 btf_type_id_size,12,P
 device_for_each_child,12,P
@@ -64,6 +64,7 @@ __tty_insert_flip_string_flags,9,P
 bpf_get_btf_vmlinux,9,P
 btf_show,9,P
 cppc_get_reg_val,9,P
+devres_remove,9,P
 generic_file_llseek_size,9,P
 htab_map_hash,9,P
 lookup_one_common,9,P
@@ -82,7 +83,6 @@ bpf_obj_free_fields,8,P
 bpf_token_capable,8,P
 btf_name_valid_identifier,8,P
 call_rcu_tasks_generic,8,P
-devres_remove,8,P
 env_stack_push,8,P
 kill_pid_info_type,8,P
 mark_reg_unknown,8,P
@@ -122,6 +122,7 @@ send_pcc_cmd,7,P
 set_console,7,P
 sysctl_head_finish,7,P
 sysctl_head_grab,7,P
+sysfs_emit_at,7,P
 trace_event_trigger_enable_disable,7,P
 uart_update_mctrl,7,P
 want_pages_array,7,P
@@ -157,8 +158,8 @@ register_syscore,6,P
 ring_buffer_record_on,6,P
 set_cursor,6,P
 stack_slot_obj_get_spi,6,P
+strcpy,6,P
 sx_hashfn,6,P
-sysfs_emit_at,6,P
 sysfs_notify,6,P
 task_work_cancel_match,6,P
 trace_ignore_this_task,6,P
@@ -222,7 +223,6 @@ remove_proc_subtree,5,P
 seq_print_ip_sym,5,P
 serial_base_port_set_tx,5,P
 set_fs_pwd,5,P
-strcpy,5,P
 task_work_match,5,P
 trace_function,5,P
 trace_pid_list_free,5,P
@@ -249,6 +249,7 @@ __bpf_strnstr,4,P
 __btf_verifier_log,4,P
 __check_ptr_off_reg,4,P
 __devm_add_action,4,P
+__devm_ioremap_resource,4,P
 __e820__range_add,4,P
 __file_ref_put,4,P
 __htab_map_lookup_and_delete_elem,4,P
@@ -273,6 +274,7 @@ acpi_put_table,4,P
 acpi_table_parse_entries_array,4,P
 acpi_walk_resources,4,P
 acquire_reference_state,4,P
+add_uevent_var,4,P
 apic_update_irq_cfg,4,P
 arch_stack_walk,4,P
 battery_hook_unregister,4,P
@@ -325,6 +327,7 @@ ftrace_location,4,P
 ftrace_trace_probe_callback,4,P
 futex_private_hash_get,4,P
 get_acpi_device,4,P
+group_open_release,4,P
 handle_diacr,4,P
 intel_pmu_disable_bts,4,P
 is_swbp_insn,4,P
@@ -456,7 +459,6 @@ acpi_table_print_madt_entry,3,P
 acpi_ut_execute_CID,3,P
 acpi_ut_execute_HID,3,P
 add_softcursor,3,P
-add_uevent_var,3,P
 alloc_buffer,3,P
 alloc_bulk,3,P
 alloc_empty_file_noaccount,3,P
@@ -741,7 +743,6 @@ __copy_siginfo_from_user,2,P
 __cpuhp_remove_state_cpuslocked,2,P
 __create_dir,2,P
 __device_attach_driver,2,P
-__devm_ioremap_resource,2,P
 __dma_direct_alloc_pages,2,P
 __dma_map_sg_attrs,2,P
 __do_SAK,2,P
@@ -1198,6 +1199,7 @@ get_trace_buf,2,P
 glc_get_event_constraints,2,P
 grab_super,2,P
 graph_entry,2,P
+group_close_release,2,P
 handle_bad_irq,2,P
 handle_edge_irq,2,P
 handle_func_repeats,2,P
@@ -1356,7 +1358,9 @@ pid_open,2,P
 pid_write,2,P
 pipe_double_lock,2,P
 place_entity,2,P
+platform_device_release,2,P
 platform_get_irq_affinity,2,P
+platform_get_resource_byname,2,P
 pnp_add_id,2,P
 pnp_clean_resource_table,2,P
 pnp_device_detach,2,P
@@ -2344,6 +2348,7 @@ bts_event_stop,1,P
 bts_init,1,P
 build_attr,1,P
 bus_rescan_devices_helper,1,P
+buses_init,1,P
 bvec_npages,1,P
 c_start,1,P
 cache_ap_offline,1,P
@@ -2421,6 +2426,7 @@ console_call_setup,1,P
 console_device,1,P
 console_resume,1,P
 construct_ioapic_table,1,P
+container_dev_init,1,P
 context_equiv,1,P
 conv_uni_to_pc,1,P
 copy_array,1,P
@@ -2440,6 +2446,8 @@ cpc_write_ffh,1,P
 cppc_perf_ctrs_in_pcc_cpu,1,P
 cpu_detect,1,P
 cpu_detect_cache_sizes,1,P
+cpu_dev_init,1,P
+cpu_device_release,1,P
 cpu_init_topology,1,P
 cpu_latency_qos_add_request,1,P
 cpu_latency_qos_init,1,P
@@ -2519,12 +2527,15 @@ destroy_session,1,P
 destroy_super_rcu,1,P
 detect_art,1,P
 device_check_offline,1,P
+device_create_release.22633,1,P
 device_find_child,1,P
 device_link_init_status,1,P
 device_link_release_fn,1,P
 device_links_supplier_sync_state_resume,1,P
 device_match_acpi_dev,1,P
 device_move_class_links,1,P
+device_remove_software_node,1,P
+devices_init,1,P
 devices_kset_move_after,1,P
 devices_kset_move_before,1,P
 devkmsg_emit,1,P
@@ -2545,6 +2556,7 @@ devm_irq_match,1,P
 devm_irq_release,1,P
 devm_kfree_strarray,1,P
 devm_memremap_match,1,P
+devm_platform_get_and_ioremap_resource,1,P
 devm_platform_profile_release,1,P
 devm_region_match,1,P
 devm_resource_match,1,P
@@ -2558,6 +2570,8 @@ devpts_mntget,1,P
 devpts_new_index,1,P
 devpts_pty_kill,1,P
 devpts_pty_new,1,P
+devres_group_free,1,P
+devtmpfs_init,1,P
 dict_repeat,1,P
 direct_file_splice_eof,1,P
 direct_write_fallback,1,P
@@ -2615,6 +2629,7 @@ do_unregister_con_driver,1,P
 do_user_addr_fault,1,P
 dontunmap_complete,1,P
 down_trylock,1,P
+dr_node_release,1,P
 drain_dead_softirq_workfn,1,P
 drain_local_pages,1,P
 drain_mem_cache,1,P
@@ -2628,6 +2643,7 @@ early_fixup_exception,1,P
 early_init_intel,1,P
 early_initrdmem,1,P
 early_parse_cmdline,1,P
+early_platform_cleanup,1,P
 early_serial8250_setup,1,P
 early_serial8250_write,1,P
 earlycon_init,1,P
@@ -2712,6 +2728,7 @@ fasync_insert_entry,1,P
 fault_in_kernel_space,1,P
 fault_in_safe_writeable,1,P
 fault_in_writeable,1,P
+faux_bus_init,1,P
 fetch_kfunc_meta,1,P
 ffh_cstate_init,1,P
 fgraph_pid_func,1,P
@@ -2744,6 +2761,7 @@ find_active_uprobe_rcu,1,P
 find_blobs_in_containers,1,P
 find_bpffs_btf_enums,1,P
 find_child_checks,1,P
+find_dr,1,P
 find_event_field,1,P
 find_fetch_type,1,P
 find_first_fitting_seq,1,P
@@ -3386,7 +3404,8 @@ pipe_resize_ring,1,P
 pipe_to_null,1,P
 pit_hpet_ptimer_calibrate_cpu,1,P
 pit_timer_init,1,P
-platform_get_resource_byname,1,P
+platform_bus_init,1,P
+platform_device_register,1,P
 platform_power_off_notify,1,P
 platform_profile_init,1,P
 platform_profile_register,1,P
@@ -3727,6 +3746,7 @@ slab_kmem_cache_release,1,P
 smp_call_on_cpu_callback,1,P
 smp_scan_config,1,P
 smp_text_poke_int3_handler,1,P
+software_node_init,1,P
 sort_insn_array_uniq,1,P
 space_used,1,P
 sparse_buffer_alloc,1,P

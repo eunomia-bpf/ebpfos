@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+18832,platform_device_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18833,platform_device_add_resources,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',99,99,V
+18834,platform_device_add_data,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,7,V
+18835,platform_device_release_full,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18836,platform_device_add,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18837,platform_device_release,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
+18838,platform_device_register,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18839,platform_device_put,1,rejected,-22,ownership: # must be referenced or trusted,10,10,U
+18840,platform_add_devices,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18841,devm_platform_ioremap_resource_byname,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18842,devm_platform_ioremap_resource,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18843,devm_platform_get_and_ioremap_resource,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18844,devm_platform_get_irqs_affinity,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18845,devm_platform_get_irqs_affinity_release,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18846,__platform_register_drivers,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18847,__platform_driver_register,1,rejected,-13,other: cannot access ptr member name with moff # in struct bus_type with off # size #,9,9,V
+18848,__platform_driver_probe,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18849,is_bound_to_driver,1,admitted,0,,,,
+18850,__platform_create_bundle,0,not_compiled,,codegen: unsupported argument ABI,,,V
+18851,early_platform_cleanup,1,admitted,0,,,,
+18852,platform_bus_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18853,get_cpu_device,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),30,30,V
+18854,cpu_subsys_match,1,admitted,0,,,,
+18855,cpu_uevent,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18856,cpu_subsys_online,1,admitted,0,,,,
+18857,cpu_subsys_offline,1,admitted,0,,,,
+18858,print_cpu_modalias,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18859,cpu_is_hotpluggable,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,31,31,V
+18860,cpu_device_create,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18861,device_create_release.22633,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,7,7,V
+18862,unregister_cpu,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",22,22,V
+18863,register_cpu,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18864,cpu_device_release,1,admitted,0,,,,
+18865,arch_register_cpu,1,admitted,0,,,,
+18866,arch_unregister_cpu,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",22,22,V
+18867,cpu_dev_init,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18868,cpu_dev_register_generic,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18869,cpu_register_vulnerabilities,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18870,cpu_show_not_affected,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18871,housekeeping_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18872,print_cpus_isolated,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18873,print_cpus_enabled,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18874,print_cpus_offline,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+18875,print_cpus_kernel_max,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18876,show_cpus_attr,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+18877,firmware_init,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",5,5,V
+18878,driver_init,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18879,kobj_map,1,not_checked,-22,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,10,V
+18880,kobj_unmap,1,rejected,-13,other: pointer store: destination is not writable,34,34,V
+18881,kobj_lookup,1,rejected,-13,memory_alignment: misaligned access off (#; #)+# size #,31,31,V
+18882,kobj_map_init,1,rejected,-22,ownership: # must be referenced or trusted,18,18,U
+18883,devres_remove_group,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18884,group_open_release,1,admitted,0,,,,
+18885,__do_trace_devres_log,0,not_compiled,,codegen: unsupported argument ABI,,,V
+18886,devres_remove,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18887,find_dr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18888,dr_node_release,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,4,V
+18889,devres_release_group,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18890,remove_nodes,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18891,release_nodes,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',13,13,V
+18892,group_close_release,1,admitted,0,,,,
+18893,devres_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18894,devres_open_group,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+18895,devres_group_free,1,not_checked,-13,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,V
