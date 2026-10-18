@@ -18,7 +18,7 @@ Per-process:**11-export derived view/two groups** ([RT](../rt-live/task-derive-a
 
 [New pipe/exec application trials](../eval/pipe-exec-global/analysis.md):**8 KVM boots/984 checked jobs;4/4 priced decisions reject**. Exec actually enters404 times in counted app windows;proposed/native0.981×/1.004×,no repeatable5% gain. Unchanged prctl1.018–1.039×native;global activation/restoration medians1.404/31.088ms,not a pause bound. Pipe target is inlined into its caller:zero compiled hits,timings are controls. New names/witnesses0;global scope,per-process pipe/exec binding remains ENOENT. Prior [sched costs](sched-call-cost/analysis.md):+148–151ns;[specialization](../eval/loaded-scalar-specialization/analysis.md):no reproducible chrt gain;[switch progress](sched-switch-progress/analysis.md):largest observed overlapping call186.784µs. Binding-only cost/global pause remain unmeasured.
 
-Open-boundary whole image: **4,105 own admitted /10,255 compiled /19,200 completed of20,965**;1,765 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **4,111 own admitted /10,290 compiled /19,264 completed of20,965**;1,701 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261017T055349Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
 All-eBPF closure-complete: **unmeasured** in this open-boundary census.
 

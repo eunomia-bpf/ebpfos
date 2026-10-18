@@ -1,27 +1,27 @@
 cause,functions,owner
-native-boundary,2074,V
-native-boundary: source ABI differs from matching-image FUNC_PROTO,1971,P
+native-boundary,2079,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,1989,P
 kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1726,U
-"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1701,V
-ownership: # must be referenced or trusted,882,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,862,V
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,834,V
-pointer_provenance: # invalid mem access 'scalar',421,V
+"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",1707,V
+ownership: # must be referenced or trusted,891,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,864,V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,835,V
+pointer_provenance: # invalid mem access 'scalar',424,V
 btf_prototype: Caller passes invalid args into func## ('<symbol>'),338,V
-other: pointer store: destination is not writable,210,V
+other: pointer store: destination is not writable,212,V
 codegen: unsupported argument ABI,181,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",167,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",168,V
 "memory_bounds: invalid access to memory, mem_size=# off=# size=#",135,V
-other: # type=scalar expected=fp,127,V
+other: # type=scalar expected=fp,132,V
 memory_bounds: access beyond BTF type bounds,122,V
 unresolved_symbol: unresolved extern or call binding,118,P
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,107,U
-other: # cannot write into rdonly_untrusted_mem,103,V
-btf_metadata: pointer store: stored value is not a BTF pointer,102,V
+other: # cannot write into rdonly_untrusted_mem,104,V
+btf_metadata: pointer store: stored value is not a BTF pointer,103,V
 "other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",100,V
 "memory_write_authority: write into map forbidden, value_size=# off=# size=#",91,V
 btf_prototype: arg## fixed memory cannot erase typed write authority,86,V
-"memory_bounds: invalid access to map value, value_size=# off=# size=#",80,V
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",81,V
 ownership: Unreleased reference id=# alloc_insn=#,72,U
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,60,V
 other: # is ptr_<type> invalid negative access: off=-#,59,V
@@ -44,8 +44,8 @@ return_abi: At subprogram exit the register # is not a scalar value (ptr_),26,V
 lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,24,U
 offset_bounds: value -# makes ptr_ pointer be out of bounds,22,V
 offset_bounds: math between mem pointer and register with unbounded min value is not allowed,21,V
+offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,21,V
 lock_state: terminal effect cannot be used inside bpf_rcu_read_lock-ed region,20,U
-offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,20,V
 other: # is not a scalar,20,V
 pointer_provenance: # bitwise operator &= on pointer prohibited,17,V
 btf_metadata: pointer store: incompatible BTF pointee,16,V
@@ -1270,10 +1270,12 @@ other: kernel function bpf_ebpfos_x86_fault_mov32 args## pointer type INT unsign
 other: kernel function bpf_jit_free_exec args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function bpf_prog_pack_free args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function filp_flush args## pointer type UNKNOWN  is not supported,1,V
+other: kernel function free_irq args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function full_name_hash args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function hrtimer_start_range_ns args## expected pointer to STRUCT hrtimer but # has,1,V
 other: kernel function kstrtoll args## pointer type INT long long is not supported,1,V
 other: kernel function ktime_get_update_offsets_now args## pointer type INT unsigned int is not s,1,V
+other: kernel function memchr args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function parse_option_str args## pointer type INT char is not supported,1,V
 other: kernel function per_cpu_ptr_to_phys args## pointer type UNKNOWN  is not supported,1,V
 other: kernel function perf_event_ksymbol args## pointer type INT char is not supported,1,V
