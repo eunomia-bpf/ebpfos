@@ -5,6 +5,10 @@ from pathlib import Path
 import open_image_watch as watch
 
 class Cadence(unittest.TestCase):
+ def test_safe_path_launch_keeps_late_publication_import_available(self):
+  import subprocess,sys
+  result=subprocess.run([sys.executable,'-P','-c','import runpy; runpy.run_path('+repr(str(Path(watch.__file__).resolve()))+'); import publication'],cwd=watch.ROOT,capture_output=True,text=True)
+  self.assertEqual(result.returncode,0,result.stderr)
  def test_reporters_keep_completed_epoch_until_successor_publishes(self):
   import json
   with tempfile.TemporaryDirectory()as temporary,patch.object(watch,'ROOT',Path(temporary)):

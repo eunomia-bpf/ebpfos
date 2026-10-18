@@ -1,0 +1,2 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+.build/wk-whole-kernel/wk-task-file-success-costs-20261018T145832Z,published owned successful-file build; exact derived inputs compressed,22,12201984,"allocated path bytes,not unique storage or net reclamation"

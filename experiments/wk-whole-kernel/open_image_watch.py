@@ -12,6 +12,7 @@ import sys
 import time
 
 ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 
 def write_packed(path,value):
     path.write_bytes(gzip.compress(json.dumps(value,sort_keys=True).encode(),mtime=0))

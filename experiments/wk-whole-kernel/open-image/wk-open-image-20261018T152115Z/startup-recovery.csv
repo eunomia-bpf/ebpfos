@@ -1,0 +1,4 @@
+control,exit,result,KVM_calls,compiler_calls
+before,1,missing local publication helper,0,0
+after,0,explicit trusted helper path resolves,0,0
+supervisor suite,0,"11 tests pass,including fresh python -P delayed import and one-supervisor lease",0,0

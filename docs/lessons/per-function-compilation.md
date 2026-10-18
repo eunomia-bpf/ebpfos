@@ -848,3 +848,5 @@ admission. Raw `results/wk-framework-evolution-20261018T102848Z/initial-reader-r
 and `kvm/counted/server/candidate1.verifier.gz` retain the exact distinction.
 This reporting repair adds0 KVM calls and does not change compiler, verifier,
 entry bindings, application results or the original-function headline.
+
+The [October18 singleton closure audit](../history/wk-runs/wk-call-free-closures-20261018T1536Z/analysis.md) establishes1490 call-free closures from exact prior admitted ELF roots,without recompilation ornew KVM. Keep the27 own-body successes inside rejected complete loads separate:subprogram attribution intentionally rewrites admitted/verification;complete success remains rc==0 andload_verification==admitted. All2413 own-admitted source leaves are recorded,but only2386 have complete loads. Actual root call/function-value/relocation/exception absence,positive universal-body messages andcomplete-load recipes establish a conservative singleton bound;the other19475 originals remain unassessed,not failed. A linked-name overlap across recipes is planning evidence,not closure proof for those linked artifacts.

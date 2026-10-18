@@ -1,0 +1,2 @@
+function,ELF_root_bytes,symbol_filtered_disassembly_bytes,full_extent_disassembly_bytes,KVM_calls,result
+in_gate_area,152,56,152,0,local LBB symbol truncated symbol-filtered output; full extent matches

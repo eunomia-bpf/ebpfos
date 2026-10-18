@@ -1,0 +1,641 @@
+function,BusyBox,before_compiled,after_compiled,before_own,after_own,before_complete,after_complete,before_cause,after_cause,before_own_PC,after_own_PC,before_load_PC,after_load_PC
+trace_raw_output_sched_wakeup_template,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+trace_raw_output_sched_wake_idle_without_ipi,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+trace_raw_output_sched_process_template,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+trace_raw_output_sched_switch,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+trace_raw_output_sched_stat_runtime,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+trace_raw_output_sched_process_wait,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+trace_raw_output_sched_process_fork,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+trace_raw_output_sched_process_exit,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+trace_raw_output_sched_process_exec,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+trace_raw_output_sched_prepare_exec,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+trace_raw_output_sched_pi_setprio,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+trace_raw_output_sched_migrate_task,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+trace_raw_output_sched_kthread_work_queue_work,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+trace_raw_output_sched_kthread_work_execute_start,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+trace_raw_output_sched_kthread_work_execute_end,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+trace_raw_output_sched_kthread_stop_ret,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+trace_raw_output_sched_kthread_stop,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+trace_raw_output_ipi_send_cpumask,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+trace_raw_output_ipi_send_cpu,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+trace_event_raw_event_sched_wakeup_template,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,40,40,40,40
+perf_trace_sched_wakeup_template,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+trace_event_raw_event_sched_wake_idle_without_ipi,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,41,41,41,41
+perf_trace_sched_wake_idle_without_ipi,0,1,1,0,0,0,0,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,33,33,33,33
+trace_event_raw_event_sched_switch,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,50,50,50
+perf_trace_sched_switch,0,1,1,0,0,0,0,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,42,42,42,42
+trace_event_raw_event_sched_stat_runtime,0,1,1,0,0,0,0,other: # type=scalar expected=fp,other: # type=scalar expected=fp,53,53,53,53
+perf_trace_sched_stat_runtime,0,1,1,0,0,0,0,other: # type=scalar expected=fp,other: # type=scalar expected=fp,38,38,38,38
+trace_event_raw_event_sched_process_wait,0,1,1,0,0,0,0,other: kernel function strlen args## pointer type INT char is not supported,other: kernel function strlen args## pointer type INT char is not supported,49,49,49,49
+perf_trace_sched_process_wait,0,1,1,0,0,0,0,other: kernel function strlen args## pointer type INT char is not supported,other: kernel function strlen args## pointer type INT char is not supported,35,35,35,35
+trace_event_raw_event_sched_process_template,0,1,1,0,0,0,0,other: # type=scalar expected=fp,other: # type=scalar expected=fp,49,49,49,49
+perf_trace_sched_process_template,0,1,1,0,0,0,0,other: # type=scalar expected=fp,other: # type=scalar expected=fp,34,34,34,34
+trace_event_raw_event_sched_process_fork,0,1,1,0,0,0,0,other: # type=scalar expected=fp,other: # type=scalar expected=fp,59,59,59,59
+perf_trace_sched_process_fork,0,1,1,0,0,0,0,other: # type=scalar expected=fp,other: # type=scalar expected=fp,43,43,43,43
+trace_event_raw_event_sched_process_exit,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,44,44
+perf_trace_sched_process_exit,0,1,1,0,0,0,0,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,35,35,35,35
+trace_event_raw_event_sched_process_exec,0,1,1,0,0,0,0,other: # type=scalar expected=fp,other: # type=scalar expected=fp,67,67,67,67
+perf_trace_sched_process_exec,0,1,1,0,0,0,0,other: # type=scalar expected=fp,other: # type=scalar expected=fp,54,54,54,54
+trace_event_raw_event_sched_prepare_exec,0,1,1,0,0,0,0,other: # type=scalar expected=fp,other: # type=scalar expected=fp,69,69,69,69
+perf_trace_sched_prepare_exec,0,1,1,0,0,0,0,other: # type=scalar expected=fp,other: # type=scalar expected=fp,54,54,54,54
+trace_event_raw_event_sched_pi_setprio,0,1,1,0,0,0,0,other: # type=scalar expected=fp,other: # type=scalar expected=fp,52,52,52,52
+perf_trace_sched_pi_setprio,0,1,1,0,0,0,0,other: # type=scalar expected=fp,other: # type=scalar expected=fp,37,37,37,37
+trace_event_raw_event_sched_migrate_task,0,1,1,0,0,0,0,other: # type=scalar expected=fp,other: # type=scalar expected=fp,53,53,53,53
+perf_trace_sched_migrate_task,0,1,1,0,0,0,0,other: # type=scalar expected=fp,other: # type=scalar expected=fp,38,38,38,38
+trace_event_raw_event_sched_kthread_work_queue_work,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,43,43,43,43
+perf_trace_sched_kthread_work_queue_work,0,1,1,0,0,0,0,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,34,34,34,34
+trace_event_raw_event_sched_kthread_work_execute_start,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,40,40,40,40
+perf_trace_sched_kthread_work_execute_start,0,1,1,0,0,0,0,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,31,31,31,31
+trace_event_raw_event_sched_kthread_work_execute_end,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,45,45
+perf_trace_sched_kthread_work_execute_end,0,1,1,0,0,0,0,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,38,38,38,38
+trace_event_raw_event_sched_kthread_stop_ret,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,41,41,41,41
+perf_trace_sched_kthread_stop_ret,0,1,1,0,0,0,0,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,33,33,33,33
+trace_event_raw_event_sched_kthread_stop,0,1,1,0,0,0,0,other: # type=scalar expected=fp,other: # type=scalar expected=fp,49,49,49,49
+perf_trace_sched_kthread_stop,0,1,1,0,0,0,0,other: # type=scalar expected=fp,other: # type=scalar expected=fp,34,34,34,34
+trace_event_raw_event_ipi_send_cpumask,0,1,1,0,0,0,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,8,8
+perf_trace_ipi_send_cpumask,0,1,1,0,0,0,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,9,9
+trace_event_raw_event_ipi_send_cpu,0,1,1,0,0,0,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,9,9
+perf_trace_ipi_send_cpu,0,1,1,0,0,0,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,10,10
+__traceiter_sched_waking,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,26,26
+__probestub_sched_waking,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_wakeup_new,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,26,26
+__probestub_sched_wakeup_new,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_wakeup,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,26,26
+__probestub_sched_wakeup,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_wake_idle_without_ipi,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,25,25
+__probestub_sched_wake_idle_without_ipi,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_wait_task,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,26,26
+__probestub_sched_wait_task,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_util_est_se_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,27,27,27
+__probestub_sched_util_est_se_tp,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_util_est_cfs_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,30,30,30,30
+__probestub_sched_util_est_cfs_tp,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_update_nr_running_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,34,34,34,34
+__probestub_sched_update_nr_running_tp,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_switch,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,44,44
+__probestub_sched_switch,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_stat_runtime,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,31,31
+__probestub_sched_stat_runtime,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_set_state_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,31,31
+__probestub_sched_set_state_tp,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_set_need_resched_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,36,36,36
+__probestub_sched_set_need_resched_tp,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_process_wait,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,26,26
+__probestub_sched_process_wait,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_process_free,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,26,26
+__probestub_sched_process_free,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_process_fork,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,31,31
+__probestub_sched_process_fork,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_process_exit,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,32,32
+__probestub_sched_process_exit,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_process_exec,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,36,36,36,36
+__probestub_sched_process_exec,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_prepare_exec,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,31,31
+__probestub_sched_prepare_exec,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_pi_setprio,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,31,31
+__probestub_sched_pi_setprio,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_overutilized_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,32,32
+__probestub_sched_overutilized_tp,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_migrate_task,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,31,31,31,31
+__probestub_sched_migrate_task,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_kthread_work_queue_work,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,32,32,32,32
+__probestub_sched_kthread_work_queue_work,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_kthread_work_execute_start,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,27,27,27
+__probestub_sched_kthread_work_execute_start,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_kthread_work_execute_end,0,1,1,0,0,0,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,8,8
+__probestub_sched_kthread_work_execute_end,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_kthread_stop_ret,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,25,25,25,25
+__probestub_sched_kthread_stop_ret,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_kthread_stop,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,26,26
+__probestub_sched_kthread_stop,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_exit_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,26,26
+__probestub_sched_exit_tp,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_entry_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,26,26,26,26
+__probestub_sched_entry_tp,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_dl_update_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,38,38,38
+__probestub_sched_dl_update_tp,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_dl_throttle_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,38,38,38
+__probestub_sched_dl_throttle_tp,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_dl_server_stop_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,38,38,38
+__probestub_sched_dl_server_stop_tp,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_dl_server_start_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,38,38,38
+__probestub_sched_dl_server_start_tp,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_dl_replenish_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,38,38,38,38
+__probestub_sched_dl_replenish_tp,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_cpu_capacity_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,29,29,29,29
+__probestub_sched_cpu_capacity_tp,0,1,1,1,1,1,1,,,,,,
+__traceiter_sched_compute_energy_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,62,62,62,62
+__probestub_sched_compute_energy_tp,0,1,1,1,1,1,1,,,,,,
+__traceiter_pelt_se_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,27,27,27,27
+__probestub_pelt_se_tp,0,1,1,1,1,1,1,,,,,,
+__traceiter_pelt_rt_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,29,29,29,29
+__probestub_pelt_rt_tp,0,1,1,1,1,1,1,,,,,,
+__traceiter_pelt_irq_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,29,29,29,29
+__probestub_pelt_irq_tp,0,1,1,1,1,1,1,,,,,,
+__traceiter_pelt_hw_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,29,29,29,29
+__probestub_pelt_hw_tp,0,1,1,1,1,1,1,,,,,,
+__traceiter_pelt_dl_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,29,29,29,29
+__probestub_pelt_dl_tp,0,1,1,1,1,1,1,,,,,,
+__traceiter_pelt_cfs_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,30,30,30,30
+__probestub_pelt_cfs_tp,0,1,1,1,1,1,1,,,,,,
+__traceiter_ipi_send_cpumask,0,1,1,0,0,0,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,11,11
+__probestub_ipi_send_cpumask,0,1,1,1,1,1,1,,,,,,
+__traceiter_ipi_send_cpu,0,1,1,0,0,0,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,11,11
+__probestub_ipi_send_cpu,0,1,1,1,1,1,1,,,,,,
+setup_resched_latency_warn_ms,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+setup_proxy_exec,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+__bpf_trace_sched_wakeup_template,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_wake_idle_without_ipi,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_process_template,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_util_est_se_tp,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_util_est_cfs_tp,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_update_nr_running_tp,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_switch,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_stat_runtime,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_set_need_resched_tp,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_process_wait,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_process_fork,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_process_exit,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_process_exec,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_prepare_exec,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_pi_setprio,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_overutilized_tp,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_migrate_task,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_kthread_work_queue_work,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_kthread_work_execute_start,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_kthread_work_execute_end,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_kthread_stop_ret,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_kthread_stop,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_exit_tp,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_entry_tp,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_dl_update_tp,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_dl_throttle_tp,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_dl_server_stop_tp,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_dl_server_start_tp,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_dl_replenish_tp,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_cpu_capacity_tp,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_sched_compute_energy_tp,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_pelt_se_tp,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_pelt_rt_tp,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_pelt_irq_tp,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_pelt_hw_tp,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_pelt_dl_tp,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_pelt_cfs_tp,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_ipi_send_cpumask,0,1,1,1,1,1,1,,,,,,
+__bpf_trace_ipi_send_cpu,0,1,1,1,1,1,1,,,,,,
+wake_up_process,0,1,1,1,1,1,1,,,,,,
+try_to_wake_up,1,1,1,1,1,1,1,,,,,,
+__do_trace_sched_waking,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,44,44
+__do_trace_sched_wakeup,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,44,44
+___task_rq_lock,1,1,1,0,0,0,0,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),52,52,52,52
+update_rq_clock,1,1,1,1,1,1,1,,,,,,
+wakeup_preempt,1,1,1,0,0,0,0,other: pointer store: stored value is untrusted or expired,other: pointer store: stored value is untrusted or expired,60,60,60,60
+ttwu_queue_wakelist,1,1,1,1,1,1,1,,,,,,
+select_task_rq,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+set_task_cpu,1,1,1,1,1,1,1,,,,,,
+ttwu_do_activate,1,1,1,1,1,1,1,,,,,,
+activate_task,1,1,1,1,1,1,1,,,,,,
+__do_trace_sched_migrate_task,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,49,49
+select_fallback_rq,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+set_cpus_allowed_force,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,44,44
+sched_change_begin,0,1,1,0,0,0,0,other: pointer store: stored value is untrusted or expired,other: pointer store: stored value is untrusted or expired,68,68,68,68
+sched_change_end,0,1,1,0,0,0,0,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',9,9,9,9
+__resched_curr,1,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,41,41,41,41
+__do_trace_sched_set_need_resched_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,55,55,55,55
+__do_trace_ipi_send_cpu,0,1,1,0,0,0,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,6,6
+__do_trace_sched_wake_idle_without_ipi,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,45,45
+single_task_running,0,1,1,1,1,1,1,,,,,,
+set_cpus_allowed_ptr,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,13,13,13,13
+__set_cpus_allowed_ptr,0,1,1,1,1,1,1,,,,,,
+_task_rq_lock,0,1,1,0,0,0,0,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),59,59,59,59
+__set_cpus_allowed_ptr_locked,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+push_cpu_stop,0,1,1,0,0,0,0,other: arg1 expected pointer to func,other: arg1 expected pointer to func,71,71,71,71
+migration_cpu_stop,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+move_queued_task,0,1,1,0,0,0,0,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),92,92,92,92
+task_rq_unlock,0,1,1,0,1,0,1,ownership: # must be referenced or trusted,,20,,20,
+schedule,1,1,1,1,1,1,1,,,,,,
+__schedule,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+__do_trace_sched_entry_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,46,46,46,46
+__schedule_bug,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+do_set_cpus_allowed,0,1,1,0,0,0,0,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,,4,4
+put_prev_set_next_task,0,1,1,0,0,0,0,other: pointer store: stored value is untrusted or expired,other: pointer store: stored value is untrusted or expired,21,21,21,21
+__do_trace_sched_switch,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,60,60,60,60
+finish_task_switch,1,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,174,174,174,174
+__do_trace_sched_exit_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,46,46,46,46
+__migrate_task,0,1,1,0,0,0,0,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",27,27,27,27
+sched_show_task,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+preempt_schedule_notrace,0,1,1,1,1,1,1,,,,,,
+preempt_schedule,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+preempt_schedule_common,0,1,1,1,1,1,1,,,,,,
+migrate_enable,0,1,1,1,1,1,1,,,,,,
+___migrate_enable,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,14,14,14
+migrate_disable,0,1,1,1,1,1,1,,,,,,
+kick_process,1,1,1,0,0,0,0,pointer_provenance: Possibly NULL pointer passed to trusted arg2,pointer_provenance: Possibly NULL pointer passed to trusted arg2,40,40,40,40
+io_schedule_timeout,0,1,1,1,1,1,1,,,,,,
+io_schedule,0,1,1,1,1,1,1,,,,,,
+default_wake_function,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,18,18,18,18
+__trace_set_need_resched,0,1,1,1,1,1,1,,,,,,
+__trace_set_current_state,0,1,1,1,1,1,1,,,,,,
+__do_trace_sched_set_state_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,61,61,61,61
+__initstub__kmod_core__1269_8858_migration_initearly,0,1,1,1,1,1,1,,,,,,
+__initstub__kmod_core__1225_4682_sched_core_sysctl_init7,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,
+__cond_resched_rwlock_write,0,1,1,1,1,1,1,,,,,,
+__cond_resched_rwlock_read,0,1,1,1,1,1,1,,,,,,
+__cond_resched_lock,0,1,1,1,1,1,1,,,,,,
+raw_spin_rq_lock_nested,0,1,1,1,1,1,1,,,,,,
+raw_spin_rq_trylock,0,1,1,1,1,1,1,,,,,,
+double_rq_lock,0,1,1,1,1,1,1,,,,,,
+wake_q_add,0,0,0,0,0,0,0,assembly: pointer exchange requires source alignment and typed pointer storage,assembly: pointer exchange requires source alignment and typed pointer storage,,,,
+wake_q_add_safe,0,0,0,0,0,0,0,assembly: pointer exchange requires source alignment and typed pointer storage,assembly: pointer exchange requires source alignment and typed pointer storage,,,,
+wake_up_q,0,1,1,0,0,0,0,other: pointer store: destination is not writable,other: pointer store: destination is not writable,11,11,11,11
+resched_curr,0,1,1,1,1,1,1,,,,,,
+resched_curr_lazy,0,1,1,1,1,1,1,,,,,,
+resched_cpu,0,1,1,1,1,1,1,,,,,,
+set_load_weight,0,1,1,0,0,0,0,memory_bounds: access beyond the end of member inv_weight (mend:#) in struct load_weight with off # size ,memory_bounds: access beyond the end of member inv_weight (mend:#) in struct load_weight with off # size ,231,231,231,231
+sched_task_on_rq,0,1,1,1,1,1,1,,,,,,
+get_wchan,0,1,1,1,1,1,1,,,,,,
+enqueue_task,0,1,1,1,1,1,1,,,,,,
+dequeue_task,0,1,1,1,1,1,1,,,,,,
+deactivate_task,0,1,1,1,1,1,1,,,,,,
+task_curr,0,1,1,1,1,1,1,,,,,,
+wait_task_inactive,0,1,1,1,1,1,1,,,,,,
+__do_trace_sched_wait_task,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,44,44
+set_cpus_allowed_common,0,1,1,0,0,0,0,other: pointer store: stored value is untrusted or expired,other: pointer store: stored value is untrusted or expired,16,16,16,16
+dup_user_cpus_ptr,1,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,25,25,25,25
+release_user_cpus_ptr,0,1,1,0,0,0,0,other: kernel function kfree args## pointer type UNKNOWN  is not supported,other: kernel function kfree args## pointer type UNKNOWN  is not supported,12,12,12,12
+force_compatible_cpus_allowed_ptr,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+relax_compatible_cpus_allowed_ptr,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+sched_set_stop_task,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+update_rq_avg_idle,0,1,1,1,1,1,1,,,,,,
+sched_ttwu_pending,1,1,1,0,0,0,0,other: # is ptr_<type> invalid negative access: off=-#,other: # is ptr_<type> invalid negative access: off=-#,64,64,64,64
+call_function_single_prep_ipi,1,1,1,0,0,0,0,other: pointer store: destination is not writable,other: pointer store: destination is not writable,19,19,19,19
+wake_up_if_idle,0,1,1,1,1,1,1,,,,,,
+cpus_equal_capacity,0,1,1,1,1,1,1,,,,,,
+cpus_share_cache,0,1,1,1,1,1,1,,,,,,
+cpus_share_resources,0,1,1,1,1,1,1,,,,,,
+task_call_func,0,1,1,0,0,0,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,,7,7
+cpu_curr_snapshot,0,1,1,0,0,0,0,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),56,56,56,56
+wake_up_state,0,1,1,1,1,1,1,,,,,,
+sched_fork,1,1,1,0,0,0,0,pointer_provenance: Possibly NULL pointer passed to trusted arg0,pointer_provenance: Possibly NULL pointer passed to trusted arg0,9,9,9,9
+__sched_fork,1,1,1,0,0,0,0,other: # is not a scalar,other: # is not a scalar,,,2,2
+sched_cgroup_fork,1,1,1,1,1,1,1,,,,,,
+sched_cancel_fork,0,1,1,1,1,1,1,,,,,,
+sched_post_fork,0,1,1,1,1,1,1,,,,,,
+to_ratio,0,1,1,1,1,1,1,,,,,,
+wake_up_new_task,1,1,1,1,1,1,1,,,,,,
+__do_trace_sched_wakeup_new,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,44,44
+splice_balance_callbacks,0,1,1,0,0,0,0,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),16,16,16,16
+balance_push,0,1,1,0,0,0,0,other: pointer store: destination is not writable,other: pointer store: destination is not writable,88,88,88,88
+__balance_push_cpu_stop,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+__balance_callbacks,0,1,1,0,0,0,0,other: pointer store: destination is not writable,other: pointer store: destination is not writable,21,21,21,21
+balance_callbacks,0,1,1,0,0,0,0,other: pointer store: destination is not writable,other: pointer store: destination is not writable,18,18,18,18
+_raw_spin_rq_lock_irqsave,0,1,1,1,1,1,1,,,,,,
+schedule_tail,1,1,1,0,0,0,0,pointer_provenance: Possibly NULL pointer passed to trusted arg2,pointer_provenance: Possibly NULL pointer passed to trusted arg2,39,39,39,39
+nr_running,0,1,1,1,1,1,1,,,,,,
+nr_context_switches_cpu,0,1,1,1,1,1,1,,,,,,
+nr_context_switches,0,1,1,1,1,1,1,,,,,,
+nr_iowait_cpu,0,1,1,1,1,1,1,,,,,,
+nr_iowait,0,1,1,1,1,1,1,,,,,,
+sched_exec,1,1,1,0,0,0,0,other: arg1 expected pointer to func,other: arg1 expected pointer to func,69,69,69,69
+task_sched_runtime,0,1,1,1,1,1,1,,,,,,
+sched_tick,1,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+do_task_dead,1,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,60,60,60,60
+schedule_idle,0,1,1,1,1,1,1,,,,,,
+schedule_preempt_disabled,0,1,1,1,1,1,1,,,,,,
+preempt_schedule_irq,0,1,1,1,1,1,1,,,,,,
+__setscheduler_class,0,1,1,0,0,0,0,return_abi: At subprogram exit the register # is not a scalar value (ptr_),return_abi: At subprogram exit the register # is not a scalar value (ptr_),17,17,17,17
+rt_mutex_pre_schedule,0,1,1,1,1,1,1,,,,,,
+rt_mutex_schedule,0,1,1,1,1,1,1,,,,,,
+rt_mutex_post_schedule,0,1,1,1,1,1,1,,,,,,
+rt_mutex_setprio,0,1,1,0,0,0,0,other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,114,114,114,114
+__do_trace_sched_pi_setprio,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,47,47,47,47
+preempt_model_str,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+io_schedule_prepare,0,1,1,1,1,1,1,,,,,,
+io_schedule_finish,0,1,1,1,1,1,1,,,,,,
+show_state_filter,0,1,1,0,0,0,0,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,28,28,28,28
+init_idle,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+cpuset_cpumask_can_shrink,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+task_can_attach,0,1,1,1,1,1,1,,,,,,
+set_rq_online,0,1,1,0,0,0,0,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",32,32,32,32
+set_rq_offline,0,1,1,0,0,0,0,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",67,67,67,67
+sched_cpu_activate,0,1,1,0,0,0,0,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",73,73,73,73
+balance_push_set,0,1,1,1,1,1,1,,,,,,
+sched_cpu_deactivate,0,1,1,0,0,0,0,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",29,29,29,29
+sched_cpu_starting,0,1,1,1,1,1,1,,,,,,
+sched_cpu_wait_empty,0,1,1,1,1,1,1,,,,,,
+sched_cpu_dying,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+sched_init_smp,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+in_sched_functions,0,1,1,1,1,1,1,,,,,,
+sched_init,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+dump_cpu_task,0,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,46,46,46,46
+call_trace_sched_update_nr_running,0,1,1,1,1,1,1,,,,,,
+__do_trace_sched_update_nr_running_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,51,51,51,51
+setup_sched_thermal_decay_shift,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+__initstub__kmod_fair__823_162_sched_fair_sysctl_init7,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,
+sched_init_granularity,0,1,1,1,1,1,1,,,,,,
+avg_vruntime,1,1,1,1,1,1,1,,,,,,
+entity_eligible,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+vruntime_eligible,1,1,1,1,1,1,1,,,,,,
+__pick_root_entity,0,1,1,1,1,1,1,,,,,,
+__pick_first_entity,0,1,1,1,1,1,1,,,,,,
+__pick_last_entity,0,1,1,1,1,1,1,,,,,,
+sched_update_scaling,0,1,1,1,1,1,1,,,,,,
+init_entity_runnable_average,0,1,1,0,0,0,0,memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,17,17,17,17
+post_init_entity_util_avg,1,1,1,1,1,1,1,,,,,,
+enqueue_task_fair,1,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+dequeue_task_fair,1,1,1,1,1,1,1,,,,,,
+yield_task_fair,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+yield_to_task_fair,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+wakeup_preempt_fair,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+pick_task_fair,1,1,1,0,0,0,0,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),34,34,34,34
+pick_next_task_fair,1,1,1,1,1,1,1,,,,,,
+put_prev_task_fair,1,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,63,63,63,63
+set_next_task_fair,1,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,83,83,83,83
+select_task_rq_fair,1,1,1,0,0,0,0,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",75,75,75,75
+migrate_task_rq_fair,1,1,1,1,1,1,1,,,,,,
+set_cpus_allowed_fair,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+rq_online_fair,0,1,1,1,1,1,1,,,,,,
+rq_offline_fair,0,1,1,1,1,1,1,,,,,,
+task_tick_fair,1,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,59,59,59,59
+task_fork_fair,1,1,1,1,1,1,1,,,,,,
+task_dead_fair,1,1,1,1,1,1,1,,,,,,
+switching_from_fair,0,1,1,1,1,1,1,,,,,,
+switched_from_fair,0,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,50,50,50,50
+switched_to_fair,0,1,1,1,1,1,1,,,,,,
+prio_changed_fair,0,1,1,1,1,1,1,,,,,,
+reweight_task_fair,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+get_rr_interval_fair,0,1,1,1,1,1,1,,,,,,
+update_curr_fair,0,1,1,1,1,1,1,,,,,,
+update_curr,1,1,1,0,0,0,0,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,2,2
+update_se,1,1,1,0,0,0,0,other: pointer store: destination is not writable,other: pointer store: destination is not writable,19,19,19,19
+update_deadline,1,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+__do_trace_sched_stat_runtime,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,49,49,49,49
+entity_lag,1,1,1,0,0,0,0,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,9,9
+__dequeue_entity,1,1,1,0,0,0,0,other: pointer store: stored value is untrusted or expired,other: pointer store: stored value is untrusted or expired,50,50,50,50
+__enqueue_entity,1,1,1,0,0,0,0,other: arg2 expected pointer to func,other: arg2 expected pointer to func,380,380,380,380
+min_vruntime_cb_rotate,0,1,1,1,1,1,1,,,,,,
+update_load_avg,0,1,1,0,0,0,0,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,22,22,22,22
+attach_entity_load_avg,1,1,1,0,0,0,0,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,96,96,96,96
+set_task_max_allowed_capacity,1,1,1,0,0,0,0,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,36,36,36,36
+__do_trace_pelt_cfs_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,44,44
+update_cfs_rq_load_avg,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+detach_entity_load_avg,0,1,1,0,0,0,0,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,122,122,122,122
+__do_trace_sched_util_est_se_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,45,45
+dequeue_entities,1,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+remove_entity_load_avg,1,1,1,0,0,0,0,other: # is ptr_<type> invalid negative access: off=-#,other: # is ptr_<type> invalid negative access: off=-#,9,9,9,9
+sched_balance_find_dst_cpu,0,1,1,0,0,0,0,no_diagnostic,no_diagnostic,915,915,915,915
+choose_idle_cpu,1,1,1,1,1,1,1,,,,,,
+select_idle_core,0,1,1,1,1,1,1,,,,,,
+cpu_util,1,1,1,0,0,0,0,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,8,8
+__sched_balance_update_blocked_averages,1,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,39,39,39,39
+sched_balance_rq,1,1,1,0,0,0,0,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,,12,12
+update_group_capacity,1,1,1,0,0,0,0,other: pointer store: destination is not writable,other: pointer store: destination is not writable,37,37,37,37
+sched_use_asym_prio,1,1,1,0,0,0,0,other: # type=scalar expected=fp,other: # type=scalar expected=fp,,,6,6
+can_migrate_task,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+detach_task,0,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,34,34,34,34
+need_active_balance,0,1,1,1,1,1,1,,,,,,
+active_load_balance_cpu_stop,0,1,1,0,0,0,0,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,117,117,117,117
+__do_trace_sched_cpu_capacity_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,46,46,46,46
+pick_next_entity,1,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+set_preempt_buddy,0,1,1,0,0,0,0,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,4,4
+update_protect_slice,0,1,1,0,0,0,0,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,6,6
+__do_trace_sched_util_est_cfs_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,44,44
+requeue_delayed_entity,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+place_entity,1,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+update_curr_common,0,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,12,12,12,12
+__setparam_fair,0,1,1,1,1,1,1,,,,,,
+__update_idle_core,0,1,1,0,0,0,0,other: pointer store: destination is not writable,other: pointer store: destination is not writable,107,107,107,107
+cpu_util_cfs,0,1,1,0,1,0,1,pointer_provenance: Possibly NULL pointer passed to trusted arg1,,8,,8,
+cpu_util_cfs_boost,0,1,1,0,1,0,1,pointer_provenance: Possibly NULL pointer passed to trusted arg1,,8,,8,
+effective_cpu_util,0,1,1,1,1,1,1,,,,,,
+sched_cpu_util,0,1,1,0,1,0,1,pointer_provenance: Possibly NULL pointer passed to trusted arg1,,9,,9,
+fair_server_init,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+fair_server_pick_task,0,1,1,1,1,1,1,,,,,,
+update_max_interval,0,1,1,1,1,1,1,,,,,,
+sched_balance_trigger,1,1,1,1,1,1,1,,,,,,
+init_cfs_rq,0,1,1,1,1,1,1,,,,,,
+print_cfs_stats,0,1,1,1,1,1,1,,,,,,
+init_sched_fair_class,0,1,1,0,0,0,0,btf_metadata: pointer store: stored value is not a BTF pointer,btf_metadata: pointer store: stored value is not a BTF pointer,86,86,86,86
+sched_balance_softirq,1,1,1,0,0,0,0,other: pointer store: destination is not writable,other: pointer store: destination is not writable,125,125,125,125
+yield_to,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+yield,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+do_sched_yield,0,1,1,1,1,1,1,,,,,,
+task_cputime_adjusted,0,1,1,1,1,1,1,,,,,,
+cputime_adjust,1,1,1,1,1,1,1,,,,,,
+set_user_nice,0,1,1,1,1,1,1,,,,,,
+sched_setattr_nocheck,0,1,1,1,1,1,1,,,,,,
+__sched_setscheduler,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+__checkparam_dl,0,1,1,1,1,1,1,,,,,,
+check_same_owner,0,1,1,1,1,1,1,,,,,,
+task_rq_unlock.4934,0,1,1,0,1,0,1,ownership: # must be referenced or trusted,,20,,20,
+sched_dl_overflow,0,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,52,52,52,52
+__setparam_dl,0,1,1,1,1,1,1,,,,,,
+dl_rq_change_utilization,0,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,56,56,56,56
+sched_set_normal,0,1,1,1,1,1,1,,,,,,
+sched_set_fifo_low,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+_sched_setscheduler,0,1,1,0,0,0,0,other: # type=scalar expected=fp,other: # type=scalar expected=fp,,,11,11
+sched_set_fifo,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+play_idle_precise,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+idle_inject_timer_fn,0,1,1,1,1,1,1,,,,,,
+do_idle,1,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,
+default_idle_call,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+call_cpuidle,0,1,1,1,1,1,1,,,,,,
+cpu_idle_poll,0,1,1,1,1,1,1,,,,,,
+arch_cpu_idle_exit,1,1,1,1,1,1,1,,,,,,
+trace_cpu_idle,0,1,1,1,1,1,1,,,,,,
+__do_trace_cpu_idle,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,50,50,50,50
+cond_tick_broadcast_enter,0,1,1,1,1,1,1,,,,,,
+cond_tick_broadcast_exit,0,1,1,1,1,1,1,,,,,,
+__initstub__kmod_build_policy__875_58_sched_dl_sysctl_init7,0,1,1,0,0,0,0,"memory_write_authority: write into map forbidden, value_size=# off=# size=#","memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,9,9,9
+__initstub__kmod_build_policy__858_65_sched_rt_sysctl_init7,0,1,1,0,0,0,0,"memory_write_authority: write into map forbidden, value_size=# off=# size=#","memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,9,9,9
+sched_rt_handler,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+sched_rr_handler,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+sched_dl_global_validate,0,1,1,0,0,0,0,other: pointer store: destination is not writable,other: pointer store: destination is not writable,105,105,105,105
+sched_dl_do_global,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+init_dl_rq_bw_ratio,0,1,1,1,1,1,1,,,,,,
+sched_idle_set_state,0,1,1,0,0,0,0,btf_metadata: pointer store: stored value is not a BTF pointer,btf_metadata: pointer store: stored value is not a BTF pointer,12,12,12,12
+cpu_idle_poll_ctrl,0,1,1,1,1,1,1,,,,,,
+arch_cpu_idle_prepare,0,1,1,1,1,1,1,,,,,,
+cpu_in_idle,0,1,1,1,1,1,1,,,,,,
+cpu_startup_entry,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+pick_task_idle,0,1,1,0,0,0,0,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),12,12,12,12
+init_rt_rq,0,1,1,1,1,1,1,,,,,,
+unregister_rt_sched_group,0,1,1,1,1,1,1,,,,,,
+free_rt_sched_group,0,1,1,1,1,1,1,,,,,,
+alloc_rt_sched_group,0,1,1,1,1,1,1,,,,,,
+rto_push_irq_work_func,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+push_rt_task,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+rto_next_cpu,0,1,1,1,1,1,1,,,,,,
+pick_next_pushable_task,0,1,1,1,1,1,1,,,,,,
+find_lowest_rq,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+get_push_task,0,1,1,0,0,0,0,other: pointer store: destination is not writable,other: pointer store: destination is not writable,20,20,20,20
+find_lock_lowest_rq,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+rt_task_fits_capacity,0,1,1,1,1,1,1,,,,,,
+enqueue_task_rt,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+dequeue_task_rt,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+yield_task_rt,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+wakeup_preempt_rt,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+balance_rt,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+pick_task_rt,0,1,1,1,1,1,1,,,,,,
+put_prev_task_rt,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+set_next_task_rt,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+select_task_rq_rt,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+task_woken_rt,0,1,1,1,1,1,1,,,,,,
+rq_online_rt,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+rq_offline_rt,0,1,1,0,0,0,0,other: pointer store: destination is not writable,other: pointer store: destination is not writable,21,21,21,21
+task_tick_rt,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+switched_from_rt,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+switched_to_rt,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+prio_changed_rt,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+get_rr_interval_rt,0,1,1,1,1,1,1,,,,,,
+update_curr_rt,0,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,17,17,17,17
+pull_rt_task,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+tell_cpu_to_push,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+move_queued_task_locked,0,1,1,1,1,1,1,,,,,,
+update_rt_rq_load_avg,1,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+push_rt_tasks,0,1,1,1,1,1,1,,,,,,
+__accumulate_pelt_segments,1,1,1,1,1,1,1,,,,,,
+__do_trace_pelt_rt_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,46,46,46,46
+requeue_task_rt,0,1,1,0,0,0,0,"memory_bounds: invalid access to map value, value_size=# off=# size=#","memory_bounds: invalid access to map value, value_size=# off=# size=#",,,5,5
+dequeue_pushable_task,0,1,1,0,0,0,0,other: # is ptr_<type> invalid negative access: off=-#,other: # is ptr_<type> invalid negative access: off=-#,25,25,25,25
+enqueue_pushable_task,0,1,1,0,0,0,0,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",64,64,64,64
+dequeue_rt_stack,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+enqueue_top_rt_rq,0,1,1,0,0,0,0,btf_prototype: Caller passes invalid args into func## ('<symbol>'),btf_prototype: Caller passes invalid args into func## ('<symbol>'),,,2,2
+init_sched_rt_class,0,1,1,1,1,1,1,,,,,,
+print_rt_stats,0,1,1,1,1,1,1,,,,,,
+cpudl_find,0,1,1,0,0,0,0,"memory_bounds: invalid access to memory, mem_size=# off=# size=#","memory_bounds: invalid access to memory, mem_size=# off=# size=#",175,175,175,175
+cpudl_clear,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+cpudl_heapify,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+cpudl_heapify_up,0,1,1,0,0,0,0,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,18,18,18,18
+cpudl_set,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+cpudl_init,0,1,1,0,0,0,0,btf_metadata: pointer store: stored value is not a BTF pointer,btf_metadata: pointer store: stored value is not a BTF pointer,16,16,16,16
+cpudl_cleanup,0,1,1,0,0,0,0,other: kernel function kfree args## pointer type UNKNOWN  is not supported,other: kernel function kfree args## pointer type UNKNOWN  is not supported,10,10,10,10
+__update_load_avg_blocked_se,1,1,1,1,1,1,1,,,,,,
+__do_trace_pelt_se_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,45,45,45,45
+__update_load_avg_se,1,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+__update_load_avg_cfs_rq,1,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+__do_trace_pelt_cfs_tp.4967,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,44,44,44,44
+update_dl_rq_load_avg,1,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+__do_trace_pelt_dl_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,46,46,46,46
+update_other_load_avgs,1,1,1,1,1,1,1,,,,,,
+enqueue_task_dl,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+dequeue_task_dl,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+yield_task_dl,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+wakeup_preempt_dl,0,1,1,0,0,0,0,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",95,95,95,95
+balance_dl,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+pick_task_dl,0,1,1,0,0,0,0,memory_bounds: access beyond BTF type bounds,memory_bounds: access beyond BTF type bounds,27,26,27,26
+put_prev_task_dl,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+set_next_task_dl,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+select_task_rq_dl,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+migrate_task_rq_dl,0,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,84,84,84,84
+task_woken_dl,0,1,1,1,1,1,1,,,,,,
+set_cpus_allowed_dl,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+rq_online_dl,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+rq_offline_dl,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+find_lock_later_rq,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+task_tick_dl,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+task_fork_dl,0,1,1,1,1,1,1,,,,,,
+switched_from_dl,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+switched_to_dl,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+get_prio_dl,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+prio_changed_dl,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+update_curr_dl,0,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,21,21,21,21
+update_curr_dl_se,1,1,1,0,0,0,0,other: negative offset trusted_ptr_ ptr # off=-# disallowed,other: negative offset trusted_ptr_ ptr # off=-# disallowed,77,77,77,77
+dl_scaled_delta_exec,0,1,1,1,1,1,1,,,,,,
+__do_trace_sched_dl_replenish_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,57,57,57,57
+start_dl_timer,1,1,1,0,0,0,0,other: # is ptr_<type> invalid negative access: off=-#,other: # is ptr_<type> invalid negative access: off=-#,13,13,13,13
+__do_trace_sched_dl_throttle_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,57,57,57,57
+dequeue_dl_entity,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+dequeue_pushable_dl_task,0,1,1,0,0,0,0,other: pointer store: destination is not writable,other: pointer store: destination is not writable,76,76,76,76
+replenish_dl_new_period,0,1,1,1,1,1,1,,,,,,
+__do_trace_sched_dl_update_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,57,57,57,57
+task_non_contending,0,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,133,133,133,133
+pull_dl_task,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+pick_earliest_pushable_dl_task,0,1,1,1,1,1,1,,,,,,
+push_dl_tasks,0,1,1,1,1,1,1,,,,,,
+push_dl_task,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+pick_next_pushable_dl_task,0,1,1,1,1,1,1,,,,,,
+find_later_rq,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+enqueue_pushable_dl_task,0,1,1,0,0,0,0,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)","other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",92,92,92,92
+dl_server_stop,0,1,1,1,1,1,1,,,,,,
+__do_trace_sched_dl_server_stop_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,57,57,57,57
+enqueue_dl_entity,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+task_contending,0,1,1,0,0,0,0,other: # is ptr_<type> invalid negative access: off=-#,other: # is ptr_<type> invalid negative access: off=-#,18,18,18,18
+replenish_dl_entity,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+setup_new_dl_entity,0,1,1,0,0,0,0,other: # is ptr_<type> invalid negative access: off=-#,other: # is ptr_<type> invalid negative access: off=-#,14,14,14,14
+account_user_time,0,1,1,1,1,1,1,,,,,,
+account_guest_time,0,1,1,1,1,1,1,,,,,,
+account_system_index_time,0,1,1,1,1,1,1,,,,,,
+account_system_time,1,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+account_steal_time,0,1,1,1,1,1,1,,,,,,
+account_idle_time,0,1,1,1,1,1,1,,,,,,
+thread_group_cputime,1,1,1,0,0,0,0,pointer_provenance: # invalid mem access 'scalar',pointer_provenance: # invalid mem access 'scalar',29,29,29,29
+account_process_tick,1,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+account_idle_ticks,0,1,1,1,1,1,1,,,,,,
+thread_group_cputime_adjusted,0,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,29,29,29,29
+dl_bw_visited,0,1,1,0,0,0,0,other: pointer store: destination is not writable,other: pointer store: destination is not writable,17,17,17,17
+init_dl_bw,0,1,1,1,1,1,1,,,,,,
+init_dl_rq,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+dl_server_update_idle,1,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,24,24,24,24
+dl_server_update,0,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,21,21,21,21
+dl_server_start,1,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,33,33,33,33
+__do_trace_sched_dl_server_start_tp,0,1,1,0,0,0,0,btf_prototype: native argument pointee must be scalar or a scalar-only struct,btf_prototype: native argument pointee must be scalar or a scalar-only struct,57,57,57,57
+dl_server_init,0,1,1,0,0,0,0,btf_metadata: pointer store: stored value is not a BTF pointer,btf_metadata: pointer store: stored value is not a BTF pointer,18,18,18,18
+sched_init_dl_servers,0,1,1,0,0,0,0,pointer_provenance: # tried to subtract pointer from scalar,pointer_provenance: # tried to subtract pointer from scalar,8,8,8,8
+dl_server_apply_params,0,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,59,59,59,59
+__dl_server_attach_root,0,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,27,27,27,27
+dl_task_needs_bw_move,0,1,1,1,1,1,1,,,,,,
+init_sched_dl_class,0,1,1,1,1,1,1,,,,,,
+dl_add_task_root_domain,0,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,123,123,123,123
+dl_clear_root_domain,0,1,1,1,1,1,1,,,,,,
+dl_clear_root_domain_cpu,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+__getparam_dl,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+init_dl_entity,1,1,1,0,0,0,0,other: arg1 expected pointer to func,other: arg1 expected pointer to func,18,18,18,18
+dl_task_timer,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+inactive_task_timer,0,1,1,0,0,0,0,other: # is ptr_<type> invalid negative access: off=-#,other: # is ptr_<type> invalid negative access: off=-#,10,10,10,10
+dl_task_offline_migration,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+dl_param_changed,0,1,1,1,1,1,1,,,,,,
+dl_cpuset_cpumask_can_shrink,0,1,1,0,0,0,0,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,92,92,92,92
+dl_bw_deactivate,0,1,1,1,1,1,1,,,,,,
+dl_bw_manage,0,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,40,40,40,40
+dl_bw_alloc,0,1,1,1,1,1,1,,,,,,
+dl_bw_free,0,1,1,1,1,1,1,,,,,,
+print_dl_stats,0,1,1,1,1,1,1,,,,,,
+can_nice,0,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,29,29,29,29
+__x64_sys_nice,0,1,1,0,0,0,0,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,45,45,45,45
+task_prio,0,1,1,1,1,1,1,,,,,,
+idle_cpu,0,1,1,1,1,1,1,,,,,,
+idle_task,0,1,1,0,0,0,0,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),9,9,9,9
+sched_setscheduler,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+sched_setattr,0,1,1,1,1,1,1,,,,,,
+sched_setscheduler_nocheck,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+sched_set_fifo_secondary,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+__x64_sys_sched_setscheduler,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+do_sched_setscheduler,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+find_get_task,0,1,1,0,0,0,0,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),54,54,54,54
+__x64_sys_sched_setparam,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+__x64_sys_sched_setattr,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+get_params,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+__x64_sys_sched_getscheduler,0,1,1,1,1,1,1,,,,,,
+__x64_sys_sched_getparam,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,
+__x64_sys_sched_getattr,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,
+dl_task_check_affinity,0,1,1,1,1,1,1,,,,,,
+__sched_setaffinity,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+sched_setaffinity,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+__x64_sys_sched_setaffinity,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+sched_getaffinity,0,1,1,1,1,1,1,,,,,,
+__x64_sys_sched_getaffinity,0,0,0,0,0,0,0,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,,
+__x64_sys_sched_yield,0,0,0,0,0,0,0,native-boundary: outside original function lacks a checked native binding,native-boundary: outside original function lacks a checked native binding,,,,
+__x64_sys_sched_get_priority_max,0,1,1,1,1,1,1,,,,,,
+__x64_sys_sched_get_priority_min,0,1,1,1,1,1,1,,,,,,
+__x64_sys_sched_rr_get_interval,0,1,1,0,0,0,0,other: # type=scalar expected=fp,other: # type=scalar expected=fp,100,100,100,100
+dequeue_task_idle,0,0,0,0,0,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,,
+wakeup_preempt_idle,1,1,1,1,1,1,1,,,,,,
+balance_idle,0,1,1,1,1,1,1,,,,,,
+put_prev_task_idle,1,1,1,0,0,0,0,other: pointer store: destination is not writable,other: pointer store: destination is not writable,24,24,24,24
+set_next_task_idle,1,1,1,1,1,1,1,,,,,,
+select_task_rq_idle,0,1,1,1,1,1,1,,,,,,
+task_tick_idle,1,1,1,0,0,0,0,other: pointer store: destination is not writable,other: pointer store: destination is not writable,23,23,23,23
+switching_to_idle,0,1,1,1,1,1,1,,,,,,
+prio_changed_idle,0,1,1,1,1,1,1,,,,,,
+update_curr_idle,0,1,1,0,0,0,0,other: pointer store: destination is not writable,other: pointer store: destination is not writable,17,17,17,17

@@ -1,0 +1,2 @@
+original_functions,source_call_asm_free_leaves,own_admitted_leaves,eligible_complete_admitted_leaves,own_only_complete_load_rejected,singleton_closures_established,unassessed_originals,new_KVM_calls,new_original_compiles,scope
+20965,3367,2413,2386,27,1490,19475,0,0,lower bound from exact prior KVM-loaded roots; not a complete closure census or source-equivalence proof

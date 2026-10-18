@@ -1,0 +1,4 @@
+cause,functions
+call-free source and actual universally admitted root; singleton eBPF closure,1490
+call/function-value/exception edge retained; no closure credit,896
+own body admitted; complete load rejected; no closure credit,27
