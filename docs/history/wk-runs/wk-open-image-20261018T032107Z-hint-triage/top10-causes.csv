@@ -10,14 +10,14 @@ hint-able,8,pointer_provenance: # invalid mem access 'scalar',9,U,9,0
 hint-able,9,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,8,V,8,0
 hint-able,10,other: # cannot write into rdonly_untrusted_mem,6,U,6,0
 not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],111,P,111,0
-not hint-able,2,other: # type=scalar expected=fp,27,P/V,18,9
-not hint-able,3,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],26,P,26,0
-not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",25,U,25,0
-not hint-able,5,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],24,P,0,24
-not hint-able,6,unresolved_symbol: unresolved extern or call binding,15,P,0,15
+not hint-able,2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],27,P,0,27
+not hint-able,3,other: # type=scalar expected=fp,27,P/V,18,9
+not hint-able,4,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],26,P,26,0
+not hint-able,5,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",26,U,26,0
+not hint-able,6,unresolved_symbol: unresolved extern or call binding,16,P,0,16
 not hint-able,7,return_abi: At subprogram exit the register # is not a scalar value (ptr_),14,V,14,0
 not hint-able,8,memory_bounds: access beyond BTF type bounds,12,U,12,0
-not hint-able,9,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,11,U,11,0
+not hint-able,9,typed_pointer_offset: # is ptr_<type> invalid negative access: off=-#,12,U,12,0
 not hint-able,10,caller_contract: BTF object/offset requirement not met,8,WK/V,0,8
 unknown,1,other: pointer store: stored value is untrusted or expired,8,U,8,0
 unknown,2,other: # is not a scalar,5,V,1,4
