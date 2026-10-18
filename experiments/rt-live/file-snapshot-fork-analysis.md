@@ -91,3 +91,18 @@ owned build/guest duplicates retire only after this evidence is pushed.
 [Archives](file-snapshot-fork-data/archives.csv),
 [image](file-snapshot-fork-data/replay-image.csv),
 [inherited triples](file-snapshot-fork-data/artifacts.csv).
+
+After execution commit `13f3cc9d9` reached origin/main,cleanup removed **2,386
+owned expanded files /39,657,472 allocated bytes summed by path** from this
+scoped build and four guest outputs. This is not net filesystem reclamation.
+Three ZIPs pass CRC and all14 retained archive/image/canonical-triple paths
+keep identical hashes. Archive readback recovers24,426 passing final child
+checks,18 snapshot-fork receipts and96 exit lifecycles,with all eight pre-fix
+failed checks preserved. The canonical reader still accepts31 exports,3,554
+calls and410 graph checks. One RT toolkit/input root remains289 files,
+190,100,816 logical bytes/191,172,608 allocated path bytes,under3GB.
+[Removed](file-snapshot-fork-data/cleanup.csv),
+[retained](file-snapshot-fork-data/retained.csv),
+[archive readback](file-snapshot-fork-data/post-retirement-readback.csv),
+[pre-fix readback](file-snapshot-fork-data/before-post-retirement-failures.csv),
+[remaining tree](file-snapshot-fork-data/remaining-builds.csv).
