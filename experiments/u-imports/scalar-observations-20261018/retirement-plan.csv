@@ -1,0 +1,16 @@
+path,files,logical_bytes,allocated_path_bytes
+.build/u-scalar-observations-20261018,5902,1004985082,1019224064
+results/u-typed-words-20261018,168,232169725,232640512
+results/u-scalar-observations-20261018/after,5300,12899652,32710656
+results/u-scalar-observations-20261018/after.mutable-span,4528,12679327,29544448
+results/u-scalar-observations-20261018/before,4528,12651223,29532160
+results/u-scalar-observations-20261018/after.source-only-parent,4528,12648346,29528064
+results/u-scalar-observations-20261018/differential-after,28,1296085,1384448
+results/u-scalar-observations-20261018/differential-after.bounded-span,28,1295723,1384448
+results/u-scalar-observations-20261018/differential-after.initial-null,27,674469,761856
+results/u-scalar-observations-20261018/live,155,103626,692224
+results/u-scalar-observations-20261018/controls-all-scalar,80,307167,462848
+results/u-scalar-observations-20261018/controls-bounded,75,285026,430080
+results/u-scalar-observations-20261018/controls-final,64,236223,364544
+results/u-scalar-observations-20261018/controls,59,215588,331776
+results/u-scalar-observations-20261018/controls.initial,3,3808,12288
