@@ -1,11 +1,11 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,2615,P
+native-boundary: outside original function lacks a checked native binding,2638,P
 native-boundary: source ABI differs from matching-image FUNC_PROTO,1119,P
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,585,U
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,515,V
-ownership: # must be referenced or trusted,381,U
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,616,U
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,516,V
+ownership: # must be referenced or trusted,382,U
 btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,196,V
-pointer_provenance: # invalid mem access 'scalar',183,V
+pointer_provenance: # invalid mem access 'scalar',185,V
 "other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",125,V
 other: pointer store: destination is not writable,120,V
 other: # type=scalar expected=fp,117,V
@@ -29,7 +29,7 @@ assembly: pointer exchange requires source alignment and typed pointer storage,2
 other: pointer store: stored value is untrusted or expired,25,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),25,V
 pointer_provenance: # invalid mem access '<symbol>',22,V
-types: LLVM ERROR: unresolved indirect call target set before BPF code generation,20,SC
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,22,SC
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),19,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,16,V
@@ -40,8 +40,8 @@ assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 other: kernel function kfree args## pointer type UNKNOWN  is not supported,13,V
 btf_metadata: pointer store: incompatible BTF pointee,12,V
 other: # is not a scalar,12,V
+memory_alignment: misaligned access off (#; #)+# size #,11,V
 other: arg1 expected pointer to func,11,V
-memory_alignment: misaligned access off (#; #)+# size #,10,V
 return_abi: At subprogram exit the register # is not a scalar value (map_value),9,V
 other: pointer store: immediate is not a nullable null pointer,7,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),7,V
@@ -60,6 +60,7 @@ other: kernel function notifier_chain_register args## pointer type PTR  is not s
 pointer_provenance: Possibly NULL pointer passed to trusted arg4,5,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),5,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),5,V
+codegen: unsupported LLVM opcode,4,U
 offset_bounds: value -# makes mem pointer be out of bounds,4,V
 offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,4,V
 other: kernel function notifier_chain_unregister args## pointer type PTR  is not supported,4,V
@@ -73,7 +74,6 @@ assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,P
 btf_prototype: arg## has invalid combination of tags,3,V
 btf_prototype: arg## scalar exceeds declared maximum #,3,V
 call_structure: recursive call,3,SC
-codegen: unsupported LLVM opcode,3,U
 no_diagnostic,3,V
 offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,3,V
 other: # cannot write into rdonly_mem,3,V
