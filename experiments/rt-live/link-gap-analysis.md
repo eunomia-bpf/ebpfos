@@ -1,5 +1,60 @@
 # Link the complete-load offers in scoped arrival batches
 
+**Completed frozen offer intake: whole-image linked-name union3,035; RT adds394.**
+The starting2,626-name ledger becomes3,020 from this lane's additions;15 other
+lane additions make the current3,035. These are names with checked scoped
+activation/rollback receipts, not3,035 jointly resident or witnessed functions.
+The largest common RT cohort stays2,518; the largest new cut activates108
+together. Current scheduler289, VFS186, BusyBox-path154 retain their existing
+denominators and scope. [Headline](link-gap-data/summary/headline.csv),
+[per-batch counts](link-gap-data/summary/steps.csv),
+[added modules](link-gap-data/summary/modules.csv).
+
+All1,735 frozen complete-load offers absent from the initial ledger now have
+a recorded outcome. Of these,394 link,338 lack an eligible native entry,709
+retain entry/ABI/preparation checks, and294 retain runtime refusals. The1,368
+site-bearing candidates were prepared in12 scoped cuts; ten nonempty cuts
+ran native/normal/forced KVM, with automatic complete-BusyBox differentials,
+decoded-target checks and restoration. Zero-emission cuts received no guest
+credit. The15-name cost replay adds no new names.
+[Every backlog name](link-gap-data/summary/backlog.csv),
+[classes](link-gap-data/summary/classes.csv),
+[exact reason classes](link-gap-data/summary/reason-classes.csv),
+[intake scope](link-gap-data/summary/coverage-scope.csv).
+
+The largest initial primary class was617 missing trace sites. Report-driven
+reservation lifts actual usable site/result contracts603→1,158, recovering555
+names;309 of those recovered names now link in KVM. Remaining checks retain
+their authority: no verifier semantic/budget change, new KOperation or ABI
+bypass. The leading remaining detailed entry refusal is220 argument-zero
+contract failures. The one previously failed will_become_orphaned_pgrp version
+stays blocked; no new observed differential failure is credited as a pass.
+Two outer emit failures still have unresolved root causes despite successful
+inner compiler logs; their exact archives and the other five nested failures
+are visible in [diagnostic details](link-gap-data/summary/emit-details.csv).
+
+[Every new function's cost status](link-gap-data/summary/function-costs.csv)
+keeps unknown measurements blank. Eleven names have compiled instrumented
+body/callee spans;five have native spans in the same cut. Three paired cases
+have only two compiled samples each. drivers_autoprobe_store has52 native/78
+compiled samples:median210/245ns,p99480/65,531ns. These are unpaired,
+instrumented real-caller spans, including observer work and callees;they do
+not establish direct-binding overhead or a stable general performance result.
+The reservation-observer panic is retained below; the generic fix leaves
+reserved-entry costs unavailable rather than instrumenting native notrace
+paths. No individual state/effect differential or executed-call witness is
+inferred for unobserved names.
+
+Replay inputs, actual outputs and canonical triples remain under
+`results/rt-link-gap-20261018-01/`; every batch has CRC-checked archives.
+[Summary replay](link-gap-data/summary/archives.csv) and
+[remaining toolkit](link-gap-data/summary/toolkit-archive.csv) preserve the
+frozen intake, exact scripts, source and tools. Expanded pushed batch trees
+and raw outputs were retired with SHA/CRC receipts; the image build scratch
+alone reclaimed2,027,606,016 allocated bytes. The archived invalid diagnostic
+image additionally retired80,936,960 bytes. The good executable image remains.
+
+
 **Batch01: whole-image named union2,626→2,631 (+5).** Five new functions link
 and restore in separate normal and injected-failure KVM boots; the separate
 native boot supplies the workload oracle. This is a union of scoped cohorts,

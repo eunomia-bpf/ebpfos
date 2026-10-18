@@ -1,0 +1,13 @@
+batch,offered,new_linked,frozen_stage_ledger,cohort_scope,compiled_errors,forced_errors
+batch-01,128,5,2631,separate scoped cohort; named union not simultaneous residency,0,0
+batch-02,128,14,2645,separate scoped cohort; named union not simultaneous residency,0,0
+batch-03,128,15,2660,separate scoped cohort; named union not simultaneous residency,0,0
+batch-04,128,11,2671,separate scoped cohort; named union not simultaneous residency,0,0
+batch-05,128,24,2695,separate scoped cohort; named union not simultaneous residency,0,0
+batch-06,128,16,2711,separate scoped cohort; named union not simultaneous residency,0,0
+batch-07,7,0,2711,separate scoped cohort; named union not simultaneous residency,,
+reserved-01,128,90,2801,separate scoped cohort; named union not simultaneous residency,0,0
+reserved-03,128,93,2894,separate scoped cohort; named union not simultaneous residency,0,0
+reserved-05,81,18,2912,separate scoped cohort; named union not simultaneous residency,0,0
+reserved-04,128,0,2912,separate scoped cohort; named union not simultaneous residency,,
+reserved-02,128,108,3020,separate scoped cohort; named union not simultaneous residency,0,0

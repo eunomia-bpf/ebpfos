@@ -28,3 +28,18 @@ host controls pass;90 newly reserved names switch and restore under separate
 native/compiled/forced BusyBox KVM boots. Patch space grants neither tracing
 permission nor admission. Native observer attachment is−16 for this cut;
 compiled-only spans cannot establish per-call overhead against native.
+
+
+## Native notrace is not permission to attach a BPF observer, October18
+
+The [RT reservation batch02](../../experiments/rt-live/link-gap-analysis.md)
+first panicked through BPF trampoline and preempt_schedule_thunk recursion
+while switching. Its sampler had selected reserved preempt_schedule_common;
+native source explicitly documents why that function must not be traced.
+Exclude reserved-instruction entries from automatic observation, preserving
+the direct publication set. The same119 emitted objects then link108 with
+normal/forced restoration and native-equal completed BusyBox bodies. All119
+observer exclusions remain explicit; reserved costs stay unknown. Empty
+sample plans need empty CSV schemas rather than indexing a nonexistent row.
+Three selection controls and the real replay pass; no kernel or verifier
+permission was relaxed. The failed boot remains in the replay archives.

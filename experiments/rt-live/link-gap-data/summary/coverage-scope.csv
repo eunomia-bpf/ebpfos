@@ -1,0 +1,11 @@
+metric,functions,scope
+own_body_admitted_coordinator,4273,coordinator census; not complete-load offers
+complete_load_offers,4206,frozen supplied offer union
+starting_linked_ledger,2626,named union across scoped cohorts
+starting_ledger_also_offered,2471,intersection
+complete_offered_backlog,1735,4206 minus2471
+prepared_scoped,1368,seven initial plus five recovered cuts
+new_linked_names,394,normal and forced switch/restore in scoped KVM
+compiled_cost_observed,11,"instrumented body/callee span, not binding overhead"
+paired_native_cost_observed,5,"same scoped cut; unpaired calls, small samples"
+frozen_stage_ledger_after,3020,"named union, not one resident kernel"

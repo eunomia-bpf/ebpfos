@@ -1,0 +1,8 @@
+function,reason,diagnostic,archive,member
+sched_setattr_nocheck,provider logical source prototype,RuntimeError: provider-imports-0-0: incompatible logical source prototype: __sched_setscheduler physical=1 discarded=0 registers=0 complete=1 source=1,results/rt-link-gap-20261018-01/batch-05/outputs.zip,prepare/69/emit.log.gz
+sched_set_normal,no closed roots remain,RuntimeError: no closed roots remain,results/rt-link-gap-20261018-01/batch-05/outputs.zip,prepare/65/emit.log.gz
+sched_setattr,provider logical source prototype,RuntimeError: provider-imports-0-0: incompatible logical source prototype: __sched_setscheduler physical=1 discarded=0 registers=0 complete=1 source=1,results/rt-link-gap-20261018-01/batch-05/outputs.zip,prepare/67/emit.log.gz
+vma_interval_tree_subtree_search,no closed roots remain,RuntimeError: no closed roots remain,results/rt-link-gap-20261018-01/batch-06/outputs.zip,prepare/114/emit.log.gz
+serio_match_port,outer emit rc1; inner command rc0; root cause unresolved,"{""selected"": 1, ""linked"": 1, ""active_together"": 0, ""admitted"": false}",results/rt-link-gap-20261018-01/batch-05/outputs.zip,prepare/86/emit.log.gz
+cpufreq_table_index_unsorted,instruction bindings refuse,RuntimeError: instruction bindings refuse; no subset is emitted,results/rt-link-gap-20261018-01/batch-02/outputs.zip,prepare/111/emit.log.gz
+cpufreq_frequency_table_get_index,outer emit rc1; inner command rc0; root cause unresolved,"{""selected"": 1, ""linked"": 1, ""active_together"": 0, ""admitted"": false}",results/rt-link-gap-20261018-01/batch-02/outputs.zip,prepare/107/emit.log.gz

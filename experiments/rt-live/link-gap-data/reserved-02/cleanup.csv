@@ -1,0 +1,4 @@
+root,files,allocated_bytes
+.build/rt-whole-scheduler-20261016-01/link-gap/reserved-02,2103,107855872
+results/rt-link-gap-20261018-01/reserved-02/prepare,4366,17887232
+results/rt-link-gap-20261018-01/reserved-02/runtime,1944,8314880

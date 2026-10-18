@@ -1,0 +1,136 @@
+classification,reason,functions
+entry_check,native-entry: emitted_native_contract_argument_0,220
+missing_native_entry,outside_live_core_text,196
+runtime_refusal,replacement requires a scalar or void result,108
+entry_check,emit: native_register_limit,83
+missing_native_entry,native_symbol,80
+entry_check,emit: logical_argument_layout,80
+missing_native_entry,no_entry_trace_site,62
+runtime_refusal,runtime native kfunc is not registered for this compiled call,60
+entry_check,emit: source_prototype_layout,58
+entry_check,native-entry: emitted_native_contract_argument_2,42
+entry_check,emit: native_omits_used_formal,34
+entry_check,native-entry: emitted_native_contract_result,34
+entry_check,emit: poison_control,30
+entry_check,replacement_result_not_scalar_or_void,29
+entry_check,emit: nonregister_argument,21
+entry_check,native-entry: emitted_native_contract_argument_1,17
+entry_check,native-boundary: -6,16
+entry_check,native-text-variants: 1,15
+runtime_refusal,The sequence of 8193 jumps is too complex.,10
+entry_check,emit: physical_result_register,7
+runtime_refusal,R6 min value is outside of the allowed memory range,6
+entry_check,emit: result_register_type,5
+entry_check,emit: argument_register_type,4
+runtime_refusal,math between mem pointer and register with unbounded min value is not allowed,3
+entry_check,emit: logical_result_layout,3
+entry_check,emit: opaque_address_access,3
+runtime_refusal,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first",3
+entry_check,emit: provider logical source prototype,2
+entry_check,emit: no closed roots remain,2
+runtime_refusal,R1 invalid mem access 'scalar',2
+entry_check,emit: outer emit rc1; inner command rc0; root cause unresolved,2
+runtime_refusal,Attaching tracing programs to function 'migrate_enable' is rejected.,1
+runtime_refusal,Attaching tracing programs to function 'migrate_disable' is rejected.,1
+runtime_refusal,Caller passes invalid args into func#1 ('__wait_on_bit'),1
+runtime_refusal,Caller passes invalid args into func#1 ('ds_clear_cea'),1
+runtime_refusal,sleepable global function get_tsc_mode() called in non-sleepable prog,1
+runtime_refusal,Caller passes invalid args into func#1 ('intel_find_matching_signature'),1
+runtime_refusal,Caller passes invalid args into func#1 ('free_kernel_image_pages'),1
+runtime_refusal,Caller passes invalid args into func#1 ('should_flush_tlb'),1
+runtime_refusal,Caller passes invalid args into func#1 ('copy_from_kernel_nofault_allowed'),1
+runtime_refusal,Caller passes invalid args into func#4 ('detect_insn_reg_usage.bounded.step'),1
+runtime_refusal,recorded runtime differential failed,1
+runtime_refusal,Attaching fexit/fsession/fmod_ret to __noreturn function '__x64_sys_exit' is rejected.,1
+runtime_refusal,Attaching fexit/fsession/fmod_ret to __noreturn function '__x64_sys_exit_group' is rejected.,1
+runtime_refusal,Caller passes invalid args into func#1 ('devm_resource_match'),1
+runtime_refusal,Caller passes invalid args into func#1 ('devm_region_match'),1
+runtime_refusal,Caller passes invalid args into func#1 ('proc_uint_u2k_conv_uop'),1
+runtime_refusal,Caller passes invalid args into func#1 ('proc_int_k2u_conv_kop'),1
+runtime_refusal,Caller passes invalid args into func#1 ('proc_int_u2k_conv_uop'),1
+runtime_refusal,sleepable global function __x64_sys_rt_sigsuspend() called in non-sleepable prog,1
+runtime_refusal,sleepable global function __x64_sys_getresuid() called in non-sleepable prog,1
+runtime_refusal,sleepable global function __x64_sys_getresgid() called in non-sleepable prog,1
+runtime_refusal,sleepable global function __x64_sys_getcpu() called in non-sleepable prog,1
+runtime_refusal,Caller passes invalid args into func#1 ('task_work_func_match'),1
+runtime_refusal,Caller passes invalid args into func#1 ('task_work_match'),1
+runtime_refusal,Caller passes invalid args into func#1 ('func_ptr_is_kernel_text'),1
+runtime_refusal,Attaching fexit/fsession/fmod_ret to __noreturn function 'kthread_complete_and_exit' is rejected.,1
+runtime_refusal,sleepable global function __x64_sys_getgroups() called in non-sleepable prog,1
+runtime_refusal,Caller passes invalid args into func#1 ('devm_irq_match'),1
+runtime_refusal,Caller passes invalid args into func#1 ('devm_irq_desc_release'),1
+runtime_refusal,Attaching tracing programs to function 'rcu_read_unlock_strict' is rejected.,1
+runtime_refusal,Caller passes invalid args into func#1 ('dmam_match'),1
+runtime_refusal,sleepable global function unwind_user_next_common() called in non-sleepable prog,1
+runtime_refusal,Caller passes invalid args into func#1 ('rb_wait_once'),1
+runtime_refusal,Caller passes invalid args into func#1 ('wait_pipe_cond'),1
+runtime_refusal,Caller passes invalid args into func#1 ('kfunc_desc_cmp_by_id_off'),1
+runtime_refusal,Caller passes invalid args into func#1 ('cmp_subprogs'),1
+runtime_refusal,Caller passes invalid args into func#1 ('bpf_dynptr_is_rdonly'),1
+runtime_refusal,Caller passes invalid args into func#1 ('bpf_dynptr_size'),1
+runtime_refusal,sleepable global function bpf_vlog_reset() called in non-sleepable prog,1
+runtime_refusal,Caller passes invalid args into func#1 ('prog_fd_array_sys_lookup_elem'),1
+runtime_refusal,Caller passes invalid args into func#1 ('bpf_map_fd_sys_lookup_elem'),1
+runtime_refusal,Caller passes invalid args into func#1 ('kfunc_desc_cmp_by_imm_off'),1
+runtime_refusal,Caller passes invalid args into func#1 ('btf_sec_info_cmp'),1
+runtime_refusal,Caller passes invalid args into func#1 ('bpf_struct_ops_id'),1
+runtime_refusal,Caller passes invalid args into func#1 ('static_call_site_cmp'),1
+runtime_refusal,R7 invalid mem access 'scalar',1
+runtime_refusal,Caller passes invalid args into func#1 ('devm_memremap_match'),1
+runtime_refusal,Caller passes invalid args into func#1 ('shmem_match'),1
+runtime_refusal,"arg#0 pointer type STRUCT vm_area_struct must point to scalar, or struct with scalar",1
+runtime_refusal,Caller passes invalid args into func#1 ('invalid_mkclean_vma'),1
+runtime_refusal,Caller passes invalid args into func#1 ('invalid_folio_referenced_vma'),1
+runtime_refusal,Caller passes invalid args into func#1 ('invalid_migration_vma'),1
+runtime_refusal,Caller passes invalid args into func#1 ('is_vmalloc_or_module_addr'),1
+runtime_refusal,Caller passes invalid args into func#1 ('is_vmalloc_addr'),1
+runtime_refusal,Caller passes invalid args into func#1 ('free_pages_exact'),1
+runtime_refusal,Caller passes invalid args into func#1 ('dmam_pool_match'),1
+runtime_refusal,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first",1
+runtime_refusal,Caller passes invalid args into func#4 ('__bitmap_xor.bounded.step'),1
+runtime_refusal,Caller passes invalid args into func#4 ('__bitmap_weighted_xor.bounded.step'),1
+runtime_refusal,Caller passes invalid args into func#4 ('__bitmap_weighted_or.bounded.step'),1
+runtime_refusal,Caller passes invalid args into func#4 ('__bitmap_replace.bounded.step'),1
+runtime_refusal,Caller passes invalid args into func#4 ('__bitmap_or.bounded.step'),1
+runtime_refusal,Caller passes invalid args into func#4 ('__bitmap_complement.bounded.step'),1
+runtime_refusal,Caller passes invalid args into func#4 ('__bitmap_andnot.bounded.step'),1
+runtime_refusal,Caller passes invalid args into func#4 ('__bitmap_and.bounded.step'),1
+runtime_refusal,Caller passes invalid args into func#1 ('rhashtable_jhash2'),1
+runtime_refusal,Caller passes invalid args into func#1 ('ioread8'),1
+runtime_refusal,Caller passes invalid args into func#1 ('ioread32be'),1
+runtime_refusal,Caller passes invalid args into func#1 ('ioread32'),1
+runtime_refusal,Caller passes invalid args into func#1 ('ioread16be'),1
+runtime_refusal,Caller passes invalid args into func#1 ('ioread16'),1
+runtime_refusal,Caller passes invalid args into func#1 ('__ioread64be_lo_hi'),1
+runtime_refusal,Caller passes invalid args into func#1 ('__ioread64be_hi_lo'),1
+runtime_refusal,Caller passes invalid args into func#1 ('__ioread64_lo_hi'),1
+runtime_refusal,Caller passes invalid args into func#1 ('__ioread64_hi_lo'),1
+runtime_refusal,Caller passes invalid args into func#1 ('devm_ioremap_match'),1
+runtime_refusal,Caller passes invalid args into func#1 ('devm_ioport_map_match'),1
+runtime_refusal,value -2147483648 makes mem pointer be out of bounds,1
+runtime_refusal,Caller passes invalid args into func#1 ('ZSTD_frameHeaderSize_internal'),1
+runtime_refusal,Caller passes invalid args into func#1 ('ZSTD_getDictID_fromDict'),1
+runtime_refusal,Caller passes invalid args into func#1 ('ZSTD_getcBlockSize'),1
+runtime_refusal,Caller passes invalid args into func#1 ('ncpus_cmp_func'),1
+runtime_refusal,Caller passes invalid args into func#1 ('acpi_ns_get_attached_data'),1
+runtime_refusal,Caller passes invalid args into func#1 ('acpi_ut_generate_checksum'),1
+runtime_refusal,Caller passes invalid args into func#1 ('acpi_fan_speed_cmp'),1
+runtime_refusal,Caller passes invalid args into func#1 ('__lapic_timer_propagate_broadcast'),1
+runtime_refusal,Caller passes invalid args into func#1 ('_aggregate_choices'),1
+runtime_refusal,Caller passes invalid args into func#1 ('_remove_hidden_choices'),1
+runtime_refusal,Caller passes invalid args into func#1 ('serial_match_port'),1
+runtime_refusal,Caller passes invalid args into func#1 ('component_compare_of'),1
+runtime_refusal,Caller passes invalid args into func#1 ('component_compare_dev'),1
+runtime_refusal,Caller passes invalid args into func#1 ('device_match_type'),1
+runtime_refusal,Caller passes invalid args into func#1 ('device_match_of_node'),1
+runtime_refusal,Caller passes invalid args into func#1 ('device_match_fwnode'),1
+entry_check,image-link: 7,1
+runtime_refusal,Caller passes invalid args into func#1 ('is_bound_to_driver'),1
+runtime_refusal,Caller passes invalid args into func#1 ('devm_kmalloc_match'),1
+runtime_refusal,Caller passes invalid args into func#1 ('devm_pages_release'),1
+runtime_refusal,Caller passes invalid args into func#1 ('devm_input_device_match'),1
+runtime_refusal,Caller passes invalid args into func#1 ('input_seq_stop'),1
+runtime_refusal,Caller passes invalid args into func#1 ('power_supply_match_device_fwnode'),1
+runtime_refusal,Caller passes invalid args into func#1 ('__thermal_thresholds_cmp'),1
+entry_check,emit: instruction bindings refuse,1
+runtime_refusal,Caller passes invalid args into func#1 ('cpuidle_setup_broadcast_timer'),1

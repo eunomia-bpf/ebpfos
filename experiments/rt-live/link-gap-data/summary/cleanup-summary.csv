@@ -1,0 +1,14 @@
+batch,files,allocated_bytes,retained,zip_crc_pass,all_retained_identical
+batch-07,223,3244032,6,2,True
+batch-01,11535,127668224,30,3,True
+batch-04,6086,102166528,59,2,True
+reserved-04,5718,153346048,6,2,True
+batch-02,10510,135221248,75,3,True
+reserved-01,7779,102633472,456,2,True
+batch-06,5424,66711552,86,2,True
+batch-03,5994,93974528,79,2,True
+reserved-05,4248,83529728,96,2,True
+reserved-02,8413,134057984,546,2,True
+reserved-03,7665,129622016,471,2,True
+batch-03-cost,382,12632064,79,2,True
+batch-05,6091,93335552,124,2,True
