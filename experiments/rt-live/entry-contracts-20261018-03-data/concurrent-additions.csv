@@ -1,0 +1,15 @@
+id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evidence_sources
+9738,__get_type_size,whole-image prefix admission gains,kernel-src/kernel/bpf/btf.c,False,False,False,False,WK-wk-current-closures-20261018T2032Z
+1796,acpi_unmap_cpu,arch/x86/kernel/acpi,kernel-src/arch/x86/kernel/acpi/boot.c,False,False,False,False,U-global-spans-20261018
+9613,btf_named_start_id,whole-image prefix admission gains,kernel-src/kernel/bpf/btf.c,False,False,False,False,WK-wk-current-closures-20261018T2032Z
+9735,btf_types_are_same,whole-image prefix admission gains,kernel-src/kernel/bpf/btf.c,False,False,False,False,WK-wk-current-closures-20261018T2032Z
+6466,ntp_adjtimex,kernel/time,kernel-src/kernel/time/ntp.c,False,False,False,False,U-global-spans-20261018
+6460,ntp_clear,kernel/time,kernel-src/kernel/time/ntp.c,False,False,False,False,U-global-spans-20261018
+10631,perf_event_validate_size,whole-image prefix admission gains,kernel-src/kernel/events/core.c,False,False,False,False,WK-wk-current-closures-20261018T2032Z
+1787,release_evntsel_nmi,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/perfctr-watchdog.c,False,False,False,False,U-global-spans-20261018
+1786,release_perfctr_nmi,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/perfctr-watchdog.c,False,False,False,False,U-global-spans-20261018
+1785,reserve_evntsel_nmi,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/perfctr-watchdog.c,False,False,False,False,U-global-spans-20261018
+1784,reserve_perfctr_nmi,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/perfctr-watchdog.c,False,False,False,False,U-global-spans-20261018
+6596,tick_check_replacement,kernel/time,kernel-src/kernel/time/tick-common.c,False,False,False,False,U-global-spans-20261018
+1682,topology_hotunplug_apic,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/topology.c,False,False,False,False,U-global-spans-20261018
+2370,update_cache_mode_entry,arch/x86/mm,kernel-src/arch/x86/mm/init.c,False,False,False,False,U-global-spans-20261018

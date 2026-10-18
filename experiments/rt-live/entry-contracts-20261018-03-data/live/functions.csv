@@ -1,0 +1,10 @@
+function,module,linked,first_target,trace_address,jit_version,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns
+arch_check_zapped_pmd,arch/x86/mm,1,18446744072098945864,18446744071581260212,1,0,not measured,,
+arch_check_zapped_pte,arch/x86/mm,1,18446744072098945816,18446744071581260196,1,0,not measured,,
+arch_check_zapped_pud,arch/x86/mm,1,18446744072098947412,18446744071581260228,1,0,not measured,,
+groups_search,kernel,1,18446744072098950504,18446744071581501044,1,0,not measured,,
+p4d_set_huge,arch/x86/mm,1,18446744072098939360,18446744071581258836,1,0,not measured,,
+pmd_set_huge,arch/x86/mm,1,18446744072098944076,18446744071581258996,1,0,not measured,,
+proc_set_user,fs/proc,1,18446744072098948936,18446744071583572676,1,0,not measured,,
+ptep_set_access_flags,arch/x86/mm,1,18446744072098942408,18446744071581258516,1,0,not measured,,
+pud_set_huge,arch/x86/mm,1,18446744072098940620,18446744071581258868,1,0,not measured,,

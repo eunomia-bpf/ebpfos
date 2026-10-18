@@ -19,4 +19,4 @@ in_group_p,native,native,current_task initializer field obligation
 pgprot_writecombine,native,native,libbpf: failed to find BTF for extern 'cachemode2protval' [7] section: -2
 remap_pfn_range,native,native,libbpf: failed to find BTF for extern 'do_remap_pfn_range' [69] section: -2
 vfsgid_in_group_p,native,native,libbpf: failed to find BTF for extern 'in_group_p' [8] section: -2
-rtc_tm_to_ktime,native,native,unsupported signed division in rtc_tm_to_ktime
+rtc_tm_to_ktime,native,native,unsupported dynamic stack allocation

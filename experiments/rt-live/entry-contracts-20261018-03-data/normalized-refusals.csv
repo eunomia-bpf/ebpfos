@@ -1,0 +1,13 @@
+function,stage,reason
+pte_mkwrite,emit,native-entry: replacement_result_not_scalar_or_void
+pmd_mkwrite,emit,native-entry: replacement_result_not_scalar_or_void
+dma_pgprot,emit,native-entry: replacement_result_not_scalar_or_void
+__native_set_fixmap,admission,libbpf: failed to find BTF for extern 'set_pte_vaddr' [7] section: -2
+native_set_fixmap,admission,libbpf: failed to find BTF for extern 'set_pte_vaddr' [12] section: -2
+pgprot_writethrough,admission,libbpf: failed to find BTF for extern 'cachemode2protval' [7] section: -2
+in_group_p,kernel-globals,Per-CPU initializer violates field obligation: current_task
+in_egroup_p,kernel-globals,Per-CPU initializer violates field obligation: current_task
+pgprot_writecombine,admission,libbpf: failed to find BTF for extern 'cachemode2protval' [7] section: -2
+remap_pfn_range,admission,libbpf: failed to find BTF for extern 'do_remap_pfn_range' [69] section: -2
+vfsgid_in_group_p,admission,libbpf: failed to find BTF for extern 'in_group_p' [8] section: -2
+rtc_tm_to_ktime,codegen,unsupported dynamic stack allocation

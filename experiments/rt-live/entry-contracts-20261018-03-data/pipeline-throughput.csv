@@ -1,0 +1,3 @@
+interval,seconds,new_links,new_links_per_hour
+source through runtime,80.54545503295958,9,402.25733390843425
+native image plus source through runtime,500.20011839829385,9,64.77407503170738

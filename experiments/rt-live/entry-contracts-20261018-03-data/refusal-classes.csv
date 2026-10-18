@@ -1,0 +1,56 @@
+category,functions
+native-entry: replacement_result_not_scalar_or_void,3
+libbpf: failed to find BTF for extern 'cachemode2protval' [7] section: -2,2
+libbpf: failed to find BTF for extern 'set_pte_vaddr' [7] section: -2,1
+libbpf: failed to find BTF for extern 'set_pte_vaddr' [12] section: -2,1
+"Per-CPU initializer violates field obligation: current_task
+Per-CPU original symbols: 0 matching storage layouts
+{""bindings"":[],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/rt-entry-contracts-20261018-03/after/compile/14/constant-data.bc -o /workspaces/repository/.build/rt-entry-contracts-20261018-03/after/compile/14/kernel-globals.bc
+ #0 0x0000725aae50f3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x0000725aae50d4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x0000725aae50fb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x0000725aad319330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x0000725aad372b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x0000725aad31927e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x0000725aad2fc8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x0000725aae4670c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x0000725aae466efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x0000725aaae4a7aa (/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-tools/kernel-globals.so+0x307aa)
+#10 0x0000725aae697261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000057992d7f7a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000057992d804411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x0000725aad2fe1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x0000725aad2fe28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000057992d7f1705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",1
+"Per-CPU initializer violates field obligation: current_task
+Per-CPU original symbols: 0 matching storage layouts
+{""bindings"":[],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/rt-entry-contracts-20261018-03/after/compile/15/constant-data.bc -o /workspaces/repository/.build/rt-entry-contracts-20261018-03/after/compile/15/kernel-globals.bc
+ #0 0x000078e8a2b683bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000078e8a2b664f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000078e8a2b68b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000078e8a1972330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000078e8a19cbb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000078e8a197227e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000078e8a19558ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000078e8a2ac00c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000078e8a2abfefd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000078e89f4a37aa (/workspaces/repository/.build/rt-entry-contracts-20261018-03/compiler-tools/kernel-globals.so+0x307aa)
+#10 0x000078e8a2cf0261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000062350356ea1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000062350357b411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000078e8a19571ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000078e8a195728b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x0000623503568705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",1
+libbpf: failed to find BTF for extern 'do_remap_pfn_range' [69] section: -2,1
+libbpf: failed to find BTF for extern 'in_group_p' [8] section: -2,1
+/workspaces/repository/.build/rt-entry-contracts-20261018-03/kernel-source/drivers/rtc/lib.c:182:37: in function rtc_tm_to_ktime i64 (ptr): unsupported dynamic stack allocation,1

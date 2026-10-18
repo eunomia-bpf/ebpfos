@@ -43,7 +43,65 @@ until the fresh image's native/replacement workload pair and journals pass.
 [Host comparison](entry-contracts-20261018-03-data/host-entry-comparison.csv),
 [controls](entry-contracts-20261018-03-data/host-controls.csv).
 
-The native image refresh is active through `tools/rt.py image`,using explicit
-pahole1.31 and the existing31 native declarations. Only the21 selected eBPF
-roots will be compiled and offered again against that image. PoCs5/6 remain unaccepted,timeboxes closed;no cost,execution or
+The native image refresh completes through `tools/rt.py image`,using explicit
+pahole1.31 and the existing31 native declarations:953 configured native objects,
+zero build failures,419.65seconds. This is a native L1 image refresh,not an
+additional whole-image eBPF census. Only the21 named eBPF roots compile again.
+
+## KVM class result
+
+The fresh `ed435a749` image again compiles18/admit12;9 now prepare and actually
+link together through the shared name-list pipeline. The selected logical
+versions perform **9→0→9→0**,with45 matching entry checks,18 decoded replacement
+targets,all9 original entry prefixes restored,and zero controller errors. Six
+BusyBox workload windows remain identical to the separate native boot. The
+whole-kernel workload differential does not establish individual equivalence
+for unexecuted functions. [All21 outcomes](entry-contracts-20261018-03-data/outcomes.csv),
+[named readback](entry-contracts-20261018-03-data/live/readback.csv),
+[workload receipts](entry-contracts-20261018-03-data/live/named-workload.csv).
+
+**Nine new links:3,545→3,554.** The later shared union is3,568,including14
+concurrent non-RT additions. The witnessed total remains270. No atomic nine-entry
+publication or workload-effect reversal is inferred from these per-function
+journals. [Current scopes](entry-contracts-20261018-03-data/current-scopes.csv),
+[concurrent additions](entry-contracts-20261018-03-data/concurrent-additions.csv).
+
+All9 removable counters observe0 compiled calls. Every function's individual
+differential and per-call median/tail remain unmeasured. An instruction-aligned
+scan of the actual native image finds0 confirmed direct call/jump sites to these
+9 symbols. Native in_group_p/in_egroup_p contain the groups_search search loop
+inline;their ordinary permission path does not enter the newly bound symbol.
+Indirect/address-taken routes remain unestablished;the scan is not a claim that
+no possible invocation exists. No test-entry trampoline or native de-inlining
+is introduced to manufacture execution credit. [Native caller counts](entry-contracts-20261018-03-data/native-caller-counts.csv),
+[confirmed direct sites](entry-contracts-20261018-03-data/native-direct-callers.csv),
+[sampled calls](entry-contracts-20261018-03-data/sample-coverage.csv).
+[Actual x86-source and lowered LLVM signatures](entry-contracts-20261018-03-data/native-register-shapes.csv)
+retain the unchanged physical register positions and widths,such as proc_set_user's
+pointer/i32/i32. The rule changes cold ABI matching,not those bodies.
+
+The12 refusals are6 unregistered native callees,3 aggregate results,2 current_task
+initializer obligations,and1 unsupported dynamic stack allocation. The compact
+host table initially mislabeled that last backend failure as division;the raw
+failure says dynamic stack allocation and the extract is corrected. All remain
+blocked. [Normalized failures](entry-contracts-20261018-03-data/normalized-refusals.csv).
+The first standalone scanner compile also lacked LLVM include flags;it was
+recompiled with the installed llvm-config18 flags before producing any census.
+
+The native/replacement guest pair completes in21.376seconds:1,516 new links/hour
+for guest staging,boot,execution and export alone. Current-source through runtime
+takes80.55seconds:402/hour. Including the one-time419.65second native refresh gives
+65/hour,before initial host tool builds. These are scoped batch throughput,not
+per-call timing or a sustained rate. [Intervals](entry-contracts-20261018-03-data/pipeline-throughput.csv).
+
+## Apply the same rule beyond the original reason label
+
+Read-only native BTF inspection applies the same scalar-wrapper predicate to all
+590 still-unlinked site-bearing names in the frozen gap. It finds11 matching
+functions:6 retain source failures within the original21;all5 others are selected
+for the next current-source replay. Their original labels are4 argument-register
+failures and1 logical-layout failure. This covers the whole eligible remainder,
+not five hand-picked examples. The replay is active;no extra link credit yet.
+[Whole eligible remainder](entry-contracts-20261018-03-data/remaining-wrapper-class.csv).
+ PoCs5/6 remain unaccepted,timeboxes closed;no cost,execution or
 compatibility claim follows from name resolution alone.

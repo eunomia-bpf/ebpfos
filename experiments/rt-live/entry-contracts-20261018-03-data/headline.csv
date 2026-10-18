@@ -1,0 +1,2 @@
+previous_union,new_count,new_names,linked_union,offered,prepared,linked_here,refused,scope
+3545,9,arch_check_zapped_pmd;arch_check_zapped_pte;arch_check_zapped_pud;groups_search;p4d_set_huge;pmd_set_huge;proc_set_user;ptep_set_access_flags;pud_set_huge,3554,21,9,9,12,checked named-cohort union; not simultaneous whole-image activation

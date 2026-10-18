@@ -1,0 +1,6 @@
+metric,value
+configured_native_objects,953
+native_build_failures,0
+image_kernel,ed435a7497c9a44a104982efd46bea465cac135b
+native_image_seconds,419.6546633653343
+whole_image_ebpf_batches,0

@@ -1,0 +1,10 @@
+function,calls,per_function_differential,per_call_cost
+p4d_set_huge,0,not measured,not measured
+pud_set_huge,0,not measured,not measured
+ptep_set_access_flags,0,not measured,not measured
+pmd_set_huge,0,not measured,not measured
+arch_check_zapped_pte,0,not measured,not measured
+arch_check_zapped_pmd,0,not measured,not measured
+arch_check_zapped_pud,0,not measured,not measured
+groups_search,0,not measured,not measured
+proc_set_user,0,not measured,not measured

@@ -1,0 +1,10 @@
+function,confirmed_direct_call_or_jump_sites,indirect_and_inlined_copies
+arch_check_zapped_pmd,0,not established
+arch_check_zapped_pte,0,not established
+arch_check_zapped_pud,0,not established
+groups_search,0,not established
+p4d_set_huge,0,not established
+pmd_set_huge,0,not established
+proc_set_user,0,not established
+ptep_set_access_flags,0,not established
+pud_set_huge,0,not established
