@@ -1,19 +1,19 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
 hint-able,1,ownership: # must be referenced or trusted,920,U,920,0
-hint-able,2,pointer_provenance: # invalid mem access 'scalar',445,U,445,0
+hint-able,2,pointer_provenance: # invalid mem access 'scalar',446,U,446,0
 hint-able,3,other: pointer store: destination is not writable,229,U,229,0
 hint-able,4,pointer_provenance: Possibly NULL pointer passed to trusted arg#,170,V,170,0
-hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",142,V,142,0
+hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",143,V,143,0
 hint-able,6,field_authority: pointer store: field authority missing for func## type=# off=# size=#,111,U,111,0
 hint-able,7,other: # cannot write into rdonly_untrusted_mem,111,U,111,0
 hint-able,8,btf_metadata: pointer store: stored value is not a BTF pointer,107,U,107,0
 hint-able,9,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",96,U,96,0
 hint-able,10,"memory_bounds: invalid access to map value, value_size=# off=# size=#",83,V,0,83
-not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],785,P,0,785
+not hint-able,1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],786,P,0,786
 not hint-able,2,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],536,P,536,0
 not hint-able,3,caller_contract: BTF object/offset requirement not met,189,WK/V,0,189
-not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",178,U,178,0
-not hint-able,5,other: # type=scalar expected=fp,142,P/V,101,41
+not hint-able,4,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",179,U,179,0
+not hint-able,5,other: # type=scalar expected=fp,143,P/V,102,41
 not hint-able,6,memory_bounds: access beyond BTF type bounds,135,U,135,0
 not hint-able,7,unresolved_symbol: unresolved extern or call binding,123,P,0,123
 not hint-able,8,caller_contract: incompatible user-address representation,113,WK/V,0,113
