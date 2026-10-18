@@ -1,0 +1,4 @@
+arm,controller_rc,errors,image_sha256,cpus,memory_MiB,instruction_limit,inherited_subprogram_cap,upstream_subprogram_cap,raw
+native,0,0,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83,4,2048,1000000,2048,256,results/wk-entry-fresh-sites-20261018T072741Z/entry/runtime/native
+compiled,0,0,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83,4,2048,1000000,2048,256,results/wk-entry-fresh-sites-20261018T072741Z/entry/runtime/compiled
+failure,0,0,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83,4,2048,1000000,2048,256,results/wk-entry-fresh-sites-20261018T072741Z/entry/runtime/failure

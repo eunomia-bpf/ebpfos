@@ -1,0 +1,6 @@
+arm,function,version,samples,native_samples,median_ns,p99_ns,maximum_ns,native_median_ns,median_delta_ns,scope
+native,bpf_iter_task_new,0,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,bpf_iter_task_new,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+compiled,bpf_iter_task_new,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,bpf_iter_task_new,1,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated
+failure,bpf_iter_task_new,2,0,0,,,,,,instrumented unpaired body/callee spans; binding overhead not isolated

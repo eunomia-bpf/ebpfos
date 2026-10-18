@@ -1,0 +1,26 @@
+scope,table,bytes,byte_identical,host_log_prefix_rebased
+entry source/load diagnostics,blocking-callees.csv,145,True,False
+entry source/load diagnostics,busybox-first-stop-delta.csv,158,True,False
+entry source/load diagnostics,classes.csv,161,True,False
+entry source/load diagnostics,first-stops.csv,420,True,False
+entry source/load diagnostics,headline-delta.csv,164,True,False
+entry source/load diagnostics,per-function.csv,495,True,False
+entry source/load diagnostics,per-subprogram.csv,119,True,False
+entry source/load diagnostics,runtime-loads.csv,1241,True,False
+entry source/load diagnostics,runtime-refusals.csv,221,True,False
+native switched forced rollback,arms.csv,497,True,False
+native switched forced rollback,candidates.csv,338,True,False
+native switched forced rollback,entry-bytes.csv,1815,True,False
+native switched forced rollback,functions.csv,486,True,False
+native switched forced rollback,journals.csv,1295,True,False
+native switched forced rollback,modules.csv,132,True,False
+native switched forced rollback,offer-receipts.csv,62,True,False
+native switched forced rollback,progress.csv,85,True,False
+native switched forced rollback,sampled-attachments.csv,192,True,False
+native switched forced rollback,sampled-costs.csv,652,True,False
+native switched forced rollback,sampled-differentials.csv,540,True,False
+native switched forced rollback,sampled-entry-counts.csv,675,True,False
+native switched forced rollback,sampled-exclusions.csv,85,True,False
+native switched forced rollback,sampled-misses.csv,97,True,False
+native switched forced rollback,workload-retirement.csv,249,True,False
+native switched forced rollback,workload.csv,146,True,False

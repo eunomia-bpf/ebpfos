@@ -1,0 +1,15 @@
+metric,count
+source_compiled,2
+source_own_admitted,2
+source_full_load_admitted,2
+native_entry_emitted,1
+entry_own_admitted,1
+entry_full_load_admitted,1
+new_linked_names,1
+new_execution_witnesses,0
+actual_KVM_boots,3
+actual_copy_arm_loads,4
+entry_word_checks,10
+cold_argument_layout_refusals,1
+controller_errors,0
+all_eBPF_closure_complete,unmeasured

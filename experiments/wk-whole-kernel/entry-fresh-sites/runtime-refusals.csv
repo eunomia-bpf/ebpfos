@@ -1,0 +1,2 @@
+function,stage,cause,owner,instruction,processed,stop_subprogram,source_scope
+mark_reg_graph_node,cold preparation,native_entry: logical_argument_layout,P/RT,,,,results/wk-entry-fresh-sites-20261018T072741Z/entry/prepare

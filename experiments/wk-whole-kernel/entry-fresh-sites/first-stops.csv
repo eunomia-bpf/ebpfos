@@ -1,0 +1,2 @@
+function,stage,cause,owner,instruction,diagnostic
+mark_reg_graph_node,cold preparation,native_entry: logical_argument_layout,P/RT,,"{""refused"": [{""dependencies"": [{""callee"": """", ""function"": ""mark_reg_graph_node"", ""reason"": ""native_entry_abi"", ""status"": ""logical_argument_layout""}], ""function"": ""mark_reg_graph_node"", ""status"": ""native_entry_dependency""}], ""source"": ""closure-selection""}"

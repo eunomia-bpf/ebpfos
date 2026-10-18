@@ -1,0 +1,4 @@
+function,kind,bytes,sha256,byte_identical,new_KVM_calls
+bpf_iter_task_new,object,276976,48972feebfe9ce112955b8f5f84e825dc64c2c7029d3fdfb11480cb57a8dc02b,True,0
+bpf_iter_task_new,fields,113,15ac0bc3abc0cf4ea91cd0a8e43d6ae887574a2a89805a716351fbc9ad452eb2,True,0
+bpf_iter_task_new,ir,480764,9e915a74bfdb895b98d05fcb1f0b6e3f6fb3a2a981fad49d509ff127fc2ce01d,True,0

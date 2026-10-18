@@ -1,0 +1,3 @@
+function,source,scheduler,canonical_BusyBox,source_compiled,source_own_admitted,source_complete_load_admitted,entry_emitted,entry_own_verdict,complete_entry_load_verdict,all_eBPF_closure_complete,linked,cause,instruction
+mark_reg_graph_node,kernel-src/kernel/bpf/verifier.c,False,False,1,1,1,False,not measured,not loaded,unestablished,False,native_entry: logical_argument_layout,
+bpf_iter_task_new,kernel-src/kernel/bpf/task_iter.c,False,False,1,1,1,True,admitted,admitted,unestablished,True,,

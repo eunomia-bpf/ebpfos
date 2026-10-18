@@ -1,0 +1,6 @@
+arm,function,version,slot,rc
+native,bpf_iter_task_new,0,0,0
+compiled,bpf_iter_task_new,1,0,0
+compiled,bpf_iter_task_new,2,16,0
+failure,bpf_iter_task_new,1,0,0
+failure,bpf_iter_task_new,2,16,0
