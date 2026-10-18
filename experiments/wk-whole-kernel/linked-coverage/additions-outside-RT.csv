@@ -155,7 +155,7 @@ add_wait_queue,4827,kernel-src/kernel/sched/wait.c,True,False,True,scheduler log
 add_wait_queue_priority,4825,kernel-src/kernel/sched/wait.c,True,False,False,scheduler logic and initialization,U-loop-pointer-origins-20261017
 adjust_jiffies_till_sched_qs,5791,kernel-src/kernel/rcu/tree.c,False,False,False,other module,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 adl_get_hybrid_cpu_type,379,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,P-enum-entry-20261018
-airmont_get_scaling,20145,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
+airmont_get_scaling,20145,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
 alarm_cancel,6552,kernel-src/kernel/time/alarmtimer.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 alarmtimer_enqueue,6543,kernel-src/kernel/time/alarmtimer.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 alloc_chrdev_region,12994,kernel-src/fs/char_dev.c,False,True,False,other module,P-live-prototype-bulk-20261018
@@ -176,7 +176,7 @@ amd_pmu_v2_disable_all,242,kernel-src/arch/x86/events/amd/core.c,False,False,Fal
 amd_pstate_set_driver,20003,kernel-src/drivers/cpufreq/amd-pstate.c,False,False,False,other module,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 apic_soft_disable,2022,kernel-src/arch/x86/kernel/apic/apic.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 arch_cpu_idle,1287,kernel-src/arch/x86/kernel/process.c,False,False,False,other module,RT-gap-reserved-01
-arch_cpu_idle_enter,1308,kernel-src/arch/x86/kernel/process.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data
+arch_cpu_idle_enter,1308,kernel-src/arch/x86/kernel/process.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework
 arch_cpuhp_cleanup_dead_cpu,1922,kernel-src/arch/x86/kernel/smpboot.c,False,False,False,other module,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 arch_cpuhp_kick_ap_alive,1921,kernel-src/arch/x86/kernel/smpboot.c,False,False,False,other module,U-ownership-class-20261017
 arch_ftrace_update_code,2264,kernel-src/arch/x86/kernel/ftrace.c,False,False,False,other module,RT-gap-reserved-01
@@ -192,11 +192,11 @@ array_map_meta_equal,9297,kernel-src/kernel/bpf/arraymap.c,False,False,False,oth
 atkbd_attr_is_visible,19413,kernel-src/drivers/input/keyboard/atkbd.c,False,False,False,other module,RT-gap-batch-01
 atkbd_pre_receive_byte,19445,kernel-src/drivers/input/keyboard/atkbd.c,False,False,False,other module,P-enum-entry-20261018
 atkbd_set_force_release,19438,kernel-src/drivers/input/keyboard/atkbd.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
-atom_get_max_pstate,20142,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
-atom_get_min_pstate,20143,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
-atom_get_turbo_pstate,20144,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
+atom_get_max_pstate,20142,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
+atom_get_min_pstate,20143,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
+atom_get_turbo_pstate,20144,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
 atom_get_val,20146,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-gap-batch-01
-atom_get_vid,20147,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
+atom_get_vid,20147,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
 atomic_dec_and_mutex_lock,4981,kernel-src/kernel/locking/mutex.c,False,False,False,other module,P-native-conditional-20261017
 bad_chained_irq,5455,kernel-src/kernel/irq/chip.c,False,False,False,other module,P-enum-entry-20261018
 bad_file_open,13544,kernel-src/fs/bad_inode.c,False,True,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
@@ -255,7 +255,7 @@ cache_disable,1455,kernel-src/arch/x86/kernel/cpu/cacheinfo.c,False,False,False,
 cache_enable,1456,kernel-src/arch/x86/kernel/cpu/cacheinfo.c,False,False,False,other module,RT-gap-batch-02
 call_depth_return_thunk,1610,kernel-src/arch/x86/include/asm/nospec-branch.h,False,False,False,other module,RT-gap-reserved-01
 cdev_put,12998,kernel-src/fs/char_dev.c,False,True,False,other module,WK-ready-entry-round4
-chacha_permute,15454,kernel-src/lib/crypto/chacha-block-generic.c,False,False,True,other module,RT-named-entry-contract-20261018-01-data
+chacha_permute,15454,kernel-src/lib/crypto/chacha-block-generic.c,False,False,True,other module,P-entry-pointee-20261018;P-entry-tags-20261018;RT-named-entry-contract-20261018-01-data
 clockevents_config_and_register,6567,kernel-src/kernel/time/clockevents.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 clockevents_tick_resume,6578,kernel-src/kernel/time/clockevents.c,False,False,False,other module,WK-entry-inline-source
 clockevents_update_freq,6582,kernel-src/kernel/time/clockevents.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
@@ -288,7 +288,7 @@ cpufreq_gov_performance_limits,19989,kernel-src/drivers/cpufreq/cpufreq_performa
 cpuidle_use_deepest_state,20203,kernel-src/drivers/cpuidle/cpuidle.c,False,False,False,other module,RT-named-gap-data-all;RT-named-gap-data-batch-02
 cpuset_cpumask_can_shrink,4430,kernel-src/kernel/sched/core.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017
 cr4_read_shadow,1495,kernel-src/arch/x86/kernel/cpu/common.c,False,False,False,other module,RT-gap-reserved-01
-cr4_update_pce,2514,kernel-src/arch/x86/mm/tlb.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data
+cr4_update_pce,2514,kernel-src/arch/x86/mm/tlb.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework
 ct_irq_enter_irqson,10826,kernel-src/kernel/context_tracking.c,False,False,False,other module,P-binding-tail-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 ct_irq_exit_irqson,10827,kernel-src/kernel/context_tracking.c,False,False,False,other module,P-binding-tail-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 cyc2ns_read_begin,1246,kernel-src/arch/x86/kernel/tsc.c,False,False,False,other module,RT-gap-reserved-01
@@ -338,7 +338,7 @@ dyn_event_create,8154,kernel-src/kernel/trace/trace_dynevent.c,False,False,False
 dyn_event_register,8153,kernel-src/kernel/trace/trace_dynevent.c,False,False,False,other module,RT-gap-reserved-01
 dyn_event_seq_stop,8145,kernel-src/kernel/trace/trace_dynevent.c,False,False,False,other module,RT-gap-reserved-01
 e820__get_entry_type,1102,kernel-src/arch/x86/kernel/e820.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
-early_init_hygon,1719,kernel-src/arch/x86/kernel/cpu/hygon.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
+early_init_hygon,1719,kernel-src/arch/x86/kernel/cpu/hygon.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
 enable_percpu_nmi,5426,kernel-src/kernel/irq/manage.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 enable_trace_buffered_event,7370,kernel-src/kernel/trace/trace.c,False,False,False,other module,RT-gap-reserved-01
 end_local_APIC_setup,2032,kernel-src/arch/x86/kernel/apic/apic.c,False,False,False,other module,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
@@ -378,7 +378,7 @@ folio_mark_dirty_lock,11074,kernel-src/mm/page-writeback.c,False,False,False,oth
 force_hpet_resume,1169,kernel-src/arch/x86/kernel/quirks.c,False,False,False,other module,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 fpid_stop,6994,kernel-src/kernel/trace/ftrace.c,False,False,False,other module,RT-gap-reserved-02
 fpstate_init_user,1353,kernel-src/arch/x86/kernel/fpu/core.c,False,False,False,other module,U-field-writer-spans-20261017
-fpu__init_cpu_xstate,1383,kernel-src/arch/x86/kernel/fpu/xstate.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data
+fpu__init_cpu_xstate,1383,kernel-src/arch/x86/kernel/fpu/xstate.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework
 fpu_sync_fpstate,1350,kernel-src/arch/x86/kernel/fpu/core.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 fred_sysvec_reschedule_ipi,1898,kernel-src/arch/x86/kernel/smp.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 free_anon_bdev,12958,kernel-src/fs/super.c,False,True,False,other module,WK-ready-entry-round4
@@ -434,7 +434,7 @@ hung_up_tty_ioctl,17599,kernel-src/drivers/tty/tty_io.c,False,False,False,other 
 hung_up_tty_poll,17598,kernel-src/drivers/tty/tty_io.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 hw_breakpoint_add,10752,kernel-src/kernel/events/hw_breakpoint.c,False,False,False,other module,P-binding-tail-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 hw_breakpoint_del,10753,kernel-src/kernel/events/hw_breakpoint.c,False,False,False,other module,P-binding-tail-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
-hwp_check_dec,20154,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
+hwp_check_dec,20154,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
 hwp_get_cpu_scaling,20156,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-gap-batch-03;RT-gap-batch-03-cost
 i8042_enable_mux_ports,19223,kernel-src/drivers/input/serio/i8042.c,False,False,False,other module,P-binding-final-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 i8042_lock_chip,19233,kernel-src/drivers/input/serio/i8042.c,False,False,False,other module,RT-gap-batch-03;RT-gap-batch-03-cost
@@ -469,17 +469,17 @@ intel_pebs_aliases_skl,368,kernel-src/arch/x86/events/intel/core.c,False,False,F
 intel_pebs_aliases_snb,362,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-writer-spans-20261017
 intel_perf_event_update_pmc,565,kernel-src/arch/x86/events/intel/ds.c,False,False,False,other module,U-array-access-20261018;U-store-widths-20261018;U-write-once-fields-20261018;WK-local-atomic-authority
 intel_pmu_assign_event,394,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
-intel_pmu_disable_bts,534,kernel-src/arch/x86/events/intel/ds.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
+intel_pmu_disable_bts,534,kernel-src/arch/x86/events/intel/ds.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
 intel_pmu_enable_acr,361,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
-intel_pmu_enable_bts,533,kernel-src/arch/x86/events/intel/ds.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
-intel_pmu_lbr_disable_all,592,kernel-src/arch/x86/events/intel/lbr.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
+intel_pmu_enable_bts,533,kernel-src/arch/x86/events/intel/ds.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
+intel_pmu_lbr_disable_all,592,kernel-src/arch/x86/events/intel/lbr.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
 intel_pmu_pebs_add,542,kernel-src/arch/x86/events/intel/ds.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 intel_pmu_pebs_del,545,kernel-src/arch/x86/events/intel/ds.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 intel_pmu_set_period,468,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 intel_pmu_setup_lbr_filter,598,kernel-src/arch/x86/events/intel/lbr.c,False,False,False,other module,WK-open-entry-wave
 intel_pmu_v6_addr_offset,393,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,RT-gap-reserved-02
 intel_pstate_verify_cpu_policy,20122,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,P-binding-final-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
-intel_set_tfa,447,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
+intel_set_tfa,447,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
 intel_tfa_commit_scheduling,371,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 intlog10,15440,kernel-src/lib/math/int_log.c,False,False,False,other module,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 ioapic_suspend,2167,kernel-src/arch/x86/kernel/apic/io_apic.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
@@ -509,13 +509,13 @@ jiffies_64_to_clock_t,6211,kernel-src/kernel/time/time.c,False,False,False,other
 k_cons,17922,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,other module,P-binding-final-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 k_lock,17927,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,other module,RT-gap-batch-04
 k_lowercase,17928,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,other module,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
-kernel_fpu_end,1344,kernel-src/arch/x86/kernel/fpu/core.c,False,False,True,other module,RT-named-percpu-context-20261018-01-data
+kernel_fpu_end,1344,kernel-src/arch/x86/kernel/fpu/core.c,False,False,True,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework
 kernel_text_address,3593,kernel-src/kernel/extable.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 kernfs_break_active_protection,14866,kernel-src/fs/kernfs/dir.c,False,False,False,other module,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 kmsg_release,14786,kernel-src/fs/proc/kmsg.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
-knc_pmu_disable_all,569,kernel-src/arch/x86/events/intel/knc.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
-knc_pmu_enable_all,570,kernel-src/arch/x86/events/intel/knc.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
-knc_pmu_enable_event,571,kernel-src/arch/x86/events/intel/knc.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
+knc_pmu_disable_all,569,kernel-src/arch/x86/events/intel/knc.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
+knc_pmu_enable_all,570,kernel-src/arch/x86/events/intel/knc.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
+knc_pmu_enable_event,571,kernel-src/arch/x86/events/intel/knc.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
 kstrtobool,15432,kernel-src/lib/kstrtox.c,False,False,False,other module,RT-gap-reserved-02
 kstrtoint,15430,kernel-src/lib/kstrtox.c,False,False,False,other module,RT-gap-reserved-02
 kstrtos16,15426,kernel-src/lib/kstrtox.c,False,False,False,other module,RT-gap-reserved-02
@@ -542,7 +542,7 @@ lapic_timer_set_periodic,2012,kernel-src/arch/x86/kernel/apic/apic.c,False,False
 lbr_from_signext_quirk_wr,582,kernel-src/arch/x86/events/intel/lbr.c,False,False,False,other module,RT-gap-reserved-02
 lcm,15438,kernel-src/lib/math/lcm.c,False,False,False,other module,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 lcm_not_zero,15437,kernel-src/lib/math/lcm.c,False,False,False,other module,P-binding-latest-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
-local_touch_nmi,991,kernel-src/arch/x86/kernel/nmi.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data
+local_touch_nmi,991,kernel-src/arch/x86/kernel/nmi.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework
 lock_device_hotplug,18640,kernel-src/drivers/base/core.c,False,False,False,other module,RT-gap-batch-04
 lock_device_hotplug_sysfs,18492,kernel-src/drivers/base/core.c,False,False,False,other module,RT-gap-batch-04
 lock_vector_lock,2103,kernel-src/arch/x86/kernel/apic/vector.c,False,False,False,other module,RT-gap-batch-04
@@ -562,12 +562,12 @@ misc_seq_stop,18448,kernel-src/drivers/char/misc.c,False,False,False,other modul
 mmap_action_prepare,11476,kernel-src/mm/util.c,False,False,True,other module,P-binding-tail-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 mod_addr_comp,7314,kernel-src/kernel/trace/trace.c,False,False,False,other module,RT-gap-reserved-02
 mp_irqdomain_activate,2244,kernel-src/arch/x86/kernel/apic/io_apic.c,False,False,False,other module,RT-gap-batch-04
-msr_clear_bit,15825,kernel-src/arch/x86/lib/msr.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
+msr_clear_bit,15825,kernel-src/arch/x86/lib/msr.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
 msr_event_add,332,kernel-src/arch/x86/events/msr.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 msr_event_del,333,kernel-src/arch/x86/events/msr.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 msr_event_init,331,kernel-src/arch/x86/events/msr.c,False,False,False,other module,U-array-access-20261018
 msr_event_stop,335,kernel-src/arch/x86/events/msr.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
-msr_set_bit,15824,kernel-src/arch/x86/lib/msr.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
+msr_set_bit,15824,kernel-src/arch/x86/lib/msr.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
 n_null_write,17834,kernel-src/drivers/tty/n_null.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 native_apic_mem_read,2248,kernel-src/arch/x86/include/asm/apic.h,False,False,False,other module,RT-gap-reserved-02
 native_cpu_disable,1940,kernel-src/arch/x86/kernel/smpboot.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
@@ -591,9 +591,9 @@ ns_match,14266,kernel-src/fs/nsfs.c,False,True,False,other module,WK-ready-entry
 nsecs_to_usecs,7354,kernel-src/kernel/trace/trace.c,False,False,False,other module,RT-gap-reserved-02
 oom_killer_enable,11036,kernel-src/mm/oom_kill.c,False,False,False,other module,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 oops_begin,963,kernel-src/arch/x86/kernel/dumpstack.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
-p6_pmu_disable_all,635,kernel-src/arch/x86/events/intel/p6.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
-p6_pmu_enable_all,636,kernel-src/arch/x86/events/intel/p6.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
-p6_pmu_enable_event,637,kernel-src/arch/x86/events/intel/p6.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
+p6_pmu_disable_all,635,kernel-src/arch/x86/events/intel/p6.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
+p6_pmu_enable_all,636,kernel-src/arch/x86/events/intel/p6.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
+p6_pmu_enable_event,637,kernel-src/arch/x86/events/intel/p6.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
 p_stop,7763,kernel-src/kernel/trace/trace_events.c,False,False,False,other module,RT-gap-reserved-02
 paravirt_set_sched_clock,1251,kernel-src/arch/x86/kernel/tsc.c,False,False,False,other module,RT-gap-reserved-02
 path_noexec,13061,kernel-src/fs/exec.c,False,True,False,other module,WK-ready-entry-round4
@@ -636,6 +636,7 @@ proc_oom_score,14563,kernel-src/fs/proc/base.c,False,False,False,other module,P-
 profile_class_registered,17362,kernel-src/drivers/acpi/platform_profile.c,False,False,False,other module,RT-gap-batch-05
 propagation_would_overmount,14156,kernel-src/fs/pnode.c,False,True,False,other module,WK-ready-entry-round7
 ps2pp_attr_set_smartscroll,19612,kernel-src/drivers/input/mouse/logips2pp.c,False,False,False,other module,RT-gap-batch-05
+pt_event_addr_filters_validate,659,kernel-src/arch/x86/events/intel/pt.c,False,False,False,other module,P-entry-pointee-20261018;P-entry-tags-20261018
 ptrace_fill_bp_fields,1432,kernel-src/arch/x86/kernel/ptrace.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 pty_show_fdinfo,17857,kernel-src/drivers/tty/pty.c,False,False,False,other module,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 put_prev_task_dl,4640,kernel-src/kernel/sched/deadline.c,True,False,False,scheduler logic and initialization,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
@@ -659,7 +660,7 @@ rbm_stop,7115,kernel-src/kernel/trace/ring_buffer.c,False,False,False,other modu
 rcu_accelerate_cbs,5824,kernel-src/kernel/rcu/tree.c,False,False,True,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 rcu_accelerate_cbs_unlocked,5822,kernel-src/kernel/rcu/tree.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 rcu_advance_cbs,5826,kernel-src/kernel/rcu/tree.c,False,False,True,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
-rcu_all_qs,5856,kernel-src/kernel/rcu/tree_plugin.h,False,False,False,other module,RT-named-percpu-context-20261018-01-data
+rcu_all_qs,5856,kernel-src/kernel/rcu/tree_plugin.h,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework
 rcu_init_geometry,5914,kernel-src/kernel/rcu/tree.c,False,False,False,other module,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 rcu_is_watching,5819,kernel-src/kernel/rcu/tree.c,False,False,False,other module,RT-gap-reserved-02
 rcu_read_unlock,44,kernel-src/include/linux/rcupdate.h,False,False,False,other module,RT-gap-reserved-02
@@ -727,7 +728,7 @@ ringbuf_map_get_next_key,9411,kernel-src/kernel/bpf/ringbuf.c,False,False,False,
 ringbuf_map_mem_usage,9417,kernel-src/kernel/bpf/ringbuf.c,False,False,False,other module,RT-gap-reserved-03
 ringbuf_map_update_elem,9413,kernel-src/kernel/bpf/ringbuf.c,False,False,False,other module,RT-gap-reserved-03
 rt_mutex_futex_trylock,5085,kernel-src/kernel/locking/rtmutex_api.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
-run_ktimerd,3000,kernel-src/kernel/softirq.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data
+run_ktimerd,3000,kernel-src/kernel/softirq.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework
 saved_cmdlines_stop,7568,kernel-src/kernel/trace/trace_sched_switch.c,False,False,False,other module,RT-gap-reserved-03
 saved_tgids_stop,7563,kernel-src/kernel/trace/trace_sched_switch.c,False,False,False,other module,RT-gap-reserved-03
 sched_clock,1252,kernel-src/arch/x86/kernel/tsc.c,False,False,False,other module,RT-gap-reserved-03
@@ -756,7 +757,7 @@ serio_disconnect_driver,19172,kernel-src/drivers/input/serio/serio.c,False,False
 serio_open,19183,kernel-src/drivers/input/serio/serio.c,False,False,False,other module,RT-gap-batch-05
 serio_reconnect_port,19160,kernel-src/drivers/input/serio/serio.c,False,False,False,other module,RT-gap-batch-05
 serio_unregister_port,19177,kernel-src/drivers/input/serio/serio.c,False,False,False,other module,RT-gap-batch-05
-set_cpuid_faulting,1302,kernel-src/arch/x86/kernel/process.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data
+set_cpuid_faulting,1302,kernel-src/arch/x86/kernel/process.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework
 set_named_trigger_data,7879,kernel-src/kernel/trace/trace_events_trigger.c,False,False,False,other module,RT-gap-reserved-03
 set_origin,17997,kernel-src/drivers/tty/vt/vt.c,False,False,False,other module,RT-gap-batch-05
 sg_miter_stop,15164,kernel-src/lib/scatterlist.c,False,False,False,other module,RT-gap-reserved-03
@@ -767,7 +768,7 @@ sha256_final,15464,kernel-src/lib/crypto/sha256.c,False,False,False,other module
 shmem_show_options,11454,kernel-src/mm/shmem.c,False,False,False,other module,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 shrinker_register,11370,kernel-src/mm/shrinker.c,False,False,False,other module,P-variadic-bulk-20261018
 siginfo_layout,3170,kernel-src/kernel/signal.c,False,False,False,other module,P-enum-entry-20261018
-silvermont_get_scaling,20148,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
+silvermont_get_scaling,20148,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
 simple_ioremap_prepare,12030,kernel-src/mm/memory.c,False,False,False,other module,U-field-writer-spans-20261017
 simple_offset_destroy,13960,kernel-src/fs/libfs.c,False,True,False,other module,WK-ready-entry-round4
 simple_offset_init,13955,kernel-src/fs/libfs.c,False,True,False,other module,WK-ready-entry-round4
@@ -791,7 +792,7 @@ task_tick_dl,4649,kernel-src/kernel/sched/deadline.c,True,False,False,scheduler 
 tasklet_action,3013,kernel-src/kernel/softirq.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 tasklet_hi_action,3014,kernel-src/kernel/softirq.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 test_keyed_super,12955,kernel-src/fs/super.c,False,True,False,other module,WK-ready-entry-round4
-thermal_clear_package_intr_status,19859,kernel-src/drivers/thermal/intel/therm_throt.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
+thermal_clear_package_intr_status,19859,kernel-src/drivers/thermal/intel/therm_throt.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
 thermal_trip_is_bound_to_cdev,19840,kernel-src/drivers/thermal/thermal_helpers.c,False,False,False,other module,RT-named-gap-data-all
 thermal_zone_get_temp,19837,kernel-src/drivers/thermal/thermal_helpers.c,False,False,False,other module,RT-gap-batch-06
 thermal_zone_set_trips,19835,kernel-src/drivers/thermal/thermal_trip.c,False,False,False,other module,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
@@ -864,14 +865,14 @@ trackpoint_is_attr_visible,19619,kernel-src/drivers/input/mouse/trackpoint.c,Fal
 trie_check_btf,9359,kernel-src/kernel/bpf/lpm_trie.c,False,False,False,other module,RT-gap-reserved-03
 trie_mem_usage,9360,kernel-src/kernel/bpf/lpm_trie.c,False,False,False,other module,RT-gap-reserved-03
 trigger_stop,7909,kernel-src/kernel/trace/trace_events_trigger.c,False,False,False,other module,RT-gap-reserved-03
-try_release_thread_stack_to_cache,2723,kernel-src/kernel/fork.c,False,False,True,other module,RT-named-percpu-context-20261018-01-data
+try_release_thread_stack_to_cache,2723,kernel-src/kernel/fork.c,False,False,True,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework
 tsc_cs_enable,1228,kernel-src/arch/x86/kernel/tsc.c,False,False,False,other module,RT-gap-reserved-03
 tsc_resume,1229,kernel-src/arch/x86/kernel/tsc.c,False,False,False,other module,RT-gap-reserved-03
 tsc_save_sched_clock_state,1255,kernel-src/arch/x86/kernel/tsc.c,False,False,False,other module,RT-gap-reserved-03
-tsx_clear_cpuid,1701,kernel-src/arch/x86/kernel/cpu/tsx.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
-tsx_disable,1702,kernel-src/arch/x86/kernel/cpu/tsx.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
-tsx_enable,1703,kernel-src/arch/x86/kernel/cpu/tsx.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
-tty_termios_encode_baud_rate,17817,kernel-src/drivers/tty/tty_baudrate.c,False,False,False,other module,RT-named-entry-contract-20261018-01-data
+tsx_clear_cpuid,1701,kernel-src/arch/x86/kernel/cpu/tsx.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
+tsx_disable,1702,kernel-src/arch/x86/kernel/cpu/tsx.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
+tsx_enable,1703,kernel-src/arch/x86/kernel/cpu/tsx.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
+tty_termios_encode_baud_rate,17817,kernel-src/drivers/tty/tty_baudrate.c,False,False,False,other module,P-entry-pointee-20261018;P-entry-tags-20261018;RT-named-entry-contract-20261018-01-data
 uart_add_one_port,18234,kernel-src/drivers/tty/serial/serial_port.c,False,False,False,other module,RT-gap-batch-06
 uart_change_port,18174,kernel-src/drivers/tty/serial/serial_core.c,False,False,False,other module,RT-gap-batch-06
 uart_read_and_validate_port_properties,18233,kernel-src/drivers/tty/serial/serial_port.c,False,False,False,other module,RT-gap-batch-06
@@ -879,8 +880,8 @@ uart_read_port_properties,18231,kernel-src/drivers/tty/serial/serial_port.c,Fals
 uart_remove_one_port,18230,kernel-src/drivers/tty/serial/serial_port.c,False,False,False,other module,RT-gap-batch-06
 uart_update_timeout,18127,kernel-src/drivers/tty/serial/serial_core.c,False,False,False,other module,RT-gap-batch-06
 uart_xchar_out,18125,kernel-src/drivers/tty/serial/serial_core.c,False,False,False,other module,RT-gap-batch-06
-umwait_cpu_offline,1665,kernel-src/arch/x86/kernel/cpu/umwait.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
-umwait_update_control_msr,1668,kernel-src/arch/x86/kernel/cpu/umwait.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-runtime-refusal-20261018-01-data-fixed
+umwait_cpu_offline,1665,kernel-src/arch/x86/kernel/cpu/umwait.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
+umwait_update_control_msr,1668,kernel-src/arch/x86/kernel/cpu/umwait.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed
 unlock_device_hotplug,18641,kernel-src/drivers/base/core.c,False,False,False,other module,RT-gap-batch-06
 unlock_vector_lock,2104,kernel-src/arch/x86/kernel/apic/vector.c,False,False,False,other module,RT-gap-batch-06
 unmask_8259A,1034,kernel-src/arch/x86/kernel/i8259.c,False,False,False,other module,RT-gap-batch-06
@@ -896,8 +897,8 @@ unregister_vmap_purge_notifier,12340,kernel-src/mm/vmalloc.c,False,False,False,o
 unregister_vt_notifier,17991,kernel-src/drivers/tty/vt/vt.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 update_cfs_rq_load_avg,4494,kernel-src/kernel/sched/fair.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017
 update_region,17986,kernel-src/drivers/tty/vt/vt.c,False,False,False,other module,P-binding-final-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
-update_spec_ctrl,1565,kernel-src/arch/x86/kernel/cpu/bugs.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data
-update_spec_ctrl_cond,1554,kernel-src/arch/x86/kernel/cpu/bugs.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data
+update_spec_ctrl,1565,kernel-src/arch/x86/kernel/cpu/bugs.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework
+update_spec_ctrl_cond,1554,kernel-src/arch/x86/kernel/cpu/bugs.c,False,False,False,other module,RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework
 update_stibp_msr,1568,kernel-src/arch/x86/kernel/cpu/bugs.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 uprobe_multi_link_filter,8039,kernel-src/kernel/trace/bpf_trace.c,False,False,False,other module,RT-gap-reserved-03
 using_native_sched_clock,1250,kernel-src/arch/x86/kernel/tsc.c,False,False,False,other module,RT-gap-reserved-03
@@ -941,3 +942,4 @@ xz_dec_bcj_reset,15751,kernel-src/lib/xz/xz_dec_bcj.c,False,False,False,other mo
 yield,4534,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017
 zenbleed_check_cpu,1718,kernel-src/arch/x86/kernel/cpu/amd.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 zhaoxin_event_sysfs_show,704,kernel-src/arch/x86/events/zhaoxin/core.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
+zlib_inflateEnd,15551,kernel-src/lib/zlib_inflate/inflate.c,False,False,False,other module,P-entry-pointee-20261018;P-entry-tags-20261018

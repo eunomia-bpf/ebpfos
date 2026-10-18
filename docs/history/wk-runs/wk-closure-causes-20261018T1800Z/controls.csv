@@ -1,0 +1,6 @@
+control,expected,observed
+actual metadata object,accept,accept
+missing record terminator,refuse,unterminated exception entries
+missing final newline,refuse,partial exception entry
+invalid comma in entry name,refuse,invalid exception entry name
+empty exception-entry record,refuse,empty exception entries

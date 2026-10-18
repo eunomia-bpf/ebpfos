@@ -1,0 +1,7 @@
+cause,functions,owner,scope
+exception-entry dependency retained,2442,SC/RT,closure audit first stop; not a new compiler/verifier rejection
+non-subprogram call retained,233,P,closure audit first stop; not a new compiler/verifier rejection
+dependency not compiled,193,P/U/V/SC,closure audit first stop; not a new compiler/verifier rejection
+callee not a global subprogram,45,U,closure audit first stop; not a new compiler/verifier rejection
+inline assembly,0,P/U/V/SC,no compiler rerun; this structural audit changes no compile verdict
+unimplemented opcode,0,P/U/V/SC,no compiler rerun; this structural audit changes no compile verdict

@@ -1,0 +1,3 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope,pushed_analysis_key_file_readbacks
+results/wk-task-applications-20261017T211819Z,older pushed inactive WK raw; committed analyses/key tables retained,509,9220096,"allocated path bytes,not unique storage or net reclamation",12
+results/wk-agent-evolution-20261017T072943Z,older pushed inactive WK raw; committed analyses/key tables retained,3,6696960,"allocated path bytes,not unique storage or net reclamation",776

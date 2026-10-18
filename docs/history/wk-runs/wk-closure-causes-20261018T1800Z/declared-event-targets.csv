@@ -1,0 +1,5 @@
+event_entry,objects_declaring_entry,BusyBox_objects_declaring_entry,source_original_present,source_original_compiled,source_original_own_admitted,scope
+asm_exc_invalid_op,2442,147,0,0,0,"whole-object declarations,not proved root-reachable edges or independent event-entry admission"
+exc_invalid_op,2442,147,1,0,0,"whole-object declarations,not proved root-reachable edges or independent event-entry admission"
+asm_exc_general_protection,5,0,0,0,0,"whole-object declarations,not proved root-reachable edges or independent event-entry admission"
+exc_general_protection,5,0,1,0,0,"whole-object declarations,not proved root-reachable edges or independent event-entry admission"

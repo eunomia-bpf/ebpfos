@@ -19,3 +19,5 @@ After result/extract commit `f36feba96` was pushed, [retirement](retirement.csv)
 Correction to retirement commit `ee064981a`: its subject says “261 files”, but the collector did not measure a file-count total. That subject is a typo and supplies no file-count evidence. The actual measured removal is10,723,328 allocated regular-file bytes in the single path in `retirement.csv`.
 
 The six diagnostic tables and four false-credit controls also pass after build retirement. The controls now use their own temporary scratch, so they do not require the deleted build directory; compressed post-retirement output remains in the cited raw.
+
+This older inactive raw cohort is now [retired after exact pushed analysis/key-file readback](../../../docs/history/wk-runs/wk-raw-retirement-20261018T181556Z/analysis.md). Committed extracts retain its historical results;the raw path andits archived replay inputs are no longer available. The later active census/comparison andtwo newest cost payloads remain. Earlier raw-restore instructions above describe the historical artifact layout.

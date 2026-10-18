@@ -1,0 +1,11 @@
+# Named-function comparison of the new P9 prefix
+
+Raw:`results/wk-open-image-20261018T152115Z/checkpoint-comparison-003-prefix.json.gz`;reader compressed beside it. Freeze published batch143,with9216 original functions,against the completed032107 census. Same names,current cause normalizer,own andload instruction positions;every input flag is retained in [functions part1](functions-01.csv), [functions part2](functions-02.csv). Source/compiler recipes differ;no single-rule causal attribution orfull-image extrapolation. This extraction runs0compilers/0guests. Actual current KVM/cache receipts remain under each cited batch.
+
+[Counts](counts.csv):compiled5297→5308,own2575→2611,complete loads2547→2583. Newly own-admitted36,own admission losses0;first cause changes99,first own/load PC changes71. [Class changes](changed-first-classes.csv) are descriptive;changed code layouts/first failures alone do not prove an ordered advancement past a class.
+
+BusyBox common prefix360:newly admitted6,lost0,first-cause changes19,position changes3. The remaining BusyBox functions andwhole-image suffix arepending,not failed ornewly admitted. The linked union is a separate real-entry measurement;this comparison adds0links. Both censuses use the same runtime358 image,4CPU/4096MiB,existing limits andreal outlined helpers/checked native callees. Compiled all-eBPF closure is not inferred from these open-boundary admissions.
+
+[Independent raw/capsule readback](independent-readback.csv) reproduces both tables and checks every original compile/own/complete flag and instruction position against the old corpus and first144 actual new batches. [BusyBox cause transitions](busybox-first-stop-changes.csv) retain all19 changed first stops. Scheduler gains are7 logic/initialization and0 trace-forwarding wrappers ([kinds](gain-kinds.csv)). [Named link intersections](gain-link-status.csv) remain recipe scoped;the printk attempted-entry failure is recorded separately. Reader andreceipt are compressed under the cited raw root;this readback invokes0compilers/0guests.
+
+The function table exceeds the single-file extract limit and uses the common numbered CSV shards. The first host readback assumed functions.csv and stopped;the repaired reader uses runtime.measurement.table_rows and independently checks all9,216 records without rerunning compilation orverification.

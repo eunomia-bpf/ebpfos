@@ -44,7 +44,9 @@ def audit_bodies(obj,source,load,verifier):
         matches=[line for line in verifier.splitlines()if needle in line]
         if len(matches)!=1:raise ValueError('positive global-body verdict missing: '+name)
         shape=elf_root(obj,name)
-        if shape['exception_bytes']or shape['function_values']or shape['implicit_packet_loads']:raise ValueError('exception/function-value/implicit-call obligation')
+        if shape['exception_bytes']:raise ValueError('exception-entry dependency retained')
+        if shape['function_values']:raise ValueError('function-valued immediate retained')
+        if shape['implicit_packet_loads']:raise ValueError('implicit packet load retained')
         start,size=symbol['Value'],symbol['Size'];section=symbol['Section']['Value']
         if(start,size)!=(shape['root_start'],shape['root_bytes']):raise ValueError('independent symbol extent mismatch')
         relocs=[]

@@ -1,0 +1,2 @@
+function,own_body_verdict,own_subprogram,own_instruction,terminal_message,final_processed_instructions,instruction_budget,retained_load_attempts,ENOSPC_diagnostics,retained_verifier_bytes,scope
+btf_record_find,rejected,1,134,BPF program is too large. Processed 1000001 insn,1000001,1000000,5,4,126677030,"actual verifier-load/logging diagnostics,not ordinary call cost or application benefit"

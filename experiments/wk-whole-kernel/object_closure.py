@@ -28,12 +28,13 @@ def audit_classes(records):
     return [dict(cause=k,functions=v,scope='closure audit first stop; not a new compiler/verifier rejection')for k,v in counts.most_common()]
 
 
-def measure(source,out,jobs=4):
+def measure(source,out,jobs=4,raw_subdir=None):
     root=Path(__file__).resolve().parents[2]
     sys.path.insert(0,str(root))
     from runtime.measurement import table,table_rows
     source=source.resolve();out.mkdir(parents=True,exist_ok=True)
-    raw=source/'object-closure';raw.mkdir(exist_ok=True)
+    raw=source/'object-closure'/(out.name if raw_subdir is None else raw_subdir)
+    raw.mkdir(parents=True,exist_ok=True)
     with Path('/workspaces/canonical/20261006-2d3e88d9f/inventory/functions.tsv').open()as f:
         inventory={r['function']:r for r in csv.DictReader(f,delimiter='\t')}
     with gzip.open(source/'functions.tsv.gz','rt')as f:
@@ -91,5 +92,5 @@ def measure(source,out,jobs=4):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('source',type=Path);p.add_argument('out',type=Path);p.add_argument('--jobs',type=int,default=4);a=p.parse_args()
-    print(json.dumps(measure(a.source,a.out,a.jobs)),flush=True)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('source',type=Path);p.add_argument('out',type=Path);p.add_argument('--jobs',type=int,default=4);p.add_argument('--raw-subdir',type=Path);a=p.parse_args()
+    print(json.dumps(measure(a.source,a.out,a.jobs,a.raw_subdir)),flush=True)

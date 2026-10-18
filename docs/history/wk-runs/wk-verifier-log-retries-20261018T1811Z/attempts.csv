@@ -1,0 +1,6 @@
+function,load_id,member,final_receipt,rc,errno,stage,load_instructions,global_functions,verifier_log_capacity,verifier_log_bytes,verifier_log_full,verifier_log_level
+btf_record_find,8558,./8558.log-8388608.json,0,-28,28,load,505,0,8388608,8388607,True,2
+btf_record_find,8558,./8558.log-16777216.json,0,-28,28,load,505,0,16777216,16777215,True,2
+btf_record_find,8558,./8558.log-33554432.json,0,-28,28,load,505,0,33554432,33554431,True,2
+btf_record_find,8558,./8558.log-67108864.json,0,-28,28,load,505,0,67108864,67108863,True,2
+btf_record_find,8558,./8558.json,1,-7,7,load,505,0,8388608,847914,False,1

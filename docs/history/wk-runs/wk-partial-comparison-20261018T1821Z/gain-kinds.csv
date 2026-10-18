@@ -1,0 +1,3 @@
+scope,kind,newly_own_admitted
+kernel/sched,trace-forwarding wrappers,0
+kernel/sched,scheduler logic and initialization,7

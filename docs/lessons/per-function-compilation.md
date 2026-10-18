@@ -42,6 +42,22 @@ batches. The frozen 130-batch snapshot has 64 numbered guest payload exports;
 their presence is not an exhaustive launch/retry count either. The initial
 prepublication scope error and corrected extracts remain in the cited raw.
 
+The [exception-entry cause replay](../history/wk-runs/wk-closure-causes-20261018T1800Z/analysis.md)
+separates the combined structural diagnostic: all2,442 stops are actual
+`.ebpfos.exceptions` declarations,including147 BusyBox objects. Every one names
+asm_exc_invalid_op/exc_invalid_op,and five also name the general-protection
+entries. The format is whole-object names without per-function/fault-site
+ownership; do not turn declaration frequency into a proved reachable-root
+blocker count,or remove the records to claim closure. Both C handlers have
+actual source compilation stops. All2,442 inventories agree with the existing
+native C++ reader,and the100 positive closure capsules remain byte-identical.
+
+That diagnostic initially selected the legacy raw destination despite new
+table paths. Its output now has a separate compressed capsule,and the earlier
+published capsule is restored against its existing artifact hashes. The shared
+reader defaults to a per-output raw subdirectory and accepts an explicit one; event counts use a separate table
+name. Scope both raw outputs and table names when replaying an existing audit.
+
 The [scoped archive-member readback/CSV](../history/wk-runs/wk-scoped-log-retry-members-20261014.md)
 finds diagnostic JSON members named `ID.log-SIZE` and `ID.level1-log-SIZE`
 beside the numeric final receipts. Counting every `.json` file inflates the
@@ -49,6 +65,15 @@ selected-load count and falsely labels diagnostic files as incomplete final
 triplets. Select the actual planned load IDs; preserve log-retry artifacts as
 diagnostics. The production reader already uses planned IDs, so the corrected
 independent extraction adds no compiler/KVM call or admission change.
+
+The [slow source-verifier batch readback](../history/wk-runs/wk-verifier-log-retries-20261018T1811Z/analysis.md)
+retains five actual receipts for btf_record_find: four level2 ENOSPC diagnostics
+at8/16/32/64MiB and one final level1 E2BIG at1,000,001 processed instructions.
+The final refusal belongs to subprogram1/instruction134; the diagnostics are
+neither four additional function verdicts nor proof of five full-budget passes.
+Their126,677,030 retained log bytes describe logging volume,not measured elapsed
+cost,ordinary-call overhead orapplication benefit. No budget orlogging policy
+changes follow from this readback.
 
 The [deeper-boundary queue/CSV](../history/wk-runs/wk-busybox-deeper-boundary-queue-20261014.md)
 records a sequencing constraint: a check queued behind another unstarted check

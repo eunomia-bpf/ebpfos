@@ -1,0 +1,4 @@
+control,rows,result,new_compiler_calls,new_KVM_calls
+same original roots and all numeric verdict/closure fields,3013,match; only2442 diagnostic causes refine,0,0
+positive closure capsule,100,byte-identical and independent LLVM replay passes,0,0
+declared events and shared native C++ reader,2442,all captured metadata names agree,0,0
