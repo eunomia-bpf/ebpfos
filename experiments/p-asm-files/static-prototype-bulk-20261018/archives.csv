@@ -1,0 +1,3 @@
+path,files,archive_bytes,sha256,verified_regular_files
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/static-prototype-bulk-output.tar.gz,9832,123026934,7d4554fdf2de3ae661602cf1c3480d2bcdc616426f73cd429cde25c0d6f2aabf,True
+.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier/static-prototype-bulk-replay.tar.gz,363,371183246,10d8df39f2b10ffec821734950d1f0d6e928e65c7bcc72587220cc79e303ac8e,True
