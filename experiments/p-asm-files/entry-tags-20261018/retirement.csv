@@ -1,0 +1,9 @@
+metric,value
+analysis_and_extract_pushed,f493db0ef3ccd1f7c8f033ed5a13868678f82f89
+removed_paths,4035
+allocated_path_bytes_retired,91467776
+net_freed_bytes,not inferred from hardlinks
+one_P_build,838M
+retained_prepared_payload_hashes,18
+archive,.build/p-native-binding-bulk-20261014/entry-tags-20261018/receipts.tar.gz
+archive_sha256,b9bbc9fefba1ba6ffe4d5e401f25802fea36b4bde963376f9a16f8c2f88a8f40

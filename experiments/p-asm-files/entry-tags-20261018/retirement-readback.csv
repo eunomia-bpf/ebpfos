@@ -1,0 +1,9 @@
+check,value
+matched_live_sets,4
+normal_restored,4
+final_entry_byte_checks,20
+equal_workload_windows,6
+additional_admissions,0
+retained_prepared_payload_hashes,18
+raw_directory_exists,False
+new_source_verdicts,0
