@@ -1,0 +1,8 @@
+obligation,result,evidence
+representation,bounded unchanged-layout checks,shared inode; descriptor and MAP_SHARED aliases
+synchronization and lock order,bounded common lock protocol,same flock and Linux page-cache synchronization; arbitrary lock order unproved
+ownership and lifetimes,bounded live-alias checks,children finish mappings/descriptors before next ordinary switch; owner journals retain selection leases
+callbacks,open,worker/IRQ propagation and deferred callbacks not demonstrated
+in-flight calls,bounded child drain,normal exec waits for descendants; no complete kernel-frame inventory
+migration and rollback,binding recovery only,same layout; completed file writes retained; no arbitrary effect inverse or migration
+two implementations,open,eager/demand remain same-source specializations

@@ -76,3 +76,24 @@ for bad in mutations:
  except RuntimeError:pass
  else:raise AssertionError('incomplete or changed task transcript accepted')
 print('Shared task transcript controls passed:',len(mutations)+1)
+
+# Recovery reverses the unacknowledged attempt. It must not consume the last
+# successful transaction, even when that failed attempt was itself a rollback.
+linked=dict(active=['body'],bindings=[dict(function='body',candidate=0)])
+commands=[dict(op='link'),dict(op='rollback',expect_errno=-1,expect_recovery_pending=True),dict(op='exec',expect_errno=-130,expect_recovery_pending=True),dict(op='status',expect_recovery_pending=True),dict(op='rollback'),dict(op='rollback')]
+replies=[dict(op='link',errno=0,recovery_pending=False,functions=[dict(function='body',candidate=0,errno=0,applied=True)],**linked),dict(op='rollback',errno=-1,recovery_pending=True,selection_known=False,**linked),dict(op='exec',errno=-130,recovery_pending=True,selection_known=False),dict(op='status',errno=0,recovery_pending=True,selection_known=False,**linked),dict(op='rollback',errno=0,recovery_pending=False,recovered_pending=True,history_depth=1,**linked),dict(op='rollback',errno=0,recovery_pending=False,history_depth=0,active=[],bindings=[])]
+check_replies(commands,replies,scope='task',require_bindings=True)
+mutations=[]
+bad=copy.deepcopy(replies);bad[2]=dict(op='exec',errno=0,children_drained=True);mutations.append(bad)
+bad=copy.deepcopy(replies);bad[1]['selection_known']=True;mutations.append(bad)
+bad=copy.deepcopy(replies);bad[4]['history_depth']=0;mutations.append(bad)
+bad=copy.deepcopy(replies);bad[4]['recovered_pending']=False;mutations.append(bad)
+bad=copy.deepcopy(replies);bad[4]['bindings'][0]['candidate']=7;mutations.append(bad)
+for bad in mutations:
+ try:check_replies(commands,bad,scope='task',require_bindings=True)
+ except RuntimeError:pass
+ else:raise AssertionError('invalid pending recovery accepted')
+try:check_replies(commands[:4],replies[:4],scope='task',require_bindings=True)
+except RuntimeError:pass
+else:raise AssertionError('pending end-of-run accepted')
+print('Pending task recovery controls passed:',len(mutations)+2)

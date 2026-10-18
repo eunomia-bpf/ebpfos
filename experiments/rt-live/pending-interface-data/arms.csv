@@ -1,0 +1,5 @@
+run,arm,windows,checks,failed
+task,native,14,1288,0
+task,compiled,14,1288,0
+global,native,1,19,0
+global,compiled,5,95,0

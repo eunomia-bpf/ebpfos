@@ -164,6 +164,7 @@ def check_plan(plan,out):
         expected=session.get('expect',[])
         for index,rule in enumerate(expected):
             if 'errno'in rule:commands[index]['expect_errno']=rule['errno']
+            if 'recovery_pending'in rule:commands[index]['expect_recovery_pending']=rule['recovery_pending']
         from runtime.transactions import check_replies
         receipt=check_replies(commands,results,require_bindings=True,scope=session.get("scope","global"))
         packed(out/f'session-{i}-transactions.json.gz',json.dumps(receipt).encode())

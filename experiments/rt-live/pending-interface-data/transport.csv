@@ -1,0 +1,11 @@
+group,file,mode,map_flags,prepare_errno
+0,transport35.transport.csv.gz,write-only,16,0
+0,transport44.transport.csv.gz,frozen,0,0
+0,transport46.transport.csv.gz,write-only,16,0
+0,transport48.transport.csv.gz,write-only,16,0
+0,transport50.transport.csv.gz,frozen,0,0
+1,transport35.transport.csv.gz,write-only,16,0
+1,transport44.transport.csv.gz,frozen,0,0
+1,transport46.transport.csv.gz,write-only,16,0
+1,transport48.transport.csv.gz,write-only,16,0
+1,transport50.transport.csv.gz,frozen,0,0

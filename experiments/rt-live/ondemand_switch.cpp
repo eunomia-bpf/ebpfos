@@ -38,7 +38,7 @@ struct Loaded {bpf_object *object=nullptr;int fd=-1,rc=-1;};
 // accepted program type and callable contract again before publication.
 enum class LoadContext { native_entry, syscall };
 static Loaded load_attempt(const char *path,const char *target,const char *table,
- std::vector<char> &log,unsigned level,LoadContext context){
+ std::vector<char> &log,unsigned level,LoadContext context,const char *request_map=nullptr,unsigned request_flags=0){
  Fields f{};Loaded out;int handler=-1;
  if(table){out.rc=ebpfos_field_authority_open(table,&f.authority);if(out.rc)return out;
   LIBBPF_OPTS(libbpf_prog_handler_opts,h,.cookie=reinterpret_cast<long>(&f),.prog_prepare_load_fn=fields);
@@ -53,6 +53,11 @@ static Loaded load_attempt(const char *path,const char *target,const char *table
  out.object=bpf_object__open_file(path,&o);out.rc=libbpf_get_error(out.object);
  if(!out.rc){f.types=bpf_object__btf(out.object);bpf_program *p;bpf_map *m;
   bpf_object__for_each_map(m,out.object)if(bpf_map__is_internal(m))bpf_map__set_map_flags(m,bpf_map__map_flags(m)&~BPF_F_MMAPABLE);
+  if(request_map){
+   m=bpf_object__find_map_by_name(out.object,request_map);
+   out.rc=m?bpf_map__set_map_flags(m,bpf_map__map_flags(m)|request_flags):-ENOENT;
+   if(out.rc){if(handler>=0)libbpf_unregister_prog_handler(handler);ebpfos_field_authority_close(f.authority);return out;}
+  }
   bpf_object__for_each_program(p,out.object){
    out.rc=bpf_program__set_log_buf(p,log.data(),log.size());if(out.rc)break;
    out.rc=bpf_program__set_log_level(p,level);if(out.rc)break;
@@ -73,7 +78,8 @@ static bool retain_program(Loaded &p){
  bpf_object__close(p.object);p.object=nullptr;p.fd=fd;return true;
 }
 static Loaded load(const char *path,const char *target,const char *table,
- const std::string &prefix,size_t log_bytes=16<<20,LoadContext context=LoadContext::native_entry){
+ const std::string &prefix,size_t log_bytes=16<<20,LoadContext context=LoadContext::native_entry,
+ const char *request_map=nullptr,unsigned request_flags=0){
  // Successful large cohorts need concise stock logs; rejection diagnostics
  // retain their actual checked path without serializing every accepted state.
  unsigned level=1,attempt=0;std::ofstream attempts(prefix+".load-attempts.csv");
@@ -83,7 +89,7 @@ static Loaded load(const char *path,const char *target,const char *table,
   try{log.resize(log_bytes);}catch(const std::bad_alloc &){Loaded out;out.rc=-ENOMEM;return out;}
   // A retry reopens both the object and its authority binding. Never reuse
   // partial maps/programs from a failed load or change verifier semantics.
-  Loaded out=load_attempt(path,target,table,log,level,context);
+  Loaded out=load_attempt(path,target,table,log,level,context,request_map,request_flags);
   size_t bytes=log.empty()?0:strnlen(log.data(),log.size());
   // Stock verification can rewind the log after a checked subprogram. Its
   // final text may be shorter than the earlier high-water mark that caused

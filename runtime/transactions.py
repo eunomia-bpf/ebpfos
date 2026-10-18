@@ -3,22 +3,33 @@ import json
 
 def check_replies(commands,replies,*,require_bindings=False,scope="global"):
  if len(replies)!=len(commands):raise RuntimeError('missing named command reply')
- selected={};history=[]
+ selected={};history=[];pending=False;recoveries=0
  for command,reply in zip(commands,replies):
   if reply.get('op')!=command['op']or reply.get('errno')!=command.get('expect_errno',0):
    raise RuntimeError('named transition failed: '+json.dumps(reply))
   op=command['op']
   if op=='exec':
+   if pending and (reply.get('errno')!=-130 or reply.get('recovery_pending')is not True or reply.get('selection_known')is not False):raise RuntimeError('pending recovery permitted workload execution')
    if not reply.get('errno')and reply.get('children_drained')is not True:raise RuntimeError('workload children not drained')
    continue
   recovery=reply.get('recovery_errno')if scope=='global'else reply.get('recovery_errno',0)
-  if recovery!=0 or reply.get('recovery_pending')is not False:raise RuntimeError('named recovery incomplete')
+  after_pending=reply.get('recovery_pending')
+  expected_pending=command.get('expect_recovery_pending',False)
+  if recovery!=0 or not isinstance(after_pending,bool)or after_pending!=expected_pending:raise RuntimeError('named recovery incomplete or unexpected')
+  if after_pending and scope!='task':raise RuntimeError('global pending history is not established')
+  if after_pending and reply.get('selection_known')is not False:raise RuntimeError('uncertain selection reported known')
+  if pending and op not in ['status','rollback']and reply.get('errno')!=-130:raise RuntimeError('pending recovery permitted mutation')
+  if after_pending and not pending and (not reply.get('errno')or op not in ['link','link_all','unlink','rollback']):raise RuntimeError('pending state without failed selection')
   before=dict(selected)
   if reply.get('errno'):
    if any(row.get('applied')for row in reply.get('functions',[])):raise RuntimeError('refused command reported applied changes')
   elif op=='rollback':
-   if not history:raise RuntimeError('rollback acknowledged without a recorded transition')
-   selected=history.pop()
+   if pending:
+    if after_pending or reply.get('recovered_pending')is not True:raise RuntimeError('pending recovery not acknowledged')
+    recoveries+=1
+   else:
+    if not history:raise RuntimeError('rollback acknowledged without a recorded transition')
+    selected=history.pop()
   elif op in ['link','link_all','unlink']:
    for outcome in reply.get('functions',[]):
     if outcome.get('applied'):
@@ -26,6 +37,9 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
      if op=='unlink':selected.pop(outcome['function'],None)
      else:selected[outcome['function']]=outcome.get('candidate')
    if before!=selected:history.append(before)
+  if not after_pending and reply.get('selection_known',True)is not True:raise RuntimeError('settled selection reported unknown')
+  if 'history_depth'in reply and reply['history_depth']!=len(history):raise RuntimeError('rollback history depth differs')
+  pending=after_pending
   if len(reply.get('active',[]))!=len(set(reply.get('active',[]))):raise RuntimeError('duplicate active name')
   if set(reply.get('active',[]))!=set(selected):raise RuntimeError('named active set differs from applied transition history')
   if require_bindings and 'bindings'not in reply:raise RuntimeError('missing selected bindings')
@@ -33,4 +47,5 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
    declared={row['function']:row['candidate']for row in reply['bindings']}
    if len(declared)!=len(reply['bindings']):raise RuntimeError('duplicate selected binding')
    if declared!=selected:raise RuntimeError('named versions differ from applied transition history')
- return dict(commands=len(replies),history_depth=len(history),active=selected)
+ if pending:raise RuntimeError("run ends with pending recovery")
+ return dict(commands=len(replies),history_depth=len(history),active=selected,pending_recoveries=recoveries)

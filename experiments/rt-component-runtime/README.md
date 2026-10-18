@@ -115,8 +115,30 @@ fail. Both `run` and `batch` use the shared logical transaction reader. New
 versions and child drain, independently of optional plan expectations.
 `check --plan PLAN --out RAW` rechecks exported requests/results without another
 boot or surviving build tree. Older receipts lacking requests cannot establish
-this automatic history check. Pending recovery is not credited as a complete
-run. [Shared reader evidence](../rt-live/shared-readback-analysis.md). These are bounded differentials, not proofs for every argument. A plan
+this automatic history check. Task pending steps must declare `expect_recovery_pending:true` (or a session
+expectation `recovery_pending:true`) and the expected errno. While pending,
+`selection_known:false` marks bindings as the last acknowledged logical map;
+workload execution and mutations refuse EOWNERDEAD. The first healthy
+`rollback` recovers the failed attempt and reports `recovered_pending:true`,
+preserving successful history. A subsequent `rollback` undoes that successful
+transaction. The complete run must end recovered; global pending-history
+receipts remain unsupported by the automatic reader.
+
+For task-scope selection diagnostics, link/unlink/rollback requests may set
+`selection_transport:"frozen"` or `"write-only"`. They load the unchanged
+manager with a frozen request map (real update EPERM before dispatch) or a
+user-write-only map (reply lookup EPERM after dispatch). Verification and
+composition still use the healthy manager; ordinary component calls gain no
+operation. Remove the option for healthy recovery. For example:
+
+```json
+{"op":"rollback","selection_transport":"write-only","expect_errno":-1,"expect_recovery_pending":true}
+{"op":"rollback"}
+{"op":"rollback"}
+```
+
+[Shared reader evidence](../rt-live/shared-readback-analysis.md) and
+[pending task evidence](../rt-live/pending-interface-analysis.md). These are bounded differentials, not proofs for every argument. A plan
 with no declared comparisons earns no differential credit.
 
 Optional `RT_LINK_COUNT_PLAN`/`RT_LINK_COUNT_OBJECT` in a session's
