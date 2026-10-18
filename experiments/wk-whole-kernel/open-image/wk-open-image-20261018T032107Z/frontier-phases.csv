@@ -1,7 +1,7 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,2940,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1195,P
-compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,734,U
+compile,native-boundary: outside original function lacks a checked native binding,2949,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,1201,P
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,736,U
 compile,codegen: unsupported argument ABI,94,V
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,27,V
 compile,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,23,SC
@@ -26,31 +26,31 @@ compile,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: ty
 compile,codegen: aggregate returns are not supported,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,635,V
-compiled load,ownership: # must be referenced or trusted,446,U
-compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,227,V
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,641,V
+compiled load,ownership: # must be referenced or trusted,448,U
+compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,228,V
 compiled load,pointer_provenance: # invalid mem access 'scalar',212,V
 compiled load,other: pointer store: destination is not writable,138,V
 compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",130,V
-compiled load,other: # type=scalar expected=fp,122,V
+compiled load,other: # type=scalar expected=fp,123,V
 compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),110,V
 compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,109,V
-compiled load,unresolved_symbol: unresolved extern or call binding,108,P
+compiled load,unresolved_symbol: unresolved extern or call binding,109,P
 compiled load,memory_bounds: access beyond BTF type bounds,85,V
-compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",72,V
+compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",74,V
 compiled load,other: # cannot write into rdonly_untrusted_mem,66,V
-compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",51,V
-compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,47,U
+compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",52,V
+compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,48,U
+compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,46,V
 compiled load,ownership: Unreleased reference id=# alloc_insn=#,46,U
-compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,45,V
-compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",42,V
+compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",44,V
 compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",38,V
 compiled load,other: # is ptr_<type> invalid negative access: off=-#,37,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,36,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,36,V
-compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),26,V
+compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),27,V
 compiled load,other: pointer store: stored value is untrusted or expired,25,V
-compiled load,pointer_provenance: # invalid mem access '<symbol>',22,V
+compiled load,pointer_provenance: # invalid mem access '<symbol>',23,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),22,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,20,V
 compiled load,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,18,V
@@ -63,14 +63,14 @@ compiled load,other: arg1 expected pointer to func,12,V
 compiled load,memory_alignment: misaligned access off (#; #)+# size #,11,V
 compiled load,pointer_provenance: # bitwise operator &= on pointer prohibited,11,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg4,11,V
+compiled load,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",10,V
 compiled load,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,9,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (map_value),9,V
 compiled load,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",8,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),8,V
+compiled load,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,7,V
 compiled load,other: pointer store: immediate is not a nullable null pointer,7,V
 compiled load,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,6,V
-compiled load,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,6,V
-compiled load,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",6,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),6,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),6,V
 compiled load,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,5,V
@@ -87,6 +87,7 @@ compiled load,other: kernel function notifier_chain_unregister args## pointer ty
 compiled load,other: kernel function sized_strscpy args## pointer type INT char is not supported,4,V
 compiled load,other: kernel function strlen args## pointer type INT char is not supported,4,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg3,4,V
+compiled load,pointer_provenance: nonzero byte count requires a non-NULL buffer,4,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (mem),4,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),4,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),4,V
@@ -149,6 +150,7 @@ compiled load,other: cannot access ptr member prev with moff # in struct list_he
 compiled load,other: invalid size of register spill,1,V
 compiled load,other: kernel function __do_once_start args## pointer type INT _Bool is not supported,1,V
 compiled load,other: kernel function __ebpfos_checked_destructive_status_p767 args## pointer type UNKNOWN  is n,1,V
+compiled load,other: kernel function __ebpfos_checked_destructive_status_p8350 args## expected pointer to STRUC,1,V
 compiled load,other: kernel function __ebpfos_native_unit_524ff505bb9b___do_trace_contention_begin args## point,1,V
 compiled load,other: kernel function __find_next_entry args## pointer type INT int is not supported,1,V
 compiled load,other: kernel function __get_file_rcu args## pointer type PTR  is not supported,1,V
@@ -176,7 +178,6 @@ compiled load,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null
 compiled load,pointer_provenance: # pointer arithmetic with <<= operator prohibited,1,V
 compiled load,pointer_provenance: # tried to subtract pointer from scalar,1,V
 compiled load,pointer_provenance: dereference of modified percpu_ptr_ ptr # off=# disallowed,1,V
-compiled load,pointer_provenance: nonzero byte count requires a non-NULL buffer,1,V
 compiled load,stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U
 compiled load,stack: invalid read from stack # off=# size=#,1,U
 compiled load,stack: invalid variable-offset read from stack # var_off=(#; #) off=# size=#,1,U

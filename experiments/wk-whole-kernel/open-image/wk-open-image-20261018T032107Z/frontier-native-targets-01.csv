@@ -113,6 +113,7 @@ __check_reg_arg,5,P
 __flush_tlb_all,5,P
 __futex_unqueue,5,P
 __intel_pmu_enable_all,5,P
+__shmem_file_setup,5,P
 __trace_stack,5,P
 __update_prog_stats,5,P
 __x86_pmu_enable_event,5,P
@@ -175,6 +176,7 @@ __text_poke,4,P
 __ww_mutex_check_waiters,4,P
 _perf_event_disable,4,P
 _perf_event_enable,4,P
+access_process_vm,4,P
 acquire_reference_state,4,P
 amd_pmu_check_overflow,4,P
 apic_update_irq_cfg,4,P
@@ -269,7 +271,6 @@ __pcpu_freelist_push,3,P
 __raw_xsave_addr,3,P
 __rb_inc_dec_mapped,3,P
 __reset_stat_session,3,P
-__shmem_file_setup,3,P
 __swiotlb_tbl_unmap_single,3,P
 __synchronize_irq,3,P
 __sys_bpf,3,P
@@ -278,7 +279,6 @@ __trace_graph_return,3,P
 __wq_cpumask_show,3,P
 __xas_next,3,P
 _e820__mapped_any,3,P
-access_process_vm,3,P
 acpi_table_print_madt_entry,3,P
 alloc_buffer,3,P
 alloc_bulk,3,P
@@ -1053,6 +1053,7 @@ __btf_struct_show,1,P
 __check_mem_access,1,P
 __checkparam_dl,1,P
 __collect_linked_regs,1,P
+__compat_vma_mmap,1,P
 __control_devkmsg,1,P
 __cpa_addr,1,P
 __cpa_flush_all,1,P
@@ -1891,6 +1892,7 @@ idle_worker_timeout,1,P
 idr_cmpxchg,1,P
 ignore_task_cpu,1,P
 ignore_task_cpu.8189,1,P
+ilookup5,1,P
 in_egroup_p,1,P
 in_task_stack,1,P
 inherit_event,1,P
@@ -2072,10 +2074,12 @@ maybe_kfree_parameter,1,P
 maybe_widen_reg,1,P
 memblock_alloc_try_nid,1,P
 memblock_is_region_memory,1,P
+memcmp,1,P
 mempool_free_bulk,1,P
 microcode_bsp_resume,1,P
 microcode_init,1,P
 mm_free_global_asid,1,P
+mmap_action_prepare,1,P
 mmap_init,1,P
 mmput_async_fn,1,P
 modify_user_hw_breakpoint,1,P
@@ -2121,6 +2125,7 @@ pat_bp_init,1,P
 pci_iommu_alloc,1,P
 pci_iommu_init,1,P
 pci_serr_error,1,P
+percpu_counter_sync,1,P
 percpu_is_read_locked,1,P
 percpu_ref_exit,1,P
 percpu_ref_kill_and_confirm,1,P
@@ -2387,6 +2392,7 @@ setup_func_entry,1,P
 setup_new_dl_entity,1,P
 setup_userns_sysctls,1,P
 shmem_fill_super,1,P
+shmem_match,1,P
 shmem_next_opt,1,P
 shmem_put_link,1,P
 should_flush_tlb,1,P
@@ -2395,6 +2401,7 @@ shrinker_free_rcu_cb,1,P
 sigaction_compat_abi,1,P
 sighand_ctor,1,P
 siginfo_layout,1,P
+simple_ioremap_prepare,1,P
 simple_lookup,1,P
 skb_copy_bits,1,P
 smp_call_function,1,P
