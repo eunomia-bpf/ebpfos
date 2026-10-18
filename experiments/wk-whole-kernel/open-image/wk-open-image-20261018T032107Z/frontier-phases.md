@@ -1,4 +1,4 @@
-**4,608 completed;2,665 compiled.** [All phase classes/owners](frontier-phases.csv).
+**4,672 completed;2,729 compiled.** [All phase classes/owners](frontier-phases.csv).
 
 | Phase | Leading first stop | Functions | Owner |
 |---|---|---:|---|
