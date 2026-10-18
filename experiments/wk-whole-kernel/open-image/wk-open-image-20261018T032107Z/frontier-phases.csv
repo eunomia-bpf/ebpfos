@@ -1,7 +1,7 @@
 phase,cause,functions,owner
-compile,native-boundary: outside original function lacks a checked native binding,1491,P
-compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,979,P
-compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,416,U
+compile,native-boundary: outside original function lacks a checked native binding,1513,P
+compile,native-boundary: source ABI differs from matching-image FUNC_PROTO,987,P
+compile,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,419,U
 compile,codegen: unsupported argument ABI,33,V
 compile,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P
 compile,assembly: pointer exchange requires source alignment and typed pointer storage,13,V
@@ -24,28 +24,28 @@ compile,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: ty
 compile,codegen: aggregate returns are not supported,1,V
 compile,dependency not compiled,0,P/U/V/SC (callees)
 compile,codegen: unimplemented opcode,0,U
-compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,396,V
-compiled load,ownership: # must be referenced or trusted,324,U
+compiled load,btf_prototype: native argument pointee must be scalar or a scalar-only struct,402,V
+compiled load,ownership: # must be referenced or trusted,325,U
 compiled load,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,146,V
 compiled load,other: pointer store: destination is not writable,114,V
 compiled load,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",110,V
 compiled load,unresolved_symbol: unresolved extern or call binding,90,P
-compiled load,pointer_provenance: # invalid mem access 'scalar',85,V
-compiled load,other: # type=scalar expected=fp,83,V
+compiled load,pointer_provenance: # invalid mem access 'scalar',87,V
+compiled load,other: # type=scalar expected=fp,85,V
 compiled load,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,60,V
 compiled load,btf_prototype: Caller passes invalid args into func## ('<symbol>'),58,V
-compiled load,other: # cannot write into rdonly_untrusted_mem,43,V
-compiled load,memory_bounds: access beyond BTF type bounds,41,V
-compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",39,V
-compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,34,U
+compiled load,other: # cannot write into rdonly_untrusted_mem,45,V
+compiled load,memory_bounds: access beyond BTF type bounds,42,V
+compiled load,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",41,V
+compiled load,field_authority: pointer store: field authority missing for func## type=# off=# size=#,35,U
 compiled load,"memory_bounds: invalid access to map value, value_size=# off=# size=#",34,V
 compiled load,btf_metadata: pointer store: stored value is not a BTF pointer,33,V
 compiled load,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",32,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg1,30,V
 compiled load,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",29,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg0,25,V
+compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),24,V
 compiled load,other: # is ptr_<type> invalid negative access: off=-#,23,V
-compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_),23,V
 compiled load,other: pointer store: stored value is untrusted or expired,21,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
 compiled load,offset_bounds: value -# makes ptr_ pointer be out of bounds,15,V
@@ -69,19 +69,20 @@ compiled load,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, p
 compiled load,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",4,V
 compiled load,other: kernel function notifier_chain_unregister args## pointer type PTR  is not supported,4,V
 compiled load,other: math between trusted_ptr_ pointer and # is not allowed,4,V
+compiled load,other: pointer store: immediate is not a nullable null pointer,4,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),4,V
 compiled load,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),4,V
 compiled load,btf_prototype: arg## scalar exceeds declared maximum #,3,V
 compiled load,no_diagnostic,3,V
 compiled load,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,3,V
 compiled load,other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,3,V
-compiled load,other: pointer store: immediate is not a nullable null pointer,3,V
 compiled load,pointer_provenance: # bitwise operator |= on pointer prohibited,3,V
 compiled load,pointer_provenance: Possibly NULL pointer passed to trusted arg4,3,V
 compiled load,call_structure: recursive call,2,SC
 compiled load,instruction: last insn is not an exit or jmp,2,U
 compiled load,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",2,V
 compiled load,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,2,V
+compiled load,other: # cannot write into rdonly_mem,2,V
 compiled load,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",2,V
 compiled load,other: # pointer |= pointer prohibited,2,V
 compiled load,"other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",2,V
@@ -114,7 +115,6 @@ compiled load,memory_bounds: access beyond the end of member util_est (mend:#) i
 compiled load,memory_bounds: access beyond the end of member wd_cpu (mend:#) in struct clocksource with off # size #,1,V
 compiled load,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V
 compiled load,offset_bounds: value -# makes mem pointer be out of bounds,1,V
-compiled load,other: # cannot write into rdonly_mem,1,V
 compiled load,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1,V
 compiled load,other: arg0 expected pointer to func,1,V
 compiled load,other: cannot access ptr member enqueue_task with moff # in struct sched_class with off # size #,1,V
