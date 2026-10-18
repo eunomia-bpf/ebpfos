@@ -1,0 +1,3 @@
+path,regular_files,allocated_file_bytes,archive_crc,published_analysis_and_CSV,action
+.build/wk-crypto-agent-current,1493,37670912,pass,origin/main includes601dd03ee and earlier accounting reports,removed after pushed evidence; not canonical
+results/wk-accounting-agent-20261018T013832Z,277,13094912,pass,origin/main includes601dd03ee and earlier accounting reports,removed after pushed evidence; not canonical
