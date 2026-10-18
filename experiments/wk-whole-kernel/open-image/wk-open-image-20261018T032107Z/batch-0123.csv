@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+7880,find_named_trigger,1,rejected,-13,memory_bounds: access beyond BTF type bounds,15,15,V
+7881,is_named_trigger,1,rejected,-22,ownership: Unreleased reference id=# alloc_insn=#,94,94,U
+7882,save_named_trigger,1,rejected,-13,btf_metadata: pointer store: stored value is not a BTF pointer,12,12,V
+7883,del_named_trigger,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,10,10,V
+7884,pause_named_trigger,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7885,__pause_named_trigger,1,rejected,-13,other: # is ptr_<type> invalid negative access: off=-#,19,19,V
+7886,unpause_named_trigger,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7887,set_named_trigger_data,1,admitted,0,,,,
+7888,get_named_trigger_data,1,rejected,-22,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),7,7,V
+7889,event_enable_trigger_print,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7890,event_enable_trigger_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7891,enable_trigger_private_data_free,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',12,12,V
+7892,event_enable_trigger_parse,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7893,event_enable_register_trigger,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7894,event_enable_unregister_trigger,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7895,register_trigger_cmds,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7896,register_trigger_traceon_traceoff_cmds,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7897,register_trigger_enable_disable_cmds,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7898,event_enable_trigger,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',25,25,V
+7899,event_enable_count_func,1,admitted,0,,,,
+7900,event_trigger_parse,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7901,register_trigger,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7902,unregister_trigger,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7903,stacktrace_trigger,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7904,event_trigger_free,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7905,stacktrace_trigger_print,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7906,event_trigger_print,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7907,traceoff_trigger,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7908,traceoff_count_func,1,admitted,0,,,,
+7909,traceoff_trigger_print,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7910,traceon_trigger,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7911,traceon_count_func,1,admitted,0,,,,
+7912,traceon_trigger_print,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7913,event_trigger_write,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,23,23,V
+7914,event_trigger_open,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',26,26,V
+7915,event_trigger_release,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',13,13,V
+7916,trigger_start,1,rejected,-7,verifier_limit: The sequence of # jumps is too complex.,134,134,U
+7917,trigger_stop,1,admitted,0,,,,
+7918,trigger_next,1,admitted,0,,,,
+7919,trigger_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7920,__initstub__kmod_trace_eprobe__451_988_trace_events_eprobe_init_early1,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7921,trace_events_eprobe_init_early,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7922,eprobe_dyn_event_create,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7923,eprobe_dyn_event_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7924,eprobe_dyn_event_is_busy,1,admitted,0,,,,
+7925,eprobe_dyn_event_release,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7926,eprobe_dyn_event_match,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7927,trace_event_probe_cleanup,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,12,V
+7928,__trace_eprobe_create,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+7929,trace_eprobe_parse_filter,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+7930,eprobe_register,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7931,disable_eprobe,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7932,eprobe_trigger_cmd_parse,1,admitted,0,,,,
+7933,eprobe_trigger_reg_func,1,admitted,0,,,,
+7934,eprobe_trigger_unreg_func,1,admitted,0,,,,
+7935,eprobe_trigger_func,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+7936,eprobe_trigger_init,1,admitted,0,,,,
+7937,eprobe_trigger_free,1,admitted,0,,,,
+7938,eprobe_trigger_print,1,admitted,0,,,,
+7939,process_fetch_insn_bottom,0,not_compiled,,codegen: BPF stack limit exceeded,,,U
+7940,fetch_store_strlen,1,admitted,0,,,,
+7941,eprobe_event_define_fields,1,rejected,-13,memory_bounds: access beyond BTF type bounds,7,7,V
+7942,print_eprobe_event,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+7943,bpf_copy_from_user_dynptr,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
