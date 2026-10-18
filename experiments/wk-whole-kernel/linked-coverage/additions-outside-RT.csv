@@ -26,6 +26,24 @@ __migrate_enable,7044,kernel-src/include/linux/sched.h,False,False,False,other m
 __mnt_is_readonly,13683,kernel-src/fs/namespace.c,False,True,False,other module,WK-ready-entry-round4
 __ns_tree_gen_id,3927,kernel-src/kernel/nstree.c,False,False,False,other module,U-field-writer-spans-20261017
 __percpu_counter_compare,15758,kernel-src/lib/percpu_counter.c,False,False,False,other module,RT-gap-reserved-01
+__probestub_bpf_trace_printk,7951,kernel-src/kernel/trace/bpf_trace.h,False,False,False,other module,RT-gap-reserved-05
+__probestub_cpu_frequency,8127,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
+__probestub_cpu_frequency_limits,8125,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
+__probestub_cpu_idle,8123,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
+__probestub_cpu_idle_miss,8121,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
+__probestub_dev_pm_qos_add_request,8119,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
+__probestub_dev_pm_qos_remove_request,8117,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
+__probestub_dev_pm_qos_update_request,8115,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
+__probestub_error_report_end,8061,kernel-src/include/trace/events/error_report.h,False,False,False,other module,RT-gap-reserved-05
+__probestub_guest_halt_poll_ns,8113,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
+__probestub_pm_qos_add_request,8111,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
+__probestub_pm_qos_remove_request,8109,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
+__probestub_pm_qos_update_flags,8107,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
+__probestub_pm_qos_update_request,8105,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
+__probestub_pm_qos_update_target,8103,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
+__probestub_suspend_resume,8099,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
+__probestub_wakeup_source_activate,8097,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
+__probestub_wakeup_source_deactivate,8095,kernel-src/include/trace/events/power.h,False,False,False,other module,RT-gap-reserved-05
 __remove_shared_vm_struct,12388,kernel-src/mm/vma.c,False,False,True,other module,P-native-conditional-20261017
 __sched_clock_gtod_offset,4866,kernel-src/kernel/sched/clock.c,True,False,False,scheduler logic and initialization,P-boundary-composition
 __sg_page_iter_start,15187,kernel-src/lib/scatterlist.c,False,False,False,other module,RT-gap-reserved-01

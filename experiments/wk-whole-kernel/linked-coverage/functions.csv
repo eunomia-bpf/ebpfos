@@ -123,6 +123,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 6533,__probestub_alarmtimer_start,kernel/time,kernel-src/include/trace/events/alarmtimer.h,False,False,False,False,RT-batch-38
 20087,__probestub_amd_pstate_cppc_req2,drivers/cpufreq,kernel-src/drivers/cpufreq/amd-pstate-trace.h,False,False,False,False,RT-batch-38
 14073,__probestub_bdi_dirty_ratelimit,include/trace/events,kernel-src/include/trace/events/writeback.h,False,True,False,False,RT-batch-38
+7951,__probestub_bpf_trace_printk,kernel/trace,kernel-src/kernel/trace/bpf_trace.h,False,False,False,False,RT-gap-reserved-05
 8305,__probestub_bpf_xdp_link_attach_failed,kernel/bpf,kernel-src/include/trace/events/xdp.h,False,False,False,False,RT-batch-38
 909,__probestub_call_function_entry,arch/x86/include/asm/trace,kernel-src/arch/x86/include/asm/trace/irq_vectors.h,False,False,False,False,RT-batch-38
 907,__probestub_call_function_exit,arch/x86/include/asm/trace,kernel-src/arch/x86/include/asm/trace/irq_vectors.h,False,False,False,False,RT-batch-38
@@ -132,6 +133,10 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 5133,__probestub_console,kernel/printk,kernel-src/include/trace/events/printk.h,False,False,False,False,RT-batch-38
 4951,__probestub_contention_begin,kernel/locking,kernel-src/include/trace/events/lock.h,False,False,False,False,RT-batch-38
 4949,__probestub_contention_end,kernel/locking,kernel-src/include/trace/events/lock.h,False,False,False,False,RT-batch-38
+8127,__probestub_cpu_frequency,kernel/trace,kernel-src/include/trace/events/power.h,False,False,False,False,RT-gap-reserved-05
+8125,__probestub_cpu_frequency_limits,kernel/trace,kernel-src/include/trace/events/power.h,False,False,False,False,RT-gap-reserved-05
+8123,__probestub_cpu_idle,kernel/trace,kernel-src/include/trace/events/power.h,False,False,False,False,RT-gap-reserved-05
+8121,__probestub_cpu_idle_miss,kernel/trace,kernel-src/include/trace/events/power.h,False,False,False,False,RT-gap-reserved-05
 2829,__probestub_cpuhp_enter,include/trace/events,kernel-src/include/trace/events/cpuhp.h,False,False,False,False,RT-batch-38
 2827,__probestub_cpuhp_exit,include/trace/events,kernel-src/include/trace/events/cpuhp.h,False,False,False,False,RT-batch-38
 6719,__probestub_csd_function_entry,kernel,kernel-src/include/trace/events/csd.h,False,False,False,False,RT-batch-38
@@ -139,6 +144,9 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 6715,__probestub_csd_queue_cpu,kernel,kernel-src/include/trace/events/csd.h,False,False,False,False,RT-batch-38
 13438,__probestub_ctime_ns_xchg,include/trace/events,kernel-src/include/trace/events/timestamp.h,False,True,False,False,RT-batch-38
 13436,__probestub_ctime_xchg_skip,include/trace/events,kernel-src/include/trace/events/timestamp.h,False,True,False,False,RT-batch-38
+8119,__probestub_dev_pm_qos_add_request,kernel/trace,kernel-src/include/trace/events/power.h,False,False,False,False,RT-gap-reserved-05
+8117,__probestub_dev_pm_qos_remove_request,kernel/trace,kernel-src/include/trace/events/power.h,False,False,False,False,RT-gap-reserved-05
+8115,__probestub_dev_pm_qos_update_request,kernel/trace,kernel-src/include/trace/events/power.h,False,False,False,False,RT-gap-reserved-05
 6005,__probestub_dma_free_sgt,kernel/dma,kernel-src/include/trace/events/dma.h,False,False,False,False,RT-batch-38
 5997,__probestub_dma_sync_sg_for_cpu,kernel/dma,kernel-src/include/trace/events/dma.h,False,False,False,False,RT-batch-38
 5995,__probestub_dma_sync_sg_for_device,kernel/dma,kernel-src/include/trace/events/dma.h,False,False,False,False,RT-batch-38
@@ -147,6 +155,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 139,__probestub_emulate_vsyscall,arch/x86/entry/vsyscall,kernel-src/arch/x86/entry/vsyscall/vsyscall_trace.h,False,False,False,False,RT-batch-38
 901,__probestub_error_apic_entry,arch/x86/include/asm/trace,kernel-src/arch/x86/include/asm/trace/irq_vectors.h,False,False,False,False,RT-batch-38
 899,__probestub_error_apic_exit,arch/x86/include/asm/trace,kernel-src/arch/x86/include/asm/trace/irq_vectors.h,False,False,False,False,RT-batch-38
+8061,__probestub_error_report_end,kernel/trace,kernel-src/include/trace/events/error_report.h,False,False,False,False,RT-gap-reserved-05
 12073,__probestub_exit_mmap,mm,kernel-src/include/trace/events/mmap.h,False,False,False,False,RT-batch-38
 10860,__probestub_filemap_set_wb_err,mm,kernel-src/include/trace/events/filemap.h,False,False,False,False,RT-batch-38
 13434,__probestub_fill_mg_cmtime,include/trace/events,kernel-src/include/trace/events/timestamp.h,False,True,False,False,RT-batch-38
@@ -154,6 +163,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 14071,__probestub_folio_wait_writeback,include/trace/events,kernel-src/include/trace/events/writeback.h,False,True,False,False,RT-batch-38
 12276,__probestub_free_vmap_area_noflush,mm,kernel-src/include/trace/events/vmalloc.h,False,False,False,False,RT-batch-38
 14069,__probestub_global_dirty_state,include/trace/events,kernel-src/include/trace/events/writeback.h,False,True,False,False,RT-batch-38
+8113,__probestub_guest_halt_poll_ns,kernel/trace,kernel-src/include/trace/events/power.h,False,False,False,False,RT-gap-reserved-05
 6289,__probestub_hrtimer_cancel,kernel/time,kernel-src/include/trace/events/timer.h,False,False,False,False,RT-batch-38
 6287,__probestub_hrtimer_expire_entry,kernel/time,kernel-src/include/trace/events/timer.h,False,False,False,False,RT-batch-38
 6285,__probestub_hrtimer_expire_exit,kernel/time,kernel-src/include/trace/events/timer.h,False,False,False,False,RT-batch-38
@@ -245,6 +255,11 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 11675,__probestub_percpu_create_chunk,mm,kernel-src/include/trace/events/percpu.h,False,False,False,False,RT-batch-38
 11673,__probestub_percpu_destroy_chunk,mm,kernel-src/include/trace/events/percpu.h,False,False,False,False,RT-batch-38
 11671,__probestub_percpu_free_percpu,mm,kernel-src/include/trace/events/percpu.h,False,False,False,False,RT-batch-38
+8111,__probestub_pm_qos_add_request,kernel/trace,kernel-src/include/trace/events/power.h,False,False,False,False,RT-gap-reserved-05
+8109,__probestub_pm_qos_remove_request,kernel/trace,kernel-src/include/trace/events/power.h,False,False,False,False,RT-gap-reserved-05
+8107,__probestub_pm_qos_update_flags,kernel/trace,kernel-src/include/trace/events/power.h,False,False,False,False,RT-gap-reserved-05
+8105,__probestub_pm_qos_update_request,kernel/trace,kernel-src/include/trace/events/power.h,False,False,False,False,RT-gap-reserved-05
+8103,__probestub_pm_qos_update_target,kernel/trace,kernel-src/include/trace/events/power.h,False,False,False,False,RT-gap-reserved-05
 12274,__probestub_purge_vmap_area_lazy,mm,kernel-src/include/trace/events/vmalloc.h,False,False,False,False,RT-batch-38
 5680,__probestub_rcu_stall_warning,kernel/rcu,kernel-src/include/trace/events/rcu.h,False,False,False,False,RT-batch-38
 5678,__probestub_rcu_utilization,kernel/rcu,kernel-src/include/trace/events/rcu.h,False,False,False,False,RT-batch-38
@@ -299,6 +314,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 885,__probestub_spurious_apic_entry,arch/x86/include/asm/trace,kernel-src/arch/x86/include/asm/trace/irq_vectors.h,False,False,False,False,RT-batch-38
 883,__probestub_spurious_apic_exit,arch/x86/include/asm/trace,kernel-src/arch/x86/include/asm/trace/irq_vectors.h,False,False,False,False,RT-batch-38
 11008,__probestub_start_task_reaping,mm,kernel-src/include/trace/events/oom.h,False,False,False,False,RT-batch-38
+8099,__probestub_suspend_resume,kernel/trace,kernel-src/include/trace/events/power.h,False,False,False,False,RT-gap-reserved-05
 6111,__probestub_swiotlb_bounced,kernel/dma,kernel-src/include/trace/events/swiotlb.h,False,False,False,False,RT-batch-38
 6162,__probestub_sys_enter,kernel/entry,kernel-src/include/trace/events/syscalls.h,False,False,False,False,RT-batch-38
 6160,__probestub_sys_exit,kernel/entry,kernel-src/include/trace/events/syscalls.h,False,False,False,False,RT-batch-38
@@ -329,6 +345,8 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 857,__probestub_vector_teardown,arch/x86/include/asm/trace,kernel-src/arch/x86/include/asm/trace/irq_vectors.h,False,False,False,False,RT-batch-38
 12071,__probestub_vm_unmapped_area,mm,kernel-src/include/trace/events/mmap.h,False,False,False,False,RT-batch-38
 11006,__probestub_wake_reaper,mm,kernel-src/include/trace/events/oom.h,False,False,False,False,RT-batch-38
+8097,__probestub_wakeup_source_activate,kernel/trace,kernel-src/include/trace/events/power.h,False,False,False,False,RT-gap-reserved-05
+8095,__probestub_wakeup_source_deactivate,kernel/trace,kernel-src/include/trace/events/power.h,False,False,False,False,RT-gap-reserved-05
 14063,__probestub_wbc_writepage,include/trace/events,kernel-src/include/trace/events/writeback.h,False,True,False,False,RT-batch-38
 3373,__probestub_workqueue_activate_work,include/trace/events,kernel-src/include/trace/events/workqueue.h,False,False,False,False,RT-batch-38
 3371,__probestub_workqueue_execute_end,include/trace/events,kernel-src/include/trace/events/workqueue.h,False,False,False,False,RT-batch-38
