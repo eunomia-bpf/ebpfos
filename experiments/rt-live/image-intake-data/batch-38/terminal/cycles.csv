@@ -1,0 +1,4 @@
+arm,complete_blocks,settings_restored_cycles,checked_input_flushes_in_complete_blocks,partial_tail_gets_complete_block_credit
+native,2,8,32,False
+compiled,60,240,960,False
+failure,50,200,800,False

@@ -1,0 +1,4 @@
+arm,function,btf_id,offset,size
+preceding,tty_unthrottle,75787,436,4
+fixed,tty_unthrottle,75787,376,8
+fixed,tty_unthrottle,75787,436,4

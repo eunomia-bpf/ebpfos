@@ -1,0 +1,17 @@
+module,function,linked,first_target,second_target,trace_address,newly_linked,updated,retained_first,retained_second,jit_version,canonical_BusyBox_member,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns,binding_jump_instructions,observed_scalar_input_comparisons,sampled_program_copy,per_call_scope
+drivers/tty,__start_tty,1,18446744072098939848,18446744072098940204,18446744071584230580,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/tty,__stop_tty,1,18446744072098941384,18446744072098941692,18446744071584231332,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/tty,stop_tty,1,18446744072098942740,18446744072098942992,18446744071584230420,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/tty,tty_buffer_lock_exclusive,1,18446744072098944208,18446744072098944340,18446744071584241844,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/tty,tty_encode_baud_rate,1,18446744072098945428,18446744072098945724,18446744071584247028,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/tty,tty_ldisc_setup,1,18446744072098946592,18446744072098947360,18446744071584241156,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/tty,tty_lock,1,18446744072098949092,18446744072098949288,18446744071582120372,True,False,False,False,2,False,55,not measured,,,1,0,,not measured
+drivers/tty,tty_lock_interruptible,1,18446744072098950296,18446744072098950544,18446744071584246852,True,False,False,False,2,False,55,not measured,,,1,0,,not measured
+drivers/tty,tty_lock_slave,1,18446744072098951648,18446744072098951772,18446744071582125828,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/tty,tty_port_shutdown,1,18446744072098952928,18446744072098953616,18446744071584679216,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/tty,tty_set_termios_ldisc,1,18446744072098955092,18446744072098955348,18446744071584679664,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/tty,tty_throttle_safe,1,18446744072098956252,18446744072098956640,18446744071584239940,True,False,False,False,2,False,0,not measured,,,1,0,,not measured
+drivers/tty,tty_unlock,1,18446744072098957968,18446744072098958152,18446744071582120452,True,False,False,False,2,False,110,not measured,,,1,0,,not measured
+drivers/tty,tty_unlock_slave,1,18446744072098959088,18446744072098959280,18446744071582125860,True,False,False,False,2,False,55,not measured,,,1,0,,not measured
+drivers/tty,tty_unthrottle,1,18446744072098962016,18446744072098962336,18446744071584237588,True,False,False,False,2,False,48,not measured,,,1,0,,not measured
+drivers/tty,tty_unthrottle_safe,1,18446744072098960344,18446744072098960728,18446744071584240084,True,False,False,False,2,False,0,not measured,,,1,0,,not measured

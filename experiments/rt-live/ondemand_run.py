@@ -54,6 +54,7 @@ def main():
  p.add_argument('--retire-staging',action='store_true',help='remove duplicate guest staging after each fully exported and checked arm')
  p.add_argument('--arm',choices=['native','compiled','failure'],action='append')
  p.add_argument('--workload',type=Path,default=Path(__file__).with_name('workload.sh'))
+ p.add_argument('--workload-file',type=Path,action='append',default=[],help='additional application file,installed under its basename')
  a=p.parse_args()
  if a.batch_size<=0:p.error('--batch-size must be positive')
  if a.sample_size and not a.build_inputs:p.error('sampled run requires build-inputs')
@@ -77,6 +78,9 @@ def main():
  if a.build_inputs:
   a.controller,a.manager=build_runtime(raw_snapshots,a.build_inputs.resolve(),w,o)
  files={'controller':a.controller.resolve(),'manager.o':a.manager.resolve(),'scheduler-load':a.scheduler_load.resolve(),'workload':a.workload.resolve()}
+ for path in a.workload_file:
+  if path.name in files:raise ValueError('workload file would replace runtime input: '+path.name)
+  files[path.name]=path.resolve()
  # Observation is removable and explicitly recorded, separate from direct binding.
  by_name={row['function']:row for rows in raw_snapshots for row in rows if row['status']=='emitted'}
  # A requested batch is an upper bound. The generated transport is sized to

@@ -1,0 +1,6 @@
+scope,previous,current,gain,active_together
+RT jointly linked,2517,2518,1,True
+RT outside L1,2472,2473,1,True
+RT scheduler,272,272,0,True
+RT canonical BusyBox,149,149,0,True
+frozen historical named union,2625,2626,1,False

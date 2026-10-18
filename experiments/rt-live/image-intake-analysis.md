@@ -2750,3 +2750,8 @@ and JIT/native/direct-callee/caller dumps. Expanded owned duplicates retire afte
 push;canonical artifacts and the two reusable RT build roots remain.
 
 After `471b86deb` was pushed,[retirement](image-intake-data/batch-37/retirement.csv) removed 42,384 completed raw/build files/266,756,096 allocated bytes across10 owned paths. Inventory was persisted before deletion. Raw directory citations above are now historical;all7,551 current canonical object/authority/final-IR references,prior/current manifests,quarantine,three before/after readbacks,two image pairs and all replay archives remain hash-identical. All21 retained ZIPs passed CRC. [Readback checks](image-intake-data/batch-37/retirement-checks.csv). No live reader or foreign path was removed;two reusable RT roots remain below3GiB.
+
+
+## Batch38:lowered locked-bit write discovery,2026-10-18
+
+[Rule,KVM and CSVs](bit-writer-analysis.md):**2,518 jointly linked (+1)**,scheduler272/BusyBox149 unchanged. The unchanged tty_unthrottle object gains its exact existing locked-bit write declaration before load. Normal/forced21 journals restore all2,518;186,202 target-byte checks match and7,551 prior artifact references retain. A separate16-entry ordinary TCIFLUSH workload observes56 compiled calls plus32 native,without a second name gain or joint-hit interval claim. All complete blocks match native;forced rollback passes. Raw:`results/rt-bit-writer-20261018-01/` (batch-38 alias);canonical current-functions.json.gz exports the next cohort. Per-call cost unmeasured;no timing study,whole-image compiler batch or general PoC5/6 acceptance.

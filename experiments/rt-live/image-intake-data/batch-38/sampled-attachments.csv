@@ -1,0 +1,6 @@
+arm,function,version,slot,rc
+native,tty_unthrottle,0,0,0
+compiled,tty_unthrottle,1,0,0
+compiled,tty_unthrottle,2,16,0
+failure,tty_unthrottle,1,0,0
+failure,tty_unthrottle,2,16,0

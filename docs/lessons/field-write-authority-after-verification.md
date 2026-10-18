@@ -353,3 +353,6 @@ at the same instruction; this is phase progress, not admission. Do not delete
 observable copied padding or treat a destination declaration as a value or
 lifetime proof. Same-object pairs isolate this metadata change even when a
 reference replay has a different diagnostic entry.
+
+
+The [RT lowered-bit recovery](../../experiments/rt-live/bit-writer-analysis.md) finds the same omission after assembly has already been lowered:the fixed locked BTS/BTR descriptor still names its selected word,but the three-operand atomic footprint reader ignores it. Recovering that exact destination before load admits the unchanged tty_unthrottle object and grows the joint cohort2,517→2,518. Destination-only pointer-slot rows remain distinct from ordinary scalar writer facts and the verifier's actual stored-value/type/lifetime checks. Separate TCIFLUSH syscall callers observe the entry;stty and TCSETSF zero-hit routes remain zero rather than being inferred from shared terminal code.

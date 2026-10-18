@@ -1,0 +1,4 @@
+function,caller,address,bytes,instruction
+tty_unthrottle,n_tty_open,0xffffffff815233bb,e850140000,call   ffffffff81524810 <tty_unthrottle>
+tty_unthrottle,__tty_perform_flush,0xffffffff8159089f,e86c3ff9ff,call   ffffffff81524810 <tty_unthrottle>
+tty_unthrottle,__tty_perform_flush,0xffffffff815908bf,e84c3ff9ff,call   ffffffff81524810 <tty_unthrottle>

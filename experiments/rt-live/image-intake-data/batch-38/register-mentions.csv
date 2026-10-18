@@ -1,0 +1,5 @@
+function,bpf_register,x86_register,raw_mentions,ordinary_instruction_mentions,descriptor_mentions,JIT_register_mentions,JIT_save_restore_only,descriptor_only_save
+tty_unthrottle,6,rbx,7,7,0,9,False,False
+tty_unthrottle,7,r13,4,4,0,6,False,False
+tty_unthrottle,8,r14,0,0,0,0,False,False
+tty_unthrottle,9,r15,0,0,0,0,False,False

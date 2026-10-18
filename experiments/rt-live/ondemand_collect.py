@@ -449,14 +449,15 @@ def main():
         inputs = {'component.o': Path(row.get('next_object', row['object'])),
                   'fields.tsv': Path(row.get('next_fields', row['fields'])),
                   'component-final.bc': source / 'component-final.bc'}
+        inputs.update({name: source / name for name in ['native-abi.json', 'entry-sites.json']
+                       if (source / name).is_file()})
         for name, artifact in inputs.items():
-            shutil.copyfile(artifact, target / name)
+            destination = target / name
+            if not (destination.exists() and artifact.samefile(destination)):
+                shutil.copyfile(artifact, destination)
         # Completed producers retain the executable/authority/IR triple. The
         # consumed entry site is already in the ready row; old diagnostic
         # reports may have retired and are not needed by the cold linker.
-        for name in ['native-abi.json', 'entry-sites.json']:
-            if (source / name).is_file():
-                shutil.copyfile(source / name, target / name)
         selected = dict(row, object=str(target / 'component.o'),
                         fields=str(target / 'fields.tsv'))
         selected.pop('next_object', None)

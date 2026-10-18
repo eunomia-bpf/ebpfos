@@ -1,0 +1,4 @@
+arm,complete_blocks,saved_state_restored_cycles,checked_sched_yields
+native,2,8,768
+compiled,5719,22876,2196096
+failure,5722,22888,2197248

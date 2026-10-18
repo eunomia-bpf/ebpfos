@@ -295,11 +295,12 @@ def historical_rt_witnesses(paths,linked_names,observed):
             functions,metrics=checked_cohort(path)
         except (OSError,ValueError,KeyError,AssertionError)as e:
             pending.append(dict(source=str(path.relative_to(ROOT)),status='incomplete/refused historical witness; no execution credit',detail=type(e).__name__));continue
-        source='RT-'+path.name
+        relative=path.relative_to(ROOT/'experiments/rt-live/image-intake-data').as_posix()
+        source='RT-'+relative.replace('/','-')
         for r in functions:
             if r['function']in candidates:
                 witnesses.append(dict(function=r['function'],execution_hits=int(r['execution_hits']),source_id=source,
-                    source_run='results/rt-image-intake-20261017-01/'+path.name,
+                    source_run='results/rt-image-intake-20261017-01/'+relative,
                     function_table=str((path/'functions.csv').relative_to(ROOT))))
         covered.update(candidates)
         checks.extend(dict(source_id=source,metric=k,value=v)for k,v in metrics.items())
@@ -387,7 +388,7 @@ def collect():
     # Sampling changes between RT rounds. Earlier checked hits remain witnesses
     # for accepted names, but never resurrect withdrawn native-text variants.
     history,history_checks,history_pending=historical_rt_witnesses(
-        (ROOT/'experiments/rt-live/image-intake-data').glob('batch-*'),set(evidence),observed)
+        (p.parent for p in (ROOT/'experiments/rt-live/image-intake-data').rglob('functions.csv')),set(evidence),observed)
     observed.update(r['function']for r in history);checks.extend(history_checks);pending.extend(history_pending)
     # Audit all explicit source-entry flags in lane tables. Mere ELF linkage is excluded.
     audit=[];unaccounted=set()

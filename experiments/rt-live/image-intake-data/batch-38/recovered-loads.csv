@@ -1,0 +1,5 @@
+arm,copy,load_rc,processed,instruction_limit
+compiled,first,0,61,1000000
+compiled,second,0,61,1000000
+failure,first,0,61,1000000
+failure,second,0,61,1000000

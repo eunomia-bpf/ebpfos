@@ -5,6 +5,18 @@ from pathlib import Path
 import linked_coverage as coverage
 
 class LaneUnion(unittest.TestCase):
+    def test_nested_workload_keeps_the_joint_cohort_and_scoped_calls_separate(self):
+        root=coverage.ROOT/'experiments/rt-live/image-intake-data/batch-38'
+        functions,_=coverage.checked_cohort(root)
+        self.assertEqual(len(functions),2518)
+        history,checks,pending=coverage.historical_rt_witnesses(
+            [root/'terminal'],{'tty_unthrottle'},set())
+        self.assertEqual([(r['function'],r['execution_hits'],r['source_id'])for r in history],
+            [('tty_unthrottle',48,'RT-batch-38-terminal')])
+        self.assertEqual(history[0]['source_run'],'results/rt-image-intake-20261017-01/batch-38/terminal')
+        self.assertTrue(checks)
+        self.assertEqual(pending,[])
+
     def test_resident_derived_view_keeps_real_routing_and_complete_release(self):
         root=coverage.ROOT/'experiments/rt-live/task-derive-data'
         functions,metrics=coverage.checked_derived_task_component(root)

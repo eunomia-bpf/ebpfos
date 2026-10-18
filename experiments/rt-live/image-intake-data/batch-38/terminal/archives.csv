@@ -1,0 +1,3 @@
+path,bytes,sha256,CRC
+results/rt-bit-writer-20261018-01/terminal-inputs.zip,5510314,4790200b4dfa5e9c84e2b9e73b18a8e289524df3badcd934e40d78c34e09f6ed,passed
+results/rt-bit-writer-20261018-01/terminal-outputs.zip,397836,a2deff0b758666603e619705423fd2a577a632329ccc1b9c7a60f74aa93d9d82,passed
